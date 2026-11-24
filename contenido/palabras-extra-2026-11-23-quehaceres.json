@@ -1,0 +1,599 @@
+{
+  "nota": "Quehaceres y cosas del hogar (pedido de Ever, 2026-11-23) para la colección «Quehaceres del hogar». No son entradas del temario HSK 3.0, así que van sin nivel. Significados y frases escritos por Claude (origen ai), sin revisar por la profesora; frases con vocabulario básico. Se carga con scripts/cargar-palabras-extra.mjs.",
+  "palabras": [
+    {
+      "hanzi": "洗碗",
+      "pinyin": "xǐ wǎn",
+      "category": "set phrase",
+      "es": "lavar los platos",
+      "en": "wash the dishes",
+      "sentences": [
+        {
+          "zh": "饭后我来洗碗。",
+          "pinyin": "Fàn hòu wǒ lái xǐ wǎn.",
+          "es": "Después de comer, yo lavo los platos.",
+          "en": "After the meal, I'll wash the dishes."
+        },
+        {
+          "zh": "今天你洗碗，我做饭。",
+          "pinyin": "Jīntiān nǐ xǐ wǎn, wǒ zuò fàn.",
+          "es": "Hoy tú lavas los platos y yo cocino.",
+          "en": "Today you wash the dishes and I cook."
+        },
+        {
+          "zh": "他每天晚上都洗碗。",
+          "pinyin": "Tā měitiān wǎnshang dōu xǐ wǎn.",
+          "es": "Él lava los platos todas las noches.",
+          "en": "He washes the dishes every evening."
+        }
+      ]
+    },
+    {
+      "hanzi": "洗衣服",
+      "pinyin": "xǐ yīfu",
+      "category": "set phrase",
+      "es": "lavar la ropa",
+      "en": "wash clothes",
+      "sentences": [
+        {
+          "zh": "我喜欢周末洗衣服。",
+          "pinyin": "Wǒ xǐhuan zhōumò xǐ yīfu.",
+          "es": "Me gusta lavar la ropa los fines de semana.",
+          "en": "I like to wash clothes on weekends."
+        },
+        {
+          "zh": "妈妈正在洗衣服。",
+          "pinyin": "Māma zhèngzài xǐ yīfu.",
+          "es": "Mamá está lavando la ropa.",
+          "en": "Mom is washing clothes."
+        },
+        {
+          "zh": "你会用洗衣机洗衣服吗？",
+          "pinyin": "Nǐ huì yòng xǐyījī xǐ yīfu ma?",
+          "es": "¿Sabes lavar la ropa con la lavadora?",
+          "en": "Do you know how to wash clothes with the washing machine?"
+        }
+      ]
+    },
+    {
+      "hanzi": "扫地",
+      "pinyin": "sǎo dì",
+      "category": "set phrase",
+      "es": "barrer el piso",
+      "en": "sweep the floor",
+      "sentences": [
+        {
+          "zh": "我每天早上扫地。",
+          "pinyin": "Wǒ měitiān zǎoshang sǎo dì.",
+          "es": "Todas las mañanas barro el piso.",
+          "en": "I sweep the floor every morning."
+        },
+        {
+          "zh": "请帮我扫地。",
+          "pinyin": "Qǐng bāng wǒ sǎo dì.",
+          "es": "Por favor, ayúdame a barrer el piso.",
+          "en": "Please help me sweep the floor."
+        },
+        {
+          "zh": "他正在客厅扫地。",
+          "pinyin": "Tā zhèngzài kètīng sǎo dì.",
+          "es": "Él está barriendo el piso de la sala.",
+          "en": "He is sweeping the living room floor."
+        }
+      ]
+    },
+    {
+      "hanzi": "拖地",
+      "pinyin": "tuō dì",
+      "category": "set phrase",
+      "es": "trapear el piso",
+      "en": "mop the floor",
+      "sentences": [
+        {
+          "zh": "周末我们一起拖地。",
+          "pinyin": "Zhōumò wǒmen yìqǐ tuō dì.",
+          "es": "Los fines de semana trapeamos el piso juntos.",
+          "en": "On weekends we mop the floor together."
+        },
+        {
+          "zh": "先扫地，然后拖地。",
+          "pinyin": "Xiān sǎo dì, ránhòu tuō dì.",
+          "es": "Primero se barre y después se trapea.",
+          "en": "First sweep, then mop."
+        },
+        {
+          "zh": "地很脏，要拖地了。",
+          "pinyin": "Dì hěn zāng, yào tuō dì le.",
+          "es": "El piso está muy sucio; hay que trapear.",
+          "en": "The floor is very dirty; it needs mopping."
+        }
+      ]
+    },
+    {
+      "hanzi": "倒垃圾",
+      "pinyin": "dào lājī",
+      "category": "set phrase",
+      "es": "sacar la basura",
+      "en": "take out the trash",
+      "sentences": [
+        {
+          "zh": "请你去倒垃圾。",
+          "pinyin": "Qǐng nǐ qù dào lājī.",
+          "es": "Por favor, ve a sacar la basura.",
+          "en": "Please go take out the trash."
+        },
+        {
+          "zh": "他每天晚上倒垃圾。",
+          "pinyin": "Tā měitiān wǎnshang dào lājī.",
+          "es": "Él saca la basura todas las noches.",
+          "en": "He takes out the trash every evening."
+        },
+        {
+          "zh": "倒垃圾以后，记得洗手。",
+          "pinyin": "Dào lājī yǐhòu, jìde xǐ shǒu.",
+          "es": "Después de sacar la basura, acuérdate de lavarte las manos.",
+          "en": "After taking out the trash, remember to wash your hands."
+        }
+      ]
+    },
+    {
+      "hanzi": "做菜",
+      "pinyin": "zuò cài",
+      "category": "set phrase",
+      "es": "cocinar (preparar platillos)",
+      "en": "cook (make dishes)",
+      "sentences": [
+        {
+          "zh": "爸爸很喜欢做菜。",
+          "pinyin": "Bàba hěn xǐhuan zuò cài.",
+          "es": "A papá le gusta mucho cocinar.",
+          "en": "Dad really likes to cook."
+        },
+        {
+          "zh": "她做菜做得很好吃。",
+          "pinyin": "Tā zuò cài zuò de hěn hǎochī.",
+          "es": "Ella cocina muy rico.",
+          "en": "She cooks very tasty food."
+        },
+        {
+          "zh": "你想学做菜吗？",
+          "pinyin": "Nǐ xiǎng xué zuò cài ma?",
+          "es": "¿Quieres aprender a cocinar?",
+          "en": "Do you want to learn how to cook?"
+        }
+      ]
+    },
+    {
+      "hanzi": "洗菜",
+      "pinyin": "xǐ cài",
+      "category": "set phrase",
+      "es": "lavar las verduras",
+      "en": "wash the vegetables",
+      "sentences": [
+        {
+          "zh": "做饭以前，先洗菜。",
+          "pinyin": "Zuò fàn yǐqián, xiān xǐ cài.",
+          "es": "Antes de cocinar, primero se lavan las verduras.",
+          "en": "Before cooking, wash the vegetables first."
+        },
+        {
+          "zh": "请帮我洗菜。",
+          "pinyin": "Qǐng bāng wǒ xǐ cài.",
+          "es": "Por favor, ayúdame a lavar las verduras.",
+          "en": "Please help me wash the vegetables."
+        },
+        {
+          "zh": "你洗菜，我切菜。",
+          "pinyin": "Nǐ xǐ cài, wǒ qiē cài.",
+          "es": "Tú lavas las verduras y yo las pico.",
+          "en": "You wash the vegetables and I'll chop them."
+        }
+      ]
+    },
+    {
+      "hanzi": "切菜",
+      "pinyin": "qiē cài",
+      "category": "set phrase",
+      "es": "picar verduras",
+      "en": "chop vegetables",
+      "sentences": [
+        {
+          "zh": "他切菜切得很快。",
+          "pinyin": "Tā qiē cài qiē de hěn kuài.",
+          "es": "Él pica las verduras muy rápido.",
+          "en": "He chops vegetables very fast."
+        },
+        {
+          "zh": "切菜的时候要小心。",
+          "pinyin": "Qiē cài de shíhou yào xiǎoxīn.",
+          "es": "Hay que tener cuidado al picar verduras.",
+          "en": "Be careful when chopping vegetables."
+        },
+        {
+          "zh": "我来切菜，你来炒菜。",
+          "pinyin": "Wǒ lái qiē cài, nǐ lái chǎo cài.",
+          "es": "Yo pico las verduras y tú las saltea.",
+          "en": "I'll chop the vegetables and you stir-fry them."
+        }
+      ]
+    },
+    {
+      "hanzi": "炒菜",
+      "pinyin": "chǎo cài",
+      "category": "set phrase",
+      "es": "saltear (cocinar al wok)",
+      "en": "stir-fry",
+      "sentences": [
+        {
+          "zh": "妈妈在厨房炒菜。",
+          "pinyin": "Māma zài chúfáng chǎo cài.",
+          "es": "Mamá está salteando verduras en la cocina.",
+          "en": "Mom is stir-frying in the kitchen."
+        },
+        {
+          "zh": "炒菜的时候，油很热。",
+          "pinyin": "Chǎo cài de shíhou, yóu hěn rè.",
+          "es": "Al saltear, el aceite está muy caliente.",
+          "en": "When stir-frying, the oil is very hot."
+        },
+        {
+          "zh": "他很会炒菜。",
+          "pinyin": "Tā hěn huì chǎo cài.",
+          "es": "Él sabe saltear muy bien.",
+          "en": "He is very good at stir-frying."
+        }
+      ]
+    },
+    {
+      "hanzi": "买菜",
+      "pinyin": "mǎi cài",
+      "category": "set phrase",
+      "es": "comprar verduras (hacer el mercado)",
+      "en": "buy groceries (vegetables)",
+      "sentences": [
+        {
+          "zh": "奶奶早上去买菜。",
+          "pinyin": "Nǎinai zǎoshang qù mǎi cài.",
+          "es": "La abuela va a comprar verduras por la mañana.",
+          "en": "Grandma goes to buy groceries in the morning."
+        },
+        {
+          "zh": "我每个周末都去买菜。",
+          "pinyin": "Wǒ měi ge zhōumò dōu qù mǎi cài.",
+          "es": "Todos los fines de semana voy a comprar verduras.",
+          "en": "I go grocery shopping every weekend."
+        },
+        {
+          "zh": "买菜以后，我就回家做饭。",
+          "pinyin": "Mǎi cài yǐhòu, wǒ jiù huí jiā zuò fàn.",
+          "es": "Después de comprar las verduras, me voy a casa a cocinar.",
+          "en": "After buying groceries, I go home and cook."
+        }
+      ]
+    },
+    {
+      "hanzi": "烧水",
+      "pinyin": "shāo shuǐ",
+      "category": "set phrase",
+      "es": "hervir agua",
+      "en": "boil water",
+      "sentences": [
+        {
+          "zh": "我先烧水，再泡茶。",
+          "pinyin": "Wǒ xiān shāo shuǐ, zài pào chá.",
+          "es": "Primero hiervo agua y luego preparo el té.",
+          "en": "I boil water first, then make tea."
+        },
+        {
+          "zh": "请帮我烧水。",
+          "pinyin": "Qǐng bāng wǒ shāo shuǐ.",
+          "es": "Por favor, ayúdame a hervir agua.",
+          "en": "Please help me boil water."
+        },
+        {
+          "zh": "烧水要几分钟。",
+          "pinyin": "Shāo shuǐ yào jǐ fēnzhōng.",
+          "es": "Hervir agua toma unos minutos.",
+          "en": "Boiling water takes a few minutes."
+        }
+      ]
+    },
+    {
+      "hanzi": "铺床",
+      "pinyin": "pū chuáng",
+      "category": "set phrase",
+      "es": "hacer la cama",
+      "en": "make the bed",
+      "sentences": [
+        {
+          "zh": "起床以后，我先铺床。",
+          "pinyin": "Qǐ chuáng yǐhòu, wǒ xiān pū chuáng.",
+          "es": "Al levantarme, primero hago la cama.",
+          "en": "After getting up, I make the bed first."
+        },
+        {
+          "zh": "孩子自己会铺床了。",
+          "pinyin": "Háizi zìjǐ huì pū chuáng le.",
+          "es": "El niño ya sabe hacer su cama solo.",
+          "en": "The child can make his own bed now."
+        },
+        {
+          "zh": "他每天早上都铺床。",
+          "pinyin": "Tā měitiān zǎoshang dōu pū chuáng.",
+          "es": "Él hace la cama todas las mañanas.",
+          "en": "He makes the bed every morning."
+        }
+      ]
+    },
+    {
+      "hanzi": "洗手",
+      "pinyin": "xǐ shǒu",
+      "category": "set phrase",
+      "es": "lavarse las manos",
+      "en": "wash one's hands",
+      "sentences": [
+        {
+          "zh": "吃饭以前要洗手。",
+          "pinyin": "Chī fàn yǐqián yào xǐ shǒu.",
+          "es": "Hay que lavarse las manos antes de comer.",
+          "en": "You must wash your hands before eating."
+        },
+        {
+          "zh": "你洗手了吗？",
+          "pinyin": "Nǐ xǐ shǒu le ma?",
+          "es": "¿Ya te lavaste las manos?",
+          "en": "Have you washed your hands?"
+        },
+        {
+          "zh": "回家以后，先洗手。",
+          "pinyin": "Huí jiā yǐhòu, xiān xǐ shǒu.",
+          "es": "Al llegar a casa, primero lávate las manos.",
+          "en": "When you get home, wash your hands first."
+        }
+      ]
+    },
+    {
+      "hanzi": "浇花",
+      "pinyin": "jiāo huā",
+      "category": "set phrase",
+      "es": "regar las flores (las plantas)",
+      "en": "water the flowers",
+      "sentences": [
+        {
+          "zh": "我每天早上浇花。",
+          "pinyin": "Wǒ měitiān zǎoshang jiāo huā.",
+          "es": "Todas las mañanas riego las plantas.",
+          "en": "I water the flowers every morning."
+        },
+        {
+          "zh": "奶奶在阳台上浇花。",
+          "pinyin": "Nǎinai zài yángtái shang jiāo huā.",
+          "es": "La abuela riega las plantas en el balcón.",
+          "en": "Grandma is watering the flowers on the balcony."
+        },
+        {
+          "zh": "请你帮我浇花。",
+          "pinyin": "Qǐng nǐ bāng wǒ jiāo huā.",
+          "es": "Por favor, ayúdame a regar las plantas.",
+          "en": "Please help me water the flowers."
+        }
+      ]
+    },
+    {
+      "hanzi": "擦桌子",
+      "pinyin": "cā zhuōzi",
+      "category": "set phrase",
+      "es": "limpiar la mesa",
+      "en": "wipe the table",
+      "sentences": [
+        {
+          "zh": "吃完饭，我来擦桌子。",
+          "pinyin": "Chī wán fàn, wǒ lái cā zhuōzi.",
+          "es": "Cuando terminemos de comer, yo limpio la mesa.",
+          "en": "After the meal, I'll wipe the table."
+        },
+        {
+          "zh": "请用抹布擦桌子。",
+          "pinyin": "Qǐng yòng mābù cā zhuōzi.",
+          "es": "Por favor, limpia la mesa con el trapo.",
+          "en": "Please wipe the table with the cloth."
+        },
+        {
+          "zh": "他每天都擦桌子。",
+          "pinyin": "Tā měitiān dōu cā zhuōzi.",
+          "es": "Él limpia la mesa todos los días.",
+          "en": "He wipes the table every day."
+        }
+      ]
+    },
+    {
+      "hanzi": "打扫卫生",
+      "pinyin": "dǎsǎo wèishēng",
+      "category": "set phrase",
+      "es": "hacer la limpieza",
+      "en": "clean up (do the cleaning)",
+      "sentences": [
+        {
+          "zh": "我们周末一起打扫卫生。",
+          "pinyin": "Wǒmen zhōumò yìqǐ dǎsǎo wèishēng.",
+          "es": "Los fines de semana hacemos la limpieza juntos.",
+          "en": "We clean the house together on weekends."
+        },
+        {
+          "zh": "今天轮到我打扫卫生。",
+          "pinyin": "Jīntiān lúndào wǒ dǎsǎo wèishēng.",
+          "es": "Hoy me toca a mí hacer la limpieza.",
+          "en": "Today it's my turn to do the cleaning."
+        },
+        {
+          "zh": "房间太脏了，要打扫卫生了。",
+          "pinyin": "Fángjiān tài zāng le, yào dǎsǎo wèishēng le.",
+          "es": "El cuarto está muy sucio; hay que hacer la limpieza.",
+          "en": "The room is too dirty; it needs cleaning."
+        }
+      ]
+    },
+    {
+      "hanzi": "开灯",
+      "pinyin": "kāi dēng",
+      "category": "set phrase",
+      "es": "encender la luz",
+      "en": "turn on the light",
+      "sentences": [
+        {
+          "zh": "天黑了，请开灯。",
+          "pinyin": "Tiān hēi le, qǐng kāi dēng.",
+          "es": "Ya oscureció; por favor, enciende la luz.",
+          "en": "It's dark; please turn on the light."
+        },
+        {
+          "zh": "进房间以后，他先开灯。",
+          "pinyin": "Jìn fángjiān yǐhòu, tā xiān kāi dēng.",
+          "es": "Al entrar al cuarto, él primero enciende la luz.",
+          "en": "After entering the room, he turns on the light first."
+        },
+        {
+          "zh": "你可以开灯吗？",
+          "pinyin": "Nǐ kěyǐ kāi dēng ma?",
+          "es": "¿Puedes encender la luz?",
+          "en": "Can you turn on the light?"
+        }
+      ]
+    },
+    {
+      "hanzi": "关灯",
+      "pinyin": "guān dēng",
+      "category": "set phrase",
+      "es": "apagar la luz",
+      "en": "turn off the light",
+      "sentences": [
+        {
+          "zh": "睡觉以前要关灯。",
+          "pinyin": "Shuìjiào yǐqián yào guān dēng.",
+          "es": "Hay que apagar la luz antes de dormir.",
+          "en": "Turn off the light before going to sleep."
+        },
+        {
+          "zh": "离开房间的时候，请关灯。",
+          "pinyin": "Líkāi fángjiān de shíhou, qǐng guān dēng.",
+          "es": "Al salir del cuarto, por favor apaga la luz.",
+          "en": "Please turn off the light when you leave the room."
+        },
+        {
+          "zh": "请你关灯。",
+          "pinyin": "Qǐng nǐ guān dēng.",
+          "es": "Por favor, apaga la luz.",
+          "en": "Please turn off the light."
+        }
+      ]
+    },
+    {
+      "hanzi": "垃圾桶",
+      "pinyin": "lājī tǒng",
+      "category": "noun",
+      "es": "bote de basura",
+      "en": "trash can",
+      "sentences": [
+        {
+          "zh": "垃圾桶在门口。",
+          "pinyin": "Lājī tǒng zài ménkǒu.",
+          "es": "El bote de basura está en la entrada.",
+          "en": "The trash can is by the door."
+        },
+        {
+          "zh": "请把它扔进垃圾桶。",
+          "pinyin": "Qǐng bǎ tā rēng jìn lājī tǒng.",
+          "es": "Por favor, tíralo al bote de basura.",
+          "en": "Please throw it in the trash can."
+        },
+        {
+          "zh": "垃圾桶满了。",
+          "pinyin": "Lājī tǒng mǎn le.",
+          "es": "El bote de basura está lleno.",
+          "en": "The trash can is full."
+        }
+      ]
+    },
+    {
+      "hanzi": "抹布",
+      "pinyin": "mābù",
+      "category": "noun",
+      "es": "trapo de limpieza",
+      "en": "cleaning cloth",
+      "sentences": [
+        {
+          "zh": "请给我一块抹布。",
+          "pinyin": "Qǐng gěi wǒ yí kuài mābù.",
+          "es": "Por favor, dame un trapo.",
+          "en": "Please give me a cleaning cloth."
+        },
+        {
+          "zh": "我用抹布擦窗户。",
+          "pinyin": "Wǒ yòng mābù cā chuānghu.",
+          "es": "Limpio la ventana con un trapo.",
+          "en": "I clean the window with a cloth."
+        },
+        {
+          "zh": "这块抹布很脏了。",
+          "pinyin": "Zhè kuài mābù hěn zāng le.",
+          "es": "Este trapo ya está muy sucio.",
+          "en": "This cloth is very dirty now."
+        }
+      ]
+    },
+    {
+      "hanzi": "拖把",
+      "pinyin": "tuōbǎ",
+      "category": "noun",
+      "es": "trapeador",
+      "en": "mop",
+      "sentences": [
+        {
+          "zh": "拖把在洗手间里。",
+          "pinyin": "Tuōbǎ zài xǐshǒujiān lǐ.",
+          "es": "El trapeador está en el baño.",
+          "en": "The mop is in the bathroom."
+        },
+        {
+          "zh": "我用拖把拖地。",
+          "pinyin": "Wǒ yòng tuōbǎ tuō dì.",
+          "es": "Trapeo el piso con el trapeador.",
+          "en": "I mop the floor with a mop."
+        },
+        {
+          "zh": "这个拖把很好用。",
+          "pinyin": "Zhè ge tuōbǎ hěn hǎoyòng.",
+          "es": "Este trapeador es muy práctico.",
+          "en": "This mop works very well."
+        }
+      ]
+    },
+    {
+      "hanzi": "吸尘器",
+      "pinyin": "xīchénqì",
+      "category": "noun",
+      "es": "aspiradora",
+      "en": "vacuum cleaner",
+      "sentences": [
+        {
+          "zh": "我们家有一台吸尘器。",
+          "pinyin": "Wǒmen jiā yǒu yì tái xīchénqì.",
+          "es": "En nuestra casa hay una aspiradora.",
+          "en": "We have a vacuum cleaner at home."
+        },
+        {
+          "zh": "他用吸尘器打扫客厅。",
+          "pinyin": "Tā yòng xīchénqì dǎsǎo kètīng.",
+          "es": "Él limpia la sala con la aspiradora.",
+          "en": "He cleans the living room with the vacuum cleaner."
+        },
+        {
+          "zh": "吸尘器的声音很大。",
+          "pinyin": "Xīchénqì de shēngyīn hěn dà.",
+          "es": "La aspiradora hace mucho ruido.",
+          "en": "The vacuum cleaner is very loud."
+        }
+      ]
+    }
+  ]
+}
