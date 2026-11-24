@@ -26,6 +26,13 @@
   verde el trazo sobre el carácter (`{{ej:口:1}}`, contornos de `hanzi-writer-data` en
   `contenido/etimologia/trazos-ejemplos.json`, script `scripts/build-trazos-ejemplos.mjs`).
   Ever aún no la ha visto en su pantalla; integrar con `git merge origin/trazos-sobre-caracter`.
+- **Colección «Quehaceres del hogar»** (en `master`, solo contenido): 57 palabras en 4
+  lecciones; 22 son expresiones nuevas fuera del temario, con frases generadas y sin
+  revisar. **Cargada solo en `hanzi-dev`; producción pendiente** (la corre Ever, con
+  respaldo antes): `npm run db:backup`, luego `scripts/cargar-palabras-extra.mjs
+  contenido/palabras-extra-2026-11-23-quehaceres.json --apply` y
+  `scripts/crear-coleccion.mjs contenido/colecciones/quehaceres-hogar.json --apply`
+  (con `node --env-file=.env.local`; sin `--apply` solo simula).
 - **Fase 2 de Escritura en clase** (sin empezar): el trazo que más falla el grupo,
   marcado sobre el carácter; «necesita ayuda»; resumen al terminar. Fase 3: ejercicio
   a su ritmo.
