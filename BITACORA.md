@@ -932,3 +932,19 @@ puntos no es tocable (16 px). Sin migración.
 - **Comprobado:** `migration list` contra producción no deja nada pendiente
   (incluida `20261118000000`). No consta quién la aplicó ni su respaldo.
 
+## 2026-11-23 · Colección «Quehaceres del hogar»
+
+- **Pedido de Ever:** una lista de los quehaceres y las cosas de la casa. Ya existía
+  «Hogar» (20 palabras, migración `20261114000000`) con solo 打扫 y 干净 como tareas.
+- **Qué se armó:** 57 palabras en 4 lecciones (tareas de la casa, cocina, cosas y lugares,
+  limpio y ordenado). 35 ya estaban en el catálogo; **22 se añadieron** como palabras
+  extra sin nivel (洗碗, 洗衣服, 扫地, 拖地, 倒垃圾, 做菜, 买菜, 开灯, 吸尘器…), con 3 frases
+  cada una. Significados y frases escritos por Claude, sin revisar.
+- **Dónde está:** archivos en `master` (`contenido/colecciones/quehaceres-hogar.json`,
+  `contenido/palabras-extra-2026-11-23-quehaceres.json`); cargada solo en `hanzi-dev`.
+  Producción pendiente: la corre Ever con respaldo antes.
+- **Trazos (continuación del 2026-11-20):** los 25 trazos del capítulo 7 se dibujan como
+  esquemas SVG propios, y la rama `trazos-sobre-caracter` (sin integrar) marca el trazo
+  en verde sobre el carácter del ejemplo; el número de trazo se comprobó con la línea
+  central de los datos de `hanzi-writer-data`.
+

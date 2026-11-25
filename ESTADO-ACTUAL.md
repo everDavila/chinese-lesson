@@ -42,7 +42,15 @@
 - **«Saber más», capítulo 7 «Los trazos» (2026-11-20, en `master`, borrador):** 5 trazos
   básicos, los 3 extra de 永 y 17 compuestos con ejemplo, y reglas de orden. Escrito
   sin fuente; ejemplos sin cotejar con la animación de la tarjeta. La cifra de «18
-  trazos» que se mencionó no se pudo respaldar.
+  trazos» que se mencionó no se pudo respaldar. Cada trazo lleva un **esquema SVG propio**
+  (aproximado, no es el trazo de una fuente). **Sin integrar:** la rama
+  `trazos-sobre-caracter` marca en verde el trazo sobre el carácter del ejemplo
+  (contornos de `hanzi-writer-data`); Ever aún no la ha visto en pantalla.
+- **Colección «Quehaceres del hogar» (2026-11-23, archivos en `master`):** 57 palabras en 4
+  lecciones (tareas, cocina, cosas y lugares de la casa, limpio y ordenado); 22 son
+  expresiones fuera del temario (洗碗, 倒垃圾, 吸尘器…) con 66 frases generadas, **sin
+  revisar**. **Cargada solo en `hanzi-dev`; no consta que exista en producción** (no se
+  comprobó): los pasos están en `TRABAJO-EN-CURSO.md`. No lleva migración.
 - **Funciona:** inicio docente en `/` para preparar la clase (lecciones y
   colecciones fijadas, lecciones recientes y acceso a edición; migración
   probada solo en `hanzi-dev`, pendiente de producción); docente en

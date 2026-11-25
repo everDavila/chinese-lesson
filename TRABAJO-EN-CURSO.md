@@ -4,7 +4,7 @@
 > repo**: al cambiar de PC, cada agente busca aquí su fila y sigue donde quedó.
 > Las carpetas (worktrees) no viajan con git; las ramas sí, si están subidas.
 
-## Aviso para la otra PC (2026-11-20)
+## Aviso para la otra PC (2026-11-23)
 
 **`git pull` en `chinese-lesson`.** Llegó a `master` y se despliega solo:
 
@@ -129,4 +129,6 @@ carpeta sí permite pisarse archivos, dependencias y cambios de rama.
 | Claude Code | `lab-gramatica` | `claude-code-chinese-lesson-lab-gramatica` | 3008 | Piloto `/lab/gramatica`: armar frases con 12 puntos de gramática HSK 1 (Gushi + consignas IA), revisión mínima y modo proyectar; sin base | Rama subida (`9e4be29`): piloto, franja de laboratorio para todo `/lab`, regla en `REGLAS-DESARROLLO.md` y bitácora. Consignas sin revisar; falta probarlo en celular y en clase (2026-10-19) |
 | Claude Code | `escritura-en-clase` | `claude-code-chinese-lesson-estudiante-tarjeta` | 3001 | Escritura en clase: cada alumno escribe en su dispositivo y la profesora ve el resultado en vivo (cuenta o apodo, límites por carácter configurables, % de trazos acertados a la primera, mediana) | Integrada a `master` (2026-11-18); migración `20261118000000` figura aplicada en producción (2026-11-20). Sin probar con dedo ni clase real. Fase 2 sin empezar |
 | Claude Code | `escritura-desde-busqueda` | — | — | Clase de escritura: «Escribir selección» abre una clase en modo escribir, sin selector | Integrada a `master` (2026-11-20). Fase B (añadir palabras a una clase en marcha) sin empezar |
-| Claude Code | `saber-mas-trazos` | — | — | «Saber más», capítulo 7 sobre los trazos | Integrada a `master` (2026-11-20) como borrador; ejemplos sin cotejar |
+| Claude Code | `saber-mas-trazos`, `trazos-dibujados` | — | — | «Saber más», capítulo 7 sobre los trazos, con los 25 trazos dibujados | Integradas a `master` (2026-11-20) como borrador; dibujos aproximados y ejemplos sin cotejar |
+| Claude Code | `trazos-sobre-caracter` | — | — | Capítulo 7: el trazo de cada ejemplo, marcado en verde sobre el carácter | Subida (`0679afb`), **sin integrar**: Ever aún no la ve en pantalla (2026-11-20) |
+| Claude Code | `coleccion-quehaceres` | — | — | Colección «Quehaceres del hogar» (57 palabras, 22 nuevas) | Integrada a `master` (2026-11-23). Cargada solo en `hanzi-dev`; producción pendiente |
