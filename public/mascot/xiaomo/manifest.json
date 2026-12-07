@@ -17,24 +17,21 @@
     "celebrating",
     "discovering"
   ],
-  "themes": [
-    "light",
-    "dark"
-  ],
   "master": {
-    "location": "design/xiaomo/masters/{theme}/",
+    "location": "design/xiaomo/masters/",
     "format": "png",
     "size": 1024,
     "alpha": true
   },
   "production": {
-    "path": "{theme}/{size}/",
+    "path": "{size}/",
     "format": "webp",
     "sizes": [
       256,
       512
     ]
   },
-  "naming": "xiaomo-{pose}-{theme}-{size}.{ext}",
-  "assets": []
+  "naming": "xiaomo-{pose}-{size}.{ext}",
+  "assets": [],
+  "note": "Una sola biblioteca transparente para ambos temas; el halo del modo oscuro se aplica con CSS drop-shadow."
 }

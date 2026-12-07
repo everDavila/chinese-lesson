@@ -35,19 +35,24 @@ No leas todos estos archivos por defecto:
 Xiaomo (小墨) es una **gota de tinta** negra (no es un animal) con collar rojo y
 sello 墨.
 
-- Identidad: conservar la gota original, el collar rojo y el sello 墨. No
-  recolorearla con los acentos de la UI. El acento primario sigue siendo el
-  dorado; el rojo queda reservado a la identidad de Xiaomo.
-- Ubicaciones: producción en `public/mascot/xiaomo/`; inventario en
-  `public/mascot/xiaomo/manifest.json`; arte original en
-  `design/xiaomo/masters/`, referencias en `design/xiaomo/reference/` y
-  documentación en `design/xiaomo/README.md`.
-- Implementación: WebP optimizado; variante clara u oscura según el tema
-  activo; respetar proporción y transparencia (sin estirar, recortar ni filtros
-  arbitrarios); un único componente `Xiaomo` centralizado y reutilizable;
-  respetar `prefers-reduced-motion`; verificar que el asset exista en el
-  manifiesto antes de referenciar una expresión nueva; **nada de mascotas
-  provisionales ni emojis en su lugar**.
+- Identidad: conservar la gota original, el collar rojo y el sello 墨. El
+  rojo del personaje no se toca ni se recolorea con los acentos de la UI. El
+  acento primario sigue siendo el dorado, y cada tema conserva sus colores.
+- Biblioteca única: **un solo juego de imágenes transparentes sirve a ambos
+  temas**. No hay variantes light/dark ni se generan imágenes alternativas. No
+  se modifica el personaje maestro.
+- Ubicaciones: PNG maestros en `design/xiaomo/masters/`, referencias en
+  `design/xiaomo/reference/`, documentación en `design/xiaomo/README.md`.
+  Producción en `public/mascot/xiaomo/256/` y `public/mascot/xiaomo/512/`
+  (WebP), más `vector/` y `motion/`. El inventario de lo disponible es
+  `public/mascot/xiaomo/manifest.json`: consultarlo antes de referenciar una
+  pose.
+- Modo oscuro: halo cálido solo con CSS `drop-shadow()` (respeta la silueta y
+  la transparencia; `box-shadow` no sirve). Nada de halo en modo claro.
+- Implementación: WebP optimizado; respetar proporción y transparencia (sin
+  estirar, recortar ni más filtros que el halo anterior); un único componente
+  `Xiaomo` centralizado y reutilizable; respetar `prefers-reduced-motion`;
+  **nada de mascotas provisionales ni emojis en su lugar**.
 - UX: onboarding, estados vacíos, feedback de aprendizaje, ayuda contextual y
   logros. Sin uso decorativo gratuito. Nunca compite con los caracteres chinos
   ni con el contenido educativo.
