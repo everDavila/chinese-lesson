@@ -1243,3 +1243,37 @@ puntos no es tocable (16 px). Sin migración.
     ✓/✗ y «están cambiadas de sitio» / Ordering after a miss: ✓/✗ tiles and the swap hint.
   - `maqueta-practicar-v1.html`, `maqueta-practicar-v2.html` — las maquetas HTML previas
     (referenciales, datos de ejemplo) / the earlier HTML mockups.
+
+## 2026-12-07 · Practicar: diseño más limpio y Xiaomo protagonista
+
+- **Qué:** repaso visual de la pantalla de elegir de Practicar (PR #34, rama
+  `practicar-visual-limpio`, commit `d0dc0ae`, desde `master`). Tarjetas por dimensión con
+  tinte plano (sin degradado, sin glifo gigante de fondo, sin cuadro de icono sólido) y una
+  ilustración SVG pequeña arriba a la derecha (`dimension-art.tsx`: dos cartas, barras de
+  sonido, cuatro curvas de tono, celda con 永, tres fichas). Chips con solo glifo y nombre; la
+  pista del ejercicio pasa al encabezado de la hoja del paso 2, a un `title` y a texto para
+  lector de pantalla. Vocabulario y Comprensión auditiva ocupan media fila cada uno (se va el
+  hueco vacío).
+- **Franja «Hoy te toca»:** pasa de panel de cifras a una pregunta en dorado («¿Repasamos lo
+  aprendido?») con «Tienes N palabras por repasar», dos botones (tarjetas y escritura) y a
+  Xiaomo grande a la derecha (208 px en escritorio, 112 px en móvil, sale un poco del marco;
+  `encouraging` con repaso, `happy` al día). Textos nuevos en es/en/zh: `memoryAsk`,
+  `memoryDueText` (plural ICU), `memoryCardsBtn`, `memoryWriteBtn`.
+- **Decisiones (Ever):** «la propuesta anterior era más limpia» (en referencia al borrador
+  plano); «dale más protagonismo a nuestra mascota» con una imagen de referencia. Decisión mía,
+  sin consultarla: quité de la franja «palabras que ya sabes» y los hanzi de vista previa para
+  que sea una pregunta y no un panel; si se quiere de vuelta, encaja en Progreso.
+- **Probado:** `tsc`, `eslint` y 151 tests unitarios en verde. Capturas con la sesión de laoshi
+  (dev, puerto 3014): escritorio light y dark, móvil light y la hoja abierta en dark.
+- **NO probado:** el estado «Estás al día» (sin repaso) en el navegador; móvil dark en esta
+  versión; el contraste del tinte plano y del título dorado en light (no medido); una sesión
+  completa desde la hoja; si un alumno nuevo entiende Elegir/Gramática sin la pista a la vista.
+  No revisé CI del PR #34.
+- **Estado:** PR #34 **abierto**, sin mergear ni desplegar. Servidor dev del puerto 3014
+  corriendo en segundo plano.
+- **Capturas** (`bitacora-capturas/2026-12-07/`, fuera de git):
+  - `07-practicar-limpio-light.png`, `08-practicar-limpio-dark.png` — Practicar limpio, franja
+    con Xiaomo grande / Clean Practice screen, strip with large Xiaomo.
+  - `09-practicar-limpio-movil-light.png` — En móvil / On mobile.
+  - `10-practicar-limpio-hoja-dark.png` — Hoja del paso 2 con la pista bajo el título / Step-2
+    sheet with the hint under the title.
