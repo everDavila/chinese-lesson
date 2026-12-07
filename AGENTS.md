@@ -100,6 +100,10 @@ sello 墨.
     nunca dispara `practice.correct/incorrect` (exigen `objectiveResult`). **Saludo del inicio:**
     animado solo en la primera visita registrada (localStorage por usuario, sin Supabase);
     después `neutral` quieta. Informe: `design/xiaomo/experience/CONSOLIDACION.md`.
+  - Otros motores: `npx playwright install firefox webkit` (una vez), luego
+    `npm run test:xiaomo:webkit` / `:firefox`. WebKit pasa las 38. En esta máquina
+    (macOS Darwin 27, Firefox 157 de Playwright) Firefox no arranca: «Could not find
+    profile folder», también sin sandbox y con perfil propio; no es un fallo de las pruebas.
   - Originales de los tres WebP pesados: `design/xiaomo/motion-originals/` (no se
     editan); `public/` lleva la versión q75. Reproducir: `node scripts/xiaomo-webp-eval.mjs
     --publish` (parte siempre del original; aborta si cambia resolución, fotogramas,

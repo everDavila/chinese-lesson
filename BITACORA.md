@@ -1208,3 +1208,14 @@ Ever aprobó el inventario y el Lab, y pidió siete ajustes (informe completo en
 - **Conflicto de archivos:** el pack sin seguimiento en `chinese-lessons` es idéntico al commit de `xiaomo-lab` (solo local);
   no se borró nada.
 - **Estado:** local en `xiaomo-lab`, commit aparte; sin push ni PR.
+
+---
+
+## 2026-12-07 — Xiaomo v0.9: WebKit y Firefox
+
+Instalados Firefox y WebKit de Playwright; proyectos `xiaomo-firefox` y `xiaomo-webkit`.
+- **WebKit:** 38 de 38 en verde, más las 38 de Chromium (76 en total). Un solo ajuste de prueba: Playwright no concede
+  permisos de portapapeles en WebKit, así que la lectura del portapapeles solo se comprueba en Chromium.
+- **Firefox:** no arranca en esta máquina (Firefox 157 de Playwright, macOS Darwin 27): «Could not find profile folder»,
+  también fuera del sandbox y con un perfil propio. Las pruebas **no se ejecutaron** en Firefox.
+- **Estado:** local en `xiaomo-lab`, commit aparte; sin push ni PR.

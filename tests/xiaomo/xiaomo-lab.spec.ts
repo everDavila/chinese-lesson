@@ -92,8 +92,9 @@ test.describe("Xiaomo Lab", () => {
     expect(await float.locator("img").evaluate((i) => getComputedStyle(i).animationPlayState)).toBe("paused");
   });
 
-  test("configurador: pose incompatible, WebP animado y código JSX copiable", async ({ page, context }, testInfo) => {
-    await context.grantPermissions(["clipboard-read", "clipboard-write"]);
+  test("configurador: pose incompatible, WebP animado y código JSX copiable", async ({ page, context, browserName }, testInfo) => {
+    // Playwright solo concede los permisos del portapapeles en Chromium.
+    if (browserName === "chromium") await context.grantPermissions(["clipboard-read", "clipboard-write"]);
     await openLab(page);
     const info = page.getByTestId("xiaomo-info");
     await page.locator(CONFIG).nth(1).selectOption("blink");
@@ -107,7 +108,7 @@ test.describe("Xiaomo Lab", () => {
     expect(jsx).toContain('animation="blink"');
     expect(jsx).toContain("size={128}");
     await page.getByRole("button", { name: "Copiar" }).click();
-    expect(await page.evaluate(() => navigator.clipboard.readText())).toBe(jsx);
+    if (browserName === "chromium") expect(await page.evaluate(() => navigator.clipboard.readText())).toBe(jsx);
     await testInfo.attach("configurador", { body: await page.locator("[aria-labelledby=xiaomo-config]").screenshot(), contentType: "image/png" });
   });
 

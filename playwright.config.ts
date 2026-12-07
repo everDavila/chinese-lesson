@@ -1,4 +1,4 @@
-import { defineConfig } from "@playwright/test";
+import { defineConfig, devices } from "@playwright/test";
 
 // Capturas visuales de la tarjeta en los tamaños que importan: celular (para
 // el futuro modo alumno) y los escritorios de referencia de la docente
@@ -52,6 +52,9 @@ export default defineConfig({
     // movimiento normal (el global es «reduce»); el spec cambia de viewport y de
     // preferencia cuando lo necesita. No usa base de datos ni sesión.
     { name: "xiaomo", testMatch: "xiaomo/**/*.spec.ts", use: { viewport: sizes.desktop, reducedMotion: "no-preference" } },
+    // Mismas pruebas en Firefox y WebKit (npx playwright install firefox webkit, una vez).
+    { name: "xiaomo-firefox", testMatch: "xiaomo/**/*.spec.ts", use: { ...devices["Desktop Firefox"], viewport: sizes.desktop, reducedMotion: "no-preference" } },
+    { name: "xiaomo-webkit", testMatch: "xiaomo/**/*.spec.ts", use: { ...devices["Desktop Safari"], viewport: sizes.desktop, reducedMotion: "no-preference" } },
     // npm run test:recorridos. Una sola vez, en escritorio (las capturas de
     // celular las hace el propio recorrido).
     { name: "recorridos", testMatch: "flows/**/*.spec.ts", use: { viewport: sizes.desktop } },

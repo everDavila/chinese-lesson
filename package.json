@@ -23,6 +23,8 @@
     "test:db": "node tests/db/permisos.mjs",
     "test:sesion": "node scripts/guardar-sesion.mjs",
     "test:xiaomo": "playwright test --project=xiaomo",
+    "test:xiaomo:webkit": "playwright test --project=xiaomo-webkit",
+    "test:xiaomo:firefox": "playwright test --project=xiaomo-firefox",
     "test:recorridos": "playwright test --project=recorridos",
     "db:cambiar-clave": "node --env-file=.env.local scripts/cambiar-clave.mjs",
     "db:dev:crear": "node --env-file=.env.local scripts/crear-base-dev.mjs",
