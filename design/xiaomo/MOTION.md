@@ -3,7 +3,7 @@
 Extraer en la raíz del repositorio. No sustituir AGENTS.md. Los 14 maestros y 28 WebP se conservan byte por byte desde v0.3.
 
 - Abrir `design/xiaomo/motion-preview.html` localmente para probar movimientos, pausa, temas y tamaños.
-- Importar la hoja `public/mascot/xiaomo/motion/xiaomo.css` mediante un link global o copiar su contenido al CSS global existente, evitando reglas duplicadas.
+- Los movimientos CSS viven en `src/components/mascot/Xiaomo.css` y los aplica el componente `<Xiaomo animation="…">`; ya no hay una hoja suelta en `public/` (v0.8.1).
 - Ejemplo: `<img class="xiaomo" data-motion="float" src="/mascot/xiaomo/256/neutral.webp" alt="" width="128" height="128" />`.
 - Usar `data-motion` según manifest.json. Omitirlo para una mascota estática. Mantener el halo en dark; no duplicar imágenes.
 - Bucles solo en contextos justificados (carga o bienvenida breve), detener cuando no se vea o pierda relevancia. Respetar prefers-reduced-motion. Si un movimiento dura más de cinco segundos junto al contenido, ofrecer pausa.

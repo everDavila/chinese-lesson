@@ -29,3 +29,14 @@ Leer AGENTS.md y verificar estructura, proveedor de tema, alias e imports antes 
 
 ## Alcance de validación
 El usuario aprobó ilustraciones, legibilidad con restricción de tamaño, SVG, hanzi y animaciones orgánicas. El componente aún no se ha compilado ni probado dentro del repositorio real de Renshi. La integración y pruebas de navegador quedan pendientes.
+
+## v0.8.1 · cambios respecto del pack original (en Renshi)
+- **CSS global, no CSS Module** (`Xiaomo.css`, clases `xiaomo-root` y `xiaomo-image`): `next.config.ts`
+  pasa todo `*.css` por el loader de Tailwind y un `.module.css` no genera clases.
+- **Una sola fuente de verdad:** `manifest.json`. `xiaomo.config.ts` lo lee; ya no hay copia generada.
+- **Política de peso:** `usage: "specific"` (más de 600 KB) no se carga sin `allowHeavy`; usa `cssFallback`.
+- **Pausa manual ≠ movimiento reducido:** prop `reducedMotion` (`system` | `reduce` | `no-preference`) y
+  `data-xiaomo-state` (`static` | `playing` | `paused` | `reduced`). En CSS, `paused` congela y reanuda.
+- Pruebas: `PLAYWRIGHT_PORT=3030 npm run test:xiaomo` (Xiaomo Lab, Chromium) y `npm run test:unit`.
+- Evaluación de peso de los WebP: `OPTIMIZACION.md`.
+

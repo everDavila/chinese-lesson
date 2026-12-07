@@ -21,3 +21,5 @@
 @keyframes xiaomo-rest {0%,100%{transform:scale(1)}50%{transform:scale(1.015,.98)}}
 @media (prefers-reduced-motion:reduce){.xiaomo-image[data-motion]{animation:none!important;transform:none!important;opacity:1!important;}}
 
+/* Pausa manual de un movimiento CSS: se congela donde está y se reanuda. No es lo mismo que el movimiento reducido, que quita la animación. */
+.xiaomo-image[data-paused="true"] { animation-play-state: paused !important; }

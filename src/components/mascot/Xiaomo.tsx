@@ -2,10 +2,10 @@
 
 import { useEffect, useState } from 'react';
 import { xiaomoConfig as config } from './xiaomo.config';
-import type { XiaomoProps, XiaomoCssAnimation, XiaomoFrameAnimation } from './Xiaomo.types';
+import type { XiaomoProps, XiaomoCssAnimation, XiaomoFrameAnimation, XiaomoAnimation, XiaomoMotionState } from './Xiaomo.types';
 import './Xiaomo.css';
 
-function useReducedMotion() {
+function useSystemReducedMotion() {
   // Static first, including SSR, to avoid starting motion before preference is known.
   const [reduced, setReduced] = useState(true);
   useEffect(() => {
@@ -18,10 +18,14 @@ function useReducedMotion() {
   return reduced;
 }
 
+// Los WebP animados llevan una pose fija: blink usa neutral, el resto default.
+const framePose = (animation: string) => (animation === 'blink' ? 'neutral' : 'default');
+
 export function Xiaomo({ expression, animation = 'none', size = 96, theme = 'auto',
-  format = 'auto', alt = '', className, paused = false, eager = false,
-  replayKey = 0, basePath = '' }: XiaomoProps) {
-  const reduced = useReducedMotion();
+  format = 'auto', alt = '', className, paused = false, reducedMotion = 'system', allowHeavy = false,
+  eager = false, replayKey = 0, basePath = '' }: XiaomoProps) {
+  const systemReduced = useSystemReducedMotion();
+  const reduced = reducedMotion === 'reduce' ? true : reducedMotion === 'no-preference' ? false : systemReduced;
   const [systemDark, setSystemDark] = useState(false);
   const [themeDark, setThemeDark] = useState<boolean | null>(null);
   useEffect(() => {
@@ -42,15 +46,22 @@ export function Xiaomo({ expression, animation = 'none', size = 96, theme = 'aut
   const dark = theme === 'dark' || (theme === 'auto' && (themeDark ?? systemDark));
   const px = Number.isFinite(size) ? Math.max(16, Math.min(512, Math.round(size))) : 96;
   const icon = format === 'icon' || (format === 'auto' && px < 48);
-  const cssMotion = Object.prototype.hasOwnProperty.call(config.css, animation) ? config.css[animation as XiaomoCssAnimation] : undefined;
-  const frame = Object.prototype.hasOwnProperty.call(config.frames, animation) ? config.frames[animation as XiaomoFrameAnimation] : undefined;
-  const pose = expression ?? cssMotion?.expression ?? (animation === 'blink' ? 'neutral' : 'default');
-  const staticAsset = config.assets[pose] ?? config.assets.default;
+
+  // Política de peso (manifest): un WebP "specific" pesa más de 600 KB y no se carga
+  // sin allowHeavy; en su lugar va su cssFallback (o la pose estática si es null).
+  const requestedFrame = Object.prototype.hasOwnProperty.call(config.frames, animation) ? config.frames[animation as XiaomoFrameAnimation] : undefined;
+  const heavyBlocked = !!requestedFrame && requestedFrame.usage === 'specific' && !allowHeavy;
+  const effective: XiaomoAnimation = heavyBlocked ? ((('cssFallback' in requestedFrame ? requestedFrame.cssFallback : null) ?? 'none') as XiaomoAnimation) : animation;
+  const cssMotion = Object.prototype.hasOwnProperty.call(config.css, effective) ? config.css[effective as XiaomoCssAnimation] : undefined;
+  const frame = heavyBlocked ? undefined : requestedFrame;
+
+  const pose = expression ?? (heavyBlocked ? framePose(animation) : cssMotion?.expression ?? framePose(effective));
+  const staticAsset = config.assets[pose as keyof typeof config.assets] ?? config.assets.default;
   const resolution = px <= 128 ? '256' : '512';
   const staticSrc = staticAsset.src[resolution];
   // Frame animations have baked-in poses, unlike CSS. An explicit different pose takes precedence.
-  const framePose = animation === 'blink' ? 'neutral' : 'default';
-  const canAnimateFrame = !!frame && (!expression || expression === framePose) && !icon && !reduced && !paused;
+  const frameFits = !!frame && (!expression || expression === framePose(effective));
+  const canAnimateFrame = frameFits && !icon && !reduced && !paused;
   const path = icon ? (px <= 16 ? (dark ? config.icon.faviconDark : config.icon.faviconLight) : (dark ? config.icon.dark : config.icon.light)) : canAnimateFrame && frame ? frame.src : staticSrc;
   const prefix = basePath.replace(/\/$/, '');
   const identity = `${path}:${replayKey}`;
@@ -58,15 +69,21 @@ export function Xiaomo({ expression, animation = 'none', size = 96, theme = 'aut
   const [fallbackFailed, setFallbackFailed] = useState<string | null>(null);
   const fallback = failed === identity;
   const src = prefix + (fallback ? (icon ? config.icon.faviconLight : staticSrc) : path);
-  const motion = !icon && !reduced && !paused && cssMotion ? animation : undefined;
+
+  // CSS: con movimiento reducido no hay animación; en pausa manual se conserva y se congela donde está.
+  const motion = !icon && !reduced && cssMotion ? (effective as XiaomoCssAnimation) : undefined;
+  const wantsMotion = !icon && effective !== 'none' && (!!cssMotion || frameFits);
+  const state: XiaomoMotionState = !wantsMotion ? 'static' : reduced ? 'reduced' : paused ? 'paused' : 'playing';
+
   if (fallbackFailed === identity) return <span className={className} style={{ display: 'inline-block', width: px, height: px }} role={alt ? 'img' : undefined} aria-label={alt || undefined} aria-hidden={!alt || undefined} />;
   return (
-    <span className={['xiaomo-root', className].filter(Boolean).join(' ')} style={{ width: px, height: px }} data-xiaomo-theme={dark ? 'dark' : 'light'}>
+    <span className={['xiaomo-root', className].filter(Boolean).join(' ')} style={{ width: px, height: px }} data-xiaomo-theme={dark ? 'dark' : 'light'} data-xiaomo-state={state}>
       {/* Native img preserves animated WebP and avoids runtime image transformations. */}
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img key={`${identity}:${fallback}:${motion ?? ''}`} src={src} width={px} height={px} alt={alt}
         loading={eager ? 'eager' : 'lazy'} decoding="async" draggable={false}
-        className={'xiaomo-image'} data-kind={icon ? 'icon' : 'illustration'} data-motion={motion}
+        className="xiaomo-image" data-kind={icon ? 'icon' : 'illustration'} data-motion={motion}
+        data-paused={motion && paused ? 'true' : undefined}
         onError={() => fallback ? setFallbackFailed(identity) : setFailed(identity)} />
     </span>
   );

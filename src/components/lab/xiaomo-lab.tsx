@@ -13,7 +13,7 @@ import { cn } from "@/lib/utils";
 // y los tokens de Renshi; no toca ninguna pantalla. El tema se cambia con
 // next-themes (el de verdad), así se prueba la integración real.
 
-type Meta = { label?: string; durationMs: number; iterations: number | string };
+type Meta = { label?: string; durationMs: number; iterations: number | string; bytes?: number; usage?: string; cssFallback?: string | null };
 
 const EXPRESSIONS = Object.keys(xiaomoConfig.assets) as XiaomoExpression[];
 const CSS_ANIMATIONS = Object.entries(xiaomoConfig.css) as [XiaomoAnimation, Meta & { expression: string }][];
@@ -23,10 +23,13 @@ const SIZES = [16, 24, 32, 48, 64, 96, 128, 192, 256, 512];
 // como» del configurador comprueba esta regla contra lo que de verdad se pinta.
 const framePose = (a: string) => (a === "blink" ? "neutral" : "default");
 
+const isHeavy = (name: string) => (FRAME_ANIMATIONS.find(([k]) => k === name)?.[1].usage ?? "general") === "specific";
+const kbOf = (b: number) => `${Math.round(b / 1024)} KB`;
+
 const field = "h-9 rounded-md border border-input bg-background px-2 text-sm";
 const card = "rounded-xl border border-border bg-card p-4";
 
-type ImgInfo = { src: string; kind: string; motion: string; natural: string; box: string };
+type ImgInfo = { src: string; kind: string; motion: string; natural: string; box: string; state: string };
 
 // Lee lo que el componente pinta de verdad: ruta, tipo, movimiento y tamaños.
 function useImgInfo() {
@@ -43,6 +46,7 @@ function useImgInfo() {
             kind: img.dataset.kind ?? "",
             motion: img.dataset.motion ?? "",
             natural: `${img.naturalWidth}×${img.naturalHeight}`,
+            state: img.parentElement?.dataset.xiaomoState ?? "",
             box: `${Math.round(img.getBoundingClientRect().width)}×${Math.round(img.getBoundingClientRect().height)}`,
           }
         : null;
@@ -50,7 +54,7 @@ function useImgInfo() {
     };
     read();
     const observer = new MutationObserver(read);
-    observer.observe(el, { subtree: true, childList: true, attributes: true, attributeFilter: ["src", "data-motion", "data-kind"] });
+    observer.observe(el, { subtree: true, childList: true, attributes: true, attributeFilter: ["src", "data-motion", "data-kind", "data-xiaomo-state"] });
     el.addEventListener("load", read, true);
     return () => {
       observer.disconnect();
@@ -98,7 +102,8 @@ function Configurator() {
   const [expression, setExpression] = useState<XiaomoExpression | "">("");
   const [animation, setAnimation] = useState<XiaomoAnimation>("none");
   const [size, setSize] = useState(128);
-  const [reduced, setReduced] = useState(false);
+  const [reducedSim, setReducedSim] = useState(false);
+  const [allowHeavy, setAllowHeavy] = useState(false);
   const [paused, setPaused] = useState(false);
   const [replay, setReplay] = useState(0);
   const [copied, setCopied] = useState(false);
@@ -115,9 +120,13 @@ function Configurator() {
 
   const isFrame = FRAME_ANIMATIONS.some(([k]) => k === animation);
   const incompatible = isFrame && expression !== "" && expression !== framePose(animation);
+  const heavy = isHeavy(animation);
+  const heavyBlocked = heavy && !allowHeavy;
+  const fallbackName = FRAME_ANIMATIONS.find(([k]) => k === animation)?.[1].cssFallback;
   const props = [
     expression && `expression="${expression}"`,
     animation !== "none" && `animation="${animation}"`,
+    heavy && allowHeavy && "allowHeavy",
     `size={${size}}`,
   ].filter(Boolean);
   const jsx = `import { Xiaomo } from "@/components/mascot";\n\n<Xiaomo ${props.join(" ")} />`;
@@ -132,6 +141,8 @@ function Configurator() {
     }
   }, [jsx]);
 
+  const state = info?.state ?? "";
+  const stateLabel = !info ? "—" : state === "reduced" ? (reducedSim ? t("stateReducedSim") : t("stateReducedSystem")) : t(`stateValues.${state || "static"}`);
   const rendered = !info
     ? "—"
     : info.kind === "icon"
@@ -146,24 +157,28 @@ function Configurator() {
     <Section id="xiaomo-config" title={t("configTitle")} hint={t("configHint")}>
       <div className="grid gap-4 md:grid-cols-[minmax(0,1fr)_minmax(0,18rem)]">
         <div className={cn(card, "flex min-h-72 flex-col items-center justify-center gap-4")}>
-          <div ref={ref} className="flex min-h-[8rem] max-w-full items-center justify-center overflow-x-auto" data-testid="xiaomo-preview">
+          <div ref={ref} tabIndex={0} aria-label={t("previewRegion")} className="flex min-h-[8rem] max-w-full items-center justify-center overflow-x-auto focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none" data-testid="xiaomo-preview">
             <Xiaomo
               expression={expression || undefined}
               animation={animation}
               size={size}
-              paused={paused || reduced}
+              paused={paused}
+              reducedMotion={reducedSim ? "reduce" : "system"}
+              allowHeavy={allowHeavy}
               replayKey={replay}
               eager
               alt={t("previewAlt")}
             />
           </div>
           <dl className="grid w-full grid-cols-[auto_1fr] gap-x-3 gap-y-1 text-xs text-muted-foreground" data-testid="xiaomo-info">
+            <dt>{t("stateTitle")}</dt><dd className="text-foreground" data-testid="xiaomo-state">{stateLabel}</dd>
             <dt>{t("renderedAs")}</dt><dd className="text-foreground">{rendered}</dd>
             <dt>{t("source")}</dt><dd className="break-all text-foreground">{info?.src ?? "—"}</dd>
             <dt>{t("natural")}</dt><dd className="text-foreground">{info?.natural ?? "—"}</dd>
             <dt>{t("shown")}</dt><dd className="text-foreground">{info?.box ?? "—"}</dd>
           </dl>
           {incompatible && <p role="status" className="text-sm text-keyword-text">{t("incompatible", { pose: framePose(animation) })}</p>}
+          {heavyBlocked && <p role="status" data-testid="xiaomo-heavy-note" className="text-sm text-keyword-text">{t("heavyBlocked", { fallback: fallbackName ?? t("fallbackStatic") })}</p>}
         </div>
 
         <div className={cn(card, "flex flex-col gap-3")}>
@@ -196,16 +211,22 @@ function Configurator() {
             </div>
             <span className="text-xs text-muted-foreground">{t("themeNote")}</span>
           </fieldset>
+          <label className="flex items-start gap-2 text-sm">
+            <input type="checkbox" className="mt-1 size-4" checked={allowHeavy} onChange={(e) => setAllowHeavy(e.target.checked)} />
+            <span>{t("allowHeavy")}<span className="block text-xs text-muted-foreground">{t("allowHeavyHint")}</span></span>
+          </label>
           <fieldset className="flex flex-col gap-1 text-sm">
             <legend className="mb-1">{t("motion")}</legend>
             <div className="flex gap-2">
-              <Button type="button" size="sm" variant={reduced ? "outline" : "default"} className="flex-1" onClick={() => setReduced(false)}>{t("motionNormal")}</Button>
-              <Button type="button" size="sm" variant={reduced ? "default" : "outline"} className="flex-1" onClick={() => setReduced(true)}>{t("motionReduced")}</Button>
+              <Button type="button" size="sm" variant={reducedSim ? "outline" : "default"} aria-pressed={!reducedSim} className="flex-1" onClick={() => setReducedSim(false)}>{t("motionNormal")}</Button>
+              <Button type="button" size="sm" variant={reducedSim ? "default" : "outline"} aria-pressed={reducedSim} className="flex-1" onClick={() => setReducedSim(true)}>{t("motionReduced")}</Button>
             </div>
             <span className="text-xs text-muted-foreground">
               {t("systemMotion", { value: systemReduced === null ? "…" : systemReduced ? t("yes") : t("no") })}
             </span>
           </fieldset>
+          <fieldset className="flex flex-col gap-1 text-sm">
+            <legend className="mb-1">{t("pauseManual")}</legend>
           <div className="flex gap-2">
             <Button type="button" size="sm" variant="outline" onClick={() => setPaused((p) => !p)} aria-pressed={paused}>
               {paused ? <Play aria-hidden /> : <Pause aria-hidden />} {paused ? t("play") : t("pause")}
@@ -214,6 +235,8 @@ function Configurator() {
               <RotateCcw aria-hidden /> {t("restart")}
             </Button>
           </div>
+          <span className="text-xs text-muted-foreground">{t("pauseHint")}</span>
+          </fieldset>
         </div>
       </div>
 
@@ -224,7 +247,7 @@ function Configurator() {
             {copied ? <Check aria-hidden /> : <Copy aria-hidden />} {copied ? t("copied") : t("copy")}
           </Button>
         </div>
-        <pre className="overflow-x-auto rounded-lg bg-muted p-3 text-xs" data-testid="xiaomo-jsx"><code>{jsx}</code></pre>
+        <pre tabIndex={0} aria-label={t("jsx")} className="overflow-x-auto rounded-lg bg-muted p-3 text-xs focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none" data-testid="xiaomo-jsx"><code>{jsx}</code></pre>
       </div>
     </Section>
   );
@@ -270,7 +293,7 @@ function AnimCard({ name, meta, type }: { name: XiaomoAnimation; meta: Meta; typ
     <li className={cn(card, "flex flex-col gap-3")} data-testid={`anim-${name}`}>
       <div className="flex items-center gap-3">
         <div className="flex size-20 shrink-0 items-center justify-center rounded-lg bg-muted">
-          <Xiaomo animation={name} expression={type === "frames" ? (framePose(name) as XiaomoExpression) : undefined} size={64} paused={paused} replayKey={replay} />
+          <Xiaomo animation={name} expression={type === "frames" ? (framePose(name) as XiaomoExpression) : undefined} size={64} paused={paused} replayKey={replay} allowHeavy />
         </div>
         <div className="min-w-0">
           <p className="font-medium">{meta.label ?? name}</p>
@@ -279,6 +302,11 @@ function AnimCard({ name, meta, type }: { name: XiaomoAnimation; meta: Meta; typ
             <span className={cn("rounded-full px-2 py-0.5 text-[11px] font-medium", type === "css" ? "bg-muted text-foreground" : "bg-primary text-primary-foreground")}>
               {type === "css" ? t("typeCssShort") : t("typeFramesShort")}
             </span>
+            {type === "frames" && meta.bytes != null && (
+              <span className={cn("ml-1 rounded-full px-2 py-0.5 text-[11px] font-medium", isHeavy(name) ? "bg-destructive/15 text-destructive" : "bg-muted text-muted-foreground")} data-testid={isHeavy(name) ? `heavy-${name}` : undefined}>
+                {kbOf(meta.bytes)}{isHeavy(name) ? ` · ${t("heavyTag")}` : ""}
+              </span>
+            )}
           </p>
         </div>
       </div>
@@ -320,7 +348,7 @@ function SizeCell({ size, wide }: { size: number; wide?: boolean }) {
   const kind = info?.kind === "icon" ? "SVG" : info ? `WebP ${info.src.includes("/512/") ? 512 : 256}` : "—";
   return (
     <li className={cn(card, "flex min-w-0 flex-col items-center gap-2 text-center", wide && "max-w-full")} data-testid={`size-${size}`}>
-      <div ref={ref} className="flex min-h-14 max-w-full items-end justify-center overflow-x-auto"><Xiaomo size={size} eager /></div>
+      <div ref={ref} tabIndex={size >= 128 ? 0 : undefined} aria-label={size >= 128 ? t("sizeRegion", { size }) : undefined} className="flex min-h-14 max-w-full items-end justify-center overflow-x-auto focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none"><Xiaomo size={size} eager /></div>
       <p className="text-sm font-medium tabular-nums">{size} px</p>
       <p className="text-xs text-muted-foreground" data-testid={`size-${size}-kind`}>{kind}</p>
       <p className="text-xs text-muted-foreground tabular-nums">{info?.natural ?? "—"} → {info?.box ?? "—"}</p>
@@ -334,10 +362,10 @@ function Sizes() {
   return (
     <Section id="xiaomo-sizes" title={t("sizesTitle")} hint={t("sizesHint")}>
       <ul className="grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-5">
-        {SIZES.filter((s) => s <= 128).map((s) => <SizeCell key={s} size={s} />)}
+        {SIZES.filter((s) => s < 128).map((s) => <SizeCell key={s} size={s} />)}
       </ul>
       <ul className="flex flex-wrap items-start gap-3">
-        {SIZES.filter((s) => s > 128).map((s) => <SizeCell key={s} size={s} wide />)}
+        {SIZES.filter((s) => s >= 128).map((s) => <SizeCell key={s} size={s} wide />)}
       </ul>
     </Section>
   );

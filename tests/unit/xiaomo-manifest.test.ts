@@ -2,7 +2,7 @@
 // Cada pose aprobada del manifest tiene su maestro y sus dos WebP; cada
 // movimiento apunta a una pose que existe.
 import assert from "node:assert/strict";
-import { existsSync, readFileSync } from "node:fs";
+import { existsSync, readFileSync, statSync } from "node:fs";
 import { test } from "node:test";
 
 type Asset = { status: string; master?: string; src?: Record<string, string> };
@@ -27,13 +27,23 @@ test("movimientos: la pose asociada está aprobada", () => {
   }
 });
 
-// src/components/mascot/xiaomo.config.ts se generó desde el manifest: si cambia
-// uno sin el otro, el componente y el inventario dejan de coincidir.
-import { xiaomoConfig } from "../../src/components/mascot/xiaomo.config.ts";
+// Política de peso: el manifest declara el peso de cada WebP animado y los que
+// pasan de 600 KB deben figurar como "specific" (no se cargan sin allowHeavy).
+type Frame = { src: string; bytes: number; usage: string; cssFallback?: string | null };
+const frames = (manifest as unknown as { motion: { frameAnimations: Record<string, Frame> } }).motion.frameAnimations;
 
-test("xiaomo.config.ts coincide con el manifest (poses, CSS, fotogramas)", () => {
-  const m = manifest as unknown as { assets: object; motion: { animations: object; frameAnimations: object } };
-  assert.deepEqual(Object.keys(xiaomoConfig.assets).sort(), Object.keys(m.assets).sort());
-  assert.deepEqual(Object.keys(xiaomoConfig.css).sort(), Object.keys(m.motion.animations).sort());
-  assert.deepEqual(Object.keys(xiaomoConfig.frames).sort(), Object.keys(m.motion.frameAnimations).sort());
+test("WebP animados: bytes del manifest = archivo real, y los pesados son «specific»", () => {
+  for (const [name, f] of Object.entries(frames)) {
+    const real = statSync(`public${f.src}`).size;
+    assert.equal(f.bytes, real, `${name}: el manifest dice ${f.bytes} B y el archivo pesa ${real} B`);
+    assert.equal(f.usage === "specific", real > 600 * 1024, `${name}: ${Math.round(real / 1024)} KB, usage ${f.usage}`);
+    if (f.usage === "specific") assert.ok("cssFallback" in f, `${name}: falta cssFallback (puede ser null)`);
+  }
+});
+
+test("la alternativa CSS de una pesada existe entre las animaciones CSS", () => {
+  const css = (manifest as unknown as { motion: { animations: Record<string, unknown> } }).motion.animations;
+  for (const [name, f] of Object.entries(frames)) {
+    if (f.cssFallback) assert.ok(f.cssFallback in css, `${name}: cssFallback «${f.cssFallback}» no es una animación CSS`);
+  }
 });

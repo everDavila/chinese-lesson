@@ -633,7 +633,8 @@
         "summary": "Banco de pruebas de Xiaomo, la mascota: poses, animaciones, tamaños, temas y errores de carga.",
         "body": "Piloto para probar el componente Xiaomo (pack v0.8) antes de usarlo en pantallas: 14 expresiones, 17 animaciones, tamaños de 16 a 512 px, tema claro y oscuro, movimiento reducido y casos de error. No cambia ninguna pantalla de Renshi.",
         "history": {
-          "start": "Primera versión: galería, laboratorio de animaciones, configurador con código JSX, pruebas de tamaño, de contexto y de rendimiento."
+          "start": "Primera versión: galería, laboratorio de animaciones, configurador con código JSX, pruebas de tamaño, de contexto y de rendimiento.",
+          "v081": "Versión 0.8.1: componente único, política de animaciones pesadas, simulación de movimiento reducido y pruebas automáticas."
         },
         "ui": {
           "end": "Fin de las pruebas de Xiaomo.",
@@ -661,7 +662,7 @@
           "themeDark": "Oscuro",
           "themeNote": "Cambia el tema real de la página.",
           "motion": "Movimiento",
-          "motionNormal": "Normal",
+          "motionNormal": "Según el sistema",
           "motionReduced": "Reducido (simulado)",
           "systemMotion": "Preferencia del sistema (movimiento reducido): {value}",
           "yes": "sí",
@@ -676,7 +677,7 @@
           "galleryHint": "Las {n} expresiones del manifest, con su nombre y su identificador técnico.",
           "gallerySelected": "Seleccionada:",
           "labTitle": "Laboratorio de animaciones",
-          "labHint": "{n} animaciones: {css} de CSS y {frames} de WebP por fotogramas. Empiezan en pausa: un WebP animado solo se descarga al reproducirlo.",
+          "labHint": "{n} animaciones: {css} de CSS y {frames} de WebP por fotogramas. Empiezan en pausa: un WebP animado solo se descarga al reproducirlo. Las pesadas (más de 600 KB) solo se cargan con permiso.",
           "typeCssShort": "CSS",
           "typeFramesShort": "WebP por fotogramas",
           "compatAll": "Compatible con las 14 expresiones",
@@ -731,7 +732,25 @@
           "perfLoaded": "Descargados desde que abriste la página: {total} recursos de Xiaomo, {animated} de ellos WebP animados.",
           "failTitle": "Si falla una imagen",
           "failText": "Estos dos usan una ruta que no existe a propósito. Debe quedar un hueco del mismo tamaño, sin ícono roto, y con texto accesible.",
-          "failAlt": "Xiaomo no se pudo cargar"
+          "failAlt": "Xiaomo no se pudo cargar",
+          "previewRegion": "Vista previa de Xiaomo (desplazable)",
+          "stateTitle": "Estado del movimiento",
+          "stateValues": {
+            "static": "Estática",
+            "playing": "En reproducción",
+            "paused": "En pausa (manual)",
+            "reduced": "Movimiento reducido"
+          },
+          "stateReducedSim": "Movimiento reducido (simulado)",
+          "stateReducedSystem": "Movimiento reducido (preferencia del sistema)",
+          "allowHeavy": "Permitir animaciones pesadas",
+          "allowHeavyHint": "Más de 600 KB. Sin permiso se usa una alternativa ligera.",
+          "heavyBlocked": "Animación pesada sin permiso: se muestra {fallback} en su lugar.",
+          "fallbackStatic": "una pose estática",
+          "heavyTag": "pesada, uso específico",
+          "pauseManual": "Pausa manual",
+          "pauseHint": "En CSS congela el movimiento donde está; en WebP vuelve a la pose estática. No es lo mismo que el movimiento reducido.",
+          "sizeRegion": "Xiaomo a {size} px (desplazable)"
         }
       }
     },

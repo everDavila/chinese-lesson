@@ -1100,3 +1100,48 @@ puntos no es tocable (16 px). Sin migración.
   trabajo, no en el repositorio.
 - **Estado:** rama subida y PR abierto (apilado); sin merge ni despliegue.
 
+## 2026-12-07 · Xiaomo v0.8.1: consolidación técnica
+
+- **Qué:** Ever aprobó las correcciones de v0.8 y pidió consolidar antes de seguir con la UX. Rama
+  `xiaomo-lab`, sin cambiar la identidad gráfica ni ninguna ilustración, SVG o animación aprobada.
+- **Componente único.** El inicio del alumno (`student-home.tsx`) y los estados vacíos (`empty-state.tsx`)
+  pasaron de `src/components/xiaomo.tsx` (v0.4) a `@/components/mascot`, con la misma pose, tamaño y
+  animación. Sin referencias activas, se borró el v0.4, su CSS de `public/` (`motion/xiaomo.css`) y la
+  copia de `design/xiaomo/xiaomo.css`; los keyframes ya no están duplicados. `xiaomo.config.ts` dejó de
+  ser una copia generada: lee `manifest.json`, que es la única fuente de verdad (poses, animaciones,
+  iconos, peso).
+- **Incompatibilidad con CSS Modules (registrada).** `next.config.ts` pasa todo `*.css` por el loader de
+  Tailwind como CSS global, y un `.module.css` no genera clases: el pack original dejaba al componente
+  sin estilos (ni halo oscuro ni movimientos CSS). Solución: `Xiaomo.css` global con clases
+  `xiaomo-root` y `xiaomo-image`, importado por el componente. Sin dependencias nuevas.
+- **Política de animaciones pesadas.** `ink-reassemble` (1,2 MB), `organic-idle` (1 MB, en bucle) e
+  `ink-transform` (0,6 MB) son `usage: "specific"` en el manifest: sin `allowHeavy` no se cargan y se usa
+  su `cssFallback` (`organic-idle` → `float`; los otros dos, la pose estática). Los movimientos continuos
+  van en CSS. Un WebP animado solo se descarga al reproducirse. Un test comprueba que `bytes` y `usage`
+  del manifest coincidan con los archivos.
+- **Compresión evaluada, nada reemplazado.** Con `sharp` (ya instalado) se midieron recompresión,
+  resolución y fotogramas contra los originales. Recomprimir a q75 ahorra 22–24 % con PSNR mínimo de
+  41 dB y es indistinguible a ojo (sobre fondo claro y oscuro, con diferencia amplificada ×8; el sello
+  墨 se conserva), pero es pérdida de generación sobre archivos aprobados y el ahorro es modesto. Bajar a
+  384 o 256 px (−36 a −66 %) se nota (26–32 dB); quitar fotogramas (−55 %) rompe las transiciones rápidas.
+  Resultado completo en `design/xiaomo/OPTIMIZACION.md`; herramienta: `scripts/xiaomo-webp-eval.mjs`.
+- **Accesibilidad.** Pausa manual separada de movimiento reducido: `paused` congela un movimiento CSS y
+  se reanuda; el movimiento reducido (sistema, o `reducedMotion="reduce"` para simularlo en Xiaomo Lab)
+  lo quita y no descarga WebP animados. `data-xiaomo-state` expone `static`, `playing`, `paused` o
+  `reduced`. Revisión: `alt` en todas las imágenes, nombre en todos los botones, etiquetas en los
+  controles y regiones con scroll accesibles por teclado. La revisión encontró un fallo real en el lab
+  (la celda de 128 px desbordaba 2 px y quedaba como región con scroll sin foco); corregido.
+- **Pruebas en el repositorio.** Las 42 comprobaciones del script de trabajo son ahora 17 pruebas de
+  Playwright (proyecto `xiaomo`, `tests/xiaomo/xiaomo-lab.spec.ts`) más los tests unitarios del manifest.
+  Sin rutas temporales: las capturas son adjuntos del informe. Cómo correrlas:
+  `PLAYWRIGHT_PORT=<puerto> npm run test:xiaomo` con el servidor de desarrollo ya levantado.
+- **Probado:** `tsc`, `eslint` y `next build` limpios; 116 pruebas unitarias y 17 de Playwright en verde
+  (Chromium, escritorio, claro y oscuro, movimiento reducido del sistema, imagen rota, tamaños, tres
+  anchos sin desborde).
+- **NO probado:** que las pantallas migradas (inicio del alumno y perfil) se vean igual: requieren sesión
+  de alumno y no se abrieron en navegador; solo se comprobó que compilan y que el componente es el mismo
+  que se prueba en el lab. Tampoco: celular real, Safari, Firefox, lector de pantalla, contraste con
+  herramienta, ni el sello 墨 pose por pose.
+- **Estado:** local en la rama `xiaomo-lab` (sin push ni PR); el commit de v0.8 es `1a5ff39` y v0.8.1 va
+  aparte.
+

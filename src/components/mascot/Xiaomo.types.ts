@@ -3,6 +3,9 @@ export type XiaomoExpression = keyof typeof xiaomoConfig.assets;
 export type XiaomoCssAnimation = keyof typeof xiaomoConfig.css;
 export type XiaomoFrameAnimation = keyof typeof xiaomoConfig.frames;
 export type XiaomoAnimation = 'none' | XiaomoCssAnimation | XiaomoFrameAnimation;
+export type XiaomoReducedMotion = 'system' | 'reduce' | 'no-preference';
+/** Qué está haciendo Xiaomo: distingue la pausa manual de la preferencia de movimiento reducido. */
+export type XiaomoMotionState = 'static' | 'playing' | 'paused' | 'reduced';
 export interface XiaomoProps {
   expression?: XiaomoExpression;
   animation?: XiaomoAnimation;
@@ -11,7 +14,15 @@ export interface XiaomoProps {
   format?: 'auto' | 'icon' | 'illustration';
   alt?: string;
   className?: string;
+  /** Pausa manual. CSS: congela el movimiento donde está y se reanuda. WebP animado: vuelve a la pose estática. */
   paused?: boolean;
+  /**
+   * Preferencia de movimiento reducido. 'system' (por defecto) sigue al sistema; 'reduce' y
+   * 'no-preference' la fuerzan (útil para probar). Con movimiento reducido no hay animación.
+   */
+  reducedMotion?: XiaomoReducedMotion;
+  /** Permite los WebP animados pesados (usage "specific" en el manifest). Sin esto se usa su cssFallback. */
+  allowHeavy?: boolean;
   eager?: boolean;
   /** Change to replay a one-shot animation. */
   replayKey?: string | number;

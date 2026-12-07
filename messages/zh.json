@@ -633,7 +633,8 @@
         "summary": "吉祥物 Xiaomo 的测试台：表情、动画、尺寸、主题和加载错误。",
         "body": "在用于界面之前先试用 Xiaomo 组件（v0.8 包）：14 种表情、17 种动画、16 到 512 像素的尺寸、浅色和深色主题、减少动态效果以及错误情况。不会改动 Renshi 的任何界面。",
         "history": {
-          "start": "第一版：图库、动画实验室、带 JSX 代码的配置器，以及尺寸、场景和性能测试。"
+          "start": "第一版：图库、动画实验室、带 JSX 代码的配置器，以及尺寸、场景和性能测试。",
+          "v081": "0.8.1 版：统一组件、较重动画策略、减少动态效果模拟和自动化测试。"
         },
         "ui": {
           "end": "Xiaomo 测试结束。",
@@ -661,7 +662,7 @@
           "themeDark": "深色",
           "themeNote": "切换页面的真实主题。",
           "motion": "动态效果",
-          "motionNormal": "正常",
+          "motionNormal": "跟随系统",
           "motionReduced": "减少（模拟）",
           "systemMotion": "系统偏好（减少动态效果）：{value}",
           "yes": "是",
@@ -676,7 +677,7 @@
           "galleryHint": "清单中的 {n} 种表情，附名称和技术标识。",
           "gallerySelected": "已选择：",
           "labTitle": "动画实验室",
-          "labHint": "{n} 种动画：{css} 种 CSS，{frames} 种逐帧 WebP。默认暂停：动画 WebP 只在播放时才下载。",
+          "labHint": "{n} 种动画：{css} 种 CSS，{frames} 种逐帧 WebP。默认暂停：动画 WebP 只在播放时才下载。较重的（超过 600 KB）需允许后才加载。",
           "typeCssShort": "CSS",
           "typeFramesShort": "逐帧 WebP",
           "compatAll": "适用于全部 14 种表情",
@@ -731,7 +732,25 @@
           "perfLoaded": "打开页面后已下载：{total} 个 Xiaomo 资源，其中 {animated} 个是动画 WebP。",
           "failTitle": "图片加载失败时",
           "failText": "这两个故意使用不存在的路径。应留下同样大小的空位，不出现破损图标，并带有无障碍文字。",
-          "failAlt": "无法加载 Xiaomo"
+          "failAlt": "无法加载 Xiaomo",
+          "previewRegion": "Xiaomo 预览（可滚动）",
+          "stateTitle": "动态状态",
+          "stateValues": {
+            "static": "静态",
+            "playing": "播放中",
+            "paused": "已暂停（手动）",
+            "reduced": "减少动态效果"
+          },
+          "stateReducedSim": "减少动态效果（模拟）",
+          "stateReducedSystem": "减少动态效果（系统偏好）",
+          "allowHeavy": "允许较重的动画",
+          "allowHeavyHint": "超过 600 KB。未允许时使用轻量替代。",
+          "heavyBlocked": "较重动画未获允许：改为显示{fallback}。",
+          "fallbackStatic": "静态表情",
+          "heavyTag": "较重，特定用途",
+          "pauseManual": "手动暂停",
+          "pauseHint": "CSS 会停在当前位置；WebP 会回到静态表情。与减少动态效果不同。",
+          "sizeRegion": "Xiaomo {size} 像素（可滚动）"
         }
       }
     },

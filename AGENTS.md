@@ -51,34 +51,43 @@ sello 墨.
   pose.
 - Modo oscuro: halo cálido solo con CSS `drop-shadow()` (respeta la silueta y
   la transparencia; `box-shadow` no sirve). Nada de halo en modo claro.
-- Componente oficial (v0.8): `import { Xiaomo } from "@/components/mascot"` →
-  `<Xiaomo expression="thinking" animation="breathe" size={96} />`. Poses y
-  animaciones tipadas desde `xiaomo.config.ts` (generado del manifest; un test
-  vigila que no se desincronicen). Por defecto es estático, decorativo
-  (`alt` vacío) y de carga diferida; `eager` solo si se necesita ya.
-  - Tamaños: por debajo de 48 px usa el SVG (favicon a 16 px; no muestra
-    expresiones ni movimiento); de 48 a 128, WebP de 256; por encima, el de 512.
-  - Animaciones: 8 CSS (cualquier pose) y 9 WebP por fotogramas (pose fija:
-    `blink` usa `neutral`, el resto `default`; con otra pose se ve estática).
-    No mezclar dos. Los WebP animados solo se descargan al reproducirse.
-  - Tema: con `theme="auto"` lee la clase `dark` de `html` (next-themes). El
-    halo es solo para WebP; el SVG oscuro ya trae su contraste.
-  - Movimiento reducido: arranca estático y se queda estático. `paused` lo
-    detiene (el WebP vuelve a la pose estática, no congela un fotograma);
-    `replayKey` lo reinicia.
-  - Fallo de carga: recurso estático de respaldo; si también falla, un hueco
-    del mismo tamaño con texto accesible si hay `alt`.
-  - **Estilos: CSS global**, no CSS Modules. `next.config.ts` pasa todo `*.css`
-    por el loader de Tailwind y un `.module.css` no genera clases (el pack
-    traía `Xiaomo.module.css`; se convirtió a `Xiaomo.css` con clases
-    `xiaomo-root` y `xiaomo-image`).
-  - Banco de pruebas: **Xiaomo Lab**, `/lab/xiaomo`.
-- Componente anterior `src/components/xiaomo.tsx` (v0.4, props `pose`/`motion`):
-  sigue en el inicio del alumno y en los estados vacíos del perfil. Migrarlo al
-  oficial y borrar el anterior (y `motion/xiaomo.css` de `globals.css`) queda
-  **pendiente de autorización de Ever**; no se tocaron esas pantallas. Mientras
-  coexistan, las claves de `@keyframes xiaomo-*` están duplicadas con
-  definiciones idénticas.
+- Componente único (v0.8.1): `import { Xiaomo } from "@/components/mascot"` →
+  `<Xiaomo expression="thinking" animation="breathe" size={96} />`. Es la **única**
+  implementación (el v0.4, `src/components/xiaomo.tsx`, se migró y se borró). La
+  única fuente de verdad es `public/mascot/xiaomo/manifest.json`: poses, animaciones,
+  iconos y peso; `xiaomo.config.ts` solo lo lee, no lo copia. Por defecto es estático,
+  decorativo (`alt` vacío) y de carga diferida; `eager` solo si hace falta ya.
+  - Tamaños: bajo 48 px usa el SVG (favicon a 16 px; sin expresiones ni movimiento);
+    de 48 a 128, WebP de 256; por encima, el de 512.
+  - Animaciones: 8 CSS (cualquier pose) y 9 WebP por fotogramas (pose fija: `blink`
+    usa `neutral`, el resto `default`; con otra pose se ve estática). No mezclar dos.
+  - **Política de peso.** Los movimientos continuos van en **CSS** (`float`,
+    `breathe`, `loading`, `rest`). Los WebP de más de 600 KB (`usage: "specific"` en
+    el manifest: `ink-reassemble` 1,2 MB, `organic-idle` 1 MB y `ink-transform`
+    0,6 MB) son para usos puntuales: sin `allowHeavy` el componente no los carga y
+    usa su `cssFallback` (`organic-idle` → `float`; los otros dos, la pose estática).
+    Un WebP animado solo se descarga cuando se reproduce, nunca de forma anticipada.
+    Un test comprueba que `bytes` y `usage` del manifest coincidan con los archivos.
+  - **Pausa manual ≠ movimiento reducido.** `paused`: en CSS congela el movimiento
+    donde está y se reanuda; en WebP vuelve a la pose estática. Movimiento reducido
+    (preferencia del sistema o `reducedMotion="reduce"`, que sirve para simularlo):
+    no hay animación y nunca se descargan WebP animados. `data-xiaomo-state` dice
+    cuál es: `static`, `playing`, `paused` o `reduced`. `replayKey` reinicia.
+  - Tema: con `theme="auto"` lee la clase `dark` de `html` (next-themes). El halo es
+    solo para WebP; el SVG oscuro ya trae su contraste.
+  - Fallo de carga: recurso estático de respaldo; si también falla, un hueco del
+    mismo tamaño con texto accesible si hay `alt`.
+  - **Estilos: CSS global, no CSS Modules.** `next.config.ts` pasa todo `*.css` por el
+    loader de Tailwind y un `.module.css` no genera clases (el pack traía
+    `Xiaomo.module.css`; el componente recibía `undefined` y no se aplicaban ni el
+    halo ni los movimientos). Se usa `Xiaomo.css`, importado por el componente, con
+    clases `xiaomo-root` y `xiaomo-image`. Los keyframes viven solo ahí.
+  - Banco de pruebas: **Xiaomo Lab**, `/lab/xiaomo`. Pruebas automáticas:
+    `PLAYWRIGHT_PORT=<puerto> npm run test:xiaomo` (servidor de desarrollo ya
+    levantado; Chromium; sin base de datos ni sesión) y `npm run test:unit`.
+  - Aligerar un WebP: `node scripts/xiaomo-webp-eval.mjs [animación]` mide variantes
+    sin reemplazar nada. Los aprobados no se sustituyen sin comparación visual y
+    autorización de Ever (ver `design/xiaomo/OPTIMIZACION.md`).
 - No alterar pantallas existentes ni el logo/favicon principal sin autorización
   de Ever.
 - Implementación: WebP optimizado; respetar proporción y transparencia (sin
@@ -136,6 +145,8 @@ una tarea, commitea, sube la rama y actualiza solo tu fila de trabajo.
   `npm run x -- y --dev` pierde `--dev`.
 - Playwright usa `PLAYWRIGHT_PORT` (3000 por defecto); cada agente toma un
   puerto distinto.
+- Xiaomo Lab: `PLAYWRIGHT_PORT=3030 npm run test:xiaomo` (proyecto `xiaomo`, un
+  solo escritorio; las capturas salen como adjuntos del informe).
 
 ## Convenciones
 

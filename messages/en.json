@@ -633,7 +633,8 @@
         "summary": "Test bench for Xiaomo, the mascot: poses, animations, sizes, themes and load errors.",
         "body": "Pilot to try the Xiaomo component (pack v0.8) before using it on screens: 14 expressions, 17 animations, sizes from 16 to 512 px, light and dark theme, reduced motion and error cases. It changes no Renshi screen.",
         "history": {
-          "start": "First version: gallery, animation lab, configurator with JSX code, size, context and performance tests."
+          "start": "First version: gallery, animation lab, configurator with JSX code, size, context and performance tests.",
+          "v081": "Version 0.8.1: single component, heavy-animation policy, reduced-motion simulation and automated tests."
         },
         "ui": {
           "end": "End of the Xiaomo tests.",
@@ -661,7 +662,7 @@
           "themeDark": "Dark",
           "themeNote": "Switches the page's real theme.",
           "motion": "Motion",
-          "motionNormal": "Normal",
+          "motionNormal": "Follow the system",
           "motionReduced": "Reduced (simulated)",
           "systemMotion": "System preference (reduced motion): {value}",
           "yes": "yes",
@@ -676,7 +677,7 @@
           "galleryHint": "The {n} expressions in the manifest, with their name and technical id.",
           "gallerySelected": "Selected:",
           "labTitle": "Animation lab",
-          "labHint": "{n} animations: {css} CSS and {frames} frame-by-frame WebP. They start paused: an animated WebP is only downloaded when played.",
+          "labHint": "{n} animations: {css} CSS and {frames} frame-by-frame WebP. They start paused: an animated WebP is only downloaded when played. Heavy ones (over 600 KB) only load with permission.",
           "typeCssShort": "CSS",
           "typeFramesShort": "Frame WebP",
           "compatAll": "Works with all 14 expressions",
@@ -731,7 +732,25 @@
           "perfLoaded": "Downloaded since you opened the page: {total} Xiaomo resources, {animated} of them animated WebP.",
           "failTitle": "When an image fails",
           "failText": "These two use a path that deliberately doesn't exist. They should leave a same-size gap, no broken icon, with accessible text.",
-          "failAlt": "Xiaomo could not be loaded"
+          "failAlt": "Xiaomo could not be loaded",
+          "previewRegion": "Xiaomo preview (scrollable)",
+          "stateTitle": "Motion state",
+          "stateValues": {
+            "static": "Static",
+            "playing": "Playing",
+            "paused": "Paused (manual)",
+            "reduced": "Reduced motion"
+          },
+          "stateReducedSim": "Reduced motion (simulated)",
+          "stateReducedSystem": "Reduced motion (system preference)",
+          "allowHeavy": "Allow heavy animations",
+          "allowHeavyHint": "Over 600 KB. Without permission a light alternative is used.",
+          "heavyBlocked": "Heavy animation without permission: {fallback} is shown instead.",
+          "fallbackStatic": "a static pose",
+          "heavyTag": "heavy, specific use",
+          "pauseManual": "Manual pause",
+          "pauseHint": "With CSS it freezes the motion where it is; with WebP it goes back to the static pose. Not the same as reduced motion.",
+          "sizeRegion": "Xiaomo at {size} px (scrollable)"
         }
       }
     },
