@@ -24,7 +24,7 @@ import { getPracticeLesson } from "@/lib/lessons";
 import { DEFAULT_AMOUNT, PRACTICE_AMOUNTS, parseAmount, parseExercise, parseExerciseId, skillOf, type ThemeGroup } from "@/lib/practice-pick";
 import { getBookmarkIds, getLevelProgress, getSentenceBookmarkIds } from "@/lib/student-progress";
 import { listFrequencyBlocks, listRadicalBlocks, getLexicon, listThemesWithProgress, planPractice } from "@/lib/student-practice";
-import { getDueCount, getDueWords, getStudentStats } from "@/lib/student-stats";
+import { getDueWords, getStudentStats } from "@/lib/student-stats";
 
 // Práctica del alumno. Sin parámetros: elige ejercicio, cantidad y fuente
 // (nivel HSK o tema del sistema). Con ?fuente=hsk-1&n=20&ejercicio=tarjeta
@@ -110,7 +110,7 @@ async function Practice({
   }
 
   if (title === null) {
-    const [counts, themes, frequencyBlocks, radicalBlocks, levelProgress, stats, dueCards, dueWrite, due] = await Promise.all([hskLevelCounts(), listThemesWithProgress(), listFrequencyBlocks(), listRadicalBlocks(), getLevelProgress("recognize"), getStudentStats(), getDueWords("recognize"), getDueWords("write"), getDueCount()]);
+    const [counts, themes, frequencyBlocks, radicalBlocks, levelProgress, stats, dueCards, dueWrite] = await Promise.all([hskLevelCounts(), listThemesWithProgress(), listFrequencyBlocks(), listRadicalBlocks(), getLevelProgress("recognize"), getStudentStats(), getDueWords("recognize"), getDueWords("write")]);
     const levels = [1, 2, 3, 4, 5, 6, 7].map((l) => ({
       value: `hsk-${l}`,
       title: l === 7 ? t("levelBand") : t("levelName", { n: l }),
@@ -126,12 +126,15 @@ async function Practice({
     })).filter((g) => g.options.length > 0);
     return shell(
       <main className="mx-auto flex w-full max-w-5xl flex-1 flex-col gap-6 px-4 pt-8 sm:px-6">
-        <header>
-          <h1 className="text-3xl font-semibold">{t("pickTitle")}</h1>
-          <p className="mt-1 text-muted-foreground">{t("pickHint")}</p>
+        <header className="flex flex-wrap items-start justify-between gap-x-6 gap-y-1">
+          <div>
+            <h1 className="text-3xl font-semibold">{t("pickTitle")}</h1>
+            <p className="mt-1 text-muted-foreground">{t("pickHint")}</p>
+          </div>
+          <Link href="/aprende" className="inline-flex min-h-11 items-center text-sm text-muted-foreground underline underline-offset-4 hover:text-foreground">{t("pickToLearn")}</Link>
         </header>
         <PracticeMemory stats={stats} dueCards={dueCards} dueWrite={dueWrite} />
-        <PracticePicker levels={levels} frequency={frequency} radicals={radicals} themeGroups={themeGroups} amounts={[...PRACTICE_AMOUNTS]} defaultAmount={DEFAULT_AMOUNT} due={due} defaultExercise={parseExerciseId(one(sp.ejercicio))} />
+        <PracticePicker levels={levels} frequency={frequency} radicals={radicals} themeGroups={themeGroups} amounts={[...PRACTICE_AMOUNTS]} defaultAmount={DEFAULT_AMOUNT} defaultExercise={parseExerciseId(one(sp.ejercicio))} />
       </main>,
     );
   }

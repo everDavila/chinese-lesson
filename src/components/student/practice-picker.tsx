@@ -1,12 +1,14 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { Check, Search } from "lucide-react";
+import { Dialog } from "@base-ui/react/dialog";
+import { Check, Search, X } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { Button } from "@/components/ui/button";
 import { useRouter } from "@/i18n/navigation";
 import { cn } from "@/lib/utils";
 import { GRAMMAR_TOTAL } from "@/lib/grammar-practice";
+import { DIMENSIONS, PRACTICE_EXERCISES, type DimensionKey } from "@/lib/practice-dimensions";
 import { PRACTICE_MINUTES, minutesForWords, wordsForMinutes, type Difficulty, type ExerciseId, type ThemeGroup } from "@/lib/practice-pick";
 import { DifficultyBadge } from "./difficulty-badge";
 import type { ThemeIconName } from "@/lib/theme-icons";
@@ -15,21 +17,28 @@ import { ThemeIcon } from "./theme-icon";
 type Option = { value: string; title: string; hint: string; /** Cuántas palabras de la fuente ya domina el alumno. */ progress?: { done: number; total: number }; /** Icono del tema (solo temas). */ icon?: { name: ThemeIconName; group: ThemeGroup }; /** Dificultad del tema, ya traducida (solo temas). */ difficulty?: { level: Difficulty; label: string } };
 type Group = { key: string; title: string; options: Option[] };
 
-const EXERCISE_GROUPS = [
-  { key: "learn", title: "exerciseGroupLearn", items: [{ value: "estudiar", glyph: "学", name: "exerciseStudy" }] },
-  { key: "recognize", title: "exerciseGroupRecognize", items: [{ value: "tarjeta", glyph: "卡", name: "exerciseCard" }, { value: "emparejar", glyph: "配", name: "exercisePair" }, { value: "escuchar", glyph: "听", name: "exerciseListen" }, { value: "completar", glyph: "填", name: "exerciseFill" }, { value: "elegir", glyph: "选", name: "exerciseChoose" }] },
-  { key: "produce", title: "exerciseGroupProduce", items: [{ value: "escribir", glyph: "写", name: "exerciseWrite" }, { value: "tonos", glyph: "声", name: "exerciseTones" }, { value: "pinyin", glyph: "拼", name: "exercisePinyin" }, { value: "ordenar", glyph: "序", name: "exerciseOrder" }, { value: "gramatica", glyph: "语", name: "exerciseGrammar" }] },
-] as const;
-
 type Tab = "hsk" | "frecuencia" | "radicales" | "temas";
 
+/** Cómo se llama cada ejercicio en StudentWorkspace («estudiar» solo llega por enlace: se hace en Aprende). */
+const EXERCISE_NAME: Record<ExerciseId, string> = { estudiar: "exerciseStudy", ...Object.fromEntries(PRACTICE_EXERCISES.map((e) => [e.id, e.name])) } as Record<ExerciseId, string>;
+const EXERCISE_GLYPH: Record<ExerciseId, string> = { estudiar: "学", ...Object.fromEntries(PRACTICE_EXERCISES.map((e) => [e.id, e.glyph])) } as Record<ExerciseId, string>;
+
+const SPAN: Record<DimensionKey, string> = { voc: "md:col-span-4", aud: "md:col-span-2", fon: "md:col-span-3", esc: "md:col-span-3", ctx: "md:col-span-6" };
+const VOCAB_TABS: { tab: Tab; glyph: string; label: string }[] = [
+  { tab: "hsk", glyph: "级", label: "pickTabLevels" },
+  { tab: "temas", glyph: "题", label: "pickTabThemes" },
+  { tab: "frecuencia", glyph: "常", label: "pickTabFrequency" },
+  { tab: "radicales", glyph: "部", label: "pickTabRadicals" },
+];
+
 const segment =
-  "flex cursor-pointer items-center justify-center rounded-full border border-border px-4 py-2 text-sm font-medium transition-colors hover:bg-muted has-checked:border-primary has-checked:bg-primary has-checked:text-primary-foreground has-checked:hover:bg-primary has-focus-visible:ring-2 has-focus-visible:ring-ring";
+  "flex min-h-11 cursor-pointer items-center justify-center rounded-full border border-border px-4 py-2 text-sm font-medium transition-colors hover:bg-muted has-checked:border-primary has-checked:bg-primary has-checked:text-primary-foreground has-checked:hover:bg-primary has-focus-visible:ring-2 has-focus-visible:ring-ring";
 const card =
   "group relative flex cursor-pointer flex-col gap-0.5 rounded-xl border border-border bg-card px-3 py-2.5 transition-colors hover:border-primary/50 has-checked:border-primary has-checked:bg-primary/10 has-checked:ring-1 has-checked:ring-primary has-focus-visible:ring-2 has-focus-visible:ring-ring";
 
-// Elegir qué practicar: el ejercicio y la cantidad arriba, luego la fuente (un
-// nivel HSK o un tema del sistema) y, siempre a la vista, el botón de empezar.
+// Elegir qué practicar: cinco tarjetas por dimensión (vocabulario, oído, fonética,
+// escritura, contexto) o, si prefiere, empezar por el vocabulario. Al elegir
+// sube una hoja con la fuente, la cantidad y el botón de empezar.
 export function PracticePicker({
   levels,
   frequency,
@@ -37,7 +46,6 @@ export function PracticePicker({
   themeGroups,
   amounts,
   defaultAmount,
-  due,
   defaultExercise,
 }: {
   levels: Option[];
@@ -46,22 +54,21 @@ export function PracticePicker({
   themeGroups: Group[];
   amounts: number[];
   defaultAmount: number;
-  /** Palabras que ya toca repasar (todas las habilidades): decide el ejercicio recomendado. */
-  due: number;
-  /** El ejercicio que llega marcado (de las tarjetas del inicio); si no, el recomendado. */
+  /** El ejercicio que llega marcado (de las tarjetas del inicio): abre la hoja con él elegido. */
   defaultExercise?: ExerciseId;
 }) {
   const t = useTranslations("StudentWorkspace");
   const router = useRouter();
-  // Con repasos vencidos, lo mejor es ponerse al día; si no, conocer palabras nuevas.
-  const recommended: ExerciseId = due > 0 ? "tarjeta" : "estudiar";
-  const [exercise, setExercise] = useState<ExerciseId>(defaultExercise ?? recommended);
+  const [open, setOpen] = useState(defaultExercise !== undefined);
+  // Sin ejercicio elegido (se entró por el vocabulario) la hoja pide uno.
+  const [exercise, setExercise] = useState<ExerciseId | null>(defaultExercise ?? null);
   const [amount, setAmount] = useState(defaultAmount);
   // «Por tiempo»: el alumno elige minutos y la cantidad de palabras se calcula con una estimación por ejercicio.
   const [unit, setUnit] = useState<"words" | "minutes">("words");
   const [minutes, setMinutes] = useState<number>(PRACTICE_MINUTES[1]);
   const [reviewOnly, setReviewOnly] = useState(false);
-  const requestedAmount = unit === "minutes" ? wordsForMinutes(minutes, exercise) : amount;
+  const timing: ExerciseId = exercise ?? "tarjeta";
+  const requestedAmount = unit === "minutes" ? wordsForMinutes(minutes, timing) : amount;
   // «Gramática» no usa fuente y tiene un total fijo de consignas.
   const noSource = exercise === "gramatica";
   const effective = noSource ? Math.min(requestedAmount, GRAMMAR_TOTAL) : requestedAmount;
@@ -78,147 +85,211 @@ export function PracticePicker({
       .filter((g) => g.options.length > 0);
   }, [themeGroups, query]);
 
+  const firstOf = (v: Tab) => (v === "hsk" ? levels[0]?.value : v === "frecuencia" ? frequency[0]?.value : v === "radicales" ? radicals[0]?.value : "") ?? "";
+  const changeTab = (v: Tab) => { setTab(v); setSource(firstOf(v)); };
+  const openWith = (next: ExerciseId | null, nextTab?: Tab) => {
+    setExercise(next);
+    if (nextTab && nextTab !== tab) changeTab(nextTab);
+    setOpen(true);
+  };
+  const canStart = exercise !== null && (noSource || !!selected);
+
   const choice = (name: string, value: string, current: string, set: (v: never) => void, label: React.ReactNode, className: string) => (
     <label key={value} className={className}>
       <input type="radio" name={name} value={value} className="sr-only" checked={current === value} onChange={() => set(value as never)} />
       {label}
     </label>
   );
+  const mastered = (o: Option) => t("pickMastered", { done: o.progress?.done ?? 0, total: o.progress?.total ?? 0 });
 
   return (
-    <form
-      className="flex flex-1 flex-col gap-6"
-      onSubmit={(e) => {
-        e.preventDefault();
-        if (noSource) router.push(`/estudiante?ejercicio=gramatica&n=${effective}`);
-        else if (source) router.push(`/estudiante?fuente=${encodeURIComponent(source)}&n=${effective}&ejercicio=${exercise}${reviewOnly && exercise !== "estudiar" ? "&nuevas=no" : ""}`);
-      }}
-    >
-      <div className="grid gap-5 rounded-xl border border-border bg-card p-4 md:grid-cols-2">
-        <fieldset className="space-y-2">
-          <legend className="mb-2 block text-sm font-medium text-muted-foreground">{t("exerciseLabel")}</legend>
-          <div className="space-y-3">
-            {EXERCISE_GROUPS.map((g) => (
-              <div key={g.key} className="space-y-1.5">
-                <h3 className="text-xs font-semibold tracking-wide text-muted-foreground uppercase">{t(g.title)}</h3>
-                <div className="grid grid-cols-2 gap-2">
-                  {g.items.map((it) => choice("ejercicio", it.value, exercise, setExercise, (
-                    <ExerciseBody glyph={it.glyph} title={t(it.name)} hint={t(`${it.name}Hint`)} badge={it.value === recommended ? t("exerciseRecommended") : undefined} />
-                  ), card))}
+    <div className="space-y-6">
+      <section aria-labelledby="hub-title" className="space-y-3">
+        <h2 id="hub-title" className="font-display text-lg font-semibold">{t("pickHubQuestion")}</h2>
+        <div className="grid grid-cols-1 gap-3 md:grid-cols-6">
+          {DIMENSIONS.map((d) => (
+            <section key={d.key} aria-labelledby={`dim-${d.key}`} data-glyph={d.glyph} style={{ "--a": `var(--dim-${d.key})` } as React.CSSProperties} className={cn("dim-card flex flex-col gap-3 rounded-2xl p-4", SPAN[d.key])}>
+              <header className="flex items-start gap-3">
+                <span lang="zh-Hans" aria-hidden className="grid size-11 flex-none place-items-center rounded-xl bg-(--a) font-hanzi text-2xl text-background shadow-md">{d.glyph}</span>
+                <div>
+                  <h3 id={`dim-${d.key}`} className="font-display text-xl font-semibold text-[color-mix(in_srgb,var(--a)_70%,var(--foreground))]">{t(d.title)}</h3>
+                  <p className="text-sm text-foreground/75">{t(`${d.title}Hint`)}</p>
                 </div>
+              </header>
+              <div className="mt-auto grid grid-cols-[repeat(auto-fit,minmax(9.5rem,1fr))] gap-2">
+                {d.exercises.map((e) => (
+                  <button key={e.id} type="button" onClick={() => openWith(e.id)} className="dim-chip flex min-h-15 cursor-pointer items-center gap-3 rounded-xl px-3 py-2 text-left focus-visible:ring-2 focus-visible:ring-ring">
+                    <span lang="zh-Hans" aria-hidden className="w-7 flex-none text-center font-hanzi text-2xl leading-none text-(--a)">{e.glyph}</span>
+                    <span className="min-w-0">
+                      <span className="block leading-tight font-medium">{t(e.name)}</span>
+                      <span className="line-clamp-3 text-xs leading-snug text-muted-foreground">{t(`${e.name}Hint`)}</span>
+                    </span>
+                  </button>
+                ))}
               </div>
-            ))}
-          </div>
-        </fieldset>
-        <fieldset className="space-y-2">
-          <legend className="mb-2 block text-sm font-medium text-muted-foreground">{unit === "words" ? t("pickAmount") : t("pickMinutes")}</legend>
-          <div className="flex flex-wrap items-center gap-2">
-            {unit === "words"
-              ? amounts.map((n) => choice("n", String(n), String(amount), (v: string) => setAmount(Number(v)), <span className="min-w-8 text-center tabular-nums">{n}</span>, segment))
-              : PRACTICE_MINUTES.map((m) => choice("min", String(m), String(minutes), (v: string) => setMinutes(Number(v)), <span className="min-w-8 text-center tabular-nums">{t("minutesShort", { n: m })}</span>, segment))}
-            <button type="button" onClick={() => setUnit(unit === "words" ? "minutes" : "words")} className="ml-1 text-sm text-primary underline-offset-4 hover:underline">
-              {unit === "words" ? t("pickByTime") : t("pickByCount")}
-            </button>
-          </div>
-          {unit === "minutes" && <p className="text-sm text-muted-foreground">{t("pickMinutesHint", { n: effective })}</p>}
-          {noSource ? (
-            <p className="pt-1 text-sm text-muted-foreground">{t("pickGrammarNoSource", { total: GRAMMAR_TOTAL })}</p>
-          ) : exercise === "estudiar" ? (
-            <p className="pt-1 text-sm text-muted-foreground">{t("pickStudyOnlyNew")}</p>
-          ) : (
-            <label className="flex cursor-pointer items-start gap-2 pt-1 text-sm">
-              <input type="checkbox" className="mt-0.5 accent-primary" checked={reviewOnly} onChange={(e) => setReviewOnly(e.target.checked)} />
-              <span>
-                <span className="font-medium">{t("pickReviewOnly")}</span>
-                <span className="block text-muted-foreground">{due > 0 ? t("pickReviewOnlyDue", { n: due }) : t("pickReviewOnlyHint")}</span>
-              </span>
-            </label>
-          )}
-        </fieldset>
-      </div>
-
-      {!noSource && <div className="space-y-4">
-        <fieldset className="flex gap-2">
-          <legend className="sr-only">{t("pickSource")}</legend>
-          {choice("vista", "hsk", tab, (v: Tab) => { setTab(v); if (v === "hsk") setSource(levels[0]?.value ?? ""); }, t("pickTabLevels"), segment)}
-          {frequency.length > 0 && choice("vista", "frecuencia", tab, (v: Tab) => { setTab(v); setSource(frequency[0]?.value ?? ""); }, t("pickTabFrequency"), segment)}
-          {radicals.length > 0 && choice("vista", "radicales", tab, (v: Tab) => { setTab(v); setSource(radicals[0]?.value ?? ""); }, t("pickTabRadicals"), segment)}
-          {choice("vista", "temas", tab, (v: Tab) => { setTab(v); setSource(""); }, t("pickTabThemes"), segment)}
-        </fieldset>
-
-        {tab === "hsk" ? (
-          <fieldset>
-            <legend className="sr-only">{t("pickLevels")}</legend>
-            <div className="grid grid-cols-2 gap-2 sm:grid-cols-4 lg:grid-cols-7">
-              {levels.map((o) => choice("fuente", o.value, source, setSource, <OptionBody o={o} doneLabel={t("pickMastered", { done: o.progress?.done ?? 0, total: o.progress?.total ?? 0 })} />, card))}
-            </div>
-          </fieldset>
-        ) : tab === "frecuencia" ? (
-          <fieldset className="space-y-2">
-            <legend className="sr-only">{t("pickTabFrequency")}</legend>
-            <p className="text-sm text-muted-foreground">{t("pickFrequencyHint")}</p>
-            <div className="grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-5">
-              {frequency.map((o) => choice("fuente", o.value, source, setSource, <OptionBody o={o} doneLabel={t("pickMastered", { done: o.progress?.done ?? 0, total: o.progress?.total ?? 0 })} />, card))}
-            </div>
-          </fieldset>
-        ) : tab === "radicales" ? (
-          <fieldset className="space-y-2">
-            <legend className="sr-only">{t("pickTabRadicals")}</legend>
-            <p className="text-sm text-muted-foreground">{t("pickRadicalsHint")}</p>
-            <div className="grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-5">
-              {radicals.map((o) => choice("fuente", o.value, source, setSource, <OptionBody o={o} doneLabel={t("pickMastered", { done: o.progress?.done ?? 0, total: o.progress?.total ?? 0 })} />, card))}
-            </div>
-          </fieldset>
-        ) : (
-          <div className="space-y-6">
-            <label className="relative block max-w-sm">
-              <span className="sr-only">{t("pickSearch")}</span>
-              <Search className="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-muted-foreground" aria-hidden />
-              <input
-                type="search"
-                value={query}
-                onChange={(e) => setQuery(e.target.value)}
-                placeholder={t("pickSearch")}
-                className="w-full rounded-lg border border-border bg-background py-2 pr-3 pl-9 text-sm outline-none focus-visible:ring-2 focus-visible:ring-ring"
-              />
-            </label>
-            {filtered.length === 0 && <p className="text-sm text-muted-foreground">{t("pickNoThemes")}</p>}
-            {filtered.map((g) => (
-              <fieldset key={g.key} className="space-y-2">
-                <legend className="sr-only">{g.title}</legend>
-                <h2 className="text-sm font-semibold text-muted-foreground" aria-hidden>{g.title}</h2>
-                <div className="grid grid-cols-2 gap-2 md:grid-cols-3 lg:grid-cols-4">
-                  {g.options.map((o) => choice("fuente", o.value, source, setSource, <OptionBody o={o} doneLabel={t("pickMastered", { done: o.progress?.done ?? 0, total: o.progress?.total ?? 0 })} />, card))}
-                </div>
-              </fieldset>
-            ))}
-          </div>
-        )}
-      </div>}
-
-      <div className="sticky bottom-[calc(4rem+env(safe-area-inset-bottom))] -mx-4 mt-auto lg:bottom-0 border-t border-border bg-background/95 px-4 py-3 backdrop-blur sm:-mx-6 sm:px-6">
-        <div className="mx-auto flex max-w-5xl flex-wrap items-center gap-3">
-          <p className={cn("min-w-48 flex-1 text-sm", !selected && "text-muted-foreground")} aria-live="polite">
-            {selected || noSource
-              ? t("pickSummary", { exercise: exercise === "estudiar" ? t("exerciseStudy") : exercise === "tarjeta" ? t("exerciseCard") : exercise === "emparejar" ? t("exercisePair") : exercise === "tonos" ? t("exerciseTones") : exercise === "escuchar" ? t("exerciseListen") : exercise === "completar" ? t("exerciseFill") : exercise === "elegir" ? t("exerciseChoose") : exercise === "pinyin" ? t("exercisePinyin") : exercise === "ordenar" ? t("exerciseOrder") : exercise === "gramatica" ? t("exerciseGrammar") : t("exerciseWrite"), source: selected?.title ?? t("groupGrammarSource"), n: effective, min: minutesForWords(effective, exercise) })
-              : t("pickChooseSource")}
-          </p>
-          <Button type="submit" size="lg" disabled={!selected && !noSource}>{selected || noSource ? t("pickStartWith", { n: effective, min: minutesForWords(effective, exercise) }) : t("pickStart")}</Button>
+            </section>
+          ))}
         </div>
-      </div>
-    </form>
-  );
-}
+      </section>
 
-function ExerciseBody({ glyph, title, hint, badge }: { glyph: string; title: string; hint: string; badge?: string }) {
-  return (
-    <>
-      <Check aria-hidden className="absolute top-2 right-2 size-4 text-primary opacity-0 group-has-checked:opacity-100" />
-      <span lang="zh-Hans" aria-hidden className="font-hanzi text-3xl leading-none text-primary">{glyph}</span>
-      <span className="mt-1 font-medium">{title}</span>
-      <span className="text-sm text-muted-foreground">{hint}</span>
-      {badge && <span className="mt-1 w-fit rounded-full bg-primary/15 px-2 py-0.5 text-xs font-medium text-primary">{badge}</span>}
-    </>
+      <section aria-labelledby="byvocab" className="border-t border-border pt-5">
+        <p id="byvocab" className="mb-3 text-sm text-muted-foreground">{t("pickByVocab")}</p>
+        <div className="grid grid-cols-2 gap-2 md:grid-cols-4">
+          {VOCAB_TABS.filter((v) => v.tab === "hsk" || v.tab === "temas" || (v.tab === "frecuencia" ? frequency.length > 0 : radicals.length > 0)).map((v) => (
+            <button key={v.tab} type="button" onClick={() => openWith(null, v.tab)} className="flex min-h-13 cursor-pointer items-center justify-center gap-2 rounded-xl border border-border bg-card font-medium transition-colors hover:border-gold focus-visible:ring-2 focus-visible:ring-ring">
+              <span lang="zh-Hans" aria-hidden className="font-hanzi text-xl text-gold">{v.glyph}</span>
+              {t(v.label)}
+            </button>
+          ))}
+        </div>
+      </section>
+
+      <Dialog.Root open={open} onOpenChange={setOpen}>
+        <Dialog.Portal>
+          <Dialog.Backdrop className="fixed inset-0 z-50 bg-black/50" />
+          <Dialog.Popup className="fixed inset-x-0 bottom-0 z-50 flex max-h-[92dvh] flex-col rounded-t-2xl border border-border bg-card text-card-foreground shadow-xl outline-none sm:inset-x-auto sm:top-1/2 sm:bottom-auto sm:left-1/2 sm:w-[min(42rem,calc(100vw-2rem))] sm:-translate-x-1/2 sm:-translate-y-1/2 sm:rounded-2xl">
+            <form
+              className="flex min-h-0 flex-1 flex-col"
+              onSubmit={(e) => {
+                e.preventDefault();
+                if (!exercise) return;
+                if (noSource) router.push(`/estudiante?ejercicio=gramatica&n=${effective}`);
+                else if (source) router.push(`/estudiante?fuente=${encodeURIComponent(source)}&n=${effective}&ejercicio=${exercise}${reviewOnly && exercise !== "estudiar" ? "&nuevas=no" : ""}`);
+              }}
+            >
+              <header className="flex items-center justify-between gap-3 border-b border-border px-5 py-3">
+                <Dialog.Title className="font-display text-xl font-semibold">
+                  {exercise ? (
+                    <>
+                      <span lang="zh-Hans" aria-hidden className="mr-2 font-hanzi text-gold">{EXERCISE_GLYPH[exercise]}</span>
+                      {t(EXERCISE_NAME[exercise])}
+                    </>
+                  ) : (
+                    t("pickSheetTitle")
+                  )}
+                </Dialog.Title>
+                <Dialog.Close aria-label={t("pickClose")} className="grid size-11 cursor-pointer place-items-center rounded-full hover:bg-muted focus-visible:ring-2 focus-visible:ring-ring">
+                  <X aria-hidden className="size-5" />
+                </Dialog.Close>
+              </header>
+
+              <div className="min-h-0 flex-1 space-y-6 overflow-y-auto px-5 py-4">
+                {exercise === null && (
+                  <fieldset className="space-y-2">
+                    <legend className="mb-2 text-sm font-medium text-muted-foreground">{t("exerciseLabel")}</legend>
+                    <div className="flex flex-wrap gap-2">
+                      {PRACTICE_EXERCISES.map((e) => choice("ejercicio", e.id, "", (v: ExerciseId) => setExercise(v), <><span lang="zh-Hans" aria-hidden className="mr-1.5 font-hanzi">{e.glyph}</span>{t(e.name)}</>, segment))}
+                    </div>
+                  </fieldset>
+                )}
+
+                {!noSource && (
+                  <div className="space-y-4">
+                    <fieldset className="space-y-2">
+                      <legend className="mb-2 text-sm font-medium text-muted-foreground">{t("pickSource")}</legend>
+                      <div className="flex flex-wrap gap-2">
+                        {choice("vista", "hsk", tab, changeTab, t("pickTabLevels"), segment)}
+                        {frequency.length > 0 && choice("vista", "frecuencia", tab, changeTab, t("pickTabFrequency"), segment)}
+                        {radicals.length > 0 && choice("vista", "radicales", tab, changeTab, t("pickTabRadicals"), segment)}
+                        {choice("vista", "temas", tab, changeTab, t("pickTabThemes"), segment)}
+                      </div>
+                    </fieldset>
+
+                    {tab === "hsk" ? (
+                      <fieldset>
+                        <legend className="sr-only">{t("pickLevels")}</legend>
+                        <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
+                          {levels.map((o) => choice("fuente", o.value, source, setSource, <OptionBody o={o} doneLabel={mastered(o)} />, card))}
+                        </div>
+                      </fieldset>
+                    ) : tab === "frecuencia" ? (
+                      <fieldset className="space-y-2">
+                        <legend className="sr-only">{t("pickTabFrequency")}</legend>
+                        <p className="text-sm text-muted-foreground">{t("pickFrequencyHint")}</p>
+                        <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
+                          {frequency.map((o) => choice("fuente", o.value, source, setSource, <OptionBody o={o} doneLabel={mastered(o)} />, card))}
+                        </div>
+                      </fieldset>
+                    ) : tab === "radicales" ? (
+                      <fieldset className="space-y-2">
+                        <legend className="sr-only">{t("pickTabRadicals")}</legend>
+                        <p className="text-sm text-muted-foreground">{t("pickRadicalsHint")}</p>
+                        <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
+                          {radicals.map((o) => choice("fuente", o.value, source, setSource, <OptionBody o={o} doneLabel={mastered(o)} />, card))}
+                        </div>
+                      </fieldset>
+                    ) : (
+                      <div className="space-y-5">
+                        <label className="relative block max-w-sm">
+                          <span className="sr-only">{t("pickSearch")}</span>
+                          <Search className="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-muted-foreground" aria-hidden />
+                          <input
+                            type="search"
+                            value={query}
+                            onChange={(e) => setQuery(e.target.value)}
+                            placeholder={t("pickSearch")}
+                            className="min-h-11 w-full rounded-lg border border-border bg-background py-2 pr-3 pl-9 text-sm outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                          />
+                        </label>
+                        {filtered.length === 0 && <p className="text-sm text-muted-foreground">{t("pickNoThemes")}</p>}
+                        {filtered.map((g) => (
+                          <fieldset key={g.key} className="space-y-2">
+                            <legend className="sr-only">{g.title}</legend>
+                            <h3 className="text-sm font-semibold text-muted-foreground" aria-hidden>{g.title}</h3>
+                            <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
+                              {g.options.map((o) => choice("fuente", o.value, source, setSource, <OptionBody o={o} doneLabel={mastered(o)} />, card))}
+                            </div>
+                          </fieldset>
+                        ))}
+                      </div>
+                    )}
+                  </div>
+                )}
+
+                <fieldset className="space-y-2">
+                  <legend className="mb-2 text-sm font-medium text-muted-foreground">{unit === "words" ? t("pickAmount") : t("pickMinutes")}</legend>
+                  <div className="flex flex-wrap items-center gap-2">
+                    {unit === "words"
+                      ? amounts.map((n) => choice("n", String(n), String(amount), (v: string) => setAmount(Number(v)), <span className="min-w-8 text-center tabular-nums">{n}</span>, segment))
+                      : PRACTICE_MINUTES.map((m) => choice("min", String(m), String(minutes), (v: string) => setMinutes(Number(v)), <span className="min-w-8 text-center tabular-nums">{t("minutesShort", { n: m })}</span>, segment))}
+                    <button type="button" onClick={() => setUnit(unit === "words" ? "minutes" : "words")} className="ml-1 min-h-11 px-2 text-sm text-primary underline-offset-4 hover:underline">
+                      {unit === "words" ? t("pickByTime") : t("pickByCount")}
+                    </button>
+                  </div>
+                  {unit === "minutes" && <p className="text-sm text-muted-foreground">{t("pickMinutesHint", { n: effective })}</p>}
+                  {noSource ? (
+                    <p className="pt-1 text-sm text-muted-foreground">{t("pickGrammarNoSource", { total: GRAMMAR_TOTAL })}</p>
+                  ) : exercise === "estudiar" ? (
+                    <p className="pt-1 text-sm text-muted-foreground">{t("pickStudyOnlyNew")}</p>
+                  ) : (
+                    <label className="flex cursor-pointer items-start gap-2 pt-1 text-sm">
+                      <input type="checkbox" className="mt-0.5 accent-primary" checked={reviewOnly} onChange={(e) => setReviewOnly(e.target.checked)} />
+                      <span>
+                        <span className="font-medium">{t("pickReviewOnly")}</span>
+                        <span className="block text-muted-foreground">{t("pickReviewOnlyHint")}</span>
+                      </span>
+                    </label>
+                  )}
+                </fieldset>
+              </div>
+
+              <footer className="flex flex-wrap items-center gap-3 border-t border-border px-5 py-3 pb-[max(0.75rem,env(safe-area-inset-bottom))]">
+                <p className={cn("min-w-48 flex-1 text-sm", !canStart && "text-muted-foreground")} aria-live="polite">
+                  {exercise === null
+                    ? t("pickSheetTitle")
+                    : canStart
+                      ? t("pickSummary", { exercise: t(EXERCISE_NAME[exercise]), source: selected?.title ?? t("groupGrammarSource"), n: effective, min: minutesForWords(effective, exercise) })
+                      : t("pickChooseSource")}
+                </p>
+                <Button type="submit" size="lg" className="h-12 min-w-40" disabled={!canStart}>
+                  {canStart && exercise ? t("pickStartWith", { n: effective, min: minutesForWords(effective, exercise) }) : t("pickStart")}
+                </Button>
+              </footer>
+            </form>
+          </Dialog.Popup>
+        </Dialog.Portal>
+      </Dialog.Root>
+    </div>
   );
 }
 

@@ -102,6 +102,13 @@
      dorado va un poco más oscuro que #99743D para llegar a 4.5:1 en texto chico. */
   --seal: oklch(0.496 0.151 29);
   --gold: oklch(0.5 0.088 76);
+  /* «Pigmentos de tinta» de las cinco dimensiones de Practicar: ocre, índigo,
+     ciruela, sello y jade, con la misma saturación apagada. */
+  --dim-voc: #A9792F;
+  --dim-aud: #3F6A94;
+  --dim-fon: #7A4F8F;
+  --dim-esc: #A7352B;
+  --dim-ctx: #3F7A5E;
   --sidebar: oklch(0.94 0.014 86);
   --sidebar-foreground: oklch(0.254 0.009 75);
   --sidebar-primary: oklch(0.496 0.151 29);
@@ -165,6 +172,11 @@
   --sidebar: oklch(0.21 0.01 233);
   --seal: oklch(0.572 0.157 29); /* #C34B3D */
   --gold: oklch(0.768 0.098 78); /* #D6AC69 */
+  --dim-voc: #D6AC69;
+  --dim-aud: #8FB0D0;
+  --dim-fon: #B39AD0;
+  --dim-esc: #E0705F;
+  --dim-ctx: #8DBB90;
   --sidebar-foreground: oklch(0.938 0.028 79);
   --sidebar-primary: oklch(0.768 0.098 78);
   --sidebar-primary-foreground: oklch(0.188 0.007 229);
@@ -263,4 +275,42 @@
   .brush-tip {
     display: none;
   }
+}
+
+/* Tarjetas de dimensión de «Practicar»: cada una toma su pigmento de --a. */
+.dim-card {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(145deg, color-mix(in srgb, var(--a) 28%, var(--card)), color-mix(in srgb, var(--a) 8%, var(--card)) 70%);
+  border: 1px solid color-mix(in srgb, var(--a) 45%, var(--border));
+}
+.dim-card::after {
+  content: attr(data-glyph);
+  position: absolute;
+  top: -1.2rem;
+  right: -0.4rem;
+  font-family: var(--font-hanzi);
+  font-size: 8rem;
+  line-height: 1;
+  color: var(--a);
+  opacity: 0.16;
+  pointer-events: none;
+}
+.dim-card > * {
+  position: relative;
+  z-index: 1;
+}
+.dim-chip {
+  background: color-mix(in srgb, var(--a) 20%, var(--card));
+  border: 1px solid color-mix(in srgb, var(--a) 50%, transparent);
+  transition: transform 0.15s, border-color 0.15s, background 0.15s;
+}
+.dim-chip:hover {
+  border-color: var(--a);
+  background: color-mix(in srgb, var(--a) 32%, var(--card));
+  transform: translateY(-2px);
+}
+@media (prefers-reduced-motion: reduce) {
+  .dim-chip { transition: none; }
+  .dim-chip:hover { transform: none; }
 }
