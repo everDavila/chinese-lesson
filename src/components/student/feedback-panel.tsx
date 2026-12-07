@@ -1,0 +1,46 @@
+import { Check, X } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { cn } from "@/lib/utils";
+
+// Panel de resultado de los ejercicios: sustituye a la barra de acciones cuando
+// ya se corrigió. Va abajo, al alcance del pulgar, con el color del resultado
+// (verde acierto, rojo fallo, neutro cuando solo se resume), el detalle de la
+// respuesta y un único botón para seguir. El color no es lo único que informa:
+// lleva icono y título.
+const STYLE = {
+  right: { panel: "border-rating-3 bg-rating-3/15", icon: "bg-rating-3 text-black" },
+  wrong: { panel: "border-rating-1 bg-rating-1/15", icon: "bg-rating-1 text-black" },
+  neutral: { panel: "border-border bg-card", icon: "bg-muted text-foreground" },
+} as const;
+
+export function FeedbackPanel({
+  result,
+  title,
+  actionLabel,
+  onAction,
+  children,
+}: {
+  result: keyof typeof STYLE;
+  title: string;
+  actionLabel: string;
+  onAction: () => void;
+  children?: React.ReactNode;
+}) {
+  const s = STYLE[result];
+  return (
+    <div className={cn("sticky bottom-0 z-10 border-t-4 backdrop-blur", s.panel)} role="status" aria-live="polite">
+      <div className="mx-auto flex max-w-3xl flex-col gap-3 px-4 py-4 sm:px-6">
+        <div className="flex items-start gap-3">
+          <span className={cn("flex size-10 shrink-0 items-center justify-center rounded-full", s.icon)} aria-hidden>
+            {result === "wrong" ? <X className="size-6" /> : <Check className="size-6" />}
+          </span>
+          <div className="flex min-w-0 flex-1 flex-col gap-1">
+            <p className="text-lg font-semibold">{title}</p>
+            {children && <div className="max-h-[40vh] overflow-y-auto">{children}</div>}
+          </div>
+        </div>
+        <Button size="lg" className="w-full" onClick={onAction}>{actionLabel}</Button>
+      </div>
+    </div>
+  );
+}

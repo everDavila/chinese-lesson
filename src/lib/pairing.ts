@@ -2,7 +2,7 @@
 // React ni red) para poder probarla: arma las rondas, baraja con semilla y
 // decide el resultado de cada toque.
 
-export type PairCard = { id: string; hanzi: string; meaning: string };
+export type PairCard = { id: string; hanzi: string; meaning: string; /** Para repasar la ronda al terminarla; no entra en el emparejado. */ pinyin?: string };
 
 export const ROUND_SIZE = 5;
 const MIN_ROUND = 3;

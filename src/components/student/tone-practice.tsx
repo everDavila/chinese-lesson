@@ -10,6 +10,7 @@ import { speakChinese } from "@/lib/speech";
 import { allRight, gradeTones, toneItem, TONES, type Tone, type ToneItem } from "@/lib/tone-quiz";
 import { cn } from "@/lib/utils";
 import { muteStore } from "./ficha-estudio";
+import { FeedbackPanel } from "./feedback-panel";
 import { ToneCurve } from "./tone-curves";
 import { TONE_COLOR, ToneText } from "./tone-text";
 import { usePracticeClock } from "./use-practice-clock";
@@ -152,14 +153,7 @@ export function TonePractice({ lesson, signedIn = false }: { lesson: Lesson; sig
       <main className="mx-auto flex w-full max-w-2xl flex-1 flex-col gap-6 overflow-y-auto px-4 pb-4 sm:px-6">
         <h1 className="sr-only">Elige el tono de cada sílaba</h1>
         <div className="flex flex-col items-center gap-2 pt-4 text-center">
-          {checked ? (
-            <>
-              <span lang="zh-Hans" className="font-hanzi text-5xl">{item.hanzi}</span>
-              <ToneText pinyin={item.pinyin} colored className="text-xl" />
-            </>
-          ) : (
-            <p className="text-sm text-muted-foreground">Escucha y elige el tono de cada sílaba.</p>
-          )}
+          {!checked && <p className="text-sm text-muted-foreground">Escucha y elige el tono de cada sílaba.</p>}
           <p className="text-lg">{item.meaning}</p>
         </div>
 
@@ -197,21 +191,25 @@ export function TonePractice({ lesson, signedIn = false }: { lesson: Lesson; sig
           ))}
         </div>
 
-        {checked && (
-          <p className={cn("text-center font-medium", allRight(grade) ? "text-primary" : "text-destructive")} aria-live="polite">
-            {allRight(grade) ? "¡Bien!" : `${grade.filter(Boolean).length} de ${grade.length} sílabas bien. Mira el tono correcto marcado.`}
-          </p>
-        )}
       </main>
-      <div className="sticky bottom-0 z-10 border-t border-border bg-background/95 backdrop-blur">
-        <div className="mx-auto flex max-w-3xl items-center px-4 py-3 sm:px-6">
-          {checked ? (
-            <Button size="lg" className="flex-1" onClick={next}>{index === count - 1 ? "Terminar" : "Siguiente palabra"}</Button>
-          ) : (
+      {checked ? (
+        <FeedbackPanel
+          result={allRight(grade) ? "right" : "wrong"}
+          title={allRight(grade) ? "¡Bien!" : `${grade.filter(Boolean).length} de ${grade.length} sílabas bien`}
+          actionLabel={index === count - 1 ? "Terminar" : "Siguiente palabra"}
+          onAction={next}
+        >
+          <p lang="zh-Hans" className="font-hanzi text-3xl">{item.hanzi}</p>
+          <ToneText pinyin={item.pinyin} colored className="text-xl" />
+          {!allRight(grade) && <p className="mt-1 text-sm text-muted-foreground">El tono correcto de cada sílaba está marcado arriba.</p>}
+        </FeedbackPanel>
+      ) : (
+        <div className="sticky bottom-0 z-10 border-t border-border bg-background/95 backdrop-blur">
+          <div className="mx-auto flex max-w-3xl items-center px-4 py-3 sm:px-6">
             <Button size="lg" className="flex-1" onClick={check} disabled={!ready}>Comprobar</Button>
-          )}
+          </div>
         </div>
-      </div>
+      )}
     </div>
   );
 }

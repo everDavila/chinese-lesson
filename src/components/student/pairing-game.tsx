@@ -9,7 +9,9 @@ import type { Lesson } from "@/lib/lesson-types";
 import { buildRounds, layoutRound, seedFrom, seededRng, tap, type PairCard, type Pick } from "@/lib/pairing";
 import { speakChinese } from "@/lib/speech";
 import { cn } from "@/lib/utils";
+import { FeedbackPanel } from "./feedback-panel";
 import { muteStore } from "./ficha-estudio";
+import { ToneText } from "./tone-text";
 import { clock, usePracticeClock } from "./use-practice-clock";
 
 // Ejercicio «Emparejar»: rondas de cinco palabras; une cada hanzi con su
@@ -29,6 +31,7 @@ export function PairingGame({ lesson, signedIn = false }: { lesson: Lesson; sign
         id: it.senseId ?? `n${i}`,
         hanzi: it.word.hanzi,
         meaning: it.word.senses[it.senseIndex]?.meaning.es ?? "",
+        pinyin: it.word.senses[it.senseIndex]?.pinyin,
       })),
     [lesson],
   );
@@ -64,6 +67,8 @@ export function PairingGame({ lesson, signedIn = false }: { lesson: Lesson; sign
   const done = round.every((c) => matched.has(c.id));
   const lastRound = roundIndex === rounds.length - 1;
   const total = rounds.reduce((n, r) => n + r.length, 0);
+  const roundSlips = round.filter((c) => mistakes[c.id]).length;
+  const roundMistakes = round.reduce((n, c) => n + (mistakes[c.id] ?? 0), 0);
   const firstTry = cards.filter((c) => matched.has(c.id) && !mistakes[c.id]).length;
 
   // Lo que se guarda al emparejar una palabra: ver comentario del archivo.
@@ -185,13 +190,32 @@ export function PairingGame({ lesson, signedIn = false }: { lesson: Lesson; sign
           {column("right", right)}
         </div>
       </main>
-      <div className="sticky bottom-0 z-10 border-t border-border bg-background/95 backdrop-blur">
-        <div className="mx-auto flex max-w-3xl items-center px-4 py-3 sm:px-6">
-          <Button size="lg" className="flex-1" onClick={next} disabled={!done}>
-            {lastRound ? "Terminar" : "Siguiente ronda"}
-          </Button>
+      {done ? (
+        <FeedbackPanel
+          result={roundMistakes === 0 ? "right" : "neutral"}
+          title={roundMistakes === 0 ? "¡Ronda sin fallos!" : `Ronda completa · ${round.length - roundSlips} de ${round.length} a la primera`}
+          actionLabel={lastRound ? "Terminar" : "Siguiente ronda"}
+          onAction={next}
+        >
+          <ul className="flex flex-col gap-1.5">
+            {round.map((c) => (
+              <li key={c.id} className="flex items-baseline gap-3">
+                <span lang="zh-Hans" className="w-20 shrink-0 font-hanzi text-xl">{c.hanzi}</span>
+                <span className="min-w-0 text-sm">
+                  {c.pinyin && <ToneText pinyin={c.pinyin} colored className="mr-2 font-medium" />}
+                  <span className="text-muted-foreground">{c.meaning}</span>
+                </span>
+              </li>
+            ))}
+          </ul>
+        </FeedbackPanel>
+      ) : (
+        <div className="sticky bottom-0 z-10 border-t border-border bg-background/95 backdrop-blur">
+          <div className="mx-auto flex max-w-3xl items-center px-4 py-3 sm:px-6">
+            <Button size="lg" className="flex-1" disabled>{lastRound ? "Terminar" : "Siguiente ronda"}</Button>
+          </div>
         </div>
-      </div>
+      )}
     </div>
   );
 }
