@@ -821,6 +821,8 @@
     "exerciseFillHint": "选出句子里缺的词",
     "exerciseChoose": "选择",
     "exerciseChooseHint": "选出词的意思，或意思对应的词",
+    "exercisePinyin": "拼音",
+    "exercisePinyinHint": "写出词的拼音，带声调",
     "tileDue": "待复习 {n}",
     "tilesLearn": "学习与复习",
     "tilesGames": "游戏",

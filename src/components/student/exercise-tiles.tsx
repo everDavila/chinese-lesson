@@ -19,6 +19,7 @@ export async function ExerciseTiles({ dueCards, dueWrite }: { dueCards: number; 
   ];
   const games: Tile[] = [
     { id: "elegir", glyph: "选", title: t("exerciseChoose"), hint: t("exerciseChooseHint"), href: pick("elegir") },
+    { id: "pinyin", glyph: "拼", title: t("exercisePinyin"), hint: t("exercisePinyinHint"), href: pick("pinyin") },
     { id: "completar", glyph: "填", title: t("exerciseFill"), hint: t("exerciseFillHint"), href: pick("completar") },
     { id: "escuchar", glyph: "听", title: t("exerciseListen"), hint: t("exerciseListenHint"), href: pick("escuchar") },
     { id: "emparejar", glyph: "配", title: t("exercisePair"), hint: t("exercisePairHint"), href: pick("emparejar") },
@@ -43,7 +44,7 @@ function TileGroup({ label, tiles, dueLabel }: { label: string; tiles: Tile[]; d
   return (
     <div className="space-y-2">
       <h3 className="text-xs font-medium tracking-wide text-muted-foreground uppercase">{label}</h3>
-      <ul className="grid grid-cols-2 gap-3 md:grid-cols-3 lg:grid-cols-5">
+      <ul className="grid grid-cols-2 gap-3 md:grid-cols-3">
         {tiles.map((tile) => (
           <li key={tile.id}>
             <Link

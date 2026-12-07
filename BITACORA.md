@@ -1073,6 +1073,18 @@ puntos no es tocable (16 px). Sin migración.
   escritorio, claro y oscuro, con una página de prueba temporal (ya borrada) y la
   cuenta de laoshi. **NO probado:** el inicio real con una sesión de alumno, hover y
   foco, dispositivos reales.
+- **«Pinyin» (rama `ejercicio-pinyin`, apilada sobre `inicio-alumno-ejercicios`).** Se ve
+  el hanzi con su significado y se escribe el pinyin, con marcas (nǐhǎo) o con números
+  (ni3hao3; la ü se escribe v). Lógica en `src/lib/pinyin-answer.ts`: espacios y
+  apóstrofos no cuentan, el tono neutro se escribe sin marca o con 5. Tres veredictos:
+  bien, «Casi: el tono» (letras bien, tono mal o ausente; cuenta como fallo) y mal. Sin
+  migración (habilidad `recognize`: acertar solo marca vista, fallar deja la palabra
+  frágil, lo fallado vuelve una vez). Nuevo mosaico en «Juegos» (la cuadrícula pasa a 3
+  columnas en escritorio para repartir 6 juegos). 6 pruebas nuevas (131). Probado en
+  móvil claro y oscuro y escritorio claro contra `hanzi-dev`: fallo, «Casi: el tono»,
+  acierto y repetición. Sin probar: práctica completa hasta el final, teclado real de
+  móvil para escribir marcas, las tarjetas del inicio con el sexto mosaico, hover y foco.
+  Más eventos de práctica de laoshi en `hanzi-dev`.
 ## 2026-12-07 · Portada pública al día con el producto
 
 - **Qué:** la portada (`src/components/landing/landing.tsx`) seguía en el 2026-10-19 y
