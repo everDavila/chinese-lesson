@@ -1,11 +1,13 @@
-import { Download, Heart, TrendingUp, TriangleAlert } from "lucide-react";
+import { Download, Heart, LogOut, PartyPopper, Sprout, TrendingUp, TriangleAlert } from "lucide-react";
 import type { StudentStats } from "@/lib/student-stats";
 import { getLocale, getTranslations } from "next-intl/server";
 import { routing } from "@/i18n/routing";
-import { buttonVariants } from "@/components/ui/button";
+import { signOut } from "@/actions/auth";
+import { Button, buttonVariants } from "@/components/ui/button";
 import { Link } from "@/i18n/navigation";
 import { cn } from "@/lib/utils";
 import type { LevelProgress } from "@/lib/student-progress";
+import { EmptyState } from "./empty-state";
 import { LevelProgressList } from "./level-progress";
 import { ProjectionCard } from "./projection-card";
 import { MasteryStars } from "./mastery-stars";
@@ -30,6 +32,7 @@ export async function StudentProfile({
   firstSeen: string[];
 }) {
   const t = await getTranslations("StudentWorkspace");
+  const tc = await getTranslations("Common");
   const locale = await getLocale();
   const exportHref = `${locale === routing.defaultLocale ? "" : `/${locale}`}/estudiante/exportar`;
   const minutes = Math.round(stats.weekActiveMs / 60_000);
@@ -46,7 +49,7 @@ export async function StudentProfile({
             <TrendingUp className="mt-1 size-5 text-primary" aria-hidden />
             <div>
               <h2 id="progress-title" className="text-lg font-semibold">{t("progressTitle")}</h2>
-              <p className="text-sm text-muted-foreground">{stats.wordsPracticed ? t("progressHint") : t("progressEmpty")}</p>
+              {stats.wordsPracticed > 0 && <p className="text-sm text-muted-foreground">{t("progressHint")}</p>}
             </div>
           </div>
           {stats.wordsPracticed > 0 && (
@@ -95,10 +98,11 @@ export async function StudentProfile({
                 </ul>
                 </div>
               ) : (
-                <p className="rounded-xl border border-dashed border-border p-4 text-sm text-muted-foreground">{t("hardNone")}</p>
+                <EmptyState icon={PartyPopper}>{t("hardNone")}</EmptyState>
               )}
             </>
           )}
+          {stats.wordsPracticed === 0 && <EmptyState icon={Sprout}>{t("progressEmpty")}</EmptyState>}
         </section>
 
         <section aria-labelledby="fav-title" className="rounded-xl border border-border bg-card p-5">
@@ -136,6 +140,12 @@ export async function StudentProfile({
           </div>
           <a href={exportHref} download className={cn(buttonVariants({ variant: "outline" }))}><Download aria-hidden /> {t("dataExport")}</a>
         </section>
+
+        <form action={signOut} className="border-t border-border pt-6 sm:hidden">
+          <Button type="submit" variant="outline" className="w-full">
+            <LogOut aria-hidden /> {tc("signOut")}
+          </Button>
+        </form>
       </main>
     </StudentShell>
   );

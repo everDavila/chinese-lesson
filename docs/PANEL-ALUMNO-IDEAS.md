@@ -204,3 +204,34 @@ meta diaria, intereses, widget, notificación diaria y guardar progreso.
   (marketing sin datos).
 - **Pendiente de decidir:** simplificado o tradicional (hoy solo simplificado; el
   capítulo de pictogramas muestra formas tradicionales como ayuda).
+
+## Rediseño del espacio del alumno (2026-12-06)
+
+Sale de dos apps de referencia (una con Learn/Practice/Profile y otra de mazos).
+Se prototipó en un artifact y se pasó al código en las ramas `menu-inferior-movil`,
+`ejercicio-emparejar`, `ejercicio-tonos`, `panel-feedback` y `cierre-iteracion-1`.
+
+**Estructura actual**
+- Barra inferior de 4 pestañas (máximo cómodo: 5): Inicio, Aprende, Practicar, Perfil.
+  Punto rojo en Practicar si hay repaso (`getDueCount`). En un ejercicio la barra se oculta.
+- **Inicio:** racha, meta, «Continuar», repaso, sabidas / por repasar, enlace a difíciles.
+- **Aprende:** «Continuar», colecciones con barra de dominio, niveles HSK y, debajo, las lecturas de «Saber más».
+- **Practicar:** memoria y difíciles, seis ejercicios como fichas con hanzi, y la fuente
+  (HSK, frecuencia, radicales, temas) con barra de dominio.
+- **Perfil** (`/estudiante/perfil`): progreso, difíciles, favoritas, nivel HSK con proyección, exportar.
+
+**Ejercicios:** Estudiar, Tarjetas y Escribir (ya existían); Emparejar, Tonos y Escuchar (nuevos).
+Los tres nuevos usan el panel de feedback (`feedback-panel.tsx`) y repiten una vez lo fallado.
+Regla de repaso: Emparejar y Escuchar son reconocimiento con apoyo, más fáciles que la tarjeta,
+así que acertar NO sube el intervalo (solo marca «visto» y suma tiempo); fallar deja la palabra frágil.
+Tonos no toca el estado de las palabras (el tono no es reconocer): solo suma tiempo de sesión.
+
+**Descartado a propósito:** candados Pro, Comunidad, Podcast, topes de intentos.
+
+**Pendiente**
+- Iconos por tema (Lucide) con columna `icon` en `collections` y ficha tintada por grupo.
+- Dificultad por colección y hanzi ancla: no hay dato; decidir un campo en `collections`.
+- Mascota o ilustración para los estados vacíos (hoy, un icono en círculo tintado).
+- Consulta de Aprende y Practicar: traen las palabras de todas las colecciones para
+  contar el avance; si cargan lento, pasarla a una vista agregada en la base.
+- Nada se ha visto en navegador con sesión de alumno.
