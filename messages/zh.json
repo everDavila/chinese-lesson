@@ -1,5 +1,6 @@
 {
   "Common": {
+    "navLoading": "加载中…",
     "appName": "认识",
     "language": "界面语言",
     "signOut": "退出",

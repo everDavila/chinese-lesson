@@ -1,5 +1,6 @@
 {
   "Common": {
+    "navLoading": "Cargando…",
     "appName": "Renshi",
     "language": "Idioma de la interfaz",
     "signOut": "Salir",
