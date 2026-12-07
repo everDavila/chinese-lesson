@@ -237,4 +237,4 @@ Tonos no toca el estado de las palabras (el tono no es reconocer): solo suma tie
   de icono del admin está en la ficha de cada tema (`/admin/templates/<id>`).
 - Hanzi ancla por colección: descartado, el icono de cada tema cumple ese papel.
 - Mascota o ilustración para los estados vacíos (hoy, un icono en círculo tintado).
-- Nada se ha visto en navegador con sesión de alumno.
+- Probado en navegador con sesión de alumno (2026-12-07): todo bien.

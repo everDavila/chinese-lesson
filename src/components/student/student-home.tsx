@@ -6,6 +6,7 @@ import { Link } from "@/i18n/navigation";
 import { cn } from "@/lib/utils";
 import { DEFAULT_GOAL_MINUTES, GOAL_OPTIONS, type Streak } from "@/lib/student-progress";
 import type { ThemeProgress } from "@/lib/student-practice";
+import { Xiaomo } from "@/components/xiaomo";
 import { ContinueCard } from "./continue-card";
 import { DailyGoal } from "./daily-goal";
 import { ExerciseTiles } from "./exercise-tiles";
@@ -34,9 +35,12 @@ export async function StudentHome({
   return (
     <StudentShell name={name}>
       <main className="mx-auto flex w-full max-w-5xl flex-1 flex-col gap-8 px-4 py-8 sm:px-6">
-        <header>
-          <h1 className="text-3xl font-semibold">{t("greeting", { name })}</h1>
-          <p className="mt-1 text-muted-foreground">{t("intro")}</p>
+        <header className="flex items-center justify-between gap-4">
+          <div>
+            <h1 className="text-3xl font-semibold">{t("greeting", { name })}</h1>
+            <p className="mt-1 text-muted-foreground">{t("intro")}</p>
+          </div>
+          <Xiaomo pose="greeting" size={96} motion="greet" priority className="shrink-0" />
         </header>
 
         <div className="grid gap-4 md:grid-cols-2">
