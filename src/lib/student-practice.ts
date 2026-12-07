@@ -4,6 +4,7 @@ import type { Skill } from "@/actions/student";
 import { allPages } from "./in-chunks";
 import { resolveThemeIcon, type ThemeIconName } from "./theme-icons.ts";
 import { difficultyOf, isFrequencyCollection, isRadicalCollection, parseAmount, parseSource, pickForPractice, pickNew, themeGroup, type Difficulty, type PickState, type ThemeGroup } from "./practice-pick";
+import { memo } from "./memo";
 import { createClient } from "./supabase/server";
 
 // Material de práctica del alumno: el del sistema (niveles HSK y temas). El
@@ -65,7 +66,11 @@ export type FrequencyBlock = { id: string; title: string; words: number };
 export const listFrequencyBlocks = () => listBlocks("Alta frecuencia%");
 export const listRadicalBlocks = () => listBlocks("Radicales%");
 
-async function listBlocks(titlePattern: string): Promise<FrequencyBlock[]> {
+const CATALOG_TTL = 10 * 60 * 1000;
+
+const listBlocks = (titlePattern: string): Promise<FrequencyBlock[]> => memo(`blocks:${titlePattern}`, CATALOG_TTL, () => loadBlocks(titlePattern));
+
+async function loadBlocks(titlePattern: string): Promise<FrequencyBlock[]> {
   const supabase = await createClient();
   const { data, error } = await supabase
     .from("collections")
