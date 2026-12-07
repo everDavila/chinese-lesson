@@ -1037,7 +1037,10 @@ puntos no es tocable (16 px). Sin migración.
 - **NO probado:** contraste con herramienta, la portada en un celular real, recorridos
   de Playwright (no se buscó si alguno depende de los textos de la portada), `/en` y `/zh`
   a ojo.
-- **Estado:** rama en local y subida; sin PR ni despliegue.
+- **Estado (corregido):** integrada en `master` por el PR #12 (`82b68bd`); la fila de
+  `TRABAJO-EN-CURSO.md` salió con el PR #16. En producción desde el 2026-12-07; solo se
+  comprobó el texto «Meta de hoy» en `/es`, no el aspecto en claro/oscuro ni `/en` y `/zh`.
+  Ramas y worktree de la tarea, borrados.
 
 ## 2026-12-07 · Xiaomo, la mascota, entra en Renshi
 
