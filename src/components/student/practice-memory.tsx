@@ -1,7 +1,7 @@
 import { RotateCcw } from "lucide-react";
 import { getTranslations } from "next-intl/server";
 import { buttonVariants } from "@/components/ui/button";
-import { Xiaomo } from "@/components/xiaomo";
+import { Xiaomo } from "@/components/mascot";
 import { Link } from "@/i18n/navigation";
 import type { DueWord, StudentStats } from "@/lib/student-stats";
 import { cn } from "@/lib/utils";
@@ -20,7 +20,7 @@ export async function PracticeMemory({ stats, dueCards, dueWrite }: { stats: Stu
   if (due === 0) {
     return (
       <section aria-labelledby="memory-title" className="flex flex-wrap items-center gap-x-5 gap-y-2 rounded-2xl border border-border bg-card p-5">
-        <Xiaomo pose="happy" size={72} motion="appear" className="shrink-0" />
+        <Xiaomo expression="happy" size={72} animation="appear" className="shrink-0" />
         <div className="min-w-48 flex-1">
           <h2 id="memory-title" className="font-display text-lg font-semibold">{t("reviewUpToDate")}</h2>
           <p className="text-sm text-muted-foreground">{t("reviewNone")}</p>
@@ -32,7 +32,7 @@ export async function PracticeMemory({ stats, dueCards, dueWrite }: { stats: Stu
 
   return (
     <section aria-labelledby="memory-title" className="flex flex-wrap items-center gap-x-6 gap-y-4 rounded-2xl border border-primary/35 border-l-[5px] border-l-primary bg-linear-to-r from-primary/15 to-card to-65% p-5">
-      <Xiaomo pose="encouraging" size={80} motion="appear" className="shrink-0" />
+      <Xiaomo expression="encouraging" size={80} animation="appear" className="shrink-0" />
       <dl className="flex gap-5">
         <div>
           <dd className="text-4xl leading-none font-semibold tabular-nums">{due}</dd>

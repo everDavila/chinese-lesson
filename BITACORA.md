@@ -1391,3 +1391,16 @@ pantalla de inicio). Carga y error quedan pospuestos (exigen límites de ruta nu
   archivo, `src/app/[locale]/estudiante/page.tsx` (el vacío de `/estudiante` con Xiaomo). Sin resolver todavía.
 - **Pendiente:** resolver ese conflicto (fusionar `master` en `xiaomo-lab` o rebasar) y volver a correr las pruebas antes
   de fusionar #31; esta entrada está solo en local, sin push.
+
+---
+
+## 2026-12-07 — Xiaomo: #31 al día con `master`
+
+Se fusionó `master` en `xiaomo-lab` (sin conflictos de texto). Una incompatibilidad real: `master` trajo
+`practice-memory.tsx` («Hoy te toca», #30) usando el componente antiguo `@/components/xiaomo` (props `pose`/`motion`), que
+`xiaomo-lab` había unificado en `@/components/mascot`. Se migró a `<Xiaomo expression animation>` con las mismas poses y
+tamaños; el resultado visual es el mismo. Probado tras la fusión: `tsc`, `eslint`, `next build`, 169 unitarias, 46 de
+Playwright en Chromium y 46 en WebKit.
+- **Decisión pendiente:** `master` añadió cuatro ejercicios objetivos con `FeedbackPanel` (`pinyin-game`, `order-game`,
+  `cloze-game`, `choose-game`; `grammar-game` se autocorrige con respuesta modelo, no es objetivo). No llevan la prop
+  `xiaomo`, así que no muestran `practice.correct/incorrect`. No se tocó: es una integración nueva que decide Ever.
