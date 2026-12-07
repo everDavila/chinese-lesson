@@ -1,4 +1,4 @@
-import { Check, X } from "lucide-react";
+import { ArrowLeft, Check, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 
@@ -18,12 +18,17 @@ export function FeedbackPanel({
   title,
   actionLabel,
   onAction,
+  onBack,
+  backLabel,
   children,
 }: {
   result: keyof typeof STYLE;
   title: string;
   actionLabel: string;
   onAction: () => void;
+  /** Volver a la pregunta anterior, si la hay (con su nombre accesible). */
+  onBack?: () => void;
+  backLabel?: string;
   children?: React.ReactNode;
 }) {
   const s = STYLE[result];
@@ -39,7 +44,14 @@ export function FeedbackPanel({
             {children && <div className="max-h-[40vh] overflow-y-auto">{children}</div>}
           </div>
         </div>
-        <Button size="lg" className="w-full" onClick={onAction}>{actionLabel}</Button>
+        <div className="flex gap-2">
+          {onBack && (
+            <Button variant="outline" size="icon-lg" aria-label={backLabel} onClick={onBack}>
+              <ArrowLeft />
+            </Button>
+          )}
+          <Button size="lg" className="flex-1" onClick={onAction}>{actionLabel}</Button>
+        </div>
       </div>
     </div>
   );

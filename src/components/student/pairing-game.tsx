@@ -37,7 +37,11 @@ export function PairingGame({ lesson, signedIn = false }: { lesson: Lesson; sign
   );
   const rounds = useMemo(() => buildRounds(cards), [cards]);
   const seed = useMemo(() => seedFrom(cards.map((c) => c.id).join(",")), [cards]);
-  const layouts = useMemo(() => rounds.map((r, i) => layoutRound(r, seededRng(seed + i))), [rounds, seed]);
+  // Si al final quedan palabras con fallos, se suma una ronda de repaso con solo ellas (sin contar de nuevo los fallos).
+  const [retryRound, setRetryRound] = useState<PairCard[] | null>(null);
+  const allRounds = useMemo(() => (retryRound ? [...rounds, retryRound] : rounds), [rounds, retryRound]);
+  const layouts = useMemo(() => allRounds.map((r, i) => layoutRound(r, seededRng(seed + i))), [allRounds, seed]);
+  const [showPinyin, setShowPinyin] = useState(false);
 
   const [roundIndex, setRoundIndex] = useState(0);
   const [pick, setPick] = useState<Pick>(null);
@@ -62,10 +66,11 @@ export function PairingGame({ lesson, signedIn = false }: { lesson: Lesson; sign
     );
   }
 
-  const round = rounds[roundIndex];
+  const round = allRounds[roundIndex];
   const { left, right } = layouts[roundIndex];
+  const isRetry = roundIndex >= rounds.length;
   const done = round.every((c) => matched.has(c.id));
-  const lastRound = roundIndex === rounds.length - 1;
+  const lastRound = roundIndex === allRounds.length - 1;
   const total = rounds.reduce((n, r) => n + r.length, 0);
   const roundSlips = round.filter((c) => mistakes[c.id]).length;
   const roundMistakes = round.reduce((n, c) => n + (mistakes[c.id] ?? 0), 0);
@@ -73,7 +78,7 @@ export function PairingGame({ lesson, signedIn = false }: { lesson: Lesson; sign
 
   // Lo que se guarda al emparejar una palabra: ver comentario del archivo.
   const save = (card: PairCard, wrong: number) => {
-    if (!signedIn || card.id.startsWith("n")) return;
+    if (!signedIn || card.id.startsWith("n") || isRetry) return;
     sessionId.current ??= crypto.randomUUID();
     if (wrong === 0) {
       void markStudied({ sessionId: sessionId.current, senseId: card.id, activeMs: activeMs() });
@@ -106,7 +111,7 @@ export function PairingGame({ lesson, signedIn = false }: { lesson: Lesson; sign
       const found = round.find((c) => c.id === result.matched);
       if (found) save(found, mistakes[found.id] ?? 0);
     } else if (result.mistake) {
-      setMistakes({ ...mistakes, [result.mistake]: (mistakes[result.mistake] ?? 0) + 1 });
+      if (!isRetry) setMistakes({ ...mistakes, [result.mistake]: (mistakes[result.mistake] ?? 0) + 1 });
       setWrongId(card.id);
       clearTimeout(wrongTimer.current);
       wrongTimer.current = setTimeout(() => setWrongId(null), 700);
@@ -114,6 +119,19 @@ export function PairingGame({ lesson, signedIn = false }: { lesson: Lesson; sign
   };
 
   const next = () => {
+    if (lastRound && !isRetry) {
+      const slips = cards.filter((c) => mistakes[c.id]);
+      if (slips.length > 0) {
+        // Una ronda necesita al menos dos pares: con un solo fallo se le suma otra palabra de la sesión.
+        const filler = slips.length < 2 ? cards.find((c) => !mistakes[c.id] && rounds.flat().some((r) => r.id === c.id)) : undefined;
+        const retry = filler ? [...slips, filler] : slips;
+        setRetryRound(retry);
+        setMatched(new Set([...matched].filter((id) => !retry.some((c) => c.id === id))));
+        setRoundIndex(roundIndex + 1);
+        setPick(null);
+        return;
+      }
+    }
     if (lastRound) {
       setFinished(true);
       return;
@@ -161,7 +179,14 @@ export function PairingGame({ lesson, signedIn = false }: { lesson: Lesson; sign
             className={cn(tile, state(side, card), side === "left" ? "font-hanzi text-2xl" : "text-base")}
           >
             {matched.has(card.id) && <Check className="mr-2 size-4 shrink-0" aria-hidden />}
-            {side === "left" ? card.hanzi : card.meaning}
+            {side === "left" ? (
+              <span className="flex flex-col items-center leading-tight">
+                {showPinyin && card.pinyin && <ToneText pinyin={card.pinyin} colored className="text-sm" />}
+                {card.hanzi}
+              </span>
+            ) : (
+              card.meaning
+            )}
           </button>
         </li>
       ))}
@@ -178,12 +203,13 @@ export function PairingGame({ lesson, signedIn = false }: { lesson: Lesson; sign
             <div className="h-full bg-primary transition-[width]" style={{ width: `${(cards.filter((c) => matched.has(c.id)).length / total) * 100}%` }} />
           </div>
         </div>
-        <span className="text-sm tabular-nums text-muted-foreground">{roundIndex + 1} / {rounds.length}</span>
+        <span className="text-sm tabular-nums text-muted-foreground">{roundIndex + 1} / {allRounds.length}</span>
+        <Button variant={showPinyin ? "secondary" : "outline"} aria-pressed={showPinyin} onClick={() => setShowPinyin(!showPinyin)}>Pinyin</Button>
       </header>
       <main className="mx-auto flex w-full max-w-2xl flex-1 flex-col gap-4 overflow-y-auto px-4 pb-4 sm:px-6">
         <h1 className="sr-only">Empareja cada palabra con su significado</h1>
         <p className="text-sm text-muted-foreground" aria-live="polite">
-          {done ? "Ronda completa." : "Toca una palabra y luego su significado."}
+          {done ? "Ronda completa." : isRetry ? "Repaso de las que fallaste: toca una palabra y luego su significado." : "Toca una palabra y luego su significado."}
         </p>
         <div className="grid grid-cols-2 gap-3">
           {column("left", left)}
@@ -192,9 +218,9 @@ export function PairingGame({ lesson, signedIn = false }: { lesson: Lesson; sign
       </main>
       {done ? (
         <FeedbackPanel
-          result={roundMistakes === 0 ? "right" : "neutral"}
-          title={roundMistakes === 0 ? "¡Ronda sin fallos!" : `Ronda completa · ${round.length - roundSlips} de ${round.length} a la primera`}
-          actionLabel={lastRound ? "Terminar" : "Siguiente ronda"}
+          result={isRetry || roundMistakes === 0 ? "right" : "neutral"}
+          title={isRetry ? "Repaso de fallos completo" : roundMistakes === 0 ? "¡Ronda sin fallos!" : `Ronda completa · ${round.length - roundSlips} de ${round.length} a la primera`}
+          actionLabel={lastRound && (isRetry || !cards.some((c) => mistakes[c.id])) ? "Terminar" : lastRound ? "Repasar los fallos" : "Siguiente ronda"}
           onAction={next}
         >
           <ul className="flex flex-col gap-1.5">
@@ -212,7 +238,7 @@ export function PairingGame({ lesson, signedIn = false }: { lesson: Lesson; sign
       ) : (
         <div className="sticky bottom-0 z-10 border-t border-border bg-background/95 backdrop-blur">
           <div className="mx-auto flex max-w-3xl items-center px-4 py-3 sm:px-6">
-            <Button size="lg" className="flex-1" disabled>{lastRound ? "Terminar" : "Siguiente ronda"}</Button>
+            <Button size="lg" className="flex-1" disabled>Siguiente ronda</Button>
           </div>
         </div>
       )}

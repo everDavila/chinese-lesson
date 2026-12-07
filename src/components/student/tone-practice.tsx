@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
-import { Volume2, VolumeX } from "lucide-react";
+import { ArrowLeft, Volume2, VolumeX } from "lucide-react";
 import { recordSessionTime } from "@/actions/student";
 import { Button, buttonVariants } from "@/components/ui/button";
 import { Link } from "@/i18n/navigation";
@@ -9,20 +9,24 @@ import type { Lesson } from "@/lib/lesson-types";
 import { speakChinese } from "@/lib/speech";
 import { allRight, gradeTones, toneItem, TONES, type Tone, type ToneItem } from "@/lib/tone-quiz";
 import { cn } from "@/lib/utils";
-import { muteStore } from "./ficha-estudio";
 import { FeedbackPanel } from "./feedback-panel";
+import { muteStore } from "./ficha-estudio";
+import { prefsStore } from "./student-store";
 import { ToneCurve } from "./tone-curves";
 import { TONE_COLOR, ToneText } from "./tone-text";
 import { usePracticeClock } from "./use-practice-clock";
 
 // Ejercicio «Tonos»: se oye la palabra (con su significado como pista) y se
-// elige el tono de cada sílaba sobre el pinyin sin marcas. Al comprobar se ve la
-// palabra con su pinyin coloreado. No guarda avance por palabra: el tono no es lo
-// mismo que reconocer la palabra, y mezclarlos movería el repaso sin motivo.
-// Solo suma tiempo a la sesión (racha y meta). Texto en español mientras sea
-// piloto, como los otros ejercicios.
+// elige el tono de cada sílaba sobre el pinyin sin marcas. Palabras de una sola
+// sílaba se corrigen al tocar; las demás con «Comprobar». Al corregir sube un
+// panel con la palabra y su pinyin coloreado, y se puede volver a las ya
+// contestadas. Cada palabra fallada vuelve una vez al final de la sesión. No
+// guarda avance por palabra: el tono no es lo mismo que reconocer la palabra, y
+// mezclarlos movería el repaso sin motivo. Solo suma tiempo a la sesión (racha y
+// meta). Texto en español mientras sea piloto, como los otros ejercicios.
 
 const NAME: Record<Tone, string> = { 1: "primero, plano", 2: "segundo, sube", 3: "tercero, baja y sube", 4: "cuarto, baja", 5: "neutro" };
+const RATES = [0.6, 0.8, 1] as const;
 
 export function TonePractice({ lesson, signedIn = false }: { lesson: Lesson; signedIn?: boolean }) {
   const items = useMemo<ToneItem[]>(
@@ -34,17 +38,20 @@ export function TonePractice({ lesson, signedIn = false }: { lesson: Lesson; sig
       }),
     [lesson],
   );
+  // La cola crece: lo fallado se añade una vez al final. `done` guarda lo contestado de cada posición.
+  const [queue, setQueue] = useState<ToneItem[]>(items);
   const [index, setIndex] = useState(0);
   const [given, setGiven] = useState<(Tone | null)[]>([]);
-  const [checked, setChecked] = useState(false);
-  const [missed, setMissed] = useState<ToneItem[]>([]);
+  const [done, setDone] = useState<Readonly<Record<number, (Tone | null)[]>>>({});
+  const [firstMisses, setFirstMisses] = useState<ToneItem[]>([]);
   const [finished, setFinished] = useState(false);
   const muted = useSyncExternalStore(muteStore.subscribe, muteStore.snapshot, muteStore.serverSnapshot);
+  const prefs = useSyncExternalStore(prefsStore.subscribe, prefsStore.snapshot, prefsStore.serverSnapshot);
   const sessionId = useRef<string | null>(null);
   const saves = useRef<Promise<unknown>>(Promise.resolve());
   const { touch, activeMs } = usePracticeClock(() => {});
 
-  const item = items[index] as ToneItem | undefined;
+  const item = queue[index] as ToneItem | undefined;
 
   // Al entrar en la palabra suena sola; la pausa evita que suene a medias si se pasa rápido.
   useEffect(() => {
@@ -63,8 +70,9 @@ export function TonePractice({ lesson, signedIn = false }: { lesson: Lesson; sig
     );
   }
 
-  const count = items.length;
-  const current = given.length === item.answer.length ? given : item.answer.map(() => null);
+  const count = queue.length;
+  const checked = index in done;
+  const current = checked ? done[index] : given.length === item.answer.length ? given : item.answer.map(() => null);
   const grade = gradeTones(item.answer, current);
   const ready = current.every((t) => t !== null);
 
@@ -72,17 +80,16 @@ export function TonePractice({ lesson, signedIn = false }: { lesson: Lesson; sig
     if (!muted && typeof window !== "undefined") window.speechSynthesis?.cancel();
     muteStore.set(!muted);
   };
+  const cycleRate = () => prefsStore.set({ ...prefs, audioRate: RATES[(RATES.indexOf(prefs.audioRate) + 1) % RATES.length] });
 
-  const choose = (syllable: number, tone: Tone) => {
-    if (checked) return;
+  const check = (answers: (Tone | null)[]) => {
     touch();
-    setGiven(current.map((t, i) => (i === syllable ? tone : t)));
-  };
-
-  const check = () => {
-    touch();
-    setChecked(true);
-    if (!allRight(grade)) setMissed([...missed, item]);
+    setDone({ ...done, [index]: answers });
+    // La primera vez que falla una palabra vuelve al final; la repetición no vuelve a añadirse.
+    if (!allRight(gradeTones(item.answer, answers)) && !firstMisses.some((m) => m.id === item.id)) {
+      setFirstMisses([...firstMisses, item]);
+      setQueue([...queue, item]);
+    }
     if (signedIn) {
       sessionId.current ??= crypto.randomUUID();
       const input = { sessionId: sessionId.current, activeMs: activeMs() };
@@ -90,28 +97,34 @@ export function TonePractice({ lesson, signedIn = false }: { lesson: Lesson; sig
     }
   };
 
-  const next = () => {
+  const choose = (syllable: number, tone: Tone) => {
+    if (checked) return;
     touch();
-    if (index === count - 1) {
-      setFinished(true);
-      return;
-    }
-    setIndex(index + 1);
-    setGiven([]);
-    setChecked(false);
+    const answers = current.map((t, i) => (i === syllable ? tone : t));
+    setGiven(answers);
+    // Una sola sílaba: no hay nada más que decidir.
+    if (item.syllables.length === 1) check(answers);
   };
 
+  const go = (to: number) => {
+    touch();
+    setIndex(to);
+    setGiven([]);
+  };
+  const next = () => (index === count - 1 ? setFinished(true) : go(index + 1));
+
   if (finished) {
+    const total = items.length;
     return (
       <main className="mx-auto flex w-full max-w-xl flex-1 flex-col items-center justify-center gap-6 px-4 py-16 text-center">
         <h1 className="text-3xl font-semibold">¡Listo!</h1>
         <p className="text-muted-foreground">
-          {count - missed.length} de {count} con todos los tonos bien.
-          {missed.length > 0 ? " Estas conviene volver a oírlas:" : ""}
+          {total - firstMisses.length} de {total} con todos los tonos bien a la primera.
+          {firstMisses.length > 0 ? " Estas conviene volver a oírlas:" : ""}
         </p>
-        {missed.length > 0 && (
+        {firstMisses.length > 0 && (
           <ul className="flex flex-wrap justify-center gap-x-6 gap-y-2">
-            {missed.map((m) => (
+            {firstMisses.map((m) => (
               <li key={m.id} className="flex flex-col items-center">
                 <span lang="zh-Hans" className="font-hanzi text-3xl">{m.hanzi}</span>
                 <ToneText pinyin={m.pinyin} colored className="text-sm" />
@@ -127,9 +140,10 @@ export function TonePractice({ lesson, signedIn = false }: { lesson: Lesson; sig
     );
   }
 
+  const isRetry = queue.slice(0, index).some((q) => q.id === item.id);
   return (
     <div className="flex min-h-0 flex-1 flex-col">
-      <header className="flex items-center gap-3 px-4 py-3 sm:px-6">
+      <header className="flex items-center gap-2 px-4 py-3 sm:px-6">
         <Link href="/estudiante" className={cn(buttonVariants({ variant: "ghost" }))}>Salir</Link>
         <div className="flex min-w-0 flex-1 flex-col gap-1">
           <p className="truncate text-center text-sm text-muted-foreground">{lesson.title}</p>
@@ -140,6 +154,9 @@ export function TonePractice({ lesson, signedIn = false }: { lesson: Lesson; sig
         <span className="text-sm tabular-nums text-muted-foreground">{index + 1} / {count}</span>
         <Button variant="outline" size="icon" aria-label="Escuchar la palabra" onClick={() => speakChinese(item.hanzi)}>
           <Volume2 />
+        </Button>
+        <Button variant="outline" aria-label={`Velocidad de la voz: ${prefs.audioRate}. Cambiar`} onClick={cycleRate} className="tabular-nums">
+          {prefs.audioRate}x
         </Button>
         <Button
           variant={muted ? "outline" : "secondary"}
@@ -153,7 +170,8 @@ export function TonePractice({ lesson, signedIn = false }: { lesson: Lesson; sig
       <main className="mx-auto flex w-full max-w-2xl flex-1 flex-col gap-6 overflow-y-auto px-4 pb-4 sm:px-6">
         <h1 className="sr-only">Elige el tono de cada sílaba</h1>
         <div className="flex flex-col items-center gap-2 pt-4 text-center">
-          {!checked && <p className="text-sm text-muted-foreground">Escucha y elige el tono de cada sílaba.</p>}
+          {isRetry && !checked && <p className="text-sm font-medium text-primary">Otra vez, la fallaste antes</p>}
+          {!checked && !isRetry && <p className="text-sm text-muted-foreground">Escucha y elige el tono de cada sílaba.</p>}
           <p className="text-lg">{item.meaning}</p>
         </div>
 
@@ -190,7 +208,6 @@ export function TonePractice({ lesson, signedIn = false }: { lesson: Lesson; sig
             </fieldset>
           ))}
         </div>
-
       </main>
       {checked ? (
         <FeedbackPanel
@@ -198,15 +215,24 @@ export function TonePractice({ lesson, signedIn = false }: { lesson: Lesson; sig
           title={allRight(grade) ? "¡Bien!" : `${grade.filter(Boolean).length} de ${grade.length} sílabas bien`}
           actionLabel={index === count - 1 ? "Terminar" : "Siguiente palabra"}
           onAction={next}
+          onBack={index > 0 ? () => go(index - 1) : undefined}
+          backLabel="Palabra anterior"
         >
           <p lang="zh-Hans" className="font-hanzi text-3xl">{item.hanzi}</p>
           <ToneText pinyin={item.pinyin} colored className="text-xl" />
-          {!allRight(grade) && <p className="mt-1 text-sm text-muted-foreground">El tono correcto de cada sílaba está marcado arriba.</p>}
+          {!allRight(grade) && <p className="mt-1 text-sm text-muted-foreground">El tono correcto de cada sílaba está marcado arriba. Esta vuelve al final.</p>}
         </FeedbackPanel>
       ) : (
         <div className="sticky bottom-0 z-10 border-t border-border bg-background/95 backdrop-blur">
-          <div className="mx-auto flex max-w-3xl items-center px-4 py-3 sm:px-6">
-            <Button size="lg" className="flex-1" onClick={check} disabled={!ready}>Comprobar</Button>
+          <div className="mx-auto flex max-w-3xl items-center gap-2 px-4 py-3 sm:px-6">
+            {index > 0 && (
+              <Button variant="outline" size="icon-lg" aria-label="Palabra anterior" onClick={() => go(index - 1)}>
+                <ArrowLeft />
+              </Button>
+            )}
+            <Button size="lg" className="flex-1" onClick={() => check(current)} disabled={!ready || item.syllables.length === 1}>
+              {item.syllables.length === 1 ? "Elige un tono" : "Comprobar"}
+            </Button>
           </div>
         </div>
       )}
