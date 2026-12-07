@@ -528,14 +528,16 @@
         "title": "Escritura",
         "summary": "El alumno traza el carácter con el dedo: calcando o de memoria, con tres niveles de tolerancia.",
         "history": {
-          "start": "Primera prueba: el alumno traza con el dedo, calcando o de memoria, con tres niveles de tolerancia."
+          "start": "Primera prueba: el alumno traza con el dedo, calcando o de memoria, con tres niveles de tolerancia.",
+          "app": "Trazar con el dedo pasa a Practicar como el ejercicio «Escribir»."
         }
       },
       "gramatica": {
         "title": "Gramática",
         "summary": "Armar frases con 12 puntos de gramática de HSK 1, con un modo para proyectar en clase.",
         "history": {
-          "start": "Piloto: armar frases con 12 puntos de gramática de HSK 1, con consignas y un modo para proyectar en clase."
+          "start": "Piloto: armar frases con 12 puntos de gramática de HSK 1, con consignas y un modo para proyectar en clase.",
+          "app": "Armar frases pasa a Practicar como el ejercicio «Ordenar». Los 12 puntos de gramática y el modo para proyectar siguen solo aquí."
         }
       },
       "tinta": {
@@ -603,7 +605,8 @@
         "title": "Emparejar hanzi y pinyin",
         "summary": "Arrastrar o tocar cada ficha de hanzi al hueco de su pinyin, en tandas de 6, con corrección al enviar.",
         "history": {
-          "start": "Primer piloto: dos páginas de 6 palabras de HSK 1, arrastre con dedo o ratón y alternativa de tocar ficha y hueco (también con teclado). Sin homófonos en la misma tanda. Sin base de datos."
+          "start": "Primer piloto: dos páginas de 6 palabras de HSK 1, arrastre con dedo o ratón y alternativa de tocar ficha y hueco (también con teclado). Sin homófonos en la misma tanda. Sin base de datos.",
+          "app": "Pasa a Practicar como el ejercicio «Emparejar»: rondas de cinco, con panel de feedback y lo fallado vuelve al final."
         }
       },
       "quiz": {
@@ -611,21 +614,24 @@
         "summary": "Elegir entre cuatro y verdadero o falso en una misma ronda, con puntos por rapidez y repaso de los fallos.",
         "history": {
           "start": "Primer piloto: 10 preguntas de HSK 1 que mezclan elegir y verdadero o falso, con tiempo, puntos y una ronda solo con los fallos. Sin base de datos.",
-          "contexto": "Tres modos (reconocer, tonos y escuchar) con HSK 1 a 3. Al revelar: la palabra con audio, su significado y una frase corta de su nivel. Temporizador con color y segundos."
+          "contexto": "Tres modos (reconocer, tonos y escuchar) con HSK 1 a 3. Al revelar: la palabra con audio, su significado y una frase corta de su nivel. Temporizador con color y segundos.",
+          "app": "Pasa a Practicar como los ejercicios «Elegir», «Tonos» y «Escuchar», con el mismo panel de feedback."
         }
       },
       "tarjetas": {
         "title": "Tarjetas del alumno, versión nueva",
         "summary": "Estudiar: ver la palabra con todo su contexto y pasar. Repasar: recordar y valorar solo en el reverso. Escribir: casillas bloqueadas con aviso y un OK grande que pasa solo.",
         "history": {
-          "start": "Primer prototipo: modo Estudiar (sin valorar) separado de Repasar, etiquetas «Aún no la sé / Difícil / Bien / Lo sé» y feedback grande al terminar de escribir."
+          "start": "Primer prototipo: modo Estudiar (sin valorar) separado de Repasar, etiquetas «Aún no la sé / Difícil / Bien / Lo sé» y feedback grande al terminar de escribir.",
+          "app": "Pasa a Practicar como «Estudiar» (la ficha de palabras nuevas, sin valorar) y «Tarjetas» (recordar y valorar)."
         }
       },
       "estudiante": {
         "title": "Tarjeta del alumno",
         "summary": "Practicar la palabra trazo a trazo, valorar cómo te fue y ver la ficha, sin cuenta: el avance queda en el dispositivo.",
         "history": {
-          "start": "Primer piloto: frente con casillas de trazos (con guía, sin guía o aleatorio), valoración de 1 a 4 y reverso con la ficha. El avance se guarda solo en este dispositivo."
+          "start": "Primer piloto: frente con casillas de trazos (con guía, sin guía o aleatorio), valoración de 1 a 4 y reverso con la ficha. El avance se guarda solo en este dispositivo.",
+          "app": "La práctica de trazos y la valoración pasan a Practicar como «Escribir»; el avance ya se guarda en la cuenta."
         }
       }
     },

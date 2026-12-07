@@ -528,14 +528,16 @@
         "title": "Writing",
         "summary": "Students trace the character with a finger: tracing or from memory, with three tolerance levels.",
         "history": {
-          "start": "First test: students trace with a finger, tracing or from memory, with three tolerance levels."
+          "start": "First test: students trace with a finger, tracing or from memory, with three tolerance levels.",
+          "app": "Tracing with the finger moves to Practice as the “Write” exercise."
         }
       },
       "gramatica": {
         "title": "Grammar",
         "summary": "Build sentences with 12 HSK 1 grammar points, with a mode to project in class.",
         "history": {
-          "start": "Pilot: build sentences with 12 HSK 1 grammar points, with prompts and a mode to project in class."
+          "start": "Pilot: build sentences with 12 HSK 1 grammar points, with prompts and a mode to project in class.",
+          "app": "Building sentences moves to Practice as the “Order” exercise. The 12 grammar points and the projector mode stay here only."
         }
       },
       "tinta": {
@@ -603,7 +605,8 @@
         "title": "Match hanzi and pinyin",
         "summary": "Drag or tap each hanzi tile into the slot of its pinyin, in batches of 6, graded on submit.",
         "history": {
-          "start": "First pilot: two pages of 6 HSK 1 words, drag with finger or mouse, or tap a tile then a slot (keyboard works too). No homophones in the same batch. No database."
+          "start": "First pilot: two pages of 6 HSK 1 words, drag with finger or mouse, or tap a tile then a slot (keyboard works too). No homophones in the same batch. No database.",
+          "app": "Moves to Practice as the “Match” exercise: rounds of five, a feedback panel, and mistakes come back at the end."
         }
       },
       "quiz": {
@@ -611,21 +614,24 @@
         "summary": "Multiple choice and true or false in the same round, with speed-based points and a retry of your mistakes.",
         "history": {
           "start": "First pilot: 10 HSK 1 questions mixing multiple choice and true or false, with a timer, points and a round of only your mistakes. No database.",
-          "contexto": "Three modes (recognise, tones and listen) with HSK 1 to 3. On reveal: the word with audio, its meaning and a short sentence at its level. Timer with colour and seconds."
+          "contexto": "Three modes (recognise, tones and listen) with HSK 1 to 3. On reveal: the word with audio, its meaning and a short sentence at its level. Timer with colour and seconds.",
+          "app": "Moves to Practice as the “Choose”, “Tones” and “Listen” exercises, with the same feedback panel."
         }
       },
       "tarjetas": {
         "title": "Student cards, new version",
         "summary": "Study: see the word with its context and move on. Review: recall and rate only on the back. Write: locked cells with a hint and a big OK that moves on by itself.",
         "history": {
-          "start": "First prototype: Study mode (no rating) separate from Review, labels 'Not yet / Hard / Good / I know it' and big feedback when you finish writing."
+          "start": "First prototype: Study mode (no rating) separate from Review, labels 'Not yet / Hard / Good / I know it' and big feedback when you finish writing.",
+          "app": "Moves to Practice as “Study” (the new-word sheet, no rating) and “Cards” (recall and rate)."
         }
       },
       "estudiante": {
         "title": "Student card",
         "summary": "Practice the word stroke by stroke, rate how it went and open the full card, no account: progress stays on the device.",
         "history": {
-          "start": "First pilot: front with stroke cells (guided, unguided or random), a 1–4 rating and the full card on the back. Progress is saved only on this device."
+          "start": "First pilot: front with stroke cells (guided, unguided or random), a 1–4 rating and the full card on the back. Progress is saved only on this device.",
+          "app": "Stroke practice and rating move to Practice as “Write”; progress is now saved to the account."
         }
       }
     },
