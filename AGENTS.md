@@ -108,10 +108,11 @@ sello 墨.
   - **Piloto, segunda tanda:** `word.culture` dentro de la nota cultural de `CardBack` (prop
     `mascot`, solo pantallas del alumno; nunca en la presentación): `discovering` 64 px, `appear`,
     una vez por tarjeta. `practice.correct/incorrect` en `FeedbackPanel` (prop `xiaomo`, solo Escuchar,
-    Emparejar y Tonos): `happy`/`encouraging` 64 px, cooldown de 15 s; nunca con las autoevaluaciones.
+    Emparejar, Tonos, Pinyin, Ordenar, Completar y Elegir; «Casi: el tono» es `incorrect`): `happy`/`encouraging` 64 px, cooldown de 15 s; nunca con las autoevaluaciones.
     Estados vacíos: un solo `EmptyState` (`src/components/empty-state.tsx`; `role` alumno → `neutral`,
     docente → `explaining`, quietos, sin mensaje propio) y `Empty mascot` en el panel docente. Banco
-    de pruebas: `?p=cultura|vacio-alumno|vacio-docente` y los `FeedbackPanel` de `parejas|oir|tonos`.
+    de pruebas: `?p=cultura|vacio-alumno|vacio-docente` y los `FeedbackPanel` de `parejas|oir|tonos|pinyin|ordenar|completar|elegir` (los cuatro últimos con
+    datos fijos de `src/lib/xiaomo-bench-sample.ts`, sin base de datos).
   - Otros motores: `npx playwright install firefox webkit` (una vez), luego
     `npm run test:xiaomo:webkit` / `:firefox`. WebKit pasa las 38. En esta máquina
     (macOS Darwin 27, Firefox 157 de Playwright) Firefox no arranca: «Could not find

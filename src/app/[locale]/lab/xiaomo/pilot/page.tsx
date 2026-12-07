@@ -5,17 +5,27 @@ import { setRequestLocale } from "next-intl/server";
 import { EmptyState } from "@/components/empty-state";
 import { Empty } from "@/components/manage/shell";
 import { CardBack } from "@/components/present/card-back";
+import { ChooseGame } from "@/components/student/choose-game";
+import { ClozeGame } from "@/components/student/cloze-game";
 import { ListeningGame } from "@/components/student/listening-game";
+import { OrderGame } from "@/components/student/order-game";
 import { PairingGame } from "@/components/student/pairing-game";
+import { PinyinGame } from "@/components/student/pinyin-game";
 import { StudyCard } from "@/components/student/study-card";
 import { StudySheet } from "@/components/student/study-sheet";
 import { TonePractice } from "@/components/student/tone-practice";
 import { getDemoLesson } from "@/lib/demo-lesson";
+import { buildQuestions as buildOrderQuestions } from "@/lib/order";
+import { BENCH_LEXICON, BENCH_WORDS, benchLesson } from "@/lib/xiaomo-bench-sample";
 
 // Banco de pruebas del piloto v0.9: las pantallas REALES de práctica con la lección de
 // ejemplo y sin sesión (signedIn = false: no guardan nada ni llaman a la base). Sirve para
 // ver y probar la pantalla de resultados con Xiaomo sin necesitar una cuenta de alumno.
 // ?p=tarjeta | ficha | parejas | oir | tonos | cultura | vacio-alumno | vacio-docente
+//   | pinyin | ordenar | completar | elegir
+// pinyin, ordenar, completar y elegir son los otros cuatro ejercicios objetivos: usan los
+// componentes reales con datos de ejemplo fijos (src/lib/xiaomo-bench-sample.ts), sin base
+// de datos y sin guardar nada (signedIn = false), para que las pruebas sepan la respuesta.
 // parejas, oir y tonos incluyen su FeedbackPanel (correcto/incorrecto de Xiaomo); cultura muestra
 // el reverso con una nota cultural de ejemplo (si la lección no trae ninguna se le inventa una aquí).
 export const metadata: Metadata = {
@@ -35,6 +45,15 @@ async function Pilot({ params, searchParams }: Pick<PageProps<"/[locale]/lab/xia
   const { locale } = await params;
   setRequestLocale(locale);
   const { p } = await searchParams;
+  switch (p) {
+    case "pinyin": return <PinyinGame lesson={benchLesson()} />;
+    case "completar": return <ClozeGame lesson={benchLesson()} />;
+    case "elegir": return <ChooseGame lesson={benchLesson()} />;
+    case "ordenar": {
+      const cards = BENCH_WORDS.map((w, i) => ({ id: `n${i}`, hanzi: w.hanzi, pinyin: w.pinyin, meaning: w.es, sentences: [{ zh: w.sentence.zh, pinyin: w.sentence.pinyin, es: w.sentence.es }] }));
+      return <OrderGame title="Ejemplo de Xiaomo" items={buildOrderQuestions(cards, BENCH_LEXICON)} />;
+    }
+  }
   const lesson = await getDemoLesson();
   if (!lesson) notFound();
   switch (p) {
