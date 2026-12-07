@@ -106,6 +106,9 @@ export function PracticePicker({
             {choice("ejercicio", "elegir", exercise, setExercise, (
               <ExerciseBody glyph="选" title={t("exerciseChoose")} hint={t("exerciseChooseHint")} />
             ), card)}
+            {choice("ejercicio", "pinyin", exercise, setExercise, (
+              <ExerciseBody glyph="拼" title={t("exercisePinyin")} hint={t("exercisePinyinHint")} />
+            ), card)}
           </div>
         </fieldset>
         <fieldset className="space-y-2">
@@ -196,7 +199,7 @@ export function PracticePicker({
         <div className="mx-auto flex max-w-5xl flex-wrap items-center gap-3">
           <p className={cn("min-w-48 flex-1 text-sm", !selected && "text-muted-foreground")} aria-live="polite">
             {selected
-              ? t("pickSummary", { exercise: exercise === "estudiar" ? t("exerciseStudy") : exercise === "tarjeta" ? t("exerciseCard") : exercise === "emparejar" ? t("exercisePair") : exercise === "tonos" ? t("exerciseTones") : exercise === "escuchar" ? t("exerciseListen") : exercise === "completar" ? t("exerciseFill") : exercise === "elegir" ? t("exerciseChoose") : t("exerciseWrite"), source: selected.title, n: effective, min: minutesForWords(effective, exercise) })
+              ? t("pickSummary", { exercise: exercise === "estudiar" ? t("exerciseStudy") : exercise === "tarjeta" ? t("exerciseCard") : exercise === "emparejar" ? t("exercisePair") : exercise === "tonos" ? t("exerciseTones") : exercise === "escuchar" ? t("exerciseListen") : exercise === "completar" ? t("exerciseFill") : exercise === "elegir" ? t("exerciseChoose") : exercise === "pinyin" ? t("exercisePinyin") : t("exerciseWrite"), source: selected.title, n: effective, min: minutesForWords(effective, exercise) })
               : t("pickChooseSource")}
           </p>
           <Button type="submit" size="lg" disabled={!selected}>{selected ? t("pickStartWith", { n: effective, min: minutesForWords(effective, exercise) }) : t("pickStart")}</Button>

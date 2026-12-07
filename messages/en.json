@@ -801,6 +801,8 @@
     "exerciseFillHint": "Pick the word missing from a sentence",
     "exerciseChoose": "Choose",
     "exerciseChooseHint": "Pick a word's meaning, or the word for a meaning",
+    "exercisePinyin": "Pinyin",
+    "exercisePinyinHint": "Type the word's pinyin, tones included",
     "tileDue": "{n} to review",
     "tilesLearn": "Learn and review",
     "tilesGames": "Games",
