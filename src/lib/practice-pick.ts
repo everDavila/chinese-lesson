@@ -127,3 +127,12 @@ export function continueTheme<T extends { words: number; mastered: number; inPro
   }
   return best;
 }
+
+export type Difficulty = "basic" | "intermediate" | "advanced";
+
+/** Dificultad de un tema por el nivel HSK 3.0 medio de sus palabras (1 a 9). null si ninguna tiene nivel. */
+export function difficultyOf(avgLevel: number | null | undefined): Difficulty | null {
+  if (avgLevel === null || avgLevel === undefined || !Number.isFinite(avgLevel)) return null;
+  if (avgLevel <= 2.5) return "basic";
+  return avgLevel <= 4.5 ? "intermediate" : "advanced";
+}

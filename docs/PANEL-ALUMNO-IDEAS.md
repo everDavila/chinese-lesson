@@ -228,13 +228,13 @@ Tonos no toca el estado de las palabras (el tono no es reconocer): solo suma tie
 
 **Descartado a propósito:** candados Pro, Comunidad, Podcast, topes de intentos.
 
+**Hecho después:** el avance y la dificultad de cada tema (nivel HSK 3.0 medio: básico, intermedio, avanzado) los calcula la base con `student_theme_progress()` (migración `20261208000000_progreso_temas.sql`); la app ya no trae todas las palabras para contarlas. Esa migración debe estar aplicada antes de desplegar.
+
 **Pendiente**
 - Iconos por tema (Lucide): ya salen en Aprende, Inicio y el selector, deducidos del título
   (`src/lib/theme-icons.ts`) con ficha tintada por grupo. Falta aplicar la migración
   `20261207000000_icono_colecciones.sql`. El selector de icono del admin está en la ficha de
   cada tema (`/admin/templates/<id>`); no aparece mientras la base no tenga la columna.
-- Dificultad por colección y hanzi ancla: no hay dato; decidir un campo en `collections`.
+- Hanzi ancla por colección: descartado, el icono de cada tema cumple ese papel.
 - Mascota o ilustración para los estados vacíos (hoy, un icono en círculo tintado).
-- Consulta de Aprende y Practicar: traen las palabras de todas las colecciones para
-  contar el avance; si cargan lento, pasarla a una vista agregada en la base.
 - Nada se ha visto en navegador con sesión de alumno.

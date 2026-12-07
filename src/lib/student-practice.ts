@@ -3,7 +3,7 @@ import "server-only";
 import type { Skill } from "@/actions/student";
 import { allPages } from "./in-chunks";
 import { resolveThemeIcon, type ThemeIconName } from "./theme-icons.ts";
-import { isFrequencyCollection, isRadicalCollection, parseAmount, parseSource, pickForPractice, pickNew, themeGroup, type PickState, type ThemeGroup } from "./practice-pick";
+import { difficultyOf, isFrequencyCollection, isRadicalCollection, parseAmount, parseSource, pickForPractice, pickNew, themeGroup, type Difficulty, type PickState, type ThemeGroup } from "./practice-pick";
 import { createClient } from "./supabase/server";
 
 // Material de práctica del alumno: el del sistema (niveles HSK y temas). El
@@ -29,39 +29,33 @@ export async function listThemes(): Promise<Theme[]> {
 }
 
 /** Un tema con cuánto lleva el alumno: dominadas y en progreso (reconocer) sobre el total de palabras distintas. */
-export type ThemeProgress = Theme & { icon: ThemeIconName; mastered: number; inProgress: number; /** Última actividad del alumno en este tema (ISO), null si no ha empezado. */ lastAt: string | null };
+export type ThemeProgress = Theme & { icon: ThemeIconName; mastered: number; inProgress: number; /** Última actividad del alumno en este tema (ISO), null si no ha empezado. */ lastAt: string | null; difficulty: Difficulty | null };
 
 export async function listThemesWithProgress(): Promise<ThemeProgress[]> {
   const supabase = await createClient();
-  const [{ data, error }, states, stored] = await Promise.all([
-    supabase
-      .from("collections")
-      .select("id, title, description, source_note, lessons(archived_at, lesson_items(sense_id))")
-      .is("owner_id", null)
-      .order("title"),
-    skillStates("recognize"),
+  const [{ data, error }, progress, stored] = await Promise.all([
+    supabase.from("collections").select("id, title, description, source_note").is("owner_id", null).order("title"),
+    // El conteo lo hace la base (migración 20261208000000): antes se traían todas las palabras de todos los temas.
+    supabase.rpc("student_theme_progress"),
     // Aparte y sin exigirlo: si la columna `icon` aún no existe en la base, el título decide.
     supabase.from("collections").select("id, icon").is("owner_id", null),
   ]);
   if (error) throw error;
+  if (progress.error) throw progress.error;
+  type Row = { id: string; title: string; description: string | null; source_note: string | null };
+  type Stat = { collection_id: string; words: number; mastered: number; in_progress: number; last_at: string | null; avg_level: number | string | null };
   const storedIcon = new Map((stored.error ? [] : ((stored.data ?? []) as { id: string; icon: string | null }[])).map((r) => [r.id, r.icon]));
-  type Row = { id: string; title: string; description: string | null; source_note: string | null; lessons: { archived_at: string | null; lesson_items: { sense_id: string }[] }[] };
+  const stats = new Map(((progress.data ?? []) as Stat[]).map((r) => [r.collection_id, r]));
   return (data as unknown as Row[]).flatMap((c) => {
     const group = themeGroup(c.source_note);
-    if (!group || isFrequencyCollection(c.title) || isRadicalCollection(c.title)) return [];
-    const ids = new Set(c.lessons.filter((l) => !l.archived_at).flatMap((l) => l.lesson_items.map((i) => i.sense_id)));
-    if (ids.size === 0) return [];
-    let mastered = 0;
-    let inProgress = 0;
-    let lastAt: string | null = null;
-    for (const id of ids) {
-      const state = states.get(id);
-      const stage = state?.stage;
-      if (state?.updatedAt && (!lastAt || state.updatedAt > lastAt)) lastAt = state.updatedAt;
-      if (stage === "mastered") mastered += 1;
-      else if (stage && stage !== "dismissed") inProgress += 1;
-    }
-    return [{ id: c.id, title: c.title, description: c.description, words: ids.size, group, mastered, inProgress, lastAt, icon: resolveThemeIcon(c.title, group, storedIcon.get(c.id)) }];
+    const stat = stats.get(c.id);
+    if (!group || !stat || stat.words === 0 || isFrequencyCollection(c.title) || isRadicalCollection(c.title)) return [];
+    return [{
+      id: c.id, title: c.title, description: c.description, words: stat.words, group,
+      mastered: stat.mastered, inProgress: stat.in_progress, lastAt: stat.last_at,
+      difficulty: difficultyOf(stat.avg_level === null ? null : Number(stat.avg_level)),
+      icon: resolveThemeIcon(c.title, group, storedIcon.get(c.id)),
+    }];
   });
 }
 

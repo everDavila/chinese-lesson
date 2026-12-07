@@ -6,11 +6,12 @@ import { useTranslations } from "next-intl";
 import { Button } from "@/components/ui/button";
 import { useRouter } from "@/i18n/navigation";
 import { cn } from "@/lib/utils";
-import { PRACTICE_MINUTES, wordsForMinutes, type ThemeGroup } from "@/lib/practice-pick";
+import { PRACTICE_MINUTES, wordsForMinutes, type Difficulty, type ThemeGroup } from "@/lib/practice-pick";
+import { DifficultyBadge } from "./difficulty-badge";
 import type { ThemeIconName } from "@/lib/theme-icons";
 import { ThemeIcon } from "./theme-icon";
 
-type Option = { value: string; title: string; hint: string; /** Cuántas palabras de la fuente ya domina el alumno. */ progress?: { done: number; total: number }; /** Icono del tema (solo temas). */ icon?: { name: ThemeIconName; group: ThemeGroup } };
+type Option = { value: string; title: string; hint: string; /** Cuántas palabras de la fuente ya domina el alumno. */ progress?: { done: number; total: number }; /** Icono del tema (solo temas). */ icon?: { name: ThemeIconName; group: ThemeGroup }; /** Dificultad del tema, ya traducida (solo temas). */ difficulty?: { level: Difficulty; label: string } };
 type Group = { key: string; title: string; options: Option[] };
 
 type Tab = "hsk" | "frecuencia" | "radicales" | "temas";
@@ -209,7 +210,10 @@ function OptionBody({ o, doneLabel }: { o: Option; doneLabel: string }) {
     <>
       {o.icon && <ThemeIcon name={o.icon.name} group={o.icon.group} className="mb-1 size-9" />}
       <span className="font-medium">{o.title}</span>
-      <span className="text-sm text-muted-foreground">{o.hint}</span>
+      <span className="flex items-center justify-between gap-2">
+        <span className="text-sm text-muted-foreground">{o.hint}</span>
+        {o.difficulty && <DifficultyBadge level={o.difficulty.level} label={o.difficulty.label} />}
+      </span>
       {pct !== null && (
         <span className="mt-1 flex items-center gap-2">
           <span className="h-1.5 flex-1 overflow-hidden rounded-full bg-border" aria-hidden>

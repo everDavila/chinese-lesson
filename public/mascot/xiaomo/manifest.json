@@ -1,0 +1,38 @@
+{
+  "status": "planned",
+  "character": "Xiaomo",
+  "hanzi": "小墨",
+  "poses": [
+    "default",
+    "greeting",
+    "happy",
+    "thinking",
+    "studying",
+    "explaining",
+    "confused",
+    "surprised",
+    "encouraging",
+    "trying",
+    "sleeping",
+    "celebrating",
+    "discovering"
+  ],
+  "themes": [
+    "light",
+    "dark"
+  ],
+  "master": {
+    "format": "png",
+    "size": 1024,
+    "alpha": true
+  },
+  "production": {
+    "format": "webp",
+    "sizes": [
+      256,
+      512
+    ]
+  },
+  "naming": "xiaomo-{pose}-{theme}-{size}.{ext}",
+  "assets": []
+}

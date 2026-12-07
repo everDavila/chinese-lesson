@@ -3,9 +3,11 @@ import { getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import { startThemeHref } from "@/lib/practice-pick";
 import type { ThemeProgress } from "@/lib/student-practice";
+import { DifficultyBadge } from "./difficulty-badge";
 import { ThemeIcon } from "./theme-icon";
 
 const SHOWN = 6;
+const DIFFICULTY_KEY = { basic: "difficultyBasic", intermediate: "difficultyIntermediate", advanced: "difficultyAdvanced" } as const;
 
 // Colecciones del sistema con lo que lleva el alumno en cada una. Primero las que
 // ya empezó (y no terminó), luego las nuevas y al final las completas; las que no
@@ -23,7 +25,10 @@ export async function CollectionsList({ themes }: { themes: ThemeProgress[] }) {
         <Link href={startThemeHref(x.id)} className="flex min-h-16 items-center gap-4 p-4 transition-colors hover:bg-muted">
           <ThemeIcon name={x.icon} group={x.group} />
           <span className="flex min-w-0 flex-1 flex-col gap-1.5">
-            <span className="truncate font-medium">{x.title}</span>
+            <span className="flex items-center justify-between gap-3">
+              <span className="truncate font-medium">{x.title}</span>
+              {x.difficulty && <DifficultyBadge level={x.difficulty} label={tw(DIFFICULTY_KEY[x.difficulty])} />}
+            </span>
             <span className="flex items-center gap-3">
               <span className="flex h-2 flex-1 overflow-hidden rounded-full bg-border" aria-hidden>
                 <span className="bg-primary" style={{ width: `${done}%` }} />

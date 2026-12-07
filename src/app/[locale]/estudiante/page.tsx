@@ -39,6 +39,7 @@ export default function Page({ params, searchParams }: PageProps<"/[locale]/estu
 }
 
 const GROUP_ORDER: ThemeGroup[] = ["situations", "topics", "wordTypes", "functions", "other"];
+const DIFFICULTY_KEY = { basic: "difficultyBasic", intermediate: "difficultyIntermediate", advanced: "difficultyAdvanced" } as const;
 const GROUP_KEY = { situations: "groupSituations", topics: "groupTopics", wordTypes: "groupWordTypes", functions: "groupFunctions", other: "groupOther" } as const;
 
 async function Practice({
@@ -108,7 +109,7 @@ async function Practice({
     const themeGroups = GROUP_ORDER.map((g) => ({
       key: g,
       title: t(GROUP_KEY[g]),
-      options: themes.filter((th) => th.group === g).map((th) => ({ value: `tema-${th.id}`, title: th.title, hint: t("pickWords", { n: th.words }), progress: { done: th.mastered, total: th.words }, icon: { name: th.icon, group: th.group } })),
+      options: themes.filter((th) => th.group === g).map((th) => ({ value: `tema-${th.id}`, title: th.title, hint: t("pickWords", { n: th.words }), progress: { done: th.mastered, total: th.words }, icon: { name: th.icon, group: th.group }, difficulty: th.difficulty ? { level: th.difficulty, label: t(DIFFICULTY_KEY[th.difficulty]) } : undefined })),
     })).filter((g) => g.options.length > 0);
     return shell(
       <main className="mx-auto flex w-full max-w-5xl flex-1 flex-col gap-6 px-4 pt-8 sm:px-6">
