@@ -100,6 +100,11 @@ sello 墨.
     nunca dispara `practice.correct/incorrect` (exigen `objectiveResult`). **Saludo del inicio:**
     animado solo en la primera visita registrada (localStorage por usuario, sin Supabase);
     después `neutral` quieta. Informe: `design/xiaomo/experience/CONSOLIDACION.md`.
+  - **Piloto v0.9 (en pantallas reales):** (1) saludo del inicio (`StudentGreeting`); (2) `practice.complete`
+    en las cinco pantallas «¡Listo!» (`study-card`, `study-sheet`, `pairing-game`, `listening-game`,
+    `tone-practice`) con `<XiaomoMoment event="practice.complete" size={128} />`: decorativo, sin texto
+    extra, alto reservado, motor compartido por pestaña (cooldown de 15 s). Banco de pruebas sin sesión:
+    `/lab/xiaomo/pilot?p=tarjeta|ficha|parejas|oir|tonos`. No hay más comportamientos en pantallas.
   - Otros motores: `npx playwright install firefox webkit` (una vez), luego
     `npm run test:xiaomo:webkit` / `:firefox`. WebKit pasa las 38. En esta máquina
     (macOS Darwin 27, Firefox 157 de Playwright) Firefox no arranca: «Could not find

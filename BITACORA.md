@@ -1219,3 +1219,26 @@ Instalados Firefox y WebKit de Playwright; proyectos `xiaomo-firefox` y `xiaomo-
 - **Firefox:** no arranca en esta máquina (Firefox 157 de Playwright, macOS Darwin 27): «Could not find profile folder»,
   también fuera del sandbox y con un perfil propio. Las pruebas **no se ejecutaron** en Firefox.
 - **Estado:** local en `xiaomo-lab`, commit aparte; sin push ni PR.
+
+---
+
+## 2026-12-07 — Xiaomo v0.9: piloto en pantallas reales (primera tanda)
+
+Ever aprobó la consolidación e inició el piloto. Alcance: lo que el pack permite sin crear funciones.
+- **`practice.complete`** en las cinco pantallas «¡Listo!» del alumno con `XiaomoMoment` (`src/components/mascot/XiaomoMoment.tsx`):
+  pide el evento al motor de experiencia (uno por pestaña: cooldown de 15 s, movimiento reducido), pinta `<Xiaomo>`
+  con `maxDuration`, es decorativo (alt vacío, `aria-hidden`), reserva 128 px de alto y no añade texto.
+- **Saludo** del inicio: ya hecho en la consolidación (primera visita animada; luego neutral).
+- **Banco de pruebas sin sesión:** `/lab/xiaomo/pilot?p=tarjeta|ficha|parejas|oir|tonos` monta las pantallas reales con la
+  lección de ejemplo y `signedIn = false` (no guarda nada).
+- **Decisiones mías:** 128 px en lugar de los 192 del contrato (que el botón no se vaya fuera de pantalla en 320×568);
+  sin mensaje de Xiaomo (duplicaría «¡Listo!»); la pose celebra también cuando hubo fallos: el mensaje del contrato es
+  «terminaste», no «lo hiciste bien»; si Ever prefiere neutral cuando hay fallos, es un cambio pequeño.
+- **No se tocó:** valoraciones (sin feedback entre tarjetas), correcto/incorrecto, cultura, vacíos docentes, carga, error,
+  logros, pista (no existe).
+- **Probado:** pantalla de resultados de la tarjeta y de la ficha en Chromium (celebra una vez, decorativa, altura fija,
+  movimiento reducido, 320 px, sin WebP animados); revisión visual en claro y oscuro a 390 px.
+- **NO probado:** resultados de parejas, oír y tonos (comparten el componente, pero no los recorrí hasta el final),
+  el flujo real con sesión de alumno, varias prácticas seguidas en la misma pestaña (el cooldown solo está en unitarias),
+  lector de pantalla.
+- **Estado:** local en `xiaomo-lab`, commit aparte; sin push ni PR.

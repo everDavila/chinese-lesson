@@ -3,6 +3,7 @@
 import { useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
 import { ArrowLeft, Volume2, VolumeX } from "lucide-react";
 import { recordSessionTime } from "@/actions/student";
+import { XiaomoMoment } from "@/components/mascot/XiaomoMoment";
 import { Button, buttonVariants } from "@/components/ui/button";
 import { Link } from "@/i18n/navigation";
 import type { Lesson } from "@/lib/lesson-types";
@@ -117,6 +118,7 @@ export function TonePractice({ lesson, signedIn = false }: { lesson: Lesson; sig
     const total = items.length;
     return (
       <main className="mx-auto flex w-full max-w-xl flex-1 flex-col items-center justify-center gap-6 px-4 py-16 text-center">
+        <XiaomoMoment event="practice.complete" size={128} />
         <h1 className="text-3xl font-semibold">¡Listo!</h1>
         <p className="text-muted-foreground">
           {total - firstMisses.length} de {total} con todos los tonos bien a la primera.

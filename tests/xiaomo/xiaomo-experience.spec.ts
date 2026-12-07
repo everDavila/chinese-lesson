@@ -19,7 +19,7 @@ async function open(page: Page, path = "/es/lab/xiaomo") {
   page.on("request", (r) => requests.push(r.url()));
   page.on("pageerror", (e) => errors.push(e.message));
   await page.goto(path, { waitUntil: "networkidle" });
-  await page.locator(SECTION).scrollIntoViewIfNeeded();
+  if (!path.includes("/pilot")) await page.locator(SECTION).scrollIntoViewIfNeeded();
   return { requests, errors };
 }
 const ev = (page: Page, id: string) => page.locator(`${SECTION} button[data-event="${id}"]`);
@@ -404,3 +404,65 @@ test.describe("Xiaomo · maxDuration", () => {
     expect(errors).toEqual([]);
   });
 });
+
+// Piloto: pantalla de resultados real (practice.complete) en /lab/xiaomo/pilot, con la lección de ejemplo y sin sesión.
+test.describe("Piloto · pantalla de resultados", () => {
+  const PILOT = "/es/lab/xiaomo/pilot";
+  const moment = (page: Page) => page.locator("[data-xiaomo-moment]");
+
+  async function finishCard(page: Page) {
+    for (let i = 0; i < 40 && !(await page.getByRole("heading", { name: "¡Listo!" }).isVisible()); i++) {
+      const show = page.getByRole("button", { name: "Mostrar respuesta" });
+      if (await show.isVisible()) await show.click();
+      else await page.getByRole("group", { name: /Qué tal la recordabas/ }).getByRole("button", { name: "Bien", exact: true }).click();
+    }
+    await expect(page.getByRole("heading", { name: "¡Listo!" })).toBeVisible();
+  }
+  async function finishSheet(page: Page) {
+    for (let i = 0; i < 40 && !(await page.getByRole("heading", { name: "¡Listo!" }).isVisible()); i++) {
+      await page.getByRole("button", { name: /Siguiente|Terminar|Seguir|Continuar|Listo/ }).last().click();
+    }
+    await expect(page.getByRole("heading", { name: "¡Listo!" })).toBeVisible();
+  }
+
+  test("tarjeta de estudio: al terminar, Xiaomo celebra una vez, decorativo y sin mover el botón", async ({ page }) => {
+    const { requests, errors } = await open(page, `${PILOT}?p=tarjeta`);
+    await expect(moment(page)).toHaveCount(0); // mientras se estudia no hay mascota
+    await finishCard(page);
+    const m = moment(page);
+    await expect(m).toHaveAttribute("data-xiaomo-moment", "practice.complete");
+    await expect(m).toHaveAttribute("aria-hidden", "true");
+    await expect(m.locator("img")).toHaveAttribute("alt", "");
+    await expect(m.locator(".xiaomo-root")).toHaveAttribute("data-xiaomo-state", "playing");
+    await expect(m.locator("img")).toHaveAttribute("data-motion", "celebrate");
+    expect((await m.boundingBox())!.height).toBe(128);
+    await expect(page.getByRole("link", { name: "Elegir otra práctica" })).toBeVisible();
+    expect(requests.filter((u) => /\/motion\/webp\//.test(u))).toEqual([]);
+    expect(errors).toEqual([]);
+  });
+
+  test("con movimiento reducido: la pose queda quieta", async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    await open(page, `${PILOT}?p=tarjeta`);
+    await finishCard(page);
+    await expect(moment(page).locator(".xiaomo-root")).toHaveAttribute("data-xiaomo-state", /static|reduced/);
+    await expect(moment(page).locator("img")).not.toHaveAttribute("data-motion", /.+/);
+  });
+
+  test("320 px: el botón de seguir sigue a la vista y no hay desborde", async ({ page }) => {
+    await page.setViewportSize({ width: 320, height: 568 });
+    await open(page, `${PILOT}?p=tarjeta`);
+    await finishCard(page);
+    const link = page.getByRole("link", { name: "Elegir otra práctica" });
+    await link.scrollIntoViewIfNeeded();
+    await expect(link).toBeInViewport();
+    expect(await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)).toBeLessThanOrEqual(0);
+  });
+
+  test("ficha de palabras nuevas: misma pantalla de resultados con Xiaomo", async ({ page }) => {
+    await open(page, `${PILOT}?p=ficha`);
+    await finishSheet(page);
+    await expect(moment(page)).toHaveAttribute("data-xiaomo-moment", "practice.complete");
+  });
+});
+

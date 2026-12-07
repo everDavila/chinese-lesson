@@ -48,5 +48,11 @@ así tres de los choques de arriba (etiquetas, saludo en cada visita, duración 
 `incorrect`. Siguen pendientes: persistencia por cuenta, avance automático sin sitio para feedback, y los cuatro
 eventos que no existen.
 
+## Piloto (primera tanda)
+`practice.complete` en las cinco pantallas «¡Listo!» y el saludo del inicio. Sin mensaje de Xiaomo en pantalla (el
+título «¡Listo!» ya lo dice; evita duplicar el anuncio). Tamaño 128 px en vez de 192 del contrato, para que el botón de
+seguir quede a la vista en pantallas bajas. Siguen sin tocarse: valoración, correcto/incorrecto, cultura, vacíos
+docentes, carga y error.
+
 ## Qué se hizo en la etapa 2
 Sección **Experience** en Xiaomo Lab (`/lab/xiaomo`). Reglas en `src/components/mascot/experience.ts`, que importa el contrato de este directorio sin copiarlo; mensajes en `messages/{es,en,zh}.json` → `XiaomoExperience`; de `xiaomo-messages.json` solo se toma la frase en chino (hanzi + pinyin). Los textos en esos JSON del pack ya no son la fuente: lo es `messages/*.json`.

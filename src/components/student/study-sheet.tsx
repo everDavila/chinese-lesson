@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { ArrowLeft, ArrowRight, Volume2, VolumeX } from "lucide-react";
 import { markStudied } from "@/actions/student";
+import { XiaomoMoment } from "@/components/mascot/XiaomoMoment";
 import { Button, buttonVariants } from "@/components/ui/button";
 import { Link } from "@/i18n/navigation";
 import type { Lesson } from "@/lib/lesson-types";
@@ -66,6 +67,7 @@ export function StudySheet({ lesson, signedIn = false, bookmarked = [] }: { less
   if (finished) {
     return (
       <main className="mx-auto flex w-full max-w-xl flex-1 flex-col items-center justify-center gap-6 px-4 py-16 text-center">
+        <XiaomoMoment event="practice.complete" size={128} />
         <h1 className="text-3xl font-semibold">¡Listo!</h1>
         <p className="text-muted-foreground">
           Conociste {count} {count === 1 ? "palabra nueva" : "palabras nuevas"}. Ya están en tu repaso: cuanto antes las recuerdes, mejor se fijan.

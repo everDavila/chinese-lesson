@@ -6,6 +6,7 @@ import { markKnown, recordPracticeEvent } from "@/actions/student";
 import { CardBack } from "@/components/present/card-back";
 import { SentencePinyinToggle } from "./sentence-pinyin-toggle";
 import { CardFront } from "@/components/present/card-front";
+import { XiaomoMoment } from "@/components/mascot/XiaomoMoment";
 import { Button, buttonVariants } from "@/components/ui/button";
 import { Link } from "@/i18n/navigation";
 import type { Lesson } from "@/lib/lesson-types";
@@ -121,6 +122,7 @@ export function StudyCard({ lesson, signedIn = false, bookmarked = [], favoriteS
     const total = counts.reduce((a, b) => a + b, 0);
     return (
       <main className="mx-auto flex w-full max-w-xl flex-1 flex-col items-center justify-center gap-6 px-4 py-16 text-center">
+        <XiaomoMoment event="practice.complete" size={128} />
         <h1 className="text-3xl font-semibold">¡Listo!</h1>
         <p className="text-muted-foreground">Estudiaste {total} {total === 1 ? "palabra" : "palabras"}. Lo que te costó volverá pronto; lo que te salió fácil, más adelante.</p>
         <ul className="flex flex-wrap justify-center gap-3" aria-label="Cómo te fue">
