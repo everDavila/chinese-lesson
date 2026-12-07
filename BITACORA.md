@@ -1062,3 +1062,62 @@ puntos no es tocable (16 px). Sin migración.
   `hanzi-dev`, en las dos direcciones, con acierto y fallo. Sin probar: una práctica
   completa hasta el final, hover y foco, escritorio oscuro. Más eventos de práctica de la
   cuenta de laoshi en `hanzi-dev`.
+## 2026-12-07 · Portada pública al día con el producto
+
+- **Qué:** la portada (`src/components/landing/landing.tsx`) seguía en el 2026-10-19 y
+  hablaba solo a docentes. Plan completo en `docs/PLAN-PORTADA-2026-12-07.md`. Rama
+  `portada-2026-12` (worktree propio, desde `origin/master`).
+- **Commit `32f9c27`:** el botón principal usa el token `primary` (rojo sello en claro,
+  dorado en oscuro) en vez de un `oklch` escrito a mano; «Laboratorio» sale de la
+  cabecera (sigue en el pie, `hsk-note`).
+- **Commit `6985dcd`:** sección «04 / Estudiar» con una vista previa del espacio del
+  alumno (meta diaria, racha, palabras por repasar y los seis ejercicios; **datos de
+  ejemplo fijos, sin consultar la base**) y enlace a `/login`. «Participar» menciona la
+  escritura en clase. Textos nuevos en es, en y zh. El botón «Presentar» de la vista
+  previa del catálogo también pasa a `primary`.
+- **Decisión:** la portada sigue siendo docente primero, con el alumno como segunda
+  entrada (acordado con Ever).
+- **Descartado por ahora:** cifras vivas («10 896 palabras · ~2700 frases»): un anónimo
+  no puede leer los conteos (`hsk_catalog_counts` está cerrada a `anon`); abrirlas exige
+  una migración aplicada en producción antes del push. Xiaomo en la portada: el
+  componente `Xiaomo` no existe en `master` y lo construye otra instancia.
+- **Probado:** eslint limpio; `/es` responde 200 con los textos nuevos; capturas en claro,
+  oscuro y 360 px sin desborde horizontal. `tsc` solo falla por `PageProps`/`LayoutProps`
+  (tipos generados que no existen en el worktree).
+- **NO probado:** contraste con herramienta, la portada en un celular real, recorridos
+  de Playwright (no se buscó si alguno depende de los textos de la portada), `/en` y `/zh`
+  a ojo.
+- **Estado (corregido):** integrada en `master` por el PR #12 (`82b68bd`); la fila de
+  `TRABAJO-EN-CURSO.md` salió con el PR #16. En producción desde el 2026-12-07; solo se
+  comprobó el texto «Meta de hoy» en `/es`, no el aspecto en claro/oscuro ni `/en` y `/zh`.
+  Ramas y worktree de la tarea, borrados.
+
+## 2026-12-07 · Xiaomo, la mascota, entra en Renshi
+
+- **Qué:** Xiaomo (小墨) es una **gota de tinta** negra con collar rojo y sello 墨 (no es un
+  animal). Pasó de carpetas vacías a 14 poses, un pack de movimiento y un componente.
+- **Decisión (Ever):** una sola biblioteca de imágenes transparentes para ambos temas, sin
+  variantes light/dark. En oscuro, halo cálido con CSS `drop-shadow()` (respeta la silueta;
+  `box-shadow` no). El rojo del personaje no se recolorea y el dorado sigue siendo el acento
+  de la UI. Originales y previews en `design/xiaomo/`; solo lo que consume la app en
+  `public/mascot/xiaomo/`. Nombres `{pose}.{ext}`.
+- **PR #8:** estructura inicial y sección «Xiaomo» en `AGENTS.md`.
+- **PR #14:** 14 poses (PNG maestros de 1024 px, WebP de 256 y 512), manifest v0.4 con
+  estado por pose, 8 movimientos CSS (`motion/xiaomo.css`, importado en `globals.css`),
+  componente `src/components/xiaomo.tsx` y test del manifest.
+- **PR #17:** estreno en pantallas: saludo del inicio del alumno (`greeting`, movimiento
+  corto de 1,5 s, sin bucle) y estados vacíos del perfil (`EmptyState` recibe `pose` en vez
+  de un icono: `happy` y `encouraging`).
+- **Descartado:** dos juegos de imágenes (claro y oscuro) y mascotas o emojis provisionales.
+- **Probado:** eslint limpio en lo tocado; test unitario del manifest en verde; `tsc` solo
+  falla por `PageProps`/`LayoutProps` (tipos generados que no existen en el worktree).
+- **NO probado:** nada en navegador: ni el halo en modo oscuro, ni el saludo junto al título
+  en móvil, ni `next build`. El sello 墨 de las 5 poses que salieron de una lámina de
+  1536 × 1024 (celdas de 512 px reescaladas) no tiene revisión visual individual; `neutral`
+  es una pose extra en revisión.
+- **Incidente:** mientras trabajaba, hice `stash` del trabajo de otra instancia que creía
+  caída y borré su rama; lo restauré a los pocos minutos, pero antes pushée a `master` una
+  versión vieja de `default` y `thinking`, ya sustituida por el PR #14.
+- **Estado:** en `master` (mergeado en GitHub); sin despliegue verificado. Siguen vivas las
+  ramas `xiaomo-componente` y `xiaomo-en-pantallas`, y `vista-temas-agregada` en el
+  worktree principal con el trabajo sucio de la otra instancia.

@@ -51,6 +51,13 @@ sello 墨.
   pose.
 - Modo oscuro: halo cálido solo con CSS `drop-shadow()` (respeta la silueta y
   la transparencia; `box-shadow` no sirve). Nada de halo en modo claro.
+- Componente: `<Xiaomo pose="thinking" size={96} motion="float" alt="" />` en
+  [src/components/xiaomo.tsx](src/components/xiaomo.tsx). Las poses y los
+  movimientos salen del manifest (v0.4: 14 poses, 8 movimientos CSS). Sin
+  `motion` es estática; `alt` vacío si es decorativa, texto si comunica un
+  estado. Bucles solo en carga o bienvenida breve. El CSS está en
+  `public/mascot/xiaomo/motion/xiaomo.css`, importado en `globals.css`. No
+  alterar pantallas existentes sin autorización de Ever.
 - Implementación: WebP optimizado; respetar proporción y transparencia (sin
   estirar, recortar ni más filtros que el halo anterior); un único componente
   `Xiaomo` centralizado y reutilizable; respetar `prefers-reduced-motion`;
