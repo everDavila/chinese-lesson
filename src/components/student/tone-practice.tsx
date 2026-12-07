@@ -200,7 +200,7 @@ export function TonePractice({ lesson, signedIn = false }: { lesson: Lesson; sig
                       className={cn(
                         "flex h-14 items-center justify-center rounded-xl border-2 transition-colors focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-ring/50",
                         !checked && (on ? "border-primary bg-primary/10 text-primary" : "border-border bg-card hover:bg-muted"),
-                        checked && isAnswer && cn("border-primary bg-primary/10", TONE_COLOR[tone]),
+                        checked && isAnswer && cn("border-rating-3 bg-rating-3/10", TONE_COLOR[tone]),
                         checked && on && !isAnswer && "border-destructive bg-destructive/10 text-destructive",
                         checked && !on && !isAnswer && "border-border bg-card opacity-50",
                       )}

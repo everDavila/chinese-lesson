@@ -2,6 +2,11 @@ import { Suspense } from "react";
 import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { PracticePicker } from "@/components/student/practice-picker";
+import { GrammarGame } from "@/components/student/grammar-game";
+import { OrderGame } from "@/components/student/order-game";
+import { PinyinGame } from "@/components/student/pinyin-game";
+import { ChooseGame } from "@/components/student/choose-game";
+import { ClozeGame } from "@/components/student/cloze-game";
 import { ListeningGame } from "@/components/student/listening-game";
 import { PracticeMemory } from "@/components/student/practice-memory";
 import { PairingGame } from "@/components/student/pairing-game";
@@ -13,10 +18,12 @@ import { StudySheet } from "@/components/student/study-sheet";
 import { Link } from "@/i18n/navigation";
 import { hskLevelCounts } from "@/lib/content";
 import { requireProfile } from "@/lib/guard";
+import { buildSession as buildGrammarSession } from "@/lib/grammar-practice";
+import { buildQuestions as buildOrderQuestions } from "@/lib/order";
 import { getPracticeLesson } from "@/lib/lessons";
-import { DEFAULT_AMOUNT, PRACTICE_AMOUNTS, parseExercise, skillOf, type ThemeGroup } from "@/lib/practice-pick";
+import { DEFAULT_AMOUNT, PRACTICE_AMOUNTS, parseAmount, parseExercise, parseExerciseId, skillOf, type ThemeGroup } from "@/lib/practice-pick";
 import { getBookmarkIds, getLevelProgress, getSentenceBookmarkIds } from "@/lib/student-progress";
-import { listFrequencyBlocks, listRadicalBlocks, listThemesWithProgress, planPractice } from "@/lib/student-practice";
+import { listFrequencyBlocks, listRadicalBlocks, getLexicon, listThemesWithProgress, planPractice } from "@/lib/student-practice";
 import { getDueWords, getStudentStats } from "@/lib/student-stats";
 import { Xiaomo } from "@/components/mascot";
 import { EXPERIENCE_EVENTS } from "@/components/mascot/experience";
@@ -24,7 +31,7 @@ import { EXPERIENCE_EVENTS } from "@/components/mascot/experience";
 // Práctica del alumno. Sin parámetros: elige ejercicio, cantidad y fuente
 // (nivel HSK o tema del sistema). Con ?fuente=hsk-1&n=20&ejercicio=tarjeta
 // abre esa práctica: «estudiar» (la ficha de palabras nuevas, sin valorar),
-// «tarjeta» (repasar: ve cómo se dibuja, recuerda y se valora), «escribir» (trazos) o «emparejar» (unir palabra y significado) «tonos» (oír y elegir el tono de cada sílaba) o «escuchar» (oír y elegir el hanzi). ?repaso=1 (vencidas), ?repaso=dificiles o
+// «tarjeta» (repasar: ve cómo se dibuja, recuerda y se valora), «escribir» (trazos) o «emparejar» (unir palabra y significado) «tonos» (oír y elegir el tono de cada sílaba) o «escuchar» (oír y elegir el hanzi) o «completar» (elegir la palabra que falta en una frase). ?repaso=1 (vencidas), ?repaso=dificiles o
 // ?repaso=favoritas practican esas palabras, vengan del nivel o tema que
 // vengan. Pide sesión: sin ella, al login.
 export const metadata: Metadata = {
@@ -72,6 +79,12 @@ async function Practice({
       </main>,
     );
 
+  // «Gramática» no parte de palabras ni de una fuente: consignas del temario HSK 1, mezcladas.
+  if (exercise === "grammar" && !one(sp.repaso)) {
+    const grammarItems = buildGrammarSession(parseAmount(one(sp.n)), Math.random);
+    return shell(<GrammarGame key={grammarItems.map((i) => i.prompt.es).join("|")} items={grammarItems} signedIn />);
+  }
+
   const [bookmarks, favoriteSentences] = await Promise.all([getBookmarkIds(), getSentenceBookmarkIds()]);
   let title: string | null = null;
   let senseIds: string[] = [];
@@ -116,24 +129,46 @@ async function Practice({
     })).filter((g) => g.options.length > 0);
     return shell(
       <main className="mx-auto flex w-full max-w-5xl flex-1 flex-col gap-6 px-4 pt-8 sm:px-6">
-        <header>
-          <h1 className="text-3xl font-semibold">{t("pickTitle")}</h1>
-          <p className="mt-1 text-muted-foreground">{t("pickHint")}</p>
+        <header className="flex flex-wrap items-start justify-between gap-x-6 gap-y-1">
+          <div>
+            <h1 className="text-3xl font-semibold">{t("pickTitle")}</h1>
+            <p className="mt-1 text-muted-foreground">{t("pickHint")}</p>
+          </div>
+          <Link href="/aprende" className="inline-flex min-h-11 items-center text-sm text-muted-foreground underline underline-offset-4 hover:text-foreground">{t("pickToLearn")}</Link>
         </header>
         <PracticeMemory stats={stats} dueCards={dueCards} dueWrite={dueWrite} />
-        <PracticePicker levels={levels} frequency={frequency} radicals={radicals} themeGroups={themeGroups} amounts={[...PRACTICE_AMOUNTS]} defaultAmount={DEFAULT_AMOUNT} />
+        <PracticePicker levels={levels} frequency={frequency} radicals={radicals} themeGroups={themeGroups} amounts={[...PRACTICE_AMOUNTS]} defaultAmount={DEFAULT_AMOUNT} defaultExercise={parseExerciseId(one(sp.ejercicio))} />
       </main>,
     );
   }
 
   const lesson = await getPracticeLesson(title, senseIds);
   if (!lesson) return empty(t("pickInvalid"), t("pickInvalidText"));
+  // «Ordenar» parte las frases aquí, con el catálogo, y entrega al juego las piezas ya armadas.
+  const orderItems =
+    exercise === "order"
+      ? buildOrderQuestions(
+          lesson.items.map((it, i) => {
+            const sense = it.word.senses[it.senseIndex];
+            return { id: it.senseId ?? `n${i}`, hanzi: it.word.hanzi, pinyin: sense?.pinyin ?? "", meaning: sense?.meaning.es ?? "", sentences: sense?.sentences ?? [] };
+          }),
+          await getLexicon(),
+        )
+      : [];
   const key = `${exercise}:${title}:${senseIds.join(",")}`;
   return shell(
     exercise === "study" ? (
       <StudySheet key={key} lesson={lesson} signedIn bookmarked={bookmarks} />
     ) : exercise === "pair" ? (
       <PairingGame key={key} lesson={lesson} signedIn />
+    ) : exercise === "order" ? (
+      <OrderGame key={key} title={lesson.title} signedIn items={orderItems} />
+    ) : exercise === "pinyin" ? (
+      <PinyinGame key={key} lesson={lesson} signedIn />
+    ) : exercise === "choose" ? (
+      <ChooseGame key={key} lesson={lesson} signedIn />
+    ) : exercise === "fill" ? (
+      <ClozeGame key={key} lesson={lesson} signedIn />
     ) : exercise === "listen" ? (
       <ListeningGame key={key} lesson={lesson} signedIn />
     ) : exercise === "tones" ? (

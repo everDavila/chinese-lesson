@@ -32,27 +32,35 @@ const REGISTRY: Lab[] = [
   },
   {
     slug: "emparejar",
+    usedIn: "/estudiante",
     history: [
       { date: "2026-11-17", id: "start" },
+      { date: "2026-12-07", id: "app", implemented: true },
     ],
   },
   {
     slug: "quiz",
+    usedIn: "/estudiante",
     history: [
       { date: "2026-11-17", id: "start" },
       { date: "2026-11-17", id: "contexto" },
+      { date: "2026-12-07", id: "app", implemented: true },
     ],
   },
   {
     slug: "tarjetas",
+    usedIn: "/estudiante",
     history: [
       { date: "2026-11-17", id: "start" },
+      { date: "2026-12-07", id: "app", implemented: true },
     ],
   },
   {
     slug: "estudiante",
+    usedIn: "/estudiante",
     history: [
       { date: "2026-10-24", id: "start" },
+      { date: "2026-12-07", id: "app", implemented: true },
     ],
   },
   {
@@ -63,14 +71,18 @@ const REGISTRY: Lab[] = [
   },
   {
     slug: "escritura",
+    usedIn: "/estudiante",
     history: [
       { date: "2026-10-12", id: "start" },
+      { date: "2026-12-07", id: "app", implemented: true },
     ],
   },
   {
     slug: "gramatica",
+    usedIn: "/estudiante",
     history: [
       { date: "2026-10-19", id: "start" },
+      { date: "2026-12-07", id: "app", implemented: true },
     ],
   },
   {

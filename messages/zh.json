@@ -528,14 +528,16 @@
         "title": "书写",
         "summary": "学生用手指写汉字：描红或默写，有三种容错程度。",
         "history": {
-          "start": "第一次试验：学生用手指写字，描红或默写，有三种容错程度。"
+          "start": "第一次试验：学生用手指写字，描红或默写，有三种容错程度。",
+          "app": "用手指描写进入“练习”，成为“书写”练习。"
         }
       },
       "gramatica": {
         "title": "语法",
         "summary": "用 HSK 1 的 12 个语法点组句，可在课堂上投屏。",
         "history": {
-          "start": "试点：用 HSK 1 的 12 个语法点组句，有提示，并可在课堂上投屏。"
+          "start": "试点：用 HSK 1 的 12 个语法点组句，有提示，并可在课堂上投屏。",
+          "app": "进入“练习”，成为“语法”练习：西班牙语题目、用中文造句并附参考答案，涵盖 12 个 HSK 1 语法点。投影模式仍只在这里。"
         }
       },
       "tinta": {
@@ -603,7 +605,8 @@
         "title": "汉字与拼音配对",
         "summary": "把每个汉字拖到（或点选后放入）对应拼音的空位，每组 6 个，提交后批改。",
         "history": {
-          "start": "首个试点：2 页，每页 6 个 HSK 1 词，可用手指或鼠标拖动，也可先点字块再点空位（支持键盘）。同组不含同音词。不使用数据库。"
+          "start": "首个试点：2 页，每页 6 个 HSK 1 词，可用手指或鼠标拖动，也可先点字块再点空位（支持键盘）。同组不含同音词。不使用数据库。",
+          "app": "进入“练习”，成为“配对”练习：每轮五个，有反馈面板，答错的放到最后重做。"
         }
       },
       "quiz": {
@@ -611,21 +614,24 @@
         "summary": "同一轮里混合四选一和判断题，按答题速度计分，并可只重做错题。",
         "history": {
           "start": "首个试点：10 道 HSK 1 题，混合四选一和判断，有计时和积分，可只重做错题。不使用数据库。",
-          "contexto": "三种模式（认读、声调、听音），涵盖 HSK 1 至 3。揭晓答案时显示带发音的词、词义和该级别的短句。计时条带颜色和秒数。"
+          "contexto": "三种模式（认读、声调、听音），涵盖 HSK 1 至 3。揭晓答案时显示带发音的词、词义和该级别的短句。计时条带颜色和秒数。",
+          "app": "进入“练习”，成为“选择”“声调”“听力”练习，使用同一个反馈面板。"
         }
       },
       "tarjetas": {
         "title": "学生卡片（新版）",
         "summary": "学习：查看词语及语境后继续。复习：回忆后仅在背面评分。书写：未轮到的格子会提示，完成后出现大号 OK 并自动前进。",
         "history": {
-          "start": "第一个原型：学习模式（不评分）与复习分开，评分标签为「还不会 / 较难 / 不错 / 我会」，写完后显示大号反馈。"
+          "start": "第一个原型：学习模式（不评分）与复习分开，评分标签为「还不会 / 较难 / 不错 / 我会」，写完后显示大号反馈。",
+          "app": "进入“练习”，成为“学习”（新词卡片，不评分）和“卡片”（回忆并评分）。"
         }
       },
       "estudiante": {
         "title": "学生卡片",
         "summary": "逐笔练习单词，给自己打分并查看详情，无需账号：进度只保存在本设备。",
         "history": {
-          "start": "第一个试点：正面是笔画格（有描红、无描红或随机），1–4 自评，背面是详情。进度只保存在本设备。"
+          "start": "第一个试点：正面是笔画格（有描红、无描红或随机），1–4 自评，背面是详情。进度只保存在本设备。",
+          "app": "笔画练习和评分进入“练习”，成为“书写”；进度现在保存在账号中。"
         }
       },
       "xiaomo": {
@@ -930,7 +936,23 @@
     "dataHint": "你的进度属于你：随时可以下载。",
     "dataExport": "下载我的进度（JSON）",
     "pickTitle": "练习",
-    "pickHint": "选择练习方式，以及词从哪里来：HSK 等级、主题或部首。",
+    "pickHint": "检验你已经学过的内容。",
+    "dimVocab": "词汇",
+    "dimVocabHint": "认识并记住词语。",
+    "dimListen": "听力理解",
+    "dimListenHint": "听懂你听到的内容。",
+    "dimPhonetics": "语音",
+    "dimPhoneticsHint": "掌握发音和声调。",
+    "dimWriting": "书写",
+    "dimWritingHint": "写出每一个汉字。",
+    "dimContext": "语境与语法",
+    "dimContextHint": "词语放进句子里才有意义。",
+    "pickHubQuestion": "你想练什么？",
+    "pickByVocab": "你也可以先选择词汇。",
+    "pickSheetTitle": "选择练习方式",
+    "pickClose": "关闭",
+    "pickToLearn": "想学新内容？前往学习 →",
+    "memoryToday": "今天要复习",
     "pickLevels": "HSK 等级",
     "pickThemes": "主题",
     "pickMinutes": "练习多久？",
@@ -941,6 +963,11 @@
     "pickReviewOnly": "只复习，不学新词",
     "pickReviewOnlyHint": "只练习这个来源中已到复习时间的词。",
     "pickAmount": "练习多少个词？",
+    "exerciseGroupLearn": "学习",
+    "exerciseGroupRecognize": "认读",
+    "exerciseGroupProduce": "输出",
+    "exerciseRecommended": "今日推荐",
+    "pickReviewOnlyDue": "你有 {n} 个词待复习；这只练习已到期的词。",
     "pickStudyOnlyNew": "这里只教新词，没有需要复习的内容。",
     "pickStartWith": "开始 · {n} 个词 · 约 {min} 分钟",
     "pickStart": "开始",
@@ -1009,7 +1036,23 @@
     "exerciseStudy": "学习",
     "exerciseStudyHint": "认识新词：带拼音、释义和例句的词卡。不评分。",
     "pickDoneStudyTitle": "这里没有新词了",
-    "pickDoneStudyText": "这部分的词你都已学过，或已在复习中。请选择其他内容，或复习已学过的词。"
+    "pickDoneStudyText": "这部分的词你都已学过，或已在复习中。请选择其他内容，或复习已学过的词。",
+    "exerciseFill": "填空",
+    "exerciseFillHint": "选出句子里缺的词",
+    "exerciseChoose": "选择",
+    "exerciseChooseHint": "选出词的意思，或意思对应的词",
+    "exercisePinyin": "拼音",
+    "exercisePinyinHint": "写出词的拼音，带声调",
+    "exerciseGrammar": "语法",
+    "exerciseGrammarHint": "用一个 HSK 1 语法点造句",
+    "groupGrammarSource": "HSK 1 大纲",
+    "pickGrammarNoSource": "无需选择来源：涵盖 12 个 HSK 1 语法点的 {total} 道题，随机混合。不影响你的单词复习。",
+    "exerciseOrder": "排序",
+    "exerciseOrderHint": "把句子里的词排成正确的顺序",
+    "tileDue": "待复习 {n}",
+    "tilesLearn": "学习与复习",
+    "tilesGames": "游戏",
+    "tilesAll": "选择等级或主题"
   },
   "Learn": {
     "title": "了解更多",
@@ -1043,7 +1086,17 @@
     },
     "practiceCta": "练习这些汉字",
     "practiceHint": "用你的复习队列练习本章的汉字。",
-    "practiceLogin": "需要学生账号才能练习这些汉字。"
+    "practiceLogin": "需要学生账号才能练习这些汉字。",
+    "startTitle": "第一步",
+    "startHint": "先学汉字之前：怎么读，怎么听。两篇短文，末尾有练习。",
+    "writingTitle": "文字是怎么运作的",
+    "practiceExerciseHint": "从阅读转到练习：选择来源和词数。",
+    "practiceExerciseLogin": "需要学生账号才能练习。",
+    "practiceExerciseCta": {
+      "estudiar": "学习词语",
+      "tonos": "练习声调",
+      "pinyin": "练习拼音"
+    }
   },
   "WriteClass": {
     "modeLabel": "环节",

@@ -1012,6 +1012,108 @@ puntos no es tocable (16 px). Sin migración.
   (en dev sale «laoshi»).
 - **Estado:** commit y push hechos en `vista-temas-agregada`; sin PR ni despliegue.
 
+## 2026-12-07 · Contraste de bordes, ejercicio «Completar» y verde de acierto
+
+- **Contraste (PR #10, en `master`, commit `3fdf0ea`).** Medido con script propio de
+  Playwright (compone fondos y compara con WCAG AA), no con una herramienta del repo.
+  Texto: 0 fallos en producción (pantallas públicas) y en el panel docente, editor y
+  presentación contra `hanzi-dev`, claro y oscuro. Bordes de casillas y campos: 1,32:1 en
+  claro y 1,77:1 en oscuro; `--input` sube a 3,51:1 y 3,81:1 (WCAG 1.4.11). Los `select`
+  de formulario miden entre 3,43 y 3,86:1. En oscuro el relleno de los botones outline y
+  de las casillas deja de depender de `--input` (`foreground/5`); sin eso el borde nuevo
+  dejaba un fondo verdoso. El botón «Presentar» del editor pasa a `variant="seal"`.
+- **Correcciones mías.** Dije que no había `a11y.spec`: sí existe en `tests/visual`, pero
+  solo mide foco y el rojo de la palabra clave. Y la primera medida de `/es/live` fue un
+  error de sonda (midió la capa transparente del input, no las seis casillas visibles).
+- **Ideas de otra app (Chinesimple HSK1).** Ever pasó capturas. Ya cubierto: Estudiar,
+  Repasar, Escribir, Emparejar, Tonos, Escuchar. Faltaba: rellenar el hueco, multi opción,
+  tarjetas de ejercicio con contador de pendientes, Escribir pinyin, ruta de «Primeros
+  pasos». Descartado: tablero, pronunciación, historias, candados PRO y sus ilustraciones
+  (se toman mecánicas, no arte).
+- **«Completar» (PR #15, rama `ejercicios-alumno`).** Una frase de ejemplo con la palabra
+  tapada y tres opciones. `src/lib/cloze.ts` elige la frase maestra si sirve, descarta
+  frases donde la palabra aparece dos veces (se delataría) y distractores que contienen la
+  respuesta o están contenidos en ella; prefiere los de la misma longitud. Sin migración:
+  usa la habilidad `recognize`; acertar solo marca la palabra como vista, fallar la deja
+  frágil, como Escuchar. 7 pruebas nuevas (119 en total).
+- **Hallazgo de la identidad nueva.** Con el rojo sello como `primary`, la respuesta
+  correcta (borde `primary`) y la errónea (`destructive`) se veían casi iguales en claro.
+  En Escuchar, Tonos, Emparejar y Completar la correcta pasa a `rating-3` (verde, el del
+  panel de resultado); en Emparejar la selección pasa a un contorno neutro.
+- **Probado:** `tsc`, eslint y 119 pruebas unitarias; capturas en móvil, claro y oscuro,
+  de Completar (acierto y fallo; escritorio solo en oscuro), de Escuchar (acierto y fallo),
+  de Emparejar (selección, fallo y acierto) y de Tonos (sílaba bien y mal).
+- **NO probado:** Completar en escritorio claro, una práctica completa hasta la pantalla
+  final, el audio de «Oír la frase», hover y foco, alumno y admin reales (solo la cuenta
+  de laoshi, que entra como alumno en `/estudiante`). El panel de resultado tapa la tercera
+  opción en pantallas chicas (se puede desplazar; ya pasaba en los otros ejercicios).
+- **Efecto en datos:** las pruebas en navegador dejaron varios eventos de práctica en
+  `hanzi-dev` de la cuenta de laoshi. Producción no se tocó.
+- **Pendiente:** unificar `--keyword` (coral en oscuro) con el sello; multi opción,
+  tarjetas de ejercicio con pendientes, Escribir pinyin y «Primeros pasos»; comprobar si
+  las frases guardan segmentación por palabras antes de pensar en «Ordenar la frase».
+- **«Elegir» (multi opción, rama `ejercicio-elegir`, apilada sobre `ejercicios-alumno`).**
+  Se ve la palabra y se elige su significado, o se lee el significado y se elige su hanzi
+  (las preguntas alternan, empezando por hanzi a significado); cuatro opciones. Lógica en
+  `src/lib/choose.ts`: un distractor no repite el hanzi ni comparte acepción con la
+  respuesta («gustar» y «gustar mucho» cuentan como la misma), y una palabra sin
+  distractores se omite. Sin migración (habilidad `recognize`, como Escuchar). 6 pruebas
+  nuevas (125 en total). Probado en móvil claro y oscuro y en escritorio claro contra
+  `hanzi-dev`, en las dos direcciones, con acierto y fallo. Sin probar: una práctica
+  completa hasta el final, hover y foco, escritorio oscuro. Más eventos de práctica de la
+  cuenta de laoshi en `hanzi-dev`.
+- **Tarjetas de ejercicio en el inicio del alumno (rama `inicio-alumno-ejercicios`,
+  apilada sobre `ejercicio-elegir`).** Sustituyen el bloque «Practicar» del inicio por
+  dos grupos de mosaicos: «Aprender y repasar» (Estudiar, Tarjetas, Escribir) y
+  «Juegos» (Elegir, Completar, Escuchar, Emparejar, Tonos). Tarjetas y Escribir llevan
+  un contador «N por repasar» con las palabras vencidas. Cada mosaico lleva a
+  `/estudiante?ejercicio=<id>`, y el selector de Practicar abre con ese ejercicio ya
+  marcado (id inválido, vuelve a Estudiar). Componente `exercise-tiles.tsx`; sin
+  migración. Probado: `tsc`, eslint, 125 pruebas unitarias; capturas en móvil y
+  escritorio, claro y oscuro, con una página de prueba temporal (ya borrada) y la
+  cuenta de laoshi. **NO probado:** el inicio real con una sesión de alumno, hover y
+  foco, dispositivos reales.
+- **«Pinyin» (rama `ejercicio-pinyin`, apilada sobre `inicio-alumno-ejercicios`).** Se ve
+  el hanzi con su significado y se escribe el pinyin, con marcas (nǐhǎo) o con números
+  (ni3hao3; la ü se escribe v). Lógica en `src/lib/pinyin-answer.ts`: espacios y
+  apóstrofos no cuentan, el tono neutro se escribe sin marca o con 5. Tres veredictos:
+  bien, «Casi: el tono» (letras bien, tono mal o ausente; cuenta como fallo) y mal. Sin
+  migración (habilidad `recognize`: acertar solo marca vista, fallar deja la palabra
+  frágil, lo fallado vuelve una vez). Nuevo mosaico en «Juegos» (la cuadrícula pasa a 3
+  columnas en escritorio para repartir 6 juegos). 6 pruebas nuevas (131). Probado en
+  móvil claro y oscuro y escritorio claro contra `hanzi-dev`: fallo, «Casi: el tono»,
+  acierto y repetición. Sin probar: práctica completa hasta el final, teclado real de
+  móvil para escribir marcas, las tarjetas del inicio con el sexto mosaico, hover y foco.
+  Más eventos de práctica de laoshi en `hanzi-dev`.
+- **«Primeros pasos» en Aprende (rama `primeros-pasos`, apilada sobre `ejercicio-pinyin`).**
+  Dos capítulos nuevos, antes de los de escritura: «El pinyin: cómo se lee el chino»
+  (iniciales, finales, ü, apóstrofo) y «Los cuatro tonos» (tonos, dónde va la marca,
+  cambios de 3.º, 不 y 一). Texto en `contenido/etimologia/paso-0{1,2}-*.md`, **borrador
+  para que la docente lo revise** (las comparaciones con sonidos del español son
+  aproximadas y falta audio). El índice de Aprende los muestra en su propia sección y
+  «anterior/siguiente» se queda dentro del grupo. Al final, el alumno ve un botón que
+  abre Practicar con el ejercicio ya marcado (Estudiar y Tonos); sin sesión, lleva a
+  iniciar sesión; la docente no ve botón. Sin migración. Probado: `tsc`, eslint,
+  131 pruebas, capturas móvil claro/oscuro y escritorio claro de índice y de los dos pasos
+  (con la sesión de laoshi). **NO probado:** el botón de práctica con una sesión de
+  alumno real, el español del texto por la docente, `/aprende` público sin sesión.
+- **«Ordenar» (rama `ejercicio-ordenar`, apilada sobre `primeros-pasos`).** Se lee la frase en
+  español y se ponen en orden las palabras de la frase en chino (se tocan para colocar y
+  para quitar; con botón de pinyin). **Las frases no guardan segmentación**, así que se
+  parte al vuelo (`src/lib/order.ts`): palabra más larga del catálogo en cada punto
+  (hasta 4 caracteres), con el pinyin guardado de comprobación y de ajuste (una pieza de
+  3+ caracteres se parte donde el pinyin pone espacio; caracteres sueltos que el pinyin
+  junta se unen, hasta 3). Si el pinyin no encaja sílaba por carácter (儿, cifras) la
+  frase se descarta; se usan frases de 3 a 8 piezas, sin piezas repetidas, la maestra
+  primero. El catálogo (solo hanzi, ~11 000) se lee en el servidor y se guarda 10 min en
+  memoria. Sin migración (habilidad `recognize`, como Elegir y Pinyin). Medición contra
+  `hanzi-dev`: de 3025 frases, 2931 encajan (96,9 %) y 2555 son usables (84 %); en 2550
+  el número de piezas difiere del de palabras del pinyin en ≤1. 7 pruebas nuevas (138).
+  Probado en móvil claro y oscuro y escritorio claro: colocar, fallo con respuesta,
+  repetición y acierto. Sin probar: práctica completa hasta el final, quitar piezas con
+  teclado/lector, frases con piezas muy largas en pantallas pequeñas, hover y foco. Más
+  eventos de práctica de laoshi en `hanzi-dev`. Con 7 juegos el último mosaico del inicio
+  queda solo en su fila.
 ## 2026-12-07 · Portada pública al día con el producto
 
 - **Qué:** la portada (`src/components/landing/landing.tsx`) seguía en el 2026-10-19 y
@@ -1037,7 +1139,10 @@ puntos no es tocable (16 px). Sin migración.
 - **NO probado:** contraste con herramienta, la portada en un celular real, recorridos
   de Playwright (no se buscó si alguno depende de los textos de la portada), `/en` y `/zh`
   a ojo.
-- **Estado:** rama en local y subida; sin PR ni despliegue.
+- **Estado (corregido):** integrada en `master` por el PR #12 (`82b68bd`); la fila de
+  `TRABAJO-EN-CURSO.md` salió con el PR #16. En producción desde el 2026-12-07; solo se
+  comprobó el texto «Meta de hoy» en `/es`, no el aspecto en claro/oscuro ni `/en` y `/zh`.
+  Ramas y worktree de la tarea, borrados.
 
 ## 2026-12-07 · Xiaomo, la mascota, entra en Renshi
 

@@ -84,6 +84,23 @@ async function listBlocks(titlePattern: string): Promise<FrequencyBlock[]> {
     .filter((l) => l.words > 0);
 }
 
+// Las palabras del catálogo (solo el hanzi, ~11 000), para partir las frases de «Ordenar».
+// Se guardan en memoria unos minutos: el catálogo casi no cambia y pedirlas cuesta una
+// docena de consultas.
+let lexiconCache: { at: number; words: Set<string> } | null = null;
+const LEXICON_TTL_MS = 10 * 60 * 1000;
+
+export async function getLexicon(): Promise<Set<string>> {
+  if (lexiconCache && Date.now() - lexiconCache.at < LEXICON_TTL_MS) return lexiconCache.words;
+  const supabase = await createClient();
+  const rows = await allPages<{ hanzi: string }>(
+    (from, to) => supabase.from("words").select("hanzi").order("hanzi").range(from, to) as unknown as PromiseLike<{ data: { hanzi: string }[] | null; error: unknown }>,
+  );
+  const words = new Set(rows.map((r) => r.hanzi));
+  lexiconCache = { at: Date.now(), words };
+  return words;
+}
+
 async function skillStates(skill: Skill): Promise<Map<string, PickState>> {
   const supabase = await createClient();
   const rows = await allPages<{ sense_id: string; stage: string; due_at: string | null; updated_at: string | null }>(

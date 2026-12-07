@@ -528,14 +528,16 @@
         "title": "Writing",
         "summary": "Students trace the character with a finger: tracing or from memory, with three tolerance levels.",
         "history": {
-          "start": "First test: students trace with a finger, tracing or from memory, with three tolerance levels."
+          "start": "First test: students trace with a finger, tracing or from memory, with three tolerance levels.",
+          "app": "Tracing with the finger moves to Practice as the “Write” exercise."
         }
       },
       "gramatica": {
         "title": "Grammar",
         "summary": "Build sentences with 12 HSK 1 grammar points, with a mode to project in class.",
         "history": {
-          "start": "Pilot: build sentences with 12 HSK 1 grammar points, with prompts and a mode to project in class."
+          "start": "Pilot: build sentences with 12 HSK 1 grammar points, with prompts and a mode to project in class.",
+          "app": "Moves to Practice as the “Grammar” exercise: a prompt in Spanish, a sentence in Chinese and a model answer, covering the 12 HSK 1 points. The projector mode stays here only."
         }
       },
       "tinta": {
@@ -603,7 +605,8 @@
         "title": "Match hanzi and pinyin",
         "summary": "Drag or tap each hanzi tile into the slot of its pinyin, in batches of 6, graded on submit.",
         "history": {
-          "start": "First pilot: two pages of 6 HSK 1 words, drag with finger or mouse, or tap a tile then a slot (keyboard works too). No homophones in the same batch. No database."
+          "start": "First pilot: two pages of 6 HSK 1 words, drag with finger or mouse, or tap a tile then a slot (keyboard works too). No homophones in the same batch. No database.",
+          "app": "Moves to Practice as the “Match” exercise: rounds of five, a feedback panel, and mistakes come back at the end."
         }
       },
       "quiz": {
@@ -611,21 +614,24 @@
         "summary": "Multiple choice and true or false in the same round, with speed-based points and a retry of your mistakes.",
         "history": {
           "start": "First pilot: 10 HSK 1 questions mixing multiple choice and true or false, with a timer, points and a round of only your mistakes. No database.",
-          "contexto": "Three modes (recognise, tones and listen) with HSK 1 to 3. On reveal: the word with audio, its meaning and a short sentence at its level. Timer with colour and seconds."
+          "contexto": "Three modes (recognise, tones and listen) with HSK 1 to 3. On reveal: the word with audio, its meaning and a short sentence at its level. Timer with colour and seconds.",
+          "app": "Moves to Practice as the “Choose”, “Tones” and “Listen” exercises, with the same feedback panel."
         }
       },
       "tarjetas": {
         "title": "Student cards, new version",
         "summary": "Study: see the word with its context and move on. Review: recall and rate only on the back. Write: locked cells with a hint and a big OK that moves on by itself.",
         "history": {
-          "start": "First prototype: Study mode (no rating) separate from Review, labels 'Not yet / Hard / Good / I know it' and big feedback when you finish writing."
+          "start": "First prototype: Study mode (no rating) separate from Review, labels 'Not yet / Hard / Good / I know it' and big feedback when you finish writing.",
+          "app": "Moves to Practice as “Study” (the new-word sheet, no rating) and “Cards” (recall and rate)."
         }
       },
       "estudiante": {
         "title": "Student card",
         "summary": "Practice the word stroke by stroke, rate how it went and open the full card, no account: progress stays on the device.",
         "history": {
-          "start": "First pilot: front with stroke cells (guided, unguided or random), a 1–4 rating and the full card on the back. Progress is saved only on this device."
+          "start": "First pilot: front with stroke cells (guided, unguided or random), a 1–4 rating and the full card on the back. Progress is saved only on this device.",
+          "app": "Stroke practice and rating move to Practice as “Write”; progress is now saved to the account."
         }
       },
       "xiaomo": {
@@ -930,7 +936,23 @@
     "dataHint": "All your progress is yours: download it whenever you like.",
     "dataExport": "Download my progress (JSON)",
     "pickTitle": "Practice",
-    "pickHint": "Choose an exercise and where the words come from: an HSK level, a topic or the radicals.",
+    "pickHint": "Test what you have already learned.",
+    "dimVocab": "Vocabulary",
+    "dimVocabHint": "Recognise and remember words.",
+    "dimListen": "Listening",
+    "dimListenHint": "Recognise what you hear.",
+    "dimPhonetics": "Phonetics",
+    "dimPhoneticsHint": "Master sounds and tones.",
+    "dimWriting": "Writing",
+    "dimWritingHint": "Build each character.",
+    "dimContext": "Context and grammar",
+    "dimContextHint": "Words make sense inside a sentence.",
+    "pickHubQuestion": "What do you want to train?",
+    "pickByVocab": "You can also start by choosing your vocabulary.",
+    "pickSheetTitle": "Choose how to practise",
+    "pickClose": "Close",
+    "pickToLearn": "Something new? Go to Learn →",
+    "memoryToday": "Due today",
     "pickLevels": "HSK level",
     "pickThemes": "Topics",
     "pickMinutes": "How long?",
@@ -941,6 +963,11 @@
     "pickReviewOnly": "Review only, no new words",
     "pickReviewOnlyHint": "Practice only what is already due from this source.",
     "pickAmount": "How many words?",
+    "exerciseGroupLearn": "Learn",
+    "exerciseGroupRecognize": "Recognize",
+    "exerciseGroupProduce": "Produce",
+    "exerciseRecommended": "Recommended today",
+    "pickReviewOnlyDue": "You have {n} words due; this practices only what is already due.",
     "pickStudyOnlyNew": "Only new words are taught here; nothing to review.",
     "pickStartWith": "Start · {n} words · ~{min} min",
     "pickStart": "Start",
@@ -1009,7 +1036,23 @@
     "exerciseStudy": "Study",
     "exerciseStudyHint": "Get to know new words: the sheet with pinyin, meaning and sentences. No rating.",
     "pickDoneStudyTitle": "No new words left here",
-    "pickDoneStudyText": "You already met every word in this source, or they are in your review. Pick another one, or review what you have seen."
+    "pickDoneStudyText": "You already met every word in this source, or they are in your review. Pick another one, or review what you have seen.",
+    "exerciseFill": "Fill in",
+    "exerciseFillHint": "Pick the word missing from a sentence",
+    "exerciseChoose": "Choose",
+    "exerciseChooseHint": "Pick a word's meaning, or the word for a meaning",
+    "exercisePinyin": "Pinyin",
+    "exercisePinyinHint": "Type the word's pinyin, tones included",
+    "exerciseGrammar": "Grammar",
+    "exerciseGrammarHint": "Build a sentence with an HSK 1 grammar point",
+    "groupGrammarSource": "HSK 1 syllabus",
+    "pickGrammarNoSource": "No source: {total} prompts covering the 12 HSK 1 grammar points, mixed. It does not change your word review.",
+    "exerciseOrder": "Order",
+    "exerciseOrderHint": "Put a sentence's words in order",
+    "tileDue": "{n} to review",
+    "tilesLearn": "Learn and review",
+    "tilesGames": "Games",
+    "tilesAll": "Pick a level or topic"
   },
   "Learn": {
     "title": "Learn more",
@@ -1043,7 +1086,17 @@
     },
     "practiceCta": "Practise these characters",
     "practiceHint": "Practise this chapter's characters with your review queue.",
-    "practiceLogin": "You need a student account to practise these characters."
+    "practiceLogin": "You need a student account to practise these characters.",
+    "startTitle": "First steps",
+    "startHint": "Before characters: how Chinese is read and how it sounds. Two short readings, with practice at the end.",
+    "writingTitle": "How writing works",
+    "practiceExerciseHint": "Move from reading to practice: pick a source and how many words.",
+    "practiceExerciseLogin": "You need a student account to practice.",
+    "practiceExerciseCta": {
+      "estudiar": "Study words",
+      "tonos": "Practice tones",
+      "pinyin": "Practice pinyin"
+    }
   },
   "WriteClass": {
     "modeLabel": "Round",

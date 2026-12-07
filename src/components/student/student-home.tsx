@@ -1,4 +1,4 @@
-import { PenLine, RotateCcw } from "lucide-react";
+import { RotateCcw } from "lucide-react";
 import type { DueWord, StudentStats } from "@/lib/student-stats";
 import { getTranslations } from "next-intl/server";
 import { buttonVariants } from "@/components/ui/button";
@@ -9,6 +9,7 @@ import type { ThemeProgress } from "@/lib/student-practice";
 import { StudentGreeting } from "./student-greeting";
 import { ContinueCard } from "./continue-card";
 import { DailyGoal } from "./daily-goal";
+import { ExerciseTiles } from "./exercise-tiles";
 import { StudentShell } from "./student-shell";
 import { WeekStreak } from "./week-streak";
 
@@ -75,16 +76,7 @@ export async function StudentHome({
           </div>
         </section>
 
-        <section aria-labelledby="practice-title" className="rounded-xl border border-border bg-card p-5">
-          <div className="flex flex-wrap items-center gap-4">
-            <span className="flex size-14 shrink-0 items-center justify-center rounded-lg bg-muted text-primary"><PenLine className="size-6" aria-hidden /></span>
-            <div className="min-w-48 flex-1">
-              <h2 id="practice-title" className="text-lg font-semibold">{t("practiceTitle")}</h2>
-              <p className="text-sm text-muted-foreground">{t("practiceHint")}</p>
-            </div>
-            <Link href="/estudiante" className={cn(buttonVariants())}>{t("practiceCta")}</Link>
-          </div>
-        </section>
+        <ExerciseTiles dueCards={dueCards.length} dueWrite={dueWrite.length} />
 
         <section aria-labelledby="memory-title" className="space-y-3">
           <h2 id="memory-title" className="sr-only">{t("memoryTitle")}</h2>

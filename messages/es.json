@@ -528,14 +528,16 @@
         "title": "Escritura",
         "summary": "El alumno traza el carácter con el dedo: calcando o de memoria, con tres niveles de tolerancia.",
         "history": {
-          "start": "Primera prueba: el alumno traza con el dedo, calcando o de memoria, con tres niveles de tolerancia."
+          "start": "Primera prueba: el alumno traza con el dedo, calcando o de memoria, con tres niveles de tolerancia.",
+          "app": "Trazar con el dedo pasa a Practicar como el ejercicio «Escribir»."
         }
       },
       "gramatica": {
         "title": "Gramática",
         "summary": "Armar frases con 12 puntos de gramática de HSK 1, con un modo para proyectar en clase.",
         "history": {
-          "start": "Piloto: armar frases con 12 puntos de gramática de HSK 1, con consignas y un modo para proyectar en clase."
+          "start": "Piloto: armar frases con 12 puntos de gramática de HSK 1, con consignas y un modo para proyectar en clase.",
+          "app": "Pasa a Practicar como el ejercicio «Gramática»: consigna en español, frase en chino y respuesta modelo con los 12 puntos de HSK 1. El modo para proyectar en clase sigue solo aquí."
         }
       },
       "tinta": {
@@ -603,7 +605,8 @@
         "title": "Emparejar hanzi y pinyin",
         "summary": "Arrastrar o tocar cada ficha de hanzi al hueco de su pinyin, en tandas de 6, con corrección al enviar.",
         "history": {
-          "start": "Primer piloto: dos páginas de 6 palabras de HSK 1, arrastre con dedo o ratón y alternativa de tocar ficha y hueco (también con teclado). Sin homófonos en la misma tanda. Sin base de datos."
+          "start": "Primer piloto: dos páginas de 6 palabras de HSK 1, arrastre con dedo o ratón y alternativa de tocar ficha y hueco (también con teclado). Sin homófonos en la misma tanda. Sin base de datos.",
+          "app": "Pasa a Practicar como el ejercicio «Emparejar»: rondas de cinco, con panel de feedback y lo fallado vuelve al final."
         }
       },
       "quiz": {
@@ -611,21 +614,24 @@
         "summary": "Elegir entre cuatro y verdadero o falso en una misma ronda, con puntos por rapidez y repaso de los fallos.",
         "history": {
           "start": "Primer piloto: 10 preguntas de HSK 1 que mezclan elegir y verdadero o falso, con tiempo, puntos y una ronda solo con los fallos. Sin base de datos.",
-          "contexto": "Tres modos (reconocer, tonos y escuchar) con HSK 1 a 3. Al revelar: la palabra con audio, su significado y una frase corta de su nivel. Temporizador con color y segundos."
+          "contexto": "Tres modos (reconocer, tonos y escuchar) con HSK 1 a 3. Al revelar: la palabra con audio, su significado y una frase corta de su nivel. Temporizador con color y segundos.",
+          "app": "Pasa a Practicar como los ejercicios «Elegir», «Tonos» y «Escuchar», con el mismo panel de feedback."
         }
       },
       "tarjetas": {
         "title": "Tarjetas del alumno, versión nueva",
         "summary": "Estudiar: ver la palabra con todo su contexto y pasar. Repasar: recordar y valorar solo en el reverso. Escribir: casillas bloqueadas con aviso y un OK grande que pasa solo.",
         "history": {
-          "start": "Primer prototipo: modo Estudiar (sin valorar) separado de Repasar, etiquetas «Aún no la sé / Difícil / Bien / Lo sé» y feedback grande al terminar de escribir."
+          "start": "Primer prototipo: modo Estudiar (sin valorar) separado de Repasar, etiquetas «Aún no la sé / Difícil / Bien / Lo sé» y feedback grande al terminar de escribir.",
+          "app": "Pasa a Practicar como «Estudiar» (la ficha de palabras nuevas, sin valorar) y «Tarjetas» (recordar y valorar)."
         }
       },
       "estudiante": {
         "title": "Tarjeta del alumno",
         "summary": "Practicar la palabra trazo a trazo, valorar cómo te fue y ver la ficha, sin cuenta: el avance queda en el dispositivo.",
         "history": {
-          "start": "Primer piloto: frente con casillas de trazos (con guía, sin guía o aleatorio), valoración de 1 a 4 y reverso con la ficha. El avance se guarda solo en este dispositivo."
+          "start": "Primer piloto: frente con casillas de trazos (con guía, sin guía o aleatorio), valoración de 1 a 4 y reverso con la ficha. El avance se guarda solo en este dispositivo.",
+          "app": "La práctica de trazos y la valoración pasan a Practicar como «Escribir»; el avance ya se guarda en la cuenta."
         }
       },
       "xiaomo": {
@@ -930,7 +936,23 @@
     "dataHint": "Todo tu avance es tuyo: bájalo cuando quieras.",
     "dataExport": "Descargar mi avance (JSON)",
     "pickTitle": "Practicar",
-    "pickHint": "Elige un ejercicio y de dónde salen las palabras: un nivel HSK, un tema o los radicales.",
+    "pickHint": "Pon a prueba lo que ya aprendiste.",
+    "dimVocab": "Vocabulario",
+    "dimVocabHint": "Reconoce y recuerda palabras.",
+    "dimListen": "Comprensión auditiva",
+    "dimListenHint": "Reconoce lo que escuchas.",
+    "dimPhonetics": "Fonética",
+    "dimPhoneticsHint": "Domina sonidos y tonos.",
+    "dimWriting": "Escritura",
+    "dimWritingHint": "Construye cada carácter.",
+    "dimContext": "Contexto y gramática",
+    "dimContextHint": "Las palabras cobran sentido dentro de una frase.",
+    "pickHubQuestion": "¿Qué quieres entrenar?",
+    "pickByVocab": "También puedes empezar eligiendo tu vocabulario.",
+    "pickSheetTitle": "Elige cómo practicarlo",
+    "pickClose": "Cerrar",
+    "pickToLearn": "¿Algo nuevo? Ve a Aprende →",
+    "memoryToday": "Hoy te toca",
     "pickLevels": "Nivel HSK",
     "pickThemes": "Temas",
     "pickMinutes": "¿Cuánto tiempo?",
@@ -941,6 +963,11 @@
     "pickReviewOnly": "Solo repasar, sin palabras nuevas",
     "pickReviewOnlyHint": "Practica únicamente lo que ya toca repasar de esta fuente.",
     "pickAmount": "¿Cuántas palabras?",
+    "exerciseGroupLearn": "Aprender",
+    "exerciseGroupRecognize": "Reconocer",
+    "exerciseGroupProduce": "Producir",
+    "exerciseRecommended": "Recomendado hoy",
+    "pickReviewOnlyDue": "Tienes {n} palabras por repasar; esto practica solo lo ya vencido.",
     "pickStudyOnlyNew": "Solo se enseñan palabras nuevas; no hay nada que repasar aquí.",
     "pickStartWith": "Empezar · {n} palabras · ~{min} min",
     "pickStart": "Empezar",
@@ -1009,7 +1036,23 @@
     "exerciseStudy": "Estudiar",
     "exerciseStudyHint": "Conoce palabras nuevas: la ficha con su pinyin, significado y frases. Sin valorar.",
     "pickDoneStudyTitle": "No quedan palabras nuevas aquí",
-    "pickDoneStudyText": "Ya conociste todas las palabras de esta fuente, o están en tu repaso. Elige otra, o repasa lo que ya viste."
+    "pickDoneStudyText": "Ya conociste todas las palabras de esta fuente, o están en tu repaso. Elige otra, o repasa lo que ya viste.",
+    "exerciseFill": "Completar",
+    "exerciseFillHint": "Elige la palabra que falta en una frase",
+    "exerciseChoose": "Elegir",
+    "exerciseChooseHint": "Elige el significado de la palabra, o la palabra de un significado",
+    "exercisePinyin": "Pinyin",
+    "exercisePinyinHint": "Escribe el pinyin de la palabra, con sus tonos",
+    "exerciseGrammar": "Gramática",
+    "exerciseGrammarHint": "Arma una frase con un punto de gramática de HSK 1",
+    "groupGrammarSource": "Temario HSK 1",
+    "pickGrammarNoSource": "Sin fuente: {total} consignas de los 12 puntos de gramática de HSK 1, mezcladas. No cambia tu repaso de palabras.",
+    "exerciseOrder": "Ordenar",
+    "exerciseOrderHint": "Pon en orden las palabras de una frase",
+    "tileDue": "{n} por repasar",
+    "tilesLearn": "Aprender y repasar",
+    "tilesGames": "Juegos",
+    "tilesAll": "Elegir nivel o tema"
   },
   "Learn": {
     "title": "Saber más",
@@ -1043,7 +1086,17 @@
     },
     "practiceCta": "Practicar estos caracteres",
     "practiceHint": "Practica los caracteres de este capítulo con tu cola de repaso.",
-    "practiceLogin": "Para practicar estos caracteres necesitas una cuenta de alumno."
+    "practiceLogin": "Para practicar estos caracteres necesitas una cuenta de alumno.",
+    "startTitle": "Primeros pasos",
+    "startHint": "Antes de los caracteres: cómo se lee y cómo suena el chino. Dos lecturas cortas, con práctica al final.",
+    "writingTitle": "Cómo funciona la escritura",
+    "practiceExerciseHint": "Pasa de leer a practicar: eliges la fuente y cuántas palabras.",
+    "practiceExerciseLogin": "Para practicar necesitas una cuenta de alumno.",
+    "practiceExerciseCta": {
+      "estudiar": "Estudiar palabras",
+      "tonos": "Practicar los tonos",
+      "pinyin": "Practicar el pinyin"
+    }
   },
   "WriteClass": {
     "modeLabel": "Ronda",
