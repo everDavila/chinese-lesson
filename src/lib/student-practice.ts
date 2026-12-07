@@ -32,22 +32,33 @@ export async function listThemes(): Promise<Theme[]> {
 /** Un tema con cuánto lleva el alumno: dominadas y en progreso (reconocer) sobre el total de palabras distintas. */
 export type ThemeProgress = Theme & { icon: ThemeIconName; mastered: number; inProgress: number; /** Última actividad del alumno en este tema (ISO), null si no ha empezado. */ lastAt: string | null; difficulty: Difficulty | null };
 
-export async function listThemesWithProgress(): Promise<ThemeProgress[]> {
+type ThemeRow = { id: string; title: string; description: string | null; source_note: string | null };
+
+// Lo que no depende del alumno (títulos, grupos, íconos de los temas): en memoria, como el resto del catálogo.
+const loadThemeCatalog = () => memo("theme-catalog", CATALOG_TTL, async () => {
   const supabase = await createClient();
-  const [{ data, error }, progress, stored] = await Promise.all([
+  const [{ data, error }, stored] = await Promise.all([
     supabase.from("collections").select("id, title, description, source_note").is("owner_id", null).order("title"),
-    // El conteo lo hace la base (migración 20261208000000): antes se traían todas las palabras de todos los temas.
-    supabase.rpc("student_theme_progress"),
     // Aparte y sin exigirlo: si la columna `icon` aún no existe en la base, el título decide.
     supabase.from("collections").select("id, icon").is("owner_id", null),
   ]);
   if (error) throw error;
+  return { rows: data as unknown as ThemeRow[], storedIcons: stored.error ? [] : ((stored.data ?? []) as { id: string; icon: string | null }[]) };
+});
+
+export async function listThemesWithProgress(): Promise<ThemeProgress[]> {
+  const supabase = await createClient();
+  const [catalog, progress] = await Promise.all([
+    loadThemeCatalog(),
+    // El conteo lo hace la base (migración 20261208000000): antes se traían todas las palabras de todos los temas.
+    // Es lo único que cambia con el alumno, así que va siempre fresco.
+    supabase.rpc("student_theme_progress"),
+  ]);
   if (progress.error) throw progress.error;
-  type Row = { id: string; title: string; description: string | null; source_note: string | null };
   type Stat = { collection_id: string; words: number; mastered: number; in_progress: number; last_at: string | null; avg_level: number | string | null };
-  const storedIcon = new Map((stored.error ? [] : ((stored.data ?? []) as { id: string; icon: string | null }[])).map((r) => [r.id, r.icon]));
+  const storedIcon = new Map(catalog.storedIcons.map((r) => [r.id, r.icon]));
   const stats = new Map(((progress.data ?? []) as Stat[]).map((r) => [r.collection_id, r]));
-  return (data as unknown as Row[]).flatMap((c) => {
+  return catalog.rows.flatMap((c) => {
     const group = themeGroup(c.source_note);
     const stat = stats.get(c.id);
     if (!group || !stat || stat.words === 0 || isFrequencyCollection(c.title) || isRadicalCollection(c.title)) return [];
