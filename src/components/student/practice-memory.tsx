@@ -16,9 +16,9 @@ export async function PracticeMemory({ stats, dueCards, dueWrite }: { stats: Stu
     <Link href="/estudiante?repaso=dificiles" className="inline-flex min-h-11 items-center text-sm text-muted-foreground underline underline-offset-4 hover:text-foreground">{t("weakCta")}</Link>
   );
   const eyebrow = "text-sm tracking-widest text-muted-foreground uppercase";
-  const shell = "flex items-center justify-between gap-2 overflow-hidden rounded-2xl border border-gold/30 bg-[color-mix(in_srgb,var(--gold)_8%,var(--card))] py-5 pr-3 pl-6 sm:pr-6";
-  // Xiaomo: grande en escritorio, más pequeño en móvil; sale un poco del marco para que no quede encajonado.
-  const mascot = (pose: "encouraging" | "happy") => <Xiaomo expression={pose} size={208} animation="appear" className="-my-4 size-28 shrink-0 sm:size-44 lg:size-52" />;
+  const shell = "flex flex-col items-start gap-1 overflow-hidden rounded-2xl border border-gold/30 bg-[color-mix(in_srgb,var(--gold)_8%,var(--card))] px-5 py-5 sm:flex-row sm:items-center sm:justify-between sm:gap-2 sm:pr-6 sm:pl-6";
+  // Xiaomo: en móvil va arriba, centrado, para no estrechar el texto ni tapar los botones; en escritorio a la derecha.
+  const mascot = (pose: "encouraging" | "happy") => <Xiaomo expression={pose} size={208} animation="appear" className="order-first -mt-2 -mb-2 size-32 shrink-0 self-center sm:order-last sm:-my-4 sm:size-44 sm:self-auto lg:size-52" />;
 
   if (due === 0) {
     return (
