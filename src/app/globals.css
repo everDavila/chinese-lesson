@@ -87,7 +87,8 @@
   --accent-foreground: oklch(0.254 0.009 75);
   --destructive: oklch(0.55 0.2 27);
   --border: oklch(0.87 0.02 82);
-  --input: oklch(0.87 0.02 82);
+  /* Borde de campos y casillas: 3:1 contra fondo y tarjeta (WCAG 1.4.11). */
+  --input: oklch(0.6 0.02 80);
   --ring: oklch(0.584 0.086 76); /* #99743D dorado secundario */
   --chart-1: oklch(0.65 0.15 25);
   --chart-2: oklch(0.75 0.14 70);
@@ -153,7 +154,7 @@
   --accent-foreground: oklch(0.938 0.028 79);
   --destructive: oklch(0.572 0.157 29); /* #C34B3D rojo sello */
   --border: oklch(0.768 0.098 78 / 22%);
-  --input: oklch(0.768 0.098 78 / 28%);
+  --input: oklch(0.55 0.05 80); /* 3:1 sobre fondo y tarjeta (WCAG 1.4.11) */
   --ring: oklch(0.768 0.098 78 / 60%);
   --chart-1: oklch(0.7 0.13 30);
   --chart-2: oklch(0.8 0.12 75);
