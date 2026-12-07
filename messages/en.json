@@ -775,6 +775,12 @@
   },
   "Learn": {
     "title": "Learn more",
+    "studentTitle": "Learn",
+    "collectionsTitle": "Collections",
+    "collectionsHint": "Pick one and start with 20 new words.",
+    "collectionsMore": "Show the other {n}",
+    "collectionsLess": "Show less",
+    "levelsTitle": "By HSK level",
     "intro": "How Chinese writing works: where characters come from and which rules they follow. Short readings, no quizzes. The text is in Spanish.",
     "minutes": "{n} min read",
     "chapters": "Chapters",

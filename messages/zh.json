@@ -775,6 +775,12 @@
   },
   "Learn": {
     "title": "了解更多",
+    "studentTitle": "学习",
+    "collectionsTitle": "词集",
+    "collectionsHint": "选一个，从 20 个新词开始。",
+    "collectionsMore": "查看其余 {n} 个",
+    "collectionsLess": "收起",
+    "levelsTitle": "按 HSK 等级",
     "intro": "汉字是怎么形成的，遵循哪些规律。篇幅短小，没有测验。正文为西班牙语。",
     "minutes": "阅读 {n} 分钟",
     "chapters": "章节",

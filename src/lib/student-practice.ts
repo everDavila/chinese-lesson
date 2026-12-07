@@ -27,6 +27,37 @@ export async function listThemes(): Promise<Theme[]> {
   });
 }
 
+/** Un tema con cuánto lleva el alumno: dominadas y en progreso (reconocer) sobre el total de palabras distintas. */
+export type ThemeProgress = Theme & { mastered: number; inProgress: number };
+
+export async function listThemesWithProgress(): Promise<ThemeProgress[]> {
+  const supabase = await createClient();
+  const [{ data, error }, states] = await Promise.all([
+    supabase
+      .from("collections")
+      .select("id, title, description, source_note, lessons(archived_at, lesson_items(sense_id))")
+      .is("owner_id", null)
+      .order("title"),
+    skillStates("recognize"),
+  ]);
+  if (error) throw error;
+  type Row = { id: string; title: string; description: string | null; source_note: string | null; lessons: { archived_at: string | null; lesson_items: { sense_id: string }[] }[] };
+  return (data as unknown as Row[]).flatMap((c) => {
+    const group = themeGroup(c.source_note);
+    if (!group || isFrequencyCollection(c.title) || isRadicalCollection(c.title)) return [];
+    const ids = new Set(c.lessons.filter((l) => !l.archived_at).flatMap((l) => l.lesson_items.map((i) => i.sense_id)));
+    if (ids.size === 0) return [];
+    let mastered = 0;
+    let inProgress = 0;
+    for (const id of ids) {
+      const stage = states.get(id)?.stage;
+      if (stage === "mastered") mastered += 1;
+      else if (stage && stage !== "dismissed") inProgress += 1;
+    }
+    return [{ id: c.id, title: c.title, description: c.description, words: ids.size, group, mastered, inProgress }];
+  });
+}
+
 /** Bloques de una colección del sistema con pestaña propia (cada lección es un tramo), en orden. */
 export type FrequencyBlock = { id: string; title: string; words: number };
 

@@ -775,6 +775,12 @@
   },
   "Learn": {
     "title": "Saber más",
+    "studentTitle": "Aprende",
+    "collectionsTitle": "Colecciones",
+    "collectionsHint": "Elige una y empieza con 20 palabras nuevas.",
+    "collectionsMore": "Ver las {n} restantes",
+    "collectionsLess": "Ver menos",
+    "levelsTitle": "Por nivel HSK",
     "intro": "Cómo funciona la escritura china: de dónde salen los caracteres y qué reglas siguen. Lecturas cortas, sin preguntas; el texto está en español.",
     "minutes": "{n} min de lectura",
     "chapters": "Capítulos",
