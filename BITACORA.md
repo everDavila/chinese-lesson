@@ -1011,3 +1011,30 @@ puntos no es tocable (16 px). Sin migración.
   láminas mezclan ambos roles); el nombre mostrado es el `display_name` de la cuenta
   (en dev sale «laoshi»).
 - **Estado:** commit y push hechos en `vista-temas-agregada`; sin PR ni despliegue.
+
+## 2026-12-07 · Portada pública al día con el producto
+
+- **Qué:** la portada (`src/components/landing/landing.tsx`) seguía en el 2026-10-19 y
+  hablaba solo a docentes. Plan completo en `docs/PLAN-PORTADA-2026-12-07.md`. Rama
+  `portada-2026-12` (worktree propio, desde `origin/master`).
+- **Commit `32f9c27`:** el botón principal usa el token `primary` (rojo sello en claro,
+  dorado en oscuro) en vez de un `oklch` escrito a mano; «Laboratorio» sale de la
+  cabecera (sigue en el pie, `hsk-note`).
+- **Commit `6985dcd`:** sección «04 / Estudiar» con una vista previa del espacio del
+  alumno (meta diaria, racha, palabras por repasar y los seis ejercicios; **datos de
+  ejemplo fijos, sin consultar la base**) y enlace a `/login`. «Participar» menciona la
+  escritura en clase. Textos nuevos en es, en y zh. El botón «Presentar» de la vista
+  previa del catálogo también pasa a `primary`.
+- **Decisión:** la portada sigue siendo docente primero, con el alumno como segunda
+  entrada (acordado con Ever).
+- **Descartado por ahora:** cifras vivas («10 896 palabras · ~2700 frases»): un anónimo
+  no puede leer los conteos (`hsk_catalog_counts` está cerrada a `anon`); abrirlas exige
+  una migración aplicada en producción antes del push. Xiaomo en la portada: el
+  componente `Xiaomo` no existe en `master` y lo construye otra instancia.
+- **Probado:** eslint limpio; `/es` responde 200 con los textos nuevos; capturas en claro,
+  oscuro y 360 px sin desborde horizontal. `tsc` solo falla por `PageProps`/`LayoutProps`
+  (tipos generados que no existen en el worktree).
+- **NO probado:** contraste con herramienta, la portada en un celular real, recorridos
+  de Playwright (no se buscó si alguno depende de los textos de la portada), `/en` y `/zh`
+  a ojo.
+- **Estado:** rama en local y subida; sin PR ni despliegue.
