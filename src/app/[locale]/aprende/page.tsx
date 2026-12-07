@@ -32,7 +32,9 @@ async function Index({ params }: { params: PageProps<"/[locale]/aprende">["param
   setRequestLocale(locale);
   const t = await getTranslations("Learn");
   const profile = await getProfile();
-  const chapters = listChapters();
+  const all = listChapters();
+  const start = all.filter(({ chapter }) => chapter.group === "start");
+  const chapters = all.filter(({ chapter }) => chapter.group !== "start");
   const isStudent = profile?.role === "student";
   // El alumno entra por lo que puede estudiar (colecciones y niveles con su avance);
   // las lecturas sobre la escritura quedan debajo.
@@ -47,17 +49,38 @@ async function Index({ params }: { params: PageProps<"/[locale]/aprende">["param
             <h2 id="levels-title" className="text-lg font-semibold">{t("levelsTitle")}</h2>
             <LevelProgressList levels={levels} />
           </section>
-          <h2 className="text-lg font-semibold">{t("title")}</h2>
         </div>
       )}
-      <p className="text-muted-foreground">{t("intro")}</p>
+      {start.length > 0 && (
+        <section aria-labelledby="start-title" className="mb-8 space-y-3">
+          <div>
+            <h2 id="start-title" className="text-lg font-semibold">{t("startTitle")}</h2>
+            <p className="text-sm text-muted-foreground">{t("startHint")}</p>
+          </div>
+          <ol className="flex flex-col gap-3">
+            {start.map(({ chapter, title }, i) => (
+              <li key={chapter.slug}>
+                <Link href={`/aprende/${chapter.slug}`} className="flex items-center gap-4 rounded-2xl border border-border bg-card p-4 transition-colors hover:bg-muted">
+                  <span className="flex size-10 shrink-0 items-center justify-center rounded-full bg-gold/15 font-semibold text-foreground">{i + 1}</span>
+                  <span className="flex min-w-0 flex-1 flex-col">
+                    <span className="font-medium">{title.replace(/^(?:Cap\.|Paso) \d+ · /, "")}</span>
+                    <span className="text-sm text-muted-foreground">{t("minutes", { n: chapter.minutes })}</span>
+                  </span>
+                </Link>
+              </li>
+            ))}
+          </ol>
+        </section>
+      )}
+      <h2 className="text-lg font-semibold">{t("writingTitle")}</h2>
+      <p className="mt-1 text-muted-foreground">{t("intro")}</p>
       <ul className="mt-6 flex flex-col gap-3">
         {chapters.map(({ chapter, title }, i) => (
           <li key={chapter.slug}>
             <Link href={`/aprende/${chapter.slug}`} className="flex items-center gap-4 rounded-2xl border border-border bg-card p-4 transition-colors hover:bg-muted">
               <span className="flex size-10 shrink-0 items-center justify-center rounded-full bg-primary/10 font-semibold text-primary">{i + 1}</span>
               <span className="flex min-w-0 flex-1 flex-col">
-                <span className="font-medium">{title.replace(/^Cap\. \d+ · /, "")}</span>
+                <span className="font-medium">{title.replace(/^(?:Cap\.|Paso) \d+ · /, "")}</span>
                 <span className="text-sm text-muted-foreground">{t("minutes", { n: chapter.minutes })}</span>
               </span>
             </Link>

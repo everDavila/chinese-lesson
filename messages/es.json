@@ -860,7 +860,17 @@
     },
     "practiceCta": "Practicar estos caracteres",
     "practiceHint": "Practica los caracteres de este capítulo con tu cola de repaso.",
-    "practiceLogin": "Para practicar estos caracteres necesitas una cuenta de alumno."
+    "practiceLogin": "Para practicar estos caracteres necesitas una cuenta de alumno.",
+    "startTitle": "Primeros pasos",
+    "startHint": "Antes de los caracteres: cómo se lee y cómo suena el chino. Dos lecturas cortas, con práctica al final.",
+    "writingTitle": "Cómo funciona la escritura",
+    "practiceExerciseHint": "Pasa de leer a practicar: eliges la fuente y cuántas palabras.",
+    "practiceExerciseLogin": "Para practicar necesitas una cuenta de alumno.",
+    "practiceExerciseCta": {
+      "estudiar": "Estudiar palabras",
+      "tonos": "Practicar los tonos",
+      "pinyin": "Practicar el pinyin"
+    }
   },
   "WriteClass": {
     "modeLabel": "Ronda",

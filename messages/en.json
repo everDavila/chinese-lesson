@@ -860,7 +860,17 @@
     },
     "practiceCta": "Practise these characters",
     "practiceHint": "Practise this chapter's characters with your review queue.",
-    "practiceLogin": "You need a student account to practise these characters."
+    "practiceLogin": "You need a student account to practise these characters.",
+    "startTitle": "First steps",
+    "startHint": "Before characters: how Chinese is read and how it sounds. Two short readings, with practice at the end.",
+    "writingTitle": "How writing works",
+    "practiceExerciseHint": "Move from reading to practice: pick a source and how many words.",
+    "practiceExerciseLogin": "You need a student account to practice.",
+    "practiceExerciseCta": {
+      "estudiar": "Study words",
+      "tonos": "Practice tones",
+      "pinyin": "Practice pinyin"
+    }
   },
   "WriteClass": {
     "modeLabel": "Round",

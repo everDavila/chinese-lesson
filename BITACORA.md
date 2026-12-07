@@ -1085,6 +1085,18 @@ puntos no es tocable (16 px). Sin migración.
   acierto y repetición. Sin probar: práctica completa hasta el final, teclado real de
   móvil para escribir marcas, las tarjetas del inicio con el sexto mosaico, hover y foco.
   Más eventos de práctica de laoshi en `hanzi-dev`.
+- **«Primeros pasos» en Aprende (rama `primeros-pasos`, apilada sobre `ejercicio-pinyin`).**
+  Dos capítulos nuevos, antes de los de escritura: «El pinyin: cómo se lee el chino»
+  (iniciales, finales, ü, apóstrofo) y «Los cuatro tonos» (tonos, dónde va la marca,
+  cambios de 3.º, 不 y 一). Texto en `contenido/etimologia/paso-0{1,2}-*.md`, **borrador
+  para que la docente lo revise** (las comparaciones con sonidos del español son
+  aproximadas y falta audio). El índice de Aprende los muestra en su propia sección y
+  «anterior/siguiente» se queda dentro del grupo. Al final, el alumno ve un botón que
+  abre Practicar con el ejercicio ya marcado (Estudiar y Tonos); sin sesión, lleva a
+  iniciar sesión; la docente no ve botón. Sin migración. Probado: `tsc`, eslint,
+  131 pruebas, capturas móvil claro/oscuro y escritorio claro de índice y de los dos pasos
+  (con la sesión de laoshi). **NO probado:** el botón de práctica con una sesión de
+  alumno real, el español del texto por la docente, `/aprende` público sin sesión.
 ## 2026-12-07 · Portada pública al día con el producto
 
 - **Qué:** la portada (`src/components/landing/landing.tsx`) seguía en el 2026-10-19 y
