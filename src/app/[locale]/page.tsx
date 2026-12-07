@@ -6,6 +6,7 @@ import { TeacherDashboard } from "@/components/manage/teacher-dashboard";
 import { redirect } from "@/i18n/navigation";
 import { getDemoLesson } from "@/lib/demo-lesson";
 import { getStreak } from "@/lib/student-progress";
+import { listThemesWithProgress } from "@/lib/student-practice";
 import { getDueWords, getStudentStats } from "@/lib/student-stats";
 import { getProfile, listTeacherLessons, listTeacherPins } from "@/lib/content";
 
@@ -28,8 +29,8 @@ async function HomeContent() {
   if (profile?.role === "admin") redirect({ href: "/admin", locale: await getLocale() });
   // El alumno no tiene el panel de docente: tiene el suyo.
   if (profile?.role === "student") {
-    const [stats, dueCards, dueWrite, streak] = await Promise.all([getStudentStats(), getDueWords("recognize"), getDueWords("write"), getStreak()]);
-    return <StudentHome name={profile.displayName} stats={stats} dueCards={dueCards} dueWrite={dueWrite} streak={streak} />;
+    const [stats, dueCards, dueWrite, streak, themes] = await Promise.all([getStudentStats(), getDueWords("recognize"), getDueWords("write"), getStreak(), listThemesWithProgress()]);
+    return <StudentHome name={profile.displayName} stats={stats} dueCards={dueCards} dueWrite={dueWrite} streak={streak} themes={themes} />;
   }
   if (profile) {
     const [lessons, pins] = await Promise.all([listTeacherLessons(), listTeacherPins()]);

@@ -5,6 +5,8 @@ import { buttonVariants } from "@/components/ui/button";
 import { Link } from "@/i18n/navigation";
 import { cn } from "@/lib/utils";
 import { DEFAULT_GOAL_MINUTES, GOAL_OPTIONS, type Streak } from "@/lib/student-progress";
+import type { ThemeProgress } from "@/lib/student-practice";
+import { ContinueCard } from "./continue-card";
 import { DailyGoal } from "./daily-goal";
 import { StudentShell } from "./student-shell";
 import { WeekStreak } from "./week-streak";
@@ -18,12 +20,14 @@ export async function StudentHome({
   dueCards,
   dueWrite,
   streak,
+  themes,
 }: {
   name: string;
   stats: StudentStats;
   dueCards: DueWord[];
   dueWrite: DueWord[];
   streak: Streak;
+  themes: ThemeProgress[];
 }) {
   const t = await getTranslations("StudentWorkspace");
   return (
@@ -38,6 +42,8 @@ export async function StudentHome({
           <WeekStreak streak={streak} />
           <DailyGoal todayMs={streak.todayMs} goalMinutes={streak.goalMinutes ?? DEFAULT_GOAL_MINUTES} options={GOAL_OPTIONS} />
         </div>
+
+        <ContinueCard themes={themes} />
 
         <section aria-labelledby="review-title" className="rounded-xl border border-border bg-card p-5">
           <div className="flex flex-wrap items-center gap-4">

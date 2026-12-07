@@ -2,7 +2,7 @@
 // Función pura: primero lo que toca repasar (vencidas, las más atrasadas
 // primero), luego las nuevas en el orden de la fuente. Lo ya programado para
 // más adelante y lo descartado no entra.
-export type PickState = { stage: string; dueAt: string | null };
+export type PickState = { stage: string; dueAt: string | null; /** Última vez que se tocó la palabra (ISO); solo lo usa «Continuar». */ updatedAt?: string | null };
 
 /** `reviewOnly`: sin palabras nuevas, solo lo vencido («pausar nuevas»). */
 export function pickForPractice(candidates: string[], states: Map<string, PickState>, n: number, now: Date, reviewOnly = false): string[] {
@@ -110,3 +110,20 @@ export function parseExercise(value: string | undefined): Exercise {
 
 /** Habilidad que entrena cada ejercicio: estudiar, repasar, emparejar, tonos y escuchar reconocen; escribir escribe. */
 export const skillOf = (exercise: Exercise) => (exercise === "write" ? "write" : "recognize") as "recognize" | "write";
+
+
+/** Enlace que abre «Estudiar» con 20 palabras nuevas de un tema. */
+export const startThemeHref = (id: string) => `/estudiante?fuente=tema-${encodeURIComponent(id)}&n=20&ejercicio=estudiar`;
+
+/**
+ * El tema por el que seguir: el que ya empezó y no terminó, con actividad más
+ * reciente. null si no hay ninguno (nada empezado, o todo completo).
+ */
+export function continueTheme<T extends { words: number; mastered: number; inProgress: number; lastAt: string | null }>(themes: readonly T[]): T | null {
+  let best: T | null = null;
+  for (const t of themes) {
+    if (t.mastered + t.inProgress === 0 || t.mastered >= t.words || !t.lastAt) continue;
+    if (!best || (t.lastAt as string) > (best.lastAt as string)) best = t;
+  }
+  return best;
+}

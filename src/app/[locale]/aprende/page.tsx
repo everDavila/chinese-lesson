@@ -2,6 +2,7 @@ import { Suspense } from "react";
 import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { AprendeFrame } from "@/components/aprende/frame";
+import { ContinueCard } from "@/components/student/continue-card";
 import { CollectionsList } from "@/components/student/collections-list";
 import { LevelProgressList } from "@/components/student/level-progress";
 import { Link } from "@/i18n/navigation";
@@ -40,6 +41,7 @@ async function Index({ params }: { params: PageProps<"/[locale]/aprende">["param
     <AprendeFrame profile={profile} title={isStudent ? t("studentTitle") : t("title")} crumbs={[{ label: isStudent ? t("studentTitle") : t("title") }]}>
       {isStudent && (
         <div className="mb-8 space-y-8">
+          <ContinueCard themes={themes} />
           {themes.length > 0 && <CollectionsList themes={themes} />}
           <section aria-labelledby="levels-title" className="space-y-3">
             <h2 id="levels-title" className="text-lg font-semibold">{t("levelsTitle")}</h2>

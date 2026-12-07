@@ -28,7 +28,7 @@ export async function listThemes(): Promise<Theme[]> {
 }
 
 /** Un tema con cuánto lleva el alumno: dominadas y en progreso (reconocer) sobre el total de palabras distintas. */
-export type ThemeProgress = Theme & { mastered: number; inProgress: number };
+export type ThemeProgress = Theme & { mastered: number; inProgress: number; /** Última actividad del alumno en este tema (ISO), null si no ha empezado. */ lastAt: string | null };
 
 export async function listThemesWithProgress(): Promise<ThemeProgress[]> {
   const supabase = await createClient();
@@ -49,12 +49,15 @@ export async function listThemesWithProgress(): Promise<ThemeProgress[]> {
     if (ids.size === 0) return [];
     let mastered = 0;
     let inProgress = 0;
+    let lastAt: string | null = null;
     for (const id of ids) {
-      const stage = states.get(id)?.stage;
+      const state = states.get(id);
+      const stage = state?.stage;
+      if (state?.updatedAt && (!lastAt || state.updatedAt > lastAt)) lastAt = state.updatedAt;
       if (stage === "mastered") mastered += 1;
       else if (stage && stage !== "dismissed") inProgress += 1;
     }
-    return [{ id: c.id, title: c.title, description: c.description, words: ids.size, group, mastered, inProgress }];
+    return [{ id: c.id, title: c.title, description: c.description, words: ids.size, group, mastered, inProgress, lastAt }];
   });
 }
 
@@ -85,10 +88,10 @@ async function listBlocks(titlePattern: string): Promise<FrequencyBlock[]> {
 
 async function skillStates(skill: Skill): Promise<Map<string, PickState>> {
   const supabase = await createClient();
-  const rows = await allPages<{ sense_id: string; stage: string; due_at: string | null }>(
-    (from, to) => supabase.from("student_word_state").select("sense_id, stage, due_at").eq("skill", skill).range(from, to) as unknown as PromiseLike<{ data: { sense_id: string; stage: string; due_at: string | null }[] | null; error: unknown }>,
+  const rows = await allPages<{ sense_id: string; stage: string; due_at: string | null; updated_at: string | null }>(
+    (from, to) => supabase.from("student_word_state").select("sense_id, stage, due_at, updated_at").eq("skill", skill).range(from, to) as unknown as PromiseLike<{ data: { sense_id: string; stage: string; due_at: string | null; updated_at: string | null }[] | null; error: unknown }>,
   );
-  return new Map(rows.map((r) => [r.sense_id, { stage: r.stage, dueAt: r.due_at }]));
+  return new Map(rows.map((r) => [r.sense_id, { stage: r.stage, dueAt: r.due_at, updatedAt: r.updated_at }]));
 }
 
 export type PracticePlan = { title: string; senseIds: string[]; /** La fuente no tiene palabras nuevas ni por repasar. */ done: boolean };
