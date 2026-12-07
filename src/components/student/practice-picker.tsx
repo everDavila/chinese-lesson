@@ -6,6 +6,7 @@ import { useTranslations } from "next-intl";
 import { Button } from "@/components/ui/button";
 import { useRouter } from "@/i18n/navigation";
 import { cn } from "@/lib/utils";
+import { GRAMMAR_TOTAL } from "@/lib/grammar-practice";
 import { PRACTICE_MINUTES, minutesForWords, wordsForMinutes, type Difficulty, type ExerciseId, type ThemeGroup } from "@/lib/practice-pick";
 import { DifficultyBadge } from "./difficulty-badge";
 import type { ThemeIconName } from "@/lib/theme-icons";
@@ -17,7 +18,7 @@ type Group = { key: string; title: string; options: Option[] };
 const EXERCISE_GROUPS = [
   { key: "learn", title: "exerciseGroupLearn", items: [{ value: "estudiar", glyph: "学", name: "exerciseStudy" }] },
   { key: "recognize", title: "exerciseGroupRecognize", items: [{ value: "tarjeta", glyph: "卡", name: "exerciseCard" }, { value: "emparejar", glyph: "配", name: "exercisePair" }, { value: "escuchar", glyph: "听", name: "exerciseListen" }, { value: "completar", glyph: "填", name: "exerciseFill" }, { value: "elegir", glyph: "选", name: "exerciseChoose" }] },
-  { key: "produce", title: "exerciseGroupProduce", items: [{ value: "escribir", glyph: "写", name: "exerciseWrite" }, { value: "tonos", glyph: "声", name: "exerciseTones" }, { value: "pinyin", glyph: "拼", name: "exercisePinyin" }, { value: "ordenar", glyph: "序", name: "exerciseOrder" }] },
+  { key: "produce", title: "exerciseGroupProduce", items: [{ value: "escribir", glyph: "写", name: "exerciseWrite" }, { value: "tonos", glyph: "声", name: "exerciseTones" }, { value: "pinyin", glyph: "拼", name: "exercisePinyin" }, { value: "ordenar", glyph: "序", name: "exerciseOrder" }, { value: "gramatica", glyph: "语", name: "exerciseGrammar" }] },
 ] as const;
 
 type Tab = "hsk" | "frecuencia" | "radicales" | "temas";
@@ -60,7 +61,10 @@ export function PracticePicker({
   const [unit, setUnit] = useState<"words" | "minutes">("words");
   const [minutes, setMinutes] = useState<number>(PRACTICE_MINUTES[1]);
   const [reviewOnly, setReviewOnly] = useState(false);
-  const effective = unit === "minutes" ? wordsForMinutes(minutes, exercise) : amount;
+  const requestedAmount = unit === "minutes" ? wordsForMinutes(minutes, exercise) : amount;
+  // «Gramática» no usa fuente y tiene un total fijo de consignas.
+  const noSource = exercise === "gramatica";
+  const effective = noSource ? Math.min(requestedAmount, GRAMMAR_TOTAL) : requestedAmount;
   const [tab, setTab] = useState<Tab>("hsk");
   const [source, setSource] = useState(levels[0]?.value ?? "");
   const [query, setQuery] = useState("");
@@ -86,7 +90,8 @@ export function PracticePicker({
       className="flex flex-1 flex-col gap-6"
       onSubmit={(e) => {
         e.preventDefault();
-        if (source) router.push(`/estudiante?fuente=${encodeURIComponent(source)}&n=${effective}&ejercicio=${exercise}${reviewOnly && exercise !== "estudiar" ? "&nuevas=no" : ""}`);
+        if (noSource) router.push(`/estudiante?ejercicio=gramatica&n=${effective}`);
+        else if (source) router.push(`/estudiante?fuente=${encodeURIComponent(source)}&n=${effective}&ejercicio=${exercise}${reviewOnly && exercise !== "estudiar" ? "&nuevas=no" : ""}`);
       }}
     >
       <div className="grid gap-5 rounded-xl border border-border bg-card p-4 md:grid-cols-2">
@@ -116,7 +121,9 @@ export function PracticePicker({
             </button>
           </div>
           {unit === "minutes" && <p className="text-sm text-muted-foreground">{t("pickMinutesHint", { n: effective })}</p>}
-          {exercise === "estudiar" ? (
+          {noSource ? (
+            <p className="pt-1 text-sm text-muted-foreground">{t("pickGrammarNoSource", { total: GRAMMAR_TOTAL })}</p>
+          ) : exercise === "estudiar" ? (
             <p className="pt-1 text-sm text-muted-foreground">{t("pickStudyOnlyNew")}</p>
           ) : (
             <label className="flex cursor-pointer items-start gap-2 pt-1 text-sm">
@@ -130,7 +137,7 @@ export function PracticePicker({
         </fieldset>
       </div>
 
-      <div className="space-y-4">
+      {!noSource && <div className="space-y-4">
         <fieldset className="flex gap-2">
           <legend className="sr-only">{t("pickSource")}</legend>
           {choice("vista", "hsk", tab, (v: Tab) => { setTab(v); if (v === "hsk") setSource(levels[0]?.value ?? ""); }, t("pickTabLevels"), segment)}
@@ -187,16 +194,16 @@ export function PracticePicker({
             ))}
           </div>
         )}
-      </div>
+      </div>}
 
       <div className="sticky bottom-[calc(4rem+env(safe-area-inset-bottom))] -mx-4 mt-auto lg:bottom-0 border-t border-border bg-background/95 px-4 py-3 backdrop-blur sm:-mx-6 sm:px-6">
         <div className="mx-auto flex max-w-5xl flex-wrap items-center gap-3">
           <p className={cn("min-w-48 flex-1 text-sm", !selected && "text-muted-foreground")} aria-live="polite">
-            {selected
-              ? t("pickSummary", { exercise: exercise === "estudiar" ? t("exerciseStudy") : exercise === "tarjeta" ? t("exerciseCard") : exercise === "emparejar" ? t("exercisePair") : exercise === "tonos" ? t("exerciseTones") : exercise === "escuchar" ? t("exerciseListen") : exercise === "completar" ? t("exerciseFill") : exercise === "elegir" ? t("exerciseChoose") : exercise === "pinyin" ? t("exercisePinyin") : exercise === "ordenar" ? t("exerciseOrder") : t("exerciseWrite"), source: selected.title, n: effective, min: minutesForWords(effective, exercise) })
+            {selected || noSource
+              ? t("pickSummary", { exercise: exercise === "estudiar" ? t("exerciseStudy") : exercise === "tarjeta" ? t("exerciseCard") : exercise === "emparejar" ? t("exercisePair") : exercise === "tonos" ? t("exerciseTones") : exercise === "escuchar" ? t("exerciseListen") : exercise === "completar" ? t("exerciseFill") : exercise === "elegir" ? t("exerciseChoose") : exercise === "pinyin" ? t("exercisePinyin") : exercise === "ordenar" ? t("exerciseOrder") : exercise === "gramatica" ? t("exerciseGrammar") : t("exerciseWrite"), source: selected?.title ?? t("groupGrammarSource"), n: effective, min: minutesForWords(effective, exercise) })
               : t("pickChooseSource")}
           </p>
-          <Button type="submit" size="lg" disabled={!selected}>{selected ? t("pickStartWith", { n: effective, min: minutesForWords(effective, exercise) }) : t("pickStart")}</Button>
+          <Button type="submit" size="lg" disabled={!selected && !noSource}>{selected || noSource ? t("pickStartWith", { n: effective, min: minutesForWords(effective, exercise) }) : t("pickStart")}</Button>
         </div>
       </div>
     </form>
