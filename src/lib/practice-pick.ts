@@ -74,6 +74,11 @@ export const PRACTICE_MINUTES = [5, 10, 15] as const;
 /** Segundos estimados por palabra: una estimación, no una medición del alumno. */
 const SECONDS_PER_WORD = { estudiar: 40, tarjeta: 20, escribir: 45, emparejar: 12, tonos: 15, escuchar: 15 } as const;
 
+/** Minutos estimados (mínimo 1) de practicar `words` palabras con un ejercicio. */
+export function minutesForWords(words: number, exercise: keyof typeof SECONDS_PER_WORD): number {
+  return Math.max(1, Math.round((words * SECONDS_PER_WORD[exercise]) / 60));
+}
+
 /** Cuántas palabras caben en `minutes` minutos de un ejercicio, dentro de los límites. */
 export function wordsForMinutes(minutes: number, exercise: "estudiar" | "tarjeta" | "escribir" | "emparejar" | "tonos" | "escuchar"): number {
   return Math.min(MAX_AMOUNT, Math.max(MIN_AMOUNT, Math.round((minutes * 60) / SECONDS_PER_WORD[exercise])));

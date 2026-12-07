@@ -1,12 +1,12 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { Search } from "lucide-react";
+import { Check, Search } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { Button } from "@/components/ui/button";
 import { useRouter } from "@/i18n/navigation";
 import { cn } from "@/lib/utils";
-import { PRACTICE_MINUTES, wordsForMinutes, type Difficulty, type ThemeGroup } from "@/lib/practice-pick";
+import { PRACTICE_MINUTES, minutesForWords, wordsForMinutes, type Difficulty, type ThemeGroup } from "@/lib/practice-pick";
 import { DifficultyBadge } from "./difficulty-badge";
 import type { ThemeIconName } from "@/lib/theme-icons";
 import { ThemeIcon } from "./theme-icon";
@@ -19,7 +19,7 @@ type Tab = "hsk" | "frecuencia" | "radicales" | "temas";
 const segment =
   "flex cursor-pointer items-center justify-center rounded-full border border-border px-4 py-2 text-sm font-medium transition-colors hover:bg-muted has-checked:border-primary has-checked:bg-primary has-checked:text-primary-foreground has-checked:hover:bg-primary has-focus-visible:ring-2 has-focus-visible:ring-ring";
 const card =
-  "flex cursor-pointer flex-col gap-0.5 rounded-xl border border-border bg-card px-3 py-2.5 transition-colors hover:bg-muted has-checked:border-primary has-checked:bg-primary/10 has-focus-visible:ring-2 has-focus-visible:ring-ring";
+  "group relative flex cursor-pointer flex-col gap-0.5 rounded-xl border border-border bg-card px-3 py-2.5 transition-colors hover:border-primary/50 has-checked:border-primary has-checked:bg-primary/10 has-checked:ring-1 has-checked:ring-primary has-focus-visible:ring-2 has-focus-visible:ring-ring";
 
 // Elegir qué practicar: el ejercicio y la cantidad arriba, luego la fuente (un
 // nivel HSK o un tema del sistema) y, siempre a la vista, el botón de empezar.
@@ -110,13 +110,17 @@ export function PracticePicker({
             </button>
           </div>
           {unit === "minutes" && <p className="text-sm text-muted-foreground">{t("pickMinutesHint", { n: effective })}</p>}
-          <label className="flex cursor-pointer items-start gap-2 pt-1 text-sm">
-            <input type="checkbox" className="mt-0.5 accent-primary" checked={reviewOnly && exercise !== "estudiar"} disabled={exercise === "estudiar"} onChange={(e) => setReviewOnly(e.target.checked)} />
-            <span>
-              <span className="font-medium">{t("pickReviewOnly")}</span>
-              <span className="block text-muted-foreground">{t("pickReviewOnlyHint")}</span>
-            </span>
-          </label>
+          {exercise === "estudiar" ? (
+            <p className="pt-1 text-sm text-muted-foreground">{t("pickStudyOnlyNew")}</p>
+          ) : (
+            <label className="flex cursor-pointer items-start gap-2 pt-1 text-sm">
+              <input type="checkbox" className="mt-0.5 accent-primary" checked={reviewOnly} onChange={(e) => setReviewOnly(e.target.checked)} />
+              <span>
+                <span className="font-medium">{t("pickReviewOnly")}</span>
+                <span className="block text-muted-foreground">{t("pickReviewOnlyHint")}</span>
+              </span>
+            </label>
+          )}
         </fieldset>
       </div>
 
@@ -183,10 +187,10 @@ export function PracticePicker({
         <div className="mx-auto flex max-w-5xl flex-wrap items-center gap-3">
           <p className={cn("min-w-48 flex-1 text-sm", !selected && "text-muted-foreground")} aria-live="polite">
             {selected
-              ? t("pickSummary", { exercise: exercise === "estudiar" ? t("exerciseStudy") : exercise === "tarjeta" ? t("exerciseCard") : exercise === "emparejar" ? t("exercisePair") : exercise === "tonos" ? t("exerciseTones") : exercise === "escuchar" ? t("exerciseListen") : t("exerciseWrite"), source: selected.title, n: effective })
+              ? t("pickSummary", { exercise: exercise === "estudiar" ? t("exerciseStudy") : exercise === "tarjeta" ? t("exerciseCard") : exercise === "emparejar" ? t("exercisePair") : exercise === "tonos" ? t("exerciseTones") : exercise === "escuchar" ? t("exerciseListen") : t("exerciseWrite"), source: selected.title, n: effective, min: minutesForWords(effective, exercise) })
               : t("pickChooseSource")}
           </p>
-          <Button type="submit" size="lg" disabled={!selected}>{t("pickStart")}</Button>
+          <Button type="submit" size="lg" disabled={!selected}>{selected ? t("pickStartWith", { n: effective, min: minutesForWords(effective, exercise) }) : t("pickStart")}</Button>
         </div>
       </div>
     </form>
@@ -196,6 +200,7 @@ export function PracticePicker({
 function ExerciseBody({ glyph, title, hint }: { glyph: string; title: string; hint: string }) {
   return (
     <>
+      <Check aria-hidden className="absolute top-2 right-2 size-4 text-primary opacity-0 group-has-checked:opacity-100" />
       <span lang="zh-Hans" aria-hidden className="font-hanzi text-3xl leading-none text-primary">{glyph}</span>
       <span className="mt-1 font-medium">{title}</span>
       <span className="text-sm text-muted-foreground">{hint}</span>
@@ -208,6 +213,7 @@ function OptionBody({ o, doneLabel }: { o: Option; doneLabel: string }) {
   const pct = o.progress && o.progress.total > 0 ? Math.round((o.progress.done / o.progress.total) * 100) : null;
   return (
     <>
+      <Check aria-hidden className="absolute top-2 right-2 size-4 text-primary opacity-0 group-has-checked:opacity-100" />
       {o.icon && <ThemeIcon name={o.icon.name} group={o.icon.group} className="mb-1 size-9" />}
       <span className="font-medium">{o.title}</span>
       <span className="flex items-center justify-between gap-2">
