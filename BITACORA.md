@@ -1273,3 +1273,16 @@ Ever cerró el piloto tras dos tandas. `practice.start` se descartó (choca con 
 pantalla de inicio). Carga y error quedan pospuestos (exigen límites de ruta nuevos). Matriz final y pendientes en
 `design/xiaomo/experience/CIERRE-PILOTO.md`.
 - **Estado:** local en `xiaomo-lab` (sin upstream); sin push ni PR; PR #22 abierto.
+
+---
+
+## 2026-12-07 — Xiaomo: PR #22 fusionado, PR #31 abierto
+
+- **#22 (Xiaomo v0.7: iconos vectorizados y animaciones orgánicas) fusionado en `master`.** Estaba apilado con base
+  `xiaomo-v05`; fusionarlo así habría dejado el cambio en esa rama y no en `master`, así que antes se le cambió la base a
+  `master`. Las ramas `xiaomo-v05` y `xiaomo-v07` siguen vivas, sin borrar.
+- **#31 (Xiaomo v0.8–v0.9: componente consolidado, Experience Lab y piloto en pantallas del alumno)** abierto desde
+  `xiaomo-lab` con base cambiada a `master`. **Tiene un conflicto** con `master` (que avanzó con #28 y #29): un solo
+  archivo, `src/app/[locale]/estudiante/page.tsx` (el vacío de `/estudiante` con Xiaomo). Sin resolver todavía.
+- **Pendiente:** resolver ese conflicto (fusionar `master` en `xiaomo-lab` o rebasar) y volver a correr las pruebas antes
+  de fusionar #31; esta entrada está solo en local, sin push.
