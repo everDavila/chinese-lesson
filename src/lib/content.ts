@@ -327,6 +327,19 @@ export async function getCollection(id: string): Promise<CollectionSummary | nul
   return data ? toCollection(data as unknown as CollectionRow) : null;
 }
 
+/**
+ * El icono guardado de una colección: texto, null si no tiene, o undefined si la
+ * base aún no tiene la columna `icon` (migración 20261207000000). Aparte de
+ * COLLECTION_SELECT a propósito: pedirla ahí rompería todas las pantallas de
+ * colecciones mientras la columna no exista.
+ */
+export async function getCollectionIcon(id: string): Promise<string | null | undefined> {
+  const supabase = await createClient();
+  const { data, error } = await supabase.from("collections").select("icon").eq("id", id).maybeSingle();
+  if (error) return undefined;
+  return (data as { icon: string | null } | null)?.icon ?? null;
+}
+
 /** Lecciones sueltas de la docente (sin colección), sin las de presentación rápida. */
 export async function listLooseLessons(): Promise<{ id: string; title: string; items: number; classes: number }[]> {
   const supabase = await createClient();

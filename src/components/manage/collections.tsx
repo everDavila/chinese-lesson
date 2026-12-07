@@ -23,6 +23,7 @@ import { Link, useRouter } from "@/i18n/navigation";
 import type { CollectionListItem, CollectionSummary } from "@/lib/content";
 import { cn } from "@/lib/utils";
 import { useDragReorder } from "./drag-reorder";
+import { CollectionIcon } from "./collection-icon";
 import { Empty, inputCls, ManageShell, NewTitleForm, SearchInput, useRunner, type Crumb } from "./shell";
 import { PinButton } from "./pin-button";
 
@@ -234,12 +235,15 @@ export function CollectionScreen({
   isAdmin,
   collection: c,
   myCollections = [],
+  icon,
 }: {
   mode: Mode;
   isAdmin: boolean;
   collection: CollectionSummary;
   /** Colecciones de la docente, para «Mover a colección» en cada lección. */
   myCollections?: { id: string; title: string }[];
+  /** Icono guardado del tema (solo admin); undefined si la base aún no tiene la columna: no se ofrece el selector. */
+  icon?: string | null;
 }) {
   const t = useTranslations("Manage");
   const [confirm, confirmDialog] = useConfirm();
@@ -349,6 +353,7 @@ export function CollectionScreen({
           </div>
         </form>
       )}
+      {mode === "admin" && icon !== undefined && <CollectionIcon id={c.id} title={c.title} source={c.source} value={icon} pending={pending} run={run} />}
       {c.copiedFrom && <p className="text-sm text-muted-foreground">{t("copyNote")}</p>}
       {mode === "teacher" && (
         <ExamplesSelect

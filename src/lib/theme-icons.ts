@@ -58,3 +58,15 @@ export function resolveThemeIcon(title: string, group: ThemeGroup, stored?: stri
   const t = norm(title);
   return BY_TITLE.find(([re]) => re.test(t))?.[1] ?? BY_GROUP[group];
 }
+
+/** Nombre de cada icono para quien elige (el panel del admin). Solo en español: es una herramienta interna. */
+export const THEME_ICON_LABELS: Record<ThemeIconName, string> = {
+  utensils: "Cubiertos (comida)", apple: "Manzana (fruta)", "shopping-bag": "Bolsa (compras)", bus: "Autobús (transporte)",
+  plane: "Avión (viajes)", "heart-pulse": "Corazón (salud)", "calendar-days": "Calendario (vida diaria)", briefcase: "Maletín (trabajo)",
+  laptop: "Portátil (tecnología)", users: "Personas (sociedad)", leaf: "Hoja (naturaleza)", "cloud-sun": "Sol y nube (clima)",
+  shirt: "Camisa (ropa)", smile: "Sonrisa (emociones)", house: "Casa (hogar)", "brush-cleaning": "Escoba (limpieza)",
+  clapperboard: "Claqueta (ocio)", landmark: "Templo (cultura)", shapes: "Formas (pictogramas)", palette: "Paleta (colores)",
+  "graduation-cap": "Birrete (escuela)", dumbbell: "Pesa (deporte)", wallet: "Cartera (dinero)", "paw-print": "Huella (animales)",
+  clock: "Reloj (tiempo)", "map-pin": "Marcador (situaciones)", hash: "Almohadilla (temas)", "case-sensitive": "Letras (tipos de palabra)",
+  "message-circle": "Burbuja (funciones)", library: "Biblioteca (otros)",
+};

@@ -231,8 +231,8 @@ Tonos no toca el estado de las palabras (el tono no es reconocer): solo suma tie
 **Pendiente**
 - Iconos por tema (Lucide): ya salen en Aprende, Inicio y el selector, deducidos del título
   (`src/lib/theme-icons.ts`) con ficha tintada por grupo. Falta aplicar la migración
-  `20261207000000_icono_colecciones.sql` y un selector de icono en el editor de colecciones
-  del admin (cuando exista la columna, `COLLECTION_SELECT` puede leerla).
+  `20261207000000_icono_colecciones.sql`. El selector de icono del admin está en la ficha de
+  cada tema (`/admin/templates/<id>`); no aparece mientras la base no tenga la columna.
 - Dificultad por colección y hanzi ancla: no hay dato; decidir un campo en `collections`.
 - Mascota o ilustración para los estados vacíos (hoy, un icono en círculo tintado).
 - Consulta de Aprende y Practicar: traen las palabras de todas las colecciones para
