@@ -26,6 +26,7 @@ import { getBookmarkIds, getLevelProgress, getSentenceBookmarkIds } from "@/lib/
 import { listFrequencyBlocks, listRadicalBlocks, getLexicon, listThemesWithProgress, planPractice } from "@/lib/student-practice";
 import { getDueWords, getStudentStats } from "@/lib/student-stats";
 import { Xiaomo } from "@/components/mascot";
+import { PracticeSkeleton } from "@/components/student/practice-skeleton";
 import { EXPERIENCE_EVENTS } from "@/components/mascot/experience";
 
 // Práctica del alumno. Sin parámetros: elige ejercicio, cantidad y fuente
@@ -41,7 +42,7 @@ export const metadata: Metadata = {
 
 export default function Page({ params, searchParams }: PageProps<"/[locale]/estudiante">) {
   return (
-    <Suspense fallback={<main className="flex-1" aria-busy />}>
+    <Suspense fallback={<PracticeSkeleton />}>
       <Practice params={params} searchParams={searchParams} />
     </Suspense>
   );
