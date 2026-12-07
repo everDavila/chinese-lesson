@@ -6,7 +6,7 @@ import { useTranslations } from "next-intl";
 import { Button } from "@/components/ui/button";
 import { useRouter } from "@/i18n/navigation";
 import { cn } from "@/lib/utils";
-import { PRACTICE_MINUTES, minutesForWords, wordsForMinutes, type Difficulty, type ThemeGroup } from "@/lib/practice-pick";
+import { PRACTICE_MINUTES, minutesForWords, wordsForMinutes, type Difficulty, type ExerciseId, type ThemeGroup } from "@/lib/practice-pick";
 import { DifficultyBadge } from "./difficulty-badge";
 import type { ThemeIconName } from "@/lib/theme-icons";
 import { ThemeIcon } from "./theme-icon";
@@ -37,6 +37,7 @@ export function PracticePicker({
   amounts,
   defaultAmount,
   due,
+  defaultExercise,
 }: {
   levels: Option[];
   frequency: Option[];
@@ -46,13 +47,14 @@ export function PracticePicker({
   defaultAmount: number;
   /** Palabras que ya toca repasar (todas las habilidades): decide el ejercicio recomendado. */
   due: number;
+  /** El ejercicio que llega marcado (de las tarjetas del inicio); si no, el recomendado. */
+  defaultExercise?: ExerciseId;
 }) {
   const t = useTranslations("StudentWorkspace");
   const router = useRouter();
-  type ExerciseKey = "estudiar" | "tarjeta" | "escribir" | "emparejar" | "tonos" | "escuchar" | "completar" | "elegir";
   // Con repasos vencidos, lo mejor es ponerse al día; si no, conocer palabras nuevas.
-  const recommended: ExerciseKey = due > 0 ? "tarjeta" : "estudiar";
-  const [exercise, setExercise] = useState<ExerciseKey>(recommended);
+  const recommended: ExerciseId = due > 0 ? "tarjeta" : "estudiar";
+  const [exercise, setExercise] = useState<ExerciseId>(defaultExercise ?? recommended);
   const [amount, setAmount] = useState(defaultAmount);
   // «Por tiempo»: el alumno elige minutos y la cantidad de palabras se calcula con una estimación por ejercicio.
   const [unit, setUnit] = useState<"words" | "minutes">("words");
