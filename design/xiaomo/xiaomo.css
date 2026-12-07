@@ -1,0 +1,9 @@
+.xiaomo {
+  object-fit: contain;
+}
+
+.dark .xiaomo {
+  filter:
+    drop-shadow(0 0 1px rgba(245, 233, 214, 0.55))
+    drop-shadow(0 0 6px rgba(214, 172, 105, 0.18));
+}

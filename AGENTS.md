@@ -42,9 +42,11 @@ sello 墨.
   temas**. No hay variantes light/dark ni se generan imágenes alternativas. No
   se modifica el personaje maestro.
 - Ubicaciones: PNG maestros en `design/xiaomo/masters/`, referencias en
-  `design/xiaomo/reference/`, documentación en `design/xiaomo/README.md`.
-  Producción en `public/mascot/xiaomo/256/` y `public/mascot/xiaomo/512/`
-  (WebP), más `vector/` y `motion/`. El inventario de lo disponible es
+  `design/xiaomo/reference/`, documentación en `design/xiaomo/README.md` y
+  CSS del halo en `design/xiaomo/xiaomo.css`. Producción en
+  `public/mascot/xiaomo/256/` y `public/mascot/xiaomo/512/` (WebP), más
+  `vector/` y `motion/`. Nombres de archivo: `{pose}.png` / `{pose}.webp`
+  (ej. `512/thinking.webp`). El inventario de lo disponible es
   `public/mascot/xiaomo/manifest.json`: consultarlo antes de referenciar una
   pose.
 - Modo oscuro: halo cálido solo con CSS `drop-shadow()` (respeta la silueta y

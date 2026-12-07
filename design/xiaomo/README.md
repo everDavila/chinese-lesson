@@ -8,7 +8,8 @@ Xiaomo es una gota de tinta negra, no un animal.
 `public/mascot/xiaomo/` guarda solo lo que consume la app.
 
 Aquí (`design/xiaomo/`):
-- masters: PNG RGBA 1024 × 1024, uno por pose.
+- masters: PNG RGBA 1024 × 1024, uno por pose (`default.png`, `thinking.png`…).
+- xiaomo.css: halo cálido del modo oscuro con `drop-shadow()`; referencia para el CSS de la app.
 - reference: láminas aprobadas y guía visual.
 
 En `public/mascot/xiaomo/`:
@@ -19,7 +20,7 @@ En `public/mascot/xiaomo/`:
 
 Mantener cuerpo negro, collar rojo y sello 墨. En modo oscuro el halo cálido se aplica solo con CSS `drop-shadow()`, sin halo excesivo; no se generan variantes oscuras.
 
-Nombres: xiaomo-{pose}-{size}.{ext}. Ejemplo: xiaomo-greeting-512.webp.
+Nombres: {pose}.{ext}. Ejemplo: `512/thinking.webp`.
 
 Paleta propuesta: tinta #1C1C1C, rojo #B4322B, crema #F5E9D6, dorado #C9A25D. La UI mantiene su acento dorado.
 

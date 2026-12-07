@@ -31,7 +31,7 @@
       512
     ]
   },
-  "naming": "xiaomo-{pose}-{size}.{ext}",
+  "naming": "{pose}.{ext}",
   "assets": [],
   "note": "Una sola biblioteca transparente para ambos temas; el halo del modo oscuro se aplica con CSS drop-shadow."
 }
