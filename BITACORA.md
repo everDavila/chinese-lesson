@@ -1495,3 +1495,106 @@ palabra vuelve al final).
   se actualizó.
 - **Estado:** rama `xiaomo-ejercicios-objetivos`, solo local; sin push ni PR hasta que Ever dé el visto bueno.
 
+## 2026-12-07 · Practicar por dimensiones y feedback en «Ordenar»
+
+- **Qué (Practicar):** la pantalla de elegir deja de ser un formulario largo (ejercicio +
+  cantidad + fuente + barra pegajosa) y pasa a: franja «Hoy te toca» arriba (con Xiaomo:
+  `encouraging` si hay repaso, `happy` si está al día), **cinco tarjetas por dimensión**
+  (Vocabulario, Comprensión auditiva, Fonética, Escritura, Contexto y gramática), una fila
+  «También puedes empezar eligiendo tu vocabulario» y una **hoja de paso 2** (Base UI Dialog,
+  desde abajo en móvil) con fuente, cantidad y «Empezar». Si se entra por vocabulario, la hoja
+  pide además el ejercicio.
+- **Decisiones (Ever):** taxonomía de cinco dimensiones, espejo de Aprende; **Estudiar sale de
+  las tarjetas** (se hace en Aprende; queda un enlace en la cabecera y `?ejercicio=estudiar`
+  sigue funcionando) porque Practicar es solo poner a prueba; «si no ha estudiado no pasa
+  nada, quizá ya lo sabe por clase»; el color da dinamismo (la v1 «sobria» le parecía
+  aburrida) y se integra la mascota. Mi regla para el color: cinco «pigmentos de tinta»
+  (ocre, índigo, ciruela, rojo sello, jade) con la misma saturación apagada, tokens
+  `--dim-*` en `globals.css`, entrando por degradado, icono sólido, glifo gigante de fondo y
+  botones teñidos; títulos en serif y CTA sin cambios (rojo sello en light, dorado en dark).
+- **Corrección de mi análisis:** primero dije que Elegir, Pinyin, Completar, Ordenar y
+  Gramática no existían y propuse botones «Pronto». Era falso: la rama que revisé
+  (`vista-temas-agregada`) iba atrasada; en `master` ya existen los 11 ejercicios. Corregido
+  antes de implementar. La nota que había metido en `IDEAS-POR-CONTRASTAR.md` se reescribió con
+  lo verificado (Pinyin hecho; Elegir hecho a medias; hanzi parecidos sin fuente de datos) y
+  viajó al PR #30.
+- **PR #30** (`practicar-por-dimensiones`, desde `master`): `7527072` (pantalla; `practice-picker.tsx`,
+  `practice-memory.tsx`, `practice-dimensions.ts` con test, `globals.css`, textos es/en/zh,
+  `page.tsx`), `9b7c50e` (nota de ideas corregida), `426355a` (fila en `TRABAJO-EN-CURSO.md`,
+  puerto 3012). Se mantiene «Solo repasar» dentro de la hoja (quitarlo cambia comportamiento y
+  no estaba decidido); la franja conserva dos botones (tarjetas/escritura): no existe sesión
+  de repaso mixta; la lista «lo que más te cuesta» ya no está en la pantalla, queda el enlace.
+- **PR #32** (`ordenar-feedback`, `52b3d4f`): al fallar en «Ordenar», la frase del alumno queda a
+  la vista con cada pieza en verde con ✓ o en rojo con ✗ (el color no es lo único que
+  informa) y una línea sobre el error: intercambio de dos piezas, una pieza movida («va entre
+  A y B», «al principio», «al final») u «N de M fuera de su sitio». `checkOrder` es una
+  función pura en `src/lib/order.ts` con 4 tests. Solo habla de posiciones, no de gramática.
+- **Análisis del feedback (sin hacer):** nivel 3 = explicar el porqué con reglas por categoría
+  gramatical (`part_of_speech` ya está en el catálogo, aunque con valores irregulares como
+  «数、（副）»), de 2 a 4 días con límite (estimación mía, no medida); nivel 4 = nota por
+  frase generada con LLM y revisada por la docente (código trivial, el coste es el contenido).
+  LLM en vivo por fallo descartado por ahora (coste, privacidad, identidad por código).
+- **Probado:** `tsc` (salvo `PageProps`, tipos generados), `eslint` y `npm run test:unit`
+  (147 en el PR #30; 148 en el #32) en verde. Capturas con la sesión de laoshi (dev,
+  puertos 3012 y 3013): Practicar en escritorio light y dark, móvil dark y la hoja abierta;
+  Ordenar fallando a propósito en light y dark a 420 px.
+- **NO probado:** una sesión completa de punta a punta desde la hoja; Practicar en móvil
+  light; contraste de los degradados en light; el caso «otro» de `checkOrder` con 3 piezas
+  (con 3 todo error es intercambio o una pieza movida); órdenes válidos alternativos en
+  chino (`isCorrect` exige una sola frase y este feedback lo hace más visible);
+  `tests/emparejar-touch.mjs` usa el flujo antiguo de «Empezar» y probablemente esté
+  desactualizado. No revisé CI en ninguno de los dos PR antes de que se mezclaran.
+- **Pendiente:** decidir si el repaso de «Practicar» tendrá una sesión mixta; dónde viven
+  «palabras que sabes» y «lo que más te cuesta» (propuesta: Progreso); variante de Elegir con
+  pinyin y hanzi parecidos; fila de `ordenar-feedback` en `TRABAJO-EN-CURSO.md` y retirar la de
+  `practicar-por-dimensiones` ahora que está integrada.
+- **Estado:** PR #30 y #32 **mergeados en `master`** (comprobado con `gh` el mismo día), sin
+  despliegue verificado. Servidores dev de los puertos 3012 y 3013 siguen corriendo en
+  segundo plano.
+- **Capturas** (`bitacora-capturas/2026-12-07/` del checkout principal, fuera de git; cuenta de
+  prueba `laoshi`, sin datos personales):
+  - `01-practicar-light.png` — Practicar: franja «Hoy te toca» y cinco tarjetas (light) /
+    Practice: «Due today» strip and five dimension cards (light).
+  - `02-practicar-dark.png` — Lo mismo en dark, con el halo de Xiaomo / Same in dark, with
+    Xiaomo's halo.
+  - `03-practicar-movil-dark.png` — En móvil las tarjetas se apilan / On mobile the cards stack.
+  - `04-practicar-hoja-paso-2-light.png` — Hoja de paso 2: fuente, cantidad y «Empezar» / Step-2
+    sheet: source, amount and “Start”.
+  - `05-ordenar-feedback-dark.png`, `06-ordenar-feedback-light.png` — Ordenar tras fallar: piezas
+    ✓/✗ y «están cambiadas de sitio» / Ordering after a miss: ✓/✗ tiles and the swap hint.
+  - `maqueta-practicar-v1.html`, `maqueta-practicar-v2.html` — las maquetas HTML previas
+    (referenciales, datos de ejemplo) / the earlier HTML mockups.
+
+## 2026-12-07 · Practicar: diseño más limpio y Xiaomo protagonista
+
+- **Qué:** repaso visual de la pantalla de elegir de Practicar (PR #34, rama
+  `practicar-visual-limpio`, commit `d0dc0ae`, desde `master`). Tarjetas por dimensión con
+  tinte plano (sin degradado, sin glifo gigante de fondo, sin cuadro de icono sólido) y una
+  ilustración SVG pequeña arriba a la derecha (`dimension-art.tsx`: dos cartas, barras de
+  sonido, cuatro curvas de tono, celda con 永, tres fichas). Chips con solo glifo y nombre; la
+  pista del ejercicio pasa al encabezado de la hoja del paso 2, a un `title` y a texto para
+  lector de pantalla. Vocabulario y Comprensión auditiva ocupan media fila cada uno (se va el
+  hueco vacío).
+- **Franja «Hoy te toca»:** pasa de panel de cifras a una pregunta en dorado («¿Repasamos lo
+  aprendido?») con «Tienes N palabras por repasar», dos botones (tarjetas y escritura) y a
+  Xiaomo grande a la derecha (208 px en escritorio, 112 px en móvil, sale un poco del marco;
+  `encouraging` con repaso, `happy` al día). Textos nuevos en es/en/zh: `memoryAsk`,
+  `memoryDueText` (plural ICU), `memoryCardsBtn`, `memoryWriteBtn`.
+- **Decisiones (Ever):** «la propuesta anterior era más limpia» (en referencia al borrador
+  plano); «dale más protagonismo a nuestra mascota» con una imagen de referencia. Decisión mía,
+  sin consultarla: quité de la franja «palabras que ya sabes» y los hanzi de vista previa para
+  que sea una pregunta y no un panel; si se quiere de vuelta, encaja en Progreso.
+- **Probado:** `tsc`, `eslint` y 151 tests unitarios en verde. Capturas con la sesión de laoshi
+  (dev, puerto 3014): escritorio light y dark, móvil light y la hoja abierta en dark.
+- **NO probado:** el estado «Estás al día» (sin repaso) en el navegador; móvil dark en esta
+  versión; el contraste del tinte plano y del título dorado en light (no medido); una sesión
+  completa desde la hoja; si un alumno nuevo entiende Elegir/Gramática sin la pista a la vista.
+  No revisé CI del PR #34.
+- **Estado:** PR #34 **abierto**, sin mergear ni desplegar. Servidor dev del puerto 3014
+  corriendo en segundo plano.
+- **Capturas** (`bitacora-capturas/2026-12-07/`, fuera de git):
+  - `07-practicar-limpio-light.png`, `08-practicar-limpio-dark.png` — Practicar limpio, franja
+    con Xiaomo grande / Clean Practice screen, strip with large Xiaomo.
+  - `09-practicar-limpio-movil-light.png` — En móvil / On mobile.
+  - `10-practicar-limpio-hoja-dark.png` — Hoja del paso 2 con la pista bajo el título / Step-2
+    sheet with the hint under the title.

@@ -276,37 +276,17 @@
   }
 }
 
-/* Tarjetas de dimensión de «Practicar»: cada una toma su pigmento de --a. */
+/* Tarjetas de dimensión de «Practicar»: tinte plano del pigmento de --a, sin degradado. */
 .dim-card {
-  position: relative;
-  overflow: hidden;
-  background: linear-gradient(145deg, color-mix(in srgb, var(--a) 28%, var(--card)), color-mix(in srgb, var(--a) 8%, var(--card)) 70%);
-  border: 1px solid color-mix(in srgb, var(--a) 45%, var(--border));
-}
-.dim-card::after {
-  content: attr(data-glyph);
-  position: absolute;
-  top: -1.2rem;
-  right: -0.4rem;
-  font-family: var(--font-hanzi);
-  font-size: 8rem;
-  line-height: 1;
-  color: var(--a);
-  opacity: 0.16;
-  pointer-events: none;
-}
-.dim-card > * {
-  position: relative;
-  z-index: 1;
+  background: color-mix(in srgb, var(--a) 12%, var(--card));
+  border: 1px solid color-mix(in srgb, var(--a) 28%, var(--border));
 }
 .dim-chip {
   background: color-mix(in srgb, var(--a) 20%, var(--card));
-  border: 1px solid color-mix(in srgb, var(--a) 50%, transparent);
-  transition: transform 0.15s, border-color 0.15s, background 0.15s;
+  transition: transform 0.15s, background 0.15s;
 }
 .dim-chip:hover {
-  border-color: var(--a);
-  background: color-mix(in srgb, var(--a) 32%, var(--card));
+  background: color-mix(in srgb, var(--a) 34%, var(--card));
   transform: translateY(-2px);
 }
 @media (prefers-reduced-motion: reduce) {

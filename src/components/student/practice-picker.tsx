@@ -11,6 +11,7 @@ import { GRAMMAR_TOTAL } from "@/lib/grammar-practice";
 import { DIMENSIONS, PRACTICE_EXERCISES, type DimensionKey } from "@/lib/practice-dimensions";
 import { PRACTICE_MINUTES, minutesForWords, wordsForMinutes, type Difficulty, type ExerciseId, type ThemeGroup } from "@/lib/practice-pick";
 import { DifficultyBadge } from "./difficulty-badge";
+import { DimensionArt } from "./dimension-art";
 import type { ThemeIconName } from "@/lib/theme-icons";
 import { ThemeIcon } from "./theme-icon";
 
@@ -23,7 +24,7 @@ type Tab = "hsk" | "frecuencia" | "radicales" | "temas";
 const EXERCISE_NAME: Record<ExerciseId, string> = { estudiar: "exerciseStudy", ...Object.fromEntries(PRACTICE_EXERCISES.map((e) => [e.id, e.name])) } as Record<ExerciseId, string>;
 const EXERCISE_GLYPH: Record<ExerciseId, string> = { estudiar: "学", ...Object.fromEntries(PRACTICE_EXERCISES.map((e) => [e.id, e.glyph])) } as Record<ExerciseId, string>;
 
-const SPAN: Record<DimensionKey, string> = { voc: "md:col-span-4", aud: "md:col-span-2", fon: "md:col-span-3", esc: "md:col-span-3", ctx: "md:col-span-6" };
+const SPAN: Record<DimensionKey, string> = { voc: "md:col-span-3", aud: "md:col-span-3", fon: "md:col-span-3", esc: "md:col-span-3", ctx: "md:col-span-6" };
 const VOCAB_TABS: { tab: Tab; glyph: string; label: string }[] = [
   { tab: "hsk", glyph: "级", label: "pickTabLevels" },
   { tab: "temas", glyph: "题", label: "pickTabThemes" },
@@ -108,22 +109,19 @@ export function PracticePicker({
         <h2 id="hub-title" className="font-display text-lg font-semibold">{t("pickHubQuestion")}</h2>
         <div className="grid grid-cols-1 gap-3 md:grid-cols-6">
           {DIMENSIONS.map((d) => (
-            <section key={d.key} aria-labelledby={`dim-${d.key}`} data-glyph={d.glyph} style={{ "--a": `var(--dim-${d.key})` } as React.CSSProperties} className={cn("dim-card flex flex-col gap-3 rounded-2xl p-4", SPAN[d.key])}>
-              <header className="flex items-start gap-3">
-                <span lang="zh-Hans" aria-hidden className="grid size-11 flex-none place-items-center rounded-xl bg-(--a) font-hanzi text-2xl text-background shadow-md">{d.glyph}</span>
-                <div>
-                  <h3 id={`dim-${d.key}`} className="font-display text-xl font-semibold text-[color-mix(in_srgb,var(--a)_70%,var(--foreground))]">{t(d.title)}</h3>
-                  <p className="text-sm text-foreground/75">{t(`${d.title}Hint`)}</p>
+            <section key={d.key} aria-labelledby={`dim-${d.key}`} style={{ "--a": `var(--dim-${d.key})` } as React.CSSProperties} className={cn("dim-card flex flex-col gap-4 rounded-2xl p-4", SPAN[d.key])}>
+              <header className="flex items-start justify-between gap-3">
+                <div className="min-w-0">
+                  <h3 id={`dim-${d.key}`} className="font-display text-xl font-semibold text-[color-mix(in_srgb,var(--a)_75%,var(--foreground))]">{t(d.title)}</h3>
+                  <p className="mt-0.5 text-sm text-foreground/70">{t(`${d.title}Hint`)}</p>
                 </div>
+                <DimensionArt dimension={d.key} className="h-12 w-auto shrink-0 text-(--a) sm:h-14" />
               </header>
-              <div className="mt-auto grid grid-cols-[repeat(auto-fit,minmax(9.5rem,1fr))] gap-2">
+              <div className="mt-auto grid grid-cols-[repeat(auto-fit,minmax(6rem,1fr))] gap-2">
                 {d.exercises.map((e) => (
-                  <button key={e.id} type="button" onClick={() => openWith(e.id)} className="dim-chip flex min-h-15 cursor-pointer items-center gap-3 rounded-xl px-3 py-2 text-left focus-visible:ring-2 focus-visible:ring-ring">
-                    <span lang="zh-Hans" aria-hidden className="w-7 flex-none text-center font-hanzi text-2xl leading-none text-(--a)">{e.glyph}</span>
-                    <span className="min-w-0">
-                      <span className="block leading-tight font-medium">{t(e.name)}</span>
-                      <span className="line-clamp-3 text-xs leading-snug text-muted-foreground">{t(`${e.name}Hint`)}</span>
-                    </span>
+                  <button key={e.id} type="button" title={t(`${e.name}Hint`)} onClick={() => openWith(e.id)} className="dim-chip flex min-h-16 cursor-pointer flex-col items-start justify-center gap-1 rounded-xl px-3 py-2 text-left focus-visible:ring-2 focus-visible:ring-ring">
+                    <span lang="zh-Hans" aria-hidden className="font-hanzi text-xl leading-none text-(--a)">{e.glyph}</span>
+                    <span className="leading-tight font-medium">{t(e.name)}<span className="sr-only">. {t(`${e.name}Hint`)}</span></span>
                   </button>
                 ))}
               </div>
@@ -158,16 +156,19 @@ export function PracticePicker({
               }}
             >
               <header className="flex items-center justify-between gap-3 border-b border-border px-5 py-3">
-                <Dialog.Title className="font-display text-xl font-semibold">
-                  {exercise ? (
-                    <>
-                      <span lang="zh-Hans" aria-hidden className="mr-2 font-hanzi text-gold">{EXERCISE_GLYPH[exercise]}</span>
-                      {t(EXERCISE_NAME[exercise])}
-                    </>
-                  ) : (
-                    t("pickSheetTitle")
-                  )}
-                </Dialog.Title>
+                <div className="min-w-0">
+                  <Dialog.Title className="font-display text-xl font-semibold">
+                    {exercise ? (
+                      <>
+                        <span lang="zh-Hans" aria-hidden className="mr-2 font-hanzi text-gold">{EXERCISE_GLYPH[exercise]}</span>
+                        {t(EXERCISE_NAME[exercise])}
+                      </>
+                    ) : (
+                      t("pickSheetTitle")
+                    )}
+                  </Dialog.Title>
+                  {exercise && <Dialog.Description className="text-sm text-muted-foreground">{t(`${EXERCISE_NAME[exercise]}Hint`)}</Dialog.Description>}
+                </div>
                 <Dialog.Close aria-label={t("pickClose")} className="grid size-11 cursor-pointer place-items-center rounded-full hover:bg-muted focus-visible:ring-2 focus-visible:ring-ring">
                   <X aria-hidden className="size-5" />
                 </Dialog.Close>
