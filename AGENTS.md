@@ -86,6 +86,13 @@ sello 墨.
   - Banco de pruebas: **Xiaomo Lab**, `/lab/xiaomo`. Pruebas automáticas:
     `PLAYWRIGHT_PORT=<puerto> npm run test:xiaomo` (servidor de desarrollo ya
     levantado; Chromium; sin base de datos ni sesión) y `npm run test:unit`.
+  - **Experience (v0.9, solo en Xiaomo Lab por ahora).** Reglas de cuándo y cómo aparece
+    Xiaomo por evento: `src/components/mascot/experience.ts` (lógica pura, reloj y
+    persistencia inyectados). Importa el contrato `design/xiaomo/experience/xiaomo-behaviors.json`
+    sin copiarlo; los textos viven en `messages/*.json` → `XiaomoExperience`. Ninguna pantalla
+    real lo usa todavía; el inventario de qué existe y qué no está en
+    `design/xiaomo/experience/INVENTARIO.md`. No crear eventos, logros ni flujos solo para
+    justificar a Xiaomo.
   - Originales de los tres WebP pesados: `design/xiaomo/motion-originals/` (no se
     editan); `public/` lleva la versión q75. Reproducir: `node scripts/xiaomo-webp-eval.mjs
     --publish` (parte siempre del original; aborta si cambia resolución, fotogramas,

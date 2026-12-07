@@ -1158,3 +1158,30 @@ Ever aprobó aplicar q75 a `ink-reassemble`, `ink-transform` y `organic-idle`.
   sin que nadie lo decidiera). Test unitario ajustado y verifica los originales.
 - **Reproducible:** `node scripts/xiaomo-webp-eval.mjs --publish` (procedimiento en `design/xiaomo/OPTIMIZACION.md`).
 - **Estado:** local en `xiaomo-lab`, commit aparte; sin push ni PR. Pruebas: tsc y eslint limpios, 116 unitarias y 17 de Playwright en verde (build no repetido: no cambió código).
+
+---
+
+## 2026-12-07 — Xiaomo v0.9: inventario y sección Experience en Xiaomo Lab
+
+Ever incorporó el Experience Pack v0.9 en `design/xiaomo/experience/` (propuesta de diseño: 17 comportamientos,
+mensajes es/en/zh, reglas de frecuencia y prioridad, prototipo HTML). Etapa 1 y 2; no se integró en pantallas.
+- **Inventario** (`design/xiaomo/experience/INVENTARIO.md`): de los 17 eventos, hay pantalla real para
+  `practice.complete` (cinco «¡Listo!»), `practice.correct/incorrect` (`FeedbackPanel`), `word.culture`,
+  `empty.student` y `home.return`; son parciales `welcome.first`, `practice.start`, las cuatro valoraciones y
+  `empty.teacher`; **no existen** `practice.hint`, `achievement.milestone`, `loading.long` ni `error.recoverable`
+  (no hay pista, logros, `loading.tsx` ni `error.tsx`) y no se crean.
+- **Choques con lo real:** la tarjeta de estudio avanza al valorar (sin sitio para feedback); `recordPracticeEvent`
+  convierte valoración ≥3 en `correct` (lo que el pack prohíbe mostrar); el texto de `practice.incorrect` habla de
+  una pista y un reintento que no existen; hay dos juegos de etiquetas para las valoraciones; el inicio ya anima
+  `greet` en cada visita; no hay persistencia por cuenta; `<Xiaomo>` no tiene tope de duración para `loading`.
+- **Lab:** sección Experience con los 17 comportamientos, mensajes es/en/zh (`createTranslator` sobre
+  `messages/*.json`), cuatro valoraciones, reloj controlado (cooldown de 15 s), prioridad, movimiento reducido,
+  animación pesada (sin red si no corresponde), contextos sin mascota y carga a 800 ms / 5 s. Usa el componente real.
+- **Reglas:** `src/components/mascot/experience.ts` importa el contrato del pack, sin duplicarlo.
+- **Corregido de paso:** a 320 px el Lab v0.8.1 desbordaba 12 px (rejilla sin columna mínima); no lo detectaba
+  la prueba de 375 px.
+- **Probado:** `tsc`, `eslint` (solo el aviso previo), `next build`, 129 unitarias y 29 de Playwright (Chromium).
+- **NO probado:** Firefox, WebKit, Safari y móvil reales, lector de pantalla, contraste con herramienta, zoom 200 %,
+  traducciones chinas con revisión docente, ni pantallas reales (ninguna integrada). La pestaña oculta pausa el
+  movimiento pero no tiene prueba automática.
+- **Estado:** local en `xiaomo-lab`, commit aparte; sin push ni PR.

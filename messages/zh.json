@@ -634,7 +634,8 @@
         "body": "在用于界面之前先试用 Xiaomo 组件（v0.8 包）：14 种表情、17 种动画、16 到 512 像素的尺寸、浅色和深色主题、减少动态效果以及错误情况。不会改动 Renshi 的任何界面。",
         "history": {
           "start": "第一版：图库、动画实验室、带 JSX 代码的配置器，以及尺寸、场景和性能测试。",
-          "v081": "0.8.1 版：统一组件、较重动画策略、减少动态效果模拟和自动化测试。"
+          "v081": "0.8.1 版：统一组件、较重动画策略、减少动态效果模拟和自动化测试。",
+          "v09": "0.9 版（测试中）：体验部分，含 17 种行为、频率与优先级规则，以及不显示吉祥物的场景。"
         },
         "ui": {
           "end": "Xiaomo 测试结束。",
@@ -751,6 +752,72 @@
           "pauseManual": "手动暂停",
           "pauseHint": "CSS 会停在当前位置；WebP 会回到静态表情。与减少动态效果不同。",
           "sizeRegion": "Xiaomo {size} 像素（可滚动）"
+        },
+        "exp": {
+          "title": "体验（v0.9）",
+          "hint": "按事件测试小墨的行为：使用真实组件，不改动任何页面。规则来自 design/xiaomo/experience，文字来自 messages/*.json。",
+          "lang": "消息语言",
+          "pinyin": "显示拼音",
+          "role": "角色",
+          "roleStudent": "学生",
+          "roleTeacher": "老师",
+          "reduced": "动效",
+          "reducedSystem": "跟随系统",
+          "reducedReduce": "减弱（模拟）",
+          "reducedNo": "不减弱（模拟）",
+          "context": "场景",
+          "ctxNone": "正常",
+          "ctxPresentation": "共享演示",
+          "ctxAudio": "正在播放音频",
+          "ctxStrokes": "笔画动画中",
+          "saveData": "省流量",
+          "achConfirmed": "成就已确认并可见",
+          "accountStore": "账号持久化可用",
+          "clock": "可控时钟",
+          "clockValue": "{s} 秒",
+          "clockPlus": "+{s} 秒",
+          "newCard": "新卡片",
+          "newPractice": "新练习",
+          "newAchievement": "新成就",
+          "newSession": "新会话",
+          "dismiss": "收起小墨",
+          "ids": "当前范围",
+          "events": "事件",
+          "groupStart": "开始与练习",
+          "groupRatings": "自评（不是对错）",
+          "groupResult": "答案、结果与成就",
+          "groupStates": "状态",
+          "request": "触发",
+          "decision": "决定",
+          "shown": "显示",
+          "hidden": "隐藏",
+          "reasonBlocked": "此场景不显示吉祥物",
+          "reasonRole": "其他角色",
+          "reasonFrequency": "已显示过（频率）",
+          "reasonLower": "已有更高优先级的显示中",
+          "reasonScope": "缺少卡片、练习或成就标识",
+          "noteReduced": "减弱动效：无动画",
+          "noteCooldown": "15 秒冷却：静态姿势",
+          "noteHeavy": "未确认成就的重动画：静态姿势",
+          "noteSave": "省流量：静态姿势",
+          "noteRepeat": "同一实例：不重复",
+          "replaces": "替换 {event}",
+          "degraded": "无持久化：「每账号一次」仅限本次会话",
+          "stageEmpty": "无吉祥物：请选择一个事件。",
+          "log": "记录",
+          "logEmpty": "还没有请求。",
+          "messages": "消息",
+          "contract": "事件契约",
+          "loading": "加载",
+          "loadingElapsed": "已过 {ms} 毫秒",
+          "phaseHidden": "不显示（加载很快）",
+          "phaseAnimated": "动画中",
+          "phaseStatic": "静态（已过 5 秒）",
+          "ratingNote": "学习者自评：小墨不会说「对」或「错」。",
+          "rating1": "不会",
+          "rating2": "吃力",
+          "rating3": "不错",
+          "rating4": "轻松"
         }
       }
     },
@@ -1024,5 +1091,42 @@
     "reconnecting": "网络中断，正在重试…",
     "precisionCol": "一次写对的笔画",
     "timeCol": "有效用时"
+  },
+  "XiaomoExperience": {
+    "welcome": {
+      "first": "你好！我们一起学中文吧。"
+    },
+    "home": {
+      "return": "欢迎回来！准备好了就继续吧。"
+    },
+    "practice": {
+      "start": "开始吧！一起学今天的词语。",
+      "hint": "想一想，看看句子里的线索。",
+      "rating": {
+        "unknown": "慢慢来，这个词可以再复习一下。",
+        "hard": "加油！下次再练习这个词。",
+        "good": "很好！继续练习吧。",
+        "easy": "不错！我们继续吧。"
+      },
+      "correct": "答对了！",
+      "incorrect": "再试一次，看看提示吧。",
+      "complete": "太棒了！你完成了这次练习！"
+    },
+    "word": {
+      "culture": "你知道吗？来了解一下这个词吧。"
+    },
+    "achievement": {
+      "milestone": "真棒！你取得了新的成就。"
+    },
+    "empty": {
+      "student": "还没有可以练习的内容。",
+      "teacher": "创建一节课，开始吧！"
+    },
+    "loading": {
+      "long": "正在准备内容……"
+    },
+    "error": {
+      "recoverable": "操作未完成，请重试。"
+    }
   }
 }

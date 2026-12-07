@@ -27,6 +27,7 @@ const REGISTRY: Lab[] = [
     history: [
       { date: "2026-12-07", id: "start" },
       { date: "2026-12-07", id: "v081" },
+      { date: "2026-12-07", id: "v09" },
     ],
   },
   {

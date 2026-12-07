@@ -155,7 +155,7 @@ function Configurator() {
 
   return (
     <Section id="xiaomo-config" title={t("configTitle")} hint={t("configHint")}>
-      <div className="grid gap-4 md:grid-cols-[minmax(0,1fr)_minmax(0,18rem)]">
+      <div className="grid grid-cols-[minmax(0,1fr)] gap-4 md:grid-cols-[minmax(0,1fr)_minmax(0,18rem)]">
         <div className={cn(card, "flex min-h-72 flex-col items-center justify-center gap-4")}>
           <div ref={ref} tabIndex={0} aria-label={t("previewRegion")} className="flex min-h-[8rem] max-w-full items-center justify-center overflow-x-auto focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none" data-testid="xiaomo-preview">
             <Xiaomo
