@@ -803,6 +803,8 @@
     "exerciseChooseHint": "Elige el significado de la palabra, o la palabra de un significado",
     "exercisePinyin": "Pinyin",
     "exercisePinyinHint": "Escribe el pinyin de la palabra, con sus tonos",
+    "exerciseOrder": "Ordenar",
+    "exerciseOrderHint": "Pon en orden las palabras de una frase",
     "tileDue": "{n} por repasar",
     "tilesLearn": "Aprender y repasar",
     "tilesGames": "Juegos",
