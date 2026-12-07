@@ -37,6 +37,26 @@ ronda, no por palabra) y fija el **tiempo**; el alumno responde en su celular.
 | español o pinyin → hanzi | elige entre hanzi parecidos (己/已/巳) |
 | **emparejar hanzi ↔ pinyin** (arrastrar y soltar) | arrastra fichas de hanzi a los huecos junto a cada pinyin; corrige al pulsar «Enviar» |
 
+**Estado en «Practicar» del alumno** (verificado contra `master`, 2026-12-07).
+La tabla de arriba es del modo clase; en la práctica individual ya existen
+Pinyin, Elegir, Completar, Ordenar y Gramática además de Tarjetas, Escribir,
+Emparejar, Tonos y Escuchar. Lo que cubren y lo que falta:
+- **Pinyin** (拼): hecho. Se ve la palabra y se **escribe** su pinyin (con marcas
+  o con números). Equivale a la fila «hanzi → pinyin sin tono: escribe».
+- **Elegir** (选): hecho a medias. Alterna hanzi → significado y significado →
+  hanzi. **Falta** la variante de elegir el pinyin entre confundibles (fila
+  «ortografía del pinyin», con las reglas de distractores de abajo) y la de
+  **hanzi parecidos**.
+- **Hanzi parecidos**: sigue sin existir y sin fuente de datos (ver abajo).
+- **Repaso espaciado:** Pinyin, Elegir, Escuchar, Completar y Emparejar son
+  reconocimiento: acertar a la primera **no** sube el intervalo (solo marca la
+  palabra como vista y suma tiempo); fallar la deja frágil. Ya está decidido así
+  en el código; si «escribir el pinyin» debería contar como producción, como la
+  tarjeta, sigue por decidir.
+- **Dónde viven:** en las cinco dimensiones de la pantalla (PR #30): Pinyin y
+  Tonos en Fonética; Tarjetas, Emparejar y Elegir en Vocabulario. Una variante
+  nueva de Elegir iría ahí, no como botón aparte.
+
 Qué contrastar antes:
 - **Modo «emparejar»** (idea de Ever, 2026-11-17, a partir de una captura de otra plataforma). Cómo es: una tanda de ~9 palabras en pantalla, fichas de hanzi de colores en un banco y una columna de pinyin con un hueco al lado de cada uno; el alumno arrastra cada ficha a su hueco; hay varias páginas («1 de 2») y no se corrige hasta «Enviar respuestas». Qué aporta: practica muchas palabras de golpe y entrena el reconocimiento hanzi↔sonido sin teclear. Qué contrastar: **arrastrar con el dedo en celular** (alternativa de tocar ficha y tocar hueco, que además es accesible por teclado); si el hueco admite el cambio de ficha; tamaño de tanda (8–10 palabras caben, en 390 px quizá 6); **homófonos** (si dos palabras comparten pinyin, el emparejamiento es ambiguo: excluirlos de la misma tanda); corregir al final o al soltar; qué se guarda (aciertos por palabra, igual que en el resto de tipos). Variante: pinyin ↔ español. No es un juego en vivo: es de práctica individual, sin servidor de sala.
 - **Mezcla de tipos en una misma ronda** (elegir, verdadero/falso, emparejar), como hace Kahoot: la pregunta es un objeto con `tipo` y un componente decide su aspecto; nunca dos del mismo tipo seguidas; los puntos varían por tipo (verdadero/falso acierta el 50 % al azar). Hoy la tabla de arriba asume un solo tipo por ronda.
