@@ -1174,6 +1174,77 @@ puntos no es tocable (16 px). Sin migración.
   ramas `xiaomo-componente` y `xiaomo-en-pantallas`, y `vista-temas-agregada` en el
   worktree principal con el trabajo sucio de la otra instancia.
 
+## 2026-12-07 · Espacio del alumno: rediseño, ejercicios, Gramática e integración a producción
+
+- **Qué:** el espacio del alumno se rediseñó a partir de dos apps de referencia (sin candados
+  Pro, sin Comunidad ni Podcast) y se llevó a producción en el día. Barra inferior de 4
+  pestañas (Inicio, Aprende, Practicar, Perfil) con punto de aviso de repaso; Inicio
+  resumido; Perfil con estados vacíos y cerrar sesión en móvil; Aprende con colecciones,
+  «Continuar donde lo dejaste» y niveles HSK sobre las lecturas (PR #1).
+- **Ejercicios nuevos en Practicar:** Emparejar, Tonos, Escuchar, panel de feedback común
+  (verde, rojo o neutro, un solo botón para seguir), y después, de otras instancias,
+  Completar, Elegir, Pinyin y Ordenar. Política de repaso: los de reconocimiento
+  (Emparejar, Escuchar, Elegir, Pinyin) acertados a la primera solo marcan la palabra como
+  vista; fallar la deja frágil. Tonos no toca el estado de la palabra: solo suma tiempo
+  (`recordSessionTime`).
+- **Temas:** iconos de Lucide por tema (deducidos del título o guardados en
+  `collections.icon`, con selector en la ficha del admin) y avance y dificultad calculados en
+  la base con `student_theme_progress()` (HSK 3.0 medio: básico, intermedio, avanzado).
+  Migraciones `20261207000000_icono_colecciones.sql` y `20261208000000_progreso_temas.sql`,
+  aplicadas en producción (con respaldo previo) y en desarrollo. El contenido de producción
+  se copió a desarrollo; `copiar-contenido.mjs` ahora vacía las frases de desarrollo antes de
+  cargarlas.
+- **Selector de Practicar (PR #9 y #23):** «Tarjetas» en vez de «Repasar» (chocaba con «Solo
+  repasar»), check en lo elegido, tiempo estimado en el botón de empezar, sin casilla de
+  repaso en «Estudiar», ejercicios agrupados (Aprender, Reconocer, Producir), «Recomendado
+  hoy» (Tarjetas si hay vencidas, Estudiar si no) y aviso de palabras por repasar.
+- **Gramática en Practicar (PR #28):** ejercicio «Gramática» en el grupo Producir, con las 24
+  consignas de los 12 puntos de HSK 1 del piloto del laboratorio. Sin fuente: se oculta el
+  selector de nivel o tema. Revisión mínima con `grammar-check.ts` (coincide, usa la
+  estructura, error típico o pieza que falta, «No sé»); siempre muestra respuesta modelo,
+  explicación y ejemplo. No toca el repaso de palabras. 4 pruebas nuevas.
+- **Laboratorio (PR #27 y #29):** Emparejar, Quiz, Tarjetas, Tarjeta del alumno, Escritura y
+  Gramática pasan a «Implementado» (usado en `/estudiante`). En Gramática el texto aclara
+  que el modo para proyectar en clase sigue solo en el laboratorio. Radicales y Frases en
+  otro idioma siguen en prueba: no vi que hayan pasado a ningún lado.
+- **Integración de otras instancias a `master`:** PR #15, #18, #19, #24, #25 y #26 (cadena de
+  ejercicios, mosaicos del Inicio y «Primeros pasos»; ya resueltos por esas instancias), y al
+  final #32 (Ordenar marca qué piezas estaban en su sitio), #30 (Practicar por dimensiones y
+  «Hoy te toca» con Xiaomo) y #22 (Xiaomo v0.7). Antes de mergear probé la mezcla de los tres
+  en un worktree: sin conflictos, `tsc` y `eslint` limpios y 151 pruebas unitarias en verde.
+  Producción quedó en `421d80d` (Vercel en éxito).
+- **Decisiones (Ever):** el selector queda en una sola pantalla con el botón de empezar fijo
+  abajo; no se hace scroll infinito; Practicar va después de Aprende; la mascota la hace otra
+  instancia (yo no generé arte).
+- **Pendiente:**
+  - **PR #31** (Xiaomo v0.8–v0.9, base ya en `master`): choca en
+    `src/app/[locale]/estudiante/page.tsx` con #30 y lo resuelve la instancia de Xiaomo.
+  - **Consignas de Gramática:** son un borrador de IA sin revisión humana; solo HSK 1 y solo
+    en español por dentro.
+  - **Pendientes por fuente:** el aviso de palabras por repasar es del total del alumno, no
+    de cada nivel o tema (haría falta otra función en la base).
+  - **Mascota** en Aprende y Practicar (ya está en Inicio y Perfil).
+  - **Ramas sin mergear** (decide Ever): `ux-voto-alumno`, `trazos-sobre-caracter`,
+    `documentacion-producto`.
+  - **Directorio principal** `chinese-lessons`: sigue en `vista-temas-agregada`, atrasado.
+- **Probado:** la primera iteración (barra, Inicio, Perfil, Aprende, Emparejar, Tonos,
+  Escuchar, iconos) la probó Ever en navegador: «todo bien». `tsc`, `eslint` y pruebas
+  unitarias en verde en cada PR mío. **NO probado en navegador con sesión de alumno:**
+  Gramática, el selector agrupado con «Recomendado hoy», y los ejercicios de otras
+  instancias (Pinyin, Ordenar, Elegir, Completar). `next build` no se corrió: `tsc` falla
+  solo por tipos viejos en `.next/dev/types`.
+- **Incidentes:**
+  - Cambié la rama del directorio principal mientras otra instancia lo usaba; lo devolví a
+    `vista-temas-agregada` y trabajé desde worktrees propios.
+  - Limpieza a pedido de Ever: borré 10 worktrees y 27 ramas locales ya integradas, y 36
+    ramas remotas mergeadas (conservé `pruebas-dev`, el respaldo `respaldo/…` y las ramas con
+    commits sin mergear). Entre los worktrees estaba el de `ajuste-identidad`; si esa
+    instancia seguía en esa carpeta, perdió su carpeta de trabajo, no su código.
+  - El servidor local (`npm run dev:base-dev`, puerto 3001) se caía: dependía de la sesión de
+    Claude y había poca memoria libre. Quedó con un bucle que lo reinicia, en el worktree
+    `chinese-lesson-local-dev`; lo ideal es correrlo en la terminal propia.
+  - Mis chequeos de migraciones dejaron copias de más en `backups/`.
+
 ## 2026-12-07 · Xiaomo Lab: validación del componente v0.8
 
 - **Qué:** el Developer Pack v0.8 trae un componente nuevo (`src/components/mascot`, 14 poses,
