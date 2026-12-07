@@ -30,6 +30,28 @@ No leas todos estos archivos por defecto:
 - Ideas aún no decididas: [IDEAS-POR-CONTRASTAR.md](IDEAS-POR-CONTRASTAR.md).
 - Política lingüística: [contenido/POLITICA-DE-CONTENIDO.md](contenido/POLITICA-DE-CONTENIDO.md).
 
+## Xiaomo (mascota de Renshi)
+
+Xiaomo (小墨) es una **gota de tinta** negra (no es un animal) con collar rojo y
+sello 墨.
+
+- Identidad: conservar la gota original, el collar rojo y el sello 墨. No
+  recolorearla con los acentos de la UI. El acento primario sigue siendo el
+  dorado; el rojo queda reservado a la identidad de Xiaomo.
+- Ubicaciones: producción en `public/mascot/xiaomo/`; inventario en
+  `public/mascot/xiaomo/manifest.json`; arte original en
+  `design/xiaomo/masters/`, referencias en `design/xiaomo/reference/` y
+  documentación en `design/xiaomo/README.md`.
+- Implementación: WebP optimizado; variante clara u oscura según el tema
+  activo; respetar proporción y transparencia (sin estirar, recortar ni filtros
+  arbitrarios); un único componente `Xiaomo` centralizado y reutilizable;
+  respetar `prefers-reduced-motion`; verificar que el asset exista en el
+  manifiesto antes de referenciar una expresión nueva; **nada de mascotas
+  provisionales ni emojis en su lugar**.
+- UX: onboarding, estados vacíos, feedback de aprendizaje, ayuda contextual y
+  logros. Sin uso decorativo gratuito. Nunca compite con los caracteres chinos
+  ni con el contenido educativo.
+
 ## Antes de editar
 
 1. Ejecuta `git status` y `git log`. No pises cambios que no reconoces.
