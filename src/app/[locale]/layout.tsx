@@ -1,11 +1,12 @@
 import { Suspense } from "react";
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { notFound } from "next/navigation";
 import { hasLocale, NextIntlClientProvider } from "next-intl";
 import { setRequestLocale } from "next-intl/server";
 import { routing } from "@/i18n/routing";
 import { Inter, Noto_Sans_SC, Noto_Serif_SC, Source_Serif_4 } from "next/font/google";
 import { HskNote } from "@/components/hsk-note";
+import { RegisterSW } from "@/components/register-sw";
 import { ThemeProvider } from "@/components/theme-provider";
 import "../globals.css";
 
@@ -38,6 +39,15 @@ export const metadata: Metadata = {
   title: "Renshi",
   description: "Vocabulario chino en contexto para enseñar en clase.",
   other: { google: "notranslate" },
+  appleWebApp: { capable: true, title: "Renshi", statusBarStyle: "default" },
+  icons: { apple: "/mascot/xiaomo/vector/app-icon-light-192.png" },
+};
+
+export const viewport: Viewport = {
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#F5F1E8" },
+    { media: "(prefers-color-scheme: dark)", color: "#101416" },
+  ],
 };
 
 // El HTML declara el idioma de la interfaz (zh-CN para que el navegador
@@ -67,6 +77,7 @@ export default async function RootLayout({ children, params }: LayoutProps<"/[lo
           {/* Claro por defecto; el botón de tema de cada cabecera cambia a oscuro. */}
           <ThemeProvider attribute="class" defaultTheme="light" enableSystem enableColorScheme={false}>
             {children}
+            <RegisterSW />
             {/* usePathname fuera de Suspense bloquea el prerender (Cache Components). */}
             <Suspense fallback={null}>
               <HskNote />
