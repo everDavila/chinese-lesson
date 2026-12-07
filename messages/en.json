@@ -800,7 +800,11 @@
     "exerciseFill": "Fill in",
     "exerciseFillHint": "Pick the word missing from a sentence",
     "exerciseChoose": "Choose",
-    "exerciseChooseHint": "Pick a word's meaning, or the word for a meaning"
+    "exerciseChooseHint": "Pick a word's meaning, or the word for a meaning",
+    "tileDue": "{n} to review",
+    "tilesLearn": "Learn and review",
+    "tilesGames": "Games",
+    "tilesAll": "Pick a level or topic"
   },
   "Learn": {
     "title": "Learn more",

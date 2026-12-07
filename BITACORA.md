@@ -1062,3 +1062,14 @@ puntos no es tocable (16 px). Sin migración.
   `hanzi-dev`, en las dos direcciones, con acierto y fallo. Sin probar: una práctica
   completa hasta el final, hover y foco, escritorio oscuro. Más eventos de práctica de la
   cuenta de laoshi en `hanzi-dev`.
+- **Tarjetas de ejercicio en el inicio del alumno (rama `inicio-alumno-ejercicios`,
+  apilada sobre `ejercicio-elegir`).** Sustituyen el bloque «Practicar» del inicio por
+  dos grupos de mosaicos: «Aprender y repasar» (Estudiar, Tarjetas, Escribir) y
+  «Juegos» (Elegir, Completar, Escuchar, Emparejar, Tonos). Tarjetas y Escribir llevan
+  un contador «N por repasar» con las palabras vencidas. Cada mosaico lleva a
+  `/estudiante?ejercicio=<id>`, y el selector de Practicar abre con ese ejercicio ya
+  marcado (id inválido, vuelve a Estudiar). Componente `exercise-tiles.tsx`; sin
+  migración. Probado: `tsc`, eslint, 125 pruebas unitarias; capturas en móvil y
+  escritorio, claro y oscuro, con una página de prueba temporal (ya borrada) y la
+  cuenta de laoshi. **NO probado:** el inicio real con una sesión de alumno, hover y
+  foco, dispositivos reales.

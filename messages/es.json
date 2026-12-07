@@ -800,7 +800,11 @@
     "exerciseFill": "Completar",
     "exerciseFillHint": "Elige la palabra que falta en una frase",
     "exerciseChoose": "Elegir",
-    "exerciseChooseHint": "Elige el significado de la palabra, o la palabra de un significado"
+    "exerciseChooseHint": "Elige el significado de la palabra, o la palabra de un significado",
+    "tileDue": "{n} por repasar",
+    "tilesLearn": "Aprender y repasar",
+    "tilesGames": "Juegos",
+    "tilesAll": "Elegir nivel o tema"
   },
   "Learn": {
     "title": "Saber más",

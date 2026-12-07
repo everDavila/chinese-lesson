@@ -104,6 +104,13 @@ export function themeGroup(sourceNote: string | null): ThemeGroup | null {
 /** «estudiar» (la ficha de una palabra nueva), «tarjeta» (repasar), «escribir» o «emparejar» (unir palabra y significado) «tonos» (oír y elegir el tono) o «escuchar» (oír y elegir el hanzi) , «completar» (elegir la palabra que falta en una frase) o «elegir» (multi opción: palabra y significado). */
 export type Exercise = "study" | "card" | "write" | "pair" | "tones" | "listen" | "fill" | "choose";
 
+/** Los ejercicios con el nombre que llevan en la URL y en el selector. */
+export const EXERCISE_IDS = ["estudiar", "tarjeta", "escribir", "emparejar", "tonos", "escuchar", "completar", "elegir"] as const;
+export type ExerciseId = (typeof EXERCISE_IDS)[number];
+
+/** El ejercicio pedido en la URL, o undefined si no es uno de la lista (el selector arranca en «estudiar»). */
+export const parseExerciseId = (value: string | undefined): ExerciseId | undefined => EXERCISE_IDS.find((id) => id === value);
+
 /** «estudiar», «escribir» y «emparejar» como su nombre; cualquier otra cosa es «tarjeta» (repasar), el valor de los enlaces anteriores. */
 export function parseExercise(value: string | undefined): Exercise {
   if (value === "estudiar") return "study";

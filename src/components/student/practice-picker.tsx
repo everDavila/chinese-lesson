@@ -6,7 +6,7 @@ import { useTranslations } from "next-intl";
 import { Button } from "@/components/ui/button";
 import { useRouter } from "@/i18n/navigation";
 import { cn } from "@/lib/utils";
-import { PRACTICE_MINUTES, minutesForWords, wordsForMinutes, type Difficulty, type ThemeGroup } from "@/lib/practice-pick";
+import { PRACTICE_MINUTES, minutesForWords, wordsForMinutes, type Difficulty, type ExerciseId, type ThemeGroup } from "@/lib/practice-pick";
 import { DifficultyBadge } from "./difficulty-badge";
 import type { ThemeIconName } from "@/lib/theme-icons";
 import { ThemeIcon } from "./theme-icon";
@@ -30,6 +30,7 @@ export function PracticePicker({
   themeGroups,
   amounts,
   defaultAmount,
+  defaultExercise = "estudiar",
 }: {
   levels: Option[];
   frequency: Option[];
@@ -37,10 +38,12 @@ export function PracticePicker({
   themeGroups: Group[];
   amounts: number[];
   defaultAmount: number;
+  /** El ejercicio que llega marcado (de las tarjetas del inicio). */
+  defaultExercise?: ExerciseId;
 }) {
   const t = useTranslations("StudentWorkspace");
   const router = useRouter();
-  const [exercise, setExercise] = useState<"estudiar" | "tarjeta" | "escribir" | "emparejar" | "tonos" | "escuchar" | "completar" | "elegir">("estudiar");
+  const [exercise, setExercise] = useState<ExerciseId>(defaultExercise);
   const [amount, setAmount] = useState(defaultAmount);
   // «Por tiempo»: el alumno elige minutos y la cantidad de palabras se calcula con una estimación por ejercicio.
   const [unit, setUnit] = useState<"words" | "minutes">("words");
