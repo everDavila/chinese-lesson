@@ -2,6 +2,7 @@ import { Suspense } from "react";
 import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { PracticePicker } from "@/components/student/practice-picker";
+import { ChooseGame } from "@/components/student/choose-game";
 import { ClozeGame } from "@/components/student/cloze-game";
 import { ListeningGame } from "@/components/student/listening-game";
 import { PracticeMemory } from "@/components/student/practice-memory";
@@ -132,6 +133,8 @@ async function Practice({
       <StudySheet key={key} lesson={lesson} signedIn bookmarked={bookmarks} />
     ) : exercise === "pair" ? (
       <PairingGame key={key} lesson={lesson} signedIn />
+    ) : exercise === "choose" ? (
+      <ChooseGame key={key} lesson={lesson} signedIn />
     ) : exercise === "fill" ? (
       <ClozeGame key={key} lesson={lesson} signedIn />
     ) : exercise === "listen" ? (

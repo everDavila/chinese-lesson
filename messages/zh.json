@@ -798,7 +798,9 @@
     "pickDoneStudyTitle": "这里没有新词了",
     "pickDoneStudyText": "这部分的词你都已学过，或已在复习中。请选择其他内容，或复习已学过的词。",
     "exerciseFill": "填空",
-    "exerciseFillHint": "选出句子里缺的词"
+    "exerciseFillHint": "选出句子里缺的词",
+    "exerciseChoose": "选择",
+    "exerciseChooseHint": "选出词的意思，或意思对应的词"
   },
   "Learn": {
     "title": "了解更多",

@@ -798,7 +798,9 @@
     "pickDoneStudyTitle": "No quedan palabras nuevas aquí",
     "pickDoneStudyText": "Ya conociste todas las palabras de esta fuente, o están en tu repaso. Elige otra, o repasa lo que ya viste.",
     "exerciseFill": "Completar",
-    "exerciseFillHint": "Elige la palabra que falta en una frase"
+    "exerciseFillHint": "Elige la palabra que falta en una frase",
+    "exerciseChoose": "Elegir",
+    "exerciseChooseHint": "Elige el significado de la palabra, o la palabra de un significado"
   },
   "Learn": {
     "title": "Saber más",
