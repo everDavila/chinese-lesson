@@ -3,6 +3,7 @@ import { getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import { startThemeHref } from "@/lib/practice-pick";
 import type { ThemeProgress } from "@/lib/student-practice";
+import { ThemeIcon } from "./theme-icon";
 
 const SHOWN = 6;
 
@@ -20,6 +21,7 @@ export async function CollectionsList({ themes }: { themes: ThemeProgress[] }) {
     return (
       <li key={x.id} className="border-b border-border last:border-b-0">
         <Link href={startThemeHref(x.id)} className="flex min-h-16 items-center gap-4 p-4 transition-colors hover:bg-muted">
+          <ThemeIcon name={x.icon} group={x.group} />
           <span className="flex min-w-0 flex-1 flex-col gap-1.5">
             <span className="truncate font-medium">{x.title}</span>
             <span className="flex items-center gap-3">

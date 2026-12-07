@@ -229,7 +229,10 @@ Tonos no toca el estado de las palabras (el tono no es reconocer): solo suma tie
 **Descartado a propósito:** candados Pro, Comunidad, Podcast, topes de intentos.
 
 **Pendiente**
-- Iconos por tema (Lucide) con columna `icon` en `collections` y ficha tintada por grupo.
+- Iconos por tema (Lucide): ya salen en Aprende, Inicio y el selector, deducidos del título
+  (`src/lib/theme-icons.ts`) con ficha tintada por grupo. Falta aplicar la migración
+  `20261207000000_icono_colecciones.sql` y un selector de icono en el editor de colecciones
+  del admin (cuando exista la columna, `COLLECTION_SELECT` puede leerla).
 - Dificultad por colección y hanzi ancla: no hay dato; decidir un campo en `collections`.
 - Mascota o ilustración para los estados vacíos (hoy, un icono en círculo tintado).
 - Consulta de Aprende y Practicar: traen las palabras de todas las colecciones para

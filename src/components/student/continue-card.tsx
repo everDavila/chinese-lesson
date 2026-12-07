@@ -3,6 +3,7 @@ import { getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import { continueTheme, startThemeHref } from "@/lib/practice-pick";
 import type { ThemeProgress } from "@/lib/student-practice";
+import { ThemeIcon } from "./theme-icon";
 
 // «Continuar donde lo dejaste»: el tema empezado con actividad más reciente, con su
 // avance y un toque para seguir con 20 palabras nuevas. No se pinta si no hay uno.
@@ -14,6 +15,7 @@ export async function ContinueCard({ themes }: { themes: ThemeProgress[] }) {
   const doing = (theme.inProgress / theme.words) * 100;
   return (
     <Link href={startThemeHref(theme.id)} className="flex items-center gap-4 rounded-xl bg-primary p-5 text-primary-foreground transition-opacity hover:opacity-90">
+      <ThemeIcon name={theme.icon} group={theme.group} tone="onPrimary" className="size-14" />
       <span className="flex min-w-0 flex-1 flex-col gap-2">
         <span className="text-sm opacity-80">{t("continueTitle")}</span>
         <span className="truncate text-lg font-semibold">{theme.title}</span>

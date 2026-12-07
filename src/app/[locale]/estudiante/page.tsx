@@ -108,7 +108,7 @@ async function Practice({
     const themeGroups = GROUP_ORDER.map((g) => ({
       key: g,
       title: t(GROUP_KEY[g]),
-      options: themes.filter((th) => th.group === g).map((th) => ({ value: `tema-${th.id}`, title: th.title, hint: t("pickWords", { n: th.words }), progress: { done: th.mastered, total: th.words } })),
+      options: themes.filter((th) => th.group === g).map((th) => ({ value: `tema-${th.id}`, title: th.title, hint: t("pickWords", { n: th.words }), progress: { done: th.mastered, total: th.words }, icon: { name: th.icon, group: th.group } })),
     })).filter((g) => g.options.length > 0);
     return shell(
       <main className="mx-auto flex w-full max-w-5xl flex-1 flex-col gap-6 px-4 pt-8 sm:px-6">
