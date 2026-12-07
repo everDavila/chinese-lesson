@@ -9,12 +9,12 @@ import {
   EXPERIENCE_RULES,
   RATING_EVENTS,
   XiaomoExperience,
-  learningPhrase,
   loadingPhase,
   type BlockedContext,
   type Decision,
   type ExperienceEventId,
 } from "@/components/mascot/experience";
+import { StudentGreeting, greetingKey } from "@/components/student/student-greeting";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 
@@ -36,7 +36,7 @@ const GROUPS: { key: string; ids: ExperienceEventId[] }[] = [
   { key: "groupResult", ids: ["practice.correct", "practice.incorrect", "practice.complete", "achievement.milestone"] },
   { key: "groupStates", ids: ["empty.student", "empty.teacher", "loading.long", "error.recoverable"] },
 ];
-const REASON_KEY = { "blocked-context": "reasonBlocked", role: "reasonRole", frequency: "reasonFrequency", "lower-priority": "reasonLower", "missing-scope": "reasonScope" } as const;
+const REASON_KEY = { "blocked-context": "reasonBlocked", role: "reasonRole", frequency: "reasonFrequency", "lower-priority": "reasonLower", "missing-scope": "reasonScope", "not-objective": "reasonObjective" } as const;
 const NOTE_KEY = { "reduced-motion": "noteReduced", cooldown: "noteCooldown", "heavy-not-allowed": "noteHeavy", "save-data": "noteSave", repeat: "noteRepeat" } as const;
 
 class ManualClock {
@@ -52,6 +52,7 @@ const card = "rounded-xl border border-border bg-card p-4";
 
 export function XiaomoExperienceLab({ messages }: { messages: Messages }) {
   const t = useTranslations("Lab.items.xiaomo.exp");
+  const tr = useTranslations("Ratings");
   const locale = useLocale();
   const [lang, setLang] = useState<Lang>(LANGS.includes(locale as Lang) ? (locale as Lang) : "es");
   const [pinyin, setPinyin] = useState(true);
@@ -59,6 +60,7 @@ export function XiaomoExperienceLab({ messages }: { messages: Messages }) {
   const [motion, setMotion] = useState<XiaomoReducedMotion>("system");
   const [blocked, setBlocked] = useState<BlockedContext>("none");
   const [saveData, setSaveData] = useState(false);
+  const [objective, setObjective] = useState(true);
   const [achConfirmed, setAchConfirmed] = useState(false);
   const [persist, setPersist] = useState(true);
   const [ids, setIds] = useState({ card: 1, practice: 1, achievement: 1 });
@@ -68,6 +70,7 @@ export function XiaomoExperienceLab({ messages }: { messages: Messages }) {
   const [settled, setSettled] = useState(false);
   const [tabHidden, setTabHidden] = useState(false);
   const [elapsed, setElapsed] = useState<number | null>(null);
+  const [visit, setVisit] = useState({ user: "lab-a", n: 0 });
   const [log, setLog] = useState<LogEntry[]>([]);
 
   const accountStore = useRef(new Set<string>());
@@ -100,18 +103,12 @@ export function XiaomoExperienceLab({ messages }: { messages: Messages }) {
     return () => document.removeEventListener("visibilitychange", update);
   }, []);
 
-  // Un estado con bucle (la carga) deja de moverse al llegar a motionMaxMs.
-  useEffect(() => {
-    if (!decision?.show || decision.animation === "none" || EXPERIENCE_EVENTS[decision.event].frequency !== "state") return;
-    const timer = setTimeout(() => setSettled(true), decision.motionMaxMs);
-    return () => clearTimeout(timer);
-  }, [decision, replay]);
-
   const translators = useMemo(
     () => Object.fromEntries(LANGS.map((l) => [l, createTranslator({ locale: l, messages: messages[l], namespace: "XiaomoExperience" })])) as Record<Lang, (key: string) => string>,
     [messages],
   );
   const text = (key: string) => translators[lang](key);
+  const phrase = useMemo(() => createTranslator({ locale: "zh", messages: messages.zh, namespace: "XiaomoPhrase" }) as unknown as (key: string) => string, [messages]);
   const zhAttr = (l: Lang) => (l === "zh" ? "zh-Hans" : l);
 
   const push = (e: Omit<LogEntry, "id" | "at">) => setLog((l) => [{ id: ++logId.current, at: clock.now, ...e }, ...l].slice(0, 12));
@@ -125,6 +122,7 @@ export function XiaomoExperienceLab({ messages }: { messages: Messages }) {
       role,
       reducedMotion: reduced,
       saveData,
+      objectiveResult: objective,
       blocked,
       cardId: `card-${ids.card}`,
       practiceId: `practice-${ids.practice}`,
@@ -186,6 +184,7 @@ export function XiaomoExperienceLab({ messages }: { messages: Messages }) {
               <option value="audio">{t("ctxAudio")}</option><option value="strokes">{t("ctxStrokes")}</option>
             </select>
           </label>
+          <label className="flex items-center gap-2 text-sm"><input type="checkbox" checked={objective} onChange={(e) => setObjective(e.target.checked)} data-control="objective" /> {t("objective")}</label>
           <label className="flex items-center gap-2 text-sm"><input type="checkbox" checked={saveData} onChange={(e) => setSaveData(e.target.checked)} data-control="saveData" /> {t("saveData")}</label>
           <label className="flex items-center gap-2 text-sm"><input type="checkbox" checked={achConfirmed} onChange={(e) => setAchConfirmed(e.target.checked)} data-control="achConfirmed" /> {t("achConfirmed")}</label>
           <label className="flex items-center gap-2 text-sm"><input type="checkbox" checked={persist} onChange={(e) => setPersist(e.target.checked)} data-control="persist" /> {t("accountStore")}</label>
@@ -212,11 +211,11 @@ export function XiaomoExperienceLab({ messages }: { messages: Messages }) {
             {shown ? (
               <>
                 <Xiaomo expression={shown.expression} animation={animation} size={shown.size} allowHeavy={shown.allowHeavy} reducedMotion={motion}
-                  replayKey={replay} paused={tabHidden} eager />
+                  replayKey={replay} paused={tabHidden} maxDuration={shown.motionMaxMs || undefined} eager />
                 <p role="status" className="max-w-md text-base" lang={zhAttr(lang)} data-message>{text(shown.messageKey)}</p>
                 <div className="flex flex-col items-center gap-0.5" data-phrase>
-                  <span lang="zh-Hans" className="font-hanzi text-3xl">{learningPhrase(shown.event).hanzi}</span>
-                  {pinyin && <span className="text-sm text-muted-foreground">{learningPhrase(shown.event).pinyin}</span>}
+                  <span lang="zh-Hans" className="font-hanzi text-3xl">{phrase(`${EXPERIENCE_EVENTS[shown.event].messageKey}.hanzi`)}</span>
+                  {pinyin && <span className="text-sm text-muted-foreground">{phrase(`${EXPERIENCE_EVENTS[shown.event].messageKey}.pinyin`)}</span>}
                 </div>
                 <Button size="sm" variant="ghost" onClick={dismiss}>{t("dismiss")}</Button>
               </>
@@ -235,7 +234,7 @@ export function XiaomoExperienceLab({ messages }: { messages: Messages }) {
                   <div className="flex flex-wrap gap-2">
                     {g.ids.map((id, i) => (
                       <Button key={id} size="sm" variant="outline" data-event={id} onClick={() => request(id)}>
-                        {g.key === "groupRatings" ? t(`rating${(i + 1) as 1 | 2 | 3 | 4}`) : id}
+                        {g.key === "groupRatings" ? tr((["unknown", "hard", "good", "easy"] as const)[i]) : id}
                       </Button>
                     ))}
                   </div>
@@ -266,6 +265,21 @@ export function XiaomoExperienceLab({ messages }: { messages: Messages }) {
             )}
           </div>
         </div>
+      </div>
+
+      <div className={cn(card, "flex flex-col gap-3")} role="group" aria-label={t("greeting")} data-greeting-lab>
+        <h3 className="font-medium">{t("greeting")}</h3>
+        <p className="text-sm text-muted-foreground">{t("greetingHint")}</p>
+        <div className="flex flex-wrap items-center gap-3">
+          <label className="flex items-center gap-2 text-sm">{t("greetingUser")}
+            <select className={field} value={visit.user} onChange={(e) => setVisit((v) => ({ user: e.target.value, n: v.n + 1 }))} data-control="greeting-user">
+              <option value="lab-a">A</option><option value="lab-b">B</option>
+            </select>
+          </label>
+          <Button size="sm" variant="outline" data-greeting-enter onClick={() => setVisit((v) => ({ ...v, n: v.n + 1 }))}>{t("greetingEnter")}</Button>
+          <Button size="sm" variant="outline" data-greeting-clear onClick={() => { try { ["lab-a", "lab-b"].forEach((u) => localStorage.removeItem(greetingKey(u))); } catch {} setVisit((v) => ({ ...v, n: v.n + 1 })); }}>{t("greetingClear")}</Button>
+        </div>
+        <div className="min-h-24" key={`${visit.user}:${visit.n}`}><StudentGreeting userId={visit.user} /></div>
       </div>
 
       <div className={card}>

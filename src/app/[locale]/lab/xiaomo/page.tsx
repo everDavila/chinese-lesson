@@ -22,7 +22,7 @@ export default async function XiaomoLabPage({
   setRequestLocale(locale);
   const t = await getTranslations("Lab");
   // Los textos de Experience salen de messages/*.json (los tres idiomas, para probarlos sin cambiar de página).
-  const [es, en, zh] = await Promise.all((["es", "en", "zh"] as const).map(async (l) => ({ XiaomoExperience: (await import(`../../../../../messages/${l}.json`)).default.XiaomoExperience })));
+  const [es, en, zh] = await Promise.all((["es", "en", "zh"] as const).map(async (l) => { const m = (await import(`../../../../../messages/${l}.json`)).default; return { XiaomoExperience: m.XiaomoExperience, XiaomoPhrase: m.XiaomoPhrase }; }));
   const experience = { es, en, zh };
   return (
     <>

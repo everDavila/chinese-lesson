@@ -751,7 +751,10 @@
           "heavyTag": "较重，特定用途",
           "pauseManual": "手动暂停",
           "pauseHint": "CSS 会停在当前位置；WebP 会回到静态表情。与减少动态效果不同。",
-          "sizeRegion": "Xiaomo {size} 像素（可滚动）"
+          "sizeRegion": "Xiaomo {size} 像素（可滚动）",
+          "maxDuration": "最长时长",
+          "maxDurationNone": "不限制",
+          "maxDurationHint": "时间到后保持静止。只停止动画；仅在动画播放时计时。"
         },
         "exp": {
           "title": "体验（v0.9）",
@@ -814,10 +817,13 @@
           "phaseAnimated": "动画中",
           "phaseStatic": "静态（已过 5 秒）",
           "ratingNote": "学习者自评：小墨不会说「对」或「错」。",
-          "rating1": "不会",
-          "rating2": "吃力",
-          "rating3": "不错",
-          "rating4": "轻松"
+          "objective": "有客观答案的练习",
+          "reasonObjective": "结果不是客观的（自评）",
+          "greeting": "学生首页问候",
+          "greetingHint": "首页的真实组件：该用户在此设备上第一次进入时才带动画问候（localStorage）；之后保持中性、静止。",
+          "greetingUser": "用户",
+          "greetingEnter": "重新进入",
+          "greetingClear": "清除标记"
         }
       }
     },
@@ -1109,7 +1115,7 @@
         "easy": "不错！我们继续吧。"
       },
       "correct": "答对了！",
-      "incorrect": "再试一次，看看提示吧。",
+      "incorrect": "这次不对，看看答案再继续。",
       "complete": "太棒了！你完成了这次练习！"
     },
     "word": {
@@ -1127,6 +1133,100 @@
     },
     "error": {
       "recoverable": "操作未完成，请重试。"
+    }
+  },
+  "Ratings": {
+    "unknown": "不会",
+    "hard": "吃力",
+    "good": "不错",
+    "easy": "轻松"
+  },
+  "XiaomoPhrase": {
+    "welcome": {
+      "first": {
+        "hanzi": "你好！",
+        "pinyin": "Nǐ hǎo!"
+      }
+    },
+    "home": {
+      "return": {
+        "hanzi": "欢迎回来！",
+        "pinyin": "Huānyíng huílái!"
+      }
+    },
+    "practice": {
+      "start": {
+        "hanzi": "开始吧！",
+        "pinyin": "Kāishǐ ba!"
+      },
+      "hint": {
+        "hanzi": "想一想。",
+        "pinyin": "Xiǎng yi xiǎng."
+      },
+      "rating": {
+        "unknown": {
+          "hanzi": "慢慢来。",
+          "pinyin": "Mànmàn lái."
+        },
+        "hard": {
+          "hanzi": "加油！",
+          "pinyin": "Jiāyóu!"
+        },
+        "good": {
+          "hanzi": "很好！",
+          "pinyin": "Hěn hǎo!"
+        },
+        "easy": {
+          "hanzi": "不错！",
+          "pinyin": "Búcuò!"
+        }
+      },
+      "correct": {
+        "hanzi": "答对了！",
+        "pinyin": "Dá duì le!"
+      },
+      "incorrect": {
+        "hanzi": "没关系。",
+        "pinyin": "Méi guānxi."
+      },
+      "complete": {
+        "hanzi": "太棒了！",
+        "pinyin": "Tài bàng le!"
+      }
+    },
+    "word": {
+      "culture": {
+        "hanzi": "你知道吗？",
+        "pinyin": "Nǐ zhīdào ma?"
+      }
+    },
+    "achievement": {
+      "milestone": {
+        "hanzi": "真棒！",
+        "pinyin": "Zhēn bàng!"
+      }
+    },
+    "empty": {
+      "student": {
+        "hanzi": "还没有内容。",
+        "pinyin": "Hái méiyǒu nèiróng."
+      },
+      "teacher": {
+        "hanzi": "开始吧！",
+        "pinyin": "Kāishǐ ba!"
+      }
+    },
+    "loading": {
+      "long": {
+        "hanzi": "请稍等。",
+        "pinyin": "Qǐng shāo děng."
+      }
+    },
+    "error": {
+      "recoverable": {
+        "hanzi": "再试一次。",
+        "pinyin": "Zài shì yí cì."
+      }
     }
   }
 }

@@ -6,10 +6,9 @@
 //
 // Fuente de verdad: el contrato de diseño design/xiaomo/experience/xiaomo-behaviors.json
 // (eventos y reglas) se importa tal cual, sin copia. Los textos viven en messages/*.json
-// (namespace XiaomoExperience); de xiaomo-messages.json solo se toma la frase en chino
-// (hanzi + pinyin), que no depende del idioma de la interfaz.
+// (namespace XiaomoExperience). La frase corta en chino (hanzi + pinyin) no depende del
+// idioma de la interfaz y vive solo en messages/zh.json (namespace XiaomoPhrase).
 import contract from '../../../design/xiaomo/experience/xiaomo-behaviors.json' with { type: 'json' };
-import phrases from '../../../design/xiaomo/experience/xiaomo-messages.json' with { type: 'json' };
 import type { XiaomoAnimation, XiaomoExpression } from './Xiaomo.types';
 
 export type ExperienceEventId = keyof typeof contract.events;
@@ -32,10 +31,6 @@ export const EXPERIENCE_RULES = contract.rules;
 export const EXPERIENCE_EVENTS = contract.events as unknown as Record<ExperienceEventId, ExperienceBehavior>;
 export const EXPERIENCE_EVENT_IDS = Object.keys(contract.events) as ExperienceEventId[];
 
-/** Frase corta en chino (complementaria): hanzi y pinyin, iguales en todos los idiomas. */
-export const learningPhrase = (id: ExperienceEventId) =>
-  (phrases.messages as Record<string, { learningPhrase: { hanzi: string; pinyin: string } }>)[EXPERIENCE_EVENTS[id].messageKey].learningPhrase;
-
 /** Las cuatro autovaloraciones del MVP (1–4 en la práctica) y su evento. No son acierto/error. */
 export const RATING_EVENTS = {
   1: 'practice.rating.unknown',
@@ -43,6 +38,8 @@ export const RATING_EVENTS = {
   3: 'practice.rating.good',
   4: 'practice.rating.easy',
 } as const satisfies Record<number, ExperienceEventId>;
+/** Eventos que afirman acierto o error: solo para ejercicios con solución objetiva. */
+export const OBJECTIVE_ONLY: ExperienceEventId[] = ['practice.correct', 'practice.incorrect'];
 export const ratingEvent = (rating: 1 | 2 | 3 | 4): ExperienceEventId => RATING_EVENTS[rating];
 
 /** Contextos donde Xiaomo se oculta del todo (reglas disableIn…). */
@@ -55,6 +52,8 @@ export interface ExperienceContext {
   /** Ahorro de datos del navegador. */
   saveData?: boolean;
   blocked?: BlockedContext;
+  /** La respuesta se evaluó de forma objetiva (ejercicio con solución). Sin esto, «correcto/incorrecto» no se muestra. */
+  objectiveResult?: boolean;
   /** Identificadores estables de lo que se está haciendo: acotan la frecuencia. */
   cardId?: string;
   practiceId?: string;
@@ -63,7 +62,7 @@ export interface ExperienceContext {
   achievementConfirmed?: boolean;
 }
 
-export type HideReason = 'blocked-context' | 'role' | 'frequency' | 'lower-priority' | 'missing-scope';
+export type HideReason = 'blocked-context' | 'role' | 'frequency' | 'lower-priority' | 'missing-scope' | 'not-objective';
 export type MotionNote = 'reduced-motion' | 'cooldown' | 'heavy-not-allowed' | 'repeat' | 'save-data';
 
 export type Decision =
@@ -133,6 +132,8 @@ export class XiaomoExperience {
     const b = EXPERIENCE_EVENTS[id];
     if (ctx.blocked && ctx.blocked !== 'none') return { show: false, event: id, reason: 'blocked-context', detail: ctx.blocked };
     if (b.role !== 'both' && b.role !== ctx.role) return { show: false, event: id, reason: 'role', detail: `${b.role} ≠ ${ctx.role}` };
+    // Una autoevaluación (1–4) nunca es un acierto o un error: esos dos eventos exigen un resultado objetivo.
+    if (OBJECTIVE_ONLY.includes(id) && ctx.objectiveResult !== true) return { show: false, event: id, reason: 'not-objective' };
     const key = this.scopeKey(id, ctx);
     if (key === null) return { show: false, event: id, reason: 'missing-scope', detail: b.frequency };
 

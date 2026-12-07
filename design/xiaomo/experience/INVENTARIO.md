@@ -41,5 +41,12 @@ Contextos donde Xiaomo debe ocultarse: **presentación** (`/present`, `/live`) e
 - **Hueco de datos:** no hay `once_account`. Se prueba con persistencia en memoria y degradación a sesión.
 - **Textos:** el `study-card` rotula las valoraciones «Aún no la sé / Difícil / Bien / Lo sé» (español fijo, sin i18n) y la votación de clase «No la sé / Me costó / Bien / Fácil» (`student-labels.ts`, solo es/en). El pack usa la segunda. Hay que unificar antes de piloto.
 
+## Actualización tras la validación de Ever
+Decisiones aplicadas en `CONSOLIDACION.md`: etiquetas de valoración unificadas, `practice.correct/incorrect` solo con
+resultado objetivo, prop `maxDuration`, saludo solo en la primera visita, `practice.incorrect` sin pistas. Se resolvieron
+así tres de los choques de arriba (etiquetas, saludo en cada visita, duración de `loading`) y se corrigió el texto de
+`incorrect`. Siguen pendientes: persistencia por cuenta, avance automático sin sitio para feedback, y los cuatro
+eventos que no existen.
+
 ## Qué se hizo en la etapa 2
 Sección **Experience** en Xiaomo Lab (`/lab/xiaomo`). Reglas en `src/components/mascot/experience.ts`, que importa el contrato de este directorio sin copiarlo; mensajes en `messages/{es,en,zh}.json` → `XiaomoExperience`; de `xiaomo-messages.json` solo se toma la frase en chino (hanzi + pinyin). Los textos en esos JSON del pack ya no son la fuente: lo es `messages/*.json`.

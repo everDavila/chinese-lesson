@@ -7,6 +7,7 @@ import { CardFront } from "@/components/present/card-front";
 import { Button } from "@/components/ui/button";
 import { StrokeCells, type CellsProgress, type StrokeCellsHandle } from "@/components/student/stroke-cells";
 import { FichaEstudio, muteStore } from "@/components/student/ficha-estudio";
+import { useRatingLabel } from "@/components/student/rating-labels";
 import { RatingDot } from "@/components/student/rating-dot";
 import { suggestRating, type Rating } from "@/components/student/student-store";
 import type { Lesson } from "@/lib/lesson-types";
@@ -19,11 +20,11 @@ import { cn } from "@/lib/utils";
 // · Repasar: frente, giras, y la valoración solo en el reverso; pasar siempre a mano.
 // · Escribir: casillas bloqueadas con aviso y un OK grande que pasa solo.
 
-const RATINGS: { value: Rating; label: string; tone: string }[] = [
-  { value: 1, label: "Aún no la sé", tone: "bg-rating-1" },
-  { value: 2, label: "Difícil", tone: "bg-rating-2" },
-  { value: 3, label: "Bien", tone: "bg-rating-3" },
-  { value: 4, label: "Lo sé", tone: "bg-rating-4" },
+const RATINGS: { value: Rating; tone: string }[] = [
+  { value: 1, tone: "bg-rating-1" },
+  { value: 2, tone: "bg-rating-2" },
+  { value: 3, tone: "bg-rating-3" },
+  { value: 4, tone: "bg-rating-4" },
 ];
 
 export function TarjetasPrototipo({ lesson }: { lesson: Lesson }) {
@@ -110,6 +111,7 @@ function Estudiar({ lesson }: { lesson: Lesson }) {
 }
 
 function Repasar({ lesson }: { lesson: Lesson }) {
+  const ratingLabel = useRatingLabel();
   const [index, setIndex] = useState(0);
   const [side, setSide] = useState<"front" | "back">("front");
   const [rated, setRated] = useState<Record<number, Rating>>({});
@@ -184,7 +186,7 @@ function Repasar({ lesson }: { lesson: Lesson }) {
                     className="flex flex-col items-center justify-center gap-1 rounded-xl border-2 border-border px-1 py-2.5 text-sm font-medium transition-colors hover:bg-muted sm:flex-row sm:gap-2"
                   >
                     <RatingDot value={r.value} tone={r.tone} />
-                    {r.label}
+                    {ratingLabel(r.value)}
                   </button>
                 ))}
               </div>
@@ -204,7 +206,7 @@ function Repasar({ lesson }: { lesson: Lesson }) {
               Siguiente palabra <ArrowRight />
             </Button>
           </div>
-          {rated[index] && <p className="text-center text-xs text-muted-foreground">Ya la valoraste: {RATINGS[rated[index] - 1].label}</p>}
+          {rated[index] && <p className="text-center text-xs text-muted-foreground">Ya la valoraste: {ratingLabel(rated[index] as Rating)}</p>}
         </div>
       </div>
     </div>
@@ -214,6 +216,7 @@ function Repasar({ lesson }: { lesson: Lesson }) {
 const AUTO_MS = 1800;
 
 function Escribir({ lesson }: { lesson: Lesson }) {
+  const ratingLabel = useRatingLabel();
   const [index, setIndex] = useState(0);
   const [run, setRun] = useState(0);
   const [state, setState] = useState<{ key: string; progress: CellsProgress } | null>(null);
@@ -288,7 +291,7 @@ function Escribir({ lesson }: { lesson: Lesson }) {
               >
                 <p className="text-6xl font-bold sm:text-7xl">{headline}</p>
                 <p className="text-3xl font-semibold">{current.revealed ? "Obsérvala y vuelve a intentarlo" : errors}</p>
-                <p className="text-lg">{RATINGS[rating - 1].label}</p>
+                <p className="text-lg">{ratingLabel(rating as Rating)}</p>
                 <div className="mt-2 flex flex-wrap justify-center gap-3">
                   <Button variant="secondary" size="lg" onClick={() => setRun((r) => r + 1)}><RotateCcw /> Reiniciar</Button>
                   <Button variant="secondary" size="lg" onClick={() => setDetail(true)}>Ver detalle</Button>

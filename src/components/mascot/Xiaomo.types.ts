@@ -23,6 +23,12 @@ export interface XiaomoProps {
   reducedMotion?: XiaomoReducedMotion;
   /** Permite los WebP animados pesados (usage "specific" en el manifest). Sin esto se usa su cssFallback. */
   allowHeavy?: boolean;
+  /**
+   * Duración máxima del movimiento, en milisegundos. Al cumplirse, la mascota queda estática (pose fija, sin
+   * animación) y no se mueve de nuevo hasta que cambie `animation` o `replayKey`. Solo detiene la animación:
+   * no cancela nada de la pantalla. No corre con movimiento reducido ni en pausa.
+   */
+  maxDuration?: number;
   eager?: boolean;
   /** Change to replay a one-shot animation. */
   replayKey?: string | number;

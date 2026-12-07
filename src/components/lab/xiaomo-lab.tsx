@@ -105,6 +105,7 @@ function Configurator() {
   const [reducedSim, setReducedSim] = useState(false);
   const [allowHeavy, setAllowHeavy] = useState(false);
   const [paused, setPaused] = useState(false);
+  const [maxDuration, setMaxDuration] = useState(0);
   const [replay, setReplay] = useState(0);
   const [copied, setCopied] = useState(false);
   const [systemReduced, setSystemReduced] = useState<boolean | null>(null);
@@ -127,6 +128,7 @@ function Configurator() {
     expression && `expression="${expression}"`,
     animation !== "none" && `animation="${animation}"`,
     heavy && allowHeavy && "allowHeavy",
+    maxDuration > 0 && `maxDuration={${maxDuration}}`,
     `size={${size}}`,
   ].filter(Boolean);
   const jsx = `import { Xiaomo } from "@/components/mascot";\n\n<Xiaomo ${props.join(" ")} />`;
@@ -165,6 +167,7 @@ function Configurator() {
               paused={paused}
               reducedMotion={reducedSim ? "reduce" : "system"}
               allowHeavy={allowHeavy}
+              maxDuration={maxDuration || undefined}
               replayKey={replay}
               eager
               alt={t("previewAlt")}
@@ -211,6 +214,14 @@ function Configurator() {
             </div>
             <span className="text-xs text-muted-foreground">{t("themeNote")}</span>
           </fieldset>
+          <label className="flex flex-col gap-1 text-sm">
+            {t("maxDuration")}
+            <select className={field} value={maxDuration} onChange={(e) => { setMaxDuration(Number(e.target.value)); setReplay((n) => n + 1); }} data-testid="xiaomo-max-duration">
+              <option value={0}>{t("maxDurationNone")}</option>
+              {[1000, 3000, 5000].map((ms) => <option key={ms} value={ms}>{ms} ms</option>)}
+            </select>
+            <span className="text-xs text-muted-foreground">{t("maxDurationHint")}</span>
+          </label>
           <label className="flex items-start gap-2 text-sm">
             <input type="checkbox" className="mt-1 size-4" checked={allowHeavy} onChange={(e) => setAllowHeavy(e.target.checked)} />
             <span>{t("allowHeavy")}<span className="block text-xs text-muted-foreground">{t("allowHeavyHint")}</span></span>

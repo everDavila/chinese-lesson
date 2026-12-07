@@ -1185,3 +1185,26 @@ mensajes es/en/zh, reglas de frecuencia y prioridad, prototipo HTML). Etapa 1 y 
   traducciones chinas con revisión docente, ni pantallas reales (ninguna integrada). La pestaña oculta pausa el
   movimiento pero no tiene prueba automática.
 - **Estado:** local en `xiaomo-lab`, commit aparte; sin push ni PR.
+
+---
+
+## 2026-12-07 — Xiaomo v0.9: consolidación antes del piloto
+
+Ever aprobó el inventario y el Lab, y pidió siete ajustes (informe completo en `design/xiaomo/experience/CONSOLIDACION.md`).
+- **Valoraciones:** etiquetas unificadas («No la sé · Me costó · Bien · Fácil») en `messages/*.json` → `Ratings`; valores
+  internos, SRS y datos sin tocar.
+- **`recordPracticeEvent`:** analizado, sin modificar. El `outcome` de una autoevaluación es «≥ 3 = correcto» y alimenta el
+  SRS, «Acierto al reconocer» y «palabras que cuestan»; ese «acierto» mezcla autoevaluación con fallos objetivos (rotulado,
+  decisión pendiente de Ever). Xiaomo no lee `outcome`: `practice.correct/incorrect` exigen resultado objetivo.
+- **`maxDuration`** en `<Xiaomo>`: estática al cumplirse, sin cancelar la operación; sin temporizador en reducido ni pausa;
+  limpieza verificada.
+- **Saludo:** animado solo en la primera visita registrada (localStorage por usuario); luego neutral. Sin Supabase.
+- **Mensajes:** `practice.incorrect` sin pistas ni reintentos; frase en chino movida a `messages/zh.json`.
+- **Lab:** franja sticky ya no tapa el foco; probado zoom 200 %/400 %, pestaña oculta y ambos temas.
+- **Probado:** `tsc`, `eslint` (solo el aviso previo), `next build`, 132 unitarias y 38 de Playwright en Chromium.
+- **NO probado:** Firefox y WebKit (no instalados), Safari y celular reales, lector de pantalla, contraste con herramienta,
+  el inicio real del alumno (necesita sesión), las pantallas de tarjetas con las etiquetas nuevas (necesitan sesión),
+  traducciones chinas con revisión docente.
+- **Conflicto de archivos:** el pack sin seguimiento en `chinese-lessons` es idéntico al commit de `xiaomo-lab` (solo local);
+  no se borró nada.
+- **Estado:** local en `xiaomo-lab`, commit aparte; sin push ni PR.

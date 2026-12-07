@@ -37,6 +37,7 @@ El usuario aprobó ilustraciones, legibilidad con restricción de tamaño, SVG, 
 - **Política de peso:** `usage: "specific"` (más de 600 KB originales) no se carga sin `allowHeavy`; usa `cssFallback`.
 - **Pausa manual ≠ movimiento reducido:** prop `reducedMotion` (`system` | `reduce` | `no-preference`) y
   `data-xiaomo-state` (`static` | `playing` | `paused` | `reduced`). En CSS, `paused` congela y reanuda.
+- `maxDuration` (ms): tras ese tiempo la mascota queda estática; solo detiene la animación.
 - Pruebas: `PLAYWRIGHT_PORT=3030 npm run test:xiaomo` (Xiaomo Lab, Chromium) y `npm run test:unit`.
 - Evaluación y compresión de los WebP pesados (originales en `motion-originals/`, producción en q75): `OPTIMIZACION.md`.
 

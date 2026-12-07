@@ -1,5 +1,6 @@
 "use client";
 
+import { useEffect, useRef } from "react";
 import { useTranslations } from "next-intl";
 import { CheckCircle2, FlaskConical } from "lucide-react";
 import { LanguageSwitcher } from "@/components/language-switcher";
@@ -18,9 +19,23 @@ export function LabChrome() {
   const slug = pathname.split("/")[2];
   const lab = slug ? labBySlug(slug) : undefined;
   const implemented = lab?.status === "implemented";
+  // La franja es sticky: sin esto tapa lo que recibe el foco o se alcanza con un ancla o scrollIntoView.
+  // Se reserva su alto real (que cambia al ajustarse el texto en pantallas angostas) como scroll-padding.
+  const banner = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const el = banner.current;
+    if (!el) return;
+    const root = document.documentElement;
+    const apply = () => { root.style.scrollPaddingTop = `${el.offsetHeight + 8}px`; };
+    apply();
+    const observer = new ResizeObserver(apply);
+    observer.observe(el);
+    return () => { observer.disconnect(); root.style.scrollPaddingTop = ""; };
+  }, []);
   return (
     <>
       <div
+        ref={banner}
         role="note"
         className={cn(
           "sticky top-0 z-50 flex flex-wrap items-center justify-center gap-x-2 gap-y-1 border-b px-4 py-2 text-center text-sm font-medium text-black",

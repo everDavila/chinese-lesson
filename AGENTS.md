@@ -93,6 +93,13 @@ sello 墨.
     real lo usa todavía; el inventario de qué existe y qué no está en
     `design/xiaomo/experience/INVENTARIO.md`. No crear eventos, logros ni flujos solo para
     justificar a Xiaomo.
+  - **`maxDuration`** (ms, opcional): al cumplirse, la mascota queda estática; no cancela
+    nada de la pantalla; corre solo mientras se mueve (ni con movimiento reducido ni en pausa).
+    **Valoraciones:** etiquetas «No la sé · Me costó · Bien · Fácil» en `messages/*.json` →
+    `Ratings` (hook `useRatingLabel`); los valores 1–4 y el SRS no cambian. Una autoevaluación
+    nunca dispara `practice.correct/incorrect` (exigen `objectiveResult`). **Saludo del inicio:**
+    animado solo en la primera visita registrada (localStorage por usuario, sin Supabase);
+    después `neutral` quieta. Informe: `design/xiaomo/experience/CONSOLIDACION.md`.
   - Originales de los tres WebP pesados: `design/xiaomo/motion-originals/` (no se
     editan); `public/` lleva la versión q75. Reproducir: `node scripts/xiaomo-webp-eval.mjs
     --publish` (parte siempre del original; aborta si cambia resolución, fotogramas,

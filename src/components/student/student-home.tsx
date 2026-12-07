@@ -6,7 +6,7 @@ import { Link } from "@/i18n/navigation";
 import { cn } from "@/lib/utils";
 import { DEFAULT_GOAL_MINUTES, GOAL_OPTIONS, type Streak } from "@/lib/student-progress";
 import type { ThemeProgress } from "@/lib/student-practice";
-import { Xiaomo } from "@/components/mascot";
+import { StudentGreeting } from "./student-greeting";
 import { ContinueCard } from "./continue-card";
 import { DailyGoal } from "./daily-goal";
 import { StudentShell } from "./student-shell";
@@ -17,6 +17,7 @@ import { WeekStreak } from "./week-streak";
 // (student-profile.tsx), para que el inicio quepa en una pantalla y poco más.
 export async function StudentHome({
   name,
+  userId,
   stats,
   dueCards,
   dueWrite,
@@ -24,6 +25,7 @@ export async function StudentHome({
   themes,
 }: {
   name: string;
+  userId: string;
   stats: StudentStats;
   dueCards: DueWord[];
   dueWrite: DueWord[];
@@ -39,7 +41,7 @@ export async function StudentHome({
             <h1 className="text-3xl font-semibold">{t("greeting", { name })}</h1>
             <p className="mt-1 text-muted-foreground">{t("intro")}</p>
           </div>
-          <Xiaomo expression="greeting" animation="greet" size={96} eager className="shrink-0" />
+          <StudentGreeting userId={userId} />
         </header>
 
         <div className="grid gap-4 md:grid-cols-2">

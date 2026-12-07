@@ -23,7 +23,7 @@ const framePose = (animation: string) => (animation === 'blink' ? 'neutral' : 'd
 
 export function Xiaomo({ expression, animation = 'none', size = 96, theme = 'auto',
   format = 'auto', alt = '', className, paused = false, reducedMotion = 'system', allowHeavy = false,
-  eager = false, replayKey = 0, basePath = '' }: XiaomoProps) {
+  maxDuration, eager = false, replayKey = 0, basePath = '' }: XiaomoProps) {
   const systemReduced = useSystemReducedMotion();
   const reduced = reducedMotion === 'reduce' ? true : reducedMotion === 'no-preference' ? false : systemReduced;
   const [systemDark, setSystemDark] = useState(false);
@@ -61,7 +61,20 @@ export function Xiaomo({ expression, animation = 'none', size = 96, theme = 'aut
   const staticSrc = staticAsset.src[resolution];
   // Frame animations have baked-in poses, unlike CSS. An explicit different pose takes precedence.
   const frameFits = !!frame && (!expression || expression === framePose(effective));
-  const canAnimateFrame = frameFits && !icon && !reduced && !paused;
+  // maxDuration: al cumplirse el tiempo la mascota queda estática. Solo corta la animación (no toca nada de
+  // quien la usa, p. ej. una carga en curso). El tiempo corre únicamente mientras se está moviendo: con
+  // movimiento reducido o en pausa no hay temporizador. La clave no depende de la ruta del archivo, que sí
+  // cambia al detenerse; si no, detenerla la reiniciaría.
+  const runKey = `${effective}:${replayKey}:${requestedFrame ? 'frame' : 'css'}`;
+  const [stoppedKey, setStoppedKey] = useState<string | null>(null);
+  const moving = !icon && !reduced && !paused && (!!cssMotion || frameFits);
+  useEffect(() => {
+    if (!maxDuration || maxDuration <= 0 || !moving) return;
+    const timer = setTimeout(() => setStoppedKey(runKey), maxDuration);
+    return () => clearTimeout(timer);
+  }, [maxDuration, moving, runKey]);
+  const stopped = stoppedKey === runKey;
+  const canAnimateFrame = frameFits && !icon && !reduced && !paused && !stopped;
   const path = icon ? (px <= 16 ? (dark ? config.icon.faviconDark : config.icon.faviconLight) : (dark ? config.icon.dark : config.icon.light)) : canAnimateFrame && frame ? frame.src : staticSrc;
   const prefix = basePath.replace(/\/$/, '');
   const identity = `${path}:${replayKey}`;
@@ -71,9 +84,9 @@ export function Xiaomo({ expression, animation = 'none', size = 96, theme = 'aut
   const src = prefix + (fallback ? (icon ? config.icon.faviconLight : staticSrc) : path);
 
   // CSS: con movimiento reducido no hay animación; en pausa manual se conserva y se congela donde está.
-  const motion = !icon && !reduced && cssMotion ? (effective as XiaomoCssAnimation) : undefined;
+  const motion = !icon && !reduced && !stopped && cssMotion ? (effective as XiaomoCssAnimation) : undefined;
   const wantsMotion = !icon && effective !== 'none' && (!!cssMotion || frameFits);
-  const state: XiaomoMotionState = !wantsMotion ? 'static' : reduced ? 'reduced' : paused ? 'paused' : 'playing';
+  const state: XiaomoMotionState = !wantsMotion || stopped ? 'static' : reduced ? 'reduced' : paused ? 'paused' : 'playing';
 
   if (fallbackFailed === identity) return <span className={className} style={{ display: 'inline-block', width: px, height: px }} role={alt ? 'img' : undefined} aria-label={alt || undefined} aria-hidden={!alt || undefined} />;
   return (

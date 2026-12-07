@@ -6,14 +6,14 @@ import { readFileSync } from "node:fs";
 import { test } from "node:test";
 import {
   EXPERIENCE_EVENTS, EXPERIENCE_EVENT_IDS, EXPERIENCE_RULES, RATING_EVENTS, XiaomoExperience,
-  learningPhrase, loadingPhase, priorityOf, ratingEvent, type ExperienceContext,
+  OBJECTIVE_ONLY, loadingPhase, priorityOf, ratingEvent, type ExperienceContext,
 } from "../../src/components/mascot/experience.ts";
 
 const manifest = JSON.parse(readFileSync("public/mascot/xiaomo/manifest.json", "utf8"));
 const messages = Object.fromEntries(["es", "en", "zh"].map((l) => [l, JSON.parse(readFileSync(`messages/${l}.json`, "utf8"))]));
 const get = (obj: unknown, path: string) => path.split(".").reduce<unknown>((o, k) => (o as Record<string, unknown> | undefined)?.[k], obj);
 
-const student: ExperienceContext = { role: "student", cardId: "c1", practiceId: "p1", achievementId: "a1" };
+const student: ExperienceContext = { role: "student", cardId: "c1", practiceId: "p1", achievementId: "a1", objectiveResult: true };
 const make = (persistence = true) => {
   let now = 1_000_000;
   const store = new Set<string>();
@@ -55,13 +55,40 @@ test("textos: los 17 mensajes existen en es, en y zh, y la frase en chino lleva 
     }
   }
   for (const id of EXPERIENCE_EVENT_IDS) {
-    const p = learningPhrase(id);
-    assert.match(p.hanzi, /\p{Script=Han}/u);
-    assert.ok(p.pinyin.length > 0);
+    const p = get(messages.zh.XiaomoPhrase, EXPERIENCE_EVENTS[id].messageKey) as { hanzi: string; pinyin: string };
+    assert.match(p.hanzi, /\p{Script=Han}/u, id);
+    assert.ok(p.pinyin.length > 0, id);
   }
-  for (const k of ["title", "hint", "request", ...[1, 2, 3, 4].map((n) => `rating${n}`)]) {
+  for (const k of ["title", "hint", "request"]) {
     for (const l of ["es", "en", "zh"]) assert.ok(messages[l].Lab.items.xiaomo.exp[k], `${l}: Lab.exp.${k}`);
   }
+});
+
+test("etiquetas de valoración unificadas en messages/*.json (No la sé · Me costó · Bien · Fácil)", () => {
+  const es = ["No la sé", "Me costó", "Bien", "Fácil"];
+  assert.deepEqual(Object.values(messages.es.Ratings), es);
+  for (const l of ["es", "en", "zh"]) assert.deepEqual(Object.keys(messages[l].Ratings), ["unknown", "hard", "good", "easy"]);
+  // La votación de clase (idioma del contenido) usa las mismas palabras.
+  assert.ok(readFileSync("src/lib/student-labels.ts", "utf8").includes('ratings: ["No la sé", "Me costó", "Bien", "Fácil"]'));
+});
+
+test("practice.incorrect no promete pistas ni reintentos que la app no tiene", () => {
+  for (const l of ["es", "en", "zh"]) {
+    const m = String(get(messages[l].XiaomoExperience, "practice.incorrect"));
+    assert.doesNotMatch(m, /pista|hint|intent|try again|再试|提示|重试/i, `${l}: «${m}»`);
+  }
+  const p = get(messages.zh.XiaomoPhrase, "practice.incorrect") as { hanzi: string };
+  assert.doesNotMatch(p.hanzi, /再试/);
+});
+
+test("una autoevaluación nunca dispara «correcto» ni «incorrecto»: exigen resultado objetivo", () => {
+  assert.deepEqual(OBJECTIVE_ONLY, ["practice.correct", "practice.incorrect"]);
+  for (const id of OBJECTIVE_ONLY) {
+    const d = make().x.request(id, { ...student, objectiveResult: false });
+    assert.deepEqual([d.show, !d.show && d.reason], [false, "not-objective"]);
+    assert.equal(make().x.request(id, { ...student, objectiveResult: true }).show, true);
+  }
+  for (const r of [1, 2, 3, 4] as const) assert.ok(!OBJECTIVE_ONLY.includes(ratingEvent(r)));
 });
 
 test("las cuatro valoraciones son eventos distintos y ninguno habla de acierto o error", () => {

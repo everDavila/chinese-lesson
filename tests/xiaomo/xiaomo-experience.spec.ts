@@ -195,7 +195,7 @@ test.describe("Xiaomo Lab · Experience", () => {
     await ev(page, "practice.complete").click();
     const big = await box();
     await ev(page, "error.recoverable").click();
-    expect(await page.locator(`${SECTION} .xiaomo-root`).count()).toBe(1);
+    expect(await page.locator(`${STAGE} .xiaomo-root`).count()).toBe(1);
     const small = await box();
     expect(big.height, "el contenedor no cambia de alto al pasar de 192 a 64 px").toBe(small.height);
     expect(before.height).toBe(big.height);
@@ -227,5 +227,180 @@ test.describe("Xiaomo Lab · Experience", () => {
     const src = () => page.locator(`${STAGE} img`).evaluate((e) => (e as HTMLImageElement).currentSrc);
     await expect.poll(src).toMatch(/\/mascot\/xiaomo\//);
     expect(await src()).not.toMatch(/dark/);
+  });
+
+  test("incorrecto sin pistas ni reintentos, y no sale sin resultado objetivo", async ({ page }) => {
+    await open(page);
+    await ev(page, "practice.incorrect").click();
+    await expect(stage(page).locator("[data-message]")).toHaveText("No era esa. Mira la respuesta y sigue.");
+    await page.getByRole("button", { name: "Retirar a Xiaomo" }).click();
+    await control(page, "objective").uncheck();
+    for (const id of ["practice.correct", "practice.incorrect"]) {
+      await ev(page, id).click();
+      await expect(stage(page)).toHaveAttribute("data-xiaomo-experience", "empty");
+      await expect(stage(page).locator("[data-empty]")).toContainText("no es objetivo");
+    }
+    await page.getByRole("group", { name: /Autovaloración/ }).getByRole("button", { name: "Bien", exact: true }).click();
+    await expect(stage(page)).toHaveAttribute("data-event", "practice.rating.good");
+  });
+
+  test("pestaña oculta: se congela el movimiento y se reanuda al volver", async ({ page }) => {
+    await open(page);
+    await page.emulateMedia({ reducedMotion: "no-preference" });
+    await control(page, "motion").selectOption("no-preference");
+    await page.locator(`${SECTION} [data-load="900"]`).click();
+    const root = stage(page).locator(".xiaomo-root");
+    await expect(root).toHaveAttribute("data-xiaomo-state", "playing");
+    const hide = (hidden: boolean) => page.evaluate((h) => {
+      Object.defineProperty(document, "hidden", { configurable: true, get: () => h });
+      document.dispatchEvent(new Event("visibilitychange"));
+    }, hidden);
+    await hide(true);
+    await expect(root).toHaveAttribute("data-xiaomo-state", "paused");
+    await hide(false);
+    await expect(root).toHaveAttribute("data-xiaomo-state", "playing");
+  });
+
+  test("zoom al 200 % (640 px) y 400 % (320 px): sin desborde y con los controles a la vista", async ({ page }) => {
+    await open(page);
+    for (const width of [640, 320]) {
+      await page.setViewportSize({ width, height: 400 });
+      expect(await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth), `${width}px`).toBeLessThanOrEqual(0);
+      const outside = await page.locator(`${SECTION} button[data-event]`).evaluateAll((els, w) => els.filter((e) => e.getBoundingClientRect().right > w + 1).length, width);
+      expect(outside, `${width}px: botones fuera de pantalla`).toBe(0);
+    }
+    await ev(page, "practice.complete").scrollIntoViewIfNeeded();
+    await ev(page, "practice.complete").click();
+    await expect(stage(page).locator("[data-message]")).toBeVisible();
+  });
+
+  test("la franja del laboratorio no tapa lo que recibe el foco", async ({ page }) => {
+    await open(page);
+    await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight));
+    await ev(page, "welcome.first").focus();
+    const [banner, el] = await Promise.all([
+      page.locator("[role=note]").first().boundingBox(),
+      ev(page, "welcome.first").boundingBox(),
+    ]);
+    expect(el!.y, "el botón enfocado queda bajo la franja, no tapado").toBeGreaterThanOrEqual(banner!.y + banner!.height - 1);
+    expect(await page.evaluate(() => getComputedStyle(document.documentElement).scrollPaddingTop)).not.toBe("auto");
+  });
+
+  test("saludo del inicio: animado solo en la primera visita por usuario, luego neutral y quieto", async ({ page }) => {
+    await open(page);
+    await page.emulateMedia({ reducedMotion: "no-preference" });
+    await page.evaluate(() => localStorage.clear()); // la carga anterior ya había registrado la primera visita
+    await page.reload({ waitUntil: "networkidle" });
+    const lab = page.locator("[data-greeting-lab]");
+    const root = lab.locator(".xiaomo-root");
+    const img = root.locator("img");
+    await expect(root).toHaveAttribute("data-xiaomo-state", "playing");
+    await expect(img).toHaveAttribute("data-motion", "greet");
+    expect(await page.evaluate(() => Object.keys(localStorage).filter((k) => k.startsWith("renshi:alumno:saludo:v1:")))).toEqual(["renshi:alumno:saludo:v1:lab-a"]);
+    // Volver a entrar: neutral y sin movimiento.
+    await lab.locator("[data-greeting-enter]").click();
+    await expect(root).toHaveAttribute("data-xiaomo-state", "static");
+    await expect(img).not.toHaveAttribute("data-motion", /.+/);
+    await expect(img).toHaveAttribute("src", /\/neutral\./);
+    // Otro usuario del mismo dispositivo: su primera visita.
+    await lab.locator("[data-control=greeting-user]").selectOption("lab-b");
+    await expect(img).toHaveAttribute("data-motion", "greet");
+    // Recargar la página no vuelve a saludar al usuario A.
+    await page.reload({ waitUntil: "networkidle" });
+    await expect(page.locator("[data-greeting-lab] .xiaomo-root")).toHaveAttribute("data-xiaomo-state", "static");
+    // Sin marca, vuelve a ser primera visita.
+    await page.locator("[data-greeting-clear]").click();
+    await expect(page.locator("[data-greeting-lab] img")).toHaveAttribute("data-motion", "greet");
+  });
+});
+
+// maxDuration (prop de <Xiaomo>): probado con el configurador del Lab y un reloj falso.
+test.describe("Xiaomo · maxDuration", () => {
+  const preview = (page: Page) => page.locator("[data-testid=xiaomo-preview] .xiaomo-root");
+  const cfg = (page: Page, name: string) => page.locator("[aria-labelledby=xiaomo-config]").getByRole("button", { name, exact: true });
+  const configure = async (page: Page, o: { animation?: string; ms?: number }) => {
+    await page.locator(`${CONFIG_SEL}`).nth(1).selectOption(o.animation ?? "loading");
+    await page.getByTestId("xiaomo-max-duration").selectOption(String(o.ms ?? 1000));
+  };
+  const CONFIG_SEL = "[aria-labelledby=xiaomo-config] select";
+
+  test("al cumplirse queda estática, y reiniciar vuelve a mover", async ({ page }) => {
+    await page.clock.install();
+    await open(page);
+    await page.emulateMedia({ reducedMotion: "no-preference" });
+    await configure(page, {});
+    await expect(preview(page)).toHaveAttribute("data-xiaomo-state", "playing");
+    await page.clock.runFor(900);
+    await expect(preview(page)).toHaveAttribute("data-xiaomo-state", "playing");
+    await page.clock.runFor(200);
+    await expect(preview(page)).toHaveAttribute("data-xiaomo-state", "static");
+    await expect(preview(page).locator("img")).not.toHaveAttribute("data-motion", /.+/);
+    await cfg(page, "Reiniciar").click();
+    await expect(preview(page)).toHaveAttribute("data-xiaomo-state", "playing");
+  });
+
+  test("movimiento reducido: sin temporizador y sin cambio de estado", async ({ page }) => {
+    await page.clock.install();
+    await open(page);
+    await configure(page, {});
+    await cfg(page, "Reducido (simulado)").click();
+    await expect(preview(page)).toHaveAttribute("data-xiaomo-state", "reduced");
+    await page.clock.runFor(3000);
+    await expect(preview(page)).toHaveAttribute("data-xiaomo-state", "reduced");
+  });
+
+  test("en pausa no corre el tiempo; al reanudar cuenta de nuevo", async ({ page }) => {
+    await page.clock.install();
+    await open(page);
+    await page.emulateMedia({ reducedMotion: "no-preference" });
+    await configure(page, {});
+    await cfg(page, "Pausar").click();
+    await expect(preview(page)).toHaveAttribute("data-xiaomo-state", "paused");
+    await page.clock.runFor(3000);
+    await expect(preview(page)).toHaveAttribute("data-xiaomo-state", "paused");
+    await cfg(page, "Reproducir").click();
+    await expect(preview(page)).toHaveAttribute("data-xiaomo-state", "playing");
+    await page.clock.runFor(1100);
+    await expect(preview(page)).toHaveAttribute("data-xiaomo-state", "static");
+  });
+
+  test("no deja temporizadores vivos al cambiar de estado ni al desmontar", async ({ page }) => {
+    const errors: string[] = [];
+    page.on("pageerror", (e) => errors.push(e.message));
+    await page.addInitScript(() => {
+      const live = new Map<unknown, number>();
+      const st = window.setTimeout.bind(window), ct = window.clearTimeout.bind(window);
+      window.setTimeout = ((fn: TimerHandler, ms?: number, ...a: unknown[]) => {
+        const id = st((...x: unknown[]) => { live.delete(id); (fn as (...a: unknown[]) => void)(...x); }, ms, ...a);
+        if (ms === 1000 || ms === 5000) live.set(id, ms);
+        return id;
+      }) as typeof window.setTimeout;
+      window.clearTimeout = ((id?: number) => { live.delete(id); ct(id); }) as typeof window.clearTimeout;
+      (window as unknown as { __live: () => number[] }).__live = () => [...live.values()];
+    });
+    await open(page);
+    await page.emulateMedia({ reducedMotion: "no-preference" });
+    const live = () => page.evaluate(() => (window as unknown as { __live: () => number[] }).__live().filter((ms) => ms === 1000).length);
+    expect(await live()).toBe(0);
+    await configure(page, {});
+    await expect.poll(live).toBe(1);
+    await configure(page, { animation: "none" });
+    await expect.poll(live, "cambiar la animación limpia el temporizador").toBe(0);
+    await configure(page, {});
+    await expect.poll(live).toBe(1);
+    await cfg(page, "Reducido (simulado)").click();
+    await expect.poll(live, "movimiento reducido").toBe(0);
+    await cfg(page, "Según el sistema").click();
+    await expect.poll(live).toBe(1);
+    await cfg(page, "Pausar").click();
+    await expect.poll(live, "pausa").toBe(0);
+    // Desmontar: la mascota del escenario de Experience (5 s) se retira antes de cumplirse.
+    const five = () => page.evaluate(() => (window as unknown as { __live: () => number[] }).__live().filter((ms) => ms === 5000).length);
+    await control(page, "motion").selectOption("no-preference");
+    await page.locator(`${SECTION} [data-load="900"]`).click();
+    await expect.poll(five).toBe(1);
+    await page.getByRole("button", { name: "Retirar a Xiaomo" }).click();
+    await expect.poll(five, "desmontar").toBe(0);
+    expect(errors).toEqual([]);
   });
 });

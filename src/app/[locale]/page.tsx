@@ -30,7 +30,7 @@ async function HomeContent() {
   // El alumno no tiene el panel de docente: tiene el suyo.
   if (profile?.role === "student") {
     const [stats, dueCards, dueWrite, streak, themes] = await Promise.all([getStudentStats(), getDueWords("recognize"), getDueWords("write"), getStreak(), listThemesWithProgress()]);
-    return <StudentHome name={profile.displayName} stats={stats} dueCards={dueCards} dueWrite={dueWrite} streak={streak} themes={themes} />;
+    return <StudentHome name={profile.displayName} userId={profile.id} stats={stats} dueCards={dueCards} dueWrite={dueWrite} streak={streak} themes={themes} />;
   }
   if (profile) {
     const [lessons, pins] = await Promise.all([listTeacherLessons(), listTeacherPins()]);
