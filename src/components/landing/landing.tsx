@@ -22,9 +22,10 @@ import { cn } from "@/lib/utils";
 // significados del resto de la app. Sin demo (base caída) quedan los textos y
 // los botones. Fuentes y licencias en /creditos; pedir acceso, en el login.
 
-// Botón principal de la portada: rojo de la marca en claro y en oscuro.
+// Botón principal de la portada: token primary de la identidad (rojo sello en
+// claro, dorado en oscuro).
 const cta =
-  "inline-flex items-center justify-center gap-2 rounded-lg bg-[oklch(0.5_0.15_25)] px-5 py-3 font-medium text-white shadow-sm transition-colors hover:bg-[oklch(0.45_0.15_25)] focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none";
+  "inline-flex items-center justify-center gap-2 rounded-lg bg-primary px-5 py-3 font-medium text-primary-foreground shadow-sm transition-colors hover:bg-primary/85 focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none";
 const h2 = "font-hanzi text-[clamp(1.875rem,3.4vw,2.75rem)] leading-tight font-semibold";
 
 /** Idioma del contenido según la interfaz: español en español; inglés en las demás. */
@@ -57,7 +58,6 @@ export function Landing({ item, noteTerms }: { item: LessonItem | null; noteTerm
         </Link>
         <nav className="flex items-center gap-1 text-sm sm:gap-2">
           <a href="#como-funciona" className="hidden rounded-md px-2 py-1 hover:bg-muted md:inline">{t("howItWorks")}</a>
-          <Link href="/lab" className="rounded-md px-2 py-1 whitespace-nowrap hover:bg-muted">{t("lab")}</Link>
           <Link href="/login" className="rounded-lg border border-border px-3 py-1.5 whitespace-nowrap hover:bg-muted">{t("login")}</Link>
           <ThemeToggle />
           <LanguageSwitcher />
