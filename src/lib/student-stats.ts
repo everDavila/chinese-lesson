@@ -95,6 +95,16 @@ export async function getStudentStats(): Promise<StudentStats> {
 export type DueWord = { senseId: string; hanzi: string; pinyin: string; meaningEs: string; dueAt: string; fragile: boolean };
 
 /** Palabras que toca repasar ya: vencidas y no descartadas, las más atrasadas primero. */
+/** Cuántas palabras vencidas hay (reconocer + escribir): solo cuenta, sin traer filas. Alimenta el punto de aviso de la barra. */
+export async function getDueCount(): Promise<number> {
+  const supabase = await createClient();
+  const now = new Date().toISOString();
+  const count = (skill: Skill) =>
+    supabase.from("student_word_state").select("sense_id", { count: "exact", head: true }).eq("skill", skill).neq("stage", "dismissed").lte("due_at", now);
+  const [recognize, write] = await Promise.all([count("recognize"), count("write")]);
+  return (recognize.count ?? 0) + (write.count ?? 0);
+}
+
 export async function getDueWords(skill: Skill, limit = 30): Promise<DueWord[]> {
   const supabase = await createClient();
   const { data } = await supabase
