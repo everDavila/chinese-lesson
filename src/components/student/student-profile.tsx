@@ -1,4 +1,4 @@
-import { Download, Heart, LogOut, PartyPopper, Sprout, TrendingUp, TriangleAlert } from "lucide-react";
+import { Download, Heart, LogOut, TrendingUp, TriangleAlert } from "lucide-react";
 import type { StudentStats } from "@/lib/student-stats";
 import { getLocale, getTranslations } from "next-intl/server";
 import { routing } from "@/i18n/routing";
@@ -98,11 +98,11 @@ export async function StudentProfile({
                 </ul>
                 </div>
               ) : (
-                <EmptyState icon={PartyPopper}>{t("hardNone")}</EmptyState>
+                <EmptyState pose="happy">{t("hardNone")}</EmptyState>
               )}
             </>
           )}
-          {stats.wordsPracticed === 0 && <EmptyState icon={Sprout}>{t("progressEmpty")}</EmptyState>}
+          {stats.wordsPracticed === 0 && <EmptyState pose="encouraging">{t("progressEmpty")}</EmptyState>}
         </section>
 
         <section aria-labelledby="fav-title" className="rounded-xl border border-border bg-card p-5">

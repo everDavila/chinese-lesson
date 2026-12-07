@@ -14,6 +14,12 @@ import { ThemeIcon } from "./theme-icon";
 type Option = { value: string; title: string; hint: string; /** Cuántas palabras de la fuente ya domina el alumno. */ progress?: { done: number; total: number }; /** Icono del tema (solo temas). */ icon?: { name: ThemeIconName; group: ThemeGroup }; /** Dificultad del tema, ya traducida (solo temas). */ difficulty?: { level: Difficulty; label: string } };
 type Group = { key: string; title: string; options: Option[] };
 
+const EXERCISE_GROUPS = [
+  { key: "learn", title: "exerciseGroupLearn", items: [{ value: "estudiar", glyph: "学", name: "exerciseStudy" }] },
+  { key: "recognize", title: "exerciseGroupRecognize", items: [{ value: "tarjeta", glyph: "卡", name: "exerciseCard" }, { value: "emparejar", glyph: "配", name: "exercisePair" }, { value: "escuchar", glyph: "听", name: "exerciseListen" }, { value: "completar", glyph: "填", name: "exerciseFill" }, { value: "elegir", glyph: "选", name: "exerciseChoose" }] },
+  { key: "produce", title: "exerciseGroupProduce", items: [{ value: "escribir", glyph: "写", name: "exerciseWrite" }, { value: "tonos", glyph: "声", name: "exerciseTones" }] },
+] as const;
+
 type Tab = "hsk" | "frecuencia" | "radicales" | "temas";
 
 const segment =
@@ -30,7 +36,8 @@ export function PracticePicker({
   themeGroups,
   amounts,
   defaultAmount,
-  defaultExercise = "estudiar",
+  due,
+  defaultExercise,
 }: {
   levels: Option[];
   frequency: Option[];
@@ -38,12 +45,16 @@ export function PracticePicker({
   themeGroups: Group[];
   amounts: number[];
   defaultAmount: number;
-  /** El ejercicio que llega marcado (de las tarjetas del inicio). */
+  /** Palabras que ya toca repasar (todas las habilidades): decide el ejercicio recomendado. */
+  due: number;
+  /** El ejercicio que llega marcado (de las tarjetas del inicio); si no, el recomendado. */
   defaultExercise?: ExerciseId;
 }) {
   const t = useTranslations("StudentWorkspace");
   const router = useRouter();
-  const [exercise, setExercise] = useState<ExerciseId>(defaultExercise);
+  // Con repasos vencidos, lo mejor es ponerse al día; si no, conocer palabras nuevas.
+  const recommended: ExerciseId = due > 0 ? "tarjeta" : "estudiar";
+  const [exercise, setExercise] = useState<ExerciseId>(defaultExercise ?? recommended);
   const [amount, setAmount] = useState(defaultAmount);
   // «Por tiempo»: el alumno elige minutos y la cantidad de palabras se calcula con una estimación por ejercicio.
   const [unit, setUnit] = useState<"words" | "minutes">("words");
@@ -81,31 +92,17 @@ export function PracticePicker({
       <div className="grid gap-5 rounded-xl border border-border bg-card p-4 md:grid-cols-2">
         <fieldset className="space-y-2">
           <legend className="mb-2 block text-sm font-medium text-muted-foreground">{t("exerciseLabel")}</legend>
-          <div className="grid grid-cols-2 gap-2">
-            {choice("ejercicio", "estudiar", exercise, setExercise, (
-              <ExerciseBody glyph="学" title={t("exerciseStudy")} hint={t("exerciseStudyHint")} />
-            ), card)}
-            {choice("ejercicio", "tarjeta", exercise, setExercise, (
-              <ExerciseBody glyph="卡" title={t("exerciseCard")} hint={t("exerciseCardHint")} />
-            ), card)}
-            {choice("ejercicio", "escribir", exercise, setExercise, (
-              <ExerciseBody glyph="写" title={t("exerciseWrite")} hint={t("exerciseWriteHint")} />
-            ), card)}
-            {choice("ejercicio", "emparejar", exercise, setExercise, (
-              <ExerciseBody glyph="配" title={t("exercisePair")} hint={t("exercisePairHint")} />
-            ), card)}
-            {choice("ejercicio", "tonos", exercise, setExercise, (
-              <ExerciseBody glyph="声" title={t("exerciseTones")} hint={t("exerciseTonesHint")} />
-            ), card)}
-            {choice("ejercicio", "escuchar", exercise, setExercise, (
-              <ExerciseBody glyph="听" title={t("exerciseListen")} hint={t("exerciseListenHint")} />
-            ), card)}
-            {choice("ejercicio", "completar", exercise, setExercise, (
-              <ExerciseBody glyph="填" title={t("exerciseFill")} hint={t("exerciseFillHint")} />
-            ), card)}
-            {choice("ejercicio", "elegir", exercise, setExercise, (
-              <ExerciseBody glyph="选" title={t("exerciseChoose")} hint={t("exerciseChooseHint")} />
-            ), card)}
+          <div className="space-y-3">
+            {EXERCISE_GROUPS.map((g) => (
+              <div key={g.key} className="space-y-1.5">
+                <h3 className="text-xs font-semibold tracking-wide text-muted-foreground uppercase">{t(g.title)}</h3>
+                <div className="grid grid-cols-2 gap-2">
+                  {g.items.map((it) => choice("ejercicio", it.value, exercise, setExercise, (
+                    <ExerciseBody glyph={it.glyph} title={t(it.name)} hint={t(`${it.name}Hint`)} badge={it.value === recommended ? t("exerciseRecommended") : undefined} />
+                  ), card))}
+                </div>
+              </div>
+            ))}
           </div>
         </fieldset>
         <fieldset className="space-y-2">
@@ -126,7 +123,7 @@ export function PracticePicker({
               <input type="checkbox" className="mt-0.5 accent-primary" checked={reviewOnly} onChange={(e) => setReviewOnly(e.target.checked)} />
               <span>
                 <span className="font-medium">{t("pickReviewOnly")}</span>
-                <span className="block text-muted-foreground">{t("pickReviewOnlyHint")}</span>
+                <span className="block text-muted-foreground">{due > 0 ? t("pickReviewOnlyDue", { n: due }) : t("pickReviewOnlyHint")}</span>
               </span>
             </label>
           )}
@@ -206,13 +203,14 @@ export function PracticePicker({
   );
 }
 
-function ExerciseBody({ glyph, title, hint }: { glyph: string; title: string; hint: string }) {
+function ExerciseBody({ glyph, title, hint, badge }: { glyph: string; title: string; hint: string; badge?: string }) {
   return (
     <>
       <Check aria-hidden className="absolute top-2 right-2 size-4 text-primary opacity-0 group-has-checked:opacity-100" />
       <span lang="zh-Hans" aria-hidden className="font-hanzi text-3xl leading-none text-primary">{glyph}</span>
       <span className="mt-1 font-medium">{title}</span>
       <span className="text-sm text-muted-foreground">{hint}</span>
+      {badge && <span className="mt-1 w-fit rounded-full bg-primary/15 px-2 py-0.5 text-xs font-medium text-primary">{badge}</span>}
     </>
   );
 }
