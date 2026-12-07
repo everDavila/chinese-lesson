@@ -2,6 +2,7 @@ import "server-only";
 
 import { createClient } from "./supabase/server";
 import { inChunks } from "./in-chunks";
+import { memo } from "./memo";
 
 // Lecturas de las vistas de admin y docente: catálogo, colecciones y frases.
 // Las escrituras van en src/actions/manage.ts. RLS decide qué ve cada cuenta.
@@ -137,7 +138,9 @@ export async function hskCatalog(level: number, query = "", page = 1, size = 25)
 }
 
 /** Entradas del temario por nivel ({ 1: 300, …, 7: 5600 }). */
-export async function hskLevelCounts(): Promise<Record<number, number>> {
+export const hskLevelCounts = (): Promise<Record<number, number>> => memo("hsk-counts", 10 * 60 * 1000, loadLevelCounts);
+
+async function loadLevelCounts(): Promise<Record<number, number>> {
   const supabase = await createClient();
   const { data, error } = await supabase.rpc("hsk_catalog_counts");
   if (error) throw error;
