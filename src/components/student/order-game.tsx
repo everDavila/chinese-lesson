@@ -203,7 +203,7 @@ export function OrderGame({ items, title, signedIn = false }: { items: OrderItem
         {!checked && <Button size="lg" disabled={placed.length !== item.tiles.length} onClick={check}>Comprobar</Button>}
       </main>
       {checked && (
-        <FeedbackPanel result={right ? "right" : "wrong"} title={right ? "¡Bien!" : "Era así"} actionLabel={index === count - 1 ? "Terminar" : "Siguiente"} onAction={next}>
+        <FeedbackPanel xiaomo result={right ? "right" : "wrong"} title={right ? "¡Bien!" : "Era así"} actionLabel={index === count - 1 ? "Terminar" : "Siguiente"} onAction={next}>
           {result?.diagnosis && <p className="text-sm font-medium">{describeOrder(result.diagnosis)}</p>}
           <p lang="zh-Hans" className="font-hanzi text-2xl">{sentence}</p>
           <ToneText pinyin={item.tiles.map((t) => t.pinyin).join(" ")} colored className="text-lg" />

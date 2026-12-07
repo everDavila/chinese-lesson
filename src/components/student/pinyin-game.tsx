@@ -181,6 +181,7 @@ export function PinyinGame({ lesson, signedIn = false }: { lesson: Lesson; signe
       </main>
       {checked && (
         <FeedbackPanel
+          xiaomo
           result={right ? "right" : "wrong"}
           title={right ? "¡Bien!" : verdict === "tones" ? "Casi: el tono" : "Era esta"}
           actionLabel={index === count - 1 ? "Terminar" : "Siguiente"}

@@ -189,6 +189,7 @@ export function ClozeGame({ lesson, signedIn = false }: { lesson: Lesson; signed
       </main>
       {checked && (
         <FeedbackPanel
+          xiaomo
           result={right ? "right" : "wrong"}
           title={right ? "¡Bien!" : "Era esta"}
           actionLabel={index === count - 1 ? "Terminar" : "Siguiente"}
