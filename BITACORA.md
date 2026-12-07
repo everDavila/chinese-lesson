@@ -1052,6 +1052,16 @@ puntos no es tocable (16 px). Sin migración.
 - **Pendiente:** unificar `--keyword` (coral en oscuro) con el sello; multi opción,
   tarjetas de ejercicio con pendientes, Escribir pinyin y «Primeros pasos»; comprobar si
   las frases guardan segmentación por palabras antes de pensar en «Ordenar la frase».
+- **«Elegir» (multi opción, rama `ejercicio-elegir`, apilada sobre `ejercicios-alumno`).**
+  Se ve la palabra y se elige su significado, o se lee el significado y se elige su hanzi
+  (las preguntas alternan, empezando por hanzi a significado); cuatro opciones. Lógica en
+  `src/lib/choose.ts`: un distractor no repite el hanzi ni comparte acepción con la
+  respuesta («gustar» y «gustar mucho» cuentan como la misma), y una palabra sin
+  distractores se omite. Sin migración (habilidad `recognize`, como Escuchar). 6 pruebas
+  nuevas (125 en total). Probado en móvil claro y oscuro y en escritorio claro contra
+  `hanzi-dev`, en las dos direcciones, con acierto y fallo. Sin probar: una práctica
+  completa hasta el final, hover y foco, escritorio oscuro. Más eventos de práctica de la
+  cuenta de laoshi en `hanzi-dev`.
 ## 2026-12-07 · Portada pública al día con el producto
 
 - **Qué:** la portada (`src/components/landing/landing.tsx`) seguía en el 2026-10-19 y

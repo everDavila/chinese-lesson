@@ -16,7 +16,7 @@ type Group = { key: string; title: string; options: Option[] };
 
 const EXERCISE_GROUPS = [
   { key: "learn", title: "exerciseGroupLearn", items: [{ value: "estudiar", glyph: "学", name: "exerciseStudy" }] },
-  { key: "recognize", title: "exerciseGroupRecognize", items: [{ value: "tarjeta", glyph: "卡", name: "exerciseCard" }, { value: "emparejar", glyph: "配", name: "exercisePair" }, { value: "escuchar", glyph: "听", name: "exerciseListen" }, { value: "completar", glyph: "填", name: "exerciseFill" }] },
+  { key: "recognize", title: "exerciseGroupRecognize", items: [{ value: "tarjeta", glyph: "卡", name: "exerciseCard" }, { value: "emparejar", glyph: "配", name: "exercisePair" }, { value: "escuchar", glyph: "听", name: "exerciseListen" }, { value: "completar", glyph: "填", name: "exerciseFill" }, { value: "elegir", glyph: "选", name: "exerciseChoose" }] },
   { key: "produce", title: "exerciseGroupProduce", items: [{ value: "escribir", glyph: "写", name: "exerciseWrite" }, { value: "tonos", glyph: "声", name: "exerciseTones" }] },
 ] as const;
 
@@ -49,7 +49,7 @@ export function PracticePicker({
 }) {
   const t = useTranslations("StudentWorkspace");
   const router = useRouter();
-  type ExerciseKey = "estudiar" | "tarjeta" | "escribir" | "emparejar" | "tonos" | "escuchar" | "completar";
+  type ExerciseKey = "estudiar" | "tarjeta" | "escribir" | "emparejar" | "tonos" | "escuchar" | "completar" | "elegir";
   // Con repasos vencidos, lo mejor es ponerse al día; si no, conocer palabras nuevas.
   const recommended: ExerciseKey = due > 0 ? "tarjeta" : "estudiar";
   const [exercise, setExercise] = useState<ExerciseKey>(recommended);
@@ -191,7 +191,7 @@ export function PracticePicker({
         <div className="mx-auto flex max-w-5xl flex-wrap items-center gap-3">
           <p className={cn("min-w-48 flex-1 text-sm", !selected && "text-muted-foreground")} aria-live="polite">
             {selected
-              ? t("pickSummary", { exercise: exercise === "estudiar" ? t("exerciseStudy") : exercise === "tarjeta" ? t("exerciseCard") : exercise === "emparejar" ? t("exercisePair") : exercise === "tonos" ? t("exerciseTones") : exercise === "escuchar" ? t("exerciseListen") : exercise === "completar" ? t("exerciseFill") : t("exerciseWrite"), source: selected.title, n: effective, min: minutesForWords(effective, exercise) })
+              ? t("pickSummary", { exercise: exercise === "estudiar" ? t("exerciseStudy") : exercise === "tarjeta" ? t("exerciseCard") : exercise === "emparejar" ? t("exercisePair") : exercise === "tonos" ? t("exerciseTones") : exercise === "escuchar" ? t("exerciseListen") : exercise === "completar" ? t("exerciseFill") : exercise === "elegir" ? t("exerciseChoose") : t("exerciseWrite"), source: selected.title, n: effective, min: minutesForWords(effective, exercise) })
               : t("pickChooseSource")}
           </p>
           <Button type="submit" size="lg" disabled={!selected}>{selected ? t("pickStartWith", { n: effective, min: minutesForWords(effective, exercise) }) : t("pickStart")}</Button>
