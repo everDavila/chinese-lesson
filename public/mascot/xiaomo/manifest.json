@@ -1,5 +1,5 @@
 {
-  "version": "0.4.0",
+  "version": "0.5.0",
   "themeStrategy": "single-transparent-asset-css-halo",
   "assets": {
     "default": {
@@ -210,9 +210,50 @@
       }
     },
     "pending": [
-      "blink",
-      "ink-transformation",
-      "articulated-wave"
-    ]
+      "collar-articulation",
+      "ink-transformation"
+    ],
+    "frameAnimations": {
+      "blink": {
+        "src": "/mascot/xiaomo/motion/webp/blink.webp",
+        "fallback": "/mascot/xiaomo/512/neutral.webp",
+        "status": "prototype",
+        "durationMs": 1145,
+        "iterations": 1,
+        "technique": "animated-webp"
+      },
+      "articulated-wave": {
+        "src": "/mascot/xiaomo/motion/webp/articulated-wave.webp",
+        "fallback": "/mascot/xiaomo/512/default.webp",
+        "status": "prototype",
+        "durationMs": 1740,
+        "iterations": 1,
+        "technique": "animated-webp"
+      },
+      "ink-reveal": {
+        "src": "/mascot/xiaomo/motion/webp/ink-reveal.webp",
+        "fallback": "/mascot/xiaomo/512/default.webp",
+        "status": "prototype",
+        "durationMs": 1650,
+        "iterations": 1,
+        "technique": "animated-webp"
+      }
+    }
+  },
+  "icon": {
+    "light": "/mascot/xiaomo/vector/xiaomo-light.svg",
+    "dark": "/mascot/xiaomo/vector/xiaomo-dark.svg",
+    "favicon": "/mascot/xiaomo/vector/favicon.svg",
+    "recommendedSizes": [
+      16,
+      24,
+      32
+    ],
+    "status": "review"
+  },
+  "sizing": {
+    "illustrationMin": 48,
+    "illustrationPreferredMin": 64,
+    "iconMax": 32
   }
 }

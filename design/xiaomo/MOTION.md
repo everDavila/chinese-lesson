@@ -10,3 +10,6 @@ Extraer en la raíz del repositorio. No sustituir AGENTS.md. Los 14 maestros y 2
 - Los movimientos CSS afectan al cuerpo completo: saludo corporal, no brazo articulado; no hay parpadeo real ni metamorfosis. Estos requieren fotogramas o capas independientes y quedan pendientes.
 - No usar animaciones para comunicar información por sí solas. Los estados necesitan texto accesible; alt vacío si decorativo.
 - No alterar las pantallas actuales sin autorización. La aprobación visual del usuario no equivale a validación individual del carácter 墨 ni a pruebas en el navegador de producción.
+
+## v0.5
+Tres prototipos WebP por fotogramas, derivados de originales: parpadeo por deformación local, saludo por deformación local, aparición por máscara de tinta. No son rig ni transformación literal. Reproducir bajo demanda; para repetir, remontar el elemento img. Con prefers-reduced-motion utilizar fallback estático del manifiesto (CSS no puede detener un WebP animado). Collar articulado y transformación real pendientes.
