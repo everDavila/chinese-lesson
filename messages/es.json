@@ -75,7 +75,16 @@
     "collectionMeta": "{lessons, plural, one {# lección} other {# lecciones}} · {words, plural, one {# palabra} other {# palabras}}",
     "recentMeta": "{words, plural, one {# palabra} other {# palabras}} · {collection} · Editada {date}",
     "edit": "Editar",
-    "openCollection": "Abrir colección"
+    "openCollection": "Abrir colección",
+    "progressTitle": "Tu progreso",
+    "progressHint": "Lecciones que ya presentaste en clase",
+    "progressOf": "{done} de {total} lecciones presentadas",
+    "progressAria": "{percent} % de tus lecciones presentadas",
+    "statLessons": "{count, plural, one {# lección} other {# lecciones}}",
+    "statCollections": "{count, plural, one {# colección} other {# colecciones}}",
+    "statClasses": "{count, plural, one {# clase dada} other {# clases dadas}}",
+    "resumeHint": "La última lección que tocaste",
+    "resume": "Reanudar lección"
   },
   "HskLibrary": {
     "library": "Biblioteca Renshi",

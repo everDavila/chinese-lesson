@@ -75,7 +75,16 @@
     "collectionMeta": "{lessons, plural, one {# lesson} other {# lessons}} · {words, plural, one {# word} other {# words}}",
     "recentMeta": "{words, plural, one {# word} other {# words}} · {collection} · Edited {date}",
     "edit": "Edit",
-    "openCollection": "Open collection"
+    "openCollection": "Open collection",
+    "progressTitle": "Your progress",
+    "progressHint": "Lessons you have already taught in class",
+    "progressOf": "{done} of {total} lessons taught",
+    "progressAria": "{percent}% of your lessons taught",
+    "statLessons": "{count, plural, one {# lesson} other {# lessons}}",
+    "statCollections": "{count, plural, one {# collection} other {# collections}}",
+    "statClasses": "{count, plural, one {# class taught} other {# classes taught}}",
+    "resumeHint": "The last lesson you worked on",
+    "resume": "Resume lesson"
   },
   "HskLibrary": {
     "library": "Renshi library",
