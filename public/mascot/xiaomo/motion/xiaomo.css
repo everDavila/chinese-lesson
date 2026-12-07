@@ -1,0 +1,22 @@
+/* Xiaomo v0.4: un solo recurso por pose; halo exclusivamente en tema oscuro. */
+.xiaomo {display:block;object-fit:contain;max-width:100%;height:auto;transform-origin:50% 70%;}
+.dark .xiaomo,[data-theme="dark"] .xiaomo {filter:drop-shadow(0 0 1px rgba(245,233,214,.55)) drop-shadow(0 0 6px rgba(214,172,105,.18));}
+.xiaomo[data-motion] {animation-timing-function:ease-in-out;}
+.xiaomo[data-motion="float"] {animation:xiaomo-float 3000ms ease-in-out infinite both;}
+@keyframes xiaomo-float {0%,100%{transform:translateY(0)}50%{transform:translateY(-5%)}}
+.xiaomo[data-motion="breathe"] {animation:xiaomo-breathe 4000ms ease-in-out infinite both;}
+@keyframes xiaomo-breathe {0%,100%{transform:scale(1)}50%{transform:scale(1.025,.98)}}
+.xiaomo[data-motion="appear"] {animation:xiaomo-appear 400ms ease-in-out 1 both;}
+@keyframes xiaomo-appear {0%{opacity:0;transform:translateY(8%) scale(.92)}100%{opacity:1;transform:none}}
+.xiaomo[data-motion="jump"] {animation:xiaomo-jump 800ms ease-in-out 1 both;}
+@keyframes xiaomo-jump {0%,100%{transform:none}20%{transform:scale(1.07,.93)}48%{transform:translateY(-15%) scale(.98,1.03)}75%{transform:scale(1.04,.96)}}
+.xiaomo[data-motion="greet"] {animation:xiaomo-greet 1500ms ease-in-out 1 both;}
+@keyframes xiaomo-greet {0%,100%{transform:none}20%,60%{transform:rotate(-7deg) translateY(-3%)}40%,80%{transform:rotate(5deg)}}
+.xiaomo[data-motion="celebrate"] {animation:xiaomo-celebrate 1200ms ease-in-out 1 both;}
+@keyframes xiaomo-celebrate {0%,100%{transform:none}20%,65%{transform:translateY(-12%) rotate(-5deg)}40%,85%{transform:translateY(-3%) rotate(5deg)}}
+.xiaomo[data-motion="loading"] {animation:xiaomo-loading 1800ms ease-in-out infinite both;}
+@keyframes xiaomo-loading {0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-5%) rotate(3deg)}}
+.xiaomo[data-motion="rest"] {animation:xiaomo-rest 4000ms ease-in-out infinite both;}
+@keyframes xiaomo-rest {0%,100%{transform:scale(1)}50%{transform:scale(1.015,.98)}}
+@media (prefers-reduced-motion:reduce){.xiaomo[data-motion]{animation:none!important;transform:none!important;opacity:1!important;}}
+[data-motion-paused="true"] .xiaomo {animation-play-state:paused!important;}

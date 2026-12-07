@@ -1,29 +1,19 @@
-# Xiaomo | Renshi
+# Xiaomo v0.3
+Extraer el ZIP en la raíz de Renshi. Fusionar carpetas, no reemplazar AGENTS.md.
+PNG maestros en design/xiaomo/masters; WebP en public/mascot/xiaomo/{256,512}. Una imagen para ambos temas. Integrar xiaomo.css en estilos globales y adaptar selector de tema real.
+El recurso default conserva el arte aprobado; neutral es una pose adicional en revisión. Las demás poses requieren aprobación visual. No usar recursos pendientes. (SVG y animaciones por fotogramas: ver v0.5.)
+Abrir preview.html desde esta carpeta para revisar localmente. No publicar preview ni masters. Eliminar antiguas carpetas light/dark solo si están vacías o no referenciadas.
 
-Estructura inicial. No contiene ilustraciones finales.
+Biblioteca completa: 14 poses, incluyendo neutral adicional. Las cinco nuevas proceden de una lámina de 1536 × 1024, celdas de 512 px reescaladas a 1024; requieren revisión del sello 墨 y consistencia visual. No se reemplaza el maestro aprobado.
 
-Xiaomo es una gota de tinta negra, no un animal.
 
-`design/xiaomo/` guarda originales y referencias; la app no lo consume.
-`public/mascot/xiaomo/` guarda solo lo que consume la app.
+## v0.4 Motion Pack
+Consultar MOTION.md y motion-preview.html. La biblioteca estatica sigue intacta.
 
-Aquí (`design/xiaomo/`):
-- masters: PNG RGBA 1024 × 1024, uno por pose (`default.png`, `thinking.png`…).
-- xiaomo.css: halo cálido del modo oscuro con `drop-shadow()`; referencia para el CSS de la app.
-- reference: láminas aprobadas y guía visual.
-
-En `public/mascot/xiaomo/`:
-- 256 y 512: WebP con transparencia, una sola biblioteca para ambos temas.
-- vector: iconos SVG simplificados, no calco automático.
-- motion: animaciones WebP/GIF y Lottie cuando proceda.
-- manifest.json: inventario de poses y assets.
-
-Mantener cuerpo negro, collar rojo y sello 墨. En modo oscuro el halo cálido se aplica solo con CSS `drop-shadow()`, sin halo excesivo; no se generan variantes oscuras.
-
-Nombres: {pose}.{ext}. Ejemplo: `512/thinking.webp`.
-
-Paleta propuesta: tinta #1C1C1C, rojo #B4322B, crema #F5E9D6, dorado #C9A25D. La UI mantiene su acento dorado.
-
-Control de calidad: transparencia real, sin fondos ni texto exterior, márgenes consistentes, legibilidad sobre fondo claro y oscuro, sello correcto, revisión a tamaño real y peso optimizado.
-
-El manifiesto contiene poses previstas, no archivos disponibles.
+## v0.5
+- Una imagen transparente por pose; halo CSS en modo oscuro. PNG y WebP de las 14 poses intactos desde v0.4.
+- Legibilidad validada por Ever: ilustración desde 48 px, preferentemente 64 px; símbolo SVG para 16/24/32 px, pendiente de aprobación (`vector/`, estado `review` en el manifest). No reemplaza el favicon existente.
+- Verificar individualmente el hanzi 墨: no se ha certificado su exactitud en las 14 poses.
+- Animaciones WebP experimentales por fotogramas (`motion/webp/`): blink, articulated-wave, ink-reveal. No son capas independientes. Con `prefers-reduced-motion`, usar el fallback estático del manifest (CSS no puede detener un WebP animado).
+- Abrir `v05-preview.html` para comparar tamaños y movimiento. Detalle en MOTION.md y manifest.json.
+- No cambiar pantallas ni la identidad principal sin aprobación.

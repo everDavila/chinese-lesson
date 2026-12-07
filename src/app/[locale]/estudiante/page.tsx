@@ -18,7 +18,7 @@ import { getPracticeLesson } from "@/lib/lessons";
 import { DEFAULT_AMOUNT, PRACTICE_AMOUNTS, parseExercise, skillOf, type ThemeGroup } from "@/lib/practice-pick";
 import { getBookmarkIds, getLevelProgress, getSentenceBookmarkIds } from "@/lib/student-progress";
 import { listFrequencyBlocks, listRadicalBlocks, listThemesWithProgress, planPractice } from "@/lib/student-practice";
-import { getDueWords, getStudentStats } from "@/lib/student-stats";
+import { getDueCount, getDueWords, getStudentStats } from "@/lib/student-stats";
 
 // Práctica del alumno. Sin parámetros: elige ejercicio, cantidad y fuente
 // (nivel HSK o tema del sistema). Con ?fuente=hsk-1&n=20&ejercicio=tarjeta
@@ -98,7 +98,7 @@ async function Practice({
   }
 
   if (title === null) {
-    const [counts, themes, frequencyBlocks, radicalBlocks, levelProgress, stats, dueCards, dueWrite] = await Promise.all([hskLevelCounts(), listThemesWithProgress(), listFrequencyBlocks(), listRadicalBlocks(), getLevelProgress("recognize"), getStudentStats(), getDueWords("recognize"), getDueWords("write")]);
+    const [counts, themes, frequencyBlocks, radicalBlocks, levelProgress, stats, dueCards, dueWrite, due] = await Promise.all([hskLevelCounts(), listThemesWithProgress(), listFrequencyBlocks(), listRadicalBlocks(), getLevelProgress("recognize"), getStudentStats(), getDueWords("recognize"), getDueWords("write"), getDueCount()]);
     const levels = [1, 2, 3, 4, 5, 6, 7].map((l) => ({
       value: `hsk-${l}`,
       title: l === 7 ? t("levelBand") : t("levelName", { n: l }),
@@ -119,7 +119,7 @@ async function Practice({
           <p className="mt-1 text-muted-foreground">{t("pickHint")}</p>
         </header>
         <PracticeMemory stats={stats} dueCards={dueCards} dueWrite={dueWrite} />
-        <PracticePicker levels={levels} frequency={frequency} radicals={radicals} themeGroups={themeGroups} amounts={[...PRACTICE_AMOUNTS]} defaultAmount={DEFAULT_AMOUNT} />
+        <PracticePicker levels={levels} frequency={frequency} radicals={radicals} themeGroups={themeGroups} amounts={[...PRACTICE_AMOUNTS]} defaultAmount={DEFAULT_AMOUNT} due={due} />
       </main>,
     );
   }

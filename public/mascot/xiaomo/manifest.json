@@ -1,37 +1,259 @@
 {
-  "status": "planned",
-  "character": "Xiaomo",
-  "hanzi": "小墨",
-  "poses": [
-    "default",
-    "greeting",
-    "happy",
-    "thinking",
-    "studying",
-    "explaining",
-    "confused",
-    "surprised",
-    "encouraging",
-    "trying",
-    "sleeping",
-    "celebrating",
-    "discovering"
-  ],
-  "master": {
-    "location": "design/xiaomo/masters/",
-    "format": "png",
-    "size": 1024,
-    "alpha": true
+  "version": "0.5.0",
+  "themeStrategy": "single-transparent-asset-css-halo",
+  "assets": {
+    "default": {
+      "label": "Maestro aprobado",
+      "status": "approved",
+      "src": {
+        "256": "/mascot/xiaomo/256/default.webp",
+        "512": "/mascot/xiaomo/512/default.webp"
+      },
+      "master": "design/xiaomo/masters/default.png",
+      "approvalScope": "visual consistency"
+    },
+    "neutral": {
+      "label": "Neutral",
+      "status": "approved",
+      "src": {
+        "256": "/mascot/xiaomo/256/neutral.webp",
+        "512": "/mascot/xiaomo/512/neutral.webp"
+      },
+      "master": "design/xiaomo/masters/neutral.png",
+      "approvalScope": "visual consistency"
+    },
+    "greeting": {
+      "label": "Saludando",
+      "status": "approved",
+      "src": {
+        "256": "/mascot/xiaomo/256/greeting.webp",
+        "512": "/mascot/xiaomo/512/greeting.webp"
+      },
+      "master": "design/xiaomo/masters/greeting.png",
+      "approvalScope": "visual consistency"
+    },
+    "happy": {
+      "label": "Feliz",
+      "status": "approved",
+      "src": {
+        "256": "/mascot/xiaomo/256/happy.webp",
+        "512": "/mascot/xiaomo/512/happy.webp"
+      },
+      "master": "design/xiaomo/masters/happy.png",
+      "approvalScope": "visual consistency"
+    },
+    "thinking": {
+      "label": "Pensando",
+      "status": "approved",
+      "src": {
+        "256": "/mascot/xiaomo/256/thinking.webp",
+        "512": "/mascot/xiaomo/512/thinking.webp"
+      },
+      "master": "design/xiaomo/masters/thinking.png",
+      "approvalScope": "visual consistency"
+    },
+    "studying": {
+      "label": "Estudiando",
+      "status": "approved",
+      "src": {
+        "256": "/mascot/xiaomo/256/studying.webp",
+        "512": "/mascot/xiaomo/512/studying.webp"
+      },
+      "master": "design/xiaomo/masters/studying.png",
+      "approvalScope": "visual consistency"
+    },
+    "explaining": {
+      "label": "Explicando",
+      "status": "approved",
+      "src": {
+        "256": "/mascot/xiaomo/256/explaining.webp",
+        "512": "/mascot/xiaomo/512/explaining.webp"
+      },
+      "master": "design/xiaomo/masters/explaining.png",
+      "approvalScope": "visual consistency"
+    },
+    "confused": {
+      "label": "Confundido",
+      "status": "approved",
+      "src": {
+        "256": "/mascot/xiaomo/256/confused.webp",
+        "512": "/mascot/xiaomo/512/confused.webp"
+      },
+      "master": "design/xiaomo/masters/confused.png",
+      "approvalScope": "visual consistency"
+    },
+    "celebrating": {
+      "label": "Celebrando",
+      "status": "approved",
+      "src": {
+        "256": "/mascot/xiaomo/256/celebrating.webp",
+        "512": "/mascot/xiaomo/512/celebrating.webp"
+      },
+      "master": "design/xiaomo/masters/celebrating.png",
+      "approvalScope": "visual consistency"
+    },
+    "surprised": {
+      "label": "Sorprendido",
+      "status": "approved",
+      "src": {
+        "256": "/mascot/xiaomo/256/surprised.webp",
+        "512": "/mascot/xiaomo/512/surprised.webp"
+      },
+      "master": "design/xiaomo/masters/surprised.png",
+      "source": "512px sprite cell; master upscaled to 1024",
+      "approvalScope": "visual consistency"
+    },
+    "encouraging": {
+      "label": "Motivando",
+      "status": "approved",
+      "src": {
+        "256": "/mascot/xiaomo/256/encouraging.webp",
+        "512": "/mascot/xiaomo/512/encouraging.webp"
+      },
+      "master": "design/xiaomo/masters/encouraging.png",
+      "source": "512px sprite cell; master upscaled to 1024",
+      "approvalScope": "visual consistency"
+    },
+    "trying": {
+      "label": "Intentando",
+      "status": "approved",
+      "src": {
+        "256": "/mascot/xiaomo/256/trying.webp",
+        "512": "/mascot/xiaomo/512/trying.webp"
+      },
+      "master": "design/xiaomo/masters/trying.png",
+      "source": "512px sprite cell; master upscaled to 1024",
+      "approvalScope": "visual consistency"
+    },
+    "sleeping": {
+      "label": "Durmiendo",
+      "status": "approved",
+      "src": {
+        "256": "/mascot/xiaomo/256/sleeping.webp",
+        "512": "/mascot/xiaomo/512/sleeping.webp"
+      },
+      "master": "design/xiaomo/masters/sleeping.png",
+      "source": "512px sprite cell; master upscaled to 1024",
+      "approvalScope": "visual consistency"
+    },
+    "discovering": {
+      "label": "Descubriendo",
+      "status": "approved",
+      "src": {
+        "256": "/mascot/xiaomo/256/discovering.webp",
+        "512": "/mascot/xiaomo/512/discovering.webp"
+      },
+      "master": "design/xiaomo/masters/discovering.png",
+      "source": "512px sprite cell; master upscaled to 1024",
+      "approvalScope": "visual consistency"
+    }
   },
-  "production": {
-    "path": "{size}/",
-    "format": "webp",
-    "sizes": [
-      256,
-      512
-    ]
+  "pending": [],
+  "motion": {
+    "stylesheet": "/mascot/xiaomo/motion/xiaomo.css",
+    "animations": {
+      "float": {
+        "expression": "neutral",
+        "durationMs": 3000,
+        "iterations": "infinite",
+        "label": "Flotación",
+        "technique": "css"
+      },
+      "breathe": {
+        "expression": "neutral",
+        "durationMs": 4000,
+        "iterations": "infinite",
+        "label": "Respiración",
+        "technique": "css"
+      },
+      "appear": {
+        "expression": "default",
+        "durationMs": 400,
+        "iterations": 1,
+        "label": "Aparición",
+        "technique": "css"
+      },
+      "jump": {
+        "expression": "happy",
+        "durationMs": 800,
+        "iterations": 1,
+        "label": "Salto de alegría",
+        "technique": "css"
+      },
+      "greet": {
+        "expression": "greeting",
+        "durationMs": 1500,
+        "iterations": 1,
+        "label": "Saludo corporal",
+        "technique": "css"
+      },
+      "celebrate": {
+        "expression": "celebrating",
+        "durationMs": 1200,
+        "iterations": 1,
+        "label": "Celebración",
+        "technique": "css"
+      },
+      "loading": {
+        "expression": "thinking",
+        "durationMs": 1800,
+        "iterations": "infinite",
+        "label": "Cargando",
+        "technique": "css"
+      },
+      "rest": {
+        "expression": "sleeping",
+        "durationMs": 4000,
+        "iterations": "infinite",
+        "label": "Descanso",
+        "technique": "css"
+      }
+    },
+    "pending": [
+      "collar-articulation",
+      "ink-transformation"
+    ],
+    "frameAnimations": {
+      "blink": {
+        "src": "/mascot/xiaomo/motion/webp/blink.webp",
+        "fallback": "/mascot/xiaomo/512/neutral.webp",
+        "status": "prototype",
+        "durationMs": 1145,
+        "iterations": 1,
+        "technique": "animated-webp"
+      },
+      "articulated-wave": {
+        "src": "/mascot/xiaomo/motion/webp/articulated-wave.webp",
+        "fallback": "/mascot/xiaomo/512/default.webp",
+        "status": "prototype",
+        "durationMs": 1740,
+        "iterations": 1,
+        "technique": "animated-webp"
+      },
+      "ink-reveal": {
+        "src": "/mascot/xiaomo/motion/webp/ink-reveal.webp",
+        "fallback": "/mascot/xiaomo/512/default.webp",
+        "status": "prototype",
+        "durationMs": 1650,
+        "iterations": 1,
+        "technique": "animated-webp"
+      }
+    }
   },
-  "naming": "{pose}.{ext}",
-  "assets": [],
-  "note": "Una sola biblioteca transparente para ambos temas; el halo del modo oscuro se aplica con CSS drop-shadow."
+  "icon": {
+    "light": "/mascot/xiaomo/vector/xiaomo-light.svg",
+    "dark": "/mascot/xiaomo/vector/xiaomo-dark.svg",
+    "favicon": "/mascot/xiaomo/vector/favicon.svg",
+    "recommendedSizes": [
+      16,
+      24,
+      32
+    ],
+    "status": "review"
+  },
+  "sizing": {
+    "illustrationMin": 48,
+    "illustrationPreferredMin": 64,
+    "iconMax": 32
+  }
 }
