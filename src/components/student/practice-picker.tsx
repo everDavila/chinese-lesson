@@ -1,5 +1,6 @@
 "use client";
 
+import { NAV_START } from "@/components/nav-progress";
 import { useMemo, useState } from "react";
 import { Dialog } from "@base-ui/react/dialog";
 import { Check, Search, X } from "lucide-react";
@@ -151,6 +152,7 @@ export function PracticePicker({
               onSubmit={(e) => {
                 e.preventDefault();
                 if (!exercise) return;
+                window.dispatchEvent(new Event(NAV_START));
                 if (noSource) router.push(`/estudiante?ejercicio=gramatica&n=${effective}`);
                 else if (source) router.push(`/estudiante?fuente=${encodeURIComponent(source)}&n=${effective}&ejercicio=${exercise}${reviewOnly && exercise !== "estudiar" ? "&nuevas=no" : ""}`);
               }}

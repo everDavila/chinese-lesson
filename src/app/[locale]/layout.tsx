@@ -6,6 +6,7 @@ import { setRequestLocale } from "next-intl/server";
 import { routing } from "@/i18n/routing";
 import { Inter, Noto_Sans_SC, Noto_Serif_SC, Source_Serif_4 } from "next/font/google";
 import { HskNote } from "@/components/hsk-note";
+import { NavProgress } from "@/components/nav-progress";
 import { RegisterSW } from "@/components/register-sw";
 import { ThemeProvider } from "@/components/theme-provider";
 import "../globals.css";
@@ -81,6 +82,7 @@ export default async function RootLayout({ children, params }: LayoutProps<"/[lo
             {/* usePathname fuera de Suspense bloquea el prerender (Cache Components). */}
             <Suspense fallback={null}>
               <HskNote />
+              <NavProgress />
             </Suspense>
           </ThemeProvider>
         </NextIntlClientProvider>
