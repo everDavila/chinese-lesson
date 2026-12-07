@@ -1,4 +1,3 @@
-import { RotateCcw } from "lucide-react";
 import { getTranslations } from "next-intl/server";
 import { buttonVariants } from "@/components/ui/button";
 import { Xiaomo } from "@/components/xiaomo";
@@ -6,56 +5,52 @@ import { Link } from "@/i18n/navigation";
 import type { DueWord, StudentStats } from "@/lib/student-stats";
 import { cn } from "@/lib/utils";
 
-// La franja de arriba de «Practicar»: lo que toca repasar hoy, con el botón que
-// lo arranca, y el atajo a las palabras que más le cuestan. Si no hay nada
-// vencido se apaga y deja el protagonismo a las tarjetas de ejercicio.
+// La franja de arriba de «Practicar»: lo que toca repasar hoy, con los botones que
+// lo arrancan, y a Xiaomo con presencia. Es una pregunta, no un panel de cifras.
+// Si no hay nada vencido, Xiaomo celebra y la franja deja el protagonismo a las
+// tarjetas de ejercicio. «Lo que más te cuesta» queda como enlace discreto.
 export async function PracticeMemory({ stats, dueCards, dueWrite }: { stats: StudentStats; dueCards: DueWord[]; dueWrite: DueWord[] }) {
   const t = await getTranslations("StudentWorkspace");
   const due = dueCards.length + dueWrite.length;
-  const preview = [...new Map([...dueCards, ...dueWrite].map((w) => [w.senseId, w.hanzi])).values()].slice(0, 4).join(" ");
   const hardLink = stats.hard.length > 0 && (
-    <Link href="/estudiante?repaso=dificiles" className="text-sm text-muted-foreground underline underline-offset-4 hover:text-foreground">{t("weakCta")}</Link>
+    <Link href="/estudiante?repaso=dificiles" className="inline-flex min-h-11 items-center text-sm text-muted-foreground underline underline-offset-4 hover:text-foreground">{t("weakCta")}</Link>
   );
+  const eyebrow = "text-sm tracking-widest text-muted-foreground uppercase";
+  const shell = "flex items-center justify-between gap-2 overflow-hidden rounded-2xl border border-gold/30 bg-[color-mix(in_srgb,var(--gold)_8%,var(--card))] py-5 pr-3 pl-6 sm:pr-6";
+  // Xiaomo: grande en escritorio, más pequeño en móvil; sale un poco del marco para que no quede encajonado.
+  const mascot = (pose: "encouraging" | "happy") => <Xiaomo pose={pose} size={208} motion="appear" className="-my-4 size-28 shrink-0 sm:size-44 lg:size-52" />;
 
   if (due === 0) {
     return (
-      <section aria-labelledby="memory-title" className="flex flex-wrap items-center gap-x-5 gap-y-2 rounded-2xl border border-border bg-card p-5">
-        <Xiaomo pose="happy" size={72} motion="appear" className="shrink-0" />
-        <div className="min-w-48 flex-1">
-          <h2 id="memory-title" className="font-display text-lg font-semibold">{t("reviewUpToDate")}</h2>
-          <p className="text-sm text-muted-foreground">{t("reviewNone")}</p>
+      <section aria-labelledby="memory-title" className={shell}>
+        <div className="min-w-0">
+          <p className={eyebrow}>{t("memoryToday")}</p>
+          <h2 id="memory-title" className="mt-1 font-display text-2xl font-semibold text-gold">{t("reviewUpToDate")}</h2>
+          <p className="mt-2 text-muted-foreground">{t("reviewNone")}</p>
+          {hardLink && <div className="mt-1">{hardLink}</div>}
         </div>
-        {hardLink}
+        {mascot("happy")}
       </section>
     );
   }
 
   return (
-    <section aria-labelledby="memory-title" className="flex flex-wrap items-center gap-x-6 gap-y-4 rounded-2xl border border-primary/35 border-l-[5px] border-l-primary bg-linear-to-r from-primary/15 to-card to-65% p-5">
-      <Xiaomo pose="encouraging" size={80} motion="appear" className="shrink-0" />
-      <dl className="flex gap-5">
-        <div>
-          <dd className="text-4xl leading-none font-semibold tabular-nums">{due}</dd>
-          <dt className="mt-1 text-sm text-muted-foreground">{t("memoryDue")}</dt>
+    <section aria-labelledby="memory-title" className={shell}>
+      <div className="min-w-0">
+        <p className={eyebrow}>{t("memoryToday")}</p>
+        <h2 id="memory-title" className="mt-1 font-display text-2xl font-semibold text-gold">{t("memoryAsk")}</h2>
+        <p className="mt-2 text-muted-foreground">{t("memoryDueText", { n: due })}</p>
+        <div className="mt-4 flex flex-wrap gap-2">
+          {dueCards.length > 0 && (
+            <Link href="/estudiante?repaso=1&ejercicio=tarjeta" className={cn(buttonVariants({ size: "lg" }), "h-11")}>{t("memoryCardsBtn", { n: dueCards.length })}</Link>
+          )}
+          {dueWrite.length > 0 && (
+            <Link href="/estudiante?repaso=1&ejercicio=escribir" className={cn(buttonVariants({ size: "lg", variant: dueCards.length > 0 ? "outline" : "default" }), "h-11")}>{t("memoryWriteBtn", { n: dueWrite.length })}</Link>
+          )}
         </div>
-        <div>
-          <dd className="text-4xl leading-none font-semibold tabular-nums">{stats.wordsKnown}</dd>
-          <dt className="mt-1 text-sm text-muted-foreground">{t("statKnown")}</dt>
-        </div>
-      </dl>
-      <div className="min-w-40 flex-1">
-        <h2 id="memory-title" className="font-display text-lg font-semibold">{t("memoryToday")}</h2>
-        {preview && <p lang="zh-Hans" aria-hidden className="font-hanzi text-2xl tracking-[0.2em] text-gold">{preview}</p>}
         {hardLink && <div className="mt-1">{hardLink}</div>}
       </div>
-      <div className="flex w-full flex-wrap gap-2 md:ml-auto md:w-auto">
-        {dueCards.length > 0 && (
-          <Link href="/estudiante?repaso=1&ejercicio=tarjeta" className={cn(buttonVariants({ size: "lg" }), "h-12 w-full sm:w-auto")}><RotateCcw aria-hidden /> {t("reviewCtaCards")}</Link>
-        )}
-        {dueWrite.length > 0 && (
-          <Link href="/estudiante?repaso=1&ejercicio=escribir" className={cn(buttonVariants({ size: "lg", variant: dueCards.length > 0 ? "outline" : "default" }), "h-12 w-full sm:w-auto")}>{t("reviewCtaWrite")}</Link>
-        )}
-      </div>
+      {mascot("encouraging")}
     </section>
   );
 }
