@@ -15,6 +15,10 @@ export type Chapter = {
   practiceTheme?: string;
   /** Piloto del laboratorio que el capítulo enlaza al final (`/lab/<slug>`). */
   labSlug?: string;
+  /** «Primeros pasos» (pinyin y tonos) va aparte de los capítulos sobre la escritura. */
+  group?: "start";
+  /** Ejercicio que el capítulo propone al final (id de la URL de Practicar). */
+  practiceExercise?: "estudiar" | "tonos" | "pinyin";
 };
 
 export const CHAPTERS: Chapter[] = [
@@ -25,7 +29,12 @@ export const CHAPTERS: Chapter[] = [
   { slug: "radicales", file: "cap-05-radicales.md", minutes: 4, labSlug: "radicales" },
   { slug: "cambio-de-forma", file: "cap-06-cambio-de-forma.md", minutes: 3 },
   { slug: "los-trazos", file: "cap-07-los-trazos.md", minutes: 5 },
+  { slug: "pinyin", file: "paso-01-pinyin.md", minutes: 5, group: "start", practiceExercise: "estudiar" },
+  { slug: "tonos", file: "paso-02-tonos.md", minutes: 4, group: "start", practiceExercise: "tonos" },
 ];
+
+/** Los capítulos de un grupo, en orden: «start» son los primeros pasos; el resto, la escritura. */
+export const chaptersOf = (group: "start" | "writing") => CHAPTERS.filter((c) => (group === "start") === (c.group === "start"));
 
 const DIR = path.join(process.cwd(), "contenido", "etimologia");
 

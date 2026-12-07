@@ -840,7 +840,17 @@
     },
     "practiceCta": "练习这些汉字",
     "practiceHint": "用你的复习队列练习本章的汉字。",
-    "practiceLogin": "需要学生账号才能练习这些汉字。"
+    "practiceLogin": "需要学生账号才能练习这些汉字。",
+    "startTitle": "第一步",
+    "startHint": "先学汉字之前：怎么读，怎么听。两篇短文，末尾有练习。",
+    "writingTitle": "文字是怎么运作的",
+    "practiceExerciseHint": "从阅读转到练习：选择来源和词数。",
+    "practiceExerciseLogin": "需要学生账号才能练习。",
+    "practiceExerciseCta": {
+      "estudiar": "学习词语",
+      "tonos": "练习声调",
+      "pinyin": "练习拼音"
+    }
   },
   "WriteClass": {
     "modeLabel": "环节",
