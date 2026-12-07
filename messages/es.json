@@ -627,6 +627,112 @@
         "history": {
           "start": "Primer piloto: frente con casillas de trazos (con guía, sin guía o aleatorio), valoración de 1 a 4 y reverso con la ficha. El avance se guarda solo en este dispositivo."
         }
+      },
+      "xiaomo": {
+        "title": "Xiaomo Lab",
+        "summary": "Banco de pruebas de Xiaomo, la mascota: poses, animaciones, tamaños, temas y errores de carga.",
+        "body": "Piloto para probar el componente Xiaomo (pack v0.8) antes de usarlo en pantallas: 14 expresiones, 17 animaciones, tamaños de 16 a 512 px, tema claro y oscuro, movimiento reducido y casos de error. No cambia ninguna pantalla de Renshi.",
+        "history": {
+          "start": "Primera versión: galería, laboratorio de animaciones, configurador con código JSX, pruebas de tamaño, de contexto y de rendimiento."
+        },
+        "ui": {
+          "end": "Fin de las pruebas de Xiaomo.",
+          "configTitle": "Configurador",
+          "configHint": "Elige pose, animación, tamaño y tema; el código JSX se genera al lado. El tema cambia el de toda la página, el mismo de Renshi.",
+          "previewAlt": "Vista previa de Xiaomo",
+          "renderedAs": "Renderizado como",
+          "renderedIcon": "Símbolo SVG",
+          "renderedFrame": "WebP animado por fotogramas",
+          "renderedCss": "WebP estático + animación CSS",
+          "renderedStatic": "WebP estático",
+          "source": "Archivo",
+          "natural": "Tamaño natural",
+          "shown": "Tamaño mostrado",
+          "incompatible": "Esta animación lleva la pose «{pose}» incorporada: con otra pose se muestra estática.",
+          "expression": "Expresión",
+          "auto": "Automática (la de la animación)",
+          "animation": "Animación",
+          "none": "Ninguna (estática)",
+          "typeCss": "CSS",
+          "typeFrames": "WebP por fotogramas",
+          "size": "Tamaño",
+          "theme": "Tema",
+          "themeLight": "Claro",
+          "themeDark": "Oscuro",
+          "themeNote": "Cambia el tema real de la página.",
+          "motion": "Movimiento",
+          "motionNormal": "Normal",
+          "motionReduced": "Reducido (simulado)",
+          "systemMotion": "Preferencia del sistema (movimiento reducido): {value}",
+          "yes": "sí",
+          "no": "no",
+          "play": "Reproducir",
+          "pause": "Pausar",
+          "restart": "Reiniciar",
+          "jsx": "Código JSX",
+          "copy": "Copiar",
+          "copied": "Copiado",
+          "galleryTitle": "Galería de expresiones",
+          "galleryHint": "Las {n} expresiones del manifest, con su nombre y su identificador técnico.",
+          "gallerySelected": "Seleccionada:",
+          "labTitle": "Laboratorio de animaciones",
+          "labHint": "{n} animaciones: {css} de CSS y {frames} de WebP por fotogramas. Empiezan en pausa: un WebP animado solo se descarga al reproducirlo.",
+          "typeCssShort": "CSS",
+          "typeFramesShort": "WebP por fotogramas",
+          "compatAll": "Compatible con las 14 expresiones",
+          "compatFixed": "Solo con «{pose}»; con otra pose se ve estática",
+          "loop": "en bucle",
+          "once": "una vez",
+          "noDeform": "Sin deformación",
+          "deform": "¡Deformado!",
+          "sizesTitle": "Tamaños",
+          "sizesHint": "Por debajo de 48 px el componente usa el símbolo SVG; de 48 a 128, el WebP de 256; por encima, el de 512.",
+          "contextTitle": "Contextos de uso",
+          "contextHint": "Cómo se vería Xiaomo en los momentos donde se usaría. Son maquetas con texto de ejemplo, no pantallas reales.",
+          "contextReplay": "Repetir animaciones",
+          "ctx": {
+            "welcome": {
+              "title": "Bienvenida",
+              "text": "Hola, te estaba esperando. ¿Seguimos con tus palabras?"
+            },
+            "empty": {
+              "title": "Estado vacío",
+              "text": "Aquí aparecerán tus palabras difíciles. Practica una y vuelve."
+            },
+            "correct": {
+              "title": "Respuesta correcta",
+              "text": "¡Eso es! 认识 significa «conocer»."
+            },
+            "wrong": {
+              "title": "Respuesta incorrecta",
+              "text": "Casi. Ese tono no es el segundo. Prueba otra vez."
+            },
+            "hint": {
+              "title": "Pista de aprendizaje",
+              "text": "Fíjate en el radical de la izquierda: te dice de qué trata."
+            },
+            "celebrate": {
+              "title": "Celebración",
+              "text": "¡Racha de 7 días! Hoy ya cumpliste tu meta."
+            },
+            "loading": {
+              "title": "Estado de carga",
+              "text": "Preparando tu repaso…"
+            }
+          },
+          "perfTitle": "Rendimiento",
+          "perfHint": "Comprueba que todos los recursos existan, cuánto pesan y cuáles se han descargado ya.",
+          "perfVerify": "Verificar recursos",
+          "perfMeasure": "Medir lo cargado",
+          "perfMissing": "Faltan {n} de {total} recursos.",
+          "perfAllOk": "Los {total} recursos existen.",
+          "perfWeight": "peso total {size}",
+          "perfDetail": "Detalle por archivo",
+          "perfLoaded": "Descargados desde que abriste la página: {total} recursos de Xiaomo, {animated} de ellos WebP animados.",
+          "failTitle": "Si falla una imagen",
+          "failText": "Estos dos usan una ruta que no existe a propósito. Debe quedar un hueco del mismo tamaño, sin ícono roto, y con texto accesible.",
+          "failAlt": "Xiaomo no se pudo cargar"
+        }
       }
     },
     "frasesStep1": "Abre la clase de ejemplo y gira la tarjeta (Espacio).",

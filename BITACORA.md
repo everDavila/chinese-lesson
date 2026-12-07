@@ -1068,3 +1068,35 @@ puntos no es tocable (16 px). Sin migración.
 - **Estado:** en `master` (mergeado en GitHub); sin despliegue verificado. Siguen vivas las
   ramas `xiaomo-componente` y `xiaomo-en-pantallas`, y `vista-temas-agregada` en el
   worktree principal con el trabajo sucio de la otra instancia.
+
+## 2026-12-07 · Xiaomo Lab: validación del componente v0.8
+
+- **Qué:** el Developer Pack v0.8 trae un componente nuevo (`src/components/mascot`, 14 poses,
+  8 animaciones CSS y 9 WebP por fotogramas, SVG bajo 48 px). Antes de usarlo en pantallas se
+  validó en Renshi y se creó el piloto **Xiaomo Lab** en `/lab/xiaomo` (registrado en
+  `src/lib/labs.ts`, textos en es, en y zh): galería, laboratorio de animaciones con
+  reproducir/pausar/reiniciar, configurador con código JSX copiable, tamaños de 16 a 512 px,
+  contextos de uso y pruebas de rendimiento y de imagen rota. Rama `xiaomo-lab`, apilada sobre
+  `xiaomo-v07`.
+- **Problema encontrado y corregido:** el pack traía `Xiaomo.module.css`, pero
+  `next.config.ts` pasa todo `*.css` por el loader de Tailwind como CSS global, así que un CSS
+  Module no genera clases: el componente recibía `undefined`, y ni el halo del modo oscuro ni
+  los movimientos CSS se aplicaban. Se pasó a `Xiaomo.css` global con clases `xiaomo-root` y
+  `xiaomo-image`. Sin dependencias nuevas.
+- **Decisión:** el oficial es `@/components/mascot`. El componente anterior
+  (`src/components/xiaomo.tsx`, en el inicio del alumno y en los estados vacíos) sigue
+  intacto; migrarlo queda pendiente de autorización de Ever.
+- **Probado:** `next build`, `tsc` y `eslint` limpios; 115 pruebas unitarias en verde (incluye
+  un test que vigila que `xiaomo.config.ts` coincida con el manifest); 42 comprobaciones en
+  Chromium con Playwright: hidratación, 14 poses, 17 animaciones, pausa y reinicio, ambos
+  temas (halo solo en oscuro), SVG bajo 48 px y WebP 256/512 sin deformar, movimiento reducido
+  del sistema (no descarga WebP animados), imagen rota (hueco con texto accesible, sin ícono
+  roto), 47 recursos existentes, y sin desborde a 375, 768 y 1280 px.
+- **Peso:** la carga inicial del lab son 17 recursos de Xiaomo y 0 WebP animados (se descargan
+  al reproducir). Los más pesados: `ink-reassemble` 1,2 MB, `organic-idle` 0,98 MB (en bucle) y
+  `ink-transform` 0,63 MB; no son para uso general en pantallas.
+- **NO probado:** celular real, Safari y Firefox (solo Chromium), contraste con herramienta,
+  lector de pantalla, ni el sello 墨 pose por pose. Las 42 comprobaciones están en un script de
+  trabajo, no en el repositorio.
+- **Estado:** rama subida y PR abierto (apilado); sin merge ni despliegue.
+

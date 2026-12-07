@@ -51,16 +51,39 @@ sello 墨.
   pose.
 - Modo oscuro: halo cálido solo con CSS `drop-shadow()` (respeta la silueta y
   la transparencia; `box-shadow` no sirve). Nada de halo en modo claro.
-- Componente: `<Xiaomo pose="thinking" size={96} motion="float" alt="" />` en
-  [src/components/xiaomo.tsx](src/components/xiaomo.tsx). Las poses y los
-  movimientos salen del manifest (v0.4: 14 poses, 8 movimientos CSS). Sin
-  `motion` es estática; `alt` vacío si es decorativa, texto si comunica un
-  estado. Bucles solo en carga o bienvenida breve. El CSS está en
-  `public/mascot/xiaomo/motion/xiaomo.css`, importado en `globals.css`. No
-  alterar pantallas existentes sin autorización de Ever.
+- Componente oficial (v0.8): `import { Xiaomo } from "@/components/mascot"` →
+  `<Xiaomo expression="thinking" animation="breathe" size={96} />`. Poses y
+  animaciones tipadas desde `xiaomo.config.ts` (generado del manifest; un test
+  vigila que no se desincronicen). Por defecto es estático, decorativo
+  (`alt` vacío) y de carga diferida; `eager` solo si se necesita ya.
+  - Tamaños: por debajo de 48 px usa el SVG (favicon a 16 px; no muestra
+    expresiones ni movimiento); de 48 a 128, WebP de 256; por encima, el de 512.
+  - Animaciones: 8 CSS (cualquier pose) y 9 WebP por fotogramas (pose fija:
+    `blink` usa `neutral`, el resto `default`; con otra pose se ve estática).
+    No mezclar dos. Los WebP animados solo se descargan al reproducirse.
+  - Tema: con `theme="auto"` lee la clase `dark` de `html` (next-themes). El
+    halo es solo para WebP; el SVG oscuro ya trae su contraste.
+  - Movimiento reducido: arranca estático y se queda estático. `paused` lo
+    detiene (el WebP vuelve a la pose estática, no congela un fotograma);
+    `replayKey` lo reinicia.
+  - Fallo de carga: recurso estático de respaldo; si también falla, un hueco
+    del mismo tamaño con texto accesible si hay `alt`.
+  - **Estilos: CSS global**, no CSS Modules. `next.config.ts` pasa todo `*.css`
+    por el loader de Tailwind y un `.module.css` no genera clases (el pack
+    traía `Xiaomo.module.css`; se convirtió a `Xiaomo.css` con clases
+    `xiaomo-root` y `xiaomo-image`).
+  - Banco de pruebas: **Xiaomo Lab**, `/lab/xiaomo`.
+- Componente anterior `src/components/xiaomo.tsx` (v0.4, props `pose`/`motion`):
+  sigue en el inicio del alumno y en los estados vacíos del perfil. Migrarlo al
+  oficial y borrar el anterior (y `motion/xiaomo.css` de `globals.css`) queda
+  **pendiente de autorización de Ever**; no se tocaron esas pantallas. Mientras
+  coexistan, las claves de `@keyframes xiaomo-*` están duplicadas con
+  definiciones idénticas.
+- No alterar pantallas existentes ni el logo/favicon principal sin autorización
+  de Ever.
 - Implementación: WebP optimizado; respetar proporción y transparencia (sin
   estirar, recortar ni más filtros que el halo anterior); un único componente
-  `Xiaomo` centralizado y reutilizable; respetar `prefers-reduced-motion`;
+  `Xiaomo` centralizado y reutilizable (el oficial); respetar `prefers-reduced-motion`;
   **nada de mascotas provisionales ni emojis en su lugar**.
 - UX: onboarding, estados vacíos, feedback de aprendizaje, ayuda contextual y
   logros. Sin uso decorativo gratuito. Nunca compite con los caracteres chinos

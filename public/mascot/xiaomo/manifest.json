@@ -1,5 +1,5 @@
 {
-  "version": "0.7.0",
+  "version": "0.8.0",
   "themeStrategy": "single-transparent-asset-css-halo",
   "assets": {
     "default": {
@@ -209,9 +209,7 @@
         "technique": "css"
       }
     },
-    "pending": [
-      "organic-motion-visual-review"
-    ],
+    "pending": [],
     "frameAnimations": {
       "blink": {
         "src": "/mascot/xiaomo/motion/webp/blink.webp",
@@ -240,7 +238,7 @@
       "pendant-swing": {
         "src": "/mascot/xiaomo/motion/webp/pendant-swing.webp",
         "fallback": "/mascot/xiaomo/512/default.webp",
-        "status": "prototype",
+        "status": "approved",
         "durationMs": 2160,
         "iterations": 1,
         "technique": "animated-webp",
@@ -249,7 +247,7 @@
       "curl-sway": {
         "src": "/mascot/xiaomo/motion/webp/curl-sway.webp",
         "fallback": "/mascot/xiaomo/512/default.webp",
-        "status": "prototype",
+        "status": "approved",
         "durationMs": 2160,
         "iterations": 1,
         "technique": "animated-webp",
@@ -258,7 +256,7 @@
       "tail-flow": {
         "src": "/mascot/xiaomo/motion/webp/tail-flow.webp",
         "fallback": "/mascot/xiaomo/512/default.webp",
-        "status": "prototype",
+        "status": "approved",
         "durationMs": 2160,
         "iterations": 1,
         "technique": "animated-webp",
@@ -267,7 +265,7 @@
       "organic-idle": {
         "src": "/mascot/xiaomo/motion/webp/organic-idle.webp",
         "fallback": "/mascot/xiaomo/512/default.webp",
-        "status": "prototype",
+        "status": "approved",
         "durationMs": 2160,
         "iterations": "infinite",
         "technique": "animated-webp",
@@ -276,7 +274,7 @@
       "ink-transform": {
         "src": "/mascot/xiaomo/motion/webp/ink-transform.webp",
         "fallback": "/mascot/xiaomo/512/default.webp",
-        "status": "prototype",
+        "status": "approved",
         "durationMs": 2400,
         "iterations": 1,
         "technique": "animated-webp",
@@ -285,7 +283,7 @@
       "ink-reassemble": {
         "src": "/mascot/xiaomo/motion/webp/ink-reassemble.webp",
         "fallback": "/mascot/xiaomo/512/default.webp",
-        "status": "prototype",
+        "status": "approved",
         "durationMs": 2400,
         "iterations": 1,
         "technique": "animated-webp",
@@ -326,6 +324,6 @@
     "hanzi": "approved by user",
     "svg": "approved by user",
     "previousFrameAnimations": "approved by user",
-    "organicMotion": "pending visual review"
+    "organicMotion": "approved by user"
   }
 }

@@ -26,3 +26,14 @@ test("movimientos: la pose asociada está aprobada", () => {
     assert.equal(manifest.assets[m.expression]?.status, "approved", `${name} usa ${m.expression}`);
   }
 });
+
+// src/components/mascot/xiaomo.config.ts se generó desde el manifest: si cambia
+// uno sin el otro, el componente y el inventario dejan de coincidir.
+import { xiaomoConfig } from "../../src/components/mascot/xiaomo.config.ts";
+
+test("xiaomo.config.ts coincide con el manifest (poses, CSS, fotogramas)", () => {
+  const m = manifest as unknown as { assets: object; motion: { animations: object; frameAnimations: object } };
+  assert.deepEqual(Object.keys(xiaomoConfig.assets).sort(), Object.keys(m.assets).sort());
+  assert.deepEqual(Object.keys(xiaomoConfig.css).sort(), Object.keys(m.motion.animations).sort());
+  assert.deepEqual(Object.keys(xiaomoConfig.frames).sort(), Object.keys(m.motion.frameAnimations).sort());
+});

@@ -31,3 +31,7 @@ Paquete acumulativo. Extraer en la raíz de Renshi y fusionar carpetas. No reemp
 
 ## v0.7
 Consultar ORGANIC.md y organic-preview.html. Nuevas animaciones en motion/webp. SVG y hanzi aprobados por el usuario.
+
+## v0.8 · Developer Pack
+Componente `<Xiaomo>` en `src/components/mascot/` (ver DEVELOPER.md). Validado en Renshi con el piloto **Xiaomo Lab** (`/lab/xiaomo`): 14 expresiones, 17 animaciones (8 CSS + 9 WebP por fotogramas), SVG por debajo de 48 px, ambos temas, movimiento reducido y fallo de carga. Adaptación necesaria: CSS global en lugar de CSS Module.
+

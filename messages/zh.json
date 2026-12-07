@@ -627,6 +627,112 @@
         "history": {
           "start": "第一个试点：正面是笔画格（有描红、无描红或随机），1–4 自评，背面是详情。进度只保存在本设备。"
         }
+      },
+      "xiaomo": {
+        "title": "Xiaomo 实验室",
+        "summary": "吉祥物 Xiaomo 的测试台：表情、动画、尺寸、主题和加载错误。",
+        "body": "在用于界面之前先试用 Xiaomo 组件（v0.8 包）：14 种表情、17 种动画、16 到 512 像素的尺寸、浅色和深色主题、减少动态效果以及错误情况。不会改动 Renshi 的任何界面。",
+        "history": {
+          "start": "第一版：图库、动画实验室、带 JSX 代码的配置器，以及尺寸、场景和性能测试。"
+        },
+        "ui": {
+          "end": "Xiaomo 测试结束。",
+          "configTitle": "配置器",
+          "configHint": "选择表情、动画、尺寸和主题，旁边会生成 JSX 代码。主题会切换整个页面，与 Renshi 使用的相同。",
+          "previewAlt": "Xiaomo 预览",
+          "renderedAs": "渲染为",
+          "renderedIcon": "SVG 符号",
+          "renderedFrame": "逐帧动画 WebP",
+          "renderedCss": "静态 WebP + CSS 动画",
+          "renderedStatic": "静态 WebP",
+          "source": "文件",
+          "natural": "原始尺寸",
+          "shown": "显示尺寸",
+          "incompatible": "此动画内置了“{pose}”表情：使用其他表情时只显示静态图。",
+          "expression": "表情",
+          "auto": "自动（动画自带）",
+          "animation": "动画",
+          "none": "无（静态）",
+          "typeCss": "CSS",
+          "typeFrames": "逐帧 WebP",
+          "size": "尺寸",
+          "theme": "主题",
+          "themeLight": "浅色",
+          "themeDark": "深色",
+          "themeNote": "切换页面的真实主题。",
+          "motion": "动态效果",
+          "motionNormal": "正常",
+          "motionReduced": "减少（模拟）",
+          "systemMotion": "系统偏好（减少动态效果）：{value}",
+          "yes": "是",
+          "no": "否",
+          "play": "播放",
+          "pause": "暂停",
+          "restart": "重新开始",
+          "jsx": "JSX 代码",
+          "copy": "复制",
+          "copied": "已复制",
+          "galleryTitle": "表情图库",
+          "galleryHint": "清单中的 {n} 种表情，附名称和技术标识。",
+          "gallerySelected": "已选择：",
+          "labTitle": "动画实验室",
+          "labHint": "{n} 种动画：{css} 种 CSS，{frames} 种逐帧 WebP。默认暂停：动画 WebP 只在播放时才下载。",
+          "typeCssShort": "CSS",
+          "typeFramesShort": "逐帧 WebP",
+          "compatAll": "适用于全部 14 种表情",
+          "compatFixed": "仅适用于“{pose}”；其他表情只显示静态图",
+          "loop": "循环",
+          "once": "一次",
+          "noDeform": "无变形",
+          "deform": "变形了！",
+          "sizesTitle": "尺寸",
+          "sizesHint": "小于 48 像素使用 SVG 符号；48 到 128 使用 256 的 WebP；更大使用 512 的。",
+          "contextTitle": "使用场景",
+          "contextHint": "Xiaomo 在实际使用场景中的样子。这些是带示例文字的示意，不是真实界面。",
+          "contextReplay": "重播动画",
+          "ctx": {
+            "welcome": {
+              "title": "欢迎",
+              "text": "你好，我在等你。继续学你的词吗？"
+            },
+            "empty": {
+              "title": "空状态",
+              "text": "难词会出现在这里。先练一个再回来。"
+            },
+            "correct": {
+              "title": "答对了",
+              "text": "对！认识的意思是“知道”。"
+            },
+            "wrong": {
+              "title": "答错了",
+              "text": "差一点。那个声调不是第二声。再试一次。"
+            },
+            "hint": {
+              "title": "学习提示",
+              "text": "看左边的部首：它告诉你这个字和什么有关。"
+            },
+            "celebrate": {
+              "title": "庆祝",
+              "text": "连续 7 天！今天的目标已完成。"
+            },
+            "loading": {
+              "title": "加载状态",
+              "text": "正在准备你的复习……"
+            }
+          },
+          "perfTitle": "性能",
+          "perfHint": "检查所有资源是否存在、大小，以及哪些已经下载。",
+          "perfVerify": "检查资源",
+          "perfMeasure": "测量已加载",
+          "perfMissing": "{total} 个资源中缺少 {n} 个。",
+          "perfAllOk": "全部 {total} 个资源都存在。",
+          "perfWeight": "总大小 {size}",
+          "perfDetail": "逐文件详情",
+          "perfLoaded": "打开页面后已下载：{total} 个 Xiaomo 资源，其中 {animated} 个是动画 WebP。",
+          "failTitle": "图片加载失败时",
+          "failText": "这两个故意使用不存在的路径。应留下同样大小的空位，不出现破损图标，并带有无障碍文字。",
+          "failAlt": "无法加载 Xiaomo"
+        }
       }
     },
     "frasesStep1": "打开示例课，翻到卡片背面（空格键）。",
