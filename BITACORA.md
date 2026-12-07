@@ -979,3 +979,35 @@ puntos no es tocable (16 px). Sin migración.
   (necesitan assets).
 - **Ojo:** `design/xiaomo/` y `public/mascot/xiaomo/` tienen cambios (renombres en stage)
   que no son de esta tarea. La sesión `tests/.auth-dev/laoshi.json` es una llave, fuera de git.
+
+### 2026-12-06 (tarde) · Inicio docente con progreso y «Continuar preparando»
+
+- **Origen:** Ever pasó dos láminas de concepto del inicio (claro y oscuro, con
+  estadísticas, meta diaria y la mascota) y pidió analizar qué se puede implementar.
+  Le gustaron las estadísticas y el orden del menú; el 72 % de la lámina es referencial.
+- **Hecho (commit `bbff4fc`):** en `teacher-dashboard.tsx`, tarjeta «Tu progreso» con anillo
+  SVG propio (sin librería de gráficos) y tarjeta «Continuar preparando» con la última
+  lección editada (botón `seal` «Reanudar lección» + «Presentar clase»). El subtítulo
+  saluda con el nombre del perfil (`page.tsx` pasa `displayName`); el `h1` sigue siendo
+  «Inicio» porque `tests/visual/teacher-home.spec.ts` lo exige. Textos nuevos en es, en y zh.
+- **Decisión: qué mide el anillo.** Porcentaje de lecciones presentadas al menos una vez
+  (`classes > 0` sobre el total de `listTeacherLessons`). Se eligió por ser real y salir de
+  datos que la página ya carga: cero consultas nuevas. Las cifras (lecciones, colecciones,
+  clases dadas) salen de la misma lista. En la base dev: 3 de 46, 7 %.
+- **Descartado por ahora:** meta diaria (no hay tabla de metas; la lámina mezcla
+  actividades y minutos), notificaciones, foto de perfil, chevron en «recientes» y las
+  ilustraciones de fondo (bonsái, montañas, bambú; faltan assets).
+- **Referencias de la mascota:** recortes de Xiaomo y las 4 láminas en
+  `design/xiaomo/reference/` (entraron en el commit `ff0524f` de la otra instancia).
+  Son conceptos generados, no assets finales. Falta elegir entre el trazo pictórico de la
+  v1 y el más redondo de la v2 antes de producir poses.
+- **Probado:** `tsc` y eslint limpios; `teacher-home.spec` en `phone-dark` y `desktop-light`
+  contra la base dev (3001); capturas de escritorio y móvil en claro y oscuro, sin desborde.
+  Se subió el color de la pista del anillo (`stroke-foreground/15`) porque en oscuro casi
+  no se veía.
+- **NO probado:** contraste con herramienta; cuenta sin lecciones (las tarjetas se ocultan
+  por código, no se vio); el resto de tamaños y temas de `teacher-home.spec`; el alumno.
+- **Pendiente:** definir si estas estadísticas también van al panel del alumno (las
+  láminas mezclan ambos roles); el nombre mostrado es el `display_name` de la cuenta
+  (en dev sale «laoshi»).
+- **Estado:** commit y push hechos en `vista-temas-agregada`; sin PR ni despliegue.
