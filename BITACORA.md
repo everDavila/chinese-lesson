@@ -1012,6 +1012,46 @@ puntos no es tocable (16 px). Sin migración.
   (en dev sale «laoshi»).
 - **Estado:** commit y push hechos en `vista-temas-agregada`; sin PR ni despliegue.
 
+## 2026-12-07 · Contraste de bordes, ejercicio «Completar» y verde de acierto
+
+- **Contraste (PR #10, en `master`, commit `3fdf0ea`).** Medido con script propio de
+  Playwright (compone fondos y compara con WCAG AA), no con una herramienta del repo.
+  Texto: 0 fallos en producción (pantallas públicas) y en el panel docente, editor y
+  presentación contra `hanzi-dev`, claro y oscuro. Bordes de casillas y campos: 1,32:1 en
+  claro y 1,77:1 en oscuro; `--input` sube a 3,51:1 y 3,81:1 (WCAG 1.4.11). Los `select`
+  de formulario miden entre 3,43 y 3,86:1. En oscuro el relleno de los botones outline y
+  de las casillas deja de depender de `--input` (`foreground/5`); sin eso el borde nuevo
+  dejaba un fondo verdoso. El botón «Presentar» del editor pasa a `variant="seal"`.
+- **Correcciones mías.** Dije que no había `a11y.spec`: sí existe en `tests/visual`, pero
+  solo mide foco y el rojo de la palabra clave. Y la primera medida de `/es/live` fue un
+  error de sonda (midió la capa transparente del input, no las seis casillas visibles).
+- **Ideas de otra app (Chinesimple HSK1).** Ever pasó capturas. Ya cubierto: Estudiar,
+  Repasar, Escribir, Emparejar, Tonos, Escuchar. Faltaba: rellenar el hueco, multi opción,
+  tarjetas de ejercicio con contador de pendientes, Escribir pinyin, ruta de «Primeros
+  pasos». Descartado: tablero, pronunciación, historias, candados PRO y sus ilustraciones
+  (se toman mecánicas, no arte).
+- **«Completar» (PR #15, rama `ejercicios-alumno`).** Una frase de ejemplo con la palabra
+  tapada y tres opciones. `src/lib/cloze.ts` elige la frase maestra si sirve, descarta
+  frases donde la palabra aparece dos veces (se delataría) y distractores que contienen la
+  respuesta o están contenidos en ella; prefiere los de la misma longitud. Sin migración:
+  usa la habilidad `recognize`; acertar solo marca la palabra como vista, fallar la deja
+  frágil, como Escuchar. 7 pruebas nuevas (119 en total).
+- **Hallazgo de la identidad nueva.** Con el rojo sello como `primary`, la respuesta
+  correcta (borde `primary`) y la errónea (`destructive`) se veían casi iguales en claro.
+  En Escuchar, Tonos, Emparejar y Completar la correcta pasa a `rating-3` (verde, el del
+  panel de resultado); en Emparejar la selección pasa a un contorno neutro.
+- **Probado:** `tsc`, eslint y 119 pruebas unitarias; capturas en móvil, claro y oscuro,
+  de Completar (acierto y fallo; escritorio solo en oscuro), de Escuchar (acierto y fallo),
+  de Emparejar (selección, fallo y acierto) y de Tonos (sílaba bien y mal).
+- **NO probado:** Completar en escritorio claro, una práctica completa hasta la pantalla
+  final, el audio de «Oír la frase», hover y foco, alumno y admin reales (solo la cuenta
+  de laoshi, que entra como alumno en `/estudiante`). El panel de resultado tapa la tercera
+  opción en pantallas chicas (se puede desplazar; ya pasaba en los otros ejercicios).
+- **Efecto en datos:** las pruebas en navegador dejaron varios eventos de práctica en
+  `hanzi-dev` de la cuenta de laoshi. Producción no se tocó.
+- **Pendiente:** unificar `--keyword` (coral en oscuro) con el sello; multi opción,
+  tarjetas de ejercicio con pendientes, Escribir pinyin y «Primeros pasos»; comprobar si
+  las frases guardan segmentación por palabras antes de pensar en «Ordenar la frase».
 ## 2026-12-07 · Portada pública al día con el producto
 
 - **Qué:** la portada (`src/components/landing/landing.tsx`) seguía en el 2026-10-19 y

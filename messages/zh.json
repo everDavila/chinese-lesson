@@ -816,7 +816,9 @@
     "exerciseStudy": "学习",
     "exerciseStudyHint": "认识新词：带拼音、释义和例句的词卡。不评分。",
     "pickDoneStudyTitle": "这里没有新词了",
-    "pickDoneStudyText": "这部分的词你都已学过，或已在复习中。请选择其他内容，或复习已学过的词。"
+    "pickDoneStudyText": "这部分的词你都已学过，或已在复习中。请选择其他内容，或复习已学过的词。",
+    "exerciseFill": "填空",
+    "exerciseFillHint": "选出句子里缺的词"
   },
   "Learn": {
     "title": "了解更多",

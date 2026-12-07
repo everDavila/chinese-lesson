@@ -194,7 +194,7 @@ export function ListeningGame({ lesson, signedIn = false }: { lesson: Lesson; si
                   className={cn(
                     "flex min-h-20 w-full flex-col items-center justify-center rounded-xl border-2 px-3 py-3 transition-colors focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-ring/50",
                     !checked && "border-border bg-card hover:bg-muted",
-                    checked && isAnswer && "border-primary bg-primary/10",
+                    checked && isAnswer && "border-rating-3 bg-rating-3/10",
                     checked && on && !isAnswer && "border-destructive bg-destructive/10",
                     checked && !on && !isAnswer && "border-border bg-card opacity-50",
                   )}

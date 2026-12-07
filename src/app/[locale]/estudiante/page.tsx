@@ -2,6 +2,7 @@ import { Suspense } from "react";
 import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { PracticePicker } from "@/components/student/practice-picker";
+import { ClozeGame } from "@/components/student/cloze-game";
 import { ListeningGame } from "@/components/student/listening-game";
 import { PracticeMemory } from "@/components/student/practice-memory";
 import { PairingGame } from "@/components/student/pairing-game";
@@ -22,7 +23,7 @@ import { getDueCount, getDueWords, getStudentStats } from "@/lib/student-stats";
 // Práctica del alumno. Sin parámetros: elige ejercicio, cantidad y fuente
 // (nivel HSK o tema del sistema). Con ?fuente=hsk-1&n=20&ejercicio=tarjeta
 // abre esa práctica: «estudiar» (la ficha de palabras nuevas, sin valorar),
-// «tarjeta» (repasar: ve cómo se dibuja, recuerda y se valora), «escribir» (trazos) o «emparejar» (unir palabra y significado) «tonos» (oír y elegir el tono de cada sílaba) o «escuchar» (oír y elegir el hanzi). ?repaso=1 (vencidas), ?repaso=dificiles o
+// «tarjeta» (repasar: ve cómo se dibuja, recuerda y se valora), «escribir» (trazos) o «emparejar» (unir palabra y significado) «tonos» (oír y elegir el tono de cada sílaba) o «escuchar» (oír y elegir el hanzi) o «completar» (elegir la palabra que falta en una frase). ?repaso=1 (vencidas), ?repaso=dificiles o
 // ?repaso=favoritas practican esas palabras, vengan del nivel o tema que
 // vengan. Pide sesión: sin ella, al login.
 export const metadata: Metadata = {
@@ -131,6 +132,8 @@ async function Practice({
       <StudySheet key={key} lesson={lesson} signedIn bookmarked={bookmarks} />
     ) : exercise === "pair" ? (
       <PairingGame key={key} lesson={lesson} signedIn />
+    ) : exercise === "fill" ? (
+      <ClozeGame key={key} lesson={lesson} signedIn />
     ) : exercise === "listen" ? (
       <ListeningGame key={key} lesson={lesson} signedIn />
     ) : exercise === "tones" ? (

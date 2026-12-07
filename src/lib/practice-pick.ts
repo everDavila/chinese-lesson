@@ -72,7 +72,7 @@ export const MAX_AMOUNT = 60;
 export const PRACTICE_MINUTES = [5, 10, 15] as const;
 
 /** Segundos estimados por palabra: una estimación, no una medición del alumno. */
-const SECONDS_PER_WORD = { estudiar: 40, tarjeta: 20, escribir: 45, emparejar: 12, tonos: 15, escuchar: 15 } as const;
+const SECONDS_PER_WORD = { estudiar: 40, tarjeta: 20, escribir: 45, emparejar: 12, tonos: 15, escuchar: 15, completar: 20 } as const;
 
 /** Minutos estimados (mínimo 1) de practicar `words` palabras con un ejercicio. */
 export function minutesForWords(words: number, exercise: keyof typeof SECONDS_PER_WORD): number {
@@ -80,7 +80,7 @@ export function minutesForWords(words: number, exercise: keyof typeof SECONDS_PE
 }
 
 /** Cuántas palabras caben en `minutes` minutos de un ejercicio, dentro de los límites. */
-export function wordsForMinutes(minutes: number, exercise: "estudiar" | "tarjeta" | "escribir" | "emparejar" | "tonos" | "escuchar"): number {
+export function wordsForMinutes(minutes: number, exercise: "estudiar" | "tarjeta" | "escribir" | "emparejar" | "tonos" | "escuchar" | "completar"): number {
   return Math.min(MAX_AMOUNT, Math.max(MIN_AMOUNT, Math.round((minutes * 60) / SECONDS_PER_WORD[exercise])));
 }
 
@@ -101,8 +101,8 @@ export function themeGroup(sourceNote: string | null): ThemeGroup | null {
   return "other";
 }
 
-/** «estudiar» (la ficha de una palabra nueva), «tarjeta» (repasar), «escribir» o «emparejar» (unir palabra y significado) «tonos» (oír y elegir el tono) o «escuchar» (oír y elegir el hanzi). */
-export type Exercise = "study" | "card" | "write" | "pair" | "tones" | "listen";
+/** «estudiar» (la ficha de una palabra nueva), «tarjeta» (repasar), «escribir» o «emparejar» (unir palabra y significado) «tonos» (oír y elegir el tono) o «escuchar» (oír y elegir el hanzi) o «completar» (elegir la palabra que falta en una frase). */
+export type Exercise = "study" | "card" | "write" | "pair" | "tones" | "listen" | "fill";
 
 /** «estudiar», «escribir» y «emparejar» como su nombre; cualquier otra cosa es «tarjeta» (repasar), el valor de los enlaces anteriores. */
 export function parseExercise(value: string | undefined): Exercise {
@@ -110,6 +110,7 @@ export function parseExercise(value: string | undefined): Exercise {
   if (value === "emparejar") return "pair";
   if (value === "tonos") return "tones";
   if (value === "escuchar") return "listen";
+  if (value === "completar") return "fill";
   return value === "escribir" ? "write" : "card";
 }
 
