@@ -2,6 +2,7 @@ import { Suspense } from "react";
 import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { PracticePicker } from "@/components/student/practice-picker";
+import { GrammarGame } from "@/components/student/grammar-game";
 import { OrderGame } from "@/components/student/order-game";
 import { PinyinGame } from "@/components/student/pinyin-game";
 import { ChooseGame } from "@/components/student/choose-game";
@@ -17,9 +18,10 @@ import { StudySheet } from "@/components/student/study-sheet";
 import { Link } from "@/i18n/navigation";
 import { hskLevelCounts } from "@/lib/content";
 import { requireProfile } from "@/lib/guard";
+import { buildSession as buildGrammarSession } from "@/lib/grammar-practice";
 import { buildQuestions as buildOrderQuestions } from "@/lib/order";
 import { getPracticeLesson } from "@/lib/lessons";
-import { DEFAULT_AMOUNT, PRACTICE_AMOUNTS, parseExercise, parseExerciseId, skillOf, type ThemeGroup } from "@/lib/practice-pick";
+import { DEFAULT_AMOUNT, PRACTICE_AMOUNTS, parseAmount, parseExercise, parseExerciseId, skillOf, type ThemeGroup } from "@/lib/practice-pick";
 import { getBookmarkIds, getLevelProgress, getSentenceBookmarkIds } from "@/lib/student-progress";
 import { listFrequencyBlocks, listRadicalBlocks, getLexicon, listThemesWithProgress, planPractice } from "@/lib/student-practice";
 import { getDueCount, getDueWords, getStudentStats } from "@/lib/student-stats";
@@ -73,6 +75,12 @@ async function Practice({
         <Link href="/estudiante" className="text-primary hover:underline">{t("pickBack")}</Link>
       </main>,
     );
+
+  // «Gramática» no parte de palabras ni de una fuente: consignas del temario HSK 1, mezcladas.
+  if (exercise === "grammar" && !one(sp.repaso)) {
+    const grammarItems = buildGrammarSession(parseAmount(one(sp.n)), Math.random);
+    return shell(<GrammarGame key={grammarItems.map((i) => i.prompt.es).join("|")} items={grammarItems} signedIn />);
+  }
 
   const [bookmarks, favoriteSentences] = await Promise.all([getBookmarkIds(), getSentenceBookmarkIds()]);
   let title: string | null = null;
