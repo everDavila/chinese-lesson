@@ -1,37 +1,55 @@
 {
-  "status": "planned",
-  "character": "Xiaomo",
-  "hanzi": "小墨",
-  "poses": [
-    "default",
-    "greeting",
-    "happy",
-    "thinking",
-    "studying",
-    "explaining",
-    "confused",
-    "surprised",
-    "encouraging",
-    "trying",
-    "sleeping",
-    "celebrating",
-    "discovering"
-  ],
-  "master": {
-    "location": "design/xiaomo/masters/",
-    "format": "png",
-    "size": 1024,
-    "alpha": true
-  },
-  "production": {
-    "path": "{size}/",
-    "format": "webp",
-    "sizes": [
-      256,
-      512
-    ]
-  },
-  "naming": "{pose}.{ext}",
-  "assets": [],
-  "note": "Una sola biblioteca transparente para ambos temas; el halo del modo oscuro se aplica con CSS drop-shadow."
+  "version": "0.1",
+  "themeStrategy": "shared-transparent-assets-css-drop-shadow-dark",
+  "assets": {
+    "default": {
+      "status": "approved",
+      "master": "design/xiaomo/masters/default.png",
+      "web": {
+        "256": "/mascot/xiaomo/256/default.webp",
+        "512": "/mascot/xiaomo/512/default.webp"
+      }
+    },
+    "greeting": {
+      "status": "pending"
+    },
+    "happy": {
+      "status": "pending"
+    },
+    "thinking": {
+      "status": "review",
+      "master": "design/xiaomo/masters/thinking.png",
+      "web": {
+        "256": "/mascot/xiaomo/256/thinking.webp",
+        "512": "/mascot/xiaomo/512/thinking.webp"
+      }
+    },
+    "studying": {
+      "status": "pending"
+    },
+    "explaining": {
+      "status": "pending"
+    },
+    "confused": {
+      "status": "pending"
+    },
+    "surprised": {
+      "status": "pending"
+    },
+    "encouraging": {
+      "status": "pending"
+    },
+    "trying": {
+      "status": "pending"
+    },
+    "sleeping": {
+      "status": "pending"
+    },
+    "celebrating": {
+      "status": "pending"
+    },
+    "discovering": {
+      "status": "pending"
+    }
+  }
 }
