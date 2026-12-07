@@ -633,6 +633,204 @@
           "start": "第一个试点：正面是笔画格（有描红、无描红或随机），1–4 自评，背面是详情。进度只保存在本设备。",
           "app": "笔画练习和评分进入“练习”，成为“书写”；进度现在保存在账号中。"
         }
+      },
+      "xiaomo": {
+        "title": "Xiaomo 实验室",
+        "summary": "吉祥物 Xiaomo 的测试台：表情、动画、尺寸、主题和加载错误。",
+        "body": "在用于界面之前先试用 Xiaomo 组件（v0.8 包）：14 种表情、17 种动画、16 到 512 像素的尺寸、浅色和深色主题、减少动态效果以及错误情况。不会改动 Renshi 的任何界面。",
+        "history": {
+          "start": "第一版：图库、动画实验室、带 JSX 代码的配置器，以及尺寸、场景和性能测试。",
+          "v081": "0.8.1 版：统一组件、较重动画策略、减少动态效果模拟和自动化测试。",
+          "v09": "0.9 版（测试中）：体验部分，含 17 种行为、频率与优先级规则，以及不显示吉祥物的场景。"
+        },
+        "ui": {
+          "end": "Xiaomo 测试结束。",
+          "configTitle": "配置器",
+          "configHint": "选择表情、动画、尺寸和主题，旁边会生成 JSX 代码。主题会切换整个页面，与 Renshi 使用的相同。",
+          "previewAlt": "Xiaomo 预览",
+          "renderedAs": "渲染为",
+          "renderedIcon": "SVG 符号",
+          "renderedFrame": "逐帧动画 WebP",
+          "renderedCss": "静态 WebP + CSS 动画",
+          "renderedStatic": "静态 WebP",
+          "source": "文件",
+          "natural": "原始尺寸",
+          "shown": "显示尺寸",
+          "incompatible": "此动画内置了“{pose}”表情：使用其他表情时只显示静态图。",
+          "expression": "表情",
+          "auto": "自动（动画自带）",
+          "animation": "动画",
+          "none": "无（静态）",
+          "typeCss": "CSS",
+          "typeFrames": "逐帧 WebP",
+          "size": "尺寸",
+          "theme": "主题",
+          "themeLight": "浅色",
+          "themeDark": "深色",
+          "themeNote": "切换页面的真实主题。",
+          "motion": "动态效果",
+          "motionNormal": "跟随系统",
+          "motionReduced": "减少（模拟）",
+          "systemMotion": "系统偏好（减少动态效果）：{value}",
+          "yes": "是",
+          "no": "否",
+          "play": "播放",
+          "pause": "暂停",
+          "restart": "重新开始",
+          "jsx": "JSX 代码",
+          "copy": "复制",
+          "copied": "已复制",
+          "galleryTitle": "表情图库",
+          "galleryHint": "清单中的 {n} 种表情，附名称和技术标识。",
+          "gallerySelected": "已选择：",
+          "labTitle": "动画实验室",
+          "labHint": "{n} 种动画：{css} 种 CSS，{frames} 种逐帧 WebP。默认暂停：动画 WebP 只在播放时才下载。较重的（超过 600 KB）需允许后才加载。",
+          "typeCssShort": "CSS",
+          "typeFramesShort": "逐帧 WebP",
+          "compatAll": "适用于全部 14 种表情",
+          "compatFixed": "仅适用于“{pose}”；其他表情只显示静态图",
+          "loop": "循环",
+          "once": "一次",
+          "noDeform": "无变形",
+          "deform": "变形了！",
+          "sizesTitle": "尺寸",
+          "sizesHint": "小于 48 像素使用 SVG 符号；48 到 128 使用 256 的 WebP；更大使用 512 的。",
+          "contextTitle": "使用场景",
+          "contextHint": "Xiaomo 在实际使用场景中的样子。这些是带示例文字的示意，不是真实界面。",
+          "contextReplay": "重播动画",
+          "ctx": {
+            "welcome": {
+              "title": "欢迎",
+              "text": "你好，我在等你。继续学你的词吗？"
+            },
+            "empty": {
+              "title": "空状态",
+              "text": "难词会出现在这里。先练一个再回来。"
+            },
+            "correct": {
+              "title": "答对了",
+              "text": "对！认识的意思是“知道”。"
+            },
+            "wrong": {
+              "title": "答错了",
+              "text": "差一点。那个声调不是第二声。再试一次。"
+            },
+            "hint": {
+              "title": "学习提示",
+              "text": "看左边的部首：它告诉你这个字和什么有关。"
+            },
+            "celebrate": {
+              "title": "庆祝",
+              "text": "连续 7 天！今天的目标已完成。"
+            },
+            "loading": {
+              "title": "加载状态",
+              "text": "正在准备你的复习……"
+            }
+          },
+          "perfTitle": "性能",
+          "perfHint": "检查所有资源是否存在、大小，以及哪些已经下载。",
+          "perfVerify": "检查资源",
+          "perfMeasure": "测量已加载",
+          "perfMissing": "{total} 个资源中缺少 {n} 个。",
+          "perfAllOk": "全部 {total} 个资源都存在。",
+          "perfWeight": "总大小 {size}",
+          "perfDetail": "逐文件详情",
+          "perfLoaded": "打开页面后已下载：{total} 个 Xiaomo 资源，其中 {animated} 个是动画 WebP。",
+          "failTitle": "图片加载失败时",
+          "failText": "这两个故意使用不存在的路径。应留下同样大小的空位，不出现破损图标，并带有无障碍文字。",
+          "failAlt": "无法加载 Xiaomo",
+          "previewRegion": "Xiaomo 预览（可滚动）",
+          "stateTitle": "动态状态",
+          "stateValues": {
+            "static": "静态",
+            "playing": "播放中",
+            "paused": "已暂停（手动）",
+            "reduced": "减少动态效果"
+          },
+          "stateReducedSim": "减少动态效果（模拟）",
+          "stateReducedSystem": "减少动态效果（系统偏好）",
+          "allowHeavy": "允许较重的动画",
+          "allowHeavyHint": "超过 600 KB。未允许时使用轻量替代。",
+          "heavyBlocked": "较重动画未获允许：改为显示{fallback}。",
+          "fallbackStatic": "静态表情",
+          "heavyTag": "较重，特定用途",
+          "pauseManual": "手动暂停",
+          "pauseHint": "CSS 会停在当前位置；WebP 会回到静态表情。与减少动态效果不同。",
+          "sizeRegion": "Xiaomo {size} 像素（可滚动）",
+          "maxDuration": "最长时长",
+          "maxDurationNone": "不限制",
+          "maxDurationHint": "时间到后保持静止。只停止动画；仅在动画播放时计时。"
+        },
+        "exp": {
+          "title": "体验（v0.9）",
+          "hint": "按事件测试小墨的行为：使用真实组件，不改动任何页面。规则来自 design/xiaomo/experience，文字来自 messages/*.json。",
+          "lang": "消息语言",
+          "pinyin": "显示拼音",
+          "role": "角色",
+          "roleStudent": "学生",
+          "roleTeacher": "老师",
+          "reduced": "动效",
+          "reducedSystem": "跟随系统",
+          "reducedReduce": "减弱（模拟）",
+          "reducedNo": "不减弱（模拟）",
+          "context": "场景",
+          "ctxNone": "正常",
+          "ctxPresentation": "共享演示",
+          "ctxAudio": "正在播放音频",
+          "ctxStrokes": "笔画动画中",
+          "saveData": "省流量",
+          "achConfirmed": "成就已确认并可见",
+          "accountStore": "账号持久化可用",
+          "clock": "可控时钟",
+          "clockValue": "{s} 秒",
+          "clockPlus": "+{s} 秒",
+          "newCard": "新卡片",
+          "newPractice": "新练习",
+          "newAchievement": "新成就",
+          "newSession": "新会话",
+          "dismiss": "收起小墨",
+          "ids": "当前范围",
+          "events": "事件",
+          "groupStart": "开始与练习",
+          "groupRatings": "自评（不是对错）",
+          "groupResult": "答案、结果与成就",
+          "groupStates": "状态",
+          "request": "触发",
+          "decision": "决定",
+          "shown": "显示",
+          "hidden": "隐藏",
+          "reasonBlocked": "此场景不显示吉祥物",
+          "reasonRole": "其他角色",
+          "reasonFrequency": "已显示过（频率）",
+          "reasonLower": "已有更高优先级的显示中",
+          "reasonScope": "缺少卡片、练习或成就标识",
+          "noteReduced": "减弱动效：无动画",
+          "noteCooldown": "15 秒冷却：静态姿势",
+          "noteHeavy": "未确认成就的重动画：静态姿势",
+          "noteSave": "省流量：静态姿势",
+          "noteRepeat": "同一实例：不重复",
+          "replaces": "替换 {event}",
+          "degraded": "无持久化：「每账号一次」仅限本次会话",
+          "stageEmpty": "无吉祥物：请选择一个事件。",
+          "log": "记录",
+          "logEmpty": "还没有请求。",
+          "messages": "消息",
+          "contract": "事件契约",
+          "loading": "加载",
+          "loadingElapsed": "已过 {ms} 毫秒",
+          "phaseHidden": "不显示（加载很快）",
+          "phaseAnimated": "动画中",
+          "phaseStatic": "静态（已过 5 秒）",
+          "ratingNote": "学习者自评：小墨不会说「对」或「错」。",
+          "objective": "有客观答案的练习",
+          "reasonObjective": "结果不是客观的（自评）",
+          "greeting": "学生首页问候",
+          "greetingHint": "首页的真实组件：该用户在此设备上第一次进入时才带动画问候（localStorage）；之后保持中性、静止。",
+          "greetingUser": "用户",
+          "greetingEnter": "重新进入",
+          "greetingClear": "清除标记"
+        }
       }
     },
     "frasesStep1": "打开示例课，翻到卡片背面（空格键）。",
@@ -952,5 +1150,136 @@
     "reconnecting": "网络中断，正在重试…",
     "precisionCol": "一次写对的笔画",
     "timeCol": "有效用时"
+  },
+  "XiaomoExperience": {
+    "welcome": {
+      "first": "你好！我们一起学中文吧。"
+    },
+    "home": {
+      "return": "欢迎回来！准备好了就继续吧。"
+    },
+    "practice": {
+      "start": "开始吧！一起学今天的词语。",
+      "hint": "想一想，看看句子里的线索。",
+      "rating": {
+        "unknown": "慢慢来，这个词可以再复习一下。",
+        "hard": "加油！下次再练习这个词。",
+        "good": "很好！继续练习吧。",
+        "easy": "不错！我们继续吧。"
+      },
+      "correct": "答对了！",
+      "incorrect": "这次不对，看看答案再继续。",
+      "complete": "太棒了！你完成了这次练习！"
+    },
+    "word": {
+      "culture": "你知道吗？来了解一下这个词吧。"
+    },
+    "achievement": {
+      "milestone": "真棒！你取得了新的成就。"
+    },
+    "empty": {
+      "student": "还没有可以练习的内容。",
+      "teacher": "创建一节课，开始吧！"
+    },
+    "loading": {
+      "long": "正在准备内容……"
+    },
+    "error": {
+      "recoverable": "操作未完成，请重试。"
+    }
+  },
+  "Ratings": {
+    "unknown": "不会",
+    "hard": "吃力",
+    "good": "不错",
+    "easy": "轻松"
+  },
+  "XiaomoPhrase": {
+    "welcome": {
+      "first": {
+        "hanzi": "你好！",
+        "pinyin": "Nǐ hǎo!"
+      }
+    },
+    "home": {
+      "return": {
+        "hanzi": "欢迎回来！",
+        "pinyin": "Huānyíng huílái!"
+      }
+    },
+    "practice": {
+      "start": {
+        "hanzi": "开始吧！",
+        "pinyin": "Kāishǐ ba!"
+      },
+      "hint": {
+        "hanzi": "想一想。",
+        "pinyin": "Xiǎng yi xiǎng."
+      },
+      "rating": {
+        "unknown": {
+          "hanzi": "慢慢来。",
+          "pinyin": "Mànmàn lái."
+        },
+        "hard": {
+          "hanzi": "加油！",
+          "pinyin": "Jiāyóu!"
+        },
+        "good": {
+          "hanzi": "很好！",
+          "pinyin": "Hěn hǎo!"
+        },
+        "easy": {
+          "hanzi": "不错！",
+          "pinyin": "Búcuò!"
+        }
+      },
+      "correct": {
+        "hanzi": "答对了！",
+        "pinyin": "Dá duì le!"
+      },
+      "incorrect": {
+        "hanzi": "没关系。",
+        "pinyin": "Méi guānxi."
+      },
+      "complete": {
+        "hanzi": "太棒了！",
+        "pinyin": "Tài bàng le!"
+      }
+    },
+    "word": {
+      "culture": {
+        "hanzi": "你知道吗？",
+        "pinyin": "Nǐ zhīdào ma?"
+      }
+    },
+    "achievement": {
+      "milestone": {
+        "hanzi": "真棒！",
+        "pinyin": "Zhēn bàng!"
+      }
+    },
+    "empty": {
+      "student": {
+        "hanzi": "还没有内容。",
+        "pinyin": "Hái méiyǒu nèiróng."
+      },
+      "teacher": {
+        "hanzi": "开始吧！",
+        "pinyin": "Kāishǐ ba!"
+      }
+    },
+    "loading": {
+      "long": {
+        "hanzi": "请稍等。",
+        "pinyin": "Qǐng shāo děng."
+      }
+    },
+    "error": {
+      "recoverable": {
+        "hanzi": "再试一次。",
+        "pinyin": "Zài shì yí cì."
+      }
+    }
   }
 }

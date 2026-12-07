@@ -3,6 +3,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Check } from "lucide-react";
 import { markStudied, recordPracticeEvent } from "@/actions/student";
+import { XiaomoMoment } from "@/components/mascot/XiaomoMoment";
 import { Button, buttonVariants } from "@/components/ui/button";
 import { Link } from "@/i18n/navigation";
 import type { Lesson } from "@/lib/lesson-types";
@@ -151,6 +152,7 @@ export function PairingGame({ lesson, signedIn = false }: { lesson: Lesson; sign
     const slips = cards.filter((c) => mistakes[c.id]);
     return (
       <main className="mx-auto flex w-full max-w-xl flex-1 flex-col items-center justify-center gap-6 px-4 py-16 text-center">
+        <XiaomoMoment event="practice.complete" size={128} />
         <h1 className="text-3xl font-semibold">¡Listo!</h1>
         <p className="text-muted-foreground">
           {firstTry} de {total} a la primera.
@@ -218,6 +220,7 @@ export function PairingGame({ lesson, signedIn = false }: { lesson: Lesson; sign
       </main>
       {done ? (
         <FeedbackPanel
+          xiaomo
           result={isRetry || roundMistakes === 0 ? "right" : "neutral"}
           title={isRetry ? "Repaso de fallos completo" : roundMistakes === 0 ? "¡Ronda sin fallos!" : `Ronda completa · ${round.length - roundSlips} de ${round.length} a la primera`}
           actionLabel={lastRound && (isRetry || !cards.some((c) => mistakes[c.id])) ? "Terminar" : lastRound ? "Repasar los fallos" : "Siguiente ronda"}

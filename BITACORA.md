@@ -1244,3 +1244,234 @@ puntos no es tocable (16 px). Sin migración.
     Claude y había poca memoria libre. Quedó con un bucle que lo reinicia, en el worktree
     `chinese-lesson-local-dev`; lo ideal es correrlo en la terminal propia.
   - Mis chequeos de migraciones dejaron copias de más en `backups/`.
+
+## 2026-12-07 · Xiaomo Lab: validación del componente v0.8
+
+- **Qué:** el Developer Pack v0.8 trae un componente nuevo (`src/components/mascot`, 14 poses,
+  8 animaciones CSS y 9 WebP por fotogramas, SVG bajo 48 px). Antes de usarlo en pantallas se
+  validó en Renshi y se creó el piloto **Xiaomo Lab** en `/lab/xiaomo` (registrado en
+  `src/lib/labs.ts`, textos en es, en y zh): galería, laboratorio de animaciones con
+  reproducir/pausar/reiniciar, configurador con código JSX copiable, tamaños de 16 a 512 px,
+  contextos de uso y pruebas de rendimiento y de imagen rota. Rama `xiaomo-lab`, apilada sobre
+  `xiaomo-v07`.
+- **Problema encontrado y corregido:** el pack traía `Xiaomo.module.css`, pero
+  `next.config.ts` pasa todo `*.css` por el loader de Tailwind como CSS global, así que un CSS
+  Module no genera clases: el componente recibía `undefined`, y ni el halo del modo oscuro ni
+  los movimientos CSS se aplicaban. Se pasó a `Xiaomo.css` global con clases `xiaomo-root` y
+  `xiaomo-image`. Sin dependencias nuevas.
+- **Decisión:** el oficial es `@/components/mascot`. El componente anterior
+  (`src/components/xiaomo.tsx`, en el inicio del alumno y en los estados vacíos) sigue
+  intacto; migrarlo queda pendiente de autorización de Ever.
+- **Probado:** `next build`, `tsc` y `eslint` limpios; 115 pruebas unitarias en verde (incluye
+  un test que vigila que `xiaomo.config.ts` coincida con el manifest); 42 comprobaciones en
+  Chromium con Playwright: hidratación, 14 poses, 17 animaciones, pausa y reinicio, ambos
+  temas (halo solo en oscuro), SVG bajo 48 px y WebP 256/512 sin deformar, movimiento reducido
+  del sistema (no descarga WebP animados), imagen rota (hueco con texto accesible, sin ícono
+  roto), 47 recursos existentes, y sin desborde a 375, 768 y 1280 px.
+- **Peso:** la carga inicial del lab son 17 recursos de Xiaomo y 0 WebP animados (se descargan
+  al reproducir). Los más pesados: `ink-reassemble` 1,2 MB, `organic-idle` 0,98 MB (en bucle) y
+  `ink-transform` 0,63 MB; no son para uso general en pantallas.
+- **NO probado:** celular real, Safari y Firefox (solo Chromium), contraste con herramienta,
+  lector de pantalla, ni el sello 墨 pose por pose. Las 42 comprobaciones están en un script de
+  trabajo, no en el repositorio.
+- **Estado:** rama subida y PR abierto (apilado); sin merge ni despliegue.
+
+## 2026-12-07 · Xiaomo v0.8.1: consolidación técnica
+
+- **Qué:** Ever aprobó las correcciones de v0.8 y pidió consolidar antes de seguir con la UX. Rama
+  `xiaomo-lab`, sin cambiar la identidad gráfica ni ninguna ilustración, SVG o animación aprobada.
+- **Componente único.** El inicio del alumno (`student-home.tsx`) y los estados vacíos (`empty-state.tsx`)
+  pasaron de `src/components/xiaomo.tsx` (v0.4) a `@/components/mascot`, con la misma pose, tamaño y
+  animación. Sin referencias activas, se borró el v0.4, su CSS de `public/` (`motion/xiaomo.css`) y la
+  copia de `design/xiaomo/xiaomo.css`; los keyframes ya no están duplicados. `xiaomo.config.ts` dejó de
+  ser una copia generada: lee `manifest.json`, que es la única fuente de verdad (poses, animaciones,
+  iconos, peso).
+- **Incompatibilidad con CSS Modules (registrada).** `next.config.ts` pasa todo `*.css` por el loader de
+  Tailwind como CSS global, y un `.module.css` no genera clases: el pack original dejaba al componente
+  sin estilos (ni halo oscuro ni movimientos CSS). Solución: `Xiaomo.css` global con clases
+  `xiaomo-root` y `xiaomo-image`, importado por el componente. Sin dependencias nuevas.
+- **Política de animaciones pesadas.** `ink-reassemble` (1,2 MB), `organic-idle` (1 MB, en bucle) e
+  `ink-transform` (0,6 MB) son `usage: "specific"` en el manifest: sin `allowHeavy` no se cargan y se usa
+  su `cssFallback` (`organic-idle` → `float`; los otros dos, la pose estática). Los movimientos continuos
+  van en CSS. Un WebP animado solo se descarga al reproducirse. Un test comprueba que `bytes` y `usage`
+  del manifest coincidan con los archivos.
+- **Compresión evaluada, nada reemplazado.** Con `sharp` (ya instalado) se midieron recompresión,
+  resolución y fotogramas contra los originales. Recomprimir a q75 ahorra 22–24 % con PSNR mínimo de
+  41 dB y es indistinguible a ojo (sobre fondo claro y oscuro, con diferencia amplificada ×8; el sello
+  墨 se conserva), pero es pérdida de generación sobre archivos aprobados y el ahorro es modesto. Bajar a
+  384 o 256 px (−36 a −66 %) se nota (26–32 dB); quitar fotogramas (−55 %) rompe las transiciones rápidas.
+  Resultado completo en `design/xiaomo/OPTIMIZACION.md`; herramienta: `scripts/xiaomo-webp-eval.mjs`.
+- **Accesibilidad.** Pausa manual separada de movimiento reducido: `paused` congela un movimiento CSS y
+  se reanuda; el movimiento reducido (sistema, o `reducedMotion="reduce"` para simularlo en Xiaomo Lab)
+  lo quita y no descarga WebP animados. `data-xiaomo-state` expone `static`, `playing`, `paused` o
+  `reduced`. Revisión: `alt` en todas las imágenes, nombre en todos los botones, etiquetas en los
+  controles y regiones con scroll accesibles por teclado. La revisión encontró un fallo real en el lab
+  (la celda de 128 px desbordaba 2 px y quedaba como región con scroll sin foco); corregido.
+- **Pruebas en el repositorio.** Las 42 comprobaciones del script de trabajo son ahora 17 pruebas de
+  Playwright (proyecto `xiaomo`, `tests/xiaomo/xiaomo-lab.spec.ts`) más los tests unitarios del manifest.
+  Sin rutas temporales: las capturas son adjuntos del informe. Cómo correrlas:
+  `PLAYWRIGHT_PORT=<puerto> npm run test:xiaomo` con el servidor de desarrollo ya levantado.
+- **Probado:** `tsc`, `eslint` y `next build` limpios; 116 pruebas unitarias y 17 de Playwright en verde
+  (Chromium, escritorio, claro y oscuro, movimiento reducido del sistema, imagen rota, tamaños, tres
+  anchos sin desborde).
+- **NO probado:** que las pantallas migradas (inicio del alumno y perfil) se vean igual: requieren sesión
+  de alumno y no se abrieron en navegador; solo se comprobó que compilan y que el componente es el mismo
+  que se prueba en el lab. Tampoco: celular real, Safari, Firefox, lector de pantalla, contraste con
+  herramienta, ni el sello 墨 pose por pose.
+- **Estado:** local en la rama `xiaomo-lab` (sin push ni PR); el commit de v0.8 es `1a5ff39` y v0.8.1 va
+  aparte.
+
+---
+
+## 2026-12-07 — Xiaomo v0.8.1: compresión q75 de los tres WebP pesados
+
+Ever aprobó aplicar q75 a `ink-reassemble`, `ink-transform` y `organic-idle`.
+- **Resultado:** −24 %, −23 % y −22 % (1250→949 KB, 634→487 KB, 978→761 KB). Resolución 512 px,
+  transparencia, fotogramas (29/29/24), duraciones y bucle idénticos; PSNR mínimo 40,8–41,2 dB.
+- **Originales** aprobados en `design/xiaomo/motion-originals/`; producción usa solo la versión q75.
+- **Política:** `allowHeavy` y los `cssFallback` siguen igual. El manifest ganó `originalBytes` y la
+  clasificación «specific» usa el peso original (si no, `ink-transform`, con 487 KB, saldría de la política
+  sin que nadie lo decidiera). Test unitario ajustado y verifica los originales.
+- **Reproducible:** `node scripts/xiaomo-webp-eval.mjs --publish` (procedimiento en `design/xiaomo/OPTIMIZACION.md`).
+- **Estado:** local en `xiaomo-lab`, commit aparte; sin push ni PR. Pruebas: tsc y eslint limpios, 116 unitarias y 17 de Playwright en verde (build no repetido: no cambió código).
+
+---
+
+## 2026-12-07 — Xiaomo v0.9: inventario y sección Experience en Xiaomo Lab
+
+Ever incorporó el Experience Pack v0.9 en `design/xiaomo/experience/` (propuesta de diseño: 17 comportamientos,
+mensajes es/en/zh, reglas de frecuencia y prioridad, prototipo HTML). Etapa 1 y 2; no se integró en pantallas.
+- **Inventario** (`design/xiaomo/experience/INVENTARIO.md`): de los 17 eventos, hay pantalla real para
+  `practice.complete` (cinco «¡Listo!»), `practice.correct/incorrect` (`FeedbackPanel`), `word.culture`,
+  `empty.student` y `home.return`; son parciales `welcome.first`, `practice.start`, las cuatro valoraciones y
+  `empty.teacher`; **no existen** `practice.hint`, `achievement.milestone`, `loading.long` ni `error.recoverable`
+  (no hay pista, logros, `loading.tsx` ni `error.tsx`) y no se crean.
+- **Choques con lo real:** la tarjeta de estudio avanza al valorar (sin sitio para feedback); `recordPracticeEvent`
+  convierte valoración ≥3 en `correct` (lo que el pack prohíbe mostrar); el texto de `practice.incorrect` habla de
+  una pista y un reintento que no existen; hay dos juegos de etiquetas para las valoraciones; el inicio ya anima
+  `greet` en cada visita; no hay persistencia por cuenta; `<Xiaomo>` no tiene tope de duración para `loading`.
+- **Lab:** sección Experience con los 17 comportamientos, mensajes es/en/zh (`createTranslator` sobre
+  `messages/*.json`), cuatro valoraciones, reloj controlado (cooldown de 15 s), prioridad, movimiento reducido,
+  animación pesada (sin red si no corresponde), contextos sin mascota y carga a 800 ms / 5 s. Usa el componente real.
+- **Reglas:** `src/components/mascot/experience.ts` importa el contrato del pack, sin duplicarlo.
+- **Corregido de paso:** a 320 px el Lab v0.8.1 desbordaba 12 px (rejilla sin columna mínima); no lo detectaba
+  la prueba de 375 px.
+- **Probado:** `tsc`, `eslint` (solo el aviso previo), `next build`, 129 unitarias y 29 de Playwright (Chromium).
+- **NO probado:** Firefox, WebKit, Safari y móvil reales, lector de pantalla, contraste con herramienta, zoom 200 %,
+  traducciones chinas con revisión docente, ni pantallas reales (ninguna integrada). La pestaña oculta pausa el
+  movimiento pero no tiene prueba automática.
+- **Estado:** local en `xiaomo-lab`, commit aparte; sin push ni PR.
+
+---
+
+## 2026-12-07 — Xiaomo v0.9: consolidación antes del piloto
+
+Ever aprobó el inventario y el Lab, y pidió siete ajustes (informe completo en `design/xiaomo/experience/CONSOLIDACION.md`).
+- **Valoraciones:** etiquetas unificadas («No la sé · Me costó · Bien · Fácil») en `messages/*.json` → `Ratings`; valores
+  internos, SRS y datos sin tocar.
+- **`recordPracticeEvent`:** analizado, sin modificar. El `outcome` de una autoevaluación es «≥ 3 = correcto» y alimenta el
+  SRS, «Acierto al reconocer» y «palabras que cuestan»; ese «acierto» mezcla autoevaluación con fallos objetivos (rotulado,
+  decisión pendiente de Ever). Xiaomo no lee `outcome`: `practice.correct/incorrect` exigen resultado objetivo.
+- **`maxDuration`** en `<Xiaomo>`: estática al cumplirse, sin cancelar la operación; sin temporizador en reducido ni pausa;
+  limpieza verificada.
+- **Saludo:** animado solo en la primera visita registrada (localStorage por usuario); luego neutral. Sin Supabase.
+- **Mensajes:** `practice.incorrect` sin pistas ni reintentos; frase en chino movida a `messages/zh.json`.
+- **Lab:** franja sticky ya no tapa el foco; probado zoom 200 %/400 %, pestaña oculta y ambos temas.
+- **Probado:** `tsc`, `eslint` (solo el aviso previo), `next build`, 132 unitarias y 38 de Playwright en Chromium.
+- **NO probado:** Firefox y WebKit (no instalados), Safari y celular reales, lector de pantalla, contraste con herramienta,
+  el inicio real del alumno (necesita sesión), las pantallas de tarjetas con las etiquetas nuevas (necesitan sesión),
+  traducciones chinas con revisión docente.
+- **Conflicto de archivos:** el pack sin seguimiento en `chinese-lessons` es idéntico al commit de `xiaomo-lab` (solo local);
+  no se borró nada.
+- **Estado:** local en `xiaomo-lab`, commit aparte; sin push ni PR.
+
+---
+
+## 2026-12-07 — Xiaomo v0.9: WebKit y Firefox
+
+Instalados Firefox y WebKit de Playwright; proyectos `xiaomo-firefox` y `xiaomo-webkit`.
+- **WebKit:** 38 de 38 en verde, más las 38 de Chromium (76 en total). Un solo ajuste de prueba: Playwright no concede
+  permisos de portapapeles en WebKit, así que la lectura del portapapeles solo se comprueba en Chromium.
+- **Firefox:** no arranca en esta máquina (Firefox 157 de Playwright, macOS Darwin 27): «Could not find profile folder»,
+  también fuera del sandbox y con un perfil propio. Las pruebas **no se ejecutaron** en Firefox.
+- **Estado:** local en `xiaomo-lab`, commit aparte; sin push ni PR.
+
+---
+
+## 2026-12-07 — Xiaomo v0.9: piloto en pantallas reales (primera tanda)
+
+Ever aprobó la consolidación e inició el piloto. Alcance: lo que el pack permite sin crear funciones.
+- **`practice.complete`** en las cinco pantallas «¡Listo!» del alumno con `XiaomoMoment` (`src/components/mascot/XiaomoMoment.tsx`):
+  pide el evento al motor de experiencia (uno por pestaña: cooldown de 15 s, movimiento reducido), pinta `<Xiaomo>`
+  con `maxDuration`, es decorativo (alt vacío, `aria-hidden`), reserva 128 px de alto y no añade texto.
+- **Saludo** del inicio: ya hecho en la consolidación (primera visita animada; luego neutral).
+- **Banco de pruebas sin sesión:** `/lab/xiaomo/pilot?p=tarjeta|ficha|parejas|oir|tonos` monta las pantallas reales con la
+  lección de ejemplo y `signedIn = false` (no guarda nada).
+- **Decisiones mías:** 128 px en lugar de los 192 del contrato (que el botón no se vaya fuera de pantalla en 320×568);
+  sin mensaje de Xiaomo (duplicaría «¡Listo!»); la pose celebra también cuando hubo fallos: el mensaje del contrato es
+  «terminaste», no «lo hiciste bien»; si Ever prefiere neutral cuando hay fallos, es un cambio pequeño.
+- **No se tocó:** valoraciones (sin feedback entre tarjetas), correcto/incorrecto, cultura, vacíos docentes, carga, error,
+  logros, pista (no existe).
+- **Probado:** pantalla de resultados de la tarjeta y de la ficha en Chromium (celebra una vez, decorativa, altura fija,
+  movimiento reducido, 320 px, sin WebP animados); revisión visual en claro y oscuro a 390 px.
+- **NO probado:** resultados de parejas, oír y tonos (comparten el componente, pero no los recorrí hasta el final),
+  el flujo real con sesión de alumno, varias prácticas seguidas en la misma pestaña (el cooldown solo está en unitarias),
+  lector de pantalla.
+- **Estado:** local en `xiaomo-lab`, commit aparte; sin push ni PR.
+
+---
+
+## 2026-12-07 — Xiaomo v0.9: piloto, segunda tanda
+
+Ever aprobó la primera tanda (128 px en resultados, sin mensaje duplicado, celebrar la finalización con o sin errores).
+- **Nota cultural:** `word.culture` en `CardBack` (prop `mascot`; solo `study-card`, `student-card` y `word-consult`; la
+  presentación no la pasa). `discovering` a 64 px, `appear`, una vez por tarjeta; si el motor la descarta, no deja hueco
+  (`XiaomoMoment collapse`).
+- **FeedbackPanel:** `practice.correct/incorrect` con `xiaomo` solo en Escuchar, Emparejar y Tonos (`happy`/`encouraging`,
+  64 px, cooldown de 15 s: una animación como mucho cada 15 s). No toca las autoevaluaciones.
+- **Vacíos:** un solo `EmptyState` compartido (antes solo del alumno) y `Empty mascot` en el panel docente. Alumno `neutral`,
+  docente `explaining`, quietos, sin mensaje propio. Vacíos con Xiaomo: perfil del alumno (2, antes `happy`/`encouraging`),
+  «nada que practicar» de `/estudiante`, tonos sin palabras; docente: inicio, lecciones, colección, lección sin palabras.
+  Sin mascota: líneas sueltas dentro de tarjetas y administración.
+- **Banco de pruebas:** `/lab/xiaomo/pilot?p=cultura|vacio-alumno|vacio-docente` y los `FeedbackPanel` reales de `parejas|oir|tonos`.
+- **Sin cambios:** valoraciones, algoritmo, pasos entre tarjetas, carga y error, recursos gráficos.
+- **Probado:** nota cultural (aparece, 64–96 px, quieta con movimiento reducido, no repite), Escuchar (happy/encouraging,
+  como mucho una animación), estados vacíos de alumno y docente; revisión visual en claro y oscuro a 390 px.
+- **NO probado:** Emparejar y Tonos con respuesta (no recorridos), las pantallas reales con sesión (alumno y docente: los
+  vacíos del panel docente, `/estudiante`, perfil y la ficha con nota cultural reales), lector de pantalla.
+- **Estado:** local en `xiaomo-lab`, commit aparte; sin push ni PR.
+
+---
+
+## 2026-12-07 — Xiaomo v0.9: cierre del piloto
+
+Ever cerró el piloto tras dos tandas. `practice.start` se descartó (choca con «anverso: ninguna» y con audio/trazos; no hay
+pantalla de inicio). Carga y error quedan pospuestos (exigen límites de ruta nuevos). Matriz final y pendientes en
+`design/xiaomo/experience/CIERRE-PILOTO.md`.
+- **Estado:** local en `xiaomo-lab` (sin upstream); sin push ni PR; PR #22 abierto.
+
+---
+
+## 2026-12-07 — Xiaomo: PR #22 fusionado, PR #31 abierto
+
+- **#22 (Xiaomo v0.7: iconos vectorizados y animaciones orgánicas) fusionado en `master`.** Estaba apilado con base
+  `xiaomo-v05`; fusionarlo así habría dejado el cambio en esa rama y no en `master`, así que antes se le cambió la base a
+  `master`. Las ramas `xiaomo-v05` y `xiaomo-v07` siguen vivas, sin borrar.
+- **#31 (Xiaomo v0.8–v0.9: componente consolidado, Experience Lab y piloto en pantallas del alumno)** abierto desde
+  `xiaomo-lab` con base cambiada a `master`. **Tiene un conflicto** con `master` (que avanzó con #28 y #29): un solo
+  archivo, `src/app/[locale]/estudiante/page.tsx` (el vacío de `/estudiante` con Xiaomo). Sin resolver todavía.
+- **Pendiente:** resolver ese conflicto (fusionar `master` en `xiaomo-lab` o rebasar) y volver a correr las pruebas antes
+  de fusionar #31; esta entrada está solo en local, sin push.
+
+---
+
+## 2026-12-07 — Xiaomo: #31 al día con `master`
+
+Se fusionó `master` en `xiaomo-lab` (sin conflictos de texto). Una incompatibilidad real: `master` trajo
+`practice-memory.tsx` («Hoy te toca», #30) usando el componente antiguo `@/components/xiaomo` (props `pose`/`motion`), que
+`xiaomo-lab` había unificado en `@/components/mascot`. Se migró a `<Xiaomo expression animation>` con las mismas poses y
+tamaños; el resultado visual es el mismo. Probado tras la fusión: `tsc`, `eslint`, `next build`, 169 unitarias, 46 de
+Playwright en Chromium y 46 en WebKit.
+- **Decisión pendiente:** `master` añadió cuatro ejercicios objetivos con `FeedbackPanel` (`pinyin-game`, `order-game`,
+  `cloze-game`, `choose-game`; `grammar-game` se autocorrige con respuesta modelo, no es objetivo). No llevan la prop
+  `xiaomo`, así que no muestran `practice.correct/incorrect`. No se tocó: es una integración nueva que decide Ever.

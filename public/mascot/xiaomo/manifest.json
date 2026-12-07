@@ -1,5 +1,5 @@
 {
-  "version": "0.7.0",
+  "version": "0.8.1",
   "themeStrategy": "single-transparent-asset-css-halo",
   "assets": {
     "default": {
@@ -150,7 +150,6 @@
   },
   "pending": [],
   "motion": {
-    "stylesheet": "/mascot/xiaomo/motion/xiaomo.css",
     "animations": {
       "float": {
         "expression": "neutral",
@@ -209,9 +208,7 @@
         "technique": "css"
       }
     },
-    "pending": [
-      "organic-motion-visual-review"
-    ],
+    "pending": [],
     "frameAnimations": {
       "blink": {
         "src": "/mascot/xiaomo/motion/webp/blink.webp",
@@ -219,7 +216,9 @@
         "status": "approved",
         "durationMs": 1145,
         "iterations": 1,
-        "technique": "animated-webp"
+        "technique": "animated-webp",
+        "bytes": 89128,
+        "usage": "general"
       },
       "articulated-wave": {
         "src": "/mascot/xiaomo/motion/webp/articulated-wave.webp",
@@ -227,7 +226,9 @@
         "status": "approved",
         "durationMs": 1740,
         "iterations": 1,
-        "technique": "animated-webp"
+        "technique": "animated-webp",
+        "bytes": 331918,
+        "usage": "general"
       },
       "ink-reveal": {
         "src": "/mascot/xiaomo/motion/webp/ink-reveal.webp",
@@ -235,62 +236,87 @@
         "status": "approved",
         "durationMs": 1650,
         "iterations": 1,
-        "technique": "animated-webp"
+        "technique": "animated-webp",
+        "bytes": 280906,
+        "usage": "general"
       },
       "pendant-swing": {
         "src": "/mascot/xiaomo/motion/webp/pendant-swing.webp",
         "fallback": "/mascot/xiaomo/512/default.webp",
-        "status": "prototype",
+        "status": "approved",
         "durationMs": 2160,
         "iterations": 1,
         "technique": "animated-webp",
-        "label": "Balanceo del collar"
+        "label": "Balanceo del collar",
+        "bytes": 310750,
+        "usage": "general"
       },
       "curl-sway": {
         "src": "/mascot/xiaomo/motion/webp/curl-sway.webp",
         "fallback": "/mascot/xiaomo/512/default.webp",
-        "status": "prototype",
+        "status": "approved",
         "durationMs": 2160,
         "iterations": 1,
         "technique": "animated-webp",
-        "label": "Espiral en movimiento"
+        "label": "Espiral en movimiento",
+        "bytes": 438546,
+        "usage": "general"
       },
       "tail-flow": {
         "src": "/mascot/xiaomo/motion/webp/tail-flow.webp",
         "fallback": "/mascot/xiaomo/512/default.webp",
-        "status": "prototype",
+        "status": "approved",
         "durationMs": 2160,
         "iterations": 1,
         "technique": "animated-webp",
-        "label": "Cola fluida"
+        "label": "Cola fluida",
+        "bytes": 362128,
+        "usage": "general"
       },
       "organic-idle": {
         "src": "/mascot/xiaomo/motion/webp/organic-idle.webp",
         "fallback": "/mascot/xiaomo/512/default.webp",
-        "status": "prototype",
+        "status": "approved",
         "durationMs": 2160,
         "iterations": "infinite",
         "technique": "animated-webp",
-        "label": "Flotación orgánica"
+        "label": "Flotación orgánica",
+        "bytes": 779354,
+        "originalBytes": 1001724,
+        "usage": "specific",
+        "cssFallback": "float"
       },
       "ink-transform": {
         "src": "/mascot/xiaomo/motion/webp/ink-transform.webp",
         "fallback": "/mascot/xiaomo/512/default.webp",
-        "status": "prototype",
+        "status": "approved",
         "durationMs": 2400,
         "iterations": 1,
         "technique": "animated-webp",
-        "label": "Transformación en tinta"
+        "label": "Transformación en tinta",
+        "bytes": 498842,
+        "originalBytes": 649168,
+        "usage": "specific",
+        "cssFallback": null
       },
       "ink-reassemble": {
         "src": "/mascot/xiaomo/motion/webp/ink-reassemble.webp",
         "fallback": "/mascot/xiaomo/512/default.webp",
-        "status": "prototype",
+        "status": "approved",
         "durationMs": 2400,
         "iterations": 1,
         "technique": "animated-webp",
-        "label": "Dispersión y reconstrucción"
+        "label": "Dispersión y reconstrucción",
+        "bytes": 971964,
+        "originalBytes": 1279626,
+        "usage": "specific",
+        "cssFallback": null
       }
+    },
+    "policy": {
+      "continuous": "Para movimientos continuos usar CSS (float, breathe, loading, rest).",
+      "specific": "Los WebP con usage \"specific\" pesaban más de 600 KB originalmente (originalBytes, aprobados en design/xiaomo/motion-originals/): no se cargan sin allowHeavy. Sin permiso, el componente usa cssFallback (o la pose estática si es null).",
+      "lazy": "Un WebP animado solo se descarga cuando se reproduce."
     }
   },
   "icon": {
@@ -326,6 +352,6 @@
     "hanzi": "approved by user",
     "svg": "approved by user",
     "previousFrameAnimations": "approved by user",
-    "organicMotion": "pending visual review"
+    "organicMotion": "approved by user"
   }
 }

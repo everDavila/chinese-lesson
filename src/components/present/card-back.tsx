@@ -1,5 +1,6 @@
 "use client";
 
+import { XiaomoMoment } from "@/components/mascot/XiaomoMoment";
 import { useId, useState } from "react";
 import { Popover } from "@base-ui/react/popover";
 import { ChevronDown, Languages, Type, Volume2, X } from "lucide-react";
@@ -342,6 +343,8 @@ type CardBackProps = {
   /** Ids de las frases favoritas del alumno con cuenta; sin esto no hay corazón en las frases. */
   favoriteSentences?: string[];
   footer?: React.ReactNode;
+  /** Xiaomo junto a la nota cultural cuando el alumno la abre. Solo en pantallas del alumno; nunca en la presentación. */
+  mascot?: boolean;
 };
 
 type Detail = "nuance" | "uses" | "culture";
@@ -376,7 +379,7 @@ function DetailDisclosure({
   );
 }
 
-export function CardBack({ item, showPinyin, showTranslations, sentenceMode = "zh", lang, noteTerms, favoriteSentences, footer }: CardBackProps) {
+export function CardBack({ item, showPinyin, showTranslations, sentenceMode = "zh", lang, noteTerms, favoriteSentences, footer, mascot = false }: CardBackProps) {
   // En un radical el matiz lleva los ejemplos: se muestra abierto.
   const [detail, setDetail] = useState<Detail | null>(item.word.senses[item.senseIndex]?.category === "radical" ? "nuance" : null);
   const labels = studentLabels(lang);
@@ -532,7 +535,10 @@ export function CardBack({ item, showPinyin, showTranslations, sentenceMode = "z
                 )}
                 {word.culturalNote && (
                   <DetailDisclosure label={labels.culturalNote} open={detail === "culture"} onToggle={() => setDetail(detail === "culture" ? null : "culture")}>
-                    <Highlighted text={word.culturalNote[lang]} keyword={word.hanzi} small noteTerms={noteTerms} lang={lang} labels={labels} />
+                    <div className="flex items-start gap-3">
+                      {mascot && <XiaomoMoment event="word.culture" scope={{ cardId: item.senseId ?? `${word.hanzi}:${senseIndex}` }} size={64} collapse className="shrink-0" />}
+                      <div className="min-w-0 flex-1"><Highlighted text={word.culturalNote[lang]} keyword={word.hanzi} small noteTerms={noteTerms} lang={lang} labels={labels} /></div>
+                    </div>
                   </DetailDisclosure>
                 )}
               </div>

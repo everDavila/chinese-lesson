@@ -1,7 +1,6 @@
 @import "tailwindcss";
 @import "tw-animate-css";
 @import "shadcn/tailwind.css";
-@import "../../public/mascot/xiaomo/motion/xiaomo.css";
 
 @custom-variant dark (&:is(.dark *));
 

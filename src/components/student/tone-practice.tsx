@@ -3,6 +3,9 @@
 import { useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
 import { ArrowLeft, Volume2, VolumeX } from "lucide-react";
 import { recordSessionTime } from "@/actions/student";
+import { Xiaomo } from "@/components/mascot";
+import { EXPERIENCE_EVENTS } from "@/components/mascot/experience";
+import { XiaomoMoment } from "@/components/mascot/XiaomoMoment";
 import { Button, buttonVariants } from "@/components/ui/button";
 import { Link } from "@/i18n/navigation";
 import type { Lesson } from "@/lib/lesson-types";
@@ -63,6 +66,7 @@ export function TonePractice({ lesson, signedIn = false }: { lesson: Lesson; sig
   if (!item) {
     return (
       <main className="mx-auto flex w-full max-w-xl flex-1 flex-col items-center justify-center gap-4 px-4 py-16 text-center">
+        <Xiaomo expression={EXPERIENCE_EVENTS["empty.student"].expression} size={96} />
         <h1 className="text-2xl font-semibold">No hay palabras para tonos aquí</h1>
         <p className="text-muted-foreground">Se saltan las que cambian de tono al hablar (como 你好 o 不是) y las de más de cuatro sílabas. Elige otra fuente.</p>
         <Link href="/estudiante" className={cn(buttonVariants())}>Elegir otra práctica</Link>
@@ -117,6 +121,7 @@ export function TonePractice({ lesson, signedIn = false }: { lesson: Lesson; sig
     const total = items.length;
     return (
       <main className="mx-auto flex w-full max-w-xl flex-1 flex-col items-center justify-center gap-6 px-4 py-16 text-center">
+        <XiaomoMoment event="practice.complete" size={128} />
         <h1 className="text-3xl font-semibold">¡Listo!</h1>
         <p className="text-muted-foreground">
           {total - firstMisses.length} de {total} con todos los tonos bien a la primera.
@@ -211,6 +216,7 @@ export function TonePractice({ lesson, signedIn = false }: { lesson: Lesson; sig
       </main>
       {checked ? (
         <FeedbackPanel
+          xiaomo
           result={allRight(grade) ? "right" : "wrong"}
           title={allRight(grade) ? "¡Bien!" : `${grade.filter(Boolean).length} de ${grade.length} sílabas bien`}
           actionLabel={index === count - 1 ? "Terminar" : "Siguiente palabra"}

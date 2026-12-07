@@ -1,0 +1,539 @@
+import { expect, test, type Page } from "@playwright/test";
+
+// Xiaomo Lab · sección Experience (pack v0.9), con el componente real en Chromium.
+//   PLAYWRIGHT_PORT=3030 npm run test:xiaomo
+// Las reglas finas (frecuencia, prioridad, cooldown) están en tests/unit/xiaomo-experience.test.ts;
+// aquí se comprueba que el laboratorio las muestra bien y que lo que se pinta y se descarga es lo correcto.
+
+const SECTION = "[aria-labelledby=xiaomo-exp]";
+const STAGE = `${SECTION} [data-xiaomo-experience]`;
+const EVENTS = [
+  "welcome.first", "home.return", "practice.start", "practice.hint", "practice.rating.unknown", "practice.rating.hard",
+  "practice.rating.good", "practice.rating.easy", "practice.correct", "practice.incorrect", "word.culture", "practice.complete",
+  "achievement.milestone", "empty.student", "empty.teacher", "loading.long", "error.recoverable",
+];
+
+async function open(page: Page, path = "/es/lab/xiaomo") {
+  const requests: string[] = [];
+  const errors: string[] = [];
+  page.on("request", (r) => requests.push(r.url()));
+  page.on("pageerror", (e) => errors.push(e.message));
+  await page.goto(path, { waitUntil: "networkidle" });
+  if (!path.includes("/pilot")) await page.locator(SECTION).scrollIntoViewIfNeeded();
+  return { requests, errors };
+}
+const ev = (page: Page, id: string) => page.locator(`${SECTION} button[data-event="${id}"]`);
+const stage = (page: Page) => page.locator(STAGE);
+const control = (page: Page, name: string) => page.locator(`${SECTION} [data-control="${name}"]`);
+const tick = (page: Page, ms: number) => page.locator(`${SECTION} [data-tick="${ms}"]`).click();
+const heavyRequests = (r: string[]) => r.filter((u) => /\/motion\/webp\/(ink-reassemble|ink-transform|organic-idle)\.webp/.test(u));
+
+test.describe("Xiaomo Lab · Experience", () => {
+  test("los 17 comportamientos existen y cada uno se muestra con el componente real", async ({ page }) => {
+    const { errors } = await open(page);
+    await expect(page.locator(`${SECTION} button[data-event]`)).toHaveCount(17);
+    await control(page, "motion").selectOption("reduce"); // solo se comprueba qué se muestra, no el movimiento
+    for (const id of EVENTS) {
+      await page.getByRole("button", { name: "Sesión nueva" }).click();
+      await control(page, "role").selectOption(id === "empty.teacher" ? "teacher" : "student");
+      await ev(page, id).click();
+      await expect(stage(page), id).toHaveAttribute("data-event", id);
+      await expect(stage(page).locator(".xiaomo-root img"), id).toHaveCount(1);
+      await expect(stage(page).locator("[data-message]"), id).not.toBeEmpty();
+      await expect(stage(page).locator("[data-phrase] [lang=zh-Hans]"), id).toContainText(/\p{Script=Han}/u);
+    }
+    expect(errors).toEqual([]);
+  });
+
+  test("mensajes en español, inglés y chino, con lang y pinyin según la preferencia", async ({ page }) => {
+    await open(page);
+    await ev(page, "practice.complete").click();
+    const msg = stage(page).locator("[data-message]");
+    await expect(msg).toHaveText("¡Terminaste esta práctica!");
+    await expect(msg).toHaveAttribute("lang", "es");
+    await control(page, "lang").selectOption("en");
+    await expect(msg).toHaveText("You finished this practice!");
+    await expect(msg).toHaveAttribute("lang", "en");
+    await control(page, "lang").selectOption("zh");
+    await expect(msg).toHaveText("太棒了！你完成了这次练习！");
+    await expect(msg).toHaveAttribute("lang", "zh-Hans");
+    const phrase = stage(page).locator("[data-phrase]");
+    await expect(phrase).toContainText("Tài bàng le!");
+    await page.getByLabel("Mostrar pinyin").uncheck();
+    await expect(phrase).not.toContainText("Tài bàng le!");
+    await expect(phrase).toContainText("太棒了！");
+    // La cuadrícula de mensajes cubre los 17 en el idioma elegido, sin claves sin traducir.
+    const all = await page.locator(`${SECTION} [data-messages] li span:nth-child(2)`).allTextContents();
+    expect(all).toHaveLength(17);
+    for (const m of all) expect(m).not.toMatch(/XiaomoExperience|^[a-z]+\.[a-z.]+$/);
+  });
+
+  test("cuatro valoraciones: autoevaluación, sin «correcto» ni «incorrecto»", async ({ page }) => {
+    await open(page);
+    await expect(page.locator(`${SECTION} [data-rating-note]`)).toContainText("no dice «correcto» ni «incorrecto»");
+    const expected = [["No la sé", "unknown"], ["Me costó", "hard"], ["Bien", "good"], ["Fácil", "easy"]];
+    for (const [label, key] of expected) {
+      await page.getByRole("button", { name: "Sesión nueva" }).click();
+      await page.getByRole("group", { name: /Autovaloración/ }).getByRole("button", { name: label, exact: true }).click();
+      await expect(stage(page)).toHaveAttribute("data-event", `practice.rating.${key}`);
+      await expect(stage(page).locator("[data-message]")).not.toHaveText(/correct|incorrect|error/i);
+      await expect(stage(page)).toHaveAttribute("data-animation", "none");
+    }
+  });
+
+  test("frecuencia, cooldown con reloj controlado y prioridad", async ({ page }) => {
+    await open(page);
+    const log = page.locator(`${SECTION} [data-log]`);
+    await ev(page, "practice.correct").click();
+    await expect(stage(page)).toHaveAttribute("data-animation", "jump");
+    await page.getByRole("button", { name: "Tarjeta nueva" }).click();
+    await tick(page, 5000);
+    await ev(page, "practice.correct").click();
+    await expect(stage(page)).toHaveAttribute("data-animation", "none");
+    await expect(log).toContainText("cooldown de 15 s");
+    await page.getByRole("button", { name: "Tarjeta nueva" }).click();
+    await tick(page, 15000);
+    await ev(page, "practice.correct").click();
+    await expect(stage(page)).toHaveAttribute("data-animation", "jump");
+    // Misma tarjeta, tras retirarla: ya se mostró.
+    await page.getByRole("button", { name: "Retirar a Xiaomo" }).click();
+    await ev(page, "practice.correct").click();
+    await expect(log).toContainText("ya se mostró (frecuencia)");
+    await expect(stage(page)).toHaveAttribute("data-xiaomo-experience", "empty");
+    // Prioridad: un error recuperable reemplaza a la celebración; lo de menor prioridad no.
+    await ev(page, "practice.complete").click();
+    await ev(page, "home.return").click();
+    await expect(stage(page)).toHaveAttribute("data-event", "practice.complete");
+    await expect(log).toContainText("otra de mayor prioridad está visible");
+    await ev(page, "error.recoverable").click();
+    await expect(stage(page)).toHaveAttribute("data-event", "error.recoverable");
+    await expect(log).toContainText("reemplaza a practice.complete");
+  });
+
+  test("sin persistencia por cuenta, «una vez por cuenta» se limita a la sesión y lo dice", async ({ page }) => {
+    await open(page);
+    await control(page, "persist").uncheck();
+    await ev(page, "welcome.first").click();
+    await expect(page.locator(`${SECTION} [data-log]`)).toContainText("sin persistencia");
+    await page.getByRole("button", { name: "Sesión nueva" }).click();
+    await ev(page, "welcome.first").click();
+    await expect(stage(page)).toHaveAttribute("data-event", "welcome.first");
+  });
+
+  test("movimiento reducido: sin animación y sin descargar WebP animados", async ({ page }) => {
+    const { requests } = await open(page);
+    await control(page, "motion").selectOption("reduce");
+    await control(page, "achConfirmed").check();
+    for (const id of ["welcome.first", "practice.complete", "achievement.milestone"]) {
+      await ev(page, id).click();
+      await expect(stage(page)).toHaveAttribute("data-animation", "none");
+      await expect(stage(page).locator(".xiaomo-image")).not.toHaveAttribute("data-motion", /.+/);
+    }
+    expect(requests.filter((u) => /\/motion\/webp\//.test(u))).toEqual([]);
+  });
+
+  test("animación pesada: ni precarga ni descarga sin logro confirmado; con logro, solo esa", async ({ page }) => {
+    const { requests } = await open(page);
+    await control(page, "motion").selectOption("no-preference");
+    await ev(page, "achievement.milestone").click();
+    await expect(stage(page)).toHaveAttribute("data-animation", "none");
+    await expect(stage(page)).toHaveAttribute("data-heavy", "false");
+    expect(heavyRequests(requests)).toEqual([]);
+    // Ahorro de datos: aunque el logro esté confirmado.
+    await page.getByRole("button", { name: "Logro nuevo" }).click();
+    await control(page, "achConfirmed").check();
+    await control(page, "saveData").check();
+    await ev(page, "achievement.milestone").click();
+    await expect(stage(page)).toHaveAttribute("data-animation", "none");
+    expect(heavyRequests(requests)).toEqual([]);
+    // Condiciones cumplidas: se descarga exactamente la del logro.
+    await control(page, "saveData").uncheck();
+    await page.getByRole("button", { name: "Logro nuevo" }).click();
+    await tick(page, 15000);
+    await ev(page, "achievement.milestone").click();
+    await expect(stage(page)).toHaveAttribute("data-animation", "ink-reassemble");
+    await expect(stage(page)).toHaveAttribute("data-heavy", "true");
+    await expect.poll(() => heavyRequests(requests).length).toBeGreaterThan(0);
+    expect(new Set(heavyRequests(requests).map((u) => u.split("/").pop()))).toEqual(new Set(["ink-reassemble.webp"]));
+  });
+
+  test("contextos sin mascota: presentación, audio y trazos", async ({ page }) => {
+    await open(page);
+    for (const [value, label] of [["presentation", "Presentación"], ["audio", "Audio"], ["strokes", "Trazos"]]) {
+      await control(page, "blocked").selectOption(value);
+      for (const id of ["practice.complete", "error.recoverable", "practice.start"]) {
+        await ev(page, id).click();
+        await expect(stage(page), `${value}/${id}`).toHaveAttribute("data-xiaomo-experience", "empty");
+        await expect(stage(page).locator(".xiaomo-root")).toHaveCount(0);
+        await expect(stage(page).locator("[data-empty]")).toContainText("contexto sin mascota");
+      }
+      void label;
+    }
+    await control(page, "blocked").selectOption("none");
+    await ev(page, "practice.complete").click();
+    await expect(stage(page).locator(".xiaomo-root")).toHaveCount(1);
+  });
+
+  test("carga: nada antes de 800 ms, animada, y estática a los 5 s", async ({ page }) => {
+    await open(page);
+    await control(page, "motion").selectOption("no-preference");
+    await page.locator(`${SECTION} [data-load="500"]`).click();
+    await expect(stage(page)).toHaveAttribute("data-xiaomo-experience", "empty");
+    await page.locator(`${SECTION} [data-load="900"]`).click();
+    await expect(stage(page)).toHaveAttribute("data-animation", "loading");
+    await page.locator(`${SECTION} [data-load="6000"]`).click();
+    await expect(stage(page)).toHaveAttribute("data-animation", "none");
+    await expect(stage(page)).toHaveAttribute("data-event", "loading.long");
+    await expect(stage(page).locator("[data-message]")).toHaveText("Preparando el contenido…");
+  });
+
+  test("una mascota máxima, espacio reservado y sin desborde ni saltos de layout", async ({ page }, info) => {
+    await open(page);
+    await control(page, "motion").selectOption("reduce");
+    const box = async () => (await stage(page).boundingBox())!;
+    const before = await box();
+    await ev(page, "practice.complete").click();
+    const big = await box();
+    await ev(page, "error.recoverable").click();
+    expect(await page.locator(`${STAGE} .xiaomo-root`).count()).toBe(1);
+    const small = await box();
+    expect(big.height, "el contenedor no cambia de alto al pasar de 192 a 64 px").toBe(small.height);
+    expect(before.height).toBe(big.height);
+    for (const width of [320, 768, 1280]) {
+      await page.setViewportSize({ width, height: 800 });
+      const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
+      expect(overflow, `${width}px`).toBeLessThanOrEqual(0);
+    }
+    await info.attach("experience", { body: await page.screenshot({ fullPage: false }), contentType: "image/png" });
+  });
+
+  test("accesibilidad: imagen decorativa, un solo estado anunciado y teclado", async ({ page }) => {
+    await open(page);
+    await ev(page, "practice.complete").click();
+    await expect(stage(page).locator("img")).toHaveAttribute("alt", "");
+    await expect(stage(page).locator("[role=status]")).toHaveCount(1);
+    await page.getByRole("button", { name: "Retirar a Xiaomo" }).click();
+    await ev(page, "practice.start").focus();
+    await expect(ev(page, "practice.start")).toBeFocused();
+    await page.keyboard.press("Enter");
+    await expect(stage(page)).toHaveAttribute("data-event", "practice.start");
+    await expect(page.locator(`${SECTION} h2#xiaomo-exp`)).toBeVisible();
+  });
+
+  test("tema oscuro: el halo lo pone el CSS del componente, no un activo distinto", async ({ page }) => {
+    await open(page);
+    await page.emulateMedia({ colorScheme: "dark" });
+    await ev(page, "practice.complete").click();
+    const src = () => page.locator(`${STAGE} img`).evaluate((e) => (e as HTMLImageElement).currentSrc);
+    await expect.poll(src).toMatch(/\/mascot\/xiaomo\//);
+    expect(await src()).not.toMatch(/dark/);
+  });
+
+  test("incorrecto sin pistas ni reintentos, y no sale sin resultado objetivo", async ({ page }) => {
+    await open(page);
+    await ev(page, "practice.incorrect").click();
+    await expect(stage(page).locator("[data-message]")).toHaveText("No era esa. Mira la respuesta y sigue.");
+    await page.getByRole("button", { name: "Retirar a Xiaomo" }).click();
+    await control(page, "objective").uncheck();
+    for (const id of ["practice.correct", "practice.incorrect"]) {
+      await ev(page, id).click();
+      await expect(stage(page)).toHaveAttribute("data-xiaomo-experience", "empty");
+      await expect(stage(page).locator("[data-empty]")).toContainText("no es objetivo");
+    }
+    await page.getByRole("group", { name: /Autovaloración/ }).getByRole("button", { name: "Bien", exact: true }).click();
+    await expect(stage(page)).toHaveAttribute("data-event", "practice.rating.good");
+  });
+
+  test("pestaña oculta: se congela el movimiento y se reanuda al volver", async ({ page }) => {
+    await open(page);
+    await page.emulateMedia({ reducedMotion: "no-preference" });
+    await control(page, "motion").selectOption("no-preference");
+    await page.locator(`${SECTION} [data-load="900"]`).click();
+    const root = stage(page).locator(".xiaomo-root");
+    await expect(root).toHaveAttribute("data-xiaomo-state", "playing");
+    const hide = (hidden: boolean) => page.evaluate((h) => {
+      Object.defineProperty(document, "hidden", { configurable: true, get: () => h });
+      document.dispatchEvent(new Event("visibilitychange"));
+    }, hidden);
+    await hide(true);
+    await expect(root).toHaveAttribute("data-xiaomo-state", "paused");
+    await hide(false);
+    await expect(root).toHaveAttribute("data-xiaomo-state", "playing");
+  });
+
+  test("zoom al 200 % (640 px) y 400 % (320 px): sin desborde y con los controles a la vista", async ({ page }) => {
+    await open(page);
+    for (const width of [640, 320]) {
+      await page.setViewportSize({ width, height: 400 });
+      expect(await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth), `${width}px`).toBeLessThanOrEqual(0);
+      const outside = await page.locator(`${SECTION} button[data-event]`).evaluateAll((els, w) => els.filter((e) => e.getBoundingClientRect().right > w + 1).length, width);
+      expect(outside, `${width}px: botones fuera de pantalla`).toBe(0);
+    }
+    await ev(page, "practice.complete").scrollIntoViewIfNeeded();
+    await ev(page, "practice.complete").click();
+    await expect(stage(page).locator("[data-message]")).toBeVisible();
+  });
+
+  test("la franja del laboratorio no tapa lo que recibe el foco", async ({ page }) => {
+    await open(page);
+    await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight));
+    await ev(page, "welcome.first").focus();
+    const [banner, el] = await Promise.all([
+      page.locator("[role=note]").first().boundingBox(),
+      ev(page, "welcome.first").boundingBox(),
+    ]);
+    expect(el!.y, "el botón enfocado queda bajo la franja, no tapado").toBeGreaterThanOrEqual(banner!.y + banner!.height - 1);
+    expect(await page.evaluate(() => getComputedStyle(document.documentElement).scrollPaddingTop)).not.toBe("auto");
+  });
+
+  test("saludo del inicio: animado solo en la primera visita por usuario, luego neutral y quieto", async ({ page }) => {
+    await open(page);
+    await page.emulateMedia({ reducedMotion: "no-preference" });
+    await page.evaluate(() => localStorage.clear()); // la carga anterior ya había registrado la primera visita
+    await page.reload({ waitUntil: "networkidle" });
+    const lab = page.locator("[data-greeting-lab]");
+    const root = lab.locator(".xiaomo-root");
+    const img = root.locator("img");
+    await expect(root).toHaveAttribute("data-xiaomo-state", "playing");
+    await expect(img).toHaveAttribute("data-motion", "greet");
+    expect(await page.evaluate(() => Object.keys(localStorage).filter((k) => k.startsWith("renshi:alumno:saludo:v1:")))).toEqual(["renshi:alumno:saludo:v1:lab-a"]);
+    // Volver a entrar: neutral y sin movimiento.
+    await lab.locator("[data-greeting-enter]").click();
+    await expect(root).toHaveAttribute("data-xiaomo-state", "static");
+    await expect(img).not.toHaveAttribute("data-motion", /.+/);
+    await expect(img).toHaveAttribute("src", /\/neutral\./);
+    // Otro usuario del mismo dispositivo: su primera visita.
+    await lab.locator("[data-control=greeting-user]").selectOption("lab-b");
+    await expect(img).toHaveAttribute("data-motion", "greet");
+    // Recargar la página no vuelve a saludar al usuario A.
+    await page.reload({ waitUntil: "networkidle" });
+    await expect(page.locator("[data-greeting-lab] .xiaomo-root")).toHaveAttribute("data-xiaomo-state", "static");
+    // Sin marca, vuelve a ser primera visita.
+    await page.locator("[data-greeting-clear]").click();
+    await expect(page.locator("[data-greeting-lab] img")).toHaveAttribute("data-motion", "greet");
+  });
+});
+
+// maxDuration (prop de <Xiaomo>): probado con el configurador del Lab y un reloj falso.
+test.describe("Xiaomo · maxDuration", () => {
+  const preview = (page: Page) => page.locator("[data-testid=xiaomo-preview] .xiaomo-root");
+  const cfg = (page: Page, name: string) => page.locator("[aria-labelledby=xiaomo-config]").getByRole("button", { name, exact: true });
+  const configure = async (page: Page, o: { animation?: string; ms?: number }) => {
+    await page.locator(`${CONFIG_SEL}`).nth(1).selectOption(o.animation ?? "loading");
+    await page.getByTestId("xiaomo-max-duration").selectOption(String(o.ms ?? 1000));
+  };
+  const CONFIG_SEL = "[aria-labelledby=xiaomo-config] select";
+
+  test("al cumplirse queda estática, y reiniciar vuelve a mover", async ({ page }) => {
+    await page.clock.install();
+    await open(page);
+    await page.emulateMedia({ reducedMotion: "no-preference" });
+    await configure(page, {});
+    await expect(preview(page)).toHaveAttribute("data-xiaomo-state", "playing");
+    await page.clock.runFor(900);
+    await expect(preview(page)).toHaveAttribute("data-xiaomo-state", "playing");
+    await page.clock.runFor(200);
+    await expect(preview(page)).toHaveAttribute("data-xiaomo-state", "static");
+    await expect(preview(page).locator("img")).not.toHaveAttribute("data-motion", /.+/);
+    await cfg(page, "Reiniciar").click();
+    await expect(preview(page)).toHaveAttribute("data-xiaomo-state", "playing");
+  });
+
+  test("movimiento reducido: sin temporizador y sin cambio de estado", async ({ page }) => {
+    await page.clock.install();
+    await open(page);
+    await configure(page, {});
+    await cfg(page, "Reducido (simulado)").click();
+    await expect(preview(page)).toHaveAttribute("data-xiaomo-state", "reduced");
+    await page.clock.runFor(3000);
+    await expect(preview(page)).toHaveAttribute("data-xiaomo-state", "reduced");
+  });
+
+  test("en pausa no corre el tiempo; al reanudar cuenta de nuevo", async ({ page }) => {
+    await page.clock.install();
+    await open(page);
+    await page.emulateMedia({ reducedMotion: "no-preference" });
+    await configure(page, {});
+    await cfg(page, "Pausar").click();
+    await expect(preview(page)).toHaveAttribute("data-xiaomo-state", "paused");
+    await page.clock.runFor(3000);
+    await expect(preview(page)).toHaveAttribute("data-xiaomo-state", "paused");
+    await cfg(page, "Reproducir").click();
+    await expect(preview(page)).toHaveAttribute("data-xiaomo-state", "playing");
+    await page.clock.runFor(1100);
+    await expect(preview(page)).toHaveAttribute("data-xiaomo-state", "static");
+  });
+
+  test("no deja temporizadores vivos al cambiar de estado ni al desmontar", async ({ page }) => {
+    const errors: string[] = [];
+    page.on("pageerror", (e) => errors.push(e.message));
+    await page.addInitScript(() => {
+      const live = new Map<unknown, number>();
+      const st = window.setTimeout.bind(window), ct = window.clearTimeout.bind(window);
+      window.setTimeout = ((fn: TimerHandler, ms?: number, ...a: unknown[]) => {
+        const id = st((...x: unknown[]) => { live.delete(id); (fn as (...a: unknown[]) => void)(...x); }, ms, ...a);
+        if (ms === 1000 || ms === 5000) live.set(id, ms);
+        return id;
+      }) as typeof window.setTimeout;
+      window.clearTimeout = ((id?: number) => { live.delete(id); ct(id); }) as typeof window.clearTimeout;
+      (window as unknown as { __live: () => number[] }).__live = () => [...live.values()];
+    });
+    await open(page);
+    await page.emulateMedia({ reducedMotion: "no-preference" });
+    const live = () => page.evaluate(() => (window as unknown as { __live: () => number[] }).__live().filter((ms) => ms === 1000).length);
+    expect(await live()).toBe(0);
+    await configure(page, {});
+    await expect.poll(live).toBe(1);
+    await configure(page, { animation: "none" });
+    await expect.poll(live, "cambiar la animación limpia el temporizador").toBe(0);
+    await configure(page, {});
+    await expect.poll(live).toBe(1);
+    await cfg(page, "Reducido (simulado)").click();
+    await expect.poll(live, "movimiento reducido").toBe(0);
+    await cfg(page, "Según el sistema").click();
+    await expect.poll(live).toBe(1);
+    await cfg(page, "Pausar").click();
+    await expect.poll(live, "pausa").toBe(0);
+    // Desmontar: la mascota del escenario de Experience (5 s) se retira antes de cumplirse.
+    const five = () => page.evaluate(() => (window as unknown as { __live: () => number[] }).__live().filter((ms) => ms === 5000).length);
+    await control(page, "motion").selectOption("no-preference");
+    await page.locator(`${SECTION} [data-load="900"]`).click();
+    await expect.poll(five).toBe(1);
+    await page.getByRole("button", { name: "Retirar a Xiaomo" }).click();
+    await expect.poll(five, "desmontar").toBe(0);
+    expect(errors).toEqual([]);
+  });
+});
+
+// Piloto: pantalla de resultados real (practice.complete) en /lab/xiaomo/pilot, con la lección de ejemplo y sin sesión.
+test.describe("Piloto · pantalla de resultados", () => {
+  const PILOT = "/es/lab/xiaomo/pilot";
+  const moment = (page: Page) => page.locator("[data-xiaomo-moment]");
+
+  async function finishCard(page: Page) {
+    for (let i = 0; i < 40 && !(await page.getByRole("heading", { name: "¡Listo!" }).isVisible()); i++) {
+      const show = page.getByRole("button", { name: "Mostrar respuesta" });
+      if (await show.isVisible()) await show.click();
+      else await page.getByRole("group", { name: /Qué tal la recordabas/ }).getByRole("button", { name: "Bien", exact: true }).click();
+    }
+    await expect(page.getByRole("heading", { name: "¡Listo!" })).toBeVisible();
+  }
+  async function finishSheet(page: Page) {
+    for (let i = 0; i < 40 && !(await page.getByRole("heading", { name: "¡Listo!" }).isVisible()); i++) {
+      await page.getByRole("button", { name: /Siguiente|Terminar|Seguir|Continuar|Listo/ }).last().click();
+    }
+    await expect(page.getByRole("heading", { name: "¡Listo!" })).toBeVisible();
+  }
+
+  test("tarjeta de estudio: al terminar, Xiaomo celebra una vez, decorativo y sin mover el botón", async ({ page }) => {
+    const { requests, errors } = await open(page, `${PILOT}?p=tarjeta`);
+    await expect(moment(page)).toHaveCount(0); // mientras se estudia no hay mascota
+    await finishCard(page);
+    const m = moment(page);
+    await expect(m).toHaveAttribute("data-xiaomo-moment", "practice.complete");
+    await expect(m).toHaveAttribute("aria-hidden", "true");
+    await expect(m.locator("img")).toHaveAttribute("alt", "");
+    await expect(m.locator(".xiaomo-root")).toHaveAttribute("data-xiaomo-state", "playing");
+    await expect(m.locator("img")).toHaveAttribute("data-motion", "celebrate");
+    expect((await m.boundingBox())!.height).toBe(128);
+    await expect(page.getByRole("link", { name: "Elegir otra práctica" })).toBeVisible();
+    expect(requests.filter((u) => /\/motion\/webp\//.test(u))).toEqual([]);
+    expect(errors).toEqual([]);
+  });
+
+  test("con movimiento reducido: la pose queda quieta", async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    await open(page, `${PILOT}?p=tarjeta`);
+    await finishCard(page);
+    await expect(moment(page).locator(".xiaomo-root")).toHaveAttribute("data-xiaomo-state", /static|reduced/);
+    await expect(moment(page).locator("img")).not.toHaveAttribute("data-motion", /.+/);
+  });
+
+  test("320 px: el botón de seguir sigue a la vista y no hay desborde", async ({ page }) => {
+    await page.setViewportSize({ width: 320, height: 568 });
+    await open(page, `${PILOT}?p=tarjeta`);
+    await finishCard(page);
+    const link = page.getByRole("link", { name: "Elegir otra práctica" });
+    await link.scrollIntoViewIfNeeded();
+    await expect(link).toBeInViewport();
+    expect(await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)).toBeLessThanOrEqual(0);
+  });
+
+  test("ficha de palabras nuevas: misma pantalla de resultados con Xiaomo", async ({ page }) => {
+    await open(page, `${PILOT}?p=ficha`);
+    await finishSheet(page);
+    await expect(moment(page)).toHaveAttribute("data-xiaomo-moment", "practice.complete");
+  });
+});
+
+// Piloto, segunda tanda: nota cultural, FeedbackPanel y estados vacíos con los componentes reales.
+test.describe("Piloto · nota cultural, respuestas objetivas y estados vacíos", () => {
+  const PILOT = "/es/lab/xiaomo/pilot";
+  const moment = (page: Page) => page.locator("[data-xiaomo-moment]");
+
+  test("nota cultural: Xiaomo (discovering) aparece al abrirla, discreta, y no repite en esa tarjeta", async ({ page }) => {
+    const { requests } = await open(page, `${PILOT}?p=cultura`);
+    await expect(moment(page)).toHaveCount(0);
+    const open_ = page.getByRole("button", { name: "Nota cultural" });
+    await open_.click();
+    const m = moment(page);
+    await expect(m).toHaveAttribute("data-xiaomo-moment", "word.culture");
+    await expect(m.locator("img")).toHaveAttribute("src", /discovering/);
+    await expect(m.locator("img")).toHaveAttribute("data-motion", "appear");
+    const box = (await m.boundingBox())!;
+    expect(box.height).toBeGreaterThanOrEqual(64);
+    expect(box.height).toBeLessThanOrEqual(96);
+    await expect(page.getByText(/Nota cultural de ejemplo|\S{10,}/).first()).toBeVisible();
+    // Cerrar y volver a abrir: la misma tarjeta no repite la mascota ni deja hueco.
+    await open_.click();
+    await open_.click();
+    await expect(moment(page)).toHaveCount(0);
+    expect(requests.filter((u) => /\/motion\/webp\//.test(u))).toEqual([]);
+  });
+
+  test("nota cultural con movimiento reducido: aparece quieta", async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    await open(page, `${PILOT}?p=cultura`);
+    await page.getByRole("button", { name: "Nota cultural" }).click();
+    await expect(moment(page).locator("img")).toHaveAttribute("src", /discovering/);
+    await expect(moment(page).locator("img")).not.toHaveAttribute("data-motion", /.+/);
+  });
+
+  test("escuchar (objetivo): happy al acertar, encouraging al fallar, y como mucho una animación en 15 s", async ({ page }) => {
+    await open(page, `${PILOT}?p=oir`);
+    const seen: string[] = [];
+    let animated = 0;
+    for (let i = 0; i < 10; i++) {
+      await page.locator("main ul button").first().click();
+      const m = moment(page);
+      await expect(m).toHaveCount(1);
+      const ev = (await m.getAttribute("data-xiaomo-moment"))!;
+      seen.push(ev);
+      await expect(m.locator("img")).toHaveAttribute("src", ev === "practice.correct" ? /happy/ : /encouraging/);
+      if (await m.locator("img").getAttribute("data-motion")) animated++;
+      expect((await m.boundingBox())!.height).toBe(64);
+      await expect(page.getByRole("status").getByRole("button").last()).toBeVisible();
+      await page.getByRole("status").getByRole("button").last().click();
+      if (await page.getByRole("heading", { name: "¡Listo!" }).isVisible()) break;
+    }
+    expect(seen.length).toBeGreaterThan(1);
+    for (const ev of seen) expect(["practice.correct", "practice.incorrect"]).toContain(ev);
+    expect(animated, "el cooldown de 15 s evita la animación después de cada respuesta").toBeLessThanOrEqual(1);
+  });
+
+  test("estados vacíos: neutral para el alumno y explaining para el docente, quietos y con una sola mascota", async ({ page }) => {
+    await open(page, `${PILOT}?p=vacio-alumno`);
+    let box = page.locator("[data-empty-state=student]");
+    await expect(box.locator(".xiaomo-root")).toHaveCount(1);
+    await expect(box.locator("img")).toHaveAttribute("src", /neutral/);
+    await expect(box.locator("img")).not.toHaveAttribute("data-motion", /.+/);
+    await expect(box.locator(".xiaomo-root")).toHaveAttribute("data-xiaomo-state", "static");
+    await page.goto(`${PILOT}?p=vacio-docente`, { waitUntil: "networkidle" });
+    box = page.locator("[data-empty-state=teacher]");
+    await expect(box.locator(".xiaomo-root")).toHaveCount(1);
+    await expect(box.locator("img")).toHaveAttribute("src", /explaining/);
+    await expect(box.locator("img")).not.toHaveAttribute("data-motion", /.+/);
+    await expect(page.locator("main .xiaomo-root")).toHaveCount(1);
+  });
+});
+

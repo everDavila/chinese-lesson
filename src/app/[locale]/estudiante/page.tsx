@@ -25,6 +25,8 @@ import { DEFAULT_AMOUNT, PRACTICE_AMOUNTS, parseAmount, parseExercise, parseExer
 import { getBookmarkIds, getLevelProgress, getSentenceBookmarkIds } from "@/lib/student-progress";
 import { listFrequencyBlocks, listRadicalBlocks, getLexicon, listThemesWithProgress, planPractice } from "@/lib/student-practice";
 import { getDueWords, getStudentStats } from "@/lib/student-stats";
+import { Xiaomo } from "@/components/mascot";
+import { EXPERIENCE_EVENTS } from "@/components/mascot/experience";
 
 // Práctica del alumno. Sin parámetros: elige ejercicio, cantidad y fuente
 // (nivel HSK o tema del sistema). Con ?fuente=hsk-1&n=20&ejercicio=tarjeta
@@ -70,6 +72,7 @@ async function Practice({
   const empty = (title: string, text: string) =>
     shell(
       <main className="mx-auto flex w-full max-w-3xl flex-1 flex-col items-center justify-center gap-4 px-4 py-16 text-center">
+        <Xiaomo expression={EXPERIENCE_EVENTS["empty.student"].expression} size={96} />
         <h1 className="text-2xl font-semibold">{title}</h1>
         <p className="text-muted-foreground">{text}</p>
         <Link href="/estudiante" className="text-primary hover:underline">{t("pickBack")}</Link>

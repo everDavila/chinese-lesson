@@ -23,6 +23,14 @@ export type Lab = {
 // Textos en messages/*.json → Lab.items.<slug>.{title,summary,history}.
 const REGISTRY: Lab[] = [
   {
+    slug: "xiaomo",
+    history: [
+      { date: "2026-12-07", id: "start" },
+      { date: "2026-12-07", id: "v081" },
+      { date: "2026-12-07", id: "v09" },
+    ],
+  },
+  {
     slug: "emparejar",
     usedIn: "/estudiante",
     history: [

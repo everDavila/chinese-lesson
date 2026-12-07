@@ -51,16 +51,81 @@ sello 墨.
   pose.
 - Modo oscuro: halo cálido solo con CSS `drop-shadow()` (respeta la silueta y
   la transparencia; `box-shadow` no sirve). Nada de halo en modo claro.
-- Componente: `<Xiaomo pose="thinking" size={96} motion="float" alt="" />` en
-  [src/components/xiaomo.tsx](src/components/xiaomo.tsx). Las poses y los
-  movimientos salen del manifest (v0.4: 14 poses, 8 movimientos CSS). Sin
-  `motion` es estática; `alt` vacío si es decorativa, texto si comunica un
-  estado. Bucles solo en carga o bienvenida breve. El CSS está en
-  `public/mascot/xiaomo/motion/xiaomo.css`, importado en `globals.css`. No
-  alterar pantallas existentes sin autorización de Ever.
+- Componente único (v0.8.1): `import { Xiaomo } from "@/components/mascot"` →
+  `<Xiaomo expression="thinking" animation="breathe" size={96} />`. Es la **única**
+  implementación (el v0.4, `src/components/xiaomo.tsx`, se migró y se borró). La
+  única fuente de verdad es `public/mascot/xiaomo/manifest.json`: poses, animaciones,
+  iconos y peso; `xiaomo.config.ts` solo lo lee, no lo copia. Por defecto es estático,
+  decorativo (`alt` vacío) y de carga diferida; `eager` solo si hace falta ya.
+  - Tamaños: bajo 48 px usa el SVG (favicon a 16 px; sin expresiones ni movimiento);
+    de 48 a 128, WebP de 256; por encima, el de 512.
+  - Animaciones: 8 CSS (cualquier pose) y 9 WebP por fotogramas (pose fija: `blink`
+    usa `neutral`, el resto `default`; con otra pose se ve estática). No mezclar dos.
+  - **Política de peso.** Los movimientos continuos van en **CSS** (`float`,
+    `breathe`, `loading`, `rest`). Los WebP que originalmente pesaban más de 600 KB
+    (`usage: "specific"`: `ink-reassemble`, `organic-idle` e `ink-transform`; en
+    producción van comprimidos a q75, ~0,5–1 MB, y su peso original queda en
+    `originalBytes`) son para usos puntuales: sin `allowHeavy` el componente no los carga y
+    usa su `cssFallback` (`organic-idle` → `float`; los otros dos, la pose estática).
+    Un WebP animado solo se descarga cuando se reproduce, nunca de forma anticipada.
+    Un test comprueba que `bytes` y `usage` del manifest coincidan con los archivos.
+  - **Pausa manual ≠ movimiento reducido.** `paused`: en CSS congela el movimiento
+    donde está y se reanuda; en WebP vuelve a la pose estática. Movimiento reducido
+    (preferencia del sistema o `reducedMotion="reduce"`, que sirve para simularlo):
+    no hay animación y nunca se descargan WebP animados. `data-xiaomo-state` dice
+    cuál es: `static`, `playing`, `paused` o `reduced`. `replayKey` reinicia.
+  - Tema: con `theme="auto"` lee la clase `dark` de `html` (next-themes). El halo es
+    solo para WebP; el SVG oscuro ya trae su contraste.
+  - Fallo de carga: recurso estático de respaldo; si también falla, un hueco del
+    mismo tamaño con texto accesible si hay `alt`.
+  - **Estilos: CSS global, no CSS Modules.** `next.config.ts` pasa todo `*.css` por el
+    loader de Tailwind y un `.module.css` no genera clases (el pack traía
+    `Xiaomo.module.css`; el componente recibía `undefined` y no se aplicaban ni el
+    halo ni los movimientos). Se usa `Xiaomo.css`, importado por el componente, con
+    clases `xiaomo-root` y `xiaomo-image`. Los keyframes viven solo ahí.
+  - Banco de pruebas: **Xiaomo Lab**, `/lab/xiaomo`. Pruebas automáticas:
+    `PLAYWRIGHT_PORT=<puerto> npm run test:xiaomo` (servidor de desarrollo ya
+    levantado; Chromium; sin base de datos ni sesión) y `npm run test:unit`.
+  - **Experience (v0.9, solo en Xiaomo Lab por ahora).** Reglas de cuándo y cómo aparece
+    Xiaomo por evento: `src/components/mascot/experience.ts` (lógica pura, reloj y
+    persistencia inyectados). Importa el contrato `design/xiaomo/experience/xiaomo-behaviors.json`
+    sin copiarlo; los textos viven en `messages/*.json` → `XiaomoExperience`. Ninguna pantalla
+    real lo usa todavía; el inventario de qué existe y qué no está en
+    `design/xiaomo/experience/INVENTARIO.md`. No crear eventos, logros ni flujos solo para
+    justificar a Xiaomo.
+  - **`maxDuration`** (ms, opcional): al cumplirse, la mascota queda estática; no cancela
+    nada de la pantalla; corre solo mientras se mueve (ni con movimiento reducido ni en pausa).
+    **Valoraciones:** etiquetas «No la sé · Me costó · Bien · Fácil» en `messages/*.json` →
+    `Ratings` (hook `useRatingLabel`); los valores 1–4 y el SRS no cambian. Una autoevaluación
+    nunca dispara `practice.correct/incorrect` (exigen `objectiveResult`). **Saludo del inicio:**
+    animado solo en la primera visita registrada (localStorage por usuario, sin Supabase);
+    después `neutral` quieta. Informe: `design/xiaomo/experience/CONSOLIDACION.md`.
+  - **Piloto v0.9 (en pantallas reales):** (1) saludo del inicio (`StudentGreeting`); (2) `practice.complete`
+    en las cinco pantallas «¡Listo!» (`study-card`, `study-sheet`, `pairing-game`, `listening-game`,
+    `tone-practice`) con `<XiaomoMoment event="practice.complete" size={128} />`: decorativo, sin texto
+    extra, alto reservado, motor compartido por pestaña (cooldown de 15 s). Banco de pruebas sin sesión:
+    `/lab/xiaomo/pilot?p=tarjeta|ficha|parejas|oir|tonos`. No hay más comportamientos en pantallas.
+  - **Piloto, segunda tanda:** `word.culture` dentro de la nota cultural de `CardBack` (prop
+    `mascot`, solo pantallas del alumno; nunca en la presentación): `discovering` 64 px, `appear`,
+    una vez por tarjeta. `practice.correct/incorrect` en `FeedbackPanel` (prop `xiaomo`, solo Escuchar,
+    Emparejar y Tonos): `happy`/`encouraging` 64 px, cooldown de 15 s; nunca con las autoevaluaciones.
+    Estados vacíos: un solo `EmptyState` (`src/components/empty-state.tsx`; `role` alumno → `neutral`,
+    docente → `explaining`, quietos, sin mensaje propio) y `Empty mascot` en el panel docente. Banco
+    de pruebas: `?p=cultura|vacio-alumno|vacio-docente` y los `FeedbackPanel` de `parejas|oir|tonos`.
+  - Otros motores: `npx playwright install firefox webkit` (una vez), luego
+    `npm run test:xiaomo:webkit` / `:firefox`. WebKit pasa las 38. En esta máquina
+    (macOS Darwin 27, Firefox 157 de Playwright) Firefox no arranca: «Could not find
+    profile folder», también sin sandbox y con perfil propio; no es un fallo de las pruebas.
+  - Originales de los tres WebP pesados: `design/xiaomo/motion-originals/` (no se
+    editan); `public/` lleva la versión q75. Reproducir: `node scripts/xiaomo-webp-eval.mjs
+    --publish` (parte siempre del original; aborta si cambia resolución, fotogramas,
+    duraciones, bucle, alfa o PSNR mín. < 40 dB). Sin `--publish` solo evalúa variantes.
+    Detalle en `design/xiaomo/OPTIMIZACION.md`.
+- No alterar pantallas existentes ni el logo/favicon principal sin autorización
+  de Ever.
 - Implementación: WebP optimizado; respetar proporción y transparencia (sin
   estirar, recortar ni más filtros que el halo anterior); un único componente
-  `Xiaomo` centralizado y reutilizable; respetar `prefers-reduced-motion`;
+  `Xiaomo` centralizado y reutilizable (el oficial); respetar `prefers-reduced-motion`;
   **nada de mascotas provisionales ni emojis en su lugar**.
 - UX: onboarding, estados vacíos, feedback de aprendizaje, ayuda contextual y
   logros. Sin uso decorativo gratuito. Nunca compite con los caracteres chinos
@@ -113,6 +178,8 @@ una tarea, commitea, sube la rama y actualiza solo tu fila de trabajo.
   `npm run x -- y --dev` pierde `--dev`.
 - Playwright usa `PLAYWRIGHT_PORT` (3000 por defecto); cada agente toma un
   puerto distinto.
+- Xiaomo Lab: `PLAYWRIGHT_PORT=3030 npm run test:xiaomo` (proyecto `xiaomo`, un
+  solo escritorio; las capturas salen como adjuntos del informe).
 
 ## Convenciones
 

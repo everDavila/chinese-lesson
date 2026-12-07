@@ -453,7 +453,7 @@ export function CollectionScreen({
           })}
         </ol>
       ) : (
-        <Empty>{t("noLessons")}</Empty>
+        <Empty mascot>{t("noLessons")}</Empty>
       )}
       {confirmDialog}
     </ManageShell>

@@ -8,6 +8,7 @@ import { CardBack } from "@/components/present/card-back";
 import { SentencePinyinToggle } from "./sentence-pinyin-toggle";
 import { HskBadge } from "./hsk-badge";
 import { BookmarkButton } from "./bookmark-button";
+import { useRatingLabel } from "./rating-labels";
 import { RatingDot } from "./rating-dot";
 import { ToneCurves } from "./tone-curves";
 import { ToneText } from "./tone-text";
@@ -28,11 +29,11 @@ import { StrokeCells, type CellsProgress, type StrokeCellsHandle } from "./strok
 // el dispositivo. Frente = practicar los trazos; al valorar gira al reverso.
 // Texto solo en español mientras sea piloto (como /lab/escritura).
 
-const RATINGS: { value: Rating; label: string; tone: string }[] = [
-  { value: 1, label: "Aún no la sé", tone: "bg-rating-1" },
-  { value: 2, label: "Difícil", tone: "bg-rating-2" },
-  { value: 3, label: "Bien", tone: "bg-rating-3" },
-  { value: 4, label: "Lo sé", tone: "bg-rating-4" },
+const RATINGS: { value: Rating; tone: string }[] = [
+  { value: 1, tone: "bg-rating-1" },
+  { value: 2, tone: "bg-rating-2" },
+  { value: 3, tone: "bg-rating-3" },
+  { value: 4, tone: "bg-rating-4" },
 ];
 
 const MODES: { value: Prefs["mode"]; label: string }[] = [
@@ -78,6 +79,7 @@ type Pending = { key: string; senseId: string; progress: CellsProgress; guide: b
  * queda el avance local, como en el piloto.
  */
 export function StudentCard({ lesson: fullLesson, signedIn = false, bookmarked = [], favoriteSentences }: { lesson: Lesson; signedIn?: boolean; bookmarked?: string[]; favoriteSentences?: string[] }) {
+  const ratingLabel = useRatingLabel();
   const prefs = useSyncExternalStore(prefsStore.subscribe, prefsStore.snapshot, prefsStore.serverSnapshot);
   const progress = useSyncExternalStore(progressStore.subscribe, progressStore.snapshot, progressStore.serverSnapshot);
   const cells = useRef<StrokeCellsHandle>(null);
@@ -269,7 +271,7 @@ export function StudentCard({ lesson: fullLesson, signedIn = false, bookmarked =
                     <span
                       className={cn("size-3 shrink-0 rounded-full", RATINGS[record.rating - 1].tone)}
                       role="img"
-                      aria-label={`Última valoración: ${RATINGS[record.rating - 1].label}`}
+                      aria-label={`Última valoración: ${ratingLabel(record.rating)}`}
                     />
                   )}
                 </button>
@@ -442,14 +444,14 @@ export function StudentCard({ lesson: fullLesson, signedIn = false, bookmarked =
                         key={r.value}
                         type="button"
                         onClick={() => rate(r.value)}
-                        aria-label={`${r.label}${suggested === r.value ? " (sugerida)" : ""}`}
+                        aria-label={`${ratingLabel(r.value)}${suggested === r.value ? " (sugerida)" : ""}`}
                         className={cn(
                           "flex min-w-24 items-center justify-center gap-2 rounded-xl border-2 px-3 py-2.5 text-sm font-medium transition-colors hover:bg-muted",
                           suggested === r.value ? "border-primary" : "border-border",
                         )}
                       >
                         <RatingDot value={r.value} tone={r.tone} />
-                        {r.label}
+                        {ratingLabel(r.value)}
                       </button>
                     ))}
                   </div>
@@ -475,7 +477,7 @@ export function StudentCard({ lesson: fullLesson, signedIn = false, bookmarked =
         ) : (
           <div className="min-h-0 flex-1">
             <SentencePinyinToggle />
-            <CardBack key={itemKey} item={item} showPinyin={prefs.sentencePinyin} showTranslations lang="es" noteTerms={lesson.noteTerms} favoriteSentences={signedIn ? favoriteSentences : undefined} />
+            <CardBack mascot key={itemKey} item={item} showPinyin={prefs.sentencePinyin} showTranslations lang="es" noteTerms={lesson.noteTerms} favoriteSentences={signedIn ? favoriteSentences : undefined} />
           </div>
         )}
       </main>

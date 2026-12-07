@@ -343,7 +343,7 @@ export function LessonEditor({
               })}
             </ol>
           ) : (
-            <Empty>{t("emptyLesson")}</Empty>
+            <Empty mascot>{t("emptyLesson")}</Empty>
           )}
           {markedIds.length > 0 && (
             <div className="sticky bottom-4 z-20 flex flex-wrap items-center gap-2 rounded-xl border border-border bg-popover p-3 text-popover-foreground shadow-lg">

@@ -6,6 +6,7 @@ import { markKnown, recordPracticeEvent } from "@/actions/student";
 import { CardBack } from "@/components/present/card-back";
 import { SentencePinyinToggle } from "./sentence-pinyin-toggle";
 import { CardFront } from "@/components/present/card-front";
+import { XiaomoMoment } from "@/components/mascot/XiaomoMoment";
 import { Button, buttonVariants } from "@/components/ui/button";
 import { Link } from "@/i18n/navigation";
 import type { Lesson } from "@/lib/lesson-types";
@@ -13,6 +14,7 @@ import { speakChinese } from "@/lib/speech";
 import { cn } from "@/lib/utils";
 import { HskBadge } from "./hsk-badge";
 import { BookmarkButton } from "./bookmark-button";
+import { useRatingLabel } from "./rating-labels";
 import { RatingDot } from "./rating-dot";
 import { prefsStore, type Rating } from "./student-store";
 import { clock, usePracticeClock } from "./use-practice-clock";
@@ -22,14 +24,15 @@ import { clock, usePracticeClock } from "./use-practice-clock";
 // Es la habilidad «recognize»; escribir con el dedo es otro ejercicio
 // (StudentCard). Texto en español mientras sea piloto, como la otra tarjeta.
 
-const RATINGS: { value: Rating; label: string; tone: string }[] = [
-  { value: 1, label: "Aún no la sé", tone: "bg-rating-1" },
-  { value: 2, label: "Difícil", tone: "bg-rating-2" },
-  { value: 3, label: "Bien", tone: "bg-rating-3" },
-  { value: 4, label: "Lo sé", tone: "bg-rating-4" },
+const RATINGS: { value: Rating; tone: string }[] = [
+  { value: 1, tone: "bg-rating-1" },
+  { value: 2, tone: "bg-rating-2" },
+  { value: 3, tone: "bg-rating-3" },
+  { value: 4, tone: "bg-rating-4" },
 ];
 
 export function StudyCard({ lesson, signedIn = false, bookmarked = [], favoriteSentences }: { lesson: Lesson; signedIn?: boolean; bookmarked?: string[]; favoriteSentences?: string[] }) {
+  const ratingLabel = useRatingLabel();
   const prefs = useSyncExternalStore(prefsStore.subscribe, prefsStore.snapshot, prefsStore.serverSnapshot);
   const [index, setIndex] = useState(0);
   const [side, setSide] = useState<"front" | "back">("front");
@@ -119,12 +122,13 @@ export function StudyCard({ lesson, signedIn = false, bookmarked = [], favoriteS
     const total = counts.reduce((a, b) => a + b, 0);
     return (
       <main className="mx-auto flex w-full max-w-xl flex-1 flex-col items-center justify-center gap-6 px-4 py-16 text-center">
+        <XiaomoMoment event="practice.complete" size={128} />
         <h1 className="text-3xl font-semibold">¡Listo!</h1>
         <p className="text-muted-foreground">Estudiaste {total} {total === 1 ? "palabra" : "palabras"}. Lo que te costó volverá pronto; lo que te salió fácil, más adelante.</p>
         <ul className="flex flex-wrap justify-center gap-3" aria-label="Cómo te fue">
           {RATINGS.map((r) => (
             <li key={r.value} className="flex items-center gap-2 rounded-xl border border-border px-3 py-2 text-sm">
-              <span className={cn("size-3 rounded-full", r.tone)} aria-hidden /> {r.label}: <strong className="tabular-nums">{counts[r.value - 1]}</strong>
+              <span className={cn("size-3 rounded-full", r.tone)} aria-hidden /> {ratingLabel(r.value)}: <strong className="tabular-nums">{counts[r.value - 1]}</strong>
             </li>
           ))}
         </ul>
@@ -150,7 +154,7 @@ export function StudyCard({ lesson, signedIn = false, bookmarked = [], favoriteS
               className="flex flex-col items-center justify-center gap-1 rounded-xl border-2 border-border px-2 py-2.5 text-sm font-medium transition-colors hover:bg-muted focus-visible:ring-2 focus-visible:ring-ring sm:flex-row sm:gap-2 sm:px-3"
             >
               <RatingDot value={r.value} tone={r.tone} />
-              {r.label}
+              {ratingLabel(r.value)}
               <kbd className="hidden text-xs text-muted-foreground sm:inline" aria-hidden>{r.value}</kbd>
             </button>
           ))}
@@ -215,7 +219,7 @@ export function StudyCard({ lesson, signedIn = false, bookmarked = [], favoriteS
           <>
             <div className="min-h-0 flex-1">
               <SentencePinyinToggle />
-              <CardBack key={item.senseId ?? index} item={item} showPinyin={prefs.sentencePinyin} showTranslations={false} lang="es" noteTerms={lesson.noteTerms} favoriteSentences={signedIn ? favoriteSentences : undefined} />
+              <CardBack mascot key={item.senseId ?? index} item={item} showPinyin={prefs.sentencePinyin} showTranslations={false} lang="es" noteTerms={lesson.noteTerms} favoriteSentences={signedIn ? favoriteSentences : undefined} />
             </div>
             {ratingBar}
           </>

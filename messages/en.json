@@ -633,6 +633,204 @@
           "start": "First pilot: front with stroke cells (guided, unguided or random), a 1–4 rating and the full card on the back. Progress is saved only on this device.",
           "app": "Stroke practice and rating move to Practice as “Write”; progress is now saved to the account."
         }
+      },
+      "xiaomo": {
+        "title": "Xiaomo Lab",
+        "summary": "Test bench for Xiaomo, the mascot: poses, animations, sizes, themes and load errors.",
+        "body": "Pilot to try the Xiaomo component (pack v0.8) before using it on screens: 14 expressions, 17 animations, sizes from 16 to 512 px, light and dark theme, reduced motion and error cases. It changes no Renshi screen.",
+        "history": {
+          "start": "First version: gallery, animation lab, configurator with JSX code, size, context and performance tests.",
+          "v081": "Version 0.8.1: single component, heavy-animation policy, reduced-motion simulation and automated tests.",
+          "v09": "Version 0.9 (testing): Experience section with the 17 behaviours, frequency and priority rules, and mascot-free contexts."
+        },
+        "ui": {
+          "end": "End of the Xiaomo tests.",
+          "configTitle": "Configurator",
+          "configHint": "Pick pose, animation, size and theme; the JSX code is generated next to it. The theme switches the whole page, the same one Renshi uses.",
+          "previewAlt": "Xiaomo preview",
+          "renderedAs": "Rendered as",
+          "renderedIcon": "SVG symbol",
+          "renderedFrame": "Frame-by-frame animated WebP",
+          "renderedCss": "Static WebP + CSS animation",
+          "renderedStatic": "Static WebP",
+          "source": "File",
+          "natural": "Natural size",
+          "shown": "Displayed size",
+          "incompatible": "This animation has the “{pose}” pose baked in: with another pose it is shown static.",
+          "expression": "Expression",
+          "auto": "Automatic (the animation's own)",
+          "animation": "Animation",
+          "none": "None (static)",
+          "typeCss": "CSS",
+          "typeFrames": "Frame-by-frame WebP",
+          "size": "Size",
+          "theme": "Theme",
+          "themeLight": "Light",
+          "themeDark": "Dark",
+          "themeNote": "Switches the page's real theme.",
+          "motion": "Motion",
+          "motionNormal": "Follow the system",
+          "motionReduced": "Reduced (simulated)",
+          "systemMotion": "System preference (reduced motion): {value}",
+          "yes": "yes",
+          "no": "no",
+          "play": "Play",
+          "pause": "Pause",
+          "restart": "Restart",
+          "jsx": "JSX code",
+          "copy": "Copy",
+          "copied": "Copied",
+          "galleryTitle": "Expression gallery",
+          "galleryHint": "The {n} expressions in the manifest, with their name and technical id.",
+          "gallerySelected": "Selected:",
+          "labTitle": "Animation lab",
+          "labHint": "{n} animations: {css} CSS and {frames} frame-by-frame WebP. They start paused: an animated WebP is only downloaded when played. Heavy ones (over 600 KB) only load with permission.",
+          "typeCssShort": "CSS",
+          "typeFramesShort": "Frame WebP",
+          "compatAll": "Works with all 14 expressions",
+          "compatFixed": "Only with “{pose}”; with another pose it shows static",
+          "loop": "loops",
+          "once": "once",
+          "noDeform": "Not distorted",
+          "deform": "Distorted!",
+          "sizesTitle": "Sizes",
+          "sizesHint": "Below 48 px the component uses the SVG symbol; from 48 to 128, the 256 WebP; above that, the 512 one.",
+          "contextTitle": "Usage contexts",
+          "contextHint": "How Xiaomo would look where it would be used. These are mock-ups with sample text, not real screens.",
+          "contextReplay": "Replay animations",
+          "ctx": {
+            "welcome": {
+              "title": "Welcome",
+              "text": "Hi, I was waiting for you. Shall we continue with your words?"
+            },
+            "empty": {
+              "title": "Empty state",
+              "text": "Your hard words will show up here. Practise one and come back."
+            },
+            "correct": {
+              "title": "Correct answer",
+              "text": "That's it! 认识 means “to know”."
+            },
+            "wrong": {
+              "title": "Wrong answer",
+              "text": "Close. That tone isn't the second one. Try again."
+            },
+            "hint": {
+              "title": "Learning hint",
+              "text": "Look at the radical on the left: it tells you what the character is about."
+            },
+            "celebrate": {
+              "title": "Celebration",
+              "text": "7-day streak! You've already hit today's goal."
+            },
+            "loading": {
+              "title": "Loading state",
+              "text": "Getting your review ready…"
+            }
+          },
+          "perfTitle": "Performance",
+          "perfHint": "Checks that every resource exists, how much it weighs and which ones have already been downloaded.",
+          "perfVerify": "Verify resources",
+          "perfMeasure": "Measure what loaded",
+          "perfMissing": "{n} of {total} resources are missing.",
+          "perfAllOk": "All {total} resources exist.",
+          "perfWeight": "total weight {size}",
+          "perfDetail": "Per-file detail",
+          "perfLoaded": "Downloaded since you opened the page: {total} Xiaomo resources, {animated} of them animated WebP.",
+          "failTitle": "When an image fails",
+          "failText": "These two use a path that deliberately doesn't exist. They should leave a same-size gap, no broken icon, with accessible text.",
+          "failAlt": "Xiaomo could not be loaded",
+          "previewRegion": "Xiaomo preview (scrollable)",
+          "stateTitle": "Motion state",
+          "stateValues": {
+            "static": "Static",
+            "playing": "Playing",
+            "paused": "Paused (manual)",
+            "reduced": "Reduced motion"
+          },
+          "stateReducedSim": "Reduced motion (simulated)",
+          "stateReducedSystem": "Reduced motion (system preference)",
+          "allowHeavy": "Allow heavy animations",
+          "allowHeavyHint": "Over 600 KB. Without permission a light alternative is used.",
+          "heavyBlocked": "Heavy animation without permission: {fallback} is shown instead.",
+          "fallbackStatic": "a static pose",
+          "heavyTag": "heavy, specific use",
+          "pauseManual": "Manual pause",
+          "pauseHint": "With CSS it freezes the motion where it is; with WebP it goes back to the static pose. Not the same as reduced motion.",
+          "sizeRegion": "Xiaomo at {size} px (scrollable)",
+          "maxDuration": "Maximum duration",
+          "maxDurationNone": "No limit",
+          "maxDurationHint": "When it ends, it stays still. It only stops the animation; it runs only while moving."
+        },
+        "exp": {
+          "title": "Experience (v0.9)",
+          "hint": "Xiaomo's behaviour per event, using the real component and touching no screen. Rules come from design/xiaomo/experience; texts come from messages/*.json.",
+          "lang": "Message language",
+          "pinyin": "Show pinyin",
+          "role": "Role",
+          "roleStudent": "Student",
+          "roleTeacher": "Teacher",
+          "reduced": "Motion",
+          "reducedSystem": "Follow the system",
+          "reducedReduce": "Reduced (simulated)",
+          "reducedNo": "Not reduced (simulated)",
+          "context": "Context",
+          "ctxNone": "Normal",
+          "ctxPresentation": "Shared presentation",
+          "ctxAudio": "Audio playing",
+          "ctxStrokes": "Strokes animating",
+          "saveData": "Data saver",
+          "achConfirmed": "Achievement confirmed and visible",
+          "accountStore": "Account persistence available",
+          "clock": "Controlled clock",
+          "clockValue": "{s} s",
+          "clockPlus": "+{s} s",
+          "newCard": "New card",
+          "newPractice": "New practice",
+          "newAchievement": "New achievement",
+          "newSession": "New session",
+          "dismiss": "Dismiss Xiaomo",
+          "ids": "Current scope",
+          "events": "Events",
+          "groupStart": "Start and practice",
+          "groupRatings": "Self-rating (not right or wrong)",
+          "groupResult": "Answer, result and achievement",
+          "groupStates": "States",
+          "request": "Request",
+          "decision": "Decision",
+          "shown": "Shown",
+          "hidden": "Hidden",
+          "reasonBlocked": "context without mascot",
+          "reasonRole": "other role",
+          "reasonFrequency": "already shown (frequency)",
+          "reasonLower": "a higher-priority one is visible",
+          "reasonScope": "card, practice or achievement id missing",
+          "noteReduced": "reduced motion: no animation",
+          "noteCooldown": "15 s cooldown: static pose",
+          "noteHeavy": "heavy animation without confirmed achievement: static pose",
+          "noteSave": "data saver: static pose",
+          "noteRepeat": "same instance: not repeated",
+          "replaces": "replaces {event}",
+          "degraded": "no persistence: “once per account” is limited to the session",
+          "stageEmpty": "No mascot: pick an event.",
+          "log": "Log",
+          "logEmpty": "No requests yet.",
+          "messages": "Messages",
+          "contract": "Event contract",
+          "loading": "Loading",
+          "loadingElapsed": "{ms} ms elapsed",
+          "phaseHidden": "no mascot (fast load)",
+          "phaseAnimated": "animated",
+          "phaseStatic": "static (5 s passed)",
+          "ratingNote": "Learner self-assessment: Xiaomo never says “correct” or “incorrect”.",
+          "objective": "Exercise with an objective answer",
+          "reasonObjective": "the result is not objective (self-assessment)",
+          "greeting": "Student home greeting",
+          "greetingHint": "The real home component: it waves only the first time that user enters on this device (localStorage); after that, neutral and still.",
+          "greetingUser": "User",
+          "greetingEnter": "Enter again",
+          "greetingClear": "Clear marks"
+        }
       }
     },
     "frasesStep1": "Open the sample class and flip the card (Space).",
@@ -952,5 +1150,48 @@
     "reconnecting": "Offline, retrying…",
     "precisionCol": "Strokes first try",
     "timeCol": "Active time"
+  },
+  "XiaomoExperience": {
+    "welcome": {
+      "first": "Hello! Let’s learn Chinese."
+    },
+    "home": {
+      "return": "Continue whenever you’re ready."
+    },
+    "practice": {
+      "start": "Let’s start with today’s words.",
+      "hint": "Read the sentence and look at the context.",
+      "rating": {
+        "unknown": "This word needs another review.",
+        "hard": "That took some effort. You’ll practise it again.",
+        "good": "Good. Keep practising.",
+        "easy": "That felt easy. Let’s continue."
+      },
+      "correct": "Correct!",
+      "incorrect": "Not that one. Look at the answer and keep going.",
+      "complete": "You finished this practice!"
+    },
+    "word": {
+      "culture": "Discover something more about this word."
+    },
+    "achievement": {
+      "milestone": "You reached a new milestone."
+    },
+    "empty": {
+      "student": "There is nothing to practise yet.",
+      "teacher": "Create a lesson to get started."
+    },
+    "loading": {
+      "long": "Preparing the content…"
+    },
+    "error": {
+      "recoverable": "Could not complete the action. Try again."
+    }
+  },
+  "Ratings": {
+    "unknown": "Don't know it",
+    "hard": "Struggled",
+    "good": "Good",
+    "easy": "Easy"
   }
 }
