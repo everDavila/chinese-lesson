@@ -734,6 +734,8 @@
     "exerciseCardHint": "Watch how it is drawn, recall it and rate yourself.",
     "exerciseWrite": "Write",
     "exerciseWriteHint": "Write each word stroke by stroke with your finger.",
+    "exercisePair": "Match",
+    "exercisePairHint": "Match each word with its meaning",
     "pickTabLevels": "HSK level",
     "pickTabThemes": "Topics",
     "pickTabFrequency": "High frequency",

@@ -1,0 +1,197 @@
+"use client";
+
+import { useEffect, useMemo, useRef, useState } from "react";
+import { Check } from "lucide-react";
+import { markStudied, recordPracticeEvent } from "@/actions/student";
+import { Button, buttonVariants } from "@/components/ui/button";
+import { Link } from "@/i18n/navigation";
+import type { Lesson } from "@/lib/lesson-types";
+import { buildRounds, layoutRound, seedFrom, seededRng, tap, type PairCard, type Pick } from "@/lib/pairing";
+import { speakChinese } from "@/lib/speech";
+import { cn } from "@/lib/utils";
+import { muteStore } from "./ficha-estudio";
+import { clock, usePracticeClock } from "./use-practice-clock";
+
+// Ejercicio «Emparejar»: rondas de cinco palabras; une cada hanzi con su
+// significado (toca uno y luego el otro, en cualquier orden). Es reconocimiento
+// con apoyo visual, más fácil que la tarjeta, así que NO sube el intervalo de
+// repaso: acertar a la primera solo marca la palabra como vista (si era nueva)
+// y suma tiempo a la sesión; fallar la deja frágil, como en la tarjeta. Texto en
+// español mientras sea piloto, como los otros ejercicios.
+
+const tile =
+  "flex min-h-16 w-full items-center justify-center rounded-xl border-2 px-3 py-2 text-center transition-colors focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-ring/50";
+
+export function PairingGame({ lesson, signedIn = false }: { lesson: Lesson; signedIn?: boolean }) {
+  const cards = useMemo<PairCard[]>(
+    () =>
+      lesson.items.map((it, i) => ({
+        id: it.senseId ?? `n${i}`,
+        hanzi: it.word.hanzi,
+        meaning: it.word.senses[it.senseIndex]?.meaning.es ?? "",
+      })),
+    [lesson],
+  );
+  const rounds = useMemo(() => buildRounds(cards), [cards]);
+  const seed = useMemo(() => seedFrom(cards.map((c) => c.id).join(",")), [cards]);
+  const layouts = useMemo(() => rounds.map((r, i) => layoutRound(r, seededRng(seed + i))), [rounds, seed]);
+
+  const [roundIndex, setRoundIndex] = useState(0);
+  const [pick, setPick] = useState<Pick>(null);
+  const [matched, setMatched] = useState<ReadonlySet<string>>(new Set());
+  const [wrongId, setWrongId] = useState<string | null>(null);
+  const [finished, setFinished] = useState(false);
+  const [mistakes, setMistakes] = useState<Readonly<Record<string, number>>>({});
+  const startedAt = useRef(clock());
+  const sessionId = useRef<string | null>(null);
+  const wrongTimer = useRef<ReturnType<typeof setTimeout>>(undefined);
+  const { touch, activeMs } = usePracticeClock(() => {});
+
+  useEffect(() => () => clearTimeout(wrongTimer.current), []);
+
+  if (rounds.length === 0) {
+    return (
+      <main className="mx-auto flex w-full max-w-xl flex-1 flex-col items-center justify-center gap-4 px-4 py-16 text-center">
+        <h1 className="text-2xl font-semibold">Faltan palabras distintas</h1>
+        <p className="text-muted-foreground">Emparejar necesita al menos dos palabras con significados distintos. Elige otra fuente.</p>
+        <Link href="/estudiante" className={cn(buttonVariants())}>Elegir otra práctica</Link>
+      </main>
+    );
+  }
+
+  const round = rounds[roundIndex];
+  const { left, right } = layouts[roundIndex];
+  const done = round.every((c) => matched.has(c.id));
+  const lastRound = roundIndex === rounds.length - 1;
+  const total = rounds.reduce((n, r) => n + r.length, 0);
+  const firstTry = cards.filter((c) => matched.has(c.id) && !mistakes[c.id]).length;
+
+  // Lo que se guarda al emparejar una palabra: ver comentario del archivo.
+  const save = (card: PairCard, wrong: number) => {
+    if (!signedIn || card.id.startsWith("n")) return;
+    sessionId.current ??= crypto.randomUUID();
+    if (wrong === 0) {
+      void markStudied({ sessionId: sessionId.current, senseId: card.id, activeMs: activeMs() });
+    } else {
+      void recordPracticeEvent({
+        skill: "recognize",
+        sessionId: sessionId.current,
+        senseId: card.id,
+        outcome: "wrong",
+        rating: null,
+        mistakes: wrong,
+        strokesTotal: null,
+        failedStrokes: [],
+        usedHelp: false,
+        msToFirstAction: null,
+        msTotal: clock() - startedAt.current,
+        activeMs: activeMs(),
+      });
+    }
+  };
+
+  const press = (side: "left" | "right", card: PairCard) => {
+    if (matched.has(card.id) || done) return;
+    touch();
+    if (side === "left" && !muteStore.snapshot()) speakChinese(card.hanzi);
+    const result = tap(pick, side, card.id);
+    setPick(result.pick);
+    if (result.matched) {
+      setMatched(new Set([...matched, result.matched]));
+      const found = round.find((c) => c.id === result.matched);
+      if (found) save(found, mistakes[found.id] ?? 0);
+    } else if (result.mistake) {
+      setMistakes({ ...mistakes, [result.mistake]: (mistakes[result.mistake] ?? 0) + 1 });
+      setWrongId(card.id);
+      clearTimeout(wrongTimer.current);
+      wrongTimer.current = setTimeout(() => setWrongId(null), 700);
+    }
+  };
+
+  const next = () => {
+    if (lastRound) {
+      setFinished(true);
+      return;
+    }
+    setRoundIndex(roundIndex + 1);
+    setPick(null);
+  };
+
+  const state = (side: "left" | "right", card: PairCard) => {
+    if (matched.has(card.id)) return "border-primary/30 bg-primary/10 text-muted-foreground";
+    if (wrongId === card.id) return "border-destructive bg-destructive/10";
+    if (pick && pick.side === side && pick.id === card.id) return "border-primary bg-primary/10";
+    return "border-border bg-card hover:bg-muted";
+  };
+
+  if (finished) {
+    const slips = cards.filter((c) => mistakes[c.id]);
+    return (
+      <main className="mx-auto flex w-full max-w-xl flex-1 flex-col items-center justify-center gap-6 px-4 py-16 text-center">
+        <h1 className="text-3xl font-semibold">¡Listo!</h1>
+        <p className="text-muted-foreground">
+          {firstTry} de {total} a la primera.
+          {slips.length > 0 ? " Las que fallaste vuelven pronto a tu repaso." : " Ninguna falló."}
+        </p>
+        {slips.length > 0 && <p lang="zh-Hans" className="font-hanzi text-3xl tracking-wider">{slips.slice(0, 8).map((c) => c.hanzi).join(" ")}</p>}
+        <div className="flex flex-wrap justify-center gap-3">
+          <Link href="/estudiante?repaso=1&ejercicio=tarjeta" className={cn(buttonVariants())}>Repasar con tarjetas</Link>
+          <Link href="/estudiante" className={cn(buttonVariants({ variant: "outline" }))}>Elegir otra práctica</Link>
+          <Link href="/" className={cn(buttonVariants({ variant: "ghost" }))}>Volver al inicio</Link>
+        </div>
+      </main>
+    );
+  }
+
+  const column = (side: "left" | "right", list: PairCard[]) => (
+    <ul className="flex flex-col gap-3">
+      {list.map((card) => (
+        <li key={card.id}>
+          <button
+            type="button"
+            onClick={() => press(side, card)}
+            disabled={matched.has(card.id)}
+            aria-pressed={!!pick && pick.side === side && pick.id === card.id}
+            lang={side === "left" ? "zh-Hans" : "es"}
+            className={cn(tile, state(side, card), side === "left" ? "font-hanzi text-2xl" : "text-base")}
+          >
+            {matched.has(card.id) && <Check className="mr-2 size-4 shrink-0" aria-hidden />}
+            {side === "left" ? card.hanzi : card.meaning}
+          </button>
+        </li>
+      ))}
+    </ul>
+  );
+
+  return (
+    <div className="flex min-h-0 flex-1 flex-col">
+      <header className="flex items-center gap-3 px-4 py-3 sm:px-6">
+        <Link href="/estudiante" className={cn(buttonVariants({ variant: "ghost" }))}>Salir</Link>
+        <div className="flex min-w-0 flex-1 flex-col gap-1">
+          <p className="truncate text-center text-sm text-muted-foreground">{lesson.title}</p>
+          <div className="h-1.5 overflow-hidden rounded-full bg-border" role="progressbar" aria-label="Palabras emparejadas" aria-valuemin={0} aria-valuemax={total} aria-valuenow={cards.filter((c) => matched.has(c.id)).length}>
+            <div className="h-full bg-primary transition-[width]" style={{ width: `${(cards.filter((c) => matched.has(c.id)).length / total) * 100}%` }} />
+          </div>
+        </div>
+        <span className="text-sm tabular-nums text-muted-foreground">{roundIndex + 1} / {rounds.length}</span>
+      </header>
+      <main className="mx-auto flex w-full max-w-2xl flex-1 flex-col gap-4 overflow-y-auto px-4 pb-4 sm:px-6">
+        <h1 className="sr-only">Empareja cada palabra con su significado</h1>
+        <p className="text-sm text-muted-foreground" aria-live="polite">
+          {done ? "Ronda completa." : "Toca una palabra y luego su significado."}
+        </p>
+        <div className="grid grid-cols-2 gap-3">
+          {column("left", left)}
+          {column("right", right)}
+        </div>
+      </main>
+      <div className="sticky bottom-0 z-10 border-t border-border bg-background/95 backdrop-blur">
+        <div className="mx-auto flex max-w-3xl items-center px-4 py-3 sm:px-6">
+          <Button size="lg" className="flex-1" onClick={next} disabled={!done}>
+            {lastRound ? "Terminar" : "Siguiente ronda"}
+          </Button>
+        </div>
+      </div>
+    </div>
+  );
+}

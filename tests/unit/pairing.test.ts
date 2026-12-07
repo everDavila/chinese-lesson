@@ -1,0 +1,50 @@
+import assert from "node:assert/strict";
+import { test } from "node:test";
+import { buildRounds, layoutRound, seedFrom, seededRng, shuffled, tap, type PairCard } from "../../src/lib/pairing.ts";
+
+const cards = (n: number): PairCard[] => Array.from({ length: n }, (_, i) => ({ id: `s${i}`, hanzi: `字${i}`, meaning: `significado ${i}` }));
+
+test("rondas de 5; el resto corto se suma a la anterior", () => {
+  assert.deepEqual(buildRounds(cards(10)).map((r) => r.length), [5, 5]);
+  assert.deepEqual(buildRounds(cards(11)).map((r) => r.length), [5, 6]);
+  assert.deepEqual(buildRounds(cards(12)).map((r) => r.length), [5, 7]);
+  assert.deepEqual(buildRounds(cards(13)).map((r) => r.length), [5, 5, 3]);
+});
+
+test("descarta hanzi o significados repetidos", () => {
+  const rounds = buildRounds([
+    { id: "a", hanzi: "是", meaning: "ser" },
+    { id: "b", hanzi: "是", meaning: "afirmar" },
+    { id: "c", hanzi: "有", meaning: "Ser " },
+    { id: "d", hanzi: "好", meaning: "bueno" },
+  ]);
+  assert.deepEqual(rounds.flat().map((c) => c.id), ["a", "d"]);
+});
+
+test("sin dos pares distintos no hay ejercicio", () => {
+  assert.deepEqual(buildRounds(cards(1)), []);
+  assert.deepEqual(buildRounds([{ id: "a", hanzi: "是", meaning: "" }, { id: "b", hanzi: "有", meaning: "tener" }]), []);
+});
+
+test("el barajado con semilla es estable y conserva los elementos", () => {
+  const seed = seedFrom("a,b,c");
+  assert.deepEqual(shuffled([1, 2, 3, 4, 5], seededRng(seed)), shuffled([1, 2, 3, 4, 5], seededRng(seed)));
+  assert.deepEqual([...shuffled([1, 2, 3, 4, 5], seededRng(7))].sort(), [1, 2, 3, 4, 5]);
+});
+
+test("la columna derecha nunca repite el orden de la izquierda", () => {
+  for (let s = 0; s < 200; s++) {
+    const { left, right } = layoutRound(cards(4), seededRng(s));
+    assert.notDeepEqual(right.map((c) => c.id), left.map((c) => c.id));
+    assert.deepEqual([...right.map((c) => c.id)].sort(), [...left.map((c) => c.id)].sort());
+  }
+});
+
+test("toques: seleccionar, cambiar, quitar, acertar y fallar", () => {
+  assert.deepEqual(tap(null, "left", "a"), { pick: { side: "left", id: "a" } });
+  assert.deepEqual(tap({ side: "left", id: "a" }, "left", "b"), { pick: { side: "left", id: "b" } });
+  assert.deepEqual(tap({ side: "left", id: "a" }, "left", "a"), { pick: null });
+  assert.deepEqual(tap({ side: "left", id: "a" }, "right", "a"), { pick: null, matched: "a" });
+  assert.deepEqual(tap({ side: "left", id: "a" }, "right", "b"), { pick: null, mistake: "a" });
+  assert.deepEqual(tap({ side: "right", id: "b" }, "left", "a"), { pick: null, mistake: "b" });
+});
