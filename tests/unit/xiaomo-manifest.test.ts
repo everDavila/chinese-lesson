@@ -28,15 +28,22 @@ test("movimientos: la pose asociada está aprobada", () => {
 });
 
 // Política de peso: el manifest declara el peso de cada WebP animado y los que
-// pasan de 600 KB deben figurar como "specific" (no se cargan sin allowHeavy).
-type Frame = { src: string; bytes: number; usage: string; cssFallback?: string | null };
+// pesaban más de 600 KB (el original aprobado, antes de comprimir) deben figurar como
+// "specific" (no se cargan sin allowHeavy). Los originales viven en design/.
+type Frame = { src: string; bytes: number; originalBytes?: number; usage: string; cssFallback?: string | null };
 const frames = (manifest as unknown as { motion: { frameAnimations: Record<string, Frame> } }).motion.frameAnimations;
 
 test("WebP animados: bytes del manifest = archivo real, y los pesados son «specific»", () => {
   for (const [name, f] of Object.entries(frames)) {
     const real = statSync(`public${f.src}`).size;
     assert.equal(f.bytes, real, `${name}: el manifest dice ${f.bytes} B y el archivo pesa ${real} B`);
-    assert.equal(f.usage === "specific", real > 600 * 1024, `${name}: ${Math.round(real / 1024)} KB, usage ${f.usage}`);
+    if (f.originalBytes !== undefined) {
+      const orig = statSync(`design/xiaomo/motion-originals/${name}.webp`).size;
+      assert.equal(f.originalBytes, orig, `${name}: originalBytes ${f.originalBytes} B ≠ original en design/ ${orig} B`);
+      assert.ok(real < orig, `${name}: la versión de producción no es más ligera que el original`);
+    }
+    const approved = f.originalBytes ?? real;
+    assert.equal(f.usage === "specific", approved > 600 * 1024, `${name}: ${Math.round(approved / 1024)} KB, usage ${f.usage}`);
     if (f.usage === "specific") assert.ok("cssFallback" in f, `${name}: falta cssFallback (puede ser null)`);
   }
 });

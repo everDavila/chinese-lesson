@@ -1,9 +1,9 @@
-# Xiaomo · evaluación de peso de los WebP animados (v0.8.1)
+# Xiaomo · evaluación y compresión de los WebP animados (v0.8.1)
 
 Los tres WebP animados que superan los 600 KB (`usage: "specific"` en el manifest) se evaluaron con
 `node scripts/xiaomo-webp-eval.mjs` (usa `sharp`, ya instalado con Next). Mide contra el original el
 PSNR del peor de tres fondos (oscuro, gris, claro), fotograma a fotograma y emparejando por tiempo.
-**No se reemplazó ningún archivo aprobado.**
+Ever aprobó aplicar q75 (ver «Aplicado» al final).
 
 | Animación | Original | q75 (misma resolución y fotogramas) | 384 px | 256 px | Mitad de fotogramas |
 |---|---|---|---|---|---|
@@ -25,7 +25,32 @@ también refleja el reescalado.)
   salto. No recomendado para `ink-*`.
 
 ## Decisión de v0.8.1
-No se tocan los archivos aprobados. El problema de peso se resuelve con la **política de uso**: no se
-cargan sin `allowHeavy`, el CSS es la opción para movimientos continuos, y `organic-idle` tiene
-alternativa CSS (`float`). Si Ever quiere ahorrar bytes igualmente, la opción más segura es q75;
-conservar entonces los originales en `design/`.
+El problema de peso se resuelve con la **política de uso** (no se cargan sin `allowHeavy`; el CSS es la
+opción para movimientos continuos; `organic-idle` tiene alternativa CSS `float`) y, con aprobación de
+Ever, con la compresión q75 de abajo.
+
+## Aplicado: q75 en producción
+| Animación | Original (`design/xiaomo/motion-originals/`) | Producción (`public/`) | Ahorro | PSNR medio / mín. |
+|---|---|---|---|---|
+| ink-reassemble | 1 279 626 B | 971 964 B | −24 % | 43,2 / 40,8 dB |
+| ink-transform | 649 168 B | 498 842 B | −23 % | 48,1 / 41,2 dB |
+| organic-idle | 1 001 724 B | 779 354 B | −22 % | 41,7 / 41,2 dB |
+
+Sin cambios: 512×512, transparencia, número de fotogramas (29, 29, 24), duraciones por fotograma y
+bucle (verificados por el script, que aborta si algo cambia). Siguen `usage: "specific"` con su
+`cssFallback`, porque la política depende del peso **original** (`originalBytes` en el manifest);
+`allowHeavy` no cambia. No se tocaron ilustraciones, SVG ni identidad.
+
+### Reproducir
+```bash
+node scripts/xiaomo-webp-eval.mjs --publish            # q75 por defecto, las tres «specific»
+node scripts/xiaomo-webp-eval.mjs --publish --quality 75 ink-transform   # una sola
+```
+1. Guarda el original una vez en `design/xiaomo/motion-originals/<nombre>.webp` (si ya está, no lo toca).
+2. Siempre codifica desde ese original, nunca desde una versión ya comprimida (sin pérdida acumulada).
+3. Opciones de sharp: `quality 75`, `alphaQuality 90`, `effort 6`, `smartSubsample`, mismos delays y loop.
+4. Comprueba invariantes y PSNR mínimo ≥ 40 dB; si falla, no escribe nada.
+5. Imprime `bytes` y `originalBytes` para el manifest; un test unitario verifica que coincidan con los archivos.
+
+Para volver al original: copiar el de `motion-originals/` sobre el de `public/mascot/xiaomo/motion/webp/`
+y poner `bytes` = `originalBytes` en el manifest.

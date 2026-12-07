@@ -1145,3 +1145,16 @@ puntos no es tocable (16 px). Sin migración.
 - **Estado:** local en la rama `xiaomo-lab` (sin push ni PR); el commit de v0.8 es `1a5ff39` y v0.8.1 va
   aparte.
 
+---
+
+## 2026-12-07 — Xiaomo v0.8.1: compresión q75 de los tres WebP pesados
+
+Ever aprobó aplicar q75 a `ink-reassemble`, `ink-transform` y `organic-idle`.
+- **Resultado:** −24 %, −23 % y −22 % (1250→949 KB, 634→487 KB, 978→761 KB). Resolución 512 px,
+  transparencia, fotogramas (29/29/24), duraciones y bucle idénticos; PSNR mínimo 40,8–41,2 dB.
+- **Originales** aprobados en `design/xiaomo/motion-originals/`; producción usa solo la versión q75.
+- **Política:** `allowHeavy` y los `cssFallback` siguen igual. El manifest ganó `originalBytes` y la
+  clasificación «specific» usa el peso original (si no, `ink-transform`, con 487 KB, saldría de la política
+  sin que nadie lo decidiera). Test unitario ajustado y verifica los originales.
+- **Reproducible:** `node scripts/xiaomo-webp-eval.mjs --publish` (procedimiento en `design/xiaomo/OPTIMIZACION.md`).
+- **Estado:** local en `xiaomo-lab`, commit aparte; sin push ni PR. Pruebas: tsc y eslint limpios, 116 unitarias y 17 de Playwright en verde (build no repetido: no cambió código).

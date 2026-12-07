@@ -281,7 +281,8 @@
         "iterations": "infinite",
         "technique": "animated-webp",
         "label": "Flotación orgánica",
-        "bytes": 1001724,
+        "bytes": 779354,
+        "originalBytes": 1001724,
         "usage": "specific",
         "cssFallback": "float"
       },
@@ -293,7 +294,8 @@
         "iterations": 1,
         "technique": "animated-webp",
         "label": "Transformación en tinta",
-        "bytes": 649168,
+        "bytes": 498842,
+        "originalBytes": 649168,
         "usage": "specific",
         "cssFallback": null
       },
@@ -305,14 +307,15 @@
         "iterations": 1,
         "technique": "animated-webp",
         "label": "Dispersión y reconstrucción",
-        "bytes": 1279626,
+        "bytes": 971964,
+        "originalBytes": 1279626,
         "usage": "specific",
         "cssFallback": null
       }
     },
     "policy": {
       "continuous": "Para movimientos continuos usar CSS (float, breathe, loading, rest).",
-      "specific": "Los WebP con usage \"specific\" pesan más de 600 KB: no se cargan sin allowHeavy. Sin permiso, el componente usa cssFallback (o la pose estática si es null).",
+      "specific": "Los WebP con usage \"specific\" pesaban más de 600 KB originalmente (originalBytes, aprobados en design/xiaomo/motion-originals/): no se cargan sin allowHeavy. Sin permiso, el componente usa cssFallback (o la pose estática si es null).",
       "lazy": "Un WebP animado solo se descarga cuando se reproduce."
     }
   },

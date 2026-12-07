@@ -62,9 +62,10 @@ sello 墨.
   - Animaciones: 8 CSS (cualquier pose) y 9 WebP por fotogramas (pose fija: `blink`
     usa `neutral`, el resto `default`; con otra pose se ve estática). No mezclar dos.
   - **Política de peso.** Los movimientos continuos van en **CSS** (`float`,
-    `breathe`, `loading`, `rest`). Los WebP de más de 600 KB (`usage: "specific"` en
-    el manifest: `ink-reassemble` 1,2 MB, `organic-idle` 1 MB y `ink-transform`
-    0,6 MB) son para usos puntuales: sin `allowHeavy` el componente no los carga y
+    `breathe`, `loading`, `rest`). Los WebP que originalmente pesaban más de 600 KB
+    (`usage: "specific"`: `ink-reassemble`, `organic-idle` e `ink-transform`; en
+    producción van comprimidos a q75, ~0,5–1 MB, y su peso original queda en
+    `originalBytes`) son para usos puntuales: sin `allowHeavy` el componente no los carga y
     usa su `cssFallback` (`organic-idle` → `float`; los otros dos, la pose estática).
     Un WebP animado solo se descarga cuando se reproduce, nunca de forma anticipada.
     Un test comprueba que `bytes` y `usage` del manifest coincidan con los archivos.
@@ -85,9 +86,11 @@ sello 墨.
   - Banco de pruebas: **Xiaomo Lab**, `/lab/xiaomo`. Pruebas automáticas:
     `PLAYWRIGHT_PORT=<puerto> npm run test:xiaomo` (servidor de desarrollo ya
     levantado; Chromium; sin base de datos ni sesión) y `npm run test:unit`.
-  - Aligerar un WebP: `node scripts/xiaomo-webp-eval.mjs [animación]` mide variantes
-    sin reemplazar nada. Los aprobados no se sustituyen sin comparación visual y
-    autorización de Ever (ver `design/xiaomo/OPTIMIZACION.md`).
+  - Originales de los tres WebP pesados: `design/xiaomo/motion-originals/` (no se
+    editan); `public/` lleva la versión q75. Reproducir: `node scripts/xiaomo-webp-eval.mjs
+    --publish` (parte siempre del original; aborta si cambia resolución, fotogramas,
+    duraciones, bucle, alfa o PSNR mín. < 40 dB). Sin `--publish` solo evalúa variantes.
+    Detalle en `design/xiaomo/OPTIMIZACION.md`.
 - No alterar pantallas existentes ni el logo/favicon principal sin autorización
   de Ever.
 - Implementación: WebP optimizado; respetar proporción y transparencia (sin
