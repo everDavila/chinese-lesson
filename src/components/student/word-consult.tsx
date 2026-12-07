@@ -27,7 +27,7 @@ export function WordConsult({
         <SentencePinyinToggle />
         {item.senseId && <BookmarkButton senseId={item.senseId} initial={bookmarked} />}
       </div>
-      <CardBack item={item} showPinyin={prefs.sentencePinyin} showTranslations lang="es" noteTerms={lesson.noteTerms} favoriteSentences={favoriteSentences} />
+      <CardBack mascot item={item} showPinyin={prefs.sentencePinyin} showTranslations lang="es" noteTerms={lesson.noteTerms} favoriteSentences={favoriteSentences} />
     </div>
   );
 }

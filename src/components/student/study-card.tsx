@@ -219,7 +219,7 @@ export function StudyCard({ lesson, signedIn = false, bookmarked = [], favoriteS
           <>
             <div className="min-h-0 flex-1">
               <SentencePinyinToggle />
-              <CardBack key={item.senseId ?? index} item={item} showPinyin={prefs.sentencePinyin} showTranslations={false} lang="es" noteTerms={lesson.noteTerms} favoriteSentences={signedIn ? favoriteSentences : undefined} />
+              <CardBack mascot key={item.senseId ?? index} item={item} showPinyin={prefs.sentencePinyin} showTranslations={false} lang="es" noteTerms={lesson.noteTerms} favoriteSentences={signedIn ? favoriteSentences : undefined} />
             </div>
             {ratingBar}
           </>

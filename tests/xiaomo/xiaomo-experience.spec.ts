@@ -466,3 +466,74 @@ test.describe("Piloto · pantalla de resultados", () => {
   });
 });
 
+// Piloto, segunda tanda: nota cultural, FeedbackPanel y estados vacíos con los componentes reales.
+test.describe("Piloto · nota cultural, respuestas objetivas y estados vacíos", () => {
+  const PILOT = "/es/lab/xiaomo/pilot";
+  const moment = (page: Page) => page.locator("[data-xiaomo-moment]");
+
+  test("nota cultural: Xiaomo (discovering) aparece al abrirla, discreta, y no repite en esa tarjeta", async ({ page }) => {
+    const { requests } = await open(page, `${PILOT}?p=cultura`);
+    await expect(moment(page)).toHaveCount(0);
+    const open_ = page.getByRole("button", { name: "Nota cultural" });
+    await open_.click();
+    const m = moment(page);
+    await expect(m).toHaveAttribute("data-xiaomo-moment", "word.culture");
+    await expect(m.locator("img")).toHaveAttribute("src", /discovering/);
+    await expect(m.locator("img")).toHaveAttribute("data-motion", "appear");
+    const box = (await m.boundingBox())!;
+    expect(box.height).toBeGreaterThanOrEqual(64);
+    expect(box.height).toBeLessThanOrEqual(96);
+    await expect(page.getByText(/Nota cultural de ejemplo|\S{10,}/).first()).toBeVisible();
+    // Cerrar y volver a abrir: la misma tarjeta no repite la mascota ni deja hueco.
+    await open_.click();
+    await open_.click();
+    await expect(moment(page)).toHaveCount(0);
+    expect(requests.filter((u) => /\/motion\/webp\//.test(u))).toEqual([]);
+  });
+
+  test("nota cultural con movimiento reducido: aparece quieta", async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    await open(page, `${PILOT}?p=cultura`);
+    await page.getByRole("button", { name: "Nota cultural" }).click();
+    await expect(moment(page).locator("img")).toHaveAttribute("src", /discovering/);
+    await expect(moment(page).locator("img")).not.toHaveAttribute("data-motion", /.+/);
+  });
+
+  test("escuchar (objetivo): happy al acertar, encouraging al fallar, y como mucho una animación en 15 s", async ({ page }) => {
+    await open(page, `${PILOT}?p=oir`);
+    const seen: string[] = [];
+    let animated = 0;
+    for (let i = 0; i < 10; i++) {
+      await page.locator("main ul button").first().click();
+      const m = moment(page);
+      await expect(m).toHaveCount(1);
+      const ev = (await m.getAttribute("data-xiaomo-moment"))!;
+      seen.push(ev);
+      await expect(m.locator("img")).toHaveAttribute("src", ev === "practice.correct" ? /happy/ : /encouraging/);
+      if (await m.locator("img").getAttribute("data-motion")) animated++;
+      expect((await m.boundingBox())!.height).toBe(64);
+      await expect(page.getByRole("status").getByRole("button").last()).toBeVisible();
+      await page.getByRole("status").getByRole("button").last().click();
+      if (await page.getByRole("heading", { name: "¡Listo!" }).isVisible()) break;
+    }
+    expect(seen.length).toBeGreaterThan(1);
+    for (const ev of seen) expect(["practice.correct", "practice.incorrect"]).toContain(ev);
+    expect(animated, "el cooldown de 15 s evita la animación después de cada respuesta").toBeLessThanOrEqual(1);
+  });
+
+  test("estados vacíos: neutral para el alumno y explaining para el docente, quietos y con una sola mascota", async ({ page }) => {
+    await open(page, `${PILOT}?p=vacio-alumno`);
+    let box = page.locator("[data-empty-state=student]");
+    await expect(box.locator(".xiaomo-root")).toHaveCount(1);
+    await expect(box.locator("img")).toHaveAttribute("src", /neutral/);
+    await expect(box.locator("img")).not.toHaveAttribute("data-motion", /.+/);
+    await expect(box.locator(".xiaomo-root")).toHaveAttribute("data-xiaomo-state", "static");
+    await page.goto(`${PILOT}?p=vacio-docente`, { waitUntil: "networkidle" });
+    box = page.locator("[data-empty-state=teacher]");
+    await expect(box.locator(".xiaomo-root")).toHaveCount(1);
+    await expect(box.locator("img")).toHaveAttribute("src", /explaining/);
+    await expect(box.locator("img")).not.toHaveAttribute("data-motion", /.+/);
+    await expect(page.locator("main .xiaomo-root")).toHaveCount(1);
+  });
+});
+

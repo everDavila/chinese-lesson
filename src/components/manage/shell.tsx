@@ -8,6 +8,7 @@ import type { ActionError, Result } from "@/actions/manage";
 import { BOTTOM_NAV_PADDING, BottomNav } from "@/components/bottom-nav";
 import { LanguageSwitcher } from "@/components/language-switcher";
 import { ThemeToggle } from "@/components/theme-toggle";
+import { EmptyState } from "@/components/empty-state";
 import { Button } from "@/components/ui/button";
 import { Link, usePathname, useRouter } from "@/i18n/navigation";
 import { cn } from "@/lib/utils";
@@ -194,7 +195,9 @@ function WorkspaceLink({ href, label, icon: Icon, active = false }: { href: "/" 
   );
 }
 
-export function Empty({ children }: { children: React.ReactNode }) {
+/** `mascot`: el vacío de algo que la docente puede crear (explica con Xiaomo, sin duplicar la mascota). */
+export function Empty({ children, mascot = false }: { children: React.ReactNode; mascot?: boolean }) {
+  if (mascot) return <EmptyState role="teacher">{children}</EmptyState>;
   return (
     <p className="rounded-xl border border-dashed border-border p-6 text-center text-muted-foreground">{children}</p>
   );

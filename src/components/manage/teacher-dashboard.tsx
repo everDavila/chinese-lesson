@@ -1,3 +1,4 @@
+import { EmptyState } from "@/components/empty-state";
 import { BarChart3, BookOpen, CalendarCheck, Clock3, FolderOpen, PencilLine, Pin, Play } from "lucide-react";
 import { getLocale, getTranslations } from "next-intl/server";
 import { startSessionAction } from "@/actions/class";
@@ -82,7 +83,7 @@ export async function TeacherDashboard({ isAdmin, name, lessons, pins }: { isAdm
             <form action={startSessionAction.bind(null, lesson.id)}><Button type="submit" variant="outline" disabled={!lesson.items}><Play aria-hidden /> {t("present")}</Button></form>
             <Link href={`/collections/${lesson.collectionId}/${lesson.id}`} className={buttonVariants({ variant: "outline" })}><PencilLine aria-hidden /> {t("edit")}</Link>
           </li>
-        ))}</ul> : <p className="rounded-xl border border-dashed border-border p-8 text-center text-muted-foreground">{t("noLessons")}</p>}
+        ))}</ul> : <EmptyState role="teacher">{t("noLessons")}</EmptyState>}
       </section>
     </ManageShell>
   );

@@ -211,6 +211,7 @@ export function ListeningGame({ lesson, signedIn = false }: { lesson: Lesson; si
       </main>
       {checked && (
         <FeedbackPanel
+          xiaomo
           result={right ? "right" : "wrong"}
           title={right ? "¡Bien!" : "Era esta"}
           actionLabel={index === count - 1 ? "Terminar" : "Siguiente"}

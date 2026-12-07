@@ -74,7 +74,7 @@ export function TeacherLessonsScreen({
           </div>
         </li>
       ))}</ul></section>}
-      {shown.length === 0 && shownLoose.length === 0 && <Empty>{query.trim() ? t("noMatches") : t("empty")}</Empty>}
+      {shown.length === 0 && shownLoose.length === 0 && <Empty mascot={!query.trim()}>{query.trim() ? t("noMatches") : t("empty")}</Empty>}
     </ManageShell>
   );
 }

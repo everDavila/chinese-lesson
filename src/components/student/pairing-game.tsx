@@ -220,6 +220,7 @@ export function PairingGame({ lesson, signedIn = false }: { lesson: Lesson; sign
       </main>
       {done ? (
         <FeedbackPanel
+          xiaomo
           result={isRetry || roundMistakes === 0 ? "right" : "neutral"}
           title={isRetry ? "Repaso de fallos completo" : roundMistakes === 0 ? "¡Ronda sin fallos!" : `Ronda completa · ${round.length - roundSlips} de ${round.length} a la primera`}
           actionLabel={lastRound && (isRetry || !cards.some((c) => mistakes[c.id])) ? "Terminar" : lastRound ? "Repasar los fallos" : "Siguiente ronda"}

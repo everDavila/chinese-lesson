@@ -1,5 +1,6 @@
 import { ArrowLeft, Check, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { XiaomoMoment } from "@/components/mascot/XiaomoMoment";
 import { cn } from "@/lib/utils";
 
 // Panel de resultado de los ejercicios: sustituye a la barra de acciones cuando
@@ -20,6 +21,7 @@ export function FeedbackPanel({
   onAction,
   onBack,
   backLabel,
+  xiaomo = false,
   children,
 }: {
   result: keyof typeof STYLE;
@@ -29,6 +31,11 @@ export function FeedbackPanel({
   /** Volver a la pregunta anterior, si la hay (con su nombre accesible). */
   onBack?: () => void;
   backLabel?: string;
+  /**
+   * Ejercicio con respuesta objetivamente verificable (Escuchar, Emparejar, Tonos): Xiaomo
+   * acompaña el acierto (happy) o el error (encouraging). Nunca para autoevaluaciones.
+   */
+  xiaomo?: boolean;
   children?: React.ReactNode;
 }) {
   const s = STYLE[result];
@@ -43,6 +50,9 @@ export function FeedbackPanel({
             <p className="text-lg font-semibold">{title}</p>
             {children && <div className="max-h-[40vh] overflow-y-auto">{children}</div>}
           </div>
+          {xiaomo && result !== "neutral" && (
+            <XiaomoMoment event={result === "right" ? "practice.correct" : "practice.incorrect"} objectiveResult size={64} className="shrink-0" />
+          )}
         </div>
         <div className="flex gap-2">
           {onBack && (

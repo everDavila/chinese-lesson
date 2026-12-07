@@ -7,7 +7,7 @@ import { Button, buttonVariants } from "@/components/ui/button";
 import { Link } from "@/i18n/navigation";
 import { cn } from "@/lib/utils";
 import type { LevelProgress } from "@/lib/student-progress";
-import { EmptyState } from "./empty-state";
+import { EmptyState } from "@/components/empty-state";
 import { LevelProgressList } from "./level-progress";
 import { ProjectionCard } from "./projection-card";
 import { MasteryStars } from "./mastery-stars";
@@ -98,11 +98,11 @@ export async function StudentProfile({
                 </ul>
                 </div>
               ) : (
-                <EmptyState pose="happy">{t("hardNone")}</EmptyState>
+                <EmptyState>{t("hardNone")}</EmptyState>
               )}
             </>
           )}
-          {stats.wordsPracticed === 0 && <EmptyState pose="encouraging">{t("progressEmpty")}</EmptyState>}
+          {stats.wordsPracticed === 0 && <EmptyState>{t("progressEmpty")}</EmptyState>}
         </section>
 
         <section aria-labelledby="fav-title" className="rounded-xl border border-border bg-card p-5">

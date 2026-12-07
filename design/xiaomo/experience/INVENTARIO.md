@@ -54,5 +54,12 @@ título «¡Listo!» ya lo dice; evita duplicar el anuncio). Tamaño 128 px en v
 seguir quede a la vista en pantallas bajas. Siguen sin tocarse: valoración, correcto/incorrecto, cultura, vacíos
 docentes, carga y error.
 
+## Piloto (segunda tanda)
+`word.culture` (nota cultural abierta por el alumno), `practice.correct/incorrect` (solo ejercicios objetivos) y estados
+vacíos del alumno (`neutral`) y del docente (`explaining`). Vacíos con Xiaomo: perfil del alumno (2), «no hay nada que
+practicar» de `/estudiante`, tonos sin palabras; docente: inicio, lecciones, colección y lección sin palabras.
+Se dejaron sin mascota los vacíos de una sola línea dentro de una tarjeta (`reviewNone` del inicio y de memoria) y los de
+administración. Estados de carga y error: sin tocar.
+
 ## Qué se hizo en la etapa 2
 Sección **Experience** en Xiaomo Lab (`/lab/xiaomo`). Reglas en `src/components/mascot/experience.ts`, que importa el contrato de este directorio sin copiarlo; mensajes en `messages/{es,en,zh}.json` → `XiaomoExperience`; de `xiaomo-messages.json` solo se toma la frase en chino (hanzi + pinyin). Los textos en esos JSON del pack ya no son la fuente: lo es `messages/*.json`.

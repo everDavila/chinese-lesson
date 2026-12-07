@@ -1242,3 +1242,25 @@ Ever aprobó la consolidación e inició el piloto. Alcance: lo que el pack perm
   el flujo real con sesión de alumno, varias prácticas seguidas en la misma pestaña (el cooldown solo está en unitarias),
   lector de pantalla.
 - **Estado:** local en `xiaomo-lab`, commit aparte; sin push ni PR.
+
+---
+
+## 2026-12-07 — Xiaomo v0.9: piloto, segunda tanda
+
+Ever aprobó la primera tanda (128 px en resultados, sin mensaje duplicado, celebrar la finalización con o sin errores).
+- **Nota cultural:** `word.culture` en `CardBack` (prop `mascot`; solo `study-card`, `student-card` y `word-consult`; la
+  presentación no la pasa). `discovering` a 64 px, `appear`, una vez por tarjeta; si el motor la descarta, no deja hueco
+  (`XiaomoMoment collapse`).
+- **FeedbackPanel:** `practice.correct/incorrect` con `xiaomo` solo en Escuchar, Emparejar y Tonos (`happy`/`encouraging`,
+  64 px, cooldown de 15 s: una animación como mucho cada 15 s). No toca las autoevaluaciones.
+- **Vacíos:** un solo `EmptyState` compartido (antes solo del alumno) y `Empty mascot` en el panel docente. Alumno `neutral`,
+  docente `explaining`, quietos, sin mensaje propio. Vacíos con Xiaomo: perfil del alumno (2, antes `happy`/`encouraging`),
+  «nada que practicar» de `/estudiante`, tonos sin palabras; docente: inicio, lecciones, colección, lección sin palabras.
+  Sin mascota: líneas sueltas dentro de tarjetas y administración.
+- **Banco de pruebas:** `/lab/xiaomo/pilot?p=cultura|vacio-alumno|vacio-docente` y los `FeedbackPanel` reales de `parejas|oir|tonos`.
+- **Sin cambios:** valoraciones, algoritmo, pasos entre tarjetas, carga y error, recursos gráficos.
+- **Probado:** nota cultural (aparece, 64–96 px, quieta con movimiento reducido, no repite), Escuchar (happy/encouraging,
+  como mucho una animación), estados vacíos de alumno y docente; revisión visual en claro y oscuro a 390 px.
+- **NO probado:** Emparejar y Tonos con respuesta (no recorridos), las pantallas reales con sesión (alumno y docente: los
+  vacíos del panel docente, `/estudiante`, perfil y la ficha con nota cultural reales), lector de pantalla.
+- **Estado:** local en `xiaomo-lab`, commit aparte; sin push ni PR.
