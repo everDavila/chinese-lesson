@@ -136,3 +136,48 @@ export function scramble(tiles: readonly OrderTile[], rng: () => number): OrderT
 
 /** ¿Las piezas, en el orden puesto, forman la frase? Piezas con el mismo texto valen igual. */
 export const isCorrect = (placed: readonly OrderTile[], answer: readonly OrderTile[]) => placed.length === answer.length && placed.every((t, i) => t.zh === answer[i].zh);
+
+export type OrderDiagnosis =
+  /** Dos piezas están cambiadas entre sí. */
+  | { kind: "swap"; a: string; b: string }
+  /** Con mover una sola pieza queda bien: qué pieza y entre cuáles va (null = no hay vecina ahí). */
+  | { kind: "moved"; tile: string; after: string | null; before: string | null }
+  /** Más de un desajuste; `first` es la pieza con la que empieza la frase si la primera estaba mal. */
+  | { kind: "other"; wrong: number; total: number; first: string | null };
+
+export type OrderCheck = {
+  /** Por posición: ¿la pieza puesta es la que va ahí? */
+  fits: boolean[];
+  /** Qué falló, sin juicio gramatical; null si el orden es el correcto. */
+  diagnosis: OrderDiagnosis | null;
+};
+
+/**
+ * Compara el orden puesto con la respuesta y dice qué piezas están en su sitio y
+ * qué tipo de error es (intercambio, una pieza movida u otro). Lógica pura: no
+ * sabe de gramática, solo de posiciones. Las piezas se comparan por su texto
+ * (buildQuestions descarta las frases con piezas repetidas).
+ */
+export function checkOrder(placed: readonly OrderTile[], answer: readonly OrderTile[]): OrderCheck {
+  const fits = answer.map((t, i) => placed[i]?.zh === t.zh);
+  const wrong = fits.flatMap((ok, i) => (ok ? [] : [i]));
+  if (wrong.length === 0 && placed.length === answer.length) return { fits, diagnosis: null };
+
+  if (wrong.length === 2) {
+    const [i, j] = wrong;
+    if (placed[i].zh === answer[j].zh && placed[j].zh === answer[i].zh) return { fits, diagnosis: { kind: "swap", a: placed[i].zh, b: placed[j].zh } };
+  }
+
+  const target = answer.map((t) => t.zh);
+  for (let k = 0; k < placed.length; k++) {
+    const rest = placed.filter((_, i) => i !== k).map((t) => t.zh);
+    for (let p = 0; p <= rest.length; p++) {
+      const tried = [...rest.slice(0, p), placed[k].zh, ...rest.slice(p)];
+      if (tried.length === target.length && tried.every((z, i) => z === target[i])) {
+        return { fits, diagnosis: { kind: "moved", tile: placed[k].zh, after: target[p - 1] ?? null, before: target[p + 1] ?? null } };
+      }
+    }
+  }
+
+  return { fits, diagnosis: { kind: "other", wrong: wrong.length, total: answer.length, first: fits[0] ? null : (answer[0]?.zh ?? null) } };
+}

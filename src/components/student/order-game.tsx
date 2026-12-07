@@ -1,11 +1,11 @@
 "use client";
 
 import { useMemo, useRef, useState } from "react";
-import { Volume2 } from "lucide-react";
+import { Check, Volume2, X } from "lucide-react";
 import { markStudied, recordPracticeEvent } from "@/actions/student";
 import { Button, buttonVariants } from "@/components/ui/button";
 import { Link } from "@/i18n/navigation";
-import { isCorrect, scramble, type OrderItem, type OrderTile } from "@/lib/order";
+import { checkOrder, isCorrect, scramble, type OrderDiagnosis, type OrderItem, type OrderTile } from "@/lib/order";
 import { seedFrom, seededRng } from "@/lib/pairing";
 import { speakChinese } from "@/lib/speech";
 import { cn } from "@/lib/utils";
@@ -56,6 +56,8 @@ export function OrderGame({ items, title, signedIn = false }: { items: OrderItem
   const checked = verdict !== null;
   const right = verdict === "right";
   const isRetry = queue.slice(0, index).some((q) => q.item.id === item.id);
+  // Al fallar: qué piezas estaban en su sitio y qué tipo de error fue.
+  const result = checked && !right ? checkOrder(placed, item.tiles) : null;
   const bank = mixed.filter((t) => !placed.some((p) => p.id === t.id));
 
   const place = (tile: OrderTile) => {
@@ -139,15 +141,25 @@ export function OrderGame({ items, title, signedIn = false }: { items: OrderItem
     );
   }
 
-  const tileButton = (tile: OrderTile, onClick: () => void, label: string) => (
+  // `fit`: solo tras fallar. Verde y ✓ si la pieza estaba en su sitio, rojo y ✗ si no (el color no es lo único que informa).
+  const tileButton = (tile: OrderTile, onClick: () => void, label: string, fit?: boolean) => (
     <button
       key={tile.id}
       type="button"
       onClick={onClick}
       disabled={checked}
-      aria-label={label}
-      className="flex min-h-14 min-w-14 flex-col items-center justify-center rounded-xl border-2 border-border bg-card px-3 py-2 transition-colors hover:bg-muted focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-ring/50 disabled:opacity-100"
+      aria-label={fit === undefined ? label : `${tile.zh}: ${fit ? "en su sitio" : "fuera de su sitio"}`}
+      className={cn(
+        "relative flex min-h-14 min-w-14 flex-col items-center justify-center rounded-xl border-2 border-border bg-card px-3 py-2 transition-colors hover:bg-muted focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-ring/50 disabled:opacity-100",
+        fit === true && "border-rating-3 bg-rating-3/15",
+        fit === false && "border-destructive bg-destructive/15",
+      )}
     >
+      {fit !== undefined && (
+        <span aria-hidden className={cn("absolute -top-2 -right-2 flex size-5 items-center justify-center rounded-full text-black", fit ? "bg-rating-3" : "bg-rating-1")}>
+          {fit ? <Check className="size-3.5" /> : <X className="size-3.5" />}
+        </span>
+      )}
       {showPinyin && <span className="text-xs text-muted-foreground">{tile.pinyin}</span>}
       <span lang="zh-Hans" className="font-hanzi text-2xl">{tile.zh}</span>
     </button>
@@ -182,7 +194,7 @@ export function OrderGame({ items, title, signedIn = false }: { items: OrderItem
           )}
         >
           {placed.length === 0 && <span className="w-full text-center text-sm text-muted-foreground">Toca las palabras en orden</span>}
-          {placed.map((t) => tileButton(t, () => remove(t), `Quitar ${t.zh}`))}
+          {placed.map((t, i) => tileButton(t, () => remove(t), `Quitar ${t.zh}`, result ? result.fits[i] : undefined))}
           {placed.length > 0 && item.tail && <span lang="zh-Hans" className="font-hanzi text-2xl text-muted-foreground">{item.tail}</span>}
         </div>
         <div className="flex flex-wrap items-center justify-center gap-2" aria-label="Palabras">
@@ -192,6 +204,7 @@ export function OrderGame({ items, title, signedIn = false }: { items: OrderItem
       </main>
       {checked && (
         <FeedbackPanel result={right ? "right" : "wrong"} title={right ? "¡Bien!" : "Era así"} actionLabel={index === count - 1 ? "Terminar" : "Siguiente"} onAction={next}>
+          {result?.diagnosis && <p className="text-sm font-medium">{describeOrder(result.diagnosis)}</p>}
           <p lang="zh-Hans" className="font-hanzi text-2xl">{sentence}</p>
           <ToneText pinyin={item.tiles.map((t) => t.pinyin).join(" ")} colored className="text-lg" />
           <p className="text-sm text-muted-foreground">{item.es}</p>
@@ -201,4 +214,15 @@ export function OrderGame({ items, title, signedIn = false }: { items: OrderItem
       )}
     </div>
   );
+}
+
+// Lo que falló, en una frase. Solo habla de posiciones: no explica la gramática.
+function describeOrder(d: OrderDiagnosis): string {
+  if (d.kind === "swap") return `«${d.a}» y «${d.b}» están cambiadas de sitio.`;
+  if (d.kind === "moved") {
+    if (d.after === null) return `«${d.tile}» va al principio, antes de «${d.before}».`;
+    if (d.before === null) return `«${d.tile}» va al final, después de «${d.after}».`;
+    return `«${d.tile}» va entre «${d.after}» y «${d.before}».`;
+  }
+  return `${d.wrong} de ${d.total} palabras estaban fuera de su sitio.${d.first ? ` La frase empieza por «${d.first}».` : ""}`;
 }

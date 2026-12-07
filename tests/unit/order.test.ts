@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { buildQuestions, isCorrect, scramble, segment } from "../../src/lib/order.ts";
+import { buildQuestions, checkOrder, isCorrect, scramble, segment } from "../../src/lib/order.ts";
 import { seededRng } from "../../src/lib/pairing.ts";
 
 const lex = new Set(["我们", "喜欢", "学生", "电影", "电影院", "每个"]);
@@ -50,4 +50,36 @@ test("al barajar nunca queda en el orden correcto, y el orden correcto se recono
   for (let seed = 1; seed < 30; seed++) assert.ok(!isCorrect(scramble(tiles, seededRng(seed)), tiles));
   assert.ok(isCorrect([...tiles], tiles));
   assert.ok(!isCorrect([tiles[1], tiles[0], tiles[2]], tiles));
+});
+
+const T = (...zh: string[]) => zh.map((z, id) => ({ id, zh: z, pinyin: "" }));
+const ans = T("我", "白天", "上班");
+
+test("checkOrder: el orden correcto no tiene diagnóstico", () => {
+  const r = checkOrder(T("我", "白天", "上班"), ans);
+  assert.deepEqual(r.fits, [true, true, true]);
+  assert.equal(r.diagnosis, null);
+});
+
+test("checkOrder: dos piezas cambiadas entre sí se dicen como intercambio", () => {
+  const r = checkOrder(T("我", "上班", "白天"), ans);
+  assert.deepEqual(r.fits, [true, false, false]);
+  assert.deepEqual(r.diagnosis, { kind: "swap", a: "上班", b: "白天" });
+});
+
+test("checkOrder: una pieza movida dice entre cuáles va", () => {
+  assert.deepEqual(checkOrder(T("白天", "上班", "我"), ans).diagnosis, { kind: "moved", tile: "我", after: null, before: "白天" });
+  assert.deepEqual(checkOrder(T("上班", "我", "白天"), ans).diagnosis, { kind: "moved", tile: "上班", after: "白天", before: null });
+  assert.deepEqual(checkOrder(T("上班", "白天", "我"), ans).diagnosis, { kind: "swap", a: "上班", b: "我" });
+  const four = T("我", "每天", "早上", "学习");
+  assert.deepEqual(checkOrder(T("早上", "我", "每天", "学习"), four).diagnosis, { kind: "moved", tile: "早上", after: "每天", before: "学习" });
+  assert.deepEqual(checkOrder(T("每天", "早上", "学习", "我"), four).diagnosis, { kind: "moved", tile: "我", after: null, before: "每天" });
+  assert.deepEqual(checkOrder(T("我", "学习", "每天", "早上"), four).diagnosis, { kind: "moved", tile: "学习", after: "早上", before: null });
+});
+
+test("checkOrder: varios desajustes cuentan las piezas fuera de sitio y dan la primera", () => {
+  const five = T("我", "每天", "早上", "学习", "汉语");
+  const r = checkOrder(T("汉语", "学习", "我", "早上", "每天"), five);
+  assert.deepEqual(r.diagnosis, { kind: "other", wrong: 5, total: 5, first: "我" });
+  assert.deepEqual(checkOrder(T("我", "汉语", "早上", "每天", "学习"), five).diagnosis, { kind: "other", wrong: 3, total: 5, first: null });
 });
