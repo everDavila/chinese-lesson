@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { useLocale, useTranslations } from "next-intl";
-import { ArrowRight, BookOpen, Languages, Lightbulb, Play, RotateCcw, Type, Volume2 } from "lucide-react";
+import { ArrowRight, BookOpen, Flame, Headphones, Languages, Layers, Link2, Music, PenLine, Lightbulb, Play, RotateCcw, Type, Volume2 } from "lucide-react";
 import { CalligraphyGrid } from "@/components/hanzi/calligraphy-grid";
 import { StrokeArt, strokeTimings } from "@/components/hanzi/stroke-art";
 import { LanguageSwitcher } from "@/components/language-switcher";
@@ -153,6 +153,23 @@ export function Landing({ item, noteTerms }: { item: LessonItem | null; noteTerm
             <p className="max-w-md text-muted-foreground">{t("participateSub")}</p>
           </div>
           {item && sense && <PhonePreview item={item} />}
+        </div>
+      </section>
+
+      {/* 04 · Estudiar: el lado del alumno. */}
+      <section className="mx-auto grid w-full max-w-6xl items-center gap-10 px-4 py-16 sm:px-6 lg:grid-cols-[0.9fr_1.1fr]">
+        <StudyPreview />
+        <div className="flex flex-col gap-4">
+          <Eyebrow n="04">{t("study")}</Eyebrow>
+          <h2 className={h2}>
+            {t("studyTitle1")}
+            <br />
+            {t("studyTitle2")}
+          </h2>
+          <p className="max-w-md text-muted-foreground">{t("studySub")}</p>
+          <Link href="/login" className="inline-flex items-center gap-1 font-medium text-keyword-text underline-offset-4 hover:underline">
+            {t("ctaStudy")} <ArrowRight className="size-4" />
+          </Link>
         </div>
       </section>
 
@@ -313,7 +330,7 @@ function CatalogPreview() {
       <div className="mt-3 flex flex-wrap items-center gap-2 border-t border-border pt-3">
         <p className="mr-auto text-xs text-muted-foreground" aria-live="polite">{t("selected", { count: checked.size })}</p>
         <span className="rounded-lg border border-border px-3 py-1.5 text-sm">{t("saveLesson")}</span>
-        <span className="inline-flex items-center gap-1.5 rounded-lg bg-[oklch(0.5_0.15_25)] px-3 py-1.5 text-sm text-white">
+        <span className="inline-flex items-center gap-1.5 rounded-lg bg-primary px-3 py-1.5 text-sm text-primary-foreground">
           <Play className="size-4" /> {t("present", { count: checked.size })}
         </span>
       </div>
@@ -359,6 +376,50 @@ function PhonePreview({ item }: { item: LessonItem }) {
         ))}
       </div>
       <p className="mt-3 text-center text-xs text-muted-foreground">{vote !== null ? t("voteSaved") : " "}</p>
+    </div>
+  );
+}
+
+// El espacio del alumno en pequeño (datos de ejemplo, sin llamar a la base):
+// meta diaria, racha, palabras por repasar y los seis ejercicios.
+const EXERCISES = [
+  { key: "exStudy", Icon: BookOpen },
+  { key: "exReview", Icon: Layers },
+  { key: "exWrite", Icon: PenLine },
+  { key: "exTones", Icon: Music },
+  { key: "exMatch", Icon: Link2 },
+  { key: "exListen", Icon: Headphones },
+] as const;
+
+function StudyPreview() {
+  const t = useTranslations("Landing");
+  const R = 26;
+  const C = 2 * Math.PI * R;
+  const done = 12;
+  const goal = 20;
+  return (
+    <div className="rounded-2xl border border-border bg-card p-5 shadow-lg">
+      <div className="flex flex-wrap items-center gap-4">
+        <svg viewBox="0 0 64 64" className="size-16 shrink-0 -rotate-90" aria-hidden>
+          <circle cx="32" cy="32" r={R} fill="none" strokeWidth="7" className="stroke-border" />
+          <circle cx="32" cy="32" r={R} fill="none" strokeWidth="7" strokeLinecap="round" className="stroke-primary" strokeDasharray={C} strokeDashoffset={C * (1 - done / goal)} />
+        </svg>
+        <div className="min-w-32 flex-1">
+          <p className="font-semibold">{t("goalToday")}</p>
+          <p className="text-sm text-muted-foreground">{t("goalValue", { done, goal })}</p>
+        </div>
+        <p className="inline-flex items-center gap-1.5 rounded-full bg-muted px-3 py-1 text-sm">
+          <Flame className="size-4 text-primary" aria-hidden /> {t("streak", { count: 5 })}
+        </p>
+      </div>
+      <p className="mt-4 rounded-xl bg-keyword/10 px-4 py-3 text-sm">{t("dueReview", { count: 8 })}</p>
+      <ul className="mt-4 grid grid-cols-2 gap-2 sm:grid-cols-3">
+        {EXERCISES.map(({ key, Icon }) => (
+          <li key={key} className="flex items-center gap-2 rounded-xl border border-border px-3 py-2.5 text-sm">
+            <Icon className="size-4 text-muted-foreground" aria-hidden /> {t(key)}
+          </li>
+        ))}
+      </ul>
     </div>
   );
 }
