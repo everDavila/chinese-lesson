@@ -141,9 +141,9 @@ export function PairingGame({ lesson, signedIn = false }: { lesson: Lesson; sign
   };
 
   const state = (side: "left" | "right", card: PairCard) => {
-    if (matched.has(card.id)) return "border-primary/30 bg-primary/10 text-muted-foreground";
+    if (matched.has(card.id)) return "border-rating-3/40 bg-rating-3/10 text-muted-foreground";
     if (wrongId === card.id) return "border-destructive bg-destructive/10";
-    if (pick && pick.side === side && pick.id === card.id) return "border-primary bg-primary/10";
+    if (pick && pick.side === side && pick.id === card.id) return "border-foreground bg-muted";
     return "border-border bg-card hover:bg-muted";
   };
 

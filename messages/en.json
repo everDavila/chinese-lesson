@@ -796,7 +796,9 @@
     "exerciseStudy": "Study",
     "exerciseStudyHint": "Get to know new words: the sheet with pinyin, meaning and sentences. No rating.",
     "pickDoneStudyTitle": "No new words left here",
-    "pickDoneStudyText": "You already met every word in this source, or they are in your review. Pick another one, or review what you have seen."
+    "pickDoneStudyText": "You already met every word in this source, or they are in your review. Pick another one, or review what you have seen.",
+    "exerciseFill": "Fill in",
+    "exerciseFillHint": "Pick the word missing from a sentence"
   },
   "Learn": {
     "title": "Learn more",
