@@ -22,11 +22,13 @@
     "dark"
   ],
   "master": {
+    "location": "design/xiaomo/masters/{theme}/",
     "format": "png",
     "size": 1024,
     "alpha": true
   },
   "production": {
+    "path": "{theme}/{size}/",
     "format": "webp",
     "sizes": [
       256,

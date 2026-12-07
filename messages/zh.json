@@ -75,7 +75,16 @@
     "collectionMeta": "{lessons} 课 · {words} 个词",
     "recentMeta": "{words} 个词 · {collection} · 编辑于 {date}",
     "edit": "编辑",
-    "openCollection": "打开合集"
+    "openCollection": "打开合集",
+    "progressTitle": "你的进度",
+    "progressHint": "已经在课堂上讲过的课",
+    "progressOf": "共 {total} 课，已讲 {done} 课",
+    "progressAria": "已讲课程占 {percent}%",
+    "statLessons": "{count} 课",
+    "statCollections": "{count} 个合集",
+    "statClasses": "已上 {count} 次课",
+    "resumeHint": "你最近编辑的一课",
+    "resume": "继续这一课"
   },
   "HskLibrary": {
     "library": "Renshi 资源库",

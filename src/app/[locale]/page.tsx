@@ -34,7 +34,7 @@ async function HomeContent() {
   }
   if (profile) {
     const [lessons, pins] = await Promise.all([listTeacherLessons(), listTeacherPins()]);
-    return <TeacherDashboard isAdmin={false} lessons={lessons} pins={pins} />;
+    return <TeacherDashboard isAdmin={false} name={profile.displayName} lessons={lessons} pins={pins} />;
   }
   return <Guest />;
 }

@@ -2,11 +2,20 @@
 
 Estructura inicial. No contiene ilustraciones finales.
 
+Xiaomo es una gota de tinta negra, no un animal.
+
+`design/xiaomo/` guarda originales y referencias; la app no lo consume.
+`public/mascot/xiaomo/` guarda solo lo que consume la app.
+
+Aquí (`design/xiaomo/`):
 - masters/light y masters/dark: PNG RGBA 1024 × 1024.
-- web/light y web/dark: WebP con transparencia, 256 y 512 px.
+- reference: láminas aprobadas y guía visual.
+
+En `public/mascot/xiaomo/`:
+- light/{256,512} y dark/{256,512}: WebP con transparencia.
 - vector: iconos SVG simplificados, no calco automático.
 - motion: animaciones WebP/GIF y Lottie cuando proceda.
-- reference: láminas aprobadas y guía visual.
+- manifest.json: inventario de poses y assets.
 
 Cada pose debe tener composición y escala equivalentes entre temas. Mantener cuerpo negro, collar rojo y sello 墨; en modo oscuro añadir iluminación cálida de borde, sin halo excesivo.
 

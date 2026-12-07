@@ -193,7 +193,7 @@ export function HskCatalogScreen({
               <Copy /> {t("copyTemplate", { level: levelName(level) })}
             </Button>
           )}
-          <Button disabled={presenting || !totalEntries} onClick={presentLevel}>
+          <Button variant="seal" disabled={presenting || !totalEntries} onClick={presentLevel}>
             <Play /> {t("presentLevelCount", { count: totalEntries })}
           </Button>
         </>
@@ -381,6 +381,7 @@ export function HskCatalogScreen({
             <span className="hidden text-sm text-muted-foreground sm:inline">{t("selectionHint")}</span>
             <div className="ml-auto flex flex-wrap gap-2">
               <Button
+                variant="seal"
                 size="sm"
                 disabled={presenting || selection.length > MAX_PRESENT}
                 title={selection.length > MAX_PRESENT ? t("presentTooMany", { max: MAX_PRESENT }) : undefined}

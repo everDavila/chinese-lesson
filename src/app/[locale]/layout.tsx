@@ -4,7 +4,7 @@ import { notFound } from "next/navigation";
 import { hasLocale, NextIntlClientProvider } from "next-intl";
 import { setRequestLocale } from "next-intl/server";
 import { routing } from "@/i18n/routing";
-import { Inter, Noto_Sans_SC, Noto_Serif_SC } from "next/font/google";
+import { Inter, Noto_Sans_SC, Noto_Serif_SC, Source_Serif_4 } from "next/font/google";
 import { HskNote } from "@/components/hsk-note";
 import { ThemeProvider } from "@/components/theme-provider";
 import "../globals.css";
@@ -12,6 +12,12 @@ import "../globals.css";
 const inter = Inter({
   variable: "--font-inter",
   subsets: ["latin", "latin-ext"],
+});
+
+const sourceSerif = Source_Serif_4({
+  variable: "--font-source-serif",
+  subsets: ["latin", "latin-ext"],
+  weight: ["600", "700"],
 });
 
 // Las fuentes CJK no tienen subset "chinese": no se precargan y el navegador
@@ -53,7 +59,7 @@ export default async function RootLayout({ children, params }: LayoutProps<"/[lo
     <html
       lang={HTML_LANG[locale]}
       translate="no"
-      className={`${inter.variable} ${notoSansSC.variable} ${notoSerifSC.variable} h-full antialiased`}
+      className={`${inter.variable} ${notoSansSC.variable} ${notoSerifSC.variable} ${sourceSerif.variable} h-full antialiased`}
       suppressHydrationWarning
     >
       <body className="min-h-full flex flex-col">

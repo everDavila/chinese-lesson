@@ -948,3 +948,66 @@ puntos no es tocable (16 px). Sin migración.
   en verde sobre el carácter del ejemplo; el número de trazo se comprobó con la línea
   central de los datos de `hanzi-writer-data`.
 
+
+## 2026-12-06 · Identidad visual «papel y tinta / tinta y oro»
+
+- **Pedido de Ever:** ajustar la identidad con la referencia «Una identidad, dos temas»
+  (capturas solo referenciales; el criterio final lo puse yo).
+- **Paleta aplicada** en `src/app/globals.css` (hex pasados a oklch): light fondo `#F5F1E8`,
+  superficie `#FFFCF5`, tinta `#25221E`, rojo sello `#A7352B`, dorado `#99743D`; dark fondo
+  `#101416`, superficie `#191F23`, texto `#F5E9D6`, dorado `#D6AC69`, rojo sello `#C34B3D`.
+  Secondary, muted, accent, border y sidebar no venían en la referencia: derivados a ojo.
+  Los colores de los hanzi, ratings y charts no se tocaron (decisión previa de Ever).
+- **Decisión: un color, un significado.** Rojo sello = dar clase (`Button variant="seal"`,
+  token `--seal`) y acento de identidad (barra del `h1`, ítem activo del menú, sello 识).
+  Dorado = estructura (token `--gold`: etiquetas, iconos de sección, iniciales). `primary`
+  queda rojo en light y dorado en dark. `--gold` en light va más oscuro que `#99743D`
+  (oklch 0.5) para llegar a 4.5:1 en texto chico.
+- **Tipografía:** Source Serif 4 como `font-display` (layout.tsx), solo en el shell docente.
+  Pantallas de alumno y clase sin tocar.
+- **Archivos:** globals.css, layout.tsx, button.tsx, manage/shell.tsx,
+  manage/teacher-dashboard.tsx, manage/teacher-lessons.tsx, manage/library-hsk.tsx.
+- **Probado:** `tsc` y eslint limpios; capturas con sesión de laoshi en la base dev
+  (puerto 3001) en light y dark, escritorio y móvil (390 px): inicio, mis lecciones, mis
+  colecciones, biblioteca HSK; sin desborde horizontal. Capturas en
+  `bitacora-capturas/2026-12-06/` (sin pie bilingüe aún).
+- **NO probado:** contraste con herramienta (no hay `a11y.spec` en `tests/`), editor de
+  lección, modo presentación, pantallas de alumno, admin, y las capturas de biblioteca y
+  móvil de lecciones/colecciones no las revisé una por una. Sin commit ni push.
+- **Pendiente:** unificar `--keyword` (coral en dark) con el sello si Ever quiere; títulos
+  de tarjeta de lecciones/colecciones aún en sans; mascota, bonsái y textura de papel
+  (necesitan assets).
+- **Ojo:** `design/xiaomo/` y `public/mascot/xiaomo/` tienen cambios (renombres en stage)
+  que no son de esta tarea. La sesión `tests/.auth-dev/laoshi.json` es una llave, fuera de git.
+
+### 2026-12-06 (tarde) · Inicio docente con progreso y «Continuar preparando»
+
+- **Origen:** Ever pasó dos láminas de concepto del inicio (claro y oscuro, con
+  estadísticas, meta diaria y la mascota) y pidió analizar qué se puede implementar.
+  Le gustaron las estadísticas y el orden del menú; el 72 % de la lámina es referencial.
+- **Hecho (commit `bbff4fc`):** en `teacher-dashboard.tsx`, tarjeta «Tu progreso» con anillo
+  SVG propio (sin librería de gráficos) y tarjeta «Continuar preparando» con la última
+  lección editada (botón `seal` «Reanudar lección» + «Presentar clase»). El subtítulo
+  saluda con el nombre del perfil (`page.tsx` pasa `displayName`); el `h1` sigue siendo
+  «Inicio» porque `tests/visual/teacher-home.spec.ts` lo exige. Textos nuevos en es, en y zh.
+- **Decisión: qué mide el anillo.** Porcentaje de lecciones presentadas al menos una vez
+  (`classes > 0` sobre el total de `listTeacherLessons`). Se eligió por ser real y salir de
+  datos que la página ya carga: cero consultas nuevas. Las cifras (lecciones, colecciones,
+  clases dadas) salen de la misma lista. En la base dev: 3 de 46, 7 %.
+- **Descartado por ahora:** meta diaria (no hay tabla de metas; la lámina mezcla
+  actividades y minutos), notificaciones, foto de perfil, chevron en «recientes» y las
+  ilustraciones de fondo (bonsái, montañas, bambú; faltan assets).
+- **Referencias de la mascota:** recortes de Xiaomo y las 4 láminas en
+  `design/xiaomo/reference/` (entraron en el commit `ff0524f` de la otra instancia).
+  Son conceptos generados, no assets finales. Falta elegir entre el trazo pictórico de la
+  v1 y el más redondo de la v2 antes de producir poses.
+- **Probado:** `tsc` y eslint limpios; `teacher-home.spec` en `phone-dark` y `desktop-light`
+  contra la base dev (3001); capturas de escritorio y móvil en claro y oscuro, sin desborde.
+  Se subió el color de la pista del anillo (`stroke-foreground/15`) porque en oscuro casi
+  no se veía.
+- **NO probado:** contraste con herramienta; cuenta sin lecciones (las tarjetas se ocultan
+  por código, no se vio); el resto de tamaños y temas de `teacher-home.spec`; el alumno.
+- **Pendiente:** definir si estas estadísticas también van al panel del alumno (las
+  láminas mezclan ambos roles); el nombre mostrado es el `display_name` de la cuenta
+  (en dev sale «laoshi»).
+- **Estado:** commit y push hechos en `vista-temas-agregada`; sin PR ni despliegue.
