@@ -72,10 +72,10 @@ export const MAX_AMOUNT = 60;
 export const PRACTICE_MINUTES = [5, 10, 15] as const;
 
 /** Segundos estimados por palabra: una estimación, no una medición del alumno. */
-const SECONDS_PER_WORD = { estudiar: 40, tarjeta: 20, escribir: 45, emparejar: 12, tonos: 15 } as const;
+const SECONDS_PER_WORD = { estudiar: 40, tarjeta: 20, escribir: 45, emparejar: 12, tonos: 15, escuchar: 15 } as const;
 
 /** Cuántas palabras caben en `minutes` minutos de un ejercicio, dentro de los límites. */
-export function wordsForMinutes(minutes: number, exercise: "estudiar" | "tarjeta" | "escribir" | "emparejar" | "tonos"): number {
+export function wordsForMinutes(minutes: number, exercise: "estudiar" | "tarjeta" | "escribir" | "emparejar" | "tonos" | "escuchar"): number {
   return Math.min(MAX_AMOUNT, Math.max(MIN_AMOUNT, Math.round((minutes * 60) / SECONDS_PER_WORD[exercise])));
 }
 
@@ -96,16 +96,17 @@ export function themeGroup(sourceNote: string | null): ThemeGroup | null {
   return "other";
 }
 
-/** «estudiar» (la ficha de una palabra nueva), «tarjeta» (repasar), «escribir» o «emparejar» (unir palabra y significado) o «tonos» (oír y elegir el tono). */
-export type Exercise = "study" | "card" | "write" | "pair" | "tones";
+/** «estudiar» (la ficha de una palabra nueva), «tarjeta» (repasar), «escribir» o «emparejar» (unir palabra y significado) «tonos» (oír y elegir el tono) o «escuchar» (oír y elegir el hanzi). */
+export type Exercise = "study" | "card" | "write" | "pair" | "tones" | "listen";
 
 /** «estudiar», «escribir» y «emparejar» como su nombre; cualquier otra cosa es «tarjeta» (repasar), el valor de los enlaces anteriores. */
 export function parseExercise(value: string | undefined): Exercise {
   if (value === "estudiar") return "study";
   if (value === "emparejar") return "pair";
   if (value === "tonos") return "tones";
+  if (value === "escuchar") return "listen";
   return value === "escribir" ? "write" : "card";
 }
 
-/** Habilidad que entrena cada ejercicio: estudiar, repasar, emparejar y tonos reconocen; escribir escribe. */
+/** Habilidad que entrena cada ejercicio: estudiar, repasar, emparejar, tonos y escuchar reconocen; escribir escribe. */
 export const skillOf = (exercise: Exercise) => (exercise === "write" ? "write" : "recognize") as "recognize" | "write";

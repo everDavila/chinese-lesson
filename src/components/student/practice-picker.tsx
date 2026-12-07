@@ -37,7 +37,7 @@ export function PracticePicker({
 }) {
   const t = useTranslations("StudentWorkspace");
   const router = useRouter();
-  const [exercise, setExercise] = useState<"estudiar" | "tarjeta" | "escribir" | "emparejar" | "tonos">("estudiar");
+  const [exercise, setExercise] = useState<"estudiar" | "tarjeta" | "escribir" | "emparejar" | "tonos" | "escuchar">("estudiar");
   const [amount, setAmount] = useState(defaultAmount);
   // «Por tiempo»: el alumno elige minutos y la cantidad de palabras se calcula con una estimación por ejercicio.
   const [unit, setUnit] = useState<"words" | "minutes">("words");
@@ -90,6 +90,9 @@ export function PracticePicker({
             ), card)}
             {choice("ejercicio", "tonos", exercise, setExercise, (
               <><span className="font-medium">{t("exerciseTones")}</span><span className="text-sm text-muted-foreground">{t("exerciseTonesHint")}</span></>
+            ), card)}
+            {choice("ejercicio", "escuchar", exercise, setExercise, (
+              <><span className="font-medium">{t("exerciseListen")}</span><span className="text-sm text-muted-foreground">{t("exerciseListenHint")}</span></>
             ), card)}
           </div>
         </fieldset>
@@ -177,7 +180,7 @@ export function PracticePicker({
         <div className="mx-auto flex max-w-5xl flex-wrap items-center gap-3">
           <p className={cn("min-w-48 flex-1 text-sm", !selected && "text-muted-foreground")} aria-live="polite">
             {selected
-              ? t("pickSummary", { exercise: exercise === "estudiar" ? t("exerciseStudy") : exercise === "tarjeta" ? t("exerciseCard") : exercise === "emparejar" ? t("exercisePair") : exercise === "tonos" ? t("exerciseTones") : t("exerciseWrite"), source: selected.title, n: effective })
+              ? t("pickSummary", { exercise: exercise === "estudiar" ? t("exerciseStudy") : exercise === "tarjeta" ? t("exerciseCard") : exercise === "emparejar" ? t("exercisePair") : exercise === "tonos" ? t("exerciseTones") : exercise === "escuchar" ? t("exerciseListen") : t("exerciseWrite"), source: selected.title, n: effective })
               : t("pickChooseSource")}
           </p>
           <Button type="submit" size="lg" disabled={!selected}>{t("pickStart")}</Button>
