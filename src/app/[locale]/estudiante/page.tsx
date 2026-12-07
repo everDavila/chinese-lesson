@@ -2,6 +2,7 @@ import { Suspense } from "react";
 import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { PracticePicker } from "@/components/student/practice-picker";
+import { OrderGame } from "@/components/student/order-game";
 import { PinyinGame } from "@/components/student/pinyin-game";
 import { ChooseGame } from "@/components/student/choose-game";
 import { ClozeGame } from "@/components/student/cloze-game";
@@ -16,10 +17,11 @@ import { StudySheet } from "@/components/student/study-sheet";
 import { Link } from "@/i18n/navigation";
 import { hskLevelCounts } from "@/lib/content";
 import { requireProfile } from "@/lib/guard";
+import { buildQuestions as buildOrderQuestions } from "@/lib/order";
 import { getPracticeLesson } from "@/lib/lessons";
 import { DEFAULT_AMOUNT, PRACTICE_AMOUNTS, parseExercise, parseExerciseId, skillOf, type ThemeGroup } from "@/lib/practice-pick";
 import { getBookmarkIds, getLevelProgress, getSentenceBookmarkIds } from "@/lib/student-progress";
-import { listFrequencyBlocks, listRadicalBlocks, listThemesWithProgress, planPractice } from "@/lib/student-practice";
+import { listFrequencyBlocks, listRadicalBlocks, getLexicon, listThemesWithProgress, planPractice } from "@/lib/student-practice";
 import { getDueCount, getDueWords, getStudentStats } from "@/lib/student-stats";
 
 // Práctica del alumno. Sin parámetros: elige ejercicio, cantidad y fuente
@@ -128,12 +130,25 @@ async function Practice({
 
   const lesson = await getPracticeLesson(title, senseIds);
   if (!lesson) return empty(t("pickInvalid"), t("pickInvalidText"));
+  // «Ordenar» parte las frases aquí, con el catálogo, y entrega al juego las piezas ya armadas.
+  const orderItems =
+    exercise === "order"
+      ? buildOrderQuestions(
+          lesson.items.map((it, i) => {
+            const sense = it.word.senses[it.senseIndex];
+            return { id: it.senseId ?? `n${i}`, hanzi: it.word.hanzi, pinyin: sense?.pinyin ?? "", meaning: sense?.meaning.es ?? "", sentences: sense?.sentences ?? [] };
+          }),
+          await getLexicon(),
+        )
+      : [];
   const key = `${exercise}:${title}:${senseIds.join(",")}`;
   return shell(
     exercise === "study" ? (
       <StudySheet key={key} lesson={lesson} signedIn bookmarked={bookmarks} />
     ) : exercise === "pair" ? (
       <PairingGame key={key} lesson={lesson} signedIn />
+    ) : exercise === "order" ? (
+      <OrderGame key={key} title={lesson.title} signedIn items={orderItems} />
     ) : exercise === "pinyin" ? (
       <PinyinGame key={key} lesson={lesson} signedIn />
     ) : exercise === "choose" ? (

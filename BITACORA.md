@@ -1097,6 +1097,23 @@ puntos no es tocable (16 px). Sin migración.
   131 pruebas, capturas móvil claro/oscuro y escritorio claro de índice y de los dos pasos
   (con la sesión de laoshi). **NO probado:** el botón de práctica con una sesión de
   alumno real, el español del texto por la docente, `/aprende` público sin sesión.
+- **«Ordenar» (rama `ejercicio-ordenar`, apilada sobre `primeros-pasos`).** Se lee la frase en
+  español y se ponen en orden las palabras de la frase en chino (se tocan para colocar y
+  para quitar; con botón de pinyin). **Las frases no guardan segmentación**, así que se
+  parte al vuelo (`src/lib/order.ts`): palabra más larga del catálogo en cada punto
+  (hasta 4 caracteres), con el pinyin guardado de comprobación y de ajuste (una pieza de
+  3+ caracteres se parte donde el pinyin pone espacio; caracteres sueltos que el pinyin
+  junta se unen, hasta 3). Si el pinyin no encaja sílaba por carácter (儿, cifras) la
+  frase se descarta; se usan frases de 3 a 8 piezas, sin piezas repetidas, la maestra
+  primero. El catálogo (solo hanzi, ~11 000) se lee en el servidor y se guarda 10 min en
+  memoria. Sin migración (habilidad `recognize`, como Elegir y Pinyin). Medición contra
+  `hanzi-dev`: de 3025 frases, 2931 encajan (96,9 %) y 2555 son usables (84 %); en 2550
+  el número de piezas difiere del de palabras del pinyin en ≤1. 7 pruebas nuevas (138).
+  Probado en móvil claro y oscuro y escritorio claro: colocar, fallo con respuesta,
+  repetición y acierto. Sin probar: práctica completa hasta el final, quitar piezas con
+  teclado/lector, frases con piezas muy largas en pantallas pequeñas, hover y foco. Más
+  eventos de práctica de laoshi en `hanzi-dev`. Con 7 juegos el último mosaico del inicio
+  queda solo en su fila.
 ## 2026-12-07 · Portada pública al día con el producto
 
 - **Qué:** la portada (`src/components/landing/landing.tsx`) seguía en el 2026-10-19 y
