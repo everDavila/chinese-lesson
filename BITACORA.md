@@ -1264,3 +1264,12 @@ Ever aprobó la primera tanda (128 px en resultados, sin mensaje duplicado, cele
 - **NO probado:** Emparejar y Tonos con respuesta (no recorridos), las pantallas reales con sesión (alumno y docente: los
   vacíos del panel docente, `/estudiante`, perfil y la ficha con nota cultural reales), lector de pantalla.
 - **Estado:** local en `xiaomo-lab`, commit aparte; sin push ni PR.
+
+---
+
+## 2026-12-07 — Xiaomo v0.9: cierre del piloto
+
+Ever cerró el piloto tras dos tandas. `practice.start` se descartó (choca con «anverso: ninguna» y con audio/trazos; no hay
+pantalla de inicio). Carga y error quedan pospuestos (exigen límites de ruta nuevos). Matriz final y pendientes en
+`design/xiaomo/experience/CIERRE-PILOTO.md`.
+- **Estado:** local en `xiaomo-lab` (sin upstream); sin push ni PR; PR #22 abierto.
