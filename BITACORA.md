@@ -1475,3 +1475,23 @@ Playwright en Chromium y 46 en WebKit.
 - **Decisión pendiente:** `master` añadió cuatro ejercicios objetivos con `FeedbackPanel` (`pinyin-game`, `order-game`,
   `cloze-game`, `choose-game`; `grammar-game` se autocorrige con respuesta modelo, no es objetivo). No llevan la prop
   `xiaomo`, así que no muestran `practice.correct/incorrect`. No se tocó: es una integración nueva que decide Ever.
+
+---
+
+## 2026-12-07 — Xiaomo: reacciones en Pinyin, Ordenar, Completar y Elegir
+
+Ever aprobó el alcance: `xiaomo` en el `FeedbackPanel` de los cuatro ejercicios objetivos que llegaron con #30–#33
+(commit `89f4a14`). Gramática y las autoevaluaciones se quedan sin reacción de correcto/incorrecto. «Casi: el tono» de
+Pinyin es `practice.incorrect` con `encouraging`; no se tocó `judgePinyin` ni la puntuación (sigue siendo un fallo y la
+palabra vuelve al final).
+- **Banco de pruebas:** `/lab/xiaomo/pilot?p=pinyin|ordenar|completar|elegir` con los componentes reales y datos de
+  ejemplo fijos (`src/lib/xiaomo-bench-sample.ts`), sin base de datos ni sesión.
+- **Probado:** 22 pruebas nuevas de Playwright (fallo y acierto en cada ejercicio, «Casi: el tono», claro/oscuro,
+  movimiento reducido, sin saltos de layout ni 320 px, sin interferir con el audio) y la suite de Xiaomo entera: 68 en
+  Chromium y 68 en WebKit; `tsc` y `eslint` limpios; 169 unitarias.
+- **Sin probar:** sesión real de alumno, audio real del navegador (en la prueba la voz es un espía), lector de pantalla.
+- **Mejora futura registrada, no implementada:** diferenciar en ámbar los errores parciales de tono (ver
+  `CIERRE-PILOTO.md`). **`AUDITORIA-FINAL.md` no existe en este repositorio** (ni en ninguno de los worktrees), así que no
+  se actualizó.
+- **Estado:** rama `xiaomo-ejercicios-objetivos`, solo local; sin push ni PR hasta que Ever dé el visto bueno.
+

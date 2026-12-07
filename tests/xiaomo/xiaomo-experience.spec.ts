@@ -537,3 +537,218 @@ test.describe("Piloto · nota cultural, respuestas objetivas y estados vacíos",
   });
 });
 
+
+// Piloto, ejercicios objetivos: Pinyin, Ordenar, Completar y Elegir con los componentes reales y los
+// datos de ejemplo fijos del banco (sin base de datos ni sesión: no se guarda nada).
+// Correcto → happy; incorrecto (también «Casi: el tono») → encouraging. Gramática y las
+// autoevaluaciones no reaccionan: no pasan `xiaomo` a su FeedbackPanel.
+test.describe("Piloto · ejercicios objetivos", () => {
+  const PILOT = "/es/lab/xiaomo/pilot";
+  // Debe coincidir con BENCH_WORDS de src/lib/xiaomo-bench-sample.ts.
+  const WORDS = [
+    { hanzi: "茶", pinyin: "chá", es: "té", sentence: { es: "Me gusta beber té.", tiles: ["我", "喜欢", "喝", "茶"] } },
+    { hanzi: "喝", pinyin: "hē", es: "beber", sentence: { es: "Quiero beber agua.", tiles: ["我", "想", "喝", "水"] } },
+    { hanzi: "水", pinyin: "shuǐ", es: "agua", sentence: { es: "Dame un vaso de agua, por favor.", tiles: ["请", "给", "我", "一", "杯", "水"] } },
+    { hanzi: "书", pinyin: "shū", es: "libro", sentence: { es: "Este es mi libro.", tiles: ["这", "是", "我", "的", "书"] } },
+    { hanzi: "朋友", pinyin: "péngyou", es: "amigo", sentence: { es: "Él es mi amigo.", tiles: ["他", "是", "我", "的", "朋友"] } },
+  ];
+  type Word = (typeof WORDS)[number];
+  const moment = (page: Page) => page.locator("[data-xiaomo-moment]");
+  const panel = (page: Page) => page.getByRole("status");
+  const options = (page: Page) => page.locator("main ul button");
+  const toneless = (s: string) => s.normalize("NFD").replace(/[̀-ͯ]/g, "");
+  const exact = (s: string) => new RegExp(`^${s}$`);
+  const wordByHanzi = async (page: Page): Promise<Word> => {
+    const hanzi = (await page.locator("main p.font-hanzi").first().textContent())!.trim();
+    return WORDS.find((w) => w.hanzi === hanzi)!;
+  };
+  const wordBySentence = async (page: Page): Promise<Word> => {
+    for (const w of WORDS) if (await page.getByText(w.sentence.es, { exact: true }).isVisible()) return w;
+    throw new Error("pregunta desconocida");
+  };
+  /** Pulsa la opción que lleva el hanzi de la palabra (acierto) o cualquiera que no (fallo). */
+  const pickByHanzi = (page: Page, w: Word, ok: boolean) =>
+    (ok ? options(page).filter({ hasText: w.hanzi }) : options(page).filter({ hasNotText: w.hanzi })).first().click();
+
+  type Game = {
+    id: string;
+    /** Responde la pregunta que hay en pantalla, bien o mal, y deja el panel de resultado visible. */
+    answer(page: Page, ok: boolean): Promise<void>;
+    audio: RegExp;
+  };
+  const GAMES: Game[] = [
+    {
+      id: "pinyin",
+      audio: /Oír la palabra/,
+      async answer(page, ok) {
+        const w = await wordByHanzi(page);
+        await page.locator("#pinyin-answer").fill(ok ? w.pinyin : "zzz");
+        await page.getByRole("button", { name: "Comprobar" }).click();
+      },
+    },
+    {
+      id: "elegir",
+      audio: /Oír la palabra/,
+      async answer(page, ok) {
+        if (await page.getByRole("heading", { name: "¿Qué significa?" }).isVisible()) {
+          // Se ve el hanzi; las opciones son significados.
+          const w = await wordByHanzi(page);
+          await (ok ? options(page).filter({ hasText: exact(w.es) }) : options(page).filter({ hasNotText: exact(w.es) })).first().click();
+        } else {
+          // Se lee el significado; las opciones son hanzi.
+          const meaning = (await page.locator("main div.rounded-xl p.text-2xl").first().textContent())!.trim();
+          await pickByHanzi(page, WORDS.find((x) => x.es === meaning)!, ok);
+        }
+      },
+    },
+    {
+      id: "completar",
+      audio: /Oír la frase/,
+      async answer(page, ok) {
+        await pickByHanzi(page, await wordBySentence(page), ok);
+      },
+    },
+    {
+      id: "ordenar",
+      audio: /Oír la frase/,
+      async answer(page, ok) {
+        const w = await wordBySentence(page);
+        if (ok) for (const t of w.sentence.tiles) await page.getByRole("button", { name: `Poner ${t}`, exact: true }).click();
+        // En el banco las piezas están barajadas y nunca en su orden: colocarlas tal cual falla seguro.
+        else for (let i = 0; i < w.sentence.tiles.length; i++) await page.getByRole("button", { name: /^Poner / }).first().click();
+        await page.getByRole("button", { name: "Comprobar" }).click();
+      },
+    },
+  ];
+
+  /** Anota lo que se le pide a la síntesis de voz (no suena nada). */
+  async function spyVoice(page: Page) {
+    await page.addInitScript(() => {
+      const w = window as unknown as { __speech: string[] };
+      w.__speech = [];
+      Object.defineProperty(window, "speechSynthesis", {
+        configurable: true,
+        value: { speak: (u: { text: string }) => w.__speech.push(u.text), cancel: () => {}, getVoices: () => [] },
+      });
+      if (!("SpeechSynthesisUtterance" in window)) {
+        (window as unknown as Record<string, unknown>).SpeechSynthesisUtterance = function (this: { text: string }, t: string) { this.text = t; };
+      }
+    });
+  }
+  const spoken = (page: Page) => page.evaluate(() => (window as unknown as { __speech: string[] }).__speech);
+  const boxes = (page: Page) =>
+    page.evaluate(() => {
+      const r = (el: Element | null) => {
+        const b = el?.getBoundingClientRect();
+        return b ? [b.x, b.y, b.width, b.height].map((n) => Math.round(n * 10) / 10) : null;
+      };
+      const status = document.querySelector("[role=status]");
+      const buttons = status?.querySelectorAll("button");
+      return { panel: r(status ?? null), action: r(buttons?.[buttons.length - 1] ?? null), main: r(document.querySelector("main")), header: r(document.querySelector("header")) };
+    });
+
+  for (const g of GAMES) {
+    test.describe(g.id, () => {
+      test("incorrecto → encouraging; luego correcto → happy; decorativo y de 64 px", async ({ page }) => {
+        const { requests, errors } = await open(page, `${PILOT}?p=${g.id}`);
+        await expect(moment(page)).toHaveCount(0); // mientras se responde no hay mascota
+        await g.answer(page, false);
+        let m = moment(page);
+        await expect(m).toHaveCount(1);
+        await expect(m).toHaveAttribute("data-xiaomo-moment", "practice.incorrect");
+        await expect(m).toHaveAttribute("aria-hidden", "true");
+        await expect(m.locator("img")).toHaveAttribute("alt", "");
+        await expect(m.locator("img")).toHaveAttribute("src", /encouraging/);
+        await expect(m.locator("img")).not.toHaveAttribute("data-motion", /.+/);
+        expect((await m.boundingBox())!.height).toBe(64);
+        await panel(page).getByRole("button").last().click();
+        await expect(moment(page)).toHaveCount(0);
+        await g.answer(page, true); // la fallada vuelve al final: ahora hay otra pregunta
+        m = moment(page);
+        await expect(m).toHaveAttribute("data-xiaomo-moment", "practice.correct");
+        await expect(m.locator("img")).toHaveAttribute("src", /happy/);
+        await expect(m.locator("img")).toHaveAttribute("data-motion", "jump");
+        await expect(panel(page)).toContainText("¡Bien!");
+        expect(requests.filter((u) => /\/motion\/webp\//.test(u))).toEqual([]); // saltar es CSS, no un WebP pesado
+        expect(errors).toEqual([]);
+      });
+
+      test("movimiento reducido: happy y encouraging quedan quietos", async ({ page }) => {
+        await page.emulateMedia({ reducedMotion: "reduce" });
+        await open(page, `${PILOT}?p=${g.id}`);
+        await g.answer(page, true);
+        await expect(moment(page).locator("img")).toHaveAttribute("src", /happy/);
+        await expect(moment(page).locator("img")).not.toHaveAttribute("data-motion", /.+/);
+        await expect(moment(page).locator(".xiaomo-root")).toHaveAttribute("data-xiaomo-state", /static|reduced/);
+      });
+
+      test("modo claro y oscuro: mismo activo, el tema lo pone el componente", async ({ page }) => {
+        for (const scheme of ["light", "dark"] as const) {
+          // El tema de la app es la clase del <html> (next-themes, clave «theme»), no el del sistema.
+          await open(page, `${PILOT}?p=${g.id}`);
+          await page.evaluate((t) => localStorage.setItem("theme", t), scheme);
+          await page.reload({ waitUntil: "networkidle" });
+          await expect(page.locator("html")).toHaveClass(scheme === "dark" ? /dark/ : /^(?!.*dark)/);
+          await g.answer(page, true);
+          await expect(moment(page).locator(".xiaomo-root")).toHaveAttribute("data-xiaomo-theme", scheme);
+          await expect(moment(page).locator("img")).toHaveAttribute("src", /happy/);
+          expect(await moment(page).locator("img").evaluate((e) => (e as HTMLImageElement).currentSrc)).not.toMatch(/dark/);
+          await expect(panel(page)).toBeVisible();
+        }
+      });
+
+      test("el panel no salta ni mueve los controles cuando Xiaomo termina de cargar", async ({ page }) => {
+        await open(page, `${PILOT}?p=${g.id}`);
+        await g.answer(page, false);
+        await expect(moment(page)).toHaveCount(1);
+        const first = await boxes(page);
+        await expect.poll(() => moment(page).locator("img").evaluate((e) => (e as HTMLImageElement).complete && (e as HTMLImageElement).naturalWidth > 0)).toBe(true);
+        await page.waitForTimeout(1000);
+        expect(await boxes(page)).toEqual(first);
+        // El botón de seguir sigue a la vista dentro del panel, también a 320 px, sin desborde.
+        await page.setViewportSize({ width: 320, height: 568 });
+        await expect(panel(page).getByRole("button").last()).toBeInViewport();
+        expect(await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)).toBeLessThanOrEqual(0);
+      });
+
+      test("el feedback no interfiere con el audio: Xiaomo no suena y «Oír» sigue funcionando", async ({ page }) => {
+        await spyVoice(page);
+        const { requests } = await open(page, `${PILOT}?p=${g.id}`);
+        await g.answer(page, false);
+        await expect(moment(page)).toHaveCount(1);
+        await page.waitForTimeout(600);
+        expect(await spoken(page), "responder no dispara voz").toEqual([]);
+        expect(await page.locator("audio, video").count()).toBe(0);
+        expect(requests.filter((u) => /\.(mp3|wav|ogg|m4a|aac)(\?|$)/.test(u))).toEqual([]);
+        await panel(page).getByRole("button", { name: g.audio }).click();
+        await expect.poll(async () => (await spoken(page)).length).toBe(1);
+        await expect(moment(page)).toHaveCount(1); // oír no retira ni reinicia a Xiaomo
+        await expect(moment(page).locator("img")).toHaveAttribute("src", /encouraging/);
+      });
+    });
+  }
+
+  test("pinyin · «Casi: el tono»: incorrecto con encouraging; sigue contando como fallo", async ({ page }) => {
+    await open(page, `${PILOT}?p=pinyin`);
+    const w = await wordByHanzi(page);
+    await page.locator("#pinyin-answer").fill(toneless(w.pinyin)); // las letras bien, sin los tonos
+    await page.getByRole("button", { name: "Comprobar" }).click();
+    await expect(panel(page)).toContainText("Casi: el tono");
+    await expect(moment(page)).toHaveAttribute("data-xiaomo-moment", "practice.incorrect");
+    await expect(moment(page).locator("img")).toHaveAttribute("src", /encouraging/);
+    await expect(moment(page).locator("img")).not.toHaveAttribute("data-motion", /.+/);
+    // La evaluación no cambió: se marca en rojo y la palabra vuelve al final.
+    await expect(page.locator("#pinyin-answer")).toHaveClass(/border-destructive/);
+    await expect(panel(page)).toContainText("Esta vuelve al final.");
+  });
+
+  test("una sola mascota a la vez y ninguna entre pregunta y pregunta", async ({ page }) => {
+    await open(page, `${PILOT}?p=pinyin`);
+    for (let i = 0; i < 4; i++) {
+      await GAMES[0].answer(page, i % 2 === 0);
+      await expect(page.locator(".xiaomo-root")).toHaveCount(1);
+      await panel(page).getByRole("button").last().click();
+      await expect(page.locator(".xiaomo-root")).toHaveCount(0);
+    }
+  });
+});
