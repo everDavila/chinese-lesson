@@ -1173,3 +1173,73 @@ puntos no es tocable (16 px). Sin migración.
 - **Estado:** en `master` (mergeado en GitHub); sin despliegue verificado. Siguen vivas las
   ramas `xiaomo-componente` y `xiaomo-en-pantallas`, y `vista-temas-agregada` en el
   worktree principal con el trabajo sucio de la otra instancia.
+
+## 2026-12-07 · Practicar por dimensiones y feedback en «Ordenar»
+
+- **Qué (Practicar):** la pantalla de elegir deja de ser un formulario largo (ejercicio +
+  cantidad + fuente + barra pegajosa) y pasa a: franja «Hoy te toca» arriba (con Xiaomo:
+  `encouraging` si hay repaso, `happy` si está al día), **cinco tarjetas por dimensión**
+  (Vocabulario, Comprensión auditiva, Fonética, Escritura, Contexto y gramática), una fila
+  «También puedes empezar eligiendo tu vocabulario» y una **hoja de paso 2** (Base UI Dialog,
+  desde abajo en móvil) con fuente, cantidad y «Empezar». Si se entra por vocabulario, la hoja
+  pide además el ejercicio.
+- **Decisiones (Ever):** taxonomía de cinco dimensiones, espejo de Aprende; **Estudiar sale de
+  las tarjetas** (se hace en Aprende; queda un enlace en la cabecera y `?ejercicio=estudiar`
+  sigue funcionando) porque Practicar es solo poner a prueba; «si no ha estudiado no pasa
+  nada, quizá ya lo sabe por clase»; el color da dinamismo (la v1 «sobria» le parecía
+  aburrida) y se integra la mascota. Mi regla para el color: cinco «pigmentos de tinta»
+  (ocre, índigo, ciruela, rojo sello, jade) con la misma saturación apagada, tokens
+  `--dim-*` en `globals.css`, entrando por degradado, icono sólido, glifo gigante de fondo y
+  botones teñidos; títulos en serif y CTA sin cambios (rojo sello en light, dorado en dark).
+- **Corrección de mi análisis:** primero dije que Elegir, Pinyin, Completar, Ordenar y
+  Gramática no existían y propuse botones «Pronto». Era falso: la rama que revisé
+  (`vista-temas-agregada`) iba atrasada; en `master` ya existen los 11 ejercicios. Corregido
+  antes de implementar. La nota que había metido en `IDEAS-POR-CONTRASTAR.md` se reescribió con
+  lo verificado (Pinyin hecho; Elegir hecho a medias; hanzi parecidos sin fuente de datos) y
+  viajó al PR #30.
+- **PR #30** (`practicar-por-dimensiones`, desde `master`): `7527072` (pantalla; `practice-picker.tsx`,
+  `practice-memory.tsx`, `practice-dimensions.ts` con test, `globals.css`, textos es/en/zh,
+  `page.tsx`), `9b7c50e` (nota de ideas corregida), `426355a` (fila en `TRABAJO-EN-CURSO.md`,
+  puerto 3012). Se mantiene «Solo repasar» dentro de la hoja (quitarlo cambia comportamiento y
+  no estaba decidido); la franja conserva dos botones (tarjetas/escritura): no existe sesión
+  de repaso mixta; la lista «lo que más te cuesta» ya no está en la pantalla, queda el enlace.
+- **PR #32** (`ordenar-feedback`, `52b3d4f`): al fallar en «Ordenar», la frase del alumno queda a
+  la vista con cada pieza en verde con ✓ o en rojo con ✗ (el color no es lo único que
+  informa) y una línea sobre el error: intercambio de dos piezas, una pieza movida («va entre
+  A y B», «al principio», «al final») u «N de M fuera de su sitio». `checkOrder` es una
+  función pura en `src/lib/order.ts` con 4 tests. Solo habla de posiciones, no de gramática.
+- **Análisis del feedback (sin hacer):** nivel 3 = explicar el porqué con reglas por categoría
+  gramatical (`part_of_speech` ya está en el catálogo, aunque con valores irregulares como
+  «数、（副）»), de 2 a 4 días con límite (estimación mía, no medida); nivel 4 = nota por
+  frase generada con LLM y revisada por la docente (código trivial, el coste es el contenido).
+  LLM en vivo por fallo descartado por ahora (coste, privacidad, identidad por código).
+- **Probado:** `tsc` (salvo `PageProps`, tipos generados), `eslint` y `npm run test:unit`
+  (147 en el PR #30; 148 en el #32) en verde. Capturas con la sesión de laoshi (dev,
+  puertos 3012 y 3013): Practicar en escritorio light y dark, móvil dark y la hoja abierta;
+  Ordenar fallando a propósito en light y dark a 420 px.
+- **NO probado:** una sesión completa de punta a punta desde la hoja; Practicar en móvil
+  light; contraste de los degradados en light; el caso «otro» de `checkOrder` con 3 piezas
+  (con 3 todo error es intercambio o una pieza movida); órdenes válidos alternativos en
+  chino (`isCorrect` exige una sola frase y este feedback lo hace más visible);
+  `tests/emparejar-touch.mjs` usa el flujo antiguo de «Empezar» y probablemente esté
+  desactualizado. No revisé CI en ninguno de los dos PR antes de que se mezclaran.
+- **Pendiente:** decidir si el repaso de «Practicar» tendrá una sesión mixta; dónde viven
+  «palabras que sabes» y «lo que más te cuesta» (propuesta: Progreso); variante de Elegir con
+  pinyin y hanzi parecidos; fila de `ordenar-feedback` en `TRABAJO-EN-CURSO.md` y retirar la de
+  `practicar-por-dimensiones` ahora que está integrada.
+- **Estado:** PR #30 y #32 **mergeados en `master`** (comprobado con `gh` el mismo día), sin
+  despliegue verificado. Servidores dev de los puertos 3012 y 3013 siguen corriendo en
+  segundo plano.
+- **Capturas** (`bitacora-capturas/2026-12-07/` del checkout principal, fuera de git; cuenta de
+  prueba `laoshi`, sin datos personales):
+  - `01-practicar-light.png` — Practicar: franja «Hoy te toca» y cinco tarjetas (light) /
+    Practice: «Due today» strip and five dimension cards (light).
+  - `02-practicar-dark.png` — Lo mismo en dark, con el halo de Xiaomo / Same in dark, with
+    Xiaomo's halo.
+  - `03-practicar-movil-dark.png` — En móvil las tarjetas se apilan / On mobile the cards stack.
+  - `04-practicar-hoja-paso-2-light.png` — Hoja de paso 2: fuente, cantidad y «Empezar» / Step-2
+    sheet: source, amount and “Start”.
+  - `05-ordenar-feedback-dark.png`, `06-ordenar-feedback-light.png` — Ordenar tras fallar: piezas
+    ✓/✗ y «están cambiadas de sitio» / Ordering after a miss: ✓/✗ tiles and the swap hint.
+  - `maqueta-practicar-v1.html`, `maqueta-practicar-v2.html` — las maquetas HTML previas
+    (referenciales, datos de ejemplo) / the earlier HTML mockups.
