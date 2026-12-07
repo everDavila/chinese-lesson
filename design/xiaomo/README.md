@@ -17,3 +17,17 @@ Consultar MOTION.md y motion-preview.html. La biblioteca estatica sigue intacta.
 - Animaciones WebP experimentales por fotogramas (`motion/webp/`): blink, articulated-wave, ink-reveal. No son capas independientes. Con `prefers-reduced-motion`, usar el fallback estático del manifest (CSS no puede detener un WebP animado).
 - Abrir `v05-preview.html` para comparar tamaños y movimiento. Detalle en MOTION.md y manifest.json.
 - No cambiar pantallas ni la identidad principal sin aprobación.
+
+## v0.6
+Paquete acumulativo. Extraer en la raíz de Renshi y fusionar carpetas. No reemplaza AGENTS.md ni el favicon actual automáticamente.
+- 14 poses PNG y 28 WebP estáticos intactos; animaciones CSS y WebP conservadas.
+- Una imagen por pose, halo CSS en modo oscuro. Ilustración desde 48 px, preferentemente 64 px.
+- Nuevos SVG vectorizados de la opción A aprobada, sin imágenes raster incrustadas. Favicon reducido para 16–32 px.
+- Los SVG finales requieren aprobación visual; el modo oscuro usa un contorno crema.
+- Iconos PWA 192 y 512 por tema; no declararlos maskable sin revisar su zona segura.
+- Verificar individualmente el hanzi 墨.
+- Abrir v06-icons.html para revisar el nuevo símbolo; v05-preview.html conserva el laboratorio de movimiento histórico, con iconos anteriores.
+- No modificar el logo principal, las pantallas ni las ilustraciones aprobadas sin autorización.
+
+## v0.7
+Consultar ORGANIC.md y organic-preview.html. Nuevas animaciones en motion/webp. SVG y hanzi aprobados por el usuario.

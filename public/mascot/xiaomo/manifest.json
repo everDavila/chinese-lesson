@@ -1,5 +1,5 @@
 {
-  "version": "0.5.0",
+  "version": "0.7.0",
   "themeStrategy": "single-transparent-asset-css-halo",
   "assets": {
     "default": {
@@ -210,14 +210,13 @@
       }
     },
     "pending": [
-      "collar-articulation",
-      "ink-transformation"
+      "organic-motion-visual-review"
     ],
     "frameAnimations": {
       "blink": {
         "src": "/mascot/xiaomo/motion/webp/blink.webp",
         "fallback": "/mascot/xiaomo/512/neutral.webp",
-        "status": "prototype",
+        "status": "approved",
         "durationMs": 1145,
         "iterations": 1,
         "technique": "animated-webp"
@@ -225,7 +224,7 @@
       "articulated-wave": {
         "src": "/mascot/xiaomo/motion/webp/articulated-wave.webp",
         "fallback": "/mascot/xiaomo/512/default.webp",
-        "status": "prototype",
+        "status": "approved",
         "durationMs": 1740,
         "iterations": 1,
         "technique": "animated-webp"
@@ -233,10 +232,64 @@
       "ink-reveal": {
         "src": "/mascot/xiaomo/motion/webp/ink-reveal.webp",
         "fallback": "/mascot/xiaomo/512/default.webp",
-        "status": "prototype",
+        "status": "approved",
         "durationMs": 1650,
         "iterations": 1,
         "technique": "animated-webp"
+      },
+      "pendant-swing": {
+        "src": "/mascot/xiaomo/motion/webp/pendant-swing.webp",
+        "fallback": "/mascot/xiaomo/512/default.webp",
+        "status": "prototype",
+        "durationMs": 2160,
+        "iterations": 1,
+        "technique": "animated-webp",
+        "label": "Balanceo del collar"
+      },
+      "curl-sway": {
+        "src": "/mascot/xiaomo/motion/webp/curl-sway.webp",
+        "fallback": "/mascot/xiaomo/512/default.webp",
+        "status": "prototype",
+        "durationMs": 2160,
+        "iterations": 1,
+        "technique": "animated-webp",
+        "label": "Espiral en movimiento"
+      },
+      "tail-flow": {
+        "src": "/mascot/xiaomo/motion/webp/tail-flow.webp",
+        "fallback": "/mascot/xiaomo/512/default.webp",
+        "status": "prototype",
+        "durationMs": 2160,
+        "iterations": 1,
+        "technique": "animated-webp",
+        "label": "Cola fluida"
+      },
+      "organic-idle": {
+        "src": "/mascot/xiaomo/motion/webp/organic-idle.webp",
+        "fallback": "/mascot/xiaomo/512/default.webp",
+        "status": "prototype",
+        "durationMs": 2160,
+        "iterations": "infinite",
+        "technique": "animated-webp",
+        "label": "Flotación orgánica"
+      },
+      "ink-transform": {
+        "src": "/mascot/xiaomo/motion/webp/ink-transform.webp",
+        "fallback": "/mascot/xiaomo/512/default.webp",
+        "status": "prototype",
+        "durationMs": 2400,
+        "iterations": 1,
+        "technique": "animated-webp",
+        "label": "Transformación en tinta"
+      },
+      "ink-reassemble": {
+        "src": "/mascot/xiaomo/motion/webp/ink-reassemble.webp",
+        "fallback": "/mascot/xiaomo/512/default.webp",
+        "status": "prototype",
+        "durationMs": 2400,
+        "iterations": 1,
+        "technique": "animated-webp",
+        "label": "Dispersión y reconstrucción"
       }
     }
   },
@@ -249,11 +302,30 @@
       24,
       32
     ],
-    "status": "review"
+    "status": "approved",
+    "faviconLight": "/mascot/xiaomo/vector/favicon-light.svg",
+    "faviconDark": "/mascot/xiaomo/vector/favicon-dark.svg",
+    "faviconIco": "/mascot/xiaomo/vector/favicon.ico",
+    "appIcons": {
+      "light": {
+        "192": "/mascot/xiaomo/vector/app-icon-light-192.png",
+        "512": "/mascot/xiaomo/vector/app-icon-light-512.png"
+      },
+      "dark": {
+        "192": "/mascot/xiaomo/vector/app-icon-dark-192.png",
+        "512": "/mascot/xiaomo/vector/app-icon-dark-512.png"
+      }
+    }
   },
   "sizing": {
     "illustrationMin": 48,
     "illustrationPreferredMin": 64,
     "iconMax": 32
+  },
+  "validation": {
+    "hanzi": "approved by user",
+    "svg": "approved by user",
+    "previousFrameAnimations": "approved by user",
+    "organicMotion": "pending visual review"
   }
 }
