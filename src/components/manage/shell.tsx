@@ -60,7 +60,7 @@ export function ManageShell({
       {(title || subtitle || actions) && (
         <header className="flex flex-wrap items-center justify-between gap-3">
           <div className="min-w-0">
-            {title && <h1 className="text-3xl font-semibold">{title}</h1>}
+            {title && <h1 className="font-display text-3xl font-semibold">{title}</h1>}
             {subtitle && <p className="mt-1 whitespace-pre-wrap text-muted-foreground">{subtitle}</p>}
           </div>
           {actions && <div className="flex flex-wrap items-center gap-2">{actions}</div>}
@@ -82,7 +82,7 @@ export function ManageShell({
     return (
       <div className="flex min-h-screen flex-1 bg-background">
         <aside className="sticky top-0 hidden h-screen w-64 shrink-0 flex-col border-r border-sidebar-border bg-sidebar px-4 py-5 lg:flex">
-          <Link href="/" lang="zh-Hans" aria-label="Renshi" className="px-3 font-hanzi text-2xl font-semibold tracking-wide">认识</Link>
+          <Link href="/" lang="zh-Hans" aria-label="Renshi" className="flex items-center gap-2 px-3 text-2xl font-semibold tracking-wide"><span className="font-hanzi">认识</span><span className="font-display text-xl">Renshi</span><span aria-hidden className="rounded bg-seal px-1 font-hanzi text-sm text-[oklch(0.991_0.01_87)]">识</span></Link>
           <nav className="mt-8 flex flex-col gap-1" aria-label={tw("navLabel")}>
             <WorkspaceLink href="/" label={tw("home")} icon={Home} active={pathname === "/"} />
             <p className="mt-5 px-3 text-xs font-medium tracking-wide text-muted-foreground uppercase">{tw("workspaceLabel")}</p>
@@ -188,7 +188,7 @@ export function ManageShell({
 
 function WorkspaceLink({ href, label, icon: Icon, active = false }: { href: "/" | "/lessons" | "/collections" | "/library/hsk" | "/library#topics" | "/aprende" | "/lab"; label: string; icon: typeof Home; active?: boolean }) {
   return (
-    <Link href={href} className={cn("flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm transition-colors hover:bg-sidebar-accent", active && "bg-sidebar-accent text-primary")}>
+    <Link href={href} className={cn("flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm transition-colors hover:bg-sidebar-accent", active && "bg-seal/10 font-medium text-seal dark:bg-seal/20 dark:text-gold")}>
       <Icon className="size-5" aria-hidden /> {label}
     </Link>
   );

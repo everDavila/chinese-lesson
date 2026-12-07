@@ -948,3 +948,34 @@ puntos no es tocable (16 px). Sin migración.
   en verde sobre el carácter del ejemplo; el número de trazo se comprobó con la línea
   central de los datos de `hanzi-writer-data`.
 
+
+## 2026-12-06 · Identidad visual «papel y tinta / tinta y oro»
+
+- **Pedido de Ever:** ajustar la identidad con la referencia «Una identidad, dos temas»
+  (capturas solo referenciales; el criterio final lo puse yo).
+- **Paleta aplicada** en `src/app/globals.css` (hex pasados a oklch): light fondo `#F5F1E8`,
+  superficie `#FFFCF5`, tinta `#25221E`, rojo sello `#A7352B`, dorado `#99743D`; dark fondo
+  `#101416`, superficie `#191F23`, texto `#F5E9D6`, dorado `#D6AC69`, rojo sello `#C34B3D`.
+  Secondary, muted, accent, border y sidebar no venían en la referencia: derivados a ojo.
+  Los colores de los hanzi, ratings y charts no se tocaron (decisión previa de Ever).
+- **Decisión: un color, un significado.** Rojo sello = dar clase (`Button variant="seal"`,
+  token `--seal`) y acento de identidad (barra del `h1`, ítem activo del menú, sello 识).
+  Dorado = estructura (token `--gold`: etiquetas, iconos de sección, iniciales). `primary`
+  queda rojo en light y dorado en dark. `--gold` en light va más oscuro que `#99743D`
+  (oklch 0.5) para llegar a 4.5:1 en texto chico.
+- **Tipografía:** Source Serif 4 como `font-display` (layout.tsx), solo en el shell docente.
+  Pantallas de alumno y clase sin tocar.
+- **Archivos:** globals.css, layout.tsx, button.tsx, manage/shell.tsx,
+  manage/teacher-dashboard.tsx, manage/teacher-lessons.tsx, manage/library-hsk.tsx.
+- **Probado:** `tsc` y eslint limpios; capturas con sesión de laoshi en la base dev
+  (puerto 3001) en light y dark, escritorio y móvil (390 px): inicio, mis lecciones, mis
+  colecciones, biblioteca HSK; sin desborde horizontal. Capturas en
+  `bitacora-capturas/2026-12-06/` (sin pie bilingüe aún).
+- **NO probado:** contraste con herramienta (no hay `a11y.spec` en `tests/`), editor de
+  lección, modo presentación, pantallas de alumno, admin, y las capturas de biblioteca y
+  móvil de lecciones/colecciones no las revisé una por una. Sin commit ni push.
+- **Pendiente:** unificar `--keyword` (coral en dark) con el sello si Ever quiere; títulos
+  de tarjeta de lecciones/colecciones aún en sans; mascota, bonsái y textura de papel
+  (necesitan assets).
+- **Ojo:** `design/xiaomo/` y `public/mascot/xiaomo/` tienen cambios (renombres en stage)
+  que no son de esta tarea. La sesión `tests/.auth-dev/laoshi.json` es una llave, fuera de git.
