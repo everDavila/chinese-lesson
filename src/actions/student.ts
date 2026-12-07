@@ -235,6 +235,22 @@ export async function setDailyGoal(minutes: number): Promise<boolean> {
 }
 
 /**
+ * Suma tiempo activo a la sesión sin tocar ninguna palabra: lo usan los
+ * ejercicios que no guardan avance por palabra (Tonos), para que cuenten en la
+ * racha y la meta.
+ */
+export async function recordSessionTime(input: { sessionId: string; activeMs: number }): Promise<boolean> {
+  if (!UUID.test(input.sessionId) || int(input.activeMs, 86_400_000) === null) return false;
+  const { supabase, id } = await userId();
+  if (!id) return false;
+  const { error } = await supabase
+    .from("student_sessions")
+    .upsert({ id: input.sessionId, student_id: id, ended_at: new Date().toISOString(), active_ms: input.activeMs }, { onConflict: "id" });
+  if (error) console.error("Sesión del alumno:", error.message);
+  return !error;
+}
+
+/**
  * «Estudiar»: el alumno conoció la palabra (vio su ficha). No guarda un evento:
  * marca la palabra como vista en la habilidad de reconocer, lista para
  * repasarla ya, y suma su tiempo activo a la sesión (cuenta para la racha y la

@@ -1,6 +1,7 @@
 "use client";
 
 import { BookOpen, ChevronDown, CircleUserRound, Home, LogOut, PenLine } from "lucide-react";
+import { useSearchParams } from "next/navigation";
 import { useTranslations } from "next-intl";
 import { signOut } from "@/actions/auth";
 import { BOTTOM_NAV_PADDING, BottomNav } from "@/components/bottom-nav";
@@ -18,6 +19,9 @@ export function StudentShellClient({ name, dueCount, children }: { name: string;
   const t = useTranslations("StudentWorkspace");
   const tc = useTranslations("Common");
   const pathname = usePathname();
+  // Dentro de un ejercicio (con ?fuente o ?repaso) la barra inferior estorba: los ejercicios traen su propia barra de acciones abajo.
+  const params = useSearchParams();
+  const inExercise = pathname === "/estudiante" && (params.has("fuente") || params.has("repaso"));
   // Cuatro pestañas (el máximo cómodo en móvil son cinco). «Perfil» reúne lo que
   // antes colgaba del inicio: progreso, favoritas, datos. «Practicar» avisa con un
   // punto cuando hay repaso pendiente.
@@ -42,7 +46,7 @@ export function StudentShellClient({ name, dueCount, children }: { name: string;
           ))}
         </nav>
       </aside>
-      <div className={cn("flex min-w-0 flex-1 flex-col", BOTTOM_NAV_PADDING)}>
+      <div className={cn("flex min-w-0 flex-1 flex-col", !inExercise && BOTTOM_NAV_PADDING)}>
         <header className="sticky top-0 z-20 border-b border-border bg-background/95 px-4 py-3 backdrop-blur sm:px-6">
           <div className="mx-auto flex max-w-7xl items-center gap-3">
             <Link href="/" lang="zh-Hans" aria-label="Renshi" className="mr-auto font-hanzi text-xl font-semibold lg:hidden">认识</Link>
@@ -71,7 +75,7 @@ export function StudentShellClient({ name, dueCount, children }: { name: string;
         </header>
         {children}
       </div>
-      <BottomNav items={nav} label={t("navLabel")} />
+      {!inExercise && <BottomNav items={nav} label={t("navLabel")} />}
     </div>
   );
 }
