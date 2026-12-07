@@ -537,7 +537,7 @@
         "summary": "Build sentences with 12 HSK 1 grammar points, with a mode to project in class.",
         "history": {
           "start": "Pilot: build sentences with 12 HSK 1 grammar points, with prompts and a mode to project in class.",
-          "app": "Building sentences moves to Practice as the “Order” exercise. The 12 grammar points and the projector mode stay here only."
+          "app": "Moves to Practice as the “Grammar” exercise: a prompt in Spanish, a sentence in Chinese and a model answer, covering the 12 HSK 1 points. The projector mode stays here only."
         }
       },
       "tinta": {
