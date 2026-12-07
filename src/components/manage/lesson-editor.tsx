@@ -158,6 +158,7 @@ export function LessonEditor({
           {mode === "teacher" && (
             <form action={startSessionAction.bind(null, lesson.id)}>
               <Button
+                variant="seal"
                 type="submit"
                 disabled={!lesson.items.length}
                 title={withoutSentences ? t("presentHint", { count: withoutSentences }) : undefined}
