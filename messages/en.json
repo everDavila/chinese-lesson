@@ -740,6 +740,7 @@
     "exerciseTonesHint": "Hear the word and pick each syllable's tone",
     "exerciseListen": "Listen",
     "exerciseListenHint": "Hear a word and pick its characters",
+    "pickMastered": "{done} of {total} mastered",
     "pickTabLevels": "HSK level",
     "pickTabThemes": "Topics",
     "pickTabFrequency": "High frequency",

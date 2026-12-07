@@ -8,7 +8,7 @@ import { useRouter } from "@/i18n/navigation";
 import { cn } from "@/lib/utils";
 import { PRACTICE_MINUTES, wordsForMinutes } from "@/lib/practice-pick";
 
-type Option = { value: string; title: string; hint: string };
+type Option = { value: string; title: string; hint: string; /** Cuántas palabras de la fuente ya domina el alumno. */ progress?: { done: number; total: number } };
 type Group = { key: string; title: string; options: Option[] };
 
 type Tab = "hsk" | "frecuencia" | "radicales" | "temas";
@@ -75,24 +75,24 @@ export function PracticePicker({
       <div className="grid gap-5 rounded-xl border border-border bg-card p-4 md:grid-cols-2">
         <fieldset className="space-y-2">
           <legend className="mb-2 block text-sm font-medium text-muted-foreground">{t("exerciseLabel")}</legend>
-          <div className="grid gap-2 sm:grid-cols-2">
+          <div className="grid grid-cols-2 gap-2">
             {choice("ejercicio", "estudiar", exercise, setExercise, (
-              <><span className="font-medium">{t("exerciseStudy")}</span><span className="text-sm text-muted-foreground">{t("exerciseStudyHint")}</span></>
+              <ExerciseBody glyph="学" title={t("exerciseStudy")} hint={t("exerciseStudyHint")} />
             ), card)}
             {choice("ejercicio", "tarjeta", exercise, setExercise, (
-              <><span className="font-medium">{t("exerciseCard")}</span><span className="text-sm text-muted-foreground">{t("exerciseCardHint")}</span></>
+              <ExerciseBody glyph="卡" title={t("exerciseCard")} hint={t("exerciseCardHint")} />
             ), card)}
             {choice("ejercicio", "escribir", exercise, setExercise, (
-              <><span className="font-medium">{t("exerciseWrite")}</span><span className="text-sm text-muted-foreground">{t("exerciseWriteHint")}</span></>
+              <ExerciseBody glyph="写" title={t("exerciseWrite")} hint={t("exerciseWriteHint")} />
             ), card)}
             {choice("ejercicio", "emparejar", exercise, setExercise, (
-              <><span className="font-medium">{t("exercisePair")}</span><span className="text-sm text-muted-foreground">{t("exercisePairHint")}</span></>
+              <ExerciseBody glyph="配" title={t("exercisePair")} hint={t("exercisePairHint")} />
             ), card)}
             {choice("ejercicio", "tonos", exercise, setExercise, (
-              <><span className="font-medium">{t("exerciseTones")}</span><span className="text-sm text-muted-foreground">{t("exerciseTonesHint")}</span></>
+              <ExerciseBody glyph="声" title={t("exerciseTones")} hint={t("exerciseTonesHint")} />
             ), card)}
             {choice("ejercicio", "escuchar", exercise, setExercise, (
-              <><span className="font-medium">{t("exerciseListen")}</span><span className="text-sm text-muted-foreground">{t("exerciseListenHint")}</span></>
+              <ExerciseBody glyph="听" title={t("exerciseListen")} hint={t("exerciseListenHint")} />
             ), card)}
           </div>
         </fieldset>
@@ -130,7 +130,7 @@ export function PracticePicker({
           <fieldset>
             <legend className="sr-only">{t("pickLevels")}</legend>
             <div className="grid grid-cols-2 gap-2 sm:grid-cols-4 lg:grid-cols-7">
-              {levels.map((o) => choice("fuente", o.value, source, setSource, <><span className="font-medium">{o.title}</span><span className="text-sm text-muted-foreground">{o.hint}</span></>, card))}
+              {levels.map((o) => choice("fuente", o.value, source, setSource, <OptionBody o={o} doneLabel={t("pickMastered", { done: o.progress?.done ?? 0, total: o.progress?.total ?? 0 })} />, card))}
             </div>
           </fieldset>
         ) : tab === "frecuencia" ? (
@@ -138,7 +138,7 @@ export function PracticePicker({
             <legend className="sr-only">{t("pickTabFrequency")}</legend>
             <p className="text-sm text-muted-foreground">{t("pickFrequencyHint")}</p>
             <div className="grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-5">
-              {frequency.map((o) => choice("fuente", o.value, source, setSource, <><span className="font-medium">{o.title}</span><span className="text-sm text-muted-foreground">{o.hint}</span></>, card))}
+              {frequency.map((o) => choice("fuente", o.value, source, setSource, <OptionBody o={o} doneLabel={t("pickMastered", { done: o.progress?.done ?? 0, total: o.progress?.total ?? 0 })} />, card))}
             </div>
           </fieldset>
         ) : tab === "radicales" ? (
@@ -146,7 +146,7 @@ export function PracticePicker({
             <legend className="sr-only">{t("pickTabRadicals")}</legend>
             <p className="text-sm text-muted-foreground">{t("pickRadicalsHint")}</p>
             <div className="grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-5">
-              {radicals.map((o) => choice("fuente", o.value, source, setSource, <><span className="font-medium">{o.title}</span><span className="text-sm text-muted-foreground">{o.hint}</span></>, card))}
+              {radicals.map((o) => choice("fuente", o.value, source, setSource, <OptionBody o={o} doneLabel={t("pickMastered", { done: o.progress?.done ?? 0, total: o.progress?.total ?? 0 })} />, card))}
             </div>
           </fieldset>
         ) : (
@@ -168,7 +168,7 @@ export function PracticePicker({
                 <legend className="sr-only">{g.title}</legend>
                 <h2 className="text-sm font-semibold text-muted-foreground" aria-hidden>{g.title}</h2>
                 <div className="grid grid-cols-2 gap-2 md:grid-cols-3 lg:grid-cols-4">
-                  {g.options.map((o) => choice("fuente", o.value, source, setSource, <><span className="font-medium">{o.title}</span><span className="text-sm text-muted-foreground">{o.hint}</span></>, card))}
+                  {g.options.map((o) => choice("fuente", o.value, source, setSource, <OptionBody o={o} doneLabel={t("pickMastered", { done: o.progress?.done ?? 0, total: o.progress?.total ?? 0 })} />, card))}
                 </div>
               </fieldset>
             ))}
@@ -187,5 +187,34 @@ export function PracticePicker({
         </div>
       </div>
     </form>
+  );
+}
+
+function ExerciseBody({ glyph, title, hint }: { glyph: string; title: string; hint: string }) {
+  return (
+    <>
+      <span lang="zh-Hans" aria-hidden className="font-hanzi text-3xl leading-none text-primary">{glyph}</span>
+      <span className="mt-1 font-medium">{title}</span>
+      <span className="text-sm text-muted-foreground">{hint}</span>
+    </>
+  );
+}
+
+// Una fuente: su nombre, cuántas palabras tiene y, si se conoce, lo que el alumno ya domina.
+function OptionBody({ o, doneLabel }: { o: Option; doneLabel: string }) {
+  const pct = o.progress && o.progress.total > 0 ? Math.round((o.progress.done / o.progress.total) * 100) : null;
+  return (
+    <>
+      <span className="font-medium">{o.title}</span>
+      <span className="text-sm text-muted-foreground">{o.hint}</span>
+      {pct !== null && (
+        <span className="mt-1 flex items-center gap-2">
+          <span className="h-1.5 flex-1 overflow-hidden rounded-full bg-border" aria-hidden>
+            <span className="block h-full bg-primary" style={{ width: `${pct}%` }} />
+          </span>
+          <span className="text-xs text-muted-foreground tabular-nums">{doneLabel}</span>
+        </span>
+      )}
+    </>
   );
 }

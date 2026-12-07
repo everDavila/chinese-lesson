@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { PracticePicker } from "@/components/student/practice-picker";
 import { ListeningGame } from "@/components/student/listening-game";
+import { PracticeMemory } from "@/components/student/practice-memory";
 import { PairingGame } from "@/components/student/pairing-game";
 import { TonePractice } from "@/components/student/tone-practice";
 import { StudentCard } from "@/components/student/student-card";
@@ -14,8 +15,8 @@ import { hskLevelCounts } from "@/lib/content";
 import { requireProfile } from "@/lib/guard";
 import { getPracticeLesson } from "@/lib/lessons";
 import { DEFAULT_AMOUNT, PRACTICE_AMOUNTS, parseExercise, skillOf, type ThemeGroup } from "@/lib/practice-pick";
-import { getBookmarkIds, getSentenceBookmarkIds } from "@/lib/student-progress";
-import { listFrequencyBlocks, listRadicalBlocks, listThemes, planPractice } from "@/lib/student-practice";
+import { getBookmarkIds, getLevelProgress, getSentenceBookmarkIds } from "@/lib/student-progress";
+import { listFrequencyBlocks, listRadicalBlocks, listThemesWithProgress, planPractice } from "@/lib/student-practice";
 import { getDueWords, getStudentStats } from "@/lib/student-stats";
 
 // Práctica del alumno. Sin parámetros: elige ejercicio, cantidad y fuente
@@ -95,18 +96,19 @@ async function Practice({
   }
 
   if (title === null) {
-    const [counts, themes, frequencyBlocks, radicalBlocks] = await Promise.all([hskLevelCounts(), listThemes(), listFrequencyBlocks(), listRadicalBlocks()]);
+    const [counts, themes, frequencyBlocks, radicalBlocks, levelProgress, stats, dueCards, dueWrite] = await Promise.all([hskLevelCounts(), listThemesWithProgress(), listFrequencyBlocks(), listRadicalBlocks(), getLevelProgress("recognize"), getStudentStats(), getDueWords("recognize"), getDueWords("write")]);
     const levels = [1, 2, 3, 4, 5, 6, 7].map((l) => ({
       value: `hsk-${l}`,
       title: l === 7 ? t("levelBand") : t("levelName", { n: l }),
       hint: t("pickWords", { n: counts[l] ?? 0 }),
+      progress: { done: levelProgress.find((p) => p.level === l)?.mastered ?? 0, total: counts[l] ?? 0 },
     }));
     const frequency = frequencyBlocks.map((b) => ({ value: `frecuencia-${b.id}`, title: b.title, hint: t("pickWords", { n: b.words }) }));
     const radicals = radicalBlocks.map((b) => ({ value: `radicales-${b.id}`, title: b.title, hint: t("pickWords", { n: b.words }) }));
     const themeGroups = GROUP_ORDER.map((g) => ({
       key: g,
       title: t(GROUP_KEY[g]),
-      options: themes.filter((th) => th.group === g).map((th) => ({ value: `tema-${th.id}`, title: th.title, hint: t("pickWords", { n: th.words }) })),
+      options: themes.filter((th) => th.group === g).map((th) => ({ value: `tema-${th.id}`, title: th.title, hint: t("pickWords", { n: th.words }), progress: { done: th.mastered, total: th.words } })),
     })).filter((g) => g.options.length > 0);
     return shell(
       <main className="mx-auto flex w-full max-w-5xl flex-1 flex-col gap-6 px-4 pt-8 sm:px-6">
@@ -114,6 +116,7 @@ async function Practice({
           <h1 className="text-3xl font-semibold">{t("pickTitle")}</h1>
           <p className="mt-1 text-muted-foreground">{t("pickHint")}</p>
         </header>
+        <PracticeMemory stats={stats} dueCards={dueCards} dueWrite={dueWrite} />
         <PracticePicker levels={levels} frequency={frequency} radicals={radicals} themeGroups={themeGroups} amounts={[...PRACTICE_AMOUNTS]} defaultAmount={DEFAULT_AMOUNT} />
       </main>,
     );

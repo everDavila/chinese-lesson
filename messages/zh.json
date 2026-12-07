@@ -740,6 +740,7 @@
     "exerciseTonesHint": "听词，选出每个音节的声调",
     "exerciseListen": "听力",
     "exerciseListenHint": "听词，选出对应的汉字",
+    "pickMastered": "已掌握 {done}/{total}",
     "pickTabLevels": "HSK 等级",
     "pickTabThemes": "主题",
     "pickTabFrequency": "高频词",
