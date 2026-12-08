@@ -47,7 +47,8 @@ export function PairingGame({ lesson, signedIn = false }: { lesson: Lesson; sign
   const [roundIndex, setRoundIndex] = useState(0);
   const [pick, setPick] = useState<Pick>(null);
   const [matched, setMatched] = useState<ReadonlySet<string>>(new Set());
-  const [wrongId, setWrongId] = useState<string | null>(null);
+  const [wrongPair, setWrongPair] = useState<NonNullable<Pick>[]>([]);
+  const [hintVisible, setHintVisible] = useState(false);
   const [finished, setFinished] = useState(false);
   const [mistakes, setMistakes] = useState<Readonly<Record<string, number>>>({});
   const roundHeader = useRef<HTMLElement>(null);
@@ -78,6 +79,7 @@ export function PairingGame({ lesson, signedIn = false }: { lesson: Lesson; sign
   const { left, right } = layouts[roundIndex];
   const isRetry = roundIndex >= rounds.length;
   const done = round.every((c) => matched.has(c.id));
+  const hint = hintVisible && pick ? round.find((card) => card.id === pick.id) : undefined;
   const lastRound = roundIndex === allRounds.length - 1;
   const total = rounds.reduce((n, r) => n + r.length, 0);
   const roundSlips = round.filter((c) => mistakes[c.id]).length;
@@ -113,16 +115,18 @@ export function PairingGame({ lesson, signedIn = false }: { lesson: Lesson; sign
     touch();
     if (side === "left" && !muteStore.snapshot()) speakChinese(card.hanzi);
     const result = tap(pick, side, card.id);
-    setPick(result.pick);
+    clearTimeout(wrongTimer.current);
+    setWrongPair([]);
+    setHintVisible(false);
+    setPick(result.mistake ? pick : result.pick);
     if (result.matched) {
       setMatched(new Set([...matched, result.matched]));
       const found = round.find((c) => c.id === result.matched);
       if (found) save(found, mistakes[found.id] ?? 0);
     } else if (result.mistake) {
       if (!isRetry) setMistakes({ ...mistakes, [result.mistake]: (mistakes[result.mistake] ?? 0) + 1 });
-      setWrongId(card.id);
-      clearTimeout(wrongTimer.current);
-      wrongTimer.current = setTimeout(() => setWrongId(null), 700);
+      if (pick) setWrongPair([pick, { side, id: card.id }]);
+      wrongTimer.current = setTimeout(() => setWrongPair([]), 700);
     }
   };
 
@@ -150,7 +154,8 @@ export function PairingGame({ lesson, signedIn = false }: { lesson: Lesson; sign
 
   const state = (side: "left" | "right", card: PairCard) => {
     if (matched.has(card.id)) return "border-rating-3/40 bg-rating-3/10 text-muted-foreground";
-    if (wrongId === card.id) return "border-destructive bg-destructive/10";
+    if (hint?.id === card.id && pick?.side !== side) return "border-primary bg-primary/10";
+    if (wrongPair.some((tile) => tile.id === card.id && tile.side === side)) return "border-destructive bg-destructive/10";
     if (pick && pick.side === side && pick.id === card.id) return "border-foreground bg-muted";
     return "border-border bg-card hover:bg-muted";
   };
@@ -218,7 +223,7 @@ export function PairingGame({ lesson, signedIn = false }: { lesson: Lesson; sign
       <main className="mx-auto flex w-full max-w-2xl flex-1 flex-col gap-4 overflow-y-auto px-4 pb-4 sm:px-6">
         <h1 className="sr-only">Empareja cada palabra con su significado</h1>
         <p className="text-sm text-muted-foreground" aria-live="polite">
-          {done ? "Ronda completa." : isRetry ? "Repaso de las que fallaste: toca una palabra y luego su significado." : "Toca una palabra y luego su significado."}
+          {done ? "Ronda completa." : hint ? `Pista: ${hint.hanzi} — ${hint.meaning}` : wrongPair.length > 0 ? "No coinciden. Intenta con otra ficha." : isRetry ? "Repaso de las que fallaste: toca una palabra y luego su significado." : "Toca una palabra y luego su significado."}
         </p>
         {!done && (
           <div className="grid grid-cols-2 gap-3">
@@ -249,7 +254,11 @@ export function PairingGame({ lesson, signedIn = false }: { lesson: Lesson; sign
         </FeedbackPanel>
       ) : (
         <div className="sticky bottom-0 z-10 border-t border-border bg-background/95 backdrop-blur">
-          <div className="mx-auto flex max-w-3xl items-center px-4 py-3 sm:px-6">
+          <div className="mx-auto flex max-w-3xl items-center gap-2 px-4 py-3 sm:px-6">
+            <Button variant="outline" size="lg" disabled={!pick} onClick={() => {
+              setWrongPair([]);
+              setHintVisible(true);
+            }}>Pista</Button>
             <Button size="lg" className="flex-1" disabled>Siguiente ronda</Button>
           </div>
         </div>
