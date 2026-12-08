@@ -887,6 +887,7 @@
     "accuracyWrite": "书写正确率",
     "accuracyNone": "暂无练习",
     "accuracyOf": "基于最近 {n} 次练习",
+    "accuracyFew": "仅 {n} 次练习：数据较少",
     "streakBest": "最长连续：{n} 天",
     "streakRested": "含 {n} 个休息日：每周可休息一天，不会中断连续记录。",
     "streakRestart": "今天开始新的连续记录。",

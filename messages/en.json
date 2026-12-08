@@ -887,6 +887,7 @@
     "accuracyWrite": "Accuracy writing",
     "accuracyNone": "No attempts yet",
     "accuracyOf": "over your last {n} attempts",
+    "accuracyFew": "{n, plural, one {only 1 attempt: not much data} other {only # attempts: not much data}}",
     "streakBest": "Best streak: {n}",
     "streakRested": "Includes {n, plural, one {# rest day} other {# rest days}}: one day off per week does not break the streak.",
     "streakRestart": "A new streak starts today.",
