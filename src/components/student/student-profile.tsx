@@ -54,19 +54,14 @@ export async function StudentProfile({
           </div>
           {stats.wordsPracticed > 0 && (
             <>
-              <dl className="grid grid-cols-2 gap-3 md:grid-cols-4">
-                <Stat label={t("statTime")} value={t("minutes", { n: minutes })} />
-                <Stat label={t("statAttempts")} value={String(stats.weekAttempts)} />
-                <Stat label={t("statPracticed")} value={String(stats.wordsPracticed)} />
-                <Stat label={t("statKnown")} value={String(stats.wordsKnown)} />
-              </dl>
               <dl className="grid grid-cols-2 gap-3">
                 {stats.accuracy.map((a) => (
                   <Stat
                     key={a.skill}
                     label={t(a.skill === "write" ? "accuracyWrite" : "accuracyRecognize")}
                     value={a.percent === null ? t("accuracyNone") : `${a.percent} %`}
-                    hint={a.percent === null ? undefined : t("accuracyOf", { n: a.attempts })}
+                    hint={a.percent === null ? undefined : a.attempts < FEW_ATTEMPTS ? t("accuracyFew", { n: a.attempts }) : t("accuracyOf", { n: a.attempts })}
+                    few={a.percent !== null && a.attempts < FEW_ATTEMPTS}
                   />
                 ))}
               </dl>
@@ -100,6 +95,12 @@ export async function StudentProfile({
               ) : (
                 <EmptyState>{t("hardNone")}</EmptyState>
               )}
+              <dl className="grid grid-cols-2 gap-3 md:grid-cols-4">
+                <Stat label={t("statTime")} value={t("minutes", { n: minutes })} />
+                <Stat label={t("statAttempts")} value={String(stats.weekAttempts)} />
+                <Stat label={t("statPracticed")} value={String(stats.wordsPracticed)} />
+                <Stat label={t("statKnown")} value={String(stats.wordsKnown)} />
+              </dl>
             </>
           )}
           {stats.wordsPracticed === 0 && <EmptyState>{t("progressEmpty")}</EmptyState>}
@@ -151,12 +152,16 @@ export async function StudentProfile({
   );
 }
 
-function Stat({ label, value, hint }: { label: string; value: string; hint?: string }) {
+// Con menos intentos que esto, el porcentaje engaña (1 acierto de 1 = «100 %»): se
+// atenúa y la muestra se escribe con peso, no en letra chica.
+const FEW_ATTEMPTS = 5;
+
+function Stat({ label, value, hint, few }: { label: string; value: string; hint?: string; few?: boolean }) {
   return (
     <div className="rounded-xl border border-border bg-card p-4">
       <dt className="text-xs text-muted-foreground">{label}</dt>
-      <dd className="mt-1 text-2xl font-semibold tabular-nums">{value}</dd>
-      {hint && <dd className="text-xs text-muted-foreground">{hint}</dd>}
+      <dd className={cn("mt-1 text-2xl font-semibold tabular-nums", few && "text-muted-foreground")}>{value}</dd>
+      {hint && <dd className={cn("text-sm", few ? "font-medium" : "text-muted-foreground")}>{hint}</dd>}
     </div>
   );
 }

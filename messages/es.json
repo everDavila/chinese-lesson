@@ -887,6 +887,7 @@
     "accuracyWrite": "Acierto al escribir",
     "accuracyNone": "Aún sin intentos",
     "accuracyOf": "sobre tus últimos {n} intentos",
+    "accuracyFew": "{n, plural, one {solo 1 intento: pocos datos} other {solo # intentos: pocos datos}}",
     "streakBest": "Mejor racha: {n}",
     "streakRested": "Incluye {n, plural, one {# día libre} other {# días libres}}: un día sin práctica por semana no rompe la racha.",
     "streakRestart": "Hoy empieza una racha nueva.",
