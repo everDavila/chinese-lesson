@@ -50,12 +50,19 @@ export function PairingGame({ lesson, signedIn = false }: { lesson: Lesson; sign
   const [wrongId, setWrongId] = useState<string | null>(null);
   const [finished, setFinished] = useState(false);
   const [mistakes, setMistakes] = useState<Readonly<Record<string, number>>>({});
+  const roundHeader = useRef<HTMLElement>(null);
   const startedAt = useRef(clock());
   const sessionId = useRef<string | null>(null);
   const wrongTimer = useRef<ReturnType<typeof setTimeout>>(undefined);
   const { touch, activeMs } = usePracticeClock(() => {});
 
   useEffect(() => () => clearTimeout(wrongTimer.current), []);
+
+  useEffect(() => {
+    if (roundIndex === 0) return;
+    roundHeader.current?.scrollIntoView({ block: "start" });
+    roundHeader.current?.focus({ preventScroll: true });
+  }, [roundIndex]);
 
   if (rounds.length === 0) {
     return (
@@ -197,7 +204,7 @@ export function PairingGame({ lesson, signedIn = false }: { lesson: Lesson; sign
 
   return (
     <div className="flex min-h-0 flex-1 flex-col">
-      <header className="flex items-center gap-3 px-4 py-3 sm:px-6">
+      <header ref={roundHeader} tabIndex={-1} aria-label={`Ronda ${roundIndex + 1} de ${allRounds.length}`} className="flex scroll-mt-16 items-center gap-3 px-4 py-3 sm:px-6">
         <Link href="/estudiante" className={cn(buttonVariants({ variant: "ghost" }))}>Salir</Link>
         <div className="flex min-w-0 flex-1 flex-col gap-1">
           <p className="line-clamp-2 text-center text-sm leading-tight text-muted-foreground">{lesson.title}</p>
@@ -213,10 +220,12 @@ export function PairingGame({ lesson, signedIn = false }: { lesson: Lesson; sign
         <p className="text-sm text-muted-foreground" aria-live="polite">
           {done ? "Ronda completa." : isRetry ? "Repaso de las que fallaste: toca una palabra y luego su significado." : "Toca una palabra y luego su significado."}
         </p>
-        <div className="grid grid-cols-2 gap-3">
-          {column("left", left)}
-          {column("right", right)}
-        </div>
+        {!done && (
+          <div className="grid grid-cols-2 gap-3">
+            {column("left", left)}
+            {column("right", right)}
+          </div>
+        )}
       </main>
       {done ? (
         <FeedbackPanel
@@ -228,9 +237,9 @@ export function PairingGame({ lesson, signedIn = false }: { lesson: Lesson; sign
         >
           <ul className="flex flex-col gap-1.5">
             {round.map((c) => (
-              <li key={c.id} className="flex items-baseline gap-3">
-                <span lang="zh-Hans" className="w-20 shrink-0 font-hanzi text-xl">{c.hanzi}</span>
-                <span className="min-w-0 text-sm">
+              <li key={c.id} className="grid grid-cols-[minmax(3rem,auto)_minmax(0,1fr)] items-baseline gap-2">
+                <span lang="zh-Hans" className="font-hanzi text-xl">{c.hanzi}</span>
+                <span className="min-w-0 text-sm wrap-break-word">
                   {c.pinyin && <ToneText pinyin={c.pinyin} colored className="mr-2 font-medium" />}
                   <span className="text-muted-foreground">{c.meaning}</span>
                 </span>

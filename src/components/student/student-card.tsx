@@ -303,7 +303,7 @@ export function StudentCard({ lesson: fullLesson, signedIn = false, bookmarked =
   }
 
   const segment =
-    "flex flex-1 cursor-pointer items-center justify-center whitespace-nowrap rounded-full px-3 py-1.5 sm:flex-none sm:px-4 text-sm font-medium transition-colors has-checked:bg-primary has-checked:text-primary-foreground has-focus-visible:ring-2 has-focus-visible:ring-ring hover:bg-muted has-checked:hover:bg-primary";
+    "flex min-h-11 min-w-0 flex-1 cursor-pointer items-center justify-center rounded-full px-2 py-1.5 text-center sm:flex-none sm:px-4 text-sm font-medium transition-colors has-checked:bg-primary has-checked:text-primary-foreground has-focus-visible:ring-2 has-focus-visible:ring-ring hover:bg-muted has-checked:hover:bg-primary";
 
   return (
     <div className="flex min-h-0 flex-1 flex-col">
@@ -314,7 +314,7 @@ export function StudentCard({ lesson: fullLesson, signedIn = false, bookmarked =
               <ArrowLeft /> Lista
             </Button>
           </div>
-          <fieldset className="order-3 flex w-full justify-between gap-1 rounded-full border border-border bg-card p-1 sm:order-2 sm:w-auto sm:justify-start">
+          <fieldset className="order-3 flex w-full min-w-0 justify-between gap-1 rounded-full border border-border bg-card p-1 sm:order-2 sm:w-auto sm:justify-start">
             <legend className="sr-only">Modo de práctica</legend>
             {MODES.map((m) => (
               <label key={m.value} className={segment}>
@@ -433,7 +433,7 @@ export function StudentCard({ lesson: fullLesson, signedIn = false, bookmarked =
             </div>
 
             {/* Franja de acciones de alto fijo: al terminar cambia el contenido, no la posición. */}
-            <div className="flex min-h-28 flex-col items-center justify-start gap-3" aria-live="polite">
+            <div className="flex w-full min-h-28 min-w-0 flex-col items-center justify-start gap-3 text-center" aria-live="polite">
               {!finished ? (
                 <>
                   <div className="flex flex-wrap items-center justify-center gap-3">
@@ -457,7 +457,7 @@ export function StudentCard({ lesson: fullLesson, signedIn = false, bookmarked =
               ) : prefs.after === "detail" ? (
                 <>
                   <p className="font-medium">{feedback(current)}</p>
-                  <div className="grid grid-cols-4 gap-2" role="group" aria-label="¿Cómo te fue? Toca para guardar y ver el detalle">
+                  <div className="grid w-full max-w-md grid-cols-2 gap-2 sm:grid-cols-4" role="group" aria-label="¿Cómo te fue? Toca para guardar y ver el detalle">
                     {RATINGS.map((r) => (
                       <button
                         key={r.value}
@@ -465,7 +465,7 @@ export function StudentCard({ lesson: fullLesson, signedIn = false, bookmarked =
                         onClick={() => rate(r.value)}
                         aria-label={`${ratingLabel(r.value)}${suggested === r.value ? " (sugerida)" : ""}`}
                         className={cn(
-                          "flex min-w-24 items-center justify-center gap-2 rounded-xl border-2 px-3 py-2.5 text-sm font-medium transition-colors hover:bg-muted",
+                          "flex min-h-11 min-w-0 items-center justify-center gap-2 rounded-xl border-2 px-2 py-2.5 text-sm font-medium transition-colors hover:bg-muted",
                           suggested === r.value ? "border-primary" : "border-border",
                         )}
                       >
