@@ -1,6 +1,7 @@
 "use client";
 
-import { BookOpen, ChevronDown, CircleUserRound, Home, LogOut, PenLine } from "lucide-react";
+import { useEffect, useState } from "react";
+import { BookOpen,ChevronDown, CircleUserRound, Home, LogOut, PenLine } from "lucide-react";
 import { useSearchParams } from "next/navigation";
 import { useTranslations } from "next-intl";
 import { signOut } from "@/actions/auth";
@@ -15,7 +16,16 @@ import { cn } from "@/lib/utils";
 // colecciones. Solo enlaza lo que existe; las colecciones de estudio y el
 // progreso se suman cuando haya con qué llenarlos. Muestra quién tiene la
 // sesión abierta.
-export function StudentShellClient({ name, dueCount, children }: { name: string; dueCount: number; children: React.ReactNode }) {
+export function StudentShellClient({ name, dueCountPromise, children }: { name: string; dueCountPromise: Promise<number>; children: React.ReactNode }) {
+  // El punto de aviso llega cuando el servidor termina de contar; el marco no lo espera.
+  const [dueCount, setDueCount] = useState(0);
+  useEffect(() => {
+    let alive = true;
+    dueCountPromise.then((n) => alive && setDueCount(n), () => {});
+    return () => {
+      alive = false;
+    };
+  }, [dueCountPromise]);
   const t = useTranslations("StudentWorkspace");
   const tc = useTranslations("Common");
   const pathname = usePathname();
