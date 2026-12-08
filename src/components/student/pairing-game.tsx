@@ -200,7 +200,7 @@ export function PairingGame({ lesson, signedIn = false }: { lesson: Lesson; sign
       <header className="flex items-center gap-3 px-4 py-3 sm:px-6">
         <Link href="/estudiante" className={cn(buttonVariants({ variant: "ghost" }))}>Salir</Link>
         <div className="flex min-w-0 flex-1 flex-col gap-1">
-          <p className="truncate text-center text-sm text-muted-foreground">{lesson.title}</p>
+          <p className="line-clamp-2 text-center text-sm leading-tight text-muted-foreground">{lesson.title}</p>
           <div className="h-1.5 overflow-hidden rounded-full bg-border" role="progressbar" aria-label="Palabras emparejadas" aria-valuemin={0} aria-valuemax={total} aria-valuenow={cards.filter((c) => matched.has(c.id)).length}>
             <div className="h-full bg-primary transition-[width]" style={{ width: `${(cards.filter((c) => matched.has(c.id)).length / total) * 100}%` }} />
           </div>

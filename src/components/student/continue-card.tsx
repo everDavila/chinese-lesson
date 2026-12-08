@@ -18,7 +18,7 @@ export async function ContinueCard({ themes }: { themes: ThemeProgress[] }) {
       <ThemeIcon name={theme.icon} group={theme.group} tone="onPrimary" className="size-14" />
       <span className="flex min-w-0 flex-1 flex-col gap-2">
         <span className="text-sm opacity-80">{t("continueTitle")}</span>
-        <span className="truncate text-lg font-semibold">{theme.title}</span>
+        <span className="line-clamp-2 text-lg font-semibold leading-snug">{theme.title}</span>
         <span className="flex items-center gap-3">
           <span className="flex h-2 flex-1 overflow-hidden rounded-full bg-primary-foreground/25" aria-hidden>
             <span className="bg-primary-foreground" style={{ width: `${done}%` }} />
