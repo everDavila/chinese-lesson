@@ -872,7 +872,7 @@
     "hardNone": "目前没有让你觉得难的词。",
     "reviewTitle": "待复习",
     "reviewDue": "你有 {n} 个词需要复习。",
-    "reviewNone": "已经复习完：现在没有需要复习的词。",
+    "reviewNone": "现在没有需要复习的词。",
     "reviewCta": "现在复习",
     "progress": "进度",
     "streakTitle": "你的连续天数",

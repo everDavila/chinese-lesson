@@ -4,6 +4,15 @@
 > repo**: al cambiar de PC, cada agente busca aquí su fila y sigue donde quedó.
 > Las carpetas (worktrees) no viajan con git; las ramas sí, si están subidas.
 
+## Aviso de producto (2026-12-08): el foco es el alumno
+
+Renshi pivotó: **el alumno es el foco, mobile first** (360 px, PWA hoy; Capacitor
+posible, sin decidir). El **docente** es desktop first y pasa a mantenimiento. Antes
+de proponer o construir, lee la decisión del 2026-12-08 en
+[DECISIONES.md](DECISIONES.md) y «Diseño por rol» en
+[REGLAS-DESARROLLO.md](REGLAS-DESARROLLO.md). Las filas de esta tabla anteriores al
+2026-12 son del enfoque docente: desconfía de ellas.
+
 ## Aviso para la otra PC (2026-11-23)
 
 **`git pull` en `chinese-lesson`.** Llegó a `master` y se despliega solo:

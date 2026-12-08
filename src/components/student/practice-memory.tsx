@@ -16,41 +16,45 @@ export async function PracticeMemory({ stats, dueCards, dueWrite }: { stats: Stu
     <Link href="/estudiante?repaso=dificiles" className="inline-flex min-h-11 items-center text-sm text-muted-foreground underline underline-offset-4 hover:text-foreground">{t("weakCta")}</Link>
   );
   const eyebrow = "text-sm tracking-widest text-muted-foreground uppercase";
-  const shell = "flex flex-col items-start gap-1 overflow-hidden rounded-2xl border border-gold/30 bg-[color-mix(in_srgb,var(--gold)_8%,var(--card))] px-5 py-5 sm:flex-row sm:items-center sm:justify-between sm:gap-2 sm:pr-6 sm:pl-6";
-  // Xiaomo: en móvil va arriba, centrado, para no estrechar el texto ni tapar los botones; en escritorio a la derecha.
-  const mascot = (pose: "encouraging" | "happy") => <Xiaomo expression={pose} size={208} animation="appear" className="order-first -mt-2 -mb-2 size-32 shrink-0 self-center sm:order-last sm:-my-4 sm:size-44 sm:self-auto lg:size-52" />;
+  // Móvil (360 px): Xiaomo pequeño junto al texto (arriba a la derecha) y los botones a todo el ancho
+  // debajo, para empezar a repasar sin hacer scroll. Desde `sm`, Xiaomo grande a la derecha.
+  const shell = "grid grid-cols-[1fr_auto] items-center gap-x-3 gap-y-3 overflow-hidden rounded-2xl border border-gold/30 bg-[color-mix(in_srgb,var(--gold)_8%,var(--card))] p-4 sm:gap-x-2 sm:px-6 sm:py-5";
+  const mascot = (pose: "encouraging" | "happy") => <Xiaomo expression={pose} size={208} animation="appear" className="col-start-2 row-start-1 size-20! shrink-0 sm:row-span-2 sm:-my-4 sm:size-44! lg:size-52!" />;
+  const actions = "col-span-2 flex flex-col gap-2 sm:col-span-1 sm:flex-row sm:flex-wrap";
 
   if (due === 0) {
     return (
       <section aria-labelledby="memory-title" className={shell}>
-        <div className="min-w-0">
+        <div className="col-start-1 row-start-1 min-w-0">
           <p className={eyebrow}>{t("memoryToday")}</p>
           <h2 id="memory-title" className="mt-1 font-display text-2xl font-semibold text-gold">{t("reviewUpToDate")}</h2>
-          <p className="mt-2 text-muted-foreground">{t("reviewNone")}</p>
-          {hardLink && <div className="mt-1">{hardLink}</div>}
+          <p className="mt-1 text-muted-foreground">{t("reviewNone")}</p>
         </div>
         {mascot("happy")}
+        {hardLink && <div className="col-span-2 sm:col-span-1">{hardLink}</div>}
       </section>
     );
   }
 
   return (
     <section aria-labelledby="memory-title" className={shell}>
-      <div className="min-w-0">
+      <div className="col-start-1 row-start-1 min-w-0">
         <p className={eyebrow}>{t("memoryToday")}</p>
         <h2 id="memory-title" className="mt-1 font-display text-2xl font-semibold text-gold">{t("memoryAsk")}</h2>
-        <p className="mt-2 text-muted-foreground">{t("memoryDueText", { n: due })}</p>
-        <div className="mt-4 flex flex-wrap gap-2">
-          {dueCards.length > 0 && (
-            <Link href="/estudiante?repaso=1&ejercicio=tarjeta" className={cn(buttonVariants({ size: "lg" }), "h-11")}>{t("memoryCardsBtn", { n: dueCards.length })}</Link>
-          )}
-          {dueWrite.length > 0 && (
-            <Link href="/estudiante?repaso=1&ejercicio=escribir" className={cn(buttonVariants({ size: "lg", variant: dueCards.length > 0 ? "outline" : "default" }), "h-11")}>{t("memoryWriteBtn", { n: dueWrite.length })}</Link>
-          )}
-        </div>
-        {hardLink && <div className="mt-1">{hardLink}</div>}
+        <p className="mt-1 text-muted-foreground">{t("memoryDueText", { n: due })}</p>
       </div>
       {mascot("encouraging")}
+      <div className={actions}>
+        <div className="contents">
+          {dueCards.length > 0 && (
+            <Link href="/estudiante?repaso=1&ejercicio=tarjeta" className={cn(buttonVariants({ size: "lg" }), "h-12 sm:h-11")}>{t("memoryCardsBtn", { n: dueCards.length })}</Link>
+          )}
+          {dueWrite.length > 0 && (
+            <Link href="/estudiante?repaso=1&ejercicio=escribir" className={cn(buttonVariants({ size: "lg", variant: dueCards.length > 0 ? "outline" : "default" }), "h-12 sm:h-11")}>{t("memoryWriteBtn", { n: dueWrite.length })}</Link>
+          )}
+        </div>
+        {hardLink}
+      </div>
     </section>
   );
 }
