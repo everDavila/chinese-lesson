@@ -93,7 +93,8 @@ export function StudentCard({ lesson: fullLesson, signedIn = false, bookmarked =
     [fullLesson, retryKeys],
   );
 
-  const [view, setView] = useState<"list" | "card">("list");
+  // Con una sola palabra (p. ej. un repaso de escritura de 1) se abre directo el lienzo; «Lista» sigue a un toque.
+  const [view, setView] = useState<"list" | "card">(fullLesson.items.length === 1 ? "card" : "list");
   const [index, setIndex] = useState(0);
   const [side, setSide] = useState<"front" | "back">("front");
   const [run, setRun] = useState(0);
@@ -284,18 +285,18 @@ export function StudentCard({ lesson: fullLesson, signedIn = false, bookmarked =
   }
 
   const segment =
-    "flex cursor-pointer items-center rounded-full px-4 py-1.5 text-sm font-medium transition-colors has-checked:bg-primary has-checked:text-primary-foreground has-focus-visible:ring-2 has-focus-visible:ring-ring hover:bg-muted has-checked:hover:bg-primary";
+    "flex flex-1 cursor-pointer items-center justify-center whitespace-nowrap rounded-full px-3 py-1.5 sm:flex-none sm:px-4 text-sm font-medium transition-colors has-checked:bg-primary has-checked:text-primary-foreground has-focus-visible:ring-2 has-focus-visible:ring-ring hover:bg-muted has-checked:hover:bg-primary";
 
   return (
     <div className="flex min-h-0 flex-1 flex-col">
       {side === "front" ? (
-        <header className="grid grid-cols-[1fr_auto_1fr] items-center gap-3 px-4 py-3 sm:px-6">
-          <div>
+        <header className="flex flex-wrap items-center justify-between gap-x-3 gap-y-2 px-4 py-3 sm:grid sm:grid-cols-[1fr_auto_1fr] sm:px-6">
+          <div className="order-1">
             <Button variant="ghost" onClick={() => setView("list")}>
               <ArrowLeft /> Lista
             </Button>
           </div>
-          <fieldset className="flex gap-1 rounded-full border border-border bg-card p-1">
+          <fieldset className="order-3 flex w-full justify-between gap-1 rounded-full border border-border bg-card p-1 sm:order-2 sm:w-auto sm:justify-start">
             <legend className="sr-only">Modo de práctica</legend>
             {MODES.map((m) => (
               <label key={m.value} className={segment}>
@@ -313,7 +314,7 @@ export function StudentCard({ lesson: fullLesson, signedIn = false, bookmarked =
               </label>
             ))}
           </fieldset>
-          <div className="flex justify-end gap-2">
+          <div className="order-2 flex justify-end gap-2 sm:order-3">
             {signedIn && item.senseId && <BookmarkButton key={item.senseId} senseId={item.senseId} initial={bookmarked.includes(item.senseId)} />}
             <Button variant="outline" size="icon" aria-label="Escuchar la palabra" onClick={() => speakChinese(item.word.hanzi)}>
               <Volume2 />
