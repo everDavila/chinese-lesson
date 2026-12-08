@@ -1061,6 +1061,7 @@
   },
   "Learn": {
     "title": "了解更多",
+    "back": "返回",
     "studentTitle": "学习",
     "collectionsTitle": "词集",
     "collectionsHint": "选一个，从 20 个新词开始。",

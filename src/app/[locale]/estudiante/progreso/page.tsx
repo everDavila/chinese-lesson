@@ -2,6 +2,7 @@ import { Suspense } from "react";
 import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { StudentShell } from "@/components/student/student-shell";
+import { BackButton } from "@/components/back-button";
 import { Link } from "@/i18n/navigation";
 import { requireProfile } from "@/lib/guard";
 import { getLevelWords, LEVELS, type WordStatus } from "@/lib/student-progress";
@@ -69,7 +70,7 @@ async function Tracker({
     <StudentShell name={profile.displayName}>
       <main className="mx-auto flex w-full max-w-5xl flex-1 flex-col gap-6 px-4 py-8 sm:px-6">
         <header className="space-y-1">
-          <Link href="/" className="text-sm text-primary hover:underline">{t("trackerBack")}</Link>
+          <BackButton fallback="/" label={t("trackerBack")} />
           <h1 className="text-3xl font-semibold">{t("trackerTitle")}</h1>
         </header>
 

@@ -49,7 +49,7 @@ async function Chapter({ params }: { params: PageProps<"/[locale]/aprende/[slug]
   const practiceCta = (found.chapter.practiceTheme || exercise) && !profile ? "/login" : practiceHref;
 
   return (
-    <AprendeFrame profile={profile} title={title} subtitle={t("minutes", { n: found.chapter.minutes })} crumbs={[{ label: t("title"), href: "/aprende" }, { label: title }]}>
+    <AprendeFrame profile={profile} back="/aprende" title={title} subtitle={t("minutes", { n: found.chapter.minutes })} crumbs={[{ label: t("title"), href: "/aprende" }, { label: title }]}>
       <Markdown source={found.body} />
       {practiceCta && (
         <div className="mt-8 rounded-xl border border-border bg-card p-5">

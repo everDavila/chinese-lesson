@@ -4,7 +4,7 @@ import { notFound } from "next/navigation";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { StudentShell } from "@/components/student/student-shell";
 import { WordConsult } from "@/components/student/word-consult";
-import { Link } from "@/i18n/navigation";
+import { BackButton } from "@/components/back-button";
 import { requireProfile } from "@/lib/guard";
 import { getPracticeLesson } from "@/lib/lessons";
 import { getBookmarkIds, getSentenceBookmarkIds, getStars } from "@/lib/student-progress";
@@ -54,7 +54,7 @@ async function Word({
     <StudentShell name={profile.displayName}>
       <main className="mx-auto flex w-full max-w-5xl flex-1 flex-col gap-4 px-4 py-6 sm:px-6">
         <header className="flex flex-wrap items-center justify-between gap-2">
-          <Link href={back} className="text-sm text-primary hover:underline">{t("wordBack")}</Link>
+          <BackButton fallback={back} label={t("wordBack")} />
           <p className="text-sm text-muted-foreground" aria-label={t("wordStarsLabel", { n })}>
             <span aria-hidden>{"★".repeat(n)}{"☆".repeat(3 - n)}</span> {t("wordStars", { n })}
           </p>
