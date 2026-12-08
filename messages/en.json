@@ -1053,6 +1053,8 @@
     "exerciseGrammarHint": "Build a sentence with an HSK 1 grammar point",
     "groupGrammarSource": "HSK 1 syllabus",
     "pickGrammarNoSource": "No source: {total} prompts covering the 12 HSK 1 grammar points, mixed. It does not change your word review.",
+    "exerciseSounds": "Sounds",
+    "exerciseSoundsHint": "See the pinyin and pick its hanzi, or the other way round, among similar sounds",
     "exerciseOrder": "Order",
     "exerciseOrderHint": "Put a sentence's words in order",
     "tileDue": "{n} to review",

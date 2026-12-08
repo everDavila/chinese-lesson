@@ -1,0 +1,20 @@
+// Captura el ejercicio «Sonidos» en el banco de pruebas (sin sesión). Uso: node scripts/captura-sonidos.mjs [puerto]
+import { chromium } from "@playwright/test";
+const port = process.argv[2] ?? "3021";
+const out = "d:/reposGIT/chinese-lesson/bitacora-capturas/2026-12-08";
+const browser = await chromium.launch();
+const page = await browser.newPage({ viewport: { width: 390, height: 780 } });
+const errors = [];
+page.on("console", (m) => m.type() === "error" && errors.push(m.text()));
+await page.goto(`http://localhost:${port}/es/lab/xiaomo/pilot?p=sonidos`, { waitUntil: "networkidle", timeout: 120000 });
+await page.screenshot({ path: `${out}/07-sonidos-pinyin-a-hanzi.png` });
+const buttons = page.locator("ul button");
+console.log("opciones:", await buttons.count(), "| pregunta:", (await page.locator("h1").first().innerText()));
+await buttons.nth(0).click();
+await page.screenshot({ path: `${out}/08-sonidos-respuesta.png` });
+await page.getByRole("button", { name: /Siguiente|Terminar/ }).click();
+console.log("pregunta 2:", await page.locator("h1").first().innerText(), "| opciones:", await page.locator("ul button").allInnerTexts());
+await page.screenshot({ path: `${out}/09-sonidos-hanzi-a-pinyin.png` });
+console.log("desbordamiento horizontal:", await page.evaluate(() => document.documentElement.scrollWidth > innerWidth));
+console.log("errores de consola:", errors);
+await browser.close();

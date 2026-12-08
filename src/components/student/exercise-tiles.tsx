@@ -20,6 +20,7 @@ export async function ExerciseTiles({ dueCards, dueWrite }: { dueCards: number; 
   const games: Tile[] = [
     { id: "elegir", glyph: "选", title: t("exerciseChoose"), hint: t("exerciseChooseHint"), href: pick("elegir") },
     { id: "pinyin", glyph: "拼", title: t("exercisePinyin"), hint: t("exercisePinyinHint"), href: pick("pinyin") },
+    { id: "sonidos", glyph: "音", title: t("exerciseSounds"), hint: t("exerciseSoundsHint"), href: pick("sonidos") },
     { id: "ordenar", glyph: "序", title: t("exerciseOrder"), hint: t("exerciseOrderHint"), href: pick("ordenar") },
     { id: "completar", glyph: "填", title: t("exerciseFill"), hint: t("exerciseFillHint"), href: pick("completar") },
     { id: "escuchar", glyph: "听", title: t("exerciseListen"), hint: t("exerciseListenHint"), href: pick("escuchar") },

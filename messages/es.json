@@ -1053,6 +1053,8 @@
     "exerciseGrammarHint": "Arma una frase con un punto de gramática de HSK 1",
     "groupGrammarSource": "Temario HSK 1",
     "pickGrammarNoSource": "Sin fuente: {total} consignas de los 12 puntos de gramática de HSK 1, mezcladas. No cambia tu repaso de palabras.",
+    "exerciseSounds": "Sonidos",
+    "exerciseSoundsHint": "Ve el pinyin y elige su hanzi, o al revés, entre sonidos parecidos",
     "exerciseOrder": "Ordenar",
     "exerciseOrderHint": "Pon en orden las palabras de una frase",
     "tileDue": "{n} por repasar",

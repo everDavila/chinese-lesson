@@ -1053,6 +1053,8 @@
     "exerciseGrammarHint": "用一个 HSK 1 语法点造句",
     "groupGrammarSource": "HSK 1 大纲",
     "pickGrammarNoSource": "无需选择来源：涵盖 12 个 HSK 1 语法点的 {total} 道题，随机混合。不影响你的单词复习。",
+    "exerciseSounds": "音近",
+    "exerciseSoundsHint": "看拼音选汉字，或看汉字选拼音，选项读音相近",
     "exerciseOrder": "排序",
     "exerciseOrderHint": "把句子里的词排成正确的顺序",
     "tileDue": "待复习 {n}",

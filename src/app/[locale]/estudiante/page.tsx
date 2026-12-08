@@ -6,6 +6,7 @@ import { GrammarGame } from "@/components/student/grammar-game";
 import { OrderGame } from "@/components/student/order-game";
 import { PinyinGame } from "@/components/student/pinyin-game";
 import { ChooseGame } from "@/components/student/choose-game";
+import { SoundsGame } from "@/components/student/sounds-game";
 import { ClozeGame } from "@/components/student/cloze-game";
 import { ListeningGame } from "@/components/student/listening-game";
 import { PracticeMemory } from "@/components/student/practice-memory";
@@ -166,6 +167,8 @@ async function Practice({
       <OrderGame key={key} title={lesson.title} signedIn items={orderItems} />
     ) : exercise === "pinyin" ? (
       <PinyinGame key={key} lesson={lesson} signedIn />
+    ) : exercise === "sounds" ? (
+      <SoundsGame key={key} lesson={lesson} signedIn />
     ) : exercise === "choose" ? (
       <ChooseGame key={key} lesson={lesson} signedIn />
     ) : exercise === "fill" ? (

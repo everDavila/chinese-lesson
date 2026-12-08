@@ -6,6 +6,7 @@ import { EmptyState } from "@/components/empty-state";
 import { Empty } from "@/components/manage/shell";
 import { CardBack } from "@/components/present/card-back";
 import { ChooseGame } from "@/components/student/choose-game";
+import { SoundsGame } from "@/components/student/sounds-game";
 import { ClozeGame } from "@/components/student/cloze-game";
 import { ListeningGame } from "@/components/student/listening-game";
 import { OrderGame } from "@/components/student/order-game";
@@ -22,7 +23,7 @@ import { BENCH_LEXICON, BENCH_WORDS, benchLesson } from "@/lib/xiaomo-bench-samp
 // ejemplo y sin sesión (signedIn = false: no guardan nada ni llaman a la base). Sirve para
 // ver y probar la pantalla de resultados con Xiaomo sin necesitar una cuenta de alumno.
 // ?p=tarjeta | ficha | parejas | oir | tonos | cultura | vacio-alumno | vacio-docente
-//   | pinyin | ordenar | completar | elegir
+//   | pinyin | ordenar | completar | elegir | sonidos
 // pinyin, ordenar, completar y elegir son los otros cuatro ejercicios objetivos: usan los
 // componentes reales con datos de ejemplo fijos (src/lib/xiaomo-bench-sample.ts), sin base
 // de datos y sin guardar nada (signedIn = false), para que las pruebas sepan la respuesta.
@@ -49,6 +50,7 @@ async function Pilot({ params, searchParams }: Pick<PageProps<"/[locale]/lab/xia
     case "pinyin": return <PinyinGame lesson={benchLesson()} />;
     case "completar": return <ClozeGame lesson={benchLesson()} />;
     case "elegir": return <ChooseGame lesson={benchLesson()} />;
+    case "sonidos": return <SoundsGame lesson={benchLesson()} />;
     case "ordenar": {
       const cards = BENCH_WORDS.map((w, i) => ({ id: `n${i}`, hanzi: w.hanzi, pinyin: w.pinyin, meaning: w.es, sentences: [{ zh: w.sentence.zh, pinyin: w.sentence.pinyin, es: w.sentence.es }] }));
       return <OrderGame title="Ejemplo de Xiaomo" items={buildOrderQuestions(cards, BENCH_LEXICON)} />;
