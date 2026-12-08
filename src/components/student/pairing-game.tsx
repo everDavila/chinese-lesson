@@ -154,7 +154,7 @@ export function PairingGame({ lesson, signedIn = false }: { lesson: Lesson; sign
 
   const state = (side: "left" | "right", card: PairCard) => {
     if (matched.has(card.id)) return "border-rating-3/40 bg-rating-3/10 text-muted-foreground";
-    if (hint?.id === card.id && pick?.side !== side) return "border-primary bg-primary/10";
+    if (hint?.id === card.id && pick?.side !== side) return "border-dashed border-gold bg-gold/15";
     if (wrongPair.some((tile) => tile.id === card.id && tile.side === side)) return "border-destructive bg-destructive/10";
     if (pick && pick.side === side && pick.id === card.id) return "border-foreground bg-muted";
     return "border-border bg-card hover:bg-muted";
@@ -222,14 +222,28 @@ export function PairingGame({ lesson, signedIn = false }: { lesson: Lesson; sign
       </header>
       <main className="mx-auto flex w-full max-w-2xl flex-1 flex-col gap-4 overflow-y-auto px-4 pb-4 sm:px-6">
         <h1 className="sr-only">Empareja cada palabra con su significado</h1>
-        <p className="text-sm text-muted-foreground" aria-live="polite">
-          {done ? "Ronda completa." : hint ? `Pista: ${hint.hanzi} — ${hint.meaning}` : wrongPair.length > 0 ? "No coinciden. Intenta con otra ficha." : isRetry ? "Repaso de las que fallaste: toca una palabra y luego su significado." : "Toca una palabra y luego su significado."}
-        </p>
-        {!done && (
+        {!done && <p className={cn("text-sm", hint ? "font-medium text-foreground" : "text-muted-foreground")} aria-live="polite">
+          {hint ? `Pista: ${hint.hanzi} — ${hint.meaning}` : wrongPair.length > 0 ? "No coinciden. Intenta con otra ficha." : isRetry ? "Repaso de las que fallaste: toca una palabra y luego su significado." : "Toca una palabra y luego su significado."}
+        </p>}
+        {!done ? (
           <div className="grid grid-cols-2 gap-3">
             {column("left", left)}
             {column("right", right)}
           </div>
+        ) : (
+          // El resumen de la ronda vive aquí, no dentro del panel: el panel queda corto
+          // (título y botón) abajo, donde está el pulgar, y no deja un hueco arriba.
+          <ul className="flex flex-col gap-2 rounded-xl border border-border bg-card p-4">
+            {round.map((c) => (
+              <li key={c.id} className="grid grid-cols-[minmax(3rem,auto)_minmax(0,1fr)] items-baseline gap-2">
+                <span lang="zh-Hans" className="font-hanzi text-2xl">{c.hanzi}</span>
+                <span className="min-w-0 wrap-break-word">
+                  {c.pinyin && <ToneText pinyin={c.pinyin} colored className="mr-2 font-medium" />}
+                  <span className="text-muted-foreground">{c.meaning}</span>
+                </span>
+              </li>
+            ))}
+          </ul>
         )}
       </main>
       {done ? (
@@ -239,19 +253,7 @@ export function PairingGame({ lesson, signedIn = false }: { lesson: Lesson; sign
           title={isRetry ? "Repaso de fallos completo" : roundMistakes === 0 ? "¡Ronda sin fallos!" : `Ronda completa · ${round.length - roundSlips} de ${round.length} a la primera`}
           actionLabel={lastRound && (isRetry || !cards.some((c) => mistakes[c.id])) ? "Terminar" : lastRound ? "Repasar los fallos" : "Siguiente ronda"}
           onAction={next}
-        >
-          <ul className="flex flex-col gap-1.5">
-            {round.map((c) => (
-              <li key={c.id} className="grid grid-cols-[minmax(3rem,auto)_minmax(0,1fr)] items-baseline gap-2">
-                <span lang="zh-Hans" className="font-hanzi text-xl">{c.hanzi}</span>
-                <span className="min-w-0 text-sm wrap-break-word">
-                  {c.pinyin && <ToneText pinyin={c.pinyin} colored className="mr-2 font-medium" />}
-                  <span className="text-muted-foreground">{c.meaning}</span>
-                </span>
-              </li>
-            ))}
-          </ul>
-        </FeedbackPanel>
+        />
       ) : (
         <div className="sticky bottom-0 z-10 border-t border-border bg-background/95 backdrop-blur">
           <div className="mx-auto flex max-w-3xl items-center gap-2 px-4 py-3 sm:px-6">
