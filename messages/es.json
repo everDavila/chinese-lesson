@@ -956,7 +956,7 @@
     "pickToLearn": "¿Algo nuevo? Ve a Aprende →",
     "memoryToday": "Hoy te toca",
     "memoryAsk": "¿Repasamos lo aprendido?",
-    "memoryDueText": "{n, plural, one {Tienes # palabra por repasar.} other {Tienes # palabras por repasar.}}",
+    "memoryDueText": "{n, plural, one {Tienes # actividad pendiente.} other {Tienes # actividades pendientes.}}",
     "memoryCardsBtn": "Repasar tarjetas · {n}",
     "memoryWriteBtn": "Escritura · {n}",
     "pickLevels": "Nivel HSK",
