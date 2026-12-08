@@ -142,16 +142,16 @@ export function StudyCard({ lesson, signedIn = false, bookmarked = [], favoriteS
 
   // Barra fija abajo: la valoración siempre a mano, también en el celular.
   const ratingBar = (
-    <div className="sticky bottom-0 z-10 -mx-4 mt-4 border-t border-border bg-background/95 px-4 py-3 backdrop-blur sm:-mx-6 sm:px-6">
+    <div className="sticky bottom-0 z-10 -mx-4 mt-4 border-t border-border bg-background/95 px-4 py-2 backdrop-blur sm:py-3 sm:-mx-6 sm:px-6">
       <div className="mx-auto flex max-w-3xl flex-col gap-2">
-        <p className="text-center text-sm text-muted-foreground">¿Qué tal la recordabas?</p>
+        <p className="text-center text-xs text-muted-foreground sm:text-sm">¿Qué tal la recordabas?</p>
         <div className="grid grid-cols-4 gap-2" role="group" aria-label="¿Qué tal la recordabas? Toca para guardar y pasar a la siguiente">
           {RATINGS.map((r) => (
             <button
               key={r.value}
               type="button"
               onClick={() => rate(r.value)}
-              className="flex flex-col items-center justify-center gap-1 rounded-xl border-2 border-border px-2 py-2.5 text-sm font-medium transition-colors hover:bg-muted focus-visible:ring-2 focus-visible:ring-ring sm:flex-row sm:gap-2 sm:px-3"
+              className="flex flex-col items-center justify-center gap-1 rounded-xl border-2 border-border px-2 py-2 text-sm sm:py-2.5 font-medium transition-colors hover:bg-muted focus-visible:ring-2 focus-visible:ring-ring sm:flex-row sm:gap-2 sm:px-3"
             >
               <RatingDot value={r.value} tone={r.tone} />
               {ratingLabel(r.value)}
@@ -219,7 +219,7 @@ export function StudyCard({ lesson, signedIn = false, bookmarked = [], favoriteS
           <>
             <div className="min-h-0 flex-1">
               <SentencePinyinToggle />
-              <CardBack mascot key={item.senseId ?? index} item={item} showPinyin={prefs.sentencePinyin} showTranslations={false} lang="es" noteTerms={lesson.noteTerms} favoriteSentences={signedIn ? favoriteSentences : undefined} />
+              <CardBack mascot collapseExamples key={item.senseId ?? index} item={item} showPinyin={prefs.sentencePinyin} showTranslations={false} lang="es" noteTerms={lesson.noteTerms} favoriteSentences={signedIn ? favoriteSentences : undefined} />
             </div>
             {ratingBar}
           </>

@@ -1607,3 +1607,9 @@ palabra vuelve al final).
 - **Pendiente de verificar:** el estado con repasos pendientes (la cuenta de prueba no tiene historial) y un móvil real.
 - **Error visto:** Inicio mostró una vez un error de servidor de dev (Postgres 57014, timeout) y a la segunda cargó bien; no investigado.
 - **Capturas** (`bitacora-capturas/2026-12-08/`, fuera de git; script `scripts/capturas-alumno-360.mjs`): `01-inicio`, `02-aprende`, `03-practicar`, `04-perfil`, cada una en `-dark-360.png` y `-light-360.png`.
+
+## 2026-12-08 — Repasar tarjetas (reverso en móvil)
+
+- Cambios: rótulos cortos («Audio», «Pinyin», «Traducción», «Chino») bajo los iconos de cada frase en móvil; solo la primera frase a la vista y el resto tras «Ver más ejemplos (N)» en la tarjeta del alumno (`collapseExamples`); barra de valoración algo más baja (caption `text-xs`, menos padding). El resto de pantallas con `CardBack` no cambia salvo los rótulos cortos (solo bajo `sm`).
+- Medido con `scripts/prueba-repasar-tarjetas.mjs` en el banco de pruebas (`/lab/xiaomo/pilot?p=tarjeta`) a 360 y 390: sin desbordamiento horizontal, rótulos presentes, desplegable «Ver más ejemplos (2)». La barra de valoración mide 161 px a 360 y 141 a 390; no medí el «antes», así que no sé cuánto bajó.
+- Capturas: `bitacora-capturas/2026-12-08/05-reverso-tarjeta-despues-360.png` (banco de pruebas, con la franja de laboratorio encima; en la pantalla real no está). Captura pendiente: el «antes» con el mismo encuadre (ya no se puede recuperar).
