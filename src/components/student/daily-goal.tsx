@@ -14,14 +14,14 @@ export function DailyGoal({ todayMs, goalMinutes, options }: { todayMs: number; 
   const R = 26;
   const C = 2 * Math.PI * R;
   return (
-    <section aria-labelledby="goal-title" className="rounded-xl border border-border bg-card p-5">
+    <section aria-labelledby="goal-title" className="rounded-xl border border-border bg-card p-4">
       <div className="flex flex-wrap items-center gap-4">
-        <svg viewBox="0 0 64 64" className="size-16 shrink-0 -rotate-90" aria-hidden>
+        <svg viewBox="0 0 64 64" className="size-12 shrink-0 -rotate-90" aria-hidden>
           <circle cx="32" cy="32" r={R} fill="none" strokeWidth="7" className="stroke-border" />
           <circle cx="32" cy="32" r={R} fill="none" strokeWidth="7" strokeLinecap="round" className="stroke-primary" strokeDasharray={C} strokeDashoffset={C * (1 - ratio)} />
         </svg>
         <div className="min-w-40 flex-1">
-          <h2 id="goal-title" className="text-lg font-semibold">{t("goalTitle")}</h2>
+          <h2 id="goal-title" className="text-base font-semibold">{t("goalTitle")}</h2>
           <p className="text-sm text-muted-foreground">{ratio >= 1 ? t("goalReached") : t("goalProgress", { done, goal })}</p>
         </div>
         <label className="flex items-center gap-2 text-sm">
