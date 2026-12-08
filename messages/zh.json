@@ -956,7 +956,7 @@
     "pickToLearn": "想学新内容？前往学习 →",
     "memoryToday": "今天要复习",
     "memoryAsk": "要复习学过的内容吗？",
-    "memoryDueText": "你有 {n} 个词要复习。",
+    "memoryDueText": "你有 {n} 项练习待完成。",
     "memoryCardsBtn": "复习卡片 · {n}",
     "memoryWriteBtn": "书写 · {n}",
     "pickLevels": "HSK 等级",
