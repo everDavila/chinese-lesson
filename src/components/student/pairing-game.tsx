@@ -47,15 +47,23 @@ export function PairingGame({ lesson, signedIn = false }: { lesson: Lesson; sign
   const [roundIndex, setRoundIndex] = useState(0);
   const [pick, setPick] = useState<Pick>(null);
   const [matched, setMatched] = useState<ReadonlySet<string>>(new Set());
-  const [wrongId, setWrongId] = useState<string | null>(null);
+  const [wrongPair, setWrongPair] = useState<NonNullable<Pick>[]>([]);
+  const [hintVisible, setHintVisible] = useState(false);
   const [finished, setFinished] = useState(false);
   const [mistakes, setMistakes] = useState<Readonly<Record<string, number>>>({});
+  const roundHeader = useRef<HTMLElement>(null);
   const startedAt = useRef(clock());
   const sessionId = useRef<string | null>(null);
   const wrongTimer = useRef<ReturnType<typeof setTimeout>>(undefined);
   const { touch, activeMs } = usePracticeClock(() => {});
 
   useEffect(() => () => clearTimeout(wrongTimer.current), []);
+
+  useEffect(() => {
+    if (roundIndex === 0) return;
+    roundHeader.current?.scrollIntoView({ block: "start" });
+    roundHeader.current?.focus({ preventScroll: true });
+  }, [roundIndex]);
 
   if (rounds.length === 0) {
     return (
@@ -71,6 +79,7 @@ export function PairingGame({ lesson, signedIn = false }: { lesson: Lesson; sign
   const { left, right } = layouts[roundIndex];
   const isRetry = roundIndex >= rounds.length;
   const done = round.every((c) => matched.has(c.id));
+  const hint = hintVisible && pick ? round.find((card) => card.id === pick.id) : undefined;
   const lastRound = roundIndex === allRounds.length - 1;
   const total = rounds.reduce((n, r) => n + r.length, 0);
   const roundSlips = round.filter((c) => mistakes[c.id]).length;
@@ -106,16 +115,18 @@ export function PairingGame({ lesson, signedIn = false }: { lesson: Lesson; sign
     touch();
     if (side === "left" && !muteStore.snapshot()) speakChinese(card.hanzi);
     const result = tap(pick, side, card.id);
-    setPick(result.pick);
+    clearTimeout(wrongTimer.current);
+    setWrongPair([]);
+    setHintVisible(false);
+    setPick(result.mistake ? pick : result.pick);
     if (result.matched) {
       setMatched(new Set([...matched, result.matched]));
       const found = round.find((c) => c.id === result.matched);
       if (found) save(found, mistakes[found.id] ?? 0);
     } else if (result.mistake) {
       if (!isRetry) setMistakes({ ...mistakes, [result.mistake]: (mistakes[result.mistake] ?? 0) + 1 });
-      setWrongId(card.id);
-      clearTimeout(wrongTimer.current);
-      wrongTimer.current = setTimeout(() => setWrongId(null), 700);
+      if (pick) setWrongPair([pick, { side, id: card.id }]);
+      wrongTimer.current = setTimeout(() => setWrongPair([]), 700);
     }
   };
 
@@ -143,7 +154,8 @@ export function PairingGame({ lesson, signedIn = false }: { lesson: Lesson; sign
 
   const state = (side: "left" | "right", card: PairCard) => {
     if (matched.has(card.id)) return "border-rating-3/40 bg-rating-3/10 text-muted-foreground";
-    if (wrongId === card.id) return "border-destructive bg-destructive/10";
+    if (hint?.id === card.id && pick?.side !== side) return "border-dashed border-gold bg-gold/15";
+    if (wrongPair.some((tile) => tile.id === card.id && tile.side === side)) return "border-destructive bg-destructive/10";
     if (pick && pick.side === side && pick.id === card.id) return "border-foreground bg-muted";
     return "border-border bg-card hover:bg-muted";
   };
@@ -197,7 +209,7 @@ export function PairingGame({ lesson, signedIn = false }: { lesson: Lesson; sign
 
   return (
     <div className="flex min-h-0 flex-1 flex-col">
-      <header className="flex items-center gap-3 px-4 py-3 sm:px-6">
+      <header ref={roundHeader} tabIndex={-1} aria-label={`Ronda ${roundIndex + 1} de ${allRounds.length}`} className="flex scroll-mt-16 items-center gap-3 px-4 py-3 sm:px-6">
         <Link href="/estudiante" className={cn(buttonVariants({ variant: "ghost" }))}>Salir</Link>
         <div className="flex min-w-0 flex-1 flex-col gap-1">
           <p className="line-clamp-2 text-center text-sm leading-tight text-muted-foreground">{lesson.title}</p>
@@ -210,13 +222,29 @@ export function PairingGame({ lesson, signedIn = false }: { lesson: Lesson; sign
       </header>
       <main className="mx-auto flex w-full max-w-2xl flex-1 flex-col gap-4 overflow-y-auto px-4 pb-4 sm:px-6">
         <h1 className="sr-only">Empareja cada palabra con su significado</h1>
-        <p className="text-sm text-muted-foreground" aria-live="polite">
-          {done ? "Ronda completa." : isRetry ? "Repaso de las que fallaste: toca una palabra y luego su significado." : "Toca una palabra y luego su significado."}
-        </p>
-        <div className="grid grid-cols-2 gap-3">
-          {column("left", left)}
-          {column("right", right)}
-        </div>
+        {!done && <p className={cn("text-sm", hint ? "font-medium text-foreground" : "text-muted-foreground")} aria-live="polite">
+          {hint ? `Pista: ${hint.hanzi} — ${hint.meaning}` : wrongPair.length > 0 ? "No coinciden. Intenta con otra ficha." : isRetry ? "Repaso de las que fallaste: toca una palabra y luego su significado." : "Toca una palabra y luego su significado."}
+        </p>}
+        {!done ? (
+          <div className="grid grid-cols-2 gap-3">
+            {column("left", left)}
+            {column("right", right)}
+          </div>
+        ) : (
+          // El resumen de la ronda vive aquí, no dentro del panel: el panel queda corto
+          // (título y botón) abajo, donde está el pulgar, y no deja un hueco arriba.
+          <ul className="flex flex-col gap-2 rounded-xl border border-border bg-card p-4">
+            {round.map((c) => (
+              <li key={c.id} className="grid grid-cols-[minmax(3rem,auto)_minmax(0,1fr)] items-baseline gap-2">
+                <span lang="zh-Hans" className="font-hanzi text-2xl">{c.hanzi}</span>
+                <span className="min-w-0 wrap-break-word">
+                  {c.pinyin && <ToneText pinyin={c.pinyin} colored className="mr-2 font-medium" />}
+                  <span className="text-muted-foreground">{c.meaning}</span>
+                </span>
+              </li>
+            ))}
+          </ul>
+        )}
       </main>
       {done ? (
         <FeedbackPanel
@@ -225,22 +253,14 @@ export function PairingGame({ lesson, signedIn = false }: { lesson: Lesson; sign
           title={isRetry ? "Repaso de fallos completo" : roundMistakes === 0 ? "¡Ronda sin fallos!" : `Ronda completa · ${round.length - roundSlips} de ${round.length} a la primera`}
           actionLabel={lastRound && (isRetry || !cards.some((c) => mistakes[c.id])) ? "Terminar" : lastRound ? "Repasar los fallos" : "Siguiente ronda"}
           onAction={next}
-        >
-          <ul className="flex flex-col gap-1.5">
-            {round.map((c) => (
-              <li key={c.id} className="flex items-baseline gap-3">
-                <span lang="zh-Hans" className="w-20 shrink-0 font-hanzi text-xl">{c.hanzi}</span>
-                <span className="min-w-0 text-sm">
-                  {c.pinyin && <ToneText pinyin={c.pinyin} colored className="mr-2 font-medium" />}
-                  <span className="text-muted-foreground">{c.meaning}</span>
-                </span>
-              </li>
-            ))}
-          </ul>
-        </FeedbackPanel>
+        />
       ) : (
         <div className="sticky bottom-0 z-10 border-t border-border bg-background/95 backdrop-blur">
-          <div className="mx-auto flex max-w-3xl items-center px-4 py-3 sm:px-6">
+          <div className="mx-auto flex max-w-3xl items-center gap-2 px-4 py-3 sm:px-6">
+            <Button variant="outline" size="lg" disabled={!pick} onClick={() => {
+              setWrongPair([]);
+              setHintVisible(true);
+            }}>Pista</Button>
             <Button size="lg" className="flex-1" disabled>Siguiente ronda</Button>
           </div>
         </div>

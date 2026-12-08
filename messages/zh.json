@@ -962,7 +962,7 @@
     "pickLevels": "HSK 等级",
     "pickThemes": "主题",
     "pickMinutes": "练习多久？",
-    "pickByTime": "按时间",
+    "pickByTime": "按预计时间",
     "pickByCount": "按数量",
     "minutesShort": "{n} 分钟",
     "pickMinutesHint": "约 {n} 个词；仅为估算，不是计时。",
