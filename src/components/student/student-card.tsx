@@ -95,6 +95,24 @@ export function StudentCard({ lesson: fullLesson, signedIn = false, bookmarked =
 
   // Con una sola palabra (p. ej. un repaso de escritura de 1) se abre directo el lienzo; «Lista» sigue a un toque.
   const [view, setView] = useState<"list" | "card">(fullLesson.items.length === 1 ? "card" : "list");
+  // La lista y la tarjeta son estado local, no rutas: sin esto el «atrás» del
+  // sistema (gesto en Android, botón del navegador) sale de toda la pantalla. Abrir
+  // la tarjeta añade una entrada al historial y «atrás» la cierra hacia la lista.
+  const openCard = () => {
+    window.history.pushState({ ...window.history.state, rsCard: true }, "");
+    setView("card");
+  };
+  const closeCard = () => {
+    if (window.history.state?.rsCard) window.history.back();
+    else closeCard();
+  };
+  useEffect(() => {
+    const onPop = () => {
+      if (!window.history.state?.rsCard) setView("list");
+    };
+    window.addEventListener("popstate", onPop);
+    return () => window.removeEventListener("popstate", onPop);
+  }, []);
   const [index, setIndex] = useState(0);
   const [side, setSide] = useState<"front" | "back">("front");
   const [run, setRun] = useState(0);
@@ -259,7 +277,7 @@ export function StudentCard({ lesson: fullLesson, signedIn = false, bookmarked =
                   type="button"
                   onClick={() => {
                     go(i);
-                    setView("card");
+                    openCard();
                   }}
                   className="flex w-full items-center gap-4 rounded-2xl border border-border bg-card p-4 text-left transition-colors hover:bg-muted"
                 >
@@ -292,7 +310,7 @@ export function StudentCard({ lesson: fullLesson, signedIn = false, bookmarked =
       {side === "front" ? (
         <header className="flex flex-wrap items-center justify-between gap-x-3 gap-y-2 px-4 py-3 sm:grid sm:grid-cols-[1fr_auto_1fr] sm:px-6">
           <div className="order-1">
-            <Button variant="ghost" onClick={() => setView("list")}>
+            <Button variant="ghost" onClick={closeCard}>
               <ArrowLeft /> Lista
             </Button>
           </div>
