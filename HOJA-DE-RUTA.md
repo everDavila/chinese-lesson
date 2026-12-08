@@ -3,6 +3,13 @@
 > Definida por Ever el 2026-10-17. Al completar un punto, márcalo aquí y
 > registra la decisión en [DECISIONES.md](DECISIONES.md).
 
+> **Pivote 2026-12-08:** el foco pasa al alumno (mobile first). Las prioridades
+> 1–5 de abajo, del lado docente, quedan en **mantenimiento**. La prioridad
+> nueva es el espacio del alumno: probarlo en móvil real (escritura con dedo,
+> Practicar a 360 px, dark y light), pulir Practicar y seguir con
+> [docs/PANEL-ALUMNO-IDEAS.md](docs/PANEL-ALUMNO-IDEAS.md). Ver
+> [DECISIONES.md](DECISIONES.md).
+
 ## Estado actual
 
 Prioridades 1–3 en producción desde el 2026-10-17 (autorizado por Ever tras la

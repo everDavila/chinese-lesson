@@ -1598,3 +1598,12 @@ palabra vuelve al final).
   - `09-practicar-limpio-movil-light.png` — En móvil / On mobile.
   - `10-practicar-limpio-hoja-dark.png` — Hoja del paso 2 con la pista bajo el título / Step-2
     sheet with the hint under the title.
+
+## 2026-12-08 — Pivote al alumno y primera auditoría a 360×640
+
+- Decisión de producto: el alumno es el foco (mobile first); el docente, desktop first y en mantenimiento. Registrada en `DECISIONES.md`; reglas de diseño por rol en `REGLAS-DESARROLLO.md`.
+- Auditoría con cuenta de alumno de prueba (solo en `hanzi-dev`) en emulación de 360×640, claro y oscuro. **Es emulación, no un móvil real.**
+- **Hallazgos (Practicar, estado «Estás al día»):** Xiaomo ocupa unos 180 px de alto y la tarjeta empuja el contenido bajo la barra inferior; en 360×640 el mensaje queda cortado y no se ve ninguna acción sin scroll. Cabecera de unos 72 px, más alta que los ~56 propuestos.
+- **Pendiente de verificar:** el estado con repasos pendientes (la cuenta de prueba no tiene historial) y un móvil real.
+- **Error visto:** Inicio mostró una vez un error de servidor de dev (Postgres 57014, timeout) y a la segunda cargó bien; no investigado.
+- **Capturas** (`bitacora-capturas/2026-12-08/`, fuera de git; script `scripts/capturas-alumno-360.mjs`): `01-inicio`, `02-aprende`, `03-practicar`, `04-perfil`, cada una en `-dark-360.png` y `-light-360.png`.

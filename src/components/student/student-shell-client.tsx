@@ -47,7 +47,7 @@ export function StudentShellClient({ name, dueCount, children }: { name: string;
         </nav>
       </aside>
       <div className={cn("flex min-w-0 flex-1 flex-col", !inExercise && BOTTOM_NAV_PADDING)}>
-        <header className="sticky top-0 z-20 border-b border-border bg-background/95 px-4 py-3 backdrop-blur sm:px-6">
+        <header className="sticky top-0 z-20 border-b border-border bg-background/95 px-4 py-1 backdrop-blur sm:px-6 sm:py-3">
           <div className="mx-auto flex max-w-7xl items-center gap-3">
             <Link href="/" lang="zh-Hans" aria-label="Renshi" className="mr-auto font-hanzi text-xl font-semibold lg:hidden">认识</Link>
             <div className="ml-auto flex shrink-0 items-center gap-1">

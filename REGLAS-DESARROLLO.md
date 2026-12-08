@@ -70,6 +70,35 @@ No hace falta pedir autorización para reutilizar componentes existentes. Pero
 **antes de introducir una dependencia importante o reemplazar una biblioteca
 del proyecto, explica la decisión y sus consecuencias** a Ever.
 
+## Diseño por rol: alumno y docente
+
+> Pivote del 2026-12-08 (ver [DECISIONES.md](DECISIONES.md)). Las medidas son un
+> **punto de partida**: se validan en un móvil real y se corrigen aquí.
+
+**Alumno: mobile first.** Se diseña y se prueba primero a **360×640**; el
+escritorio es la misma columna centrada, no un rediseño.
+- Margen lateral 16 px; espaciado en múltiplos de 4; padding de tarjeta 16 px.
+- Botones y zonas táctiles de **48 px** como mínimo; la acción principal al
+  alcance del pulgar.
+- Cabecera de unos 56 px; barra inferior de unos 64 px **más** el área segura
+  (`env(safe-area-inset-bottom)`).
+- Columna máxima de unos 480 px en pantallas anchas. Sin retícula de 4/8/12
+  columnas: es una columna de tarjetas.
+- Nada esencial depende de `hover`. Escritura y arrastre con eventos de
+  puntero y `touch-action` explícito.
+- Xiaomo acompaña, no compite: unos 96–120 px en móvil y más discreto en
+  Practicar (pantalla funcional) que en Inicio (más emocional). Nunca
+  compite con los caracteres chinos.
+- Practicar debe dejar **empezar a repasar sin hacer scroll**, también a 360×640.
+- Si va a empaquetarse como app Android: botón atrás que cierra modales antes
+  de salir, y safe areas desde ya.
+
+**Docente: desktop first.** Se diseña a **1280 px o más** (compartir pantalla,
+tablas, atajos, varios paneles); en móvil basta con poder consultar.
+
+**Capturas:** todo cambio visual del alumno se mira a 360 px, en claro y oscuro.
+Script: `node scripts/capturas-alumno-360.mjs <puerto>`.
+
 ## Criterio fundamental
 
 No construyas desde cero lo que ya existe y funciona correctamente. Pero
