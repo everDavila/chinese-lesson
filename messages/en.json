@@ -1061,6 +1061,7 @@
   },
   "Learn": {
     "title": "Learn more",
+    "back": "Back",
     "studentTitle": "Learn",
     "collectionsTitle": "Collections",
     "collectionsHint": "Pick one and start with 20 new words.",

@@ -32,7 +32,7 @@ async function List({ params }: { params: PageProps<"/[locale]/aprende/pictogram
   const list = getPictogramList();
   const by = list.metadata.porClasificacion;
   return (
-    <AprendeFrame profile={profile} title={t("listTitle")} crumbs={[{ label: t("title"), href: "/aprende" }, { label: t("listTitle") }]}>
+    <AprendeFrame profile={profile} back="/aprende" title={t("listTitle")} crumbs={[{ label: t("title"), href: "/aprende" }, { label: t("listTitle") }]}>
       <p className="rounded-lg border border-border border-l-4 border-l-primary bg-muted/50 px-4 py-3 text-sm text-muted-foreground">{list.metadata.descripcion}</p>
       <p className="mt-4 text-sm">{t("listCounts", { clear: by.claro ?? 0, doubtful: by.dudoso ?? 0, dropped: by.descartar ?? 0 })}</p>
       <div className="mt-4 overflow-x-auto rounded-lg border border-border">

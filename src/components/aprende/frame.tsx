@@ -3,6 +3,7 @@ import { LanguageSwitcher } from "@/components/language-switcher";
 import { ManageShell, type Crumb } from "@/components/manage/shell";
 import { StudentShell } from "@/components/student/student-shell";
 import { ThemeToggle } from "@/components/theme-toggle";
+import { BackButton } from "@/components/back-button";
 import { Link } from "@/i18n/navigation";
 import type { Profile } from "@/lib/content";
 
@@ -13,16 +14,21 @@ export async function AprendeFrame({
   title,
   subtitle,
   crumbs,
+  back,
   children,
 }: {
   profile: Profile | null;
   title: string;
   subtitle?: string;
   crumbs: Crumb[];
+  /** Pantalla de reserva del botón «Volver» (alumno y sin sesión); la docente ya tiene migas. */
+  back?: string;
   children: React.ReactNode;
 }) {
+  const t = await getTranslations("Learn");
   const head = (
     <header>
+      {back && <BackButton fallback={back} label={t("back")} className="mb-2" />}
       <h1 className="text-3xl font-semibold">{title}</h1>
       {subtitle && <p className="mt-1 text-muted-foreground">{subtitle}</p>}
     </header>
@@ -47,7 +53,6 @@ export async function AprendeFrame({
     );
   }
 
-  const t = await getTranslations("Learn");
   return (
     <main className="mx-auto flex w-full max-w-3xl flex-1 flex-col gap-6 px-4 py-8 sm:px-6">
       <div className="flex items-center gap-3">
