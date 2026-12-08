@@ -171,7 +171,7 @@ export function StudyCard({ lesson, signedIn = false, bookmarked = [], favoriteS
       <header className="flex items-center gap-3 px-4 py-3 sm:px-6">
         <Link href="/estudiante" className={cn(buttonVariants({ variant: "ghost" }))}>Salir</Link>
         <div className="flex min-w-0 flex-1 flex-col gap-1">
-          <p className="truncate text-center text-sm text-muted-foreground">{lesson.title}</p>
+          <p className="line-clamp-2 text-center text-sm leading-tight text-muted-foreground">{lesson.title}</p>
           <div className="h-1.5 overflow-hidden rounded-full bg-border" role="progressbar" aria-valuemin={0} aria-valuemax={count} aria-valuenow={index} aria-label="Avance de la práctica">
             <div className="h-full bg-primary transition-[width]" style={{ width: `${(index / count) * 100}%` }} />
           </div>
