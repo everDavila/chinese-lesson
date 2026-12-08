@@ -962,7 +962,7 @@
     "pickLevels": "Nivel HSK",
     "pickThemes": "Temas",
     "pickMinutes": "¿Cuánto tiempo?",
-    "pickByTime": "Por tiempo",
+    "pickByTime": "Por tiempo estimado",
     "pickByCount": "Por cantidad",
     "minutesShort": "{n} min",
     "pickMinutesHint": "Son unas {n} palabras; es una estimación, no un cronómetro.",

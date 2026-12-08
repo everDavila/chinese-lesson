@@ -48,12 +48,12 @@ export function FeedbackPanel({
           </span>
           <div className="flex min-w-0 flex-1 flex-col gap-1">
             <p className="text-lg font-semibold">{title}</p>
-            {children && <div className="max-h-[40vh] overflow-y-auto">{children}</div>}
           </div>
           {xiaomo && result !== "neutral" && (
             <XiaomoMoment event={result === "right" ? "practice.correct" : "practice.incorrect"} objectiveResult size={64} className="shrink-0" />
           )}
         </div>
+        {children && <div className="max-h-[40svh] min-w-0 overflow-y-auto wrap-break-word">{children}</div>}
         <div className="flex gap-2">
           {onBack && (
             <Button variant="outline" size="icon-lg" aria-label={backLabel} onClick={onBack}>
