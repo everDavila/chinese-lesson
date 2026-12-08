@@ -175,7 +175,8 @@ function SentenceRow({
   const prompt = mode === "zh" ? "" : sentence[mode] || sentence[mode === "es" ? "en" : "es"];
   const chineseFirst = mode === "zh" || !prompt;
   const other: ContentLanguage = lang === "es" ? "en" : "es";
-  const btn = "h-12 w-full px-0 sm:size-9";
+  const btn = "h-14 w-full flex-col gap-0.5 px-0 sm:size-9 sm:h-9 sm:flex-row sm:gap-1.5";
+  const short = (text: string) => <span className="text-xs font-normal sm:hidden" aria-hidden>{text}</span>;
   // Solo las frases de la base común (clave «s:<id>») se pueden guardar.
   const favoriteId = favorites && sentence.key?.startsWith("s:") ? sentence.key.slice(2) : null;
   const pinyinButton = (
@@ -188,6 +189,7 @@ function SentenceRow({
       onClick={() => setPinyinOverride(!pinyinVisible)}
     >
       <Type className="size-5 sm:size-4" />
+      {short(labels.pinyinShort)}
     </Button>
   );
   const pinyinLine = pinyinVisible && (
@@ -226,6 +228,7 @@ function SentenceRow({
           <div className="grid grid-cols-3 gap-2 sm:flex sm:shrink-0">
             <Button variant="outline" className={btn} aria-label={labels.listenSentence} onClick={() => speakChinese(sentence.zh)}>
               <Volume2 className="size-5 sm:size-4" />
+              {short(labels.audioShort)}
             </Button>
             {chineseFirst ? (
               <>
@@ -239,6 +242,7 @@ function SentenceRow({
                   onClick={() => setRevealOverride(!revealed)}
                 >
                   <Languages className="size-5 sm:size-4" />
+                  {short(labels.translationShort)}
                 </Button>
               </>
             ) : (
@@ -252,6 +256,7 @@ function SentenceRow({
                   onClick={() => setRevealOverride(!revealed)}
                 >
                   <span lang="zh-Hans" className="font-hanzi text-lg sm:text-base">中</span>
+                  {short(labels.chineseShort)}
                 </Button>
                 {pinyinButton}
               </>
@@ -343,6 +348,8 @@ type CardBackProps = {
   /** Ids de las frases favoritas del alumno con cuenta; sin esto no hay corazón en las frases. */
   favoriteSentences?: string[];
   footer?: React.ReactNode;
+  /** Solo la primera frase a la vista; el resto detrás de «Ver más ejemplos» (la tarjeta del alumno en móvil). */
+  collapseExamples?: boolean;
   /** Xiaomo junto a la nota cultural cuando el alumno la abre. Solo en pantallas del alumno; nunca en la presentación. */
   mascot?: boolean;
 };
@@ -379,7 +386,7 @@ function DetailDisclosure({
   );
 }
 
-export function CardBack({ item, showPinyin, showTranslations, sentenceMode = "zh", lang, noteTerms, favoriteSentences, footer, mascot = false }: CardBackProps) {
+export function CardBack({ item, showPinyin, showTranslations, sentenceMode = "zh", lang, noteTerms, favoriteSentences, footer, mascot = false, collapseExamples = false }: CardBackProps) {
   // En un radical el matiz lleva los ejemplos: se muestra abierto.
   const [detail, setDetail] = useState<Detail | null>(item.word.senses[item.senseIndex]?.category === "radical" ? "nuance" : null);
   const labels = studentLabels(lang);
@@ -482,17 +489,17 @@ export function CardBack({ item, showPinyin, showTranslations, sentenceMode = "z
                 </section>
               )
             ) : (
-              <ol className="overflow-hidden rounded-xl border border-border bg-background/60">
-                {sense.sentences.map((s, i) => (
+              (() => {
+                const row = (sent: (typeof sense.sentences)[number], i: number) => (
                   <SentenceRow
                     key={`${word.hanzi}-${senseIndex}-${i}-${sentenceMode}`}
                     mode={sentenceMode}
-                    sentence={s}
+                    sentence={sent}
                     keyword={word.hanzi}
                     index={i}
                     // Solo la que el admin marcó con estrella: con la rotación, la
                     // primera de cada clase podría ser cualquiera (2026-10-20).
-                    master={Boolean(s.master)}
+                    master={Boolean(sent.master)}
                     showPinyin={showPinyin}
                     showTranslations={showTranslations}
                     lang={lang}
@@ -500,8 +507,22 @@ export function CardBack({ item, showPinyin, showTranslations, sentenceMode = "z
                     noteTerms={noteTerms}
                     favorites={favoriteSentences}
                   />
-                ))}
-              </ol>
+                );
+                const list = "overflow-hidden rounded-xl border border-border bg-background/60";
+                if (!collapseExamples || sense.sentences.length < 2) return <ol className={list}>{sense.sentences.map(row)}</ol>;
+                return (
+                  <>
+                    <ol className={list}>{row(sense.sentences[0], 0)}</ol>
+                    <details className="mt-3 group">
+                      <summary className="flex min-h-11 cursor-pointer list-none items-center gap-2 rounded-lg px-1 text-sm font-medium text-primary [&::-webkit-details-marker]:hidden">
+                        <ChevronDown className="size-4 transition-transform group-open:rotate-180" aria-hidden />
+                        {labels.moreExamples} ({sense.sentences.length - 1})
+                      </summary>
+                      <ol className={cn(list, "mt-2")}>{sense.sentences.slice(1).map((sent, i) => row(sent, i + 1))}</ol>
+                    </details>
+                  </>
+                );
+              })()
             )}
           </section>
         </div>
