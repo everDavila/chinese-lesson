@@ -36,7 +36,7 @@ export async function StudentHome({
   const t = await getTranslations("StudentWorkspace");
   return (
     <StudentShell name={name}>
-      <main className="mx-auto flex w-full max-w-5xl flex-1 flex-col gap-8 px-4 py-8 sm:px-6">
+      <main className="mx-auto flex w-full max-w-5xl flex-1 flex-col gap-5 px-4 py-5 sm:gap-8 sm:px-6 sm:py-8">
         <header className="flex items-center justify-between gap-4">
           <div>
             <h1 className="text-3xl font-semibold">{t("greeting", { name })}</h1>
@@ -44,13 +44,6 @@ export async function StudentHome({
           </div>
           <StudentGreeting userId={userId} />
         </header>
-
-        <div className="grid gap-4 md:grid-cols-2">
-          <WeekStreak streak={streak} />
-          <DailyGoal todayMs={streak.todayMs} goalMinutes={streak.goalMinutes ?? DEFAULT_GOAL_MINUTES} options={GOAL_OPTIONS} />
-        </div>
-
-        <ContinueCard themes={themes} />
 
         <section aria-labelledby="review-title" className="rounded-xl border border-border bg-card p-5">
           <div className="flex flex-wrap items-center gap-4">
@@ -69,12 +62,20 @@ export async function StudentHome({
                 </>
               )}
             </div>
-            <div className="flex flex-wrap gap-2">
-              {dueCards.length > 0 && <Link href="/estudiante?repaso=1&ejercicio=tarjeta" className={cn(buttonVariants())}>{t("reviewCtaCards")}</Link>}
-              {dueWrite.length > 0 && <Link href="/estudiante?repaso=1&ejercicio=escribir" className={cn(buttonVariants({ variant: dueCards.length > 0 ? "outline" : "default" }))}>{t("reviewCtaWrite")}</Link>}
+            <div className="flex w-full flex-col gap-2 sm:w-auto sm:flex-row">
+              {dueCards.length > 0 && <Link href="/estudiante?repaso=1&ejercicio=tarjeta" className={cn(buttonVariants(), "h-12 sm:h-8")}>{t("reviewCtaCards")}</Link>}
+              {dueWrite.length > 0 && <Link href="/estudiante?repaso=1&ejercicio=escribir" className={cn(buttonVariants({ variant: dueCards.length > 0 ? "outline" : "default" }), "h-12 sm:h-8")}>{t("reviewCtaWrite")}</Link>}
             </div>
           </div>
         </section>
+
+        <ContinueCard themes={themes} />
+
+        {/* Racha y meta: resumen del día, debajo de lo que se puede hacer ya. */}
+        <div className="grid gap-3 md:grid-cols-2 md:gap-4">
+          <WeekStreak streak={streak} />
+          <DailyGoal todayMs={streak.todayMs} goalMinutes={streak.goalMinutes ?? DEFAULT_GOAL_MINUTES} options={GOAL_OPTIONS} />
+        </div>
 
         <ExerciseTiles dueCards={dueCards.length} dueWrite={dueWrite.length} />
 
