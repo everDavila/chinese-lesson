@@ -13,6 +13,7 @@ import { cn } from "@/lib/utils";
 import { FeedbackPanel } from "./feedback-panel";
 import { ToneText } from "./tone-text";
 import { clock, usePracticeClock } from "./use-practice-clock";
+import { HanziCells } from "@/components/hanzi/hanzi-cells";
 
 // Ejercicio «Elegir» (multi opción): se ve la palabra y se elige su significado, o
 // se lee el significado y se elige su hanzi (se alternan). Como Escuchar y Completar,
@@ -143,10 +144,10 @@ export function ChooseGame({ lesson, signedIn = false }: { lesson: Lesson; signe
       <main className="mx-auto flex w-full max-w-2xl flex-1 flex-col gap-6 overflow-y-auto px-4 pb-4 sm:px-6">
         <h1 className="text-lg font-medium">{toMeaning ? "¿Qué significa?" : "¿Cuál es la palabra?"}</h1>
         {isRetry && !checked && <p className="-mt-4 text-sm font-medium text-primary">Otra vez, la fallaste antes</p>}
-        <div className="rounded-xl border border-border bg-card px-4 py-8 text-center">
+        <div className="rounded-xl border border-border bg-card px-4 py-6 text-center">
           {toMeaning ? (
             <>
-              <p lang="zh-Hans" className="font-hanzi text-5xl">{card.hanzi}</p>
+              <HanziCells hanzi={card.hanzi} />
               {(showPinyin || checked) && <ToneText pinyin={card.pinyin} colored={checked} className="mt-2 text-lg text-muted-foreground" />}
             </>
           ) : (
