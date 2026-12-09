@@ -1613,3 +1613,19 @@ palabra vuelve al final).
 - Cambios: rótulos cortos («Audio», «Pinyin», «Traducción», «Chino») bajo los iconos de cada frase en móvil; solo la primera frase a la vista y el resto tras «Ver más ejemplos (N)» en la tarjeta del alumno (`collapseExamples`); barra de valoración algo más baja (caption `text-xs`, menos padding). El resto de pantallas con `CardBack` no cambia salvo los rótulos cortos (solo bajo `sm`).
 - Medido con `scripts/prueba-repasar-tarjetas.mjs` en el banco de pruebas (`/lab/xiaomo/pilot?p=tarjeta`) a 360 y 390: sin desbordamiento horizontal, rótulos presentes, desplegable «Ver más ejemplos (2)». La barra de valoración mide 161 px a 360 y 141 a 390; no medí el «antes», así que no sé cuánto bajó.
 - Capturas: `bitacora-capturas/2026-12-08/05-reverso-tarjeta-despues-360.png` (banco de pruebas, con la franja de laboratorio encima; en la pantalla real no está). Captura pendiente: el «antes» con el mismo encuadre (ya no se puede recuperar).
+
+## 2026-12-08 — Barra de valoración fija en el reverso de la tarjeta
+
+- Problema (visto por Ever en emulación móvil): al hacer scroll hasta el final en el reverso, la barra «¿Qué tal la recordabas?» subía y dejaba ver el pie («Basado en el nuevo HSK 3.0…», «Créditos · Laboratorio»). Causa: era `sticky bottom-0` dentro del `<main>`, y el pie queda fuera de ese contenedor.
+- Cambio: `src/components/student/study-card.tsx`. La barra pasa a `fixed inset-x-0 bottom-0` (con el área segura del móvil) y un hueco del mismo alto, medido con `ResizeObserver`, evita que tape el contenido. Efecto: al final del scroll el pie queda tras la barra; en repaso no importa, pero «Créditos» no se alcanza desde ahí.
+- Medido a 360×640 en `/lab/xiaomo/pilot` (puerto 3001): barra en y=384 antes (con el pie debajo) y y=512 después (pegada al borde). Emulación, no móvil real.
+- Capturas: `bitacora-capturas/2026-12-08/06-barra-valoracion-final-scroll-antes-360.png` y `...-despues-360.png` (script `scripts/capturas-barra-valoracion.mjs`; con la franja de laboratorio, que no está en la pantalla real).
+- Pendiente: probar en un móvil real con área segura (iPhone) y con teclado/barra del navegador que cambia de alto; `study-sheet.tsx:114` tiene otro `sticky bottom-0` con el mismo riesgo, sin revisar.
+
+## 2026-12-08 — Frente de la tarjeta de repaso: menos espacio muerto en móvil
+
+- Problema (visto por Ever): sobraba espacio entre el carácter y los botones («Ver el trazo otra vez», «Mostrar pinyin»), porque el carácter se centraba en todo el alto libre.
+- Cambios: `card-front.tsx` acepta `className`; `study-card.tsx` le pasa `flex-none`, así el bloque carácter + botones se agrupa y se centra junto. La casilla del carácter usa hasta 90vw (antes 84vw), el hueco del pinyin oculto es menor (`leading-tight`, `gap-2` en móvil).
+- Medido en `/lab/xiaomo/pilot` (puerto 3001): a 390×844 la casilla pasa de unos 330 a 352 px de ancho y los botones suben de y=652 a y=627; a 360×640 de y=567 a y=557. Emulación, no móvil real.
+- Capturas: `bitacora-capturas/2026-12-08/07-frente-tarjeta-antes-{360,390}.png` y `-despues-{360,390}.png` (script `scripts/capturas-frente-tarjeta.mjs`; con la franja de laboratorio).
+- Pendiente: a 360×640 los botones aún quedan en el borde inferior y la página hace scroll con la franja de laboratorio; sin la franja, por verificar. `CardFront` se usa también en el modo presentación: revisar que el 90vw no apriete allí.

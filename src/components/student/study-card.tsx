@@ -46,6 +46,18 @@ export function StudyCard({ lesson, signedIn = false, bookmarked = [], favoriteS
   const usedHelp = useRef(false);
   const { touch, activeMs } = usePracticeClock(() => {});
 
+  // Alto de la barra de valoración (fija), para reservarle sitio al final del contenido.
+  const barRef = useRef<HTMLDivElement | null>(null);
+  const [barHeight, setBarHeight] = useState(160);
+  useEffect(() => {
+    const el = barRef.current;
+    if (!el) return;
+    const ro = new ResizeObserver(() => setBarHeight(el.offsetHeight));
+    ro.observe(el);
+    setBarHeight(el.offsetHeight);
+    return () => ro.disconnect();
+  }, [side, finished]);
+
   const count = lesson.items.length;
   const item = lesson.items[index];
 
@@ -140,9 +152,13 @@ export function StudyCard({ lesson, signedIn = false, bookmarked = [], favoriteS
     );
   }
 
-  // Barra fija abajo: la valoración siempre a mano, también en el celular.
+  // Barra fija al borde de la pantalla (no `sticky`: el pie de página la empujaba
+  // hacia arriba al final del scroll). Un hueco del mismo alto, medido, evita que
+  // tape el contenido.
   const ratingBar = (
-    <div className="sticky bottom-0 z-10 -mx-4 mt-4 border-t border-border bg-background/95 px-4 py-2 backdrop-blur sm:py-3 sm:-mx-6 sm:px-6">
+    <>
+      <div aria-hidden style={{ height: barHeight }} />
+      <div ref={barRef} className="fixed inset-x-0 bottom-0 z-40 border-t border-border bg-background/95 px-4 pb-[max(0.5rem,env(safe-area-inset-bottom))] pt-2 backdrop-blur sm:px-6 sm:pb-[max(0.75rem,env(safe-area-inset-bottom))] sm:pt-3">
       <div className="mx-auto flex max-w-3xl flex-col gap-2">
         <p className="text-center text-xs text-muted-foreground sm:text-sm">¿Qué tal la recordabas?</p>
         <div className="grid grid-cols-4 gap-2" role="group" aria-label="¿Qué tal la recordabas? Toca para guardar y pasar a la siguiente">
@@ -163,7 +179,8 @@ export function StudyCard({ lesson, signedIn = false, bookmarked = [], favoriteS
           <Button variant="ghost" size="sm" onClick={() => setSide("front")}>Volver a verla</Button>
         </div>
       </div>
-    </div>
+      </div>
+    </>
   );
 
   return (
@@ -190,7 +207,7 @@ export function StudyCard({ lesson, signedIn = false, bookmarked = [], favoriteS
         {side === "front" ? (
           <section className="flex flex-1 flex-col items-center justify-center gap-5" aria-label={`Palabra ${index + 1} de ${count}`}>
             <h1 className="sr-only">¿Recuerdas esta palabra?</h1>
-            <CardFront key={item.senseId ?? index} item={item} playing speed={1} runId={runId} showPinyin={prefs.studyPinyin} ink={false} />
+            <CardFront key={item.senseId ?? index} item={item} playing speed={1} runId={runId} showPinyin={prefs.studyPinyin} ink={false} className="flex-none" />
             <div className="flex flex-wrap items-center justify-center gap-3">
               <Button variant="secondary" onClick={replay}>
                 <RotateCcw /> Ver el trazo otra vez
