@@ -4,29 +4,9 @@ import { notFound } from "next/navigation";
 import { hasLocale, NextIntlClientProvider } from "next-intl";
 import { setRequestLocale } from "next-intl/server";
 import { routing } from "@/i18n/routing";
-import { Inter, Noto_Sans_SC, Noto_Serif_SC } from "next/font/google";
 import { HskNote } from "@/components/hsk-note";
 import { ThemeProvider } from "@/components/theme-provider";
 import "../globals.css";
-
-const inter = Inter({
-  variable: "--font-inter",
-  subsets: ["latin", "latin-ext"],
-});
-
-// Las fuentes CJK no tienen subset "chinese": no se precargan y el navegador
-// descarga solo los tramos de caracteres que la página usa.
-const notoSansSC = Noto_Sans_SC({
-  variable: "--font-noto-sans-sc",
-  weight: ["400", "500", "700"],
-  preload: false,
-});
-
-const notoSerifSC = Noto_Serif_SC({
-  variable: "--font-noto-serif-sc",
-  weight: ["400", "600", "700"],
-  preload: false,
-});
 
 export const metadata: Metadata = {
   title: "Renshi",
@@ -53,7 +33,8 @@ export default async function RootLayout({ children, params }: LayoutProps<"/[lo
     <html
       lang={HTML_LANG[locale]}
       translate="no"
-      className={`${inter.variable} ${notoSansSC.variable} ${notoSerifSC.variable} h-full antialiased`}
+      className="h-full antialiased"
+      style={{ fontFamily: "Arial, sans-serif" }}
       suppressHydrationWarning
     >
       <body className="min-h-full flex flex-col">
