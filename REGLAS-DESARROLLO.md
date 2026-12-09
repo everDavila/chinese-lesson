@@ -62,15 +62,18 @@ que saber que un piloto no es Renshi terminado.
 Regla de Ever (2026-12-08). De aquí en adelante, todo juego nuevo pasa por estos
 pasos **antes de escribir código**. Un juego sin descripción no se construye.
 
-1. **Propuesta, en el chat:** el nombre y de qué trata o cómo se haría (el
-   bucle, las reglas, qué enseña y qué no, de dónde salen los datos). Corta.
+1. **Propuesta, en el chat:** el nombre, de qué trata o cómo se haría (el
+   bucle, las reglas, qué enseña y qué no, de dónde salen los datos) y **su
+   historia y su propósito**: por qué alguien lo juega y qué completa o gana.
+   Cada juego tiene los suyos; no hay una historia global. Corta.
 2. **Prototipo de las vistas**, no código: las pantallas (inicio, jugando, acierto
    y fallo, cierre, estados vacíos) como artefacto a 360 px, con datos reales y los
    tokens de Renshi. Puede ser jugable o solo las vistas: lo que haga falta para
    que Ever decida. No es un piloto de `/lab` ni va al repo.
-3. **Brief**, `BRIEF-<NOMBRE>.md` en la raíz: qué es, por qué, para quién, el bucle,
-   hipótesis a validar y cómo se miran, contenido y política, dirección visual,
-   preguntas abiertas, fuera de alcance y camino técnico. Es la descripción que
+3. **Brief**, `BRIEF-<NOMBRE>.md` en la raíz: qué es, por qué, para quién, su
+   historia y propósito, el bucle, hipótesis a validar y cómo se miran,
+   contenido y política, dirección visual, preguntas abiertas, fuera de alcance
+   y camino técnico. Es la descripción que
    todo juego debe tener. Modelo: [BRIEF-ENSAMBLA-HANZI.md](BRIEF-ENSAMBLA-HANZI.md)
    (vive en la rama `ensambla-hanzi` hasta que se integre).
 4. **Ever valida o da feedback.** Sin un GO explícito no se programa; un mensaje
