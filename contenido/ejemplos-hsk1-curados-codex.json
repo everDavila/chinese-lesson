@@ -1390,17 +1390,17 @@
         {
           "zh": "那些狗都很大。",
           "pinyin": "Nàxiē gǒu dōu hěndà.",
-          "es": "Esos perros son grandes.",
-          "en": "Those dogs are big.",
+          "es": "Todos esos perros son grandes.",
+          "en": "All of those dogs are big.",
           "origin": "open_data",
           "source": "gushi",
           "license": "CC BY-SA 4.0"
         },
         {
-          "zh": "大家都很忙。",
-          "pinyin": "Dàjiā dōu hěn máng.",
-          "es": "Todos están muy ocupados.",
-          "en": "Everyone was busy.",
+          "zh": "我们都是学生。",
+          "pinyin": "Wǒmen dōu shì xuésheng.",
+          "es": "Todos nosotros somos estudiantes.",
+          "en": "We are all students.",
           "origin": "open_data",
           "source": "tatoeba",
           "license": "CC BY 2.0 FR",
@@ -1409,8 +1409,8 @@
         {
           "zh": "他们都知道。",
           "pinyin": "Tāmen dōu zhīdào.",
-          "es": "Todos lo sabían.",
-          "en": "Everybody knew.",
+          "es": "Todos ellos lo sabían.",
+          "en": "They all knew.",
           "origin": "open_data",
           "source": "tatoeba",
           "license": "CC BY 2.0 FR",
@@ -2448,7 +2448,7 @@
         {
           "zh": "晚上好。",
           "pinyin": "Wǎnshàng hǎo.",
-          "es": "Buenas tardes.",
+          "es": "Buenas noches.",
           "en": "Good evening.",
           "origin": "open_data",
           "source": "gushi",
@@ -2547,8 +2547,8 @@
         {
           "zh": "我唱歌很好听。",
           "pinyin": "Wǒ chànggē hěn hǎotīng.",
-          "es": "Sé cantar bien.",
-          "en": "I can sing well.",
+          "es": "Canto muy bonito.",
+          "en": "I sing beautifully.",
           "origin": "open_data",
           "source": "gushi",
           "license": "CC BY-SA 4.0"
@@ -2556,8 +2556,8 @@
         {
           "zh": "我妹妹唱歌很好听。",
           "pinyin": "Wǒ mèimei chànggē hěn hǎotīng.",
-          "es": "Mi hermana pequeña canta muy bien.",
-          "en": "My sister sings songs very well.",
+          "es": "Mi hermana menor canta muy bonito.",
+          "en": "My little sister sings beautifully.",
           "origin": "open_data",
           "source": "tatoeba",
           "license": "CC BY 2.0 FR",
@@ -2743,8 +2743,8 @@
         {
           "zh": "后天见。",
           "pinyin": "Hòutiān jiàn.",
-          "es": "Nos vemos en dos días.",
-          "en": "See you in two days.",
+          "es": "Nos vemos pasado mañana.",
+          "en": "See you the day after tomorrow.",
           "origin": "open_data",
           "source": "gushi",
           "license": "CC BY-SA 4.0"
@@ -2941,10 +2941,10 @@
           "sourceSentenceId": 501536
         },
         {
-          "zh": "几只苹果？",
-          "pinyin": "Jǐ zhī píngguǒ?",
-          "es": "¿Cuántas manzanas?",
-          "en": "How many apples are there?",
+          "zh": "几只猫？",
+          "pinyin": "Jǐ zhī māo?",
+          "es": "¿Cuántos gatos?",
+          "en": "How many cats are there?",
           "origin": "open_data",
           "source": "tatoeba",
           "license": "CC BY 2.0 FR",
@@ -3034,8 +3034,8 @@
         {
           "zh": "后天见。",
           "pinyin": "Hòutiān jiàn.",
-          "es": "Nos vemos en dos días.",
-          "en": "See you in two days.",
+          "es": "Nos vemos pasado mañana.",
+          "en": "See you the day after tomorrow.",
           "origin": "open_data",
           "source": "gushi",
           "license": "CC BY-SA 4.0"
@@ -5436,10 +5436,10 @@
           "sourceSentenceId": 755840
         },
         {
-          "zh": "几只苹果？",
-          "pinyin": "Jǐ zhī píngguǒ?",
-          "es": "¿Cuántas manzanas?",
-          "en": "How many apples are there?",
+          "zh": "苹果很好吃。",
+          "pinyin": "Píngguǒ hěn hǎochī.",
+          "es": "Las manzanas son muy ricas.",
+          "en": "Apples are delicious.",
           "origin": "open_data",
           "source": "tatoeba",
           "license": "CC BY 2.0 FR",
@@ -5993,7 +5993,7 @@
         {
           "zh": "晚上好。",
           "pinyin": "Wǎnshàng hǎo.",
-          "es": "Buenas tardes.",
+          "es": "Buenas noches.",
           "en": "Good evening.",
           "origin": "open_data",
           "source": "gushi",
@@ -7089,8 +7089,8 @@
         {
           "zh": "后天见。",
           "pinyin": "Hòutiān jiàn.",
-          "es": "Nos vemos en dos días.",
-          "en": "See you in two days.",
+          "es": "Nos vemos pasado mañana.",
+          "en": "See you the day after tomorrow.",
           "origin": "open_data",
           "source": "gushi",
           "license": "CC BY-SA 4.0"
@@ -7348,7 +7348,7 @@
         {
           "zh": "晚上好。",
           "pinyin": "Wǎnshàng hǎo.",
-          "es": "Buenas tardes.",
+          "es": "Buenas noches.",
           "en": "Good evening.",
           "origin": "open_data",
           "source": "gushi",
@@ -9809,10 +9809,10 @@
       "targetPinyin": "zhī",
       "sentences": [
         {
-          "zh": "几只苹果？",
-          "pinyin": "Jǐ zhī píngguǒ?",
-          "es": "¿Cuántas manzanas?",
-          "en": "How many apples are there?",
+          "zh": "几只猫？",
+          "pinyin": "Jǐ zhī māo?",
+          "es": "¿Cuántos gatos?",
+          "en": "How many cats are there?",
           "origin": "open_data",
           "source": "tatoeba",
           "license": "CC BY 2.0 FR",

@@ -54,7 +54,7 @@ for (const row of batch.examples) {
     continue;
   }
   const zhLote = new Set(row.sentences.map((s) => s.zh));
-  const sobran = borrarSobrantes ? current.filter((old) => old.status === "unreviewed" && /^.{1,4}说：“.+”$/.test(old.zh) && !zhLote.has(old.zh)) : [];
+  const sobran = borrarSobrantes ? current.filter((old) => old.status === "unreviewed" && /^.{1,4}[问说]：“.+”$/.test(old.zh) && !zhLote.has(old.zh)) : [];
   deletes.push(...sobran);
   const byPosition = new Map(current.filter((s) => !sobran.includes(s)).map((sentence) => [sentence.position, sentence]));
   for (const [index, sentence] of row.sentences.entries()) {

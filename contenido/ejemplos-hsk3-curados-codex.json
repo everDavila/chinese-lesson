@@ -1004,8 +1004,8 @@
         {
           "zh": "我们没有冰激凌。",
           "pinyin": "Wǒmen méiyǒu bīngjīlíng.",
-          "es": "No tenemos hielo.",
-          "en": "We don't have any ice.",
+          "es": "No tenemos helado.",
+          "en": "We don't have any ice cream.",
           "origin": "open_data",
           "source": "gushi",
           "license": "CC BY-SA 4.0"
@@ -4938,8 +4938,8 @@
         {
           "zh": "后天见。",
           "pinyin": "Hòutiān jiàn.",
-          "es": "Nos vemos en dos días.",
-          "en": "See you in two days.",
+          "es": "Nos vemos pasado mañana.",
+          "en": "See you the day after tomorrow.",
           "origin": "open_data",
           "source": "gushi",
           "license": "CC BY-SA 4.0"
@@ -6685,7 +6685,7 @@
         {
           "zh": "好可爱！",
           "pinyin": "Hǎo kě'ài!",
-          "es": "¡Qué rico!",
+          "es": "¡Qué lindo!",
           "en": "How cute!",
           "origin": "open_data",
           "source": "tatoeba",
@@ -6747,7 +6747,7 @@
         {
           "zh": "好可爱！",
           "pinyin": "Hǎo kě'ài!",
-          "es": "¡Qué rico!",
+          "es": "¡Qué lindo!",
           "en": "How cute!",
           "origin": "open_data",
           "source": "tatoeba",
@@ -6757,7 +6757,7 @@
         {
           "zh": "多可爱啊！",
           "pinyin": "Duō kě'ài a!",
-          "es": "¡Qué rico!",
+          "es": "¡Qué adorable!",
           "en": "How cute!",
           "origin": "open_data",
           "source": "tatoeba",
@@ -8892,8 +8892,8 @@
         {
           "zh": "他请假了。",
           "pinyin": "Tā qǐngjià le.",
-          "es": "Se tomó unas vacaciones.",
-          "en": "He took a vacation.",
+          "es": "Pidió permiso.",
+          "en": "He asked for leave.",
           "origin": "open_data",
           "source": "gushi",
           "license": "CC BY-SA 4.0"
@@ -12843,20 +12843,11 @@
         {
           "zh": "游戏几点开始？",
           "pinyin": "Yóuxì jǐdiǎn kāishǐ?",
-          "es": "¿Cuándo empieza el partido?",
+          "es": "¿Cuándo empieza el juego?",
           "en": "When does the game begin?",
           "origin": "open_data",
           "source": "gushi",
           "license": "CC BY-SA 4.0"
-        },
-        {
-          "zh": "老师问：“游戏几点开始？”",
-          "pinyin": "Lǎoshī wèn yóuxì jǐ diǎn kāishǐ?",
-          "es": "El profesor pregunta: «¿Cuándo empieza el partido?»",
-          "en": "The teacher asks, “When does the game begin?”",
-          "origin": "ai",
-          "source": "project-context-draft",
-          "license": null
         }
       ]
     },

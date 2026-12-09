@@ -157,6 +157,7 @@ glosa, prohibir envolturas de relleno y correr el script en cada tanda.
   puntuación y 12 traducciones a español neutro (`scripts/corregir-ejemplos-auto.mjs`).
   Sincronizado en dev y producción (`sync-curated-hsk-examples.mjs --borrar-sobrantes`) y
   13 audios nuevos generados. Controles H y F en 0.
-- **Pendiente:** §4 (errores de traducción), §3 (reescrituras) por nivel, §6 (cobertura),
+- **Hecho (2026-12-09, §4):** errores de traducción corregidos (Buenas noches, helado, juego, lindo, Pidió permiso, pasado mañana, 都, 好听, 跟), 几只苹果 cambiado a animal, glosa de 银行 = «banco» y relleno «老师问» de 游戏 quitado (`scripts/corregir-ejemplos-lote4.mjs`). Sincronizado en dev y producción.
+- **Pendiente:** §3 (reescrituras) por nivel, §6 (cobertura),
   revisión nativa. Cada frase nueva exige: pinyin, es, en, sync a la base y
   `node scripts/generar-audios-azure.mjs --aplicar`.
