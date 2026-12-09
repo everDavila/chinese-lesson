@@ -32,6 +32,7 @@ const REGISTRY: Lab[] = [
       { date: "2026-12-09", id: "xiaomo" },
       { date: "2026-12-09", id: "niveles" },
       { date: "2026-12-09", id: "piloto" },
+      { date: "2026-12-09", id: "mensaje" },
     ],
   },
   {

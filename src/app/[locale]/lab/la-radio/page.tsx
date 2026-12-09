@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { LabHistory } from "@/components/lab/lab-history";
 import { RadioLab } from "@/components/lab/radio-lab";
-import { EPISODE_FAMILIA, episodeItems } from "@/lib/radio-episodes";
+import { EPISODE_FAMILIA, episodeItems, episodeMessage } from "@/lib/radio-episodes";
 import characters from "../../../../../data/characters.json";
 
 // Piloto «La radio de Xiaomo»: rediseño de Cazador de tonos (BRIEF-LA-RADIO.md). Se dibuja con
@@ -22,7 +22,7 @@ export default async function Page({ params }: PageProps<"/[locale]/lab/la-radio
   const items = episodeItems(EPISODE_FAMILIA, characters as Record<string, { pinyin: string[] }>);
   return (
     <>
-      <RadioLab items={items} />
+      <RadioLab items={items} message={episodeMessage(EPISODE_FAMILIA)} />
       <p className="mx-auto w-full max-w-md px-4 pb-6 text-sm">
         <a href="/lab-estaticos/la-radio/maqueta.html" target="_blank" rel="noreferrer" className="underline underline-offset-2">
           {t("openLink")}

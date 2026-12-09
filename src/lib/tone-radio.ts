@@ -108,32 +108,39 @@ function shuffle<T>(list: readonly T[], random: () => number): T[] {
 }
 
 /**
- * Los fragmentos de una partida. Nivel 1 (con carácter): cada carácter dos veces, sin repetir
- * seguidos. Nivel 2 (solo oído): los distintos, una vez cada uno.
+ * Los fragmentos de una partida: dos pasadas, cada una con todos los caracteres en orden
+ * mezclado. La segunda pasada es una segunda oportunidad para lo que se escapó en la primera.
+ * Nunca repite el mismo carácter seguido. Los dos niveles usan la misma secuencia; solo cambia
+ * si se ve el carácter y cuánta estática hay.
  */
-export function sequence(items: readonly HuntItem[], level: Level, random: () => number): HuntItem[] {
-  if (level === 2) return shuffle(items, random);
-  for (let tries = 0; tries < 60; tries++) {
-    const order = shuffle([...items, ...items], random);
-    if (order.every((it, i) => i === 0 || it !== order[i - 1])) return order;
-  }
-  return [...items, ...items];
+export function sequence(items: readonly HuntItem[], random: () => number): HuntItem[] {
+  const first = shuffle(items, random);
+  const second = shuffle(items, random);
+  if (second.length > 1 && second[0] === first[first.length - 1]) [second[0], second[1]] = [second[1], second[0]];
+  return [...first, ...second];
+}
+
+/** Los caracteres distintos de un conjunto de fragmentos, en el orden en que aparecen. */
+function distinct(items: readonly HuntItem[]): HuntItem[] {
+  const seen = new Set<string>();
+  return items.filter((it) => !seen.has(it.hanzi) && !!seen.add(it.hanzi));
 }
 
 // ---------- La grabación ----------
 
-/** 奶奶，我爱你！ — «Abuela, te quiero». Sin cambios de tono: 我爱 es 3→4 (tercer tono suelto). */
-export const PHRASE = ["奶", "奶", "，", "我", "爱", "你"] as const;
-export const PHRASE_PINYIN = "Nǎinai, wǒ ài nǐ";
-export const PHRASE_ES = "Abuela, te quiero.";
-const PHRASE_HANZI = PHRASE.filter((c) => c !== "，").length;
+/**
+ * Una palabra de la grabación del episodio. `fragment` es el carácter que la destapa: recuperar
+ * ese fragmento (al menos una vez) revela esta palabra. La grabación es un audio aparte con
+ * voz natural, no evaluado: sus cambios de tono no se juegan.
+ */
+export type MessageWord = { fragment: string; hanzi: string; pinyin: string; es: string };
 
-/** La grabación según lo recuperado: los caracteres sin oír salen como ▒. */
-export function phraseView(recovered: number, total: number, complete = false): string {
-  const revealed = complete ? PHRASE_HANZI : Math.floor((PHRASE_HANZI * recovered) / Math.max(1, total));
-  let shown = 0;
-  return PHRASE.map((c) => (c === "，" ? c : shown++ < revealed ? c : "▒")).join("");
+/** La grabación según lo recuperado: las palabras aún sin oír salen como ▒ (una por carácter). */
+export function messageView(words: readonly MessageWord[], captured: ReadonlySet<string>): string {
+  return words.map((w) => (captured.has(w.fragment) ? w.hanzi : "▒".repeat([...w.hanzi].length))).join("，");
 }
+
+export const revealedWords = (words: readonly MessageWord[], captured: ReadonlySet<string>) => words.filter((w) => captured.has(w.fragment)).length;
 
 // ---------- La partida ----------
 
@@ -175,15 +182,25 @@ export function miss(g: Game, near: boolean): Step {
   return { kind: "lost", game: { ...g, streak: 0, charges: g.charges - 1, results } };
 }
 
-export const isLast = (g: Game) => g.index >= g.order.length - 1 || g.charges <= 0;
-export const next = (g: Game): Game => ({ ...g, index: g.index + 1, attempt: 0 });
+/** Los caracteres que se han recuperado al menos una vez (cada uno destapa su palabra). */
+export function captured(g: Game): Set<string> {
+  return new Set(g.order.filter((_, i) => g.results[i] === true).map((it) => it.hanzi));
+}
 export const recovered = (g: Game) => g.results.filter((r) => r === true).length;
-/** Se llega al final con batería: la grabación suena entera. Si no, entrecortada. */
-export const isComplete = (g: Game) => g.charges > 0;
+/** La grabación suena entera cuando se recuperó cada carácter al menos una vez. */
+export const isComplete = (g: Game) => captured(g).size === distinct(g.order).length;
+/** Termina al recuperar todo, al quedarse sin batería o al acabarse los fragmentos. */
+export const isLast = (g: Game) => g.index >= g.order.length - 1 || g.charges <= 0 || isComplete(g);
+export const next = (g: Game): Game => ({ ...g, index: g.index + 1, attempt: 0 });
 
-/** Revancha: primero los fragmentos perdidos, después el resto, con el mismo total. */
-export function rematchOrder(g: Game): HuntItem[] {
-  const lost = g.order.filter((_, i) => g.results[i] === false);
-  const rest = g.order.filter((_, i) => g.results[i] !== false);
-  return [...lost, ...rest];
+/**
+ * Revancha: primero los caracteres que no se recuperaron, después una pasada completa en orden
+ * mezclado (la segunda oportunidad de siempre).
+ */
+export function rematchOrder(g: Game, random: () => number): HuntItem[] {
+  const got = captured(g);
+  const pending = distinct(g.order).filter((it) => !got.has(it.hanzi));
+  const all = shuffle(distinct(g.order), random);
+  if (pending.length && all.length > 1 && all[0] === pending[pending.length - 1]) [all[0], all[1]] = [all[1], all[0]];
+  return [...pending, ...all];
 }

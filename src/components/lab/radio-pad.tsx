@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { Volume2 } from "lucide-react";
 import { moveSignal, startSignal, stopSignal } from "@/lib/radio-sound";
 import { resample, toneHeight, type HuntTone, type Point } from "@/lib/tone-radio";
 
@@ -23,6 +24,7 @@ function makeNoise(): Dash[] {
 
 export function TonePad({
   enabled,
+  listening,
   sound,
   noise,
   compare,
@@ -34,6 +36,8 @@ export function TonePad({
 }: {
   /** Acepta trazos. */
   enabled: boolean;
+  /** Suena el audio: la zona está bloqueada y lo dice, en vez de ignorar el dedo sin explicar. */
+  listening: boolean;
   /** Suena la señal en vivo. */
   sound: boolean;
   /** Dibuja la estática. */
@@ -220,6 +224,16 @@ export function TonePad({
       />
       {enabled && !drawn && !compare && (
         <span className="pointer-events-none absolute inset-x-0 bottom-2 text-center text-xs text-muted-foreground">{hint}</span>
+      )}
+      {listening && (
+        <div
+          role="status"
+          className="absolute inset-0 flex flex-col items-center justify-center gap-1.5 rounded-xl bg-background/70 text-sm font-medium"
+        >
+          <Volume2 aria-hidden className="size-6" />
+          <span>Escucha…</span>
+          <span className="text-xs font-normal text-muted-foreground">Podrás dibujar al terminar el audio</span>
+        </div>
       )}
     </div>
   );

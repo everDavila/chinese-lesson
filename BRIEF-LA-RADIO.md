@@ -17,7 +17,7 @@ si lo capturas, la estática se corta y la voz se oye limpia.
 **Historia.** El mercado cerró hace horas. En un puesto vacío, una radio sigue repitiendo la misma
 sílaba. Xiaomo acerca el dedo al cristal y la señal cambia: puede seguir la altura de la voz y
 recuperar la grabación antes de que se agote la batería. Al final se descubre quién dejó la radio
-encendida: una niña ensayando cómo decirle algo a su abuela (episodio 01, Familia).
+encendida: una niña nombrando, una por una, a su familia (episodio 01, Familia).
 
 **Propósito del jugador.** *¿Por qué juega?* Para recuperar la grabación completa y oír el mensaje.
 *¿Qué gana?* Oído: sus curvas acaban sonando como las de los hablantes. El avance de la grabación
@@ -51,7 +51,7 @@ Practicar, no lo sustituye, y **no mueve el repaso espaciado** (decisión 1 del 
      discontinua), se pueden oír por turnos y hay **un reintento sin gastar carga**.
    - **Lejos, o falla el reintento:** se gasta una carga, se muestra la respuesta y se sigue.
 5. La **racha** se ve en un dial de tres segmentos; completarlo devuelve una carga.
-6. Fin: se acaba la batería o los fragmentos.
+6. Fin: se recuperan todos los caracteres (la grabación suena entera), se acaba la batería o se acaban los fragmentos.
 
 ## Reglas
 
@@ -59,8 +59,10 @@ Practicar, no lo sustituye, y **no mueve el repaso espaciado** (decisión 1 del 
 |---|---|
 | Cargas | 3, mostradas como batería. Tres aciertos seguidos devuelven una. |
 | Reloj | 6 s para empezar a trazar; pausado mientras se oye y mientras el dedo está en pantalla. |
-| Meta | Sin meta fija: se recuperan fragmentos hasta que acaba la batería o los fragmentos. |
-| Grabación | Se completa con cada captura (los caracteres sin oír se ven como ▒). Con batería al final suena entera; si no, entrecortada. |
+| Meta | Recuperar cada carácter al menos una vez. Termina al lograrlo, sin batería o sin fragmentos. |
+| Grabación | Cada carácter recuperado destapa una palabra de la grabación, que lo contiene (las pendientes se ven como ▒). Con todos recuperados suena entera; si no, entrecortada. |
+| Segunda oportunidad | Son dos pasadas: cada carácter suena dos veces. Lo que se escapa en la primera se puede recuperar en la segunda. Si todo va bien, termina en la primera. |
+| Zona de trazo | Mientras suena el audio se bloquea a la vista («Escucha…», «Podrás dibujar al terminar el audio») y se habilita al terminar, con un tope de 2,2 s si el navegador no avisa. |
 | Revancha | Un toque; abre con los fragmentos que se escaparon. |
 | Alternativa de toque | «Tocar en vez de dibujar»: cuatro siluetas, mismas cargas y mismo final. Desde el primer corte. |
 
@@ -68,8 +70,8 @@ Practicar, no lo sustituye, y **no mueve el repaso espaciado** (decisión 1 del 
 
 | Nivel | Qué ve | Fragmentos | Estática |
 |---|---|---|---|
-| 1 · Con carácter | El carácter y la voz. Asocia carácter y tono. | 12 (cada carácter dos veces, sin repetir seguidos) | Suave |
-| 2 · Solo oído | Un «?» y la voz. El carácter aparece al capturarlo. | 6, distintos | Más fuerte |
+| 1 · Con carácter | El carácter y la voz. Asocia carácter y tono. | 12 (dos pasadas) | Suave |
+| 2 · Solo oído | Un «?» y la voz. El carácter aparece al capturarlo. | 12 (dos pasadas) | Más fuerte |
 
 Con el carácter a la vista el juego no es oído puro (se puede dibujar de memoria); por eso existe el
 nivel 2. En el primer corte los dos están abiertos. **Bloquear el 2 hasta dominar el 1 exige guardar
@@ -90,8 +92,8 @@ la misma lista de exclusión `AMBIGUOUS` de `src/lib/tone-hunt.ts`), ni trazos d
 | Micro | Sonido en cada acción | Señal en vivo al trazar; sonido de acierto, de error, de carga recuperada y de final; estática que se corta al capturar. Vibración corta solo en Android. |
 | Micro | Error informativo | Curvas superpuestas, se oyen por turnos, reintento en un toque. |
 | Meso | Apuesta | Las cargas de batería y la racha que las devuelve. |
-| Meso | Qué falta | Fragmento N de M y la grabación completándose (▒). |
-| Meso | Gancho al terminar | «Te faltaron N fragmentos para oír el mensaje», la grabación entrecortada y «Revancha» en un toque. |
+| Meso | Qué falta | Fragmento N de M y las palabras de la grabación que ya destapaste (▒ las pendientes). |
+| Meso | Gancho al terminar | «Te faltaron N palabras para oír el mensaje», la grabación entrecortada y «Revancha» en un toque. |
 | Macro | Qué se queda | Fase 2: insignias. En el primer corte, solo la Maestría que ya existe. |
 | Macro | Historia y propósito | Sección de arriba. |
 
@@ -115,10 +117,13 @@ Ever fija los umbrales tras jugarlo. Sin alumnos no hay datos, solo opiniones.
   llegar a 6 y **hay que confirmarlos con quien cura los temas**.
 - Los significados salen de la lista sin revisar (`unreviewed`) y se muestran con aviso de borrador,
   igual que Cazador hoy.
-- **Grabación final: 奶奶，我爱你！** (Nǎinai, wǒ ài nǐ; «Abuela, te quiero»). Se eligió esta frase y
-  no 奶奶，你好 porque en 你好 el tercer tono cambia a segundo (la voz diría «ní hǎo» y la pantalla
-  «nǐ»). Es un audio aparte, con voz natural, **no evaluado**. Hay que generarlo con la voz neuronal
-  (Azure) y revisar que se oiga como se espera.
+- **Grabación final: 妈妈，爸爸，奶奶，孩子，哥哥，姐姐** (māma, bàba, nǎinai, háizi, gēge, jiějie):
+  una niña nombrando a su familia. **Cada palabra contiene el carácter que la destapa**, así la
+  barra de progreso no promete algo falso (antes el mensaje era 奶奶，我爱你 y solo 奶 coincidía con
+  un fragmento; 你好 se descartó porque su tercer tono cambia a «ní»). Ninguna pareja cambia de tono
+  (la segunda sílaba es neutra). Es un audio aparte, con voz natural, **no evaluado**; hay que
+  generarlo con la voz neuronal (Azure) y revisar que se oiga como se espera. 孩子 en una lista de
+  nombres es lo menos natural: queda pendiente de curación, igual que 哥 y 姐.
 - **Guion de episodios nuevos:** cada tema necesita su grabación y su historia corta. Es contenido que
   alguien escribe y revisa; hasta entonces, borrador.
 - Español neutro latinoamericano. Atribución visible de las fuentes que se usen.
@@ -156,7 +161,7 @@ También en fase 2: bloquear el nivel 2 hasta dominar el 1. Esto fuerza la decis
 1. **¿Reemplaza a Cazador de tonos en producción o convive hasta validar?** Recomendación: convive
    como piloto en `/lab` y se reemplaza con GO tras jugarlo.
 2. ¿Se confirman 哥 y 姐 como parte de Familia, o se acota a 4 y se repite más?
-3. ¿Cuántos fragmentos por nivel? Los 12 y 6 de la maqueta son una primera idea.
+3. ¿Cuántos fragmentos? Hoy son dos pasadas de los seis caracteres (12). Con más caracteres por tema, una sola pasada más una segunda oportunidad solo para lo fallado sería más corta.
 4. Umbrales de acierto y de «cerca» (hoy 0,17 y 0,30 de error medio, sin calibrar): se ajustan jugando
    con el dedo real.
 5. ¿Voz Azure en los fragmentos o la del navegador? La maqueta usa la del navegador.
@@ -187,7 +192,7 @@ un primer intento sin calibrar.
 ### Estado del piloto (2026-12-09, rama `la-radio`)
 
 Hecho, en el orden de arriba: **3)** `src/lib/tone-radio.ts` (plantillas, comparación por 12 tramos,
-cargas, racha, niveles, fragmentos, grabación, revancha) con 15 pruebas en
+cargas, racha, dos pasadas, palabras de la grabación, revancha) con 16 pruebas en
 `tests/unit/tone-radio.test.ts`, y `src/lib/radio-episodes.ts` (episodio 01, Familia); **4)**
 `src/lib/radio-sound.ts` (estática continua, señal en vivo, efectos, curva del jugador; es módulo
 propio, **no** se tocó `tone-sound.ts` para no arriesgar el Cazador actual); **5)** `RadioLab`
@@ -196,8 +201,8 @@ propio, **no** se tocó `tone-sound.ts` para no arriesgar el Cazador actual); **
 navegador) y, sin voz china, del tono de práctica.
 
 Probado: pruebas unitarias, `tsc` y eslint sin errores en los archivos nuevos, y una partida completa
-con Playwright a 360 px (`scripts/prueba-la-radio-juego.mjs`): ganar los 12 fragmentos, perder y
-revancha, reintento gratis, tocar siluetas y teclas 1–4, nivel 2 con el carácter oculto; sin desborde
+con Playwright a 360 px (`scripts/prueba-la-radio-juego.mjs`): ganar (6 capturas bastan), la zona bloqueada
+mientras suena el audio, perder y revancha, reintento gratis, tocar siluetas y teclas 1–4, nivel 2 con el carácter oculto; sin desborde
 ni errores de consola, en oscuro y claro.
 
 **No probado:** el trazo con un dedo real (la prueba usa el ratón), el audio real (la voz está

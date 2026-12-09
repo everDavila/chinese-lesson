@@ -48,13 +48,21 @@ async function trazar(p, tono) {
 }
 const cargas = async (p) => Number((await p.getByRole("img", { name: /de 3 cargas/ }).getAttribute("aria-label")).split(" ")[0]);
 
-// 1) Nivel 1 ganado con trazos buenos: 12 fragmentos.
+// 1) Nivel 1 ganado: cada carácter destapa su palabra y termina al recuperarlos todos (6 capturas).
+const PALABRA = { "妈": "妈妈", "爸": "爸爸", "奶": "奶奶", "孩": "孩子", "哥": "哥哥", "姐": "姐姐" };
 let page = await nueva();
 await foto(page, "16-juego-portada");
 ok((await desborde(page)) === 0, "portada sin desborde");
 await page.getByRole("button", { name: "Encender la radio" }).click();
+// Mientras suena el audio la zona de trazo está bloqueada y lo dice.
+const inicio = Date.now();
+ok(await page.getByRole("status").filter({ hasText: "Escucha…" }).isVisible(), "al empezar, la zona de trazo muestra «Escucha…»");
+await foto(page, "28-juego-zona-bloqueada");
 await listo(page);
+ok(Date.now() - inicio < 2800, `la zona se habilita al terminar el audio (${Date.now() - inicio} ms)`);
+ok(!(await page.getByRole("status").filter({ hasText: "Escucha…" }).isVisible()), "la zona queda libre tras el audio");
 await foto(page, "17-juego-ronda-nivel1");
+const vistos = new Set();
 let jugados = 0;
 for (let i = 0; i < 12; i++) {
   await listo(page);
@@ -62,12 +70,29 @@ for (let i = 0; i < 12; i++) {
   await trazar(page, TONO[c]);
   await page.getByText(/Capturado/).first().waitFor({ timeout: 5000 });
   jugados++;
-  if (i === 0) { await foto(page, "18-juego-acierto"); ok((await desborde(page)) === 0, "ronda sin desborde"); }
-  await page.getByRole("button", { name: /Siguiente fragmento|Ver resultado/ }).click();
+  const nuevo = !vistos.has(c);
+  vistos.add(c);
+  if (i === 0) {
+    ok((await page.getByText(`Se destapa «${PALABRA[c]}» en la grabación.`).count()) === 1, `capturar ${c} destapa «${PALABRA[c]}»`);
+    ok((await page.locator("main").innerText()).includes(PALABRA[c]), "la grabación del encabezado muestra la palabra destapada");
+    await foto(page, "18-juego-acierto");
+    ok((await desborde(page)) === 0, "ronda sin desborde");
+  }
+  const sig = page.getByRole("button", { name: /Siguiente fragmento|Ver resultado/ });
+  const etiqueta = await sig.innerText();
+  await sig.click();
+  if (/Ver resultado/.test(etiqueta)) break;
+  // Un trazo durante «Escucha…» no cuenta: la zona está bloqueada.
+  if (i === 1) {
+    await trazar(page, 4);
+    await page.waitForTimeout(300);
+    ok((await page.getByText(/Se gasta una carga|Cerca\./).count()) === 0, "un trazo mientras suena el audio no se evalúa");
+  }
 }
 await page.getByText("La estática se apaga y se oye una niña.").waitFor({ timeout: 5000 });
-ok(jugados === 12, "se jugaron 12 fragmentos con trazos buenos");
-ok((await page.getByText("Nǎinai, wǒ ài nǐ").count()) === 1, "final con la grabación entera y su pinyin");
+ok(jugados === 6, `con trazos buenos se recupera todo en 6 fragmentos, sin la segunda pasada (${jugados})`);
+ok((await page.getByText("妈妈，爸爸，奶奶，孩子，哥哥，姐姐").count()) === 1, "final con la grabación entera");
+ok((await page.getByText("māma, bàba, nǎinai, háizi, gēge, jiějie").count()) === 1, "final con el pinyin de la grabación");
 await foto(page, "19-juego-final-ganado");
 
 // 2) Perder: siempre el tono contrario. Cerca da reintento gratis; lejos gasta carga.
@@ -112,8 +137,8 @@ for (let n = 0; n < 12; n++) {
   await sig.waitFor({ timeout: 5000 });
   await sig.click();
 }
-await page.getByText(/Te faltaron \d+ fragmentos? para oír el mensaje/).waitFor({ timeout: 8000 });
-ok(true, "sin batería: final «Te faltaron N fragmentos»");
+await page.getByText(/Te faltaron \d+ palabras? para oír el mensaje/).waitFor({ timeout: 8000 });
+ok(true, "sin batería: final «Te faltaron N palabras»");
 ok((await page.getByText(/▒/).count()) > 0, "la grabación entrecortada muestra ▒");
 await foto(page, "22-juego-final-sin-bateria");
 const botonRevancha = page.getByRole("button", { name: /Revancha/ });

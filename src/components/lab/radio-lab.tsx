@@ -10,21 +10,19 @@ import { TonePad, type PadCompare } from "@/components/lab/radio-pad";
 import { playHeights, playSfx, playToneHeights, startStatic, cutStatic, stopSignal, stopStatic, unlockRadioAudio, vibrate } from "@/lib/radio-sound";
 import { chineseVoiceStore, speakChinese, stopChinese } from "@/lib/speech";
 import {
+  captured,
   CHARGES,
   HEAL_EVERY,
   hit,
   isComplete,
   isLast,
+  messageView,
   miss,
   newGame,
   next,
-  PHRASE,
-  PHRASE_ES,
-  PHRASE_PINYIN,
-  phraseView,
   RADIO_TONES,
-  recovered,
   rematchOrder,
+  revealedWords,
   sequence,
   START_MS,
   strokeError,
@@ -35,6 +33,7 @@ import {
   type HuntItem,
   type HuntTone,
   type Level,
+  type MessageWord,
   type Verdict,
 } from "@/lib/tone-radio";
 import { cn } from "@/lib/utils";
@@ -44,8 +43,11 @@ import { cn } from "@/lib/utils";
 // capturarlo la estática se corta y la voz se oye limpia. Tres cargas de batería, 6 s para
 // EMPEZAR a trazar (el reloj se pausa mientras suena el audio y mientras el dedo está en
 // pantalla), un reintento gratis si se falla cerca, y la alternativa de tocar una silueta
-// (o las teclas 1–4). Sin meta fija: la grabación se completa con cada captura.
+// (o las teclas 1–4). Cada carácter recuperado destapa una palabra de la grabación (que lo
+// contiene); la partida termina al recuperarlos todos, sin batería o sin fragmentos. Son dos
+// pasadas: la segunda es una oportunidad más para lo que se escapó en la primera.
 // Nivel 1 muestra el carácter; nivel 2 (solo oído) lo esconde hasta capturarlo.
+// La zona de trazo se bloquea a la vista («Escucha…») mientras suena el audio.
 // No guarda nada (el progreso, las insignias y el candado de niveles son la fase 2).
 // Los umbrales de acierto están sin calibrar. Acierto y fallo se distinguen además por forma
 // (✓/✕, trazo continuo y discontinuo), porque el rojo y el verde ya son colores de tono.
@@ -56,12 +58,12 @@ type Feedback = { kind: "hit" | "retry" | "lost"; text: string; compare: PadComp
 
 const TONE_NAME: Record<HuntTone, string> = { 1: "plano y alto", 2: "sube", 3: "baja y sube", 4: "baja" };
 /** Si el audio no avisa que terminó (pasa en algunos navegadores), el trazo se habilita igual. */
-const LISTEN_FALLBACK_MS = 3500;
+const LISTEN_FALLBACK_MS = 2200;
 const MEANINGS_NOTE = "Significados en borrador, sin revisar.";
 
 const POSE: Record<string, XiaomoExpression> = { listening: "thinking", hit: "happy", retry: "confused", lost: "confused" };
 
-export function RadioLab({ items }: { items: HuntItem[] }) {
+export function RadioLab({ items, message }: { items: HuntItem[]; message: MessageWord[] }) {
   const [screen, setScreen] = useState<Screen>("intro");
   const [level, setLevel] = useState<Level>(1);
   const [game, setGame] = useState<Game>(() => newGame([]));
@@ -107,6 +109,7 @@ export function RadioLab({ items }: { items: HuntItem[] }) {
     drawing.current = false;
     if (v === "hit") {
       const step = hit(g);
+      const opened = message.find((w) => w.fragment === it.hanzi && !captured(g).has(it.hanzi));
       apply(step.game);
       cutStatic();
       if (!muted) {
@@ -116,7 +119,8 @@ export function RadioLab({ items }: { items: HuntItem[] }) {
       }
       vibrate(30);
       const streakText = step.kind === "hit" && step.completedStreak ? (step.healed ? ` Racha de ${HEAL_EVERY}: recuperas una carga.` : ` Racha de ${HEAL_EVERY}, la batería ya está llena.`) : "";
-      setFeedback({ kind: "hit", compare: null, text: `Capturado. La estática se corta.${streakText}` });
+      const wordText = opened ? ` Se destapa «${opened.hanzi}» en la grabación.` : "";
+      setFeedback({ kind: "hit", compare: null, text: `Capturado. La estática se corta.${wordText}${streakText}` });
       setPhase("feedback");
       return;
     }
@@ -278,7 +282,7 @@ export function RadioLab({ items }: { items: HuntItem[] }) {
           <h1 className="font-hanzi text-3xl font-semibold">La radio de Xiaomo</h1>
         </div>
         <p>El mercado cerró hace horas. En un puesto vacío, una radio sigue repitiendo la misma sílaba. Xiaomo acerca el dedo al cristal y la señal cambia.</p>
-        <p>Escucha la voz y dibuja cómo sube o baja. Recupera todos los fragmentos antes de agotar la batería.</p>
+        <p>Escucha la voz y dibuja cómo sube o baja. Cada fragmento que recuperas destapa una palabra de la grabación. Consíguelas todas antes de agotar la batería.</p>
         <div role="radiogroup" aria-label="Nivel" className="flex flex-col gap-2">
           {([1, 2] as Level[]).map((l) => (
             <button
@@ -300,9 +304,9 @@ export function RadioLab({ items }: { items: HuntItem[] }) {
           ))}
         </div>
         <p className="text-sm text-muted-foreground">
-          3 cargas de batería · {level === 1 ? items.length * 2 : items.length} fragmentos · {level === 1 ? "con carácter" : "solo oído, más estática"}
+          3 cargas de batería · {items.length * 2} fragmentos (cada carácter suena dos veces: si se te escapa uno, tienes otra oportunidad) · {level === 1 ? "con carácter" : "solo oído, más estática"}
         </p>
-        <Button className="h-12 w-full text-base" onClick={() => startGame(sequence(items, level, Math.random))}>
+        <Button className="h-12 w-full text-base" onClick={() => startGame(sequence(items, Math.random))}>
           Encender la radio
         </Button>
         <p className="text-sm text-muted-foreground">
@@ -313,19 +317,22 @@ export function RadioLab({ items }: { items: HuntItem[] }) {
   }
 
   if (screen === "end") {
-    const total = game.order.length;
-    const got = recovered(game);
+    const got = captured(game);
+    const opened = revealedWords(message, got);
     const complete = isComplete(game);
-    const lacking = total - got;
-    const firstLost = rematchOrder(game)[0];
-    const hasLost = game.results.some((r) => r === false);
+    const lacking = message.length - opened;
+    const rematch = rematchOrder(game, Math.random);
+    const firstPending = rematch[0];
+    const full = message.map((w) => w.hanzi).join("，");
     return (
       <main className="mx-auto flex w-full max-w-md flex-1 flex-col gap-4 px-4 pt-4 pb-10">
         <Xiaomo expression={complete ? "celebrating" : "confused"} size={110} className="mx-auto" />
         <div className="flex flex-col gap-1 text-center">
-          <p className="text-xs font-semibold tracking-widest text-gold uppercase">{complete ? "Grabación recuperada" : "Sin batería"}</p>
+          <p className="text-xs font-semibold tracking-widest text-gold uppercase">
+            {complete ? "Grabación recuperada" : game.charges <= 0 ? "Sin batería" : "Se acabaron los fragmentos"}
+          </p>
           <h1 className="font-hanzi text-2xl font-semibold text-balance">
-            {complete ? "La estática se apaga y se oye una niña." : `Te faltaron ${lacking} ${lacking === 1 ? "fragmento" : "fragmentos"} para oír el mensaje`}
+            {complete ? "La estática se apaga y se oye una niña." : `Te faltaron ${lacking} ${lacking === 1 ? "palabra" : "palabras"} para oír el mensaje`}
           </h1>
         </div>
         <ol className="grid grid-cols-6 gap-1.5" aria-label="Fragmentos">
@@ -348,18 +355,20 @@ export function RadioLab({ items }: { items: HuntItem[] }) {
           })}
         </ol>
         <div className="rounded-xl border border-border bg-card p-4 text-center">
-          <p lang="zh-Hans" className="font-hanzi text-3xl leading-tight">{complete ? `${PHRASE.join("")}！` : phraseView(got, total)}</p>
-          {complete && (
+          <p lang="zh-Hans" className="font-hanzi text-3xl leading-tight text-balance">{messageView(message, got)}</p>
+          {complete ? (
             <>
-              <p className="mt-1">{PHRASE_PINYIN}</p>
-              <p className="text-muted-foreground">{PHRASE_ES}</p>
+              <p className="mt-1">{message.map((w) => w.pinyin).join(", ")}</p>
+              <p className="text-muted-foreground">{message.map((w) => w.es).join(", ")}.</p>
+              <p className="mt-2 text-sm text-muted-foreground">Era una niña nombrando, una por una, a su familia.</p>
             </>
+          ) : (
+            <p className="mt-1 text-sm text-muted-foreground">Destapaste {opened} de {message.length} palabras. La grabación suena entrecortada.</p>
           )}
-          {!complete && <p className="mt-1 text-sm text-muted-foreground">Recuperaste {got} de {total}. La grabación suena entrecortada.</p>}
         </div>
         {complete && (
           <>
-            <Button variant="outline" className="h-11 w-full" onClick={() => speakChinese("奶奶，我爱你！")}>
+            <Button variant="outline" className="h-11 w-full" onClick={() => speakChinese(full)}>
               <Volume2 aria-hidden /> Oír la grabación
             </Button>
             <p className="text-sm text-muted-foreground">
@@ -370,12 +379,12 @@ export function RadioLab({ items }: { items: HuntItem[] }) {
         )}
         <div className="flex flex-col gap-2">
           {complete ? (
-            <Button className="h-12 w-full text-base" onClick={() => startGame(sequence(items, level, Math.random))}>
+            <Button className="h-12 w-full text-base" onClick={() => startGame(sequence(items, Math.random))}>
               Jugar otra vez
             </Button>
           ) : (
-            <Button className="h-12 w-full text-base" onClick={() => startGame(rematchOrder(game))}>
-              Revancha{hasLost ? <>: empieza por «<span lang="zh-Hans" className="font-hanzi">{firstLost.hanzi}</span>»</> : ""}
+            <Button className="h-12 w-full text-base" onClick={() => startGame(rematch)}>
+              Revancha: empieza por «<span lang="zh-Hans" className="font-hanzi">{firstPending.hanzi}</span>»
             </Button>
           )}
           <Button variant="outline" className="h-11 w-full" onClick={() => setScreen("intro")}>
@@ -393,7 +402,7 @@ export function RadioLab({ items }: { items: HuntItem[] }) {
   const showChar = level === 1 || revealed || muted;
   const cmp = feedback?.compare ?? null;
   const pose: XiaomoExpression = feedback ? POSE[feedback.kind] : POSE.listening;
-  const message = phase === "hearing" ? "Escucha…" : feedback ? feedback.text : note || (tap ? "Toca la silueta que oíste." : "Dibuja el tono: más arriba suena más agudo.");
+  const status = phase === "hearing" ? "Escucha…" : feedback ? feedback.text : note || (tap ? "Toca la silueta que oíste." : "Dibuja el tono: más arriba suena más agudo.");
   const streakDone = game.streak % HEAL_EVERY;
   const last = isLast(game);
 
@@ -414,7 +423,7 @@ export function RadioLab({ items }: { items: HuntItem[] }) {
       </div>
 
       <p className="text-center text-sm text-muted-foreground" aria-live="polite">
-        Grabación: <b lang="zh-Hans" className="font-hanzi text-base font-medium tracking-widest text-foreground">{phraseView(recovered(game), game.order.length)}</b>
+        Grabación: <b lang="zh-Hans" className="font-hanzi text-base font-medium tracking-widest text-foreground">{messageView(message, captured(game))}</b>
       </p>
 
       <div className="flex min-h-[112px] flex-col items-center justify-center text-center">
@@ -460,6 +469,7 @@ export function RadioLab({ items }: { items: HuntItem[] }) {
       ) : (
         <TonePad
           enabled={phase === "ready"}
+          listening={phase === "hearing"}
           sound={!muted}
           noise={!muted && !(feedback?.kind === "hit")}
           compare={cmp}
@@ -484,7 +494,7 @@ export function RadioLab({ items }: { items: HuntItem[] }) {
         <Xiaomo expression={pose} size={56} className="shrink-0" />
         <p className="min-w-0 flex-1 text-sm" aria-live="polite">
           {feedback && (feedback.kind === "hit" ? <Check aria-hidden className="mr-1 inline size-4 align-text-bottom" /> : <X aria-hidden className="mr-1 inline size-4 align-text-bottom" />)}
-          {message}
+          {status}
         </p>
       </div>
 
