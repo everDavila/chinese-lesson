@@ -33,3 +33,12 @@ export function ThemeIcon({ name, group, className, tone = "tinted" }: { name: T
     </span>
   );
 }
+
+// Un hanzi por icono de tema, para el inicio del alumno (decorativo, el título ya dice el tema).
+export const THEME_GLYPH: Record<ThemeIconName, string> = {
+  utensils: "食", apple: "果", "shopping-bag": "买", bus: "车", plane: "飞", "heart-pulse": "医",
+  "calendar-days": "日", briefcase: "工", laptop: "电", users: "人", leaf: "叶", "cloud-sun": "天",
+  shirt: "衣", smile: "笑", house: "家", "brush-cleaning": "洗", clapperboard: "影", landmark: "国",
+  shapes: "形", palette: "色", "graduation-cap": "学", dumbbell: "动", wallet: "钱", "paw-print": "物",
+  clock: "时", "map-pin": "地", hash: "数", "case-sensitive": "字", "message-circle": "话", library: "书",
+};

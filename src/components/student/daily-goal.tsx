@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useTransition } from "react";
+import { SlidersHorizontal } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { setDailyGoal } from "@/actions/student";
 
@@ -8,6 +9,7 @@ import { setDailyGoal } from "@/actions/student";
 export function DailyGoal({ todayMs, goalMinutes, options, bare = false }: { todayMs: number; goalMinutes: number; options: number[]; /** Sin marco propio: va dentro de otra tarjeta. */ bare?: boolean }) {
   const t = useTranslations("StudentWorkspace");
   const [goal, setGoal] = useState(goalMinutes);
+  const [editing, setEditing] = useState(false);
   const [, startTransition] = useTransition();
   const done = Math.floor(todayMs / 60_000);
   const ratio = Math.min(todayMs / (goal * 60_000), 1);
@@ -27,7 +29,12 @@ export function DailyGoal({ todayMs, goalMinutes, options, bare = false }: { tod
           <h2 id="goal-title" className="text-base font-semibold">{t("goalTitle")}</h2>
           <p className="text-sm text-muted-foreground">{ratio >= 1 ? t("goalReached") : t("goalProgress", { done, goal })}</p>
         </div>
-        <label className="flex items-center gap-2 text-sm">
+        <button type="button" onClick={() => setEditing((v) => !v)} aria-expanded={editing} aria-label={t("goalEdit")} className="grid size-11 shrink-0 cursor-pointer place-items-center rounded-full text-primary hover:bg-muted focus-visible:ring-2 focus-visible:ring-ring">
+          <SlidersHorizontal className="size-5" aria-hidden />
+        </button>
+      </div>
+      {editing && (
+        <label className="mt-3 flex items-center gap-2 text-sm">
           <span className="text-muted-foreground">{t("goalLabel")}</span>
           <select
             value={goal}
@@ -43,7 +50,7 @@ export function DailyGoal({ todayMs, goalMinutes, options, bare = false }: { tod
             ))}
           </select>
         </label>
-      </div>
+      )}
     </section>
   );
 }

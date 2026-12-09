@@ -10,7 +10,7 @@ import type { ThemeProgress } from "@/lib/student-practice";
 import { StudentGreeting } from "./student-greeting";
 import { DailyGoal } from "./daily-goal";
 import { StudentShell } from "./student-shell";
-import { ThemeIcon } from "./theme-icon";
+import { THEME_GLYPH } from "./theme-icon";
 import { WeekStreak } from "./week-streak";
 
 // Inicio del alumno: su jornada personal, en el orden en que la vive. ¿Qué me toca hoy?
@@ -53,7 +53,7 @@ export async function StudentHome({
 
   return (
     <StudentShell name={name}>
-      <main className="mx-auto flex w-full max-w-5xl flex-1 flex-col gap-8 px-4 py-6 sm:px-6 sm:py-10">
+      <main className="mx-auto flex w-full max-w-5xl flex-1 flex-col gap-6 px-4 py-5 sm:px-6 sm:py-8">
         <header className="flex items-center justify-between gap-4">
           <div className="min-w-0">
             <p className={eyebrow}>{t("homeEyebrow")}</p>
@@ -63,7 +63,7 @@ export async function StudentHome({
           <StudentGreeting userId={userId} />
         </header>
 
-        <div className="grid gap-8 lg:grid-cols-2 lg:gap-x-6 lg:gap-y-8">
+        <div className="grid gap-6 lg:grid-cols-2 lg:gap-x-6 lg:gap-y-6">
           {/* A. Hoy te toca: la acción principal. */}
           <section aria-labelledby="today-title" className="rounded-2xl border border-gold/30 bg-[color-mix(in_srgb,var(--gold)_8%,var(--card))] p-5 lg:col-start-1 lg:row-start-1">
             <p className={eyebrow}>{t("memoryToday")}</p>
@@ -117,10 +117,10 @@ export async function StudentHome({
             <h2 id="continue-title" className={sectionTitle}>{t("homeContinueTitle")}</h2>
             {theme ? (
               <Link href={startThemeHref(theme.id)} className="flex items-center gap-4 rounded-2xl border border-border bg-card p-4 transition-colors hover:border-gold/60 focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-ring/50">
-                <ThemeIcon name={theme.icon} group={theme.group} />
+                <span lang="zh-Hans" aria-hidden className="grid size-14 shrink-0 place-items-center rounded-xl bg-gold/20 font-hanzi text-3xl text-gold">{THEME_GLYPH[theme.icon]}</span>
                 <span className="flex min-w-0 flex-1 flex-col gap-2">
                   <span>
-                    <span className="block text-xs tracking-widest text-muted-foreground uppercase">{t("continueTitle")}</span>
+                    <span className="block text-sm text-muted-foreground">{t("homeContinueLabel")}</span>
                     <span className="mt-1 line-clamp-2 font-medium leading-snug">{theme.title}</span>
                   </span>
                   <span className="flex items-center gap-3">
@@ -128,7 +128,7 @@ export async function StudentHome({
                       <span className="bg-primary" style={{ width: `${(theme.mastered / theme.words) * 100}%` }} />
                       <span className="bg-primary/45" style={{ width: `${(theme.inProgress / theme.words) * 100}%` }} />
                     </span>
-                    <span className="shrink-0 text-sm text-muted-foreground tabular-nums">{t("levelWords", { done: theme.mastered, total: theme.words })}</span>
+                    <span className="shrink-0 text-sm text-muted-foreground tabular-nums">{t("levelCount", { done: theme.mastered, total: theme.words })}</span>
                   </span>
                 </span>
                 <ArrowRight className="size-5 shrink-0 text-muted-foreground" aria-hidden />
@@ -149,7 +149,7 @@ export async function StudentHome({
             <h2 id="rhythm-title" className={sectionTitle}>{t("homeActivityTitle")}</h2>
             <div className="divide-y divide-border rounded-2xl border border-border bg-card">
               <div className="p-4"><WeekStreak streak={streak} bare /></div>
-              <div className="p-4"><DailyGoal todayMs={streak.todayMs} goalMinutes={streak.goalMinutes ?? DEFAULT_GOAL_MINUTES} options={GOAL_OPTIONS} bare /></div>
+              <div className="px-4 py-3"><DailyGoal todayMs={streak.todayMs} goalMinutes={streak.goalMinutes ?? DEFAULT_GOAL_MINUTES} options={GOAL_OPTIONS} bare /></div>
             </div>
           </section>
 
@@ -159,10 +159,14 @@ export async function StudentHome({
               <h2 id="achieved-title" className={sectionTitle}>{t("homeProgressTitle")}</h2>
               <dl className="grid grid-cols-2 gap-3">
                 <div className="rounded-2xl border border-border bg-card p-4">
+                  <dd className="font-display text-3xl font-semibold text-gold tabular-nums">{stats.wordsPracticed}</dd>
+                  <dt className="mt-1 text-sm text-muted-foreground">{t("homeStudied")}</dt>
+                </div>
+                <div className="rounded-2xl border border-border bg-card p-4">
                   <dd className="font-display text-3xl font-semibold text-gold tabular-nums">{stats.wordsKnown}</dd>
                   <dt className="mt-1 text-sm text-muted-foreground">{t("homeKnown")}</dt>
                 </div>
-                <div className="rounded-2xl border border-border bg-card p-4">
+                <div className="col-span-2 rounded-2xl border border-border bg-card p-4">
                   <dd className="font-display text-3xl font-semibold text-gold tabular-nums">{t("minutes", { n: minutes })}</dd>
                   <dt className="mt-1 text-sm text-muted-foreground">{t("homeStudyTime")}</dt>
                 </div>

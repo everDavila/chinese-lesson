@@ -1,4 +1,4 @@
-import { Flame } from "lucide-react";
+import { Check, Flame } from "lucide-react";
 import { getFormatter, getLocale, getTranslations } from "next-intl/server";
 import type { Streak } from "@/lib/student-progress";
 import { cn } from "@/lib/utils";
@@ -28,11 +28,13 @@ export async function WeekStreak({ streak, bare = false }: { streak: Streak; /**
               role="img"
               aria-label={`${format.dateTime(new Date(`${d.day}T12:00:00Z`), { weekday: "long", timeZone: "UTC" })}: ${d.done ? t("streakDone") : t("streakMissed")}`}
               className={cn(
-                "size-6 rounded-full border-2",
+                "grid size-6 place-items-center rounded-full border-2",
                 d.done ? "border-primary bg-primary" : "border-border",
                 d.today && !d.done && "border-primary",
               )}
-            />
+            >
+              {d.done && <Check className="size-3.5 text-primary-foreground" strokeWidth={3} aria-hidden />}
+            </span>
             <span aria-hidden>{weekday(d.day)}</span>
           </li>
         ))}
