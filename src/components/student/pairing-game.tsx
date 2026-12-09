@@ -2,11 +2,11 @@
 
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Check } from "lucide-react";
-import { markStudied, recordPracticeEvent } from "@/actions/student";
 import { XiaomoMoment } from "@/components/mascot/XiaomoMoment";
 import { Button, buttonVariants } from "@/components/ui/button";
 import { Link } from "@/i18n/navigation";
 import type { Lesson } from "@/lib/lesson-types";
+import { enqueueEvent, enqueueStudied } from "@/lib/outbox";
 import { buildRounds, layoutRound, seedFrom, seededRng, tap, type PairCard, type Pick } from "@/lib/pairing";
 import { speakChinese } from "@/lib/speech";
 import { cn } from "@/lib/utils";
@@ -90,10 +90,11 @@ export function PairingGame({ lesson, signedIn = false }: { lesson: Lesson; sign
   const save = (card: PairCard, wrong: number) => {
     if (!signedIn || card.id.startsWith("n") || isRetry) return;
     sessionId.current ??= crypto.randomUUID();
+    // Primero se guarda en el teléfono y se manda cuando hay red: jugar no espera al servidor.
     if (wrong === 0) {
-      void markStudied({ sessionId: sessionId.current, senseId: card.id, activeMs: activeMs() });
+      enqueueStudied({ sessionId: sessionId.current, senseId: card.id, activeMs: activeMs() });
     } else {
-      void recordPracticeEvent({
+      enqueueEvent({
         skill: "recognize",
         sessionId: sessionId.current,
         senseId: card.id,

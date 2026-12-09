@@ -25,6 +25,8 @@ export type PracticeEventInput = {
   /** Tiempo activo acumulado de la sesión, con corte de inactividad de 3 minutos. */
   activeMs: number;
   at?: string;
+  /** Id del evento, generado en el dispositivo: un reintento no lo duplica (la base lo rechaza por repetido). */
+  eventId?: string;
 };
 
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
@@ -35,6 +37,8 @@ const int = (v: unknown, max: number) => (Number.isInteger(v) && (v as number) >
 
 function validate(e: PracticeEventInput): string | null {
   if (!UUID.test(e.sessionId) || !UUID.test(e.senseId)) return "id";
+  if (e.eventId !== undefined && !UUID.test(e.eventId)) return "id";
+  if (e.at !== undefined && Number.isNaN(Date.parse(e.at))) return "fecha";
   if (e.skill !== undefined && !SKILLS.includes(e.skill)) return "habilidad";
   if (!OUTCOMES.includes(e.outcome)) return "outcome";
   if (e.rating !== null && ![1, 2, 3, 4].includes(e.rating)) return "rating";
@@ -100,6 +104,7 @@ export async function recordPracticeEvent(e: PracticeEventInput): Promise<boolea
     return false;
   }
   const { error } = await supabase.from("student_events").insert({
+    ...(e.eventId ? { id: e.eventId } : {}),
     student_id: id,
     session_id: e.sessionId,
     sense_id: e.senseId,
@@ -115,6 +120,8 @@ export async function recordPracticeEvent(e: PracticeEventInput): Promise<boolea
     ms_total: int(e.msTotal, 86_400_000),
     ...(e.at ? { at: e.at } : {}),
   });
+  // Ya estaba guardado (un reintento tras perder la respuesta): no se repite el repaso.
+  if (error?.code === "23505" && e.eventId) return true;
   if (error) {
     console.error("Evento del alumno:", error.message);
     return false;
