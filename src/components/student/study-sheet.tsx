@@ -7,7 +7,7 @@ import { XiaomoMoment } from "@/components/mascot/XiaomoMoment";
 import { Button, buttonVariants } from "@/components/ui/button";
 import { Link } from "@/i18n/navigation";
 import type { Lesson } from "@/lib/lesson-types";
-import { speakChinese } from "@/lib/speech";
+import { speakChinese, stopChinese } from "@/lib/speech";
 import { cn } from "@/lib/utils";
 import { BookmarkButton } from "./bookmark-button";
 import { FichaEstudio, muteStore } from "./ficha-estudio";
@@ -40,7 +40,7 @@ export function StudySheet({ lesson, signedIn = false, bookmarked = [] }: { less
   }, [index, muted, finished, item.word.hanzi]);
 
   const toggleMute = () => {
-    if (!muted && typeof window !== "undefined") window.speechSynthesis?.cancel();
+    if (!muted) stopChinese();
     muteStore.set(!muted);
   };
 

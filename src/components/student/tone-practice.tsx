@@ -9,7 +9,7 @@ import { XiaomoMoment } from "@/components/mascot/XiaomoMoment";
 import { Button, buttonVariants } from "@/components/ui/button";
 import { Link } from "@/i18n/navigation";
 import type { Lesson } from "@/lib/lesson-types";
-import { speakChinese } from "@/lib/speech";
+import { speakChinese, stopChinese } from "@/lib/speech";
 import { allRight, gradeTones, toneItem, TONES, type Tone, type ToneItem } from "@/lib/tone-quiz";
 import { cn } from "@/lib/utils";
 import { FeedbackPanel } from "./feedback-panel";
@@ -81,7 +81,7 @@ export function TonePractice({ lesson, signedIn = false }: { lesson: Lesson; sig
   const ready = current.every((t) => t !== null);
 
   const toggleMute = () => {
-    if (!muted && typeof window !== "undefined") window.speechSynthesis?.cancel();
+    if (!muted) stopChinese();
     muteStore.set(!muted);
   };
   const cycleRate = () => prefsStore.set({ ...prefs, audioRate: RATES[(RATES.indexOf(prefs.audioRate) + 1) % RATES.length] });

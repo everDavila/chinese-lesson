@@ -6,7 +6,7 @@ import { Button } from "@/components/ui/button";
 import { muteStore } from "@/components/student/ficha-estudio";
 import { ToneCurve } from "@/components/student/tone-curves";
 import { TONE_COLOR, ToneText } from "@/components/student/tone-text";
-import { chineseVoiceStore, speakChinese } from "@/lib/speech";
+import { chineseVoiceStore, speakChinese, stopChinese } from "@/lib/speech";
 import { playToneContour, soundPrefStore } from "@/lib/tone-sound";
 import {
   buildRound,
@@ -414,7 +414,7 @@ export function ToneHuntLab({ items }: { items: HuntItem[] }) {
   };
 
   const toggleMute = () => {
-    if (!muted && typeof window !== "undefined") window.speechSynthesis?.cancel();
+    if (!muted) stopChinese();
     muteStore.set(!muted);
   };
 

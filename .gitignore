@@ -70,3 +70,6 @@ next-env.d.ts
 
 # Salida generada por Graphify
 /graphify-out/
+
+# Audios de prueba de voces (Azure)
+audios-prueba/

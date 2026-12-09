@@ -1,6 +1,7 @@
-// Audio con la síntesis de voz del navegador (gratis; la calidad depende de
-// las voces chinas instaladas en el sistema). Se cambiará por TTS en la nube
-// si no basta.
+import { hashTexto } from "@/lib/audio-hash";
+
+// Audio: voz neuronal pregenerada y, si falta, la síntesis del navegador (gratis;
+// su calidad depende de las voces chinas instaladas en el sistema).
 // Velocidad elegida por el alumno en sus ajustes (student-store, clave
 // «renshi:alumno:preferencias», campo audioRate). Se lee aquí para que valga en
 // todos los botones de audio sin pasar la preferencia por cada componente.
@@ -14,9 +15,83 @@ function savedRate(): number {
   return 0.8;
 }
 
-// `onEnd` se llama al terminar o si el audio falla o lo corta otra locución (el llamador decide si le sirve).
-export function speakChinese(text: string, rate = savedRate(), onEnd?: () => void) {
-  if (typeof window === "undefined" || !("speechSynthesis" in window)) return;
+// Orden de reproducción: audio pregenerado con voz neuronal (Azure, ver
+// ARQUITECTURA §3.4 y scripts/generar-audios-azure.mjs) → voz del navegador.
+// Lo que aún no tiene audio suena como antes, así que se puede avanzar de a poco.
+// La voz es una constante; cuando exista la segunda, será una preferencia del
+// alumno junto a audioRate (los audios ya se guardan por voz).
+export const VOZ_AUDIO = "zh-CN-XiaoxiaoNeural";
+const CLAVE_CACHE = "renshi:audios-voz:v1";
+const CACHE_MS = 6 * 60 * 60 * 1000;
+const REINTENTO_MS = 5 * 60 * 1000;
+
+// Qué textos tienen audio: se baja una vez (unos 3 000 hashes de 16 caracteres)
+// y se recuerda 6 h. Hasta que llega, todo suena con la voz del navegador.
+let conAudio: Set<string> | null = null;
+let cargando = false;
+let ultimoFallo = 0;
+
+function cargarAudios() {
+  if (conAudio || cargando || typeof window === "undefined") return;
+  if (Date.now() - ultimoFallo < REINTENTO_MS) return;
+  try {
+    const raw = localStorage.getItem(CLAVE_CACHE);
+    const c = raw ? (JSON.parse(raw) as { t?: number; voz?: string; h?: unknown }) : null;
+    if (c && c.voz === VOZ_AUDIO && Array.isArray(c.h) && Date.now() - (c.t ?? 0) < CACHE_MS) {
+      conAudio = new Set(c.h as string[]);
+      return;
+    }
+  } catch {}
+  const base = process.env.NEXT_PUBLIC_SUPABASE_URL;
+  const key = process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY;
+  if (!base || !key) return;
+  cargando = true;
+  (async () => {
+    try {
+      const hashes: string[] = [];
+      for (let desde = 0; ; desde += 1000) {
+        const r = await fetch(`${base}/rest/v1/audios_voz?select=texto_hash&voz=eq.${VOZ_AUDIO}&order=texto_hash`, {
+          headers: { apikey: key, Range: `${desde}-${desde + 999}`, "Range-Unit": "items" },
+        });
+        if (!r.ok) throw new Error(String(r.status));
+        const filas = (await r.json()) as { texto_hash: string }[];
+        hashes.push(...filas.map((f) => f.texto_hash));
+        if (filas.length < 1000) break;
+      }
+      conAudio = new Set(hashes);
+      try { localStorage.setItem(CLAVE_CACHE, JSON.stringify({ t: Date.now(), voz: VOZ_AUDIO, h: hashes })); } catch {}
+    } catch {
+      ultimoFallo = Date.now();
+    } finally {
+      cargando = false;
+    }
+  })();
+}
+
+// Se baja al cargar la página, para que el primer clic ya pueda usar los audios.
+if (typeof window !== "undefined") setTimeout(cargarAudios, 0);
+
+// Audio mp3 en curso. `onEnd` se guarda para llamarlo una sola vez si otra
+// locución lo corta (igual que hacía la voz del navegador al cancelarse).
+let enCurso: { audio: HTMLAudioElement; onEnd?: () => void } | null = null;
+
+function cortarMp3() {
+  const e = enCurso;
+  if (!e) return;
+  enCurso = null;
+  e.audio.pause();
+  e.onEnd?.();
+}
+
+/** Corta lo que esté sonando (audio pregenerado o voz del navegador). */
+export function stopChinese() {
+  if (typeof window === "undefined") return;
+  cortarMp3();
+  window.speechSynthesis?.cancel();
+}
+
+function hablarConNavegador(text: string, rate: number, onEnd?: () => void) {
+  if (!("speechSynthesis" in window)) return;
   window.speechSynthesis.cancel();
   const utterance = new SpeechSynthesisUtterance(text);
   utterance.lang = "zh-CN";
@@ -28,6 +103,36 @@ export function speakChinese(text: string, rate = savedRate(), onEnd?: () => voi
   const voice = window.speechSynthesis.getVoices().find((v) => v.lang.startsWith("zh"));
   if (voice) utterance.voice = voice;
   window.speechSynthesis.speak(utterance);
+}
+
+// `onEnd` se llama al terminar o si el audio falla o lo corta otra locución (el llamador decide si le sirve).
+export function speakChinese(text: string, rate = savedRate(), onEnd?: () => void) {
+  if (typeof window === "undefined") return;
+  cargarAudios();
+  cortarMp3();
+  const hash = conAudio ? hashTexto(text) : "";
+  if (conAudio?.has(hash)) {
+    window.speechSynthesis?.cancel();
+    // La velocidad del alumno se aplica al reproducir (el audio se generó a ritmo normal).
+    const audio = new Audio(`${process.env.NEXT_PUBLIC_SUPABASE_URL}/storage/v1/object/public/audio/azure/${VOZ_AUDIO}/${hash}.mp3`);
+    audio.playbackRate = rate;
+    const e = { audio, onEnd };
+    enCurso = e;
+    const alFallar = () => {
+      if (enCurso !== e) return; // ya lo cortó otra locución: no hay nada que rescatar
+      enCurso = null;
+      hablarConNavegador(text, rate, onEnd);
+    };
+    audio.onended = () => {
+      if (enCurso !== e) return;
+      enCurso = null;
+      onEnd?.();
+    };
+    audio.onerror = alFallar;
+    audio.play().catch(alFallar);
+    return;
+  }
+  hablarConNavegador(text, rate, onEnd);
 }
 
 // ¿Hay voz china en este dispositivo? Las voces cargan tarde (evento

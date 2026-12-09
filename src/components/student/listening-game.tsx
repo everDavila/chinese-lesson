@@ -9,7 +9,7 @@ import { Link } from "@/i18n/navigation";
 import type { Lesson } from "@/lib/lesson-types";
 import { buildQuestions, type ListenCard, type ListenQuestion } from "@/lib/listening";
 import { seedFrom, seededRng } from "@/lib/pairing";
-import { speakChinese } from "@/lib/speech";
+import { speakChinese, stopChinese } from "@/lib/speech";
 import { cn } from "@/lib/utils";
 import { FeedbackPanel } from "./feedback-panel";
 import { muteStore } from "./ficha-estudio";
@@ -73,7 +73,7 @@ export function ListeningGame({ lesson, signedIn = false }: { lesson: Lesson; si
   const isRetry = queue.slice(0, index).some((q) => q.card.id === card.id);
 
   const toggleMute = () => {
-    if (!muted && typeof window !== "undefined") window.speechSynthesis?.cancel();
+    if (!muted) stopChinese();
     muteStore.set(!muted);
   };
   const cycleRate = () => prefsStore.set({ ...prefs, audioRate: RATES[(RATES.indexOf(prefs.audioRate) + 1) % RATES.length] });
