@@ -91,8 +91,9 @@ for (let i = 0; i < 12; i++) {
 }
 await page.getByText("La estática se apaga y se oye una niña.").waitFor({ timeout: 5000 });
 ok(jugados === 6, `con trazos buenos se recupera todo en 6 fragmentos, sin la segunda pasada (${jugados})`);
-ok((await page.getByText("妈妈，爸爸，奶奶，孩子，哥哥，姐姐").count()) === 1, "final con la grabación entera");
-ok((await page.getByText("māma, bàba, nǎinai, háizi, gēge, jiějie").count()) === 1, "final con el pinyin de la grabación");
+// Solo dentro del juego: el historial de versiones, más abajo, cita la misma lista.
+ok((await page.locator("main").getByText("妈妈，爸爸，奶奶，孩子，哥哥，姐姐").count()) === 1, "final con la grabación entera");
+ok((await page.locator("main").getByText("māma, bàba, nǎinai, háizi, gēge, jiějie").count()) === 1, "final con el pinyin de la grabación");
 await foto(page, "19-juego-final-ganado");
 
 // 2) Perder: siempre el tono contrario. Cerca da reintento gratis; lejos gasta carga.
