@@ -13,6 +13,8 @@ export type HuntItem = {
   /** Pinyin con marca, para mostrarlo al corregir. */
   pinyin: string;
   tone: HuntTone;
+  /** Significado corto en español, si hay (borrador sin revisar: se avisa en pantalla). */
+  meaning?: string;
 };
 
 export const LIVES = 3;
@@ -36,7 +38,7 @@ const AMBIGUOUS = new Set(["只", "谁", "还", "和", "都"]);
  * caracteres sueltos porque así la voz los dice en su tono de diccionario, sin
  * los cambios de tono que ocurren dentro de una palabra.
  */
-export function huntItems(words: readonly { hanzi: string; pinyin: string }[]): HuntItem[] {
+export function huntItems(words: readonly { hanzi: string; pinyin: string; meaning?: string }[]): HuntItem[] {
   const seen = new Set<string>();
   return words.flatMap((w) => {
     if ([...w.hanzi].length !== 1 || AMBIGUOUS.has(w.hanzi) || seen.has(w.hanzi)) return [];
@@ -44,7 +46,7 @@ export function huntItems(words: readonly { hanzi: string; pinyin: string }[]): 
     const tone: Tone | undefined = q?.answer[0];
     if (!q || q.answer.length !== 1 || !tone || tone === 5) return [];
     seen.add(w.hanzi);
-    return [{ hanzi: w.hanzi, syllable: q.syllables[0], pinyin: q.pinyin, tone }];
+    return [{ hanzi: w.hanzi, syllable: q.syllables[0], pinyin: q.pinyin, tone, ...(w.meaning ? { meaning: w.meaning } : {}) }];
   });
 }
 

@@ -93,3 +93,9 @@ test("el contorno de cada tono sigue su curva", async () => {
     assert.ok(pts.every((p) => p.hz >= 150 && p.hz <= 300));
   }
 });
+
+test("el significado viaja con la palabra, si lo trae", () => {
+  const [con, sin] = huntItems([{ hanzi: "书", pinyin: "shū", meaning: "libro" }, W("八", "bā")]);
+  assert.equal(con.meaning, "libro");
+  assert.equal("meaning" in sin, false);
+});

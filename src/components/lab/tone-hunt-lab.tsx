@@ -27,7 +27,10 @@ import { cn } from "@/lib/utils";
 // espera a que termine el audio, con un tope por si el navegador no avisa).
 // El sonido es el objetivo: con voz china disponible y sin silenciar, el carácter
 // se esconde hasta responder. Sin voz china (o si se prefiere) suena un «sonido
-// de práctica»: la melodía del tono con WebAudio; entonces el carácter se muestra. Al acertar, la curva elegida viaja al pulso y la
+// de práctica»: la melodía del tono con WebAudio; entonces el carácter se muestra.
+// La respuesta se da arrastrando el «eco» (el círculo del objetivo) a una curva, o
+// tocando la curva (o con las teclas 1–4). Tocar el eco lo vuelve a oír. En la
+// corrección sale el significado, del borrador sin curar de Gushi (se avisa). Al acertar, la curva elegida viaja al pulso y la
 // ficha pasa a su casilla de la colección, que es también el progreso de la
 // ronda; al fallar se marca (con ✕, no solo con color), se dibuja la curva
 // correcta, la palabra suena otra vez y se avanza con «Siguiente tono». Cada tres
@@ -44,11 +47,17 @@ const RIGHT_MS = 900;
 /** Si el audio no avisa que terminó (pasa en algunos navegadores), el reloj arranca igual. */
 const LISTEN_FALLBACK_MS = 3500;
 const RING = { r: 61, c: 2 * Math.PI * 61 };
+/** Lo que hay que mover el dedo antes de que un toque cuente como arrastre. */
+const DRAG_THRESHOLD = 6;
 
 type Phase = "idle" | "listening" | "playing" | "feedback" | "over";
 type Mode = "normal" | "rescue";
 type Answer = HuntTone | "timeout";
 type Result = "hit" | "miss";
+type Drag = { x: number; y: number; over: HuntTone | null };
+
+/** Aviso de la fuente de los significados (CC BY-SA 4.0 exige atribuir). */
+const MEANINGS_NOTE = "Significados: borrador de Gushi (CC BY-SA 4.0), sin revisar.";
 
 /**
  * Anillo alrededor del objetivo, con el pulso detrás. Mientras se escucha
@@ -102,6 +111,7 @@ function Chip({ item, onPlay }: { item: HuntItem; onPlay: (item: HuntItem) => vo
       <button type="button" onClick={() => onPlay(item)} className="flex flex-col items-center rounded-lg px-2 py-1 hover:bg-muted" aria-label={`Oír ${item.pinyin}`}>
         <span lang="zh-Hans" className="font-hanzi text-3xl">{item.hanzi}</span>
         <ToneText pinyin={item.pinyin} colored className="text-sm" />
+        {item.meaning && <span className="max-w-[9rem] truncate text-xs text-muted-foreground">{item.meaning}</span>}
       </button>
     </li>
   );
@@ -205,6 +215,9 @@ export function ToneHuntLab({ items }: { items: HuntItem[] }) {
   const playId = useRef(0);
   // Cuántas veces se repitió el audio durante la escucha: cada una reinicia el tope de espera.
   const [replays, setReplays] = useState(0);
+  const [drag, setDrag] = useState<Drag | null>(null);
+  const dragStart = useRef<{ x: number; y: number } | null>(null);
+  const dragged = useRef(false);
 
   const item = round[index] as HuntItem | undefined;
   const hits = results.filter((r) => r === "hit").length;
@@ -420,8 +433,9 @@ export function ToneHuntLab({ items }: { items: HuntItem[] }) {
             </li>
           ))}
         </ul>
-        <p className="text-sm text-muted-foreground">Con el teclado: teclas 1, 2, 3 y 4. Mejor con sonido.</p>
+        <p className="text-sm text-muted-foreground">Arrastra el eco a una curva, tócala o usa las teclas 1, 2, 3 y 4. Mejor con sonido.</p>
         <Button size="lg" onClick={() => start(items, "normal")}>Empezar</Button>
+        <p className="text-xs text-muted-foreground">{MEANINGS_NOTE}</p>
       </main>
     );
   }
@@ -458,6 +472,7 @@ export function ToneHuntLab({ items }: { items: HuntItem[] }) {
             </ul>
           </section>
         )}
+        <p className="text-xs text-muted-foreground">{MEANINGS_NOTE}</p>
       </main>
     );
   }
@@ -465,6 +480,43 @@ export function ToneHuntLab({ items }: { items: HuntItem[] }) {
   if (!item) return null;
   const right = answer === item.tone;
   const resolved = phase === "feedback";
+
+  const replay = () => {
+    if (phase === "listening") setReplays((r) => r + 1);
+    play(item, phase === "listening" ? begin : undefined);
+  };
+
+  // Arrastre del eco con Pointer Events (dedo y ratón), como en Emparejar. Un toque sin mover lo vuelve a oír.
+  const toneAt = (x: number, y: number): HuntTone | null => {
+    const tone = Number(document.elementFromPoint(x, y)?.closest<HTMLElement>("[data-tone]")?.dataset.tone);
+    return tone >= 1 && tone <= 4 ? (tone as HuntTone) : null;
+  };
+  const onEcoDown = (e: React.PointerEvent) => {
+    if (resolved) return;
+    dragStart.current = { x: e.clientX, y: e.clientY };
+    dragged.current = false;
+    e.currentTarget.setPointerCapture(e.pointerId);
+  };
+  const onEcoMove = (e: React.PointerEvent) => {
+    const start = dragStart.current;
+    if (!start) return;
+    if (!dragged.current && Math.hypot(e.clientX - start.x, e.clientY - start.y) < DRAG_THRESHOLD) return;
+    dragged.current = true;
+    setDrag({ x: e.clientX, y: e.clientY, over: toneAt(e.clientX, e.clientY) });
+  };
+  const onEcoUp = (e: React.PointerEvent) => {
+    const start = dragStart.current;
+    dragStart.current = null;
+    setDrag(null);
+    if (!start) return;
+    if (!dragged.current) return replay();
+    const tone = toneAt(e.clientX, e.clientY);
+    if (tone) respond(tone);
+  };
+  const onEcoCancel = () => {
+    dragStart.current = null;
+    setDrag(null);
+  };
 
   return (
     <main className="mx-auto flex w-full max-w-xl flex-1 flex-col gap-4 px-4 py-4">
@@ -485,8 +537,14 @@ export function ToneHuntLab({ items }: { items: HuntItem[] }) {
           {!resolved && <TimeRing key={index} ms={limit} running={phase === "playing"} />}
           <div
             ref={targetRef}
+            onPointerDown={onEcoDown}
+            onPointerMove={onEcoMove}
+            onPointerUp={onEcoUp}
+            onPointerCancel={onEcoCancel}
             className={cn(
               "relative z-10 flex size-full items-center justify-center border-2 bg-card transition-[border-radius,border-color] duration-300",
+              !resolved && "cursor-grab touch-none select-none",
+              drag && "opacity-40",
               !resolved && "rounded-full border-primary/60",
               resolved && "rounded-3xl",
               resolved && (right ? "border-rating-3" : "border-dashed border-muted-foreground"),
@@ -500,13 +558,14 @@ export function ToneHuntLab({ items }: { items: HuntItem[] }) {
           </div>
         </div>
         {resolved ? (
-          <p className="relative flex flex-col items-center">
+          <p className="relative flex w-full flex-col items-center">
             <ToneText pinyin={item.pinyin} colored className="text-3xl font-medium" />
             <span className={cn("text-sm font-medium", right ? "text-rating-3" : "text-foreground")}>
               {right
                 ? healed ? "¡Capturado! · +1 corazón" : "¡Capturado!"
                 : `${answer === "timeout" ? "Se acabó el tiempo" : "Se escapó"} · era el tono ${item.tone} (${NAME[item.tone]})`}
             </span>
+            <span className="h-5 max-w-full truncate text-sm leading-5 text-foreground/80">{item.meaning ?? "\u00a0"}</span>
           </p>
         ) : (
           <p className="relative flex flex-col items-center">
@@ -514,10 +573,11 @@ export function ToneHuntLab({ items }: { items: HuntItem[] }) {
             <span className="text-sm text-muted-foreground">
               {phase === "listening" ? `Tienes ${Math.round(limit / 1000)} s después de escuchar` : "Escucha y atrapa el tono"}
             </span>
+            <span className="h-5 text-sm leading-5 text-muted-foreground">Arrastra el eco a una curva, o tócala</span>
           </p>
         )}
         <div className="relative flex gap-2">
-          <Button variant="outline" size="sm" onClick={() => { if (phase === "listening") setReplays((r) => r + 1); play(item, phase === "listening" ? begin : undefined); }} aria-label="Oír otra vez"><Volume2 aria-hidden /> Oír otra vez</Button>
+          <Button variant="outline" size="sm" onClick={replay} aria-label="Oír otra vez"><Volume2 aria-hidden /> Oír otra vez</Button>
           <Button variant="ghost" size="sm" onClick={toggleMute} aria-pressed={muted} aria-label={muted ? "Activar sonido" : "Silenciar"}>
             {muted ? <VolumeX aria-hidden /> : <Volume2 aria-hidden />}
           </Button>
@@ -546,6 +606,7 @@ export function ToneHuntLab({ items }: { items: HuntItem[] }) {
             <button
               key={t}
               ref={(el) => { toneRefs.current[t] = el; }}
+              data-tone={t}
               type="button"
               disabled={resolved}
               onClick={() => respond(t)}
@@ -553,6 +614,7 @@ export function ToneHuntLab({ items }: { items: HuntItem[] }) {
               className={cn(
                 "relative flex flex-col items-center gap-1 rounded-2xl border-2 bg-card px-1 pt-6 pb-3 transition-colors sm:px-3 sm:py-4",
                 !resolved && "hover:bg-muted focus-visible:ring-3 focus-visible:ring-ring/50",
+                !resolved && drag?.over === t && "border-primary bg-muted ring-2 ring-primary/50",
                 resolved && isAnswer && "border-rating-3 bg-rating-3/20",
                 resolved && isPicked && !isAnswer && "border-foreground/60 bg-muted",
                 resolved && !isAnswer && !isPicked && "opacity-50",
@@ -568,6 +630,14 @@ export function ToneHuntLab({ items }: { items: HuntItem[] }) {
           );
         })}
       </div>
+
+      {drag && !resolved && (
+        <div aria-hidden className="pointer-events-none fixed z-50" style={{ left: drag.x, top: drag.y, transform: "translate(-50%, -50%)" }}>
+          <span className="flex size-16 items-center justify-center rounded-full border-2 border-primary bg-card shadow-lg">
+            {listenOnly ? <Volume2 className="size-7 text-primary" /> : <span lang="zh-Hans" className="font-hanzi text-3xl leading-none">{item.hanzi}</span>}
+          </span>
+        </div>
+      )}
 
       <Collection round={round} results={results} index={index} interactive={false} slotRef={(i, el) => { slotRefs.current[i] = el; }} />
     </main>
