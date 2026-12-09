@@ -1,4 +1,4 @@
-import { ArrowRight, Check, ChevronRight, Heart, MessageSquareQuote, Plus } from "lucide-react";
+import { ArrowRight, AudioLines, Check, ChevronRight, Heart, MessageSquareQuote, Paintbrush } from "lucide-react";
 import { getTranslations } from "next-intl/server";
 import { Suspense, type CSSProperties } from "react";
 import { Xiaomo } from "@/components/mascot";
@@ -29,6 +29,7 @@ const OCHRE = "var(--dim-voc)";
 const SAGE = "var(--dim-ctx)";
 const MAUVE = "var(--dim-fon)";
 const TERRACOTTA = "var(--dim-esc)";
+const NEUTRAL = "var(--gold)";
 
 function Bar({ done, doing, label, className }: { done: number; doing: number; label: string; className?: string }) {
   return (
@@ -215,19 +216,30 @@ async function Levels({ levels }: { levels: Promise<Loaded<LevelProgress[]>> }) 
   );
 }
 
-async function Foundation({ id, accentColor, glyph, title, hint, chapters }: { id: string; accentColor: string; glyph: string; title: string; hint: string; chapters: ChapterLink[] }) {
+/** Fila de un panel: icono en ficha, título, subtítulo y flecha. Es la pieza común de Fundamentos y Mi biblioteca. */
+function RowBody({ icon: Icon, accentColor, title, hint, end }: { icon: typeof Heart; accentColor: string; title: string; hint: string; end: React.ReactNode }) {
+  return (
+    <>
+      <span aria-hidden style={accent(accentColor)} className="learn-tile grid size-14 shrink-0 place-items-center rounded-2xl"><Icon className="size-7" /></span>
+      <span className="flex min-w-0 flex-1 flex-col">
+        <span className="font-display text-lg leading-snug font-semibold">{title}</span>
+        <span className="text-sm text-muted-foreground">{hint}</span>
+      </span>
+      {end}
+    </>
+  );
+}
+
+const rowBox = "rounded-2xl border border-border/70 bg-card/70";
+
+async function Foundation({ accentColor, icon, title, hint, chapters }: { accentColor: string; icon: typeof Heart; title: string; hint: string; chapters: ChapterLink[] }) {
   const t = await getTranslations("Learn");
   return (
-    <details style={accent(accentColor)} className="learn-panel group rounded-2xl" name="learn-foundations">
-      <summary className={cn("flex min-h-20 cursor-pointer list-none items-center gap-4 rounded-2xl p-4 [&::-webkit-details-marker]:hidden", focusRing)} aria-describedby={`${id}-hint`}>
-        <span lang="zh-Hans" aria-hidden className="learn-tile grid size-12 shrink-0 place-items-center rounded-xl font-hanzi text-2xl">{glyph}</span>
-        <span className="flex min-w-0 flex-1 flex-col">
-          <span className="font-display text-lg font-semibold">{title}</span>
-          <span id={`${id}-hint`} className="text-sm text-muted-foreground">{hint} · {t("readings", { n: chapters.length })}</span>
-        </span>
-        <Plus className="size-5 shrink-0 text-muted-foreground transition-transform group-open:rotate-45 motion-reduce:transition-none" aria-hidden />
+    <details style={accent(accentColor)} className={cn(rowBox, "group")} name="learn-foundations">
+      <summary className={cn("flex min-h-20 cursor-pointer list-none items-center gap-4 rounded-2xl p-3 [&::-webkit-details-marker]:hidden", focusRing)}>
+        <RowBody icon={icon} accentColor={accentColor} title={title} hint={`${hint} · ${t("readings", { n: chapters.length })}`} end={<ChevronRight className="size-5 shrink-0 text-[var(--a)] transition-transform group-open:rotate-90 motion-reduce:transition-none" aria-hidden />} />
       </summary>
-      <ol className="border-t border-border/70 px-2 pb-2">
+      <ol className="border-t border-border/70 px-2 py-2">
         {chapters.map((c, i) => (
           <li key={c.slug}>
             <Link href={`/aprende/${c.slug}`} className={cn("flex min-h-14 items-center gap-3 rounded-xl px-2 py-2 transition-colors hover:bg-[color-mix(in_srgb,var(--a)_10%,transparent)]", focusRing)}>
@@ -236,7 +248,6 @@ async function Foundation({ id, accentColor, glyph, title, hint, chapters }: { i
                 <span className="font-medium">{c.title}</span>
                 <span className="text-sm text-muted-foreground">{t("minutes", { n: c.minutes })}</span>
               </span>
-              <ChevronRight className="size-4 shrink-0 text-muted-foreground" aria-hidden />
             </Link>
           </li>
         ))}
@@ -251,35 +262,29 @@ export async function Foundations({ chapters }: { chapters: ChapterLink[] }) {
   const start = chapters.filter((c) => c.group === "start");
   const writing = chapters.filter((c) => c.group === "writing");
   return (
-    <section aria-labelledby="learn-foundations" className="space-y-4">
+    <section aria-labelledby="learn-foundations" style={accent(MAUVE)} className="learn-panel space-y-4 rounded-3xl p-5">
       <div>
         <h2 id="learn-foundations" className={sectionTitle}>{t("foundationsTitle")}</h2>
-        <p className="mt-1 text-muted-foreground">{t("foundationsHint")}</p>
+        <p className="mt-1 max-w-xs text-muted-foreground">{t("foundationsHint")}</p>
       </div>
       <div className="flex flex-col gap-3">
-        {start.length > 0 && <Foundation id="f-pinyin" accentColor={MAUVE} glyph="声" title={t("pinyinGroupTitle")} hint={t("pinyinGroupHint")} chapters={start} />}
-        {writing.length > 0 && <Foundation id="f-chars" accentColor={TERRACOTTA} glyph="字" title={t("charsGroupTitle")} hint={t("charsGroupHint")} chapters={writing} />}
+        {start.length > 0 && <Foundation accentColor={TERRACOTTA} icon={AudioLines} title={t("pinyinGroupTitle")} hint={t("pinyinGroupHint")} chapters={start} />}
+        {writing.length > 0 && <Foundation accentColor={OCHRE} icon={Paintbrush} title={t("charsGroupTitle")} hint={t("charsGroupHint")} chapters={writing} />}
       </div>
     </section>
   );
 }
 
-function LibraryCard({ icon: Icon, title, text, href, emptyHref, emptyLabel }: { icon: typeof Heart; title: string; text: string; href: string | null; emptyHref: string; emptyLabel: string }) {
-  const inner = (
-    <>
-      <Icon className="size-6 text-gold" aria-hidden />
-      <span className="mt-3 block font-display text-lg font-semibold">{title}</span>
-      <span className="mt-1 block text-sm text-muted-foreground">{text}</span>
-    </>
-  );
-  const box = "block h-full rounded-2xl border border-border bg-card p-4";
+function LibraryRow({ icon, title, text, href, emptyLabel }: { icon: typeof Heart; title: string; text: string; href: string | null; emptyLabel: string }) {
+  const chevron = <ChevronRight className="size-5 shrink-0 text-muted-foreground" aria-hidden />;
   return href ? (
-    <Link href={href} className={cn(box, "transition-colors hover:border-gold/60", focusRing)}>{inner}</Link>
+    <Link href={href} className={cn(rowBox, "flex min-h-20 items-center gap-4 p-3 transition-colors hover:border-gold/60", focusRing)}>
+      <RowBody icon={icon} accentColor={NEUTRAL} title={title} hint={text} end={chevron} />
+    </Link>
   ) : (
-    <div className={box}>
-      {inner}
-      <Link href={emptyHref} className={cn("mt-2 inline-block rounded-lg py-1 text-sm font-medium text-primary underline-offset-4 hover:underline", focusRing)}>{emptyLabel}</Link>
-    </div>
+    <Link href="#colecciones" className={cn(rowBox, "flex min-h-20 items-center gap-4 p-3 transition-colors hover:border-gold/60", focusRing)}>
+      <RowBody icon={icon} accentColor={NEUTRAL} title={title} hint={`${text} ${emptyLabel}`} end={chevron} />
+    </Link>
   );
 }
 
@@ -287,15 +292,15 @@ function LibraryCard({ icon: Icon, title, text, href, emptyHref, emptyLabel }: {
 async function Library({ saved }: { saved: Promise<Loaded<{ words: number; sentences: number }>> }) {
   const [t, res] = await Promise.all([getTranslations("Learn"), saved]);
   return (
-    <section aria-labelledby="learn-library" className="space-y-4">
+    <section aria-labelledby="learn-library" style={accent(NEUTRAL)} className="learn-panel space-y-4 rounded-3xl p-5">
       <div>
         <h2 id="learn-library" className={sectionTitle}>{t("libraryTitle")}</h2>
         <p className="mt-1 text-muted-foreground">{t("libraryHint")}</p>
       </div>
       {res.ok ? (
-        <div className="grid gap-3 sm:grid-cols-2">
-          <LibraryCard icon={Heart} title={t("favTitle")} text={res.data.words ? t("favCount", { n: res.data.words }) : t("favEmpty")} href={res.data.words ? "/estudiante?repaso=favoritas" : null} emptyHref="#colecciones" emptyLabel={t("favEmptyCta")} />
-          <LibraryCard icon={MessageSquareQuote} title={t("savedSentencesTitle")} text={res.data.sentences ? t("savedSentencesCount", { n: res.data.sentences }) : t("savedSentencesEmpty")} href={res.data.sentences ? "/estudiante/frases" : null} emptyHref="#colecciones" emptyLabel={t("favEmptyCta")} />
+        <div className="flex flex-col gap-3">
+          <LibraryRow icon={Heart} title={t("favTitle")} text={res.data.words ? t("favCount", { n: res.data.words }) : t("favEmpty")} href={res.data.words ? "/estudiante?repaso=favoritas" : null} emptyLabel={t("favEmptyCta")} />
+          <LibraryRow icon={MessageSquareQuote} title={t("savedSentencesTitle")} text={res.data.sentences ? t("savedSentencesCount", { n: res.data.sentences }) : t("savedSentencesEmpty")} href={res.data.sentences ? "/estudiante/frases" : null} emptyLabel={t("favEmptyCta")} />
         </div>
       ) : (
         <BlockError message={t("blockError")} retry={t("blockRetry")} />
@@ -312,9 +317,11 @@ export function StudentLearn({ themes, levels, saved, chapters }: { themes: Prom
       <Suspense fallback={<div className="grid grid-cols-2 gap-3 lg:grid-cols-3">{Array.from({ length: 4 }, (_, i) => <Skeleton key={i} className="h-40" />)}</div>}><Collections themes={themes} /></Suspense>
       <div className="grid items-start gap-10 lg:grid-cols-2 lg:gap-8">
         <Suspense fallback={<Skeleton className="h-72" />}><Levels levels={levels} /></Suspense>
-        <Foundations chapters={chapters} />
+        <div className="flex flex-col gap-10 lg:gap-8">
+          <Foundations chapters={chapters} />
+          <Suspense fallback={<Skeleton className="h-48" />}><Library saved={saved} /></Suspense>
+        </div>
       </div>
-      <Suspense fallback={<Skeleton className="h-28" />}><Library saved={saved} /></Suspense>
     </div>
   );
 }
