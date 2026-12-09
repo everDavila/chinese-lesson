@@ -602,6 +602,13 @@
           "pageN": "Page {n}"
         }
       },
+      "cazador-tonos": {
+        "title": "Tone hunter",
+        "summary": "A character plays and you must catch its tone before the bar runs out: three lives, shrinking time, and points for speed and streaks.",
+        "history": {
+          "start": "First pilot: rounds of 15 HSK 1–2 characters with the four tones evenly spread, a timer bar that shrinks with every hit, three lives, and points for speed and streaks. Keys 1–4. No database; the high score only lives in the browser."
+        }
+      },
       "emparejar": {
         "title": "Match hanzi and pinyin",
         "summary": "Drag or tap each hanzi tile into the slot of its pinyin, in batches of 6, graded on submit.",
