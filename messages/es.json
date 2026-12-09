@@ -602,6 +602,13 @@
           "pageN": "Página {n}"
         }
       },
+      "cazador-tonos": {
+        "title": "Cazador de tonos",
+        "summary": "Suena un carácter y hay que cazar su tono antes de que se acabe la barra: tres vidas, tiempo que se acorta y puntos por rapidez y racha.",
+        "history": {
+          "start": "Primer piloto: rondas de 15 caracteres de HSK 1–2 con los cuatro tonos repartidos por igual, barra de tiempo que se acorta con cada acierto, tres vidas y puntos por rapidez y racha. Teclas 1–4. Sin base de datos; solo guarda el récord en el navegador."
+        }
+      },
       "emparejar": {
         "title": "Emparejar hanzi y pinyin",
         "summary": "Arrastrar o tocar cada ficha de hanzi al hueco de su pinyin, en tandas de 6, con corrección al enviar.",
