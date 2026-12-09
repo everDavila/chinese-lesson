@@ -73,3 +73,23 @@ test("la ronda de repaso usa solo lo que se escapó y no repite", () => {
   const round = buildRound(escaped, 15, Math.random);
   assert.deepEqual(round.map((i) => i.hanzi).sort(), escaped.map((i) => i.hanzi).sort());
 });
+
+test("el contorno de cada tono sigue su curva", async () => {
+  const { toneContour } = await import("../../src/lib/tone-sound.ts");
+  const hz = (t: 1 | 2 | 3 | 4) => toneContour(t).map((p) => p.hz);
+  const [a1, b1] = hz(1);
+  assert.equal(a1, b1); // plano
+  const [a2, b2] = hz(2);
+  assert.ok(b2 > a2); // sube
+  const [a4, b4] = hz(4);
+  assert.ok(b4 < a4); // baja
+  const [a3, mid3, b3] = hz(3);
+  assert.ok(mid3 < a3 && b3 > mid3); // baja y sube
+  assert.ok(b3 > a3); // y acaba más alto de donde empezó
+  for (const t of [1, 2, 3, 4] as const) {
+    const pts = toneContour(t);
+    assert.equal(pts[0].at, 0);
+    assert.equal(pts[pts.length - 1].at, 1);
+    assert.ok(pts.every((p) => p.hz >= 150 && p.hz <= 300));
+  }
+});

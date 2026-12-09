@@ -73,11 +73,12 @@ export function buildRound(items: readonly HuntItem[], size: number, random: () 
   return shuffle(picked, random);
 }
 
-export const START_MS = 4500;
-export const MIN_MS = 2500;
+// El reloj corre desde que termina el audio, así que el tiempo es solo para decidir.
+export const START_MS = 6000;
+export const MIN_MS = 3500;
 const STEP_MS = 150;
 
-/** Tiempo para contestar: baja con cada acierto hasta un mínimo. */
+/** Tiempo para contestar después de oír: baja con cada acierto hasta un mínimo. */
 export const timeLimitMs = (hits: number) => Math.max(MIN_MS, START_MS - hits * STEP_MS);
 
 export const MAX_MULTIPLIER = 2;

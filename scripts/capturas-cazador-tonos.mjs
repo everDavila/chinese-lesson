@@ -11,7 +11,12 @@ async function open(withVoice, theme = "dark") {
   await ctx.addInitScript(([voice, theme]) => {
     localStorage.setItem("theme", theme);
     // Chromium sin interfaz no trae voces: se simula que hay una voz china (solo para ver el modo oído).
+    Object.defineProperty(SpeechSynthesisUtterance.prototype, "voice", { get: () => null, set() {} });
     window.speechSynthesis.getVoices = () => (voice ? [{ lang: "zh-CN", name: "simulada" }] : []);
+    // La voz simulada termina a los 700 ms, como una real.
+    let actual = null;
+    window.speechSynthesis.speak = (u) => { actual = u; setTimeout(() => { if (actual === u) { actual = null; u.onend?.(); } }, 700); };
+    window.speechSynthesis.cancel = () => { if (actual) { const u = actual; actual = null; setTimeout(() => u.onerror?.(), 0); } };
   }, [withVoice, theme]);
   const page = await ctx.newPage();
   await page.goto(`http://localhost:${port}/es/lab/cazador-tonos`, { waitUntil: "networkidle", timeout: 120_000 }).catch(() => {});
@@ -66,19 +71,21 @@ await page.context().close();
 page = await open(true);
 await shot(page, "20-inicio");
 await page.getByRole("button", { name: "Empezar" }).click();
-await page.waitForTimeout(500);
-await shot(page, "21-escucha");
+await page.waitForTimeout(400);
+await shot(page, "21-escucha"); // todavía suena: anillo completo y «Tienes N s después de escuchar»
+await page.waitForTimeout(1100);
+await shot(page, "27-corriendo"); // terminó el audio: el anillo ya se cierra
 const last = await tiles(page).nth(3).boundingBox();
 console.log("desborde:", await overflow(page), "| última casilla termina en y =", Math.round(last.y + last.height), "de 640");
 
 // 3) Perder las vidas: los fallos avanzan a mano con «Siguiente tono».
-for (let n = 0; n < 40; n++) {
+for (let n = 0; n < 150; n++) {
   if (await page.getByRole("button", { name: /Nueva ronda/ }).count()) break;
   const next = page.getByRole("button", { name: /Siguiente tono|Ver resultado/ });
   if (await next.count()) await next.click().catch(() => {});
   await page.waitForTimeout(400);
 }
-await page.getByRole("button", { name: "Nueva ronda" }).waitFor({ timeout: 10_000 });
+await page.getByRole("button", { name: "Nueva ronda" }).waitFor({ timeout: 15_000 });
 await shot(page, "24-final");
 console.log("botón de repaso:", await page.getByRole("button", { name: /Recuperar los que se escaparon/ }).count());
 console.log("desborde final:", await overflow(page));

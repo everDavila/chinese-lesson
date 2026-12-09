@@ -14,12 +14,17 @@ function savedRate(): number {
   return 0.8;
 }
 
-export function speakChinese(text: string, rate = savedRate()) {
+// `onEnd` se llama al terminar o si el audio falla o lo corta otra locución (el llamador decide si le sirve).
+export function speakChinese(text: string, rate = savedRate(), onEnd?: () => void) {
   if (typeof window === "undefined" || !("speechSynthesis" in window)) return;
   window.speechSynthesis.cancel();
   const utterance = new SpeechSynthesisUtterance(text);
   utterance.lang = "zh-CN";
   utterance.rate = rate;
+  if (onEnd) {
+    utterance.onend = onEnd;
+    utterance.onerror = onEnd;
+  }
   const voice = window.speechSynthesis.getVoices().find((v) => v.lang.startsWith("zh"));
   if (voice) utterance.voice = voice;
   window.speechSynthesis.speak(utterance);

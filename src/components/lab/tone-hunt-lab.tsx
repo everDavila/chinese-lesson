@@ -7,6 +7,7 @@ import { muteStore } from "@/components/student/ficha-estudio";
 import { ToneCurve } from "@/components/student/tone-curves";
 import { TONE_COLOR, ToneText } from "@/components/student/tone-text";
 import { chineseVoiceStore, speakChinese } from "@/lib/speech";
+import { playToneContour, soundPrefStore } from "@/lib/tone-sound";
 import {
   buildRound,
   HEAL_EVERY,
@@ -22,9 +23,11 @@ import {
 import { cn } from "@/lib/utils";
 
 // Piloto «Cazador de tonos»: suena un carácter y hay que cazar su tono antes de
-// que se cierre el anillo. El sonido es el objetivo: con voz china disponible y
-// sin silenciar, el carácter se esconde hasta responder (si no, se muestra, para
-// que el juego se pueda jugar). Al acertar, la curva elegida viaja al pulso y la
+// que se cierre el anillo, que solo corre DESPUÉS de oír (fase «listening»: se
+// espera a que termine el audio, con un tope por si el navegador no avisa).
+// El sonido es el objetivo: con voz china disponible y sin silenciar, el carácter
+// se esconde hasta responder. Sin voz china (o si se prefiere) suena un «sonido
+// de práctica»: la melodía del tono con WebAudio; entonces el carácter se muestra. Al acertar, la curva elegida viaja al pulso y la
 // ficha pasa a su casilla de la colección, que es también el progreso de la
 // ronda; al fallar se marca (con ✕, no solo con color), se dibuja la curva
 // correcta, la palabra suena otra vez y se avanza con «Siguiente tono». Cada tres
@@ -38,25 +41,32 @@ const NAME: Record<HuntTone, string> = { 1: "plano", 2: "sube", 3: "baja y sube"
 const BEST_KEY = "renshi:lab:cazador-tonos:mejor";
 /** Tras un acierto se avanza solo, lo justo para ver la captura. Al fallar no: hay que oír y leer. */
 const RIGHT_MS = 900;
+/** Si el audio no avisa que terminó (pasa en algunos navegadores), el reloj arranca igual. */
+const LISTEN_FALLBACK_MS = 3500;
 const RING = { r: 61, c: 2 * Math.PI * 61 };
 
-type Phase = "idle" | "playing" | "feedback" | "over";
+type Phase = "idle" | "listening" | "playing" | "feedback" | "over";
 type Mode = "normal" | "rescue";
 type Answer = HuntTone | "timeout";
 type Result = "hit" | "miss";
 
-/** Anillo que se cierra en `ms` alrededor del objetivo, con el pulso detrás; en los últimos 2 s el pulso se acelera. */
-function TimeRing({ ms }: { ms: number }) {
+/**
+ * Anillo alrededor del objetivo, con el pulso detrás. Mientras se escucha
+ * (`running` falso) está completo y quieto; al empezar el reloj se cierra en `ms`,
+ * y en los últimos 2 s el pulso se acelera.
+ */
+function TimeRing({ ms, running }: { ms: number; running: boolean }) {
   const [go, setGo] = useState(false);
   const [urgent, setUrgent] = useState(false);
   useEffect(() => {
+    if (!running) return;
     const frame = requestAnimationFrame(() => setGo(true));
     const timer = setTimeout(() => setUrgent(true), Math.max(0, ms - 2000));
     return () => {
       cancelAnimationFrame(frame);
       clearTimeout(timer);
     };
-  }, [ms]);
+  }, [ms, running]);
   return (
     <>
       <span className="pointer-events-none absolute inset-2 rounded-full bg-primary/25 motion-safe:animate-ping" style={{ animationDuration: urgent ? "450ms" : undefined }} aria-hidden />
@@ -86,10 +96,10 @@ function Lives({ lives }: { lives: number }) {
 }
 
 /** Una ficha con su pinyin en el color de su tono; al tocarla suena. */
-function Chip({ item }: { item: HuntItem }) {
+function Chip({ item, onPlay }: { item: HuntItem; onPlay: (item: HuntItem) => void }) {
   return (
     <li>
-      <button type="button" onClick={() => speakChinese(item.hanzi)} className="flex flex-col items-center rounded-lg px-2 py-1 hover:bg-muted" aria-label={`Oír ${item.pinyin}`}>
+      <button type="button" onClick={() => onPlay(item)} className="flex flex-col items-center rounded-lg px-2 py-1 hover:bg-muted" aria-label={`Oír ${item.pinyin}`}>
         <span lang="zh-Hans" className="font-hanzi text-3xl">{item.hanzi}</span>
         <ToneText pinyin={item.pinyin} colored className="text-sm" />
       </button>
@@ -107,12 +117,14 @@ function Collection({
   results,
   index,
   interactive,
+  onPlay,
   slotRef,
 }: {
   round: HuntItem[];
   results: (Result | undefined)[];
   index: number;
   interactive: boolean;
+  onPlay?: (item: HuntItem) => void;
   slotRef?: (i: number, el: HTMLElement | null) => void;
 }) {
   const hits = results.filter((r) => r === "hit").length;
@@ -149,7 +161,7 @@ function Collection({
           return (
             <li key={r.hanzi} ref={(el) => slotRef?.(i, el)}>
               {interactive && result ? (
-                <button type="button" onClick={() => speakChinese(r.hanzi)} className={cn(cls, "w-full hover:bg-muted")} aria-label={`Oír ${r.pinyin}${result === "miss" ? " (se escapó)" : ""}`}>
+                <button type="button" onClick={() => onPlay?.(r)} className={cn(cls, "w-full hover:bg-muted")} aria-label={`Oír ${r.pinyin}${result === "miss" ? " (se escapó)" : ""}`}>
                   {body}
                 </button>
               ) : (
@@ -185,12 +197,35 @@ export function ToneHuntLab({ items }: { items: HuntItem[] }) {
   const toneRefs = useRef<Partial<Record<HuntTone, HTMLButtonElement | null>>>({});
   const muted = useSyncExternalStore(muteStore.subscribe, muteStore.snapshot, muteStore.serverSnapshot);
   const hasVoice = useSyncExternalStore(chineseVoiceStore.subscribe, chineseVoiceStore.snapshot, chineseVoiceStore.serverSnapshot);
-  // Solo el oído decide cuando suena de verdad; en silencio o sin voz china, el carácter queda a la vista.
-  const listenOnly = hasVoice && !muted;
+  const pref = useSyncExternalStore(soundPrefStore.subscribe, soundPrefStore.snapshot, soundPrefStore.serverSnapshot);
+  // «auto»: la voz del dispositivo si hay voz china; si no, el sonido de práctica.
+  const practice = pref === "practica" || (pref === "auto" && !hasVoice);
+  // Solo el oído decide cuando suena la voz de verdad; con el sonido de práctica o en silencio, el carácter queda a la vista.
+  const listenOnly = !practice && hasVoice && !muted;
+  const playId = useRef(0);
+  // Cuántas veces se repitió el audio durante la escucha: cada una reinicia el tope de espera.
+  const [replays, setReplays] = useState(0);
 
   const item = round[index] as HuntItem | undefined;
   const hits = results.filter((r) => r === "hit").length;
   const limit = timeLimitMs(hits);
+
+  /**
+   * Suena la palabra (voz o sonido de práctica). `onDone` solo se llama si nadie
+   * pidió otro sonido después: cortar un audio dispara su `onend`, y ese aviso
+   * viejo no debe arrancar el reloj de la pregunta siguiente.
+   */
+  const play = useCallback(
+    (it: HuntItem, onDone?: () => void) => {
+      const id = ++playId.current;
+      const done = () => {
+        if (id === playId.current) onDone?.();
+      };
+      if (practice) void playToneContour(it.tone).then(done);
+      else speakChinese(it.hanzi, undefined, done);
+    },
+    [practice],
+  );
 
   const finish = useCallback((finalScore: number, finalMode: Mode) => {
     if (finalMode === "normal") {
@@ -206,7 +241,7 @@ export function ToneHuntLab({ items }: { items: HuntItem[] }) {
 
   const respond = useCallback(
     (given: Answer) => {
-      if (phase !== "playing" || !item) return;
+      if ((phase !== "playing" && phase !== "listening") || !item) return;
       const right = given === item.tone;
       setAnswer(given);
       setPhase("feedback");
@@ -216,7 +251,8 @@ export function ToneHuntLab({ items }: { items: HuntItem[] }) {
         return next;
       });
       if (right) {
-        const remaining = limit - (performance.now() - shownAt.current);
+        // Si se contesta antes de que acabe el audio, el reloj no había empezado: tiempo completo.
+        const remaining = phase === "listening" ? limit : limit - (performance.now() - shownAt.current);
         const lifeAfter = nextLives(lives, streak + 1);
         setScore((s) => s + pointsFor(remaining, limit, streak));
         setStreak(streak + 1);
@@ -239,8 +275,8 @@ export function ToneHuntLab({ items }: { items: HuntItem[] }) {
     setIndex(index + 1);
     setAnswer(null);
     setHealed(false);
-    setPhase("playing");
-  }, [phase, lives, index, round.length, score, mode, finish]);
+    setPhase(muted ? "playing" : "listening");
+  }, [phase, lives, index, round.length, score, mode, muted, finish]);
 
   // Se acaba el tiempo: cuenta como fallo.
   useEffect(() => {
@@ -256,14 +292,27 @@ export function ToneHuntLab({ items }: { items: HuntItem[] }) {
     return () => clearTimeout(timer);
   }, [phase, item, answer, advance]);
 
-  // Al aparecer el carácter suena solo y arranca el reloj de puntos.
+  /** Termina la escucha y arranca el reloj. */
+  const begin = useCallback(() => setPhase((p) => (p === "listening" ? "playing" : p)), []);
+
+  // Al aparecer el carácter suena solo; el reloj arranca cuando termina el audio.
   useEffect(() => {
-    if (phase !== "playing" || !item) return;
-    shownAt.current = performance.now();
-    if (muted) return;
-    const timer = setTimeout(() => speakChinese(item.hanzi), 120);
-    return () => clearTimeout(timer);
-  }, [phase, index, item, muted]);
+    if (phase !== "listening" || !item) return;
+    const first = setTimeout(() => play(item, begin), 120);
+    return () => clearTimeout(first);
+  }, [phase, index, item, play, begin]);
+
+  // Si el navegador no avisa que el audio terminó (pasa en algunos), el reloj arranca a los 3,5 s.
+  useEffect(() => {
+    if (phase !== "listening") return;
+    const fallback = setTimeout(begin, LISTEN_FALLBACK_MS);
+    return () => clearTimeout(fallback);
+  }, [phase, index, replays, begin]);
+
+  // El reloj de puntos corre desde que empieza el tiempo de respuesta.
+  useEffect(() => {
+    if (phase === "playing") shownAt.current = performance.now();
+  }, [phase, index]);
 
   // Animaciones de la corrección (Web Animations: se cancelan solas al pasar a la siguiente).
   // Acierto: la curva elegida viaja al pulso y la ficha pasa a su casilla, donde el carácter aparece al llegar.
@@ -312,20 +361,20 @@ export function ToneHuntLab({ items }: { items: HuntItem[] }) {
         animations.push(path.animate([{ strokeDasharray: length, strokeDashoffset: length }, { strokeDasharray: length, strokeDashoffset: 0 }], { duration: 650, delay: 250, easing: "ease-out", fill: "backwards" }));
       }
       // Que se oiga lo que se escapó, mientras la curva sube.
-      if (!muted) timer = setTimeout(() => speakChinese(item.hanzi), 350);
+      if (!muted) timer = setTimeout(() => play(item), 350);
     }
     return () => {
       animations.forEach((a) => a.cancel());
       clearTimeout(timer);
     };
-  }, [phase, item, answer, muted, index]);
+  }, [phase, item, answer, muted, index, play]);
 
   // Teclas: 1–4 para elegir; →/Intro para seguir tras un fallo.
   useEffect(() => {
-    if (phase !== "playing" && phase !== "feedback") return;
+    if (phase !== "playing" && phase !== "listening" && phase !== "feedback") return;
     const onKey = (e: KeyboardEvent) => {
       if (e.ctrlKey || e.metaKey || e.altKey) return;
-      if (phase === "playing") {
+      if (phase !== "feedback") {
         const tone = Number(e.key);
         if (tone >= 1 && tone <= 4) respond(tone as HuntTone);
       } else if (e.key === "ArrowRight" || (e.key === "Enter" && document.activeElement === document.body)) {
@@ -348,7 +397,7 @@ export function ToneHuntLab({ items }: { items: HuntItem[] }) {
     setHealed(false);
     setResults([]);
     setBest(null);
-    setPhase("playing");
+    setPhase(muted ? "playing" : "listening");
   };
 
   const toggleMute = () => {
@@ -361,7 +410,7 @@ export function ToneHuntLab({ items }: { items: HuntItem[] }) {
       <main className="mx-auto flex w-full max-w-xl flex-1 flex-col items-center gap-6 px-4 py-10 text-center">
         <h1 className="font-hanzi text-4xl font-semibold">Cazador de tonos</h1>
         <p className="text-muted-foreground">
-          Escucha el carácter y atrapa su tono antes de que se cierre el anillo. Con sonido, el carácter se revela al responder. Cada acierto acorta el tiempo y cada fallo cuesta una de tus {LIVES} vidas; cada {HEAL_EVERY} aciertos seguidos te devuelven una.
+          Escucha el carácter y atrapa su tono: el anillo se cierra cuando termina el sonido, no antes. Con voz china, el carácter se revela al responder; si no la hay, suena un tono de práctica. Cada acierto acorta el tiempo y cada fallo cuesta una de tus {LIVES} vidas; cada {HEAL_EVERY} aciertos seguidos te devuelven una.
         </p>
         <ul className="flex gap-4" aria-label="Los cuatro tonos">
           {HUNT_TONES.map((t) => (
@@ -398,14 +447,14 @@ export function ToneHuntLab({ items }: { items: HuntItem[] }) {
           <Button size="lg" variant={escaped.length > 0 ? "outline" : "default"} onClick={() => start(items, "normal")}><RotateCcw aria-hidden /> Nueva ronda</Button>
         </div>
         <div className="w-full text-left">
-          <Collection round={round} results={results} index={-1} interactive />
+          <Collection round={round} results={results} index={-1} interactive onPlay={play} />
           <p className="mt-2 text-xs text-muted-foreground">Toca una casilla para volver a oírla.</p>
         </div>
         {escaped.length > 0 && (
           <section className="flex flex-col items-center gap-2">
             <h2 className="text-sm font-medium text-muted-foreground">Se escaparon</h2>
             <ul className="flex flex-wrap justify-center gap-x-4 gap-y-2">
-              {escaped.map((m) => <Chip key={m.hanzi} item={m} />)}
+              {escaped.map((m) => <Chip key={m.hanzi} item={m} onPlay={play} />)}
             </ul>
           </section>
         )}
@@ -433,7 +482,7 @@ export function ToneHuntLab({ items }: { items: HuntItem[] }) {
         <span className="pointer-events-none absolute inset-0 rounded-3xl border border-border bg-[radial-gradient(circle_at_50%_30%,color-mix(in_oklab,var(--color-primary)_16%,transparent),transparent_65%)]" aria-hidden />
         <span className="pointer-events-none absolute inset-0 rounded-3xl text-foreground/10 [background-image:radial-gradient(currentColor_1px,transparent_1px)] [background-size:14px_14px] [mask-image:radial-gradient(circle_at_50%_30%,transparent_28%,black_90%)]" aria-hidden />
         <div className="relative size-32 p-2">
-          {!resolved && <TimeRing key={index} ms={limit} />}
+          {!resolved && <TimeRing key={index} ms={limit} running={phase === "playing"} />}
           <div
             ref={targetRef}
             className={cn(
@@ -462,11 +511,13 @@ export function ToneHuntLab({ items }: { items: HuntItem[] }) {
         ) : (
           <p className="relative flex flex-col items-center">
             <span lang="zh-Latn" className="text-3xl font-medium text-muted-foreground">{item.syllable}</span>
-            <span className="text-sm text-muted-foreground">Escucha y atrapa el tono</span>
+            <span className="text-sm text-muted-foreground">
+              {phase === "listening" ? `Tienes ${Math.round(limit / 1000)} s después de escuchar` : "Escucha y atrapa el tono"}
+            </span>
           </p>
         )}
         <div className="relative flex gap-2">
-          <Button variant="outline" size="sm" onClick={() => speakChinese(item.hanzi)} aria-label="Oír otra vez"><Volume2 aria-hidden /> Oír otra vez</Button>
+          <Button variant="outline" size="sm" onClick={() => { if (phase === "listening") setReplays((r) => r + 1); play(item, phase === "listening" ? begin : undefined); }} aria-label="Oír otra vez"><Volume2 aria-hidden /> Oír otra vez</Button>
           <Button variant="ghost" size="sm" onClick={toggleMute} aria-pressed={muted} aria-label={muted ? "Activar sonido" : "Silenciar"}>
             {muted ? <VolumeX aria-hidden /> : <Volume2 aria-hidden />}
           </Button>
@@ -474,6 +525,17 @@ export function ToneHuntLab({ items }: { items: HuntItem[] }) {
             <Button size="sm" onClick={advance} autoFocus>{lives <= 0 || index === round.length - 1 ? "Ver resultado" : "Siguiente tono →"}</Button>
           )}
         </div>
+        <p className="relative text-xs text-muted-foreground">
+          {practice ? (
+            hasVoice ? (
+              <>Sonido de práctica · <button type="button" onClick={() => soundPrefStore.set("voz")} className="inline-flex min-h-6 items-center underline underline-offset-2">Usar la voz del dispositivo</button></>
+            ) : (
+              "Sin voz china: suena un tono de práctica"
+            )
+          ) : (
+            <>Audio · voz del dispositivo · <button type="button" onClick={() => soundPrefStore.set("practica")} className="inline-flex min-h-6 items-center underline underline-offset-2">Usar sonido de práctica</button></>
+          )}
+        </p>
       </section>
 
       <div className="grid grid-cols-4 gap-2 sm:gap-3" role="group" aria-label="Tono">
