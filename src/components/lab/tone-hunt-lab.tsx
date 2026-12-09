@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from "react";
-import { Heart, RotateCcw, Volume2, VolumeX } from "lucide-react";
+import { Check, Heart, RotateCcw, Volume2, VolumeX, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { muteStore } from "@/components/student/ficha-estudio";
 import { ToneCurve } from "@/components/student/tone-curves";
@@ -22,39 +22,56 @@ import {
 import { cn } from "@/lib/utils";
 
 // Piloto «Cazador de tonos»: suena un carácter y hay que cazar su tono antes de
-// que se acabe la barra. El sonido es el objetivo: con voz china disponible y
+// que se cierre el anillo. El sonido es el objetivo: con voz china disponible y
 // sin silenciar, el carácter se esconde hasta responder (si no, se muestra, para
 // que el juego se pueda jugar). Al acertar, la curva elegida viaja al pulso y la
-// ficha con el carácter pasa a la colección de la ronda; al fallar se marca la
-// elegida, se dibuja la correcta y la palabra suena otra vez. Cada tres aciertos
-// seguidos se recupera un corazón. Lo que se escapa se puede repasar en una
-// ronda corta. Individual, sin base de datos; solo guarda el mejor puntaje de las
-// rondas normales en este navegador. Todo en español, como los otros pilotos.
+// ficha pasa a su casilla de la colección, que es también el progreso de la
+// ronda; al fallar se marca (con ✕, no solo con color), se dibuja la curva
+// correcta, la palabra suena otra vez y se avanza con «Siguiente tono». Cada tres
+// aciertos seguidos se recupera un corazón. Lo que se escapa se repasa en una
+// ronda corta. Los puntos son secundarios. Individual, sin base de datos; solo
+// guarda el mejor puntaje de las rondas normales en este navegador.
+// Color: el rojo/salmón y el verde ya son colores de tono, así que el acierto y
+// el fallo se distinguen además por forma (✓ y ✕, borde sólido o discontinuo).
 
 const NAME: Record<HuntTone, string> = { 1: "plano", 2: "sube", 3: "baja y sube", 4: "baja" };
 const BEST_KEY = "renshi:lab:cazador-tonos:mejor";
-// Lo justo para ver la animación de captura (acierto) o leer la corrección (fallo).
-const FEEDBACK_MS = { right: 900, wrong: 1600 } as const;
+/** Tras un acierto se avanza solo, lo justo para ver la captura. Al fallar no: hay que oír y leer. */
+const RIGHT_MS = 900;
+const RING = { r: 61, c: 2 * Math.PI * 61 };
 
 type Phase = "idle" | "playing" | "feedback" | "over";
 type Mode = "normal" | "rescue";
 type Answer = HuntTone | "timeout";
 type Result = "hit" | "miss";
 
-/** Barra que se vacía en `ms`. Se remonta con `key` en cada pregunta. */
-function TimeBar({ ms }: { ms: number }) {
+/** Anillo que se cierra en `ms` alrededor del objetivo, con el pulso detrás; en los últimos 2 s el pulso se acelera. */
+function TimeRing({ ms }: { ms: number }) {
   const [go, setGo] = useState(false);
+  const [urgent, setUrgent] = useState(false);
   useEffect(() => {
     const frame = requestAnimationFrame(() => setGo(true));
-    return () => cancelAnimationFrame(frame);
-  }, []);
+    const timer = setTimeout(() => setUrgent(true), Math.max(0, ms - 2000));
+    return () => {
+      cancelAnimationFrame(frame);
+      clearTimeout(timer);
+    };
+  }, [ms]);
   return (
-    <div className="h-3 w-full overflow-hidden rounded-full bg-muted" role="presentation">
-      <div
-        className="h-full origin-left rounded-full bg-keyword-text"
-        style={{ transform: `scaleX(${go ? 0 : 1})`, transition: go ? `transform ${ms}ms linear` : "none" }}
-      />
-    </div>
+    <>
+      <span className="pointer-events-none absolute inset-2 rounded-full bg-primary/25 motion-safe:animate-ping" style={{ animationDuration: urgent ? "450ms" : undefined }} aria-hidden />
+      <svg viewBox="0 0 128 128" className="pointer-events-none absolute inset-0 size-full -rotate-90" fill="none" strokeWidth="5" strokeLinecap="round" aria-hidden>
+        <circle cx="64" cy="64" r={RING.r} className="stroke-muted" />
+        <circle
+          cx="64"
+          cy="64"
+          r={RING.r}
+          className="stroke-primary"
+          strokeDasharray={RING.c}
+          style={{ strokeDashoffset: go ? RING.c : 0, transition: go ? `stroke-dashoffset ${ms}ms linear` : "none" }}
+        />
+      </svg>
+    </>
   );
 }
 
@@ -68,7 +85,7 @@ function Lives({ lives }: { lives: number }) {
   );
 }
 
-/** Una ficha de la colección: el carácter con su pinyin en el color de su tono; al tocarla suena. */
+/** Una ficha con su pinyin en el color de su tono; al tocarla suena. */
 function Chip({ item }: { item: HuntItem }) {
   return (
     <li>
@@ -77,6 +94,74 @@ function Chip({ item }: { item: HuntItem }) {
         <ToneText pinyin={item.pinyin} colored className="text-sm" />
       </button>
     </li>
+  );
+}
+
+/**
+ * La colección de la ronda, que es también su progreso: una casilla por palabra.
+ * Acertada: el carácter con el color de su tono. Escapada: ✕. En el cierre
+ * (`interactive`) cada casilla suena al tocarla y las escapadas muestran su carácter.
+ */
+function Collection({
+  round,
+  results,
+  index,
+  interactive,
+  slotRef,
+}: {
+  round: HuntItem[];
+  results: (Result | undefined)[];
+  index: number;
+  interactive: boolean;
+  slotRef?: (i: number, el: HTMLElement | null) => void;
+}) {
+  const hits = results.filter((r) => r === "hit").length;
+  return (
+    <section className="flex flex-col gap-2" aria-label="Tu colección">
+      <div className="flex items-baseline justify-between text-sm">
+        <h2 className="font-medium">Tu colección</h2>
+        <p className="text-muted-foreground tabular-nums">{hits} de {round.length} capturados</p>
+      </div>
+      <ul className="grid grid-cols-8 gap-1.5 sm:grid-cols-[repeat(15,minmax(0,1fr))]">
+        {round.map((r, i) => {
+          const result = results[i];
+          const body =
+            result === "hit" ? (
+              <span lang="zh-Hans" className={cn("font-hanzi text-lg leading-none", TONE_COLOR[r.tone])}>{r.hanzi}</span>
+            ) : result === "miss" ? (
+              interactive ? (
+                <>
+                  <span lang="zh-Hans" className="font-hanzi text-lg leading-none text-muted-foreground">{r.hanzi}</span>
+                  <X className="absolute -top-1 -right-1 size-3.5 rounded-full bg-background text-foreground" aria-hidden />
+                </>
+              ) : (
+                <X className="size-4 text-muted-foreground" aria-hidden />
+              )
+            ) : (
+              <span className="size-1 rounded-full bg-muted-foreground/40" aria-hidden />
+            );
+          const cls = cn(
+            "relative flex aspect-square items-center justify-center rounded-lg border",
+            result === "hit" ? "border-border bg-card" : "border-dashed border-muted-foreground/40",
+            result === "miss" && "bg-muted/40",
+            i === index && !result && !interactive && "border-solid border-primary ring-2 ring-primary/40",
+          );
+          return (
+            <li key={r.hanzi} ref={(el) => slotRef?.(i, el)}>
+              {interactive && result ? (
+                <button type="button" onClick={() => speakChinese(r.hanzi)} className={cn(cls, "w-full hover:bg-muted")} aria-label={`Oír ${r.pinyin}${result === "miss" ? " (se escapó)" : ""}`}>
+                  {body}
+                </button>
+              ) : (
+                <span className={cn(cls, "w-full")} aria-label={result === "hit" ? "Capturado" : result === "miss" ? "Se escapó" : undefined}>
+                  {body}
+                </span>
+              )}
+            </li>
+          );
+        })}
+      </ul>
+    </section>
   );
 }
 
@@ -96,7 +181,7 @@ export function ToneHuntLab({ items }: { items: HuntItem[] }) {
   const [best, setBest] = useState<{ score: number; isNew: boolean } | null>(null);
   const shownAt = useRef(0);
   const targetRef = useRef<HTMLDivElement>(null);
-  const dotRefs = useRef<(HTMLSpanElement | null)[]>([]);
+  const slotRefs = useRef<(HTMLElement | null)[]>([]);
   const toneRefs = useRef<Partial<Record<HuntTone, HTMLButtonElement | null>>>({});
   const muted = useSyncExternalStore(muteStore.subscribe, muteStore.snapshot, muteStore.serverSnapshot);
   const hasVoice = useSyncExternalStore(chineseVoiceStore.subscribe, chineseVoiceStore.snapshot, chineseVoiceStore.serverSnapshot);
@@ -147,6 +232,16 @@ export function ToneHuntLab({ items }: { items: HuntItem[] }) {
     [phase, item, index, limit, lives, streak],
   );
 
+  /** Pasa a la siguiente palabra, o al resultado si se acabaron las vidas o las palabras. */
+  const advance = useCallback(() => {
+    if (phase !== "feedback") return;
+    if (lives <= 0 || index === round.length - 1) return finish(score, mode);
+    setIndex(index + 1);
+    setAnswer(null);
+    setHealed(false);
+    setPhase("playing");
+  }, [phase, lives, index, round.length, score, mode, finish]);
+
   // Se acaba el tiempo: cuenta como fallo.
   useEffect(() => {
     if (phase !== "playing") return;
@@ -154,18 +249,12 @@ export function ToneHuntLab({ items }: { items: HuntItem[] }) {
     return () => clearTimeout(timer);
   }, [phase, index, limit, respond]);
 
-  // Tras mostrar el resultado, sigue la siguiente o termina.
+  // Un acierto avanza solo; un fallo espera a «Siguiente tono».
   useEffect(() => {
-    if (phase !== "feedback" || !item) return;
-    const timer = setTimeout(() => {
-      if (lives <= 0 || index === round.length - 1) return finish(score, mode);
-      setIndex(index + 1);
-      setAnswer(null);
-      setHealed(false);
-      setPhase("playing");
-    }, answer === item.tone ? FEEDBACK_MS.right : FEEDBACK_MS.wrong);
+    if (phase !== "feedback" || !item || answer !== item.tone) return;
+    const timer = setTimeout(advance, RIGHT_MS);
     return () => clearTimeout(timer);
-  }, [phase, item, answer, lives, index, round.length, score, mode, finish]);
+  }, [phase, item, answer, advance]);
 
   // Al aparecer el carácter suena solo y arranca el reloj de puntos.
   useEffect(() => {
@@ -177,7 +266,7 @@ export function ToneHuntLab({ items }: { items: HuntItem[] }) {
   }, [phase, index, item, muted]);
 
   // Animaciones de la corrección (Web Animations: se cancelan solas al pasar a la siguiente).
-  // Acierto: la curva elegida viaja al pulso y la ficha con el carácter pasa a su punto de la colección.
+  // Acierto: la curva elegida viaja al pulso y la ficha pasa a su casilla, donde el carácter aparece al llegar.
   // Fallo: se dibuja la curva correcta y la palabra suena otra vez. Con movimiento reducido no hay animación.
   useEffect(() => {
     if (phase !== "feedback" || !item || answer === null) return;
@@ -190,8 +279,8 @@ export function ToneHuntLab({ items }: { items: HuntItem[] }) {
     };
     const target = targetRef.current;
     if (answer === item.tone) {
-      const curve = toneRefs.current[answer]?.querySelector("svg");
-      const dot = dotRefs.current[index];
+      const curve = toneRefs.current[answer]?.querySelector("[data-curve] svg");
+      const slot = slotRefs.current[index];
       if (!reduce && target && curve) {
         const from = center(curve);
         const to = center(target);
@@ -202,19 +291,22 @@ export function ToneHuntLab({ items }: { items: HuntItem[] }) {
           ),
         );
       }
-      if (!reduce && target && dot) {
+      if (!reduce && target && slot) {
         const from = center(target);
-        const to = center(dot);
+        const to = center(slot);
+        // Si la casilla queda bajo el borde de la pantalla, la ficha se encoge hacia el borde en vez de salirse.
+        const toY = Math.min(to.y, window.innerHeight - 24);
         animations.push(
           target.animate(
-            [{ transform: "translate(0,0) scale(1)", opacity: 1 }, { transform: `translate(${to.x - from.x}px,${to.y - from.y}px) scale(0.1)`, opacity: 0.8 }],
+            [{ transform: "translate(0,0) scale(1)", opacity: 1 }, { transform: `translate(${to.x - from.x}px,${toY - from.y}px) scale(0.12)`, opacity: 0.8 }],
             { duration: 420, delay: 400, easing: "ease-in", fill: "forwards" },
           ),
-          dot.animate([{ transform: "scale(1)" }, { transform: "scale(2)" }, { transform: "scale(1)" }], { duration: 260, delay: 780 }),
+          // El carácter ya está en la casilla, pero no se ve hasta que la ficha llega.
+          slot.animate([{ opacity: 0, transform: "scale(1)" }, { opacity: 1, transform: "scale(1.35)" }, { opacity: 1, transform: "scale(1)" }], { duration: 300, delay: 780, easing: "ease-out", fill: "backwards" }),
         );
       }
     } else {
-      const path = toneRefs.current[item.tone]?.querySelector("path");
+      const path = toneRefs.current[item.tone]?.querySelector<SVGPathElement>("[data-curve] path");
       if (!reduce && path) {
         const length = path.getTotalLength();
         animations.push(path.animate([{ strokeDasharray: length, strokeDashoffset: length }, { strokeDasharray: length, strokeDashoffset: 0 }], { duration: 650, delay: 250, easing: "ease-out", fill: "backwards" }));
@@ -228,17 +320,21 @@ export function ToneHuntLab({ items }: { items: HuntItem[] }) {
     };
   }, [phase, item, answer, muted, index]);
 
-  // Teclas 1–4.
+  // Teclas: 1–4 para elegir; →/Intro para seguir tras un fallo.
   useEffect(() => {
-    if (phase !== "playing") return;
+    if (phase !== "playing" && phase !== "feedback") return;
     const onKey = (e: KeyboardEvent) => {
       if (e.ctrlKey || e.metaKey || e.altKey) return;
-      const tone = Number(e.key);
-      if (tone >= 1 && tone <= 4) respond(tone as HuntTone);
+      if (phase === "playing") {
+        const tone = Number(e.key);
+        if (tone >= 1 && tone <= 4) respond(tone as HuntTone);
+      } else if (e.key === "ArrowRight" || (e.key === "Enter" && document.activeElement === document.body)) {
+        if (answer !== item?.tone) advance();
+      }
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [phase, respond]);
+  }, [phase, respond, advance, answer, item]);
 
   const start = (pool: HuntItem[], nextMode: Mode) => {
     setRound(buildRound(pool, ROUND_SIZE, Math.random));
@@ -263,15 +359,15 @@ export function ToneHuntLab({ items }: { items: HuntItem[] }) {
   if (phase === "idle") {
     return (
       <main className="mx-auto flex w-full max-w-xl flex-1 flex-col items-center gap-6 px-4 py-10 text-center">
-        <h1 className="text-3xl font-semibold">Cazador de tonos</h1>
+        <h1 className="font-hanzi text-4xl font-semibold">Cazador de tonos</h1>
         <p className="text-muted-foreground">
-          Escucha el carácter y atrapa su tono antes de que se acabe la barra. Con sonido, el carácter se revela al responder. Cada acierto acorta el tiempo y cada fallo cuesta una de tus {LIVES} vidas; cada {HEAL_EVERY} aciertos seguidos te devuelven una.
+          Escucha el carácter y atrapa su tono antes de que se cierre el anillo. Con sonido, el carácter se revela al responder. Cada acierto acorta el tiempo y cada fallo cuesta una de tus {LIVES} vidas; cada {HEAL_EVERY} aciertos seguidos te devuelven una.
         </p>
         <ul className="flex gap-4" aria-label="Los cuatro tonos">
           {HUNT_TONES.map((t) => (
             <li key={t} className={cn("flex flex-col items-center gap-1 text-sm", TONE_COLOR[t])}>
               <ToneCurve tone={t} className="h-8 w-10" />
-              <span className="text-muted-foreground">{NAME[t]}</span>
+              <span className="text-foreground/80">{NAME[t]}</span>
             </li>
           ))}
         </ul>
@@ -283,25 +379,28 @@ export function ToneHuntLab({ items }: { items: HuntItem[] }) {
 
   if (phase === "over") {
     const cleared = lives > 0;
-    const captured = round.filter((_, i) => results[i] === "hit");
     const escaped = round.filter((_, i) => results[i] === "miss");
     const rescue = mode === "rescue";
     return (
-      <main className="mx-auto flex w-full max-w-xl flex-1 flex-col items-center gap-6 px-4 py-10 text-center">
-        <h1 className="text-3xl font-semibold">{cleared ? (rescue ? "¡Repaso completo!" : "¡Ronda completa!") : "Te quedaste sin vidas"}</h1>
-        <p className="text-5xl font-semibold tabular-nums" aria-label={`${score} puntos`}>{score}</p>
-        <p className="text-muted-foreground">
-          {hits} de {round.length} cazados · mejor racha {bestStreak}
-          {best?.isNew ? " · ¡nuevo récord en este navegador!" : best ? ` · récord ${best.score}` : ""}
-        </p>
-        {captured.length > 0 && (
-          <section className="flex flex-col items-center gap-2">
-            <h2 className="text-sm font-medium text-muted-foreground">Tu colección · toca para oír</h2>
-            <ul className="flex flex-wrap justify-center gap-x-4 gap-y-2">
-              {captured.map((m) => <Chip key={m.hanzi} item={m} />)}
-            </ul>
-          </section>
-        )}
+      <main className="mx-auto flex w-full max-w-xl flex-1 flex-col items-center gap-6 px-4 py-8 text-center">
+        <h1 className="text-xl font-semibold text-muted-foreground">{cleared ? (rescue ? "¡Repaso completo!" : "¡Ronda completa!") : "Se acabaron las vidas"}</h1>
+        <div>
+          <p className="font-hanzi text-7xl font-semibold text-primary tabular-nums" aria-label={`${hits} de ${round.length} capturados`}>
+            {hits} <span className="text-muted-foreground/60">/</span> {round.length}
+          </p>
+          <p className="mt-1 text-muted-foreground">tonos capturados · mejor racha {bestStreak}</p>
+          <p className="mt-1 text-xs text-muted-foreground tabular-nums">
+            {score} puntos{best?.isNew ? " · ¡nuevo récord en este navegador!" : best ? ` · récord ${best.score}` : ""}
+          </p>
+        </div>
+        <div className="flex flex-wrap justify-center gap-3">
+          {escaped.length > 0 && <Button size="lg" onClick={() => start(escaped, "rescue")}>Recuperar los que se escaparon ({escaped.length})</Button>}
+          <Button size="lg" variant={escaped.length > 0 ? "outline" : "default"} onClick={() => start(items, "normal")}><RotateCcw aria-hidden /> Nueva ronda</Button>
+        </div>
+        <div className="w-full text-left">
+          <Collection round={round} results={results} index={-1} interactive />
+          <p className="mt-2 text-xs text-muted-foreground">Toca una casilla para volver a oírla.</p>
+        </div>
         {escaped.length > 0 && (
           <section className="flex flex-col items-center gap-2">
             <h2 className="text-sm font-medium text-muted-foreground">Se escaparon</h2>
@@ -310,12 +409,6 @@ export function ToneHuntLab({ items }: { items: HuntItem[] }) {
             </ul>
           </section>
         )}
-        <div className="flex flex-wrap justify-center gap-3">
-          {escaped.length > 0 && (
-            <Button size="lg" onClick={() => start(escaped, "rescue")}>Cazar lo que se escapó ({escaped.length})</Button>
-          )}
-          <Button size="lg" variant={escaped.length > 0 ? "outline" : "default"} onClick={() => start(items, "normal")}><RotateCcw aria-hidden /> Otra ronda</Button>
-        </div>
       </main>
     );
   }
@@ -328,73 +421,58 @@ export function ToneHuntLab({ items }: { items: HuntItem[] }) {
     <main className="mx-auto flex w-full max-w-xl flex-1 flex-col gap-4 px-4 py-4">
       <div className="flex items-center justify-between gap-3">
         <Lives lives={lives} />
-        <p className="text-sm text-muted-foreground tabular-nums">
-          {mode === "rescue" && <span className="mr-2 font-medium text-keyword-text">Repaso</span>}
-          {index + 1} / {round.length}
+        <p className="flex items-baseline gap-2 text-sm tabular-nums">
+          {mode === "rescue" && <span className="font-medium text-primary">Repaso</span>}
+          {streak > 1 && <span className="font-medium text-primary">racha {streak}</span>}
         </p>
-        <p className="flex items-baseline gap-2 tabular-nums">
-          {streak > 1 && <span className="text-sm font-medium text-keyword-text">racha {streak}</span>}
-          <span className="text-2xl font-semibold">{score}</span>
-        </p>
-      </div>
-
-      <div className="h-3">
-        {resolved ? null : <TimeBar key={index} ms={limit} />}
-      </div>
-
-      {/* Colección de la ronda: un punto por palabra; el acierto toma el color de su tono. */}
-      <div className="flex flex-wrap justify-center gap-1" role="img" aria-label={`${hits} de ${round.length} capturados`}>
-        {round.map((r, i) => (
-          <span
-            key={r.hanzi}
-            ref={(el) => { dotRefs.current[i] = el; }}
-            className={cn(
-              "size-3 rounded-full",
-              results[i] === "hit" ? cn("bg-current", TONE_COLOR[r.tone]) : results[i] === "miss" ? "border-2 border-destructive" : "bg-muted",
-              i === index && !results[i] && "ring-2 ring-keyword-text/70",
-            )}
-          />
-        ))}
+        <p className="text-xs text-muted-foreground tabular-nums">{score} pts</p>
       </div>
 
       {/* Zona del objetivo: aparte de los controles. Antes de elegir manda el sonido; después, la ficha. */}
-      <section className="flex flex-col items-center gap-1 py-2 text-center" aria-live="polite">
-        <div className="relative size-28">
-          {!resolved && <span className="pointer-events-none absolute inset-0 rounded-full bg-keyword-text/30 motion-safe:animate-ping" aria-hidden />}
+      <section className="relative flex flex-col items-center gap-1 px-4 py-3 text-center" aria-live="polite">
+        <span className="pointer-events-none absolute inset-0 rounded-3xl border border-border bg-[radial-gradient(circle_at_50%_30%,color-mix(in_oklab,var(--color-primary)_16%,transparent),transparent_65%)]" aria-hidden />
+        <span className="pointer-events-none absolute inset-0 rounded-3xl text-foreground/10 [background-image:radial-gradient(currentColor_1px,transparent_1px)] [background-size:14px_14px] [mask-image:radial-gradient(circle_at_50%_30%,transparent_28%,black_90%)]" aria-hidden />
+        <div className="relative size-32 p-2">
+          {!resolved && <TimeRing key={index} ms={limit} />}
           <div
             ref={targetRef}
             className={cn(
               "relative z-10 flex size-full items-center justify-center border-2 bg-card transition-[border-radius,border-color] duration-300",
-              !resolved && "rounded-full border-keyword-text",
+              !resolved && "rounded-full border-primary/60",
               resolved && "rounded-3xl",
-              resolved && (right ? "border-rating-3" : "border-destructive"),
+              resolved && (right ? "border-rating-3" : "border-dashed border-muted-foreground"),
             )}
           >
             {resolved || !listenOnly ? (
               <span lang="zh-Hans" className="font-hanzi text-6xl leading-none">{item.hanzi}</span>
             ) : (
-              <Volume2 className="size-10 text-keyword-text" aria-hidden />
+              <Volume2 className="size-10 text-primary" aria-hidden />
             )}
           </div>
         </div>
         {resolved ? (
-          <p className="flex flex-col items-center">
+          <p className="relative flex flex-col items-center">
             <ToneText pinyin={item.pinyin} colored className="text-3xl font-medium" />
-            <span className={cn("text-sm font-medium", right ? "text-rating-3" : "text-destructive")}>
-              {right ? (healed ? "¡Cazado! · +1 corazón" : "¡Cazado!") : answer === "timeout" ? "Se acabó el tiempo" : `Era el tono ${item.tone}: ${NAME[item.tone]}`}
+            <span className={cn("text-sm font-medium", right ? "text-rating-3" : "text-foreground")}>
+              {right
+                ? healed ? "¡Capturado! · +1 corazón" : "¡Capturado!"
+                : `${answer === "timeout" ? "Se acabó el tiempo" : "Se escapó"} · era el tono ${item.tone} (${NAME[item.tone]})`}
             </span>
           </p>
         ) : (
-          <p className="flex flex-col items-center">
+          <p className="relative flex flex-col items-center">
             <span lang="zh-Latn" className="text-3xl font-medium text-muted-foreground">{item.syllable}</span>
             <span className="text-sm text-muted-foreground">Escucha y atrapa el tono</span>
           </p>
         )}
-        <div className="flex gap-2">
+        <div className="relative flex gap-2">
           <Button variant="outline" size="sm" onClick={() => speakChinese(item.hanzi)} aria-label="Oír otra vez"><Volume2 aria-hidden /> Oír otra vez</Button>
           <Button variant="ghost" size="sm" onClick={toggleMute} aria-pressed={muted} aria-label={muted ? "Activar sonido" : "Silenciar"}>
             {muted ? <VolumeX aria-hidden /> : <Volume2 aria-hidden />}
           </Button>
+          {resolved && !right && (
+            <Button size="sm" onClick={advance} autoFocus>{lives <= 0 || index === round.length - 1 ? "Ver resultado" : "Siguiente tono →"}</Button>
+          )}
         </div>
       </section>
 
@@ -414,17 +492,22 @@ export function ToneHuntLab({ items }: { items: HuntItem[] }) {
                 "relative flex flex-col items-center gap-1 rounded-2xl border-2 bg-card px-1 pt-6 pb-3 transition-colors sm:px-3 sm:py-4",
                 !resolved && "hover:bg-muted focus-visible:ring-3 focus-visible:ring-ring/50",
                 resolved && isAnswer && "border-rating-3 bg-rating-3/20",
-                resolved && isPicked && !isAnswer && "border-destructive bg-destructive/10",
+                resolved && isPicked && !isAnswer && "border-foreground/60 bg-muted",
                 resolved && !isAnswer && !isPicked && "opacity-50",
               )}
             >
-              <span className="absolute top-1.5 left-2 text-xs text-muted-foreground tabular-nums" aria-hidden>{t}</span>
-              <ToneCurve tone={t} className={cn("h-8 w-11 sm:h-10 sm:w-14", TONE_COLOR[t])} />
-              <span className="text-center text-[11px] leading-tight text-muted-foreground sm:text-xs">{NAME[t]}</span>
+              <span aria-hidden className={cn("absolute inset-x-4 top-0 h-1 rounded-b-full bg-current", TONE_COLOR[t])} />
+              <span className="absolute top-2 left-2 text-xs text-muted-foreground tabular-nums" aria-hidden>{t}</span>
+              {resolved && isAnswer && <Check className="absolute top-1.5 right-1.5 size-4 text-rating-3" aria-hidden />}
+              {resolved && isPicked && !isAnswer && <X className="absolute top-1.5 right-1.5 size-4 text-foreground" aria-hidden />}
+              <span data-curve><ToneCurve tone={t} className={cn("h-8 w-11 sm:h-10 sm:w-14", TONE_COLOR[t])} /></span>
+              <span className="text-center text-[11px] leading-tight text-foreground/80 sm:text-xs">{NAME[t]}</span>
             </button>
           );
         })}
       </div>
+
+      <Collection round={round} results={results} index={index} interactive={false} slotRef={(i, el) => { slotRefs.current[i] = el; }} />
     </main>
   );
 }

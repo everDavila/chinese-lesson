@@ -6,13 +6,13 @@ const port = process.argv[2] ?? "3001";
 const out = process.argv[3] ?? "bitacora-capturas/2026-12-08";
 const browser = await chromium.launch();
 
-async function open(withVoice) {
-  const ctx = await browser.newContext({ viewport: { width: 360, height: 640 }, deviceScaleFactor: 2, isMobile: true, hasTouch: true, colorScheme: "dark" });
-  await ctx.addInitScript((voice) => {
-    localStorage.setItem("theme", "dark");
+async function open(withVoice, theme = "dark") {
+  const ctx = await browser.newContext({ viewport: { width: 360, height: 640 }, deviceScaleFactor: 2, isMobile: true, hasTouch: true, colorScheme: theme });
+  await ctx.addInitScript(([voice, theme]) => {
+    localStorage.setItem("theme", theme);
     // Chromium sin interfaz no trae voces: se simula que hay una voz china (solo para ver el modo oído).
     window.speechSynthesis.getVoices = () => (voice ? [{ lang: "zh-CN", name: "simulada" }] : []);
-  }, withVoice);
+  }, [withVoice, theme]);
   const page = await ctx.newPage();
   await page.goto(`http://localhost:${port}/es/lab/cazador-tonos`, { waitUntil: "networkidle", timeout: 120_000 }).catch(() => {});
   await page.waitForTimeout(2500);
@@ -45,7 +45,9 @@ const answer = async (delta) => {
 await answer(1);
 await page.waitForTimeout(350);
 await shot(page, "23-fallo");
-await page.waitForTimeout(1500);
+await page.waitForTimeout(900);
+await page.getByRole("button", { name: /Siguiente tono/ }).click();
+await page.waitForTimeout(300);
 const hearts = () => page.getByRole("img", { name: /de 3 vidas/ }).first().getAttribute("aria-label");
 console.log("tras el fallo:", await hearts());
 for (let n = 1; n <= 3; n++) {
@@ -69,8 +71,22 @@ await shot(page, "21-escucha");
 const last = await tiles(page).nth(3).boundingBox();
 console.log("desborde:", await overflow(page), "| última casilla termina en y =", Math.round(last.y + last.height), "de 640");
 
-// 3) Dejar que se acaben las vidas para ver el final.
-await page.getByRole("button", { name: "Otra ronda" }).waitFor({ timeout: 40_000 });
+// 3) Perder las vidas: los fallos avanzan a mano con «Siguiente tono».
+for (let n = 0; n < 40; n++) {
+  if (await page.getByRole("button", { name: /Nueva ronda/ }).count()) break;
+  const next = page.getByRole("button", { name: /Siguiente tono|Ver resultado/ });
+  if (await next.count()) await next.click().catch(() => {});
+  await page.waitForTimeout(400);
+}
+await page.getByRole("button", { name: "Nueva ronda" }).waitFor({ timeout: 10_000 });
 await shot(page, "24-final");
-console.log("botón de repaso:", await page.getByRole("button", { name: /Cazar lo que se escapó/ }).count());
+console.log("botón de repaso:", await page.getByRole("button", { name: /Recuperar los que se escaparon/ }).count());
+console.log("desborde final:", await overflow(page));
+await page.context().close();
+
+// 4) Tema claro, para comprobar que los colores sirven en los dos temas.
+page = await open(true, "light");
+await page.getByRole("button", { name: "Empezar" }).click();
+await page.waitForTimeout(500);
+await shot(page, "26-claro");
 await browser.close();
