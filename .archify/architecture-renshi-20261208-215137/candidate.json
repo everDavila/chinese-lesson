@@ -1,0 +1,66 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "Renshi: arquitectura de chinese-lesson (alumno móvil)",
+    "locale": "es",
+    "output": ".archify/architecture-renshi-20261208-215137/renshi-arquitectura.html",
+    "quality_profile": "showcase",
+    "repository": {
+      "url": "https://github.com/everDavila/chinese-lesson.git",
+      "provider": "github",
+      "link_mode": "web",
+      "revision": "3e1afdfcdb1039ff08cdb10199821b14c1480df9"
+    }
+  },
+  "components": [
+    { "id": "student", "type": "external", "label": "Alumno", "sublabel": "Móvil · PWA standalone", "pos": [40, 200], "size": [150, 64],
+      "sources": [{ "path": "src/app/manifest.ts", "line": 8, "end_line": 12 }, { "path": "public/sw.js", "line": 1, "end_line": 5 }] },
+    { "id": "teacher", "type": "external", "label": "Docente / admin", "sublabel": "Navegador", "pos": [40, 360], "size": [150, 64],
+      "sources": [{ "path": "src/lib/guard.ts", "line": 16, "end_line": 27 }] },
+    { "id": "proxy", "type": "backend", "label": "proxy.ts", "sublabel": "idioma + sesión", "pos": [310, 200], "size": [130, 64],
+      "sources": [{ "path": "src/proxy.ts", "line": 10, "end_line": 12 }, { "path": "src/lib/supabase/proxy.ts", "line": 6, "end_line": 24 }] },
+    { "id": "app", "type": "backend", "label": "Next.js 16", "sublabel": "páginas + server actions", "pos": [580, 200], "size": [150, 64],
+      "sources": [{ "path": "src/actions/student.ts", "line": 88, "end_line": 108 }, { "path": "src/lib/student-practice.ts", "line": 49, "end_line": 57 }, { "path": "src/lib/supabase/server.ts", "line": 9, "end_line": 31 }] },
+    { "id": "lab", "type": "backend", "label": "/lab (pilotos)", "sublabel": "franja de piloto en el layout", "pos": [580, 60], "size": [150, 64],
+      "sources": [{ "path": "src/app/[locale]/lab/layout.tsx", "line": 9, "end_line": 18 }] },
+    { "id": "repodata", "type": "database", "label": "Datos del repo", "sublabel": "trazos hanzi-writer", "pos": [580, 340], "size": [150, 64],
+      "sources": [{ "path": "src/lib/hanzi-data.ts", "line": 11, "end_line": 18 }] },
+    { "id": "supabase", "type": "database", "label": "Supabase producción", "sublabel": "Postgres + Auth + RLS", "pos": [880, 200], "size": [150, 64],
+      "sources": [{ "path": "supabase/migrations/20261208000000_progreso_temas.sql", "line": 7, "end_line": 14 }, { "path": "supabase/migrations/20261208010000_indice_word_levels_sense.sql", "line": 4 }] },
+    { "id": "supabasedev", "type": "database", "label": "Supabase desarrollo", "sublabel": "hanzi-dev", "pos": [880, 340], "size": [150, 64],
+      "sources": [{ "path": ".github/workflows/keep-alive.yml", "line": 27, "end_line": 28 }, { "path": "scripts/dev-base-dev.mjs", "line": 1, "end_line": 5 }] },
+    { "id": "keepalive", "type": "cloud", "label": "GitHub Actions", "sublabel": "keep-alive diario", "pos": [1090, 60], "size": [150, 64],
+      "sources": [{ "path": ".github/workflows/keep-alive.yml", "line": 23, "end_line": 28 }] },
+    { "id": "scripts", "type": "backend", "label": "Scripts locales", "sublabel": "db push, respaldo, dev", "pos": [1090, 340], "size": [150, 64],
+      "sources": [{ "path": "scripts/db.mjs", "line": 20, "end_line": 22 }, { "path": "scripts/backup-db.mjs", "line": 1, "end_line": 4 }] }
+  ],
+  "boundaries": [
+    { "kind": "region", "label": "Vercel · gru1", "wraps": ["proxy", "app", "lab", "repodata"] }
+  ],
+  "connections": [
+    { "id": "student-to-proxy", "from": "student", "to": "proxy", "label": "HTTPS", "variant": "emphasis" },
+    { "id": "teacher-to-proxy", "from": "teacher", "to": "proxy", "label": "HTTPS" },
+    { "id": "proxy-to-app", "from": "proxy", "to": "app", "label": "i18n + sesión" },
+    { "id": "app-to-lab", "from": "app", "to": "lab", "label": "pilotos" },
+    { "id": "app-to-supabase", "from": "app", "to": "supabase", "label": "rpc / from · RLS", "variant": "emphasis" },
+    { "id": "app-to-repodata", "from": "app", "to": "repodata", "label": "readFileSync" },
+    { "id": "keepalive-to-supabase", "from": "keepalive", "to": "supabase", "label": "RPC diario (prod)", "variant": "dashed" },
+    { "id": "scripts-to-supabase", "from": "scripts", "to": "supabase", "label": "db push · respaldo" },
+    { "id": "scripts-to-dev", "from": "scripts", "to": "supabasedev", "label": "dev:base-dev" }
+  ],
+  "cards": [
+    { "dot": "cyan", "title": "Alumno en el móvil", "items": [
+      "Manifiesto con display standalone: se instala como app, sin barra del navegador",
+      "El service worker guarda solo estáticos (/_next/static, /mascot, /hanzi-writer); páginas y datos van siempre a la red" ] },
+    { "dot": "emerald", "title": "Progreso por temas", "items": [
+      "student_theme_progress() cuenta en la base; antes la app traía todas las palabras",
+      "Índice word_levels_sense_idx: de 4,3 s a 94 ms en Practicar" ] },
+    { "dot": "rose", "title": "Dos bases", "items": [
+      "Producción y hanzi-dev; el servidor local en 3001 usa hanzi-dev. El keep-alive llama cada día a las dos",
+      "Una migración se prueba en hanzi-dev y se aplica en producción antes de subir a master" ] },
+    { "dot": "cyan", "title": "Entrada y despliegue", "items": [
+      "proxy.ts aplica next-intl y luego refresca la sesión de Supabase",
+      "hanzi.davila.uno redirige de forma permanente a renshi.davila.uno" ] }
+  ]
+}
