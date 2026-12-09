@@ -153,5 +153,10 @@ glosa, prohibir envolturas de relleno y correr el script en cada tanda.
 
 ## 10. Estado
 
-- Documentado: este plan, la política y el script `scripts/auditar-ejemplos.mjs`.
-- Sin commitear. Sin tocar `ejemplos-hsk*.json`.
+- **Hecho (2026-12-09, paso 2 del §8):** 117 envolturas de HSK 3 quitadas, 18 frases con
+  puntuación y 12 traducciones a español neutro (`scripts/corregir-ejemplos-auto.mjs`).
+  Sincronizado en dev y producción (`sync-curated-hsk-examples.mjs --borrar-sobrantes`) y
+  13 audios nuevos generados. Controles H y F en 0.
+- **Pendiente:** §4 (errores de traducción), §3 (reescrituras) por nivel, §6 (cobertura),
+  revisión nativa. Cada frase nueva exige: pinyin, es, en, sync a la base y
+  `node scripts/generar-audios-azure.mjs --aplicar`.

@@ -249,7 +249,7 @@
         {
           "zh": "六点半给我打电话。",
           "pinyin": "Liù diǎn bàn gěi wǒ dǎdiànhuà.",
-          "es": "Llamame a las 6:30.",
+          "es": "Llámame a las 6:30.",
           "en": "Call me at six-thirty, please.",
           "origin": "open_data",
           "source": "tatoeba",
@@ -703,8 +703,8 @@
           "sourceSentenceId": 4061623
         },
         {
-          "zh": "我想吃",
-          "pinyin": "Wǒ xiǎng chī",
+          "zh": "我想吃。",
+          "pinyin": "Wǒ xiǎng chī.",
           "es": "Quiero comer.",
           "en": "I would like to eat.",
           "origin": "open_data",
@@ -5320,7 +5320,7 @@
         {
           "zh": "你有朋友吗？",
           "pinyin": "Nǐ yǒu péngyou ma?",
-          "es": "¿Tenés amigos?",
+          "es": "¿Tienes amigos?",
           "en": "Do you have any friends?",
           "origin": "open_data",
           "source": "tatoeba",
@@ -6364,8 +6364,8 @@
           "sourceSentenceId": 813630
         },
         {
-          "zh": "我现在没有时间",
-          "pinyin": "Wǒ xiànzài méiyǒu shíjiān",
+          "zh": "我现在没有时间。",
+          "pinyin": "Wǒ xiànzài méiyǒu shíjiān.",
           "es": "Ahora no tengo tiempo.",
           "en": "I don't have time right now.",
           "origin": "open_data",
@@ -6571,8 +6571,8 @@
           "sourceSentenceId": 10182785
         },
         {
-          "zh": "我想喝水",
-          "pinyin": "Wǒ xiǎng hē shuǐ",
+          "zh": "我想喝水。",
+          "pinyin": "Wǒ xiǎng hē shuǐ.",
           "es": "Quiero beber agua.",
           "en": "I'd like some water.",
           "origin": "open_data",
@@ -7123,8 +7123,8 @@
       "targetPinyin": "tiānqì",
       "sentences": [
         {
-          "zh": "（天气）很热。",
-          "pinyin": "（ tiānqì ） hěn rè.",
+          "zh": "天气很热。",
+          "pinyin": "Tiānqì hěn rè.",
           "es": "Hace calor.",
           "en": "It's hot.",
           "origin": "open_data",
@@ -7983,8 +7983,8 @@
           "license": "CC BY-SA 4.0"
         },
         {
-          "zh": "我想吃",
-          "pinyin": "Wǒ xiǎng chī",
+          "zh": "我想吃。",
+          "pinyin": "Wǒ xiǎng chī.",
           "es": "Quiero comer.",
           "en": "I would like to eat.",
           "origin": "open_data",
@@ -8677,7 +8677,7 @@
         {
           "zh": "你也是。",
           "pinyin": "Nǐ yě shì.",
-          "es": "Vos también.",
+          "es": "Tú también.",
           "en": "The pleasure is mine.",
           "origin": "open_data",
           "source": "tatoeba",
@@ -8738,8 +8738,8 @@
       "targetPinyin": "yīfu",
       "sentences": [
         {
-          "zh": "衣服在那里",
-          "pinyin": "Yīfu zài nàli",
+          "zh": "衣服在那里。",
+          "pinyin": "Yīfu zài nàli.",
           "es": "La ropa está allí.",
           "en": "The clothes are there.",
           "origin": "open_data",

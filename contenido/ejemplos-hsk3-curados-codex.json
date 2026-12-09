@@ -41,15 +41,6 @@
           "source": "tatoeba",
           "license": "CC BY 2.0 FR",
           "sourceSentenceId": 5551179
-        },
-        {
-          "zh": "老师说：“他的阿姨有三只猫。”",
-          "pinyin": "Lǎoshī shuō tā de āyí yǒu sān zhǐ māo.",
-          "es": "El profesor dice: «Su tía tiene tres gatos.»",
-          "en": "The teacher says, “His aunt has three cats.”",
-          "origin": "ai",
-          "source": "project-context-draft",
-          "license": null
         }
       ]
     },
@@ -102,15 +93,6 @@
           "origin": "open_data",
           "source": "gushi",
           "license": "CC BY-SA 4.0"
-        },
-        {
-          "zh": "老师说：“这是我爱人做的菜。”",
-          "pinyin": "Lǎoshī shuō zhè shì wǒ àiren zuò de cài.",
-          "es": "El profesor dice: «Este plato lo hizo mi cónyuge.»",
-          "en": "The teacher says, “This dish was made by my spouse.”",
-          "origin": "ai",
-          "source": "project-context-draft",
-          "license": null
         }
       ]
     },
@@ -334,15 +316,6 @@
           "source": "tatoeba",
           "license": "CC BY 2.0 FR",
           "sourceSentenceId": 714388
-        },
-        {
-          "zh": "老师说：“我不知道该怎么办。”",
-          "pinyin": "Lǎoshī shuō wǒ bù zhīdào gāi zěnme bàn.",
-          "es": "El profesor dice: «No sé qué debería hacer.»",
-          "en": "The teacher says, “I don't know what to do.”",
-          "origin": "ai",
-          "source": "project-context-draft",
-          "license": null
         }
       ]
     },
@@ -421,15 +394,6 @@
           "origin": "open_data",
           "source": "gushi",
           "license": "CC BY-SA 4.0"
-        },
-        {
-          "zh": "老师说：“我等了你半天了！”",
-          "pinyin": "Lǎoshī shuō wǒ děng le nǐ bàntiān le!",
-          "es": "El profesor dice: «¡Te he estado esperando una eternidad!»",
-          "en": "The teacher says, “I have been waiting for you for ages!”",
-          "origin": "ai",
-          "source": "project-context-draft",
-          "license": null
         }
       ]
     },
@@ -554,15 +518,6 @@
           "source": "tatoeba",
           "license": "CC BY 2.0 FR",
           "sourceSentenceId": 2456086
-        },
-        {
-          "zh": "老师说：“风从北边来。”",
-          "pinyin": "Lǎoshī shuō fēng cóng běi biān lái.",
-          "es": "El profesor dice: «El viento viene del norte.»",
-          "en": "The teacher says, “The wind is blowing from the north.”",
-          "origin": "ai",
-          "source": "project-context-draft",
-          "license": null
         }
       ]
     },
@@ -579,15 +534,6 @@
           "origin": "open_data",
           "source": "gushi",
           "license": "CC BY-SA 4.0"
-        },
-        {
-          "zh": "老师说：“北方在下雪。”",
-          "pinyin": "Lǎoshī shuō běifāng zài xià xuě.",
-          "es": "El profesor dice: «Está nevando en el norte.»",
-          "en": "The teacher says, “It's snowing in the north.”",
-          "origin": "ai",
-          "source": "project-context-draft",
-          "license": null
         }
       ]
     },
@@ -737,15 +683,6 @@
           "origin": "open_data",
           "source": "gushi",
           "license": "CC BY-SA 4.0"
-        },
-        {
-          "zh": "老师说：“我喜欢运动，比如跑步和游泳。”",
-          "pinyin": "Lǎoshī shuō wǒ xǐhuan yùndòng,bǐrú pǎobù hé yóuyǒng.",
-          "es": "El profesor dice: «Me gusta el deporte, por ejemplo correr y nadar.»",
-          "en": "The teacher says, “I like sports, for example running and swimming.”",
-          "origin": "ai",
-          "source": "project-context-draft",
-          "license": null
         }
       ]
     },
@@ -935,15 +872,6 @@
           "origin": "open_data",
           "source": "gushi",
           "license": "CC BY-SA 4.0"
-        },
-        {
-          "zh": "老师说：“这几年上海的变化很快。”",
-          "pinyin": "Lǎoshī shuō zhè jǐ nián shàng hǎi de biànhuà hěn kuài.",
-          "es": "El profesor dice: «Shanghái ha cambiado rápidamente estos últimos años.»",
-          "en": "The teacher says, “Shanghai has changed rapidly the last few years.”",
-          "origin": "ai",
-          "source": "project-context-draft",
-          "license": null
         }
       ]
     },
@@ -1021,15 +949,6 @@
           "origin": "open_data",
           "source": "gushi",
           "license": "CC BY-SA 4.0"
-        },
-        {
-          "zh": "老师说：“他叫我对别人好一点。”",
-          "pinyin": "Lǎoshī shuō tā jiào wǒ duì biérén hǎo yī diǎn.",
-          "es": "El profesor dice: «Me dijo que fuera amable con los demás.»",
-          "en": "The teacher says, “He told me to be kind to others.”",
-          "origin": "ai",
-          "source": "project-context-draft",
-          "license": null
         }
       ]
     },
@@ -1047,15 +966,6 @@
           "source": "tatoeba",
           "license": "CC BY 2.0 FR",
           "sourceSentenceId": 1944777
-        },
-        {
-          "zh": "老师说：“那是一家宾馆。”",
-          "pinyin": "Lǎoshī shuō nà shì yī jiā bīnguǎn.",
-          "es": "El profesor dice: «Eso es un hotel.»",
-          "en": "The teacher says, “That's the hotel.”",
-          "origin": "ai",
-          "source": "project-context-draft",
-          "license": null
         }
       ]
     },
@@ -1099,15 +1009,6 @@
           "origin": "open_data",
           "source": "gushi",
           "license": "CC BY-SA 4.0"
-        },
-        {
-          "zh": "老师说：“我们没有冰激凌。”",
-          "pinyin": "Lǎoshī shuō wǒmen méiyǒu bīngjīlíng.",
-          "es": "El profesor dice: «No tenemos hielo.»",
-          "en": "The teacher says, “We don't have any ice.”",
-          "origin": "ai",
-          "source": "project-context-draft",
-          "license": null
         }
       ]
     },
@@ -1119,7 +1020,7 @@
         {
           "zh": "冰箱脏了。",
           "pinyin": "Bīngxiāng zāng le.",
-          "es": "El frigorífico está sucio.",
+          "es": "El refrigerador está sucio.",
           "en": "The refrigerator is dirty.",
           "origin": "open_data",
           "source": "tatoeba",
@@ -1129,7 +1030,7 @@
         {
           "zh": "冰箱开着。",
           "pinyin": "Bīngxiāng kāi zhe.",
-          "es": "El frigorífico está abierto.",
+          "es": "El refrigerador está abierto.",
           "en": "The refrigerator is open.",
           "origin": "open_data",
           "source": "tatoeba",
@@ -1139,7 +1040,7 @@
         {
           "zh": "小冰箱很脏。",
           "pinyin": "Xiǎo bīngxiāng hěn zāng.",
-          "es": "La nevera está sucia.",
+          "es": "El refrigerador pequeño está muy sucio.",
           "en": "The little fridge is dirty.",
           "origin": "open_data",
           "source": "tatoeba",
@@ -1161,15 +1062,6 @@
           "origin": "open_data",
           "source": "gushi",
           "license": "CC BY-SA 4.0"
-        },
-        {
-          "zh": "老师说：“医生给他的病人开了一些药。”",
-          "pinyin": "Lǎoshī shuō yīshēng gěi tā de bìngrén kāi le yìxiē yào.",
-          "es": "El profesor dice: «El médico le prescribió a su paciente algunos medicamentos.»",
-          "en": "The teacher says, “The physician prescribed his patient some medicine.”",
-          "origin": "ai",
-          "source": "project-context-draft",
-          "license": null
         }
       ]
     },
@@ -1211,15 +1103,6 @@
           "origin": "open_data",
           "source": "gushi",
           "license": "CC BY-SA 4.0"
-        },
-        {
-          "zh": "老师说：“它不见了。”",
-          "pinyin": "Lǎoshī shuō tā bújiàn le.",
-          "es": "El profesor dice: «Desapareció.»",
-          "en": "The teacher says, “It disappeared.”",
-          "origin": "ai",
-          "source": "project-context-draft",
-          "license": null
         }
       ]
     },
@@ -1229,22 +1112,13 @@
       "targetPinyin": "búyòng",
       "sentences": [
         {
-          "zh": "你不用工作吗",
-          "pinyin": "Nǐ búyòng gōngzuò ma",
+          "zh": "你不用工作吗？",
+          "pinyin": "Nǐ búyòng gōngzuò ma?",
           "es": "¿No tienes que trabajar?",
           "en": "Don't you have to work?",
           "origin": "open_data",
           "source": "gushi",
           "license": "CC BY-SA 4.0"
-        },
-        {
-          "zh": "老师说：“你不用工作吗”",
-          "pinyin": "Lǎoshī shuō nǐ búyòng gōngzuò ma",
-          "es": "El profesor dice: «¿No tienes que trabajar?»",
-          "en": "The teacher says, “Don't you have to work?”",
-          "origin": "ai",
-          "source": "project-context-draft",
-          "license": null
         }
       ]
     },
@@ -1281,8 +1155,8 @@
       "targetPinyin": "bùjiǔ",
       "sentences": [
         {
-          "zh": "可能不久会见你",
-          "pinyin": "Kěnéng bùjiǔ huìjiàn nǐ",
+          "zh": "可能不久会见你。",
+          "pinyin": "Kěnéng bùjiǔ huìjiàn nǐ.",
           "es": "Quizá te vea más tarde.",
           "en": "Maybe I'll see you later.",
           "origin": "open_data",
@@ -1475,15 +1349,6 @@
           "source": "tatoeba",
           "license": "CC BY 2.0 FR",
           "sourceSentenceId": 5295474
-        },
-        {
-          "zh": "老师说：“从草地里出来。”",
-          "pinyin": "Lǎoshī shuō cóng cǎodì lǐ chūlái.",
-          "es": "El profesor dice: «Sal del pasto.»",
-          "en": "The teacher says, “Stay off the grass.”",
-          "origin": "ai",
-          "source": "project-context-draft",
-          "license": null
         }
       ]
     },
@@ -1633,15 +1498,6 @@
           "origin": "open_data",
           "source": "gushi",
           "license": "CC BY-SA 4.0"
-        },
-        {
-          "zh": "老师说：“我需要尝试。”",
-          "pinyin": "Lǎoshī shuō wǒ xūyào cháng shì.",
-          "es": "El profesor dice: «Tengo que intentarlo.»",
-          "en": "The teacher says, “I need to try.”",
-          "origin": "ai",
-          "source": "project-context-draft",
-          "license": null
         }
       ]
     },
@@ -1808,15 +1664,6 @@
           "origin": "open_data",
           "source": "gushi",
           "license": "CC BY-SA 4.0"
-        },
-        {
-          "zh": "老师说：“你成绩比我好。”",
-          "pinyin": "Lǎoshī shuō nǐ chéngjì bǐ wǒ hǎo.",
-          "es": "El profesor dice: «Tus notas son mejores que las mías.»",
-          "en": "The teacher says, “Your grades are better than mine.”",
-          "origin": "ai",
-          "source": "project-context-draft",
-          "license": null
         }
       ]
     },
@@ -1977,15 +1824,6 @@
           "origin": "open_data",
           "source": "gushi",
           "license": "CC BY-SA 4.0"
-        },
-        {
-          "zh": "老师说：“再过两周你就可以出院了。”",
-          "pinyin": "Lǎoshī shuō zài guo liǎng zhōu nǐ jiù kěyǐ chūyuàn le.",
-          "es": "El profesor dice: «En otras dos semanas podrás salir del hospital.»",
-          "en": "The teacher says, “In another two weeks you will be able to get out of the hospital.”",
-          "origin": "ai",
-          "source": "project-context-draft",
-          "license": null
         }
       ]
     },
@@ -2002,15 +1840,6 @@
           "origin": "open_data",
           "source": "gushi",
           "license": "CC BY-SA 4.0"
-        },
-        {
-          "zh": "老师说：“我弟弟在上初中。”",
-          "pinyin": "Lǎoshī shuō wǒ dìdi zài shàng chūzhōng.",
-          "es": "El profesor dice: «Mi hermanito está en secundaria.»",
-          "en": "The teacher says, “My little brother is in junior high school.”",
-          "origin": "ai",
-          "source": "project-context-draft",
-          "license": null
         }
       ]
     },
@@ -2171,15 +2000,6 @@
           "origin": "open_data",
           "source": "gushi",
           "license": "CC BY-SA 4.0"
-        },
-        {
-          "zh": "老师说：“你很聪明。”",
-          "pinyin": "Lǎoshī shuō nǐ hěn cōngmíng.",
-          "es": "El profesor dice: «Eres muy listo.»",
-          "en": "The teacher says, “You're very smart.”",
-          "origin": "ai",
-          "source": "project-context-draft",
-          "license": null
         }
       ]
     },
@@ -2269,15 +2089,6 @@
           "origin": "open_data",
           "source": "gushi",
           "license": "CC BY-SA 4.0"
-        },
-        {
-          "zh": "老师说：“我大概懂了。”",
-          "pinyin": "Lǎoshī shuō wǒ dàgài dǒng le.",
-          "es": "El profesor dice: «Más o menos lo entiendo.»",
-          "en": "The teacher says, “I sort of understand.”",
-          "origin": "ai",
-          "source": "project-context-draft",
-          "license": null
         }
       ]
     },
@@ -2320,15 +2131,6 @@
           "origin": "open_data",
           "source": "gushi",
           "license": "CC BY-SA 4.0"
-        },
-        {
-          "zh": "老师说：“日本比加拿大小。”",
-          "pinyin": "Lǎoshī shuō rì běn bǐ jiā ná dàxiǎo.",
-          "es": "El profesor dice: «Japón es más pequeño que Canadá.»",
-          "en": "The teacher says, “Japan is smaller than Canada.”",
-          "origin": "ai",
-          "source": "project-context-draft",
-          "license": null
         }
       ]
     },
@@ -2586,8 +2388,8 @@
       "targetPinyin": "dédào",
       "sentences": [
         {
-          "zh": "三加二会得到五",
-          "pinyin": "Sān jiā èr huì dédào wǔ",
+          "zh": "三加二会得到五。",
+          "pinyin": "Sān jiā èr huì dédào wǔ.",
           "es": "Tres más dos darán cinco.",
           "en": "Add two to three, and you get five.",
           "origin": "open_data",
@@ -2630,15 +2432,6 @@
           "origin": "open_data",
           "source": "gushi",
           "license": "CC BY-SA 4.0"
-        },
-        {
-          "zh": "老师说：“这次考试他得分最高。”",
-          "pinyin": "Lǎoshī shuō zhè cì kǎoshì tā défēn zuì gāo.",
-          "es": "El profesor dice: «Sacó la nota más alta en este examen.»",
-          "en": "The teacher says, “He got the highest score on this exam.”",
-          "origin": "ai",
-          "source": "project-context-draft",
-          "license": null
         }
       ]
     },
@@ -2800,15 +2593,6 @@
           "origin": "open_data",
           "source": "gushi",
           "license": "CC BY-SA 4.0"
-        },
-        {
-          "zh": "老师说：“我们见面的地点是学校门口。”",
-          "pinyin": "Lǎoshī shuō wǒmen jiànmiàn de dìdiǎn shì xuéxiào ménkǒu.",
-          "es": "El profesor dice: «El lugar donde nos vemos es la puerta de la escuela.»",
-          "en": "The teacher says, “The place we meet is the school gate.”",
-          "origin": "ai",
-          "source": "project-context-draft",
-          "license": null
         }
       ]
     },
@@ -2947,15 +2731,6 @@
           "origin": "open_data",
           "source": "gushi",
           "license": "CC BY-SA 4.0"
-        },
-        {
-          "zh": "老师说：“我在手机上看电子书。”",
-          "pinyin": "Lǎoshī shuō wǒ zài shǒujī shàng kàn diànzǐshū.",
-          "es": "El profesor dice: «Leo libros electrónicos en el teléfono.»",
-          "en": "The teacher says, “I read e-books on my phone.”",
-          "origin": "ai",
-          "source": "project-context-draft",
-          "license": null
         }
       ]
     },
@@ -3069,15 +2844,6 @@
           "origin": "open_data",
           "source": "gushi",
           "license": "CC BY-SA 4.0"
-        },
-        {
-          "zh": "老师说：“我们来自东方。”",
-          "pinyin": "Lǎoshī shuō wǒmen láizì dōngfāng.",
-          "es": "El profesor dice: «Somos del Este.»",
-          "en": "The teacher says, “We're from the East.”",
-          "origin": "ai",
-          "source": "project-context-draft",
-          "license": null
         }
       ]
     },
@@ -3094,15 +2860,6 @@
           "origin": "open_data",
           "source": "gushi",
           "license": "CC BY-SA 4.0"
-        },
-        {
-          "zh": "老师说：“他家在城市的东南边。”",
-          "pinyin": "Lǎoshī shuō tā jiā zài chéngshì de dōngnán biān.",
-          "es": "El profesor dice: «Su casa está en el sureste de la ciudad.»",
-          "en": "The teacher says, “His home is in the southeast of the city.”",
-          "origin": "ai",
-          "source": "project-context-draft",
-          "license": null
         }
       ]
     },
@@ -3155,15 +2912,6 @@
           "origin": "open_data",
           "source": "gushi",
           "license": "CC BY-SA 4.0"
-        },
-        {
-          "zh": "老师说：“她懂得怎么照顾小孩子。”",
-          "pinyin": "Lǎoshī shuō tā dǒngde zěnme zhàogù xiǎo háizi.",
-          "es": "El profesor dice: «Sabe cuidar de niños pequeños.»",
-          "en": "The teacher says, “She knows how to look after small children.”",
-          "origin": "ai",
-          "source": "project-context-draft",
-          "license": null
         }
       ]
     },
@@ -3288,15 +3036,6 @@
           "origin": "open_data",
           "source": "gushi",
           "license": "CC BY-SA 4.0"
-        },
-        {
-          "zh": "老师说：“天太热，他穿着短裤跑步。”",
-          "pinyin": "Lǎoshī shuō tiān tài rè,tā chuān zhe duǎnkù pǎobù.",
-          "es": "El profesor dice: «Hace calor; él corre en pantalones cortos.»",
-          "en": "The teacher says, “It is hot. He runs in shorts.”",
-          "origin": "ai",
-          "source": "project-context-draft",
-          "license": null
         }
       ]
     },
@@ -3350,15 +3089,6 @@
           "origin": "open_data",
           "source": "gushi",
           "license": "CC BY-SA 4.0"
-        },
-        {
-          "zh": "老师说：“我需要更经常地锻炼。”",
-          "pinyin": "Lǎoshī shuō wǒ xūyào gèng jīngcháng dì duànliàn.",
-          "es": "El profesor dice: «Tengo que hacer ejercicio más a menudo.»",
-          "en": "The teacher says, “I need to exercise more often.”",
-          "origin": "ai",
-          "source": "project-context-draft",
-          "license": null
         }
       ]
     },
@@ -3473,15 +3203,6 @@
           "source": "tatoeba",
           "license": "CC BY 2.0 FR",
           "sourceSentenceId": 766922
-        },
-        {
-          "zh": "老师说：“我们有两只耳朵。”",
-          "pinyin": "Lǎoshī shuō wǒmen yǒu liǎng zhǐ ěrduo.",
-          "es": "El profesor dice: «Tenemos dos orejas.»",
-          "en": "The teacher says, “We have two ears.”",
-          "origin": "ai",
-          "source": "project-context-draft",
-          "license": null
         }
       ]
     },
@@ -3660,15 +3381,6 @@
           "source": "tatoeba",
           "license": "CC BY 2.0 FR",
           "sourceSentenceId": 533405
-        },
-        {
-          "zh": "老师说：“中国发展得太快了。”",
-          "pinyin": "Lǎoshī shuō Zhōngguó fāzhǎn děi tài kuài le.",
-          "es": "El profesor dice: «El desarrollo de China es demasiado rápido.»",
-          "en": "The teacher says, “China's developing too quickly.”",
-          "origin": "ai",
-          "source": "project-context-draft",
-          "license": null
         }
       ]
     },
@@ -3685,15 +3397,6 @@
           "origin": "open_data",
           "source": "gushi",
           "license": "CC BY-SA 4.0"
-        },
-        {
-          "zh": "老师说：“这很方便。”",
-          "pinyin": "Lǎoshī shuō zhè hěn fāngbiàn.",
-          "es": "El profesor dice: «Eso es muy práctico.»",
-          "en": "The teacher says, “That's very handy.”",
-          "origin": "ai",
-          "source": "project-context-draft",
-          "license": null
         }
       ]
     },
@@ -3710,15 +3413,6 @@
           "origin": "open_data",
           "source": "gushi",
           "license": "CC BY-SA 4.0"
-        },
-        {
-          "zh": "老师说：“我不想再吃方便面了。”",
-          "pinyin": "Lǎoshī shuō wǒ bù xiǎng zài chī fāngbiànmiàn le.",
-          "es": "El profesor dice: «No quiero volver a comer fideos instantáneos.»",
-          "en": "The teacher says, “I do not want to eat instant noodles again.”",
-          "origin": "ai",
-          "source": "project-context-draft",
-          "license": null
         }
       ]
     },
@@ -3763,15 +3457,6 @@
           "source": "tatoeba",
           "license": "CC BY 2.0 FR",
           "sourceSentenceId": 3710631
-        },
-        {
-          "zh": "老师说：“她从这个方向离开。”",
-          "pinyin": "Lǎoshī shuō tā cóng zhège fāngxiàng líkāi.",
-          "es": "El profesor dice: «Ella se fue en esa dirección.»",
-          "en": "The teacher says, “She went that way.”",
-          "origin": "ai",
-          "source": "project-context-draft",
-          "license": null
         }
       ]
     },
@@ -3896,15 +3581,6 @@
           "origin": "open_data",
           "source": "gushi",
           "license": "CC BY-SA 4.0"
-        },
-        {
-          "zh": "老师说：“妈妈对我不放心。”",
-          "pinyin": "Lǎoshī shuō māma duì wǒ bù fàngxīn.",
-          "es": "El profesor dice: «Mi madre está preocupada por mí.»",
-          "en": "The teacher says, “My mother is worried about me.”",
-          "origin": "ai",
-          "source": "project-context-draft",
-          "license": null
         }
       ]
     },
@@ -3957,15 +3633,6 @@
           "origin": "open_data",
           "source": "gushi",
           "license": "CC BY-SA 4.0"
-        },
-        {
-          "zh": "老师说：“这两个词要分开写。”",
-          "pinyin": "Lǎoshī shuō zhè liǎng gè cí yào fēnkāi xiě.",
-          "es": "El profesor dice: «Estas dos palabras deben escribirse separadas.»",
-          "en": "The teacher says, “These two words must be written separately.”",
-          "origin": "ai",
-          "source": "project-context-draft",
-          "license": null
         }
       ]
     },
@@ -4437,15 +4104,6 @@
           "origin": "open_data",
           "source": "gushi",
           "license": "CC BY-SA 4.0"
-        },
-        {
-          "zh": "老师说：“我刚刚吃完。”",
-          "pinyin": "Lǎoshī shuō wǒ gānggāng chī wán.",
-          "es": "El profesor dice: «Acabo de terminar de comer.»",
-          "en": "The teacher says, “I have just finished eating.”",
-          "origin": "ai",
-          "source": "project-context-draft",
-          "license": null
         }
       ]
     },
@@ -4462,15 +4120,6 @@
           "origin": "open_data",
           "source": "gushi",
           "license": "CC BY-SA 4.0"
-        },
-        {
-          "zh": "老师说：“坐高铁去上海只要五个小时。”",
-          "pinyin": "Lǎoshī shuō zuò gāotiě qù shàng hǎi zhǐyào wǔ gè xiǎoshí.",
-          "es": "El profesor dice: «El tren de alta velocidad a Shanghái tarda solo cinco horas.»",
-          "en": "The teacher says, “The high-speed train to Shanghai takes only five hours.”",
-          "origin": "ai",
-          "source": "project-context-draft",
-          "license": null
         }
       ]
     },
@@ -4621,15 +4270,6 @@
           "origin": "open_data",
           "source": "gushi",
           "license": "CC BY-SA 4.0"
-        },
-        {
-          "zh": "老师说：“星期天不是我的工作日。”",
-          "pinyin": "Lǎoshī shuō xīngqītiān bù shì wǒ de gōngzuòrì.",
-          "es": "El profesor dice: «El domingo no es día laborable para mí.»",
-          "en": "The teacher says, “Sunday is not a workday for me.”",
-          "origin": "ai",
-          "source": "project-context-draft",
-          "license": null
         }
       ]
     },
@@ -4745,15 +4385,6 @@
           "origin": "open_data",
           "source": "gushi",
           "license": "CC BY-SA 4.0"
-        },
-        {
-          "zh": "老师说：“上课前请把手机关机。”",
-          "pinyin": "Lǎoshī shuō shàngkè qián qǐng bǎ shǒujī guānjī.",
-          "es": "El profesor dice: «Por favor, apaga el teléfono antes de clase.»",
-          "en": "The teacher says, “Please turn your phone off before class.”",
-          "origin": "ai",
-          "source": "project-context-draft",
-          "license": null
         }
       ]
     },
@@ -4822,15 +4453,6 @@
           "source": "tatoeba",
           "license": "CC BY 2.0 FR",
           "sourceSentenceId": 3378170
-        },
-        {
-          "zh": "老师说：“她告诉我关于她老师的事。”",
-          "pinyin": "Lǎoshī shuō tā gàosu wǒ guānyú tā lǎoshī de shì.",
-          "es": "El profesor dice: «Ella me contó sobre su maestro.»",
-          "en": "The teacher says, “She told me the matter regarding her teacher.”",
-          "origin": "ai",
-          "source": "project-context-draft",
-          "license": null
         }
       ]
     },
@@ -4847,15 +4469,6 @@
           "origin": "open_data",
           "source": "gushi",
           "license": "CC BY-SA 4.0"
-        },
-        {
-          "zh": "老师说：“谢谢您的关注。”",
-          "pinyin": "Lǎoshī shuō xièxie nín de guānzhù.",
-          "es": "El profesor dice: «Gracias por su atención.»",
-          "en": "The teacher says, “Thank you for your attention.”",
-          "origin": "ai",
-          "source": "project-context-draft",
-          "license": null
         }
       ]
     },
@@ -5298,15 +4911,6 @@
           "origin": "open_data",
           "source": "gushi",
           "license": "CC BY-SA 4.0"
-        },
-        {
-          "zh": "老师说：“我本来想走的，但后来忘了。”",
-          "pinyin": "Lǎoshī shuō wǒ běn lái xiǎng zǒu de,dàn hòulái wàng le.",
-          "es": "El profesor dice: «Tenía intención de ir, pero se me olvidó.»",
-          "en": "The teacher says, “I intended to go, but forgot to.”",
-          "origin": "ai",
-          "source": "project-context-draft",
-          "license": null
         }
       ]
     },
@@ -5323,15 +4927,6 @@
           "origin": "open_data",
           "source": "gushi",
           "license": "CC BY-SA 4.0"
-        },
-        {
-          "zh": "老师说：“后年我想去中国学习。”",
-          "pinyin": "Lǎoshī shuō hòunián wǒ xiǎng qù Zhōngguó xuéxí.",
-          "es": "El profesor dice: «El año siguiente al próximo quiero estudiar en China.»",
-          "en": "The teacher says, “The year after next I want to study in China.”",
-          "origin": "ai",
-          "source": "project-context-draft",
-          "license": null
         }
       ]
     },
@@ -5519,15 +5114,6 @@
           "source": "tatoeba",
           "license": "CC BY 2.0 FR",
           "sourceSentenceId": 8703977
-        },
-        {
-          "zh": "老师说：“把钱包还我。”",
-          "pinyin": "Lǎoshī shuō bǎ qián bāo huán wǒ.",
-          "es": "El profesor dice: «Devuélveme mi billetera.»",
-          "en": "The teacher says, “Give me back my wallet.”",
-          "origin": "ai",
-          "source": "project-context-draft",
-          "license": null
         }
       ]
     },
@@ -5545,15 +5131,6 @@
           "source": "tatoeba",
           "license": "CC BY 2.0 FR",
           "sourceSentenceId": 839173
-        },
-        {
-          "zh": "老师说：“它们对环境一点都没有影响。”",
-          "pinyin": "Lǎoshī shuō tāmen duì huánjìng yī diǎn dōu méiyǒu yǐngxiǎng.",
-          "es": "El profesor dice: «No tienen ningún impacto sobre el ambiente.»",
-          "en": "The teacher says, “They have no impact on the environment.”",
-          "origin": "ai",
-          "source": "project-context-draft",
-          "license": null
         }
       ]
     },
@@ -5757,15 +5334,6 @@
           "origin": "open_data",
           "source": "gushi",
           "license": "CC BY-SA 4.0"
-        },
-        {
-          "zh": "老师说：“你或者我会被选中。”",
-          "pinyin": "Lǎoshī shuō nǐ huòzhě wǒ huì bèi xuǎn zhōng.",
-          "es": "El profesor dice: «Te elegirán a ti o a mí.»",
-          "en": "The teacher says, “You or I will be chosen.”",
-          "origin": "ai",
-          "source": "project-context-draft",
-          "license": null
         }
       ]
     },
@@ -5783,15 +5351,6 @@
           "source": "tatoeba",
           "license": "CC BY 2.0 FR",
           "sourceSentenceId": 832798
-        },
-        {
-          "zh": "老师说：“那个肉是鸡肉。”",
-          "pinyin": "Lǎoshī shuō nàge ròu shì jī ròu.",
-          "es": "El profesor dice: «Esa carne es de pollo.»",
-          "en": "The teacher says, “That meat is chicken.”",
-          "origin": "ai",
-          "source": "project-context-draft",
-          "license": null
         }
       ]
     },
@@ -5881,15 +5440,6 @@
           "origin": "open_data",
           "source": "gushi",
           "license": "CC BY-SA 4.0"
-        },
-        {
-          "zh": "老师说：“今天的天气好极了。”",
-          "pinyin": "Lǎoshī shuō jīntiān de tiānqì hǎo jí le.",
-          "es": "El profesor dice: «Hoy hace un tiempo excelente.»",
-          "en": "The teacher says, “The weather's great today.”",
-          "origin": "ai",
-          "source": "project-context-draft",
-          "license": null
         }
       ]
     },
@@ -6052,8 +5602,8 @@
           "license": "CC BY-SA 4.0"
         },
         {
-          "zh": "三加二会得到五",
-          "pinyin": "Sān jiā èr huì dédào wǔ",
+          "zh": "三加二会得到五。",
+          "pinyin": "Sān jiā èr huì dédào wǔ.",
           "es": "Tres más dos darán cinco.",
           "en": "Add two to three, and you get five.",
           "origin": "open_data",
@@ -6122,15 +5672,6 @@
           "origin": "open_data",
           "source": "gushi",
           "license": "CC BY-SA 4.0"
-        },
-        {
-          "zh": "老师说：“他们坚持让他走。”",
-          "pinyin": "Lǎoshī shuō tāmen jiānchí ràng tā zǒu.",
-          "es": "El profesor dice: «Insisten en que él debería ir.»",
-          "en": "The teacher says, “They insist that he should go.”",
-          "origin": "ai",
-          "source": "project-context-draft",
-          "license": null
         }
       ]
     },
@@ -6210,15 +5751,6 @@
           "origin": "open_data",
           "source": "gushi",
           "license": "CC BY-SA 4.0"
-        },
-        {
-          "zh": "老师说：“上车前要先检票。”",
-          "pinyin": "Lǎoshī shuō shàng chē qián yào xiān jiǎnpiào.",
-          "es": "El profesor dice: «Los boletos se revisan antes de embarcar.»",
-          "en": "The teacher says, “Tickets are checked before boarding.”",
-          "origin": "ai",
-          "source": "project-context-draft",
-          "license": null
         }
       ]
     },
@@ -6334,15 +5866,6 @@
           "origin": "open_data",
           "source": "gushi",
           "license": "CC BY-SA 4.0"
-        },
-        {
-          "zh": "老师说：“牛有两只角。”",
-          "pinyin": "Lǎoshī shuō niú yǒu liǎng zhǐ jiǎo.",
-          "es": "El profesor dice: «Las vacas tienen dos cuernos.»",
-          "en": "The teacher says, “Cows have two horns.”",
-          "origin": "ai",
-          "source": "project-context-draft",
-          "license": null
         }
       ]
     },
@@ -6751,15 +6274,6 @@
           "source": "tatoeba",
           "license": "CC BY 2.0 FR",
           "sourceSentenceId": 4506250
-        },
-        {
-          "zh": "老师说：“我跑着从他们面前经过。”",
-          "pinyin": "Lǎoshī shuō wǒ pǎo zhe cóng tāmen miànqián jīngguò.",
-          "es": "El profesor dice: «Pasé corriendo en frente de ellos.»",
-          "en": "The teacher says, “I ran past them.”",
-          "origin": "ai",
-          "source": "project-context-draft",
-          "license": null
         }
       ]
     },
@@ -6777,15 +6291,6 @@
           "source": "tatoeba",
           "license": "CC BY 2.0 FR",
           "sourceSentenceId": 389056
-        },
-        {
-          "zh": "老师说：“对，是我们经理。”",
-          "pinyin": "Lǎoshī shuō duì,shì wǒmen jīnglǐ.",
-          "es": "El profesor dice: «Así es, es nuestro gerente.»",
-          "en": "The teacher says, “Yes, he's our manager.”",
-          "origin": "ai",
-          "source": "project-context-draft",
-          "license": null
         }
       ]
     },
@@ -7047,15 +6552,6 @@
           "origin": "open_data",
           "source": "gushi",
           "license": "CC BY-SA 4.0"
-        },
-        {
-          "zh": "老师说：“春天到了，树都开花了。”",
-          "pinyin": "Lǎoshī shuō chūntiān dào le,shù dōu kāihuā le.",
-          "es": "El profesor dice: «Ya es primavera: los árboles están todos en flor.»",
-          "en": "The teacher says, “Spring is here: the trees are all blooming.”",
-          "origin": "ai",
-          "source": "project-context-draft",
-          "license": null
         }
       ]
     },
@@ -7098,15 +6594,6 @@
           "origin": "open_data",
           "source": "gushi",
           "license": "CC BY-SA 4.0"
-        },
-        {
-          "zh": "老师说：“电脑开机要等一分钟。”",
-          "pinyin": "Lǎoshī shuō diànnǎo kāijī yào děng yī fēnzhōng.",
-          "es": "El profesor dice: «La computadora tarda un minuto en arrancar.»",
-          "en": "The teacher says, “The computer takes a minute to start up.”",
-          "origin": "ai",
-          "source": "project-context-draft",
-          "license": null
         }
       ]
     },
@@ -7318,15 +6805,6 @@
           "origin": "open_data",
           "source": "gushi",
           "license": "CC BY-SA 4.0"
-        },
-        {
-          "zh": "老师说：“现在是九点一刻。”",
-          "pinyin": "Lǎoshī shuō xiànzài shì jiǔ diǎn yī kè.",
-          "es": "El profesor dice: «Son las nueve y cuarto.»",
-          "en": "The teacher says, “It's a quarter past nine.”",
-          "origin": "ai",
-          "source": "project-context-draft",
-          "license": null
         }
       ]
     },
@@ -7343,15 +6821,6 @@
           "origin": "open_data",
           "source": "gushi",
           "license": "CC BY-SA 4.0"
-        },
-        {
-          "zh": "老师说：“这本课本很好。”",
-          "pinyin": "Lǎoshī shuō zhè běn kèběn hěn hǎo.",
-          "es": "El profesor dice: «Este es un buen libro de texto.»",
-          "en": "The teacher says, “This is a good textbook.”",
-          "origin": "ai",
-          "source": "project-context-draft",
-          "license": null
         }
       ]
     },
@@ -7630,15 +7099,6 @@
           "origin": "open_data",
           "source": "gushi",
           "license": "CC BY-SA 4.0"
-        },
-        {
-          "zh": "老师说：“老人坐了下来。”",
-          "pinyin": "Lǎoshī shuō lǎorén zuò le xiàlái.",
-          "es": "El profesor dice: «El anciano se sentó.»",
-          "en": "The teacher says, “The old man sat down.”",
-          "origin": "ai",
-          "source": "project-context-draft",
-          "license": null
         }
       ]
     },
@@ -7825,15 +7285,6 @@
           "source": "tatoeba",
           "license": "CC BY 2.0 FR",
           "sourceSentenceId": 380887
-        },
-        {
-          "zh": "老师说：“是的，你需要每天练习。”",
-          "pinyin": "Lǎoshī shuō shì de,nǐ xūyào měi tiān liànxí.",
-          "es": "El profesor dice: «Sí, tienes que practicar todos los días.»",
-          "en": "The teacher says, “Yes, you need to practice every day.”",
-          "origin": "ai",
-          "source": "project-context-draft",
-          "license": null
         }
       ]
     },
@@ -7947,15 +7398,6 @@
           "origin": "open_data",
           "source": "gushi",
           "license": "CC BY-SA 4.0"
-        },
-        {
-          "zh": "老师说：“晚饭后我们坐在外面聊天儿。”",
-          "pinyin": "Lǎoshī shuō wǎnfàn hòu wǒmen zuò zài wàimiàn liáotiānr.",
-          "es": "El profesor dice: «Después de cenar nos sentamos fuera a charlar.»",
-          "en": "The teacher says, “After dinner we sit outside and chat.”",
-          "origin": "ai",
-          "source": "project-context-draft",
-          "license": null
         }
       ]
     },
@@ -8044,15 +7486,6 @@
           "origin": "open_data",
           "source": "gushi",
           "license": "CC BY-SA 4.0"
-        },
-        {
-          "zh": "老师说：“他出国留学了。”",
-          "pinyin": "Lǎoshī shuō tā chūguó liúxué le.",
-          "es": "El profesor dice: «Estudió en el extranjero.»",
-          "en": "The teacher says, “He studied abroad.”",
-          "origin": "ai",
-          "source": "project-context-draft",
-          "license": null
         }
       ]
     },
@@ -8069,15 +7502,6 @@
           "origin": "open_data",
           "source": "gushi",
           "license": "CC BY-SA 4.0"
-        },
-        {
-          "zh": "老师说：“我是留学生。”",
-          "pinyin": "Lǎoshī shuō wǒ shì liúxuéshēng.",
-          "es": "El profesor dice: «Soy estudiante extranjero.»",
-          "en": "The teacher says, “I am an international student.”",
-          "origin": "ai",
-          "source": "project-context-draft",
-          "license": null
         }
       ]
     },
@@ -8376,15 +7800,6 @@
           "source": "tatoeba",
           "license": "CC BY 2.0 FR",
           "sourceSentenceId": 4506250
-        },
-        {
-          "zh": "老师说：“我跑着从他们面前经过。”",
-          "pinyin": "Lǎoshī shuō wǒ pǎo zhe cóng tāmen miànqián jīngguò.",
-          "es": "El profesor dice: «Pasé corriendo en frente de ellos.»",
-          "en": "The teacher says, “I ran past them.”",
-          "origin": "ai",
-          "source": "project-context-draft",
-          "license": null
         }
       ]
     },
@@ -8438,15 +7853,6 @@
           "origin": "open_data",
           "source": "gushi",
           "license": "CC BY-SA 4.0"
-        },
-        {
-          "zh": "老师说：“他的名字不在名单里。”",
-          "pinyin": "Lǎoshī shuō tā de míngzi bù zài míngdān lǐ.",
-          "es": "El profesor dice: «Su nombre no está en la lista.»",
-          "en": "The teacher says, “His name is not on the list.”",
-          "origin": "ai",
-          "source": "project-context-draft",
-          "license": null
         }
       ]
     },
@@ -8463,15 +7869,6 @@
           "origin": "open_data",
           "source": "gushi",
           "license": "CC BY-SA 4.0"
-        },
-        {
-          "zh": "老师说：“你现在是名人了。”",
-          "pinyin": "Lǎoshī shuō nǐ xiànzài shì míngrén le.",
-          "es": "El profesor dice: «Ahora eres una celebridad.»",
-          "en": "The teacher says, “You're a celebrity now.”",
-          "origin": "ai",
-          "source": "project-context-draft",
-          "license": null
         }
       ]
     },
@@ -8550,15 +7947,6 @@
           "origin": "open_data",
           "source": "gushi",
           "license": "CC BY-SA 4.0"
-        },
-        {
-          "zh": "老师说：“南方的冬天不太冷。”",
-          "pinyin": "Lǎoshī shuō nánfāng de dōngtiān bù tài lěng.",
-          "es": "El profesor dice: «Los inviernos en el sur no son muy fríos.»",
-          "en": "The teacher says, “Winters in the south are not very cold.”",
-          "origin": "ai",
-          "source": "project-context-draft",
-          "license": null
         }
       ]
     },
@@ -8760,15 +8148,6 @@
           "source": "tatoeba",
           "license": "CC BY 2.0 FR",
           "sourceSentenceId": 3708166
-        },
-        {
-          "zh": "老师说：“他现在四年级。”",
-          "pinyin": "Lǎoshī shuō tā xiànzài sì niánjí.",
-          "es": "El profesor dice: «Está en el cuarto curso.»",
-          "en": "The teacher says, “He's in the fourth year.”",
-          "origin": "ai",
-          "source": "project-context-draft",
-          "license": null
         }
       ]
     },
@@ -8954,15 +8333,6 @@
           "origin": "open_data",
           "source": "gushi",
           "license": "CC BY-SA 4.0"
-        },
-        {
-          "zh": "老师说：“我喜欢爬山。”",
-          "pinyin": "Lǎoshī shuō wǒ xǐhuan pá shān.",
-          "es": "El profesor dice: «Me gusta ir a escalar.»",
-          "en": "The teacher says, “I like to go climbing.”",
-          "origin": "ai",
-          "source": "project-context-draft",
-          "license": null
         }
       ]
     },
@@ -9160,15 +8530,6 @@
           "origin": "open_data",
           "source": "gushi",
           "license": "CC BY-SA 4.0"
-        },
-        {
-          "zh": "老师说：“今天比平时还忙。”",
-          "pinyin": "Lǎoshī shuō jīntiān bǐ píngshí huán máng.",
-          "es": "El profesor dice: «Hoy está incluso más ocupado que de costumbre.»",
-          "en": "The teacher says, “Today's even busier than normal.”",
-          "origin": "ai",
-          "source": "project-context-draft",
-          "license": null
         }
       ]
     },
@@ -9185,15 +8546,6 @@
           "origin": "open_data",
           "source": "gushi",
           "license": "CC BY-SA 4.0"
-        },
-        {
-          "zh": "老师说：“把瓶子打开。”",
-          "pinyin": "Lǎoshī shuō bǎ píngzi dǎkāi.",
-          "es": "El profesor dice: «Abre la botella.»",
-          "en": "The teacher says, “Open the bottle.”",
-          "origin": "ai",
-          "source": "project-context-draft",
-          "license": null
         }
       ]
     },
@@ -9455,7 +8807,7 @@
         {
           "zh": "你有铅笔吗？",
           "pinyin": "Nǐ yǒu qiānbǐ ma?",
-          "es": "¿Tenés algún lápiz?",
+          "es": "¿Tienes algún lápiz?",
           "en": "Do you have any pencils?",
           "origin": "open_data",
           "source": "tatoeba",
@@ -9502,15 +8854,6 @@
           "origin": "open_data",
           "source": "gushi",
           "license": "CC BY-SA 4.0"
-        },
-        {
-          "zh": "老师说：“前天，他们离开了那儿。”",
-          "pinyin": "Lǎoshī shuō qiántiān,tāmen líkāi le nàr.",
-          "es": "El profesor dice: «Se fueron de allí anteayer.»",
-          "en": "The teacher says, “They left there the day before yesterday.”",
-          "origin": "ai",
-          "source": "project-context-draft",
-          "license": null
         }
       ]
     },
@@ -9554,15 +8897,6 @@
           "origin": "open_data",
           "source": "gushi",
           "license": "CC BY-SA 4.0"
-        },
-        {
-          "zh": "老师说：“他请假了。”",
-          "pinyin": "Lǎoshī shuō tā qǐngjià le.",
-          "es": "El profesor dice: «Se tomó unas vacaciones.»",
-          "en": "The teacher says, “He took a vacation.”",
-          "origin": "ai",
-          "source": "project-context-draft",
-          "license": null
         }
       ]
     },
@@ -9579,15 +8913,6 @@
           "origin": "open_data",
           "source": "gushi",
           "license": "CC BY-SA 4.0"
-        },
-        {
-          "zh": "老师说：“晚饭我请客。”",
-          "pinyin": "Lǎoshī shuō wǎnfàn wǒ qǐngkè.",
-          "es": "El profesor dice: «Te invito a cenar.»",
-          "en": "The teacher says, “I'll treat you to dinner.”",
-          "origin": "ai",
-          "source": "project-context-draft",
-          "license": null
         }
       ]
     },
@@ -9702,15 +9027,6 @@
           "origin": "open_data",
           "source": "gushi",
           "license": "CC BY-SA 4.0"
-        },
-        {
-          "zh": "老师说：“我们先吃饭，然后再走。”",
-          "pinyin": "Lǎoshī shuō wǒmen xiān chī fàn,ránhòu zài zǒu.",
-          "es": "El profesor dice: «Primero comeremos y luego nos iremos.»",
-          "en": "The teacher says, “First we'll eat, and then we'll go.”",
-          "origin": "ai",
-          "source": "project-context-draft",
-          "license": null
         }
       ]
     },
@@ -9752,15 +9068,6 @@
           "origin": "open_data",
           "source": "gushi",
           "license": "CC BY-SA 4.0"
-        },
-        {
-          "zh": "老师说：“房子里面的人我一个也不认得。”",
-          "pinyin": "Lǎoshī shuō fángzi lǐmiàn de rén wǒ yī gè yě bù rènde.",
-          "es": "El profesor dice: «No reconocí a nadie en la habitación.»",
-          "en": "The teacher says, “I didn't recognize anyone in the room.”",
-          "origin": "ai",
-          "source": "project-context-draft",
-          "license": null
         }
       ]
     },
@@ -9813,15 +9120,6 @@
           "origin": "open_data",
           "source": "gushi",
           "license": "CC BY-SA 4.0"
-        },
-        {
-          "zh": "老师说：“学生应该认真学习。”",
-          "pinyin": "Lǎoshī shuō xuéshēng yīnggāi rènzhēn xuéxí.",
-          "es": "El profesor dice: «Los estudiantes deberían estudiar con diligencia.»",
-          "en": "The teacher says, “Students should study diligently.”",
-          "origin": "ai",
-          "source": "project-context-draft",
-          "license": null
         }
       ]
     },
@@ -10057,15 +9355,6 @@
           "source": "tatoeba",
           "license": "CC BY 2.0 FR",
           "sourceSentenceId": 10526765
-        },
-        {
-          "zh": "老师说：“我觉得是时候洗这件上衣了。”",
-          "pinyin": "Lǎoshī shuō wǒ juéde shì shíhou xǐ zhè jiàn shàngyī le.",
-          "es": "El profesor dice: «Creo que es hora de que lave esta camisa.»",
-          "en": "The teacher says, “I think it's time for me to wash this shirt.”",
-          "origin": "ai",
-          "source": "project-context-draft",
-          "license": null
         }
       ]
     },
@@ -10082,15 +9371,6 @@
           "origin": "open_data",
           "source": "gushi",
           "license": "CC BY-SA 4.0"
-        },
-        {
-          "zh": "老师说：“把勺子给我。”",
-          "pinyin": "Lǎoshī shuō bǎ sháozi gěi wǒ.",
-          "es": "El profesor dice: «Dame la cuchara.»",
-          "en": "The teacher says, “Give me the spoon.”",
-          "origin": "ai",
-          "source": "project-context-draft",
-          "license": null
         }
       ]
     },
@@ -10848,15 +10128,6 @@
           "origin": "open_data",
           "source": "gushi",
           "license": "CC BY-SA 4.0"
-        },
-        {
-          "zh": "老师说：“一年有四季。”",
-          "pinyin": "Lǎoshī shuō yī nián yǒu sìjì.",
-          "es": "El profesor dice: «Hay cuatro estaciones en un año.»",
-          "en": "The teacher says, “There are four seasons in one year.”",
-          "origin": "ai",
-          "source": "project-context-draft",
-          "license": null
         }
       ]
     },
@@ -10873,15 +10144,6 @@
           "origin": "open_data",
           "source": "gushi",
           "license": "CC BY-SA 4.0"
-        },
-        {
-          "zh": "老师说：“太阳在西边下山。”",
-          "pinyin": "Lǎoshī shuō tàiyáng zài xī biān xià shān.",
-          "es": "El profesor dice: «El sol se pone en el oeste.»",
-          "en": "The teacher says, “The sun sets in the west.”",
-          "origin": "ai",
-          "source": "project-context-draft",
-          "license": null
         }
       ]
     },
@@ -10995,15 +10257,6 @@
           "origin": "open_data",
           "source": "gushi",
           "license": "CC BY-SA 4.0"
-        },
-        {
-          "zh": "老师说：“我知道你喜欢体育运动。”",
-          "pinyin": "Lǎoshī shuō wǒ zhīdào nǐ xǐhuan tǐyù yùndòng.",
-          "es": "El profesor dice: «Sé que te gusta el deporte.»",
-          "en": "The teacher says, “I know you like sports.”",
-          "origin": "ai",
-          "source": "project-context-draft",
-          "license": null
         }
       ]
     },
@@ -11020,15 +10273,6 @@
           "origin": "open_data",
           "source": "gushi",
           "license": "CC BY-SA 4.0"
-        },
-        {
-          "zh": "老师说：“明天我们在体育馆打球。”",
-          "pinyin": "Lǎoshī shuō míngtiān wǒmen zài tǐyùguǎn dǎ qiú.",
-          "es": "El profesor dice: «Mañana jugamos a la pelota en el gimnasio.»",
-          "en": "The teacher says, “Tomorrow we play ball at the gym.”",
-          "origin": "ai",
-          "source": "project-context-draft",
-          "license": null
         }
       ]
     },
@@ -11157,7 +10401,7 @@
         {
           "zh": "我挺喜欢那个歌手的。",
           "pinyin": "Wǒ tǐng xǐhuan nàge gēshǒu de.",
-          "es": "Me gusta un chorro ese cantante.",
+          "es": "Me gusta mucho ese cantante.",
           "en": "I like that singer a lot.",
           "origin": "open_data",
           "source": "tatoeba",
@@ -11413,15 +10657,6 @@
           "origin": "open_data",
           "source": "gushi",
           "license": "CC BY-SA 4.0"
-        },
-        {
-          "zh": "老师说：“今天晚上我们点外卖吧。”",
-          "pinyin": "Lǎoshī shuō jīntiān wǎnshang wǒmen diǎn wàimài ba.",
-          "es": "El profesor dice: «Pidamos comida para llevar esta noche.»",
-          "en": "The teacher says, “Let us order takeout tonight.”",
-          "origin": "ai",
-          "source": "project-context-draft",
-          "license": null
         }
       ]
     },
@@ -11643,15 +10878,6 @@
           "origin": "open_data",
           "source": "gushi",
           "license": "CC BY-SA 4.0"
-        },
-        {
-          "zh": "老师说：“我第一次知道这个网站。”",
-          "pinyin": "Lǎoshī shuō wǒ dì yī cì zhīdào zhège wǎngzhàn.",
-          "es": "El profesor dice: «Es la primera vez que oigo hablar de este sitio web.»",
-          "en": "The teacher says, “This is the first time I've heard of this website.”",
-          "origin": "ai",
-          "source": "project-context-draft",
-          "license": null
         }
       ]
     },
@@ -11803,15 +11029,6 @@
           "source": "tatoeba",
           "license": "CC BY 2.0 FR",
           "sourceSentenceId": 333199
-        },
-        {
-          "zh": "老师说：“他们有他们自己的文化。”",
-          "pinyin": "Lǎoshī shuō tāmen yǒu tāmen zìjǐ de wénhuà.",
-          "es": "El profesor dice: «Tienen su propia cultura.»",
-          "en": "The teacher says, “They had a culture of their own.”",
-          "origin": "ai",
-          "source": "project-context-draft",
-          "license": null
         }
       ]
     },
@@ -11890,15 +11107,6 @@
           "origin": "open_data",
           "source": "gushi",
           "license": "CC BY-SA 4.0"
-        },
-        {
-          "zh": "老师说：“他的老家在中国西北。”",
-          "pinyin": "Lǎoshī shuō tā de lǎo jiā zài Zhōngguó xīběi.",
-          "es": "El profesor dice: «Su pueblo natal está en el noroeste de China.»",
-          "en": "The teacher says, “His hometown is in China’s northwest.”",
-          "origin": "ai",
-          "source": "project-context-draft",
-          "license": null
         }
       ]
     },
@@ -12054,15 +11262,6 @@
           "source": "tatoeba",
           "license": "CC BY 2.0 FR",
           "sourceSentenceId": 9096100
-        },
-        {
-          "zh": "老师说：“告诉我洗衣机怎么用。”",
-          "pinyin": "Lǎoshī shuō gàosu wǒ xǐyījī zěnme yòng.",
-          "es": "El profesor dice: «Dime cómo usar la lavadora.»",
-          "en": "The teacher says, “Tell me how to use the washing machine.”",
-          "origin": "ai",
-          "source": "project-context-draft",
-          "license": null
         }
       ]
     },
@@ -12406,15 +11605,6 @@
           "source": "tatoeba",
           "license": "CC BY 2.0 FR",
           "sourceSentenceId": 1517752
-        },
-        {
-          "zh": "老师说：“他跟我不住在一个小区。”",
-          "pinyin": "Lǎoshī shuō tā gēn wǒ bù zhù zài yī gè xiǎoqū.",
-          "es": "El profesor dice: «Él no vive en mi barrio.»",
-          "en": "The teacher says, “He doesn't live in my neighborhood.”",
-          "origin": "ai",
-          "source": "project-context-draft",
-          "license": null
         }
       ]
     },
@@ -12467,15 +11657,6 @@
           "origin": "open_data",
           "source": "gushi",
           "license": "CC BY-SA 4.0"
-        },
-        {
-          "zh": "老师说：“我们的校园里有很多树。”",
-          "pinyin": "Lǎoshī shuō wǒmen de xiàoyuán lǐ yǒu hěn duō shù.",
-          "es": "El profesor dice: «Hay muchos árboles en nuestro campus.»",
-          "en": "The teacher says, “There are many trees on our campus.”",
-          "origin": "ai",
-          "source": "project-context-draft",
-          "license": null
         }
       ]
     },
@@ -12757,15 +11938,6 @@
           "source": "tatoeba",
           "license": "CC BY 2.0 FR",
           "sourceSentenceId": 462015
-        },
-        {
-          "zh": "老师说：“我有三个行李。”",
-          "pinyin": "Lǎoshī shuō wǒ yǒu sān gè xíngli.",
-          "es": "El profesor dice: «Tengo tres maletas.»",
-          "en": "The teacher says, “I have three pieces of baggage.”",
-          "origin": "ai",
-          "source": "project-context-draft",
-          "license": null
         }
       ]
     },
@@ -12809,15 +11981,6 @@
           "origin": "open_data",
           "source": "gushi",
           "license": "CC BY-SA 4.0"
-        },
-        {
-          "zh": "老师说：“我在休假。”",
-          "pinyin": "Lǎoshī shuō wǒ zài xiūjià.",
-          "es": "El profesor dice: «He estado de vacaciones.»",
-          "en": "The teacher says, “I've been on vacation.”",
-          "origin": "ai",
-          "source": "project-context-draft",
-          "license": null
         }
       ]
     },
@@ -12871,15 +12034,6 @@
           "source": "tatoeba",
           "license": "CC BY 2.0 FR",
           "sourceSentenceId": 332970
-        },
-        {
-          "zh": "老师说：“他弟弟是个有名的足球选手。”",
-          "pinyin": "Lǎoshī shuō tā dìdi shì gè yǒumíng de zúqiú xuǎn shǒu.",
-          "es": "El profesor dice: «Su hermano es un jugador famoso de fútbol.»",
-          "en": "The teacher says, “His brother is a famous soccer player.”",
-          "origin": "ai",
-          "source": "project-context-draft",
-          "license": null
         }
       ]
     },
@@ -12932,15 +12086,6 @@
           "origin": "open_data",
           "source": "gushi",
           "license": "CC BY-SA 4.0"
-        },
-        {
-          "zh": "老师说：“这个学期我们有两次考试。”",
-          "pinyin": "Lǎoshī shuō zhège xuéqī wǒmen yǒu liǎng cì kǎoshì.",
-          "es": "El profesor dice: «Tenemos dos exámenes durante este periodo.»",
-          "en": "The teacher says, “We have two examinations during this term.”",
-          "origin": "ai",
-          "source": "project-context-draft",
-          "license": null
         }
       ]
     },
@@ -13164,15 +12309,6 @@
           "origin": "open_data",
           "source": "gushi",
           "license": "CC BY-SA 4.0"
-        },
-        {
-          "zh": "老师说：“她一定是生病了。”",
-          "pinyin": "Lǎoshī shuō tā yídìng shì shēngbìng le.",
-          "es": "El profesor dice: «Debe de estar enferma.»",
-          "en": "The teacher says, “She must be sick.”",
-          "origin": "ai",
-          "source": "project-context-draft",
-          "license": null
         }
       ]
     },
@@ -13214,15 +12350,6 @@
           "origin": "open_data",
           "source": "gushi",
           "license": "CC BY-SA 4.0"
-        },
-        {
-          "zh": "老师说：“周末我们一块儿去公园吧。”",
-          "pinyin": "Lǎoshī shuō zhōumò wǒmen yíkuàir qù gōngyuán ba.",
-          "es": "El profesor dice: «Vayamos juntos al parque este fin de semana.»",
-          "en": "The teacher says, “Let us go to the park together this weekend.”",
-          "origin": "ai",
-          "source": "project-context-draft",
-          "license": null
         }
       ]
     },
@@ -13326,15 +12453,6 @@
           "origin": "open_data",
           "source": "gushi",
           "license": "CC BY-SA 4.0"
-        },
-        {
-          "zh": "老师说：“他有五本以上的字典。”",
-          "pinyin": "Lǎoshī shuō tā yǒu wǔ běn yǐshàng de zìdiǎn.",
-          "es": "El profesor dice: «Tiene más de cinco diccionarios.»",
-          "en": "The teacher says, “He has more than five dictionaries.”",
-          "origin": "ai",
-          "source": "project-context-draft",
-          "license": null
         }
       ]
     },
@@ -13352,15 +12470,6 @@
           "source": "tatoeba",
           "license": "CC BY 2.0 FR",
           "sourceSentenceId": 684827
-        },
-        {
-          "zh": "老师说：“除了我以外，大家都很忙。”",
-          "pinyin": "Lǎoshī shuō chúle wǒ yǐwài,dàjiā dōu hěn máng.",
-          "es": "El profesor dice: «Excepto yo, todo el mundo está ocupado.»",
-          "en": "The teacher says, “Everybody is busy except me.”",
-          "origin": "ai",
-          "source": "project-context-draft",
-          "license": null
         }
       ]
     },
@@ -13413,15 +12522,6 @@
           "origin": "open_data",
           "source": "gushi",
           "license": "CC BY-SA 4.0"
-        },
-        {
-          "zh": "老师说：“以下是我们怎么做的。”",
-          "pinyin": "Lǎoshī shuō yǐxià shì wǒmen zěnme zuò de.",
-          "es": "El profesor dice: «Así es como lo hacemos.»",
-          "en": "The teacher says, “Here's how we do it.”",
-          "origin": "ai",
-          "source": "project-context-draft",
-          "license": null
         }
       ]
     },
@@ -13438,15 +12538,6 @@
           "origin": "open_data",
           "source": "gushi",
           "license": "CC BY-SA 4.0"
-        },
-        {
-          "zh": "老师说：“我一般六点起床。”",
-          "pinyin": "Lǎoshī shuō wǒ yìbān liù diǎn qǐchuáng.",
-          "es": "El profesor dice: «Normalmente me levanto a las seis.»",
-          "en": "The teacher says, “I usually get up at six.”",
-          "origin": "ai",
-          "source": "project-context-draft",
-          "license": null
         }
       ]
     },
@@ -13488,15 +12579,6 @@
           "origin": "open_data",
           "source": "gushi",
           "license": "CC BY-SA 4.0"
-        },
-        {
-          "zh": "老师说：“你一直忙。”",
-          "pinyin": "Lǎoshī shuō nǐ yìzhí máng.",
-          "es": "El profesor dice: «Siempre estás ocupado.»",
-          "en": "The teacher says, “You're always busy.”",
-          "origin": "ai",
-          "source": "project-context-draft",
-          "license": null
         }
       ]
     },
@@ -13585,15 +12667,6 @@
           "origin": "open_data",
           "source": "gushi",
           "license": "CC BY-SA 4.0"
-        },
-        {
-          "zh": "老师说：“我的银行卡找不到了。”",
-          "pinyin": "Lǎoshī shuō wǒ de yínhángkǎ zhǎo bù dào le.",
-          "es": "El profesor dice: «No encuentro mi tarjeta bancaria.»",
-          "en": "The teacher says, “I cannot find my bank card.”",
-          "origin": "ai",
-          "source": "project-context-draft",
-          "license": null
         }
       ]
     },
@@ -13683,15 +12756,6 @@
           "source": "tatoeba",
           "license": "CC BY 2.0 FR",
           "sourceSentenceId": 839173
-        },
-        {
-          "zh": "老师说：“它们对环境一点都没有影响。”",
-          "pinyin": "Lǎoshī shuō tāmen duì huánjìng yī diǎn dōu méiyǒu yǐngxiǎng.",
-          "es": "El profesor dice: «No tienen ningún impacto sobre el ambiente.»",
-          "en": "The teacher says, “They have no impact on the environment.”",
-          "origin": "ai",
-          "source": "project-context-draft",
-          "license": null
         }
       ]
     },
@@ -13768,15 +12832,6 @@
           "origin": "open_data",
           "source": "gushi",
           "license": "CC BY-SA 4.0"
-        },
-        {
-          "zh": "老师说：“夏天这里的游客很多。”",
-          "pinyin": "Lǎoshī shuō xiàtiān zhèlǐ de yóukè hěn duō.",
-          "es": "El profesor dice: «En verano hay muchos turistas aquí.»",
-          "en": "The teacher says, “In summer there are many tourists here.”",
-          "origin": "ai",
-          "source": "project-context-draft",
-          "license": null
         }
       ]
     },
@@ -13818,15 +12873,6 @@
           "origin": "open_data",
           "source": "gushi",
           "license": "CC BY-SA 4.0"
-        },
-        {
-          "zh": "老师说：“这是我的电子邮箱。”",
-          "pinyin": "Lǎoshī shuō zhè shì wǒ de diàn zi yóuxiāng.",
-          "es": "El profesor dice: «Esta es mi dirección de correo.»",
-          "en": "The teacher says, “This is my email address.”",
-          "origin": "ai",
-          "source": "project-context-draft",
-          "license": null
         }
       ]
     },
@@ -13904,15 +12950,6 @@
           "origin": "open_data",
           "source": "gushi",
           "license": "CC BY-SA 4.0"
-        },
-        {
-          "zh": "老师说：“真的有用。”",
-          "pinyin": "Lǎoshī shuō zhēn de yǒuyòng.",
-          "es": "El profesor dice: «Realmente funciona.»",
-          "en": "The teacher says, “It really works.”",
-          "origin": "ai",
-          "source": "project-context-draft",
-          "license": null
         }
       ]
     },
@@ -13966,15 +13003,6 @@
           "origin": "open_data",
           "source": "gushi",
           "license": "CC BY-SA 4.0"
-        },
-        {
-          "zh": "老师说：“我的爱好是打羽毛球。”",
-          "pinyin": "Lǎoshī shuō wǒ de àihào shì dǎ yǔmáoqiú.",
-          "es": "El profesor dice: «Mi afición es jugar al bádminton.»",
-          "en": "The teacher says, “My hobby is playing badminton.”",
-          "origin": "ai",
-          "source": "project-context-draft",
-          "license": null
         }
       ]
     },
@@ -14027,15 +13055,6 @@
           "origin": "open_data",
           "source": "gushi",
           "license": "CC BY-SA 4.0"
-        },
-        {
-          "zh": "老师说：“您最好穿一件雨衣。”",
-          "pinyin": "Lǎoshī shuō nín zuìhǎo chuān yī jiàn yǔyī.",
-          "es": "El profesor dice: «Mejor que te pongas un impermeable.»",
-          "en": "The teacher says, “You'd better put on a raincoat.”",
-          "origin": "ai",
-          "source": "project-context-draft",
-          "license": null
         }
       ]
     },
@@ -14276,15 +13295,6 @@
           "origin": "open_data",
           "source": "gushi",
           "license": "CC BY-SA 4.0"
-        },
-        {
-          "zh": "老师说：“学校下个月开运动会。”",
-          "pinyin": "Lǎoshī shuō xuéxiào xià gè yuè kāi yùndònghuì.",
-          "es": "El profesor dice: «La escuela celebra su encuentro deportivo el mes que viene.»",
-          "en": "The teacher says, “The school holds its sports meet next month.”",
-          "origin": "ai",
-          "source": "project-context-draft",
-          "license": null
         }
       ]
     },
@@ -14302,15 +13312,6 @@
           "source": "tatoeba",
           "license": "CC BY 2.0 FR",
           "sourceSentenceId": 5847821
-        },
-        {
-          "zh": "老师说：“我们是足球运动员。”",
-          "pinyin": "Lǎoshī shuō wǒmen shì zúqiú yùndòngyuán.",
-          "es": "El profesor dice: «Somos jugadores de fútbol.»",
-          "en": "The teacher says, “We are soccer players.”",
-          "origin": "ai",
-          "source": "project-context-draft",
-          "license": null
         }
       ]
     },
@@ -14357,7 +13358,7 @@
         {
           "zh": "冰箱脏了。",
           "pinyin": "Bīngxiāng zāng le.",
-          "es": "El frigorífico está sucio.",
+          "es": "El refrigerador está sucio.",
           "en": "The refrigerator is dirty.",
           "origin": "open_data",
           "source": "tatoeba",
@@ -14632,15 +13633,6 @@
           "origin": "open_data",
           "source": "gushi",
           "license": "CC BY-SA 4.0"
-        },
-        {
-          "zh": "老师说：“照顾好自己。”",
-          "pinyin": "Lǎoshī shuō zhàogù hǎo zìjǐ.",
-          "es": "El profesor dice: «¡Cuídate!»",
-          "en": "The teacher says, “Take care!”",
-          "origin": "ai",
-          "source": "project-context-draft",
-          "license": null
         }
       ]
     },
@@ -14720,15 +13712,6 @@
           "origin": "open_data",
           "source": "gushi",
           "license": "CC BY-SA 4.0"
-        },
-        {
-          "zh": "老师说：“坚持下去直到我找到你。”",
-          "pinyin": "Lǎoshī shuō jiānchí xiàqù zhídào wǒ zhǎo dào nǐ.",
-          "es": "El profesor dice: «Aguanta hasta que llegue a ti.»",
-          "en": "The teacher says, “Hang on till I get to you.”",
-          "origin": "ai",
-          "source": "project-context-draft",
-          "license": null
         }
       ]
     },
@@ -14998,15 +13981,6 @@
           "origin": "open_data",
           "source": "gushi",
           "license": "CC BY-SA 4.0"
-        },
-        {
-          "zh": "老师说：“路中间有一辆卡车。”",
-          "pinyin": "Lǎoshī shuō lù zhōngjiān yǒu yī liàng kǎ chē.",
-          "es": "El profesor dice: «Un camión estaba parado en medio de la carretera.»",
-          "en": "The teacher says, “A truck was standing in the middle of the road.”",
-          "origin": "ai",
-          "source": "project-context-draft",
-          "license": null
         }
       ]
     },
@@ -15194,15 +14168,6 @@
           "source": "tatoeba",
           "license": "CC BY 2.0 FR",
           "sourceSentenceId": 4970125
-        },
-        {
-          "zh": "老师说：“注意！”",
-          "pinyin": "Lǎoshī shuō zhùyì!",
-          "es": "El profesor dice: «¡Presta atención!»",
-          "en": "The teacher says, “Look out!”",
-          "origin": "ai",
-          "source": "project-context-draft",
-          "license": null
         }
       ]
     },
@@ -15424,15 +14389,6 @@
           "origin": "open_data",
           "source": "gushi",
           "license": "CC BY-SA 4.0"
-        },
-        {
-          "zh": "老师说：“请张开嘴。”",
-          "pinyin": "Lǎoshī shuō qǐng zhāng kāi zuǐ.",
-          "es": "El profesor dice: «Por favor, abre la boca.»",
-          "en": "The teacher says, “Please open your mouth.”",
-          "origin": "ai",
-          "source": "project-context-draft",
-          "license": null
         }
       ]
     },
@@ -15557,15 +14513,6 @@
           "origin": "open_data",
           "source": "gushi",
           "license": "CC BY-SA 4.0"
-        },
-        {
-          "zh": "老师说：“星期天我去朋友家做客。”",
-          "pinyin": "Lǎoshī shuō xīngqītiān wǒ qù péngyou jiā zuòkè.",
-          "es": "El profesor dice: «El domingo visito la casa de mi amigo como invitado.»",
-          "en": "The teacher says, “On Sunday I visit my friend’s home as a guest.”",
-          "origin": "ai",
-          "source": "project-context-draft",
-          "license": null
         }
       ]
     },

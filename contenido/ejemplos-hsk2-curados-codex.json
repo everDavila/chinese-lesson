@@ -457,7 +457,7 @@
       "targetPinyin": "cháng",
       "sentences": [
         {
-          "zh": "这条路很长",
+          "zh": "这条路很长。",
           "pinyin": "Zhè tiáo lù hěn cháng.",
           "es": "Este camino es muy largo.",
           "en": "This road is very long.",
@@ -1159,7 +1159,7 @@
         {
           "zh": "我在哪里坐地铁？",
           "pinyin": "Wǒ zài nǎlǐ zuò dìtiě?",
-          "es": "¿Dónde cojo el metro?",
+          "es": "¿Dónde tomo el metro?",
           "en": "Where do I get the subway?",
           "origin": "open_data",
           "source": "tatoeba",
@@ -1167,8 +1167,8 @@
           "sourceSentenceId": 9524567
         },
         {
-          "zh": "地铁站有点儿远",
-          "pinyin": "Dìtiězhàn yǒudiǎnr yuǎn",
+          "zh": "地铁站有点儿远。",
+          "pinyin": "Dìtiězhàn yǒudiǎnr yuǎn.",
           "es": "La estación de metro queda un poco lejos.",
           "en": "The metro station is quite far.",
           "origin": "open_data",
@@ -1270,7 +1270,7 @@
         {
           "zh": "不要动。",
           "pinyin": "Bù yào dòng.",
-          "es": "Estaos quietos.",
+          "es": "Quédense quietos.",
           "en": "Don't move.",
           "origin": "open_data",
           "source": "tatoeba",
@@ -3007,7 +3007,7 @@
       "targetPinyin": "lù",
       "sentences": [
         {
-          "zh": "这条路很长",
+          "zh": "这条路很长。",
           "pinyin": "Zhè tiáo lù hěn cháng.",
           "es": "Este camino es muy largo.",
           "en": "This road is very long.",
@@ -3362,8 +3362,8 @@
           "license": "CC BY-SA 4.0"
         },
         {
-          "zh": "我吃面",
-          "pinyin": "Wǒ chī miàn",
+          "zh": "我吃面。",
+          "pinyin": "Wǒ chī miàn.",
           "es": "Yo como pasta.",
           "en": "I eat noodles.",
           "origin": "open_data",
@@ -4235,8 +4235,8 @@
           "sourceSentenceId": 813630
         },
         {
-          "zh": "我现在没有时间",
-          "pinyin": "Wǒ xiànzài méiyǒu shíjiān",
+          "zh": "我现在没有时间。",
+          "pinyin": "Wǒ xiànzài méiyǒu shíjiān.",
           "es": "Ahora no tengo tiempo.",
           "en": "I don't have time right now.",
           "origin": "open_data",
@@ -4297,9 +4297,9 @@
           "sourceSentenceId": 9510629
         },
         {
-          "zh": "饭前洗手",
-          "pinyin": "Fàn qián xǐshǒu",
-          "es": "Lavate las manos antes de cada comida.",
+          "zh": "饭前洗手。",
+          "pinyin": "Fàn qián xǐshǒu.",
+          "es": "Lávate las manos antes de cada comida.",
           "en": "Wash your hands before each meal.",
           "origin": "open_data",
           "source": "tatoeba",
@@ -4753,8 +4753,8 @@
           "license": "CC BY-SA 4.0"
         },
         {
-          "zh": "你是在家里吃饭还是出去到外面吃饭",
-          "pinyin": "Nǐ shì zài jiālǐ chīfàn háishi chūqù dào wàimiàn chīfàn",
+          "zh": "你是在家里吃饭还是出去到外面吃饭？",
+          "pinyin": "Nǐ shì zài jiālǐ chīfàn háishi chūqù dào wàimiàn chīfàn?",
           "es": "¿Comes en casa o sales a comer fuera?",
           "en": "Do you eat at home or eat out?",
           "origin": "open_data",
@@ -6157,8 +6157,8 @@
           "license": "CC BY-SA 4.0"
         },
         {
-          "zh": "看着我",
-          "pinyin": "Kàn zhe wǒ",
+          "zh": "看着我。",
+          "pinyin": "Kàn zhe wǒ.",
           "es": "Mírame.",
           "en": "Look at me.",
           "origin": "open_data",
