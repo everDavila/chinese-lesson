@@ -6,6 +6,7 @@ import { ThemeToggle } from "@/components/theme-toggle";
 import { BackButton } from "@/components/back-button";
 import { Link } from "@/i18n/navigation";
 import type { Profile } from "@/lib/content";
+import { cn } from "@/lib/utils";
 
 // Marco de «Aprende» según quién lea: el espacio del alumno, el de la docente
 // o, sin sesión, una página pública sencilla con invitación a entrar.
@@ -15,6 +16,7 @@ export async function AprendeFrame({
   subtitle,
   crumbs,
   back,
+  wide,
   children,
 }: {
   profile: Profile | null;
@@ -23,6 +25,8 @@ export async function AprendeFrame({
   crumbs: Crumb[];
   /** Pantalla de reserva del botón «Volver» (alumno y sin sesión); la docente ya tiene migas. */
   back?: string;
+  /** Alumno: sin cabecera de título (la página trae la suya) y con más ancho. */
+  wide?: boolean;
   children: React.ReactNode;
 }) {
   const t = await getTranslations("Learn");
@@ -37,8 +41,8 @@ export async function AprendeFrame({
   if (profile?.role === "student") {
     return (
       <StudentShell name={profile.displayName}>
-        <main className="mx-auto flex w-full max-w-3xl flex-1 flex-col gap-6 px-4 py-8 sm:px-6">
-          {head}
+        <main className={cn("mx-auto flex w-full flex-1 flex-col gap-6 px-4 sm:px-6", wide ? "max-w-5xl py-5 sm:py-8" : "max-w-3xl py-8")}>
+          {!wide && head}
           <div>{children}</div>
         </main>
       </StudentShell>

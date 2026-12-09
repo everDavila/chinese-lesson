@@ -301,3 +301,33 @@
 @media (prefers-reduced-motion: reduce) {
   [role="progressbar"] > div { animation: none !important; width: 100%; opacity: 0.6; }
 }
+
+/* «Aprende» del alumno: cada bloque toma el pigmento de --a (los mismos de Practicar:
+   ocre, jade, ciruela, sello). Más profundidad que Practicar: degradado suave y un hanzi
+   de marca de agua; sin imágenes. Modo claro y oscuro salen de los tokens. */
+.learn-panel {
+  background: linear-gradient(155deg, color-mix(in srgb, var(--a) 15%, var(--card)), var(--card) 72%);
+  border: 1px solid color-mix(in srgb, var(--a) 28%, var(--border));
+}
+.learn-tile {
+  background: color-mix(in srgb, var(--a) 20%, var(--card));
+  color: var(--a);
+}
+.learn-bar-done { background: var(--a); }
+.learn-bar-doing { background: color-mix(in srgb, var(--a) 45%, transparent); }
+.learn-card {
+  transition: transform 0.15s, border-color 0.15s;
+}
+.learn-card:hover {
+  border-color: color-mix(in srgb, var(--a) 60%, var(--border));
+  transform: translateY(-2px);
+}
+.learn-watermark {
+  color: var(--a);
+  opacity: 0.16;
+  pointer-events: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .learn-card { transition: none; }
+  .learn-card:hover { transform: none; }
+}
