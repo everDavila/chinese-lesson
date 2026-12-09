@@ -316,33 +316,28 @@
       "targetPinyin": "běn",
       "sentences": [
         {
-          "zh": "我是日本人。",
-          "pinyin": "Wǒ shì rìběn rén.",
-          "es": "Soy japonés.",
-          "en": "I am Japanese.",
-          "origin": "open_data",
-          "source": "gushi",
-          "license": "CC BY-SA 4.0"
+          "zh": "我有一本书。",
+          "pinyin": "Wǒ yǒu yì běn shū.",
+          "es": "Tengo un libro.",
+          "en": "I have a book.",
+          "origin": "ai",
+          "source": "codex-editorial"
         },
         {
-          "zh": "是日本菜吗？",
-          "pinyin": "Shì Rìběn cài ma?",
-          "es": "¿Es comida japonesa?",
-          "en": "Is it Japanese food?",
-          "origin": "open_data",
-          "source": "tatoeba",
-          "license": "CC BY 2.0 FR",
-          "sourceSentenceId": 868284
+          "zh": "这本书很好。",
+          "pinyin": "Zhè běn shū hěn hǎo.",
+          "es": "Este libro es muy bueno.",
+          "en": "This book is very good.",
+          "origin": "ai",
+          "source": "codex-editorial"
         },
         {
-          "zh": "这是日本。",
-          "pinyin": "Zhè shì Rìběn.",
-          "es": "Esto es Japón.",
-          "en": "This is Japan.",
-          "origin": "open_data",
-          "source": "tatoeba",
-          "license": "CC BY 2.0 FR",
-          "sourceSentenceId": 429163
+          "zh": "他买了三本书。",
+          "pinyin": "Tā mǎi le sān běn shū.",
+          "es": "Compró tres libros.",
+          "en": "He bought three books.",
+          "origin": "ai",
+          "source": "codex-editorial"
         }
       ]
     },
@@ -828,13 +823,12 @@
       "targetPinyin": "dà",
       "sentences": [
         {
-          "zh": "我是个大学生。",
-          "pinyin": "Wǒ shì gè dàxuéshēng.",
-          "es": "Soy universitario.",
-          "en": "I'm a college student.",
-          "origin": "open_data",
-          "source": "gushi",
-          "license": "CC BY-SA 4.0"
+          "zh": "这个很大。",
+          "pinyin": "Zhège hěn dà.",
+          "es": "Este es muy grande.",
+          "en": "This one is very big.",
+          "origin": "ai",
+          "source": "codex-editorial"
         },
         {
           "zh": "大家好！",
@@ -847,14 +841,12 @@
           "sourceSentenceId": 466655
         },
         {
-          "zh": "谢谢大家！",
-          "pinyin": "Xièxie dàjiā!",
-          "es": "¡Gracias a todos!",
-          "en": "Thanks, everybody!",
-          "origin": "open_data",
-          "source": "tatoeba",
-          "license": "CC BY 2.0 FR",
-          "sourceSentenceId": 9992034
+          "zh": "我要大的。",
+          "pinyin": "Wǒ yào dà de.",
+          "es": "Quiero el grande.",
+          "en": "I want the big one.",
+          "origin": "ai",
+          "source": "codex-editorial"
         }
       ]
     },
@@ -998,14 +990,12 @@
       "targetPinyin": "de",
       "sentences": [
         {
-          "zh": "是的！",
-          "pinyin": "Shìde!",
-          "es": "¡Sí!",
-          "en": "Yes!",
-          "origin": "open_data",
-          "source": "tatoeba",
-          "license": "CC BY 2.0 FR",
-          "sourceSentenceId": 6057768
+          "zh": "我的书。",
+          "pinyin": "Wǒ de shū.",
+          "es": "Mi libro.",
+          "en": "My book.",
+          "origin": "ai",
+          "source": "codex-editorial"
         },
         {
           "zh": "真的吗？",
@@ -1018,14 +1008,12 @@
           "sourceSentenceId": 806810
         },
         {
-          "zh": "是的。",
-          "pinyin": "Shìde.",
-          "es": "Sí.",
-          "en": "Yes, she will.",
-          "origin": "open_data",
-          "source": "tatoeba",
-          "license": "CC BY 2.0 FR",
-          "sourceSentenceId": 478749
+          "zh": "这是老师的书。",
+          "pinyin": "Zhè shì lǎoshī de shū.",
+          "es": "Es el libro del profesor.",
+          "en": "This is the teacher's book.",
+          "origin": "ai",
+          "source": "codex-editorial"
         }
       ]
     },
@@ -1506,24 +1494,28 @@
           "sourceSentenceId": 10555758
         },
         {
-          "zh": "那不对，对吧？",
-          "pinyin": "Nà bù duì, duì ba?",
-          "es": "Eso no es correcto, ¿verdad?",
-          "en": "That isn't true, is it?",
-          "origin": "open_data",
-          "source": "tatoeba",
-          "license": "CC BY 2.0 FR",
-          "sourceSentenceId": 9961570
+          "zh": "对！",
+          "pinyin": "Duì!",
+          "es": "¡Correcto!",
+          "en": "Correct!",
+          "origin": "ai",
+          "source": "codex-editorial"
         },
         {
-          "zh": "这个不对。",
-          "pinyin": "Zhège bù duì.",
-          "es": "Está mal.",
-          "en": "It's a mistake.",
-          "origin": "open_data",
-          "source": "tatoeba",
-          "license": "CC BY 2.0 FR",
-          "sourceSentenceId": 8749674
+          "zh": "你说对了。",
+          "pinyin": "Nǐ shuō duì le.",
+          "es": "Tienes razón.",
+          "en": "You got it right.",
+          "origin": "ai",
+          "source": "codex-editorial"
+        },
+        {
+          "zh": "对，是我的。",
+          "pinyin": "Duì, shì wǒ de.",
+          "es": "Sí, es mío.",
+          "en": "Yes, it's mine.",
+          "origin": "ai",
+          "source": "codex-editorial"
         }
       ]
     },
@@ -5882,24 +5874,20 @@
       "targetPinyin": "rì",
       "sentences": [
         {
-          "zh": "是日本菜吗？",
-          "pinyin": "Shì Rìběn cài ma?",
-          "es": "¿Es comida japonesa?",
-          "en": "Is it Japanese food?",
-          "origin": "open_data",
-          "source": "tatoeba",
-          "license": "CC BY 2.0 FR",
-          "sourceSentenceId": 868284
+          "zh": "今天是五月一日。",
+          "pinyin": "Jīntiān shì wǔ yuè yī rì.",
+          "es": "Hoy es primero de mayo.",
+          "en": "Today is May 1st.",
+          "origin": "ai",
+          "source": "codex-editorial"
         },
         {
-          "zh": "这是日本。",
-          "pinyin": "Zhè shì Rìběn.",
-          "es": "Esto es Japón.",
-          "en": "This is Japan.",
-          "origin": "open_data",
-          "source": "tatoeba",
-          "license": "CC BY 2.0 FR",
-          "sourceSentenceId": 429163
+          "zh": "今天几月几日？",
+          "pinyin": "Jīntiān jǐ yuè jǐ rì?",
+          "es": "¿Qué fecha es hoy?",
+          "en": "What's the date today?",
+          "origin": "ai",
+          "source": "codex-editorial"
         },
         {
           "zh": "他回日本了。",
@@ -5991,23 +5979,20 @@
       "targetPinyin": "shàng",
       "sentences": [
         {
-          "zh": "晚上好。",
-          "pinyin": "Wǎnshàng hǎo.",
-          "es": "Buenas noches.",
-          "en": "Good evening.",
-          "origin": "open_data",
-          "source": "gushi",
-          "license": "CC BY-SA 4.0"
+          "zh": "桌子上有书。",
+          "pinyin": "Zhuōzi shàng yǒu shū.",
+          "es": "Hay un libro sobre la mesa.",
+          "en": "There is a book on the table.",
+          "origin": "ai",
+          "source": "codex-editorial"
         },
         {
-          "zh": "你爱上我了？",
-          "pinyin": "Nǐ àishàng wǒ le?",
-          "es": "¿Estás enamorada de mí?",
-          "en": "Are you in love with me?",
-          "origin": "open_data",
-          "source": "tatoeba",
-          "license": "CC BY 2.0 FR",
-          "sourceSentenceId": 5707224
+          "zh": "我上车了。",
+          "pinyin": "Wǒ shàng chē le.",
+          "es": "Me subí al auto.",
+          "en": "I got in the car.",
+          "origin": "ai",
+          "source": "codex-editorial"
         },
         {
           "zh": "桌子上有什么？",
@@ -6018,6 +6003,14 @@
           "source": "tatoeba",
           "license": "CC BY 2.0 FR",
           "sourceSentenceId": 8976061
+        },
+        {
+          "zh": "他上个月来了。",
+          "pinyin": "Tā shàng ge yuè lái le.",
+          "es": "Vino el mes pasado.",
+          "en": "He came last month.",
+          "origin": "ai",
+          "source": "codex-editorial"
         }
       ]
     },
@@ -9309,13 +9302,12 @@
       "targetPinyin": "zǎo",
       "sentences": [
         {
-          "zh": "早上好！",
-          "pinyin": "Zǎoshànghǎo!",
+          "zh": "你早。",
+          "pinyin": "Nǐ zǎo.",
           "es": "Buenos días.",
           "en": "Good morning.",
-          "origin": "open_data",
-          "source": "gushi",
-          "license": "CC BY-SA 4.0"
+          "origin": "ai",
+          "source": "codex-editorial"
         },
         {
           "zh": "早！",
@@ -9328,14 +9320,12 @@
           "sourceSentenceId": 2032292
         },
         {
-          "zh": "早上好。",
-          "pinyin": "Zǎoshanghǎo.",
-          "es": "Buenos días.",
-          "en": "Good morning!",
-          "origin": "open_data",
-          "source": "tatoeba",
-          "license": "CC BY 2.0 FR",
-          "sourceSentenceId": 2193615
+          "zh": "我今天很早来。",
+          "pinyin": "Wǒ jīntiān hěn zǎo lái.",
+          "es": "Hoy vine muy temprano.",
+          "en": "I came very early today.",
+          "origin": "ai",
+          "source": "codex-editorial"
         }
       ]
     },
