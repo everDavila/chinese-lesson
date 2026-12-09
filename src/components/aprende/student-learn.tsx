@@ -4,7 +4,8 @@ import { Suspense, type CSSProperties } from "react";
 import { Xiaomo } from "@/components/mascot";
 import { THEME_GLYPH } from "@/components/student/theme-icon";
 import { Link } from "@/i18n/navigation";
-import { COLLECTIONS_SHOWN, LEVELS_SHOWN, collectionState, orderCollections, percent, studiedOf } from "@/lib/aprende-view";
+import { COLLECTIONS_SHOWN, LEVELS_SHOWN, collectionState, percent, selectFeatured, studiedOf } from "@/lib/aprende-view";
+import { FAMILIES, familyOf } from "@/lib/collection-families";
 import { continueTheme, startThemeHref } from "@/lib/practice-pick";
 import type { LevelProgress } from "@/lib/student-progress";
 import type { ThemeProgress } from "@/lib/student-practice";
@@ -40,7 +41,7 @@ function Bar({ done, doing, label, className }: { done: number; doing: number; l
   );
 }
 
-function BlockError({ message, retry }: { message: string; retry: string }) {
+export function BlockError({ message, retry }: { message: string; retry: string }) {
   return (
     <p role="alert" className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-dashed border-border p-4 text-sm text-muted-foreground">
       {message}
@@ -132,20 +133,14 @@ async function Collections({ themes }: { themes: Promise<Loaded<ThemeProgress[]>
   if (!res.ok) body = <BlockError message={t("blockError")} retry={t("blockRetry")} />;
   else if (res.data.length === 0) body = <p className="rounded-2xl border border-dashed border-border p-4 text-sm text-muted-foreground">{t("collectionsEmpty")}</p>;
   else {
-    const sorted = orderCollections(res.data);
-    const rest = sorted.slice(COLLECTIONS_SHOWN);
+    const featured = selectFeatured(res.data, COLLECTIONS_SHOWN, familyOf, FAMILIES.map((f) => f.id));
     body = (
       <>
-        <ul className={grid}>{sorted.slice(0, COLLECTIONS_SHOWN).map((x) => <CollectionCard key={x.id} x={x} />)}</ul>
-        {rest.length > 0 && (
-          <details className="group mt-3">
-            <summary className={cn("flex min-h-12 cursor-pointer list-none items-center justify-center rounded-xl text-sm font-medium text-primary underline-offset-4 hover:bg-muted hover:underline [&::-webkit-details-marker]:hidden", focusRing)}>
-              <span className="group-open:hidden">{t("collectionsMore", { n: rest.length })}</span>
-              <span className="hidden group-open:inline">{t("collectionsLess")}</span>
-            </summary>
-            <ul className={cn(grid, "mt-3")}>{rest.map((x) => <CollectionCard key={x.id} x={x} />)}</ul>
-          </details>
-        )}
+        <ul className={grid}>{featured.map((x) => <CollectionCard key={x.id} x={x} />)}</ul>
+        <Link href="/aprende/colecciones" className={cn("mt-3 flex min-h-12 items-center justify-center gap-2 rounded-xl text-sm font-medium text-primary underline-offset-4 hover:bg-muted hover:underline", focusRing)}>
+          {t("exploreCollections")}
+          <ArrowRight className="size-4" aria-hidden />
+        </Link>
       </>
     );
   }

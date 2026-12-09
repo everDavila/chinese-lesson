@@ -11,3 +11,12 @@ La versión actual usa solo hanzi, iconos y degradados CSS (`.learn-*` en `globa
 | Xiaomo leyendo (variante cercana) | El `studying` actual funciona; una pose «hojeando un libro» daría más narrativa | Cabecera | Pose nueva en el manifest de Xiaomo | Misma regla de Xiaomo (halo solo en oscuro) |
 | Ilustración de biblioteca (estante o rollo) | Dar carácter a «Mi biblioteca» | Cabecera del bloque | 160×96 px, WebP transparente | Neutro cálido; opacidad reducida en oscuro |
 | Bambú en tinta (esquina) | Identidad del panel «Fundamentos del chino» (propuesta de Ever) | Esquina superior derecha del panel, detrás del título | 220×200 px, WebP transparente, ≤ 20 KB | Un archivo; ciruela suave al 35 % en oscuro, tinta al 20 % en claro |
+
+## Colecciones: ilustraciones por familia (nueva ruta `/aprende/colecciones`)
+
+Dirección: las imágenes de «oportunidad artística» de Ever (pintura y tinta tradicional, tonos cálidos). No son vitales todavía; el código ya las espera (`Family.art` en `src/lib/collection-families.ts`; sin archivo se ve el hanzi de la familia).
+
+| Recurso | Propósito | Ubicación | Medidas | Claro / oscuro |
+|---|---|---|---|---|
+| `public/aprende/familias/essential.webp`, `daily`, `people`, `travel`, `world`, `concepts` (6) | Cabecera de cada familia en el catálogo y, más adelante, tarjeta en la portada | Panel de la familia, a la izquierda del título (hoy ficha de hanzi) | 660×440 px (3:2), WebP, ≤ 40 KB c/u | Un archivo; en oscuro baja el brillo con CSS (~0,85) |
+| Ilustración por colección (41, opcional) | Sustituir el hanzi repetido (字, 话) en la tarjeta de la portada | `CollectionCard` | 240×240 px, WebP transparente, ≤ 15 KB | Igual que las existentes |
