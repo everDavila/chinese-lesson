@@ -616,13 +616,14 @@
       "la-radio": {
         "title": "Xiaomo's radio",
         "summary": "A redesign of Tone hunter: a character plays through the static of a radio, you draw with your finger how its tone rises or falls and, once you catch it, the voice comes through clear.",
-        "body": "This is a playable mock-up, not the game: the voice is the browser's, nothing is saved and the hit thresholds are uncalibrated. The brief is in BRIEF-LA-RADIO.md.",
-        "openLink": "Open the mock-up in its own tab",
+        "body": "Playable pilot: nothing is saved and the hit thresholds are uncalibrated. The brief is in BRIEF-LA-RADIO.md.",
+        "openLink": "See the original mock-up (no code) in its own tab",
         "history": {
           "start": "First mock-up: a synthetic syllable plays through static and you draw the tone with your finger, with a signal that sounds live. Three battery charges, 6 s to start the stroke (paused while the finger is on screen), curve comparison and a free retry if you miss by a little, a tap-a-silhouette alternative, and an ending with “You missed N” and a rematch. Anonymous voice, no Xiaomo.",
           "voz": "Second version: the character is visible again and the spoken voice is the browser's (the same fallback Tone hunter uses today), with WebAudio static underneath. The first mock-up hid the character and used a synthetic buzz without anyone having discussed it.",
           "xiaomo": "Third version: Xiaomo is the protagonist (an exception to the section's rule, at Ever's request), with its official poses. Static plays in the background all round and cuts out when you catch the tone. The cover tells the story: “The market closed hours ago…”.",
-          "niveles": "Fourth version: cover with Ever's illustration; two levels, with character and ear only; no fixed goal, the recording (奶奶，我爱你) fills in with each catch and unheard characters show as ▒; if the battery runs out it plays broken up; the rematch opens with what slipped away."
+          "niveles": "Fourth version: cover with Ever's illustration; two levels, with character and ear only; no fixed goal, the recording (奶奶，我爱你) fills in with each catch and unheard characters show as ▒; if the battery runs out it plays broken up; the rematch opens with what slipped away.",
+          "piloto": "First coded pilot (the mock-up stops being the page): pure logic with 14 tests, static, live signal and effects with WebAudio, the device voice (or the pre-generated audio), Xiaomo with its official poses and the stroke judged by shape. Episode 01, Family, with both levels open. Nothing is saved: progress, badges and the level lock are phase 2."
         }
       },
       "emparejar": {

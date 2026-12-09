@@ -1,14 +1,17 @@
 import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { LabHistory } from "@/components/lab/lab-history";
+import { RadioLab } from "@/components/lab/radio-lab";
+import { EPISODE_FAMILIA, episodeItems } from "@/lib/radio-episodes";
+import characters from "../../../../../data/characters.json";
 
-// «La radio de Xiaomo»: rediseño de Cazador de tonos. Aquí vive la MAQUETA jugable
-// (public/lab-estaticos/la-radio/maqueta.html), no el juego: la voz es la del
-// navegador, no guarda nada y los umbrales de acierto están sin calibrar. Cada
-// versión de la maqueta suma una entrada a la historia (src/lib/labs.ts). Brief:
-// BRIEF-LA-RADIO.md. El juego real se programa solo con GO de Ever.
+// Piloto «La radio de Xiaomo»: rediseño de Cazador de tonos (BRIEF-LA-RADIO.md). Se dibuja con
+// el dedo el tono de un carácter que suena entre la estática de una radio. No toca la base ni
+// guarda nada (el progreso y las insignias son la fase 2). La lógica vive en
+// src/lib/tone-radio.ts; el episodio, en src/lib/radio-episodes.ts. La maqueta que lo precedió
+// (sin código) sigue en public/lab-estaticos/la-radio/maqueta.html y su historia, en labs.ts.
 export const metadata: Metadata = {
-  title: "La radio de Xiaomo · maqueta · Renshi",
+  title: "La radio de Xiaomo · piloto · Renshi",
   robots: { index: false },
 };
 
@@ -16,22 +19,15 @@ export default async function Page({ params }: PageProps<"/[locale]/lab/la-radio
   const { locale } = await params;
   setRequestLocale(locale);
   const t = await getTranslations("Lab.items.la-radio");
-  const src = "/lab-estaticos/la-radio/maqueta.html";
+  const items = episodeItems(EPISODE_FAMILIA, characters as Record<string, { pinyin: string[] }>);
   return (
     <>
-      <main className="mx-auto flex w-full max-w-4xl flex-col gap-3 px-4 py-6 sm:px-6">
-        <h1 className="font-hanzi text-3xl font-semibold">{t("title")}</h1>
-        <p className="max-w-prose text-muted-foreground">{t("summary")}</p>
-        <p className="max-w-prose text-sm">{t("body")}</p>
-        <iframe
-          title={t("title")}
-          src={src}
-          className="h-[85vh] min-h-[640px] w-full rounded-lg border border-border bg-background"
-        />
-        <a href={src} target="_blank" rel="noreferrer" className="w-fit text-sm underline underline-offset-2">
+      <RadioLab items={items} />
+      <p className="mx-auto w-full max-w-md px-4 pb-6 text-sm">
+        <a href="/lab-estaticos/la-radio/maqueta.html" target="_blank" rel="noreferrer" className="underline underline-offset-2">
           {t("openLink")}
         </a>
-      </main>
+      </p>
       <LabHistory slug="la-radio" />
     </>
   );

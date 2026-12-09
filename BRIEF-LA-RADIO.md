@@ -2,8 +2,9 @@
 
 > Rediseño de Cazador de tonos dentro de la sección Juegos. Dirección para quien lo construya
 > (Ever, Claude, Codex, Cline). Marco común: [BRIEF-JUEGOS-RENSHI.md](BRIEF-JUEGOS-RENSHI.md).
-> Estado: propuesta validada con prototipo de vistas, **sin GO para programar** (2026-12-09).
-> El nombre es provisional.
+> Estado (2026-12-09): maqueta validada y **piloto programado** en la rama `la-radio`
+> (`/lab/la-radio`), con la lógica probada y visto a 360 px; **sin probar con dedo ni audio reales**.
+> Ver «Camino técnico» al final. El nombre es provisional.
 > Prototipo jugable (privado, claude.ai): https://claude.ai/artifact/Vx9234YAxps7htHuq7k8Mz
 
 ## En una frase
@@ -182,3 +183,27 @@ la voz del jugador, frases con cambios de tono, más de un episodio.
 
 La maqueta es una referencia de comportamiento, no código que copiar: su evaluación y sus umbrales son
 un primer intento sin calibrar.
+
+### Estado del piloto (2026-12-09, rama `la-radio`)
+
+Hecho, en el orden de arriba: **3)** `src/lib/tone-radio.ts` (plantillas, comparación por 12 tramos,
+cargas, racha, niveles, fragmentos, grabación, revancha) con 15 pruebas en
+`tests/unit/tone-radio.test.ts`, y `src/lib/radio-episodes.ts` (episodio 01, Familia); **4)**
+`src/lib/radio-sound.ts` (estática continua, señal en vivo, efectos, curva del jugador; es módulo
+propio, **no** se tocó `tone-sound.ts` para no arriesgar el Cazador actual); **5)** `RadioLab`
+(`src/components/lab/radio-lab.tsx`) y `TonePad` (`radio-pad.tsx`) en `/lab/la-radio`, registrado en
+`labs.ts` con textos en es/en/zh. La voz sale de `speakChinese` (audio pregenerado o voz del
+navegador) y, sin voz china, del tono de práctica.
+
+Probado: pruebas unitarias, `tsc` y eslint sin errores en los archivos nuevos, y una partida completa
+con Playwright a 360 px (`scripts/prueba-la-radio-juego.mjs`): ganar los 12 fragmentos, perder y
+revancha, reintento gratis, tocar siluetas y teclas 1–4, nivel 2 con el carácter oculto; sin desborde
+ni errores de consola, en oscuro y claro.
+
+**No probado:** el trazo con un dedo real (la prueba usa el ratón), el audio real (la voz está
+simulada en Chromium sin interfaz), el altavoz de un celular, iOS/Safari, `next build`, el modo
+silenciado de Renshi con el juego en marcha y el comportamiento al cerrar la pestaña a medias.
+
+Pendiente: Ever lo juega en el celular y calibra `HIT_ERROR` y `NEAR_ERROR` (hoy 0,17 y 0,30); las
+preguntas abiertas de arriba; actualizar la regla de Xiaomo en `AGENTS.md`; el audio de la grabación
+final; la fase 2.
