@@ -57,6 +57,33 @@ que saber que un piloto no es Renshi terminado.
 - Las ideas que no se programaron y los experimentos descartados no van al
   laboratorio.
 
+## Juegos nuevos: describir y validar antes de programar
+
+Regla de Ever (2026-12-08). De aquí en adelante, todo juego nuevo pasa por estos
+pasos **antes de escribir código**. Un juego sin descripción no se construye.
+
+1. **Propuesta, en el chat:** el nombre y de qué trata o cómo se haría (el
+   bucle, las reglas, qué enseña y qué no, de dónde salen los datos). Corta.
+2. **Prototipo de las vistas**, no código: las pantallas (inicio, jugando, acierto
+   y fallo, cierre, estados vacíos) como artefacto a 360 px, con datos reales y los
+   tokens de Renshi. Puede ser jugable o solo las vistas: lo que haga falta para
+   que Ever decida. No es un piloto de `/lab` ni va al repo.
+3. **Brief**, `BRIEF-<NOMBRE>.md` en la raíz: qué es, por qué, para quién, el bucle,
+   hipótesis a validar y cómo se miran, contenido y política, dirección visual,
+   preguntas abiertas, fuera de alcance y camino técnico. Es la descripción que
+   todo juego debe tener. Modelo: [BRIEF-ENSAMBLA-HANZI.md](BRIEF-ENSAMBLA-HANZI.md)
+   (vive en la rama `ensambla-hanzi` hasta que se integre).
+4. **Ever valida o da feedback.** Sin un GO explícito no se programa; un mensaje
+   ambiguo no cuenta.
+5. **Con GO:** rama propia y piloto en `/lab`, según «Pilotos y experimentos».
+
+Por qué: el 2026-12-08, con «Ensambla el hanzi», un agente programó lógica,
+componente y página en `/lab` cuando Ever había pedido un prototipo para
+validar; se tiró trabajo y se compartió el checkout con otra sesión sin
+necesidad. Validar cuesta una página; construir compromete rama, pruebas e
+integración antes de saber si la idea funciona. Los juegos que ya existen
+(Cazador de tonos, Parejas…) quedan sin brief hasta que alguien lo pida.
+
 ## Antes de desarrollar un componente nuevo
 
 Identifica y explica:
