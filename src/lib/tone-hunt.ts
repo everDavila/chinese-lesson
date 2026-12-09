@@ -17,6 +17,13 @@ export type HuntItem = {
 
 export const LIVES = 3;
 export const ROUND_SIZE = 15;
+/** Cada tantos aciertos seguidos se recupera un corazón. */
+export const HEAL_EVERY = 3;
+
+/** Vidas tras un acierto que deja la racha en `streak`: +1 cada `HEAL_EVERY`, sin pasar del máximo. */
+export function nextLives(lives: number, streak: number): number {
+  return streak > 0 && streak % HEAL_EVERY === 0 ? Math.min(LIVES, lives + 1) : lives;
+}
 
 // Caracteres que la voz del navegador, al leerlos sueltos, puede decir con otra
 // lectura que la de la lista (只 zhī/zhǐ, 还 hái/huán, 都 dōu/dū, 和 hé/hè/huò) o

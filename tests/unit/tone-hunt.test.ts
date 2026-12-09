@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { buildRound, huntItems, MIN_MS, pointsFor, START_MS, timeLimitMs } from "../../src/lib/tone-hunt.ts";
+import { buildRound, huntItems, LIVES, MIN_MS, nextLives, pointsFor, START_MS, timeLimitMs } from "../../src/lib/tone-hunt.ts";
 
 const W = (hanzi: string, pinyin: string) => ({ hanzi, pinyin });
 
@@ -57,4 +57,19 @@ test("los puntos premian rapidez y racha, con tope", () => {
   assert.equal(pointsFor(4000, 4000, 2), 210);
   assert.equal(pointsFor(4000, 4000, 50), 300); // tope ×2
   assert.equal(pointsFor(-500, 4000, 0), 100); // nunca baja de la base
+});
+
+test("cada tres aciertos seguidos devuelven un corazón, sin pasar del máximo", () => {
+  assert.equal(nextLives(1, 1), 1);
+  assert.equal(nextLives(1, 2), 1);
+  assert.equal(nextLives(1, 3), 2);
+  assert.equal(nextLives(2, 6), 3);
+  assert.equal(nextLives(LIVES, 3), LIVES);
+  assert.equal(nextLives(1, 0), 1); // una racha rota no cura
+});
+
+test("la ronda de repaso usa solo lo que se escapó y no repite", () => {
+  const escaped = huntItems(pool).filter((i) => ["书", "人", "我"].includes(i.hanzi));
+  const round = buildRound(escaped, 15, Math.random);
+  assert.deepEqual(round.map((i) => i.hanzi).sort(), escaped.map((i) => i.hanzi).sort());
 });

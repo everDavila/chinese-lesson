@@ -24,7 +24,10 @@ export type Lab = {
 const REGISTRY: Lab[] = [
   {
     slug: "cazador-tonos",
-    history: [{ date: "2026-12-08", id: "start" }],
+    history: [
+      { date: "2026-12-08", id: "start" },
+      { date: "2026-12-08", id: "sonido" },
+    ],
   },
   {
     slug: "xiaomo",

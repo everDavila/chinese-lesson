@@ -24,3 +24,19 @@ export function speakChinese(text: string, rate = savedRate()) {
   if (voice) utterance.voice = voice;
   window.speechSynthesis.speak(utterance);
 }
+
+// ¿Hay voz china en este dispositivo? Las voces cargan tarde (evento
+// «voiceschanged»), así que va como store para useSyncExternalStore. Sin voz, un
+// juego que esconde el carácter para que decida el oído no se puede jugar.
+export const chineseVoiceStore = {
+  subscribe(cb: () => void) {
+    if (typeof window === "undefined" || !("speechSynthesis" in window)) return () => {};
+    window.speechSynthesis.addEventListener("voiceschanged", cb);
+    return () => window.speechSynthesis.removeEventListener("voiceschanged", cb);
+  },
+  snapshot(): boolean {
+    if (typeof window === "undefined" || !("speechSynthesis" in window)) return false;
+    return window.speechSynthesis.getVoices().some((v) => v.lang.toLowerCase().startsWith("zh"));
+  },
+  serverSnapshot: () => false,
+};
