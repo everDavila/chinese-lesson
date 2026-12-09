@@ -1,0 +1,705 @@
+<title>Ensambla el hanzi, el mercado</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Noto+Serif+SC:wght@500;700&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600&display=swap">
+<style>
+/* Concepto: un mercado de noche. Cada rótulo roto es un puesto con la persiana bajada; al reparar el carácter
+   se enciende el cartel y sube la persiana. Tokens de Renshi (dorado, radical verde, phonetic azul pizarra)
+   y retícula 米字格. Maqueta de vistas a 360 px, sin código del repo. */
+:root {
+  --bg: oklch(0.188 0.007 229);
+  --fg: oklch(0.938 0.028 79);
+  --card: oklch(0.235 0.012 237);
+  --muted: oklch(0.25 0.013 235);
+  --muted-fg: oklch(0.72 0.035 80);
+  --line: oklch(0.768 0.098 78 / 22%);
+  --line-strong: oklch(0.768 0.098 78 / 45%);
+  --accent: oklch(0.768 0.098 78);
+  --on-accent: oklch(0.188 0.007 229);
+  --radical: oklch(0.72 0.09 155);
+  --phonetic: oklch(0.72 0.07 250);
+  --good: oklch(0.76 0.12 135);
+  --ink: oklch(0.84 0.035 80);
+  --guide: oklch(0.768 0.098 78 / 17%);
+  --guide-soft: oklch(0.768 0.098 78 / 8%);
+  --shade: oklch(0 0 0 / 45%);
+  --slat-a: oklch(0.3 0.014 235);
+  --slat-b: oklch(0.2 0.01 235);
+  --glow: oklch(0.768 0.098 78 / 38%);
+  --font-ui: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-hanzi: "Noto Serif SC", "Songti SC", "SimSun", serif;
+  --font-display: "Source Serif 4", "Noto Serif SC", Georgia, serif;
+  color-scheme: dark;
+}
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme="dark"]) {
+    --bg: oklch(0.959 0.013 87); --fg: oklch(0.254 0.009 75); --card: oklch(0.991 0.01 87);
+    --muted: oklch(0.93 0.015 85); --muted-fg: oklch(0.45 0.02 60); --line: oklch(0.87 0.02 82);
+    --line-strong: oklch(0.75 0.03 80); --accent: oklch(0.496 0.151 29); --on-accent: oklch(0.991 0.01 87);
+    --radical: oklch(0.45 0.09 155); --phonetic: oklch(0.47 0.08 250); --good: oklch(0.45 0.12 135);
+    --ink: oklch(0.2 0.01 60); --guide: oklch(0.8 0.03 40); --guide-soft: oklch(0.88 0.02 60); --shade: oklch(0.4 0.02 70 / 30%);
+    --slat-a: oklch(0.86 0.015 85); --slat-b: oklch(0.74 0.02 80); --glow: oklch(0.496 0.151 29 / 25%);
+    color-scheme: light;
+  }
+}
+:root[data-theme="light"] {
+  --bg: oklch(0.959 0.013 87); --fg: oklch(0.254 0.009 75); --card: oklch(0.991 0.01 87);
+  --muted: oklch(0.93 0.015 85); --muted-fg: oklch(0.45 0.02 60); --line: oklch(0.87 0.02 82);
+  --line-strong: oklch(0.75 0.03 80); --accent: oklch(0.496 0.151 29); --on-accent: oklch(0.991 0.01 87);
+  --radical: oklch(0.45 0.09 155); --phonetic: oklch(0.47 0.08 250); --good: oklch(0.45 0.12 135);
+  --ink: oklch(0.2 0.01 60); --guide: oklch(0.8 0.03 40); --guide-soft: oklch(0.88 0.02 60); --shade: oklch(0.4 0.02 70 / 30%);
+  --slat-a: oklch(0.86 0.015 85); --slat-b: oklch(0.74 0.02 80); --glow: oklch(0.496 0.151 29 / 25%);
+  color-scheme: light;
+}
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--fg); font-family: var(--font-ui); font-size: 15px; line-height: 1.45;
+  padding-block: 14px 40px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+.app { width: 100%; max-width: 24rem; margin-inline: auto; display: flex; flex-direction: column; gap: 12px; }
+button { font: inherit; color: inherit; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+h1, h2 { font-family: var(--font-display); font-weight: 600; margin: 0; text-wrap: balance; }
+h1 { font-size: 1.4rem; line-height: 1.1; }
+h2 { font-size: 1.6rem; line-height: 1.12; }
+p { margin: 0; }
+.tag { font-size: .72rem; letter-spacing: .08em; text-transform: uppercase; font-weight: 600; color: var(--accent); }
+.muted { color: var(--muted-fg); }
+
+.top { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.icon { width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--line-strong); background: var(--card); display: grid; place-items: center; cursor: pointer; flex: none; }
+.icon svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.icon[aria-pressed="false"] { color: var(--muted-fg); }
+.icon[aria-pressed="false"] .wave { display: none; }
+
+.maq { border: 1.5px dashed var(--line-strong); border-radius: 12px; padding: 8px 10px; font-size: .78rem; line-height: 1.4; color: var(--muted-fg); }
+.maq b { color: var(--accent); letter-spacing: .08em; font-size: .7rem; margin-right: 4px; }
+.views { display: flex; gap: 6px; overflow-x: auto; scroll-snap-type: x proximity; padding-block: 2px 6px; margin-inline: -2px; padding-inline: 2px; }
+.views button { flex: none; scroll-snap-align: start; border: 1px solid var(--line); background: var(--card); color: var(--muted-fg); border-radius: 999px; padding: 6px 12px; font-size: .8rem; font-weight: 500; min-height: 36px; cursor: pointer; white-space: nowrap; }
+.views button[aria-current="true"] { background: var(--accent); color: var(--on-accent); border-color: var(--accent); }
+
+.seg { display: inline-flex; align-self: flex-start; border: 1px solid var(--line); border-radius: 999px; padding: 3px; background: var(--card); }
+.seg button { border: 0; background: none; padding: 5px 12px; border-radius: 999px; font-size: .82rem; font-weight: 500; color: var(--muted-fg); cursor: pointer; min-height: 32px; }
+.seg button[aria-checked="true"] { background: var(--accent); color: var(--on-accent); }
+
+.status { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.pips { display: flex; gap: 5px; flex: 1; min-width: 0; align-items: center; }
+.pips i { flex: 1; height: 8px; border-radius: 4px; background: var(--muted); max-width: 2.2rem; }
+.pips i.first { background: var(--accent); }
+.pips i.err { background: repeating-linear-gradient(135deg, var(--accent) 0 3px, var(--muted) 3px 6px); }
+.pips i.now { background: transparent; box-shadow: 0 0 0 1.5px var(--accent) inset; }
+.where { font-size: .8rem; color: var(--muted-fg); white-space: nowrap; }
+.clock { position: relative; display: flex; align-items: center; gap: 8px; flex: none; }
+.clock .t { font-family: var(--font-display); font-weight: 600; font-size: 1.35rem; font-variant-numeric: tabular-nums; min-width: 2.6ch; text-align: right; }
+.clock .bar { width: 4.4rem; height: 6px; border-radius: 3px; background: var(--muted); overflow: hidden; }
+.clock .bar i { display: block; height: 100%; background: var(--accent); }
+.clock.low .t { text-decoration: underline wavy var(--accent) 1.5px; text-underline-offset: 4px; }
+.clock .pause { width: 36px; height: 36px; border-radius: 50%; border: 1px solid var(--line); background: var(--card); display: grid; place-items: center; cursor: pointer; }
+.clock .pause svg { width: 16px; height: 16px; fill: currentColor; }
+.calm { font-size: .8rem; font-weight: 600; border: 1px solid var(--line-strong); border-radius: 999px; padding: 4px 10px; color: var(--muted-fg); flex: none; }
+@keyframes rise { 0% { opacity: 0; transform: translateY(6px); } 20% { opacity: 1; } 100% { opacity: 0; transform: translateY(-22px); } }
+.pop { position: absolute; right: 0; top: -4px; font-weight: 700; font-size: .95rem; color: var(--accent); pointer-events: none; animation: rise 1.4s ease-out forwards; }
+
+.play { position: relative; display: flex; flex-direction: column; gap: 10px; }
+
+/* El puesto: toldo, cartel con el rótulo (el tablero) y mostrador con persiana. */
+.stall { border: 1px solid var(--line-strong); border-radius: 16px; background: var(--card); overflow: hidden; }
+.awning { height: 18px; background: repeating-linear-gradient(90deg, var(--accent) 0 16px, var(--card) 16px 32px); border-bottom: 1px solid var(--line-strong); opacity: .9; }
+.sign { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; padding: 10px; transition: box-shadow .8s ease, background .8s ease; }
+.sign.lit { background: color-mix(in oklch, var(--accent) 9%, var(--card)); box-shadow: inset 0 0 28px var(--glow); }
+.cell { position: relative; aspect-ratio: 1; min-width: 0; border: 1px solid var(--line-strong); border-radius: 12px; background: var(--bg); display: grid; place-items: center; }
+.cell::before { content: ""; position: absolute; inset: 6px; border-radius: 8px; pointer-events: none;
+  background:
+    linear-gradient(to right, transparent calc(50% - .5px), var(--guide) 0 calc(50% + .5px), transparent 0),
+    linear-gradient(to bottom, transparent calc(50% - .5px), var(--guide) 0 calc(50% + .5px), transparent 0),
+    linear-gradient(to bottom right, transparent calc(50% - .5px), var(--guide-soft) 0 calc(50% + .5px), transparent 0),
+    linear-gradient(to bottom left, transparent calc(50% - .5px), var(--guide-soft) 0 calc(50% + .5px), transparent 0); }
+.whole { position: relative; font-family: var(--font-hanzi); font-weight: 700; font-size: 6rem; line-height: 1; color: var(--ink); }
+.frame { display: flex; align-items: stretch; place-items: stretch; gap: .4rem; padding: .4rem; transition: gap .6s ease, border-color .6s; }
+.frame.lr { flex-direction: row; }
+.frame.tb { flex-direction: column; }
+.frame.done { gap: 0; border-color: var(--accent); }
+.ghost { position: absolute; inset: 0; display: grid; place-items: center; font-family: var(--font-hanzi); font-weight: 700; font-size: 6rem; line-height: 1; color: var(--ink); opacity: 0; transition: opacity .7s ease; pointer-events: none; }
+.frame.done .ghost { opacity: 1; }
+.slot { position: relative; z-index: 1; flex: 1; min-width: 0; min-height: 0; display: grid; place-items: center; border: 2px dashed var(--line-strong); border-radius: .65rem; background: transparent; padding: 0; cursor: pointer; transition: border-color .3s, background .2s; }
+.slot:disabled { cursor: default; }
+.frame.done .slot { border-color: transparent; }
+.slot.ready { border-color: var(--accent); background: color-mix(in oklch, var(--accent) 11%, transparent); }
+.slot.over { background: color-mix(in oklch, var(--accent) 26%, transparent); border-style: solid; border-color: var(--accent); }
+.slot.ok { border-style: solid; border-color: var(--accent); }
+.slot.silh { border-style: solid; border-color: var(--accent); }
+.slot .glyph { font-family: var(--font-hanzi); font-weight: 700; font-size: 3.1rem; line-height: 1; }
+.slot .glyph.sil { opacity: .24; }
+.frame.done .slot .glyph, .frame.done .slot .mk { opacity: 0; }
+.slot .mk { position: absolute; top: 3px; right: 6px; font-size: .9rem; color: var(--accent); }
+.slot.bad { border-style: dashed; border-color: var(--fg); background: var(--muted); animation: shake .4s ease-in-out; }
+.slot.bad::after { content: "✕"; position: absolute; top: 3px; right: 6px; font-size: .9rem; }
+@keyframes shake { 0%,100% { transform: translateX(0); } 25% { transform: translateX(-5px); } 75% { transform: translateX(5px); } }
+
+.counter { position: relative; height: 3.9rem; border-top: 1px solid var(--line-strong); overflow: hidden; background: var(--bg); }
+.goods { position: absolute; inset: 0; display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 0 12px; }
+.goods .txt { display: flex; flex-direction: column; min-width: 0; }
+.goods .pin { font-family: var(--font-display); font-size: 1.35rem; font-weight: 500; line-height: 1.1; }
+.goods .mean { font-size: .85rem; color: var(--muted-fg); overflow-wrap: anywhere; }
+.say { flex: none; width: 44px; height: 44px; border: 1px solid var(--line-strong); background: var(--card); border-radius: 50%; cursor: pointer; display: grid; place-items: center; }
+.say svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.shutter { position: absolute; inset: 0; background: repeating-linear-gradient(180deg, var(--slat-a) 0 6px, var(--slat-b) 6px 8px); transition: transform 1.1s cubic-bezier(.3,.7,.2,1); display: grid; place-items: center; border-bottom: 3px solid var(--line-strong); }
+.shutter span { font-size: .72rem; letter-spacing: .1em; text-transform: uppercase; font-weight: 600; color: var(--muted-fg); background: var(--bg); padding: 2px 8px; border-radius: 999px; }
+.counter.open .shutter { transform: translateY(-104%); }
+
+.brief { display: flex; flex-direction: column; gap: 2px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 14px; background: var(--card); }
+.brief .ask { font-size: 1.1rem; font-weight: 600; }
+.brief .ask .py { font-family: var(--font-display); font-weight: 500; font-size: 1.3rem; }
+.brief .todo { font-size: .88rem; }
+.brief .rel { font-size: .8rem; color: var(--muted-fg); }
+.brief .rel .hz { font-family: var(--font-hanzi); font-weight: 700; color: var(--fg); }
+.hint { font-size: .88rem; color: var(--muted-fg); min-height: 2.6em; text-align: center; }
+.hint b { color: var(--fg); font-weight: 600; }
+.tray { display: flex; justify-content: center; gap: .55rem; margin: 0; padding: 0; list-style: none; }
+.type { width: 4.2rem; height: 4.2rem; display: grid; place-items: center; cursor: grab; touch-action: none; user-select: none;
+  font-family: var(--font-hanzi); font-weight: 700; font-size: 2.4rem; line-height: 1; padding: 0;
+  background: var(--card); border: 1px solid var(--line-strong); border-bottom-width: 4px; border-radius: .65rem;
+  box-shadow: inset 0 1px 0 oklch(1 0 0 / 8%), 0 8px 10px -8px var(--shade); transition: opacity .2s, transform .12s, border-color .12s; }
+.type:active:not(:disabled) { transform: translateY(2px); border-bottom-width: 2px; }
+.type:disabled { opacity: .2; cursor: default; box-shadow: none; }
+.type.dragging { opacity: .3; }
+.type.sel { border-color: var(--accent); transform: translateY(-4px); box-shadow: 0 0 0 2px color-mix(in oklch, var(--accent) 38%, transparent), 0 12px 14px -8px var(--shade); }
+.drag { position: fixed; z-index: 50; pointer-events: none; width: 5rem; height: 5rem; font-size: 3rem; transform: translate(-50%, -62%) rotate(-4deg); border-color: var(--accent); box-shadow: 0 14px 24px -10px var(--shade); }
+.row { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; }
+.btn { border: 0; border-radius: 12px; background: var(--accent); color: var(--on-accent); font-weight: 600; padding: 10px 18px; min-height: 44px; cursor: pointer; }
+.btn.alt { background: var(--card); color: var(--fg); border: 1px solid var(--line-strong); }
+.btn:disabled { opacity: .4; cursor: default; }
+.btn small { display: block; font-weight: 400; font-size: .7rem; opacity: .8; }
+@keyframes breathe { 0%,100% { box-shadow: 0 0 0 0 color-mix(in oklch, var(--accent) 40%, transparent); } 50% { box-shadow: 0 0 0 6px color-mix(in oklch, var(--accent) 0%, transparent); } }
+.btn.pulse { animation: breathe 1.6s ease-in-out infinite; }
+
+.well { text-align: center; color: var(--fg); font-weight: 600; }
+.well span { color: var(--good); margin-right: 4px; }
+.roles { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; padding: 0; margin: 0; list-style: none; }
+.role { display: flex; align-items: center; gap: 10px; padding: 8px 10px; border: 1px solid var(--line); border-radius: 14px; background: var(--card); min-width: 0; }
+.role .g { font-family: var(--font-hanzi); font-weight: 700; font-size: 2.4rem; line-height: 1; }
+.role .t { display: flex; flex-direction: column; min-width: 0; font-size: .8rem; line-height: 1.25; }
+.role .t b { font-weight: 600; font-size: .82rem; }
+.role .t span { color: var(--muted-fg); overflow-wrap: anywhere; }
+.role.s .g, .role.s b { color: var(--radical); }
+.role.p .g, .role.p b { color: var(--phonetic); }
+.learn { font-size: .84rem; color: var(--muted-fg); text-align: center; text-wrap: pretty; }
+
+.veil { position: absolute; inset: 0; z-index: 5; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; text-align: center; padding: 20px; border-radius: 16px; background: color-mix(in oklch, var(--bg) 90%, transparent); backdrop-filter: blur(3px); }
+.veil .big { font-family: var(--font-display); font-size: 1.5rem; font-weight: 600; text-wrap: balance; }
+
+/* Cierre */
+.end { display: flex; flex-direction: column; gap: 14px; align-items: stretch; }
+.street { display: grid; grid-template-columns: repeat(8, 1fr); gap: 5px; margin: 0; padding: 0; list-style: none; }
+.street li { aspect-ratio: 3 / 4; border-radius: 6px 6px 3px 3px; border: 1px solid var(--line-strong); }
+.street .lit { background: color-mix(in oklch, var(--accent) 22%, var(--card)); border-color: var(--accent); box-shadow: 0 0 10px var(--glow); }
+.street .dim { background: color-mix(in oklch, var(--accent) 10%, var(--card)); }
+.street .shut { background: repeating-linear-gradient(180deg, var(--slat-a) 0 4px, var(--slat-b) 4px 5px); border-style: dashed; }
+.almost { display: flex; align-items: center; gap: 12px; padding: 12px; border: 1px solid var(--line-strong); border-radius: 16px; background: var(--card); }
+.seal { flex: none; width: 4.4rem; height: 4.4rem; border-radius: 50%; border: 2px dashed var(--line-strong); display: grid; place-items: center; text-align: center; font-family: var(--font-display); font-weight: 600; font-size: .9rem; line-height: 1.15; color: var(--muted-fg); }
+.seal.got { border-style: solid; border-color: var(--accent); background: var(--accent); color: var(--on-accent); box-shadow: 0 0 18px var(--glow); }
+.almost .t { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.almost .t b { font-size: 1rem; }
+.stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 0; }
+.stats div { border: 1px solid var(--line); border-radius: 12px; background: var(--card); padding: 8px; }
+.stats dt { font-size: .72rem; color: var(--muted-fg); line-height: 1.25; }
+.stats dd { margin: 2px 0 0; font-family: var(--font-display); font-weight: 600; font-size: 1.4rem; font-variant-numeric: tabular-nums; }
+.stats dd .hz { font-family: var(--font-hanzi); }
+
+/* Colección */
+.coll { display: flex; flex-direction: column; gap: 16px; }
+.cstreet { display: flex; flex-direction: column; gap: 10px; padding: 12px; border: 1px solid var(--line); border-radius: 16px; background: var(--card); }
+.chead { display: flex; align-items: center; gap: 12px; }
+.chead .seal { width: 3.6rem; height: 3.6rem; font-size: .78rem; }
+.chead .t { display: flex; flex-direction: column; min-width: 0; flex: 1; }
+.chead .t b { font-family: var(--font-display); font-size: 1.15rem; font-weight: 600; }
+.bar2 { height: 6px; border-radius: 3px; background: var(--muted); overflow: hidden; }
+.bar2 i { display: block; height: 100%; background: var(--accent); }
+.tiles { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin: 0; padding: 0; list-style: none; }
+.tile { aspect-ratio: 1 / 1.1; border-radius: 10px 10px 6px 6px; border: 1px solid var(--line-strong); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; min-width: 0; text-align: center; }
+.tile.lit { background: color-mix(in oklch, var(--accent) 12%, var(--bg)); border-color: var(--accent); box-shadow: inset 0 0 14px var(--glow); }
+.tile .w { font-family: var(--font-hanzi); font-weight: 700; font-size: 1.35rem; line-height: 1.1; }
+.tile .py { font-size: .66rem; color: var(--muted-fg); }
+.tile.shut { background: repeating-linear-gradient(180deg, var(--slat-a) 0 5px, var(--slat-b) 5px 7px); border-style: dashed; }
+.tile.shut span { font-size: .66rem; letter-spacing: .08em; text-transform: uppercase; font-weight: 600; color: var(--muted-fg); background: var(--bg); padding: 1px 6px; border-radius: 999px; }
+.tile.fresh::after { content: "nuevo"; font-size: .6rem; letter-spacing: .06em; text-transform: uppercase; font-weight: 700; color: var(--accent); }
+
+.probar { border-top: 1px solid var(--line); padding-top: 12px; font-size: .88rem; }
+.probar summary { cursor: pointer; font-weight: 600; min-height: 32px; display: flex; align-items: center; }
+.probar ol { margin: 6px 0 0; padding-left: 1.2rem; display: flex; flex-direction: column; gap: 6px; color: var(--muted-fg); }
+.probar ol b { color: var(--fg); font-weight: 600; }
+small.note { color: var(--muted-fg); font-size: .76rem; line-height: 1.4; }
+
+@media (prefers-reduced-motion: reduce) {
+  .shutter, .sign, .ghost, .frame, .slot, .type { transition: none; }
+  .slot.bad, .btn.pulse { animation: none; }
+  .pop { animation-duration: .01s; }
+}
+/* Mapa del mercado y vista Pierdes */
+.map-svg { width: 100%; height: auto; display: block; border: 1px solid var(--line); border-radius: 16px; background: var(--card); }
+.map-svg .pa { fill: var(--accent); } .map-svg .pb { fill: var(--card); }
+.map-svg .road { fill: var(--slat-b); opacity: .55; }
+.map-svg .mid { stroke: var(--line-strong); stroke-width: 1.2; stroke-dasharray: 5 5; }
+.map-svg .lot { fill: none; stroke: var(--line-strong); stroke-width: 1.2; stroke-dasharray: 4 4; }
+.map-svg .body { fill: color-mix(in oklch, var(--accent) 14%, var(--bg)); stroke: var(--accent); stroke-width: 1.2; }
+.map-svg .st.fresh .body { stroke-width: 2.4; }
+.map-svg .awn { fill: url(#awn); }
+.map-svg .hz { font-family: var(--font-hanzi); font-weight: 700; font-size: 13px; fill: var(--fg); }
+.map-svg .lbl { font-family: var(--font-ui); font-size: 9px; font-weight: 600; fill: var(--muted-fg); letter-spacing: .04em; text-transform: uppercase; }
+.map-svg .sub { font-family: var(--font-ui); font-size: 8px; fill: var(--muted-fg); }
+.map-svg .arch { fill: var(--bg); stroke: var(--line-strong); stroke-width: 1.5; stroke-dasharray: 3 3; }
+.map-svg .arch.got { fill: var(--accent); stroke: var(--accent); stroke-dasharray: none; }
+.map-svg .archt { font-family: var(--font-ui); font-size: 8px; font-weight: 700; fill: var(--muted-fg); }
+.map-svg .archt.got { fill: var(--on-accent); }
+.map-svg .hit { fill: transparent; }
+.map-svg .streetg { cursor: pointer; outline: none; }
+.map-svg .streetg:focus-visible .hit { stroke: var(--accent); stroke-width: 1.5; }
+.map-svg .streetg:hover .road { opacity: .85; }
+.map-svg .st.fresh { animation: pop .7s cubic-bezier(.2,1.4,.4,1) both; transform-box: fill-box; transform-origin: center; }
+@keyframes pop { 0% { transform: scale(.5); opacity: 0; } 100% { transform: scale(1); opacity: 1; } }
+.back { align-self: flex-start; min-height: 40px; padding: 6px 14px; }
+.srow { display: grid; gap: 8px; }
+.stl { position: relative; aspect-ratio: 1 / 1.1; border-radius: 10px 10px 6px 6px; border: 1px solid var(--line-strong); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; padding: 0; min-width: 0; text-align: center; overflow: hidden; background: transparent; }
+.stl.open { background: color-mix(in oklch, var(--accent) 12%, var(--bg)); border-color: var(--accent); box-shadow: inset 0 0 14px var(--glow); cursor: pointer; }
+.stl.open.pick { outline: 2px solid var(--accent); outline-offset: 2px; }
+.stl .awn { position: absolute; top: 0; left: 0; right: 0; height: 8px; background: repeating-linear-gradient(90deg, var(--accent) 0 8px, var(--card) 8px 16px); }
+.stl .w { font-family: var(--font-hanzi); font-weight: 700; font-size: 1.35rem; line-height: 1.1; margin-top: 6px; }
+.stl .py { font-size: .66rem; color: var(--muted-fg); }
+.stl.lot { border-style: dashed; }
+.stl.lot span { font-size: .66rem; letter-spacing: .08em; text-transform: uppercase; font-weight: 600; color: var(--muted-fg); }
+.stl.fresh { animation: pop .7s cubic-bezier(.2,1.4,.4,1) var(--d, 0s) both; }
+.stl.fresh::after { content: "nuevo"; position: absolute; bottom: 3px; font-size: .58rem; letter-spacing: .06em; text-transform: uppercase; font-weight: 700; color: var(--accent); }
+.roadrow { display: flex; align-items: center; gap: 10px; }
+.roadrow .road { flex: 1; height: 18px; border-radius: 4px; background: var(--slat-b); opacity: .55; position: relative; }
+.roadrow .road::after { content: ""; position: absolute; left: 8px; right: 8px; top: 50%; border-top: 1.5px dashed var(--line-strong); }
+.seal.sm { width: 3.6rem; height: 3.6rem; font-size: .62rem; }
+.well2 { text-align: center; font-weight: 600; }
+.info { display: flex; align-items: center; gap: 12px; padding: 10px 12px; border: 1px solid var(--line-strong); border-radius: 14px; background: var(--card); }
+.info .w { font-family: var(--font-hanzi); font-weight: 700; font-size: 2rem; line-height: 1; }
+.info .t { display: flex; flex-direction: column; flex: 1; min-width: 0; }
+/* Pierdes: las persianas bajan una a una y el rótulo fallado se arma solo. */
+@keyframes pull { from { transform: translateY(-100%); } to { transform: translateY(0); } }
+@keyframes snapin { from { opacity: 0; transform: translateY(-14px); } to { opacity: 1; transform: none; } }
+@keyframes fadeout { to { opacity: 0; } }
+@keyframes fadein { to { opacity: 1; } }
+.street li { position: relative; overflow: hidden; }
+.street .lot { background: transparent; border: 1px dashed var(--line); box-shadow: none; }
+.street .lost { background: var(--card); border: 2px dashed var(--accent); }
+.street .cl { position: absolute; inset: 0; background: repeating-linear-gradient(180deg, var(--slat-a) 0 3px, var(--slat-b) 3px 4px); transform: translateY(-100%); animation: pull .45s ease-out var(--d, 0s) forwards; }
+.street .cl.set { transform: none; animation: none; }
+.slot .glyph.auto { opacity: 0; animation: snapin .5s ease-out var(--d) forwards, fadeout .4s ease 1.9s forwards; }
+.ghost.auto { animation: fadein .7s ease 1.9s forwards; }
+.frame.auto .slot { border-color: var(--accent); animation: slotout .4s ease 1.9s forwards; }
+@keyframes slotout { to { border-color: transparent; } }
+.well .py2 { color: var(--fg); margin-right: 0; }
+.late { opacity: 0; animation: fadein .6s ease 2.4s forwards; display: flex; flex-direction: column; gap: 10px; }
+.py2 { font-family: var(--font-display); font-weight: 500; }
+.lose .stall { margin-top: 2px; }
+@media (prefers-reduced-motion: reduce) {
+  .street .cl { animation: none; transform: none; } .street .cl.set { transform: none; } .frame.auto .slot { animation: none; border-color: transparent; }
+  .slot .glyph.auto { animation: none; opacity: 0; } .ghost.auto { animation: none; opacity: 1; } .late { animation: none; opacity: 1; }
+  .stl.fresh, .map-svg .st.fresh { animation: none; }
+}
+</style>
+
+<main class="app">
+  <header class="top">
+    <h1>Ensambla el hanzi</h1>
+    <button type="button" class="icon" id="snd" aria-pressed="true" aria-label="Sonido activado">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z"/><path class="wave" d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg>
+    </button>
+  </header>
+  <p class="maq"><b>MAQUETA</b>Vistas del juego a 360 px, sin código del repo. Las palabras son de ejemplo; las definitivas saldrán del banco que se está generando. El asterisco (*) marca un significado propuesto, sin revisar.</p>
+  <nav class="views" id="views" aria-label="Vistas de la maqueta"></nav>
+  <section id="screen" aria-live="polite"></section>
+  <details class="probar" open>
+    <summary>Qué te pedimos probar</summary>
+    <ol>
+      <li><b>Arrastrar.</b> ¿Se siente bien con un pulgar? ¿Tocar la ficha y luego el hueco sobra o ayuda?</li>
+      <li><b>El reloj.</b> ¿Te empuja a jugar mejor o te estresa? ¿Cambia algo que el reloj arranque solo en la segunda ronda?</li>
+      <li><b>La persiana.</b> ¿Ver abrirse el puesto y oír la palabra te da ganas de abrir el siguiente?</li>
+      <li><b>La pista.</b> Sin silueta hasta que la pides, ¿te quedas atascado o te obliga a pensar?</li>
+      <li><b>El mapa.</b> ¿Ver crecer tu mercado te da ganas de llenar las calles? ¿Se entiende que un solar es un puesto sin abrir?</li>
+      <li><b>Perder.</b> ¿Ver cerrar las persianas y armarse solo el rótulo te hace querer la revancha, o se siente castigo?</li>
+      <li><b>El casi.</b> «A 2 puestos de abrir la calle», ¿te hace querer otra ronda?</li>
+    </ol>
+    <p class="note" style="margin-top:10px"><small class="note">Decisión pendiente fuera de esta primera versión: dos rótulos a la vez para elegir cuál arreglar primero. En la maqueta la voz es la del navegador; en el juego sería el audio ya generado. El tablero marca como «sonido» solo lo comprobado en los datos: en 吃 la pieza 乞 no recibe esa etiqueta.</small></p>
+  </details>
+</main>
+
+<script>
+/* Datos de ejemplo. Piezas y roles salen de data/characters.json (Make Me a Hanzi + curación de Renshi);
+   sy = la pieza de sonido conserva la sílaba (1 sin tono, 2 con tono) y solo entonces se etiqueta «sonido». */
+const STALLS = [
+  { id: 'cha', word: '清茶', pin: 'qīngchá', mean: 'té ligero*', name: 'té', bi: 0, bpy: 'qīng', lay: 'lr', sy: 2,
+    parts: [{ c: '氵', r: 's', m: 'agua' }, { c: '青', r: 'p', py: 'qīng' }], extra: ['讠', '月'], rel: ['喝茶', 'hē chá', 'beber té'] },
+  { id: 'tiao', word: '面条', pin: 'miàntiáo', mean: 'fideos*', name: 'fideos', bi: 1, bpy: 'tiáo', lay: 'tb', sy: 0,
+    parts: [{ c: '夂', r: 'o' }, { c: '木', r: 's', m: 'árbol' }], extra: ['又', '禾'], rel: ['吃面', 'chī miàn', 'comer fideos'] },
+  { id: 'fan', word: '米饭', pin: 'mǐfàn', mean: 'arroz cocido*', name: 'arroz', bi: 1, bpy: 'fàn', lay: 'lr', sy: 1,
+    parts: [{ c: '饣', r: 's', m: 'comer' }, { c: '反', r: 'p', py: 'fǎn' }], extra: ['友', '讠'], rel: ['吃饭', 'chī fàn', 'comer (una comida)'] },
+  { id: 'jiao', word: '饺子', pin: 'jiǎozi', mean: 'empanadillas chinas*', name: 'empanadillas', bi: 0, bpy: 'jiǎo', lay: 'lr', sy: 1,
+    parts: [{ c: '饣', r: 's', m: 'comer' }, { c: '交', r: 'p', py: 'jiāo' }], extra: ['六', '讠'], rel: ['吃饺子', 'chī jiǎozi', 'comer empanadillas'] },
+  { id: 'ping', word: '苹果', pin: 'píngguǒ', mean: 'manzana*', name: 'manzanas', bi: 0, bpy: 'píng', lay: 'tb', sy: 2,
+    parts: [{ c: '艹', r: 's', m: 'hierba' }, { c: '平', r: 'p', py: 'píng' }], extra: ['干', '木'], rel: ['水果', 'shuǐguǒ', 'fruta'] }
+];
+const byId = (id) => STALLS.find((s) => s.id === id);
+const COMIDA_PREV = [['喝茶', 'hēchá'], ['吃饭', 'chīfàn'], ['牛奶', 'niúnǎi']];
+const COMIDA_TOTAL = 8;
+const FAMILIA = [['妈妈', 'māma'], ['爸爸', 'bàba']];
+const FAMILIA_TOTAL = 6;
+const VIEWS = [
+  ['sin-prisa', '1 Sin prisa'], ['reloj', '2 Reloj de 90 s'], ['pista', '3 Error y pista'],
+  ['abre', '4 Se abre el puesto'], ['cierre', '5 Cierre'], ['pierdes', '6 Pierdes'], ['mercado', '7 Mi mercado']
+];
+
+const S = { view: 'ronda', mode: 'calma', sound: true, opened: new Set(), seq: [], idx: 0, rr: [], retry: [], end: null,
+  slots: [null, null], sel: null, mistakes: 0, hinted: false, hintSlot: -1, solved: false, justSolved: false, tray: [],
+  time: 90, paused: false, hold: false, started: true, current: 'sin-prisa', map: 'mercado', pick: null, lostId: null, pt: 0 };
+const $ = (s, r = document) => r.querySelector(s);
+const $screen = $('#screen');
+const cur = () => S.seq[S.idx];
+const shuffle = (a) => { const o = [...a]; for (let i = o.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [o[i], o[j]] = [o[j], o[i]]; } return o; };
+const fmt = (t) => { const s = Math.max(0, Math.ceil(t)); return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); };
+
+/* Sonido: WebAudio sintético (en el juego real sería src/lib/tone-sound.ts). */
+let AC = null;
+function ctx() { try { AC = AC || new (window.AudioContext || window.webkitAudioContext)(); if (AC.state === 'suspended') AC.resume(); } catch (e) {} return AC; }
+function tone(f, d, type, v, t0, slide) {
+  const a = ctx(); if (!a || !S.sound) return;
+  const o = a.createOscillator(), g = a.createGain(), t = a.currentTime + (t0 || 0);
+  o.type = type || 'sine'; o.frequency.setValueAtTime(f, t); if (slide) o.frequency.exponentialRampToValueAtTime(slide, t + d);
+  g.gain.setValueAtTime(v || 0.12, t); g.gain.exponentialRampToValueAtTime(0.0001, t + d);
+  o.connect(g); g.connect(a.destination); o.start(t); o.stop(t + d + 0.03);
+}
+function sfx(k) {
+  if (k === 'snap') { tone(1300, 0.05, 'triangle', 0.16, 0, 650); tone(320, 0.07, 'square', 0.05); }
+  if (k === 'thud') { tone(150, 0.2, 'sine', 0.22, 0, 70); try { navigator.vibrate && navigator.vibrate(25); } catch (e) {} }
+  if (k === 'open') { tone(523, 0.3, 'triangle', 0.12, 0); tone(659, 0.3, 'triangle', 0.12, 0.1); tone(784, 0.5, 'triangle', 0.12, 0.2); }
+}
+function speak(t) { if (!S.sound) return; try { speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(t); u.lang = 'zh-CN'; u.rate = 0.8; speechSynthesis.speak(u); } catch (e) {} }
+
+/* Rondas */
+function startRound(mode) {
+  S.mode = mode; S.view = 'ronda'; S.end = null;
+  const retry = S.retry.map(byId);
+  const rest = STALLS.filter((s) => !S.opened.has(s.id) && !S.retry.includes(s.id));
+  S.seq = [...retry, ...rest]; if (!S.seq.length) S.seq = [...STALLS];
+  S.retry = []; S.rr = []; S.time = 90; S.paused = false; S.hold = false; S.started = mode !== 'reloj';
+  load(0);
+}
+function load(i) {
+  const st = S.seq[i]; S.idx = i;
+  S.tray = shuffle([...st.parts.map((p) => p.c), ...st.extra]);
+  S.slots = [null, null]; S.sel = null; S.mistakes = 0; S.hinted = false; S.hintSlot = -1; S.solved = false; S.justSolved = false;
+  render();
+}
+const canPlay = () => S.view === 'ronda' && !S.solved && !(S.mode === 'reloj' && (!S.started || S.paused));
+
+function attempt(piece, k) {
+  if (!canPlay() || S.slots[k] != null) return;
+  S.hold = false;
+  const st = cur();
+  S.sel = null;
+  if (piece === st.parts[k].c) {
+    S.slots[k] = piece; sfx('snap');
+    if (S.slots.includes(null)) render(); else solve();
+  } else {
+    S.mistakes++; sfx('thud'); render();
+    const el = $('[data-slot="' + k + '"]'); if (el) { el.classList.add('bad'); setTimeout(() => el.classList.remove('bad'), 650); }
+  }
+}
+function solve() {
+  const st = cur(); const first = S.mistakes === 0 && !S.hinted;
+  const bonus = first && S.mode === 'reloj';
+  S.solved = true; S.justSolved = true; S.opened.add(st.id);
+  S.rr[S.idx] = { id: st.id, first, bonus };
+  if (bonus) S.time += 5;
+  sfx('open'); setTimeout(() => speak(st.word), 350);
+  render(bonus);
+  setTimeout(() => { const a = $('#sign'), b = $('#counter'); if (a) a.classList.add('lit'); if (b) b.classList.add('open'); S.justSolved = false; }, 60);
+}
+function next() { if (S.idx + 1 < S.seq.length) load(S.idx + 1); else finish('fin'); }
+function finish(why) {
+  S.end = why;
+  S.retry = S.rr.filter((r) => r && !r.first).map((r) => r.id);
+  if (why === 'tiempo' && !S.solved && cur()) S.retry.push(cur().id);
+  if (why === 'tiempo' && !S.solved && cur()) { S.lostId = cur().id; S.view = 'pierdes'; render(); playPierdes(); return; }
+  S.view = 'cierre'; render();
+}
+
+/* Dibujo */
+const SVG_SAY = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16.5 8.5a5 5 0 0 1 0 7"/></svg>';
+function slotHtml(st, k) {
+  const f = S.slots[k]; let cls = 'slot', inner = '';
+  if (f) { cls += ' ok'; inner = `<span class="glyph">${f}</span><span class="mk">✓</span>`; }
+  else { if (S.sel) cls += ' ready'; if (S.hinted && S.hintSlot === k) { cls += ' silh'; inner = `<span class="glyph sil">${st.parts[k].c}</span>`; } }
+  return `<button type="button" class="${cls}" data-slot="${k}" aria-label="Hueco ${k + 1} de 2"${S.solved ? ' disabled' : ''}>${inner}</button>`;
+}
+function stallHtml(st, open) {
+  const cells = [0, 1].map((i) => i === st.bi
+    ? `<div class="cell frame ${st.lay}${S.solved ? ' done' : ''}">${slotHtml(st, 0)}${slotHtml(st, 1)}<span class="ghost" aria-hidden="true">${st.word[i]}</span></div>`
+    : `<div class="cell"><span class="whole">${st.word[i]}</span></div>`).join('');
+  return `<div class="stall"><div class="awning" aria-hidden="true"></div>
+    <div class="sign${open ? ' lit' : ''}" id="sign">${cells}</div>
+    <div class="counter${open ? ' open' : ''}" id="counter">
+      <div class="goods"${open ? '' : ' aria-hidden="true"'}><div class="txt"><span class="pin">${st.pin}</span><span class="mean">${st.mean}</span></div>
+        <button type="button" class="say" data-act="say" aria-label="Escuchar ${st.word}">${SVG_SAY}</button></div>
+      <div class="shutter" aria-hidden="true"><span>Cerrado</span></div>
+    </div></div>`;
+}
+function roleOf(st, p) {
+  if (p.r === 's') return { cls: 's', name: 'significado', txt: p.m };
+  if (p.r === 'p' && st.sy >= 1) return { cls: 'p', name: 'pista de sonido', txt: `${p.py} ≈ ${st.bpy}` };
+  return { cls: '', name: 'otra pieza', txt: '' };
+}
+function learnLine(st) {
+  const s = st.parts.find((p) => p.r === 's'), p = st.parts.find((p) => p.r === 'p');
+  const c = st.word[st.bi];
+  if (p && st.sy >= 1) return `${s.c} (${s.m}) te da una pista del significado y ${p.c} (${p.py}) se parece en el sonido: ${c} se dice ${st.bpy}.`;
+  return `${s.c} (${s.m}) te da una pista del significado. La otra pieza no ayuda con el sonido, y pasa en muchos caracteres.`;
+}
+function statusHtml() {
+  const pips = S.seq.map((_, i) => {
+    const r = S.rr[i]; let c = '';
+    if (r && (i < S.idx || S.solved)) c = r.first ? 'first' : 'err'; else if (i === S.idx) c = 'now';
+    return `<i class="${c}"></i>`;
+  }).join('');
+  const label = `<span class="sr" style="position:absolute;left:-9999px">Puesto ${S.idx + 1} de ${S.seq.length}</span>`;
+  const right = S.mode === 'reloj'
+    ? `<div class="clock${S.time <= 10 ? ' low' : ''}" id="clock"><span class="t" id="clk">${fmt(S.time)}</span><div class="bar"><i id="bar" style="width:${Math.min(100, S.time / 90 * 100)}%"></i></div>
+       <button type="button" class="pause" data-act="pause" aria-label="Pausar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg></button></div>`
+    : '<span class="calm">Sin prisa</span>';
+  return `<div class="status"><div class="pips" role="img" aria-label="Puesto ${S.idx + 1} de ${S.seq.length}">${pips}</div>${right}</div>`;
+}
+function rondaHtml(pop) {
+  const st = cur(); const open = S.solved && !S.justSolved;
+  const seg = `<div class="seg" role="radiogroup" aria-label="Modo de juego"><button type="button" role="radio" aria-checked="${S.mode === 'calma'}" data-mode="calma">Sin prisa</button><button type="button" role="radio" aria-checked="${S.mode === 'reloj'}" data-mode="reloj">Reloj de 90 s</button></div>`;
+  let body;
+  if (S.solved) {
+    const roles = st.parts.map((p) => { const r = roleOf(st, p); return `<li class="role ${r.cls}"><span class="g">${p.c}</span><span class="t"><b>${r.name}</b><span>${r.txt || '&nbsp;'}</span></span></li>`; }).join('');
+    const more = S.idx + 1 < S.seq.length;
+    body = `<p class="well"><span>✓</span>Se abrió el puesto de ${st.name}</p>
+      <ul class="roles">${roles}</ul><p class="learn">${learnLine(st)}</p>
+      <div class="row"><button type="button" class="btn" data-act="next">${more ? 'Siguiente puesto' : 'Terminar ronda'}</button></div>`;
+  } else {
+    const s = st.parts.find((p) => p.r === 's');
+    let hint = 'Arrastra cada pieza a su hueco, o toca la pieza y luego el hueco.';
+    if (S.mistakes >= 1) hint = `Una pieza significa <b>«${s.m}»</b>.`;
+    if (S.hinted) hint += ' Mira el hueco marcado.';
+    const tray = S.tray.map((c) => `<li><button type="button" class="type${S.sel === c ? ' sel' : ''}" data-c="${c}"${S.slots.includes(c) ? ' disabled' : ''} aria-label="Pieza ${c}">${c}</button></li>`).join('');
+    const brief = `<div class="brief"><p class="tag">Puesto de ${st.name}</p>
+      <p class="ask"><span class="py">${st.pin}</span> · ${st.mean}</p></div>`;
+    body = `${brief}<p class="hint" role="status">${hint}</p><ul class="tray">${tray}</ul>
+      <div class="row"><button type="button" class="btn alt${S.mistakes >= 2 && !S.hinted ? ' pulse' : ''}" data-act="pista"${S.hinted ? ' disabled' : ''}>Pista<small>sin bonus de tiempo</small></button></div>`;
+  }
+  let veil = '';
+  if (S.mode === 'reloj' && !S.started) veil = `<div class="veil"><p class="big">Ronda de 90 segundos</p><p class="muted">Cada puesto arreglado a la primera suma 5 segundos. El reloj se detiene mientras lees lo que descubriste.</p><button type="button" class="btn" data-act="start">Empezar</button></div>`;
+  else if (S.mode === 'reloj' && S.paused && !S.solved) veil = `<div class="veil"><p class="big">En pausa</p><button type="button" class="btn" data-act="resume">Seguir</button></div>`;
+  const popEl = pop ? '<span class="pop" id="pop" style="position:fixed;right:max(24px,env(safe-area-inset-right,0px));top:96px">+5 s</span>' : '';
+  return `<div class="app" style="gap:12px;display:flex;flex-direction:column">${seg}${statusHtml()}
+    <div class="play">${stallHtml(st, open)}${body}${veil}</div>${popEl}</div>`;
+}
+function cierreHtml() {
+  const n = S.rr.filter(Boolean).length, first = S.rr.filter((r) => r && r.first).length;
+  const bonus = S.rr.filter((r) => r && r.bonus).length * 5;
+  const open = S.opened.size, rem = Math.max(0, COMIDA_TOTAL - COMIDA_PREV.length - open);
+  const strip = [...COMIDA_PREV.map(() => 'dim'), ...STALLS.map((s) => (S.opened.has(s.id) ? 'lit' : 'shut'))]
+    .map((c) => `<li class="${c}" aria-label="${c === 'shut' ? 'Puesto cerrado' : 'Puesto abierto'}"></li>`).join('');
+  const retryChars = S.retry.map((id) => byId(id).word[byId(id).bi]);
+  const done = rem === 0;
+  const title = done ? '¡Calle abierta!' : (S.end === 'tiempo' ? `Se acabó el tiempo: abriste ${n} ${n === 1 ? 'puesto' : 'puestos'}` : `Abriste ${n} ${n === 1 ? 'puesto' : 'puestos'}`);
+  const almost = done
+    ? `<div class="seal got">Insignia<br>Comida</div><div class="t"><b>Conseguiste la insignia Comida</b><span class="muted">Los 8 puestos de la calle están abiertos.</span></div>`
+    : `<div class="seal">Insignia<br>Comida</div><div class="t"><b>A ${rem} ${rem === 1 ? 'puesto' : 'puestos'} de abrir toda la calle</b><span class="muted">${COMIDA_TOTAL - rem} de ${COMIDA_TOTAL} abiertos. Al abrir los ${COMIDA_TOTAL} consigues la insignia Comida.</span></div>`;
+  return `<div class="end"><div><p class="tag">Fin de la ronda</p><h2>${title}</h2></div>
+    <ul class="street" aria-label="Calle de la Comida: ${COMIDA_TOTAL - rem} de ${COMIDA_TOTAL} puestos abiertos">${strip}</ul>
+    <div class="almost">${almost}</div>
+    <dl class="stats"><div><dt>A la primera</dt><dd>${first} de ${n}</dd></div><div><dt>Tiempo ganado</dt><dd>${S.mode === 'reloj' || bonus ? '+' + bonus + ' s' : '—'}</dd></div><div><dt>Para repasar</dt><dd><span class="hz">${retryChars.length ? retryChars.join(' ') : '—'}</span></dd></div></dl>
+    <div class="row"><button type="button" class="btn" data-act="again">Otra ronda${retryChars.length ? `<small>empieza por ${retryChars.join(' ')}</small>` : ''}</button><button type="button" class="btn alt" data-act="mercado">Ver mi mercado</button></div></div>`;
+}
+/* Mercado: un mapa que crece. Cada puesto tiene siempre el mismo sitio, y lo que falta se ve como solar vacío. */
+const COMIDA_SLOTS = [['喝茶', 'hēchá', 'beber té*'], ['吃饭', 'chīfàn', 'comer*'], ['牛奶', 'niúnǎi', 'leche*'], ...STALLS.map((s) => [s.word, s.pin, s.mean, s.id])];
+const FAMILIA_SLOTS = [['妈妈', 'māma', 'mamá*'], ['爸爸', 'bàba', 'papá*'], null, null, null, null];
+const STREETS = { comida: { n: 'Comida', slots: COMIDA_SLOTS }, familia: { n: 'Familia', slots: FAMILIA_SLOTS } };
+function streetState(key) {
+  return STREETS[key].slots.map((s) => {
+    if (!s) return { open: false };
+    const id = s[3];
+    return { open: id ? S.opened.has(id) : true, w: s[0], pin: s[1], mean: s[2], id, fresh: !!id && S.rr.some((r) => r && r.id === id) };
+  });
+}
+const cnt = (k) => { const a = streetState(k); return [a.filter((x) => x.open).length, a.length]; };
+
+function overviewSvg() {
+  const W = 64, G = 6, X0 = 16, ROAD_W = 274;
+  const street = (key, y0) => {
+    const a = streetState(key), half = Math.ceil(a.length / 2), [o, t] = cnt(key), full = o === t, mid = y0 + 57;
+    const stall = (it, i) => {
+      const r = i < half ? 0 : 1, c = i % half, x = X0 + c * (W + G), y = y0 + (r ? 70 : 14);
+      if (!it.open) return `<rect class="lot" x="${x}" y="${y}" width="${W}" height="30" rx="4"/>`;
+      return `<g class="st${it.fresh ? ' fresh' : ''}"><rect class="body" x="${x}" y="${y}" width="${W}" height="30" rx="4"/><rect class="awn" x="${x}" y="${y}" width="${W}" height="7" rx="3"/><text class="hz" x="${x + W / 2}" y="${y + 24}" text-anchor="middle">${it.w}</text></g>`;
+    };
+    return `<g class="streetg" data-street="${key}" tabindex="0" role="button" aria-label="Calle de la ${STREETS[key].n}: ${o} de ${t} puestos abiertos. Acercar">
+      <rect class="hit" x="0" y="${y0}" width="340" height="104" rx="8"/>
+      <text class="lbl" x="${X0}" y="${y0 + 8}">Calle de la ${STREETS[key].n} · ${o} de ${t}</text>
+      <rect class="road" x="${X0}" y="${y0 + 48}" width="${ROAD_W}" height="18" rx="3"/>
+      <line class="mid" x1="${X0 + 8}" x2="${X0 + ROAD_W - 8}" y1="${mid}" y2="${mid}"/>
+      ${a.map(stall).join('')}
+      <circle class="arch${full ? ' got' : ''}" cx="318" cy="${mid}" r="15"/><text class="archt${full ? ' got' : ''}" x="318" y="${mid + 3}" text-anchor="middle">${o}/${t}</text></g>`;
+  };
+  return `<svg class="map-svg" viewBox="0 0 340 316" role="group" aria-label="Mapa de tu mercado">
+    <defs><pattern id="awn" width="10" height="7" patternUnits="userSpaceOnUse"><rect class="pa" width="5" height="7"/><rect class="pb" x="5" width="5" height="7"/></pattern></defs>
+    ${street('comida', 4)}${street('familia', 116)}
+    <g><rect class="lot" x="16" y="234" width="308" height="70" rx="8"/><text class="lbl" x="170" y="266" text-anchor="middle">Calle nueva</text><text class="sub" x="170" y="282" text-anchor="middle">Se abre con otro tema</text></g></svg>`;
+}
+function calleHtml(key) {
+  const a = streetState(key), half = Math.ceil(a.length / 2), [o, t] = cnt(key), full = o === t, rem = t - o, n = STREETS[key].n;
+  const cell = (it, i) => it.open
+    ? `<button type="button" class="stl open${it.fresh ? ' fresh' : ''}${S.pick === key + ':' + i ? ' pick' : ''}" data-pick="${key}:${i}" style="--d:${((i % 4) * 0.12).toFixed(2)}s" aria-label="${it.w}, ${it.pin}, ${it.mean}"><span class="awn"></span><span class="w">${it.w}</span><span class="py">${it.pin}</span></button>`
+    : '<div class="stl lot" aria-label="Solar libre"><span>Solar</span></div>';
+  const row = (from, to) => `<div class="srow" style="grid-template-columns:repeat(${half},1fr)">${a.slice(from, to).map((it, k) => cell(it, from + k)).join('')}</div>`;
+  const pk = S.pick && S.pick.startsWith(key + ':') ? a[+S.pick.split(':')[1]] : null;
+  const info = pk && pk.open
+    ? `<div class="info"><span class="w">${pk.w}</span><span class="t"><b>${pk.pin}</b><span class="muted">${pk.mean}</span></span><button type="button" class="say" data-act="sayw" data-w="${pk.w}" aria-label="Escuchar ${pk.w}">${SVG_SAY}</button></div>`
+    : '<p class="learn">Toca un puesto abierto para verlo y oír su palabra.</p>';
+  return `${row(0, half)}<div class="roadrow"><div class="road" aria-hidden="true"></div><div class="seal sm${full ? ' got' : ''}">Insignia<br>${n}</div></div>${row(half, a.length)}
+    <p class="well2">${full ? `Calle abierta: insignia ${n} conseguida` : `A ${rem} ${rem === 1 ? 'puesto' : 'puestos'} de la insignia ${n}`}</p>${info}`;
+}
+function mercadoHtml() {
+  const [co, ct] = cnt('comida'), [fo, ft] = cnt('familia');
+  const over = S.map === 'mercado';
+  const body = over
+    ? `${overviewSvg()}<p class="learn">Toca una calle para acercarte. Los solares son puestos que aún no has abierto.</p>`
+    : `<button type="button" class="btn alt back" data-act="overview">‹ Mercado entero</button>${calleHtml(S.map)}`;
+  return `<div class="coll"><div><p class="tag">Mi mercado</p><h2>${over ? 'Tu mercado crece' : 'Calle de la ' + STREETS[S.map].n}</h2><p class="muted">${co + fo} de ${ct + ft} puestos abiertos</p></div>
+    ${body}<div class="row"><button type="button" class="btn" data-act="again">Jugar una ronda</button></div>
+    <small class="note">Maqueta: las calles y sus puestos son de ejemplo. Cada puesto tiene siempre el mismo sitio, aunque lo abras en otro orden.</small></div>`;
+}
+function pierdesHtml() {
+  const st = byId(S.lostId || 'fan'), mine = COMIDA_PREV.length + S.opened.size;
+  const li = COMIDA_SLOTS.map((s, i) => {
+    const id = s[3], open = id ? S.opened.has(id) : true, d = (i * 0.22).toFixed(2);
+    if (id === st.id) return `<li class="lost" aria-label="Puesto a oscuras: ${st.name}"><span class="cl set"></span></li>`;
+    if (open) return `<li class="lit" aria-label="Puesto abierto"><span class="cl" style="--d:${d}s"></span></li>`;
+    return '<li class="lot" aria-label="Solar libre"></li>';
+  }).join('');
+  const cells = [0, 1].map((i) => i === st.bi
+    ? `<div class="cell frame ${st.lay} auto">${[0, 1].map((k) => `<span class="slot ok"><span class="glyph auto" style="--d:${(0.9 + k * 0.5).toFixed(1)}s">${st.parts[k].c}</span></span>`).join('')}<span class="ghost auto" aria-hidden="true">${st.word[i]}</span></div>`
+    : `<div class="cell"><span class="whole">${st.word[i]}</span></div>`).join('');
+  const roles = st.parts.map((p) => { const r = roleOf(st, p); return `<li class="role ${r.cls}"><span class="g">${p.c}</span><span class="t"><b>${r.name}</b><span>${r.txt || '&nbsp;'}</span></span></li>`; }).join('');
+  return `<div class="end lose"><div><p class="tag">Se acabó el tiempo</p><h2>El mercado cerró</h2></div>
+    <ul class="street night" aria-label="Calle de la Comida: las persianas bajan">${li}</ul>
+    <p class="muted">La persiana bajó antes de que repararas el rótulo del puesto de ${st.name}. Se arma solo para que veas cómo era.</p>
+    <div class="stall"><div class="awning" aria-hidden="true"></div><div class="sign">${cells}</div></div>
+    <div class="late"><p class="well"><span class="py2">${st.pin}</span> · ${st.mean}</p><ul class="roles">${roles}</ul><p class="learn">${learnLine(st)}</p></div>
+    <div class="almost"><div class="seal">Insignia<br>Comida</div><div class="t"><b>Los puestos que abriste se quedan abiertos</b><span class="muted">${mine} de ${COMIDA_TOTAL} en la calle de la Comida. La revancha empieza por ${st.word}.</span></div></div>
+    <div class="row"><button type="button" class="btn" data-act="again">Revancha<small>empieza por ${st.word}</small></button><button type="button" class="btn alt" data-act="mercado">Ver mi mercado</button></div></div>`;
+}
+function playPierdes() {
+  const t = S.pt = Date.now(), st = byId(S.lostId || 'fan');
+  const ok = () => S.view === 'pierdes' && S.pt === t;
+  COMIDA_SLOTS.forEach((s, i) => { const id = s[3]; if (id !== st.id && (id ? S.opened.has(id) : true)) setTimeout(() => { if (ok()) tone(200 - i * 6, 0.14, 'triangle', 0.07); }, 300 + i * 220 + 200); });
+  setTimeout(() => ok() && sfx('snap'), 900); setTimeout(() => ok() && sfx('snap'), 1400);
+  setTimeout(() => { if (ok()) { sfx('open'); speak(st.word); } }, 2300);
+}
+function render(pop) {
+  $screen.innerHTML = S.view === 'ronda' ? rondaHtml(pop) : S.view === 'cierre' ? cierreHtml() : S.view === 'pierdes' ? pierdesHtml() : mercadoHtml();
+  document.querySelectorAll('#views button').forEach((b) => b.setAttribute('aria-current', String(b.dataset.v === S.current)));
+  if (pop) setTimeout(() => { const p = $('#pop'); if (p) p.remove(); }, 1500);
+}
+
+/* Vistas de la maqueta: cada una deja el juego en un estado concreto. */
+function preset(n) {
+  S.current = VIEWS.some((v) => v[0] === n) ? n : 'sin-prisa'; n = S.current;
+  S.opened = new Set(); S.retry = []; S.rr = [];
+  if (n === 'sin-prisa') startRound('calma');
+  if (n === 'reloj') { S.opened = new Set(['cha']); startRound('reloj'); }
+  if (n === 'pista') { S.opened = new Set(['cha']); startRound('reloj'); S.started = true; S.time = 61; S.mistakes = 1; S.rr = [{ id: 'cha', first: true, bonus: false }]; S.seq = [byId('tiao'), byId('fan'), byId('jiao'), byId('ping')]; load(0); S.time = 61; S.mistakes = 1; S.started = true; S.paused = false; S.hold = true; render(); }
+  if (n === 'abre') {
+    S.opened = new Set(['cha']); startRound('reloj'); S.started = true; S.hold = true; S.time = 72;
+    S.slots = cur().parts.map((p) => p.c); S.solved = true; S.justSolved = true; S.opened.add(cur().id); S.rr[0] = { id: cur().id, first: true, bonus: true };
+    render(); setTimeout(() => { const a = $('#sign'), b = $('#counter'); if (a) a.classList.add('lit'); if (b) b.classList.add('open'); S.justSolved = false; }, 250);
+  }
+  if (n === 'cierre' || n === 'mercado') {
+    S.opened = new Set(['cha', 'tiao', 'fan']); S.mode = 'reloj';
+    S.rr = [{ id: 'cha', first: true, bonus: false }, { id: 'tiao', first: true, bonus: true }, { id: 'fan', first: false, bonus: false }];
+    S.retry = ['fan']; S.end = 'fin'; S.map = 'mercado'; S.pick = null; S.view = n === 'cierre' ? 'cierre' : 'mercado'; render();
+  }
+  if (n === 'pierdes') {
+    S.opened = new Set(['cha', 'tiao']); S.mode = 'reloj';
+    S.rr = [{ id: 'cha', first: true, bonus: false }, { id: 'tiao', first: true, bonus: true }];
+    S.lostId = 'fan'; S.retry = ['fan']; S.end = 'tiempo'; S.view = 'pierdes'; render(); playPierdes(); return;
+  }
+  render();
+}
+$('#views').innerHTML = VIEWS.map(([k, t]) => `<button type="button" data-v="${k}">${t}</button>`).join('');
+$('#views').addEventListener('click', (e) => { const b = e.target.closest('[data-v]'); if (!b) return; if (location.hash.slice(1) === b.dataset.v) preset(b.dataset.v); else location.hash = b.dataset.v; });
+window.addEventListener('hashchange', () => preset(location.hash.slice(1)));
+
+/* Entradas */
+$('#snd').addEventListener('click', (e) => { S.sound = !S.sound; e.currentTarget.setAttribute('aria-pressed', String(S.sound)); e.currentTarget.setAttribute('aria-label', S.sound ? 'Sonido activado' : 'Sonido desactivado'); if (S.sound) ctx(); });
+let drag = null, suppress = false;
+function slotAt(x, y) {
+  const tol = 16; let best = null, bd = 1e9;
+  document.querySelectorAll('[data-slot]').forEach((el) => {
+    const k = +el.dataset.slot; if (S.slots[k] != null) return;
+    const r = el.getBoundingClientRect();
+    if (x >= r.left - tol && x <= r.right + tol && y >= r.top - tol && y <= r.bottom + tol) {
+      const d = Math.hypot(x - (r.left + r.right) / 2, y - (r.top + r.bottom) / 2); if (d < bd) { bd = d; best = k; }
+    }
+  });
+  return best;
+}
+function setOver(k) { document.querySelectorAll('[data-slot]').forEach((el) => el.classList.toggle('over', +el.dataset.slot === k)); }
+document.addEventListener('pointerdown', (e) => {
+  const t = e.target.closest('.type'); if (!t || t.disabled || !canPlay()) return;
+  ctx(); drag = { c: t.dataset.c, el: t, sx: e.clientX, sy: e.clientY, moved: false, ghost: null };
+});
+document.addEventListener('pointermove', (e) => {
+  if (!drag) return;
+  if (!drag.moved) {
+    if (Math.hypot(e.clientX - drag.sx, e.clientY - drag.sy) < 6) return;
+    drag.moved = true; drag.el.classList.add('dragging');
+    const g = document.createElement('div'); g.className = 'type drag'; g.textContent = drag.c; document.body.appendChild(g); drag.ghost = g;
+  }
+  drag.ghost.style.left = e.clientX + 'px'; drag.ghost.style.top = e.clientY + 'px'; setOver(slotAt(e.clientX, e.clientY));
+});
+function endDrag(e, cancel) {
+  if (!drag) return; const d = drag; drag = null;
+  if (d.ghost) d.ghost.remove(); d.el.classList.remove('dragging'); setOver(null);
+  if (d.moved) { suppress = true; setTimeout(() => { suppress = false; }, 0); if (!cancel) { const k = slotAt(e.clientX, e.clientY); if (k != null) attempt(d.c, k); } }
+}
+document.addEventListener('pointerup', (e) => endDrag(e, false));
+document.addEventListener('pointercancel', (e) => endDrag(e, true));
+document.addEventListener('click', (e) => {
+  if (suppress) return;
+  const t = e.target.closest('.type');
+  if (t && !t.classList.contains('drag')) { if (!canPlay() || t.disabled) return; ctx(); S.sel = S.sel === t.dataset.c ? null : t.dataset.c; render(); return; }
+  const sl = e.target.closest('[data-slot]');
+  if (sl) { if (S.sel) attempt(S.sel, +sl.dataset.slot); return; }
+  const stt = e.target.closest('[data-street]'); if (stt) { S.map = stt.dataset.street; S.pick = null; render(); return; }
+  const pkb = e.target.closest('[data-pick]'); if (pkb) { S.pick = pkb.dataset.pick; const [pk, pi] = S.pick.split(':'); const it = streetState(pk)[+pi]; render(); if (it && it.open) speak(it.w); return; }
+  const m = e.target.closest('[data-mode]');
+  if (m) { S.opened = S.opened; S.current = 'sin-prisa'; startRound(m.dataset.mode); return; }
+  const a = e.target.closest('[data-act]'); if (!a) return;
+  const act = a.dataset.act;
+  if (act === 'pista' && canPlay()) { S.hold = false; S.hinted = true; S.hintSlot = S.slots.findIndex((x) => x == null); render(); }
+  if (act === 'next') next();
+  if (act === 'say') speak(cur().word);
+  if (act === 'start') { ctx(); S.started = true; render(); }
+  if (act === 'pause') { S.paused = true; render(); }
+  if (act === 'resume') { S.paused = false; render(); }
+  if (act === 'again') startRound(S.mode === 'calma' && S.view === 'ronda' ? 'calma' : (S.mode || 'calma'));
+  if (act === 'mercado') { S.view = 'mercado'; S.map = 'comida'; S.pick = null; S.current = 'mercado'; render(); }
+  if (act === 'overview') { S.map = 'mercado'; S.pick = null; render(); }
+  if (act === 'sayw') speak(a.dataset.w);
+});
+document.addEventListener('keydown', (e) => { if ((e.key === 'Enter' || e.key === ' ') && e.target.matches && e.target.matches('[data-street]')) { e.preventDefault(); e.target.dispatchEvent(new MouseEvent('click', { bubbles: true })); } });
+setInterval(() => {
+  if (S.view !== 'ronda' || S.mode !== 'reloj' || !S.started || S.paused || S.hold || S.solved) return;
+  S.time -= 0.1;
+  if (S.time <= 0) { S.time = 0; finish('tiempo'); return; }
+  const c = $('#clk'), b = $('#bar'), k = $('#clock');
+  if (c) c.textContent = fmt(S.time); if (b) b.style.width = Math.min(100, S.time / 90 * 100) + '%'; if (k) k.classList.toggle('low', S.time <= 10);
+}, 100);
+preset(location.hash.slice(1) || 'sin-prisa');
+</script>
