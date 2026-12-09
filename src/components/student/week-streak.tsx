@@ -5,13 +5,13 @@ import { cn } from "@/lib/utils";
 
 // Racha: días seguidos con práctica y los últimos 7 días. Cada punto lleva
 // texto (inicial del día y estado) y no depende solo del color.
-export async function WeekStreak({ streak }: { streak: Streak }) {
+export async function WeekStreak({ streak, bare = false }: { streak: Streak; /** Sin marco propio: va dentro de otra tarjeta. */ bare?: boolean }) {
   const t = await getTranslations("StudentWorkspace");
   const locale = await getLocale();
   const format = await getFormatter();
   const weekday = (day: string) => format.dateTime(new Date(`${day}T12:00:00Z`), { weekday: "narrow", timeZone: "UTC" });
   return (
-    <section aria-labelledby="streak-title" className="rounded-xl border border-border bg-card p-4">
+    <section aria-labelledby="streak-title" className={bare ? undefined : "rounded-xl border border-border bg-card p-4"}>
       <h2 id="streak-title" className="sr-only">{t("streakTitle")}</h2>
       <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
         <Flame className={cn("size-7", streak.current > 0 ? "text-primary" : "text-muted-foreground")} aria-hidden />

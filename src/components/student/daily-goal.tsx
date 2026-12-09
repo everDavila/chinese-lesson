@@ -5,7 +5,7 @@ import { useTranslations } from "next-intl";
 import { setDailyGoal } from "@/actions/student";
 
 // Círculo de la meta diaria en minutos activos, con selector de la meta.
-export function DailyGoal({ todayMs, goalMinutes, options }: { todayMs: number; goalMinutes: number; options: number[] }) {
+export function DailyGoal({ todayMs, goalMinutes, options, bare = false }: { todayMs: number; goalMinutes: number; options: number[]; /** Sin marco propio: va dentro de otra tarjeta. */ bare?: boolean }) {
   const t = useTranslations("StudentWorkspace");
   const [goal, setGoal] = useState(goalMinutes);
   const [, startTransition] = useTransition();
@@ -14,7 +14,7 @@ export function DailyGoal({ todayMs, goalMinutes, options }: { todayMs: number; 
   const R = 26;
   const C = 2 * Math.PI * R;
   return (
-    <section aria-labelledby="goal-title" className="rounded-xl border border-border bg-card p-4">
+    <section aria-labelledby="goal-title" className={bare ? undefined : "rounded-xl border border-border bg-card p-4"}>
       <div className="flex flex-wrap items-center gap-4">
         <svg viewBox="0 0 64 64" className="size-12 shrink-0 -rotate-90" aria-hidden>
           <circle cx="32" cy="32" r={R} fill="none" strokeWidth="7" className="stroke-border" />
