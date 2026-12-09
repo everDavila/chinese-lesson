@@ -1103,6 +1103,7 @@
     "homeKnown": "Palabras aprendidas",
     "homeStudyTime": "Tiempo de estudio · 7 días",
     "homeSeeProgress": "Ver mi progreso",
+    "homeContinueTitle": "Sigue aprendiendo",
     "homeReinforceCount": "{n, plural, one {Una palabra te cuesta} other {# palabras te cuestan}}",
     "homeReinforceTitle": "Refuerza tu memoria",
     "homeReinforceText": "Dedica un momento a reforzarlas."

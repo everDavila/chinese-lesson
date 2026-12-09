@@ -57,7 +57,7 @@ export async function StudentHome({
         <header className="flex items-center justify-between gap-4">
           <div className="min-w-0">
             <p className={eyebrow}>{t("homeEyebrow")}</p>
-            <h1 className="mt-2 font-display text-3xl font-semibold text-balance sm:text-4xl">{t("greeting", { name })}</h1>
+            <h1 className="mt-2 font-display text-2xl font-semibold sm:text-4xl">{t("greeting", { name })}</h1>
             <p className="mt-1 text-muted-foreground">{isNew ? t("homeIntroNew") : t("homeIntro")}</p>
           </div>
           <StudentGreeting userId={userId} />
@@ -82,7 +82,7 @@ export async function StudentHome({
                 <p className="mt-3 text-sm text-muted-foreground">{format.list(dueParts, { type: "conjunction" })}.</p>
                 <div className="mt-4 flex flex-col gap-2">
                   {dueCards.length > 0 && (
-                    <Link href="/estudiante?repaso=1&ejercicio=tarjeta" className={cn(buttonVariants({ size: "lg" }), "h-12 justify-between px-5 text-base")}>
+                    <Link href="/estudiante?repaso=1&ejercicio=tarjeta" className={cn(buttonVariants({ size: "lg" }), "h-12 justify-between bg-seal px-5 text-base text-[oklch(0.991_0.01_87)] hover:bg-seal/90")}>
                       {t("memoryCardsBtn", { n: dueCards.length })}
                       <ArrowRight className="size-5" aria-hidden />
                     </Link>
@@ -98,7 +98,7 @@ export async function StudentHome({
               <>
                 <h2 id="today-title" className="mt-2 font-display text-2xl font-semibold text-gold">{t("homeNewTitle")}</h2>
                 <p className="mt-1 text-muted-foreground">{t("homeNewText")}</p>
-                <Link href="/aprende" className={cn(buttonVariants({ size: "lg" }), "mt-4 h-12 w-full justify-between px-5 text-base")}>
+                <Link href="/aprende" className={cn(buttonVariants({ size: "lg" }), "mt-4 h-12 w-full justify-between bg-seal px-5 text-base text-[oklch(0.991_0.01_87)] hover:bg-seal/90")}>
                   {t("homeGoLearn")}
                   <ArrowRight className="size-5" aria-hidden />
                 </Link>
@@ -114,12 +114,15 @@ export async function StudentHome({
 
           {/* C. Continuar aprendiendo: discreto, no compite con el repaso. */}
           <section aria-labelledby="continue-title" className="space-y-3 lg:col-start-1 lg:row-start-2">
-            <h2 id="continue-title" className={sectionTitle}>{t("continueTitle")}</h2>
+            <h2 id="continue-title" className={sectionTitle}>{t("homeContinueTitle")}</h2>
             {theme ? (
               <Link href={startThemeHref(theme.id)} className="flex items-center gap-4 rounded-2xl border border-border bg-card p-4 transition-colors hover:border-gold/60 focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-ring/50">
                 <ThemeIcon name={theme.icon} group={theme.group} />
                 <span className="flex min-w-0 flex-1 flex-col gap-2">
-                  <span className="line-clamp-2 font-medium leading-snug">{theme.title}</span>
+                  <span>
+                    <span className="block text-xs tracking-widest text-muted-foreground uppercase">{t("continueTitle")}</span>
+                    <span className="mt-1 line-clamp-2 font-medium leading-snug">{theme.title}</span>
+                  </span>
                   <span className="flex items-center gap-3">
                     <span className="flex h-1.5 flex-1 overflow-hidden rounded-full bg-border" aria-hidden>
                       <span className="bg-primary" style={{ width: `${(theme.mastered / theme.words) * 100}%` }} />
@@ -154,13 +157,13 @@ export async function StudentHome({
           {!isNew && (
             <section aria-labelledby="achieved-title" className="space-y-3 lg:col-start-2 lg:row-start-2">
               <h2 id="achieved-title" className={sectionTitle}>{t("homeProgressTitle")}</h2>
-              <dl className="grid grid-cols-2 gap-x-4 border-y border-border py-4">
-                <div>
-                  <dd className="font-display text-4xl font-semibold text-gold tabular-nums">{stats.wordsKnown}</dd>
+              <dl className="grid grid-cols-2 gap-3">
+                <div className="rounded-2xl border border-border bg-card p-4">
+                  <dd className="font-display text-3xl font-semibold text-gold tabular-nums">{stats.wordsKnown}</dd>
                   <dt className="mt-1 text-sm text-muted-foreground">{t("homeKnown")}</dt>
                 </div>
-                <div className="border-l border-border pl-4">
-                  <dd className="font-display text-4xl font-semibold text-gold tabular-nums">{t("minutes", { n: minutes })}</dd>
+                <div className="rounded-2xl border border-border bg-card p-4">
+                  <dd className="font-display text-3xl font-semibold text-gold tabular-nums">{t("minutes", { n: minutes })}</dd>
                   <dt className="mt-1 text-sm text-muted-foreground">{t("homeStudyTime")}</dt>
                 </div>
               </dl>

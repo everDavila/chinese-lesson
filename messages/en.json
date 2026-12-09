@@ -1103,6 +1103,7 @@
     "homeKnown": "Words learned",
     "homeStudyTime": "Study time · 7 days",
     "homeSeeProgress": "See my progress",
+    "homeContinueTitle": "Keep learning",
     "homeReinforceCount": "{n, plural, one {One word is giving you trouble} other {# words are giving you trouble}}",
     "homeReinforceTitle": "Strengthen your memory",
     "homeReinforceText": "Take a moment to reinforce them."

@@ -16,10 +16,13 @@ export function DailyGoal({ todayMs, goalMinutes, options, bare = false }: { tod
   return (
     <section aria-labelledby="goal-title" className={bare ? undefined : "rounded-xl border border-border bg-card p-4"}>
       <div className="flex flex-wrap items-center gap-4">
-        <svg viewBox="0 0 64 64" className="size-12 shrink-0 -rotate-90" aria-hidden>
+        <div className="relative size-14 shrink-0" aria-hidden>
+        <svg viewBox="0 0 64 64" className="size-full -rotate-90">
           <circle cx="32" cy="32" r={R} fill="none" strokeWidth="7" className="stroke-border" />
           <circle cx="32" cy="32" r={R} fill="none" strokeWidth="7" strokeLinecap="round" className="stroke-primary" strokeDasharray={C} strokeDashoffset={C * (1 - ratio)} />
         </svg>
+        <span className="absolute inset-0 grid place-items-center text-xs font-semibold tabular-nums">{Math.round(ratio * 100)}%</span>
+        </div>
         <div className="min-w-40 flex-1">
           <h2 id="goal-title" className="text-base font-semibold">{t("goalTitle")}</h2>
           <p className="text-sm text-muted-foreground">{ratio >= 1 ? t("goalReached") : t("goalProgress", { done, goal })}</p>
