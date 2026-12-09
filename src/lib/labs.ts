@@ -43,6 +43,8 @@ const REGISTRY: Lab[] = [
       { date: "2026-12-08", id: "anillo" },
       { date: "2026-12-08", id: "escucha" },
       { date: "2026-12-08", id: "arrastre" },
+      // Su evolución es «La radio de Xiaomo» (/lab/la-radio); este piloto se queda como estaba, para comparar.
+      { date: "2026-12-09", id: "radio" },
     ],
   },
   {
