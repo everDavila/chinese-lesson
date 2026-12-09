@@ -613,6 +613,18 @@
           "arrastre": "Quinta versión: la respuesta se da arrastrando el eco (el círculo del objetivo) a una curva, que se resalta al pasar por encima; tocar la curva o las teclas 1–4 siguen valiendo y tocar el eco lo vuelve a oír. La corrección muestra el significado en español (borrador sin revisar de Gushi, CC BY-SA 4.0, con el aviso a la vista)."
         }
       },
+      "la-radio": {
+        "title": "La radio de Xiaomo",
+        "summary": "Rediseño de Cazador de tonos: suena un carácter entre la estática de una radio, dibujas con el dedo cómo sube o baja su tono y, al capturarlo, la voz se oye limpia.",
+        "body": "Es una maqueta jugable, no el juego: la voz es la del navegador, no guarda nada y los umbrales de acierto están sin calibrar. El brief está en BRIEF-LA-RADIO.md.",
+        "openLink": "Abrir la maqueta en una pestaña aparte",
+        "history": {
+          "start": "Primera maqueta: se oye una sílaba sintética con estática y se dibuja el tono con el dedo, con una señal que suena en vivo. Tres cargas de batería, 6 s para empezar el trazo (se pausan con el dedo en pantalla), comparación de curvas y reintento gratis si fallas cerca, alternativa de tocar una silueta, y final con «Te faltó N» y revancha. Voz anónima, sin Xiaomo.",
+          "voz": "Segunda versión: el carácter vuelve a verse y la voz hablada es la del navegador (la misma de reserva que usa Cazador hoy), con la estática de WebAudio debajo. La primera maqueta escondía el carácter y usaba un zumbido sintético sin haberlo hablado.",
+          "xiaomo": "Tercera versión: Xiaomo es el protagonista (excepción a la regla de la sección, a pedido de Ever), con sus poses oficiales. La estática suena de fondo toda la ronda y se corta al capturar. La portada cuenta la historia: «El mercado cerró hace horas…».",
+          "niveles": "Cuarta versión: portada con la ilustración de Ever; dos niveles, con carácter y solo oído; sin meta fija, la grabación (奶奶，我爱你) se completa con cada captura y los caracteres sin oír se ven como ▒; si se acaba la batería suena entrecortada; la revancha abre con lo que se escapó."
+        }
+      },
       "emparejar": {
         "title": "Emparejar hanzi y pinyin",
         "summary": "Arrastrar o tocar cada ficha de hanzi al hueco de su pinyin, en tandas de 6, con corrección al enviar.",

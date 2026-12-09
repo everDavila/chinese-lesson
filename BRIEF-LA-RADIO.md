@@ -1,0 +1,184 @@
+# Brief: La radio de Xiaomo
+
+> Rediseño de Cazador de tonos dentro de la sección Juegos. Dirección para quien lo construya
+> (Ever, Claude, Codex, Cline). Marco común: [BRIEF-JUEGOS-RENSHI.md](BRIEF-JUEGOS-RENSHI.md).
+> Estado: propuesta validada con prototipo de vistas, **sin GO para programar** (2026-12-09).
+> El nombre es provisional.
+> Prototipo jugable (privado, claude.ai): https://claude.ai/artifact/Vx9234YAxps7htHuq7k8Mz
+
+## En una frase
+
+Suena un carácter entre la estática de una radio, dibujas con el dedo cómo sube o baja su tono y,
+si lo capturas, la estática se corta y la voz se oye limpia.
+
+## Historia y propósito
+
+**Historia.** El mercado cerró hace horas. En un puesto vacío, una radio sigue repitiendo la misma
+sílaba. Xiaomo acerca el dedo al cristal y la señal cambia: puede seguir la altura de la voz y
+recuperar la grabación antes de que se agote la batería. Al final se descubre quién dejó la radio
+encendida: una niña ensayando cómo decirle algo a su abuela (episodio 01, Familia).
+
+**Propósito del jugador.** *¿Por qué juega?* Para recuperar la grabación completa y oír el mensaje.
+*¿Qué gana?* Oído: sus curvas acaban sonando como las de los hablantes. El avance de la grabación
+coincide con el aprendizaje real: cada fragmento recuperado es un tono bien oído y bien dibujado.
+
+Un episodio por tema. El primero es Familia y se entra desde la insignia de Maestría de ese tema.
+
+## Por qué
+
+- **Auditoría de Cazador hoy** (ver el marco): verbo parcial, sin sonido ni tacto, sin progreso que
+  se quede, sin historia. Ever lo describió como «más ejercicio que juego».
+- **Hueco que cubre:** Tonos practica el reconocimiento con tarjetas; aquí el verbo es **dibujar** el
+  contorno, que es lo que de verdad distingue un tono de otro.
+
+## Para quién y dónde
+
+Alumno hispanohablante, **móvil primero (360 px)**, un pulgar. Sesión de 1 a 3 minutos. Complementa
+Practicar, no lo sustituye, y **no mueve el repaso espaciado** (decisión 1 del marco).
+
+## Bucle central
+
+1. Aparece el carácter (nivel 1) o un «?» (nivel 2) y suena su voz con estática de fondo.
+2. Hay **6 s para empezar a trazar**. El reloj no corre mientras suena el audio ni mientras el dedo
+   está en pantalla.
+3. El jugador desliza de izquierda a derecha en una zona con tres bandas (alto, medio, bajo). Mientras
+   traza suena una señal suave que sigue la altura del dedo.
+4. Al soltar se compara la curva con la del tono.
+   - **Acierto:** la estática se corta, suena la voz limpia, aparecen pinyin y significado (con
+     aviso de borrador), y el carácter se enciende en verde `radical`.
+   - **Cerca:** se ven las dos curvas superpuestas (la original continua, la del jugador
+     discontinua), se pueden oír por turnos y hay **un reintento sin gastar carga**.
+   - **Lejos, o falla el reintento:** se gasta una carga, se muestra la respuesta y se sigue.
+5. La **racha** se ve en un dial de tres segmentos; completarlo devuelve una carga.
+6. Fin: se acaba la batería o los fragmentos.
+
+## Reglas
+
+| Pieza | Regla |
+|---|---|
+| Cargas | 3, mostradas como batería. Tres aciertos seguidos devuelven una. |
+| Reloj | 6 s para empezar a trazar; pausado mientras se oye y mientras el dedo está en pantalla. |
+| Meta | Sin meta fija: se recuperan fragmentos hasta que acaba la batería o los fragmentos. |
+| Grabación | Se completa con cada captura (los caracteres sin oír se ven como ▒). Con batería al final suena entera; si no, entrecortada. |
+| Revancha | Un toque; abre con los fragmentos que se escaparon. |
+| Alternativa de toque | «Tocar en vez de dibujar»: cuatro siluetas, mismas cargas y mismo final. Desde el primer corte. |
+
+### Niveles
+
+| Nivel | Qué ve | Fragmentos | Estática |
+|---|---|---|---|
+| 1 · Con carácter | El carácter y la voz. Asocia carácter y tono. | 12 (cada carácter dos veces, sin repetir seguidos) | Suave |
+| 2 · Solo oído | Un «?» y la voz. El carácter aparece al capturarlo. | 6, distintos | Más fuerte |
+
+Con el carácter a la vista el juego no es oído puro (se puede dibujar de memoria); por eso existe el
+nivel 2. En el primer corte los dos están abiertos. **Bloquear el 2 hasta dominar el 1 exige guardar
+progreso: fase 2.**
+
+## Qué enseña (y qué no)
+
+Sí: la forma de los cuatro tonos (1 plano alto, 2 sube, 3 baja y sube, 4 baja de golpe) y asociarla a
+la sílaba oída y, en el nivel 1, al carácter.
+No: el tono neutro, ni los cambios de tono dentro de una palabra (se juega con caracteres sueltos, con
+la misma lista de exclusión `AMBIGUOUS` de `src/lib/tone-hunt.ts`), ni trazos de escritura.
+
+## Cómo engancha (checklist de la skill)
+
+| Capa | Pregunta | Respuesta |
+|---|---|---|
+| Micro | Verbo central | Dibujar el tono con el dedo. |
+| Micro | Sonido en cada acción | Señal en vivo al trazar; sonido de acierto, de error, de carga recuperada y de final; estática que se corta al capturar. Vibración corta solo en Android. |
+| Micro | Error informativo | Curvas superpuestas, se oyen por turnos, reintento en un toque. |
+| Meso | Apuesta | Las cargas de batería y la racha que las devuelve. |
+| Meso | Qué falta | Fragmento N de M y la grabación completándose (▒). |
+| Meso | Gancho al terminar | «Te faltaron N fragmentos para oír el mensaje», la grabación entrecortada y «Revancha» en un toque. |
+| Macro | Qué se queda | Fase 2: insignias. En el primer corte, solo la Maestría que ya existe. |
+| Macro | Historia y propósito | Sección de arriba. |
+
+## Qué validar con el prototipo
+
+| Hipótesis | Cómo se mira | Señal buena |
+|---|---|---|
+| H1. La estática de fondo deja oír la altura en el altavoz del móvil | Jugar con el altavoz y con audífonos | Distingue tonos sin que la estática moleste |
+| H2. Dibujar con el dedo se siente bien | ¿La evaluación rechaza curvas que el jugador considera buenas? | Rara vez; cuando falla, la comparación explica por qué |
+| H3. Se corta la estática: es una recompensa | ¿Repite la ronda? | Pide «otra» sin que se lo digan |
+| H4. «Te faltaron N» lleva a «Revancha» | ¿La toca sin pensarlo? | Sí |
+| H5. Niveles: el 2 se siente un reto, no un castigo | ¿Cuántos fallan el primer intento? | Ni todos ni ninguno |
+| H6. La alternativa de toque mantiene el juego de escuchar | ¿Quien la usa lo disfruta o la evita? | La usa sin sentir que pierde |
+
+Ever fija los umbrales tras jugarlo. Sin alumnos no hay datos, solo opiniones.
+
+## Contenido y política
+
+- **Caracteres del episodio 01 (Familia, borrador):** 妈 mā, 爸 bà, 奶 nǎi, 孩 hái, 哥 gē, 姐 jiě. Cubren
+  los cuatro tonos. **La lista de Familia del marco solo trae 妈 爸 奶 孩**; 哥 y 姐 los añadí yo para
+  llegar a 6 y **hay que confirmarlos con quien cura los temas**.
+- Los significados salen de la lista sin revisar (`unreviewed`) y se muestran con aviso de borrador,
+  igual que Cazador hoy.
+- **Grabación final: 奶奶，我爱你！** (Nǎinai, wǒ ài nǐ; «Abuela, te quiero»). Se eligió esta frase y
+  no 奶奶，你好 porque en 你好 el tercer tono cambia a segundo (la voz diría «ní hǎo» y la pantalla
+  «nǐ»). Es un audio aparte, con voz natural, **no evaluado**. Hay que generarlo con la voz neuronal
+  (Azure) y revisar que se oiga como se espera.
+- **Guion de episodios nuevos:** cada tema necesita su grabación y su historia corta. Es contenido que
+  alguien escribe y revisa; hasta entonces, borrador.
+- Español neutro latinoamericano. Atribución visible de las fuentes que se usen.
+
+## Dirección visual
+
+- **Imagen de portada:** `design/juegos/la-radio/portada-radio-xiaomo.png` (original) y
+  `public/juegos/la-radio/portada.webp` (producción, 720 px). Carpetas por juego, ver su README.
+- **Xiaomo es el protagonista de este juego** (decisión de Ever, 2026-12-09). Se usa solo el componente
+  `Xiaomo` y sus poses oficiales; el rojo del personaje no se toca; el halo, solo en modo oscuro. En la
+  ronda aparece pequeño y reacciona (pensando, contento, confundido); en la portada y el final, grande.
+- Tokens y tipografías de Renshi. El **verde `radical` solo después de acertar**; antes delataría la
+  respuesta. Acierto y fallo se distinguen también por forma (trazo continuo y discontinuo, ✓ y ✕),
+  porque el rojo y el verde ya son colores de tono.
+- Movimiento reducido: sin estática animada ni transiciones (el estado final es el mismo).
+- Accesibilidad: la alternativa de toque cubre a quien no puede trazar; los controles tienen 44 px como
+  mínimo y foco visible. 360 px sin desborde.
+
+## Fase 2: insignias y progreso
+
+Exige **guardar partidas** y por eso va en rama aparte, con respaldo y migración probada primero en
+`hanzi-dev`.
+
+| Grupo | Insignia | Qué premia |
+|---|---|---|
+| Grabaciones | Una por tema (Familia, Comida…) | Llegar al final del episodio con batería |
+| Oído | Tono 1, 2, 3 y 4 afinado | 5 aciertos de ese tono sin gastar carga, **solo en el nivel 2** |
+| Oído | Sin estática | Una partida completa sin perder ninguna carga |
+
+También en fase 2: bloquear el nivel 2 hasta dominar el 1. Esto fuerza la decisión 7 del marco
+(insignias de habilidad y dorada) y le da al juego algo propio que ganar sin mover el repaso.
+
+## Preguntas abiertas
+
+1. **¿Reemplaza a Cazador de tonos en producción o convive hasta validar?** Recomendación: convive
+   como piloto en `/lab` y se reemplaza con GO tras jugarlo.
+2. ¿Se confirman 哥 y 姐 como parte de Familia, o se acota a 4 y se repite más?
+3. ¿Cuántos fragmentos por nivel? Los 12 y 6 de la maqueta son una primera idea.
+4. Umbrales de acierto y de «cerca» (hoy 0,17 y 0,30 de error medio, sin calibrar): se ajustan jugando
+   con el dedo real.
+5. ¿Voz Azure en los fragmentos o la del navegador? La maqueta usa la del navegador.
+6. Nombre definitivo del juego.
+
+## Fuera de alcance de la primera versión
+
+Insignias de Oído y Grabaciones, candado de niveles, guardar partidas, reto del día, ranking, evaluar
+la voz del jugador, frases con cambios de tono, más de un episodio.
+
+## Camino técnico
+
+1. **Validar** la maqueta jugándola y contestar las preguntas 1 a 3.
+2. **Actualizar las reglas:** la decisión 3 del marco y la regla de Xiaomo en `AGENTS.md` («sin Xiaomo
+   de protagonista» y «no inventar eventos»). Hoy dicen otra cosa.
+3. **Lógica pura y probada** (`src/lib/`): plantillas de los cuatro tonos, comparación de la curva por
+   12 tramos, cargas, racha, reloj con pausa, niveles y grabación progresiva. Reutiliza
+   `tone-hunt.ts` (`huntItems`, `AMBIGUOUS`, `buildRound`) y `tone-sound.ts`.
+4. **Sonido:** estática continua y efectos con WebAudio (una utilidad común para los juegos). La señal
+   en vivo hay que añadirla a `tone-sound.ts`.
+5. **Piloto en `/lab/<nombre>`** con franja visible, registrado en `src/lib/labs.ts`. Verlo a 360 px,
+   en claro y oscuro, con audio y dedo reales.
+6. **Fase 2** en rama aparte: eventos de juego, migración y las insignias.
+
+La maqueta es una referencia de comportamiento, no código que copiar: su evaluación y sus umbrales son
+un primer intento sin calibrar.

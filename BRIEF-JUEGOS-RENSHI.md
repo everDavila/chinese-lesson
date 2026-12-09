@@ -37,9 +37,10 @@ escribe en su brief, en una sección «Historia y propósito» que responde dos 
 enseña, pero tiene que ser **el propósito del jugador**, no decoración, y el avance del juego debe
 coincidir con el aprendizaje real.
 
-- Pendiente: Cazador de tonos y Ensambla el hanzi todavía no tienen la suya. Se escriben cuando se
-  rediseñen.
-- **Sin Xiaomo de protagonista** en la sección. Un cameo al conseguir una insignia (evento
+- Cazador de tonos ya tiene la suya, como **La radio de Xiaomo**: [BRIEF-LA-RADIO.md](BRIEF-LA-RADIO.md).
+  Pendiente: Ensambla el hanzi. Se escribe cuando se rediseñe.
+- **Sin Xiaomo de protagonista** en la sección, salvo excepción: en La radio de Xiaomo sí lo es
+  (Ever, 2026-12-09), y cada juego decide. Un cameo al conseguir una insignia (evento
   `achievement.milestone`, animación `ink-reassemble`, ambos definidos y sin usar) es ⚠ **decisión
   pendiente de Ever**; la regla de la mascota no cambia mientras tanto.
 
@@ -112,7 +113,7 @@ H1 y H6 ya tuvieron una primera lectura con la versión 1: el vocabulario («tal
 |---|---|---|
 | 1 | Juegos aparte de Practicar y del repaso; progresión propia de insignias | Tomada (2026-12-08) |
 | 2 | **La historia y el propósito son de cada juego**, no globales | Tomada (2026-12-09) |
-| 3 | Sin Xiaomo de protagonista | Tomada |
+| 3 | Sin Xiaomo de protagonista en la sección | Tomada; **excepción** en La radio de Xiaomo (2026-12-09). La regla de la mascota en `AGENTS.md` sigue sin actualizar |
 | 4 | Insignias derivadas de datos existentes en el primer corte, sin migración | Tomada |
 | 5 | Vocabulario: Juegos, insignia, Mi colección, conseguir | Tomada (2026-12-09) |
 | 6 | Cameo de Xiaomo al conseguir una insignia | ⚠ Abierta (exige tu OK y actualizar la regla de la mascota) |
