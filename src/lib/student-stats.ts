@@ -36,7 +36,8 @@ type Row = {
 
 const WEEK_MS = 7 * 24 * 3600 * 1000;
 
-export async function getStudentStats(): Promise<StudentStats> {
+/** `hardLimit`: cuántas palabras difíciles traer con detalle (Perfil usa 5; el diagnóstico, todas). */
+export async function getStudentStats(hardLimit = 5): Promise<StudentStats> {
   const supabase = await createClient();
   const since = new Date(Date.now() - WEEK_MS).toISOString();
   const [events, sessions] = await Promise.all([
@@ -75,7 +76,7 @@ export async function getStudentStats(): Promise<StudentStats> {
   }
   hard.sort((a, b) => b.wrong / b.attempts - a.wrong / a.attempts || b.mistakes - a.mistakes);
 
-  const top = hard.slice(0, 5);
+  const top = hard.slice(0, hardLimit);
   const stars = await getStars(top.map((h) => h.senseId));
   for (const h of top) h.stars = stars.get(h.senseId) ?? 0;
 

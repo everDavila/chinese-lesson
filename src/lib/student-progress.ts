@@ -4,6 +4,7 @@ import type { Skill } from "@/actions/student";
 import { masteryStars, type Stage } from "./srs";
 import { createClient } from "./supabase/server";
 import { computeStreak, dayKey, lastDays } from "./student-time";
+import { buildActivity, type Activity, type Period } from "./student-activity";
 
 // Datos del panel del alumno: progreso por nivel HSK, rastreador, racha, meta
 // diaria y favoritas. Todo se calcula al vuelo; RLS limita a las filas propias.
@@ -106,6 +107,20 @@ export async function getLevelWords(level: number, skill: Skill): Promise<Tracke
       const word = Array.isArray(w.words) ? w.words[0] : w.words;
       return { senseId: w.sense_id, hanzi: word?.hanzi ?? "?", status: combineStatus(stages.get(w.sense_id) ?? []) };
     });
+}
+
+// ── Actividad diaria (Mi ritmo de Perfil) ────────────────────────────────
+export async function getActivity(period: Period): Promise<Activity> {
+  const supabase = await createClient();
+  // Un día de margen: el corte de día es el de Lima y `buildActivity` filtra por él.
+  const since = new Date(Date.now() - (period + 1) * 86_400_000).toISOString();
+  const [sessions, first] = await Promise.all([
+    supabase.from("student_sessions").select("started_at, active_ms").gte("started_at", since).order("started_at", { ascending: false }).limit(1000),
+    supabase.from("student_sessions").select("started_at").gt("active_ms", 0).order("started_at", { ascending: true }).limit(1),
+  ]);
+  if (sessions.error || first.error) throw new Error("activity");
+  const firstAt = (first.data?.[0] as { started_at: string } | undefined)?.started_at;
+  return buildActivity((sessions.data ?? []) as { started_at: string; active_ms: number }[], dayKey(Date.now()), period, firstAt ? dayKey(firstAt) : null);
 }
 
 // ── Racha y meta diaria ─────────────────────────────────────────────────
