@@ -602,6 +602,17 @@
           "pageN": "Página {n}"
         }
       },
+      "cazador-tonos": {
+        "title": "Cazador de tonos",
+        "summary": "Suena un carácter y hay que cazar su tono antes de que se acabe la barra: tres vidas, tiempo que se acorta y puntos por rapidez y racha.",
+        "history": {
+          "start": "Primer piloto: rondas de 15 caracteres de HSK 1–2 con los cuatro tonos repartidos por igual, barra de tiempo que se acorta con cada acierto, tres vidas y puntos por rapidez y racha. Teclas 1–4. Sin base de datos; solo guarda el récord en el navegador.",
+          "sonido": "Segunda versión: el sonido es el objetivo (con voz china disponible, el carácter se revela al responder), un pulso en el centro, la curva elegida viaja al pulso y la ficha pasa a la colección de la ronda, un punto por palabra, un corazón de vuelta cada tres aciertos seguidos y una ronda corta con lo que se escapó. Al fallar se dibuja la curva correcta y la palabra suena otra vez.",
+          "anillo": "Tercera versión, a partir de un diseño de Ever: anillo de tiempo alrededor del objetivo con pulso que se acelera al final, la colección como progreso de la ronda (casillas con el carácter en el color de su tono), acierto y fallo distinguibles por forma (✓, ✕, borde discontinuo) y no solo por color, «Siguiente tono» manual al fallar, cierre con «2 / 15» y repaso como botón principal, y los puntos en pequeño.",
+          "escucha": "Cuarta versión: se escucha primero y el anillo solo corre después de oír (al terminar el audio, con un tope de 3,5 s si el navegador no avisa), con 6 s para decidir; se puede contestar antes y repetir el audio sin perder tiempo. Si el dispositivo no tiene voz china, suena un sonido de práctica (la melodía del tono) y el carácter se muestra; también se puede elegir a mano.",
+          "arrastre": "Quinta versión: la respuesta se da arrastrando el eco (el círculo del objetivo) a una curva, que se resalta al pasar por encima; tocar la curva o las teclas 1–4 siguen valiendo y tocar el eco lo vuelve a oír. La corrección muestra el significado en español (borrador sin revisar de Gushi, CC BY-SA 4.0, con el aviso a la vista)."
+        }
+      },
       "emparejar": {
         "title": "Emparejar hanzi y pinyin",
         "summary": "Arrastrar o tocar cada ficha de hanzi al hueco de su pinyin, en tandas de 6, con corrección al enviar.",
