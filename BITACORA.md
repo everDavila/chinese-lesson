@@ -1778,6 +1778,26 @@ palabra vuelve al final).
 - **Estado:** `master` local queda **7 commits por delante de `origin/master`** (los tres de juegos del 12-09 de la noche anterior más estos cuatro). **No se hizo push ni despliegue**; `/lab/la-radio` solo se ve en local. Al subir: revisar migraciones (no hay nuevas en este rango) y la sesión de audio, que comparte el checkout.
 - **Pendiente:** que Ever diga si sube a producción; lo que vio al probarlo (no lo contó: umbrales, audio, tope de 2,2 s); decidir si convive con Cazador o lo reemplaza; 哥/姐/孩子; la regla de Xiaomo en `AGENTS.md`; audio final con Azure; fase 2.
 
+## 2026-12-09 — Audios con voz neuronal (Azure): 3 198 audios y reproductor en producción
+
+- **Origen.** Ever pidió pasar de la voz del navegador (robótica y distinta en cada dispositivo) a una voz neuronal; se eligió **Azure Speech** (recurso `renshi-speech`, East US, nivel gratis F0, cuenta con 200 USD de crédito de prueba) y la voz **`zh-CN-XiaoxiaoNeural`**. Una sola voz por ahora; el diseño deja lista la segunda (candidata `zh-CN-YunxiNeural`). Antes de decidir se generaron 9 audios de prueba (3 voces × palabra, frase y 妈麻马骂) en `audios-prueba/` (ignorada por git) para que Ever eligiera de oído.
+- **Decisiones.**
+  - **Pregenerar una vez, no llamar a Azure en cada clic:** la clave nunca llega al navegador, el costo es casi nulo y el audio es igual en todos los dispositivos. La clave vive solo en `.env.local` (`AZURE_SPEECH_KEY`, `AZURE_SPEECH_REGION`).
+  - **Clave del audio = voz + hash del texto exacto** (16 primeros hex del SHA-256). La misma frase en varias lecciones comparte un archivo, y añadir otra voz no pisa la anterior. **No se reutiliza por sonido** (他/她/它 generan tres audios): el ahorro es minúsculo y obligaría a fiarse del pinyin de la base.
+  - **Cada frase se sintetiza entera**, nunca se arma pegando palabras (se perderían entonación y tonos cambiantes como 一 y 不).
+  - **Velocidad:** los audios salen a ritmo normal y los 0.6 / 0.8 / 1 del alumno se aplican con `playbackRate` al reproducir.
+  - Cada hanzi cuenta ×2 en la facturación de Azure.
+- **Implementado** (commit `3c0a369`, subido y desplegado):
+  - Migración `20261208020000_audios_voz.sql`: tabla `audios_voz (voz, texto_hash, texto, motor, bytes)` con lectura pública y sin escritura anónima, y bucket público `audio` (archivos en `audio/azure/<voz>/<hash>.mp3`). Aplicada primero en `hanzi-dev` y luego en producción, con respaldo previo (`backups/supabase-2026-12-09T0425.json`).
+  - `scripts/generar-audios-azure.mjs`: palabras y frases de **HSK 3.0 niveles 1–3** (la base solo tiene cargado ese estándar; HSK 2.0 tiene 10 filas). Modo por defecto **simular** (no gasta nada); `--aplicar`, `--dev`, `--limite N`, `--texto "a|b"`, `--ritmo N` (18/min, por el tope de unas 20 peticiones por minuto del F0, sin verificar). Reanudable: salta lo ya generado. Se detiene tras 5 fallos.
+  - `src/lib/audio-hash.ts`: SHA-256 **síncrono** para el navegador (Safari exige arrancar el audio dentro del clic; `crypto.subtle` es asíncrono). Test contra `node:crypto` y contra los nombres de los audios ya generados.
+  - `src/lib/speech.ts`: `speakChinese` busca el hash en la lista de audios disponibles (se baja al cargar la página y se recuerda 6 h en `localStorage`, clave `renshi:audios-voz:v1`) y reproduce el mp3; **sin audio, o si el mp3 falla, suena la voz del navegador como antes**. Nuevo `stopChinese()` (corta mp3 y voz del navegador) que sustituye a `speechSynthesis.cancel()` en `tarjetas-prototipo`, `tone-hunt-lab`, `listening-game`, `study-sheet` y `tone-practice`.
+  - Generación en producción: **3 198 audios** (988 palabras + 2 210 frases), unos 38 MB de Storage, ~31 200 caracteres facturados (6,2 % del tope gratis mensual). La primera pasada se detuvo en 2 537 por 5 errores de red (`fetch failed`); se relanzó y generó los 661 restantes sin fallos.
+- **Probado.** `test:unit` 194 pasan; eslint limpio en lo tocado; clave de Azure verificada contra la API; 20 audios en `hanzi-dev` y reanudación sin regenerar; con `scripts/prueba-reproductor-audio.mjs` los 4 botones de la portada piden y reproducen el mp3 de Azure tanto en desarrollo como en `renshi.davila.uno`; un texto sin audio cae a la voz del navegador; el anónimo lee pero no escribe (401).
+- **Sin probar.** Que los audios **suenen bien** (nadie los ha oído aún; vigilar los caracteres con varias lecturas como 行, 了 y 好); la velocidad 0.6 (el tono puede deformarse); cortar un mp3 a mitad al silenciar; Safari y el celular real.
+- **Capturas:** no aplica (cambio de audio, sin cambio visual).
+- **Pendiente.** Frases propias de la docente y colecciones fuera de HSK 1–3 siguen con la voz del navegador; segunda voz masculina con selector del alumno (otros ~31 200 caracteres); `chineseVoiceStore` sigue mirando solo la voz del navegador, así que los juegos que esconden el hanzi siguen sin jugarse en un dispositivo sin voz china aunque haya audio; `ARQUITECTURA.md` §3.4 aún dice «futuro»; alerta de presupuesto de 1 USD en Azure Cost Management; al terminar el crédito de prueba comprobar que F0 siga gratis.
+
 ## 2026-12-09 — La radio de Xiaomo en producción (`3c0a369..9d0b6c5`)
 
 - **Orden de Ever:** «sube a producción; la radio es una evolución del Cazador; de las otras 2 tú tomas la decisión». Leí «las otras 2» como **Cazador de tonos y Ensambla el hanzi**.
