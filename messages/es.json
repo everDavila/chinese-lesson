@@ -490,7 +490,9 @@
     "ideaSubject": "Una idea para Renshi",
     "ideaBody": "Hola:\n\nEnseño o aprendo chino y me gustaría que Renshi…\n",
     "studentAccessSubject": "Quiero probar Renshi (alfa)",
-    "studentAccessBody": "Hola:\n\nEstudio chino y me gustaría probar Renshi.\n\n¿Qué nivel tengo? (HSK o cuánto tiempo llevo estudiando):\n\n¿Estudio con profesor o por mi cuenta?\n\nGracias."
+    "studentAccessBody": "Hola:\n\nEstudio chino y me gustaría probar Renshi.\n\n¿Qué nivel tengo? (HSK o cuánto tiempo llevo estudiando):\n\n¿Estudio con profesor o por mi cuenta?\n\nGracias.",
+    "rescueSubject": "Rescatar una idea descartada: {title}",
+    "rescueBody": "Hola:\n\nVi en el Laboratorio la idea descartada «{title}» y creo que se le puede dar la vuelta así:\n\n"
   },
   "Credits": {
     "title": "Créditos",
@@ -913,7 +915,14 @@
         "title": "Fotos que ilustran el significado",
         "why": "Una foto fija un solo sentido de la palabra y compite con la frase. Sí se quedó la evolución del carácter."
       }
-    }
+    },
+    "discardedTitle": "Ideas descartadas",
+    "discardedText": "Las dejamos de lado por un motivo, y aquí está cuál. Si se te ocurre cómo darle la vuelta a alguna, escríbenos: puede volver.",
+    "discardedTag": "Descartada · {date}",
+    "rescueButton": "Proponer cómo rescatarla",
+    "emailHint": "¿No se abre tu correo? Escríbenos a",
+    "copy": "Copiar",
+    "copied": "Copiado"
   },
   "StudentWorkspace": {
     "pfEyebrow": "Mi espacio personal",
@@ -1572,14 +1581,11 @@
     "howItWorks": "Cómo funciona",
     "studentsTitle": "Aprende chino <hl>en frases,</hl> no en palabras sueltas.",
     "studentsIntro": "Cada palabra llega con frases reales, audio, trazos y su historia. Tú practicas un poco cada día; Renshi recuerda qué te toca repasar.",
-    "studentsCta": "Empieza a estudiar",
-    "studentsNote": "Alfa cerrada: pide tu acceso. Desde el celular, sin instalar nada.",
+    "studentsCta": "Solicitar acceso",
+    "studentsNote": "Alfa cerrada: te damos acceso por correo. Desde el celular, sin instalar nada.",
     "sAdv1Title": "Frases, no listas",
-    "sAdv1": "Cada palabra con varias frases de la China de hoy, audio y pinyin cuando lo pidas.",
     "sAdv2Title": "Un repaso que se acuerda por ti",
-    "sAdv2": "Repetición espaciada: te muestra lo que estás por olvidar, no lo que ya sabes.",
     "sAdv3Title": "Oído y mano",
-    "sAdv3": "Escribe los trazos con el dedo y entrena los tonos jugando.",
     "learn": "Aprende",
     "learnTitle": "Una palabra. Todo lo que la rodea.",
     "learnSub": "Frases actuales, matices que el diccionario no explica y la historia del carácter.",
@@ -1623,7 +1629,13 @@
     "spotlightCta": "Probarlo",
     "statTesting": "en prueba",
     "statGraduated": "ya en Renshi",
-    "statDiscarded": "descartadas"
+    "statDiscarded": "descartadas",
+    "heroExample": "Una palabra en contexto",
+    "forStudentsShort": "Estudiantes",
+    "forTeachersShort": "Profesores",
+    "forLabShort": "Laboratorio",
+    "heroPinyin": "Pinyin",
+    "heroTranslation": "Traducción"
   },
   "StudentAccess": {
     "eyebrow": "Alfa cerrada",

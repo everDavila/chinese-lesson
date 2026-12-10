@@ -490,7 +490,9 @@
     "ideaSubject": "An idea for Renshi",
     "ideaBody": "Hi,\n\nI teach or learn Chinese and I'd like Renshi to…\n",
     "studentAccessSubject": "I'd like to try Renshi (alpha)",
-    "studentAccessBody": "Hi,\n\nI'm learning Chinese and I'd like to try Renshi.\n\nMy level (HSK or how long I've been studying):\n\nDo I study with a teacher or on my own?\n\nThanks."
+    "studentAccessBody": "Hi,\n\nI'm learning Chinese and I'd like to try Renshi.\n\nMy level (HSK or how long I've been studying):\n\nDo I study with a teacher or on my own?\n\nThanks.",
+    "rescueSubject": "Rescue a discarded idea: {title}",
+    "rescueBody": "Hi,\n\nI saw the discarded idea “{title}” in the Lab and I think it could be turned around like this:\n\n"
   },
   "Credits": {
     "title": "Credits",
@@ -913,7 +915,14 @@
         "title": "Photos that illustrate the meaning",
         "why": "A photo locks in a single sense of the word and competes with the sentence. The evolution of the character stayed."
       }
-    }
+    },
+    "discardedTitle": "Discarded ideas",
+    "discardedText": "We set them aside for a reason, and here it is. If you see a way to turn one around, write to us: it can come back.",
+    "discardedTag": "Discarded · {date}",
+    "rescueButton": "Suggest how to rescue it",
+    "emailHint": "Email not opening? Write to us at",
+    "copy": "Copy",
+    "copied": "Copied"
   },
   "StudentWorkspace": {
     "pfEyebrow": "My personal space",
@@ -1572,14 +1581,11 @@
     "howItWorks": "How it works",
     "studentsTitle": "Learn Chinese <hl>in sentences,</hl> not in loose words.",
     "studentsIntro": "Every word comes with real sentences, audio, strokes and its story. You practice a little every day; Renshi remembers what you need to review.",
-    "studentsCta": "Start studying",
-    "studentsNote": "Closed alpha: request access. From your phone, nothing to install.",
+    "studentsCta": "Request access",
+    "studentsNote": "Closed alpha: we give you access by email. From your phone, nothing to install.",
     "sAdv1Title": "Sentences, not lists",
-    "sAdv1": "Every word with several sentences from today's China, audio, and pinyin when you ask for it.",
     "sAdv2Title": "Reviews that remember for you",
-    "sAdv2": "Spaced repetition: it shows what you are about to forget, not what you already know.",
     "sAdv3Title": "Ear and hand",
-    "sAdv3": "Write the strokes with your finger and train the tones by playing.",
     "learn": "Learn",
     "learnTitle": "One word. Everything around it.",
     "learnSub": "Current sentences, nuances the dictionary doesn't explain and the story of the character.",
@@ -1623,7 +1629,13 @@
     "spotlightCta": "Try it",
     "statTesting": "in testing",
     "statGraduated": "in Renshi",
-    "statDiscarded": "discarded"
+    "statDiscarded": "discarded",
+    "heroExample": "A word in context",
+    "forStudentsShort": "Students",
+    "forTeachersShort": "Teachers",
+    "forLabShort": "Lab",
+    "heroPinyin": "Pinyin",
+    "heroTranslation": "Translation"
   },
   "StudentAccess": {
     "eyebrow": "Closed alpha",

@@ -490,7 +490,9 @@
     "ideaSubject": "关于认识的建议",
     "ideaBody": "您好：\n\n我在教/学中文，希望认识能……\n",
     "studentAccessSubject": "我想试用认识（内测）",
-    "studentAccessBody": "你好：\n\n我在学中文，想试试认识。\n\n我的水平（HSK 或学了多久）：\n\n我跟老师学还是自学？\n\n谢谢。"
+    "studentAccessBody": "你好：\n\n我在学中文，想试试认识。\n\n我的水平（HSK 或学了多久）：\n\n我跟老师学还是自学？\n\n谢谢。",
+    "rescueSubject": "挽救一个已放弃的想法：{title}",
+    "rescueBody": "您好：\n\n我在实验室看到了已放弃的想法「{title}」，我觉得可以这样换个思路：\n\n"
   },
   "Credits": {
     "title": "致谢",
@@ -913,7 +915,14 @@
         "title": "用照片表示词义",
         "why": "照片只固定词的一个意思，还会和句子抢注意力。保留的是汉字的演变。"
       }
-    }
+    },
+    "discardedTitle": "已放弃的想法",
+    "discardedText": "我们放下它们是有原因的，原因就写在这里。如果你有办法让其中一个起死回生，请写信告诉我们：它可以回来。",
+    "discardedTag": "已放弃 · {date}",
+    "rescueButton": "提出挽救方案",
+    "emailHint": "邮件打不开？请写信到",
+    "copy": "复制",
+    "copied": "已复制"
   },
   "StudentWorkspace": {
     "pfEyebrow": "我的个人空间",
@@ -1660,14 +1669,11 @@
     "howItWorks": "怎么用",
     "studentsTitle": "<hl>在句子里</hl>学中文，而不是背单词。",
     "studentsIntro": "每个词都有真实的例句、音频、笔顺和它的故事。你每天练一点，认识会记住你该复习什么。",
-    "studentsCta": "开始学习",
-    "studentsNote": "内部测试中：申请加入。用手机就行，不用安装。",
+    "studentsCta": "申请试用",
+    "studentsNote": "内部测试中：通过邮件开通。用手机就行，不用安装。",
     "sAdv1Title": "句子，不是词表",
-    "sAdv1": "每个词配几个当代中国的例句和音频，需要时再看拼音。",
     "sAdv2Title": "替你记住的复习",
-    "sAdv2": "间隔重复：给你看快忘的，而不是已经会的。",
     "sAdv3Title": "耳朵和手",
-    "sAdv3": "用手指写笔画，在游戏里练声调。",
     "learn": "学习",
     "learnTitle": "一个词，和它周围的一切。",
     "learnSub": "当代的例句、词典不讲的细微差别，还有汉字的来历。",
@@ -1711,7 +1717,13 @@
     "spotlightCta": "去试试",
     "statTesting": "测试中",
     "statGraduated": "已上线",
-    "statDiscarded": "已放弃"
+    "statDiscarded": "已放弃",
+    "heroExample": "语境中的一个词",
+    "forStudentsShort": "学生",
+    "forTeachersShort": "老师",
+    "forLabShort": "实验室",
+    "heroPinyin": "拼音",
+    "heroTranslation": "翻译"
   },
   "StudentAccess": {
     "eyebrow": "内部测试",

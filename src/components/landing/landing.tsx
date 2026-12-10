@@ -68,7 +68,7 @@ export function ClampedText({ children }: { children: React.ReactNode }) {
 
 // La palabra en su cuadrícula, dibujándose con tinta china; con su pinyin,
 // audio y significado debajo.
-export function TracedWord({ item }: { item: LessonItem }) {
+export function TracedWord({ item, cellClassName = "size-[min(40vw,13rem)]" }: { item: LessonItem; cellClassName?: string }) {
   const t = useTranslations("Landing");
   const lang = useContentLanguage();
   const labels = studentLabels(lang);
@@ -84,7 +84,7 @@ export function TracedWord({ item }: { item: LessonItem }) {
         {item.characters.map((c, i) =>
           c.strokes ? (
             <CalligraphyGrid key={`${i}-${c.char}-${run}`} paper className={cn("bg-card", i > 0 && "-ml-px")}>
-              <div className="size-[min(40vw,13rem)] p-[6%]">
+              <div className={cn(cellClassName, "p-[6%]")}>
                 <StrokeArt strokes={c.strokes} roles={c.info?.strokeRoles ?? []} mode="animate" tone="ink" ink startDelay={starts[i]} className="size-full" title={c.char} />
               </div>
             </CalligraphyGrid>
