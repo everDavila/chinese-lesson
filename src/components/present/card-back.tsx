@@ -352,6 +352,15 @@ type CardBackProps = {
   collapseExamples?: boolean;
   /** Xiaomo junto a la nota cultural cuando el alumno la abre. Solo en pantallas del alumno; nunca en la presentación. */
   mascot?: boolean;
+  /**
+   * Repaso en celular (< sm): cabecera en una fila (casilla + pinyin) con el
+   * significado debajo y «Cómo se forma» plegado. Desde sm no cambia nada.
+   */
+  dense?: boolean;
+  /** Acción extra junto al audio de la palabra (p. ej. el corazón de favorita), solo en celular. */
+  headerAction?: React.ReactNode;
+  /** Control a la derecha del título «Frases en contexto» (p. ej. el pinyin de todas las frases). */
+  examplesAction?: React.ReactNode;
 };
 
 type Detail = "nuance" | "uses" | "culture";
@@ -386,9 +395,11 @@ function DetailDisclosure({
   );
 }
 
-export function CardBack({ item, showPinyin, showTranslations, sentenceMode = "zh", lang, noteTerms, favoriteSentences, footer, mascot = false, collapseExamples = false }: CardBackProps) {
+export function CardBack({ item, showPinyin, showTranslations, sentenceMode = "zh", lang, noteTerms, favoriteSentences, footer, mascot = false, collapseExamples = false, dense = false, headerAction, examplesAction }: CardBackProps) {
   // En un radical el matiz lleva los ejemplos: se muestra abierto.
   const [detail, setDetail] = useState<Detail | null>(item.word.senses[item.senseIndex]?.category === "radical" ? "nuance" : null);
+  // Solo en el repaso del celular: «Cómo se forma» empieza plegado.
+  const [formulaOpen, setFormulaOpen] = useState(false);
   const labels = studentLabels(lang);
   const { word, senseIndex } = item;
   const sense = word.senses[senseIndex];
@@ -404,7 +415,7 @@ export function CardBack({ item, showPinyin, showTranslations, sentenceMode = "z
       {/* Bajo lg, filas de alto natural: con filas auto y h-full, el grid
           aplasta a 0 las secciones con overflow-hidden cuando no cabe todo. */}
       <div className="grid h-full min-h-0 auto-rows-max gap-4 overflow-y-auto lg:auto-rows-auto lg:grid-cols-[minmax(0,1.85fr)_minmax(17rem,1fr)] lg:grid-rows-[auto_minmax(0,1fr)] lg:overflow-hidden">
-        <header data-testid="card-word-header" className={cn("flex flex-col items-start gap-4 border-b border-border pb-4 sm:flex-row sm:items-center sm:gap-6 lg:col-start-1 lg:row-start-1", formulas.length === 0 && "lg:col-span-2")}>
+        <header data-testid="card-word-header" className={cn("flex flex-col items-start gap-4 border-b border-border pb-4 sm:flex-row sm:items-center sm:gap-6 lg:col-start-1 lg:row-start-1", formulas.length === 0 && "lg:col-span-2", dense && "max-sm:flex-row max-sm:flex-wrap max-sm:items-center max-sm:gap-x-4 max-sm:gap-y-2")}>
           <div className="flex shrink-0 gap-1">
             {item.characters.map((c, i) =>
               c.strokes ? (
@@ -423,12 +434,13 @@ export function CardBack({ item, showPinyin, showTranslations, sentenceMode = "z
               ),
             )}
           </div>
-          <div className="min-w-0">
-            <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
+          <div className={cn("min-w-0", dense && "max-sm:contents")}>
+            <div className={cn("flex flex-wrap items-center gap-x-3 gap-y-1", dense && "max-sm:min-w-0 max-sm:flex-1")}>
               <p lang="zh-Latn" className="text-[clamp(1.625rem,4vw,3.5rem)] leading-none [overflow-wrap:anywhere]">{sense.pinyin}</p>
               <Button variant="ghost" size="icon-lg" aria-label={labels.listenWord} onClick={() => speakChinese(word.hanzi)}>
                 <Volume2 />
               </Button>
+              {headerAction && <span className="sm:hidden">{headerAction}</span>}
               <span title={labels.hskNote} className="rounded-md bg-muted px-2 py-0.5 text-sm text-muted-foreground">
                 {/* HSK 3.0 agrupa 7, 8 y 9 en una banda: en la base es 7. */}
                 {/* Sin nivel: palabras fuera del temario (sin HSK, no «HSK 0»). */}
@@ -436,7 +448,7 @@ export function CardBack({ item, showPinyin, showTranslations, sentenceMode = "z
                 {sense.category && ` · ${categoryLabel(sense.category, labels)}`}
               </span>
             </div>
-            <p className="mt-2 text-[clamp(1.5rem,2.6vw,2.25rem)] leading-tight">{sense.meaning[lang]}</p>
+            <p className={cn("mt-2 text-[clamp(1.5rem,2.6vw,2.25rem)] leading-tight", dense && "max-sm:mt-0 max-sm:w-full max-sm:basis-full")}>{sense.meaning[lang]}</p>
             {lang !== "en" && (
               <p className="hidden text-[clamp(1rem,1.6vw,1.375rem)] text-muted-foreground sm:block">{sense.meaning.en}</p>
             )}
@@ -449,12 +461,23 @@ export function CardBack({ item, showPinyin, showTranslations, sentenceMode = "z
               ("el de kǒu"). Sin glosas. Si los datos de un carácter están
               incompletos, su fórmula no se muestra: a medias enseñaría mal. */}
           {formulas.length > 0 && (
-            <section aria-label={labels.howItsBuilt} className="flex flex-wrap gap-x-10 gap-y-3 border-b border-border pb-4 lg:col-start-2 lg:row-start-1 lg:border-l lg:pl-6 lg:pr-24">
-              <h2 className={cn("w-full", SECTION_TITLE)}>{labels.howItsBuilt}</h2>
+            <section aria-label={labels.howItsBuilt} className={cn("flex flex-wrap gap-x-10 gap-y-3 border-b border-border pb-4 lg:col-start-2 lg:row-start-1 lg:border-l lg:pl-6 lg:pr-24", dense && "max-sm:gap-y-0 max-sm:pb-0")}>
+              {dense && (
+                <button
+                  type="button"
+                  className="flex min-h-11 w-full items-center justify-between gap-3 text-left text-sm font-medium text-primary sm:hidden"
+                  aria-expanded={formulaOpen}
+                  onClick={() => setFormulaOpen(!formulaOpen)}
+                >
+                  {labels.howItsBuilt}
+                  <ChevronDown className={cn("size-4 shrink-0 transition-transform", formulaOpen && "rotate-180")} aria-hidden />
+                </button>
+              )}
+              <h2 className={cn("w-full", SECTION_TITLE, dense && "max-sm:hidden")}>{labels.howItsBuilt}</h2>
               {formulas.map((f, i) => (
                 // Key con índice: dos caracteres repetidos darían dos fórmulas con
                 // la misma key (爸爸 → 两 fórmulas de 爸).
-                <p key={`${i}-${f.char}`} className="flex items-start gap-x-2 font-hanzi text-[clamp(1.4rem,2.4vw,2.25rem)] leading-none">
+                <p key={`${i}-${f.char}`} className={cn("flex items-start gap-x-2 font-hanzi text-[clamp(1.4rem,2.4vw,2.25rem)] leading-none", dense && !formulaOpen && "max-sm:hidden")}>
                   <Piece char={f.char} pinyin={f.pinyin} />
                   <span className="pt-[0.15em] text-[0.6em] text-muted-foreground">=</span>
                   {f.parts.map((p, i) => (
@@ -477,7 +500,14 @@ export function CardBack({ item, showPinyin, showTranslations, sentenceMode = "z
               reconocerla. (Las palabras propias de la docente, cuando existan,
               saldrán sin consigna: decisión de Ever.) */}
           <section data-testid="card-examples" aria-label={labels.examples} className="min-w-0 lg:col-start-1 lg:row-start-2 lg:overflow-y-auto lg:pr-1">
-            <h2 className={cn("mb-2", SECTION_TITLE)}>{labels.examples}</h2>
+            {examplesAction ? (
+              <div className="mb-2 flex items-center justify-between gap-2">
+                <h2 className={SECTION_TITLE}>{labels.examples}</h2>
+                {examplesAction}
+              </div>
+            ) : (
+              <h2 className={cn("mb-2", SECTION_TITLE)}>{labels.examples}</h2>
+            )}
             {sense.sentences.length === 0 ? (
               // Un radical no se usa en frases: sus ejemplos van en el matiz.
               sense.category === "radical" ? null : (

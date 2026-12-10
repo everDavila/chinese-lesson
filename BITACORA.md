@@ -1870,3 +1870,32 @@ palabra vuelve al final).
 - **Riesgos:** `getStudentStats` mira solo los últimos 2000 eventos, así que «estudiadas» y las difíciles se truncan en cuentas muy activas (ya pasaba en Inicio); la racha usa las últimas 1000 sesiones.
 - **Capturas:** `bitacora-capturas/2026-12-09/perfil/` (`v2-*` por ancho, `v4-*` escritorio final, `ritmo30-*`, `diag-*`, `en-*`, `zh-*`).
 - **Estado:** commit local en `perfil-rediseno`, **sin push, sin PR, sin despliegue**.
+
+## 2026-12-09 — Repaso del alumno en móvil (rama `repaso-movil`)
+
+**Origen.** Ever propuso un mockup móvil del repaso (`Renshi-Repaso-Movil-v01.html`).
+Se tomó lo que encaja con la tarjeta real y se descartó lo que la empeoraba.
+
+**Hecho (fases 0–2).**
+- `StudyCard`: en celular, cabecera mínima (× + avance + contador) y se oculta la
+  cabecera general del alumno en `?ejercicio=tarjeta`; «Mostrar respuesta» pasa a
+  una barra fija al pulgar; la barra de valoración pierde el rótulo visible (queda
+  para lectores de pantalla) y «Volver a verla» pasa a «Volver a la palabra».
+- `CardBack` con `dense` (solo < sm): casilla + pinyin + audio + corazón en una fila,
+  significado debajo, «Cómo se forma» plegado; `examplesAction` pone «Todo el pinyin»
+  junto al título de las frases. Presentación, consulta y la otra tarjeta no cambian.
+- i18n completo del repaso: namespace `StudyCard` (es/en/zh). `BookmarkButton` y
+  `SentencePinyinToggle` ya no llevan texto fijo.
+- Se conserva lo que el mockup perdía: trazo animado, «Ya la sé» / «No me la preguntes más»,
+  teclado, Xiaomo, `recordPracticeEvent`.
+
+**Sin hacer (acordado).** Pantalla de entrada, pista con frase incompleta, intervalos
+bajo los botones (requieren dato por palabra del servidor), «Cómo se forma» abierto la
+primera vez (no hay señal en el cliente de que sea la primera).
+
+**Pendiente de probar.** Con sesión real y dedo; las etiquetas de `CardBack`
+(«Frases en contexto», «Audio»…) siguen en el idioma del contenido (español) aunque la
+interfaz esté en inglés, por diseño.
+
+Capturas: `bitacora-capturas/2026-12-09/repaso/` (`antes-*` y `despues-*`; es/en, oscuro/claro, 390 y 360 px).
+
