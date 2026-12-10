@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { BookOpen,ChevronDown, CircleUserRound, Home, LogOut, PenLine } from "lucide-react";
+import { BookOpen,ChevronDown, CircleUserRound, Gamepad2, Home, LogOut, PenLine } from "lucide-react";
 import { useSearchParams } from "next/navigation";
 import { useTranslations } from "next-intl";
 import { signOut } from "@/actions/auth";
@@ -32,7 +32,7 @@ export function StudentShellClient({ name, dueCountPromise, children }: { name: 
   // Dentro de un ejercicio (con ?fuente o ?repaso) la barra inferior estorba: los ejercicios traen su propia barra de acciones abajo.
   const params = useSearchParams();
   const inExercise = pathname === "/estudiante" && (params.has("fuente") || params.has("repaso"));
-  // Cuatro pestañas (el máximo cómodo en móvil son cinco). «Perfil» reúne lo que
+  // Cinco pestañas (el máximo cómodo en móvil). «Perfil» reúne lo que
   // antes colgaba del inicio: progreso, favoritas, datos. «Practicar» avisa con un
   // punto cuando hay repaso pendiente.
   const inProfile = pathname.startsWith("/estudiante/perfil") || pathname.startsWith("/estudiante/progreso") || pathname.startsWith("/estudiante/frases");
@@ -40,6 +40,7 @@ export function StudentShellClient({ name, dueCountPromise, children }: { name: 
     { href: "/" as const, label: t("home"), icon: Home, active: pathname === "/" },
     { href: "/aprende" as const, label: t("learn"), icon: BookOpen, active: pathname.startsWith("/aprende") },
     { href: "/estudiante" as const, label: t("practice"), icon: PenLine, active: pathname === "/estudiante", badge: dueCount > 0 ? t("dueBadge") : undefined },
+    { href: "/juegos" as const, label: t("games"), icon: Gamepad2, active: pathname.startsWith("/juegos") },
     { href: "/estudiante/perfil" as const, label: t("profile"), icon: CircleUserRound, active: inProfile },
   ];
 

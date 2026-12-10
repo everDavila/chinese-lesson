@@ -1180,7 +1180,8 @@
     "homeContinueTitle": "Keep learning",
     "homeReinforceCount": "{n, plural, one {One word is giving you trouble} other {# words are giving you trouble}}",
     "homeReinforceTitle": "Strengthen your memory",
-    "homeReinforceText": "Take a moment to reinforce them."
+    "homeReinforceText": "Take a moment to reinforce them.",
+    "games": "Games"
   },
   "Learn": {
     "exploreCollections": "Explore collections",
@@ -1381,5 +1382,24 @@
     "hard": "Struggled",
     "good": "Good",
     "easy": "Easy"
+  },
+  "Games": {
+    "title": "Games",
+    "intro": "Play with the characters you study. Playing doesn't change your review: it's for fun and for training your ear and hand.",
+    "play": "Play",
+    "soon": "Coming soon",
+    "lab": "Still in testing",
+    "radio": {
+      "title": "Xiaomo's radio",
+      "hint": "A radio picks up a voice through the static. Draw the character's tone with your finger to tune in."
+    },
+    "cazador": {
+      "title": "Tone hunter",
+      "hint": "The first tone game. Xiaomo's radio is its evolution; it stays here to compare."
+    },
+    "ensambla": {
+      "title": "Assemble the hanzi",
+      "hint": "Place a character's pieces where they belong. In preparation."
+    }
   }
 }

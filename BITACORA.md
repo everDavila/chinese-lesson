@@ -1887,3 +1887,8 @@ palabra vuelve al final).
 - Pruebas: `test:unit` 224/224 (nuevas: `theme-mark`, casos de iconos); `tsc` y ESLint limpios.
 - Capturas: `bitacora-capturas/2026-12-09/arte-integrado/` (antes y después de Aprende y Colecciones, claro y oscuro, 360, 390 y 1280).
 - Límites: sin ilustraciones reales; el contraste de las tarjetas se midió en la maqueta con relleno, no en estas pantallas; no probado en móvil real ni con lector de pantalla. Con `next/image` la primera ilustración real habrá que revisarla en su carga y peso.
+
+## 2026-12-09 — Pestaña «Juegos» en la barra del alumno (rama `seccion-juegos`, local, sin push)
+- Qué cambia: quinta pestaña «Juegos» (icono de mando) en la barra inferior y en el lateral del alumno, y portada `/juegos` con tres tarjetas: La radio de Xiaomo (con su portada; enlaza a `/lab/la-radio`), Cazador de tonos («Todavía en prueba», enlaza a `/lab/cazador-tonos`) y Ensambla el hanzi («Pronto», sin enlace). Textos en es, en y zh (`Games`, `StudentWorkspace.games`). Primer corte del paso 3 de `BRIEF-JUEGOS-RENSHI.md`: sin insignias, sin Mi colección y sin guardar nada; los juegos siguen sin tocar el repaso.
+- Capturas: `bitacora-capturas/2026-12-09/15-juegos-portada-{claro,oscuro}-{360,1280}.png`. A 360 px las cinco pestañas caben, sin scroll horizontal (la barra a mitad de página en las capturas es efecto de la página completa). Script: `scripts/capturas-juegos.mjs`.
+- Límites: `tsc` y ESLint limpios; sin pruebas automáticas nuevas; no probado en móvil real ni con lector de pantalla. La pestaña no se resalta dentro de `/lab/...` porque el laboratorio tiene su propio marco. Sin revisar la versión en inglés y chino a ojo. La docente no tiene esta pestaña. Rama creada desde `master`.

@@ -1180,7 +1180,8 @@
     "homeContinueTitle": "Sigue aprendiendo",
     "homeReinforceCount": "{n, plural, one {Una palabra te cuesta} other {# palabras te cuestan}}",
     "homeReinforceTitle": "Refuerza tu memoria",
-    "homeReinforceText": "Dedica un momento a reforzarlas."
+    "homeReinforceText": "Dedica un momento a reforzarlas.",
+    "games": "Juegos"
   },
   "Learn": {
     "exploreCollections": "Explorar colecciones",
@@ -1381,5 +1382,24 @@
     "hard": "Me costó",
     "good": "Bien",
     "easy": "Fácil"
+  },
+  "Games": {
+    "title": "Juegos",
+    "intro": "Aquí juegas con los caracteres que estudias. Jugar no cambia tu repaso: es para divertirte y afianzar el oído y la mano.",
+    "play": "Jugar",
+    "soon": "Pronto",
+    "lab": "Todavía en prueba",
+    "radio": {
+      "title": "La radio de Xiaomo",
+      "hint": "Una radio capta una voz entre la estática. Dibuja con el dedo el tono del carácter para sintonizarla."
+    },
+    "cazador": {
+      "title": "Cazador de tonos",
+      "hint": "El primer juego de tonos. Su evolución es La radio de Xiaomo; sigue aquí para comparar."
+    },
+    "ensambla": {
+      "title": "Ensambla el hanzi",
+      "hint": "Coloca las piezas de un carácter en su sitio. Está en preparación."
+    }
   }
 }

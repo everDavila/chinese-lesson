@@ -1180,7 +1180,8 @@
     "homeContinueTitle": "继续学习",
     "homeReinforceCount": "有 {n} 个词让你吃力",
     "homeReinforceTitle": "巩固你的记忆",
-    "homeReinforceText": "花一点时间巩固它们。"
+    "homeReinforceText": "花一点时间巩固它们。",
+    "games": "游戏"
   },
   "Learn": {
     "exploreCollections": "浏览词集",
@@ -1468,6 +1469,25 @@
         "hanzi": "再试一次。",
         "pinyin": "Zài shì yí cì."
       }
+    }
+  },
+  "Games": {
+    "title": "游戏",
+    "intro": "用你学过的汉字来玩。玩游戏不会改变你的复习安排：只是为了好玩，也练练耳朵和手。",
+    "play": "开始",
+    "soon": "敬请期待",
+    "lab": "测试中",
+    "radio": {
+      "title": "小墨的收音机",
+      "hint": "收音机在杂音里捕捉一个声音。用手指画出汉字的声调来调台。"
+    },
+    "cazador": {
+      "title": "声调猎人",
+      "hint": "第一个声调游戏。它的进化版是小墨的收音机，留在这里作对比。"
+    },
+    "ensambla": {
+      "title": "拼汉字",
+      "hint": "把汉字的部件放回原位。准备中。"
     }
   }
 }
