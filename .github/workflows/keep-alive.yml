@@ -1,7 +1,8 @@
 # Supabase pausa los proyectos gratuitos tras 7 días sin actividad. Una vez al
-# día se llama a una función pública (con la clave publicable, la misma que va
-# en el navegador) para que la base registre actividad real. El código
-# "000000" no existe: la función responde "invalid" y no escribe nada.
+# día se llama a keepalive_ping() (con la clave publicable, la misma que va en
+# el navegador), que ESCRIBE una fila: una lectura como anon no bastó y
+# hanzi-dev se pausó igual (28-nov al 6-dic). La función solo actualiza la
+# única fila de la tabla keepalive y devuelve la hora del ping.
 #
 # La URL de cada base va escrita aquí y no en un secreto: es pública (viaja en
 # el navegador) y así el workflow no puede apuntar a otro proyecto por un
@@ -27,7 +28,7 @@ jobs:
           - base: dev
             url: https://pkroviobjnpripiomlxs.supabase.co
     steps:
-      - name: Llama a student_vote_state
+      - name: Llama a keepalive_ping (escribe)
         env:
           URL: ${{ matrix.url }}
           KEY: ${{ matrix.base == 'prod' && secrets.SUPABASE_PUBLISHABLE_KEY || secrets.SUPABASE_DEV_PUBLISHABLE_KEY }}
@@ -36,9 +37,8 @@ jobs:
             echo "::error::Falta el secreto de la clave publicable de ${{ matrix.base }}."
             exit 1
           fi
-          response=$(curl --fail-with-body --retry 3 --retry-delay 10 -sS -X POST "$URL/rest/v1/rpc/student_vote_state" \
-            -H "apikey: $KEY" -H "Content-Type: application/json" \
-            -d '{"code":"000000"}')
+          response=$(curl --fail-with-body --retry 3 --retry-delay 10 -sS -X POST "$URL/rest/v1/rpc/keepalive_ping" \
+            -H "apikey: $KEY" -H "Content-Type: application/json" -d '{}')
           echo "${{ matrix.base }}: $response"
-          # Que responda la función de verdad, no una página de error con 200.
-          echo "$response" | grep -q '"status"'
+          # Que responda la función de verdad (una fecha del día), no una página de error con 200.
+          echo "$response" | grep -q "\"$(date -u +%Y-%m-%d)"

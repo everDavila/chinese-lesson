@@ -73,3 +73,7 @@ next-env.d.ts
 
 # Audios de prueba de voces (Azure)
 audios-prueba/
+
+# Diagramas de Archify y registros de servidores/compilaciones locales
+/.archify/
+/.continue/

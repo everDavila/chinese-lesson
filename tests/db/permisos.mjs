@@ -27,6 +27,9 @@ await run("simulación de Supabase", `
   create table auth.users (id uuid primary key, email text, raw_user_meta_data jsonb);
   create function auth.uid() returns uuid language sql stable as
     $$ select nullif(current_setting('request.jwt.claim.sub', true), '')::uuid $$;
+  -- Storage: solo la tabla de buckets, para que pase la migración de audios.
+  create schema storage;
+  create table storage.buckets (id text primary key, name text not null, public boolean default false);
   grant usage on schema public, auth to authenticated;
   -- Como Supabase: toda función nueva de public es ejecutable por anon y
   -- authenticated salvo que la migración lo revoque explícitamente.
@@ -573,4 +576,19 @@ for (const fn of [`give_example_lesson('${T2}')`, `lesson_payload('00000000-0000
 
   await as(T1, `update class_sessions set status = 'ended' where id = '${wSes}'`);
   ok((await join(V("a"), "Tarde")).status === "invalid", "con la clase terminada ya no se puede entrar");
+}
+
+// ── Keep-alive con escritura (20261210000000) ───────────────────────────
+{
+  console.log("\n— Keep-alive (20261210000000) —");
+  const ping = async () => (await asAnon(`select keepalive_ping() as t`)).rows[0].t;
+  const t1 = await ping();
+  const t2 = await ping();
+  const fila = (await db.query(`select pings from keepalive`)).rows;
+  if (t1 && t2 && fila.length === 1 && Number(fila[0].pings) === 2) console.log("✓ anon llama a keepalive_ping y escribe (una sola fila, 2 pings)");
+  else { console.log("✗ keepalive_ping", t1, t2, fila); process.exitCode = 1; }
+  try { await asAnon(`select * from keepalive`); console.log("✗ anon leyó keepalive"); process.exitCode = 1; }
+  catch { console.log("✓ anon NO lee la tabla keepalive"); }
+  try { await asAnon(`update keepalive set pings = 0`); console.log("✗ anon escribió keepalive"); process.exitCode = 1; }
+  catch { console.log("✓ anon NO escribe la tabla keepalive directamente"); }
 }

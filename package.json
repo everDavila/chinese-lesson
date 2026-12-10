@@ -16,6 +16,8 @@
     "db": "node --env-file=.env.local scripts/db.mjs",
     "db:migrate": "node --env-file=.env.local scripts/db.mjs db push",
     "db:backup": "node --env-file=.env.local scripts/backup-db.mjs",
+    "db:dev:backup": "node --env-file=.env.dev.local scripts/backup-db.mjs",
+    "db:dev:restaurar": "node --env-file=.env.dev.local scripts/restaurar-db.mjs",
     "db:promover-admin": "node --env-file=.env.local scripts/promover-admin.mjs",
     "db:crear-usuario": "node --env-file=.env.local scripts/crear-usuario.mjs",
     "test:visual": "playwright test",

@@ -2090,3 +2090,22 @@ parte feo dentro de una cápsula). Pendiente en `CardBack` (`dense`); sin tocar 
 - **Migraciones:** ninguna (el cambio no toca la base). **Push** `8695d5d..09c7d57`. **Despliegue** por CLI (`vercel deploy --prod`), READY en `hanzi.davila.uno` y `renshi.davila.uno`.
 - **Comprobado en producción:** la portada muestra «Solicitar acceso» y «Una palabra en contexto»; `/lab` responde 200; desde `?para=lab`, clic en «Teclado de pinyin…» → `/es/lab#descartada-teclado-tonos`, visible y resaltada, con el correo que la nombra (360 y 1280).
 - Capturas: bitacora-capturas/2026-12-10/16-produccion-clic-descartada-dark-{360,1280}.png.
+
+## 2026-12-10 — Publicación de master (perfil-rediseno + tanda 1 + tanda 2)
+
+- **Respaldo** de producción: `backups/supabase-2026-12-10T1446.json` (con el script viejo: 17 tablas).
+- **Migraciones**: ninguna pendiente. Producción ya tenía las 45, incluida `20261209000000_resultados_de_juegos`; `db push --dry-run` y `db:migrate` dijeron «up to date».
+- **Push** de master: `b1594da..8695d5d`. **Despliegue** por CLI (`vercel deploy --prod`) desde un worktree limpio de master, para no subir los cambios sin commitear de la portada; listo en `renshi.davila.uno`.
+- **Comprobado en producción a 360 px** (sin sesión, Playwright, `scripts/capturas-publicacion.mjs`): capítulo «Pictogramas» de Aprende sin «BORRADOR» ni «Pendiente de verificar», ancho de scroll 360. La ficha de 接 y «Salir» piden sesión de alumno y no hay una guardada para producción; Ever los da por buenos (verificados en dev en las tandas 1 y 2).
+- Capturas: bitacora-capturas/2026-12-10/publicacion/01-capitulo-pictogramas-360.png y 02-capitulo-final-360.png.
+
+## 2026-12-10 — Día 1 de la auditoría: red de seguridad
+
+- **`.gitignore`**: `/.archify/` y `/.continue/`.
+- **`test:db` vuelve a correr.** Fallaba desde `20261208020000_audios_voz` porque PGlite no tiene `storage.buckets`. La prueba simula ahora esa tabla (la migración, ya aplicada, no se tocó). 223 pasos en verde (migraciones y comprobaciones), ninguno falla.
+- **Respaldo completo.** `backup-db.mjs` ya no lleva una lista fija (17 de 30 tablas): toma todo `create table` de las migraciones, las ordena con los padres primero según las llaves foráneas del OpenAPI de PostgREST y guarda también las cuentas de Auth (sin contraseñas). Una tabla de una migración aún no aplicada se avisa y se salta. Storage no entra (los mp3 se regeneran desde `audios_voz`). Sin `pg_dump` instalado, no hay volcado SQL.
+- **Restauración** nueva, `restaurar-db.mjs`: upsert por llave primaria en orden de llaves; no borra filas creadas después del respaldo; exige `--produccion` y `--otra-base` cuando corresponde; `--simular` y `--solo=`. Casos especiales: `teacher_pins` no tiene llave primaria (se inserta lo que falta); `word_levels` y `revisions` tienen id `generated always` (word_levels por `standard, source_order`, y las 10 filas sin `source_order` fila a fila; revisions solo si el destino está vacío).
+- **Probado en `hanzi-dev`**: se cambió una frase, se borró una fila de `session_sentences` y una de `teacher_pins`, se restauró y volvieron las tres; las 30 tablas quedan con los conteos del respaldo. La primera versión duplicó 10 filas de `word_levels` por corrida (nulo en la llave natural): se corrigió el script y se borraron en dev los 20 duplicados (ids ausentes del respaldo). Efecto secundario en dev: `updated_at` de lecciones y colecciones quedó con la hora de la prueba (triggers).
+- **Keep-alive con escritura.** Migración `20261210000000_keepalive_con_escritura`: tabla `keepalive` de una fila, sin acceso directo, y `keepalive_ping()` (security definer) que hace upsert y devuelve la hora. El workflow la llama y exige una fecha del día en la respuesta. Aplicada en `hanzi-dev` y en producción (respaldo previo `backups/supabase-2026-12-10T1535.json`, 30 tablas y 3 cuentas); el ping como anon responde 200 en las dos y leer la tabla da 401. El workflow nuevo solo corre cuando master llegue a GitHub.
+- **Ramas revisadas, ninguna borrada.** `documentacion-producto`: su commit ya está en master (git cherry «-»). `ya-la-se-escalera`: la escalera de «Ya la sé» ya está en master, reescrita. `landing-publica`: superada por la portada de tres públicos. `ensambla-hanzi`: prototipo del Lab que no está en master. `sesion-alumno`: `guardar-sesion` acepta «alumno», master no.
+- Capturas: no aplica (sin cambios visuales).
