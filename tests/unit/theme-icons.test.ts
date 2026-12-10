@@ -18,6 +18,7 @@ test("títulos reales del sistema", () => {
     ["Medio ambiente", "leaf"], ["Clima y estaciones", "cloud-sun"], ["Ropa", "shirt"], ["Emociones", "smile"],
     ["Hogar", "house"], ["Entretenimiento", "clapperboard"], ["Cultura china", "landmark"], ["Pictogramas", "shapes"],
     ["Frutas", "apple"], ["Colores", "palette"],
+    ["Países y ciudades", "map-pin"], ["Lugar y dirección", "map-pin"], ["Tiempo", "clock"], ["Frecuencia", "clock"], ["Clima y estaciones", "cloud-sun"],
   ];
   for (const [title, icon] of cases) assert.equal(resolveThemeIcon(title, "topics"), icon, title);
 });

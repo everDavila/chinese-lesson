@@ -43,6 +43,8 @@ const BY_TITLE: [RegExp, ThemeIconName][] = [
   [/escuela|educacion|estudio|universidad|clase/, "graduation-cap"],
   [/deporte|ejercicio/, "dumbbell"],
   [/hora|calendario|fecha/, "clock"],
+  [/^tiempo$|frecuencia/, "clock"],
+  [/lugar|direccion|pais|ciudad/, "map-pin"],
 ];
 
 const BY_GROUP: Record<ThemeGroup, ThemeIconName> = {

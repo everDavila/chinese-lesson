@@ -5,14 +5,16 @@ import { useTranslations } from "next-intl";
 import { useState, type CSSProperties } from "react";
 import { Link } from "@/i18n/navigation";
 import { COLLECTION_FILTERS, collectionState, filterCollections, percent, studiedOf, type CollectionFilter } from "@/lib/aprende-view";
+import { ThemeTile } from "@/components/aprende/theme-card";
 import { FAMILIES, type FamilyId } from "@/lib/collection-families";
+import type { ThemeIconName } from "@/lib/theme-icons";
 import { cn } from "@/lib/utils";
 
 // Catálogo de colecciones: buscador, filtros de progreso y familias temáticas. Los datos
 // llegan ya calculados del servidor (todas las colecciones; cientos caben sin paginar);
 // aquí solo se filtra. El filtro se guarda en la URL (`?filtro=`) para que «atrás» no lo pierda.
 
-export type ExplorerItem = { id: string; title: string; words: number; mastered: number; inProgress: number; glyph: string; href: string; family: FamilyId };
+export type ExplorerItem = { id: string; title: string; words: number; mastered: number; inProgress: number; icon: ThemeIconName; href: string; family: FamilyId };
 
 const focusRing = "focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-ring/50";
 const OCHRE = { "--a": "var(--dim-voc)" } as CSSProperties;
@@ -89,7 +91,7 @@ export function CollectionsExplorer({ items, initialFilter }: { items: ExplorerI
                 return (
                   <li key={x.id} className="border-b border-border/70 last:border-b-0">
                     <Link href={x.href} className={cn("flex min-h-16 items-center gap-3 px-3 py-2.5 transition-colors hover:bg-[color-mix(in_srgb,var(--a)_10%,transparent)]", focusRing)}>
-                      <span lang="zh-Hans" aria-hidden className="learn-tile grid size-10 shrink-0 place-items-center rounded-xl font-hanzi text-xl">{x.glyph}</span>
+                      <ThemeTile title={x.title} icon={x.icon} className="size-10 text-xl" />
                       <span className="flex min-w-0 flex-1 flex-col gap-1">
                         <span className="truncate font-medium">{x.title}</span>
                         {state === "done" ? (

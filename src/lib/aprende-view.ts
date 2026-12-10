@@ -2,7 +2,7 @@
 // Solo ordena y mide lo que ya calculan `student-practice` y `student-progress`.
 
 /** Cuántas colecciones se ven sin desplegar y cuántos niveles HSK. */
-export const COLLECTIONS_SHOWN = 6;
+export const COLLECTIONS_SHOWN = 4;
 export const LEVELS_SHOWN = 3;
 
 type Counts = { total: number; mastered: number; inProgress: number };

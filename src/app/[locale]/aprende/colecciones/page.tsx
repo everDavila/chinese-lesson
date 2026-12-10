@@ -5,7 +5,6 @@ import { AprendeFrame } from "@/components/aprende/frame";
 import { CollectionsExplorer } from "@/components/aprende/collections-explorer";
 import { BlockError } from "@/components/aprende/student-learn";
 import { BackButton } from "@/components/back-button";
-import { THEME_GLYPH } from "@/components/student/theme-icon";
 import { redirect } from "@/i18n/navigation";
 import { parseCollectionFilter } from "@/lib/aprende-view";
 import { familyOf } from "@/lib/collection-families";
@@ -52,7 +51,7 @@ async function Catalog({ params, searchParams }: { params: PageProps<"/[locale]/
         {themes ? (
           <CollectionsExplorer
             initialFilter={filter}
-            items={themes.map((x) => ({ id: x.id, title: x.title, words: x.words, mastered: x.mastered, inProgress: x.inProgress, glyph: THEME_GLYPH[x.icon], href: startThemeHref(x.id), family: familyOf(x.title) }))}
+            items={themes.map((x) => ({ id: x.id, title: x.title, words: x.words, mastered: x.mastered, inProgress: x.inProgress, icon: x.icon, href: startThemeHref(x.id), family: familyOf(x.title) }))}
           />
         ) : (
           <BlockError message={t("blockError")} retry={t("blockRetry")} />

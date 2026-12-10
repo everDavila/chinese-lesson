@@ -1879,3 +1879,11 @@ palabra vuelve al final).
 - Hallazgo de la maqueta: la flecha «→» de «Sigue aprendiendo» chocaba con la ilustración; va junto al rótulo.
 - Capturas: `bitacora-capturas/2026-12-09/arte-temas/` (`aprende-claro`, `aprende-oscuro`, `catalogo-claro`, `catalogo-oscuro` y `hoy-claro`, todas a 360 px; con arte de relleno y sin la franja de laboratorio).
 - Límites: el arte es de relleno (iconos de trazo fino), así que el contraste real dependerá de cada dibujo y habrá que repetir la medición con las 3 piezas piloto en los componentes reales; esa validación no está hecha. Sin conectar en la app: el mapa `theme-art.ts` aún no lo lee ninguna tarjeta. No probado en móvil real ni con lector de pantalla. Mientras haya pocas piezas, la lista se verá despareja (unas con arte, otras con hanzi). El buscador de la maqueta es solo visual.
+
+## 2026-12-09 — Arte de los temas conectado a Aprende y Colecciones (rama `arte-integrado`, local, sin push)
+- Qué cambia: «Aprende» y «Colecciones» leen `themeArt` (`src/lib/theme-art.ts`). Sin ilustración se ve el respaldo: icono de trazo fino en los temas con motivo (28) y su propio hanzi en los 12 abstractos (`src/lib/theme-mark.ts`). Cuando llegue una pieza basta con el archivo en `public/aprende/temas/` y una línea en el mapa.
+- Inicio: «Sigue aprendiendo» y 4 colecciones en tarjetas anchas, una columna en móvil y dos desde tablet (antes 6 en dos columnas). La colección de «Sigue aprendiendo» ya no se repite entre las destacadas. Catálogo: cada fila usa el icono o el hanzi propio en vez del 字 genérico.
+- Iconos nuevos por título cuando la base no trae uno: Países y ciudades, Lugar y dirección, Tiempo y Frecuencia.
+- Pruebas: `test:unit` 224/224 (nuevas: `theme-mark`, casos de iconos); `tsc` y ESLint limpios.
+- Capturas: `bitacora-capturas/2026-12-09/arte-integrado/` (antes y después de Aprende y Colecciones, claro y oscuro, 360, 390 y 1280).
+- Límites: sin ilustraciones reales; el contraste de las tarjetas se midió en la maqueta con relleno, no en estas pantallas; no probado en móvil real ni con lector de pantalla. Con `next/image` la primera ilustración real habrá que revisarla en su carga y peso.

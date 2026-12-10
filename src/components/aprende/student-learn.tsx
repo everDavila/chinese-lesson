@@ -2,7 +2,7 @@ import { ArrowRight, AudioLines, Check, ChevronRight, Heart, MessageSquareQuote,
 import { getTranslations } from "next-intl/server";
 import { Suspense, type CSSProperties } from "react";
 import { Xiaomo } from "@/components/mascot";
-import { THEME_GLYPH } from "@/components/student/theme-icon";
+import { ThemeWideCard } from "@/components/aprende/theme-card";
 import { Link } from "@/i18n/navigation";
 import { COLLECTIONS_SHOWN, LEVELS_SHOWN, collectionState, percent, selectFeatured, studiedOf } from "@/lib/aprende-view";
 import { FAMILIES, familyOf } from "@/lib/collection-families";
@@ -79,20 +79,10 @@ async function Continue({ themes }: { themes: Promise<Loaded<ThemeProgress[]>> }
   const studied = studiedOf(counts);
   return (
     <section aria-labelledby="learn-continue">
-      <Link href={startThemeHref(theme.id)} style={accent(OCHRE)} className={cn("learn-panel learn-card flex items-center gap-4 rounded-2xl p-4", focusRing)}>
-        <span lang="zh-Hans" aria-hidden className="learn-tile grid size-14 shrink-0 place-items-center rounded-xl font-hanzi text-3xl">{THEME_GLYPH[theme.icon]}</span>
-        <span className="flex min-w-0 flex-1 flex-col gap-2">
-          <span>
-            <span id="learn-continue" className={eyebrow}>{t("continueLabel")}</span>
-            <span className="mt-1 line-clamp-2 block font-display text-lg font-semibold leading-snug">{theme.title}</span>
-          </span>
-          <span className="flex items-center gap-3">
-            <Bar className="flex-1" done={percent(theme.mastered, theme.words)} doing={percent(theme.inProgress, theme.words)} label={t("levelProgressLabel", { mastered: theme.mastered, inProgress: theme.inProgress, total: theme.words })} />
-            <span className="shrink-0 text-sm text-muted-foreground tabular-nums">{t("studied", { done: studied, total: theme.words })}</span>
-          </span>
-        </span>
-        <ArrowRight className="size-5 shrink-0 text-muted-foreground" aria-hidden />
-      </Link>
+      <ThemeWideCard href={startThemeHref(theme.id)} title={theme.title} icon={theme.icon} accent={OCHRE} eyebrow={t("continueLabel")}>
+        <Bar done={percent(theme.mastered, theme.words)} doing={percent(theme.inProgress, theme.words)} label={t("levelProgressLabel", { mastered: theme.mastered, inProgress: theme.inProgress, total: theme.words })} />
+        <span className="text-sm text-muted-foreground tabular-nums">{t("studied", { done: studied, total: theme.words })}</span>
+      </ThemeWideCard>
     </section>
   );
 }
@@ -104,23 +94,18 @@ async function CollectionCard({ x }: { x: ThemeProgress }) {
   const studied = studiedOf(counts);
   return (
     <li>
-      <Link href={startThemeHref(x.id)} style={accent(OCHRE)} className={cn("learn-panel learn-card relative flex h-full min-h-40 flex-col overflow-hidden rounded-2xl p-4", focusRing)}>
-        <span lang="zh-Hans" aria-hidden className="learn-watermark absolute -top-2 -right-1 font-hanzi text-7xl leading-none">{THEME_GLYPH[x.icon]}</span>
-        <span lang="zh-Hans" aria-hidden className="learn-tile grid size-11 place-items-center rounded-xl font-hanzi text-2xl">{THEME_GLYPH[x.icon]}</span>
-        <span className="mt-3 line-clamp-2 font-display text-base leading-snug font-semibold [overflow-wrap:anywhere]">{x.title}</span>
-        <span className="mt-auto flex flex-col gap-2 pt-3">
-          {state === "done" ? (
-            <span className="flex items-center gap-1.5 text-sm font-medium"><Check className="size-4 text-[var(--a)]" aria-hidden />{t("collectionDone")}</span>
-          ) : state === "started" ? (
-            <>
-              <Bar done={percent(x.mastered, x.words)} doing={percent(x.inProgress, x.words)} label={t("levelProgressLabel", { mastered: x.mastered, inProgress: x.inProgress, total: x.words })} className="h-1.5" />
-              <span className="text-sm text-muted-foreground tabular-nums">{t("studied", { done: studied, total: x.words })}</span>
-            </>
-          ) : (
-            <span className="text-sm text-muted-foreground">{t("wordsCount", { n: x.words })}</span>
-          )}
-        </span>
-      </Link>
+      <ThemeWideCard href={startThemeHref(x.id)} title={x.title} icon={x.icon} accent={OCHRE}>
+        {state === "done" ? (
+          <span className="flex items-center gap-1.5 text-sm font-medium"><Check className="size-4 text-[var(--a)]" aria-hidden />{t("collectionDone")}</span>
+        ) : state === "started" ? (
+          <>
+            <Bar done={percent(x.mastered, x.words)} doing={percent(x.inProgress, x.words)} label={t("levelProgressLabel", { mastered: x.mastered, inProgress: x.inProgress, total: x.words })} />
+            <span className="text-sm text-muted-foreground tabular-nums">{t("studied", { done: studied, total: x.words })}</span>
+          </>
+        ) : (
+          <span className="text-sm text-muted-foreground">{t("wordsCount", { n: x.words })}</span>
+        )}
+      </ThemeWideCard>
     </li>
   );
 }
@@ -128,12 +113,15 @@ async function CollectionCard({ x }: { x: ThemeProgress }) {
 /** C. Colecciones: una selección con el orden de siempre (empezadas, nuevas, completas); el resto se despliega. */
 async function Collections({ themes }: { themes: Promise<Loaded<ThemeProgress[]>> }) {
   const [t, res] = await Promise.all([getTranslations("Learn"), themes]);
-  const grid = "grid grid-cols-2 gap-3 lg:grid-cols-3";
+  // Una columna en móvil (tarjetas anchas con arte); dos desde tablet.
+  const grid = "grid gap-3 sm:grid-cols-2";
   let body: React.ReactNode;
   if (!res.ok) body = <BlockError message={t("blockError")} retry={t("blockRetry")} />;
   else if (res.data.length === 0) body = <p className="rounded-2xl border border-dashed border-border p-4 text-sm text-muted-foreground">{t("collectionsEmpty")}</p>;
   else {
-    const featured = selectFeatured(res.data, COLLECTIONS_SHOWN, familyOf, FAMILIES.map((f) => f.id));
+    // «Sigue aprendiendo» ya muestra la última empezada: no se repite entre las destacadas.
+    const resumed = continueTheme(res.data);
+    const featured = selectFeatured(res.data.filter((x) => x !== resumed), COLLECTIONS_SHOWN, familyOf, FAMILIES.map((f) => f.id));
     body = (
       <>
         <ul className={grid}>{featured.map((x) => <CollectionCard key={x.id} x={x} />)}</ul>
@@ -309,7 +297,7 @@ export function StudentLearn({ themes, levels, saved, chapters }: { themes: Prom
     <div className="flex flex-col gap-10">
       <LearnHeader />
       <Suspense fallback={<Skeleton className="h-24" />}><Continue themes={themes} /></Suspense>
-      <Suspense fallback={<div className="grid grid-cols-2 gap-3 lg:grid-cols-3">{Array.from({ length: 4 }, (_, i) => <Skeleton key={i} className="h-40" />)}</div>}><Collections themes={themes} /></Suspense>
+      <Suspense fallback={<div className="grid gap-3 sm:grid-cols-2">{Array.from({ length: 4 }, (_, i) => <Skeleton key={i} className="h-24" />)}</div>}><Collections themes={themes} /></Suspense>
       <div className="grid items-start gap-10 lg:grid-cols-2 lg:gap-8">
         <Suspense fallback={<Skeleton className="h-72" />}><Levels levels={levels} /></Suspense>
         <div className="flex flex-col gap-10 lg:gap-8">
