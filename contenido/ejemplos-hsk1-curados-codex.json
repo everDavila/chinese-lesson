@@ -194,6 +194,14 @@
           "origin": "open_data",
           "source": "gushi",
           "license": "CC BY-SA 4.0"
+        },
+        {
+          "zh": "白天我在学校。",
+          "pinyin": "Báitiān wǒ zài xuéxiào.",
+          "es": "De día estoy en la escuela.",
+          "en": "I am at school during the day.",
+          "origin": "ai",
+          "source": "codex-editorial"
         }
       ]
     },
@@ -219,6 +227,14 @@
           "origin": "open_data",
           "source": "gushi",
           "license": "CC BY-SA 4.0"
+        },
+        {
+          "zh": "这里有三百人。",
+          "pinyin": "Zhèlǐ yǒu sān bǎi rén.",
+          "es": "Aquí hay trescientas personas.",
+          "en": "There are three hundred people here.",
+          "origin": "ai",
+          "source": "codex-editorial"
         }
       ]
     },
@@ -280,6 +296,14 @@
           "origin": "ai",
           "source": "project-draft",
           "license": null
+        },
+        {
+          "zh": "他每天吃两个包子。",
+          "pinyin": "Tā měitiān chī liǎng ge bāozi.",
+          "es": "Cada día come dos baozi.",
+          "en": "He eats two baozi every day.",
+          "origin": "ai",
+          "source": "codex-editorial"
         }
       ]
     },
@@ -307,6 +331,14 @@
           "source": "tatoeba",
           "license": "CC BY 2.0 FR",
           "sourceSentenceId": 9135883
+        },
+        {
+          "zh": "桌子上有一个杯子。",
+          "pinyin": "Zhuōzi shàng yǒu yí ge bēizi.",
+          "es": "Hay un vaso sobre la mesa.",
+          "en": "There is a cup on the table.",
+          "origin": "ai",
+          "source": "codex-editorial"
         }
       ]
     },
@@ -473,6 +505,14 @@
           "origin": "open_data",
           "source": "gushi",
           "license": "CC BY-SA 4.0"
+        },
+        {
+          "zh": "谢谢你！不客气！",
+          "pinyin": "Xièxie nǐ! Bú kèqi!",
+          "es": "¡Gracias! ¡De nada!",
+          "en": "Thank you! You're welcome!",
+          "origin": "ai",
+          "source": "codex-editorial"
         }
       ]
     },
@@ -498,6 +538,14 @@
           "origin": "open_data",
           "source": "gushi",
           "license": "CC BY-SA 4.0"
+        },
+        {
+          "zh": "不要走！",
+          "pinyin": "Búyào zǒu!",
+          "es": "¡No te vayas!",
+          "en": "Don't go!",
+          "origin": "ai",
+          "source": "codex-editorial"
         }
       ]
     },
@@ -633,6 +681,14 @@
           "source": "tatoeba",
           "license": "CC BY 2.0 FR",
           "sourceSentenceId": 6099870
+        },
+        {
+          "zh": "超市在学校那边。",
+          "pinyin": "Chāoshì zài xuéxiào nàbiān.",
+          "es": "El supermercado está por la escuela.",
+          "en": "The supermarket is over by the school.",
+          "origin": "ai",
+          "source": "codex-editorial"
         }
       ]
     },
@@ -909,6 +965,14 @@
           "source": "tatoeba",
           "license": "CC BY 2.0 FR",
           "sourceSentenceId": 858195
+        },
+        {
+          "zh": "我哥哥是大学生。",
+          "pinyin": "Wǒ gēge shì dàxuéshēng.",
+          "es": "Mi hermano es universitario.",
+          "en": "My older brother is a university student.",
+          "origin": "ai",
+          "source": "codex-editorial"
         }
       ]
     },
@@ -1186,6 +1250,14 @@
           "source": "tatoeba",
           "license": "CC BY 2.0 FR",
           "sourceSentenceId": 9149211
+        },
+        {
+          "zh": "你的电话是多少？",
+          "pinyin": "Nǐ de diànhuà shì duōshao?",
+          "es": "¿Cuál es tu teléfono?",
+          "en": "What is your phone number?",
+          "origin": "ai",
+          "source": "codex-editorial"
         }
       ]
     },
@@ -1543,6 +1615,14 @@
           "source": "tatoeba",
           "license": "CC BY 2.0 FR",
           "sourceSentenceId": 789995
+        },
+        {
+          "zh": "对不起，我不知道。",
+          "pinyin": "Duìbuqǐ, wǒ bù zhīdào.",
+          "es": "Perdón, no lo sé.",
+          "en": "Sorry, I don't know.",
+          "origin": "ai",
+          "source": "codex-editorial"
         }
       ]
     },
@@ -1750,6 +1830,14 @@
           "source": "tatoeba",
           "license": "CC BY 2.0 FR",
           "sourceSentenceId": 452577
+        },
+        {
+          "zh": "这家饭店的菜很好吃。",
+          "pinyin": "Zhè jiā fàndiàn de cài hěn hǎochī.",
+          "es": "La comida de este restaurante es muy rica.",
+          "en": "The food at this restaurant is delicious.",
+          "origin": "ai",
+          "source": "codex-editorial"
         }
       ]
     },
@@ -2429,6 +2517,14 @@
           "source": "tatoeba",
           "license": "CC BY 2.0 FR",
           "sourceSentenceId": 6057133
+        },
+        {
+          "zh": "我在学汉字。",
+          "pinyin": "Wǒ zài xué Hànzì.",
+          "es": "Estoy aprendiendo caracteres chinos.",
+          "en": "I am learning Chinese characters.",
+          "origin": "ai",
+          "source": "codex-editorial"
         }
       ]
     },
@@ -2491,6 +2587,14 @@
           "source": "tatoeba",
           "license": "CC BY 2.0 FR",
           "sourceSentenceId": 4061623
+        },
+        {
+          "zh": "妈妈做的饭很好吃。",
+          "pinyin": "Māma zuò de fàn hěn hǎochī.",
+          "es": "La comida que hace mamá es muy rica.",
+          "en": "The food Mom makes is delicious.",
+          "origin": "ai",
+          "source": "codex-editorial"
         }
       ]
     },
@@ -2554,6 +2658,14 @@
           "source": "tatoeba",
           "license": "CC BY 2.0 FR",
           "sourceSentenceId": 346120
+        },
+        {
+          "zh": "你的名字很好听。",
+          "pinyin": "Nǐ de míngzi hěn hǎotīng.",
+          "es": "Tu nombre suena muy bonito.",
+          "en": "Your name sounds lovely.",
+          "origin": "ai",
+          "source": "codex-editorial"
         }
       ]
     },
@@ -2579,6 +2691,14 @@
           "origin": "ai",
           "source": "project-draft",
           "license": null
+        },
+        {
+          "zh": "今天很好玩儿。",
+          "pinyin": "Jīntiān hěn hǎowánr.",
+          "es": "Hoy fue muy divertido.",
+          "en": "Today was a lot of fun.",
+          "origin": "ai",
+          "source": "codex-editorial"
         }
       ]
     },
@@ -2978,6 +3098,14 @@
           "source": "tatoeba",
           "license": "CC BY 2.0 FR",
           "sourceSentenceId": 382434
+        },
+        {
+          "zh": "我家有五口人。",
+          "pinyin": "Wǒ jiā yǒu wǔ kǒu rén.",
+          "es": "En mi casa somos cinco.",
+          "en": "There are five people in my family.",
+          "origin": "ai",
+          "source": "codex-editorial"
         }
       ]
     },
@@ -3077,6 +3205,14 @@
           "source": "tatoeba",
           "license": "CC BY 2.0 FR",
           "sourceSentenceId": 403269
+        },
+        {
+          "zh": "我有三件衣服。",
+          "pinyin": "Wǒ yǒu sān jiàn yīfu.",
+          "es": "Tengo tres prendas.",
+          "en": "I have three pieces of clothing.",
+          "origin": "ai",
+          "source": "codex-editorial"
         }
       ]
     },
@@ -3102,6 +3238,14 @@
           "origin": "ai",
           "source": "project-draft",
           "license": null
+        },
+        {
+          "zh": "你吃饺子吗？",
+          "pinyin": "Nǐ chī jiǎozi ma?",
+          "es": "¿Comes jiaozi?",
+          "en": "Do you eat dumplings?",
+          "origin": "ai",
+          "source": "codex-editorial"
         }
       ]
     },
@@ -3200,6 +3344,14 @@
           "source": "tatoeba",
           "license": "CC BY 2.0 FR",
           "sourceSentenceId": 504406
+        },
+        {
+          "zh": "你今年多大？",
+          "pinyin": "Nǐ jīnnián duō dà?",
+          "es": "¿Cuántos años tienes este año?",
+          "en": "How old are you this year?",
+          "origin": "ai",
+          "source": "codex-editorial"
         }
       ]
     },
@@ -3262,6 +3414,14 @@
           "source": "tatoeba",
           "license": "CC BY 2.0 FR",
           "sourceSentenceId": 5575448
+        },
+        {
+          "zh": "今天是九月九日。",
+          "pinyin": "Jīntiān shì jiǔ yuè jiǔ rì.",
+          "es": "Hoy es 9 de septiembre.",
+          "en": "Today is September 9th.",
+          "origin": "ai",
+          "source": "codex-editorial"
         }
       ]
     },
@@ -3335,6 +3495,14 @@
           "source": "tatoeba",
           "license": "CC BY 2.0 FR",
           "sourceSentenceId": 472411
+        },
+        {
+          "zh": "请开门。",
+          "pinyin": "Qǐng kāi mén.",
+          "es": "Abre la puerta, por favor.",
+          "en": "Please open the door.",
+          "origin": "ai",
+          "source": "codex-editorial"
         }
       ]
     },
@@ -3408,6 +3576,14 @@
           "source": "tatoeba",
           "license": "CC BY 2.0 FR",
           "sourceSentenceId": 5694117
+        },
+        {
+          "zh": "我看书。",
+          "pinyin": "Wǒ kàn shū.",
+          "es": "Leo un libro.",
+          "en": "I read a book.",
+          "origin": "ai",
+          "source": "codex-editorial"
         }
       ]
     },
@@ -3433,6 +3609,14 @@
           "origin": "open_data",
           "source": "gushi",
           "license": "CC BY-SA 4.0"
+        },
+        {
+          "zh": "你去医院看病吗？",
+          "pinyin": "Nǐ qù yīyuàn kànbìng ma?",
+          "es": "¿Vas al hospital a consulta?",
+          "en": "Are you going to the hospital to see a doctor?",
+          "origin": "ai",
+          "source": "codex-editorial"
         }
       ]
     },
@@ -3567,6 +3751,14 @@
           "source": "tatoeba",
           "license": "CC BY 2.0 FR",
           "sourceSentenceId": 2455776
+        },
+        {
+          "zh": "你家有几口人？",
+          "pinyin": "Nǐ jiā yǒu jǐ kǒu rén?",
+          "es": "¿Cuántos son en tu familia?",
+          "en": "How many people are in your family?",
+          "origin": "ai",
+          "source": "codex-editorial"
         }
       ]
     },
@@ -3593,6 +3785,14 @@
           "source": "tatoeba",
           "license": "CC BY 2.0 FR",
           "sourceSentenceId": 433552
+        },
+        {
+          "zh": "这个五块钱。",
+          "pinyin": "Zhège wǔ kuài qián.",
+          "es": "Esto cuesta cinco yuanes.",
+          "en": "This one is five yuan.",
+          "origin": "ai",
+          "source": "codex-editorial"
         }
       ]
     },
@@ -3834,6 +4034,14 @@
           "origin": "ai",
           "source": "codex-editorial",
           "license": null
+        },
+        {
+          "zh": "我的房间是二零五。",
+          "pinyin": "Wǒ de fángjiān shì èr líng wǔ.",
+          "es": "Mi habitación es la 205.",
+          "en": "My room is 205.",
+          "origin": "ai",
+          "source": "codex-editorial"
         }
       ]
     },
@@ -4150,6 +4358,14 @@
           "origin": "open_data",
           "source": "gushi",
           "license": "CC BY-SA 4.0"
+        },
+        {
+          "zh": "他没事。",
+          "pinyin": "Tā méishì.",
+          "es": "Él está bien.",
+          "en": "He is fine.",
+          "origin": "ai",
+          "source": "codex-editorial"
         }
       ]
     },
@@ -4356,6 +4572,14 @@
           "origin": "ai",
           "source": "project-draft",
           "license": null
+        },
+        {
+          "zh": "我中午吃面条儿。",
+          "pinyin": "Wǒ zhōngwǔ chī miàntiáor.",
+          "es": "Al mediodía como fideos.",
+          "en": "I eat noodles at noon.",
+          "origin": "ai",
+          "source": "codex-editorial"
         }
       ]
     },
@@ -4502,6 +4726,14 @@
           "source": "tatoeba",
           "license": "CC BY 2.0 FR",
           "sourceSentenceId": 5112358
+        },
+        {
+          "zh": "你是哪国人？",
+          "pinyin": "Nǐ shì nǎ guó rén?",
+          "es": "¿De qué país eres?",
+          "en": "What country are you from?",
+          "origin": "ai",
+          "source": "codex-editorial"
         }
       ]
     },
@@ -4529,6 +4761,14 @@
           "source": "tatoeba",
           "license": "CC BY 2.0 FR",
           "sourceSentenceId": 659658
+        },
+        {
+          "zh": "你要哪个？",
+          "pinyin": "Nǐ yào nǎge?",
+          "es": "¿Cuál quieres?",
+          "en": "Which one do you want?",
+          "origin": "ai",
+          "source": "codex-editorial"
         }
       ]
     },
@@ -4627,6 +4867,14 @@
           "origin": "ai",
           "source": "project-draft",
           "license": null
+        },
+        {
+          "zh": "哪些是你的？",
+          "pinyin": "Nǎxiē shì nǐ de?",
+          "es": "¿Cuáles son tuyos?",
+          "en": "Which ones are yours?",
+          "origin": "ai",
+          "source": "codex-editorial"
         }
       ]
     },
@@ -4688,6 +4936,14 @@
           "origin": "open_data",
           "source": "gushi",
           "license": "CC BY-SA 4.0"
+        },
+        {
+          "zh": "那边是我家。",
+          "pinyin": "Nàbiān shì wǒ jiā.",
+          "es": "Mi casa está allá.",
+          "en": "My home is over there.",
+          "origin": "ai",
+          "source": "codex-editorial"
         }
       ]
     },
@@ -4749,6 +5005,14 @@
           "origin": "open_data",
           "source": "gushi",
           "license": "CC BY-SA 4.0"
+        },
+        {
+          "zh": "那里有很多人。",
+          "pinyin": "Nàlǐ yǒu hěn duō rén.",
+          "es": "Allí hay mucha gente.",
+          "en": "There are a lot of people there.",
+          "origin": "ai",
+          "source": "codex-editorial"
         }
       ]
     },
@@ -4812,6 +5076,14 @@
           "source": "tatoeba",
           "license": "CC BY 2.0 FR",
           "sourceSentenceId": 5234812
+        },
+        {
+          "zh": "那些是我的书。",
+          "pinyin": "Nàxiē shì wǒ de shū.",
+          "es": "Esos son mis libros.",
+          "en": "Those are my books.",
+          "origin": "ai",
+          "source": "codex-editorial"
         }
       ]
     },
@@ -4875,6 +5147,14 @@
           "source": "tatoeba",
           "license": "CC BY 2.0 FR",
           "sourceSentenceId": 335066
+        },
+        {
+          "zh": "她有一个男朋友。",
+          "pinyin": "Tā yǒu yí ge nánpéngyou.",
+          "es": "Ella tiene novio.",
+          "en": "She has a boyfriend.",
+          "origin": "ai",
+          "source": "codex-editorial"
         }
       ]
     },
@@ -5301,6 +5581,14 @@
           "origin": "ai",
           "source": "project-draft",
           "license": null
+        },
+        {
+          "zh": "这位女士是我的老师。",
+          "pinyin": "Zhè wèi nǚshì shì wǒ de lǎoshī.",
+          "es": "Esta señora es mi profesora.",
+          "en": "This lady is my teacher.",
+          "origin": "ai",
+          "source": "codex-editorial"
         }
       ]
     },
@@ -5363,6 +5651,14 @@
           "origin": "open_data",
           "source": "gushi",
           "license": "CC BY-SA 4.0"
+        },
+        {
+          "zh": "这里的东西很便宜。",
+          "pinyin": "Zhèlǐ de dōngxi hěn piányi.",
+          "es": "Aquí las cosas son baratas.",
+          "en": "Things here are cheap.",
+          "origin": "ai",
+          "source": "codex-editorial"
         }
       ]
     },
@@ -5754,6 +6050,14 @@
           "source": "tatoeba",
           "license": "CC BY 2.0 FR",
           "sourceSentenceId": 336618
+        },
+        {
+          "zh": "我去年去了北京。",
+          "pinyin": "Wǒ qùnián qù le Běijīng.",
+          "es": "El año pasado fui a Pekín.",
+          "en": "I went to Beijing last year.",
+          "origin": "ai",
+          "source": "codex-editorial"
         }
       ]
     },
@@ -6074,6 +6378,14 @@
           "source": "tatoeba",
           "license": "CC BY 2.0 FR",
           "sourceSentenceId": 9992082
+        },
+        {
+          "zh": "你几点上课？",
+          "pinyin": "Nǐ jǐ diǎn shàngkè?",
+          "es": "¿A qué hora tienes clase?",
+          "en": "What time is your class?",
+          "origin": "ai",
+          "source": "codex-editorial"
         }
       ]
     },
@@ -6100,6 +6412,14 @@
           "source": "tatoeba",
           "license": "CC BY 2.0 FR",
           "sourceSentenceId": 6579319
+        },
+        {
+          "zh": "我上午去学校。",
+          "pinyin": "Wǒ shàngwǔ qù xuéxiào.",
+          "es": "Por la mañana voy a la escuela.",
+          "en": "I go to school in the morning.",
+          "origin": "ai",
+          "source": "codex-editorial"
         }
       ]
     },
@@ -6126,6 +6446,14 @@
           "source": "tatoeba",
           "license": "CC BY 2.0 FR",
           "sourceSentenceId": 845978
+        },
+        {
+          "zh": "我明天不上学。",
+          "pinyin": "Wǒ míngtiān bú shàngxué.",
+          "es": "Mañana no voy a la escuela.",
+          "en": "I'm not going to school tomorrow.",
+          "origin": "ai",
+          "source": "codex-editorial"
         }
       ]
     },
@@ -6256,6 +6584,14 @@
           "source": "tatoeba",
           "license": "CC BY 2.0 FR",
           "sourceSentenceId": 982224
+        },
+        {
+          "zh": "你生病了吗？",
+          "pinyin": "Nǐ shēngbìng le ma?",
+          "es": "¿Estás enfermo?",
+          "en": "Are you sick?",
+          "origin": "ai",
+          "source": "codex-editorial"
         }
       ]
     },
@@ -6536,6 +6872,14 @@
           "source": "tatoeba",
           "license": "CC BY 2.0 FR",
           "sourceSentenceId": 5383908
+        },
+        {
+          "zh": "我去书店买书。",
+          "pinyin": "Wǒ qù shūdiàn mǎi shū.",
+          "es": "Voy a la librería a comprar libros.",
+          "en": "I go to the bookstore to buy books.",
+          "origin": "ai",
+          "source": "codex-editorial"
         }
       ]
     },
@@ -6998,6 +7342,14 @@
           "source": "tatoeba",
           "license": "CC BY 2.0 FR",
           "sourceSentenceId": 760585
+        },
+        {
+          "zh": "它们在桌子上。",
+          "pinyin": "Tāmen zài zhuōzi shàng.",
+          "es": "Están sobre la mesa.",
+          "en": "They are on the table.",
+          "origin": "ai",
+          "source": "codex-editorial"
         }
       ]
     },
@@ -7207,6 +7559,14 @@
           "source": "tatoeba",
           "license": "CC BY 2.0 FR",
           "sourceSentenceId": 5248382
+        },
+        {
+          "zh": "我没听见。",
+          "pinyin": "Wǒ méi tīngjiàn.",
+          "es": "No oí.",
+          "en": "I didn't hear it.",
+          "origin": "ai",
+          "source": "codex-editorial"
         }
       ]
     },
@@ -7305,6 +7665,14 @@
           "origin": "open_data",
           "source": "gushi",
           "license": "CC BY-SA 4.0"
+        },
+        {
+          "zh": "外边很冷。",
+          "pinyin": "Wàibian hěn lěng.",
+          "es": "Afuera hace mucho frío.",
+          "en": "It's very cold outside.",
+          "origin": "ai",
+          "source": "codex-editorial"
         }
       ]
     },
@@ -7330,6 +7698,14 @@
           "origin": "ai",
           "source": "project-draft",
           "license": null
+        },
+        {
+          "zh": "孩子们在玩。",
+          "pinyin": "Háizimen zài wán.",
+          "es": "Los niños están jugando.",
+          "en": "The children are playing.",
+          "origin": "ai",
+          "source": "codex-editorial"
         }
       ]
     },
@@ -7765,6 +8141,14 @@
           "source": "tatoeba",
           "license": "CC BY 2.0 FR",
           "sourceSentenceId": 1476736
+        },
+        {
+          "zh": "桌子下有猫。",
+          "pinyin": "Zhuōzi xià yǒu māo.",
+          "es": "Hay un gato debajo de la mesa.",
+          "en": "There is a cat under the table.",
+          "origin": "ai",
+          "source": "codex-editorial"
         }
       ]
     },
@@ -7826,6 +8210,14 @@
           "origin": "ai",
           "source": "project-draft",
           "license": null
+        },
+        {
+          "zh": "你几点下班？",
+          "pinyin": "Nǐ jǐ diǎn xiàbān?",
+          "es": "¿A qué hora sales del trabajo?",
+          "en": "What time do you get off work?",
+          "origin": "ai",
+          "source": "codex-editorial"
         }
       ]
     },
@@ -7851,6 +8243,14 @@
           "origin": "open_data",
           "source": "gushi",
           "license": "CC BY-SA 4.0"
+        },
+        {
+          "zh": "下课了。",
+          "pinyin": "Xiàkè le.",
+          "es": "Se acabó la clase.",
+          "en": "Class is over.",
+          "origin": "ai",
+          "source": "codex-editorial"
         }
       ]
     },
@@ -8055,6 +8455,14 @@
           "origin": "ai",
           "source": "project-draft",
           "license": null
+        },
+        {
+          "zh": "小朋友，你好！",
+          "pinyin": "Xiǎopéngyǒu, nǐ hǎo!",
+          "es": "¡Hola, pequeño!",
+          "en": "Hello, little one!",
+          "origin": "ai",
+          "source": "codex-editorial"
         }
       ]
     },
@@ -8116,6 +8524,14 @@
           "origin": "ai",
           "source": "project-draft",
           "license": null
+        },
+        {
+          "zh": "他在小学工作。",
+          "pinyin": "Tā zài xiǎoxué gōngzuò.",
+          "es": "Trabaja en una primaria.",
+          "en": "He works at a primary school.",
+          "origin": "ai",
+          "source": "codex-editorial"
         }
       ]
     },
@@ -8141,6 +8557,14 @@
           "origin": "ai",
           "source": "project-draft",
           "license": null
+        },
+        {
+          "zh": "这个小学生八岁。",
+          "pinyin": "Zhège xiǎoxuéshēng bā suì.",
+          "es": "Este escolar tiene ocho años.",
+          "en": "This primary school pupil is eight.",
+          "origin": "ai",
+          "source": "codex-editorial"
         }
       ]
     },
@@ -8856,6 +9280,14 @@
           "origin": "ai",
           "source": "project-draft",
           "license": null
+        },
+        {
+          "zh": "水只有一半。",
+          "pinyin": "Shuǐ zhǐ yǒu yíbàn.",
+          "es": "Solo hay la mitad del agua.",
+          "en": "There is only half the water.",
+          "origin": "ai",
+          "source": "codex-editorial"
         }
       ]
     },
@@ -8881,6 +9313,14 @@
           "origin": "ai",
           "source": "project-draft",
           "license": null
+        },
+        {
+          "zh": "请等一下。",
+          "pinyin": "Qǐng děng yíxià.",
+          "es": "Espera un momento, por favor.",
+          "en": "Please wait a moment.",
+          "origin": "ai",
+          "source": "codex-editorial"
         }
       ]
     },
@@ -8942,6 +9382,14 @@
           "origin": "open_data",
           "source": "gushi",
           "license": "CC BY-SA 4.0"
+        },
+        {
+          "zh": "我会写一点儿汉字。",
+          "pinyin": "Wǒ huì xiě yìdiǎnr Hànzì.",
+          "es": "Sé escribir un poco de caracteres.",
+          "en": "I can write a few characters.",
+          "origin": "ai",
+          "source": "codex-editorial"
         }
       ]
     },
@@ -8967,6 +9415,14 @@
           "origin": "ai",
           "source": "project-draft",
           "license": null
+        },
+        {
+          "zh": "我有一些朋友。",
+          "pinyin": "Wǒ yǒu yìxiē péngyou.",
+          "es": "Tengo algunos amigos.",
+          "en": "I have some friends.",
+          "origin": "ai",
+          "source": "codex-editorial"
         }
       ]
     },
@@ -9028,6 +9484,14 @@
           "origin": "ai",
           "source": "project-draft",
           "license": null
+        },
+        {
+          "zh": "有的人会说汉语。",
+          "pinyin": "Yǒude rén huì shuō Hànyǔ.",
+          "es": "Algunas personas hablan chino.",
+          "en": "Some people can speak Chinese.",
+          "origin": "ai",
+          "source": "codex-editorial"
         }
       ]
     },
@@ -9087,6 +9551,14 @@
           "origin": "open_data",
           "source": "gushi",
           "license": "CC BY-SA 4.0"
+        },
+        {
+          "zh": "我有些热。",
+          "pinyin": "Wǒ yǒuxiē rè.",
+          "es": "Tengo algo de calor.",
+          "en": "I'm a bit hot.",
+          "origin": "ai",
+          "source": "codex-editorial"
         }
       ]
     },
@@ -9149,6 +9621,14 @@
           "source": "tatoeba",
           "license": "CC BY 2.0 FR",
           "sourceSentenceId": 3283115
+        },
+        {
+          "zh": "这本书三十元。",
+          "pinyin": "Zhè běn shū sānshí yuán.",
+          "es": "Este libro cuesta treinta yuanes.",
+          "en": "This book costs thirty yuan.",
+          "origin": "ai",
+          "source": "codex-editorial"
         }
       ]
     },
@@ -9570,6 +10050,14 @@
           "origin": "ai",
           "source": "project-draft",
           "license": null
+        },
+        {
+          "zh": "这边有人吗？",
+          "pinyin": "Zhèbiān yǒu rén ma?",
+          "es": "¿Hay alguien por aquí?",
+          "en": "Is anyone over here?",
+          "origin": "ai",
+          "source": "codex-editorial"
         }
       ]
     },
@@ -9961,6 +10449,14 @@
           "origin": "ai",
           "source": "project-draft",
           "license": null
+        },
+        {
+          "zh": "中午你吃什么？",
+          "pinyin": "Zhōngwǔ nǐ chī shénme?",
+          "es": "¿Qué comes al mediodía?",
+          "en": "What do you eat at noon?",
+          "origin": "ai",
+          "source": "codex-editorial"
         }
       ]
     },
@@ -9987,6 +10483,14 @@
           "source": "tatoeba",
           "license": "CC BY 2.0 FR",
           "sourceSentenceId": 349869
+        },
+        {
+          "zh": "他在中学学习。",
+          "pinyin": "Tā zài zhōngxué xuéxí.",
+          "es": "Estudia en secundaria.",
+          "en": "He studies at a middle school.",
+          "origin": "ai",
+          "source": "codex-editorial"
         }
       ]
     },
@@ -10012,6 +10516,14 @@
           "origin": "open_data",
           "source": "gushi",
           "license": "CC BY-SA 4.0"
+        },
+        {
+          "zh": "他的女儿是中学生。",
+          "pinyin": "Tā de nǚ’ér shì zhōngxuéshēng.",
+          "es": "Su hija es estudiante de secundaria.",
+          "en": "His daughter is a middle school student.",
+          "origin": "ai",
+          "source": "codex-editorial"
         }
       ]
     },
@@ -10255,6 +10767,14 @@
           "origin": "open_data",
           "source": "gushi",
           "license": "CC BY-SA 4.0"
+        },
+        {
+          "zh": "谁做饭？",
+          "pinyin": "Shéi zuò fàn?",
+          "es": "¿Quién cocina?",
+          "en": "Who is cooking?",
+          "origin": "ai",
+          "source": "codex-editorial"
         }
       ]
     }
