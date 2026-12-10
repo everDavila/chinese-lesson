@@ -162,6 +162,6 @@ glosa, prohibir envolturas de relleno y correr el script en cada tanda.
 - **Hecho (2026-12-09, §3 HSK 2):** 5 entradas reescritas (地, 起来, 过 guò, 花 «gastar», 可能), 15 frases nuevas con audio (`scripts/corregir-ejemplos-lote3-hsk2.mjs`). Sincronizado en dev y producción. Se evitó 马 y 站 (HSK 3), por eso no están 过马路 ni 他站起来了.
 - **Hecho (2026-12-09, §3 HSK 3):** 16 entradas reescritas (重要, 放心, 认得, 的话, 大小, 西, 东, 马, 才, 得 dé, 会 «reunión», 为, 起, 受, 发, 只 zhǐ), 38 frases nuevas con audio (`scripts/corregir-ejemplos-lote3-hsk3.mjs`). Sincronizado en dev y producción. Con el §3 cerrado, los controles A, B y H dan 0.
 - **Hecho (2026-12-09, §6 HSK 1):** 65 frases libres añadidas (5 entradas compuesto-dependientes: 家, 开, 看, 哪, 下; 60 entradas que tenían 2 frases), ninguna entrada de HSK 1 queda con menos de 3 (`scripts/completar-ejemplos-lote6-hsk1.mjs`). Sincronizado en dev y producción.
-- **Pendiente:** §6 de HSK 2 (70 entradas con <3 y 路, 名, 间, 包) y HSK 3 (233 con <3 y 11 compuesto-dependientes),
-  revisión nativa. Cada frase nueva exige: pinyin, es, en, sync a la base y
+- **Hecho (2026-12-10, §6 HSK 2 y 3):** 428 frases libres añadidas (74 en HSK 2; 354 en HSK 3 en 239 entradas, incluidas las entradas que solo se veían en compuestos: 包, 间, 路, 名; 搬, 办, 差, 急, 记, 米, 起, 扫, 收, 像, 照). Borradores validados con `scripts/validar-frases-nivel.mjs` (nivel por carácter contra HSK 3.0) y guardados en `contenido/borradores/`; aplicadas con `scripts/completar-ejemplos-lote6-hsk2-3.mjs`. Sincronizado en dev y producción.
+- **Pendiente:** §7 (pulido) y revisión nativa. Cada frase nueva exige: pinyin, es, en, sync a la base y
   `node scripts/generar-audios-azure.mjs --aplicar`.
