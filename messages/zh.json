@@ -488,7 +488,9 @@
     "accessSubject": "申请使用认识",
     "accessBody": "您好：\n\n我教中文，想试用认识。\n\n我的学生（水平、线上或线下课）：\n\n我现在用什么准备词汇：\n\n谢谢。",
     "ideaSubject": "关于认识的建议",
-    "ideaBody": "您好：\n\n我在教/学中文，希望认识能……\n"
+    "ideaBody": "您好：\n\n我在教/学中文，希望认识能……\n",
+    "studentAccessSubject": "我想加入认识的测试",
+    "studentAccessBody": "你好：\n\n我在学中文，想试试认识。\n\n我的水平（HSK 或学了多久）：\n\n我跟老师学还是自学？\n\n谢谢。"
   },
   "Credits": {
     "title": "致谢",
@@ -1654,7 +1656,7 @@
     "studentsTitle": "<hl>在句子里</hl>学中文，而不是背单词。",
     "studentsIntro": "每个词都有真实的例句、音频、笔顺和它的故事。你每天练一点，认识会记住你该复习什么。",
     "studentsCta": "开始学习",
-    "studentsNote": "用手机就行，不用安装。",
+    "studentsNote": "封闭测试中：申请加入。用手机就行，不用安装。",
     "sAdv1Title": "句子，不是词表",
     "sAdv1": "每个词配几个当代中国的例句和音频，需要时再看拼音。",
     "sAdv2Title": "替你记住的复习",
@@ -1693,7 +1695,7 @@
     "tAdv3": "下课后自己练习，复习会记住该练什么。",
     "atHome": "在家",
     "atHomeTitle": "课结束了，学习没有。",
-    "atHomeSub": "学生创建账号，按主题练习、玩游戏。没有账号，课堂照样进行。",
+    "atHomeSub": "学生用手机按主题练习、复习、玩游戏。上直播课不需要账号。",
     "switchToStudents": "看看学生看到什么",
     "labTestingSub": "打开试试：它们还可能大改。",
     "labDiscarded": "已放弃的想法",
@@ -1704,6 +1706,14 @@
     "spotlightCta": "去试试",
     "statTesting": "测试中",
     "statGraduated": "已上线",
-    "statDiscarded": "已放弃"
+    "statDiscarded": "已放弃",
+    "betaEyebrow": "封闭测试",
+    "betaTitle": "学生版认识正在封闭测试。",
+    "betaText": "我们正和一小组人测试学习空间。给我们写信，有名额时会通知你。",
+    "betaCta": "发邮件申请加入",
+    "betaEmailHint": "或直接写信到",
+    "betaLab": "先去实验室看看",
+    "betaLogin": "已经收到邀请？登录",
+    "betaBack": "回到首页"
   }
 }

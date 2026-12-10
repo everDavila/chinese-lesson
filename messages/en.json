@@ -488,7 +488,9 @@
     "accessSubject": "I'd like access to Renshi",
     "accessBody": "Hi,\n\nI teach Chinese and I'd like to try Renshi.\n\nWho do I teach? (levels, online or in-person classes):\n\nWhat do I use today to prepare vocabulary?\n\nThanks.",
     "ideaSubject": "An idea for Renshi",
-    "ideaBody": "Hi,\n\nI teach or learn Chinese and I'd like Renshi to…\n"
+    "ideaBody": "Hi,\n\nI teach or learn Chinese and I'd like Renshi to…\n",
+    "studentAccessSubject": "I'd like to join the Renshi beta",
+    "studentAccessBody": "Hi,\n\nI'm learning Chinese and I'd like to try Renshi.\n\nMy level (HSK or how long I've been studying):\n\nDo I study with a teacher or on my own?\n\nThanks."
   },
   "Credits": {
     "title": "Credits",
@@ -1566,7 +1568,7 @@
     "studentsTitle": "Learn Chinese <hl>in sentences,</hl> not in loose words.",
     "studentsIntro": "Every word comes with real sentences, audio, strokes and its story. You practice a little every day; Renshi remembers what you need to review.",
     "studentsCta": "Start studying",
-    "studentsNote": "From your phone, nothing to install.",
+    "studentsNote": "Closed beta: request access. From your phone, nothing to install.",
     "sAdv1Title": "Sentences, not lists",
     "sAdv1": "Every word with several sentences from today's China, audio, and pinyin when you ask for it.",
     "sAdv2Title": "Reviews that remember for you",
@@ -1605,7 +1607,7 @@
     "tAdv3": "After class they practice on their own, with reviews that remember what's due.",
     "atHome": "At home",
     "atHomeTitle": "Class ends. Learning doesn't.",
-    "atHomeSub": "Your students create an account, practice by topic and play. Without an account, the class works just the same.",
+    "atHomeSub": "Your students practice by topic, review and play from their phones. For the live class they don't need an account.",
     "switchToStudents": "See what your student sees",
     "labTestingSub": "Open and try them: they can still change a lot.",
     "labDiscarded": "Discarded ideas",
@@ -1616,6 +1618,14 @@
     "spotlightCta": "Try it",
     "statTesting": "in testing",
     "statGraduated": "in Renshi",
-    "statDiscarded": "discarded"
+    "statDiscarded": "discarded",
+    "betaEyebrow": "Closed beta",
+    "betaTitle": "Renshi for students is in closed beta.",
+    "betaText": "We're testing the study space with a small group. Write to us and we'll let you know when there's a spot for you.",
+    "betaCta": "Request access by email",
+    "betaEmailHint": "Or write to us directly at",
+    "betaLab": "Meanwhile, try the Lab",
+    "betaLogin": "Already invited? Log in",
+    "betaBack": "Back to the home page"
   }
 }
