@@ -31,7 +31,13 @@ for (const n of [1, 2, 3]) {
   if (m) for (const x of m.meanings) glosas.set(x.sourceOrder, x.meaningEs)
 }
 const formas = (h) => h.split(/[/（(）)]/).map((s) => s.trim()).filter(Boolean)
+// Compuestos conocidos: entradas de los ejemplos + todo el vocabulario HSK 3.0 (niveles 1 a 7-9).
+// Antes solo contaban las entradas HSK 1-3 y el control C no veía 接受, 地点, 左右…
 const todas = new Set(ejemplos.flatMap((e) => formas(e.hanzi)))
+for (const f of ['1', '2', '3', '4', '5', '6', '7-9']) {
+  const l = leer(`hsk3-level${f}.json`)
+  if (l) for (const w of l.words) for (const x of formas(w.hanzi)) todas.add(x)
+}
 const sinAcentos = (s) => s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '')
 const vacias = new Set(['para', 'como', 'algo', 'con', 'una', 'uno', 'los', 'las', 'del', 'que', 'por', 'ser', 'estar'])
 

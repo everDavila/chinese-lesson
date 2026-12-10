@@ -2036,3 +2036,31 @@ parte feo dentro de una cápsula). Pendiente en `CardBack` (`dense`); sin tocar 
 - **Verificado.** `tsc`, `eslint` y `test:unit` (242) limpios; build de producción; capturas antes/después mirando cada una.
 - **Sin verificar.** iPhone real (safe-area); que los números del selector cambien de verdad tras practicar (vi salir la petición de refresco, no el cambio en pantalla); el retoque de los .md de Aprende no se re-capturó tras el último build.
 - Capturas: bitacora-capturas/2026-12-10/tanda1/{01-capitulo-arriba,02-capitulo-final,03-estudiar,04-escribir,05-progreso-n7,06-practicar,07-inicio,08-perfil}-{antes,despues}-360.png, 05b-progreso-n7-palabras-despues-360.png, salir-desde-el-selector.png, salir-directo.png.
+
+## 2026-12-10 — Tanda 2 de la auditoría: contenido HSK 1-3 (rama `contenido-hsk1-3-tanda2`)
+
+- **Por qué.** La auditoría integral (`reports/AUDITORIA-INTEGRAL-2026-12-10.md` §6.1–§6.3) encontró entradas que no enseñan la palabra, traducciones rotas, pinyin que contradice `paso-02-tonos` y español de España por registro. GO de Ever, con dos decisiones: 一/不 **con cambio de tono marcado** y español **latino neutro** (conducir y bolígrafo valen; camarero, tarta, billete, afición y «date prisa», no).
+- **Frases** (`scripts/corregir-ejemplos-tanda2.mjs`, 152 operaciones). Entradas sin uso libre reescritas: 接 时 题 打 左 右 地 dì 节 中 后 回 里 雨 出 班 受 日 只 zhī 你好. 对 y 跟 ya no empiezan por la negada. Traducciones del §6.1 (外地人, 搬家, 前年, 汉语/中文, 身体, 一些, 被, 换一下, 路上, 快点, 句子, 游戏, 休假, 遇见, 出口). Las 20 frases por encima del nivel, reescritas. 54 perfectos compuestos pasan a pretérito, y 2 más que encontró el validador nuevo. Si cambia el chino, la frase pasa a `ai/codex-editorial`, sin id de Tatoeba. Resultado: 59 textos chinos nuevos y 38 que desaparecen.
+- **Pinyin** (`scripts/normalizar-pinyin.mjs`, idempotente). Alinea sílaba con carácter; si no cuadra (cifras en el chino, 19 frases), no toca la frase. Cambios:
+  - 184 cambios de tono de 一/不. 一 queda en yī en ordinales, fechas, 星期一/周一, 十一 y al final. 想一想 y 打不到 se escriben en tono neutro, a mano.
+  - 134 tokens pegados separados («Míngtiānjiàn» → «Míngtiān jiàn»), sin partir números, reduplicaciones, A不A ni gentilicios.
+  - 14 apóstrofos (nǚ'ér, kě'ài) y la erhua mal escrita «nǎér» → «nǎr».
+  - Typo de chino: 再检查一边 → 一遍.
+- **Validadores.** `validate-spanish` vigila ahora el perfecto compuesto y el léxico peninsular en los lotes curados (los «sin-curar» son la fuente tal cual). `auditar-ejemplos` usa compuestos HSK 1-9 en el control C.
+  - Antes: A/B/E/F/H 0, C 34 (44 con el control nuevo), 20 frases por encima del nivel.
+  - Después: A/B/E/F/H 0, C 30, 0 frases por encima del nivel.
+  - Las 30 de C son morfemas ligados (们 些 正 总 季 室 园 男 女 店) o falsos positivos (得了, 可笑, 常见).
+  - `test:unit` 242/242.
+- **Glosas** (`scripts/corregir-glosas-tanda2.mjs`): 13 (零, 女, 说话, 鱼, 丈夫, 足球, 矮, 比如, 季节, 球场, 认真, 西方, 饮料). En la base solo toca sentidos `unreviewed` cuyo valor sigue siendo el viejo.
+- **Colecciones** (`scripts/corregir-colecciones-tanda2.mjs`): las 5 notas por función, en español; 得 en Básico 3 › Lección 13 pasa a děi («我得告诉你一件事儿»); se borra la plantilla vacía «Libro de la profesora: salud y cuerpo». La lista sigue en `contenido/colecciones/libro-salud-cuerpo.json`.
+  - **Lo que la auditoría decía y la base no confirma:** 角 y 页 tienen un solo sentido, que ya incluye las dos acepciones; 成 tiene un solo sentido, verbal, también en producción; 点 en «Comer fuera» usa el sentido 1, cuya glosa ya incluye «pedir». No hay sentido «pedir» aparte al que apuntar.
+- **Audios** (`scripts/limpiar-audios-huerfanos.mjs`, nuevo). Un audio es huérfano solo si su texto no aparece en ninguna frase, en ninguna palabra (de ningún nivel) ni en `src/` o `contenido/`. Por eso salen 14 en producción, no los 167 de la auditoría, que contaba solo HSK 1-3.
+  - Dev: 59 generados y 11 borrados.
+  - Producción: 59 generados y 14 borrados. Ya no falta audio para ningún texto de HSK 1-3 (los 428 «faltantes» de la auditoría ya estaban hechos).
+- **Orden aplicado.** JSON → hanzi-dev (sync de frases, glosas, colecciones, audios, huérfanos) → app local contra dev → respaldo de producción (`backups/supabase-2026-12-10T1340.json`) → producción, en el mismo orden. Una segunda pasada en las dos bases da 0 cambios.
+- **Verificado en la app (dev).** Las fichas de 接, 时 y 跟 muestran la frase nueva en primer lugar, y el audio pedido es el mp3 de Azure con el hash del texto nuevo.
+- **Sin verificar.**
+  - Producción en pantalla: la sesión guardada de producción caducó. La base sí está comprobada por script.
+  - Nadie ha oído los 59 audios nuevos.
+  - Las frases nuevas y el pinyin no los ha revisado un nativo.
+- Capturas: bitacora-capturas/2026-12-10/tanda2/01-jie-despues.png, 02-shi-despues.png, 03-gen-despues.png. Captura pendiente: el «antes» de esas fichas, porque producción ya no tiene sesión de alumno y dev ya estaba actualizado. El estado anterior está en el diff de `contenido/ejemplos-hsk*-curados-codex.json`.
