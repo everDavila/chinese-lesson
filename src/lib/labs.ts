@@ -156,7 +156,8 @@ const REGISTRY: Lab[] = [
 /**
  * Ideas descartadas, a la vista por si alguien les da la vuelta. Cada una sale de un descarte
  * documentado (docs/PANEL-ALUMNO-IDEAS.md, IDEA.md); el título y el motivo van en
- * messages/*.json → Lab.discarded.<slug>. No tienen página: invitan a proponer cómo rescatarlas.
+ * messages/*.json → Lab.discarded.<slug>. No tienen página propia: se listan en /lab, cada una
+ * con su ancla (#descartada-<slug>) y un correo para proponer cómo rescatarla.
  */
 export const DISCARDED: { slug: string; date: string }[] = [
   { slug: "historias", date: "2026-11-14" },

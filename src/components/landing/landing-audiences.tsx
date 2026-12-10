@@ -1,9 +1,10 @@
 "use client";
 
 import Image from "next/image";
+import { useState } from "react";
 import { useSearchParams } from "next/navigation";
 import { useLocale, useTranslations } from "next-intl";
-import { Archive, ArrowRight, BookOpen, CheckCircle2, FlaskConical, Gamepad2, GraduationCap, Layers, Lightbulb, Play, Presentation, Radio } from "lucide-react";
+import { Archive, ArrowRight, BookOpen, CheckCircle2, FlaskConical, Gamepad2, GraduationCap, Layers, Lightbulb, Mail, Play, Presentation, Radio, Volume2 } from "lucide-react";
 import { Seal } from "@/components/juegos/seal";
 import {
   CatalogPreview,
@@ -24,6 +25,7 @@ import { ThemeToggle } from "@/components/theme-toggle";
 import { Link, usePathname, useRouter } from "@/i18n/navigation";
 import { DISCARDED, LABS } from "@/lib/labs";
 import type { LessonItem, NoteTerm } from "@/lib/lesson-types";
+import { speakChinese } from "@/lib/speech";
 import { studentLabels } from "@/lib/student-labels";
 import { cn } from "@/lib/utils";
 
@@ -77,7 +79,7 @@ function LandingHeader() {
         <a href="#como-funciona" className="hidden rounded-md px-2 py-1 hover:bg-muted md:inline">{t("howItWorks")}</a>
         <Link href="/login" className="rounded-lg border border-border px-3 py-1.5 whitespace-nowrap hover:bg-muted">{t("login")}</Link>
         <ThemeToggle />
-        <LanguageSwitcher />
+        <LanguageSwitcher compact />
       </nav>
     </header>
   );
@@ -85,28 +87,31 @@ function LandingHeader() {
 
 // Los tres botones que cambian la portada entera: estudiantes, profesores y Laboratorio. Son
 // botones con aria-pressed (no pestañas): cada uno cambia la página, no un panel.
+// En móvil van sin icono y con la etiqueta corta («Estudiantes», sin «Para»): caben en una línea.
 const AUDIENCES = [
-  { key: "students", label: "forStudents", Icon: GraduationCap },
-  { key: "teachers", label: "forTeachers", Icon: Presentation },
-  { key: "lab", label: "forLab", Icon: FlaskConical },
+  { key: "students", label: "forStudents", short: "forStudentsShort", Icon: GraduationCap },
+  { key: "teachers", label: "forTeachers", short: "forTeachersShort", Icon: Presentation },
+  { key: "lab", label: "forLab", short: "forLabShort", Icon: FlaskConical },
 ] as const;
 
 function AudienceButtons({ audience, choose }: { audience: Audience; choose: (a: Audience) => void }) {
   const t = useTranslations("LabLanding");
   return (
-    <div role="group" aria-label={t("audienceLabel")} className="grid w-full max-w-xl grid-cols-3 gap-1.5 rounded-2xl border border-border bg-card p-1.5">
-      {AUDIENCES.map(({ key, label, Icon }) => (
+    <div role="group" aria-label={t("audienceLabel")} className="grid w-full max-w-xl grid-cols-3 gap-1 rounded-2xl border border-border bg-card p-1 sm:gap-1.5 sm:p-1.5">
+      {AUDIENCES.map(({ key, label, short, Icon }) => (
         <button
           key={key}
           type="button"
           aria-pressed={audience === key}
           onClick={() => choose(key)}
           className={cn(
-            "flex min-h-12 flex-col items-center justify-center gap-1 rounded-xl px-2 py-2 text-sm leading-tight font-medium transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none sm:flex-row sm:gap-2 sm:text-base",
+            "flex min-h-11 items-center justify-center gap-2 rounded-xl px-1.5 py-2 text-sm leading-tight font-medium whitespace-nowrap transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none sm:min-h-12 sm:px-2 sm:text-base",
             audience === key ? "bg-primary text-primary-foreground shadow-sm" : "text-muted-foreground hover:bg-muted",
           )}
         >
-          <Icon className="size-5 shrink-0" aria-hidden /> {t(label)}
+          <Icon className="hidden size-5 shrink-0 sm:block" aria-hidden />
+          <span className="sm:hidden">{t(short)}</span>
+          <span className="hidden sm:inline">{t(label)}</span>
         </button>
       ))}
     </div>
@@ -127,21 +132,49 @@ function Advantages({ items }: { items: { title: string; text: string }[] }) {
   );
 }
 
-function Hero({ item, title, intro, children }: { item: LessonItem | null; title: React.ReactNode; intro: string; children: React.ReactNode }) {
+// Tres accesos a las secciones de abajo (01 Aprende, 02 Practica, 03 Juega): en vez de repetir la
+// introducción, cada tarjeta dice qué hay en la sección y lleva a ella.
+function SectionLinks({ items }: { items: { n: string; label: string; title: string; href: string }[] }) {
   return (
-    <section className="mx-auto grid w-full max-w-6xl items-start gap-10 px-4 pt-6 pb-12 sm:px-6 lg:grid-cols-[1.2fr_1fr] lg:pt-8">
-      <div className="flex flex-col gap-6">
-        <h1 className="font-hanzi text-[clamp(2.25rem,4vw,3.25rem)] leading-[1.1] font-semibold">{title}</h1>
-        <p className="max-w-xl text-lg text-muted-foreground">{intro}</p>
+    <ul className="mx-auto grid w-full max-w-6xl gap-2 px-4 pb-12 sm:grid-cols-3 sm:gap-3 sm:px-6 sm:pb-14">
+      {items.map((a) => (
+        <li key={a.n}>
+          <a
+            href={a.href}
+            className="group flex h-full items-center gap-3 rounded-2xl border border-border bg-card px-4 py-3 transition-colors hover:border-keyword-text hover:bg-muted focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none sm:py-4"
+          >
+            <span className="flex min-w-0 flex-1 flex-col gap-0.5">
+              <span className="text-xs font-medium tracking-widest text-muted-foreground uppercase">
+                {a.n} · {a.label}
+              </span>
+              <span className="font-medium">{a.title}</span>
+            </span>
+            <ArrowRight className="size-4 shrink-0 text-keyword-text transition-transform group-hover:translate-x-0.5" aria-hidden />
+          </a>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+// `aside` sustituye a la palabra trazada de la columna derecha (la vista de estudiantes pone la tarjeta con frases).
+function Hero({ item, title, intro, aside, children }: { item: LessonItem | null; title: React.ReactNode; intro: string; aside?: React.ReactNode; children: React.ReactNode }) {
+  return (
+    <section className="mx-auto grid w-full max-w-6xl items-start gap-8 px-4 pt-5 pb-10 sm:gap-10 sm:px-6 sm:pt-6 sm:pb-12 lg:grid-cols-[1.2fr_1fr] lg:pt-8">
+      <div className="flex flex-col gap-5 sm:gap-6">
+        <h1 className="font-hanzi text-[clamp(2rem,4vw,3.25rem)] leading-[1.1] font-semibold">{title}</h1>
+        <p className="max-w-xl text-base text-muted-foreground sm:text-lg">{intro}</p>
         {children}
       </div>
-      {item && <TracedWord item={item} />}
+      {aside ?? (item && <TracedWord item={item} />)}
     </section>
   );
 }
 
 // La palabra en contexto: frases y notas de la Lección de ejemplo (igual que la portada actual).
-function WordInContext({ item, noteTerms, label }: { item: LessonItem; noteTerms?: Record<string, NoteTerm>; label: { sentences: string; foot: string } }) {
+// `skip`: frases que ya se vieron más arriba (la tarjeta del hero muestra las dos primeras). Se
+// muestran las que quedan; solo si no queda ninguna se vuelve a empezar.
+function WordInContext({ item, noteTerms, label, skip = 0 }: { item: LessonItem; noteTerms?: Record<string, NoteTerm>; label: { sentences: string; foot: string }; skip?: number }) {
   const t = useTranslations("Landing");
   const lang = useContentLanguage();
   const labels = studentLabels(lang);
@@ -151,7 +184,7 @@ function WordInContext({ item, noteTerms, label }: { item: LessonItem; noteTerms
       <div className="rounded-2xl border border-border bg-card p-5">
         <p className="mb-2 text-sm font-medium">{label.sentences}</p>
         <ol>
-          {sense.sentences.slice(0, 3).map((s, i) => (
+          {(sense.sentences.length > skip ? sense.sentences.slice(skip) : sense.sentences).slice(0, 3).map((s, i) => (
             <SentencePreview key={i} index={i} sentence={s} keyword={item.word.hanzi} />
           ))}
         </ol>
@@ -192,28 +225,77 @@ function Motto({ children }: { children: React.ReactNode }) {
 
 /* ───────────── Para estudiantes ───────────── */
 
+// El ejemplo del hero: una palabra con dos de sus frases, para que la primera pantalla cumpla
+// el titular («en frases, no en palabras sueltas»). Usa 认识, de la Lección de ejemplo, que sí
+// trae frases (las palabras de hero-words.ts no). Pinyin y traducción se muestran u ocultan
+// para las dos frases a la vez.
+function HeroWordCard({ item }: { item: LessonItem }) {
+  const t = useTranslations("LabLanding");
+  const lang = useContentLanguage();
+  const labels = studentLabels(lang);
+  const sense = item.word.senses[item.senseIndex];
+  const [pinyin, setPinyin] = useState(false);
+  const [translation, setTranslation] = useState(true);
+  const chip =
+    "rounded-full border border-border px-2.5 py-1 text-xs text-muted-foreground transition-colors hover:bg-muted aria-pressed:border-keyword-text aria-pressed:text-keyword-text";
+  return (
+    <div className="flex w-full flex-col gap-4 rounded-2xl border border-border bg-card p-4 shadow-sm sm:p-5">
+      <div className="flex items-center justify-between gap-2">
+        <p className="text-xs font-medium tracking-widest text-muted-foreground uppercase">{t("heroExample")}</p>
+        <div className="flex shrink-0 gap-1.5">
+          <button type="button" aria-pressed={pinyin} onClick={() => setPinyin((v) => !v)} className={chip}>
+            {t("heroPinyin")}
+          </button>
+          <button type="button" aria-pressed={translation} onClick={() => setTranslation((v) => !v)} className={chip}>
+            {t("heroTranslation")}
+          </button>
+        </div>
+      </div>
+      <TracedWord item={item} cellClassName="size-[min(32vw,9.5rem)]" />
+      <ol className="flex flex-col border-t border-border">
+        {sense.sentences.slice(0, 2).map((s, i) => (
+          <li key={i} className="flex items-start gap-3 border-b border-border py-3 last:border-b-0 last:pb-0">
+            <div className="min-w-0 flex-1">
+              <p lang="zh-Hans" className="font-hanzi text-xl">
+                <Highlighted text={s.zh} keyword={item.word.hanzi} />
+              </p>
+              {pinyin && <p lang="zh-Latn" className="text-sm text-muted-foreground">{s.pinyin}</p>}
+              {translation && <p className="text-sm text-muted-foreground">{s[lang] || s.es}</p>}
+            </div>
+            <button type="button" aria-label={labels.listenSentence} onClick={() => speakChinese(s.zh)} className="shrink-0 rounded-md border border-border p-1.5 hover:bg-muted">
+              <Volume2 className="size-4" />
+            </button>
+          </li>
+        ))}
+      </ol>
+    </div>
+  );
+}
+
 function StudentsLanding({ item, heroItem, noteTerms, choose }: Props & { heroItem: LessonItem | null; choose: (a: Audience) => void }) {
   const t = useTranslations("LabLanding");
   const hl = (chunks: React.ReactNode) => <span className="text-keyword-text">{chunks}</span>;
   return (
     <>
-      <Hero item={heroItem} title={t.rich("studentsTitle", { hl })} intro={t("studentsIntro")}>
-        <div className="flex flex-wrap items-center gap-5">
-          <Link href="/alfa" className={cta}>
-            {t("studentsCta")} <ArrowRight className="size-4" />
+      <Hero item={heroItem} title={t.rich("studentsTitle", { hl })} intro={t("studentsIntro")} aside={item && <HeroWordCard item={item} />}>
+        {/* El botón lleva a /alfa (pedir acceso por correo): dice eso, y el aviso de alfa va pegado a él. */}
+        {/* En móvil: botón, aviso y «Cómo funciona», en ese orden; desde sm, botón y enlace en una fila. */}
+        <div className="flex flex-wrap items-center gap-x-5 gap-y-3">
+          <Link href="/alfa" className={cn(cta, "order-1 w-full sm:w-auto")}>
+            <Mail className="size-4" aria-hidden /> {t("studentsCta")}
           </Link>
-          <a href="#como-funciona" className="inline-flex items-center gap-1 font-medium text-keyword-text underline-offset-4 hover:underline">
+          <p className="order-2 basis-full text-center text-sm text-muted-foreground sm:order-3 sm:text-left">{t("studentsNote")}</p>
+          <a href="#como-funciona" className="order-3 mx-auto inline-flex items-center gap-1 py-1 font-medium text-keyword-text underline-offset-4 hover:underline sm:order-2 sm:mx-0">
             {t("howItWorks")} <ArrowRight className="size-4" />
           </a>
         </div>
-        <p className="text-sm text-muted-foreground">{t("studentsNote")}</p>
       </Hero>
 
-      <Advantages
+      <SectionLinks
         items={[
-          { title: t("sAdv1Title"), text: t("sAdv1") },
-          { title: t("sAdv2Title"), text: t("sAdv2") },
-          { title: t("sAdv3Title"), text: t("sAdv3") },
+          { n: "01", label: t("learn"), title: t("sAdv1Title"), href: "#como-funciona" },
+          { n: "02", label: t("practice"), title: t("sAdv2Title"), href: "#practica" },
+          { n: "03", label: t("play"), title: t("sAdv3Title"), href: "#juega" },
         ]}
       />
 
@@ -225,12 +307,12 @@ function StudentsLanding({ item, heroItem, noteTerms, choose }: Props & { heroIt
             <h2 className={h2}>{t("learnTitle")}</h2>
             <p className="max-w-2xl text-muted-foreground">{t("learnSub")}</p>
           </div>
-          {item && <WordInContext item={item} noteTerms={noteTerms} label={{ sentences: t("learnSentences"), foot: t("learnFoot") }} />}
+          {item && <WordInContext item={item} noteTerms={noteTerms} skip={2} label={{ sentences: t("learnSentences"), foot: t("learnFoot") }} />}
         </div>
       </section>
 
       {/* 02 · Practica */}
-      <section className="mx-auto grid w-full max-w-6xl items-center gap-10 px-4 py-16 sm:px-6 lg:grid-cols-[1fr_1fr]">
+      <section id="practica" className="mx-auto grid scroll-mt-16 w-full max-w-6xl items-center gap-10 px-4 py-16 sm:px-6 lg:grid-cols-[1fr_1fr]">
         <div className="flex flex-col gap-4">
           <Eyebrow n="02">{t("practice")}</Eyebrow>
           <h2 className={h2}>
@@ -244,7 +326,7 @@ function StudentsLanding({ item, heroItem, noteTerms, choose }: Props & { heroIt
       </section>
 
       {/* 03 · Juega */}
-      <section className="border-y border-border bg-card/50">
+      <section id="juega" className="scroll-mt-16 border-y border-border bg-card/50">
         <div className="mx-auto w-full max-w-6xl px-4 py-16 sm:px-6">
           <div className="flex flex-col gap-4">
             <Eyebrow n="03">{t("play")}</Eyebrow>
@@ -257,7 +339,7 @@ function StudentsLanding({ item, heroItem, noteTerms, choose }: Props & { heroIt
 
       <Motto>
         <Link href="/alfa" className={cn(cta, "mt-6")}>
-          {t("studentsCta")} <ArrowRight className="size-4" />
+          <Mail className="size-4" aria-hidden /> {t("studentsCta")}
         </Link>
         <button type="button" onClick={() => choose("teachers")} className="text-sm text-keyword-text underline-offset-4 hover:underline">
           {t("switchToTeachers")}
@@ -352,7 +434,7 @@ function LabLanding({ choose }: { choose: (a: Audience) => void }) {
         {DISCARDED.map((d) => (
           <LabCard
             key={d.slug}
-            href="/lab#ideas"
+            href={`/lab#descartada-${d.slug}`}
             kind="discarded"
             tag={t("discardedTag", { date: fmtDate(d.date) })}
             title={tl(`discarded.${d.slug}.title`)}
