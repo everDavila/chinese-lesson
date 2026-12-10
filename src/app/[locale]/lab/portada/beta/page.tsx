@@ -7,8 +7,8 @@ import { CONTACT, mailto } from "@/lib/contact";
 
 // Maqueta: adónde lleva «Empieza a estudiar» mientras el espacio del alumno está en beta
 // cerrada (pedido de Ever, 2026-12-10). Hoy /login no deja crear cuenta, así que el alumno pide
-// acceso por correo a renshi@davila.uno, con asunto y preguntas ya escritos. Xiaomo saluda
-// (bienvenida, uso permitido), quieto. El estilo del botón va escrito aquí: `cta` vive en un
+// acceso por correo a renshi@davila.uno, con asunto y preguntas ya escritos. Xiaomo estudiando
+// (la pantalla es del estudio; bienvenida, uso permitido), quieto, grande. El estilo del botón va escrito aquí: `cta` vive en un
 // módulo de cliente y, importado desde el servidor, no llega como texto.
 export const metadata: Metadata = {
   title: "Beta cerrada · piloto · Renshi",
@@ -22,7 +22,7 @@ export default async function Page({ params }: PageProps<"/[locale]/lab/portada/
   const tc = await getTranslations("Contact");
   return (
     <main className="mx-auto flex w-full max-w-xl flex-1 flex-col items-center gap-6 px-4 py-12 text-center sm:py-16">
-      <Xiaomo expression="greeting" size={128} />
+      <Xiaomo expression="studying" size={208} eager />
       <p className="text-xs font-medium tracking-widest text-muted-foreground uppercase">{t("betaEyebrow")}</p>
       <h1 className="font-hanzi text-[clamp(2rem,6vw,2.75rem)] leading-tight font-semibold">{t("betaTitle")}</h1>
       <p className="text-lg text-muted-foreground">{t("betaText")}</p>
