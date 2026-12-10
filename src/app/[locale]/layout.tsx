@@ -77,7 +77,7 @@ export default async function RootLayout({ children, params }: LayoutProps<"/[lo
       <body className="min-h-full flex flex-col">
         <NextIntlClientProvider>
           {/* Claro por defecto; el botón de tema de cada cabecera cambia a oscuro. */}
-          <ThemeProvider attribute="class" defaultTheme="light" enableSystem enableColorScheme={false}>
+          <ThemeProvider attribute="class" defaultTheme="system" enableSystem enableColorScheme={false}>
             {children}
             <RegisterSW />
             <OutboxSync />

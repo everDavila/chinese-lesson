@@ -5,8 +5,8 @@ import { useTheme } from "next-themes";
 import { Moon, Sun } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
-// Claro por defecto (layout); este botón cambia a oscuro y next-themes lo
-// recuerda. Va en todas las cabeceras: portada, área docente, admin y clase.
+// Por defecto sigue el tema del dispositivo (layout, decisión del 2026-12-10); este botón
+// alterna claro y oscuro y next-themes recuerda la elección. Va en todas las cabeceras: portada, área docente, admin y clase.
 export function ThemeToggle({ size = "icon" }: { size?: "icon" | "icon-lg" }) {
   const t = useTranslations("Common");
   const { resolvedTheme, setTheme } = useTheme();
