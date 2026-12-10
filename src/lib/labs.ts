@@ -23,6 +23,12 @@ export type Lab = {
 // Textos en messages/*.json → Lab.items.<slug>.{title,summary,history}.
 const REGISTRY: Lab[] = [
   {
+    slug: "portada",
+    history: [
+      { date: "2026-12-10", id: "start" },
+    ],
+  },
+  {
     // Rediseño de Cazador de tonos. Las cuatro primeras entradas son de la MAQUETA (sin código);
     // «piloto» es el primer juego programado.
     slug: "la-radio",

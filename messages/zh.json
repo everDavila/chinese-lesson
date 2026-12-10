@@ -865,6 +865,13 @@
           "greetingEnter": "重新进入",
           "greetingClear": "清除标记"
         }
+      },
+      "portada": {
+        "title": "面向学生和老师的首页",
+        "summary": "公开首页的样稿：顶部三个按钮——学生、老师和实验室。每个按钮切换整个页面；默认显示学生版。",
+        "history": {
+          "start": "第一版样稿：学生首页（学习、练习、游戏）、老师首页（现在的首页及其优点），实验室作为第三个按钮。正式首页在批准前保持不变。"
+        }
       }
     },
     "frasesStep1": "打开示例课，翻到卡片背面（空格键）。",
@@ -1611,5 +1618,56 @@
     "bookmarkOn": "取消收藏",
     "bookmarkOff": "收藏",
     "howItsBuilt": "字形构成"
+  },
+  "LabLanding": {
+    "audienceLabel": "首页显示给",
+    "forStudents": "学生",
+    "forTeachers": "老师",
+    "forLab": "实验室",
+    "howItWorks": "怎么用",
+    "studentsTitle": "<hl>在句子里</hl>学中文，而不是背单词。",
+    "studentsIntro": "每个词都有真实的例句、音频、笔顺和它的故事。你每天练一点，认识会记住你该复习什么。",
+    "studentsCta": "开始学习",
+    "studentsNote": "用手机就行，不用安装。",
+    "sAdv1Title": "句子，不是词表",
+    "sAdv1": "每个词配几个当代中国的例句和音频，需要时再看拼音。",
+    "sAdv2Title": "替你记住的复习",
+    "sAdv2": "间隔重复：给你看快忘的，而不是已经会的。",
+    "sAdv3Title": "耳朵和手",
+    "sAdv3": "用手指写笔画，在游戏里练声调。",
+    "learn": "学习",
+    "learnTitle": "一个词，和它周围的一切。",
+    "learnSub": "当代的例句、词典不讲的细微差别，还有汉字的来历。",
+    "learnSentences": "语境中的句子",
+    "learnFoot": "点喇叭听句子；需要时再看拼音和翻译。",
+    "practice": "练习",
+    "practiceTitle1": "每天一点点。",
+    "practiceTitle2": "认识记得该练什么。",
+    "practiceSub": "复习、书写、听力、配对。连续天数、每日目标和各 HSK 级别的进度一目了然。",
+    "play": "游戏",
+    "playTitle": "玩也算学。",
+    "playSub": "每个游戏都有自己的故事，练耳朵也练手；掌握主题就能集齐徽章。",
+    "cazadorShort": "听一个字，抓住它的声调。",
+    "ensamblaShort": "把汉字的部件放到位。准备中。",
+    "badgesSub": "掌握一个主题或连续练习都能得到徽章。",
+    "labTitle": "<hl>抢先</hl>试用新功能。",
+    "labSub": "我们在实验室里边做边发布游戏和练习。来试试，告诉我们哪个最吸引你：好用的会进入认识。",
+    "labCta": "进入实验室",
+    "labIdea": "提个想法",
+    "labTesting": "正在测试",
+    "labGraduated": "已进入认识",
+    "labGraduatedSub": "它们从这里的试点开始，现在已是应用的一部分。",
+    "switchToStudentsShort": "看学生版认识",
+    "switchToTeachers": "你教中文吗？看老师版认识",
+    "tAdv1Title": "不用做卡片",
+    "tAdv1": "从 HSK 或课本里选词；例句、音频和笔顺都已准备好。",
+    "tAdv2Title": "全班都参与",
+    "tAdv2": "学生用手机投票和书写，你实时看到结果。",
+    "tAdv3Title": "回家继续学",
+    "tAdv3": "下课后自己练习，复习会记住该练什么。",
+    "atHome": "在家",
+    "atHomeTitle": "课结束了，学习没有。",
+    "atHomeSub": "学生创建账号，按主题练习、玩游戏。没有账号，课堂照样进行。",
+    "switchToStudents": "看看学生看到什么"
   }
 }

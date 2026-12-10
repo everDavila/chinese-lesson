@@ -130,6 +130,7 @@ carpeta sí permite pisarse archivos, dependencias y cambios de rama.
 
 | Agente | Rama | Carpeta | Puerto | Tarea | Estado (fecha) |
 |---|---|---|---|---|---|
+| Claude Code | `portada-estudiantes` | `claude-code-chinese-lesson-portada-estudiantes` | 3092 | Maqueta `/lab/portada`: tres botones (Para estudiantes · Para profesores · Laboratorio) que cambian la portada entera; estudiantes por defecto | Maqueta hecha y commiteada en la rama, sin subir (2026-12-10). Falta el GO de Ever para pasarla a la portada real (`/`) |
 | Codex | `ux-voto-alumno` | `codex-chinese-lesson-ux-voto-alumno` | — | Rediseño de la votación del alumno (4 commits: responder sin interrupciones, nota HSK ocultada, verde al confirmar) con `design-qa.md` y capturas | No integrar (2026-11-20): Ever la revisa en pantalla antes de decidir; integrarla exige portar el diseño al componente actual (2026-10-17 ya chocaba con el aviso de conexión) |
 | Codex | `landing-publica` | — | 3006 | Portada pública de Renshi basada en la propuesta visual elegida, con una sección 3 menos densa | En construcción desde `master` (2026-10-18) |
 | Codex | `rediseno-tarjeta-profesor` | `codex-chinese-lesson-rediseno-tarjeta-profesor` | 3009 | Rediseño visual del reverso en modo profesor: cabecera palabra/composición, ejemplos con frase maestra y panel docente; comprensión del grupo solo con votos | Integrado a `master` (2026-10-20): suite visual y recorridos en verde. Pendiente de Ever: barra que se oculta a los 3 s y «frase maestra» = primera frase |

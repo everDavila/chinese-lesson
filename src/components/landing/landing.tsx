@@ -24,17 +24,17 @@ import { cn } from "@/lib/utils";
 
 // Botón principal de la portada: token primary de la identidad (rojo sello en
 // claro, dorado en oscuro).
-const cta =
+export const cta =
   "inline-flex items-center justify-center gap-2 rounded-lg bg-primary px-5 py-3 font-medium text-primary-foreground shadow-sm transition-colors hover:bg-primary/85 focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none";
-const h2 = "font-hanzi text-[clamp(1.875rem,3.4vw,2.75rem)] leading-tight font-semibold";
+export const h2 = "font-hanzi text-[clamp(1.875rem,3.4vw,2.75rem)] leading-tight font-semibold";
 
 /** Idioma del contenido según la interfaz: español en español; inglés en las demás. */
-function useContentLanguage(): ContentLanguage {
+export function useContentLanguage(): ContentLanguage {
   return useLocale() === "es" ? "es" : "en";
 }
-const pick = (text: Bilingual, lang: ContentLanguage) => text[lang] || text.es || text.en;
+export const pick = (text: Bilingual, lang: ContentLanguage) => text[lang] || text.es || text.en;
 
-function Eyebrow({ n, children }: { n: string; children: React.ReactNode }) {
+export function Eyebrow({ n, children }: { n: string; children: React.ReactNode }) {
   return (
     <p className="flex items-center gap-3 text-xs font-medium tracking-widest text-muted-foreground uppercase">
       {n} / {children}
@@ -192,7 +192,7 @@ export function Landing({ item, noteTerms }: { item: LessonItem | null; noteTerm
 
 // Texto largo cortado a dos líneas, con «Ver más» si no cabe (la nota
 // cultural): el contenido no se recorta, solo se pliega.
-function ClampedText({ children }: { children: React.ReactNode }) {
+export function ClampedText({ children }: { children: React.ReactNode }) {
   const t = useTranslations("Landing");
   const ref = useRef<HTMLParagraphElement>(null);
   const [open, setOpen] = useState(false);
@@ -218,7 +218,7 @@ function ClampedText({ children }: { children: React.ReactNode }) {
 
 // La palabra en su cuadrícula, dibujándose con tinta china; con su pinyin,
 // audio y significado debajo.
-function TracedWord({ item }: { item: LessonItem }) {
+export function TracedWord({ item }: { item: LessonItem }) {
   const t = useTranslations("Landing");
   const lang = useContentLanguage();
   const labels = studentLabels(lang);
@@ -256,7 +256,7 @@ function TracedWord({ item }: { item: LessonItem }) {
 }
 
 // Una frase como en la tarjeta: audio, pinyin y traducción a demanda.
-function SentencePreview({ sentence, keyword, index }: { sentence: Sentence; keyword: string; index: number }) {
+export function SentencePreview({ sentence, keyword, index }: { sentence: Sentence; keyword: string; index: number }) {
   const lang = useContentLanguage();
   const labels = studentLabels(lang);
   const [pinyin, setPinyin] = useState(false);
@@ -293,7 +293,7 @@ const PREVIEW_ROWS = [
   { hanzi: "认识", pinyin: "rènshi", meaning: "rowRenshi" },
 ] as const;
 
-function CatalogPreview() {
+export function CatalogPreview() {
   const t = useTranslations("Landing");
   const [checked, setChecked] = useState<Set<number>>(new Set([0, 2]));
   const toggle = (i: number, on: boolean) =>
@@ -342,7 +342,7 @@ function CatalogPreview() {
 // que /v, en el idioma de la interfaz); se puede tocar.
 const EMOJI = ["😕", "😣", "🙂", "😎"];
 
-function PhonePreview({ item }: { item: LessonItem }) {
+export function PhonePreview({ item }: { item: LessonItem }) {
   const t = useTranslations("Landing");
   const tv = useTranslations("Vote");
   const ratings = tv.raw("ratings") as string[];
@@ -391,7 +391,7 @@ const EXERCISES = [
   { key: "exListen", Icon: Headphones },
 ] as const;
 
-function StudyPreview() {
+export function StudyPreview() {
   const t = useTranslations("Landing");
   const R = 26;
   const C = 2 * Math.PI * R;

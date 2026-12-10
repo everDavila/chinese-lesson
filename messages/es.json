@@ -865,6 +865,13 @@
           "greetingEnter": "Volver a entrar",
           "greetingClear": "Borrar marcas"
         }
+      },
+      "portada": {
+        "title": "Portada para estudiantes y profesores",
+        "summary": "Maqueta de la portada pública con tres botones arriba: Para estudiantes, Para profesores y Laboratorio. Cada uno cambia la página entera; la de estudiantes sale por defecto.",
+        "history": {
+          "start": "Primera maqueta: la portada de estudiantes (aprende, practica, juega), la de profesores (la portada actual, con sus ventajas) y el Laboratorio como tercer botón. La portada real no cambia hasta el GO."
+        }
       }
     },
     "frasesStep1": "Abre la clase de ejemplo y gira la tarjeta (Espacio).",
@@ -1523,5 +1530,56 @@
     "bookmarkOn": "Quitar de favoritas",
     "bookmarkOff": "Guardar como favorita",
     "howItsBuilt": "Cómo se forma"
+  },
+  "LabLanding": {
+    "audienceLabel": "Ver la portada para",
+    "forStudents": "Para estudiantes",
+    "forTeachers": "Para profesores",
+    "forLab": "Laboratorio",
+    "howItWorks": "Cómo funciona",
+    "studentsTitle": "Aprende chino <hl>en frases,</hl> no en palabras sueltas.",
+    "studentsIntro": "Cada palabra llega con frases reales, audio, trazos y su historia. Tú practicas un poco cada día; Renshi recuerda qué te toca repasar.",
+    "studentsCta": "Empieza a estudiar",
+    "studentsNote": "Desde el celular, sin instalar nada.",
+    "sAdv1Title": "Frases, no listas",
+    "sAdv1": "Cada palabra con varias frases de la China de hoy, audio y pinyin cuando lo pidas.",
+    "sAdv2Title": "Un repaso que se acuerda por ti",
+    "sAdv2": "Repetición espaciada: te muestra lo que estás por olvidar, no lo que ya sabes.",
+    "sAdv3Title": "Oído y mano",
+    "sAdv3": "Escribe los trazos con el dedo y entrena los tonos jugando.",
+    "learn": "Aprende",
+    "learnTitle": "Una palabra. Todo lo que la rodea.",
+    "learnSub": "Frases actuales, matices que el diccionario no explica y la historia del carácter.",
+    "learnSentences": "Frases en contexto",
+    "learnFoot": "Toca el altavoz para oírla; el pinyin y la traducción, solo si los necesitas.",
+    "practice": "Practica",
+    "practiceTitle1": "Un poco cada día.",
+    "practiceTitle2": "Renshi recuerda qué toca.",
+    "practiceSub": "Repasa, escribe, escucha y empareja. Tu racha, tu meta diaria y tu avance por nivel HSK, a la vista.",
+    "play": "Juega",
+    "playTitle": "Jugar también cuenta.",
+    "playSub": "Juegos con historia propia para afianzar el oído y la mano, y una colección de insignias que se completa dominando temas.",
+    "cazadorShort": "Escucha un carácter y caza su tono.",
+    "ensamblaShort": "Coloca las piezas de un carácter. En preparación.",
+    "badgesSub": "Una insignia por tema dominado y por días seguidos practicando.",
+    "labTitle": "Prueba lo que viene, <hl>antes que nadie.</hl>",
+    "labSub": "En el Laboratorio publicamos juegos y ejercicios mientras los construimos. Pruébalos y dinos qué te engancha: lo que funciona pasa a Renshi.",
+    "labCta": "Entrar al Laboratorio",
+    "labIdea": "Proponer una idea",
+    "labTesting": "En prueba ahora",
+    "labGraduated": "Ya pasaron a Renshi",
+    "labGraduatedSub": "Empezaron aquí como pilotos y hoy son parte de la app.",
+    "switchToStudentsShort": "Ver Renshi para estudiantes",
+    "switchToTeachers": "¿Enseñas chino? Mira Renshi para profesores",
+    "tAdv1Title": "Sin preparar tarjetas",
+    "tAdv1": "Eliges las palabras del HSK o de tu libro; las frases, el audio y los trazos ya están.",
+    "tAdv2Title": "Toda la clase participa",
+    "tAdv2": "Tus alumnos votan y escriben desde el celular, y tú ves el resultado en vivo.",
+    "tAdv3Title": "Siguen en casa",
+    "tAdv3": "Después de clase practican solos, con un repaso que recuerda qué les toca.",
+    "atHome": "En casa",
+    "atHomeTitle": "La clase termina. El aprendizaje, no.",
+    "atHomeSub": "Tus alumnos crean su cuenta, practican por temas y juegan. Sin cuenta, la clase funciona igual.",
+    "switchToStudents": "Ver lo que ve tu alumno"
   }
 }

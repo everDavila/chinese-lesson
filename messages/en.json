@@ -865,6 +865,13 @@
           "greetingEnter": "Enter again",
           "greetingClear": "Clear marks"
         }
+      },
+      "portada": {
+        "title": "Landing page for students and teachers",
+        "summary": "Mockup of the public landing page with three buttons on top: For students, For teachers and Lab. Each one changes the whole page; the students one is the default.",
+        "history": {
+          "start": "First mockup: the students page (learn, practice, play), the teachers page (the current landing, with its advantages) and the Lab as a third button. The real landing page stays as is until approved."
+        }
       }
     },
     "frasesStep1": "Open the sample class and flip the card (Space).",
@@ -1523,5 +1530,56 @@
     "bookmarkOn": "Remove from favorites",
     "bookmarkOff": "Save as favorite",
     "howItsBuilt": "How it's built"
+  },
+  "LabLanding": {
+    "audienceLabel": "Show the page for",
+    "forStudents": "For students",
+    "forTeachers": "For teachers",
+    "forLab": "Lab",
+    "howItWorks": "How it works",
+    "studentsTitle": "Learn Chinese <hl>in sentences,</hl> not in loose words.",
+    "studentsIntro": "Every word comes with real sentences, audio, strokes and its story. You practice a little every day; Renshi remembers what you need to review.",
+    "studentsCta": "Start studying",
+    "studentsNote": "From your phone, nothing to install.",
+    "sAdv1Title": "Sentences, not lists",
+    "sAdv1": "Every word with several sentences from today's China, audio, and pinyin when you ask for it.",
+    "sAdv2Title": "Reviews that remember for you",
+    "sAdv2": "Spaced repetition: it shows what you are about to forget, not what you already know.",
+    "sAdv3Title": "Ear and hand",
+    "sAdv3": "Write the strokes with your finger and train the tones by playing.",
+    "learn": "Learn",
+    "learnTitle": "One word. Everything around it.",
+    "learnSub": "Current sentences, nuances the dictionary doesn't explain and the story of the character.",
+    "learnSentences": "Sentences in context",
+    "learnFoot": "Tap the speaker to hear it; pinyin and translation only if you need them.",
+    "practice": "Practice",
+    "practiceTitle1": "A little every day.",
+    "practiceTitle2": "Renshi remembers what's due.",
+    "practiceSub": "Review, write, listen and match. Your streak, daily goal and progress per HSK level, in plain sight.",
+    "play": "Play",
+    "playTitle": "Playing counts too.",
+    "playSub": "Games with their own story to sharpen your ear and hand, and a badge collection you complete by mastering topics.",
+    "cazadorShort": "Hear a character and catch its tone.",
+    "ensamblaShort": "Put the pieces of a character in place. Coming soon.",
+    "badgesSub": "One badge per mastered topic and for days in a row of practice.",
+    "labTitle": "Try what's coming, <hl>before anyone else.</hl>",
+    "labSub": "In the Lab we publish games and exercises while we build them. Try them and tell us what hooks you: what works makes it into Renshi.",
+    "labCta": "Enter the Lab",
+    "labIdea": "Suggest an idea",
+    "labTesting": "Being tested now",
+    "labGraduated": "Already in Renshi",
+    "labGraduatedSub": "They started here as pilots and are part of the app today.",
+    "switchToStudentsShort": "See Renshi for students",
+    "switchToTeachers": "Do you teach Chinese? See Renshi for teachers",
+    "tAdv1Title": "No cards to prepare",
+    "tAdv1": "Pick words from HSK or your textbook; sentences, audio and strokes are already there.",
+    "tAdv2Title": "The whole class takes part",
+    "tAdv2": "Your students vote and write from their phones, and you see the results live.",
+    "tAdv3Title": "They keep going at home",
+    "tAdv3": "After class they practice on their own, with reviews that remember what's due.",
+    "atHome": "At home",
+    "atHomeTitle": "Class ends. Learning doesn't.",
+    "atHomeSub": "Your students create an account, practice by topic and play. Without an account, the class works just the same.",
+    "switchToStudents": "See what your student sees"
   }
 }

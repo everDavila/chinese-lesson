@@ -2000,3 +2000,12 @@ parte feo dentro de una cápsula). Pendiente en `CardBack` (`dense`); sin tocar 
 - Sin tocar: la tarjeta de escribir (`student-card.tsx`) conserva su «No me la preguntes más».
 - Capturas: bitacora-capturas/2026-12-09/01-repaso-ya-la-se-despues.jpg (el «antes» es la captura que Ever mandó
   desde su móvil). Captura pendiente: rastreador con el estado «Ya la sé» y ficha con «Devolver al repaso» (requieren sesión).
+
+## 2026-12-10 — Maqueta de la portada con tres botones: estudiantes, profesores y Laboratorio (rama `portada-estudiantes`)
+
+- **Por qué.** Tras el pivote al alumno (2026-12-08), la portada pública seguía hablándole solo a la profesora: título docente, tres de cuatro bloques docentes, el alumno como «tus alumnos» en el bloque 04, ni una mención a Juegos y Lab reducido a «escríbenos una idea». Ever pidió botones que cambien la portada entera y que Lab tenga protagonismo como un botón más.
+- **Qué hay.** `/lab/portada` (piloto con franja): arriba, tres botones con `aria-pressed` que cambian la página entera, con URL compartible (`?para=profes`, `?para=lab`). **Estudiantes por defecto**: aprende en frases, ventajas, 01 Aprende (frases y notas de 认识), 02 Practica, 03 Juega (La radio, Cazador, Ensambla, tres insignias de muestra). **Profesores**: la portada actual con tres ventajas nuevas y un 04 «En casa» que enlaza a la vista del alumno. **Laboratorio**: lo que está en prueba y lo que ya pasó a Renshi, leído del registro real (`src/lib/labs.ts`).
+- **Cómo.** `src/components/lab/landing-audiences.tsx` reutiliza las piezas de `landing.tsx` (solo se exportaron; la portada real no cambia). Textos en `LabLanding` (es, en, zh; el chino y el inglés los escribí yo, sin revisión nativa).
+- **Verificado.** `tsc` y `eslint` limpios; sin scroll horizontal a 360 ni a 1280, en claro y oscuro; los tres botones cambian el titular y la URL (Playwright, toque en móvil).
+- **Sin verificar.** Los enlaces «Empieza a estudiar» van a `/login`: no comprobé que un alumno nuevo pueda crearse la cuenta desde ahí. Las cifras de la portada («10 896 palabras HSK 3.0») no se tocaron ni se recontaron.
+- Capturas: bitacora-capturas/2026-12-10/01-antes-portada-actual-{light,dark}-{360,1280}.png, 02-maqueta-estudiantes-…, 03-maqueta-profesores-…, 04-maqueta-laboratorio-… (mismo encuadre: página completa).
