@@ -43,6 +43,17 @@ export const metadata: Metadata = {
 export default function Page({ params, searchParams }: PageProps<"/[locale]/estudiante">) {
   return (
     <Suspense fallback={<PracticeSkeleton />}>
+      <KeyedPractice params={params} searchParams={searchParams} />
+    </Suspense>
+  );
+}
+
+// La clave nace de la URL: al cambiar de pantalla (p. ej. «Salir» de un ejercicio) React vuelve a mostrar el
+// esqueleto al instante en vez de dejar la pantalla anterior congelada hasta que el servidor responda.
+async function KeyedPractice({ params, searchParams }: PageProps<"/[locale]/estudiante">) {
+  const key = new URLSearchParams(Object.entries(await searchParams).flatMap(([k, v]) => (v === undefined ? [] : [[k, Array.isArray(v) ? v.join(",") : v]]))).toString();
+  return (
+    <Suspense key={key} fallback={<PracticeSkeleton />}>
       <Practice params={params} searchParams={searchParams} />
     </Suspense>
   );
@@ -122,12 +133,17 @@ async function Practice({
   }
 
   if (title === null) {
-    const [counts, themes, frequencyBlocks, radicalBlocks, levelProgress] = await Promise.all([hskLevelCounts(), listThemesWithProgress(), listFrequencyBlocks(), listRadicalBlocks(), getLevelProgress("recognize")]);
+    // El avance por nivel es lo más pesado (recorre todo el historial del alumno): llega después, sin retener el selector.
+    const levelDone: Promise<Record<string, number>> = getLevelProgress("recognize").then(
+      (rows) => Object.fromEntries(rows.map((p) => [`hsk-${p.level}`, p.mastered])),
+      () => ({}),
+    );
+    const [counts, themes, frequencyBlocks, radicalBlocks] = await Promise.all([hskLevelCounts(), listThemesWithProgress(), listFrequencyBlocks(), listRadicalBlocks()]);
     const levels = [1, 2, 3, 4, 5, 6, 7].map((l) => ({
       value: `hsk-${l}`,
       title: l === 7 ? t("levelBand") : t("levelName", { n: l }),
       hint: t("pickWords", { n: counts[l] ?? 0 }),
-      progress: { done: levelProgress.find((p) => p.level === l)?.mastered ?? 0, total: counts[l] ?? 0 },
+      progress: { done: 0, total: counts[l] ?? 0 },
     }));
     const frequency = frequencyBlocks.map((b) => ({ value: `frecuencia-${b.id}`, title: b.title, hint: t("pickWords", { n: b.words }) }));
     const radicals = radicalBlocks.map((b) => ({ value: `radicales-${b.id}`, title: b.title, hint: t("pickWords", { n: b.words }) }));
@@ -148,7 +164,7 @@ async function Practice({
         <Suspense fallback={<div className="h-44 animate-pulse rounded-2xl bg-muted" aria-busy />}>
           <MemoryStrip />
         </Suspense>
-        <PracticePicker levels={levels} frequency={frequency} radicals={radicals} themeGroups={themeGroups} amounts={[...PRACTICE_AMOUNTS]} defaultAmount={DEFAULT_AMOUNT} defaultExercise={parseExerciseId(one(sp.ejercicio))} />
+        <PracticePicker levels={levels} levelDone={levelDone} frequency={frequency} radicals={radicals} themeGroups={themeGroups} amounts={[...PRACTICE_AMOUNTS]} defaultAmount={DEFAULT_AMOUNT} defaultExercise={parseExerciseId(one(sp.ejercicio))} />
       </main>,
     );
   }

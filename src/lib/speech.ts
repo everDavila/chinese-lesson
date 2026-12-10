@@ -31,6 +31,10 @@ let conAudio: Set<string> | null = null;
 let cargando = false;
 let ultimoFallo = 0;
 
+// Avisa a quien dependa de «¿puede sonar chino aquí?» cuando termina de bajar el catálogo.
+const oyentes = new Set<() => void>();
+const avisar = () => oyentes.forEach((cb) => cb());
+
 function cargarAudios() {
   if (conAudio || cargando || typeof window === "undefined") return;
   if (Date.now() - ultimoFallo < REINTENTO_MS) return;
@@ -39,6 +43,7 @@ function cargarAudios() {
     const c = raw ? (JSON.parse(raw) as { t?: number; voz?: string; h?: unknown }) : null;
     if (c && c.voz === VOZ_AUDIO && Array.isArray(c.h) && Date.now() - (c.t ?? 0) < CACHE_MS) {
       conAudio = new Set(c.h as string[]);
+      setTimeout(avisar, 0);
       return;
     }
   } catch {}
@@ -59,6 +64,7 @@ function cargarAudios() {
         if (filas.length < 1000) break;
       }
       conAudio = new Set(hashes);
+      avisar();
       try { localStorage.setItem(CLAVE_CACHE, JSON.stringify({ t: Date.now(), voz: VOZ_AUDIO, h: hashes })); } catch {}
     } catch {
       ultimoFallo = Date.now();
@@ -138,14 +144,23 @@ export function speakChinese(text: string, rate = savedRate(), onEnd?: () => voi
 // ¿Hay voz china en este dispositivo? Las voces cargan tarde (evento
 // «voiceschanged»), así que va como store para useSyncExternalStore. Sin voz, un
 // juego que esconde el carácter para que decida el oído no se puede jugar.
+// También cuenta el audio pregenerado: un celular sin voz china sí puede oír los mp3 de Azure.
 export const chineseVoiceStore = {
   subscribe(cb: () => void) {
-    if (typeof window === "undefined" || !("speechSynthesis" in window)) return () => {};
-    window.speechSynthesis.addEventListener("voiceschanged", cb);
-    return () => window.speechSynthesis.removeEventListener("voiceschanged", cb);
+    if (typeof window === "undefined") return () => {};
+    oyentes.add(cb);
+    cargarAudios();
+    const sintesis = "speechSynthesis" in window ? window.speechSynthesis : null;
+    sintesis?.addEventListener("voiceschanged", cb);
+    return () => {
+      oyentes.delete(cb);
+      sintesis?.removeEventListener("voiceschanged", cb);
+    };
   },
   snapshot(): boolean {
-    if (typeof window === "undefined" || !("speechSynthesis" in window)) return false;
+    if (typeof window === "undefined") return false;
+    if (conAudio && conAudio.size > 0) return true;
+    if (!("speechSynthesis" in window)) return false;
     return window.speechSynthesis.getVoices().some((v) => v.lang.toLowerCase().startsWith("zh"));
   },
   serverSnapshot: () => false,

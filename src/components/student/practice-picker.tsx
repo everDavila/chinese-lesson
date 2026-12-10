@@ -1,7 +1,7 @@
 "use client";
 
 import { NAV_START } from "@/components/nav-progress";
-import { useMemo, useState } from "react";
+import { Suspense, use, useMemo, useState } from "react";
 import { Dialog } from "@base-ui/react/dialog";
 import { Check, Search, X } from "lucide-react";
 import { useTranslations } from "next-intl";
@@ -43,6 +43,7 @@ const card =
 // sube una hoja con la fuente, la cantidad y el botón de empezar.
 export function PracticePicker({
   levels,
+  levelDone,
   frequency,
   radicals,
   themeGroups,
@@ -51,6 +52,8 @@ export function PracticePicker({
   defaultExercise,
 }: {
   levels: Option[];
+  /** Lo que domina el alumno por nivel (value → palabras): llega aparte porque tarda más que el resto. */
+  levelDone: Promise<Record<string, number>>;
   frequency: Option[];
   radicals: Option[];
   themeGroups: Group[];
@@ -202,7 +205,9 @@ export function PracticePicker({
                       <fieldset>
                         <legend className="sr-only">{t("pickLevels")}</legend>
                         <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
-                          {levels.map((o) => choice("fuente", o.value, source, setSource, <OptionBody o={o} doneLabel={mastered(o)} />, card))}
+                          <Suspense fallback={levels.map((o) => choice("fuente", o.value, source, setSource, <OptionBody o={{ ...o, progress: undefined }} doneLabel="" />, card))}>
+                            <LevelChoices levels={levels} done={levelDone} render={(o) => choice("fuente", o.value, source, setSource, <OptionBody o={o} doneLabel={mastered(o)} />, card)} />
+                          </Suspense>
                         </div>
                       </fieldset>
                     ) : tab === "frecuencia" ? (
@@ -294,6 +299,12 @@ export function PracticePicker({
       </Dialog.Root>
     </div>
   );
+}
+
+// Los niveles con su avance: espera la promesa del servidor mientras el resto del selector ya se ve.
+function LevelChoices({ levels, done, render }: { levels: Option[]; done: Promise<Record<string, number>>; render: (o: Option) => React.ReactNode }) {
+  const byLevel = use(done);
+  return <>{levels.map((o) => render({ ...o, progress: { done: byLevel[o.value] ?? 0, total: o.progress?.total ?? 0 } }))}</>;
 }
 
 // Una fuente: su nombre, cuántas palabras tiene y, si se conoce, lo que el alumno ya domina.

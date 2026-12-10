@@ -12,6 +12,7 @@ import { cn } from "@/lib/utils";
 import { FeedbackPanel } from "./feedback-panel";
 import { ToneText } from "./tone-text";
 import { clock, usePracticeClock } from "./use-practice-clock";
+import { ExitButton } from "./exit-button";
 
 // Ejercicio «Ordenar»: se lee la frase en español y se ponen en orden las palabras
 // de la frase en chino (se tocan para colocarlas y para quitarlas). Las frases no
@@ -168,7 +169,7 @@ export function OrderGame({ items, title, signedIn = false }: { items: OrderItem
   return (
     <div className="flex min-h-0 flex-1 flex-col">
       <header className="flex items-center gap-2 px-4 py-3 sm:px-6">
-        <Link href="/estudiante" className={cn(buttonVariants({ variant: "ghost" }))}>Salir</Link>
+        <ExitButton answered={index > 0} />
         <div className="flex min-w-0 flex-1 flex-col gap-1">
           <p className="line-clamp-2 text-center text-sm leading-tight text-muted-foreground">{title}</p>
           <div className="h-1.5 overflow-hidden rounded-full bg-border" role="progressbar" aria-label="Avance de la práctica" aria-valuemin={0} aria-valuemax={count} aria-valuenow={index + 1}>

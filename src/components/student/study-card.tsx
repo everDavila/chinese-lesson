@@ -18,6 +18,7 @@ import { useRatingLabel } from "./rating-labels";
 import { RatingDot } from "./rating-dot";
 import { prefsStore, type Rating } from "./student-store";
 import { clock, usePracticeClock } from "./use-practice-clock";
+import { ExitButton } from "./exit-button";
 
 // Tarjeta de estudio del alumno: la palabra se dibuja trazo a trazo, la
 // reconoce y, al mostrar la respuesta, ve sus lecturas con frases y se valora.
@@ -186,7 +187,7 @@ export function StudyCard({ lesson, signedIn = false, bookmarked = [], favoriteS
   return (
     <div className="flex min-h-0 flex-1 flex-col">
       <header className="flex items-center gap-3 px-4 py-3 sm:px-6">
-        <Link href="/estudiante" className={cn(buttonVariants({ variant: "ghost" }))}>Salir</Link>
+        <ExitButton answered={index > 0} />
         <div className="flex min-w-0 flex-1 flex-col gap-1">
           <p className="line-clamp-2 text-center text-sm leading-tight text-muted-foreground">{lesson.title}</p>
           <div className="h-1.5 overflow-hidden rounded-full bg-border" role="progressbar" aria-valuemin={0} aria-valuemax={count} aria-valuenow={index} aria-label="Avance de la práctica">
