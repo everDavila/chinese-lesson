@@ -43,13 +43,20 @@
           "sourceSentenceId": 5551179
         },
         {
-          "zh": "老师说：“他的阿姨有三只猫。”",
-          "pinyin": "Lǎoshī shuō tā de āyí yǒu sān zhǐ māo.",
-          "es": "El profesor dice: «Su tía tiene tres gatos.»",
-          "en": "The teacher says, “His aunt has three cats.”",
+          "zh": "阿姨在家做饭。",
+          "pinyin": "Āyí zài jiā zuò fàn.",
+          "es": "La tía cocina en casa.",
+          "en": "My aunt is cooking at home.",
           "origin": "ai",
-          "source": "project-context-draft",
-          "license": null
+          "source": "codex-editorial"
+        },
+        {
+          "zh": "阿姨，谢谢您的帮助！",
+          "pinyin": "Āyí, xièxie nín de bāngzhù!",
+          "es": "¡Tía, gracias por tu ayuda!",
+          "en": "Auntie, thank you for your help!",
+          "origin": "ai",
+          "source": "codex-editorial"
         }
       ]
     },
@@ -104,13 +111,20 @@
           "license": "CC BY-SA 4.0"
         },
         {
-          "zh": "老师说：“这是我爱人做的菜。”",
-          "pinyin": "Lǎoshī shuō zhè shì wǒ àiren zuò de cài.",
-          "es": "El profesor dice: «Este plato lo hizo mi cónyuge.»",
-          "en": "The teacher says, “This dish was made by my spouse.”",
+          "zh": "他爱人是老师。",
+          "pinyin": "Tā àiren shì lǎoshī.",
+          "es": "Su cónyuge es maestra.",
+          "en": "His spouse is a teacher.",
           "origin": "ai",
-          "source": "project-context-draft",
-          "license": null
+          "source": "codex-editorial"
+        },
+        {
+          "zh": "我爱人今天不在家。",
+          "pinyin": "Wǒ àiren jīntiān bú zài jiā.",
+          "es": "Mi cónyuge hoy no está en casa.",
+          "en": "My spouse isn't home today.",
+          "origin": "ai",
+          "source": "codex-editorial"
         }
       ]
     },
@@ -256,6 +270,14 @@
           "source": "tatoeba",
           "license": "CC BY 2.0 FR",
           "sourceSentenceId": 5856932
+        },
+        {
+          "zh": "他一个人搬不动这些书。",
+          "pinyin": "Tā yí ge rén bān bu dòng zhèxiē shū.",
+          "es": "Él solo no puede cargar estos libros.",
+          "en": "He can't carry these books by himself.",
+          "origin": "ai",
+          "source": "codex-editorial"
         }
       ]
     },
@@ -281,6 +303,14 @@
           "origin": "ai",
           "source": "project-context-draft",
           "license": null
+        },
+        {
+          "zh": "我们班级有二十个学生。",
+          "pinyin": "Wǒmen bānjí yǒu èrshí ge xuésheng.",
+          "es": "Nuestra clase tiene veinte estudiantes.",
+          "en": "Our class has twenty students.",
+          "origin": "ai",
+          "source": "codex-editorial"
         }
       ]
     },
@@ -336,13 +366,20 @@
           "sourceSentenceId": 714388
         },
         {
-          "zh": "老师说：“我不知道该怎么办。”",
-          "pinyin": "Lǎoshī shuō wǒ bù zhīdào gāi zěnme bàn.",
-          "es": "El profesor dice: «No sé qué debería hacer.»",
-          "en": "The teacher says, “I don't know what to do.”",
+          "zh": "这件事你来办吧。",
+          "pinyin": "Zhè jiàn shì nǐ lái bàn ba.",
+          "es": "Encárgate tú de este asunto.",
+          "en": "You take care of this matter.",
           "origin": "ai",
-          "source": "project-context-draft",
-          "license": null
+          "source": "codex-editorial"
+        },
+        {
+          "zh": "他在银行办了一张卡。",
+          "pinyin": "Tā zài yínháng bàn le yì zhāng kǎ.",
+          "es": "Tramitó una tarjeta en el banco.",
+          "en": "He applied for a card at the bank.",
+          "origin": "ai",
+          "source": "codex-editorial"
         }
       ]
     },
@@ -369,6 +406,14 @@
           "origin": "ai",
           "source": "codex-editorial",
           "license": null
+        },
+        {
+          "zh": "别急，我们会想出办法的。",
+          "pinyin": "Bié jí, wǒmen huì xiǎng chū bànfǎ de.",
+          "es": "Tranquilo, encontraremos una manera.",
+          "en": "Don't worry, we'll find a way.",
+          "origin": "ai",
+          "source": "codex-editorial"
         }
       ]
     },
@@ -423,13 +468,20 @@
           "license": "CC BY-SA 4.0"
         },
         {
-          "zh": "老师说：“我等了你半天了！”",
-          "pinyin": "Lǎoshī shuō wǒ děng le nǐ bàntiān le!",
-          "es": "El profesor dice: «¡Te he estado esperando una eternidad!»",
-          "en": "The teacher says, “I have been waiting for you for ages!”",
+          "zh": "你怎么半天不说话？",
+          "pinyin": "Nǐ zěnme bàntiān bù shuō huà?",
+          "es": "¿Por qué llevas un buen rato sin hablar?",
+          "en": "Why haven't you said anything for so long?",
           "origin": "ai",
-          "source": "project-context-draft",
-          "license": null
+          "source": "codex-editorial"
+        },
+        {
+          "zh": "我们找了半天，还是没找到。",
+          "pinyin": "Wǒmen zhǎo le bàntiān, háishi méi zhǎodào.",
+          "es": "Buscamos un buen rato y aun así no lo encontramos.",
+          "en": "We searched for ages and still didn't find it.",
+          "origin": "ai",
+          "source": "codex-editorial"
         }
       ]
     },
@@ -556,13 +608,20 @@
           "sourceSentenceId": 2456086
         },
         {
-          "zh": "老师说：“风从北边来。”",
-          "pinyin": "Lǎoshī shuō fēng cóng běi biān lái.",
-          "es": "El profesor dice: «El viento viene del norte.»",
-          "en": "The teacher says, “The wind is blowing from the north.”",
+          "zh": "超市在学校的北边。",
+          "pinyin": "Chāoshì zài xuéxiào de běibian.",
+          "es": "El supermercado está al norte de la escuela.",
+          "en": "The supermarket is north of the school.",
           "origin": "ai",
-          "source": "project-context-draft",
-          "license": null
+          "source": "codex-editorial"
+        },
+        {
+          "zh": "往北走就是地铁站。",
+          "pinyin": "Wǎng běi zǒu jiù shì dìtiězhàn.",
+          "es": "Si vas hacia el norte, ahí está la estación del metro.",
+          "en": "Go north and you'll reach the subway station.",
+          "origin": "ai",
+          "source": "codex-editorial"
         }
       ]
     },
@@ -581,13 +640,20 @@
           "license": "CC BY-SA 4.0"
         },
         {
-          "zh": "老师说：“北方在下雪。”",
-          "pinyin": "Lǎoshī shuō běifāng zài xià xuě.",
-          "es": "El profesor dice: «Está nevando en el norte.»",
-          "en": "The teacher says, “It's snowing in the north.”",
+          "zh": "北方的冬天很冷。",
+          "pinyin": "Běifāng de dōngtiān hěn lěng.",
+          "es": "El invierno en el norte es muy frío.",
+          "en": "Winters in the north are very cold.",
           "origin": "ai",
-          "source": "project-context-draft",
-          "license": null
+          "source": "codex-editorial"
+        },
+        {
+          "zh": "他是北方人，爱吃面。",
+          "pinyin": "Tā shì běifāng rén, ài chī miàn.",
+          "es": "Es del norte del país y le encantan los fideos.",
+          "en": "He's from the north and loves noodles.",
+          "origin": "ai",
+          "source": "codex-editorial"
         }
       ]
     },
@@ -613,6 +679,14 @@
           "origin": "ai",
           "source": "codex-editorial",
           "license": null
+        },
+        {
+          "zh": "苹果被他吃完了。",
+          "pinyin": "Píngguǒ bèi tā chī wán le.",
+          "es": "Él se comió la manzana por completo.",
+          "en": "The apple was eaten up by him.",
+          "origin": "ai",
+          "source": "codex-editorial"
         }
       ]
     },
@@ -739,13 +813,20 @@
           "license": "CC BY-SA 4.0"
         },
         {
-          "zh": "老师说：“我喜欢运动，比如跑步和游泳。”",
-          "pinyin": "Lǎoshī shuō wǒ xǐhuan yùndòng,bǐrú pǎobù hé yóuyǒng.",
-          "es": "El profesor dice: «Me gusta el deporte, por ejemplo correr y nadar.»",
-          "en": "The teacher says, “I like sports, for example running and swimming.”",
+          "zh": "他会很多语言，比如汉语和日语。",
+          "pinyin": "Tā huì hěn duō yǔyán, bǐrú Hànyǔ hé Rìyǔ.",
+          "es": "Habla muchos idiomas, por ejemplo chino y japonés.",
+          "en": "He speaks many languages, such as Chinese and Japanese.",
           "origin": "ai",
-          "source": "project-context-draft",
-          "license": null
+          "source": "codex-editorial"
+        },
+        {
+          "zh": "我爱吃水果，比如西瓜和苹果。",
+          "pinyin": "Wǒ ài chī shuǐguǒ, bǐrú xīguā hé píngguǒ.",
+          "es": "Me gusta la fruta, como la sandía y la manzana.",
+          "en": "I love fruit, for example watermelon and apples.",
+          "origin": "ai",
+          "source": "codex-editorial"
         }
       ]
     },
@@ -773,6 +854,14 @@
           "source": "tatoeba",
           "license": "CC BY 2.0 FR",
           "sourceSentenceId": 13532051
+        },
+        {
+          "zh": "明天的足球比赛你去看吗？",
+          "pinyin": "Míngtiān de zúqiú bǐsài nǐ qù kàn ma?",
+          "es": "¿Vas a ver el partido de fútbol de mañana?",
+          "en": "Are you going to watch tomorrow's soccer match?",
+          "origin": "ai",
+          "source": "codex-editorial"
         }
       ]
     },
@@ -937,13 +1026,20 @@
           "license": "CC BY-SA 4.0"
         },
         {
-          "zh": "老师说：“这几年上海的变化很快。”",
-          "pinyin": "Lǎoshī shuō zhè jǐ nián shàng hǎi de biànhuà hěn kuài.",
-          "es": "El profesor dice: «Shanghái ha cambiado rápidamente estos últimos años.»",
-          "en": "The teacher says, “Shanghai has changed rapidly the last few years.”",
+          "zh": "这里的天气变化得很快。",
+          "pinyin": "Zhèlǐ de tiānqì biànhuà de hěn kuài.",
+          "es": "Aquí el clima cambia muy rápido.",
+          "en": "The weather here changes very quickly.",
           "origin": "ai",
-          "source": "project-context-draft",
-          "license": null
+          "source": "codex-editorial"
+        },
+        {
+          "zh": "你的样子一点也没变化。",
+          "pinyin": "Nǐ de yàngzi yìdiǎn yě méi biànhuà.",
+          "es": "Tu aspecto no ha cambiado en nada.",
+          "en": "You haven't changed a bit.",
+          "origin": "ai",
+          "source": "codex-editorial"
         }
       ]
     },
@@ -969,6 +1065,14 @@
           "origin": "ai",
           "source": "project-draft",
           "license": null
+        },
+        {
+          "zh": "她表演得很好。",
+          "pinyin": "Tā biǎoyǎn de hěn hǎo.",
+          "es": "Ella actúa muy bien.",
+          "en": "She performs very well.",
+          "origin": "ai",
+          "source": "codex-editorial"
         }
       ]
     },
@@ -1023,13 +1127,20 @@
           "license": "CC BY-SA 4.0"
         },
         {
-          "zh": "老师说：“他叫我对别人好一点。”",
-          "pinyin": "Lǎoshī shuō tā jiào wǒ duì biérén hǎo yī diǎn.",
-          "es": "El profesor dice: «Me dijo que fuera amable con los demás.»",
-          "en": "The teacher says, “He told me to be kind to others.”",
+          "zh": "别人都走了，只有我在这里。",
+          "pinyin": "Biérén dōu zǒu le, zhǐyǒu wǒ zài zhèlǐ.",
+          "es": "Los demás se fueron; solo yo estoy aquí.",
+          "en": "The others have all left; only I am here.",
           "origin": "ai",
-          "source": "project-context-draft",
-          "license": null
+          "source": "codex-editorial"
+        },
+        {
+          "zh": "不要总是看别人的东西。",
+          "pinyin": "Bú yào zǒngshì kàn biérén de dōngxi.",
+          "es": "No mires siempre las cosas de otros.",
+          "en": "Don't always look at other people's things.",
+          "origin": "ai",
+          "source": "codex-editorial"
         }
       ]
     },
@@ -1049,13 +1160,20 @@
           "sourceSentenceId": 1944777
         },
         {
-          "zh": "老师说：“那是一家宾馆。”",
-          "pinyin": "Lǎoshī shuō nà shì yī jiā bīnguǎn.",
-          "es": "El profesor dice: «Eso es un hotel.»",
-          "en": "The teacher says, “That's the hotel.”",
+          "zh": "这家宾馆离火车站很近。",
+          "pinyin": "Zhè jiā bīnguǎn lí huǒchēzhàn hěn jìn.",
+          "es": "Este hotel queda muy cerca de la estación de tren.",
+          "en": "This hotel is very close to the train station.",
           "origin": "ai",
-          "source": "project-context-draft",
-          "license": null
+          "source": "codex-editorial"
+        },
+        {
+          "zh": "我们在宾馆住了两天。",
+          "pinyin": "Wǒmen zài bīnguǎn zhù le liǎng tiān.",
+          "es": "Nos quedamos dos días en el hotel.",
+          "en": "We stayed at the hotel for two days.",
+          "origin": "ai",
+          "source": "codex-editorial"
         }
       ]
     },
@@ -1083,6 +1201,14 @@
           "source": "tatoeba",
           "license": "CC BY 2.0 FR",
           "sourceSentenceId": 340083
+        },
+        {
+          "zh": "请给我一杯冰水。",
+          "pinyin": "Qǐng gěi wǒ yì bēi bīng shuǐ.",
+          "es": "Por favor, dame un vaso de agua con hielo.",
+          "en": "Please give me a glass of iced water.",
+          "origin": "ai",
+          "source": "codex-editorial"
         }
       ]
     },
@@ -1094,20 +1220,27 @@
         {
           "zh": "我们没有冰激凌。",
           "pinyin": "Wǒmen méiyǒu bīngjīlíng.",
-          "es": "No tenemos hielo.",
-          "en": "We don't have any ice.",
+          "es": "No tenemos helado.",
+          "en": "We don't have any ice cream.",
           "origin": "open_data",
           "source": "gushi",
           "license": "CC BY-SA 4.0"
         },
         {
-          "zh": "老师说：“我们没有冰激凌。”",
-          "pinyin": "Lǎoshī shuō wǒmen méiyǒu bīngjīlíng.",
-          "es": "El profesor dice: «No tenemos hielo.»",
-          "en": "The teacher says, “We don't have any ice.”",
+          "zh": "孩子们都爱吃冰激凌。",
+          "pinyin": "Háizimen dōu ài chī bīngjīlíng.",
+          "es": "A todos los niños les encanta el helado.",
+          "en": "All the kids love ice cream.",
           "origin": "ai",
-          "source": "project-context-draft",
-          "license": null
+          "source": "codex-editorial"
+        },
+        {
+          "zh": "天气很热，我想买冰激凌。",
+          "pinyin": "Tiānqì hěn rè, wǒ xiǎng mǎi bīngjīlíng.",
+          "es": "Hace mucho calor; quiero comprar un helado.",
+          "en": "It's hot, so I want to buy some ice cream.",
+          "origin": "ai",
+          "source": "codex-editorial"
         }
       ]
     },
@@ -1119,7 +1252,7 @@
         {
           "zh": "冰箱脏了。",
           "pinyin": "Bīngxiāng zāng le.",
-          "es": "El frigorífico está sucio.",
+          "es": "El refrigerador está sucio.",
           "en": "The refrigerator is dirty.",
           "origin": "open_data",
           "source": "tatoeba",
@@ -1129,7 +1262,7 @@
         {
           "zh": "冰箱开着。",
           "pinyin": "Bīngxiāng kāi zhe.",
-          "es": "El frigorífico está abierto.",
+          "es": "El refrigerador está abierto.",
           "en": "The refrigerator is open.",
           "origin": "open_data",
           "source": "tatoeba",
@@ -1139,7 +1272,7 @@
         {
           "zh": "小冰箱很脏。",
           "pinyin": "Xiǎo bīngxiāng hěn zāng.",
-          "es": "La nevera está sucia.",
+          "es": "El refrigerador pequeño está muy sucio.",
           "en": "The little fridge is dirty.",
           "origin": "open_data",
           "source": "tatoeba",
@@ -1163,13 +1296,20 @@
           "license": "CC BY-SA 4.0"
         },
         {
-          "zh": "老师说：“医生给他的病人开了一些药。”",
-          "pinyin": "Lǎoshī shuō yīshēng gěi tā de bìngrén kāi le yìxiē yào.",
-          "es": "El profesor dice: «El médico le prescribió a su paciente algunos medicamentos.»",
-          "en": "The teacher says, “The physician prescribed his patient some medicine.”",
+          "zh": "病人需要多休息。",
+          "pinyin": "Bìngrén xūyào duō xiūxi.",
+          "es": "El paciente necesita descansar más.",
+          "en": "The patient needs more rest.",
           "origin": "ai",
-          "source": "project-context-draft",
-          "license": null
+          "source": "codex-editorial"
+        },
+        {
+          "zh": "医院里有很多病人。",
+          "pinyin": "Yīyuàn lǐ yǒu hěn duō bìngrén.",
+          "es": "En el hospital hay muchos pacientes.",
+          "en": "There are many patients in the hospital.",
+          "origin": "ai",
+          "source": "codex-editorial"
         }
       ]
     },
@@ -1195,6 +1335,14 @@
           "origin": "ai",
           "source": "project-draft",
           "license": null
+        },
+        {
+          "zh": "这家店不但便宜，东西也好。",
+          "pinyin": "Zhè jiā diàn búdàn piányi, dōngxi yě hǎo.",
+          "es": "Esta tienda no solo es barata, también tiene buenos productos.",
+          "en": "This shop is not only cheap, the goods are good too.",
+          "origin": "ai",
+          "source": "codex-editorial"
         }
       ]
     },
@@ -1213,13 +1361,20 @@
           "license": "CC BY-SA 4.0"
         },
         {
-          "zh": "老师说：“它不见了。”",
-          "pinyin": "Lǎoshī shuō tā bújiàn le.",
-          "es": "El profesor dice: «Desapareció.»",
-          "en": "The teacher says, “It disappeared.”",
+          "zh": "钱包不见了，怎么办？",
+          "pinyin": "Qiánbāo bújiàn le, zěnme bàn?",
+          "es": "La cartera desapareció, ¿qué hago?",
+          "en": "My wallet is gone. What should I do?",
           "origin": "ai",
-          "source": "project-context-draft",
-          "license": null
+          "source": "codex-editorial"
+        },
+        {
+          "zh": "我的书不见了，你看到了吗？",
+          "pinyin": "Wǒ de shū bújiàn le, nǐ kàndào le ma?",
+          "es": "Mi libro desapareció, ¿lo has visto?",
+          "en": "My book is missing. Have you seen it?",
+          "origin": "ai",
+          "source": "codex-editorial"
         }
       ]
     },
@@ -1229,8 +1384,8 @@
       "targetPinyin": "búyòng",
       "sentences": [
         {
-          "zh": "你不用工作吗",
-          "pinyin": "Nǐ búyòng gōngzuò ma",
+          "zh": "你不用工作吗？",
+          "pinyin": "Nǐ búyòng gōngzuò ma?",
           "es": "¿No tienes que trabajar?",
           "en": "Don't you have to work?",
           "origin": "open_data",
@@ -1238,13 +1393,20 @@
           "license": "CC BY-SA 4.0"
         },
         {
-          "zh": "老师说：“你不用工作吗”",
-          "pinyin": "Lǎoshī shuō nǐ búyòng gōngzuò ma",
-          "es": "El profesor dice: «¿No tienes que trabajar?»",
-          "en": "The teacher says, “Don't you have to work?”",
+          "zh": "你不用等我，先走吧。",
+          "pinyin": "Nǐ búyòng děng wǒ, xiān zǒu ba.",
+          "es": "No hace falta que me esperes; ve yendo.",
+          "en": "You don't need to wait for me. Go ahead.",
           "origin": "ai",
-          "source": "project-context-draft",
-          "license": null
+          "source": "codex-editorial"
+        },
+        {
+          "zh": "不用谢！",
+          "pinyin": "Búyòng xiè!",
+          "es": "¡No hace falta que me agradezcas!",
+          "en": "No need to thank me!",
+          "origin": "ai",
+          "source": "codex-editorial"
         }
       ]
     },
@@ -1272,6 +1434,14 @@
           "source": "tatoeba",
           "license": "CC BY 2.0 FR",
           "sourceSentenceId": 2042408
+        },
+        {
+          "zh": "这两个字的意思不同。",
+          "pinyin": "Zhè liǎng ge zì de yìsi bù tóng.",
+          "es": "El significado de estos dos caracteres es diferente.",
+          "en": "These two characters have different meanings.",
+          "origin": "ai",
+          "source": "codex-editorial"
         }
       ]
     },
@@ -1281,8 +1451,8 @@
       "targetPinyin": "bùjiǔ",
       "sentences": [
         {
-          "zh": "可能不久会见你",
-          "pinyin": "Kěnéng bùjiǔ huìjiàn nǐ",
+          "zh": "可能不久会见你。",
+          "pinyin": "Kěnéng bùjiǔ huìjiàn nǐ.",
           "es": "Quizá te vea más tarde.",
           "en": "Maybe I'll see you later.",
           "origin": "open_data",
@@ -1298,6 +1468,14 @@
           "source": "tatoeba",
           "license": "CC BY 2.0 FR",
           "sourceSentenceId": 5155057
+        },
+        {
+          "zh": "我们不久就要放假了。",
+          "pinyin": "Wǒmen bùjiǔ jiù yào fàngjià le.",
+          "es": "Pronto nos van a dar vacaciones.",
+          "en": "We'll be on vacation soon.",
+          "origin": "ai",
+          "source": "codex-editorial"
         }
       ]
     },
@@ -1323,6 +1501,14 @@
           "origin": "ai",
           "source": "codex-editorial",
           "license": null
+        },
+        {
+          "zh": "今天不行，明天可以吗？",
+          "pinyin": "Jīntiān bùxíng, míngtiān kěyǐ ma?",
+          "es": "Hoy no se puede, ¿mañana está bien?",
+          "en": "Today won't work. Is tomorrow okay?",
+          "origin": "ai",
+          "source": "codex-editorial"
         }
       ]
     },
@@ -1332,13 +1518,12 @@
       "targetPinyin": "cái",
       "sentences": [
         {
-          "zh": "我刚才在家。",
-          "pinyin": "Wǒ gāngcái zàijiā.",
-          "es": "Estaba en casa.",
-          "en": "I was at home.",
-          "origin": "open_data",
-          "source": "gushi",
-          "license": "CC BY-SA 4.0"
+          "zh": "他八点才起床。",
+          "pinyin": "Tā bā diǎn cái qǐchuáng.",
+          "es": "No se levanta hasta las ocho.",
+          "en": "He doesn't get up until eight.",
+          "origin": "ai",
+          "source": "codex-editorial"
         },
         {
           "zh": "不，我不是！你才是！",
@@ -1351,14 +1536,12 @@
           "sourceSentenceId": 40
         },
         {
-          "zh": "刚才那是什么声音？",
-          "pinyin": "Gāngcái nà shì shénme shēngyin?",
-          "es": "¿Qué fue ese sonido?",
-          "en": "What was that sound?",
-          "origin": "open_data",
-          "source": "tatoeba",
-          "license": "CC BY 2.0 FR",
-          "sourceSentenceId": 4879120
+          "zh": "我昨天十二点才睡。",
+          "pinyin": "Wǒ zuótiān shí’èr diǎn cái shuì.",
+          "es": "Ayer no me dormí hasta las doce.",
+          "en": "I didn't go to sleep until twelve yesterday.",
+          "origin": "ai",
+          "source": "codex-editorial"
         }
       ]
     },
@@ -1385,6 +1568,14 @@
           "source": "tatoeba",
           "license": "CC BY 2.0 FR",
           "sourceSentenceId": 3478397
+        },
+        {
+          "zh": "菜单上有鱼和鸡肉。",
+          "pinyin": "Càidān shàng yǒu yú hé jīròu.",
+          "es": "En el menú hay pescado y pollo.",
+          "en": "The menu has fish and chicken.",
+          "origin": "ai",
+          "source": "codex-editorial"
         }
       ]
     },
@@ -1477,13 +1668,20 @@
           "sourceSentenceId": 5295474
         },
         {
-          "zh": "老师说：“从草地里出来。”",
-          "pinyin": "Lǎoshī shuō cóng cǎodì lǐ chūlái.",
-          "es": "El profesor dice: «Sal del pasto.»",
-          "en": "The teacher says, “Stay off the grass.”",
+          "zh": "孩子们在草地上玩。",
+          "pinyin": "Háizimen zài cǎodì shàng wán.",
+          "es": "Los niños juegan en el césped.",
+          "en": "The children are playing on the grass.",
           "origin": "ai",
-          "source": "project-context-draft",
-          "license": null
+          "source": "codex-editorial"
+        },
+        {
+          "zh": "草地上有一只小狗。",
+          "pinyin": "Cǎodì shàng yǒu yì zhī xiǎo gǒu.",
+          "es": "En el pasto hay un perrito.",
+          "en": "There is a puppy on the lawn.",
+          "origin": "ai",
+          "source": "codex-editorial"
         }
       ]
     },
@@ -1545,6 +1743,14 @@
           "origin": "ai",
           "source": "project-draft",
           "license": null
+        },
+        {
+          "zh": "我查了一下火车几点到。",
+          "pinyin": "Wǒ chá le yíxià huǒchē jǐ diǎn dào.",
+          "es": "Revisé a qué hora llega el tren.",
+          "en": "I checked what time the train arrives.",
+          "origin": "ai",
+          "source": "codex-editorial"
         }
       ]
     },
@@ -1581,6 +1787,14 @@
           "source": "tatoeba",
           "license": "CC BY 2.0 FR",
           "sourceSentenceId": 407293
+        },
+        {
+          "zh": "我还差五块钱。",
+          "pinyin": "Wǒ hái chà wǔ kuài qián.",
+          "es": "Todavía me faltan cinco yuanes.",
+          "en": "I'm still five yuan short.",
+          "origin": "ai",
+          "source": "codex-editorial"
         }
       ]
     },
@@ -1635,13 +1849,20 @@
           "license": "CC BY-SA 4.0"
         },
         {
-          "zh": "老师说：“我需要尝试。”",
-          "pinyin": "Lǎoshī shuō wǒ xūyào cháng shì.",
-          "es": "El profesor dice: «Tengo que intentarlo.»",
-          "en": "The teacher says, “I need to try.”",
+          "zh": "你尝一下这个菜。",
+          "pinyin": "Nǐ cháng yíxià zhège cài.",
+          "es": "Prueba este platillo.",
+          "en": "Try this dish.",
           "origin": "ai",
-          "source": "project-context-draft",
-          "license": null
+          "source": "codex-editorial"
+        },
+        {
+          "zh": "我想尝尝你做的饺子。",
+          "pinyin": "Wǒ xiǎng chángchang nǐ zuò de jiǎozi.",
+          "es": "Quiero probar los dumplings que preparaste.",
+          "en": "I'd like to taste the dumplings you made.",
+          "origin": "ai",
+          "source": "codex-editorial"
         }
       ]
     },
@@ -1704,6 +1925,14 @@
           "origin": "ai",
           "source": "project-context-draft",
           "license": null
+        },
+        {
+          "zh": "这种花在中国很常见。",
+          "pinyin": "Zhè zhǒng huā zài Zhōngguó hěn chángjiàn.",
+          "es": "Esta flor es muy común en China.",
+          "en": "This kind of flower is very common in China.",
+          "origin": "ai",
+          "source": "codex-editorial"
         }
       ]
     },
@@ -1729,6 +1958,14 @@
           "origin": "ai",
           "source": "project-draft",
           "license": null
+        },
+        {
+          "zh": "这是最常用的一句话。",
+          "pinyin": "Zhè shì zuì chángyòng de yí jù huà.",
+          "es": "Esta es la frase de uso más común.",
+          "en": "This is the most commonly used sentence.",
+          "origin": "ai",
+          "source": "codex-editorial"
         }
       ]
     },
@@ -1792,6 +2029,14 @@
           "source": "tatoeba",
           "license": "CC BY 2.0 FR",
           "sourceSentenceId": 4621013
+        },
+        {
+          "zh": "他今天穿了一件白衬衫。",
+          "pinyin": "Tā jīntiān chuān le yí jiàn bái chènshān.",
+          "es": "Hoy se puso una camisa blanca.",
+          "en": "He's wearing a white shirt today.",
+          "origin": "ai",
+          "source": "codex-editorial"
         }
       ]
     },
@@ -1810,13 +2055,20 @@
           "license": "CC BY-SA 4.0"
         },
         {
-          "zh": "老师说：“你成绩比我好。”",
-          "pinyin": "Lǎoshī shuō nǐ chéngjì bǐ wǒ hǎo.",
-          "es": "El profesor dice: «Tus notas son mejores que las mías.»",
-          "en": "The teacher says, “Your grades are better than mine.”",
+          "zh": "他的考试成绩很好。",
+          "pinyin": "Tā de kǎoshì chéngjì hěn hǎo.",
+          "es": "Sus notas del examen son muy buenas.",
+          "en": "His exam results are very good.",
           "origin": "ai",
-          "source": "project-context-draft",
-          "license": null
+          "source": "codex-editorial"
+        },
+        {
+          "zh": "你这次的成绩进步了。",
+          "pinyin": "Nǐ zhè cì de chéngjì jìnbù le.",
+          "es": "Tus resultados mejoraron esta vez.",
+          "en": "Your grades improved this time.",
+          "origin": "ai",
+          "source": "codex-editorial"
         }
       ]
     },
@@ -1979,13 +2231,20 @@
           "license": "CC BY-SA 4.0"
         },
         {
-          "zh": "老师说：“再过两周你就可以出院了。”",
-          "pinyin": "Lǎoshī shuō zài guo liǎng zhōu nǐ jiù kěyǐ chūyuàn le.",
-          "es": "El profesor dice: «En otras dos semanas podrás salir del hospital.»",
-          "en": "The teacher says, “In another two weeks you will be able to get out of the hospital.”",
+          "zh": "爸爸明天可以出院了。",
+          "pinyin": "Bàba míngtiān kěyǐ chūyuàn le.",
+          "es": "Mi papá puede salir del hospital mañana.",
+          "en": "Dad can leave the hospital tomorrow.",
           "origin": "ai",
-          "source": "project-context-draft",
-          "license": null
+          "source": "codex-editorial"
+        },
+        {
+          "zh": "他病好了，下星期出院。",
+          "pinyin": "Tā bìng hǎo le, xià xīngqī chūyuàn.",
+          "es": "Ya se curó y le dan el alta la próxima semana.",
+          "en": "He's better and will be discharged next week.",
+          "origin": "ai",
+          "source": "codex-editorial"
         }
       ]
     },
@@ -2004,13 +2263,20 @@
           "license": "CC BY-SA 4.0"
         },
         {
-          "zh": "老师说：“我弟弟在上初中。”",
-          "pinyin": "Lǎoshī shuō wǒ dìdi zài shàng chūzhōng.",
-          "es": "El profesor dice: «Mi hermanito está en secundaria.»",
-          "en": "The teacher says, “My little brother is in junior high school.”",
+          "zh": "我哥哥今年上初中。",
+          "pinyin": "Wǒ gēge jīnnián shàng chūzhōng.",
+          "es": "Mi hermano mayor entra este año a la secundaria.",
+          "en": "My older brother starts middle school this year.",
           "origin": "ai",
-          "source": "project-context-draft",
-          "license": null
+          "source": "codex-editorial"
+        },
+        {
+          "zh": "她初中的同学都很好。",
+          "pinyin": "Tā chūzhōng de tóngxué dōu hěn hǎo.",
+          "es": "Sus compañeros de secundaria son todos muy buenos.",
+          "en": "Her middle school classmates are all nice.",
+          "origin": "ai",
+          "source": "codex-editorial"
         }
       ]
     },
@@ -2173,13 +2439,20 @@
           "license": "CC BY-SA 4.0"
         },
         {
-          "zh": "老师说：“你很聪明。”",
-          "pinyin": "Lǎoshī shuō nǐ hěn cōngmíng.",
-          "es": "El profesor dice: «Eres muy listo.»",
-          "en": "The teacher says, “You're very smart.”",
+          "zh": "这个孩子又聪明又可爱。",
+          "pinyin": "Zhège háizi yòu cōngming yòu kě'ài.",
+          "es": "Este niño es listo y también adorable.",
+          "en": "This child is both smart and cute.",
           "origin": "ai",
-          "source": "project-context-draft",
-          "license": null
+          "source": "codex-editorial"
+        },
+        {
+          "zh": "他不聪明，可是很努力。",
+          "pinyin": "Tā bù cōngming, kěshì hěn nǔlì.",
+          "es": "No es muy listo, pero se esfuerza mucho.",
+          "en": "He isn't very bright, but he works hard.",
+          "origin": "ai",
+          "source": "codex-editorial"
         }
       ]
     },
@@ -2228,8 +2501,8 @@
         {
           "zh": "你打算做什么？",
           "pinyin": "Nǐ dǎsuàn zuò shénme?",
-          "es": "¿Qué andas tramando?",
-          "en": "What're you up to?",
+          "es": "¿Qué piensas hacer?",
+          "en": "What do you plan to do?",
           "origin": "open_data",
           "source": "gushi",
           "license": "CC BY-SA 4.0"
@@ -2271,13 +2544,20 @@
           "license": "CC BY-SA 4.0"
         },
         {
-          "zh": "老师说：“我大概懂了。”",
-          "pinyin": "Lǎoshī shuō wǒ dàgài dǒng le.",
-          "es": "El profesor dice: «Más o menos lo entiendo.»",
-          "en": "The teacher says, “I sort of understand.”",
+          "zh": "现在大概十点了。",
+          "pinyin": "Xiànzài dàgài shí diǎn le.",
+          "es": "Ahora son aproximadamente las diez.",
+          "en": "It's about ten o'clock now.",
           "origin": "ai",
-          "source": "project-context-draft",
-          "license": null
+          "source": "codex-editorial"
+        },
+        {
+          "zh": "到那里大概要一个小时。",
+          "pinyin": "Dào nàlǐ dàgài yào yí ge xiǎoshí.",
+          "es": "Llegar allá toma más o menos una hora.",
+          "en": "It probably takes about an hour to get there.",
+          "origin": "ai",
+          "source": "codex-editorial"
         }
       ]
     },
@@ -2304,6 +2584,14 @@
           "source": "tatoeba",
           "license": "CC BY 2.0 FR",
           "sourceSentenceId": 10298130
+        },
+        {
+          "zh": "这个电影大人和孩子都喜欢。",
+          "pinyin": "Zhège diànyǐng dàren hé háizi dōu xǐhuan.",
+          "es": "Esta película les gusta a adultos y niños.",
+          "en": "Both adults and kids like this movie.",
+          "origin": "ai",
+          "source": "codex-editorial"
         }
       ]
     },
@@ -2313,22 +2601,28 @@
       "targetPinyin": "dàxiǎo",
       "sentences": [
         {
-          "zh": "日本比加拿大小。",
-          "pinyin": "Rìběn bǐ jiānádà xiǎo.",
-          "es": "Japón es más pequeño que Canadá.",
-          "en": "Japan is smaller than Canada.",
-          "origin": "open_data",
-          "source": "gushi",
-          "license": "CC BY-SA 4.0"
+          "zh": "这个箱子大小合适。",
+          "pinyin": "Zhège xiāngzi dàxiǎo héshì.",
+          "es": "El tamaño de esta caja es adecuado.",
+          "en": "The size of this box is just right.",
+          "origin": "ai",
+          "source": "codex-editorial"
         },
         {
-          "zh": "老师说：“日本比加拿大小。”",
-          "pinyin": "Lǎoshī shuō rì běn bǐ jiā ná dàxiǎo.",
-          "es": "El profesor dice: «Japón es más pequeño que Canadá.»",
-          "en": "The teacher says, “Japan is smaller than Canada.”",
+          "zh": "这两个房间大小一样。",
+          "pinyin": "Zhè liǎng ge fángjiān dàxiǎo yíyàng.",
+          "es": "Estas dos habitaciones tienen el mismo tamaño.",
+          "en": "These two rooms are the same size.",
           "origin": "ai",
-          "source": "project-context-draft",
-          "license": null
+          "source": "codex-editorial"
+        },
+        {
+          "zh": "这件衣服大小合适。",
+          "pinyin": "Zhè jiàn yīfu dàxiǎo héshì.",
+          "es": "Esta prenda tiene la talla adecuada.",
+          "en": "This piece of clothing is the right size.",
+          "origin": "ai",
+          "source": "codex-editorial"
         }
       ]
     },
@@ -2354,6 +2648,14 @@
           "origin": "ai",
           "source": "project-draft",
           "license": null
+        },
+        {
+          "zh": "大熊猫每天睡很长时间。",
+          "pinyin": "Dàxióngmāo měi tiān shuì hěn cháng shíjiān.",
+          "es": "El panda duerme muchas horas al día.",
+          "en": "Giant pandas sleep for a long time every day.",
+          "origin": "ai",
+          "source": "codex-editorial"
         }
       ]
     },
@@ -2380,6 +2682,14 @@
           "source": "tatoeba",
           "license": "CC BY 2.0 FR",
           "sourceSentenceId": 5496299
+        },
+        {
+          "zh": "外面很冷，穿上大衣吧。",
+          "pinyin": "Wàimiàn hěn lěng, chuān shàng dàyī ba.",
+          "es": "Afuera hace frío, ponte el abrigo.",
+          "en": "It's cold outside, put on your coat.",
+          "origin": "ai",
+          "source": "codex-editorial"
         }
       ]
     },
@@ -2550,6 +2860,14 @@
           "origin": "ai",
           "source": "project-draft",
           "license": null
+        },
+        {
+          "zh": "春天到了，到处都是花。",
+          "pinyin": "Chūntiān dào le, dàochù dōu shì huā.",
+          "es": "Llegó la primavera y hay flores por todas partes.",
+          "en": "Spring is here and there are flowers everywhere.",
+          "origin": "ai",
+          "source": "codex-editorial"
         }
       ]
     },
@@ -2559,24 +2877,28 @@
       "targetPinyin": "dé",
       "sentences": [
         {
-          "zh": "我得说这事。",
-          "pinyin": "Wǒ děi shuō zhè shì.",
-          "es": "Tengo que decir esto.",
-          "en": "I have to say this.",
-          "origin": "open_data",
-          "source": "tatoeba",
-          "license": "CC BY 2.0 FR",
-          "sourceSentenceId": 5670780
+          "zh": "他得了第一名。",
+          "pinyin": "Tā dé le dì-yī míng.",
+          "es": "Obtuvo el primer lugar.",
+          "en": "He won first place.",
+          "origin": "ai",
+          "source": "codex-editorial"
         },
         {
-          "zh": "你们得走了。",
-          "pinyin": "Nǐmen děi zǒu le.",
-          "es": "Tienes que irte.",
-          "en": "You have to go.",
-          "origin": "open_data",
-          "source": "tatoeba",
-          "license": "CC BY 2.0 FR",
-          "sourceSentenceId": 1740732
+          "zh": "我得到了一份礼物。",
+          "pinyin": "Wǒ dédào le yí fèn lǐwù.",
+          "es": "Recibí un regalo.",
+          "en": "I got a gift.",
+          "origin": "ai",
+          "source": "codex-editorial"
+        },
+        {
+          "zh": "她考试得了一百分。",
+          "pinyin": "Tā kǎoshì dé le yìbǎi fēn.",
+          "es": "En el examen sacó cien puntos.",
+          "en": "She got a hundred on the exam.",
+          "origin": "ai",
+          "source": "codex-editorial"
         }
       ]
     },
@@ -2586,8 +2908,8 @@
       "targetPinyin": "dédào",
       "sentences": [
         {
-          "zh": "三加二会得到五",
-          "pinyin": "Sān jiā èr huì dédào wǔ",
+          "zh": "三加二会得到五。",
+          "pinyin": "Sān jiā èr huì dédào wǔ.",
           "es": "Tres más dos darán cinco.",
           "en": "Add two to three, and you get five.",
           "origin": "open_data",
@@ -2632,13 +2954,20 @@
           "license": "CC BY-SA 4.0"
         },
         {
-          "zh": "老师说：“这次考试他得分最高。”",
-          "pinyin": "Lǎoshī shuō zhè cì kǎoshì tā défēn zuì gāo.",
-          "es": "El profesor dice: «Sacó la nota más alta en este examen.»",
-          "en": "The teacher says, “He got the highest score on this exam.”",
+          "zh": "他在比赛里得分最多。",
+          "pinyin": "Tā zài bǐsài lǐ défēn zuì duō.",
+          "es": "Él anotó más puntos en el partido.",
+          "en": "He scored the most points in the game.",
           "origin": "ai",
-          "source": "project-context-draft",
-          "license": null
+          "source": "codex-editorial"
+        },
+        {
+          "zh": "他今天比赛没有得分。",
+          "pinyin": "Tā jīntiān bǐsài méi yǒu défēn.",
+          "es": "Hoy en el partido no anotó puntos.",
+          "en": "He didn't score in the game today.",
+          "origin": "ai",
+          "source": "codex-editorial"
         }
       ]
     },
@@ -2648,33 +2977,28 @@
       "targetPinyin": "dehuà",
       "sentences": [
         {
-          "zh": "要听老师的话。",
-          "pinyin": "Yào tīng lǎoshī dehuà.",
-          "es": "Obedece a tus docentes.",
-          "en": "Obey your teachers.",
-          "origin": "open_data",
-          "source": "gushi",
-          "license": "CC BY-SA 4.0"
+          "zh": "如果下雨的话，我不去。",
+          "pinyin": "Rúguǒ xià yǔ dehuà, wǒ bú qù.",
+          "es": "Si llueve, no voy.",
+          "en": "If it rains, I won't go.",
+          "origin": "ai",
+          "source": "codex-editorial"
         },
         {
-          "zh": "那是我该说的话！",
-          "pinyin": "Nàshi wǒ gāi shuō dehuà!",
-          "es": "¡Eso me tocaba decirlo a mí!",
-          "en": "That's MY line!",
-          "origin": "open_data",
-          "source": "tatoeba",
-          "license": "CC BY 2.0 FR",
-          "sourceSentenceId": 41
+          "zh": "你想去的话，我们一起去。",
+          "pinyin": "Nǐ xiǎng qù dehuà, wǒmen yìqǐ qù.",
+          "es": "Si quieres ir, vamos juntos.",
+          "en": "If you want to go, we will go together.",
+          "origin": "ai",
+          "source": "codex-editorial"
         },
         {
-          "zh": "我记得他说的话。",
-          "pinyin": "Wǒ jìde tā shuō dehuà.",
-          "es": "Me acuerdo de lo que dijo.",
-          "en": "I remember what he said.",
-          "origin": "open_data",
-          "source": "tatoeba",
-          "license": "CC BY 2.0 FR",
-          "sourceSentenceId": 691185
+          "zh": "有时间的话，给我打电话。",
+          "pinyin": "Yǒu shíjiān dehuà, gěi wǒ dǎ diànhuà.",
+          "es": "Si tienes tiempo, llámame.",
+          "en": "If you have time, call me.",
+          "origin": "ai",
+          "source": "codex-editorial"
         }
       ]
     },
@@ -2802,13 +3126,20 @@
           "license": "CC BY-SA 4.0"
         },
         {
-          "zh": "老师说：“我们见面的地点是学校门口。”",
-          "pinyin": "Lǎoshī shuō wǒmen jiànmiàn de dìdiǎn shì xuéxiào ménkǒu.",
-          "es": "El profesor dice: «El lugar donde nos vemos es la puerta de la escuela.»",
-          "en": "The teacher says, “The place we meet is the school gate.”",
+          "zh": "开会的地点在三楼。",
+          "pinyin": "Kāihuì de dìdiǎn zài sān lóu.",
+          "es": "El lugar de la reunión está en el tercer piso.",
+          "en": "The meeting place is on the third floor.",
           "origin": "ai",
-          "source": "project-context-draft",
-          "license": null
+          "source": "codex-editorial"
+        },
+        {
+          "zh": "这个地点很安静。",
+          "pinyin": "Zhège dìdiǎn hěn ānjìng.",
+          "es": "Este sitio es muy tranquilo.",
+          "en": "This spot is very quiet.",
+          "origin": "ai",
+          "source": "codex-editorial"
         }
       ]
     },
@@ -2906,6 +3237,14 @@
           "origin": "ai",
           "source": "project-draft",
           "license": null
+        },
+        {
+          "zh": "手机没电了。",
+          "pinyin": "Shǒujī méi diàn le.",
+          "es": "Al celular se le acabó la batería.",
+          "en": "My phone is out of power.",
+          "origin": "ai",
+          "source": "codex-editorial"
         }
       ]
     },
@@ -2931,6 +3270,14 @@
           "origin": "ai",
           "source": "project-draft",
           "license": null
+        },
+        {
+          "zh": "这个电梯坏了，我们走上去吧。",
+          "pinyin": "Zhège diàntī huài le, wǒmen zǒu shàngqù ba.",
+          "es": "El ascensor está descompuesto; subamos a pie.",
+          "en": "This elevator is broken, let's walk up.",
+          "origin": "ai",
+          "source": "codex-editorial"
         }
       ]
     },
@@ -2949,13 +3296,20 @@
           "license": "CC BY-SA 4.0"
         },
         {
-          "zh": "老师说：“我在手机上看电子书。”",
-          "pinyin": "Lǎoshī shuō wǒ zài shǒujī shàng kàn diànzǐshū.",
-          "es": "El profesor dice: «Leo libros electrónicos en el teléfono.»",
-          "en": "The teacher says, “I read e-books on my phone.”",
+          "zh": "我的电子书里有很多汉语书。",
+          "pinyin": "Wǒ de diànzǐshū lǐ yǒu hěn duō Hànyǔ shū.",
+          "es": "En mi libro electrónico hay muchos libros de chino.",
+          "en": "My e-book reader has many Chinese books.",
           "origin": "ai",
-          "source": "project-context-draft",
-          "license": null
+          "source": "codex-editorial"
+        },
+        {
+          "zh": "这本电子书很便宜。",
+          "pinyin": "Zhè běn diànzǐshū hěn piányi.",
+          "es": "Este libro electrónico es muy barato.",
+          "en": "This e-book is very cheap.",
+          "origin": "ai",
+          "source": "codex-editorial"
         }
       ]
     },
@@ -3001,33 +3355,28 @@
       "targetPinyin": "dōng",
       "sentences": [
         {
-          "zh": "我正在吃东西。",
-          "pinyin": "Wǒ zhèngzài chī dōngxī.",
-          "es": "Estoy comiendo.",
-          "en": "I'm eating.",
-          "origin": "open_data",
-          "source": "gushi",
-          "license": "CC BY-SA 4.0"
+          "zh": "太阳从东边出来。",
+          "pinyin": "Tàiyáng cóng dōngbian chūlái.",
+          "es": "El sol sale por el este.",
+          "en": "The sun rises in the east.",
+          "origin": "ai",
+          "source": "codex-editorial"
         },
         {
-          "zh": "你有东西吃吗？",
-          "pinyin": "Nǐ yǒu dōngxi chī ma?",
-          "es": "¿Tienes algo de comer?",
-          "en": "Do you have anything to eat?",
-          "origin": "open_data",
-          "source": "tatoeba",
-          "license": "CC BY 2.0 FR",
-          "sourceSentenceId": 1316923
+          "zh": "学校在东边。",
+          "pinyin": "Xuéxiào zài dōngbian.",
+          "es": "La escuela está al este.",
+          "en": "The school is to the east.",
+          "origin": "ai",
+          "source": "codex-editorial"
         },
         {
-          "zh": "这东西多少钱？",
-          "pinyin": "Zhè dōngxi duōshao qián?",
-          "es": "¿Cuánto cuesta esto?",
-          "en": "How much is it?",
-          "origin": "open_data",
-          "source": "tatoeba",
-          "license": "CC BY 2.0 FR",
-          "sourceSentenceId": 420698
+          "zh": "往东走。",
+          "pinyin": "Wǎng dōng zǒu.",
+          "es": "Camina hacia el este.",
+          "en": "Go east.",
+          "origin": "ai",
+          "source": "codex-editorial"
         }
       ]
     },
@@ -3053,6 +3402,14 @@
           "origin": "ai",
           "source": "project-draft",
           "license": null
+        },
+        {
+          "zh": "东北的雪很大。",
+          "pinyin": "Dōngběi de xuě hěn dà.",
+          "es": "En el noreste de China cae mucha nieve.",
+          "en": "It snows heavily in Northeast China.",
+          "origin": "ai",
+          "source": "codex-editorial"
         }
       ]
     },
@@ -3071,13 +3428,20 @@
           "license": "CC BY-SA 4.0"
         },
         {
-          "zh": "老师说：“我们来自东方。”",
-          "pinyin": "Lǎoshī shuō wǒmen láizì dōngfāng.",
-          "es": "El profesor dice: «Somos del Este.»",
-          "en": "The teacher says, “We're from the East.”",
+          "zh": "太阳从东方出来。",
+          "pinyin": "Tàiyáng cóng dōngfāng chūlái.",
+          "es": "El sol sale por el este.",
+          "en": "The sun rises from the east.",
           "origin": "ai",
-          "source": "project-context-draft",
-          "license": null
+          "source": "codex-editorial"
+        },
+        {
+          "zh": "我喜欢东方的文化。",
+          "pinyin": "Wǒ xǐhuan dōngfāng de wénhuà.",
+          "es": "Me gusta la cultura de Oriente.",
+          "en": "I like Eastern culture.",
+          "origin": "ai",
+          "source": "codex-editorial"
         }
       ]
     },
@@ -3096,13 +3460,20 @@
           "license": "CC BY-SA 4.0"
         },
         {
-          "zh": "老师说：“他家在城市的东南边。”",
-          "pinyin": "Lǎoshī shuō tā jiā zài chéngshì de dōngnán biān.",
-          "es": "El profesor dice: «Su casa está en el sureste de la ciudad.»",
-          "en": "The teacher says, “His home is in the southeast of the city.”",
+          "zh": "东南边有一个公园。",
+          "pinyin": "Dōngnán biān yǒu yí ge gōngyuán.",
+          "es": "Hacia el sureste hay un parque.",
+          "en": "There is a park to the southeast.",
           "origin": "ai",
-          "source": "project-context-draft",
-          "license": null
+          "source": "codex-editorial"
+        },
+        {
+          "zh": "今天刮东南风。",
+          "pinyin": "Jīntiān guā dōngnán fēng.",
+          "es": "Hoy sopla viento del sureste.",
+          "en": "There's a southeast wind today.",
+          "origin": "ai",
+          "source": "codex-editorial"
         }
       ]
     },
@@ -3157,13 +3528,20 @@
           "license": "CC BY-SA 4.0"
         },
         {
-          "zh": "老师说：“她懂得怎么照顾小孩子。”",
-          "pinyin": "Lǎoshī shuō tā dǒngde zěnme zhàogù xiǎo háizi.",
-          "es": "El profesor dice: «Sabe cuidar de niños pequeños.»",
-          "en": "The teacher says, “She knows how to look after small children.”",
+          "zh": "他很懂得照顾别人。",
+          "pinyin": "Tā hěn dǒngde zhàogù biérén.",
+          "es": "Sabe muy bien cuidar a los demás.",
+          "en": "He knows how to take care of others.",
           "origin": "ai",
-          "source": "project-context-draft",
-          "license": null
+          "source": "codex-editorial"
+        },
+        {
+          "zh": "你要懂得谢谢别人。",
+          "pinyin": "Nǐ yào dǒngde xièxie biérén.",
+          "es": "Tienes que saber agradecer a los demás.",
+          "en": "You should learn to thank other people.",
+          "origin": "ai",
+          "source": "codex-editorial"
         }
       ]
     },
@@ -3290,13 +3668,20 @@
           "license": "CC BY-SA 4.0"
         },
         {
-          "zh": "老师说：“天太热，他穿着短裤跑步。”",
-          "pinyin": "Lǎoshī shuō tiān tài rè,tā chuān zhe duǎnkù pǎobù.",
-          "es": "El profesor dice: «Hace calor; él corre en pantalones cortos.»",
-          "en": "The teacher says, “It is hot. He runs in shorts.”",
+          "zh": "夏天我喜欢穿短裤。",
+          "pinyin": "Xiàtiān wǒ xǐhuan chuān duǎnkù.",
+          "es": "En verano me gusta usar pantalones cortos.",
+          "en": "I like wearing shorts in summer.",
           "origin": "ai",
-          "source": "project-context-draft",
-          "license": null
+          "source": "codex-editorial"
+        },
+        {
+          "zh": "他有两条蓝色短裤。",
+          "pinyin": "Tā yǒu liǎng tiáo lánsè duǎnkù.",
+          "es": "Tiene dos pantalones cortos azules.",
+          "en": "He has two pairs of blue shorts.",
+          "origin": "ai",
+          "source": "codex-editorial"
         }
       ]
     },
@@ -3352,13 +3737,20 @@
           "license": "CC BY-SA 4.0"
         },
         {
-          "zh": "老师说：“我需要更经常地锻炼。”",
-          "pinyin": "Lǎoshī shuō wǒ xūyào gèng jīngcháng dì duànliàn.",
-          "es": "El profesor dice: «Tengo que hacer ejercicio más a menudo.»",
-          "en": "The teacher says, “I need to exercise more often.”",
+          "zh": "我每天早上去公园锻炼。",
+          "pinyin": "Wǒ měi tiān zǎoshang qù gōngyuán duànliàn.",
+          "es": "Todas las mañanas voy al parque a hacer ejercicio.",
+          "en": "I exercise in the park every morning.",
           "origin": "ai",
-          "source": "project-context-draft",
-          "license": null
+          "source": "codex-editorial"
+        },
+        {
+          "zh": "多锻炼，身体才会好。",
+          "pinyin": "Duō duànliàn, shēntǐ cái huì hǎo.",
+          "es": "Haz más ejercicio y tu cuerpo estará bien.",
+          "en": "Exercise more and your body will be healthy.",
+          "origin": "ai",
+          "source": "codex-editorial"
         }
       ]
     },
@@ -3384,6 +3776,14 @@
           "origin": "ai",
           "source": "project-draft",
           "license": null
+        },
+        {
+          "zh": "我们来做一个对话练习。",
+          "pinyin": "Wǒmen lái zuò yí ge duìhuà liànxí.",
+          "es": "Hagamos un ejercicio de diálogo.",
+          "en": "Let's do a dialogue exercise.",
+          "origin": "ai",
+          "source": "codex-editorial"
         }
       ]
     },
@@ -3475,13 +3875,20 @@
           "sourceSentenceId": 766922
         },
         {
-          "zh": "老师说：“我们有两只耳朵。”",
-          "pinyin": "Lǎoshī shuō wǒmen yǒu liǎng zhǐ ěrduo.",
-          "es": "El profesor dice: «Tenemos dos orejas.»",
-          "en": "The teacher says, “We have two ears.”",
+          "zh": "他的耳朵很红。",
+          "pinyin": "Tā de ěrduo hěn hóng.",
+          "es": "Tiene las orejas muy rojas.",
+          "en": "His ears are very red.",
           "origin": "ai",
-          "source": "project-context-draft",
-          "license": null
+          "source": "codex-editorial"
+        },
+        {
+          "zh": "你的耳朵怎么了？",
+          "pinyin": "Nǐ de ěrduo zěnme le?",
+          "es": "¿Qué le pasó a tu oreja?",
+          "en": "What's wrong with your ear?",
+          "origin": "ai",
+          "source": "codex-editorial"
         }
       ]
     },
@@ -3507,6 +3914,14 @@
           "origin": "ai",
           "source": "project-draft",
           "license": null
+        },
+        {
+          "zh": "我的耳机坏了。",
+          "pinyin": "Wǒ de ěrjī huài le.",
+          "es": "Mis audífonos se descompusieron.",
+          "en": "My earphones are broken.",
+          "origin": "ai",
+          "source": "codex-editorial"
         }
       ]
     },
@@ -3526,24 +3941,20 @@
           "sourceSentenceId": 340167
         },
         {
-          "zh": "火车6点出发。",
-          "pinyin": "Huǒchē liù diǎn chūfā.",
-          "es": "El tren sale a las 6.",
-          "en": "The train starts at six.",
-          "origin": "open_data",
-          "source": "tatoeba",
-          "license": "CC BY 2.0 FR",
-          "sourceSentenceId": 333835
+          "zh": "我给你发邮件。",
+          "pinyin": "Wǒ gěi nǐ fā yóujiàn.",
+          "es": "Te envío un correo.",
+          "en": "I'll email you.",
+          "origin": "ai",
+          "source": "codex-editorial"
         },
         {
-          "zh": "我们明天几点出发？",
-          "pinyin": "Wǒmen míngtiān jǐdiǎn chūfā?",
-          "es": "¿A qué hora salimos mañana?",
-          "en": "What time do we leave tomorrow?",
-          "origin": "open_data",
-          "source": "tatoeba",
-          "license": "CC BY 2.0 FR",
-          "sourceSentenceId": 392666
+          "zh": "他给我发了照片。",
+          "pinyin": "Tā gěi wǒ fā le zhàopiàn.",
+          "es": "Me envió fotos.",
+          "en": "He sent me photos.",
+          "origin": "ai",
+          "source": "codex-editorial"
         }
       ]
     },
@@ -3571,6 +3982,14 @@
           "source": "tatoeba",
           "license": "CC BY 2.0 FR",
           "sourceSentenceId": 848733
+        },
+        {
+          "zh": "孩子发烧了，要去医院。",
+          "pinyin": "Háizi fāshāo le, yào qù yīyuàn.",
+          "es": "El niño tiene fiebre; hay que ir al hospital.",
+          "en": "The child has a fever and needs to go to the hospital.",
+          "origin": "ai",
+          "source": "codex-editorial"
         }
       ]
     },
@@ -3662,13 +4081,20 @@
           "sourceSentenceId": 533405
         },
         {
-          "zh": "老师说：“中国发展得太快了。”",
-          "pinyin": "Lǎoshī shuō Zhōngguó fāzhǎn děi tài kuài le.",
-          "es": "El profesor dice: «El desarrollo de China es demasiado rápido.»",
-          "en": "The teacher says, “China's developing too quickly.”",
+          "zh": "小公司也有发展的机会。",
+          "pinyin": "Xiǎo gōngsī yě yǒu fāzhǎn de jīhuì.",
+          "es": "Las empresas pequeñas también tienen oportunidades de desarrollo.",
+          "en": "Small companies also have chances to grow.",
           "origin": "ai",
-          "source": "project-context-draft",
-          "license": null
+          "source": "codex-editorial"
+        },
+        {
+          "zh": "这家公司发展得很好。",
+          "pinyin": "Zhè jiā gōngsī fāzhǎn de hěn hǎo.",
+          "es": "Esta empresa se ha desarrollado muy bien.",
+          "en": "This company has developed very well.",
+          "origin": "ai",
+          "source": "codex-editorial"
         }
       ]
     },
@@ -3687,13 +4113,20 @@
           "license": "CC BY-SA 4.0"
         },
         {
-          "zh": "老师说：“这很方便。”",
-          "pinyin": "Lǎoshī shuō zhè hěn fāngbiàn.",
-          "es": "El profesor dice: «Eso es muy práctico.»",
-          "en": "The teacher says, “That's very handy.”",
+          "zh": "坐地铁去很方便。",
+          "pinyin": "Zuò dìtiě qù hěn fāngbiàn.",
+          "es": "Ir en metro es muy conveniente.",
+          "en": "Going by subway is very convenient.",
           "origin": "ai",
-          "source": "project-context-draft",
-          "license": null
+          "source": "codex-editorial"
+        },
+        {
+          "zh": "你什么时候方便？",
+          "pinyin": "Nǐ shénme shíhou fāngbiàn?",
+          "es": "¿Cuándo te viene bien?",
+          "en": "When is it convenient for you?",
+          "origin": "ai",
+          "source": "codex-editorial"
         }
       ]
     },
@@ -3712,13 +4145,20 @@
           "license": "CC BY-SA 4.0"
         },
         {
-          "zh": "老师说：“我不想再吃方便面了。”",
-          "pinyin": "Lǎoshī shuō wǒ bù xiǎng zài chī fāngbiànmiàn le.",
-          "es": "El profesor dice: «No quiero volver a comer fideos instantáneos.»",
-          "en": "The teacher says, “I do not want to eat instant noodles again.”",
+          "zh": "我很饿，吃一包方便面吧。",
+          "pinyin": "Wǒ hěn è, chī yì bāo fāngbiànmiàn ba.",
+          "es": "Tengo mucha hambre; comamos un paquete de fideos instantáneos.",
+          "en": "I'm very hungry, let's eat a pack of instant noodles.",
           "origin": "ai",
-          "source": "project-context-draft",
-          "license": null
+          "source": "codex-editorial"
+        },
+        {
+          "zh": "方便面很快就好。",
+          "pinyin": "Fāngbiànmiàn hěn kuài jiù hǎo.",
+          "es": "Los fideos instantáneos están listos muy rápido.",
+          "en": "Instant noodles are ready very quickly.",
+          "origin": "ai",
+          "source": "codex-editorial"
         }
       ]
     },
@@ -3746,6 +4186,14 @@
           "source": "tatoeba",
           "license": "CC BY 2.0 FR",
           "sourceSentenceId": 5694978
+        },
+        {
+          "zh": "学汉语有什么好方法吗？",
+          "pinyin": "Xué Hànyǔ yǒu shénme hǎo fāngfǎ ma?",
+          "es": "¿Hay algún buen método para aprender chino?",
+          "en": "Is there a good method for learning Chinese?",
+          "origin": "ai",
+          "source": "codex-editorial"
         }
       ]
     },
@@ -3765,13 +4213,20 @@
           "sourceSentenceId": 3710631
         },
         {
-          "zh": "老师说：“她从这个方向离开。”",
-          "pinyin": "Lǎoshī shuō tā cóng zhège fāngxiàng líkāi.",
-          "es": "El profesor dice: «Ella se fue en esa dirección.»",
-          "en": "The teacher says, “She went that way.”",
+          "zh": "你走错方向了。",
+          "pinyin": "Nǐ zǒu cuò fāngxiàng le.",
+          "es": "Fuiste en la dirección equivocada.",
+          "en": "You went the wrong way.",
           "origin": "ai",
-          "source": "project-context-draft",
-          "license": null
+          "source": "codex-editorial"
+        },
+        {
+          "zh": "我不知道火车站在哪个方向。",
+          "pinyin": "Wǒ bù zhīdào huǒchēzhàn zài nǎge fāngxiàng.",
+          "es": "No sé en qué dirección queda la estación de tren.",
+          "en": "I don't know which direction the train station is in.",
+          "origin": "ai",
+          "source": "codex-editorial"
         }
       ]
     },
@@ -3898,13 +4353,20 @@
           "license": "CC BY-SA 4.0"
         },
         {
-          "zh": "老师说：“妈妈对我不放心。”",
-          "pinyin": "Lǎoshī shuō māma duì wǒ bù fàngxīn.",
-          "es": "El profesor dice: «Mi madre está preocupada por mí.»",
-          "en": "The teacher says, “My mother is worried about me.”",
+          "zh": "你放心吧。",
+          "pinyin": "Nǐ fàngxīn ba.",
+          "es": "Tranquilo.",
+          "en": "Don't worry.",
           "origin": "ai",
-          "source": "project-context-draft",
-          "license": null
+          "source": "codex-editorial"
+        },
+        {
+          "zh": "我很放心。",
+          "pinyin": "Wǒ hěn fàngxīn.",
+          "es": "Estoy muy tranquilo.",
+          "en": "I'm at ease.",
+          "origin": "ai",
+          "source": "codex-editorial"
         }
       ]
     },
@@ -3959,13 +4421,20 @@
           "license": "CC BY-SA 4.0"
         },
         {
-          "zh": "老师说：“这两个词要分开写。”",
-          "pinyin": "Lǎoshī shuō zhè liǎng gè cí yào fēnkāi xiě.",
-          "es": "El profesor dice: «Estas dos palabras deben escribirse separadas.»",
-          "en": "The teacher says, “These two words must be written separately.”",
+          "zh": "请把红色的和白色的分开。",
+          "pinyin": "Qǐng bǎ hóngsè de hé báisè de fēnkāi.",
+          "es": "Por favor, separa los rojos de los blancos.",
+          "en": "Please separate the red ones from the white ones.",
           "origin": "ai",
-          "source": "project-context-draft",
-          "license": null
+          "source": "codex-editorial"
+        },
+        {
+          "zh": "好朋友不想分开。",
+          "pinyin": "Hǎo péngyou bù xiǎng fēnkāi.",
+          "es": "Los buenos amigos no quieren separarse.",
+          "en": "Good friends don't want to be apart.",
+          "origin": "ai",
+          "source": "codex-editorial"
         }
       ]
     },
@@ -4064,6 +4533,14 @@
           "origin": "ai",
           "source": "project-draft",
           "license": null
+        },
+        {
+          "zh": "这对夫妻一起开了一家店。",
+          "pinyin": "Zhè duì fūqī yìqǐ kāi le yì jiā diàn.",
+          "es": "Este matrimonio abrió una tienda juntos.",
+          "en": "This married couple opened a shop together.",
+          "origin": "ai",
+          "source": "codex-editorial"
         }
       ]
     },
@@ -4090,6 +4567,14 @@
           "source": "tatoeba",
           "license": "CC BY 2.0 FR",
           "sourceSentenceId": 10895464
+        },
+        {
+          "zh": "这家饭馆的服务很好。",
+          "pinyin": "Zhè jiā fànguǎn de fúwù hěn hǎo.",
+          "es": "El servicio de este restaurante es muy bueno.",
+          "en": "The service at this restaurant is very good.",
+          "origin": "ai",
+          "source": "codex-editorial"
         }
       ]
     },
@@ -4151,6 +4636,14 @@
           "origin": "ai",
           "source": "project-draft",
           "license": null
+        },
+        {
+          "zh": "我们每个星期都复习生词。",
+          "pinyin": "Wǒmen měi ge xīngqī dōu fùxí shēngcí.",
+          "es": "Cada semana repasamos el vocabulario nuevo.",
+          "en": "We review new words every week.",
+          "origin": "ai",
+          "source": "codex-editorial"
         }
       ]
     },
@@ -4214,6 +4707,14 @@
           "source": "tatoeba",
           "license": "CC BY 2.0 FR",
           "sourceSentenceId": 5708691
+        },
+        {
+          "zh": "房间很干净，我很满意。",
+          "pinyin": "Fángjiān hěn gānjìng, wǒ hěn mǎnyì.",
+          "es": "La habitación está limpia y estoy muy satisfecho.",
+          "en": "The room is clean and I'm very satisfied.",
+          "origin": "ai",
+          "source": "codex-editorial"
         }
       ]
     },
@@ -4276,6 +4777,14 @@
           "source": "tatoeba",
           "license": "CC BY 2.0 FR",
           "sourceSentenceId": 3386830
+        },
+        {
+          "zh": "他一进门就感到很热。",
+          "pinyin": "Tā yí jìn mén jiù gǎndào hěn rè.",
+          "es": "Apenas entró, sintió mucho calor.",
+          "en": "As soon as he came in, he felt very hot.",
+          "origin": "ai",
+          "source": "codex-editorial"
         }
       ]
     },
@@ -4439,13 +4948,20 @@
           "license": "CC BY-SA 4.0"
         },
         {
-          "zh": "老师说：“我刚刚吃完。”",
-          "pinyin": "Lǎoshī shuō wǒ gānggāng chī wán.",
-          "es": "El profesor dice: «Acabo de terminar de comer.»",
-          "en": "The teacher says, “I have just finished eating.”",
+          "zh": "电影刚刚开始。",
+          "pinyin": "Diànyǐng gānggāng kāishǐ.",
+          "es": "La película acaba de empezar.",
+          "en": "The movie has just started.",
           "origin": "ai",
-          "source": "project-context-draft",
-          "license": null
+          "source": "codex-editorial"
+        },
+        {
+          "zh": "我刚刚到家。",
+          "pinyin": "Wǒ gānggāng dào jiā.",
+          "es": "Acabo de llegar a casa.",
+          "en": "I just got home.",
+          "origin": "ai",
+          "source": "codex-editorial"
         }
       ]
     },
@@ -4464,13 +4980,20 @@
           "license": "CC BY-SA 4.0"
         },
         {
-          "zh": "老师说：“坐高铁去上海只要五个小时。”",
-          "pinyin": "Lǎoshī shuō zuò gāotiě qù shàng hǎi zhǐyào wǔ gè xiǎoshí.",
-          "es": "El profesor dice: «El tren de alta velocidad a Shanghái tarda solo cinco horas.»",
-          "en": "The teacher says, “The high-speed train to Shanghai takes only five hours.”",
+          "zh": "高铁比火车快很多。",
+          "pinyin": "Gāotiě bǐ huǒchē kuài hěn duō.",
+          "es": "El tren de alta velocidad es mucho más rápido que el tren normal.",
+          "en": "High-speed rail is much faster than regular trains.",
           "origin": "ai",
-          "source": "project-context-draft",
-          "license": null
+          "source": "codex-editorial"
+        },
+        {
+          "zh": "我们坐高铁回家吧。",
+          "pinyin": "Wǒmen zuò gāotiě huí jiā ba.",
+          "es": "Volvamos a casa en tren de alta velocidad.",
+          "en": "Let's take the high-speed train home.",
+          "origin": "ai",
+          "source": "codex-editorial"
         }
       ]
     },
@@ -4496,6 +5019,14 @@
           "origin": "ai",
           "source": "project-draft",
           "license": null
+        },
+        {
+          "zh": "根据天气决定要不要出去。",
+          "pinyin": "Gēnjù tiānqì juédìng yào bu yào chūqù.",
+          "es": "Decide según el clima si salir o no.",
+          "en": "Decide whether to go out based on the weather.",
+          "origin": "ai",
+          "source": "codex-editorial"
         }
       ]
     },
@@ -4623,13 +5154,20 @@
           "license": "CC BY-SA 4.0"
         },
         {
-          "zh": "老师说：“星期天不是我的工作日。”",
-          "pinyin": "Lǎoshī shuō xīngqītiān bù shì wǒ de gōngzuòrì.",
-          "es": "El profesor dice: «El domingo no es día laborable para mí.»",
-          "en": "The teacher says, “Sunday is not a workday for me.”",
+          "zh": "工作日我六点起床。",
+          "pinyin": "Gōngzuòrì wǒ liù diǎn qǐchuáng.",
+          "es": "En los días laborables me levanto a las seis.",
+          "en": "On workdays I get up at six.",
           "origin": "ai",
-          "source": "project-context-draft",
-          "license": null
+          "source": "codex-editorial"
+        },
+        {
+          "zh": "周末人多，工作日人少。",
+          "pinyin": "Zhōumò rén duō, gōngzuòrì rén shǎo.",
+          "es": "El fin de semana hay mucha gente; entre semana, poca.",
+          "en": "It's crowded on weekends and quiet on weekdays.",
+          "origin": "ai",
+          "source": "codex-editorial"
         }
       ]
     },
@@ -4692,6 +5230,14 @@
           "source": "tatoeba",
           "license": "CC BY 2.0 FR",
           "sourceSentenceId": 332571
+        },
+        {
+          "zh": "明天会刮风，多穿点衣服。",
+          "pinyin": "Míngtiān huì guā fēng, duō chuān diǎn yīfu.",
+          "es": "Mañana va a soplar viento; abrígate más.",
+          "en": "It will be windy tomorrow, so wear more clothes.",
+          "origin": "ai",
+          "source": "codex-editorial"
         }
       ]
     },
@@ -4747,13 +5293,20 @@
           "license": "CC BY-SA 4.0"
         },
         {
-          "zh": "老师说：“上课前请把手机关机。”",
-          "pinyin": "Lǎoshī shuō shàngkè qián qǐng bǎ shǒujī guānjī.",
-          "es": "El profesor dice: «Por favor, apaga el teléfono antes de clase.»",
-          "en": "The teacher says, “Please turn your phone off before class.”",
+          "zh": "飞机上请把手机关机。",
+          "pinyin": "Fēijī shàng qǐng bǎ shǒujī guānjī.",
+          "es": "En el avión, por favor apaga el celular.",
+          "en": "Please turn off your phone on the plane.",
           "origin": "ai",
-          "source": "project-context-draft",
-          "license": null
+          "source": "codex-editorial"
+        },
+        {
+          "zh": "睡觉前，他会给电脑关机。",
+          "pinyin": "Shuìjiào qián, tā huì gěi diànnǎo guānjī.",
+          "es": "Antes de dormir, él apaga la computadora.",
+          "en": "Before bed, he shuts down the computer.",
+          "origin": "ai",
+          "source": "codex-editorial"
         }
       ]
     },
@@ -4779,6 +5332,14 @@
           "origin": "ai",
           "source": "project-draft",
           "license": null
+        },
+        {
+          "zh": "这件事跟你没有关系。",
+          "pinyin": "Zhè jiàn shì gēn nǐ méiyǒu guānxì.",
+          "es": "Este asunto no tiene que ver contigo.",
+          "en": "This has nothing to do with you.",
+          "origin": "ai",
+          "source": "codex-editorial"
         }
       ]
     },
@@ -4805,6 +5366,14 @@
           "source": "tatoeba",
           "license": "CC BY 2.0 FR",
           "sourceSentenceId": 363265
+        },
+        {
+          "zh": "妈妈很关心我的学习。",
+          "pinyin": "Māma hěn guānxīn wǒ de xuéxí.",
+          "es": "A mi mamá le preocupan mucho mis estudios.",
+          "en": "Mom cares a lot about my studies.",
+          "origin": "ai",
+          "source": "codex-editorial"
         }
       ]
     },
@@ -4824,13 +5393,20 @@
           "sourceSentenceId": 3378170
         },
         {
-          "zh": "老师说：“她告诉我关于她老师的事。”",
-          "pinyin": "Lǎoshī shuō tā gàosu wǒ guānyú tā lǎoshī de shì.",
-          "es": "El profesor dice: «Ella me contó sobre su maestro.»",
-          "en": "The teacher says, “She told me the matter regarding her teacher.”",
+          "zh": "这是一本关于中国的书。",
+          "pinyin": "Zhè shì yì běn guānyú Zhōngguó de shū.",
+          "es": "Este es un libro acerca de China.",
+          "en": "This is a book about China.",
           "origin": "ai",
-          "source": "project-context-draft",
-          "license": null
+          "source": "codex-editorial"
+        },
+        {
+          "zh": "关于这件事，我不太清楚。",
+          "pinyin": "Guānyú zhè jiàn shì, wǒ bú tài qīngchu.",
+          "es": "Respecto a este asunto, no estoy muy seguro.",
+          "en": "As for this matter, I'm not very sure.",
+          "origin": "ai",
+          "source": "codex-editorial"
         }
       ]
     },
@@ -4849,13 +5425,20 @@
           "license": "CC BY-SA 4.0"
         },
         {
-          "zh": "老师说：“谢谢您的关注。”",
-          "pinyin": "Lǎoshī shuō xièxie nín de guānzhù.",
-          "es": "El profesor dice: «Gracias por su atención.»",
-          "en": "The teacher says, “Thank you for your attention.”",
+          "zh": "这个问题受到很多人的关注。",
+          "pinyin": "Zhège wèntí shòudào hěn duō rén de guānzhù.",
+          "es": "Este problema recibe la atención de mucha gente.",
+          "en": "This issue is getting a lot of attention.",
           "origin": "ai",
-          "source": "project-context-draft",
-          "license": null
+          "source": "codex-editorial"
+        },
+        {
+          "zh": "他很关注新闻。",
+          "pinyin": "Tā hěn guānzhù xīnwén.",
+          "es": "Él sigue de cerca las noticias.",
+          "en": "He follows the news closely.",
+          "origin": "ai",
+          "source": "codex-editorial"
         }
       ]
     },
@@ -4917,6 +5500,14 @@
           "origin": "ai",
           "source": "project-draft",
           "license": null
+        },
+        {
+          "zh": "过节的时候，家里人很多。",
+          "pinyin": "Guòjié de shíhou, jiā lǐ rén hěn duō.",
+          "es": "Cuando se celebra una fiesta, la casa se llena de gente.",
+          "en": "During the holidays, the house is full of people.",
+          "origin": "ai",
+          "source": "codex-editorial"
         }
       ]
     },
@@ -5087,6 +5678,14 @@
           "source": "tatoeba",
           "license": "CC BY 2.0 FR",
           "sourceSentenceId": 1754832
+        },
+        {
+          "zh": "我们好久没见面了。",
+          "pinyin": "Wǒmen hǎojiǔ méi jiànmiàn le.",
+          "es": "Hace mucho que no nos vemos.",
+          "en": "We haven't seen each other for a long time.",
+          "origin": "ai",
+          "source": "codex-editorial"
         }
       ]
     },
@@ -5107,21 +5706,20 @@
         {
           "zh": "好像她病了。",
           "pinyin": "Hǎoxiàng tā bìng le.",
-          "es": "Ella parecía haber estado enferma.",
-          "en": "She seemed to have been ill.",
+          "es": "Parece que ella está enferma.",
+          "en": "It seems she is sick.",
           "origin": "open_data",
           "source": "tatoeba",
           "license": "CC BY 2.0 FR",
           "sourceSentenceId": 795744
         },
         {
-          "zh": "他好像病了。",
-          "pinyin": "Tā hǎoxiàng bìng le.",
-          "es": "Parece que él está enfermo.",
-          "en": "It seems that he is sick.",
+          "zh": "天好像要下雨了。",
+          "pinyin": "Tiān hǎoxiàng yào xià yǔ le.",
+          "es": "Parece que va a llover.",
+          "en": "It looks like it is going to rain.",
           "origin": "ai",
-          "source": "codex-editorial",
-          "license": null
+          "source": "codex-editorial"
         }
       ]
     },
@@ -5219,6 +5817,14 @@
           "origin": "ai",
           "source": "project-draft",
           "license": null
+        },
+        {
+          "zh": "这双鞋很合适，我买了。",
+          "pinyin": "Zhè shuāng xié hěn héshì, wǒ mǎi le.",
+          "es": "Estos zapatos me quedan bien; los compré.",
+          "en": "These shoes fit well, so I bought them.",
+          "origin": "ai",
+          "source": "codex-editorial"
         }
       ]
     },
@@ -5245,6 +5851,14 @@
           "origin": "ai",
           "source": "codex-editorial",
           "license": null
+        },
+        {
+          "zh": "老师在黑板上画了一只猫。",
+          "pinyin": "Lǎoshī zài hēibǎn shàng huà le yì zhī māo.",
+          "es": "La maestra dibujó un gato en el pizarrón.",
+          "en": "The teacher drew a cat on the blackboard.",
+          "origin": "ai",
+          "source": "codex-editorial"
         }
       ]
     },
@@ -5300,13 +5914,20 @@
           "license": "CC BY-SA 4.0"
         },
         {
-          "zh": "老师说：“我本来想走的，但后来忘了。”",
-          "pinyin": "Lǎoshī shuō wǒ běn lái xiǎng zǒu de,dàn hòulái wàng le.",
-          "es": "El profesor dice: «Tenía intención de ir, pero se me olvidó.»",
-          "en": "The teacher says, “I intended to go, but forgot to.”",
+          "zh": "后来他去了上海。",
+          "pinyin": "Hòulái tā qù le Shànghǎi.",
+          "es": "Después él se fue a Shanghái.",
+          "en": "Later he went to Shanghai.",
           "origin": "ai",
-          "source": "project-context-draft",
-          "license": null
+          "source": "codex-editorial"
+        },
+        {
+          "zh": "他小时候住在这里，后来搬到了上海。",
+          "pinyin": "Tā xiǎoshíhou zhù zài zhèlǐ, hòulái bān dào le Shànghǎi.",
+          "es": "De pequeño vivía aquí y después se mudó a Shanghái.",
+          "en": "He lived here as a child and later moved to Shanghai.",
+          "origin": "ai",
+          "source": "codex-editorial"
         }
       ]
     },
@@ -5325,13 +5946,20 @@
           "license": "CC BY-SA 4.0"
         },
         {
-          "zh": "老师说：“后年我想去中国学习。”",
-          "pinyin": "Lǎoshī shuō hòunián wǒ xiǎng qù Zhōngguó xuéxí.",
-          "es": "El profesor dice: «El año siguiente al próximo quiero estudiar en China.»",
-          "en": "The teacher says, “The year after next I want to study in China.”",
+          "zh": "他后年就十八岁了。",
+          "pinyin": "Tā hòunián jiù shíbā suì le.",
+          "es": "Dentro de dos años cumplirá dieciocho.",
+          "en": "He'll be eighteen the year after next.",
           "origin": "ai",
-          "source": "project-context-draft",
-          "license": null
+          "source": "codex-editorial"
+        },
+        {
+          "zh": "我后年想去中国旅游。",
+          "pinyin": "Wǒ hòunián xiǎng qù Zhōngguó lǚyóu.",
+          "es": "Dentro de dos años quiero viajar a China.",
+          "en": "The year after next I want to travel to China.",
+          "origin": "ai",
+          "source": "codex-editorial"
         }
       ]
     },
@@ -5343,8 +5971,8 @@
         {
           "zh": "后天见。",
           "pinyin": "Hòutiān jiàn.",
-          "es": "Nos vemos en dos días.",
-          "en": "See you in two days.",
+          "es": "Nos vemos pasado mañana.",
+          "en": "See you the day after tomorrow.",
           "origin": "open_data",
           "source": "gushi",
           "license": "CC BY-SA 4.0"
@@ -5466,6 +6094,14 @@
           "source": "tatoeba",
           "license": "CC BY 2.0 FR",
           "sourceSentenceId": 402609
+        },
+        {
+          "zh": "我姐姐是一位画家。",
+          "pinyin": "Wǒ jiějie shì yí wèi huàjiā.",
+          "es": "Mi hermana mayor es pintora.",
+          "en": "My older sister is a painter.",
+          "origin": "ai",
+          "source": "codex-editorial"
         }
       ]
     },
@@ -5521,13 +6157,20 @@
           "sourceSentenceId": 8703977
         },
         {
-          "zh": "老师说：“把钱包还我。”",
-          "pinyin": "Lǎoshī shuō bǎ qián bāo huán wǒ.",
-          "es": "El profesor dice: «Devuélveme mi billetera.»",
-          "en": "The teacher says, “Give me back my wallet.”",
+          "zh": "这本书我下星期还你。",
+          "pinyin": "Zhè běn shū wǒ xià xīngqī huán nǐ.",
+          "es": "Te devuelvo este libro la próxima semana.",
+          "en": "I'll return this book to you next week.",
           "origin": "ai",
-          "source": "project-context-draft",
-          "license": null
+          "source": "codex-editorial"
+        },
+        {
+          "zh": "借的钱要还。",
+          "pinyin": "Jiè de qián yào huán.",
+          "es": "El dinero prestado hay que devolverlo.",
+          "en": "Borrowed money must be paid back.",
+          "origin": "ai",
+          "source": "codex-editorial"
         }
       ]
     },
@@ -5547,13 +6190,20 @@
           "sourceSentenceId": 839173
         },
         {
-          "zh": "老师说：“它们对环境一点都没有影响。”",
-          "pinyin": "Lǎoshī shuō tāmen duì huánjìng yī diǎn dōu méiyǒu yǐngxiǎng.",
-          "es": "El profesor dice: «No tienen ningún impacto sobre el ambiente.»",
-          "en": "The teacher says, “They have no impact on the environment.”",
+          "zh": "这里的环境很好，空气也干净。",
+          "pinyin": "Zhèlǐ de huánjìng hěn hǎo, kōngqì yě gānjìng.",
+          "es": "El entorno aquí es muy bueno y el aire también está limpio.",
+          "en": "The environment here is great and the air is clean too.",
           "origin": "ai",
-          "source": "project-context-draft",
-          "license": null
+          "source": "codex-editorial"
+        },
+        {
+          "zh": "好的学习环境很重要。",
+          "pinyin": "Hǎo de xuéxí huánjìng hěn zhòngyào.",
+          "es": "Un buen entorno de estudio es muy importante.",
+          "en": "A good study environment is very important.",
+          "origin": "ai",
+          "source": "codex-editorial"
         }
       ]
     },
@@ -5579,6 +6229,14 @@
           "origin": "ai",
           "source": "project-draft",
           "license": null
+        },
+        {
+          "zh": "这件衣服小了，我想换大的。",
+          "pinyin": "Zhè jiàn yīfu xiǎo le, wǒ xiǎng huàn dà de.",
+          "es": "Esta ropa me queda chica; quiero cambiarla por una grande.",
+          "en": "This piece of clothing is too small. I'd like to exchange it for a bigger one.",
+          "origin": "ai",
+          "source": "codex-editorial"
         }
       ]
     },
@@ -5605,6 +6263,14 @@
           "source": "tatoeba",
           "license": "CC BY 2.0 FR",
           "sourceSentenceId": 3739202
+        },
+        {
+          "zh": "她喜欢黄色的花。",
+          "pinyin": "Tā xǐhuan huángsè de huā.",
+          "es": "A ella le gustan las flores amarillas.",
+          "en": "She likes yellow flowers.",
+          "origin": "ai",
+          "source": "codex-editorial"
         }
       ]
     },
@@ -5650,34 +6316,28 @@
       "targetPinyin": "huì",
       "sentences": [
         {
-          "zh": "会是谁呢？",
-          "pinyin": "Huì shì shéi ne?",
-          "es": "¿Quién será?",
-          "en": "I wonder who.",
-          "origin": "open_data",
-          "source": "tatoeba",
-          "license": "CC BY 2.0 FR",
-          "sourceSentenceId": 3718978
+          "zh": "我去开会。",
+          "pinyin": "Wǒ qù kāihuì.",
+          "es": "Voy a una reunión.",
+          "en": "I am going to a meeting.",
+          "origin": "ai",
+          "source": "codex-editorial"
         },
         {
-          "zh": "你会在哪里？",
-          "pinyin": "Nǐ huì zài nǎlǐ?",
-          "es": "¿Dónde estarás?",
-          "en": "Where will you be?",
-          "origin": "open_data",
-          "source": "tatoeba",
-          "license": "CC BY 2.0 FR",
-          "sourceSentenceId": 5706104
+          "zh": "今天下午有会。",
+          "pinyin": "Jīntiān xiàwǔ yǒu huì.",
+          "es": "Esta tarde hay una reunión.",
+          "en": "There is a meeting this afternoon.",
+          "origin": "ai",
+          "source": "codex-editorial"
         },
         {
-          "zh": "我会帮他。",
-          "pinyin": "Wǒ huì bāng tā.",
-          "es": "Le daré una mano.",
-          "en": "I'll give him a hand.",
-          "origin": "open_data",
-          "source": "tatoeba",
-          "license": "CC BY 2.0 FR",
-          "sourceSentenceId": 5574361
+          "zh": "明天的会几点开？",
+          "pinyin": "Míngtiān de huì jǐ diǎn kāi?",
+          "es": "¿A qué hora es la reunión de mañana?",
+          "en": "What time is tomorrow’s meeting?",
+          "origin": "ai",
+          "source": "codex-editorial"
         }
       ]
     },
@@ -5741,6 +6401,14 @@
           "source": "tatoeba",
           "license": "CC BY 2.0 FR",
           "sourceSentenceId": 335006
+        },
+        {
+          "zh": "你喝茶或咖啡都可以。",
+          "pinyin": "Nǐ hē chá huò kāfēi dōu kěyǐ.",
+          "es": "Puedes tomar té o café, como prefieras.",
+          "en": "You can have either tea or coffee.",
+          "origin": "ai",
+          "source": "codex-editorial"
         }
       ]
     },
@@ -5759,13 +6427,20 @@
           "license": "CC BY-SA 4.0"
         },
         {
-          "zh": "老师说：“你或者我会被选中。”",
-          "pinyin": "Lǎoshī shuō nǐ huòzhě wǒ huì bèi xuǎn zhōng.",
-          "es": "El profesor dice: «Te elegirán a ti o a mí.»",
-          "en": "The teacher says, “You or I will be chosen.”",
+          "zh": "你可以坐车或者走路去。",
+          "pinyin": "Nǐ kěyǐ zuò chē huòzhě zǒulù qù.",
+          "es": "Puedes ir en carro o caminando.",
+          "en": "You can go by car or on foot.",
           "origin": "ai",
-          "source": "project-context-draft",
-          "license": null
+          "source": "codex-editorial"
+        },
+        {
+          "zh": "明天或者后天，我去看你。",
+          "pinyin": "Míngtiān huòzhě hòutiān, wǒ qù kàn nǐ.",
+          "es": "Mañana o pasado mañana iré a verte.",
+          "en": "Tomorrow or the day after, I'll come to see you.",
+          "origin": "ai",
+          "source": "codex-editorial"
         }
       ]
     },
@@ -5785,13 +6460,20 @@
           "sourceSentenceId": 832798
         },
         {
-          "zh": "老师说：“那个肉是鸡肉。”",
-          "pinyin": "Lǎoshī shuō nàge ròu shì jī ròu.",
-          "es": "El profesor dice: «Esa carne es de pollo.»",
-          "en": "The teacher says, “That meat is chicken.”",
+          "zh": "你喜欢吃鸡还是吃鱼？",
+          "pinyin": "Nǐ xǐhuan chī jī háishi chī yú?",
+          "es": "¿Prefieres comer pollo o pescado?",
+          "en": "Do you prefer chicken or fish?",
           "origin": "ai",
-          "source": "project-context-draft",
-          "license": null
+          "source": "codex-editorial"
+        },
+        {
+          "zh": "今天晚饭有鸡和鱼。",
+          "pinyin": "Jīntiān wǎnfàn yǒu jī hé yú.",
+          "es": "La cena de hoy es pollo y pescado.",
+          "en": "Tonight's dinner has chicken and fish.",
+          "origin": "ai",
+          "source": "codex-editorial"
         }
       ]
     },
@@ -5883,13 +6565,20 @@
           "license": "CC BY-SA 4.0"
         },
         {
-          "zh": "老师说：“今天的天气好极了。”",
-          "pinyin": "Lǎoshī shuō jīntiān de tiānqì hǎo jí le.",
-          "es": "El profesor dice: «Hoy hace un tiempo excelente.»",
-          "en": "The teacher says, “The weather's great today.”",
+          "zh": "今天我高兴极了。",
+          "pinyin": "Jīntiān wǒ gāoxìng jí le.",
+          "es": "Hoy estoy contentísimo.",
+          "en": "I am extremely happy today.",
           "origin": "ai",
-          "source": "project-context-draft",
-          "license": null
+          "source": "codex-editorial"
+        },
+        {
+          "zh": "这个房间小极了。",
+          "pinyin": "Zhège fángjiān xiǎo jí le.",
+          "es": "Esta habitación es pequeñísima.",
+          "en": "This room is extremely small.",
+          "origin": "ai",
+          "source": "codex-editorial"
         }
       ]
     },
@@ -5926,6 +6615,14 @@
           "source": "tatoeba",
           "license": "CC BY 2.0 FR",
           "sourceSentenceId": 2318389
+        },
+        {
+          "zh": "我急着去上课，先走了。",
+          "pinyin": "Wǒ jízhe qù shàngkè, xiān zǒu le.",
+          "es": "Tengo prisa por ir a clase, así que me adelanto.",
+          "en": "I'm in a hurry to get to class, so I'll go first.",
+          "origin": "ai",
+          "source": "codex-editorial"
         }
       ]
     },
@@ -5962,6 +6659,14 @@
           "source": "tatoeba",
           "license": "CC BY 2.0 FR",
           "sourceSentenceId": 910225
+        },
+        {
+          "zh": "请把我的电话号码记下来。",
+          "pinyin": "Qǐng bǎ wǒ de diànhuà hàomǎ jì xiàlái.",
+          "es": "Por favor, anota mi número de teléfono.",
+          "en": "Please write down my phone number.",
+          "origin": "ai",
+          "source": "codex-editorial"
         }
       ]
     },
@@ -6052,8 +6757,8 @@
           "license": "CC BY-SA 4.0"
         },
         {
-          "zh": "三加二会得到五",
-          "pinyin": "Sān jiā èr huì dédào wǔ",
+          "zh": "三加二会得到五。",
+          "pinyin": "Sān jiā èr huì dédào wǔ.",
           "es": "Tres más dos darán cinco.",
           "en": "Add two to three, and you get five.",
           "origin": "open_data",
@@ -6124,13 +6829,20 @@
           "license": "CC BY-SA 4.0"
         },
         {
-          "zh": "老师说：“他们坚持让他走。”",
-          "pinyin": "Lǎoshī shuō tāmen jiānchí ràng tā zǒu.",
-          "es": "El profesor dice: «Insisten en que él debería ir.»",
-          "en": "The teacher says, “They insist that he should go.”",
+          "zh": "他每天坚持跑步。",
+          "pinyin": "Tā měi tiān jiānchí pǎobù.",
+          "es": "Él persevera en correr todos los días.",
+          "en": "He keeps running every day.",
           "origin": "ai",
-          "source": "project-context-draft",
-          "license": null
+          "source": "codex-editorial"
+        },
+        {
+          "zh": "再坚持一下，我们就到了。",
+          "pinyin": "Zài jiānchí yíxià, wǒmen jiù dào le.",
+          "es": "Aguanta un poco más; ya casi llegamos.",
+          "en": "Hang in there a little longer, we're almost there.",
+          "origin": "ai",
+          "source": "codex-editorial"
         }
       ]
     },
@@ -6158,6 +6870,14 @@
           "source": "tatoeba",
           "license": "CC BY 2.0 FR",
           "sourceSentenceId": 10022414
+        },
+        {
+          "zh": "出门前，请检查你的包。",
+          "pinyin": "Chūmén qián, qǐng jiǎnchá nǐ de bāo.",
+          "es": "Antes de salir, revisa tu bolsa.",
+          "en": "Please check your bag before you leave.",
+          "origin": "ai",
+          "source": "codex-editorial"
         }
       ]
     },
@@ -6212,13 +6932,20 @@
           "license": "CC BY-SA 4.0"
         },
         {
-          "zh": "老师说：“上车前要先检票。”",
-          "pinyin": "Lǎoshī shuō shàng chē qián yào xiān jiǎnpiào.",
-          "es": "El profesor dice: «Los boletos se revisan antes de embarcar.»",
-          "en": "The teacher says, “Tickets are checked before boarding.”",
+          "zh": "请到这边检票。",
+          "pinyin": "Qǐng dào zhèbiān jiǎnpiào.",
+          "es": "Por favor, pasa por aquí para que revisen tu boleto.",
+          "en": "Please come over here to have your ticket checked.",
           "origin": "ai",
-          "source": "project-context-draft",
-          "license": null
+          "source": "codex-editorial"
+        },
+        {
+          "zh": "车站的人在门口检票。",
+          "pinyin": "Chēzhàn de rén zài ménkǒu jiǎnpiào.",
+          "es": "El personal de la estación revisa los boletos en la puerta.",
+          "en": "The station staff check tickets at the gate.",
+          "origin": "ai",
+          "source": "codex-editorial"
         }
       ]
     },
@@ -6281,6 +7008,14 @@
           "source": "tatoeba",
           "license": "CC BY 2.0 FR",
           "sourceSentenceId": 422025
+        },
+        {
+          "zh": "周末我们见面吧。",
+          "pinyin": "Zhōumò wǒmen jiànmiàn ba.",
+          "es": "Veámonos el fin de semana.",
+          "en": "Let's meet up this weekend.",
+          "origin": "ai",
+          "source": "codex-editorial"
         }
       ]
     },
@@ -6336,13 +7071,20 @@
           "license": "CC BY-SA 4.0"
         },
         {
-          "zh": "老师说：“牛有两只角。”",
-          "pinyin": "Lǎoshī shuō niú yǒu liǎng zhǐ jiǎo.",
-          "es": "El profesor dice: «Las vacas tienen dos cuernos.»",
-          "en": "The teacher says, “Cows have two horns.”",
+          "zh": "这个只要五角钱。",
+          "pinyin": "Zhège zhǐ yào wǔ jiǎo qián.",
+          "es": "Esto solo cuesta cinco jiao.",
+          "en": "This only costs five jiao.",
           "origin": "ai",
-          "source": "project-context-draft",
-          "license": null
+          "source": "codex-editorial"
+        },
+        {
+          "zh": "他在街角等我。",
+          "pinyin": "Tā zài jiējiǎo děng wǒ.",
+          "es": "Me espera en la esquina de la calle.",
+          "en": "He's waiting for me at the street corner.",
+          "origin": "ai",
+          "source": "codex-editorial"
         }
       ]
     },
@@ -6369,6 +7111,14 @@
           "source": "tatoeba",
           "license": "CC BY 2.0 FR",
           "sourceSentenceId": 487593
+        },
+        {
+          "zh": "我的脚很大，穿不了这双鞋。",
+          "pinyin": "Wǒ de jiǎo hěn dà, chuān bu liǎo zhè shuāng xié.",
+          "es": "Tengo los pies grandes y no puedo usar estos zapatos.",
+          "en": "My feet are big, so I can't wear these shoes.",
+          "origin": "ai",
+          "source": "codex-editorial"
         }
       ]
     },
@@ -6540,6 +7290,14 @@
           "source": "tatoeba",
           "license": "CC BY 2.0 FR",
           "sourceSentenceId": 1516103
+        },
+        {
+          "zh": "我们一起看电视节目吧。",
+          "pinyin": "Wǒmen yìqǐ kàn diànshì jiémù ba.",
+          "es": "Veamos juntos un programa de televisión.",
+          "en": "Let's watch a TV show together.",
+          "origin": "ai",
+          "source": "codex-editorial"
         }
       ]
     },
@@ -6565,6 +7323,14 @@
           "origin": "ai",
           "source": "project-draft",
           "license": null
+        },
+        {
+          "zh": "春节是中国最大的节日。",
+          "pinyin": "Chūnjié shì Zhōngguó zuì dà de jiérì.",
+          "es": "El Año Nuevo Chino es la fiesta más grande de China.",
+          "en": "Spring Festival is China's biggest holiday.",
+          "origin": "ai",
+          "source": "codex-editorial"
         }
       ]
     },
@@ -6734,6 +7500,14 @@
           "origin": "ai",
           "source": "project-context-draft",
           "license": null
+        },
+        {
+          "zh": "苹果三块钱一斤。",
+          "pinyin": "Píngguǒ sān kuài qián yì jīn.",
+          "es": "Las manzanas cuestan tres yuanes el jin.",
+          "en": "Apples cost three yuan per jin.",
+          "origin": "ai",
+          "source": "codex-editorial"
         }
       ]
     },
@@ -6753,13 +7527,20 @@
           "sourceSentenceId": 4506250
         },
         {
-          "zh": "老师说：“我跑着从他们面前经过。”",
-          "pinyin": "Lǎoshī shuō wǒ pǎo zhe cóng tāmen miànqián jīngguò.",
-          "es": "El profesor dice: «Pasé corriendo en frente de ellos.»",
-          "en": "The teacher says, “I ran past them.”",
+          "zh": "回家的路上，我经过一家书店。",
+          "pinyin": "Huí jiā de lùshang, wǒ jīngguò yì jiā shūdiàn.",
+          "es": "Camino a casa, pasé por una librería.",
+          "en": "On my way home, I pass by a bookstore.",
           "origin": "ai",
-          "source": "project-context-draft",
-          "license": null
+          "source": "codex-editorial"
+        },
+        {
+          "zh": "火车经过我家门口。",
+          "pinyin": "Huǒchē jīngguò wǒ jiā ménkǒu.",
+          "es": "El tren pasa frente a mi casa.",
+          "en": "The train passes by my front door.",
+          "origin": "ai",
+          "source": "codex-editorial"
         }
       ]
     },
@@ -6779,13 +7560,20 @@
           "sourceSentenceId": 389056
         },
         {
-          "zh": "老师说：“对，是我们经理。”",
-          "pinyin": "Lǎoshī shuō duì,shì wǒmen jīnglǐ.",
-          "es": "El profesor dice: «Así es, es nuestro gerente.»",
-          "en": "The teacher says, “Yes, he's our manager.”",
+          "zh": "经理在办公室里。",
+          "pinyin": "Jīnglǐ zài bàngōngshì lǐ.",
+          "es": "El gerente está en la oficina.",
+          "en": "The manager is in the office.",
           "origin": "ai",
-          "source": "project-context-draft",
-          "license": null
+          "source": "codex-editorial"
+        },
+        {
+          "zh": "我们的经理很年轻。",
+          "pinyin": "Wǒmen de jīnglǐ hěn niánqīng.",
+          "es": "Nuestro gerente es muy joven.",
+          "en": "Our manager is very young.",
+          "origin": "ai",
+          "source": "codex-editorial"
         }
       ]
     },
@@ -6958,6 +7746,14 @@
           "source": "tatoeba",
           "license": "CC BY 2.0 FR",
           "sourceSentenceId": 827547
+        },
+        {
+          "zh": "请用这个词说一个句子。",
+          "pinyin": "Qǐng yòng zhège cí shuō yí ge jùzi.",
+          "es": "Di una oración con esta palabra.",
+          "en": "Please make a sentence with this word.",
+          "origin": "ai",
+          "source": "codex-editorial"
         }
       ]
     },
@@ -7049,13 +7845,20 @@
           "license": "CC BY-SA 4.0"
         },
         {
-          "zh": "老师说：“春天到了，树都开花了。”",
-          "pinyin": "Lǎoshī shuō chūntiān dào le,shù dōu kāihuā le.",
-          "es": "El profesor dice: «Ya es primavera: los árboles están todos en flor.»",
-          "en": "The teacher says, “Spring is here: the trees are all blooming.”",
+          "zh": "这些花什么时候开花？",
+          "pinyin": "Zhèxiē huā shénme shíhou kāihuā?",
+          "es": "¿Cuándo florecen estas flores?",
+          "en": "When will these flowers bloom?",
           "origin": "ai",
-          "source": "project-context-draft",
-          "license": null
+          "source": "codex-editorial"
+        },
+        {
+          "zh": "我家的花今天开花了。",
+          "pinyin": "Wǒ jiā de huā jīntiān kāihuā le.",
+          "es": "Las flores de mi casa florecieron hoy.",
+          "en": "The flowers at my house bloomed today.",
+          "origin": "ai",
+          "source": "codex-editorial"
         }
       ]
     },
@@ -7082,6 +7885,14 @@
           "source": "tatoeba",
           "license": "CC BY 2.0 FR",
           "sourceSentenceId": 710768
+        },
+        {
+          "zh": "经理下午两点开会。",
+          "pinyin": "Jīnglǐ xiàwǔ liǎng diǎn kāihuì.",
+          "es": "El gerente tiene reunión a las dos de la tarde.",
+          "en": "The manager has a meeting at two this afternoon.",
+          "origin": "ai",
+          "source": "codex-editorial"
         }
       ]
     },
@@ -7100,13 +7911,20 @@
           "license": "CC BY-SA 4.0"
         },
         {
-          "zh": "老师说：“电脑开机要等一分钟。”",
-          "pinyin": "Lǎoshī shuō diànnǎo kāijī yào děng yī fēnzhōng.",
-          "es": "El profesor dice: «La computadora tarda un minuto en arrancar.»",
-          "en": "The teacher says, “The computer takes a minute to start up.”",
+          "zh": "手机没电，不能开机。",
+          "pinyin": "Shǒujī méi diàn, bù néng kāijī.",
+          "es": "El celular no tiene batería y no se puede encender.",
+          "en": "The phone has no power and can't be turned on.",
           "origin": "ai",
-          "source": "project-context-draft",
-          "license": null
+          "source": "codex-editorial"
+        },
+        {
+          "zh": "电脑坏了，开不了机。",
+          "pinyin": "Diànnǎo huài le, kāi bu liǎo jī.",
+          "es": "La computadora se descompuso y no enciende.",
+          "en": "The computer is broken and won't start up.",
+          "origin": "ai",
+          "source": "codex-editorial"
         }
       ]
     },
@@ -7169,6 +7987,14 @@
           "source": "tatoeba",
           "license": "CC BY 2.0 FR",
           "sourceSentenceId": 335070
+        },
+        {
+          "zh": "看来明天要下雨。",
+          "pinyin": "Kànlái míngtiān yào xià yǔ.",
+          "es": "Parece que mañana va a llover.",
+          "en": "It looks like it will rain tomorrow.",
+          "origin": "ai",
+          "source": "codex-editorial"
         }
       ]
     },
@@ -7198,7 +8024,7 @@
         {
           "zh": "好可爱！",
           "pinyin": "Hǎo kě'ài!",
-          "es": "¡Qué rico!",
+          "es": "¡Qué lindo!",
           "en": "How cute!",
           "origin": "open_data",
           "source": "tatoeba",
@@ -7260,7 +8086,7 @@
         {
           "zh": "好可爱！",
           "pinyin": "Hǎo kě'ài!",
-          "es": "¡Qué rico!",
+          "es": "¡Qué lindo!",
           "en": "How cute!",
           "origin": "open_data",
           "source": "tatoeba",
@@ -7270,7 +8096,7 @@
         {
           "zh": "多可爱啊！",
           "pinyin": "Duō kě'ài a!",
-          "es": "¡Qué rico!",
+          "es": "¡Qué adorable!",
           "en": "How cute!",
           "origin": "open_data",
           "source": "tatoeba",
@@ -7302,6 +8128,14 @@
           "source": "tatoeba",
           "license": "CC BY 2.0 FR",
           "sourceSentenceId": 4761402
+        },
+        {
+          "zh": "我很想去，可是没有时间。",
+          "pinyin": "Wǒ hěn xiǎng qù, kěshì méiyǒu shíjiān.",
+          "es": "Quiero ir, pero no tengo tiempo.",
+          "en": "I really want to go, but I don't have time.",
+          "origin": "ai",
+          "source": "codex-editorial"
         }
       ]
     },
@@ -7320,13 +8154,20 @@
           "license": "CC BY-SA 4.0"
         },
         {
-          "zh": "老师说：“现在是九点一刻。”",
-          "pinyin": "Lǎoshī shuō xiànzài shì jiǔ diǎn yī kè.",
-          "es": "El profesor dice: «Son las nueve y cuarto.»",
-          "en": "The teacher says, “It's a quarter past nine.”",
+          "zh": "现在差一刻八点。",
+          "pinyin": "Xiànzài chà yí kè bā diǎn.",
+          "es": "Faltan quince minutos para las ocho.",
+          "en": "It's a quarter to eight.",
           "origin": "ai",
-          "source": "project-context-draft",
-          "license": null
+          "source": "codex-editorial"
+        },
+        {
+          "zh": "我们三点一刻见面。",
+          "pinyin": "Wǒmen sān diǎn yí kè jiànmiàn.",
+          "es": "Nos vemos a las tres y cuarto.",
+          "en": "We'll meet at a quarter past three.",
+          "origin": "ai",
+          "source": "codex-editorial"
         }
       ]
     },
@@ -7345,13 +8186,20 @@
           "license": "CC BY-SA 4.0"
         },
         {
-          "zh": "老师说：“这本课本很好。”",
-          "pinyin": "Lǎoshī shuō zhè běn kèběn hěn hǎo.",
-          "es": "El profesor dice: «Este es un buen libro de texto.»",
-          "en": "The teacher says, “This is a good textbook.”",
+          "zh": "请打开课本第十页。",
+          "pinyin": "Qǐng dǎkāi kèběn dì shí yè.",
+          "es": "Abran el libro de texto en la página diez.",
+          "en": "Please open your textbook to page ten.",
           "origin": "ai",
-          "source": "project-context-draft",
-          "license": null
+          "source": "codex-editorial"
+        },
+        {
+          "zh": "我忘了带课本。",
+          "pinyin": "Wǒ wàng le dài kèběn.",
+          "es": "Olvidé traer el libro de texto.",
+          "en": "I forgot to bring my textbook.",
+          "origin": "ai",
+          "source": "codex-editorial"
         }
       ]
     },
@@ -7378,6 +8226,14 @@
           "source": "tatoeba",
           "license": "CC BY 2.0 FR",
           "sourceSentenceId": 4455721
+        },
+        {
+          "zh": "家里来客人了，我去买菜。",
+          "pinyin": "Jiā lǐ lái kèrén le, wǒ qù mǎi cài.",
+          "es": "Llegaron invitados a casa; voy a comprar comida.",
+          "en": "We have guests, so I'm going to buy groceries.",
+          "origin": "ai",
+          "source": "codex-editorial"
         }
       ]
     },
@@ -7403,6 +8259,14 @@
           "origin": "ai",
           "source": "project-draft",
           "license": null
+        },
+        {
+          "zh": "今天的课文有点长。",
+          "pinyin": "Jīntiān de kèwén yǒudiǎn cháng.",
+          "es": "El texto de hoy es algo largo.",
+          "en": "Today's text is a bit long.",
+          "origin": "ai",
+          "source": "codex-editorial"
         }
       ]
     },
@@ -7428,6 +8292,14 @@
           "origin": "ai",
           "source": "project-draft",
           "license": null
+        },
+        {
+          "zh": "天气太热，把空调打开吧。",
+          "pinyin": "Tiānqì tài rè, bǎ kōngtiáo dǎkāi ba.",
+          "es": "Hace demasiado calor; prende el aire acondicionado.",
+          "en": "It's too hot, turn on the air conditioner.",
+          "origin": "ai",
+          "source": "codex-editorial"
         }
       ]
     },
@@ -7490,6 +8362,14 @@
           "source": "tatoeba",
           "license": "CC BY 2.0 FR",
           "sourceSentenceId": 9135868
+        },
+        {
+          "zh": "我想要一双新筷子。",
+          "pinyin": "Wǒ xiǎng yào yì shuāng xīn kuàizi.",
+          "es": "Quiero unos palillos nuevos.",
+          "en": "I'd like a new pair of chopsticks.",
+          "origin": "ai",
+          "source": "codex-editorial"
         }
       ]
     },
@@ -7515,6 +8395,14 @@
           "origin": "ai",
           "source": "project-draft",
           "license": null
+        },
+        {
+          "zh": "一瓶矿泉水两块钱。",
+          "pinyin": "Yì píng kuàngquánshuǐ liǎng kuài qián.",
+          "es": "Una botella de agua mineral cuesta dos yuanes.",
+          "en": "A bottle of mineral water costs two yuan.",
+          "origin": "ai",
+          "source": "codex-editorial"
         }
       ]
     },
@@ -7541,6 +8429,14 @@
           "source": "tatoeba",
           "license": "CC BY 2.0 FR",
           "sourceSentenceId": 4869661
+        },
+        {
+          "zh": "这位老师来自上海。",
+          "pinyin": "Zhè wèi lǎoshī láizì Shànghǎi.",
+          "es": "Este maestro viene de Shanghái.",
+          "en": "This teacher comes from Shanghai.",
+          "origin": "ai",
+          "source": "codex-editorial"
         }
       ]
     },
@@ -7632,13 +8528,20 @@
           "license": "CC BY-SA 4.0"
         },
         {
-          "zh": "老师说：“老人坐了下来。”",
-          "pinyin": "Lǎoshī shuō lǎorén zuò le xiàlái.",
-          "es": "El profesor dice: «El anciano se sentó.»",
-          "en": "The teacher says, “The old man sat down.”",
+          "zh": "公园里有很多老人。",
+          "pinyin": "Gōngyuán lǐ yǒu hěn duō lǎorén.",
+          "es": "En el parque hay muchos ancianos.",
+          "en": "There are many elderly people in the park.",
           "origin": "ai",
-          "source": "project-context-draft",
-          "license": null
+          "source": "codex-editorial"
+        },
+        {
+          "zh": "我要回家看老人。",
+          "pinyin": "Wǒ yào huí jiā kàn lǎorén.",
+          "es": "Voy a casa a ver a los mayores.",
+          "en": "I'm going home to see my parents.",
+          "origin": "ai",
+          "source": "codex-editorial"
         }
       ]
     },
@@ -7808,6 +8711,14 @@
           "origin": "ai",
           "source": "project-draft",
           "license": null
+        },
+        {
+          "zh": "他在学校练唱歌。",
+          "pinyin": "Tā zài xuéxiào liàn chànggē.",
+          "es": "Él practica canto en la escuela.",
+          "en": "He practices singing at school.",
+          "origin": "ai",
+          "source": "codex-editorial"
         }
       ]
     },
@@ -7827,13 +8738,20 @@
           "sourceSentenceId": 380887
         },
         {
-          "zh": "老师说：“是的，你需要每天练习。”",
-          "pinyin": "Lǎoshī shuō shì de,nǐ xūyào měi tiān liànxí.",
-          "es": "El profesor dice: «Sí, tienes que practicar todos los días.»",
-          "en": "The teacher says, “Yes, you need to practice every day.”",
+          "zh": "这些练习不难。",
+          "pinyin": "Zhèxiē liànxí bù nán.",
+          "es": "Estos ejercicios no son difíciles.",
+          "en": "These exercises aren't hard.",
           "origin": "ai",
-          "source": "project-context-draft",
-          "license": null
+          "source": "codex-editorial"
+        },
+        {
+          "zh": "你每天练习游泳吗？",
+          "pinyin": "Nǐ měitiān liànxí yóuyǒng ma?",
+          "es": "¿Practicas natación todos los días?",
+          "en": "Do you practice swimming every day?",
+          "origin": "ai",
+          "source": "codex-editorial"
         }
       ]
     },
@@ -7859,6 +8777,14 @@
           "origin": "ai",
           "source": "project-draft",
           "license": null
+        },
+        {
+          "zh": "秋天来了，天气凉快了。",
+          "pinyin": "Qiūtiān lái le, tiānqì liángkuai le.",
+          "es": "Llegó el otoño y el clima se puso fresco.",
+          "en": "Autumn has come and the weather is nice and cool.",
+          "origin": "ai",
+          "source": "codex-editorial"
         }
       ]
     },
@@ -7949,13 +8875,20 @@
           "license": "CC BY-SA 4.0"
         },
         {
-          "zh": "老师说：“晚饭后我们坐在外面聊天儿。”",
-          "pinyin": "Lǎoshī shuō wǎnfàn hòu wǒmen zuò zài wàimiàn liáotiānr.",
-          "es": "El profesor dice: «Después de cenar nos sentamos fuera a charlar.»",
-          "en": "The teacher says, “After dinner we sit outside and chat.”",
+          "zh": "我们在咖啡店聊天儿。",
+          "pinyin": "Wǒmen zài kāfēi diàn liáo tiānr.",
+          "es": "Charlamos en la cafetería.",
+          "en": "We chat at the coffee shop.",
           "origin": "ai",
-          "source": "project-context-draft",
-          "license": null
+          "source": "codex-editorial"
+        },
+        {
+          "zh": "你想和我聊天儿吗？",
+          "pinyin": "Nǐ xiǎng hé wǒ liáo tiānr ma?",
+          "es": "¿Quieres charlar conmigo?",
+          "en": "Do you want to chat with me?",
+          "origin": "ai",
+          "source": "codex-editorial"
         }
       ]
     },
@@ -8046,13 +8979,20 @@
           "license": "CC BY-SA 4.0"
         },
         {
-          "zh": "老师说：“他出国留学了。”",
-          "pinyin": "Lǎoshī shuō tā chūguó liúxué le.",
-          "es": "El profesor dice: «Estudió en el extranjero.»",
-          "en": "The teacher says, “He studied abroad.”",
+          "zh": "她想去中国留学。",
+          "pinyin": "Tā xiǎng qù Zhōngguó liúxué.",
+          "es": "Ella quiere ir a estudiar a China.",
+          "en": "She wants to study in China.",
           "origin": "ai",
-          "source": "project-context-draft",
-          "license": null
+          "source": "codex-editorial"
+        },
+        {
+          "zh": "他在外国留学三年了。",
+          "pinyin": "Tā zài wàiguó liúxué sān nián le.",
+          "es": "Hace tres años que él estudia en el extranjero.",
+          "en": "He has been studying in England for three years.",
+          "origin": "ai",
+          "source": "codex-editorial"
         }
       ]
     },
@@ -8071,13 +9011,20 @@
           "license": "CC BY-SA 4.0"
         },
         {
-          "zh": "老师说：“我是留学生。”",
-          "pinyin": "Lǎoshī shuō wǒ shì liúxuéshēng.",
-          "es": "El profesor dice: «Soy estudiante extranjero.»",
-          "en": "The teacher says, “I am an international student.”",
+          "zh": "我们班有两个留学生。",
+          "pinyin": "Wǒmen bān yǒu liǎng ge liúxuéshēng.",
+          "es": "En nuestra clase hay dos estudiantes internacionales.",
+          "en": "Our class has two international students.",
           "origin": "ai",
-          "source": "project-context-draft",
-          "license": null
+          "source": "codex-editorial"
+        },
+        {
+          "zh": "这些留学生都学汉语。",
+          "pinyin": "Zhèxiē liúxuéshēng dōu xué Hànyǔ.",
+          "es": "Todos estos estudiantes internacionales estudian chino.",
+          "en": "These international students all study Chinese.",
+          "origin": "ai",
+          "source": "codex-editorial"
         }
       ]
     },
@@ -8103,6 +9050,14 @@
           "origin": "ai",
           "source": "project-draft",
           "license": null
+        },
+        {
+          "zh": "请你不要在楼梯上跑。",
+          "pinyin": "Qǐng nǐ bú yào zài lóutī shàng pǎo.",
+          "es": "Por favor, no corras en la escalera.",
+          "en": "Please don't run on the stairs.",
+          "origin": "ai",
+          "source": "codex-editorial"
         }
       ]
     },
@@ -8128,6 +9083,14 @@
           "origin": "ai",
           "source": "project-draft",
           "license": null
+        },
+        {
+          "zh": "他把车放在路边。",
+          "pinyin": "Tā bǎ chē fàng zài lùbiān.",
+          "es": "Él estacionó el auto al borde del camino.",
+          "en": "He parked the car by the side of the road.",
+          "origin": "ai",
+          "source": "codex-editorial"
         }
       ]
     },
@@ -8154,6 +9117,14 @@
           "origin": "ai",
           "source": "project-context-draft",
           "license": null
+        },
+        {
+          "zh": "前面的路口往左走。",
+          "pinyin": "Qiánmiàn de lùkǒu wǎng zuǒ zǒu.",
+          "es": "En el cruce de adelante, gira a la izquierda.",
+          "en": "Turn left at the intersection ahead.",
+          "origin": "ai",
+          "source": "codex-editorial"
         }
       ]
     },
@@ -8163,23 +9134,20 @@
       "targetPinyin": "mǎ",
       "sentences": [
         {
-          "zh": "你最好马上走。",
-          "pinyin": "Nǐ zuìhǎo mǎshàng zǒu.",
-          "es": "Mejor que te vayas ya.",
-          "en": "You'd better leave now.",
-          "origin": "open_data",
-          "source": "gushi",
-          "license": "CC BY-SA 4.0"
+          "zh": "他骑马。",
+          "pinyin": "Tā qí mǎ.",
+          "es": "Monta a caballo.",
+          "en": "He rides a horse.",
+          "origin": "ai",
+          "source": "codex-editorial"
         },
         {
-          "zh": "别过马路！",
-          "pinyin": "Bié guòmǎlù!",
-          "es": "¡No cruces la calle!",
-          "en": "Don't cross the street!",
-          "origin": "open_data",
-          "source": "tatoeba",
-          "license": "CC BY 2.0 FR",
-          "sourceSentenceId": 3718939
+          "zh": "马跑得很快。",
+          "pinyin": "Mǎ pǎo de hěn kuài.",
+          "es": "El caballo corre muy rápido.",
+          "en": "The horse runs very fast.",
+          "origin": "ai",
+          "source": "codex-editorial"
         },
         {
           "zh": "马上过来。",
@@ -8323,6 +9291,14 @@
           "origin": "ai",
           "source": "project-draft",
           "license": null
+        },
+        {
+          "zh": "这个一块五毛。",
+          "pinyin": "Zhège yí kuài wǔ máo.",
+          "es": "Esto cuesta un yuan con cincuenta centavos.",
+          "en": "This costs one yuan fifty.",
+          "origin": "ai",
+          "source": "codex-editorial"
         }
       ]
     },
@@ -8359,6 +9335,14 @@
           "source": "tatoeba",
           "license": "CC BY 2.0 FR",
           "sourceSentenceId": 1302376
+        },
+        {
+          "zh": "这里的米很好吃。",
+          "pinyin": "Zhèlǐ de mǐ hěn hǎochī.",
+          "es": "El arroz de aquí es muy rico.",
+          "en": "The rice here is very tasty.",
+          "origin": "ai",
+          "source": "codex-editorial"
         }
       ]
     },
@@ -8378,13 +9362,20 @@
           "sourceSentenceId": 4506250
         },
         {
-          "zh": "老师说：“我跑着从他们面前经过。”",
-          "pinyin": "Lǎoshī shuō wǒ pǎo zhe cóng tāmen miànqián jīngguò.",
-          "es": "El profesor dice: «Pasé corriendo en frente de ellos.»",
-          "en": "The teacher says, “I ran past them.”",
+          "zh": "孩子站在老师面前。",
+          "pinyin": "Háizi zhàn zài lǎoshī miànqián.",
+          "es": "El niño está de pie delante del maestro.",
+          "en": "The child is standing in front of the teacher.",
           "origin": "ai",
-          "source": "project-context-draft",
-          "license": null
+          "source": "codex-editorial"
+        },
+        {
+          "zh": "书就在你面前。",
+          "pinyin": "Shū jiù zài nǐ miànqián.",
+          "es": "El libro está justo delante de ti.",
+          "en": "The book is right in front of you.",
+          "origin": "ai",
+          "source": "codex-editorial"
         }
       ]
     },
@@ -8440,13 +9431,20 @@
           "license": "CC BY-SA 4.0"
         },
         {
-          "zh": "老师说：“他的名字不在名单里。”",
-          "pinyin": "Lǎoshī shuō tā de míngzi bù zài míngdān lǐ.",
-          "es": "El profesor dice: «Su nombre no está en la lista.»",
-          "en": "The teacher says, “His name is not on the list.”",
+          "zh": "请把你的名字写在名单上。",
+          "pinyin": "Qǐng bǎ nǐ de míngzi xiě zài míngdān shàng.",
+          "es": "Por favor, escribe tu nombre en la lista.",
+          "en": "Please write your name on the list.",
           "origin": "ai",
-          "source": "project-context-draft",
-          "license": null
+          "source": "codex-editorial"
+        },
+        {
+          "zh": "名单上有二十个人。",
+          "pinyin": "Míngdān shàng yǒu èrshí ge rén.",
+          "es": "En la lista hay veinte personas.",
+          "en": "There are twenty people on the list.",
+          "origin": "ai",
+          "source": "codex-editorial"
         }
       ]
     },
@@ -8465,13 +9463,20 @@
           "license": "CC BY-SA 4.0"
         },
         {
-          "zh": "老师说：“你现在是名人了。”",
-          "pinyin": "Lǎoshī shuō nǐ xiànzài shì míngrén le.",
-          "es": "El profesor dice: «Ahora eres una celebridad.»",
-          "en": "The teacher says, “You're a celebrity now.”",
+          "zh": "很多名人来参加晚会。",
+          "pinyin": "Hěn duō míngrén lái cānjiā wǎnhuì.",
+          "es": "Muchas personas famosas vinieron a la fiesta.",
+          "en": "Many celebrities came to the party.",
           "origin": "ai",
-          "source": "project-context-draft",
-          "license": null
+          "source": "codex-editorial"
+        },
+        {
+          "zh": "他想做一个名人。",
+          "pinyin": "Tā xiǎng zuò yí ge míngrén.",
+          "es": "Él quiere ser una persona famosa.",
+          "en": "He wants to become a celebrity.",
+          "origin": "ai",
+          "source": "codex-editorial"
         }
       ]
     },
@@ -8498,6 +9503,14 @@
           "source": "tatoeba",
           "license": "CC BY 2.0 FR",
           "sourceSentenceId": 9524572
+        },
+        {
+          "zh": "请往南走。",
+          "pinyin": "Qǐng wǎng nán zǒu.",
+          "es": "Por favor, camina hacia el sur.",
+          "en": "Please head south.",
+          "origin": "ai",
+          "source": "codex-editorial"
         }
       ]
     },
@@ -8552,13 +9565,20 @@
           "license": "CC BY-SA 4.0"
         },
         {
-          "zh": "老师说：“南方的冬天不太冷。”",
-          "pinyin": "Lǎoshī shuō nánfāng de dōngtiān bù tài lěng.",
-          "es": "El profesor dice: «Los inviernos en el sur no son muy fríos.»",
-          "en": "The teacher says, “Winters in the south are not very cold.”",
+          "zh": "我想去南方旅游。",
+          "pinyin": "Wǒ xiǎng qù nánfāng lǚyóu.",
+          "es": "Quiero viajar al sur.",
+          "en": "I want to travel to the south.",
           "origin": "ai",
-          "source": "project-context-draft",
-          "license": null
+          "source": "codex-editorial"
+        },
+        {
+          "zh": "南方的夏天很热。",
+          "pinyin": "Nánfāng de xiàtiān hěn rè.",
+          "es": "El verano en el sur es muy caluroso.",
+          "en": "Summers in the south are very hot.",
+          "origin": "ai",
+          "source": "codex-editorial"
         }
       ]
     },
@@ -8585,6 +9605,14 @@
           "source": "tatoeba",
           "license": "CC BY 2.0 FR",
           "sourceSentenceId": 411708
+        },
+        {
+          "zh": "考试没过，他很难过。",
+          "pinyin": "Kǎoshì méi guò, tā hěn nánguò.",
+          "es": "No aprobó el examen y está muy triste.",
+          "en": "He failed the exam and feels very down.",
+          "origin": "ai",
+          "source": "codex-editorial"
         }
       ]
     },
@@ -8718,6 +9746,14 @@
           "origin": "ai",
           "source": "project-draft",
           "license": null
+        },
+        {
+          "zh": "这道难题谁会做？",
+          "pinyin": "Zhè dào nántí shéi huì zuò?",
+          "es": "¿Quién sabe resolver este problema difícil?",
+          "en": "Who can solve this difficult problem?",
+          "origin": "ai",
+          "source": "codex-editorial"
         }
       ]
     },
@@ -8743,6 +9779,14 @@
           "origin": "ai",
           "source": "project-draft",
           "license": null
+        },
+        {
+          "zh": "他唱歌真难听。",
+          "pinyin": "Tā chànggē zhēn nántīng.",
+          "es": "Su forma de cantar suena fatal.",
+          "en": "His singing sounds really bad.",
+          "origin": "ai",
+          "source": "codex-editorial"
         }
       ]
     },
@@ -8762,13 +9806,20 @@
           "sourceSentenceId": 3708166
         },
         {
-          "zh": "老师说：“他现在四年级。”",
-          "pinyin": "Lǎoshī shuō tā xiànzài sì niánjí.",
-          "es": "El profesor dice: «Está en el cuarto curso.»",
-          "en": "The teacher says, “He's in the fourth year.”",
+          "zh": "你在几年级？",
+          "pinyin": "Nǐ zài jǐ niánjí?",
+          "es": "¿En qué grado estás?",
+          "en": "What grade are you in?",
           "origin": "ai",
-          "source": "project-context-draft",
-          "license": null
+          "source": "codex-editorial"
+        },
+        {
+          "zh": "我们是一个年级的。",
+          "pinyin": "Wǒmen shì yí ge niánjí de.",
+          "es": "Somos del mismo grado.",
+          "en": "We are in the same grade.",
+          "origin": "ai",
+          "source": "codex-editorial"
         }
       ]
     },
@@ -8830,6 +9881,14 @@
           "origin": "ai",
           "source": "project-draft",
           "license": null
+        },
+        {
+          "zh": "他家有一头牛。",
+          "pinyin": "Tā jiā yǒu yì tóu niú.",
+          "es": "En su casa hay una vaca.",
+          "en": "His family has a cow.",
+          "origin": "ai",
+          "source": "codex-editorial"
         }
       ]
     },
@@ -8956,13 +10015,20 @@
           "license": "CC BY-SA 4.0"
         },
         {
-          "zh": "老师说：“我喜欢爬山。”",
-          "pinyin": "Lǎoshī shuō wǒ xǐhuan pá shān.",
-          "es": "El profesor dice: «Me gusta ir a escalar.»",
-          "en": "The teacher says, “I like to go climbing.”",
+          "zh": "孩子在地上爬。",
+          "pinyin": "Háizi zài dì shàng pá.",
+          "es": "El bebé gatea por el suelo.",
+          "en": "The baby is crawling on the floor.",
           "origin": "ai",
-          "source": "project-context-draft",
-          "license": null
+          "source": "codex-editorial"
+        },
+        {
+          "zh": "小猫爬上了树。",
+          "pinyin": "Xiǎo māo pá shàng le shù.",
+          "es": "El gatito trepó al árbol.",
+          "en": "The kitten climbed up the tree.",
+          "origin": "ai",
+          "source": "codex-editorial"
         }
       ]
     },
@@ -9162,13 +10228,20 @@
           "license": "CC BY-SA 4.0"
         },
         {
-          "zh": "老师说：“今天比平时还忙。”",
-          "pinyin": "Lǎoshī shuō jīntiān bǐ píngshí huán máng.",
-          "es": "El profesor dice: «Hoy está incluso más ocupado que de costumbre.»",
-          "en": "The teacher says, “Today's even busier than normal.”",
+          "zh": "他平时不喝咖啡。",
+          "pinyin": "Tā píngshí bù hē kāfēi.",
+          "es": "Normalmente él no toma café.",
+          "en": "He doesn't usually drink coffee.",
           "origin": "ai",
-          "source": "project-context-draft",
-          "license": null
+          "source": "codex-editorial"
+        },
+        {
+          "zh": "平时你几点睡觉？",
+          "pinyin": "Píngshí nǐ jǐ diǎn shuìjiào?",
+          "es": "¿A qué hora te acuestas normalmente?",
+          "en": "What time do you usually go to bed?",
+          "origin": "ai",
+          "source": "codex-editorial"
         }
       ]
     },
@@ -9187,13 +10260,20 @@
           "license": "CC BY-SA 4.0"
         },
         {
-          "zh": "老师说：“把瓶子打开。”",
-          "pinyin": "Lǎoshī shuō bǎ píngzi dǎkāi.",
-          "es": "El profesor dice: «Abre la botella.»",
-          "en": "The teacher says, “Open the bottle.”",
+          "zh": "瓶子里有水。",
+          "pinyin": "Píngzi lǐ yǒu shuǐ.",
+          "es": "Hay agua en la botella.",
+          "en": "There is water in the bottle.",
           "origin": "ai",
-          "source": "project-context-draft",
-          "license": null
+          "source": "codex-editorial"
+        },
+        {
+          "zh": "这个瓶子是谁的？",
+          "pinyin": "Zhège píngzi shì shéi de?",
+          "es": "¿De quién es esta botella?",
+          "en": "Whose bottle is this?",
+          "origin": "ai",
+          "source": "codex-editorial"
         }
       ]
     },
@@ -9256,6 +10336,14 @@
           "source": "tatoeba",
           "license": "CC BY 2.0 FR",
           "sourceSentenceId": 5854745
+        },
+        {
+          "zh": "这件事很奇怪。",
+          "pinyin": "Zhè jiàn shì hěn qíguài.",
+          "es": "Este asunto es muy extraño.",
+          "en": "This is very strange.",
+          "origin": "ai",
+          "source": "codex-editorial"
         }
       ]
     },
@@ -9281,6 +10369,14 @@
           "origin": "ai",
           "source": "project-draft",
           "license": null
+        },
+        {
+          "zh": "其实这个字不难写。",
+          "pinyin": "Qíshí zhège zì bù nán xiě.",
+          "es": "En realidad este carácter no es difícil de escribir.",
+          "en": "Actually, this character isn't hard to write.",
+          "origin": "ai",
+          "source": "codex-editorial"
         }
       ]
     },
@@ -9326,23 +10422,20 @@
       "targetPinyin": "qǐ",
       "sentences": [
         {
-          "zh": "对不起。",
-          "pinyin": "Duìbùqǐ.",
-          "es": "Disculpe.",
-          "en": "Excuse me.",
-          "origin": "open_data",
-          "source": "gushi",
-          "license": "CC BY-SA 4.0"
+          "zh": "我早上六点起床。",
+          "pinyin": "Wǒ zǎoshang liù diǎn qǐchuáng.",
+          "es": "Me levanto a las seis de la mañana.",
+          "en": "I get up at six in the morning.",
+          "origin": "ai",
+          "source": "codex-editorial"
         },
         {
-          "zh": "起来吧！",
-          "pinyin": "Qǐlai ba!",
-          "es": "¡Levántate!",
-          "en": "Get up!",
-          "origin": "open_data",
-          "source": "tatoeba",
-          "license": "CC BY 2.0 FR",
-          "sourceSentenceId": 797554
+          "zh": "他每天起得很早。",
+          "pinyin": "Tā měitiān qǐ de hěn zǎo.",
+          "es": "Se levanta muy temprano cada día.",
+          "en": "He gets up very early every day.",
+          "origin": "ai",
+          "source": "codex-editorial"
         },
         {
           "zh": "你起了吗？",
@@ -9353,6 +10446,14 @@
           "source": "tatoeba",
           "license": "CC BY 2.0 FR",
           "sourceSentenceId": 10221073
+        },
+        {
+          "zh": "他起得比我晚。",
+          "pinyin": "Tā qǐ de bǐ wǒ wǎn.",
+          "es": "Él se levanta más tarde que yo.",
+          "en": "He gets up later than I do.",
+          "origin": "ai",
+          "source": "codex-editorial"
         }
       ]
     },
@@ -9455,7 +10556,7 @@
         {
           "zh": "你有铅笔吗？",
           "pinyin": "Nǐ yǒu qiānbǐ ma?",
-          "es": "¿Tenés algún lápiz?",
+          "es": "¿Tienes algún lápiz?",
           "en": "Do you have any pencils?",
           "origin": "open_data",
           "source": "tatoeba",
@@ -9486,6 +10587,14 @@
           "origin": "ai",
           "source": "project-draft",
           "license": null
+        },
+        {
+          "zh": "前年夏天我们去了海边。",
+          "pinyin": "Qiánnián xiàtiān wǒmen qù le hǎibiān.",
+          "es": "El verano del año antepasado fuimos a la playa.",
+          "en": "The summer before last, we went to the beach.",
+          "origin": "ai",
+          "source": "codex-editorial"
         }
       ]
     },
@@ -9504,13 +10613,20 @@
           "license": "CC BY-SA 4.0"
         },
         {
-          "zh": "老师说：“前天，他们离开了那儿。”",
-          "pinyin": "Lǎoshī shuō qiántiān,tāmen líkāi le nàr.",
-          "es": "El profesor dice: «Se fueron de allí anteayer.»",
-          "en": "The teacher says, “They left there the day before yesterday.”",
+          "zh": "前天我没有上课。",
+          "pinyin": "Qiántiān wǒ méiyǒu shàngkè.",
+          "es": "Anteayer no tuve clase.",
+          "en": "I didn't have class the day before yesterday.",
           "origin": "ai",
-          "source": "project-context-draft",
-          "license": null
+          "source": "codex-editorial"
+        },
+        {
+          "zh": "你前天晚上在哪儿？",
+          "pinyin": "Nǐ qiántiān wǎnshang zài nǎr?",
+          "es": "¿Dónde estabas anteanoche?",
+          "en": "Where were you the night before last?",
+          "origin": "ai",
+          "source": "codex-editorial"
         }
       ]
     },
@@ -9538,6 +10654,14 @@
           "source": "tatoeba",
           "license": "CC BY 2.0 FR",
           "sourceSentenceId": 10986125
+        },
+        {
+          "zh": "我听得不太清楚。",
+          "pinyin": "Wǒ tīng de bú tài qīngchu.",
+          "es": "No lo oigo muy claro.",
+          "en": "I can't hear it very clearly.",
+          "origin": "ai",
+          "source": "codex-editorial"
         }
       ]
     },
@@ -9549,20 +10673,27 @@
         {
           "zh": "他请假了。",
           "pinyin": "Tā qǐngjià le.",
-          "es": "Se tomó unas vacaciones.",
-          "en": "He took a vacation.",
+          "es": "Pidió permiso.",
+          "en": "He asked for leave.",
           "origin": "open_data",
           "source": "gushi",
           "license": "CC BY-SA 4.0"
         },
         {
-          "zh": "老师说：“他请假了。”",
-          "pinyin": "Lǎoshī shuō tā qǐngjià le.",
-          "es": "El profesor dice: «Se tomó unas vacaciones.»",
-          "en": "The teacher says, “He took a vacation.”",
+          "zh": "我明天想请一天假。",
+          "pinyin": "Wǒ míngtiān xiǎng qǐng yì tiān jià.",
+          "es": "Mañana quiero pedir un día de permiso.",
+          "en": "I'd like to take a day off tomorrow.",
           "origin": "ai",
-          "source": "project-context-draft",
-          "license": null
+          "source": "codex-editorial"
+        },
+        {
+          "zh": "你为什么要请假？",
+          "pinyin": "Nǐ wèishénme yào qǐngjià?",
+          "es": "¿Por qué quieres pedir permiso?",
+          "en": "Why do you want to ask for leave?",
+          "origin": "ai",
+          "source": "codex-editorial"
         }
       ]
     },
@@ -9581,13 +10712,20 @@
           "license": "CC BY-SA 4.0"
         },
         {
-          "zh": "老师说：“晚饭我请客。”",
-          "pinyin": "Lǎoshī shuō wǎnfàn wǒ qǐngkè.",
-          "es": "El profesor dice: «Te invito a cenar.»",
-          "en": "The teacher says, “I'll treat you to dinner.”",
+          "zh": "今天谁请客？",
+          "pinyin": "Jīntiān shéi qǐngkè?",
+          "es": "¿Quién invita hoy?",
+          "en": "Who's treating today?",
           "origin": "ai",
-          "source": "project-context-draft",
-          "license": null
+          "source": "codex-editorial"
+        },
+        {
+          "zh": "他要请客，我们都去。",
+          "pinyin": "Tā yào qǐngkè, wǒmen dōu qù.",
+          "es": "Él va a invitar a cenar y todos iremos.",
+          "en": "He's treating everyone, so we're all going.",
+          "origin": "ai",
+          "source": "codex-editorial"
         }
       ]
     },
@@ -9649,6 +10787,14 @@
           "origin": "ai",
           "source": "project-draft",
           "license": null
+        },
+        {
+          "zh": "球场上有很多人在跑步。",
+          "pinyin": "Qiúchǎng shàng yǒu hěn duō rén zài pǎobù.",
+          "es": "En la cancha hay mucha gente corriendo.",
+          "en": "Lots of people are running on the field.",
+          "origin": "ai",
+          "source": "codex-editorial"
         }
       ]
     },
@@ -9704,13 +10850,20 @@
           "license": "CC BY-SA 4.0"
         },
         {
-          "zh": "老师说：“我们先吃饭，然后再走。”",
-          "pinyin": "Lǎoshī shuō wǒmen xiān chī fàn,ránhòu zài zǒu.",
-          "es": "El profesor dice: «Primero comeremos y luego nos iremos.»",
-          "en": "The teacher says, “First we'll eat, and then we'll go.”",
+          "zh": "先洗手，然后吃饭。",
+          "pinyin": "Xiān xǐ shǒu, ránhòu chīfàn.",
+          "es": "Primero lávate las manos y después come.",
+          "en": "First wash your hands, then eat.",
           "origin": "ai",
-          "source": "project-context-draft",
-          "license": null
+          "source": "codex-editorial"
+        },
+        {
+          "zh": "他先看了电影，然后回家了。",
+          "pinyin": "Tā xiān kàn le diànyǐng, ránhòu huí jiā le.",
+          "es": "Primero vio una película y después se fue a casa.",
+          "en": "He watched a movie first, then went home.",
+          "origin": "ai",
+          "source": "codex-editorial"
         }
       ]
     },
@@ -9736,6 +10889,14 @@
           "origin": "ai",
           "source": "project-draft",
           "license": null
+        },
+        {
+          "zh": "服务员很热情。",
+          "pinyin": "Fúwùyuán hěn rèqíng.",
+          "es": "El mesero es muy amable y entusiasta.",
+          "en": "The waiter is very warm and enthusiastic.",
+          "origin": "ai",
+          "source": "codex-editorial"
         }
       ]
     },
@@ -9754,13 +10915,20 @@
           "license": "CC BY-SA 4.0"
         },
         {
-          "zh": "老师说：“房子里面的人我一个也不认得。”",
-          "pinyin": "Lǎoshī shuō fángzi lǐmiàn de rén wǒ yī gè yě bù rènde.",
-          "es": "El profesor dice: «No reconocí a nadie en la habitación.»",
-          "en": "The teacher says, “I didn't recognize anyone in the room.”",
+          "zh": "我认得他。",
+          "pinyin": "Wǒ rènde tā.",
+          "es": "Lo reconozco.",
+          "en": "I recognize him.",
           "origin": "ai",
-          "source": "project-context-draft",
-          "license": null
+          "source": "codex-editorial"
+        },
+        {
+          "zh": "你认得这个字吗？",
+          "pinyin": "Nǐ rènde zhège zì ma?",
+          "es": "¿Reconoces este carácter?",
+          "en": "Do you recognize this character?",
+          "origin": "ai",
+          "source": "codex-editorial"
         }
       ]
     },
@@ -9815,13 +10983,20 @@
           "license": "CC BY-SA 4.0"
         },
         {
-          "zh": "老师说：“学生应该认真学习。”",
-          "pinyin": "Lǎoshī shuō xuéshēng yīnggāi rènzhēn xuéxí.",
-          "es": "El profesor dice: «Los estudiantes deberían estudiar con diligencia.»",
-          "en": "The teacher says, “Students should study diligently.”",
+          "zh": "他做事很认真。",
+          "pinyin": "Tā zuòshì hěn rènzhēn.",
+          "es": "Él hace las cosas con mucha seriedad.",
+          "en": "He takes his work very seriously.",
           "origin": "ai",
-          "source": "project-context-draft",
-          "license": null
+          "source": "codex-editorial"
+        },
+        {
+          "zh": "请认真听我说。",
+          "pinyin": "Qǐng rènzhēn tīng wǒ shuō.",
+          "es": "Por favor, escúchame con atención.",
+          "en": "Please listen to me carefully.",
+          "origin": "ai",
+          "source": "codex-editorial"
         }
       ]
     },
@@ -9968,6 +11143,14 @@
           "source": "tatoeba",
           "license": "CC BY 2.0 FR",
           "sourceSentenceId": 845967
+        },
+        {
+          "zh": "我来扫，你来洗碗。",
+          "pinyin": "Wǒ lái sǎo, nǐ lái xǐ wǎn.",
+          "es": "Yo barro y tú lavas los platos.",
+          "en": "I'll sweep, you wash the dishes.",
+          "origin": "ai",
+          "source": "codex-editorial"
         }
       ]
     },
@@ -10059,13 +11242,20 @@
           "sourceSentenceId": 10526765
         },
         {
-          "zh": "老师说：“我觉得是时候洗这件上衣了。”",
-          "pinyin": "Lǎoshī shuō wǒ juéde shì shíhou xǐ zhè jiàn shàngyī le.",
-          "es": "El profesor dice: «Creo que es hora de que lave esta camisa.»",
-          "en": "The teacher says, “I think it's time for me to wash this shirt.”",
+          "zh": "这件上衣是新买的。",
+          "pinyin": "Zhè jiàn shàngyī shì xīn mǎi de.",
+          "es": "Esta chaqueta es recién comprada.",
+          "en": "This jacket is newly bought.",
           "origin": "ai",
-          "source": "project-context-draft",
-          "license": null
+          "source": "codex-editorial"
+        },
+        {
+          "zh": "他的上衣很大。",
+          "pinyin": "Tā de shàngyī hěn dà.",
+          "es": "Su chaqueta es muy grande.",
+          "en": "His jacket is very big.",
+          "origin": "ai",
+          "source": "codex-editorial"
         }
       ]
     },
@@ -10084,13 +11274,20 @@
           "license": "CC BY-SA 4.0"
         },
         {
-          "zh": "老师说：“把勺子给我。”",
-          "pinyin": "Lǎoshī shuō bǎ sháozi gěi wǒ.",
-          "es": "El profesor dice: «Dame la cuchara.»",
-          "en": "The teacher says, “Give me the spoon.”",
+          "zh": "你用勺子吃饭吧。",
+          "pinyin": "Nǐ yòng sháozi chīfàn ba.",
+          "es": "Come con la cuchara.",
+          "en": "Use a spoon to eat.",
           "origin": "ai",
-          "source": "project-context-draft",
-          "license": null
+          "source": "codex-editorial"
+        },
+        {
+          "zh": "我要一个小勺子。",
+          "pinyin": "Wǒ yào yí ge xiǎo sháozi.",
+          "es": "Quiero una cuchara pequeña.",
+          "en": "I'd like a small spoon.",
+          "origin": "ai",
+          "source": "codex-editorial"
         }
       ]
     },
@@ -10152,6 +11349,14 @@
           "origin": "ai",
           "source": "project-draft",
           "license": null
+        },
+        {
+          "zh": "他的身高一米八。",
+          "pinyin": "Tā de shēngāo yì mǐ bā.",
+          "es": "Su estatura es de un metro ochenta.",
+          "en": "He is 1.8 meters tall.",
+          "origin": "ai",
+          "source": "codex-editorial"
         }
       ]
     },
@@ -10322,6 +11527,14 @@
           "origin": "ai",
           "source": "project-draft",
           "license": null
+        },
+        {
+          "zh": "我们市有一个大公园。",
+          "pinyin": "Wǒmen shì yǒu yí ge dà gōngyuán.",
+          "es": "En nuestra ciudad hay un parque grande.",
+          "en": "Our city has a big park.",
+          "origin": "ai",
+          "source": "codex-editorial"
         }
       ]
     },
@@ -10467,6 +11680,14 @@
           "source": "tatoeba",
           "license": "CC BY 2.0 FR",
           "sourceSentenceId": 334694
+        },
+        {
+          "zh": "他收了我的钱。",
+          "pinyin": "Tā shōu le wǒ de qián.",
+          "es": "Él recibió mi dinero.",
+          "en": "He took my money.",
+          "origin": "ai",
+          "source": "codex-editorial"
         }
       ]
     },
@@ -10512,23 +11733,20 @@
       "targetPinyin": "shòu",
       "sentences": [
         {
-          "zh": "我不接受。",
-          "pinyin": "Wǒ bù jiēshòu.",
-          "es": "No lo acepto.",
-          "en": "I don't accept it.",
-          "origin": "open_data",
-          "source": "gushi",
-          "license": "CC BY-SA 4.0"
+          "zh": "我受不了了。",
+          "pinyin": "Wǒ shòu bu liǎo le.",
+          "es": "Ya no aguanto más.",
+          "en": "I can't stand it any more.",
+          "origin": "ai",
+          "source": "codex-editorial"
         },
         {
-          "zh": "你们不接受信用卡？",
-          "pinyin": "Nǐmen bù jiēshòu xìnyòngkǎ?",
-          "es": "¿Ustedes no aceptan tarjeta de crédito?",
-          "en": "You don't accept credit cards?",
-          "origin": "open_data",
-          "source": "tatoeba",
-          "license": "CC BY 2.0 FR",
-          "sourceSentenceId": 3739213
+          "zh": "这个电影很受欢迎。",
+          "pinyin": "Zhège diànyǐng hěn shòu huānyíng.",
+          "es": "Esta película es muy popular.",
+          "en": "This movie is very popular.",
+          "origin": "ai",
+          "source": "codex-editorial"
         },
         {
           "zh": "他接受了她的礼物。",
@@ -10600,6 +11818,14 @@
           "origin": "ai",
           "source": "project-draft",
           "license": null
+        },
+        {
+          "zh": "孩子们受到了很好的照顾。",
+          "pinyin": "Háizimen shòudào le hěn hǎo de zhàogù.",
+          "es": "Los niños recibieron muy buen cuidado.",
+          "en": "The children were well taken care of.",
+          "origin": "ai",
+          "source": "codex-editorial"
         }
       ]
     },
@@ -10807,6 +12033,14 @@
           "origin": "ai",
           "source": "project-draft",
           "license": null
+        },
+        {
+          "zh": "他的游泳水平很高。",
+          "pinyin": "Tā de yóuyǒng shuǐpíng hěn gāo.",
+          "es": "Su nivel de natación es muy alto.",
+          "en": "His swimming level is very high.",
+          "origin": "ai",
+          "source": "codex-editorial"
         }
       ]
     },
@@ -10832,6 +12066,14 @@
           "origin": "ai",
           "source": "project-context-draft",
           "license": null
+        },
+        {
+          "zh": "司机请开慢一点。",
+          "pinyin": "Sījī qǐng kāi màn yìdiǎn.",
+          "es": "Chofer, por favor conduzca más despacio.",
+          "en": "Driver, please drive a little slower.",
+          "origin": "ai",
+          "source": "codex-editorial"
         }
       ]
     },
@@ -10850,13 +12092,20 @@
           "license": "CC BY-SA 4.0"
         },
         {
-          "zh": "老师说：“一年有四季。”",
-          "pinyin": "Lǎoshī shuō yī nián yǒu sìjì.",
-          "es": "El profesor dice: «Hay cuatro estaciones en un año.»",
-          "en": "The teacher says, “There are four seasons in one year.”",
+          "zh": "四季中我最喜欢春天。",
+          "pinyin": "Sìjì zhōng wǒ zuì xǐhuan chūntiān.",
+          "es": "De las cuatro estaciones, mi favorita es la primavera.",
+          "en": "Of the four seasons, I like spring best.",
           "origin": "ai",
-          "source": "project-context-draft",
-          "license": null
+          "source": "codex-editorial"
+        },
+        {
+          "zh": "这里四季都有花。",
+          "pinyin": "Zhèlǐ sìjì dōu yǒu huā.",
+          "es": "Aquí hay flores en todas las estaciones.",
+          "en": "There are flowers here in every season.",
+          "origin": "ai",
+          "source": "codex-editorial"
         }
       ]
     },
@@ -10875,13 +12124,20 @@
           "license": "CC BY-SA 4.0"
         },
         {
-          "zh": "老师说：“太阳在西边下山。”",
-          "pinyin": "Lǎoshī shuō tàiyáng zài xī biān xià shān.",
-          "es": "El profesor dice: «El sol se pone en el oeste.»",
-          "en": "The teacher says, “The sun sets in the west.”",
+          "zh": "今天太阳很大。",
+          "pinyin": "Jīntiān tàiyáng hěn dà.",
+          "es": "Hoy el sol está muy fuerte.",
+          "en": "The sun is very strong today.",
           "origin": "ai",
-          "source": "project-context-draft",
-          "license": null
+          "source": "codex-editorial"
+        },
+        {
+          "zh": "太阳出来了，天气很好。",
+          "pinyin": "Tàiyáng chūlái le, tiānqì hěn hǎo.",
+          "es": "Salió el sol y hace buen tiempo.",
+          "en": "The sun is out and the weather is nice.",
+          "origin": "ai",
+          "source": "codex-editorial"
         }
       ]
     },
@@ -10979,6 +12235,14 @@
           "origin": "ai",
           "source": "project-draft",
           "license": null
+        },
+        {
+          "zh": "他的汉语提高得很快。",
+          "pinyin": "Tā de Hànyǔ tígāo de hěn kuài.",
+          "es": "Su chino mejora muy rápido.",
+          "en": "His Chinese is improving very fast.",
+          "origin": "ai",
+          "source": "codex-editorial"
         }
       ]
     },
@@ -10997,13 +12261,20 @@
           "license": "CC BY-SA 4.0"
         },
         {
-          "zh": "老师说：“我知道你喜欢体育运动。”",
-          "pinyin": "Lǎoshī shuō wǒ zhīdào nǐ xǐhuan tǐyù yùndòng.",
-          "es": "El profesor dice: «Sé que te gusta el deporte.»",
-          "en": "The teacher says, “I know you like sports.”",
+          "zh": "我们下午有体育课。",
+          "pinyin": "Wǒmen xiàwǔ yǒu tǐyù kè.",
+          "es": "Por la tarde tenemos clase de educación física.",
+          "en": "We have P.E. class this afternoon.",
           "origin": "ai",
-          "source": "project-context-draft",
-          "license": null
+          "source": "codex-editorial"
+        },
+        {
+          "zh": "他是体育老师。",
+          "pinyin": "Tā shì tǐyù lǎoshī.",
+          "es": "Él es profesor de educación física.",
+          "en": "He is a P.E. teacher.",
+          "origin": "ai",
+          "source": "codex-editorial"
         }
       ]
     },
@@ -11022,13 +12293,20 @@
           "license": "CC BY-SA 4.0"
         },
         {
-          "zh": "老师说：“明天我们在体育馆打球。”",
-          "pinyin": "Lǎoshī shuō míngtiān wǒmen zài tǐyùguǎn dǎ qiú.",
-          "es": "El profesor dice: «Mañana jugamos a la pelota en el gimnasio.»",
-          "en": "The teacher says, “Tomorrow we play ball at the gym.”",
+          "zh": "体育馆里有很多人。",
+          "pinyin": "Tǐyùguǎn lǐ yǒu hěn duō rén.",
+          "es": "En el gimnasio hay mucha gente.",
+          "en": "There are lots of people in the gym.",
           "origin": "ai",
-          "source": "project-context-draft",
-          "license": null
+          "source": "codex-editorial"
+        },
+        {
+          "zh": "体育馆离这儿不远。",
+          "pinyin": "Tǐyùguǎn lí zhèr bù yuǎn.",
+          "es": "El gimnasio no queda lejos de aquí.",
+          "en": "The gym isn't far from here.",
+          "origin": "ai",
+          "source": "codex-editorial"
         }
       ]
     },
@@ -11157,12 +12435,20 @@
         {
           "zh": "我挺喜欢那个歌手的。",
           "pinyin": "Wǒ tǐng xǐhuan nàge gēshǒu de.",
-          "es": "Me gusta un chorro ese cantante.",
+          "es": "Me gusta mucho ese cantante.",
           "en": "I like that singer a lot.",
           "origin": "open_data",
           "source": "tatoeba",
           "license": "CC BY 2.0 FR",
           "sourceSentenceId": 395055
+        },
+        {
+          "zh": "这个房间挺大的。",
+          "pinyin": "Zhège fángjiān tǐng dà de.",
+          "es": "Esta habitación es bastante grande.",
+          "en": "This room is quite big.",
+          "origin": "ai",
+          "source": "codex-editorial"
         }
       ]
     },
@@ -11371,6 +12657,14 @@
           "source": "tatoeba",
           "license": "CC BY 2.0 FR",
           "sourceSentenceId": 5378912
+        },
+        {
+          "zh": "我的腿有点儿疼。",
+          "pinyin": "Wǒ de tuǐ yǒudiǎnr téng.",
+          "es": "Me duele un poco la pierna.",
+          "en": "My leg hurts a little.",
+          "origin": "ai",
+          "source": "codex-editorial"
         }
       ]
     },
@@ -11397,6 +12691,14 @@
           "source": "tatoeba",
           "license": "CC BY 2.0 FR",
           "sourceSentenceId": 941138
+        },
+        {
+          "zh": "他是从外地来的。",
+          "pinyin": "Tā shì cóng wàidì lái de.",
+          "es": "Él viene de otra parte del país.",
+          "en": "He comes from another part of the country.",
+          "origin": "ai",
+          "source": "codex-editorial"
         }
       ]
     },
@@ -11415,13 +12717,20 @@
           "license": "CC BY-SA 4.0"
         },
         {
-          "zh": "老师说：“今天晚上我们点外卖吧。”",
-          "pinyin": "Lǎoshī shuō jīntiān wǎnshang wǒmen diǎn wàimài ba.",
-          "es": "El profesor dice: «Pidamos comida para llevar esta noche.»",
-          "en": "The teacher says, “Let us order takeout tonight.”",
+          "zh": "我们点两个外卖吧。",
+          "pinyin": "Wǒmen diǎn liǎng ge wàimài ba.",
+          "es": "Pidamos dos órdenes para llevar.",
+          "en": "Let's order two takeout meals.",
           "origin": "ai",
-          "source": "project-context-draft",
-          "license": null
+          "source": "codex-editorial"
+        },
+        {
+          "zh": "这家的外卖很快。",
+          "pinyin": "Zhè jiā de wàimài hěn kuài.",
+          "es": "La entrega a domicilio de este lugar es muy rápida.",
+          "en": "This place's delivery is very fast.",
+          "origin": "ai",
+          "source": "codex-editorial"
         }
       ]
     },
@@ -11591,6 +12900,14 @@
           "origin": "ai",
           "source": "project-draft",
           "license": null
+        },
+        {
+          "zh": "明天晚上有新年晚会。",
+          "pinyin": "Míngtiān wǎnshang yǒu xīnnián wǎnhuì.",
+          "es": "Mañana por la noche hay una fiesta de Año Nuevo.",
+          "en": "There's a New Year party tomorrow night.",
+          "origin": "ai",
+          "source": "codex-editorial"
         }
       ]
     },
@@ -11645,13 +12962,20 @@
           "license": "CC BY-SA 4.0"
         },
         {
-          "zh": "老师说：“我第一次知道这个网站。”",
-          "pinyin": "Lǎoshī shuō wǒ dì yī cì zhīdào zhège wǎngzhàn.",
-          "es": "El profesor dice: «Es la primera vez que oigo hablar de este sitio web.»",
-          "en": "The teacher says, “This is the first time I've heard of this website.”",
+          "zh": "这个网站可以学汉语。",
+          "pinyin": "Zhège wǎngzhàn kěyǐ xué Hànyǔ.",
+          "es": "En este sitio web se puede aprender chino.",
+          "en": "You can learn Chinese on this website.",
           "origin": "ai",
-          "source": "project-context-draft",
-          "license": null
+          "source": "codex-editorial"
+        },
+        {
+          "zh": "你的网站做好了吗？",
+          "pinyin": "Nǐ de wǎngzhàn zuò hǎo le ma?",
+          "es": "¿Ya terminaste tu sitio web?",
+          "en": "Is your website finished?",
+          "origin": "ai",
+          "source": "codex-editorial"
         }
       ]
     },
@@ -11697,13 +13021,12 @@
       "targetPinyin": "wèi",
       "sentences": [
         {
-          "zh": "为什么？",
-          "pinyin": "Wèishénme?",
-          "es": "¿Por qué?",
-          "en": "Why?",
-          "origin": "open_data",
-          "source": "gushi",
-          "license": "CC BY-SA 4.0"
+          "zh": "我为你高兴。",
+          "pinyin": "Wǒ wèi nǐ gāoxìng.",
+          "es": "Me alegro por ti.",
+          "en": "I'm happy for you.",
+          "origin": "ai",
+          "source": "codex-editorial"
         },
         {
           "zh": "为什么？",
@@ -11716,14 +13039,12 @@
           "sourceSentenceId": 4996546
         },
         {
-          "zh": "为什么不？",
-          "pinyin": "Wèishénme bù?",
-          "es": "¿Por qué no?",
-          "en": "Why not?",
-          "origin": "open_data",
-          "source": "tatoeba",
-          "license": "CC BY 2.0 FR",
-          "sourceSentenceId": 796839
+          "zh": "他为家人工作。",
+          "pinyin": "Tā wèi jiārén gōngzuò.",
+          "es": "Trabaja por su familia.",
+          "en": "He works for his family.",
+          "origin": "ai",
+          "source": "codex-editorial"
         }
       ]
     },
@@ -11786,6 +13107,14 @@
           "origin": "ai",
           "source": "project-context-draft",
           "license": null
+        },
+        {
+          "zh": "请问，卫生间在二楼吗？",
+          "pinyin": "Qǐngwèn, wèishēngjiān zài èr lóu ma?",
+          "es": "Disculpa, ¿el baño está en el segundo piso?",
+          "en": "Excuse me, is the restroom on the second floor?",
+          "origin": "ai",
+          "source": "codex-editorial"
         }
       ]
     },
@@ -11805,13 +13134,20 @@
           "sourceSentenceId": 333199
         },
         {
-          "zh": "老师说：“他们有他们自己的文化。”",
-          "pinyin": "Lǎoshī shuō tāmen yǒu tāmen zìjǐ de wénhuà.",
-          "es": "El profesor dice: «Tienen su propia cultura.»",
-          "en": "The teacher says, “They had a culture of their own.”",
+          "zh": "我喜欢中国文化。",
+          "pinyin": "Wǒ xǐhuan Zhōngguó wénhuà.",
+          "es": "Me gusta la cultura china.",
+          "en": "I like Chinese culture.",
           "origin": "ai",
-          "source": "project-context-draft",
-          "license": null
+          "source": "codex-editorial"
+        },
+        {
+          "zh": "每个国家有不同的文化。",
+          "pinyin": "Měi ge guójiā yǒu bù tóng de wénhuà.",
+          "es": "Cada país tiene una cultura diferente.",
+          "en": "Every country has a different culture.",
+          "origin": "ai",
+          "source": "codex-editorial"
         }
       ]
     },
@@ -11838,6 +13174,14 @@
           "source": "tatoeba",
           "license": "CC BY 2.0 FR",
           "sourceSentenceId": 9453433
+        },
+        {
+          "zh": "这间屋子很干净。",
+          "pinyin": "Zhè jiān wūzi hěn gānjìng.",
+          "es": "Esta habitación está muy limpia.",
+          "en": "This room is very clean.",
+          "origin": "ai",
+          "source": "codex-editorial"
         }
       ]
     },
@@ -11847,33 +13191,28 @@
       "targetPinyin": "xī",
       "sentences": [
         {
-          "zh": "我正在吃东西。",
-          "pinyin": "Wǒ zhèngzài chī dōngxī.",
-          "es": "Estoy comiendo.",
-          "en": "I'm eating.",
-          "origin": "open_data",
-          "source": "gushi",
-          "license": "CC BY-SA 4.0"
+          "zh": "银行在西边。",
+          "pinyin": "Yínháng zài xībian.",
+          "es": "El banco está al oeste.",
+          "en": "The bank is to the west.",
+          "origin": "ai",
+          "source": "codex-editorial"
         },
         {
-          "zh": "我在西班牙。",
-          "pinyin": "Wǒ zài Xībānyá.",
-          "es": "Estoy en España.",
-          "en": "I'm in Spain.",
-          "origin": "open_data",
-          "source": "tatoeba",
-          "license": "CC BY 2.0 FR",
-          "sourceSentenceId": 5119519
+          "zh": "往西走。",
+          "pinyin": "Wǎng xī zǒu.",
+          "es": "Camina hacia el oeste.",
+          "en": "Go west.",
+          "origin": "ai",
+          "source": "codex-editorial"
         },
         {
-          "zh": "你喜欢西蓝花吗？",
-          "pinyin": "Nǐ xǐhuan xīlánhuā ma?",
-          "es": "¿Te gusta el brócoli?",
-          "en": "Do you like broccoli?",
-          "origin": "open_data",
-          "source": "tatoeba",
-          "license": "CC BY 2.0 FR",
-          "sourceSentenceId": 6940194
+          "zh": "西边有一家银行。",
+          "pinyin": "Xībian yǒu yì jiā yínháng.",
+          "es": "Al oeste hay un banco.",
+          "en": "There is a bank to the west.",
+          "origin": "ai",
+          "source": "codex-editorial"
         }
       ]
     },
@@ -11892,13 +13231,20 @@
           "license": "CC BY-SA 4.0"
         },
         {
-          "zh": "老师说：“他的老家在中国西北。”",
-          "pinyin": "Lǎoshī shuō tā de lǎo jiā zài Zhōngguó xīběi.",
-          "es": "El profesor dice: «Su pueblo natal está en el noroeste de China.»",
-          "en": "The teacher says, “His hometown is in China’s northwest.”",
+          "zh": "西北的冬天很冷。",
+          "pinyin": "Xīběi de dōngtiān hěn lěng.",
+          "es": "El invierno en el noroeste es muy frío.",
+          "en": "Winters in the northwest are very cold.",
           "origin": "ai",
-          "source": "project-context-draft",
-          "license": null
+          "source": "codex-editorial"
+        },
+        {
+          "zh": "那个城市在西北。",
+          "pinyin": "Nà ge chéngshì zài xīběi.",
+          "es": "Esa ciudad está en el noroeste.",
+          "en": "That city is in the northwest.",
+          "origin": "ai",
+          "source": "codex-editorial"
         }
       ]
     },
@@ -11924,6 +13270,14 @@
           "origin": "ai",
           "source": "project-draft",
           "license": null
+        },
+        {
+          "zh": "西方人喜欢喝咖啡。",
+          "pinyin": "Xīfāngrén xǐhuan hē kāfēi.",
+          "es": "A los occidentales les gusta tomar café.",
+          "en": "Westerners like drinking coffee.",
+          "origin": "ai",
+          "source": "codex-editorial"
         }
       ]
     },
@@ -11950,6 +13304,14 @@
           "source": "tatoeba",
           "license": "CC BY 2.0 FR",
           "sourceSentenceId": 8824167
+        },
+        {
+          "zh": "夏天吃西瓜最舒服。",
+          "pinyin": "Xiàtiān chī xīguā zuì shūfu.",
+          "es": "En verano, lo más agradable es comer sandía.",
+          "en": "Eating watermelon in summer feels the best.",
+          "origin": "ai",
+          "source": "codex-editorial"
         }
       ]
     },
@@ -11975,6 +13337,14 @@
           "origin": "ai",
           "source": "project-draft",
           "license": null
+        },
+        {
+          "zh": "他的家在西南。",
+          "pinyin": "Tā de jiā zài xīnán.",
+          "es": "Su casa está en el suroeste.",
+          "en": "His home is in the southwest.",
+          "origin": "ai",
+          "source": "codex-editorial"
         }
       ]
     },
@@ -12037,6 +13407,14 @@
           "source": "tatoeba",
           "license": "CC BY 2.0 FR",
           "sourceSentenceId": 1706499
+        },
+        {
+          "zh": "孩子们都喜爱这只小狗。",
+          "pinyin": "Háizimen dōu xǐ'ài zhè zhī xiǎo gǒu.",
+          "es": "A todos los niños les encanta este perrito.",
+          "en": "All the children love this puppy.",
+          "origin": "ai",
+          "source": "codex-editorial"
         }
       ]
     },
@@ -12056,13 +13434,20 @@
           "sourceSentenceId": 9096100
         },
         {
-          "zh": "老师说：“告诉我洗衣机怎么用。”",
-          "pinyin": "Lǎoshī shuō gàosu wǒ xǐyījī zěnme yòng.",
-          "es": "El profesor dice: «Dime cómo usar la lavadora.»",
-          "en": "The teacher says, “Tell me how to use the washing machine.”",
+          "zh": "洗衣机坏了。",
+          "pinyin": "Xǐyījī huài le.",
+          "es": "La lavadora se descompuso.",
+          "en": "The washing machine is broken.",
           "origin": "ai",
-          "source": "project-context-draft",
-          "license": null
+          "source": "codex-editorial"
+        },
+        {
+          "zh": "我家新买了洗衣机。",
+          "pinyin": "Wǒ jiā xīn mǎi le xǐyījī.",
+          "es": "En mi casa compramos lavadora nueva.",
+          "en": "We just bought a washing machine at home.",
+          "origin": "ai",
+          "source": "codex-editorial"
         }
       ]
     },
@@ -12353,6 +13738,14 @@
           "source": "tatoeba",
           "license": "CC BY 2.0 FR",
           "sourceSentenceId": 688791
+        },
+        {
+          "zh": "他长得像妈妈。",
+          "pinyin": "Tā zhǎng de xiàng māma.",
+          "es": "Él se parece a su mamá.",
+          "en": "He looks like his mother.",
+          "origin": "ai",
+          "source": "codex-editorial"
         }
       ]
     },
@@ -12408,13 +13801,20 @@
           "sourceSentenceId": 1517752
         },
         {
-          "zh": "老师说：“他跟我不住在一个小区。”",
-          "pinyin": "Lǎoshī shuō tā gēn wǒ bù zhù zài yī gè xiǎoqū.",
-          "es": "El profesor dice: «Él no vive en mi barrio.»",
-          "en": "The teacher says, “He doesn't live in my neighborhood.”",
+          "zh": "我们小区很安静。",
+          "pinyin": "Wǒmen xiǎoqū hěn ānjìng.",
+          "es": "Nuestro conjunto residencial es muy tranquilo.",
+          "en": "Our neighborhood is very quiet.",
           "origin": "ai",
-          "source": "project-context-draft",
-          "license": null
+          "source": "codex-editorial"
+        },
+        {
+          "zh": "小区门口有一家商店。",
+          "pinyin": "Xiǎoqū ménkǒu yǒu yì jiā shāngdiàn.",
+          "es": "En la entrada del conjunto residencial hay una tienda.",
+          "en": "There's a shop at the entrance of the residential area.",
+          "origin": "ai",
+          "source": "codex-editorial"
         }
       ]
     },
@@ -12469,13 +13869,20 @@
           "license": "CC BY-SA 4.0"
         },
         {
-          "zh": "老师说：“我们的校园里有很多树。”",
-          "pinyin": "Lǎoshī shuō wǒmen de xiàoyuán lǐ yǒu hěn duō shù.",
-          "es": "El profesor dice: «Hay muchos árboles en nuestro campus.»",
-          "en": "The teacher says, “There are many trees on our campus.”",
+          "zh": "校园里的花开了。",
+          "pinyin": "Xiàoyuán lǐ de huā kāi le.",
+          "es": "Las flores del campus ya florecieron.",
+          "en": "The flowers on campus are in bloom.",
           "origin": "ai",
-          "source": "project-context-draft",
-          "license": null
+          "source": "codex-editorial"
+        },
+        {
+          "zh": "我们在校园里走走吧。",
+          "pinyin": "Wǒmen zài xiàoyuán lǐ zǒuzou ba.",
+          "es": "Demos un paseo por el campus.",
+          "en": "Let's take a walk around campus.",
+          "origin": "ai",
+          "source": "codex-editorial"
         }
       ]
     },
@@ -12501,6 +13908,14 @@
           "origin": "ai",
           "source": "project-draft",
           "license": null
+        },
+        {
+          "zh": "校长要来我们班。",
+          "pinyin": "Xiàozhǎng yào lái wǒmen bān.",
+          "es": "El director va a venir a nuestra clase.",
+          "en": "The principal is coming to our class.",
+          "origin": "ai",
+          "source": "codex-editorial"
         }
       ]
     },
@@ -12562,6 +13977,14 @@
           "origin": "ai",
           "source": "project-draft",
           "license": null
+        },
+        {
+          "zh": "这件事他心里很清楚。",
+          "pinyin": "Zhè jiàn shì tā xīnlǐ hěn qīngchu.",
+          "es": "De este asunto él lo tiene muy claro.",
+          "en": "He knows this matter well in his own mind.",
+          "origin": "ai",
+          "source": "codex-editorial"
         }
       ]
     },
@@ -12588,6 +14011,14 @@
           "source": "tatoeba",
           "license": "CC BY 2.0 FR",
           "sourceSentenceId": 6583811
+        },
+        {
+          "zh": "新年我要回家。",
+          "pinyin": "Xīnnián wǒ yào huí jiā.",
+          "es": "En Año Nuevo voy a volver a casa.",
+          "en": "I'm going home for New Year.",
+          "origin": "ai",
+          "source": "codex-editorial"
         }
       ]
     },
@@ -12614,6 +14045,14 @@
           "source": "tatoeba",
           "license": "CC BY 2.0 FR",
           "sourceSentenceId": 5660041
+        },
+        {
+          "zh": "我每天看新闻。",
+          "pinyin": "Wǒ měitiān kàn xīnwén.",
+          "es": "Veo las noticias todos los días.",
+          "en": "I watch the news every day.",
+          "origin": "ai",
+          "source": "codex-editorial"
         }
       ]
     },
@@ -12640,6 +14079,14 @@
           "source": "tatoeba",
           "license": "CC BY 2.0 FR",
           "sourceSentenceId": 367444
+        },
+        {
+          "zh": "这些水果很新鲜。",
+          "pinyin": "Zhèxiē shuǐguǒ hěn xīnxiān.",
+          "es": "Estas frutas están muy frescas.",
+          "en": "This fruit is very fresh.",
+          "origin": "ai",
+          "source": "codex-editorial"
         }
       ]
     },
@@ -12703,6 +14150,14 @@
           "source": "tatoeba",
           "license": "CC BY 2.0 FR",
           "sourceSentenceId": 3739213
+        },
+        {
+          "zh": "我忘了带信用卡。",
+          "pinyin": "Wǒ wàng le dài xìnyòngkǎ.",
+          "es": "Olvidé traer mi tarjeta de crédito.",
+          "en": "I forgot to bring my credit card.",
+          "origin": "ai",
+          "source": "codex-editorial"
         }
       ]
     },
@@ -12759,13 +14214,20 @@
           "sourceSentenceId": 462015
         },
         {
-          "zh": "老师说：“我有三个行李。”",
-          "pinyin": "Lǎoshī shuō wǒ yǒu sān gè xíngli.",
-          "es": "El profesor dice: «Tengo tres maletas.»",
-          "en": "The teacher says, “I have three pieces of baggage.”",
+          "zh": "你的行李重吗？",
+          "pinyin": "Nǐ de xíngli zhòng ma?",
+          "es": "¿Pesa tu equipaje?",
+          "en": "Is your luggage heavy?",
           "origin": "ai",
-          "source": "project-context-draft",
-          "license": null
+          "source": "codex-editorial"
+        },
+        {
+          "zh": "请把行李放在这儿。",
+          "pinyin": "Qǐng bǎ xíngli fàng zài zhèr.",
+          "es": "Por favor, deja el equipaje aquí.",
+          "en": "Please put the luggage here.",
+          "origin": "ai",
+          "source": "codex-editorial"
         }
       ]
     },
@@ -12793,6 +14255,14 @@
           "source": "tatoeba",
           "license": "CC BY 2.0 FR",
           "sourceSentenceId": 532215
+        },
+        {
+          "zh": "你有什么兴趣？",
+          "pinyin": "Nǐ yǒu shénme xìngqù?",
+          "es": "¿Qué aficiones tienes?",
+          "en": "What are your interests?",
+          "origin": "ai",
+          "source": "codex-editorial"
         }
       ]
     },
@@ -12811,13 +14281,20 @@
           "license": "CC BY-SA 4.0"
         },
         {
-          "zh": "老师说：“我在休假。”",
-          "pinyin": "Lǎoshī shuō wǒ zài xiūjià.",
-          "es": "El profesor dice: «He estado de vacaciones.»",
-          "en": "The teacher says, “I've been on vacation.”",
+          "zh": "下个月我要休假。",
+          "pinyin": "Xià ge yuè wǒ yào xiūjià.",
+          "es": "El próximo mes voy a tomar vacaciones.",
+          "en": "I'm going on vacation next month.",
           "origin": "ai",
-          "source": "project-context-draft",
-          "license": null
+          "source": "codex-editorial"
+        },
+        {
+          "zh": "他休假去了海边。",
+          "pinyin": "Tā xiūjià qù le hǎibiān.",
+          "es": "Él se fue de vacaciones a la playa.",
+          "en": "He went to the beach on his vacation.",
+          "origin": "ai",
+          "source": "codex-editorial"
         }
       ]
     },
@@ -12873,13 +14350,20 @@
           "sourceSentenceId": 332970
         },
         {
-          "zh": "老师说：“他弟弟是个有名的足球选手。”",
-          "pinyin": "Lǎoshī shuō tā dìdi shì gè yǒumíng de zúqiú xuǎn shǒu.",
-          "es": "El profesor dice: «Su hermano es un jugador famoso de fútbol.»",
-          "en": "The teacher says, “His brother is a famous soccer player.”",
+          "zh": "请你选一个。",
+          "pinyin": "Qǐng nǐ xuǎn yí ge.",
+          "es": "Por favor, elige uno.",
+          "en": "Please choose one.",
           "origin": "ai",
-          "source": "project-context-draft",
-          "license": null
+          "source": "codex-editorial"
+        },
+        {
+          "zh": "你选哪个颜色？",
+          "pinyin": "Nǐ xuǎn nǎge yánsè?",
+          "es": "¿Qué color eliges?",
+          "en": "Which color do you choose?",
+          "origin": "ai",
+          "source": "codex-editorial"
         }
       ]
     },
@@ -12934,13 +14418,20 @@
           "license": "CC BY-SA 4.0"
         },
         {
-          "zh": "老师说：“这个学期我们有两次考试。”",
-          "pinyin": "Lǎoshī shuō zhège xuéqī wǒmen yǒu liǎng cì kǎoshì.",
-          "es": "El profesor dice: «Tenemos dos exámenes durante este periodo.»",
-          "en": "The teacher says, “We have two examinations during this term.”",
+          "zh": "新学期开始了。",
+          "pinyin": "Xīn xuéqī kāishǐ le.",
+          "es": "Empezó el nuevo semestre.",
+          "en": "The new semester has begun.",
           "origin": "ai",
-          "source": "project-context-draft",
-          "license": null
+          "source": "codex-editorial"
+        },
+        {
+          "zh": "上学期我学了汉字。",
+          "pinyin": "Shàng xuéqī wǒ xué le Hànzì.",
+          "es": "El semestre pasado estudié caracteres chinos.",
+          "en": "Last semester I studied Chinese characters.",
+          "origin": "ai",
+          "source": "codex-editorial"
         }
       ]
     },
@@ -13095,7 +14586,7 @@
         {
           "zh": "他要求我帮助他。",
           "pinyin": "Tā yāoqiú wǒ bāngzhù tā.",
-          "es": "Él me pidió ayuda.",
+          "es": "Me pidió que lo ayudara.",
           "en": "He asked me to help him.",
           "origin": "open_data",
           "source": "tatoeba",
@@ -13105,12 +14596,20 @@
         {
           "zh": "他要求我讲慢一点。",
           "pinyin": "Tā yāoqiú wǒ jiǎng màn yīdiǎn.",
-          "es": "Él me obliga a que hable más lento.",
+          "es": "Me pidió que hable más despacio.",
           "en": "He asked me to speak more slowly.",
           "origin": "open_data",
           "source": "tatoeba",
           "license": "CC BY 2.0 FR",
           "sourceSentenceId": 884197
+        },
+        {
+          "zh": "老师的要求很高。",
+          "pinyin": "Lǎoshī de yāoqiú hěn gāo.",
+          "es": "Las exigencias del maestro son muy altas.",
+          "en": "The teacher's demands are very high.",
+          "origin": "ai",
+          "source": "codex-editorial"
         }
       ]
     },
@@ -13166,13 +14665,20 @@
           "license": "CC BY-SA 4.0"
         },
         {
-          "zh": "老师说：“她一定是生病了。”",
-          "pinyin": "Lǎoshī shuō tā yídìng shì shēngbìng le.",
-          "es": "El profesor dice: «Debe de estar enferma.»",
-          "en": "The teacher says, “She must be sick.”",
+          "zh": "明天你一定要来。",
+          "pinyin": "Míngtiān nǐ yídìng yào lái.",
+          "es": "Mañana tienes que venir sin falta.",
+          "en": "You must come tomorrow.",
           "origin": "ai",
-          "source": "project-context-draft",
-          "license": null
+          "source": "codex-editorial"
+        },
+        {
+          "zh": "你一定可以做好。",
+          "pinyin": "Nǐ yídìng kěyǐ zuò hǎo.",
+          "es": "Seguro que puedes hacerlo bien.",
+          "en": "You can definitely do it well.",
+          "origin": "ai",
+          "source": "codex-editorial"
         }
       ]
     },
@@ -13198,6 +14704,14 @@
           "origin": "ai",
           "source": "project-draft",
           "license": null
+        },
+        {
+          "zh": "这本书一共二十块。",
+          "pinyin": "Zhè běn shū yígòng èrshí kuài.",
+          "es": "Este libro cuesta veinte yuanes en total.",
+          "en": "This book is twenty yuan in total.",
+          "origin": "ai",
+          "source": "codex-editorial"
         }
       ]
     },
@@ -13216,13 +14730,20 @@
           "license": "CC BY-SA 4.0"
         },
         {
-          "zh": "老师说：“周末我们一块儿去公园吧。”",
-          "pinyin": "Lǎoshī shuō zhōumò wǒmen yíkuàir qù gōngyuán ba.",
-          "es": "El profesor dice: «Vayamos juntos al parque este fin de semana.»",
-          "en": "The teacher says, “Let us go to the park together this weekend.”",
+          "zh": "我们一块儿走吧。",
+          "pinyin": "Wǒmen yí kuàir zǒu ba.",
+          "es": "Vámonos juntos.",
+          "en": "Let's go together.",
           "origin": "ai",
-          "source": "project-context-draft",
-          "license": null
+          "source": "codex-editorial"
+        },
+        {
+          "zh": "他们一块儿住在这里。",
+          "pinyin": "Tāmen yí kuàir zhù zài zhèlǐ.",
+          "es": "Ellos viven juntos aquí.",
+          "en": "They live here together.",
+          "origin": "ai",
+          "source": "codex-editorial"
         }
       ]
     },
@@ -13248,6 +14769,14 @@
           "origin": "ai",
           "source": "project-draft",
           "license": null
+        },
+        {
+          "zh": "我们的手机一样。",
+          "pinyin": "Wǒmen de shǒujī yíyàng.",
+          "es": "Nuestros teléfonos son iguales.",
+          "en": "Our phones are the same.",
+          "origin": "ai",
+          "source": "codex-editorial"
         }
       ]
     },
@@ -13274,6 +14803,14 @@
           "source": "tatoeba",
           "license": "CC BY 2.0 FR",
           "sourceSentenceId": 6172113
+        },
+        {
+          "zh": "以后我想去中国工作。",
+          "pinyin": "Yǐhòu wǒ xiǎng qù Zhōngguó gōngzuò.",
+          "es": "En el futuro quiero ir a trabajar a China.",
+          "en": "In the future I want to work in China.",
+          "origin": "ai",
+          "source": "codex-editorial"
         }
       ]
     },
@@ -13328,13 +14865,20 @@
           "license": "CC BY-SA 4.0"
         },
         {
-          "zh": "老师说：“他有五本以上的字典。”",
-          "pinyin": "Lǎoshī shuō tā yǒu wǔ běn yǐshàng de zìdiǎn.",
-          "es": "El profesor dice: «Tiene más de cinco diccionarios.»",
-          "en": "The teacher says, “He has more than five dictionaries.”",
+          "zh": "十八岁以上可以来。",
+          "pinyin": "Shíbā suì yǐshàng kěyǐ lái.",
+          "es": "Pueden venir los mayores de dieciocho años.",
+          "en": "People aged eighteen and above can come.",
           "origin": "ai",
-          "source": "project-context-draft",
-          "license": null
+          "source": "codex-editorial"
+        },
+        {
+          "zh": "这个班有三十人以上。",
+          "pinyin": "Zhège bān yǒu sānshí rén yǐshàng.",
+          "es": "Esta clase tiene más de treinta personas.",
+          "en": "This class has over thirty people.",
+          "origin": "ai",
+          "source": "codex-editorial"
         }
       ]
     },
@@ -13354,13 +14898,20 @@
           "sourceSentenceId": 684827
         },
         {
-          "zh": "老师说：“除了我以外，大家都很忙。”",
-          "pinyin": "Lǎoshī shuō chúle wǒ yǐwài,dàjiā dōu hěn máng.",
-          "es": "El profesor dice: «Excepto yo, todo el mundo está ocupado.»",
-          "en": "The teacher says, “Everybody is busy except me.”",
+          "zh": "学校以外有一个公园。",
+          "pinyin": "Xuéxiào yǐwài yǒu yí ge gōngyuán.",
+          "es": "Fuera de la escuela hay un parque.",
+          "en": "There is a park outside the school.",
           "origin": "ai",
-          "source": "project-context-draft",
-          "license": null
+          "source": "codex-editorial"
+        },
+        {
+          "zh": "除了米饭以外，我还要面条。",
+          "pinyin": "Chúle mǐfàn yǐwài, wǒ hái yào miàntiáo.",
+          "es": "Además del arroz, quiero también fideos.",
+          "en": "Besides rice, I also want noodles.",
+          "origin": "ai",
+          "source": "codex-editorial"
         }
       ]
     },
@@ -13415,13 +14966,20 @@
           "license": "CC BY-SA 4.0"
         },
         {
-          "zh": "老师说：“以下是我们怎么做的。”",
-          "pinyin": "Lǎoshī shuō yǐxià shì wǒmen zěnme zuò de.",
-          "es": "El profesor dice: «Así es como lo hacemos.»",
-          "en": "The teacher says, “Here's how we do it.”",
+          "zh": "二十岁以下的人不用买票。",
+          "pinyin": "Èrshí suì yǐxià de rén bú yòng mǎi piào.",
+          "es": "Los menores de veinte años no pagan boleto.",
+          "en": "People under twenty don't need a ticket.",
           "origin": "ai",
-          "source": "project-context-draft",
-          "license": null
+          "source": "codex-editorial"
+        },
+        {
+          "zh": "请看以下的问题。",
+          "pinyin": "Qǐng kàn yǐxià de wèntí.",
+          "es": "Por favor, mira las siguientes preguntas.",
+          "en": "Please look at the following questions.",
+          "origin": "ai",
+          "source": "codex-editorial"
         }
       ]
     },
@@ -13440,13 +14998,20 @@
           "license": "CC BY-SA 4.0"
         },
         {
-          "zh": "老师说：“我一般六点起床。”",
-          "pinyin": "Lǎoshī shuō wǒ yìbān liù diǎn qǐchuáng.",
-          "es": "El profesor dice: «Normalmente me levanto a las seis.»",
-          "en": "The teacher says, “I usually get up at six.”",
+          "zh": "他一般坐地铁上班。",
+          "pinyin": "Tā yìbān zuò dìtiě shàngbān.",
+          "es": "Por lo general él va al trabajo en metro.",
+          "en": "He usually takes the subway to work.",
           "origin": "ai",
-          "source": "project-context-draft",
-          "license": null
+          "source": "codex-editorial"
+        },
+        {
+          "zh": "这家饭馆一般。",
+          "pinyin": "Zhè jiā fànguǎn yìbān.",
+          "es": "Este restaurante es regular.",
+          "en": "This restaurant is just so-so.",
+          "origin": "ai",
+          "source": "codex-editorial"
         }
       ]
     },
@@ -13472,6 +15037,14 @@
           "origin": "ai",
           "source": "project-draft",
           "license": null
+        },
+        {
+          "zh": "他一边听歌一边写字。",
+          "pinyin": "Tā yìbiān tīng gē yìbiān xiě zì.",
+          "es": "Él escucha música mientras escribe.",
+          "en": "He listens to music while writing.",
+          "origin": "ai",
+          "source": "codex-editorial"
         }
       ]
     },
@@ -13490,13 +15063,20 @@
           "license": "CC BY-SA 4.0"
         },
         {
-          "zh": "老师说：“你一直忙。”",
-          "pinyin": "Lǎoshī shuō nǐ yìzhí máng.",
-          "es": "El profesor dice: «Siempre estás ocupado.»",
-          "en": "The teacher says, “You're always busy.”",
+          "zh": "一直往前走就到了。",
+          "pinyin": "Yìzhí wǎng qián zǒu jiù dào le.",
+          "es": "Sigue recto hacia adelante y llegas.",
+          "en": "Go straight ahead and you'll be there.",
           "origin": "ai",
-          "source": "project-context-draft",
-          "license": null
+          "source": "codex-editorial"
+        },
+        {
+          "zh": "雨一直下到晚上。",
+          "pinyin": "Yǔ yìzhí xià dào wǎnshang.",
+          "es": "La lluvia cayó sin parar hasta la noche.",
+          "en": "It rained all the way until evening.",
+          "origin": "ai",
+          "source": "codex-editorial"
         }
       ]
     },
@@ -13587,13 +15167,20 @@
           "license": "CC BY-SA 4.0"
         },
         {
-          "zh": "老师说：“我的银行卡找不到了。”",
-          "pinyin": "Lǎoshī shuō wǒ de yínhángkǎ zhǎo bù dào le.",
-          "es": "El profesor dice: «No encuentro mi tarjeta bancaria.»",
-          "en": "The teacher says, “I cannot find my bank card.”",
+          "zh": "请带好你的银行卡。",
+          "pinyin": "Qǐng dài hǎo nǐ de yínhángkǎ.",
+          "es": "Por favor, lleva bien tu tarjeta bancaria.",
+          "en": "Please bring your bank card.",
           "origin": "ai",
-          "source": "project-context-draft",
-          "license": null
+          "source": "codex-editorial"
+        },
+        {
+          "zh": "你带银行卡了吗？",
+          "pinyin": "Nǐ dài yínhángkǎ le ma?",
+          "es": "¿Trajiste tu tarjeta bancaria?",
+          "en": "Did you bring your bank card?",
+          "origin": "ai",
+          "source": "codex-editorial"
         }
       ]
     },
@@ -13685,13 +15272,20 @@
           "sourceSentenceId": 839173
         },
         {
-          "zh": "老师说：“它们对环境一点都没有影响。”",
-          "pinyin": "Lǎoshī shuō tāmen duì huánjìng yī diǎn dōu méiyǒu yǐngxiǎng.",
-          "es": "El profesor dice: «No tienen ningún impacto sobre el ambiente.»",
-          "en": "The teacher says, “They have no impact on the environment.”",
+          "zh": "天气会影响我的心情。",
+          "pinyin": "Tiānqì huì yǐngxiǎng wǒ de xīnqíng.",
+          "es": "El clima influye en mi estado de ánimo.",
+          "en": "The weather affects my mood.",
           "origin": "ai",
-          "source": "project-context-draft",
-          "license": null
+          "source": "codex-editorial"
+        },
+        {
+          "zh": "这件事影响很大。",
+          "pinyin": "Zhè jiàn shì yǐngxiǎng hěn dà.",
+          "es": "Este asunto tiene mucha influencia.",
+          "en": "This matter has a big impact.",
+          "origin": "ai",
+          "source": "codex-editorial"
         }
       ]
     },
@@ -13752,6 +15346,14 @@
           "origin": "ai",
           "source": "project-context-draft",
           "license": null
+        },
+        {
+          "zh": "我给老师发了一个邮件。",
+          "pinyin": "Wǒ gěi lǎoshī fā le yí ge yóujiàn.",
+          "es": "Le mandé un correo al maestro.",
+          "en": "I sent an email to the teacher.",
+          "origin": "ai",
+          "source": "codex-editorial"
         }
       ]
     },
@@ -13770,13 +15372,20 @@
           "license": "CC BY-SA 4.0"
         },
         {
-          "zh": "老师说：“夏天这里的游客很多。”",
-          "pinyin": "Lǎoshī shuō xiàtiān zhèlǐ de yóukè hěn duō.",
-          "es": "El profesor dice: «En verano hay muchos turistas aquí.»",
-          "en": "The teacher says, “In summer there are many tourists here.”",
+          "zh": "游客都想拍照。",
+          "pinyin": "Yóukè dōu xiǎng pāizhào.",
+          "es": "Todos los turistas quieren tomar fotos.",
+          "en": "The tourists all want to take photos.",
           "origin": "ai",
-          "source": "project-context-draft",
-          "license": null
+          "source": "codex-editorial"
+        },
+        {
+          "zh": "这里有很多外国游客。",
+          "pinyin": "Zhèlǐ yǒu hěn duō wàiguó yóukè.",
+          "es": "Aquí hay muchos turistas extranjeros.",
+          "en": "There are many foreign tourists here.",
+          "origin": "ai",
+          "source": "codex-editorial"
         }
       ]
     },
@@ -13788,20 +15397,27 @@
         {
           "zh": "游戏几点开始？",
           "pinyin": "Yóuxì jǐdiǎn kāishǐ?",
-          "es": "¿Cuándo empieza el partido?",
+          "es": "¿Cuándo empieza el juego?",
           "en": "When does the game begin?",
           "origin": "open_data",
           "source": "gushi",
           "license": "CC BY-SA 4.0"
         },
         {
-          "zh": "老师问：“游戏几点开始？”",
-          "pinyin": "Lǎoshī wèn yóuxì jǐ diǎn kāishǐ?",
-          "es": "El profesor pregunta: «¿Cuándo empieza el partido?»",
-          "en": "The teacher asks, “When does the game begin?”",
+          "zh": "孩子们在玩游戏。",
+          "pinyin": "Háizimen zài wán yóuxì.",
+          "es": "Los niños están jugando un juego.",
+          "en": "The children are playing games.",
           "origin": "ai",
-          "source": "project-context-draft",
-          "license": null
+          "source": "codex-editorial"
+        },
+        {
+          "zh": "我们一起游戏吧。",
+          "pinyin": "Wǒmen yìqǐ yóuxì ba.",
+          "es": "Juguemos juntos.",
+          "en": "Let's play together.",
+          "origin": "ai",
+          "source": "codex-editorial"
         }
       ]
     },
@@ -13820,13 +15436,20 @@
           "license": "CC BY-SA 4.0"
         },
         {
-          "zh": "老师说：“这是我的电子邮箱。”",
-          "pinyin": "Lǎoshī shuō zhè shì wǒ de diàn zi yóuxiāng.",
-          "es": "El profesor dice: «Esta es mi dirección de correo.»",
-          "en": "The teacher says, “This is my email address.”",
+          "zh": "请告诉我你的邮箱。",
+          "pinyin": "Qǐng gàosu wǒ nǐ de yóuxiāng.",
+          "es": "Por favor, dime tu correo electrónico.",
+          "en": "Please tell me your email address.",
           "origin": "ai",
-          "source": "project-context-draft",
-          "license": null
+          "source": "codex-editorial"
+        },
+        {
+          "zh": "我的邮箱满了。",
+          "pinyin": "Wǒ de yóuxiāng mǎn le.",
+          "es": "Mi bandeja de correo está llena.",
+          "en": "My inbox is full.",
+          "origin": "ai",
+          "source": "codex-editorial"
         }
       ]
     },
@@ -13852,6 +15475,14 @@
           "origin": "ai",
           "source": "project-draft",
           "license": null
+        },
+        {
+          "zh": "他在找有关历史的书。",
+          "pinyin": "Tā zài zhǎo yǒuguān lìshǐ de shū.",
+          "es": "Él busca libros relacionados con la historia.",
+          "en": "He is looking for books about history.",
+          "origin": "ai",
+          "source": "codex-editorial"
         }
       ]
     },
@@ -13906,13 +15537,20 @@
           "license": "CC BY-SA 4.0"
         },
         {
-          "zh": "老师说：“真的有用。”",
-          "pinyin": "Lǎoshī shuō zhēn de yǒuyòng.",
-          "es": "El profesor dice: «Realmente funciona.»",
-          "en": "The teacher says, “It really works.”",
+          "zh": "这本书很有用。",
+          "pinyin": "Zhè běn shū hěn yǒuyòng.",
+          "es": "Este libro es muy útil.",
+          "en": "This book is very useful.",
           "origin": "ai",
-          "source": "project-context-draft",
-          "license": null
+          "source": "codex-editorial"
+        },
+        {
+          "zh": "这个办法没有用。",
+          "pinyin": "Zhège bànfǎ méiyǒu yòng.",
+          "es": "Este método no sirve.",
+          "en": "This method is useless.",
+          "origin": "ai",
+          "source": "codex-editorial"
         }
       ]
     },
@@ -13968,13 +15606,20 @@
           "license": "CC BY-SA 4.0"
         },
         {
-          "zh": "老师说：“我的爱好是打羽毛球。”",
-          "pinyin": "Lǎoshī shuō wǒ de àihào shì dǎ yǔmáoqiú.",
-          "es": "El profesor dice: «Mi afición es jugar al bádminton.»",
-          "en": "The teacher says, “My hobby is playing badminton.”",
+          "zh": "我们周末打羽毛球。",
+          "pinyin": "Wǒmen zhōumò dǎ yǔmáoqiú.",
+          "es": "Los fines de semana jugamos bádminton.",
+          "en": "We play badminton on weekends.",
           "origin": "ai",
-          "source": "project-context-draft",
-          "license": null
+          "source": "codex-editorial"
+        },
+        {
+          "zh": "他羽毛球打得很好。",
+          "pinyin": "Tā yǔmáoqiú dǎ de hěn hǎo.",
+          "es": "Él juega muy bien al bádminton.",
+          "en": "He plays badminton very well.",
+          "origin": "ai",
+          "source": "codex-editorial"
         }
       ]
     },
@@ -14029,13 +15674,20 @@
           "license": "CC BY-SA 4.0"
         },
         {
-          "zh": "老师说：“您最好穿一件雨衣。”",
-          "pinyin": "Lǎoshī shuō nín zuìhǎo chuān yī jiàn yǔyī.",
-          "es": "El profesor dice: «Mejor que te pongas un impermeable.»",
-          "en": "The teacher says, “You'd better put on a raincoat.”",
+          "zh": "下雨了，穿上雨衣吧。",
+          "pinyin": "Xià yǔ le, chuān shàng yǔyī ba.",
+          "es": "Está lloviendo, ponte el impermeable.",
+          "en": "It's raining, put on a raincoat.",
           "origin": "ai",
-          "source": "project-context-draft",
-          "license": null
+          "source": "codex-editorial"
+        },
+        {
+          "zh": "我的雨衣是黄色的。",
+          "pinyin": "Wǒ de yǔyī shì huángsè de.",
+          "es": "Mi impermeable es amarillo.",
+          "en": "My raincoat is yellow.",
+          "origin": "ai",
+          "source": "codex-editorial"
         }
       ]
     },
@@ -14062,6 +15714,14 @@
           "source": "tatoeba",
           "license": "CC BY 2.0 FR",
           "sourceSentenceId": 794156
+        },
+        {
+          "zh": "他遇到了一个难题。",
+          "pinyin": "Tā yùdào le yí ge nántí.",
+          "es": "Él se topó con un problema difícil.",
+          "en": "He ran into a difficult problem.",
+          "origin": "ai",
+          "source": "codex-editorial"
         }
       ]
     },
@@ -14233,6 +15893,14 @@
           "source": "tatoeba",
           "license": "CC BY 2.0 FR",
           "sourceSentenceId": 686840
+        },
+        {
+          "zh": "他越说越快。",
+          "pinyin": "Tā yuè shuō yuè kuài.",
+          "es": "Mientras más habla, más rápido va.",
+          "en": "The more he talks, the faster he goes.",
+          "origin": "ai",
+          "source": "codex-editorial"
         }
       ]
     },
@@ -14260,6 +15928,14 @@
           "source": "tatoeba",
           "license": "CC BY 2.0 FR",
           "sourceSentenceId": 836157
+        },
+        {
+          "zh": "今天晚上的月亮很大。",
+          "pinyin": "Jīntiān wǎnshang de yuèliang hěn dà.",
+          "es": "La luna de esta noche se ve muy grande.",
+          "en": "The moon looks very big tonight.",
+          "origin": "ai",
+          "source": "codex-editorial"
         }
       ]
     },
@@ -14278,13 +15954,20 @@
           "license": "CC BY-SA 4.0"
         },
         {
-          "zh": "老师说：“学校下个月开运动会。”",
-          "pinyin": "Lǎoshī shuō xuéxiào xià gè yuè kāi yùndònghuì.",
-          "es": "El profesor dice: «La escuela celebra su encuentro deportivo el mes que viene.»",
-          "en": "The teacher says, “The school holds its sports meet next month.”",
+          "zh": "我们学校明天开运动会。",
+          "pinyin": "Wǒmen xuéxiào míngtiān kāi yùndònghuì.",
+          "es": "Mañana nuestra escuela tiene competencia deportiva.",
+          "en": "Our school holds a sports meet tomorrow.",
           "origin": "ai",
-          "source": "project-context-draft",
-          "license": null
+          "source": "codex-editorial"
+        },
+        {
+          "zh": "你参加运动会吗？",
+          "pinyin": "Nǐ cānjiā yùndònghuì ma?",
+          "es": "¿Participas en la competencia deportiva?",
+          "en": "Are you taking part in the sports meet?",
+          "origin": "ai",
+          "source": "codex-editorial"
         }
       ]
     },
@@ -14304,13 +15987,20 @@
           "sourceSentenceId": 5847821
         },
         {
-          "zh": "老师说：“我们是足球运动员。”",
-          "pinyin": "Lǎoshī shuō wǒmen shì zúqiú yùndòngyuán.",
-          "es": "El profesor dice: «Somos jugadores de fútbol.»",
-          "en": "The teacher says, “We are soccer players.”",
+          "zh": "他是一名好运动员。",
+          "pinyin": "Tā shì yì míng hǎo yùndòngyuán.",
+          "es": "Él es un buen atleta.",
+          "en": "He is a good athlete.",
           "origin": "ai",
-          "source": "project-context-draft",
-          "license": null
+          "source": "codex-editorial"
+        },
+        {
+          "zh": "运动员们在跑步。",
+          "pinyin": "Yùndòngyuánmen zài pǎobù.",
+          "es": "Los atletas están corriendo.",
+          "en": "The athletes are running.",
+          "origin": "ai",
+          "source": "codex-editorial"
         }
       ]
     },
@@ -14337,6 +16027,14 @@
           "source": "tatoeba",
           "license": "CC BY 2.0 FR",
           "sourceSentenceId": 788641
+        },
+        {
+          "zh": "咱们一起学汉语吧。",
+          "pinyin": "Zánmen yìqǐ xué Hànyǔ ba.",
+          "es": "Estudiemos chino juntos.",
+          "en": "Let's study Chinese together.",
+          "origin": "ai",
+          "source": "codex-editorial"
         }
       ]
     },
@@ -14357,7 +16055,7 @@
         {
           "zh": "冰箱脏了。",
           "pinyin": "Bīngxiāng zāng le.",
-          "es": "El frigorífico está sucio.",
+          "es": "El refrigerador está sucio.",
           "en": "The refrigerator is dirty.",
           "origin": "open_data",
           "source": "tatoeba",
@@ -14399,6 +16097,14 @@
           "source": "tatoeba",
           "license": "CC BY 2.0 FR",
           "sourceSentenceId": 714388
+        },
+        {
+          "zh": "我忘了带书，怎么办？",
+          "pinyin": "Wǒ wàng le dài shū, zěnme bàn?",
+          "es": "Olvidé traer el libro, ¿qué hago?",
+          "en": "I forgot my book. What should I do?",
+          "origin": "ai",
+          "source": "codex-editorial"
         }
       ]
     },
@@ -14616,6 +16322,14 @@
           "source": "tatoeba",
           "license": "CC BY 2.0 FR",
           "sourceSentenceId": 4761333
+        },
+        {
+          "zh": "太阳照进了屋子。",
+          "pinyin": "Tàiyáng zhào jìn le wūzi.",
+          "es": "La luz del sol entró en la habitación.",
+          "en": "Sunlight shone into the room.",
+          "origin": "ai",
+          "source": "codex-editorial"
         }
       ]
     },
@@ -14634,13 +16348,20 @@
           "license": "CC BY-SA 4.0"
         },
         {
-          "zh": "老师说：“照顾好自己。”",
-          "pinyin": "Lǎoshī shuō zhàogù hǎo zìjǐ.",
-          "es": "El profesor dice: «¡Cuídate!»",
-          "en": "The teacher says, “Take care!”",
+          "zh": "妈妈生病了，我来照顾她。",
+          "pinyin": "Māma shēngbìng le, wǒ lái zhàogù tā.",
+          "es": "Mamá está enferma y yo la cuido.",
+          "en": "Mom is sick, so I'll take care of her.",
           "origin": "ai",
-          "source": "project-context-draft",
-          "license": null
+          "source": "codex-editorial"
+        },
+        {
+          "zh": "他很会照顾孩子。",
+          "pinyin": "Tā hěn huì zhàogù háizi.",
+          "es": "Él sabe cuidar muy bien a los niños.",
+          "en": "He is good at looking after children.",
+          "origin": "ai",
+          "source": "codex-editorial"
         }
       ]
     },
@@ -14704,6 +16425,14 @@
           "origin": "ai",
           "source": "project-context-draft",
           "license": null
+        },
+        {
+          "zh": "请给我们照张相。",
+          "pinyin": "Qǐng gěi wǒmen zhào zhāng xiàng.",
+          "es": "Por favor, tómanos una foto.",
+          "en": "Please take a photo of us.",
+          "origin": "ai",
+          "source": "codex-editorial"
         }
       ]
     },
@@ -14722,13 +16451,20 @@
           "license": "CC BY-SA 4.0"
         },
         {
-          "zh": "老师说：“坚持下去直到我找到你。”",
-          "pinyin": "Lǎoshī shuō jiānchí xiàqù zhídào wǒ zhǎo dào nǐ.",
-          "es": "El profesor dice: «Aguanta hasta que llegue a ti.»",
-          "en": "The teacher says, “Hang on till I get to you.”",
+          "zh": "他直到晚上才回家。",
+          "pinyin": "Tā zhídào wǎnshang cái huí jiā.",
+          "es": "Él no volvió a casa hasta la noche.",
+          "en": "He didn't come home until evening.",
           "origin": "ai",
-          "source": "project-context-draft",
-          "license": null
+          "source": "codex-editorial"
+        },
+        {
+          "zh": "直到现在我还不知道。",
+          "pinyin": "Zhídào xiànzài wǒ hái bù zhīdào.",
+          "es": "Hasta ahora todavía no lo sé.",
+          "en": "I still don't know until now.",
+          "origin": "ai",
+          "source": "codex-editorial"
         }
       ]
     },
@@ -14738,23 +16474,20 @@
       "targetPinyin": "zhǐ",
       "sentences": [
         {
-          "zh": "只要十元！",
-          "pinyin": "Zhǐyào shíyuán!",
-          "es": "¡Solo cuesta diez yuanes!",
-          "en": "It only costs ten yuan!",
-          "origin": "open_data",
-          "source": "gushi",
-          "license": "CC BY-SA 4.0"
+          "zh": "我只有一个。",
+          "pinyin": "Wǒ zhǐ yǒu yí ge.",
+          "es": "Solo tengo uno.",
+          "en": "I only have one.",
+          "origin": "ai",
+          "source": "codex-editorial"
         },
         {
-          "zh": "只要说不。",
-          "pinyin": "Zhǐyào shuō bù.",
-          "es": "Solo di que no.",
-          "en": "Just say no.",
-          "origin": "open_data",
-          "source": "tatoeba",
-          "license": "CC BY 2.0 FR",
-          "sourceSentenceId": 827525
+          "zh": "我只喝水。",
+          "pinyin": "Wǒ zhǐ hē shuǐ.",
+          "es": "Solo bebo agua.",
+          "en": "I only drink water.",
+          "origin": "ai",
+          "source": "codex-editorial"
         },
         {
           "zh": "我只想高兴。",
@@ -15000,13 +16733,20 @@
           "license": "CC BY-SA 4.0"
         },
         {
-          "zh": "老师说：“路中间有一辆卡车。”",
-          "pinyin": "Lǎoshī shuō lù zhōngjiān yǒu yī liàng kǎ chē.",
-          "es": "El profesor dice: «Un camión estaba parado en medio de la carretera.»",
-          "en": "The teacher says, “A truck was standing in the middle of the road.”",
+          "zh": "我坐在你们中间。",
+          "pinyin": "Wǒ zuò zài nǐmen zhōngjiān.",
+          "es": "Me siento en medio de ustedes.",
+          "en": "I'm sitting between you.",
           "origin": "ai",
-          "source": "project-context-draft",
-          "license": null
+          "source": "codex-editorial"
+        },
+        {
+          "zh": "桌子中间有一个花瓶。",
+          "pinyin": "Zhuōzi zhōngjiān yǒu yí ge huāpíng.",
+          "es": "En medio de la mesa hay un florero.",
+          "en": "There is a vase in the middle of the table.",
+          "origin": "ai",
+          "source": "codex-editorial"
         }
       ]
     },
@@ -15088,14 +16828,12 @@
       "targetPinyin": "zhòngyào",
       "sentences": [
         {
-          "zh": "这个不重要。",
-          "pinyin": "Zhège bù zhòngyào.",
-          "es": "No es importante.",
-          "en": "This is not important.",
-          "origin": "open_data",
-          "source": "tatoeba",
-          "license": "CC BY 2.0 FR",
-          "sourceSentenceId": 59
+          "zh": "这很重要。",
+          "pinyin": "Zhè hěn zhòngyào.",
+          "es": "Esto es muy importante.",
+          "en": "This is very important.",
+          "origin": "ai",
+          "source": "codex-editorial"
         },
         {
           "zh": "这件事不重要。",
@@ -15108,14 +16846,12 @@
           "sourceSentenceId": 3078777
         },
         {
-          "zh": "他来自哪里不重要。",
-          "pinyin": "Tā láizì nǎlǐ bù zhòngyào.",
-          "es": "No importa de dónde él venga.",
-          "en": "It doesn't matter where he comes from.",
-          "origin": "open_data",
-          "source": "tatoeba",
-          "license": "CC BY 2.0 FR",
-          "sourceSentenceId": 4869661
+          "zh": "健康很重要。",
+          "pinyin": "Jiànkāng hěn zhòngyào.",
+          "es": "La salud es muy importante.",
+          "en": "Health is very important.",
+          "origin": "ai",
+          "source": "codex-editorial"
         }
       ]
     },
@@ -15177,6 +16913,14 @@
           "origin": "ai",
           "source": "project-draft",
           "license": null
+        },
+        {
+          "zh": "他的主要问题是太忙。",
+          "pinyin": "Tā de zhǔyào wèntí shì tài máng.",
+          "es": "Su problema principal es que está demasiado ocupado.",
+          "en": "His main problem is being too busy.",
+          "origin": "ai",
+          "source": "codex-editorial"
         }
       ]
     },
@@ -15196,13 +16940,20 @@
           "sourceSentenceId": 4970125
         },
         {
-          "zh": "老师说：“注意！”",
-          "pinyin": "Lǎoshī shuō zhùyì!",
-          "es": "El profesor dice: «¡Presta atención!»",
-          "en": "The teacher says, “Look out!”",
+          "zh": "过马路要注意安全。",
+          "pinyin": "Guò mǎlù yào zhùyì ānquán.",
+          "es": "Al cruzar la calle hay que tener cuidado con la seguridad.",
+          "en": "Pay attention to safety when crossing the road.",
           "origin": "ai",
-          "source": "project-context-draft",
-          "license": null
+          "source": "codex-editorial"
+        },
+        {
+          "zh": "请注意听。",
+          "pinyin": "Qǐng zhùyì tīng.",
+          "es": "Por favor, presta atención.",
+          "en": "Please listen carefully.",
+          "origin": "ai",
+          "source": "codex-editorial"
         }
       ]
     },
@@ -15228,6 +16979,14 @@
           "origin": "ai",
           "source": "codex-editorial",
           "license": null
+        },
+        {
+          "zh": "爸爸住院了，我去看他。",
+          "pinyin": "Bàba zhùyuàn le, wǒ qù kàn tā.",
+          "es": "Papá está hospitalizado y voy a verlo.",
+          "en": "Dad is in the hospital, so I'm going to see him.",
+          "origin": "ai",
+          "source": "codex-editorial"
         }
       ]
     },
@@ -15426,13 +17185,20 @@
           "license": "CC BY-SA 4.0"
         },
         {
-          "zh": "老师说：“请张开嘴。”",
-          "pinyin": "Lǎoshī shuō qǐng zhāng kāi zuǐ.",
-          "es": "El profesor dice: «Por favor, abre la boca.»",
-          "en": "The teacher says, “Please open your mouth.”",
+          "zh": "他的嘴很大。",
+          "pinyin": "Tā de zuǐ hěn dà.",
+          "es": "Él tiene la boca muy grande.",
+          "en": "He has a big mouth.",
           "origin": "ai",
-          "source": "project-context-draft",
-          "license": null
+          "source": "codex-editorial"
+        },
+        {
+          "zh": "我的嘴很干，想喝水。",
+          "pinyin": "Wǒ de zuǐ hěn gān, xiǎng hē shuǐ.",
+          "es": "Tengo la boca muy seca y quiero agua.",
+          "en": "My mouth is very dry and I want water.",
+          "origin": "ai",
+          "source": "codex-editorial"
         }
       ]
     },
@@ -15559,13 +17325,20 @@
           "license": "CC BY-SA 4.0"
         },
         {
-          "zh": "老师说：“星期天我去朋友家做客。”",
-          "pinyin": "Lǎoshī shuō xīngqītiān wǒ qù péngyou jiā zuòkè.",
-          "es": "El profesor dice: «El domingo visito la casa de mi amigo como invitado.»",
-          "en": "The teacher says, “On Sunday I visit my friend’s home as a guest.”",
+          "zh": "欢迎你来我家做客。",
+          "pinyin": "Huānyíng nǐ lái wǒ jiā zuòkè.",
+          "es": "Te invito a visitar mi casa.",
+          "en": "You're welcome to visit my home.",
           "origin": "ai",
-          "source": "project-context-draft",
-          "license": null
+          "source": "codex-editorial"
+        },
+        {
+          "zh": "我们明天去老师家做客。",
+          "pinyin": "Wǒmen míngtiān qù lǎoshī jiā zuòkè.",
+          "es": "Mañana iremos de visita a casa del maestro.",
+          "en": "Tomorrow we'll visit the teacher's home.",
+          "origin": "ai",
+          "source": "codex-editorial"
         }
       ]
     },

@@ -97,6 +97,47 @@ comparar cobertura o detectar candidatos; no se importan a Supabase.
 5. Revisar chino, español e inglés por separado.
 6. Publicar solo los campos aprobados; conservar las correcciones en `revisions`.
 
+## Control de calidad de ejemplos (aprendido en HSK 1-3)
+
+Auditoría del 2026-12-09 sobre las 1000 entradas de HSK 1-3 (informe y plan en
+`PLAN-CORRECCION-EJEMPLOS.md`). Los ejemplos de Tatoeba/Gushi se eligieron
+buscando el carácter como **subcadena** y Codex pulió naturalidad, no cobertura
+del sentido. Resultado: frases correctas en sí mismas que **no enseñan la
+palabra**. Reglas para llenar HSK 4-9 (y cualquier colección nueva):
+
+1. **Una frase enseña una palabra solo si la palabra aparece como unidad.**
+   `日本` no enseña 日 ni 本; `一起来` no enseña 起来; `要听老师的话` no enseña
+   的话 («si…»); `加拿大小` no enseña 大小. Segmentar antes de aceptar, no buscar
+   subcadenas.
+2. **Cada sentido de la glosa necesita su frase.** Si la glosa dice «clasificador
+   de libros», debe haber un libro. Homógrafos (地 dì/de, 得 dé/děi, 过 guò/guo,
+   会 reunión/poder, 花 gastar/flor) se auditan por sentido y pronunciación.
+3. **Orden de frases: uso básico y afirmativo primero.** Negación (不对, 不可能),
+   compuestos y usos avanzados (爱上) vienen después. Al menos una frase con la
+   palabra suelta y afirmativa.
+4. **La traducción debe contener la palabra enseñada.** No traducir 好听 como
+   «cantar bien», ni 往前开 como «maneja». Si la palabra marcada no tiene
+   equivalente visible, la frase no sirve. Para partículas (都, 吧) la nota debe
+   decir qué aporta.
+5. **Nunca relleno.** Prohibido envolver una frase en «老师说：“…”» para llegar a
+   3. Mejor 2 frases buenas que 3 con una falsa (117 entradas de HSK 3 tenían
+   una sola frase real).
+6. **Sin duplicados** dentro de la entrada (为什么 ×2, 我不记得了 ×2) ni la misma
+   frase sirviendo a un homógrafo distinto.
+7. **Glosa revisada antes de los ejemplos.** 银行 estaba glosado «orilla»; un
+   ejemplo no arregla una glosa mala.
+8. **Español neutro latinoamericano, de verdad.** Se colaron «Llamame» (voseo),
+   «Estaos» (vosotros), «frigorífico»/«nevera», «un chorro».
+9. **Chino limpio:** sin paréntesis sueltos y con puntuación final.
+10. **Verificar traducciones literales de léxico concreto** (冰激凌 salió como
+    «hielo», 晚上好 como «buenas tardes», 游戏 como «partido»). Esto no lo
+    detecta ningún script: lo lee una persona.
+
+**Antes de dar por buena una tanda:** correr `node scripts/auditar-ejemplos.mjs
+<nivel>` y leer los candidatos de los controles A, B, C y H (los D, E y G son
+ruidosos). Después, muestreo humano de traducciones. El script da candidatos, no
+sentencias.
+
 ## Primera entrega: HSK 1-3 moderno
 
 - Catálogo oficial de 300 entradas del nivel 1 del temario HSK 3.0 efectivo
