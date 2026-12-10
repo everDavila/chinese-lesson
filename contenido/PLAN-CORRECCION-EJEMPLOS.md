@@ -159,6 +159,7 @@ glosa, prohibir envolturas de relleno y correr el script en cada tanda.
   13 audios nuevos generados. Controles H y F en 0.
 - **Hecho (2026-12-09, §4):** errores de traducción corregidos (Buenas noches, helado, juego, lindo, Pidió permiso, pasado mañana, 都, 好听, 跟), 几只苹果 cambiado a animal, glosa de 银行 = «banco» y relleno «老师问» de 游戏 quitado (`scripts/corregir-ejemplos-lote4.mjs`). Sincronizado en dev y producción.
 - **Hecho (2026-12-09, §3 HSK 1):** 7 entradas reescritas (的, 本, 日, 上, 大, 早, 对), 17 frases nuevas con audio (`scripts/corregir-ejemplos-lote3-hsk1.mjs`). Sincronizado en dev y producción. Se evitó vocabulario fuera de nivel (生日, 起, 得).
-- **Pendiente:** §3 (reescrituras) de HSK 2 y 3, §6 (cobertura),
+- **Hecho (2026-12-09, §3 HSK 2):** 5 entradas reescritas (地, 起来, 过 guò, 花 «gastar», 可能), 15 frases nuevas con audio (`scripts/corregir-ejemplos-lote3-hsk2.mjs`). Sincronizado en dev y producción. Se evitó 马 y 站 (HSK 3), por eso no están 过马路 ni 他站起来了.
+- **Pendiente:** §3 (reescrituras) de HSK 3, §6 (cobertura),
   revisión nativa. Cada frase nueva exige: pinyin, es, en, sync a la base y
   `node scripts/generar-audios-azure.mjs --aplicar`.
