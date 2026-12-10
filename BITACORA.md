@@ -1916,3 +1916,67 @@ palabra vuelve al final).
 - **Probado.** `scripts/prueba-radio-audio-y-salir.mjs` contra la base de desarrollo a 360 px: sin voz china la radio pide el mp3 de Azure y no muestra «no tiene voz china»; el aviso aparece solo tras responder, «Seguir aquí» se queda; esqueleto a ~150–280 ms y selector completo a ~1,5 s. Hoja de niveles con barras de avance y sin errores de consola. `tsc`, ESLint y `test:unit` (239) limpios.
 - Capturas: `bitacora-capturas/2026-12-09/30-radio-sin-voz-con-audio-360.png`, `31-aviso-salir-360.png`, `32-selector-tras-salir-360.png`, `33-hoja-niveles-360.png`. No tomé «antes» de la lentitud: no se mide bien con capturas.
 - **Límites.** Medí el tiempo en desarrollo, no en producción (Vercel gru1 ↔ Supabase). El selector completo aún tarda ~1,5 s por las consultas del servidor; no medí cuál pesa más ni cacheé el avance (cambia con el alumno). No probé la radio con audio real en el celular. Pairing cuenta «respondió» solo desde la segunda ronda. El aviso de salir está solo en español, como el resto del texto de los ejercicios.
+
+
+## 2026-12-09 — Repaso del alumno en móvil (rama `repaso-movil`)
+
+**Origen.** Ever propuso un mockup móvil del repaso (`Renshi-Repaso-Movil-v01.html`).
+Se tomó lo que encaja con la tarjeta real y se descartó lo que la empeoraba.
+
+**Hecho (fases 0–2).**
+- `StudyCard`: en celular, cabecera mínima (× + avance + contador) y se oculta la
+  cabecera general del alumno en `?ejercicio=tarjeta`; «Mostrar respuesta» pasa a
+  una barra fija al pulgar; la barra de valoración pierde el rótulo visible (queda
+  para lectores de pantalla) y «Volver a verla» pasa a «Volver a la palabra».
+- `CardBack` con `dense` (solo < sm): casilla + pinyin + audio + corazón en una fila,
+  significado debajo, «Cómo se forma» plegado; `examplesAction` pone «Todo el pinyin»
+  junto al título de las frases. Presentación, consulta y la otra tarjeta no cambian.
+- i18n completo del repaso: namespace `StudyCard` (es/en/zh). `BookmarkButton` y
+  `SentencePinyinToggle` ya no llevan texto fijo.
+- Se conserva lo que el mockup perdía: trazo animado, «Ya la sé» / «No me la preguntes más»,
+  teclado, Xiaomo, `recordPracticeEvent`.
+
+**Sin hacer (acordado).** Pantalla de entrada, pista con frase incompleta, intervalos
+bajo los botones (requieren dato por palabra del servidor), «Cómo se forma» abierto la
+primera vez (no hay señal en el cliente de que sea la primera).
+
+**Pendiente de probar.** Con sesión real y dedo; las etiquetas de `CardBack`
+(«Frases en contexto», «Audio»…) siguen en el idioma del contenido (español) aunque la
+interfaz esté en inglés, por diseño.
+
+Capturas: `bitacora-capturas/2026-12-09/repaso/` (`antes-*` y `despues-*`; es/en, oscuro/claro, 390 y 360 px).
+
+**Observación de Ever (2026-12-09, tras probar en el celular).** Los iconos de la barra
+de valoración («No la sé», «Me costó», «Bien», «Fácil») no son los del prototipo:
+el prototipo usa glifos de color sin círculo (↶ ~ ✓ ✓✓); la tarjeta real usa `RatingDot`
+(círculo de color con icono solo en «No la sé» y «Fácil»; «Me costó» y «Bien» van
+como círculo liso). Pendiente de corregir en `study-card.tsx`; sin tocar todavía.
+
+**Segunda observación de Ever (2026-12-09).** Los botones de cada frase (Audio, Pinyin,
+Traducción) son cajas con borde dentro de la tarjeta de la frase, que a su vez es otra
+caja: «tarjetas sobre tarjetas». El prototipo los dibuja planos: texto en gris, sin
+borde ni fondo, repartidos en una fila bajo una línea divisoria, con el dorado solo
+cuando están activos. Además la columna izquierda (número + corazón) estrecha la frase.
+Pendiente de corregir en `SentenceRow` (`card-back.tsx`) solo en móvil; sin tocar todavía.
+
+**Tercera observación de Ever (2026-12-09).** En el reverso, la casilla del hanzi debería
+tener más protagonismo y la retícula de arroz (米字格, con diagonales) como el prototipo;
+hoy es una casilla chica sin retícula. La etiqueta «HSK 1 · categoría» debería ir en una
+segunda línea y ser más discreta (en palabras de varias categorías, «Verbo / marcador», se
+parte feo dentro de una cápsula). Pendiente en `CardBack` (`dense`); sin tocar todavía.
+
+**Segunda tanda del repaso móvil (2026-12-09, GO de Ever a los ocho puntos).** Solo < sm.
+- Frases: sin número, corazón de la frase arriba a la derecha, botones Audio/Pinyin/Traducción
+  planos (gris, dorado al activarse) en una fila bajo una línea, al final de la frase
+  (después de pinyin y traducción). `CardBack` → `SentenceRow` con `dense`.
+- Detalles de la palabra planos (sin caja); títulos en dorado peso 500, cuerpo en gris peso 400.
+- Casilla del hanzi de 88 px (72 px con dos caracteres) con retícula 米 (`RiceLines`, extraída de
+  `CalligraphyGrid`); etiqueta HSK en segunda línea, sin cápsula.
+- Valoraciones con glifos `↶ ~ ✓ ✓✓` de color (`RatingGlyph`) en la barra y el resumen.
+- Peso visual: el cuerpo explicativo ya era peso 400; lo que pesaba era el color a máximo
+  contraste y los controles en 500. «Ver más ejemplos», «Todo el pinyin» y «Volver a la palabra»
+  pasan a 400.
+- Sin verificar con ojos: el corazón de la frase (el banco /lab no tiene sesión ni frases
+  favoritas), el caso de varias categorías largas en 360 px y palabras de dos caracteres en 360 px.
+- Nota: en claro, `text-primary` es un rojo parduzco; los títulos dorados del oscuro salen rojizos.
+

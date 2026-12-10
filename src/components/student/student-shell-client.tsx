@@ -32,7 +32,9 @@ export function StudentShellClient({ name, dueCountPromise, children }: { name: 
   // Dentro de un ejercicio (con ?fuente o ?repaso) la barra inferior estorba: los ejercicios traen su propia barra de acciones abajo.
   const params = useSearchParams();
   const inExercise = (pathname === "/estudiante" && (params.has("fuente") || params.has("repaso"))) || /^\/juegos\/radio\/\d/.test(pathname);
-  // Cinco pestañas (el máximo cómodo en móvil). «Perfil» reúne lo que
+  // En la tarjeta de estudio, en celular, la cabecera general sobra: la tarjeta trae la suya (salir, avance) y cada píxel cuenta.
+  const inCardStudy = inExercise && params.get("ejercicio") === "tarjeta";
+  // Cuatro pestañas (el máximo cómodo en móvil son cinco). «Perfil» reúne lo que
   // antes colgaba del inicio: progreso, favoritas, datos. «Practicar» avisa con un
   // punto cuando hay repaso pendiente.
   const inProfile = pathname.startsWith("/estudiante/perfil") || pathname.startsWith("/estudiante/progreso") || pathname.startsWith("/estudiante/frases");
@@ -58,7 +60,7 @@ export function StudentShellClient({ name, dueCountPromise, children }: { name: 
         </nav>
       </aside>
       <div className={cn("flex min-w-0 flex-1 flex-col", !inExercise && BOTTOM_NAV_PADDING)}>
-        <header className="sticky top-0 z-20 border-b border-border bg-background/95 px-4 py-1 backdrop-blur sm:px-6 sm:py-3">
+        <header className={cn("sticky top-0 z-20 border-b border-border bg-background/95 px-4 py-1 backdrop-blur sm:px-6 sm:py-3", inCardStudy && "max-sm:hidden")}>
           <div className="mx-auto flex max-w-7xl items-center gap-3">
             <Link href="/" lang="zh-Hans" aria-label="Renshi" className="mr-auto font-hanzi text-xl font-semibold lg:hidden">认识</Link>
             <div className="ml-auto flex shrink-0 items-center gap-1">

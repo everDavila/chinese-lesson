@@ -1,7 +1,8 @@
 "use client";
 
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
-import { Eye, EyeOff, RotateCcw, Volume2 } from "lucide-react";
+import { Eye, EyeOff, RotateCcw, Volume2, X } from "lucide-react";
+import { useTranslations } from "next-intl";
 import { markKnown, recordPracticeEvent } from "@/actions/student";
 import { CardBack } from "@/components/present/card-back";
 import { SentencePinyinToggle } from "./sentence-pinyin-toggle";
@@ -15,7 +16,7 @@ import { cn } from "@/lib/utils";
 import { HskBadge } from "./hsk-badge";
 import { BookmarkButton } from "./bookmark-button";
 import { useRatingLabel } from "./rating-labels";
-import { RatingDot } from "./rating-dot";
+import { RatingGlyph } from "./rating-dot";
 import { prefsStore, type Rating } from "./student-store";
 import { clock, usePracticeClock } from "./use-practice-clock";
 import { ExitButton } from "./exit-button";
@@ -25,14 +26,10 @@ import { ExitButton } from "./exit-button";
 // Es la habilidad «recognize»; escribir con el dedo es otro ejercicio
 // (StudentCard). Texto en español mientras sea piloto, como la otra tarjeta.
 
-const RATINGS: { value: Rating; tone: string }[] = [
-  { value: 1, tone: "bg-rating-1" },
-  { value: 2, tone: "bg-rating-2" },
-  { value: 3, tone: "bg-rating-3" },
-  { value: 4, tone: "bg-rating-4" },
-];
+const RATINGS: { value: Rating }[] = [{ value: 1 }, { value: 2 }, { value: 3 }, { value: 4 }];
 
 export function StudyCard({ lesson, signedIn = false, bookmarked = [], favoriteSentences }: { lesson: Lesson; signedIn?: boolean; bookmarked?: string[]; favoriteSentences?: string[] }) {
+  const t = useTranslations("StudyCard");
   const ratingLabel = useRatingLabel();
   const prefs = useSyncExternalStore(prefsStore.subscribe, prefsStore.snapshot, prefsStore.serverSnapshot);
   const [index, setIndex] = useState(0);
@@ -40,6 +37,8 @@ export function StudyCard({ lesson, signedIn = false, bookmarked = [], favoriteS
   const [runId, setRunId] = useState(0);
   const [counts, setCounts] = useState<[number, number, number, number]>([0, 0, 0, 0]);
   const [finished, setFinished] = useState(false);
+  // El corazón aparece en dos sitios según la cara y el ancho: un solo estado para los dos.
+  const [favs, setFavs] = useState<Record<string, boolean>>({});
 
   const sessionId = useRef<string | null>(null);
   const shownAt = useRef(clock());
@@ -136,18 +135,18 @@ export function StudyCard({ lesson, signedIn = false, bookmarked = [], favoriteS
     return (
       <main className="mx-auto flex w-full max-w-xl flex-1 flex-col items-center justify-center gap-6 px-4 py-16 text-center">
         <XiaomoMoment event="practice.complete" size={128} />
-        <h1 className="text-3xl font-semibold">¡Listo!</h1>
-        <p className="text-muted-foreground">Estudiaste {total} {total === 1 ? "palabra" : "palabras"}. Lo que te costó volverá pronto; lo que te salió fácil, más adelante.</p>
-        <ul className="flex flex-wrap justify-center gap-3" aria-label="Cómo te fue">
+        <h1 className="text-3xl font-semibold">{t("doneTitle")}</h1>
+        <p className="text-muted-foreground">{t("doneBody", { count: total })}</p>
+        <ul className="flex flex-wrap justify-center gap-3" aria-label={t("doneAria")}>
           {RATINGS.map((r) => (
             <li key={r.value} className="flex items-center gap-2 rounded-xl border border-border px-3 py-2 text-sm">
-              <span className={cn("size-3 rounded-full", r.tone)} aria-hidden /> {ratingLabel(r.value)}: <strong className="tabular-nums">{counts[r.value - 1]}</strong>
+              <RatingGlyph value={r.value} className="text-base" /> {ratingLabel(r.value)}: <strong className="tabular-nums">{counts[r.value - 1]}</strong>
             </li>
           ))}
         </ul>
         <div className="flex flex-wrap justify-center gap-3">
-          <Link href="/estudiante" className={cn(buttonVariants())}>Elegir otra práctica</Link>
-          <Link href="/" className={cn(buttonVariants({ variant: "outline" }))}>Volver al inicio</Link>
+          <Link href="/estudiante" className={cn(buttonVariants())}>{t("pickOther")}</Link>
+          <Link href="/" className={cn(buttonVariants({ variant: "outline" }))}>{t("goHome")}</Link>
         </div>
       </main>
     );
@@ -155,50 +154,64 @@ export function StudyCard({ lesson, signedIn = false, bookmarked = [], favoriteS
 
   // Barra fija al borde de la pantalla (no `sticky`: el pie de página la empujaba
   // hacia arriba al final del scroll). Un hueco del mismo alto, medido, evita que
-  // tape el contenido.
-  const ratingBar = (
+  // tape el contenido. Una sola barra para las dos caras: en la pregunta lleva
+  // «Mostrar respuesta» (solo celular; desde sm el botón va en la página) y en
+  // la respuesta, las valoraciones.
+  const bottomBar = (content: React.ReactNode, mobileOnly = false) => (
     <>
-      <div aria-hidden style={{ height: barHeight }} />
-      <div ref={barRef} className="fixed inset-x-0 bottom-0 z-40 border-t border-border bg-background/95 px-4 pb-[max(0.5rem,env(safe-area-inset-bottom))] pt-2 backdrop-blur sm:px-6 sm:pb-[max(0.75rem,env(safe-area-inset-bottom))] sm:pt-3">
-      <div className="mx-auto flex max-w-3xl flex-col gap-2">
-        <p className="text-center text-xs text-muted-foreground sm:text-sm">¿Qué tal la recordabas?</p>
-        <div className="grid grid-cols-4 gap-2" role="group" aria-label="¿Qué tal la recordabas? Toca para guardar y pasar a la siguiente">
-          {RATINGS.map((r) => (
-            <button
-              key={r.value}
-              type="button"
-              onClick={() => rate(r.value)}
-              className="flex flex-col items-center justify-center gap-1 rounded-xl border-2 border-border px-2 py-2 text-sm sm:py-2.5 font-medium transition-colors hover:bg-muted focus-visible:ring-2 focus-visible:ring-ring sm:flex-row sm:gap-2 sm:px-3"
-            >
-              <RatingDot value={r.value} tone={r.tone} />
-              {ratingLabel(r.value)}
-              <kbd className="hidden text-xs text-muted-foreground sm:inline" aria-hidden>{r.value}</kbd>
-            </button>
-          ))}
-        </div>
-        <div className="flex justify-center">
-          <Button variant="ghost" size="sm" onClick={() => setSide("front")}>Volver a verla</Button>
-        </div>
-      </div>
+      <div aria-hidden className={mobileOnly ? "sm:hidden" : undefined} style={{ height: barHeight }} />
+      <div ref={barRef} className={cn("fixed inset-x-0 bottom-0 z-40 border-t border-border bg-background/95 px-4 pb-[max(0.5rem,env(safe-area-inset-bottom))] pt-2 backdrop-blur sm:px-6 sm:pb-[max(0.75rem,env(safe-area-inset-bottom))] sm:pt-3", mobileOnly && "sm:hidden")}>
+        <div className="mx-auto flex max-w-3xl flex-col gap-2">{content}</div>
       </div>
     </>
   );
 
+  const ratingBar = bottomBar(
+    <>
+      <p className="sr-only text-center text-xs text-muted-foreground sm:not-sr-only sm:text-sm">{t("ratePrompt")}</p>
+      <div className="grid grid-cols-4 gap-2" role="group" aria-label={`${t("ratePrompt")} ${t("rateHelp")}`}>
+        {RATINGS.map((r) => (
+          <button
+            key={r.value}
+            type="button"
+            onClick={() => rate(r.value)}
+            className="flex min-h-14 flex-col items-center justify-center gap-1 rounded-xl border-2 border-border px-1 py-2 text-sm leading-tight font-medium transition-colors hover:bg-muted focus-visible:ring-2 focus-visible:ring-ring sm:min-h-0 sm:flex-row sm:gap-2 sm:px-3 sm:py-2.5"
+          >
+            <RatingGlyph value={r.value} />
+            {ratingLabel(r.value)}
+            <kbd className="hidden text-xs text-muted-foreground sm:inline" aria-hidden>{r.value}</kbd>
+          </button>
+        ))}
+      </div>
+      <div className="flex justify-center">
+        <Button variant="ghost" size="sm" className="font-normal text-muted-foreground" onClick={() => setSide("front")}>{t("backToWord")}</Button>
+      </div>
+    </>,
+  );
+
+  const bookmark = signedIn && item.senseId ? (
+    <BookmarkButton key={item.senseId} senseId={item.senseId} initial={bookmarked.includes(item.senseId)} value={favs[item.senseId]} onValueChange={(on) => setFavs((f) => ({ ...f, [item.senseId as string]: on }))} />
+  ) : null;
+
   return (
     <div className="flex min-h-0 flex-1 flex-col">
-      <header className="flex items-center gap-3 px-4 py-3 sm:px-6">
-        <ExitButton answered={index > 0} />
+      <header className="flex items-center gap-2 px-2 py-2 sm:gap-3 sm:px-6 sm:py-3">
+        <ExitButton answered={index > 0} ariaLabel={t("exit")} className="size-11 px-0 sm:size-auto sm:px-2.5">
+          <X className="size-5 sm:hidden" aria-hidden />
+          <span className="max-sm:hidden">{t("exit")}</span>
+        </ExitButton>
         <div className="flex min-w-0 flex-1 flex-col gap-1">
-          <p className="line-clamp-2 text-center text-sm leading-tight text-muted-foreground">{lesson.title}</p>
-          <div className="h-1.5 overflow-hidden rounded-full bg-border" role="progressbar" aria-valuemin={0} aria-valuemax={count} aria-valuenow={index} aria-label="Avance de la práctica">
+          <p className="truncate text-center text-xs leading-tight text-muted-foreground sm:line-clamp-2 sm:whitespace-normal sm:text-sm">{lesson.title}</p>
+          <div className="h-1.5 overflow-hidden rounded-full bg-border" role="progressbar" aria-valuemin={0} aria-valuemax={count} aria-valuenow={index} aria-label={t("progress")}>
             <div className="h-full bg-primary transition-[width]" style={{ width: `${(index / count) * 100}%` }} />
           </div>
         </div>
-        <span className="text-sm tabular-nums text-muted-foreground">{index + 1} / {count}</span>
+        <span className="pr-2 text-sm tabular-nums text-muted-foreground sm:pr-0">{index + 1} / {count}</span>
         <HskBadge hsk={item.word.hsk} className="hidden sm:inline-flex" />
-        <div className="flex gap-2">
-          {signedIn && item.senseId && <BookmarkButton key={item.senseId} senseId={item.senseId} initial={bookmarked.includes(item.senseId)} />}
-          <Button variant="outline" size="icon" aria-label="Escuchar la palabra" onClick={() => speakChinese(item.word.hanzi)}>
+        {/* En celular, con la respuesta a la vista el corazón va junto al audio de la palabra (CardBack) y esto sobra. */}
+        <div className={cn("flex gap-2", side === "back" && "max-sm:hidden")}>
+          {bookmark}
+          <Button variant="outline" size="icon" aria-label={t("listenWord")} onClick={() => speakChinese(item.word.hanzi)}>
             <Volume2 />
           </Button>
         </div>
@@ -206,12 +219,12 @@ export function StudyCard({ lesson, signedIn = false, bookmarked = [], favoriteS
 
       <main className="mx-auto flex w-full max-w-6xl flex-1 flex-col px-4 pb-6 sm:px-6">
         {side === "front" ? (
-          <section className="flex flex-1 flex-col items-center justify-center gap-5" aria-label={`Palabra ${index + 1} de ${count}`}>
-            <h1 className="sr-only">¿Recuerdas esta palabra?</h1>
+          <section className="flex flex-1 flex-col items-center justify-center gap-5" aria-label={t("wordN", { n: index + 1, total: count })}>
+            <h1 className="sr-only">{t("question")}</h1>
             <CardFront key={item.senseId ?? index} item={item} playing speed={1} runId={runId} showPinyin={prefs.studyPinyin} ink={false} className="flex-none" />
             <div className="flex flex-wrap items-center justify-center gap-3">
               <Button variant="secondary" onClick={replay}>
-                <RotateCcw /> Ver el trazo otra vez
+                <RotateCcw /> {t("replayStroke")}
               </Button>
               <Button
                 variant="outline"
@@ -221,23 +234,23 @@ export function StudyCard({ lesson, signedIn = false, bookmarked = [], favoriteS
                   prefsStore.set({ ...prefs, studyPinyin: !prefs.studyPinyin });
                 }}
               >
-                {prefs.studyPinyin ? <EyeOff /> : <Eye />} {prefs.studyPinyin ? "Ocultar pinyin" : "Mostrar pinyin"}
+                {prefs.studyPinyin ? <EyeOff /> : <Eye />} {prefs.studyPinyin ? t("hidePinyin") : t("showPinyin")}
               </Button>
-              <Button size="lg" onClick={reveal}>Mostrar respuesta</Button>
+              <Button size="lg" className="max-sm:hidden" onClick={reveal}>{t("reveal")}</Button>
             </div>
             {signedIn && item.senseId && (
               <div className="flex flex-wrap items-center justify-center gap-1">
-                <Button variant="link" onClick={() => mark("known")}>Ya la sé</Button>
-                <Button variant="link" className="text-muted-foreground" onClick={() => mark("dismissed")}>No me la preguntes más</Button>
+                <Button variant="link" onClick={() => mark("known")}>{t("alreadyKnow")}</Button>
+                <Button variant="link" className="text-muted-foreground" onClick={() => mark("dismissed")}>{t("dismiss")}</Button>
               </div>
             )}
-            <p className="hidden text-xs text-muted-foreground sm:block" aria-hidden>Espacio: mostrar respuesta</p>
+            <p className="hidden text-xs text-muted-foreground sm:block" aria-hidden>{t("spaceHint")}</p>
+            {bottomBar(<Button size="lg" className="h-12 w-full text-base" onClick={reveal}>{t("reveal")}</Button>, true)}
           </section>
         ) : (
           <>
             <div className="min-h-0 flex-1">
-              <SentencePinyinToggle />
-              <CardBack mascot collapseExamples key={item.senseId ?? index} item={item} showPinyin={prefs.sentencePinyin} showTranslations={false} lang="es" noteTerms={lesson.noteTerms} favoriteSentences={signedIn ? favoriteSentences : undefined} />
+              <CardBack mascot dense collapseExamples headerAction={bookmark} examplesAction={<SentencePinyinToggle compact />} key={item.senseId ?? index} item={item} showPinyin={prefs.sentencePinyin} showTranslations={false} lang="es" noteTerms={lesson.noteTerms} favoriteSentences={signedIn ? favoriteSentences : undefined} />
             </div>
             {ratingBar}
           </>

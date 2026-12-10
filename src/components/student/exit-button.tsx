@@ -10,15 +10,15 @@ import { cn } from "@/lib/utils";
 // a la mitad no pierde nada de lo respondido: solo se deja la sesión (en qué pregunta ibas y el
 // resumen final). Si ya respondió algo, se avisa antes de salir para evitar un toque accidental;
 // si no ha respondido nada, sale directo.
-export function ExitButton({ answered }: { answered: boolean }) {
+export function ExitButton({ answered, className: extra, ariaLabel, children = "Salir" }: { answered: boolean; className?: string; ariaLabel?: string; children?: React.ReactNode }) {
   const router = useRouter();
   const [confirm, dialog] = useConfirm();
-  const className = cn(buttonVariants({ variant: "ghost" }));
+  const className = cn(buttonVariants({ variant: "ghost" }), extra);
 
   if (!answered) {
     return (
-      <Link href="/estudiante" className={className}>
-        Salir
+      <Link href="/estudiante" aria-label={ariaLabel} className={className}>
+        {children}
       </Link>
     );
   }
@@ -26,6 +26,7 @@ export function ExitButton({ answered }: { answered: boolean }) {
     <>
       <button
         type="button"
+        aria-label={ariaLabel}
         className={className}
         onClick={async () => {
           const ok = await confirm({
@@ -39,7 +40,7 @@ export function ExitButton({ answered }: { answered: boolean }) {
           router.push("/estudiante");
         }}
       >
-        Salir
+        {children}
       </button>
       {dialog}
     </>
