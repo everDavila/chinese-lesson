@@ -884,7 +884,33 @@
     "filterTesting": "Testing",
     "filterImplemented": "Implemented",
     "testingSince": "Since {date}",
-    "implementedOn": "Implemented on {date}"
+    "implementedOn": "Implemented on {date}",
+    "discarded": {
+      "historias": {
+        "title": "Reading with stories",
+        "why": "Writing and maintaining stories means producing content forever. The cheap alternative that stayed: mini readings with the sentences we already have."
+      },
+      "teclado-tonos": {
+        "title": "Pinyin keyboard with tone buttons",
+        "why": "A keyboard with one button per tone and a tones-only review. Dropped after looking at other apps; today tones are trained by playing."
+      },
+      "camara-trazo": {
+        "title": "Find a character with the camera or by drawing it",
+        "why": "It needs text recognition in photos or handwriting: too costly for what it adds right now."
+      },
+      "clasificacion": {
+        "title": "Friends and leaderboards",
+        "why": "Competing with others mixes class with personal study, which we want to keep apart."
+      },
+      "recordatorio": {
+        "title": "Widget and daily reminder",
+        "why": "They required an installed app with notifications. If Renshi gets packaged as an app, it can be reopened."
+      },
+      "fotos": {
+        "title": "Photos that illustrate the meaning",
+        "why": "A photo locks in a single sense of the word and competes with the sentence. The evolution of the character stayed."
+      }
+    }
   },
   "StudentWorkspace": {
     "pfEyebrow": "My personal space",
@@ -1580,6 +1606,16 @@
     "atHome": "At home",
     "atHomeTitle": "Class ends. Learning doesn't.",
     "atHomeSub": "Your students create an account, practice by topic and play. Without an account, the class works just the same.",
-    "switchToStudents": "See what your student sees"
+    "switchToStudents": "See what your student sees",
+    "labTestingSub": "Open and try them: they can still change a lot.",
+    "labDiscarded": "Discarded ideas",
+    "labDiscardedSub": "We set them aside for a reason. If you see a way to turn one around, it can come back.",
+    "discardedTag": "Discarded · {date}",
+    "discardedCta": "Can you turn it around? Tell us how →",
+    "spotlightTag": "Newest",
+    "spotlightCta": "Try it",
+    "statTesting": "in testing",
+    "statGraduated": "in Renshi",
+    "statDiscarded": "discarded"
   }
 }

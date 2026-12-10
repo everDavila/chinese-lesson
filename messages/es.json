@@ -884,7 +884,33 @@
     "filterTesting": "En prueba",
     "filterImplemented": "Implementados",
     "testingSince": "Desde el {date}",
-    "implementedOn": "Implementado el {date}"
+    "implementedOn": "Implementado el {date}",
+    "discarded": {
+      "historias": {
+        "title": "Lectura con historias",
+        "why": "Escribir y mantener historias es producir contenido sin fin. La alternativa barata que quedó: mini lecturas con las frases que ya existen."
+      },
+      "teclado-tonos": {
+        "title": "Teclado de pinyin con botones de tono",
+        "why": "Un teclado con un botón por tono y un repaso solo de tonos. Se descartó al revisar otras apps; hoy los tonos se entrenan jugando."
+      },
+      "camara-trazo": {
+        "title": "Buscar un carácter con la cámara o dibujándolo",
+        "why": "Necesita reconocer texto en fotos o escritura a mano: demasiado costoso para lo que aporta ahora."
+      },
+      "clasificacion": {
+        "title": "Amigos y clasificación",
+        "why": "Competir con otros mezcla la clase con el estudio personal, que queremos mantener separados."
+      },
+      "recordatorio": {
+        "title": "Widget y recordatorio diario",
+        "why": "Pedían una app instalada con notificaciones. Si Renshi llega a empaquetarse como app, se puede reabrir."
+      },
+      "fotos": {
+        "title": "Fotos que ilustran el significado",
+        "why": "Una foto fija un solo sentido de la palabra y compite con la frase. Sí se quedó la evolución del carácter."
+      }
+    }
   },
   "StudentWorkspace": {
     "pfEyebrow": "Mi espacio personal",
@@ -1580,6 +1606,16 @@
     "atHome": "En casa",
     "atHomeTitle": "La clase termina. El aprendizaje, no.",
     "atHomeSub": "Tus alumnos crean su cuenta, practican por temas y juegan. Sin cuenta, la clase funciona igual.",
-    "switchToStudents": "Ver lo que ve tu alumno"
+    "switchToStudents": "Ver lo que ve tu alumno",
+    "labTestingSub": "Ábrelos y pruébalos: todavía pueden cambiar mucho.",
+    "labDiscarded": "Ideas descartadas",
+    "labDiscardedSub": "Las dejamos de lado por un motivo. Si se te ocurre cómo darle la vuelta a alguna, puede volver.",
+    "discardedTag": "Descartada · {date}",
+    "discardedCta": "¿Le das la vuelta? Propón cómo →",
+    "spotlightTag": "Lo más nuevo",
+    "spotlightCta": "Probarlo",
+    "statTesting": "en prueba",
+    "statGraduated": "ya en Renshi",
+    "statDiscarded": "descartadas"
   }
 }

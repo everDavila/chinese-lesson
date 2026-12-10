@@ -2,8 +2,8 @@
 
 import Image from "next/image";
 import { useSearchParams } from "next/navigation";
-import { useTranslations } from "next-intl";
-import { ArrowRight, BookOpen, FlaskConical, Gamepad2, GraduationCap, Layers, Lightbulb, Play, Presentation, Radio } from "lucide-react";
+import { useLocale, useTranslations } from "next-intl";
+import { Archive, ArrowRight, BookOpen, CheckCircle2, FlaskConical, Gamepad2, GraduationCap, Layers, Lightbulb, Play, Presentation, Radio } from "lucide-react";
 import { Seal } from "@/components/juegos/seal";
 import {
   CatalogPreview,
@@ -18,9 +18,11 @@ import {
   pick,
   useContentLanguage,
 } from "@/components/landing/landing";
+import { LanguageSwitcher } from "@/components/language-switcher";
 import { Highlighted } from "@/components/present/card-back";
+import { ThemeToggle } from "@/components/theme-toggle";
 import { Link, usePathname, useRouter } from "@/i18n/navigation";
-import { LABS } from "@/lib/labs";
+import { DISCARDED, LABS } from "@/lib/labs";
 import type { LessonItem, NoteTerm } from "@/lib/lesson-types";
 import { studentLabels } from "@/lib/student-labels";
 import { cn } from "@/lib/utils";
@@ -34,7 +36,7 @@ import { cn } from "@/lib/utils";
 type Audience = "students" | "teachers" | "lab";
 type Props = { item: LessonItem | null; noteTerms?: Record<string, NoteTerm> };
 
-export function LandingAudiences({ item, noteTerms }: Props) {
+export function LandingAudiences({ item, studentItem, teacherItem, noteTerms }: Props & { studentItem: LessonItem | null; teacherItem: LessonItem | null }) {
   const params = useSearchParams();
   const router = useRouter();
   const pathname = usePathname();
@@ -47,12 +49,37 @@ export function LandingAudiences({ item, noteTerms }: Props) {
   };
   return (
     <div className="flex flex-1 flex-col bg-background">
+      <LandingHeader />
+      {/* Los botones van en su propia fila, fuera de las columnas: así no saltan al cambiar de vista. */}
+      <div className="mx-auto w-full max-w-6xl px-4 pt-4 sm:px-6 lg:pt-8">
+        <AudienceButtons audience={audience} choose={choose} />
+      </div>
       <main className="flex flex-1 flex-col">
-        {audience === "students" && <StudentsLanding item={item} noteTerms={noteTerms} choose={choose} />}
-        {audience === "teachers" && <TeachersLanding item={item} noteTerms={noteTerms} choose={choose} />}
+        {audience === "students" && <StudentsLanding item={item} heroItem={studentItem ?? item} noteTerms={noteTerms} choose={choose} />}
+        {audience === "teachers" && <TeachersLanding item={item} heroItem={teacherItem ?? item} noteTerms={noteTerms} choose={choose} />}
         {audience === "lab" && <LabLanding choose={choose} />}
       </main>
     </div>
+  );
+}
+
+// La cabecera de la portada real (la de landing.tsx): sin el enlace a Lab, que ya es uno de los
+// tres botones.
+function LandingHeader() {
+  const t = useTranslations("Landing");
+  return (
+    <header className="mx-auto flex w-full max-w-6xl items-center gap-1 px-4 py-5 sm:gap-2 sm:px-6">
+      <Link href="/" className="mr-auto flex shrink-0 items-baseline gap-2 whitespace-nowrap">
+        <span lang="zh-Hans" className="font-hanzi text-2xl font-semibold">认识</span>
+        <span className="hidden font-hanzi text-lg text-muted-foreground sm:inline">Renshi</span>
+      </Link>
+      <nav className="flex items-center gap-1 text-sm sm:gap-2">
+        <a href="#como-funciona" className="hidden rounded-md px-2 py-1 hover:bg-muted md:inline">{t("howItWorks")}</a>
+        <Link href="/login" className="rounded-lg border border-border px-3 py-1.5 whitespace-nowrap hover:bg-muted">{t("login")}</Link>
+        <ThemeToggle />
+        <LanguageSwitcher />
+      </nav>
+    </header>
   );
 }
 
@@ -100,11 +127,10 @@ function Advantages({ items }: { items: { title: string; text: string }[] }) {
   );
 }
 
-function Hero({ audience, choose, item, title, intro, children }: { audience: Audience; choose: (a: Audience) => void; item: LessonItem | null; title: React.ReactNode; intro: string; children: React.ReactNode }) {
+function Hero({ item, title, intro, children }: { item: LessonItem | null; title: React.ReactNode; intro: string; children: React.ReactNode }) {
   return (
-    <section className="mx-auto grid w-full max-w-6xl items-center gap-10 px-4 pt-6 pb-12 sm:px-6 lg:grid-cols-[1.2fr_1fr] lg:pt-10">
+    <section className="mx-auto grid w-full max-w-6xl items-start gap-10 px-4 pt-6 pb-12 sm:px-6 lg:grid-cols-[1.2fr_1fr] lg:pt-8">
       <div className="flex flex-col gap-6">
-        <AudienceButtons audience={audience} choose={choose} />
         <h1 className="font-hanzi text-[clamp(2.25rem,4vw,3.25rem)] leading-[1.1] font-semibold">{title}</h1>
         <p className="max-w-xl text-lg text-muted-foreground">{intro}</p>
         {children}
@@ -166,12 +192,12 @@ function Motto({ children }: { children: React.ReactNode }) {
 
 /* ───────────── Para estudiantes ───────────── */
 
-function StudentsLanding({ item, noteTerms, choose }: Props & { choose: (a: Audience) => void }) {
+function StudentsLanding({ item, heroItem, noteTerms, choose }: Props & { heroItem: LessonItem | null; choose: (a: Audience) => void }) {
   const t = useTranslations("LabLanding");
   const hl = (chunks: React.ReactNode) => <span className="text-keyword-text">{chunks}</span>;
   return (
     <>
-      <Hero audience="students" choose={choose} item={item} title={t.rich("studentsTitle", { hl })} intro={t("studentsIntro")}>
+      <Hero item={heroItem} title={t.rich("studentsTitle", { hl })} intro={t("studentsIntro")}>
         <div className="flex flex-wrap items-center gap-5">
           <Link href="/login" className={cta}>
             {t("studentsCta")} <ArrowRight className="size-4" />
@@ -282,17 +308,19 @@ function GamesPreview() {
 
 /* ───────────── Laboratorio ───────────── */
 
-// La portada del Laboratorio: lo que está en prueba ahora y lo que ya pasó a Renshi, del
-// registro real (src/lib/labs.ts). Sin la palabra animada: aquí el protagonista es lo nuevo.
+// La portada del Laboratorio: lo que está en prueba, lo que ya pasó a Renshi y lo descartado,
+// del registro real (src/lib/labs.ts). Sin la palabra animada: aquí el protagonista es lo nuevo.
 function LabLanding({ choose }: { choose: (a: Audience) => void }) {
   const t = useTranslations("LabLanding");
   const tl = useTranslations("Lab");
   const testing = LABS.filter((l) => l.status === "testing" && l.slug !== "portada");
   const implemented = LABS.filter((l) => l.status === "implemented");
+  const locale = useLocale();
+  const fmtDate = (d: string) => new Intl.DateTimeFormat(locale, { month: "short", year: "numeric", timeZone: "UTC" }).format(new Date(`${d}T00:00:00Z`));
   return (
     <>
-      <section className="mx-auto flex w-full max-w-6xl flex-col gap-6 px-4 pt-6 pb-12 sm:px-6 lg:pt-10">
-        <AudienceButtons audience="lab" choose={choose} />
+      <section className="mx-auto grid w-full max-w-6xl items-start gap-10 px-4 pt-6 pb-12 sm:px-6 lg:grid-cols-[1.2fr_1fr] lg:pt-8">
+        <div className="flex flex-col gap-6">
         <h1 className="font-hanzi text-[clamp(2.25rem,4vw,3.25rem)] leading-[1.1] font-semibold">{t.rich("labTitle", { hl: (c) => <span className="text-keyword-text">{c}</span> })}</h1>
         <p className="max-w-2xl text-lg text-muted-foreground">{t("labSub")}</p>
         <div className="flex flex-wrap items-center gap-5">
@@ -303,38 +331,36 @@ function LabLanding({ choose }: { choose: (a: Audience) => void }) {
             {t("labIdea")} <ArrowRight className="size-4" />
           </Link>
         </div>
-      </section>
-
-      <section className="border-y border-border bg-card/50">
-        <div className="mx-auto w-full max-w-6xl px-4 py-14 sm:px-6">
-          <Eyebrow n={String(testing.length).padStart(2, "0")}>{t("labTesting")}</Eyebrow>
-          <ul className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {testing.map((l) => (
-              <li key={l.slug}>
-                <Link href={`/lab/${l.slug}` as "/lab"} className="flex h-full flex-col gap-2 rounded-2xl border border-border bg-card p-4 transition-colors hover:bg-muted">
-                  <span className="inline-flex w-fit items-center gap-1.5 rounded-full bg-rating-2 px-2.5 py-0.5 text-xs font-medium text-black">
-                    <FlaskConical className="size-3.5" aria-hidden /> {tl("testingTag")}
-                  </span>
-                  <span className="font-medium">{tl(`items.${l.slug}.title`)}</span>
-                  <span className="line-clamp-3 text-sm text-muted-foreground">{tl(`items.${l.slug}.summary`)}</span>
-                </Link>
-              </li>
-            ))}
-          </ul>
         </div>
+        {testing[0] && <LabSpotlight slug={testing[0].slug} counts={[testing.length, implemented.length, DISCARDED.length]} />}
       </section>
 
-      <section className="mx-auto w-full max-w-6xl px-4 py-14 sm:px-6">
-        <Eyebrow n={String(implemented.length).padStart(2, "0")}>{t("labGraduated")}</Eyebrow>
-        <p className="mt-3 max-w-2xl text-muted-foreground">{t("labGraduatedSub")}</p>
-        <ul className="mt-6 flex flex-wrap gap-2">
-          {implemented.map((l) => (
-            <li key={l.slug} className="inline-flex items-center gap-1.5 rounded-full border border-rating-3 px-3 py-1 text-sm">
-              <span className="size-2 rounded-full bg-rating-3" aria-hidden /> {tl(`items.${l.slug}.title`)}
-            </li>
-          ))}
-        </ul>
-      </section>
+      <LabGroup n={testing.length} title={t("labTesting")} sub={t("labTestingSub")} shaded>
+        {testing.map((l) => (
+          <LabCard key={l.slug} href={`/lab/${l.slug}`} kind="testing" tag={tl("testingTag")} title={tl(`items.${l.slug}.title`)} text={tl(`items.${l.slug}.summary`)} />
+        ))}
+      </LabGroup>
+
+      <LabGroup n={implemented.length} title={t("labGraduated")} sub={t("labGraduatedSub")}>
+        {implemented.map((l) => (
+          <LabCard key={l.slug} href={`/lab/${l.slug}`} kind="implemented" tag={tl("implementedTag")} title={tl(`items.${l.slug}.title`)} text={tl(`items.${l.slug}.summary`)} />
+        ))}
+      </LabGroup>
+
+      {/* Descartadas: a la vista, por si alguien le da la vuelta a una idea. */}
+      <LabGroup n={DISCARDED.length} title={t("labDiscarded")} sub={t("labDiscardedSub")} shaded>
+        {DISCARDED.map((d) => (
+          <LabCard
+            key={d.slug}
+            href="/lab#ideas"
+            kind="discarded"
+            tag={t("discardedTag", { date: fmtDate(d.date) })}
+            title={tl(`discarded.${d.slug}.title`)}
+            text={tl(`discarded.${d.slug}.why`)}
+            cta={t("discardedCta")}
+          />
+        ))}
+      </LabGroup>
 
       <Motto>
         <button type="button" onClick={() => choose("students")} className={cn(cta, "mt-6")}>
@@ -345,15 +371,104 @@ function LabLanding({ choose }: { choose: (a: Audience) => void }) {
   );
 }
 
+// Portadas de los experimentos que ya tienen una ilustración propia.
+const LAB_COVERS: Record<string, string> = { "la-radio": "/juegos/la-radio/portada.webp" };
+
+// Lo más nuevo del Laboratorio (el experimento en prueba con el cambio más reciente) y las tres
+// cifras del laboratorio: llena el hero con movimiento real, no con decoración.
+function LabSpotlight({ slug, counts }: { slug: string; counts: [number, number, number] }) {
+  const t = useTranslations("LabLanding");
+  const tl = useTranslations("Lab");
+  const cover = LAB_COVERS[slug];
+  const stats = [
+    { n: counts[0], label: t("statTesting"), Icon: FlaskConical },
+    { n: counts[1], label: t("statGraduated"), Icon: CheckCircle2 },
+    { n: counts[2], label: t("statDiscarded"), Icon: Archive },
+  ];
+  return (
+    <div className="flex flex-col gap-3">
+      <Link href={`/lab/${slug}` as "/lab"} className="overflow-hidden rounded-2xl border border-border bg-card shadow-lg transition-colors hover:bg-muted">
+        <div className="relative aspect-[16/9] w-full bg-muted">
+          {cover ? (
+            <Image src={cover} alt="" fill sizes="(min-width: 1024px) 40vw, 100vw" className="object-cover" />
+          ) : (
+            <FlaskConical className="absolute inset-0 m-auto size-12 text-muted-foreground/50" aria-hidden />
+          )}
+          <span className="absolute top-3 left-3 inline-flex items-center gap-1.5 rounded-full bg-rating-2 px-2.5 py-0.5 text-xs font-medium text-black">
+            <FlaskConical className="size-3.5" aria-hidden /> {t("spotlightTag")}
+          </span>
+        </div>
+        <div className="flex flex-col gap-1 p-4">
+          <span className="font-medium">{tl(`items.${slug}.title`)}</span>
+          <span className="line-clamp-2 text-sm text-muted-foreground">{tl(`items.${slug}.summary`)}</span>
+          <span className="mt-1 text-sm font-medium text-keyword-text">{t("spotlightCta")} →</span>
+        </div>
+      </Link>
+      <ul className="grid grid-cols-3 gap-2">
+        {stats.map(({ n, label, Icon }) => (
+          <li key={label} className="flex flex-col items-center gap-0.5 rounded-xl border border-border bg-card px-2 py-3 text-center">
+            <span className="font-hanzi text-2xl font-semibold tabular-nums">{n}</span>
+            <span className="flex items-center gap-1 text-xs text-muted-foreground"><Icon className="size-3.5 shrink-0" aria-hidden /> {label}</span>
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+}
+
+// Un grupo del Laboratorio (en prueba, implementadas, descartadas): mismo formato para los tres.
+function LabGroup({ n, title, sub, shaded, children }: { n: number; title: string; sub: string; shaded?: boolean; children: React.ReactNode }) {
+  return (
+    <section className={cn(shaded && "border-y border-border bg-card/50")}>
+      <div className="mx-auto w-full max-w-6xl px-4 py-14 sm:px-6">
+        <Eyebrow n={String(n).padStart(2, "0")}>{title}</Eyebrow>
+        <p className="mt-3 max-w-2xl text-muted-foreground">{sub}</p>
+        <ul className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">{children}</ul>
+      </div>
+    </section>
+  );
+}
+
+// Tarjeta de un experimento. La etiqueta dice el estado con icono y texto, no solo con color;
+// la descartada lleva borde discontinuo y una invitación a proponer cómo rescatarla.
+function LabCard({ href, kind, tag, title, text, cta: action }: { href: string; kind: "testing" | "implemented" | "discarded"; tag: string; title: string; text: string; cta?: string }) {
+  const Icon = kind === "testing" ? FlaskConical : kind === "implemented" ? CheckCircle2 : Archive;
+  return (
+    <li>
+      <Link
+        href={href as "/lab"}
+        className={cn(
+          "flex h-full flex-col gap-2 rounded-2xl border bg-card p-4 transition-colors hover:bg-muted",
+          kind === "discarded" ? "border-dashed border-border" : "border-border",
+        )}
+      >
+        <span
+          className={cn(
+            "inline-flex w-fit items-center gap-1.5 rounded-full px-2.5 py-0.5 text-xs font-medium",
+            kind === "testing" && "bg-rating-2 text-black",
+            kind === "implemented" && "bg-rating-3 text-black",
+            kind === "discarded" && "border border-border text-muted-foreground",
+          )}
+        >
+          <Icon className="size-3.5" aria-hidden /> {tag}
+        </span>
+        <span className="font-medium">{title}</span>
+        <span className="line-clamp-3 text-sm text-muted-foreground">{text}</span>
+        {action && <span className="mt-auto pt-1 text-sm font-medium text-keyword-text">{action}</span>}
+      </Link>
+    </li>
+  );
+}
+
 /* ───────────── Para profesores ───────────── */
 
-function TeachersLanding({ item, noteTerms, choose }: Props & { choose: (a: Audience) => void }) {
+function TeachersLanding({ item, heroItem, noteTerms, choose }: Props & { heroItem: LessonItem | null; choose: (a: Audience) => void }) {
   const t = useTranslations("LabLanding");
   const tl = useTranslations("Landing");
   const hl = (chunks: React.ReactNode) => <span className="text-keyword-text">{chunks}</span>;
   return (
     <>
-      <Hero audience="teachers" choose={choose} item={item} title={tl.rich("title", { hl })} intro={tl("intro")}>
+      <Hero item={heroItem} title={tl.rich("title", { hl })} intro={tl("intro")}>
         <div className="flex flex-wrap items-center gap-5">
           <Link href="/present" className={cta}>
             <Play className="size-4 fill-current" /> {tl("ctaDemo")}

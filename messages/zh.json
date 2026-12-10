@@ -884,7 +884,33 @@
     "filterTesting": "测试中",
     "filterImplemented": "已实现",
     "testingSince": "{date} 起",
-    "implementedOn": "{date} 实现"
+    "implementedOn": "{date} 实现",
+    "discarded": {
+      "historias": {
+        "title": "故事阅读",
+        "why": "写故事并维护它们意味着无止境地生产内容。保留下来的便宜方案：用现有例句做小短文。"
+      },
+      "teclado-tonos": {
+        "title": "带声调按钮的拼音键盘",
+        "why": "每个声调一个按钮，外加只练声调的复习。参考其他应用后放弃；现在声调在游戏里练。"
+      },
+      "camara-trazo": {
+        "title": "用相机或手写查汉字",
+        "why": "需要识别照片里的文字或手写：以目前的收益来说成本太高。"
+      },
+      "clasificacion": {
+        "title": "好友和排行榜",
+        "why": "和别人比赛会把课堂和个人学习混在一起，我们想把两者分开。"
+      },
+      "recordatorio": {
+        "title": "小组件和每日提醒",
+        "why": "需要安装的应用和通知。如果认识打包成应用，可以重新考虑。"
+      },
+      "fotos": {
+        "title": "用照片表示词义",
+        "why": "照片只固定词的一个意思，还会和句子抢注意力。保留的是汉字的演变。"
+      }
+    }
   },
   "StudentWorkspace": {
     "pfEyebrow": "我的个人空间",
@@ -1668,6 +1694,16 @@
     "atHome": "在家",
     "atHomeTitle": "课结束了，学习没有。",
     "atHomeSub": "学生创建账号，按主题练习、玩游戏。没有账号，课堂照样进行。",
-    "switchToStudents": "看看学生看到什么"
+    "switchToStudents": "看看学生看到什么",
+    "labTestingSub": "打开试试：它们还可能大改。",
+    "labDiscarded": "已放弃的想法",
+    "labDiscardedSub": "我们放下它们是有原因的。如果你有办法让其中一个起死回生，它可以回来。",
+    "discardedTag": "已放弃 · {date}",
+    "discardedCta": "你能换个思路吗？告诉我们 →",
+    "spotlightTag": "最新",
+    "spotlightCta": "去试试",
+    "statTesting": "测试中",
+    "statGraduated": "已上线",
+    "statDiscarded": "已放弃"
   }
 }

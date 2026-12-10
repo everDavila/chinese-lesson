@@ -53,7 +53,7 @@ export function LabChrome() {
           </Link>
         )}
       </div>
-      <nav className="mx-auto flex w-full max-w-4xl items-center gap-1 px-4 pt-3 text-sm sm:px-6">
+      {!lab?.ownNav && <nav className="mx-auto flex w-full max-w-4xl items-center gap-1 px-4 pt-3 text-sm sm:px-6">
         <Link href="/" className="mr-auto flex items-baseline gap-2">
           <span lang="zh-Hans" className="font-hanzi text-xl font-semibold">认识</span>
           <span className="hidden font-hanzi text-muted-foreground sm:inline">Renshi</span>
@@ -65,7 +65,7 @@ export function LabChrome() {
         )}
         <ThemeToggle />
         <LanguageSwitcher />
-      </nav>
+      </nav>}
     </>
   );
 }

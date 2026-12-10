@@ -17,6 +17,8 @@ export type Lab = {
   slug: string;
   /** Dónde se usa dentro de Renshi, si ya se implementó. */
   usedIn?: string;
+  /** La página trae su propia cabecera (p. ej. la maqueta de la portada): la franja se queda, la barra de Lab no. */
+  ownNav?: boolean;
   history: LabEvent[];
 };
 
@@ -24,6 +26,7 @@ export type Lab = {
 const REGISTRY: Lab[] = [
   {
     slug: "portada",
+    ownNav: true,
     history: [
       { date: "2026-12-10", id: "start" },
     ],
@@ -146,6 +149,20 @@ const REGISTRY: Lab[] = [
       { date: "2026-10-16", id: "connection" },
     ],
   },
+];
+
+/**
+ * Ideas descartadas, a la vista por si alguien les da la vuelta. Cada una sale de un descarte
+ * documentado (docs/PANEL-ALUMNO-IDEAS.md, IDEA.md); el título y el motivo van en
+ * messages/*.json → Lab.discarded.<slug>. No tienen página: invitan a proponer cómo rescatarlas.
+ */
+export const DISCARDED: { slug: string; date: string }[] = [
+  { slug: "historias", date: "2026-11-14" },
+  { slug: "teclado-tonos", date: "2026-11-14" },
+  { slug: "camara-trazo", date: "2026-11-14" },
+  { slug: "clasificacion", date: "2026-11-14" },
+  { slug: "recordatorio", date: "2026-11-14" },
+  { slug: "fotos", date: "2026-10-10" },
 ];
 
 const statusOf = (l: Lab): LabStatus => (l.history.some((e) => e.implemented) ? "implemented" : "testing");
