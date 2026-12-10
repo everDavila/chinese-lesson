@@ -1075,33 +1075,28 @@
       "targetPinyin": "de",
       "sentences": [
         {
-          "zh": "我们见面的地点是学校门口。",
-          "pinyin": "Wǒmen jiànmiàn de dìdiǎn shì xuéxiào ménkǒu.",
-          "es": "El lugar donde nos vemos es la puerta de la escuela.",
-          "en": "The place we meet is the school gate.",
-          "origin": "open_data",
-          "source": "gushi",
-          "license": "CC BY-SA 4.0"
+          "zh": "他慢慢地走。",
+          "pinyin": "Tā mànmàn de zǒu.",
+          "es": "Camina despacio.",
+          "en": "He walks slowly.",
+          "origin": "ai",
+          "source": "codex-editorial"
         },
         {
-          "zh": "地球是我们的家。",
-          "pinyin": "Dìqiú shì wǒmen de jiā.",
-          "es": "La tierra es nuestro hogar.",
-          "en": "The Earth is our home.",
-          "origin": "open_data",
-          "source": "tatoeba",
-          "license": "CC BY 2.0 FR",
-          "sourceSentenceId": 6031936
+          "zh": "她高兴地说。",
+          "pinyin": "Tā gāoxìng de shuō.",
+          "es": "Habla contenta.",
+          "en": "She says it happily.",
+          "origin": "ai",
+          "source": "codex-editorial"
         },
         {
-          "zh": "我是这里的外地人。",
-          "pinyin": "Wǒ shì zhèli de wàidìrén.",
-          "es": "Soy extranjero aquí.",
-          "en": "I'm a stranger here.",
-          "origin": "open_data",
-          "source": "tatoeba",
-          "license": "CC BY 2.0 FR",
-          "sourceSentenceId": 941138
+          "zh": "你慢慢地说。",
+          "pinyin": "Nǐ mànmàn de shuō.",
+          "es": "Habla despacio.",
+          "en": "Speak slowly.",
+          "origin": "ai",
+          "source": "codex-editorial"
         }
       ]
     },
@@ -1543,34 +1538,28 @@
       "targetPinyin": "guò",
       "sentences": [
         {
-          "zh": "我见过。",
-          "pinyin": "Wǒ jiàn guo.",
-          "es": "Lo he visto.",
-          "en": "I've seen it.",
-          "origin": "open_data",
-          "source": "tatoeba",
-          "license": "CC BY 2.0 FR",
-          "sourceSentenceId": 824531
+          "zh": "我今天过生日。",
+          "pinyin": "Wǒ jīntiān guò shēngrì.",
+          "es": "Hoy es mi cumpleaños.",
+          "en": "Today is my birthday.",
+          "origin": "ai",
+          "source": "codex-editorial"
         },
         {
-          "zh": "吃过饭了没有？",
-          "pinyin": "Chī guo fàn le méiyǒu?",
-          "es": "¿Has comido?",
-          "en": "Have you eaten yet?",
-          "origin": "open_data",
-          "source": "tatoeba",
-          "license": "CC BY 2.0 FR",
-          "sourceSentenceId": 5570615
+          "zh": "我们在家过年。",
+          "pinyin": "Wǒmen zài jiā guò nián.",
+          "es": "Celebramos el Año Nuevo en casa.",
+          "en": "We celebrate New Year at home.",
+          "origin": "ai",
+          "source": "codex-editorial"
         },
         {
-          "zh": "你吃过晚饭了吗？",
-          "pinyin": "Nǐ chī guo wǎnfàn le ma?",
-          "es": "¿Ya has cenado?",
-          "en": "Have you eaten your dinner already?",
-          "origin": "open_data",
-          "source": "tatoeba",
-          "license": "CC BY 2.0 FR",
-          "sourceSentenceId": 842427
+          "zh": "你怎么过周末？",
+          "pinyin": "Nǐ zěnme guò zhōumò?",
+          "es": "¿Cómo pasas el fin de semana?",
+          "en": "How do you spend the weekend?",
+          "origin": "ai",
+          "source": "codex-editorial"
         }
       ]
     },
@@ -1864,34 +1853,28 @@
       "targetPinyin": "huā",
       "sentences": [
         {
-          "zh": "这是花吗？",
-          "pinyin": "Zhè shì huā ma?",
-          "es": "¿Esto es una flor?",
-          "en": "Is this a flower?",
-          "origin": "open_data",
-          "source": "tatoeba",
-          "license": "CC BY 2.0 FR",
-          "sourceSentenceId": 1187312
+          "zh": "我花了很多钱。",
+          "pinyin": "Wǒ huā le hěn duō qián.",
+          "es": "Gasté mucho dinero.",
+          "en": "I spent a lot of money.",
+          "origin": "ai",
+          "source": "codex-editorial"
         },
         {
-          "zh": "我买了花。",
-          "pinyin": "Wǒ mǎile huā.",
-          "es": "Compré flores.",
-          "en": "I bought flowers.",
-          "origin": "open_data",
-          "source": "tatoeba",
-          "license": "CC BY 2.0 FR",
-          "sourceSentenceId": 11508980
+          "zh": "你花了多少钱？",
+          "pinyin": "Nǐ huā le duōshao qián?",
+          "es": "¿Cuánto dinero gastaste?",
+          "en": "How much money did you spend?",
+          "origin": "ai",
+          "source": "codex-editorial"
         },
         {
-          "zh": "我喜欢花。",
-          "pinyin": "Wǒ xǐhuan huā.",
-          "es": "Adoro las flores.",
-          "en": "I love flowers.",
-          "origin": "open_data",
-          "source": "tatoeba",
-          "license": "CC BY 2.0 FR",
-          "sourceSentenceId": 4504367
+          "zh": "他每天花很多时间。",
+          "pinyin": "Tā měitiān huā hěn duō shíjiān.",
+          "es": "Cada día dedica mucho tiempo.",
+          "en": "He spends a lot of time every day.",
+          "origin": "ai",
+          "source": "codex-editorial"
         }
       ]
     },
@@ -2695,24 +2678,28 @@
           "license": "CC BY-SA 4.0"
         },
         {
-          "zh": "这不可能！",
-          "pinyin": "Zhè bù kěnéng!",
-          "es": "¡No puede ser!",
-          "en": "It can't be!",
-          "origin": "open_data",
-          "source": "tatoeba",
-          "license": "CC BY 2.0 FR",
-          "sourceSentenceId": 334699
+          "zh": "明天可能下雨。",
+          "pinyin": "Míngtiān kěnéng xià yǔ.",
+          "es": "Mañana tal vez llueva.",
+          "en": "It may rain tomorrow.",
+          "origin": "ai",
+          "source": "codex-editorial"
         },
         {
-          "zh": "不可能的。",
-          "pinyin": "Bù kěnéng de.",
-          "es": "¡No puede ser!",
-          "en": "It can't be!",
-          "origin": "open_data",
-          "source": "tatoeba",
-          "license": "CC BY 2.0 FR",
-          "sourceSentenceId": 9962371
+          "zh": "他可能在家。",
+          "pinyin": "Tā kěnéng zài jiā.",
+          "es": "Puede que esté en casa.",
+          "en": "He might be at home.",
+          "origin": "ai",
+          "source": "codex-editorial"
+        },
+        {
+          "zh": "我可能不去。",
+          "pinyin": "Wǒ kěnéng bú qù.",
+          "es": "Puede que no vaya.",
+          "en": "I might not go.",
+          "origin": "ai",
+          "source": "codex-editorial"
         }
       ]
     },
@@ -3841,34 +3828,28 @@
       "targetPinyin": "qǐlái",
       "sentences": [
         {
-          "zh": "跟我们一起来吧。",
-          "pinyin": "Gēn wǒmen yīqǐ lái ba.",
-          "es": "Ven con nosotros.",
-          "en": "Come along with us.",
-          "origin": "open_data",
-          "source": "tatoeba",
-          "license": "CC BY 2.0 FR",
-          "sourceSentenceId": 824489
+          "zh": "天气冷起来了。",
+          "pinyin": "Tiānqì lěng qǐlái le.",
+          "es": "Ha empezado a hacer frío.",
+          "en": "It has started to get cold.",
+          "origin": "ai",
+          "source": "codex-editorial"
         },
         {
-          "zh": "他想和我们一起来。",
-          "pinyin": "Tā xiǎng hé wǒmen yīqǐ lái.",
-          "es": "Él quiere venir con nosotros.",
-          "en": "He wants to come with us.",
-          "origin": "open_data",
-          "source": "tatoeba",
-          "license": "CC BY 2.0 FR",
-          "sourceSentenceId": 687038
+          "zh": "她笑起来了。",
+          "pinyin": "Tā xiào qǐlái le.",
+          "es": "Se echó a reír.",
+          "en": "She started to laugh.",
+          "origin": "ai",
+          "source": "codex-editorial"
         },
         {
-          "zh": "我可以和家人一起来吗？",
-          "pinyin": "Wǒ kěyǐ hé jiārén yīqǐ lái ma?",
-          "es": "¿Puedo venir con mi familia?",
-          "en": "May I bring my family along?",
-          "origin": "open_data",
-          "source": "tatoeba",
-          "license": "CC BY 2.0 FR",
-          "sourceSentenceId": 422057
+          "zh": "他们唱起来了。",
+          "pinyin": "Tāmen chàng qǐlái le.",
+          "es": "Se pusieron a cantar.",
+          "en": "They started to sing.",
+          "origin": "ai",
+          "source": "codex-editorial"
         }
       ]
     },
