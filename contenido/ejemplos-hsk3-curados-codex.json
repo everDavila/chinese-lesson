@@ -1206,13 +1206,12 @@
       "targetPinyin": "cái",
       "sentences": [
         {
-          "zh": "我刚才在家。",
-          "pinyin": "Wǒ gāngcái zàijiā.",
-          "es": "Estaba en casa.",
-          "en": "I was at home.",
-          "origin": "open_data",
-          "source": "gushi",
-          "license": "CC BY-SA 4.0"
+          "zh": "他八点才起床。",
+          "pinyin": "Tā bā diǎn cái qǐchuáng.",
+          "es": "No se levanta hasta las ocho.",
+          "en": "He doesn't get up until eight.",
+          "origin": "ai",
+          "source": "codex-editorial"
         },
         {
           "zh": "不，我不是！你才是！",
@@ -1225,14 +1224,12 @@
           "sourceSentenceId": 40
         },
         {
-          "zh": "刚才那是什么声音？",
-          "pinyin": "Gāngcái nà shì shénme shēngyin?",
-          "es": "¿Qué fue ese sonido?",
-          "en": "What was that sound?",
-          "origin": "open_data",
-          "source": "tatoeba",
-          "license": "CC BY 2.0 FR",
-          "sourceSentenceId": 4879120
+          "zh": "我昨天十二点才睡。",
+          "pinyin": "Wǒ zuótiān shí’èr diǎn cái shuì.",
+          "es": "Ayer no me dormí hasta las doce.",
+          "en": "I didn't go to sleep until twelve yesterday.",
+          "origin": "ai",
+          "source": "codex-editorial"
         }
       ]
     },
@@ -2124,13 +2121,28 @@
       "targetPinyin": "dàxiǎo",
       "sentences": [
         {
-          "zh": "日本比加拿大小。",
-          "pinyin": "Rìběn bǐ jiānádà xiǎo.",
-          "es": "Japón es más pequeño que Canadá.",
-          "en": "Japan is smaller than Canada.",
-          "origin": "open_data",
-          "source": "gushi",
-          "license": "CC BY-SA 4.0"
+          "zh": "这个箱子大小合适。",
+          "pinyin": "Zhège xiāngzi dàxiǎo héshì.",
+          "es": "El tamaño de esta caja es adecuado.",
+          "en": "The size of this box is just right.",
+          "origin": "ai",
+          "source": "codex-editorial"
+        },
+        {
+          "zh": "这两个房间大小一样。",
+          "pinyin": "Zhè liǎng ge fángjiān dàxiǎo yíyàng.",
+          "es": "Estas dos habitaciones tienen el mismo tamaño.",
+          "en": "These two rooms are the same size.",
+          "origin": "ai",
+          "source": "codex-editorial"
+        },
+        {
+          "zh": "这件衣服大小合适。",
+          "pinyin": "Zhè jiàn yīfu dàxiǎo héshì.",
+          "es": "Esta prenda tiene la talla adecuada.",
+          "en": "This piece of clothing is the right size.",
+          "origin": "ai",
+          "source": "codex-editorial"
         }
       ]
     },
@@ -2361,24 +2373,28 @@
       "targetPinyin": "dé",
       "sentences": [
         {
-          "zh": "我得说这事。",
-          "pinyin": "Wǒ děi shuō zhè shì.",
-          "es": "Tengo que decir esto.",
-          "en": "I have to say this.",
-          "origin": "open_data",
-          "source": "tatoeba",
-          "license": "CC BY 2.0 FR",
-          "sourceSentenceId": 5670780
+          "zh": "他得了第一名。",
+          "pinyin": "Tā dé le dì-yī míng.",
+          "es": "Obtuvo el primer lugar.",
+          "en": "He won first place.",
+          "origin": "ai",
+          "source": "codex-editorial"
         },
         {
-          "zh": "你们得走了。",
-          "pinyin": "Nǐmen děi zǒu le.",
-          "es": "Tienes que irte.",
-          "en": "You have to go.",
-          "origin": "open_data",
-          "source": "tatoeba",
-          "license": "CC BY 2.0 FR",
-          "sourceSentenceId": 1740732
+          "zh": "我得到了一份礼物。",
+          "pinyin": "Wǒ dédào le yí fèn lǐwù.",
+          "es": "Recibí un regalo.",
+          "en": "I got a gift.",
+          "origin": "ai",
+          "source": "codex-editorial"
+        },
+        {
+          "zh": "她考试得了一百分。",
+          "pinyin": "Tā kǎoshì dé le yìbǎi fēn.",
+          "es": "En el examen sacó cien puntos.",
+          "en": "She got a hundred on the exam.",
+          "origin": "ai",
+          "source": "codex-editorial"
         }
       ]
     },
@@ -2441,33 +2457,28 @@
       "targetPinyin": "dehuà",
       "sentences": [
         {
-          "zh": "要听老师的话。",
-          "pinyin": "Yào tīng lǎoshī dehuà.",
-          "es": "Obedece a tus docentes.",
-          "en": "Obey your teachers.",
-          "origin": "open_data",
-          "source": "gushi",
-          "license": "CC BY-SA 4.0"
+          "zh": "如果下雨的话，我不去。",
+          "pinyin": "Rúguǒ xià yǔ dehuà, wǒ bú qù.",
+          "es": "Si llueve, no voy.",
+          "en": "If it rains, I won't go.",
+          "origin": "ai",
+          "source": "codex-editorial"
         },
         {
-          "zh": "那是我该说的话！",
-          "pinyin": "Nàshi wǒ gāi shuō dehuà!",
-          "es": "¡Eso me tocaba decirlo a mí!",
-          "en": "That's MY line!",
-          "origin": "open_data",
-          "source": "tatoeba",
-          "license": "CC BY 2.0 FR",
-          "sourceSentenceId": 41
+          "zh": "你想去的话，我们一起去。",
+          "pinyin": "Nǐ xiǎng qù dehuà, wǒmen yìqǐ qù.",
+          "es": "Si quieres ir, vamos juntos.",
+          "en": "If you want to go, we will go together.",
+          "origin": "ai",
+          "source": "codex-editorial"
         },
         {
-          "zh": "我记得他说的话。",
-          "pinyin": "Wǒ jìde tā shuō dehuà.",
-          "es": "Me acuerdo de lo que dijo.",
-          "en": "I remember what he said.",
-          "origin": "open_data",
-          "source": "tatoeba",
-          "license": "CC BY 2.0 FR",
-          "sourceSentenceId": 691185
+          "zh": "有时间的话，给我打电话。",
+          "pinyin": "Yǒu shíjiān dehuà, gěi wǒ dǎ diànhuà.",
+          "es": "Si tienes tiempo, llámame.",
+          "en": "If you have time, call me.",
+          "origin": "ai",
+          "source": "codex-editorial"
         }
       ]
     },
@@ -2776,33 +2787,28 @@
       "targetPinyin": "dōng",
       "sentences": [
         {
-          "zh": "我正在吃东西。",
-          "pinyin": "Wǒ zhèngzài chī dōngxī.",
-          "es": "Estoy comiendo.",
-          "en": "I'm eating.",
-          "origin": "open_data",
-          "source": "gushi",
-          "license": "CC BY-SA 4.0"
+          "zh": "太阳从东边出来。",
+          "pinyin": "Tàiyáng cóng dōngbian chūlái.",
+          "es": "El sol sale por el este.",
+          "en": "The sun rises in the east.",
+          "origin": "ai",
+          "source": "codex-editorial"
         },
         {
-          "zh": "你有东西吃吗？",
-          "pinyin": "Nǐ yǒu dōngxi chī ma?",
-          "es": "¿Tienes algo de comer?",
-          "en": "Do you have anything to eat?",
-          "origin": "open_data",
-          "source": "tatoeba",
-          "license": "CC BY 2.0 FR",
-          "sourceSentenceId": 1316923
+          "zh": "学校在东边。",
+          "pinyin": "Xuéxiào zài dōngbian.",
+          "es": "La escuela está al este.",
+          "en": "The school is to the east.",
+          "origin": "ai",
+          "source": "codex-editorial"
         },
         {
-          "zh": "这东西多少钱？",
-          "pinyin": "Zhè dōngxi duōshao qián?",
-          "es": "¿Cuánto cuesta esto?",
-          "en": "How much is it?",
-          "origin": "open_data",
-          "source": "tatoeba",
-          "license": "CC BY 2.0 FR",
-          "sourceSentenceId": 420698
+          "zh": "往东走。",
+          "pinyin": "Wǎng dōng zǒu.",
+          "es": "Camina hacia el este.",
+          "en": "Go east.",
+          "origin": "ai",
+          "source": "codex-editorial"
         }
       ]
     },
@@ -3247,24 +3253,20 @@
           "sourceSentenceId": 340167
         },
         {
-          "zh": "火车6点出发。",
-          "pinyin": "Huǒchē liù diǎn chūfā.",
-          "es": "El tren sale a las 6.",
-          "en": "The train starts at six.",
-          "origin": "open_data",
-          "source": "tatoeba",
-          "license": "CC BY 2.0 FR",
-          "sourceSentenceId": 333835
+          "zh": "我给你发邮件。",
+          "pinyin": "Wǒ gěi nǐ fā yóujiàn.",
+          "es": "Te envío un correo.",
+          "en": "I'll email you.",
+          "origin": "ai",
+          "source": "codex-editorial"
         },
         {
-          "zh": "我们明天几点出发？",
-          "pinyin": "Wǒmen míngtiān jǐdiǎn chūfā?",
-          "es": "¿A qué hora salimos mañana?",
-          "en": "What time do we leave tomorrow?",
-          "origin": "open_data",
-          "source": "tatoeba",
-          "license": "CC BY 2.0 FR",
-          "sourceSentenceId": 392666
+          "zh": "他给我发了照片。",
+          "pinyin": "Tā gěi wǒ fā le zhàopiàn.",
+          "es": "Me envió fotos.",
+          "en": "He sent me photos.",
+          "origin": "ai",
+          "source": "codex-editorial"
         }
       ]
     },
@@ -3581,6 +3583,22 @@
           "origin": "open_data",
           "source": "gushi",
           "license": "CC BY-SA 4.0"
+        },
+        {
+          "zh": "你放心吧。",
+          "pinyin": "Nǐ fàngxīn ba.",
+          "es": "Tranquilo.",
+          "en": "Don't worry.",
+          "origin": "ai",
+          "source": "codex-editorial"
+        },
+        {
+          "zh": "我很放心。",
+          "pinyin": "Wǒ hěn fàngxīn.",
+          "es": "Estoy muy tranquilo.",
+          "en": "I'm at ease.",
+          "origin": "ai",
+          "source": "codex-editorial"
         }
       ]
     },
@@ -5227,34 +5245,28 @@
       "targetPinyin": "huì",
       "sentences": [
         {
-          "zh": "会是谁呢？",
-          "pinyin": "Huì shì shéi ne?",
-          "es": "¿Quién será?",
-          "en": "I wonder who.",
-          "origin": "open_data",
-          "source": "tatoeba",
-          "license": "CC BY 2.0 FR",
-          "sourceSentenceId": 3718978
+          "zh": "我去开会。",
+          "pinyin": "Wǒ qù kāihuì.",
+          "es": "Voy a una reunión.",
+          "en": "I am going to a meeting.",
+          "origin": "ai",
+          "source": "codex-editorial"
         },
         {
-          "zh": "你会在哪里？",
-          "pinyin": "Nǐ huì zài nǎlǐ?",
-          "es": "¿Dónde estarás?",
-          "en": "Where will you be?",
-          "origin": "open_data",
-          "source": "tatoeba",
-          "license": "CC BY 2.0 FR",
-          "sourceSentenceId": 5706104
+          "zh": "今天下午有会。",
+          "pinyin": "Jīntiān xiàwǔ yǒu huì.",
+          "es": "Esta tarde hay una reunión.",
+          "en": "There is a meeting this afternoon.",
+          "origin": "ai",
+          "source": "codex-editorial"
         },
         {
-          "zh": "我会帮他。",
-          "pinyin": "Wǒ huì bāng tā.",
-          "es": "Le daré una mano.",
-          "en": "I'll give him a hand.",
-          "origin": "open_data",
-          "source": "tatoeba",
-          "license": "CC BY 2.0 FR",
-          "sourceSentenceId": 5574361
+          "zh": "明天的会几点开？",
+          "pinyin": "Míngtiān de huì jǐ diǎn kāi?",
+          "es": "¿A qué hora es la reunión de mañana?",
+          "en": "What time is tomorrow’s meeting?",
+          "origin": "ai",
+          "source": "codex-editorial"
         }
       ]
     },
@@ -7587,23 +7599,20 @@
       "targetPinyin": "mǎ",
       "sentences": [
         {
-          "zh": "你最好马上走。",
-          "pinyin": "Nǐ zuìhǎo mǎshàng zǒu.",
-          "es": "Mejor que te vayas ya.",
-          "en": "You'd better leave now.",
-          "origin": "open_data",
-          "source": "gushi",
-          "license": "CC BY-SA 4.0"
+          "zh": "他骑马。",
+          "pinyin": "Tā qí mǎ.",
+          "es": "Monta a caballo.",
+          "en": "He rides a horse.",
+          "origin": "ai",
+          "source": "codex-editorial"
         },
         {
-          "zh": "别过马路！",
-          "pinyin": "Bié guòmǎlù!",
-          "es": "¡No cruces la calle!",
-          "en": "Don't cross the street!",
-          "origin": "open_data",
-          "source": "tatoeba",
-          "license": "CC BY 2.0 FR",
-          "sourceSentenceId": 3718939
+          "zh": "马跑得很快。",
+          "pinyin": "Mǎ pǎo de hěn kuài.",
+          "es": "El caballo corre muy rápido.",
+          "en": "The horse runs very fast.",
+          "origin": "ai",
+          "source": "codex-editorial"
         },
         {
           "zh": "马上过来。",
@@ -8678,23 +8687,20 @@
       "targetPinyin": "qǐ",
       "sentences": [
         {
-          "zh": "对不起。",
-          "pinyin": "Duìbùqǐ.",
-          "es": "Disculpe.",
-          "en": "Excuse me.",
-          "origin": "open_data",
-          "source": "gushi",
-          "license": "CC BY-SA 4.0"
+          "zh": "我早上六点起床。",
+          "pinyin": "Wǒ zǎoshang liù diǎn qǐchuáng.",
+          "es": "Me levanto a las seis de la mañana.",
+          "en": "I get up at six in the morning.",
+          "origin": "ai",
+          "source": "codex-editorial"
         },
         {
-          "zh": "起来吧！",
-          "pinyin": "Qǐlai ba!",
-          "es": "¡Levántate!",
-          "en": "Get up!",
-          "origin": "open_data",
-          "source": "tatoeba",
-          "license": "CC BY 2.0 FR",
-          "sourceSentenceId": 797554
+          "zh": "他每天起得很早。",
+          "pinyin": "Tā měitiān qǐ de hěn zǎo.",
+          "es": "Se levanta muy temprano cada día.",
+          "en": "He gets up very early every day.",
+          "origin": "ai",
+          "source": "codex-editorial"
         },
         {
           "zh": "你起了吗？",
@@ -9068,6 +9074,22 @@
           "origin": "open_data",
           "source": "gushi",
           "license": "CC BY-SA 4.0"
+        },
+        {
+          "zh": "我认得他。",
+          "pinyin": "Wǒ rènde tā.",
+          "es": "Lo reconozco.",
+          "en": "I recognize him.",
+          "origin": "ai",
+          "source": "codex-editorial"
+        },
+        {
+          "zh": "你认得这个字吗？",
+          "pinyin": "Nǐ rènde zhège zì ma?",
+          "es": "¿Reconoces este carácter?",
+          "en": "Do you recognize this character?",
+          "origin": "ai",
+          "source": "codex-editorial"
         }
       ]
     },
@@ -9792,23 +9814,20 @@
       "targetPinyin": "shòu",
       "sentences": [
         {
-          "zh": "我不接受。",
-          "pinyin": "Wǒ bù jiēshòu.",
-          "es": "No lo acepto.",
-          "en": "I don't accept it.",
-          "origin": "open_data",
-          "source": "gushi",
-          "license": "CC BY-SA 4.0"
+          "zh": "我受不了了。",
+          "pinyin": "Wǒ shòu bu liǎo le.",
+          "es": "Ya no aguanto más.",
+          "en": "I can't stand it any more.",
+          "origin": "ai",
+          "source": "codex-editorial"
         },
         {
-          "zh": "你们不接受信用卡？",
-          "pinyin": "Nǐmen bù jiēshòu xìnyòngkǎ?",
-          "es": "¿Ustedes no aceptan tarjeta de crédito?",
-          "en": "You don't accept credit cards?",
-          "origin": "open_data",
-          "source": "tatoeba",
-          "license": "CC BY 2.0 FR",
-          "sourceSentenceId": 3739213
+          "zh": "这个电影很受欢迎。",
+          "pinyin": "Zhège diànyǐng hěn shòu huānyíng.",
+          "es": "Esta película es muy popular.",
+          "en": "This movie is very popular.",
+          "origin": "ai",
+          "source": "codex-editorial"
         },
         {
           "zh": "他接受了她的礼物。",
@@ -10923,13 +10942,12 @@
       "targetPinyin": "wèi",
       "sentences": [
         {
-          "zh": "为什么？",
-          "pinyin": "Wèishénme?",
-          "es": "¿Por qué?",
-          "en": "Why?",
-          "origin": "open_data",
-          "source": "gushi",
-          "license": "CC BY-SA 4.0"
+          "zh": "我为你高兴。",
+          "pinyin": "Wǒ wèi nǐ gāoxìng.",
+          "es": "Me alegro por ti.",
+          "en": "I'm happy for you.",
+          "origin": "ai",
+          "source": "codex-editorial"
         },
         {
           "zh": "为什么？",
@@ -10942,14 +10960,12 @@
           "sourceSentenceId": 4996546
         },
         {
-          "zh": "为什么不？",
-          "pinyin": "Wèishénme bù?",
-          "es": "¿Por qué no?",
-          "en": "Why not?",
-          "origin": "open_data",
-          "source": "tatoeba",
-          "license": "CC BY 2.0 FR",
-          "sourceSentenceId": 796839
+          "zh": "他为家人工作。",
+          "pinyin": "Tā wèi jiārén gōngzuò.",
+          "es": "Trabaja por su familia.",
+          "en": "He works for his family.",
+          "origin": "ai",
+          "source": "codex-editorial"
         }
       ]
     },
@@ -11064,33 +11080,28 @@
       "targetPinyin": "xī",
       "sentences": [
         {
-          "zh": "我正在吃东西。",
-          "pinyin": "Wǒ zhèngzài chī dōngxī.",
-          "es": "Estoy comiendo.",
-          "en": "I'm eating.",
-          "origin": "open_data",
-          "source": "gushi",
-          "license": "CC BY-SA 4.0"
+          "zh": "银行在西边。",
+          "pinyin": "Yínháng zài xībian.",
+          "es": "El banco está al oeste.",
+          "en": "The bank is to the west.",
+          "origin": "ai",
+          "source": "codex-editorial"
         },
         {
-          "zh": "我在西班牙。",
-          "pinyin": "Wǒ zài Xībānyá.",
-          "es": "Estoy en España.",
-          "en": "I'm in Spain.",
-          "origin": "open_data",
-          "source": "tatoeba",
-          "license": "CC BY 2.0 FR",
-          "sourceSentenceId": 5119519
+          "zh": "往西走。",
+          "pinyin": "Wǎng xī zǒu.",
+          "es": "Camina hacia el oeste.",
+          "en": "Go west.",
+          "origin": "ai",
+          "source": "codex-editorial"
         },
         {
-          "zh": "你喜欢西蓝花吗？",
-          "pinyin": "Nǐ xǐhuan xīlánhuā ma?",
-          "es": "¿Te gusta el brócoli?",
-          "en": "Do you like broccoli?",
-          "origin": "open_data",
-          "source": "tatoeba",
-          "license": "CC BY 2.0 FR",
-          "sourceSentenceId": 6940194
+          "zh": "西边有一家银行。",
+          "pinyin": "Xībian yǒu yì jiā yínháng.",
+          "es": "Al oeste hay un banco.",
+          "en": "There is a bank to the west.",
+          "origin": "ai",
+          "source": "codex-editorial"
         }
       ]
     },
@@ -13712,23 +13723,20 @@
       "targetPinyin": "zhǐ",
       "sentences": [
         {
-          "zh": "只要十元！",
-          "pinyin": "Zhǐyào shíyuán!",
-          "es": "¡Solo cuesta diez yuanes!",
-          "en": "It only costs ten yuan!",
-          "origin": "open_data",
-          "source": "gushi",
-          "license": "CC BY-SA 4.0"
+          "zh": "我只有一个。",
+          "pinyin": "Wǒ zhǐ yǒu yí ge.",
+          "es": "Solo tengo uno.",
+          "en": "I only have one.",
+          "origin": "ai",
+          "source": "codex-editorial"
         },
         {
-          "zh": "只要说不。",
-          "pinyin": "Zhǐyào shuō bù.",
-          "es": "Solo di que no.",
-          "en": "Just say no.",
-          "origin": "open_data",
-          "source": "tatoeba",
-          "license": "CC BY 2.0 FR",
-          "sourceSentenceId": 827525
+          "zh": "我只喝水。",
+          "pinyin": "Wǒ zhǐ hē shuǐ.",
+          "es": "Solo bebo agua.",
+          "en": "I only drink water.",
+          "origin": "ai",
+          "source": "codex-editorial"
         },
         {
           "zh": "我只想高兴。",
@@ -14053,14 +14061,12 @@
       "targetPinyin": "zhòngyào",
       "sentences": [
         {
-          "zh": "这个不重要。",
-          "pinyin": "Zhège bù zhòngyào.",
-          "es": "No es importante.",
-          "en": "This is not important.",
-          "origin": "open_data",
-          "source": "tatoeba",
-          "license": "CC BY 2.0 FR",
-          "sourceSentenceId": 59
+          "zh": "这很重要。",
+          "pinyin": "Zhè hěn zhòngyào.",
+          "es": "Esto es muy importante.",
+          "en": "This is very important.",
+          "origin": "ai",
+          "source": "codex-editorial"
         },
         {
           "zh": "这件事不重要。",
@@ -14073,14 +14079,12 @@
           "sourceSentenceId": 3078777
         },
         {
-          "zh": "他来自哪里不重要。",
-          "pinyin": "Tā láizì nǎlǐ bù zhòngyào.",
-          "es": "No importa de dónde él venga.",
-          "en": "It doesn't matter where he comes from.",
-          "origin": "open_data",
-          "source": "tatoeba",
-          "license": "CC BY 2.0 FR",
-          "sourceSentenceId": 4869661
+          "zh": "健康很重要。",
+          "pinyin": "Jiànkāng hěn zhòngyào.",
+          "es": "La salud es muy importante.",
+          "en": "Health is very important.",
+          "origin": "ai",
+          "source": "codex-editorial"
         }
       ]
     },
