@@ -1,25 +1,36 @@
 # Brief de arte: ilustraciones de los temas de Renshi
 
-Para quien dibuje las imágenes de los temas. Estado: borrador para validar con la
-maqueta de `/lab/arte-temas` antes de producir las 40 piezas.
+Para quien dibuje las imágenes de los temas. Estado: **borrador a validar con 3 piezas
+piloto** en los componentes reales, en claro y oscuro y en varios tamaños de pantalla.
+No se produce la biblioteca completa hasta validar la dirección artística y su
+comportamiento responsive.
 
 ## Qué es y dónde se ve
 
-Cada tema de vocabulario («Comidas», «Transporte», «Verbos»…) tendrá una ilustración
-en una **tarjeta ancha** (una por fila en el móvil). Se verá en dos sitios:
+Cada tema de vocabulario («Comidas», «Transporte», «Familia»…) tendrá **una sola
+ilustración reutilizable**, que se verá en:
 
-- **Inicio:** 3 o 4 temas (el que sigues aprendiendo y los más recientes).
-- **Colecciones:** los 40, en secciones, con buscador.
+- **Aprende → «Sigue aprendiendo» y «Colecciones»**: tarjetas a **todo el ancho** en
+  el móvil (texto a la izquierda, ilustración a la derecha).
+- **Catálogo completo** (`/aprende/colecciones`): página aparte con búsqueda y una
+  sección por familia.
+- **Otras vistas** y escritorio: la misma pieza, en otro tamaño.
 
-En la tarjeta el **texto va a la izquierda** (título, barra de avance, «2 de 12
-estudiadas») y **la ilustración a la derecha**. La app pone el fondo, el degradado y
-el contraste; la ilustración solo aporta el motivo.
+La interfaz pone el fondo, el degradado y el contraste según el tema claro u oscuro. La
+ilustración solo aporta el motivo.
+
+## Dirección artística
+
+- **Pintura oriental contemporánea**, atmósfera cinematográfica, **tinta y acuarela**.
+- **Pinceladas orgánicas y texturas visibles** (papel, lavados, grano de pincel).
+- Tonos cálidos y sin saturar. Un acento de color como máximo; rojo sello `#A7352B` o
+  dorado `#D6AC69` si lo necesita.
+- Sin recargar: debe leerse bien a unos 100 px de alto.
 
 ## Sistema por capas
 
-1. **Motivo ilustrado** (lo que dibujas): sin fondo, sin marco, sin texto.
-2. **Fondo y contraste**: los controla la interfaz con los colores de Renshi, en claro
-   y en oscuro.
+1. **Motivo ilustrado** (lo que dibujas): sin fondo, sin marco.
+2. **Fondo, degradado y contraste**: los pone la interfaz, en claro y oscuro.
 3. **Validación** en claro y oscuro antes de aceptar cada pieza.
 4. **Variantes dobles** (una para claro y otra para oscuro) solo si una pieza de verdad
    no funciona sobre los dos fondos.
@@ -28,111 +39,123 @@ el contraste; la ilustración solo aporta el motivo.
 
 | Punto | Pedido |
 |---|---|
-| Lienzo | **600 × 420 px** (10:7), fondo **transparente** |
-| Composición | El motivo **pegado a la derecha**. La **mitad izquierda del lienzo puede quedar vacía o con una pincelada tenue**: la app la desvanece para dejar limpio el texto |
-| Zona segura | Nada importante a menos de 24 px del borde derecho, superior e inferior |
-| Texto en la imagen | **Ninguno** (ni hanzi suelto como rótulo, salvo en las piezas de caligrafía, donde el carácter es el motivo) |
-| Formato | **WebP con transparencia** (a todo color) o **SVG** (si es de un solo color, que use `currentColor` y así se recolorea solo en claro y oscuro) |
-| Peso | WebP **≤ 40 KB** por pieza; SVG **≤ 15 KB** |
-| Color | **Tonos medios.** Evita el negro puro y el blanco puro: la pieza debe verse tanto sobre papel claro (`#F5F1E8`) como sobre fondo oscuro (`#101416`) |
-| Estilo | Tinta y pincel con lavados cálidos, sin saturar. Una sola pincelada de acento (rojo sello `#A7352B` o dorado `#D6AC69`) como máximo |
-| Accesibilidad | Es decoración: el título de la tarjeta ya dice el tema. No debe haber información que solo exista en la imagen |
+| Formato principal | **WebP con transparencia.** SVG queda reservado para iconografía, no para estas ilustraciones |
+| Lienzo | **Cuadrado (1:1)** con fondo **transparente**. Una sola pieza sirve a todas las tarjetas |
+| Márgenes | **Márgenes de seguridad de al menos el 8 %** por los cuatro lados: la interfaz recorta y escala |
+| Anclaje | La interfaz **ancla la pieza a la derecha** y puede **desvanecer el borde izquierdo** (hasta ~20 % del lienzo) hacia el texto. No dejes nada esencial ahí |
+| Texto | **Nada incrustado**: ni letras, ni hanzi, ni elementos de la interfaz (barras, botones, marcos) |
+| Original | **Conserva el original en alta resolución** (≥ 2400 × 2400 px, con transparencia, en PNG, TIFF o PSD). No va al repositorio; nos entregas el WebP |
+| WebP de entrega | 960 × 960 px. Nosotros generamos de él las versiones que sirve la app |
+| Peso | Objetivo de optimización de **20 a 40 KB** en la versión que sirve la app (480 × 480). **Es un objetivo, no un límite que obligue a empobrecer la pieza**: si la calidad lo pide, avísanos y se ajusta |
+| Color | Tonos medios que se sostengan sobre papel claro (`#F5F1E8`) y sobre fondo oscuro (`#101416`). Evita el negro y el blanco puros en zonas grandes |
+| Accesibilidad | Es decoración: el título de la tarjeta ya dice el tema. Nada de información que solo exista en la imagen |
 
-Prueba rápida antes de entregar cada pieza: colócala sobre `#F5F1E8` y sobre `#101416`.
-Si se pierde en alguno de los dos, ajusta el tono medio o avísanos para hacer variante.
+Prueba rápida antes de entregar cada pieza: ponla sobre `#F5F1E8` y sobre `#101416`. Si
+se pierde en alguno, ajusta el tono medio o avísanos para valorar una variante.
 
-## Dos tipos de pieza
+## Tanda piloto: 3 piezas
 
-- **Escena (25 temas):** un objeto o escena reconocible con pincel.
-- **Caligrafía (14 temas):** los temas abstractos (tipos de palabra y funciones) no
-  tienen un objeto que dibujar; el motivo es **un carácter en pincel**, grande,
-  compuesto con alguna pincelada de tinta.
-- **Por decidir (1):** «Básico 3».
+Antes de cerrar la especificación definitiva se validan **tres piezas**, una por familia,
+que ponen a prueba cosas distintas:
 
-## Lista de temas
+| Pieza | Familia | Qué pone a prueba |
+|---|---|---|
+| **Comidas** (`comidas`) | Vida cotidiana | Un objeto sencillo (cuenco con vapor): legibilidad pequeña y textura del vapor |
+| **Viajes** (`viajes`) | Viajes y entorno | Paisaje cinematográfico con profundidad: comportamiento del degradado y del desvanecido |
+| **Familia** (`familia`) | Personas y relaciones | Figuras delicadas: contraste en oscuro y detalle fino a tamaño pequeño |
 
-Los nombres de archivo son una **propuesta**: se escribe el título sin tildes, en
-minúsculas y con guiones.
+Se prueban en `Sigue aprendiendo`, en las tarjetas de Colecciones y en el catálogo, en
+claro y oscuro, a 360, 390 y escritorio. Con el resultado se fijan las medidas y el peso
+definitivos y se pide el resto.
 
-### Situaciones (10) — escena
+## Las 6 familias y sus temas
+
+Las familias son las de `src/lib/collection-families.ts` (las del catálogo). El nombre de
+archivo es el título sin tildes, en minúsculas y con guiones: `lugar-y-direccion.webp`.
+
+Los **12 temas abstractos** (gramática y funciones) no tienen un objeto que dibujar y, como
+el arte **no puede llevar hanzi**, se quedan por ahora **sin ilustración propia**: mantienen
+el hanzi de siempre como respaldo. Son una decisión abierta (ver al final).
+
+### Vida cotidiana · 生 — 8 temas
 
 | Tema | Archivo | Motivo sugerido |
 |---|---|---|
+| Comidas | `comidas` | cuenco con vapor (**piloto**) |
+| Frutas | `frutas` | durazno o mandarina |
 | Comer fuera | `comer-fuera` | mesa con cuenco y palillos |
-| Compras | `compras` | bolsa o puesto de mercado |
-| Medio ambiente | `medio-ambiente` | hoja, montaña y río |
-| Salud y cuerpo | `salud-y-cuerpo` | silueta con corazón o manos |
-| Sociedad y cultura | `sociedad-y-cultura` | siluetas entre niebla |
-| Tecnología | `tecnologia` | teléfono o portátil |
-| Trabajo | `trabajo` | escritorio o maletín |
-| Transporte | `transporte` | autobús o metro |
-| Viajes | `viajes` | maleta y avión |
-| Vida diaria | `vida-diaria` | taza de té y ventana |
+| Compras | `compras` | puesto de mercado |
+| Ropa | `ropa` | prenda tradicional |
+| Hogar | `hogar` | casa tradicional o puerta |
+| Vida diaria | `vida-diaria` | taza de té junto a una ventana |
+| Salud y cuerpo | `salud-y-cuerpo` | manos o silueta con pulso |
 
-### Temas (15) — escena
+### Personas y relaciones · 人 — 5 temas con motivo
 
 | Tema | Archivo | Motivo sugerido |
 |---|---|---|
+| Familia | `familia` | siluetas de varias edades (**piloto**) |
+| Emociones | `emociones` | rostros sencillos o máscaras |
+| Sociedad y cultura | `sociedad-y-cultura` | siluetas entre niebla |
+| Profesiones | `profesiones` | herramientas de varios oficios |
+| Trabajo | `trabajo` | escritorio o maletín |
+
+### Viajes y entorno · 行 — 4 temas
+
+| Tema | Archivo | Motivo sugerido |
+|---|---|---|
+| Viajes | `viajes` | paisaje con camino o avión (**piloto**) |
+| Transporte | `transporte` | autobús o metro entre niebla |
+| Países y ciudades | `paises-y-ciudades` | mapa o línea de edificios |
+| Lugar y dirección | `lugar-y-direccion` | brújula o cruce de caminos |
+
+### Cultura y mundo · 世 — 8 temas
+
+| Tema | Archivo | Motivo sugerido |
+|---|---|---|
+| Cultura china | `cultura-china` | linterna o pagoda |
 | Animales | `animales` | panda o grulla |
 | Clima y estaciones | `clima-y-estaciones` | nube, sol y lluvia |
-| Colores | `colores` | pinceladas de varios colores (la excepción en la regla del acento) |
-| Comidas | `comidas` | cuenco con vapor |
-| Cultura china | `cultura-china` | linterna o pagoda |
 | Deportes | `deportes` | pelota o raqueta |
-| Emociones | `emociones` | rostros sencillos o máscaras |
 | Entretenimiento | `entretenimiento` | claqueta o instrumento |
-| Familia | `familia` | siluetas de varias edades |
-| Frutas | `frutas` | durazno o mandarina |
-| Hogar | `hogar` | casa tradicional o puerta |
-| Países y ciudades | `paises-y-ciudades` | mapa o línea de edificios |
-| Pictogramas | `pictogramas` | 日 月 山 en su forma antigua |
-| Profesiones | `profesiones` | herramientas de varios oficios |
-| Ropa | `ropa` | camisa o vestido tradicional |
+| Tecnología | `tecnologia` | teléfono o portátil |
+| Medio ambiente | `medio-ambiente` | hoja, montaña y río |
+| Pictogramas | `pictogramas` | 日 月 山 en su forma antigua (única excepción: aquí el carácter **es** el motivo; por la regla de «sin hanzi», pendiente de decidir) |
 
-### Tipo de palabra (10) — caligrafía
+### Conceptos fundamentales · 数 — 3 temas con motivo
 
-| Tema | Archivo | Carácter sugerido |
+| Tema | Archivo | Motivo sugerido |
 |---|---|---|
-| Adjetivos | `adjetivos` | 好 |
-| Adverbios | `adverbios` | 很 |
-| Clasificadores | `clasificadores` | 个 |
-| Lugar y dirección | `lugar-y-direccion` | 方 |
-| Números | `numeros` | 三 |
-| Palabras interrogativas | `palabras-interrogativas` | 问 |
-| Partículas y conectores | `particulas-y-conectores` | 的 |
-| Pronombres | `pronombres` | 我 |
-| Verbos | `verbos` | 动 |
-| Verbos modales | `verbos-modales` | 能 |
+| Números | `numeros` | ábaco con textura cálida |
+| Colores | `colores` | pinceladas de varios colores (la excepción a la regla del acento único) |
+| Tiempo | `tiempo` | reloj de sol o clepsidra |
 
-### Para qué sirve (4) — caligrafía
+### Lenguaje esencial · 语 — sin ilustración propia por ahora
 
-| Tema | Archivo | Carácter sugerido |
-|---|---|---|
-| Grado | `grado` | 最 |
-| Gustos y preferencias | `gustos-y-preferencias` | 喜 |
-| Opiniones y acuerdo | `opiniones-y-acuerdo` | 对 |
-| Tiempo | `tiempo` | 时 |
-
-### Otros (1) — por decidir
-
-| Tema | Archivo | Nota |
-|---|---|---|
-| Básico 3 | `basico-3` | Es una colección de nivel con 129 palabras, no un tema de vocabulario. Falta decidir si lleva arte |
+Adjetivos, Adverbios, Clasificadores, Palabras interrogativas, Partículas y conectores,
+Pronombres, Verbos, Verbos modales, Opiniones y acuerdo y Básico 3 (10 temas). Más
+**Grado** y **Gustos y preferencias** (de otras familias): 12 temas abstractos en total.
 
 Los niveles HSK, «Alta frecuencia 1000» y «Radicales más usados» no aparecen entre los
-temas del alumno y no necesitan arte por ahora.
+temas y no necesitan arte por ahora.
 
 ## Cómo entregar
 
-- Una carpeta con un archivo por tema, con el nombre de la tabla.
-- Empieza por la **tanda piloto de 5 piezas**: `comidas`, `compras`, `transporte`,
-  `palabras-interrogativas` (caligrafía) y `verbos` (caligrafía). Con esas validamos
-  estilo, peso y contraste en claro y oscuro antes de hacer el resto.
+- Una carpeta con un archivo por tema, con el nombre de las tablas.
+- Para cada pieza: el **WebP de 960 × 960** y, aparte, el original que conservas tú.
+- Empieza por las **3 piezas piloto**. No hagas el resto hasta que validemos la dirección.
 
 ## Decisiones abiertas (del equipo, no de quien dibuja)
 
-- **Cómo se enlaza cada imagen con su tema.** El nombre de archivo sale del título, y un
-  título puede cambiar o traducirse. Al implementarlo hay que decidir si el enlace va por
-  una clave estable guardada en la base.
-- **Si falta la imagen**, la tarjeta muestra el icono actual. El arte puede llegar tema
-  por tema sin dejar huecos.
+- **Los 12 temas abstractos.** Quedan con el hanzi de respaldo. Alternativa: una
+  ilustración metafórica sin texto (por ejemplo, para «Verbos», una figura en movimiento).
+  Se decide después del piloto.
+- **«Pictogramas».** Su motivo natural es un carácter antiguo. Con la regla de «sin hanzi
+  incrustado», o se acepta como excepción o se dibuja el objeto que representa.
+- **Ilustración por familia** (6 piezas de 660 × 440, para la cabecera de cada familia en el
+  catálogo): están previstas en `design/aprende/RECURSOS-PENDIENTES.md`, pero **no forman
+  parte de este piloto**.
+- **Cómo se enlaza cada imagen con su tema**: por un mapa en código, de título a archivo, con
+  una prueba que falla si un archivo no existe (`src/lib/theme-art.ts`). Si falta la
+  imagen, la tarjeta muestra el respaldo de hoy. Si algún día los docentes crean temas con
+  su propio arte, esto pasa a una columna de la base.

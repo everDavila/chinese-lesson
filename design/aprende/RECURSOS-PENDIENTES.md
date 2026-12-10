@@ -19,4 +19,4 @@ Dirección: las imágenes de «oportunidad artística» de Ever (pintura y tinta
 | Recurso | Propósito | Ubicación | Medidas | Claro / oscuro |
 |---|---|---|---|---|
 | `public/aprende/familias/essential.webp`, `daily`, `people`, `travel`, `world`, `concepts` (6) | Cabecera de cada familia en el catálogo y, más adelante, tarjeta en la portada | Panel de la familia, a la izquierda del título (hoy ficha de hanzi) | 660×440 px (3:2), WebP, ≤ 40 KB c/u | Un archivo; en oscuro baja el brillo con CSS (~0,85) |
-| Ilustración por colección (41, opcional) | Sustituir el hanzi repetido (字, 话) en la tarjeta de la portada | `CollectionCard` | 240×240 px, WebP transparente, ≤ 15 KB | Igual que las existentes |
+| Ilustración por colección (41, opcional) | Sustituir el hanzi repetido (字, 话) en la tarjeta de la portada | `CollectionCard` | Cuadrado 1:1, WebP transparente; **medidas, peso y dirección artística: ver `docs/BRIEF-ARTE-TEMAS.md`** (sustituye a «240×240, ≤ 15 KB»). Enlace: `src/lib/theme-art.ts` | Un solo archivo; la interfaz pone el fondo y el contraste |
