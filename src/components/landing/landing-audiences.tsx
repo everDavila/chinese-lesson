@@ -27,11 +27,11 @@ import type { LessonItem, NoteTerm } from "@/lib/lesson-types";
 import { studentLabels } from "@/lib/student-labels";
 import { cn } from "@/lib/utils";
 
-// Maqueta de la portada con dos públicos (2026-12-10, pedido de Ever tras el pivote al
-// alumno del 2026-12-08). Tres botones arriba cambian la portada entera: «Para estudiantes»
-// (por defecto, porque el alumno es el foco) y «Para profesores» (?para=profes, para poder
-// compartir el enlace). Reutiliza las piezas de la portada actual (landing.tsx) y suma
-// Juegos; el Laboratorio es el tercer botón (?para=lab). Es un piloto en /lab: la portada real no cambia hasta el GO.
+// Portada pública con tres públicos (2026-12-10, pedido de Ever tras el pivote al alumno del
+// 2026-12-08; nació como piloto en /lab/portada). Tres botones arriba cambian la portada
+// entera: «Para estudiantes» (por defecto, porque el alumno es el foco), «Para profesores»
+// (?para=profes) y «Laboratorio» (?para=lab); la URL sirve para compartir cada vista.
+// Reutiliza las piezas de landing.tsx y suma Juegos y el Laboratorio.
 
 type Audience = "students" | "teachers" | "lab";
 type Props = { item: LessonItem | null; noteTerms?: Record<string, NoteTerm> };

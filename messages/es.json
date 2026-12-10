@@ -872,7 +872,8 @@
         "title": "Portada para estudiantes y profesores",
         "summary": "Maqueta de la portada pública con tres botones arriba: Para estudiantes, Para profesores y Laboratorio. Cada uno cambia la página entera; la de estudiantes sale por defecto.",
         "history": {
-          "start": "Primera maqueta: la portada de estudiantes (aprende, practica, juega), la de profesores (la portada actual, con sus ventajas) y el Laboratorio como tercer botón. La portada real no cambia hasta el GO."
+          "start": "Primera maqueta: la portada de estudiantes (aprende, practica, juega), la de profesores (la portada actual, con sus ventajas) y el Laboratorio como tercer botón. La portada real no cambia hasta el GO.",
+          "real": "Pasa a ser la portada real (/): estudiantes por defecto, profesores y Laboratorio como botones; «Empieza a estudiar» lleva a la alfa cerrada (/alfa)."
         }
       }
     },

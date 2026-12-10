@@ -4,6 +4,10 @@
 > estado del producto o del contenido. Verifica las afirmaciones contra el
 > código y la base antes de actuar.
 
+- **Portada pública (2026-12-10):** `/` tiene tres botones que cambian la página entera:
+  estudiantes (por defecto), profesores y Laboratorio (`src/components/landing/landing-audiences.tsx`).
+  «Empieza a estudiar» lleva a `/alfa` (alfa cerrada, acceso por correo a renshi@davila.uno); `/login`
+  no deja crear cuenta. El tema sigue al del dispositivo.
 - **Producción:** https://renshi.davila.uno (el producto se llama Renshi, 认识;
   https://hanzi.davila.uno redirige ahí y https://davila-hanzi.vercel.app sigue),
   desde `master`. Última versión estable etiquetada: `estable-2026-10-12`.

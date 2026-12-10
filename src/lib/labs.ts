@@ -26,9 +26,11 @@ export type Lab = {
 const REGISTRY: Lab[] = [
   {
     slug: "portada",
+    usedIn: "/",
     ownNav: true,
     history: [
       { date: "2026-12-10", id: "start" },
+      { date: "2026-12-10", id: "real", implemented: true },
     ],
   },
   {

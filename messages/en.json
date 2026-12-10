@@ -872,7 +872,8 @@
         "title": "Landing page for students and teachers",
         "summary": "Mockup of the public landing page with three buttons on top: For students, For teachers and Lab. Each one changes the whole page; the students one is the default.",
         "history": {
-          "start": "First mockup: the students page (learn, practice, play), the teachers page (the current landing, with its advantages) and the Lab as a third button. The real landing page stays as is until approved."
+          "start": "First mockup: the students page (learn, practice, play), the teachers page (the current landing, with its advantages) and the Lab as a third button. The real landing page stays as is until approved.",
+          "real": "Becomes the real landing page (/): students by default, teachers and Lab as buttons; «Start studying» leads to the closed alpha (/alfa)."
         }
       }
     },

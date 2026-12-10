@@ -2016,3 +2016,9 @@ parte feo dentro de una cápsula). Pendiente en `CardBack` (`dense`); sin tocar 
 - Capturas: bitacora-capturas/2026-12-10/08-beta-cerrada-{light,dark}-{360,1280}.png.
 - **Alfa, no beta, y pública.** Ever: «no estamos en beta, diría alfa» (el espacio del alumno aún cambia de forma y casi nadie lo usa). La pantalla pasa a **`/alfa`**, pública y sin franja de laboratorio, con la cabecera de la portada; textos en su propio espacio `StudentAccess` y asunto «Quiero probar Renshi (alfa)». **La portada real ya enlaza ahí:** «Entrar a estudiar» (bloque 04) iba a `/login` y ahora va a `/alfa`; su texto dejaba de ser cierto («pueden crear una cuenta») y ahora dice que el acceso es por invitación. Probado con Playwright desde la portada real y desde la maqueta. Nota: tras navegar hay dos `h1` en el DOM, pero el segundo es la página anterior oculta que Next conserva; cargando `/alfa` directo hay uno.
 - Capturas: bitacora-capturas/2026-12-10/09-alfa-cerrada-{light,dark}-{360,1280}.png.
+
+## 2026-12-10 — La maqueta pasa a ser la portada real (rama `portada-real`)
+
+- **GO de Ever.** `/` deja la portada solo para profesoras y muestra la de tres públicos (`LandingAudiences`, movida de `components/lab` a `components/landing`). Las palabras del inicio (学生 / 老师) pasan a `src/lib/hero-words.ts`, compartido con `/lab/portada`, que queda como experimento «Implementado» (`usedIn: "/"`). El componente viejo `Landing` se borró; sus piezas siguen en `landing.tsx`.
+- **Verificado.** `tsc` y `eslint` limpios; en `/`, sin franja de laboratorio, los tres botones cambian el titular y la URL (Playwright, toque en móvil); `/lab/portada` muestra la franja «Ya forma parte de Renshi». Con sesión, `/` sigue llevando al inicio del alumno, de la docente o a `/admin` (código sin tocar; no lo probé con sesión).
+- Capturas: antes, bitacora-capturas/2026-12-10/01-antes-portada-actual-{light,dark}-{360,1280}.png; después, 10-despues-portada-real-… (mismo encuadre: página completa).
