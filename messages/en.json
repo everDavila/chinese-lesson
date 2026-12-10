@@ -525,6 +525,13 @@
     "tryPanda": "Try it",
     "tryPandaHint": "Type a made-up six-letter code: the panda follows the active box and reacts if the class doesn't exist.",
     "items": {
+      "arte-temas": {
+        "title": "Theme artwork",
+        "summary": "A wide card with the illustration on the right and the text on the left, in light and dark, for the 40 themes.",
+        "history": {
+          "start": "First mock-up: a one-column wide card (3 themes on Home, 40 in Collections with search), with placeholder art and compared with today's card. No database."
+        }
+      },
       "escritura": {
         "title": "Writing",
         "summary": "Students trace the character with a finger: tracing or from memory, with three tolerance levels.",

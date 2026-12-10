@@ -525,6 +525,13 @@
     "tryPanda": "Pruébalo",
     "tryPandaHint": "Escribe un código inventado de seis letras: el panda sigue la casilla activa y reacciona si la clase no existe.",
     "items": {
+      "arte-temas": {
+        "title": "Arte de los temas",
+        "summary": "Tarjeta ancha con la ilustración a la derecha y el texto a la izquierda, en claro y oscuro, para los 40 temas.",
+        "history": {
+          "start": "Primera maqueta: tarjeta ancha de una columna (3 temas en Inicio, 40 en Colecciones con buscador), con arte de relleno y comparada con la de hoy. Sin base de datos."
+        }
+      },
       "escritura": {
         "title": "Escritura",
         "summary": "El alumno traza el carácter con el dedo: calcando o de memoria, con tres niveles de tolerancia.",

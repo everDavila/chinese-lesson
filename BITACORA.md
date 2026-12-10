@@ -1870,3 +1870,12 @@ palabra vuelve al final).
 - **Riesgos:** `getStudentStats` mira solo los últimos 2000 eventos, así que «estudiadas» y las difíciles se truncan en cuentas muy activas (ya pasaba en Inicio); la racha usa las últimas 1000 sesiones.
 - **Capturas:** `bitacora-capturas/2026-12-09/perfil/` (`v2-*` por ancho, `v4-*` escritorio final, `ritmo30-*`, `diag-*`, `en-*`, `zh-*`).
 - **Estado:** commit local en `perfil-rediseno`, **sin push, sin PR, sin despliegue**.
+## 2026-12-09 — Arte de los temas: brief y maqueta de la tarjeta ancha
+
+- Decisión de Ever (a partir de una propuesta de tarjeta ancha con ilustración): Inicio muestra solo 3 o 4 temas y el resto va a Colecciones, con buscador; el arte va por capas (motivo ilustrado, fondo y contraste que pone la interfaz en claro y oscuro, variantes dobles solo si hace falta); Ever hace las ilustraciones; la accesibilidad se valida con auditorías.
+- Hecho (solo maqueta y brief, la app no cambia): `docs/BRIEF-ARTE-TEMAS.md` (lienzo, formato, peso, tonos, los 40 temas con motivo sugerido y tanda piloto de 5) y el piloto `/lab/arte-temas` (`theme-art-lab.tsx`): tarjeta ancha, texto a la izquierda y arte de relleno a la derecha que se desvanece hacia el texto, en claro, en oscuro y junto a una aproximación de la tarjeta de hoy.
+- Corrección sobre lo dicho antes: los 40 temas son 25 de escena, 14 de caligrafía (tipos de palabra y funciones) y 1 por decidir («Básico 3»), no «26 y 14».
+- Medido con `scripts/capturas-arte-temas.mjs` (píxeles reales bajo el texto, 360 px, arte de relleno): contraste del título 11,9:1 como peor caso y del texto secundario 5,73:1, ambos sobre el mínimo de 4,5:1 en claro y en oscuro. Una primera medición sobre toda la columna dio 4,3:1 en oscuro, pero contaba píxeles sin texto; se descartó.
+- Hallazgo de la maqueta: la flecha «→» de «Sigue aprendiendo» chocaba con el carácter del arte; se movió junto al rótulo.
+- Capturas: `bitacora-capturas/2026-12-09/arte-temas/propuesta-claro-360.png`, `propuesta-oscuro-360.png` y `hoy-360.png` (con arte de relleno; sin la franja de laboratorio).
+- Límites: el arte es de relleno (iconos de trazo fino y caracteres), así que el contraste real dependerá del dibujo final y habrá que repetir la medición con cada pieza. No probado en móvil real ni con lector de pantalla. El buscador de la maqueta es solo visual. «Hoy» es una aproximación de la tarjeta actual, no la tarjeta real. Sin implementar: cómo se enlaza cada imagen con su tema (por título es frágil) y el respaldo al icono actual.

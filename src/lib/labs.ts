@@ -48,6 +48,10 @@ const REGISTRY: Lab[] = [
     ],
   },
   {
+    slug: "arte-temas",
+    history: [{ date: "2026-12-09", id: "start" }],
+  },
+  {
     slug: "xiaomo",
     history: [
       { date: "2026-12-07", id: "start" },
