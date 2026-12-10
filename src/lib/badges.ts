@@ -4,7 +4,10 @@
 //     habilidad «reconocer», la misma cuenta de «Aprende»).
 //   · Constancia: por la mejor racha de días practicando (`Streak.best`); la mejor y no la
 //     actual, para que romper la racha no quite una insignia ya ganada.
-// Quedan fuera (necesitan guardar eventos de juego): habilidad e insignia dorada.
+//   · Habilidad: el sello de un episodio de un juego (hoy, «La radio: Familia»), al pasar sus
+//     nueve niveles (≥ 1 estrella cada uno). Sale de `game_level_results`.
+// Queda fuera la insignia dorada (maestría + juego sin errores).
+import { LEVEL_COUNT, passedCount, sealEarned, type LevelStars } from "./radio-levels.ts";
 
 export const STREAK_STEPS = [3, 7, 14, 30] as const;
 
@@ -19,7 +22,8 @@ export type MasteryBadge = {
   missing: number;
 };
 export type StreakBadge = { kind: "streak"; id: string; days: number; earned: boolean; /** Días que faltan según tu mejor racha. */ missing: number };
-export type Badge = MasteryBadge | StreakBadge;
+export type SkillBadge = { kind: "skill"; id: string; passed: number; total: number; earned: boolean };
+export type Badge = MasteryBadge | StreakBadge | SkillBadge;
 
 type ThemeCounts = { id: string; title: string; words: number; mastered: number };
 
@@ -35,6 +39,9 @@ export function masteryBadges(themes: readonly ThemeCounts[]): MasteryBadge[] {
 export function streakBadges(bestStreak: number): StreakBadge[] {
   return STREAK_STEPS.map((days) => ({ kind: "streak" as const, id: `streak-${days}`, days, earned: bestStreak >= days, missing: Math.max(0, days - bestStreak) }));
 }
+
+/** Sello de habilidad de La radio de Xiaomo, episodio Familia. */
+export const skillBadges = (radio: LevelStars): SkillBadge[] => [{ kind: "skill", id: "radio-familia", passed: passedCount(radio), total: LEVEL_COUNT, earned: sealEarned(radio) }];
 
 /** Cuántas insignias hay ganadas y cuántas existen. */
 export const tally = (badges: readonly Badge[]) => ({ earned: badges.filter((b) => b.earned).length, total: badges.length });

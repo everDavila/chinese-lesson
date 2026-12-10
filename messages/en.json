@@ -1420,6 +1420,75 @@
     "nextNone": "Start a topic in Practice and your next badge will show up here.",
     "back": "Games",
     "loadError": "We couldn't load your badges. Try again in a moment.",
-    "noPlayRepaso": "Games don't count as review: mastering happens in Practice."
+    "noPlayRepaso": "Games don't count as review: mastering happens in Practice.",
+    "path": {
+      "title": "Xiaomo's radio",
+      "episode": "Episode 1 · Family",
+      "intro": "Nine levels, from easier to harder. 1 star opens the next one; the other two are for replaying.",
+      "starsTotal": "★ {n} of 27",
+      "selected": "Level {n}",
+      "selectedStars": "Level {n} · {s} of 3 stars",
+      "play": "Play level {n}",
+      "improve": "Improve my stars",
+      "again": "Play again",
+      "missingLabel": "You need:",
+      "missingLevel": "one star in level {n} ({title}).",
+      "goLevel": "Go to level {n}",
+      "nodeOpen": "Level {n}, {title}, open",
+      "nodeStars": "Level {n}, {title}, {s} of 3 stars",
+      "nodeLocked": "Level {n}, {title}, locked",
+      "sealTitle": "Radio seal: Family",
+      "sealKicker": "Final seal",
+      "sealWhat": "This is the skill seal: you earn it by passing all nine levels. Family mastery is a different thing, earned in Practice.",
+      "sealMissing": "one star in each of the nine levels. You have {n}.",
+      "sealEarned": "You passed all nine levels! You have the radio seal: Family.",
+      "sealNode": "Final seal, {state}",
+      "sealStateEarned": "earned",
+      "sealStateLocked": "not earned",
+      "back": "Games",
+      "unavailable": "We couldn't load your stars, so only the first level shows as open. Try again in a moment.",
+      "levels": {
+        "1": {
+          "title": "With the character",
+          "what": "You see the character while it plays. Only very different tones (1st and 4th) and little static."
+        },
+        "2": {
+          "title": "All four tones",
+          "what": "You still see the character, now with all four tones."
+        },
+        "3": {
+          "title": "With static",
+          "what": "With the character, but the radio crackles more."
+        },
+        "4": {
+          "title": "Ear only",
+          "what": "The character is hidden: you draw what you hear. 1st and 4th tones."
+        },
+        "5": {
+          "title": "Ear only, four tones",
+          "what": "No character and all four tones."
+        },
+        "6": {
+          "title": "Heavy static",
+          "what": "No character and lots of static: time to sharpen your ear."
+        },
+        "7": {
+          "title": "Similar tones",
+          "what": "The pair that gets confused most: 2nd against 3rd."
+        },
+        "8": {
+          "title": "No safety net",
+          "what": "A single battery charge: the first miss ends the game."
+        },
+        "9": {
+          "title": "The recording",
+          "what": "Every character, unseen, with heavy static."
+        }
+      }
+    },
+    "skillTitle": "Skill",
+    "skillHint": "Earned by playing well: pass the levels of a game.",
+    "skillRadioFamily": "The radio: Family",
+    "levelsPassed": "{n} of {total} levels"
   }
 }

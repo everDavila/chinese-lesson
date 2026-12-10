@@ -8,11 +8,11 @@ import { startThemeHref } from "@/lib/practice-pick";
 import type { MasteryBadge } from "@/lib/badges";
 import type { ThemeIconName } from "@/lib/theme-icons";
 
-type Game = { key: "radio" | "cazador" | "ensambla"; href?: "/lab/la-radio" | "/lab/cazador-tonos"; cover?: string; state: "play" | "lab" | "soon" };
+type Game = { key: "radio" | "cazador" | "ensambla"; href?: "/juegos/radio" | "/lab/cazador-tonos"; cover?: string; state: "play" | "lab" | "soon" };
 
 // Juegos de la sección. «lab»: ya se juega, pero sigue en su página del laboratorio.
 const GAMES: Game[] = [
-  { key: "radio", href: "/lab/la-radio", cover: "/juegos/la-radio/portada.webp", state: "play" },
+  { key: "radio", href: "/juegos/radio", cover: "/juegos/la-radio/portada.webp", state: "play" },
   { key: "cazador", href: "/lab/cazador-tonos", state: "lab" },
   { key: "ensambla", state: "soon" },
 ];

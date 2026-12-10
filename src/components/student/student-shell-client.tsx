@@ -31,7 +31,7 @@ export function StudentShellClient({ name, dueCountPromise, children }: { name: 
   const pathname = usePathname();
   // Dentro de un ejercicio (con ?fuente o ?repaso) la barra inferior estorba: los ejercicios traen su propia barra de acciones abajo.
   const params = useSearchParams();
-  const inExercise = pathname === "/estudiante" && (params.has("fuente") || params.has("repaso"));
+  const inExercise = (pathname === "/estudiante" && (params.has("fuente") || params.has("repaso"))) || /^\/juegos\/radio\/\d/.test(pathname);
   // Cinco pestañas (el máximo cómodo en móvil). «Perfil» reúne lo que
   // antes colgaba del inicio: progreso, favoritas, datos. «Practicar» avisa con un
   // punto cuando hay repaso pendiente.

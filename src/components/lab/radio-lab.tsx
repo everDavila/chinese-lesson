@@ -2,16 +2,18 @@
 
 import Image from "next/image";
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
-import { Check, Volume2, VolumeX, X } from "lucide-react";
+import { ArrowLeft, Check, Star, Volume2, VolumeX, X } from "lucide-react";
+import { saveRadioResult } from "@/actions/games";
 import { Xiaomo, type XiaomoExpression } from "@/components/mascot";
 import { muteStore } from "@/components/student/ficha-estudio";
 import { Button } from "@/components/ui/button";
+import { Link } from "@/i18n/navigation";
+import { LEVEL_COUNT, starsFor, type RadioLevel, type Stars } from "@/lib/radio-levels";
 import { TonePad, type PadCompare } from "@/components/lab/radio-pad";
 import { playHeights, playSfx, playToneHeights, startStatic, cutStatic, stopSignal, stopStatic, unlockRadioAudio, vibrate } from "@/lib/radio-sound";
 import { chineseVoiceStore, speakChinese, stopChinese } from "@/lib/speech";
 import {
   captured,
-  CHARGES,
   HEAL_EVERY,
   hit,
   isComplete,
@@ -63,7 +65,10 @@ const MEANINGS_NOTE = "Significados en borrador, sin revisar.";
 
 const POSE: Record<string, XiaomoExpression> = { listening: "thinking", hit: "happy", retry: "confused", lost: "confused" };
 
-export function RadioLab({ items, message }: { items: HuntItem[]; message: MessageWord[] }) {
+/** Modo «camino»: un nivel de los nueve, con su dificultad, que guarda las estrellas al terminar. */
+export type RadioPathMode = { level: RadioLevel; title: string; what: string; bestStars: number; backHref: "/juegos/radio" };
+
+export function RadioLab({ items, message, path }: { items: HuntItem[]; message: MessageWord[]; path?: RadioPathMode }) {
   const [screen, setScreen] = useState<Screen>("intro");
   const [level, setLevel] = useState<Level>(1);
   const [game, setGame] = useState<Game>(() => newGame([]));
@@ -72,6 +77,7 @@ export function RadioLab({ items, message }: { items: HuntItem[]; message: Messa
   const [tap, setTap] = useState(false);
   const [run, setRun] = useState(0);
   const [note, setNote] = useState("");
+  const [earned, setEarned] = useState<{ stars: Stars; saved: boolean | null } | null>(null);
 
   const muted = useSyncExternalStore(muteStore.subscribe, muteStore.snapshot, muteStore.serverSnapshot);
   const hasVoice = useSyncExternalStore(chineseVoiceStore.subscribe, chineseVoiceStore.snapshot, chineseVoiceStore.serverSnapshot);
@@ -84,6 +90,10 @@ export function RadioLab({ items, message }: { items: HuntItem[]; message: Messa
   const playId = useRef(0);
 
   const item = game.order[game.index] as HuntItem | undefined;
+  // La dificultad: en el camino la fija el nivel; en el piloto del laboratorio, los dos niveles de siempre.
+  const showCharLevel = path ? path.level.showChar : level === 1;
+  const staticLevel = path ? path.level.staticIntensity : level;
+  const startCharges = path?.level.charges;
 
   const apply = (g: Game) => {
     gameRef.current = g;
@@ -140,9 +150,9 @@ export function RadioLab({ items, message }: { items: HuntItem[]; message: Messa
   };
 
   // Lo último de cada render, para que los efectos y temporizadores no lean valores viejos.
-  const latest = useRef({ say, judge, muted, level });
+  const latest = useRef({ say, judge, muted, level: staticLevel });
   useEffect(() => {
-    latest.current = { say, judge, muted, level };
+    latest.current = { say, judge, muted, level: staticLevel };
   });
 
   // Empieza cada fragmento: estática, la voz y, al terminar, se habilita el trazo.
@@ -229,7 +239,8 @@ export function RadioLab({ items, message }: { items: HuntItem[]; message: Messa
 
   const startGame = (order: HuntItem[]) => {
     unlockRadioAudio();
-    apply(newGame(order));
+    apply(newGame(order, startCharges));
+    setEarned(null);
     setRun((r) => r + 1);
     setScreen("round");
   };
@@ -240,6 +251,11 @@ export function RadioLab({ items, message }: { items: HuntItem[]; message: Messa
     const complete = isComplete(gameRef.current);
     if (!muted) playSfx(complete ? "win" : "dark");
     if (complete) vibrate([40, 60, 40]);
+    if (path) {
+      const stars = starsFor(gameRef.current);
+      setEarned({ stars, saved: null });
+      void saveRadioResult(path.level.n, stars).then((saved) => setEarned((e) => (e ? { ...e, saved } : e)));
+    }
     setScreen("end");
   };
 
@@ -265,6 +281,38 @@ export function RadioLab({ items, message }: { items: HuntItem[]; message: Messa
   };
 
   // ---------- Pantallas ----------
+
+  if (screen === "intro" && path) {
+    const l = path.level;
+    return (
+      <main className="mx-auto flex w-full max-w-md flex-1 flex-col gap-4 px-4 pt-2 pb-10">
+        <Link href={path.backHref} className="inline-flex min-h-11 items-center gap-1 self-start text-sm text-muted-foreground hover:text-foreground">
+          <ArrowLeft className="size-4" aria-hidden /> Camino
+        </Link>
+        <div className="flex flex-col gap-1">
+          <p className="text-xs font-semibold tracking-widest text-gold uppercase">Episodio 01 · Familia · Nivel {l.n} de {LEVEL_COUNT}</p>
+          <h1 className="font-hanzi text-3xl font-semibold">{path.title}</h1>
+        </div>
+        <p>{path.what}</p>
+        <p className="text-sm text-muted-foreground">
+          {l.charges === 1 ? "1 carga de batería: un fallo y se acaba" : `${l.charges} cargas de batería`} · {items.length * 2} fragmentos (cada carácter suena dos veces) · {l.showChar ? "con carácter" : "solo oído"}
+        </p>
+        <div className="rounded-xl border border-border bg-card p-3 text-sm">
+          <p className="font-medium">Estrellas</p>
+          <p className="text-muted-foreground">★ la mitad de los caracteres · ★★ la grabación completa · ★★★ completa y sin ningún fallo. Con 1 estrella abres el siguiente nivel.</p>
+          <p className="mt-1" aria-label={`Tu mejor marca: ${path.bestStars} de 3 estrellas`}>
+            {[1, 2, 3].map((i) => (
+              <Star key={i} aria-hidden className={cn("inline size-5", i <= path.bestStars ? "fill-gold text-gold" : "text-muted-foreground/50")} />
+            ))}
+          </p>
+        </div>
+        <Button className="h-12 w-full text-base" onClick={() => startGame(sequence(items, Math.random))}>
+          Encender la radio
+        </Button>
+        <p className="text-sm text-muted-foreground">Sube el volumen. {!muted ? null : "El sonido está silenciado en Renshi: se juega sin voz ni estática."}</p>
+      </main>
+    );
+  }
 
   if (screen === "intro") {
     return (
@@ -312,6 +360,56 @@ export function RadioLab({ items, message }: { items: HuntItem[]; message: Messa
         <p className="text-sm text-muted-foreground">
           Piloto: no guarda nada. Sube el volumen. {!muted ? null : "El sonido está silenciado en Renshi: se juega sin voz ni estática."}
         </p>
+      </main>
+    );
+  }
+
+  if (screen === "end" && path && earned) {
+    const got = captured(game);
+    const opened = revealedWords(message, got);
+    const complete = isComplete(game);
+    const lacking = message.length - opened;
+    const rematch = rematchOrder(game, Math.random);
+    const lastLevel = path.level.n >= LEVEL_COUNT;
+    const passed = earned.stars >= 1 || path.bestStars >= 1;
+    const headline = earned.stars === 3 ? "¡Perfecto!" : earned.stars === 2 ? "¡Casi perfecto!" : earned.stars === 1 ? "¡Casi!" : "Se te escapó la señal";
+    return (
+      <main className="mx-auto flex w-full max-w-md flex-1 flex-col gap-4 px-4 pt-4 pb-10">
+        <div className="flex flex-col gap-1 text-center">
+          <p className="text-xs font-semibold tracking-widest text-gold uppercase">Nivel {path.level.n} · {path.title}</p>
+          <h1 className="font-hanzi text-3xl font-semibold">{headline}</h1>
+        </div>
+        <p role="img" aria-label={`${earned.stars} de 3 estrellas`} className="flex items-end justify-center gap-2">
+          {[1, 2, 3].map((i) => (
+            <Star key={i} aria-hidden className={cn(i === 2 ? "size-20" : "size-14", i <= earned.stars ? "fill-gold text-gold" : "text-muted-foreground/50")} />
+          ))}
+        </p>
+        <div className="rounded-xl border border-border bg-card p-4">
+          <p>
+            {complete
+              ? earned.stars === 3
+                ? "Recuperaste toda la grabación sin un solo fallo."
+                : "Recuperaste toda la grabación, con algún fallo por el camino. Sin fallos, la 3.ª estrella."
+              : `Destapaste ${opened} de ${message.length} palabras. ${earned.stars === 0 ? "Con la mitad ya pasas de nivel." : "Te faltaron " + lacking + (lacking === 1 ? " palabra." : " palabras.")}`}
+          </p>
+          <p lang="zh-Hans" className="mt-2 font-hanzi text-2xl leading-tight text-balance">{messageView(message, got)}</p>
+        </div>
+        <p className="text-sm" aria-live="polite">
+          {earned.saved === null ? <span className="text-muted-foreground">Guardando tu marca…</span> : earned.saved ? (earned.stars >= 1 && !lastLevel && path.bestStars === 0 ? <b className="text-gold">Nivel {path.level.n + 1} abierto.</b> : <span className="text-muted-foreground">Marca guardada.</span>) : <span className="text-muted-foreground">No pudimos guardar tu marca. Puedes seguir jugando.</span>}
+        </p>
+        <div className="flex flex-col gap-2">
+          <Button className="h-12 w-full text-base" onClick={() => startGame(complete ? sequence(items, Math.random) : rematch)}>
+            {complete ? "Jugar otra vez" : <>Revancha: empieza por «<span lang="zh-Hans" className="font-hanzi">{rematch[0].hanzi}</span>»</>}
+          </Button>
+          <div className="grid grid-cols-2 gap-2">
+            <Link href="/juegos/radio" className="inline-flex h-11 items-center justify-center rounded-lg border border-border bg-background px-3 text-sm font-medium hover:bg-muted">Volver al camino</Link>
+            {passed && !lastLevel ? (
+              <Link href={`/juegos/radio/${path.level.n + 1}` as "/juegos/radio"} className="inline-flex h-11 items-center justify-center rounded-lg border border-border bg-background px-3 text-sm font-medium hover:bg-muted">Nivel {path.level.n + 1}</Link>
+            ) : (
+              <span className="inline-flex h-11 items-center justify-center rounded-lg border border-dashed border-border px-3 text-sm text-muted-foreground">{lastLevel ? "Último nivel" : "Siguiente: 1 estrella"}</span>
+            )}
+          </div>
+        </div>
       </main>
     );
   }
@@ -399,7 +497,7 @@ export function RadioLab({ items, message }: { items: HuntItem[]; message: Messa
 
   if (!item) return null;
   const revealed = feedback?.kind === "hit" || feedback?.kind === "lost";
-  const showChar = level === 1 || revealed || muted;
+  const showChar = showCharLevel || revealed || muted;
   const cmp = feedback?.compare ?? null;
   const pose: XiaomoExpression = feedback ? POSE[feedback.kind] : POSE.listening;
   const status = phase === "hearing" ? "Escucha…" : feedback ? feedback.text : note || (tap ? "Toca la silueta que oíste." : "Dibuja el tono: más arriba suena más agudo.");
@@ -409,8 +507,8 @@ export function RadioLab({ items, message }: { items: HuntItem[]; message: Messa
   return (
     <main className="mx-auto flex w-full max-w-md flex-1 flex-col gap-3 px-4 pt-2 pb-10">
       <div className="flex items-center justify-between gap-3">
-        <div role="img" aria-label={`${game.charges} de ${CHARGES} cargas de batería`} className="relative flex gap-[3px] rounded-[5px] border-[1.5px] border-foreground p-[3px] after:absolute after:top-[6px] after:-right-[5px] after:h-2 after:w-[3px] after:rounded-r-sm after:bg-foreground">
-          {Array.from({ length: CHARGES }, (_, i) => (
+        <div role="img" aria-label={`${game.charges} de ${game.maxCharges} cargas de batería`} className="relative flex gap-[3px] rounded-[5px] border-[1.5px] border-foreground p-[3px] after:absolute after:top-[6px] after:-right-[5px] after:h-2 after:w-[3px] after:rounded-r-sm after:bg-foreground">
+          {Array.from({ length: game.maxCharges }, (_, i) => (
             <i key={i} className={cn("h-3.5 w-3 rounded-sm border", i < game.charges ? "border-gold bg-gold" : "border-dashed border-border")} />
           ))}
         </div>

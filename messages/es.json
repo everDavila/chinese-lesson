@@ -1420,6 +1420,75 @@
     "nextNone": "Empieza un tema en Practicar y aquí verás tu siguiente insignia.",
     "back": "Juegos",
     "loadError": "No pudimos cargar tus insignias. Intenta de nuevo en un momento.",
-    "noPlayRepaso": "Los juegos no cuentan como repaso: dominar se logra en Practicar."
+    "noPlayRepaso": "Los juegos no cuentan como repaso: dominar se logra en Practicar.",
+    "path": {
+      "title": "La radio de Xiaomo",
+      "episode": "Episodio 1 · Familia",
+      "intro": "Nueve niveles, de más fácil a más difícil. Con 1 estrella abres el siguiente; las otras dos son para repetir.",
+      "starsTotal": "★ {n} de 27",
+      "selected": "Nivel {n}",
+      "selectedStars": "Nivel {n} · {s} de 3 estrellas",
+      "play": "Jugar nivel {n}",
+      "improve": "Mejorar mis estrellas",
+      "again": "Jugar otra vez",
+      "missingLabel": "Te falta:",
+      "missingLevel": "una estrella en el nivel {n} ({title}).",
+      "goLevel": "Ir al nivel {n}",
+      "nodeOpen": "Nivel {n}, {title}, abierto",
+      "nodeStars": "Nivel {n}, {title}, {s} de 3 estrellas",
+      "nodeLocked": "Nivel {n}, {title}, bloqueado",
+      "sealTitle": "Sello de la radio: Familia",
+      "sealKicker": "Sello final",
+      "sealWhat": "Es el sello de habilidad: se gana al pasar los nueve niveles. La maestría de Familia es otra cosa y se gana en Practicar.",
+      "sealMissing": "una estrella en cada uno de los nueve niveles. Llevas {n}.",
+      "sealEarned": "¡Pasaste los nueve niveles! Ya tienes el sello de la radio: Familia.",
+      "sealNode": "Sello final, {state}",
+      "sealStateEarned": "ganado",
+      "sealStateLocked": "sin ganar",
+      "back": "Juegos",
+      "unavailable": "No pudimos cargar tus estrellas, así que solo ves el primer nivel abierto. Intenta de nuevo en un momento.",
+      "levels": {
+        "1": {
+          "title": "Con carácter",
+          "what": "Ves el carácter mientras suena. Solo tonos muy distintos (1.º y 4.º) y poca estática."
+        },
+        "2": {
+          "title": "Los cuatro tonos",
+          "what": "Sigues viendo el carácter, ahora con los cuatro tonos."
+        },
+        "3": {
+          "title": "Con estática",
+          "what": "Con carácter, pero la radio suena con más estática."
+        },
+        "4": {
+          "title": "Solo oído",
+          "what": "El carácter se oculta: dibujas lo que oyes. Tonos 1.º y 4.º."
+        },
+        "5": {
+          "title": "Solo oído, cuatro tonos",
+          "what": "Sin carácter y con los cuatro tonos."
+        },
+        "6": {
+          "title": "Estática fuerte",
+          "what": "Sin carácter y con mucha estática: hay que afinar el oído."
+        },
+        "7": {
+          "title": "Tonos parecidos",
+          "what": "Los pares que más se confunden: 2.º contra 3.º."
+        },
+        "8": {
+          "title": "Sin red",
+          "what": "Una sola carga de batería: el primer fallo acaba la partida."
+        },
+        "9": {
+          "title": "La grabación",
+          "what": "Todos los caracteres, sin verlos y con estática fuerte."
+        }
+      }
+    },
+    "skillTitle": "Habilidad",
+    "skillHint": "Se ganan jugando bien: pasa los niveles de un juego.",
+    "skillRadioFamily": "La radio: Familia",
+    "levelsPassed": "{n} de {total} niveles"
   }
 }

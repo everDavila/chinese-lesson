@@ -32,7 +32,7 @@ async function Games({ params }: { params: PageProps<"/[locale]/juegos">["params
     (b) => {
       const next = nextBadge(b.mastery);
       const icon = next ? b.themes.get(next.id)?.icon : undefined;
-      return { ...tally([...b.mastery, ...b.streak]), next: next && icon ? { ...next, icon } : null };
+      return { ...tally([...b.mastery, ...b.streak, ...b.skill]), next: next && icon ? { ...next, icon } : null };
     },
     () => null,
   );

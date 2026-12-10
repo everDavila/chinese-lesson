@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { masteryBadges, nextBadge, streakBadges, tally } from "../../src/lib/badges.ts";
+import { masteryBadges, nextBadge, skillBadges, streakBadges, tally } from "../../src/lib/badges.ts";
 
 const themes = [
   { id: "a", title: "Familia", words: 4, mastered: 4 },
@@ -45,4 +45,12 @@ test("siguiente: la empezada más cercana a completarse; ninguna si no hay empez
 test("siguiente: a igual fracción gana la que tiene menos por dominar", () => {
   const b = masteryBadges([{ id: "p", title: "P", words: 10, mastered: 5 }, { id: "q", title: "Q", words: 4, mastered: 2 }]);
   assert.equal(nextBadge(b)?.id, "q");
+});
+
+test("habilidad: el sello de La radio se gana con los nueve niveles pasados", () => {
+  const nine = new Map(Array.from({ length: 9 }, (_, i) => [i + 1, 1] as const));
+  assert.deepEqual(skillBadges(new Map()).map((b) => [b.earned, b.passed, b.total]), [[false, 0, 9]]);
+  assert.equal(skillBadges(new Map([[1, 3], [2, 1]]))[0].passed, 2);
+  assert.equal(skillBadges(nine)[0].earned, true);
+  assert.deepEqual(tally(skillBadges(nine)), { earned: 1, total: 1 });
 });

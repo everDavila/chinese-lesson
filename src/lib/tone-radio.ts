@@ -121,7 +121,7 @@ export function sequence(items: readonly HuntItem[], random: () => number): Hunt
 }
 
 /** Los caracteres distintos de un conjunto de fragmentos, en el orden en que aparecen. */
-function distinct(items: readonly HuntItem[]): HuntItem[] {
+export function distinct(items: readonly HuntItem[]): HuntItem[] {
   const seen = new Set<string>();
   return items.filter((it) => !seen.has(it.hanzi) && !!seen.add(it.hanzi));
 }
@@ -154,10 +154,12 @@ export type Game = {
   results: (boolean | null)[];
   /** 0 primer intento, 1 reintento gratis ya usado. */
   attempt: 0 | 1;
+  /** Cargas con las que empezó (y tope al curarse): 3 salvo en los niveles sin red. */
+  maxCharges: number;
 };
 
-export function newGame(order: HuntItem[]): Game {
-  return { order, index: 0, charges: CHARGES, streak: 0, results: order.map(() => null), attempt: 0 };
+export function newGame(order: HuntItem[], charges: number = CHARGES): Game {
+  return { order, index: 0, charges, maxCharges: charges, streak: 0, results: order.map(() => null), attempt: 0 };
 }
 
 export type Step =
@@ -168,7 +170,7 @@ export type Step =
 export function hit(g: Game): Step {
   const streak = g.streak + 1;
   const completedStreak = streak % HEAL_EVERY === 0;
-  const healed = completedStreak && g.charges < CHARGES;
+  const healed = completedStreak && g.charges < g.maxCharges;
   const results = [...g.results];
   results[g.index] = true;
   return { kind: "hit", game: { ...g, streak, charges: healed ? g.charges + 1 : g.charges, results }, completedStreak, healed };

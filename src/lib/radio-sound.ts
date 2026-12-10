@@ -41,10 +41,10 @@ function noiseSource(c: AudioContext, seconds: number): AudioBufferSourceNode {
 // ---------- Estática de fondo ----------
 
 let staticNode: { source: AudioBufferSourceNode; gain: GainNode; c: AudioContext } | null = null;
-const STATIC_LEVEL = { 1: 0.06, 2: 0.11 } as const;
+const STATIC_LEVEL = { 1: 0.06, 2: 0.11, 3: 0.17 } as const;
 
-/** Enciende la estática (más fuerte en el nivel 2). Si ya suena, solo ajusta el volumen. */
-export function startStatic(level: 1 | 2) {
+/** Enciende la estática (1 leve, 2 media, 3 fuerte). Si ya suena, solo ajusta el volumen. */
+export function startStatic(level: 1 | 2 | 3) {
   const c = ctx();
   if (!c) return;
   const level0 = STATIC_LEVEL[level];

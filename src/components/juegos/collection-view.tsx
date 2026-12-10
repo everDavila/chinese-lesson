@@ -12,7 +12,7 @@ const card = "flex h-full flex-col items-center gap-2 rounded-2xl border border-
 
 export function CollectionView({ badges }: { badges: StudentBadges | null }) {
   const t = useTranslations("Games");
-  const count = badges ? tally([...badges.mastery, ...badges.streak]) : null;
+  const count = badges ? tally([...badges.mastery, ...badges.streak, ...badges.skill]) : null;
   // Ganadas primero; dentro de cada grupo, las más avanzadas antes. Las vacías van al final.
   const mastery = badges ? [...badges.mastery].sort((a, b) => Number(b.earned) - Number(a.earned) || b.mastered / b.words - a.mastered / a.words || a.title.localeCompare(b.title)) : [];
   return (
@@ -44,6 +44,25 @@ export function CollectionView({ badges }: { badges: StudentBadges | null }) {
               ))}
             </ul>
           </section>
+          {badges.skill.length > 0 && (
+            <section aria-labelledby="skill-title" className="flex flex-col gap-3">
+              <div>
+                <h2 id="skill-title" className="text-lg font-semibold">{t("skillTitle")}</h2>
+                <p className="text-sm text-muted-foreground">{t("skillHint")}</p>
+              </div>
+              <ul className={grid}>
+                {badges.skill.map((b) => (
+                  <li key={b.id}>
+                    <Link href="/juegos/radio" className={`${card} transition-colors hover:bg-muted`}>
+                      <Seal earned={b.earned} progress={b.passed / b.total}><span className="text-[28px]">家</span></Seal>
+                      <span className="font-medium">{t("skillRadioFamily")}</span>
+                      <span className="text-sm text-muted-foreground">{b.earned ? t("earned") : b.passed === 0 ? t("notStarted") : t("levelsPassed", { n: b.passed, total: b.total })}</span>
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          )}
           <section aria-labelledby="mastery-title" className="flex flex-col gap-3">
             <div>
               <h2 id="mastery-title" className="text-lg font-semibold">{t("masteryTitle")}</h2>
