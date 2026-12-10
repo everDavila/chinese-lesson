@@ -53,7 +53,7 @@
         },
         {
           "zh": "那是爱吗？",
-          "pinyin": "Nàshi ài ma?",
+          "pinyin": "Nà shi ài ma?",
           "es": "¿Eso es amor?",
           "en": "Is this love?",
           "origin": "open_data",
@@ -214,14 +214,14 @@
           "zh": "这本书一百元。",
           "es": "Este libro cuesta cien yuanes.",
           "en": "This book costs one hundred yuan.",
-          "pinyin": "Zhè běn shū yī bǎi yuán.",
+          "pinyin": "Zhè běn shū yì bǎi yuán.",
           "origin": "ai",
           "source": "project-draft",
           "license": null
         },
         {
           "zh": "我有一百块钱。",
-          "pinyin": "Wǒ yǒu yībǎi kuài qián.",
+          "pinyin": "Wǒ yǒu yìbǎi kuài qián.",
           "es": "Tengo cien yuanes.",
           "en": "I've got one hundred RMB.",
           "origin": "open_data",
@@ -245,7 +245,7 @@
       "sentences": [
         {
           "zh": "我工作了半年。",
-          "pinyin": "Wǒ gōngzuòle bàn nián.",
+          "pinyin": "Wǒ gōngzuò le bàn nián.",
           "es": "Trabajé medio año.",
           "en": "I worked for half a year.",
           "origin": "open_data",
@@ -298,12 +298,13 @@
           "license": null
         },
         {
-          "zh": "他每天吃两个包子。",
-          "pinyin": "Tā měitiān chī liǎng ge bāozi.",
-          "es": "Cada día come dos baozi.",
-          "en": "He eats two baozi every day.",
+          "zh": "他早上吃了两个包子。",
+          "pinyin": "Tā zǎoshang chī le liǎng ge bāozi.",
+          "es": "En la mañana se comió dos baozi.",
+          "en": "He had two steamed buns this morning.",
           "origin": "ai",
-          "source": "codex-editorial"
+          "source": "codex-editorial",
+          "license": null
         }
       ]
     },
@@ -399,7 +400,7 @@
         },
         {
           "zh": "他一边唱歌一边工作。",
-          "pinyin": "Tā yībiān chàng gē yībiān gōngzuò.",
+          "pinyin": "Tā yìbiān chàng gē yìbiān gōngzuò.",
           "es": "Él canta mientras trabaja.",
           "en": "He sang while working.",
           "origin": "open_data",
@@ -453,7 +454,7 @@
       "sentences": [
         {
           "zh": "不对。",
-          "pinyin": "Bù duì.",
+          "pinyin": "Bú duì.",
           "es": "Es incorrecto.",
           "en": "This is not true.",
           "origin": "open_data",
@@ -463,7 +464,7 @@
         },
         {
           "zh": "我不要。",
-          "pinyin": "Wǒ bù yào.",
+          "pinyin": "Wǒ bú yào.",
           "es": "No los quiero.",
           "en": "I don't want it.",
           "origin": "open_data",
@@ -473,7 +474,7 @@
         },
         {
           "zh": "不是吗？",
-          "pinyin": "Bùshìma?",
+          "pinyin": "Búshì ma?",
           "es": "¿No?",
           "en": "No?",
           "origin": "open_data",
@@ -540,12 +541,13 @@
           "license": "CC BY-SA 4.0"
         },
         {
-          "zh": "不要走！",
-          "pinyin": "Búyào zǒu!",
-          "es": "¡No te vayas!",
+          "zh": "不要去！",
+          "pinyin": "Búyào qù!",
+          "es": "¡No vayas!",
           "en": "Don't go!",
           "origin": "ai",
-          "source": "codex-editorial"
+          "source": "codex-editorial",
+          "license": null
         }
       ]
     },
@@ -576,7 +578,7 @@
         },
         {
           "zh": "你喜欢中国菜吗？",
-          "pinyin": "Nǐ xǐhuan Zhōngguócài ma?",
+          "pinyin": "Nǐ xǐhuan Zhōngguó cài ma?",
           "es": "¿Te gusta la comida china?",
           "en": "Do you like Chinese food?",
           "origin": "open_data",
@@ -1039,7 +1041,7 @@
         {
           "zh": "他到了吗？",
           "pinyin": "Tā dào le ma?",
-          "es": "¿Ha llegado?",
+          "es": "¿Ya llegó?",
           "en": "Has he arrived yet?",
           "origin": "open_data",
           "source": "tatoeba",
@@ -1107,7 +1109,7 @@
         },
         {
           "zh": "一个星期的第七天是星期日。",
-          "pinyin": "Yī gè xīngqī de dì qī tiān shì Xīngqīrì.",
+          "pinyin": "Yí gè xīngqī de dì qī tiān shì Xīngqīrì.",
           "es": "El séptimo día de la semana es el domingo.",
           "en": "The seventh day of the week is Sunday.",
           "origin": "open_data",
@@ -1180,7 +1182,7 @@
         },
         {
           "zh": "热一点水。",
-          "pinyin": "Rè yīdiǎn shuǐ.",
+          "pinyin": "Rè yìdiǎn shuǐ.",
           "es": "Calienta un poco de agua.",
           "en": "Warm up some water.",
           "origin": "open_data",
@@ -1217,7 +1219,7 @@
         },
         {
           "zh": "明天我在一家书店买书。",
-          "pinyin": "Míngtiān wǒ zài yījiā shūdiàn mǎi shū.",
+          "pinyin": "Míngtiān wǒ zài yìjiā shūdiàn mǎi shū.",
           "es": "Mañana estaré comprando libros en una librería.",
           "en": "Tomorrow I am going to the bookshop to buy books.",
           "origin": "open_data",
@@ -1304,7 +1306,7 @@
       "sentences": [
         {
           "zh": "我弟弟在看电视。",
-          "pinyin": "Wǒ dìdi zài kàndiànshì.",
+          "pinyin": "Wǒ dìdi zài kàn diànshì.",
           "es": "Mi hermano está viendo la televisión.",
           "en": "My brother is watching TV.",
           "origin": "open_data",
@@ -1340,7 +1342,7 @@
       "sentences": [
         {
           "zh": "我们去看电影吧！",
-          "pinyin": "Wǒmen qù kàn diànyǐngba!",
+          "pinyin": "Wǒmen qù kàn diànyǐng ba!",
           "es": "Vayamos al cine.",
           "en": "Let's go to the movies.",
           "origin": "open_data",
@@ -1556,16 +1558,6 @@
       "targetPinyin": "duì",
       "sentences": [
         {
-          "zh": "不对。",
-          "pinyin": "Bù duì.",
-          "es": "Es incorrecto.",
-          "en": "This is not true.",
-          "origin": "open_data",
-          "source": "tatoeba",
-          "license": "CC BY 2.0 FR",
-          "sourceSentenceId": 10555758
-        },
-        {
           "zh": "对！",
           "pinyin": "Duì!",
           "es": "¡Correcto!",
@@ -1588,6 +1580,16 @@
           "en": "Yes, it's mine.",
           "origin": "ai",
           "source": "codex-editorial"
+        },
+        {
+          "zh": "不对。",
+          "pinyin": "Bú duì.",
+          "es": "Es incorrecto.",
+          "en": "This is not true.",
+          "origin": "open_data",
+          "source": "tatoeba",
+          "license": "CC BY 2.0 FR",
+          "sourceSentenceId": 10555758
         }
       ]
     },
@@ -1714,7 +1716,7 @@
         },
         {
           "zh": "那是我儿子。",
-          "pinyin": "Nàshi wǒ érzi.",
+          "pinyin": "Nà shi wǒ érzi.",
           "es": "Ese es mi hijo.",
           "en": "This is my son.",
           "origin": "open_data",
@@ -1778,7 +1780,7 @@
       "sentences": [
         {
           "zh": "我会做饭。",
-          "pinyin": "Wǒhuì zuòfàn.",
+          "pinyin": "Wǒ huì zuòfàn.",
           "es": "Sé cocinar.",
           "en": "I can cook.",
           "origin": "open_data",
@@ -1968,7 +1970,7 @@
         },
         {
           "zh": "他们是分不开的。",
-          "pinyin": "Tāmen shì fēnbùkāi de.",
+          "pinyin": "Tāmen shì fēn bù kāi de.",
           "es": "Ellas son inseparables.",
           "en": "They are inseparable.",
           "origin": "open_data",
@@ -1995,7 +1997,7 @@
       "sentences": [
         {
           "zh": "再给我五分钟。",
-          "pinyin": "Zài gěi wǒ wǔfēnzhōng.",
+          "pinyin": "Zài gěi wǒ wǔ fēnzhōng.",
           "es": "Dame cinco minutos más.",
           "en": "Give me five more minutes.",
           "origin": "open_data",
@@ -2150,7 +2152,7 @@
         },
         {
           "zh": "你一个人吗？",
-          "pinyin": "Nǐ yīgèrén ma?",
+          "pinyin": "Nǐ yí gè rén ma?",
           "es": "¿Estás solo?",
           "en": "Are you alone?",
           "origin": "open_data",
@@ -2221,7 +2223,7 @@
         },
         {
           "zh": "那是公司的钱。",
-          "pinyin": "Nàshi gōngsī de qián.",
+          "pinyin": "Nà shi gōngsī de qián.",
           "es": "El dinero pertenece a la compañía.",
           "en": "That's company money.",
           "origin": "open_data",
@@ -2339,7 +2341,7 @@
         },
         {
           "zh": "它不会太贵的。",
-          "pinyin": "Tā bù huì tài guì de.",
+          "pinyin": "Tā bú huì tài guì de.",
           "es": "No costará mucho.",
           "en": "It won't cost much.",
           "origin": "open_data",
@@ -2377,7 +2379,7 @@
         {
           "zh": "我回国后很忙。",
           "pinyin": "Wǒ huíguó hòu hěn máng.",
-          "es": "He estado muy ocupado desde que regresé del extranjero.",
+          "es": "Desde que volví a mi país estoy muy ocupado.",
           "en": "I've been very busy since I returned from abroad.",
           "origin": "open_data",
           "source": "tatoeba",
@@ -2745,7 +2747,7 @@
       "sentences": [
         {
           "zh": "我在喝牛奶。",
-          "pinyin": "Wǒ zài hēniúnǎi.",
+          "pinyin": "Wǒ zài hē niúnǎi.",
           "es": "Estoy bebiendo leche.",
           "en": "I'm drinking milk.",
           "origin": "open_data",
@@ -2853,6 +2855,24 @@
       "targetPinyin": "hòu",
       "sentences": [
         {
+          "zh": "下课后我去你家。",
+          "pinyin": "Xià kè hòu wǒ qù nǐ jiā.",
+          "es": "Después de clase voy a tu casa.",
+          "en": "After class I'll go to your place.",
+          "origin": "ai",
+          "source": "codex-editorial",
+          "license": null
+        },
+        {
+          "zh": "三天后见。",
+          "pinyin": "Sān tiān hòu jiàn.",
+          "es": "Nos vemos en tres días.",
+          "en": "See you in three days.",
+          "origin": "ai",
+          "source": "codex-editorial",
+          "license": null
+        },
+        {
           "zh": "后天见。",
           "pinyin": "Hòutiān jiàn.",
           "es": "Nos vemos pasado mañana.",
@@ -2860,26 +2880,6 @@
           "origin": "open_data",
           "source": "gushi",
           "license": "CC BY-SA 4.0"
-        },
-        {
-          "zh": "后天来。",
-          "pinyin": "Hòutiān lái.",
-          "es": "Ven pasado mañana.",
-          "en": "Come the day after tomorrow.",
-          "origin": "open_data",
-          "source": "tatoeba",
-          "license": "CC BY 2.0 FR",
-          "sourceSentenceId": 764454
-        },
-        {
-          "zh": "请后天来吧。",
-          "pinyin": "Qǐng hòutiān lái ba.",
-          "es": "Venga pasado mañana por favor.",
-          "en": "Come the day after tomorrow.",
-          "origin": "open_data",
-          "source": "tatoeba",
-          "license": "CC BY 2.0 FR",
-          "sourceSentenceId": 351230
         }
       ]
     },
@@ -2889,33 +2889,32 @@
       "targetPinyin": "huí",
       "sentences": [
         {
-          "zh": "请回来。",
-          "pinyin": "Qǐng huílái.",
-          "es": "Da la vuelta, por favor.",
-          "en": "Turn back, please.",
-          "origin": "open_data",
-          "source": "gushi",
-          "license": "CC BY-SA 4.0"
+          "zh": "他回学校了。",
+          "pinyin": "Tā huí xuéxiào le.",
+          "es": "Volvió a la escuela.",
+          "en": "He went back to school.",
+          "origin": "ai",
+          "source": "codex-editorial",
+          "license": null
+        },
+        {
+          "zh": "你什么时候回中国？",
+          "pinyin": "Nǐ shénme shíhou huí Zhōngguó?",
+          "es": "¿Cuándo vuelves a China?",
+          "en": "When are you going back to China?",
+          "origin": "ai",
+          "source": "codex-editorial",
+          "license": null
         },
         {
           "zh": "我回来了！",
           "pinyin": "Wǒ huílai le!",
-          "es": "¡He vuelto!",
+          "es": "¡Ya volví!",
           "en": "I'm back.",
           "origin": "open_data",
           "source": "tatoeba",
           "license": "CC BY 2.0 FR",
           "sourceSentenceId": 10153684
-        },
-        {
-          "zh": "明天回来。",
-          "pinyin": "Míngtiān huílai.",
-          "es": "Vuelve mañana.",
-          "en": "Come again tomorrow.",
-          "origin": "open_data",
-          "source": "tatoeba",
-          "license": "CC BY 2.0 FR",
-          "sourceSentenceId": 1862329
         }
       ]
     },
@@ -2963,7 +2962,7 @@
       "sentences": [
         {
           "zh": "你坐火车去吗？",
-          "pinyin": "Nǐ zuòhuǒchē qù ma?",
+          "pinyin": "Nǐ zuò huǒchē qù ma?",
           "es": "¿Irás en tren?",
           "en": "Will you go by train?",
           "origin": "open_data",
@@ -2983,7 +2982,7 @@
         {
           "zh": "看！火车来了！",
           "pinyin": "Kàn! huǒchē lái le!",
-          "es": "¡Mira, ha llegado el tren!",
+          "es": "¡Mira, ya llegó el tren!",
           "en": "Look! The train has arrived!",
           "origin": "open_data",
           "source": "tatoeba",
@@ -3172,7 +3171,7 @@
         },
         {
           "zh": "明天见！",
-          "pinyin": "Míngtiānjiàn!",
+          "pinyin": "Míngtiān jiàn!",
           "es": "¡Hasta mañana!",
           "en": "See you tomorrow!",
           "origin": "open_data",
@@ -3452,7 +3451,7 @@
         },
         {
           "zh": "我觉得他不会来。",
-          "pinyin": "Wǒ juéde tā bù huì lái.",
+          "pinyin": "Wǒ juéde tā bú huì lái.",
           "es": "No pienso que venga.",
           "en": "I think he won't come.",
           "origin": "open_data",
@@ -3497,12 +3496,13 @@
           "sourceSentenceId": 472411
         },
         {
-          "zh": "请开门。",
-          "pinyin": "Qǐng kāi mén.",
-          "es": "Abre la puerta, por favor.",
-          "en": "Please open the door.",
+          "zh": "请开一下电脑。",
+          "pinyin": "Qǐng kāi yíxià diànnǎo.",
+          "es": "Enciende la computadora, por favor.",
+          "en": "Please turn on the computer.",
           "origin": "ai",
-          "source": "codex-editorial"
+          "source": "codex-editorial",
+          "license": null
         }
       ]
     },
@@ -3603,7 +3603,7 @@
         },
         {
           "zh": "我要看病。",
-          "pinyin": "Wǒyào kànbìng.",
+          "pinyin": "Wǒ yào kànbìng.",
           "es": "Me gustaría ver a un médico.",
           "en": "I'd like to see a doctor.",
           "origin": "open_data",
@@ -3647,7 +3647,7 @@
         {
           "zh": "我今天看见她了。",
           "pinyin": "Wǒ jīntiān kànjiàn tā le.",
-          "es": "La he visto hoy.",
+          "es": "Hoy la vi.",
           "en": "I saw them today.",
           "origin": "open_data",
           "source": "tatoeba",
@@ -3769,7 +3769,7 @@
       "sentences": [
         {
           "zh": "我有一百块钱。",
-          "pinyin": "Wǒ yǒu yībǎi kuài qián.",
+          "pinyin": "Wǒ yǒu yìbǎi kuài qián.",
           "es": "Tengo cien yuanes.",
           "en": "I've got one hundred RMB.",
           "origin": "open_data",
@@ -3812,7 +3812,7 @@
         },
         {
           "zh": "来一下！",
-          "pinyin": "Lái yīxià!",
+          "pinyin": "Lái yíxià!",
           "es": "¡Ven aquí!",
           "en": "Come here.",
           "origin": "open_data",
@@ -3823,7 +3823,7 @@
         {
           "zh": "她来了！",
           "pinyin": "Tā lái le!",
-          "es": "¡Ha venido!",
+          "es": "¡Ya vino!",
           "en": "She came!",
           "origin": "open_data",
           "source": "tatoeba",
@@ -3946,23 +3946,22 @@
       "targetPinyin": "lǐ",
       "sentences": [
         {
-          "zh": "看那里。",
-          "pinyin": "Kàn nàlǐ.",
-          "es": "Mira allí.",
-          "en": "Look there.",
-          "origin": "open_data",
-          "source": "gushi",
-          "license": "CC BY-SA 4.0"
+          "zh": "学校里有很多人。",
+          "pinyin": "Xuéxiào lǐ yǒu hěn duō rén.",
+          "es": "En la escuela hay mucha gente.",
+          "en": "There are a lot of people at school.",
+          "origin": "ai",
+          "source": "codex-editorial",
+          "license": null
         },
         {
-          "zh": "哪里？",
-          "pinyin": "Nǎlǐ?",
-          "es": "¿Dónde?",
-          "en": "Where?",
-          "origin": "open_data",
-          "source": "tatoeba",
-          "license": "CC BY 2.0 FR",
-          "sourceSentenceId": 5214237
+          "zh": "书里有一个字我不认识。",
+          "pinyin": "Shū lǐ yǒu yí ge zì wǒ bú rènshi.",
+          "es": "En el libro hay un carácter que no conozco.",
+          "en": "There's a character in the book I don't know.",
+          "origin": "ai",
+          "source": "codex-editorial",
+          "license": null
         },
         {
           "zh": "你在哪里？",
@@ -4161,7 +4160,7 @@
       "sentences": [
         {
           "zh": "我去买！",
-          "pinyin": "Wǒqù mǎi!",
+          "pinyin": "Wǒ qù mǎi!",
           "es": "¡Me voy de compras!",
           "en": "I'm going shopping.",
           "origin": "open_data",
@@ -4197,7 +4196,7 @@
       "sentences": [
         {
           "zh": "我不会卖的。",
-          "pinyin": "Wǒ bù huì mài de.",
+          "pinyin": "Wǒ bú huì mài de.",
           "es": "Yo no vendo.",
           "en": "I'm not going to sell it.",
           "origin": "open_data",
@@ -4633,7 +4632,7 @@
         },
         {
           "zh": "明天见！",
-          "pinyin": "Míngtiānjiàn!",
+          "pinyin": "Míngtiān jiàn!",
           "es": "¡Hasta mañana!",
           "en": "See you tomorrow!",
           "origin": "open_data",
@@ -4717,7 +4716,7 @@
         },
         {
           "zh": "哪一个？",
-          "pinyin": "Nǎyīge?",
+          "pinyin": "Nǎ yí ge?",
           "es": "¿Cuál de ellos?",
           "en": "Which one?",
           "origin": "open_data",
@@ -4752,7 +4751,7 @@
         },
         {
           "zh": "哪个是我的？",
-          "pinyin": "Nǎge shì wǒde?",
+          "pinyin": "Nǎge shì wǒ de?",
           "es": "¿Cuál es el mío?",
           "en": "Which is mine?",
           "origin": "open_data",
@@ -4892,7 +4891,7 @@
         },
         {
           "zh": "那是爱吗？",
-          "pinyin": "Nàshi ài ma?",
+          "pinyin": "Nà shi ài ma?",
           "es": "¿Eso es amor?",
           "en": "Is this love?",
           "origin": "open_data",
@@ -4961,7 +4960,7 @@
         },
         {
           "zh": "不要吃那个！",
-          "pinyin": "Bù yào chī nàge!",
+          "pinyin": "Bú yào chī nàge!",
           "es": "¡No coma eso!",
           "en": "Don't eat that!",
           "origin": "open_data",
@@ -5032,7 +5031,7 @@
         {
           "zh": "他去那儿了吗？",
           "pinyin": "Tā qù nàr le ma?",
-          "es": "¿Ha ido allí?",
+          "es": "¿Fue allá?",
           "en": "Did he go there?",
           "origin": "open_data",
           "source": "tatoeba",
@@ -5101,7 +5100,7 @@
         },
         {
           "zh": "我不是男人！",
-          "pinyin": "Wǒ bù shì nánrén!",
+          "pinyin": "Wǒ bú shì nánrén!",
           "es": "¡No soy un hombre!",
           "en": "I'm not a man!",
           "origin": "open_data",
@@ -5138,7 +5137,7 @@
         },
         {
           "zh": "不，那不是我的新男朋友。",
-          "pinyin": "Bù, nà bù shì wǒ de xīn nánpéngyou.",
+          "pinyin": "Bù, nà bú shì wǒ de xīn nánpéngyou.",
           "es": "No, no es mi nuevo novio.",
           "en": "No, he's not my new boyfriend.",
           "origin": "open_data",
@@ -5272,15 +5271,6 @@
       "targetPinyin": "nǐ hǎo",
       "sentences": [
         {
-          "zh": "我会给点你好东西。",
-          "pinyin": "Wǒhuì gěi diǎn nǐhǎo dōngxī.",
-          "es": "Te conseguiré algo bonito.",
-          "en": "I'll get you something nice.",
-          "origin": "open_data",
-          "source": "gushi",
-          "license": "CC BY-SA 4.0"
-        },
-        {
           "zh": "你好！",
           "pinyin": "Nǐhǎo!",
           "es": "¡Hola!",
@@ -5289,6 +5279,15 @@
           "source": "tatoeba",
           "license": "CC BY 2.0 FR",
           "sourceSentenceId": 4869782
+        },
+        {
+          "zh": "老师，你好！",
+          "pinyin": "Lǎoshī, nǐ hǎo!",
+          "es": "¡Hola, profesor!",
+          "en": "Hello, teacher!",
+          "origin": "ai",
+          "source": "codex-editorial",
+          "license": null
         },
         {
           "zh": "你好吗？",
@@ -5365,7 +5364,7 @@
         },
         {
           "zh": "这是在两千年。",
-          "pinyin": "Zhè shì zài liǎngqiānnián.",
+          "pinyin": "Zhè shì zài liǎngqiān nián.",
           "es": "Fue en el año dos mil.",
           "en": "This was in year two thousand.",
           "origin": "open_data",
@@ -5418,7 +5417,7 @@
       "sentences": [
         {
           "zh": "我在喝牛奶。",
-          "pinyin": "Wǒ zài hēniúnǎi.",
+          "pinyin": "Wǒ zài hē niúnǎi.",
           "es": "Estoy bebiendo leche.",
           "en": "I'm drinking milk.",
           "origin": "open_data",
@@ -5427,7 +5426,7 @@
         },
         {
           "zh": "给我多一点牛奶！",
-          "pinyin": "Gěi wǒ duō yīdiǎn niúnǎi!",
+          "pinyin": "Gěi wǒ duō yìdiǎn niúnǎi!",
           "es": "¡Dame más leche!",
           "en": "Give me more milk!",
           "origin": "open_data",
@@ -5581,12 +5580,13 @@
           "license": null
         },
         {
-          "zh": "这位女士是我的老师。",
-          "pinyin": "Zhè wèi nǚshì shì wǒ de lǎoshī.",
-          "es": "Esta señora es mi profesora.",
-          "en": "This lady is my teacher.",
+          "zh": "女士们，你们好！",
+          "pinyin": "Nǚshìmen, nǐmen hǎo!",
+          "es": "¡Hola, señoras!",
+          "en": "Hello, ladies!",
           "origin": "ai",
-          "source": "codex-editorial"
+          "source": "codex-editorial",
+          "license": null
         }
       ]
     },
@@ -5823,7 +5823,7 @@
         },
         {
           "zh": "这是在两千年。",
-          "pinyin": "Zhè shì zài liǎngqiānnián.",
+          "pinyin": "Zhè shì zài liǎngqiān nián.",
           "es": "Fue en el año dos mil.",
           "en": "This was in year two thousand.",
           "origin": "open_data",
@@ -6004,7 +6004,7 @@
         },
         {
           "zh": "我去买！",
-          "pinyin": "Wǒqù mǎi!",
+          "pinyin": "Wǒ qù mǎi!",
           "es": "¡Me voy de compras!",
           "en": "I'm going shopping.",
           "origin": "open_data",
@@ -6050,12 +6050,13 @@
           "sourceSentenceId": 336618
         },
         {
-          "zh": "我去年去了北京。",
-          "pinyin": "Wǒ qùnián qù le Běijīng.",
-          "es": "El año pasado fui a Pekín.",
-          "en": "I went to Beijing last year.",
+          "zh": "我去年去了中国。",
+          "pinyin": "Wǒ qùnián qù le Zhōngguó.",
+          "es": "El año pasado fui a China.",
+          "en": "I went to China last year.",
           "origin": "ai",
-          "source": "codex-editorial"
+          "source": "codex-editorial",
+          "license": null
         }
       ]
     },
@@ -6076,7 +6077,7 @@
         },
         {
           "zh": "热一点水。",
-          "pinyin": "Rè yīdiǎn shuǐ.",
+          "pinyin": "Rè yìdiǎn shuǐ.",
           "es": "Calienta un poco de agua.",
           "en": "Warm up some water.",
           "origin": "open_data",
@@ -6123,7 +6124,7 @@
         },
         {
           "zh": "我不是男人！",
-          "pinyin": "Wǒ bù shì nánrén!",
+          "pinyin": "Wǒ bú shì nánrén!",
           "es": "¡No soy un hombre!",
           "en": "I'm not a man!",
           "origin": "open_data",
@@ -6192,14 +6193,13 @@
           "source": "codex-editorial"
         },
         {
-          "zh": "他回日本了。",
-          "pinyin": "Tā huí Rìběn le.",
-          "es": "Volvió a Japón.",
-          "en": "He went back to Japan.",
-          "origin": "open_data",
-          "source": "tatoeba",
-          "license": "CC BY 2.0 FR",
-          "sourceSentenceId": 3149499
+          "zh": "六月一日是星期几？",
+          "pinyin": "Liù yuè yī rì shì xīngqī jǐ?",
+          "es": "¿Qué día de la semana es el 1 de junio?",
+          "en": "What day of the week is June 1st?",
+          "origin": "ai",
+          "source": "codex-editorial",
+          "license": null
         }
       ]
     },
@@ -6343,7 +6343,7 @@
         },
         {
           "zh": "你什么时候上班？",
-          "pinyin": "Nǐ shén me shíhou shàngbān?",
+          "pinyin": "Nǐ shénme shíhou shàngbān?",
           "es": "¿Cuándo trabajas?",
           "en": "When do you work?",
           "origin": "open_data",
@@ -6394,7 +6394,7 @@
       "sentences": [
         {
           "zh": "昨天上午下大雨。",
-          "pinyin": "Zuótiānshàngwǔ xià dàyǔ.",
+          "pinyin": "Zuótiān shàngwǔ xià dàyǔ.",
           "es": "Ayer por la mañana llovió fuerte.",
           "en": "It rained hard yesterday morning.",
           "origin": "open_data",
@@ -6403,8 +6403,8 @@
         },
         {
           "zh": "下了一个上午的大雨。",
-          "pinyin": "Xià le yī gè shàngwǔ de dàyǔ.",
-          "es": "Ha llovido fuerte durante toda la mañana.",
+          "pinyin": "Xià le yí gè shàngwǔ de dàyǔ.",
+          "es": "Llovió fuerte toda la mañana.",
           "en": "It rained hard during the morning.",
           "origin": "open_data",
           "source": "tatoeba",
@@ -6636,7 +6636,7 @@
       "sentences": [
         {
           "zh": "什么时候回家？",
-          "pinyin": "Shénmeshíhou huíjiā?",
+          "pinyin": "Shénme shíhou huíjiā?",
           "es": "¿Cuándo vas a casa?",
           "en": "When are you going home?",
           "origin": "open_data",
@@ -6646,7 +6646,7 @@
         },
         {
           "zh": "她什么时候到家？",
-          "pinyin": "Tā shénmeshíhou dàojiā?",
+          "pinyin": "Tā shénme shíhou dàojiā?",
           "es": "¿Cuándo va a llegar a casa?",
           "en": "When will she get home?",
           "origin": "open_data",
@@ -6863,7 +6863,7 @@
         },
         {
           "zh": "明天我在一家书店买书。",
-          "pinyin": "Míngtiān wǒ zài yījiā shūdiàn mǎi shū.",
+          "pinyin": "Míngtiān wǒ zài yìjiā shūdiàn mǎi shū.",
           "es": "Mañana estaré comprando libros en una librería.",
           "en": "Tomorrow I am going to the bookshop to buy books.",
           "origin": "open_data",
@@ -7017,7 +7017,7 @@
         },
         {
           "zh": "他不睡觉。",
-          "pinyin": "Tā bù shuìjiào.",
+          "pinyin": "Tā bú shuìjiào.",
           "es": "No duerme.",
           "en": "He doesn't sleep.",
           "origin": "open_data",
@@ -7187,8 +7187,8 @@
         },
         {
           "zh": "他怎么了？",
-          "pinyin": "Tā zěnmele?",
-          "es": "¿Qué le ha pasado?",
+          "pinyin": "Tā zěnme le?",
+          "es": "¿Qué le pasó?",
           "en": "What happened to him?",
           "origin": "open_data",
           "source": "tatoeba",
@@ -7262,7 +7262,7 @@
         {
           "zh": "她来了！",
           "pinyin": "Tā lái le!",
-          "es": "¡Ha venido!",
+          "es": "¡Ya vino!",
           "en": "She came!",
           "origin": "open_data",
           "source": "tatoeba",
@@ -7378,7 +7378,7 @@
         },
         {
           "zh": "她们不是中国人。",
-          "pinyin": "Tāmen bù shì Zhōngguórén.",
+          "pinyin": "Tāmen bú shì Zhōngguórén.",
           "es": "No son chinas.",
           "en": "They're not Chinese.",
           "origin": "open_data",
@@ -7395,7 +7395,7 @@
       "sentences": [
         {
           "zh": "我太高兴了。",
-          "pinyin": "Wǒ tàigāoxìng le.",
+          "pinyin": "Wǒ tài gāoxìng le.",
           "es": "Estoy tan contento.",
           "en": "I'm so happy.",
           "origin": "open_data",
@@ -7551,7 +7551,7 @@
         {
           "zh": "听见你说的了。",
           "pinyin": "Tīngjiàn nǐ shuō de le.",
-          "es": "Te he oído.",
+          "es": "Te oí.",
           "en": "I heard you.",
           "origin": "open_data",
           "source": "tatoeba",
@@ -7751,7 +7751,7 @@
         {
           "zh": "你吃晚饭了吗？",
           "pinyin": "Nǐ chī wǎnfàn le ma?",
-          "es": "¿Has cenado ya?",
+          "es": "¿Ya cenaste?",
           "en": "Have you eaten dinner yet?",
           "origin": "open_data",
           "source": "tatoeba",
@@ -7761,7 +7761,7 @@
         {
           "zh": "你还没有吃晚饭？",
           "pinyin": "Nǐ hái méiyǒu chī wǎnfàn?",
-          "es": "¿Todavía no has cenado?",
+          "es": "¿Todavía no cenaste?",
           "en": "Haven't you had your dinner?",
           "origin": "open_data",
           "source": "tatoeba",
@@ -8003,7 +8003,7 @@
       "sentences": [
         {
           "zh": "再给我五分钟。",
-          "pinyin": "Zài gěi wǒ wǔfēnzhōng.",
+          "pinyin": "Zài gěi wǒ wǔ fēnzhōng.",
           "es": "Dame cinco minutos más.",
           "en": "Give me five more minutes.",
           "origin": "open_data",
@@ -8049,7 +8049,7 @@
         {
           "zh": "还没有吃午饭吗？",
           "pinyin": "Hái méiyǒu chī wǔfàn ma?",
-          "es": "¿Todavía no has comido?",
+          "es": "¿Todavía no almorzaste?",
           "en": "Haven't you eaten lunch yet?",
           "origin": "open_data",
           "source": "tatoeba",
@@ -8122,7 +8122,7 @@
         },
         {
           "zh": "来一下！",
-          "pinyin": "Lái yīxià!",
+          "pinyin": "Lái yíxià!",
           "es": "¡Ven aquí!",
           "en": "Come here.",
           "origin": "open_data",
@@ -8132,7 +8132,7 @@
         },
         {
           "zh": "下星期见。",
-          "pinyin": "Xiàxīngqī jiàn.",
+          "pinyin": "Xià xīngqī jiàn.",
           "es": "Te veo la próxima semana.",
           "en": "See you next week!",
           "origin": "open_data",
@@ -8471,7 +8471,7 @@
       "sentences": [
         {
           "zh": "她睡了几小时。",
-          "pinyin": "Tā shuì le jǐxiǎoshí.",
+          "pinyin": "Tā shuì le jǐ xiǎoshí.",
           "es": "Durmió unas cuantas horas.",
           "en": "She slept for a few hours.",
           "origin": "open_data",
@@ -8592,9 +8592,9 @@
         },
         {
           "zh": "我有一些书。",
-          "pinyin": "Wǒ yǒuyīxiē shū.",
-          "es": "Tengo pocos libros.",
-          "en": "I have few books.",
+          "pinyin": "Wǒ yǒu yìxiē shū.",
+          "es": "Tengo algunos libros.",
+          "en": "I have some books.",
           "origin": "open_data",
           "source": "tatoeba",
           "license": "CC BY 2.0 FR",
@@ -8728,7 +8728,7 @@
         },
         {
           "zh": "下星期见。",
-          "pinyin": "Xiàxīngqī jiàn.",
+          "pinyin": "Xià xīngqī jiàn.",
           "es": "Te veo la próxima semana.",
           "en": "See you next week!",
           "origin": "open_data",
@@ -8774,7 +8774,7 @@
         },
         {
           "zh": "一个星期的第七天是星期日。",
-          "pinyin": "Yī gè xīngqī de dì qī tiān shì Xīngqīrì.",
+          "pinyin": "Yí gè xīngqī de dì qī tiān shì Xīngqīrì.",
           "es": "El séptimo día de la semana es el domingo.",
           "en": "The seventh day of the week is Sunday.",
           "origin": "open_data",
@@ -8936,7 +8936,7 @@
       "sentences": [
         {
           "zh": "好好学习。",
-          "pinyin": "Hǎohǎoxuéxí.",
+          "pinyin": "Hǎohǎo xuéxí.",
           "es": "Estudia duro.",
           "en": "Study hard.",
           "origin": "open_data",
@@ -9008,7 +9008,7 @@
       "sentences": [
         {
           "zh": "不下雪了。",
-          "pinyin": "Bù xiàxuě le.",
+          "pinyin": "Bú xiàxuě le.",
           "es": "Ya no nieva.",
           "en": "It isn't snowing.",
           "origin": "open_data",
@@ -9054,7 +9054,7 @@
         },
         {
           "zh": "我不要。",
-          "pinyin": "Wǒ bù yào.",
+          "pinyin": "Wǒ bú yào.",
           "es": "No los quiero.",
           "en": "I don't want it.",
           "origin": "open_data",
@@ -9127,7 +9127,7 @@
         },
         {
           "zh": "哪一个？",
-          "pinyin": "Nǎyīge?",
+          "pinyin": "Nǎ yí ge?",
           "es": "¿Cuál de ellos?",
           "en": "Which one?",
           "origin": "open_data",
@@ -9137,7 +9137,7 @@
         },
         {
           "zh": "来一下！",
-          "pinyin": "Lái yīxià!",
+          "pinyin": "Lái yíxià!",
           "es": "¡Ven aquí!",
           "en": "Come here.",
           "origin": "open_data",
@@ -9228,7 +9228,7 @@
       "sentences": [
         {
           "zh": "这是医院。",
-          "pinyin": "Zhèshì yīyuàn.",
+          "pinyin": "Zhè shì yīyuàn.",
           "es": "Este es un hospital.",
           "en": "This is a hospital.",
           "origin": "open_data",
@@ -9246,7 +9246,7 @@
         },
         {
           "zh": "我去了医院。",
-          "pinyin": "Wǒqù le yīyuàn.",
+          "pinyin": "Wǒ qù le yīyuàn.",
           "es": "Fui al hospital.",
           "en": "I went to the hospital.",
           "origin": "open_data",
@@ -9313,12 +9313,13 @@
           "license": null
         },
         {
-          "zh": "请等一下。",
-          "pinyin": "Qǐng děng yíxià.",
-          "es": "Espera un momento, por favor.",
-          "en": "Please wait a moment.",
+          "zh": "请看一下。",
+          "pinyin": "Qǐng kàn yíxià.",
+          "es": "Échale un vistazo, por favor.",
+          "en": "Please take a look.",
           "origin": "ai",
-          "source": "codex-editorial"
+          "source": "codex-editorial",
+          "license": null
         }
       ]
     },
@@ -9566,6 +9567,15 @@
       "targetPinyin": "yǔ",
       "sentences": [
         {
+          "zh": "雨很大。",
+          "pinyin": "Yǔ hěn dà.",
+          "es": "Llueve muy fuerte.",
+          "en": "It's raining hard.",
+          "origin": "ai",
+          "source": "codex-editorial",
+          "license": null
+        },
+        {
           "zh": "今天下雨。",
           "pinyin": "Jīntiān xiàyǔ.",
           "es": "Hoy llueve.",
@@ -9575,24 +9585,13 @@
           "license": "CC BY-SA 4.0"
         },
         {
-          "zh": "下雨吗？",
-          "pinyin": "Xiàyǔ ma?",
-          "es": "¿Está lloviendo?",
-          "en": "Is it raining?",
-          "origin": "open_data",
-          "source": "tatoeba",
-          "license": "CC BY 2.0 FR",
-          "sourceSentenceId": 1289086
-        },
-        {
-          "zh": "下雨了。",
-          "pinyin": "Xiàyǔ le.",
-          "es": "Llueve.",
-          "en": "It is raining.",
-          "origin": "open_data",
-          "source": "tatoeba",
-          "license": "CC BY 2.0 FR",
-          "sourceSentenceId": 346836
+          "zh": "雨小了。",
+          "pinyin": "Yǔ xiǎo le.",
+          "es": "Ya llueve menos.",
+          "en": "The rain has let up.",
+          "origin": "ai",
+          "source": "codex-editorial",
+          "license": null
         }
       ]
     },
@@ -9673,7 +9672,7 @@
       "sentences": [
         {
           "zh": "再给我五分钟。",
-          "pinyin": "Zài gěi wǒ wǔfēnzhōng.",
+          "pinyin": "Zài gěi wǒ wǔ fēnzhōng.",
           "es": "Dame cinco minutos más.",
           "en": "Give me five more minutes.",
           "origin": "open_data",
@@ -9897,8 +9896,8 @@
         },
         {
           "zh": "他怎么了？",
-          "pinyin": "Tā zěnmele?",
-          "es": "¿Qué le ha pasado?",
+          "pinyin": "Tā zěnme le?",
+          "es": "¿Qué le pasó?",
           "en": "What happened to him?",
           "origin": "open_data",
           "source": "tatoeba",
@@ -10086,7 +10085,7 @@
         },
         {
           "zh": "这个不对。",
-          "pinyin": "Zhège bù duì.",
+          "pinyin": "Zhège bú duì.",
           "es": "Está mal.",
           "en": "It's a mistake.",
           "origin": "open_data",
@@ -10295,18 +10294,17 @@
           "sourceSentenceId": 755839
         },
         {
-          "zh": "我是只猫吗？",
-          "pinyin": "Wǒ shì zhī māo ma?",
-          "es": "¿Soy un gato?",
-          "en": "Am I a cat?",
-          "origin": "open_data",
-          "source": "tatoeba",
-          "license": "CC BY 2.0 FR",
-          "sourceSentenceId": 10268736
+          "zh": "我家有两只狗。",
+          "pinyin": "Wǒ jiā yǒu liǎng zhī gǒu.",
+          "es": "En mi casa hay dos perros.",
+          "en": "We have two dogs at home.",
+          "origin": "ai",
+          "source": "codex-editorial",
+          "license": null
         },
         {
           "zh": "有一只猫。",
-          "pinyin": "Yǒu yī zhī māo.",
+          "pinyin": "Yǒu yì zhī māo.",
           "es": "Hay un gato.",
           "en": "There is a cat.",
           "origin": "open_data",
@@ -10568,7 +10566,7 @@
       "sentences": [
         {
           "zh": "桌子上只有一本书。",
-          "pinyin": "Zhuōzi shàng zhǐyǒu yī běnshū.",
+          "pinyin": "Zhuōzi shàng zhǐyǒu yì běnshū.",
           "es": "Solo hay un libro en el escritorio.",
           "en": "There is only one book on the desk.",
           "origin": "open_data",
@@ -10614,7 +10612,7 @@
         },
         {
           "zh": "她不会读书写字。",
-          "pinyin": "Tā bù huì dúshū xiězì.",
+          "pinyin": "Tā bú huì dúshū xiězì.",
           "es": "Ella no puede escribir ni leer.",
           "en": "She cannot write or read.",
           "origin": "open_data",
@@ -10650,7 +10648,7 @@
         },
         {
           "zh": "昨天星期几？",
-          "pinyin": "Zuótiān xīngqījǐ?",
+          "pinyin": "Zuótiān xīngqī jǐ?",
           "es": "¿Qué día fue ayer?",
           "en": "Yesterday was what day of the week?",
           "origin": "open_data",
@@ -10714,7 +10712,7 @@
       "sentences": [
         {
           "zh": "我会做饭。",
-          "pinyin": "Wǒhuì zuòfàn.",
+          "pinyin": "Wǒ huì zuòfàn.",
           "es": "Sé cocinar.",
           "en": "I can cook.",
           "origin": "open_data",
@@ -10759,7 +10757,7 @@
         },
         {
           "zh": "我会做饭。",
-          "pinyin": "Wǒhuì zuòfàn.",
+          "pinyin": "Wǒ huì zuòfàn.",
           "es": "Sé cocinar.",
           "en": "I can cook.",
           "origin": "open_data",
