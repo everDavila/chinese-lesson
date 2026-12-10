@@ -1162,7 +1162,7 @@
           "zh": "几点了？",
           "pinyin": "Jǐ diǎn le?",
           "es": "¿Qué hora es?",
-          "en": "What time?",
+          "en": "What time is it?",
           "origin": "open_data",
           "source": "tatoeba",
           "license": "CC BY 2.0 FR",
@@ -1172,7 +1172,7 @@
           "zh": "两点了。",
           "pinyin": "Liǎng diǎn le.",
           "es": "Son las dos.",
-          "en": "That was 2 points.",
+          "en": "It's two o'clock.",
           "origin": "open_data",
           "source": "tatoeba",
           "license": "CC BY 2.0 FR",
@@ -1181,7 +1181,7 @@
         {
           "zh": "热一点水。",
           "pinyin": "Rè yīdiǎn shuǐ.",
-          "es": "Pon agua a calentar.",
+          "es": "Calienta un poco de agua.",
           "en": "Warm up some water.",
           "origin": "open_data",
           "source": "tatoeba",
@@ -4608,14 +4608,12 @@
           "sourceSentenceId": 333627
         },
         {
-          "zh": "我明年想学汉语。",
-          "pinyin": "Wǒ míngnián xiǎng xué Hànyǔ.",
-          "es": "Quiero aprender chino el año que viene.",
-          "en": "I want to learn Chinese next year.",
-          "origin": "open_data",
-          "source": "tatoeba",
-          "license": "CC BY 2.0 FR",
-          "sourceSentenceId": 857223
+          "zh": "你明年去哪儿？",
+          "pinyin": "Nǐ míngnián qù nǎr?",
+          "es": "¿Adónde vas el año que viene?",
+          "en": "Where are you going next year?",
+          "origin": "ai",
+          "source": "codex-editorial"
         }
       ]
     },
@@ -6079,7 +6077,7 @@
         {
           "zh": "热一点水。",
           "pinyin": "Rè yīdiǎn shuǐ.",
-          "es": "Pon agua a calentar.",
+          "es": "Calienta un poco de agua.",
           "en": "Warm up some water.",
           "origin": "open_data",
           "source": "tatoeba",

@@ -331,13 +331,12 @@
           "license": "CC BY-SA 4.0"
         },
         {
-          "zh": "我比他高。",
-          "pinyin": "Wǒ bǐ tā gāo.",
-          "es": "Soy más alto que él.",
-          "en": "I am taller than him.",
+          "zh": "你比我高吗？",
+          "pinyin": "Nǐ bǐ wǒ gāo ma?",
+          "es": "¿Eres más alto que yo?",
+          "en": "Are you taller than me?",
           "origin": "ai",
-          "source": "codex-editorial",
-          "license": null
+          "source": "codex-editorial"
         },
         {
           "zh": "她比他大。",
@@ -2978,8 +2977,8 @@
         {
           "zh": "快写！",
           "pinyin": "Kuài xiě!",
-          "es": "¡Escribe!",
-          "en": "Write!",
+          "es": "¡Escribe rápido!",
+          "en": "Write quickly!",
           "origin": "open_data",
           "source": "tatoeba",
           "license": "CC BY 2.0 FR",
@@ -3652,28 +3651,25 @@
       "targetPinyin": "miàn",
       "sentences": [
         {
-          "zh": "我吃面包。",
-          "pinyin": "Wǒ chī miànbāo.",
-          "es": "Como pan.",
-          "en": "I eat bread.",
-          "origin": "open_data",
-          "source": "gushi",
-          "license": "CC BY-SA 4.0"
+          "zh": "我想吃面。",
+          "pinyin": "Wǒ xiǎng chī miàn.",
+          "es": "Quiero comer fideos.",
+          "en": "I want to eat noodles.",
+          "origin": "ai",
+          "source": "codex-editorial"
+        },
+        {
+          "zh": "这碗面很好吃。",
+          "pinyin": "Zhè wǎn miàn hěn hǎochī.",
+          "es": "Estos fideos están muy ricos.",
+          "en": "These noodles are delicious.",
+          "origin": "ai",
+          "source": "codex-editorial"
         },
         {
           "zh": "我吃面。",
           "pinyin": "Wǒ chī miàn.",
-          "es": "Yo como pasta.",
-          "en": "I eat noodles.",
-          "origin": "open_data",
-          "source": "tatoeba",
-          "license": "CC BY 2.0 FR",
-          "sourceSentenceId": 5295475
-        },
-        {
-          "zh": "我吃面。",
-          "pinyin": "Wǒ chī miàn.",
-          "es": "Como pasta.",
+          "es": "Como fideos.",
           "en": "I eat noodles.",
           "origin": "open_data",
           "source": "tatoeba",
@@ -5312,8 +5308,8 @@
         {
           "zh": "往前开。",
           "pinyin": "Wǎng qián kāi.",
-          "es": "Maneja.",
-          "en": "Drive on.",
+          "es": "Sigue manejando hacia adelante.",
+          "en": "Keep driving straight ahead.",
           "origin": "open_data",
           "source": "tatoeba",
           "license": "CC BY 2.0 FR",

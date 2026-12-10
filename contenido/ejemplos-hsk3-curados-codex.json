@@ -2501,8 +2501,8 @@
         {
           "zh": "你打算做什么？",
           "pinyin": "Nǐ dǎsuàn zuò shénme?",
-          "es": "¿Qué andas tramando?",
-          "en": "What're you up to?",
+          "es": "¿Qué piensas hacer?",
+          "en": "What do you plan to do?",
           "origin": "open_data",
           "source": "gushi",
           "license": "CC BY-SA 4.0"
@@ -5706,21 +5706,20 @@
         {
           "zh": "好像她病了。",
           "pinyin": "Hǎoxiàng tā bìng le.",
-          "es": "Ella parecía haber estado enferma.",
-          "en": "She seemed to have been ill.",
+          "es": "Parece que ella está enferma.",
+          "en": "It seems she is sick.",
           "origin": "open_data",
           "source": "tatoeba",
           "license": "CC BY 2.0 FR",
           "sourceSentenceId": 795744
         },
         {
-          "zh": "他好像病了。",
-          "pinyin": "Tā hǎoxiàng bìng le.",
-          "es": "Parece que él está enfermo.",
-          "en": "It seems that he is sick.",
+          "zh": "天好像要下雨了。",
+          "pinyin": "Tiān hǎoxiàng yào xià yǔ le.",
+          "es": "Parece que va a llover.",
+          "en": "It looks like it is going to rain.",
           "origin": "ai",
-          "source": "codex-editorial",
-          "license": null
+          "source": "codex-editorial"
         }
       ]
     },
@@ -14587,7 +14586,7 @@
         {
           "zh": "他要求我帮助他。",
           "pinyin": "Tā yāoqiú wǒ bāngzhù tā.",
-          "es": "Él me pidió ayuda.",
+          "es": "Me pidió que lo ayudara.",
           "en": "He asked me to help him.",
           "origin": "open_data",
           "source": "tatoeba",
@@ -14597,7 +14596,7 @@
         {
           "zh": "他要求我讲慢一点。",
           "pinyin": "Tā yāoqiú wǒ jiǎng màn yīdiǎn.",
-          "es": "Él me obliga a que hable más lento.",
+          "es": "Me pidió que hable más despacio.",
           "en": "He asked me to speak more slowly.",
           "origin": "open_data",
           "source": "tatoeba",
