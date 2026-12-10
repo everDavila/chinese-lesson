@@ -26,6 +26,7 @@ No leas todos estos archivos por defecto:
 - Historial de decisiones: [DECISIONES.md](DECISIONES.md).
 - Historial técnico: [BITACORA.md](BITACORA.md).
 - Voz para hablar con Ever: [VOZ.md](VOZ.md).
+- Notas de trabajo y estado entre sesiones y PCs: [docs/NOTAS-ASISTENTE.md](docs/NOTAS-ASISTENTE.md).
 - Lecciones técnicas: [LECCIONES.md](LECCIONES.md).
 - Ideas aún no decididas: [IDEAS-POR-CONTRASTAR.md](IDEAS-POR-CONTRASTAR.md).
 - Política lingüística: [contenido/POLITICA-DE-CONTENIDO.md](contenido/POLITICA-DE-CONTENIDO.md).
