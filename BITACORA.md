@@ -1912,3 +1912,9 @@ borde ni fondo, repartidos en una fila bajo una línea divisoria, con el dorado 
 cuando están activos. Además la columna izquierda (número + corazón) estrecha la frase.
 Pendiente de corregir en `SentenceRow` (`card-back.tsx`) solo en móvil; sin tocar todavía.
 
+**Tercera observación de Ever (2026-12-09).** En el reverso, la casilla del hanzi debería
+tener más protagonismo y la retícula de arroz (米字格, con diagonales) como el prototipo;
+hoy es una casilla chica sin retícula. La etiqueta «HSK 1 · categoría» debería ir en una
+segunda línea y ser más discreta (en palabras de varias categorías, «Verbo / marcador», se
+parte feo dentro de una cápsula). Pendiente en `CardBack` (`dense`); sin tocar todavía.
+
