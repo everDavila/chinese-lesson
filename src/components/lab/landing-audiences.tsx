@@ -199,7 +199,7 @@ function StudentsLanding({ item, heroItem, noteTerms, choose }: Props & { heroIt
     <>
       <Hero item={heroItem} title={t.rich("studentsTitle", { hl })} intro={t("studentsIntro")}>
         <div className="flex flex-wrap items-center gap-5">
-          <Link href="/lab/portada/beta" className={cta}>
+          <Link href="/alfa" className={cta}>
             {t("studentsCta")} <ArrowRight className="size-4" />
           </Link>
           <a href="#como-funciona" className="inline-flex items-center gap-1 font-medium text-keyword-text underline-offset-4 hover:underline">
@@ -256,7 +256,7 @@ function StudentsLanding({ item, heroItem, noteTerms, choose }: Props & { heroIt
       </section>
 
       <Motto>
-        <Link href="/lab/portada/beta" className={cn(cta, "mt-6")}>
+        <Link href="/alfa" className={cn(cta, "mt-6")}>
           {t("studentsCta")} <ArrowRight className="size-4" />
         </Link>
         <button type="button" onClick={() => choose("teachers")} className="text-sm text-keyword-text underline-offset-4 hover:underline">

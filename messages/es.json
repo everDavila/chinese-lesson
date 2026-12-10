@@ -465,7 +465,7 @@
     "study": "Estudiar",
     "studyTitle1": "Practica un poco cada día.",
     "studyTitle2": "Renshi recuerda qué toca repasar.",
-    "studySub": "Tus alumnos pueden crear una cuenta, practicar por temas y ver su avance. Sin cuenta, la clase funciona igual.",
+    "studySub": "Tus alumnos practican por temas, repasan y ven su avance. Estamos en alfa cerrada: el acceso es por invitación.",
     "ctaStudy": "Entrar a estudiar",
     "goalToday": "Meta de hoy",
     "goalValue": "{done} de {goal} min",
@@ -489,7 +489,7 @@
     "accessBody": "Hola:\n\nEnseño chino y me gustaría probar Renshi.\n\n¿A quién enseño? (niveles, clases por videollamada o presenciales):\n\n¿Qué uso hoy para preparar el vocabulario?\n\nGracias.",
     "ideaSubject": "Una idea para Renshi",
     "ideaBody": "Hola:\n\nEnseño o aprendo chino y me gustaría que Renshi…\n",
-    "studentAccessSubject": "Quiero entrar a la beta de Renshi",
+    "studentAccessSubject": "Quiero probar Renshi (alfa)",
     "studentAccessBody": "Hola:\n\nEstudio chino y me gustaría probar Renshi.\n\n¿Qué nivel tengo? (HSK o cuánto tiempo llevo estudiando):\n\n¿Estudio con profesor o por mi cuenta?\n\nGracias."
   },
   "Credits": {
@@ -1568,7 +1568,7 @@
     "studentsTitle": "Aprende chino <hl>en frases,</hl> no en palabras sueltas.",
     "studentsIntro": "Cada palabra llega con frases reales, audio, trazos y su historia. Tú practicas un poco cada día; Renshi recuerda qué te toca repasar.",
     "studentsCta": "Empieza a estudiar",
-    "studentsNote": "Beta cerrada: pide tu acceso. Desde el celular, sin instalar nada.",
+    "studentsNote": "Alfa cerrada: pide tu acceso. Desde el celular, sin instalar nada.",
     "sAdv1Title": "Frases, no listas",
     "sAdv1": "Cada palabra con varias frases de la China de hoy, audio y pinyin cuando lo pidas.",
     "sAdv2Title": "Un repaso que se acuerda por ti",
@@ -1618,14 +1618,16 @@
     "spotlightCta": "Probarlo",
     "statTesting": "en prueba",
     "statGraduated": "ya en Renshi",
-    "statDiscarded": "descartadas",
-    "betaEyebrow": "Beta cerrada",
-    "betaTitle": "Renshi para estudiantes está en beta cerrada.",
-    "betaText": "Estamos probando el espacio de estudio con un grupo pequeño. Escríbenos y te avisamos cuando haya un lugar para ti.",
-    "betaCta": "Pedir acceso por correo",
-    "betaEmailHint": "O escríbenos directamente a",
-    "betaLab": "Mientras tanto, prueba el Laboratorio",
-    "betaLogin": "¿Ya tienes invitación? Ingresar",
-    "betaBack": "Volver a la portada"
+    "statDiscarded": "descartadas"
+  },
+  "StudentAccess": {
+    "eyebrow": "Alfa cerrada",
+    "title": "Renshi para estudiantes está en alfa cerrada.",
+    "text": "Estamos construyendo el espacio de estudio y lo probamos con un grupo pequeño. Escríbenos y te avisamos cuando haya un lugar para ti.",
+    "cta": "Pedir acceso por correo",
+    "emailHint": "O escríbenos directamente a",
+    "lab": "Mientras tanto, prueba el Laboratorio",
+    "login": "¿Ya tienes invitación? Ingresar",
+    "back": "Volver a la portada"
   }
 }

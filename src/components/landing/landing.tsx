@@ -167,7 +167,7 @@ export function Landing({ item, noteTerms }: { item: LessonItem | null; noteTerm
             {t("studyTitle2")}
           </h2>
           <p className="max-w-md text-muted-foreground">{t("studySub")}</p>
-          <Link href="/login" className="inline-flex items-center gap-1 font-medium text-keyword-text underline-offset-4 hover:underline">
+          <Link href="/alfa" className="inline-flex items-center gap-1 font-medium text-keyword-text underline-offset-4 hover:underline">
             {t("ctaStudy")} <ArrowRight className="size-4" />
           </Link>
         </div>
