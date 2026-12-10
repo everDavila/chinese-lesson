@@ -496,7 +496,7 @@ export function StudentCard({ lesson: fullLesson, signedIn = false, bookmarked =
         ) : (
           <div className="min-h-0 flex-1">
             <SentencePinyinToggle />
-            <CardBack mascot key={itemKey} item={item} showPinyin={prefs.sentencePinyin} showTranslations lang="es" noteTerms={lesson.noteTerms} favoriteSentences={signedIn ? favoriteSentences : undefined} />
+            <CardBack mascot dense collapseExamples key={itemKey} item={item} showPinyin={prefs.sentencePinyin} showTranslations lang="es" noteTerms={lesson.noteTerms} favoriteSentences={signedIn ? favoriteSentences : undefined} />
           </div>
         )}
       </main>
