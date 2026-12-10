@@ -1,9 +1,11 @@
 import { Suspense } from "react";
 import type { Metadata } from "next";
 import { setRequestLocale } from "next-intl/server";
-import { GamesHome } from "@/components/juegos/games-home";
+import { GamesHome, type CollectionSummary } from "@/components/juegos/games-home";
 import { StudentShell } from "@/components/student/student-shell";
+import { nextBadge, tally } from "@/lib/badges";
 import { requireProfile } from "@/lib/guard";
+import { getStudentBadges } from "@/lib/student-badges";
 
 // Portada de la sección Juegos (BRIEF-JUEGOS-RENSHI.md). Primer corte: lista los juegos y
 // enlaza a su piloto en /lab. Mi colección e insignias son el siguiente paso (derivadas de
@@ -25,9 +27,18 @@ async function Games({ params }: { params: PageProps<"/[locale]/juegos">["params
   const { locale } = await params;
   setRequestLocale(locale);
   const profile = await requireProfile();
+  // Si las insignias no cargan, la portada sigue y avisa solo ese bloque.
+  const collection: CollectionSummary = await getStudentBadges().then(
+    (b) => {
+      const next = nextBadge(b.mastery);
+      const icon = next ? b.themes.get(next.id)?.icon : undefined;
+      return { ...tally([...b.mastery, ...b.streak]), next: next && icon ? { ...next, icon } : null };
+    },
+    () => null,
+  );
   return (
     <StudentShell name={profile.displayName}>
-      <GamesHome />
+      <GamesHome collection={collection} />
     </StudentShell>
   );
 }

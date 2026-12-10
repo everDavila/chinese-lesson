@@ -1488,6 +1488,26 @@
     "ensambla": {
       "title": "拼汉字",
       "hint": "把汉字的部件放回原位。准备中。"
-    }
+    },
+    "collectionTitle": "我的收藏",
+    "collectionCount": "已获得 {earned}/{total} 枚徽章",
+    "collectionIntro": "徽章是一项成就：在“练习”里掌握一个主题的全部汉字，或连续多天练习，就能获得。还没获得的会显示为空位。",
+    "masteryTitle": "主题精通",
+    "masteryHint": "掌握一个主题的全部汉字。",
+    "streakTitle": "坚持",
+    "streakHint": "你连续练习天数的最佳纪录。",
+    "missingWords": "还差 {n} 个汉字",
+    "notStarted": "未开始",
+    "earned": "已获得",
+    "streakDays": "连续 {n} 天",
+    "streakMissing": "还差 {n} 天",
+    "practiceTheme": "去练习",
+    "nextTitle": "下一枚徽章",
+    "nextMissing": "还差 {n} 个汉字",
+    "seeCollection": "查看我的收藏",
+    "nextNone": "在“练习”里开始一个主题，这里就会显示你的下一枚徽章。",
+    "back": "游戏",
+    "loadError": "暂时无法加载你的徽章，请稍后再试。",
+    "noPlayRepaso": "游戏不计入复习：掌握要在“练习”里完成。"
   }
 }

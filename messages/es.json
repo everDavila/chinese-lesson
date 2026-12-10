@@ -1400,6 +1400,26 @@
     "ensambla": {
       "title": "Ensambla el hanzi",
       "hint": "Coloca las piezas de un carácter en su sitio. Está en preparación."
-    }
+    },
+    "collectionTitle": "Mi colección",
+    "collectionCount": "{earned} de {total} insignias",
+    "collectionIntro": "Una insignia es un logro: se gana al dominar todos los caracteres de un tema en Practicar, o por días seguidos practicando. Las que faltan se ven como hueco.",
+    "masteryTitle": "Maestría por tema",
+    "masteryHint": "Domina todos los caracteres de un tema.",
+    "streakTitle": "Constancia",
+    "streakHint": "Tu mejor racha de días practicando.",
+    "missingWords": "{n, plural, one {Te falta # carácter} other {Te faltan # caracteres}}",
+    "notStarted": "Sin empezar",
+    "earned": "Ganada",
+    "streakDays": "{n} días seguidos",
+    "streakMissing": "{n, plural, one {Falta # día} other {Faltan # días}}",
+    "practiceTheme": "Practicar",
+    "nextTitle": "Siguiente insignia",
+    "nextMissing": "{n, plural, one {Te falta # carácter} other {Te faltan # caracteres}}",
+    "seeCollection": "Ver mi colección",
+    "nextNone": "Empieza un tema en Practicar y aquí verás tu siguiente insignia.",
+    "back": "Juegos",
+    "loadError": "No pudimos cargar tus insignias. Intenta de nuevo en un momento.",
+    "noPlayRepaso": "Los juegos no cuentan como repaso: dominar se logra en Practicar."
   }
 }

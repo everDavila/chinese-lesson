@@ -1,7 +1,12 @@
 import Image from "next/image";
 import { Radio } from "lucide-react";
 import { useTranslations } from "next-intl";
+import { Seal } from "@/components/juegos/seal";
+import { ThemeEmblem } from "@/components/juegos/badge-emblem";
 import { Link } from "@/i18n/navigation";
+import { startThemeHref } from "@/lib/practice-pick";
+import type { MasteryBadge } from "@/lib/badges";
+import type { ThemeIconName } from "@/lib/theme-icons";
 
 type Game = { key: "radio" | "cazador" | "ensambla"; href?: "/lab/la-radio" | "/lab/cazador-tonos"; cover?: string; state: "play" | "lab" | "soon" };
 
@@ -12,14 +17,40 @@ const GAMES: Game[] = [
   { key: "ensambla", state: "soon" },
 ];
 
-export function GamesHome() {
+/** Lo que la portada sabe de la colección: null si no se pudo cargar. */
+export type CollectionSummary = { earned: number; total: number; next: (MasteryBadge & { icon: ThemeIconName }) | null } | null;
+
+export function GamesHome({ collection }: { collection: CollectionSummary }) {
   const t = useTranslations("Games");
   return (
     <main className="mx-auto flex w-full max-w-5xl flex-1 flex-col gap-6 px-4 py-5 sm:px-6 sm:py-8">
       <header>
         <h1 className="text-3xl font-semibold">{t("title")}</h1>
         <p className="mt-1 max-w-2xl text-muted-foreground">{t("intro")}</p>
+        {collection && <p className="mt-2 text-sm font-medium text-gold">{t("collectionCount", { earned: collection.earned, total: collection.total })}</p>}
       </header>
+      {collection ? (
+        <section aria-labelledby="next-badge" className="flex flex-wrap items-center gap-x-4 gap-y-2 rounded-2xl border border-border bg-card p-4 sm:flex-nowrap">
+          {collection.next ? (
+            <>
+              <Seal progress={collection.next.mastered / collection.next.words} earned={false}><ThemeEmblem title={collection.next.title} icon={collection.next.icon} /></Seal>
+              <div className="flex min-w-0 flex-1 flex-col gap-1">
+                <h2 id="next-badge" className="text-xs tracking-widest text-muted-foreground uppercase">{t("nextTitle")}</h2>
+                <span className="font-medium">{collection.next.title}</span>
+                <span className="text-sm text-muted-foreground">{t("nextMissing", { n: collection.next.missing })}</span>
+                <span className="mt-1 flex h-2 overflow-hidden rounded-full bg-border" aria-hidden>
+                  <span className="bg-gold" style={{ width: `${(collection.next.mastered / collection.next.words) * 100}%` }} />
+                </span>
+              </div>
+              <Link href={startThemeHref(collection.next.id)} className="basis-full rounded-lg border border-border px-3 py-2 text-center text-sm font-medium text-primary hover:bg-muted sm:basis-auto sm:shrink-0 sm:border-0">{t("practiceTheme")}</Link>
+            </>
+          ) : (
+            <p id="next-badge" className="text-sm text-muted-foreground">{t("nextNone")}</p>
+          )}
+        </section>
+      ) : (
+        <p role="status" className="rounded-xl border border-border bg-card p-4 text-sm text-muted-foreground">{t("loadError")}</p>
+      )}
       <ul className="grid gap-4 sm:grid-cols-2">
         {GAMES.map((g) => {
           const body = (
@@ -52,6 +83,7 @@ export function GamesHome() {
           );
         })}
       </ul>
+      <Link href="/juegos/coleccion" className="rounded-xl border border-border bg-card px-4 py-3 text-center font-medium transition-colors hover:bg-muted">{t("seeCollection")}</Link>
     </main>
   );
 }

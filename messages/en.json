@@ -1400,6 +1400,26 @@
     "ensambla": {
       "title": "Assemble the hanzi",
       "hint": "Place a character's pieces where they belong. In preparation."
-    }
+    },
+    "collectionTitle": "My collection",
+    "collectionCount": "{earned} of {total} badges",
+    "collectionIntro": "A badge is an achievement: you earn it by mastering every character of a topic in Practice, or by practising on consecutive days. The ones you're missing show as gaps.",
+    "masteryTitle": "Topic mastery",
+    "masteryHint": "Master every character of a topic.",
+    "streakTitle": "Consistency",
+    "streakHint": "Your best streak of practice days.",
+    "missingWords": "{n, plural, one {# character to go} other {# characters to go}}",
+    "notStarted": "Not started",
+    "earned": "Earned",
+    "streakDays": "{n} days in a row",
+    "streakMissing": "{n, plural, one {# day to go} other {# days to go}}",
+    "practiceTheme": "Practice",
+    "nextTitle": "Next badge",
+    "nextMissing": "{n, plural, one {# character to go} other {# characters to go}}",
+    "seeCollection": "See my collection",
+    "nextNone": "Start a topic in Practice and your next badge will show up here.",
+    "back": "Games",
+    "loadError": "We couldn't load your badges. Try again in a moment.",
+    "noPlayRepaso": "Games don't count as review: mastering happens in Practice."
   }
 }
