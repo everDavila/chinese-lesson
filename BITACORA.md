@@ -1987,3 +1987,16 @@ parte feo dentro de una cápsula). Pendiente en `CardBack` (`dense`); sin tocar 
 - **Causa.** El navegador recuerda 6 h el catálogo de textos con audio (`renshi:audios-voz:v1`). Quien lo guardó antes de generar los audios de 妈 爸 奶 孩 哥 姐 no los veía en el catálogo, así que `speakChinese` no pedía el mp3 y recurría a la voz del navegador (mudo en un móvil sin voz china). Los demás ejercicios no lo notaban porque sus textos ya estaban en ese catálogo. Reproducido contra producción sembrando un catálogo viejo: solo «voz del navegador: 妈», ningún mp3.
 - **Arreglo (`src/lib/speech.ts`).** Clave nueva `v2` (invalida los catálogos guardados) y, si el catálogo viene del almacenamiento y tiene más de 5 min, un texto que no figura se intenta igual como mp3 (si falla, suena la voz del navegador) y se recarga el catálogo en segundo plano. Así un audio nuevo ya no depende de que caduque el caché.
 - **Límite.** No pude levantar un servidor de desarrollo desde el worktree (Turbopack no resuelve `node_modules` enlazado); se verifica contra producción tras desplegar.
+
+## 2026-12-09 — «Ya la sé» con escalera 30 / 60 / retirada (rama `ya-la-se-escalera`)
+
+**«Ya la sé» con escalera (2026-12-09, GO de Ever).** Rama `ya-la-se-escalera` (worktree `chinese-lesson-ya-la-se`).
+- Repaso móvil: «Ya la sé →» junto a «Mostrar respuesta», mismo peso, pasa a la siguiente sin reverso y sin
+  aviso de deshacer. «No me la preguntes más» sale de la pantalla.
+- Regla (`src/lib/srs.ts`): 30 días → 60 más → retirada. Al volver, «Bien»/«Fácil» cuentan como «Ya la sé»;
+  «Otra vez»/«Me costó» reinician. Sin columna nueva: se reconoce por `last_outcome = 'known'`.
+- Rastreador: estado «Ya la sé» (cuenta como dominada). Ficha de la palabra: «Devolver al repaso» (`clearKnown`,
+  que ahora solo toca las habilidades con estado).
+- Sin tocar: la tarjeta de escribir (`student-card.tsx`) conserva su «No me la preguntes más».
+- Capturas: bitacora-capturas/2026-12-09/01-repaso-ya-la-se-despues.jpg (el «antes» es la captura que Ever mandó
+  desde su móvil). Captura pendiente: rastreador con el estado «Ya la sé» y ficha con «Devolver al repaso» (requieren sesión).

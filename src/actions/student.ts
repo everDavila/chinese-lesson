@@ -62,16 +62,16 @@ async function updateWordState(
   senseId: string,
   skill: Skill,
   lastOutcome: string | null,
-  compute: (prev: { stage: Stage; intervalDays: number } | null) => SrsNext,
+  compute: (prev: { stage: Stage; intervalDays: number; lastOutcome: string | null } | null) => SrsNext,
 ) {
   const { data: row } = await supabase
     .from("student_word_state")
-    .select("stage, interval_days")
+    .select("stage, interval_days, last_outcome")
     .eq("student_id", studentId)
     .eq("sense_id", senseId)
     .eq("skill", skill)
     .maybeSingle();
-  const next = compute(row ? { stage: row.stage as Stage, intervalDays: Number(row.interval_days) } : null);
+  const next = compute(row ? { stage: row.stage as Stage, intervalDays: Number(row.interval_days), lastOutcome: (row.last_outcome as string | null) ?? null } : null);
   const { error } = await supabase.from("student_word_state").upsert(
     {
       student_id: studentId,
@@ -80,7 +80,8 @@ async function updateWordState(
       stage: next.stage,
       interval_days: next.intervalDays,
       due_at: next.dueAt?.toISOString() ?? null,
-      last_outcome: lastOutcome,
+      // Mientras va por la escalera de «Ya la sé», la marca «known» se conserva.
+      last_outcome: next.keepKnown ? "known" : lastOutcome,
       updated_at: new Date().toISOString(),
     },
     { onConflict: "student_id,sense_id,skill" },
@@ -131,9 +132,10 @@ export async function recordPracticeEvent(e: PracticeEventInput): Promise<boolea
 }
 
 /**
- * «Ya la sé» (sale de la cola diaria y vuelve en un chequeo esporádico) o «no
- * me la preguntes más» (fuera de la cola del todo). Queda como evento y como
- * marca; el estado de repaso se recalcula.
+ * «Ya la sé» (sale de la cola diaria; vuelve a los 30 días, luego a los 60 más y
+ * a la tercera se retira) o «no me la preguntes más» (fuera de la cola del
+ * todo; ya no hay botón en el repaso, queda para quien lo use desde otro sitio).
+ * Queda como evento y como marca; el estado de repaso se recalcula.
  */
 export async function markKnown(senseId: string, kind: "known" | "dismissed", sessionId: string, skill: Skill = "write"): Promise<boolean> {
   if (!UUID.test(senseId) || !UUID.test(sessionId) || !["known", "dismissed"].includes(kind) || !SKILLS.includes(skill)) return false;
@@ -160,13 +162,18 @@ export async function markKnown(senseId: string, kind: "known" | "dismissed", se
   return true;
 }
 
-/** Quita la marca y devuelve la palabra a la cola (se deshace «no me la preguntes»). */
+/**
+ * Quita la marca y devuelve la palabra al repaso: sirve para «Ya la sé» (en la
+ * escalera o retirada) y para «no me la preguntes». Solo toca las habilidades
+ * que ya tenían estado, para no crear repasos de lo que nunca se practicó.
+ */
 export async function clearKnown(senseId: string): Promise<boolean> {
   if (!UUID.test(senseId)) return false;
   const { supabase, id } = await userId();
   if (!id) return false;
+  const { data: rows } = await supabase.from("student_word_state").select("skill").eq("student_id", id).eq("sense_id", senseId);
   await supabase.from("student_known_flags").delete().eq("student_id", id).eq("sense_id", senseId);
-  for (const skill of SKILLS) await updateWordState(supabase, id, senseId, skill, null, () => ({ stage: "fragile", intervalDays: 0, dueAt: new Date() }));
+  for (const r of rows ?? []) await updateWordState(supabase, id, senseId, r.skill as Skill, null, () => ({ stage: "fragile", intervalDays: 0, dueAt: new Date() }));
   return true;
 }
 

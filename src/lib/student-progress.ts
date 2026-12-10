@@ -21,7 +21,8 @@ async function pageAll<T>(build: (from: number, to: number) => PromiseLike<{ dat
   }
 }
 
-export type WordStatus = "none" | "progress" | "mastered" | "dismissed";
+/** «known»: la marcó «Ya la sé» y va por su escalera (vuelve a los 30 y 90 días) o ya está retirada. Cuenta como dominada. */
+export type WordStatus = "none" | "progress" | "mastered" | "known" | "dismissed";
 
 /** Una palabra, varias habilidades: descartada si alguna lo está; dominada solo si todas lo están. */
 export function combineStatus(stages: Stage[]): WordStatus {
@@ -95,17 +96,22 @@ export async function getLevelWords(level: number, skill: Skill): Promise<Tracke
         .order("source_order", { ascending: true })
         .range(from, to) as unknown as PromiseLike<{ data: { sense_id: string | null; words: { hanzi: string } | { hanzi: string }[] | null }[] | null }>,
     ),
-    pageAll<{ sense_id: string; stage: Stage }>((from, to) =>
-      supabase.from("student_word_state").select("sense_id, stage").eq("skill", skill).range(from, to) as unknown as PromiseLike<{ data: { sense_id: string; stage: Stage }[] | null }>,
+    pageAll<{ sense_id: string; stage: Stage; last_outcome: string | null }>((from, to) =>
+      supabase.from("student_word_state").select("sense_id, stage, last_outcome").eq("skill", skill).range(from, to) as unknown as PromiseLike<{ data: { sense_id: string; stage: Stage; last_outcome: string | null }[] | null }>,
     ),
   ]);
   const stages = new Map<string, Stage[]>();
-  for (const s of states) stages.set(s.sense_id, [...(stages.get(s.sense_id) ?? []), s.stage]);
+  const known = new Set<string>();
+  for (const s of states) {
+    stages.set(s.sense_id, [...(stages.get(s.sense_id) ?? []), s.stage]);
+    if (s.stage === "mastered" && s.last_outcome === "known") known.add(s.sense_id);
+  }
   return words
     .filter((w): w is typeof w & { sense_id: string } => !!w.sense_id)
     .map((w) => {
       const word = Array.isArray(w.words) ? w.words[0] : w.words;
-      return { senseId: w.sense_id, hanzi: word?.hanzi ?? "?", status: combineStatus(stages.get(w.sense_id) ?? []) };
+      const status = combineStatus(stages.get(w.sense_id) ?? []);
+      return { senseId: w.sense_id, hanzi: word?.hanzi ?? "?", status: status === "mastered" && known.has(w.sense_id) ? "known" : status };
     });
 }
 
@@ -238,4 +244,15 @@ export async function getFirstSeenDays(): Promise<string[]> {
   const first = new Map<string, string>();
   for (const r of rows) if (!first.has(r.sense_id)) first.set(r.sense_id, dayKey(r.at));
   return [...first.values()];
+}
+
+// ── «Ya la sé» y descartadas ────────────────────────────────────────────
+/** Si la palabra salió del repaso por decisión del alumno: «Ya la sé» (en su escalera o retirada) o descartada. */
+export async function getWordRemoval(senseId: string): Promise<"known" | "dismissed" | null> {
+  const supabase = await createClient();
+  const { data } = await supabase.from("student_word_state").select("stage, last_outcome").eq("sense_id", senseId);
+  const rows = (data ?? []) as { stage: Stage; last_outcome: string | null }[];
+  if (rows.some((r) => r.stage === "dismissed")) return "dismissed";
+  if (rows.some((r) => r.stage === "mastered" && r.last_outcome === "known")) return "known";
+  return null;
 }

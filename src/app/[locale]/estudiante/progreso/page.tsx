@@ -25,17 +25,19 @@ const TILE: Record<WordStatus, string> = {
   none: "bg-muted text-muted-foreground",
   progress: "bg-rating-2 text-black",
   mastered: "bg-rating-3 text-black",
+  known: "border-2 border-rating-3 text-foreground",
   dismissed: "border border-dashed border-muted-foreground text-muted-foreground",
 };
 const DOT: Record<WordStatus, string> = {
   none: "bg-border",
   progress: "bg-rating-2",
   mastered: "bg-rating-3",
+  known: "border-2 border-rating-3",
   dismissed: "border border-dashed border-muted-foreground",
 };
-const STATUSES = ["none", "progress", "mastered", "dismissed"] as const;
-const PENDING_RANK: Record<WordStatus, number> = { progress: 0, none: 1, mastered: 2, dismissed: 3 };
-const STATUS_KEY = { none: "statusNone", progress: "statusProgress", mastered: "statusMastered", dismissed: "statusDismissed" } as const;
+const STATUSES = ["none", "progress", "mastered", "known", "dismissed"] as const;
+const PENDING_RANK: Record<WordStatus, number> = { progress: 0, none: 1, mastered: 2, known: 3, dismissed: 4 };
+const STATUS_KEY = { none: "statusNone", progress: "statusProgress", mastered: "statusMastered", known: "statusKnown", dismissed: "statusDismissed" } as const;
 
 async function Tracker({
   params,
@@ -92,12 +94,12 @@ async function Tracker({
         ) : (
           <>
             <p className="text-sm text-muted-foreground tabular-nums">
-              {t("trackerSummary", { mastered: count("mastered"), progress: count("progress"), none: count("none") + count("dismissed") })}
+              {t("trackerSummary", { mastered: count("mastered") + count("known"), progress: count("progress"), none: count("none") + count("dismissed") })}
             </p>
 
             <div className="flex flex-wrap items-center justify-between gap-3">
               <ul className="flex flex-wrap gap-x-4 gap-y-1 text-sm">
-                {(["none", "progress", "mastered", "dismissed"] as const).map((s) => (
+                {STATUSES.map((s) => (
                   <li key={s} className="flex items-center gap-2">
                     <span className={cn("size-3.5 rounded-sm", DOT[s])} aria-hidden /> {t(STATUS_KEY[s])}
                   </li>

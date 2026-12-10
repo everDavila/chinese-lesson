@@ -39,18 +39,56 @@ test("rendirse cuenta como fallar", () => {
   assert.equal(nextState(null, "gave_up", 1, now).stage, "fragile");
 });
 
-test("«ya la sé»: dominada y chequeo esporádico a los 30 días", () => {
+test("«ya la sé»: dominada y vuelve a los 30 días", () => {
   const n = nextState(null, "known", null, now);
   assert.equal(n.stage, "mastered");
   assert.equal(days(n.dueAt), 30);
+  assert.equal(n.keepKnown, true);
 });
 
-test("chequeo acertado alarga el intervalo; fallado la devuelve a la cola", () => {
-  const known = nextState(null, "known", null, now);
-  const pass = nextState({ stage: known.stage, intervalDays: known.intervalDays }, "correct", 3, now);
-  assert.ok(pass.intervalDays > 30);
-  const fail = nextState({ stage: known.stage, intervalDays: known.intervalDays }, "wrong", 1, now);
-  assert.equal(fail.stage, "fragile");
+// Lo que la base guarda de una palabra en la escalera: etapa, intervalo y última marca «known».
+const onLadder = (n: ReturnType<typeof nextState>) => ({ stage: n.stage, intervalDays: n.intervalDays, lastOutcome: "known" });
+
+test("escalera de «ya la sé»: 30 días, 60 más y a la tercera se retira", () => {
+  const first = nextState(null, "known", null, now);
+  const second = nextState(onLadder(first), "known", null, now);
+  assert.equal(days(second.dueAt), 60);
+  assert.equal(second.intervalDays, 90);
+  const third = nextState(onLadder(second), "known", null, now);
+  assert.equal(third.dueAt, null);
+  assert.equal(third.stage, "mastered");
+  assert.equal(third.keepKnown, true);
+});
+
+test("al volver, valorar «Bien» o «Fácil» cuenta como «ya la sé»", () => {
+  const first = nextState(null, "known", null, now);
+  for (const rating of [3, 4]) {
+    const n = nextState(onLadder(first), "correct", rating, now);
+    assert.equal(days(n.dueAt), 60);
+    assert.equal(n.keepKnown, true);
+  }
+  const retired = nextState(onLadder(nextState(onLadder(first), "known", null, now)), "correct", 4, now);
+  assert.equal(retired.dueAt, null);
+});
+
+test("al volver, «Otra vez» o «Me costó» reinician la escalera", () => {
+  const first = nextState(null, "known", null, now);
+  for (const outcome of ["wrong", "gave_up"] as const) {
+    const n = nextState(onLadder(first), outcome, 1, now);
+    assert.equal(n.stage, "fragile");
+    assert.equal(n.intervalDays, 0);
+    assert.ok(!n.keepKnown);
+  }
+  // Y tras reiniciar, un nuevo «ya la sé» empieza otra vez en 30 días.
+  const again = nextState({ stage: "fragile", intervalDays: 0, lastOutcome: "wrong" }, "known", null, now);
+  assert.equal(days(again.dueAt), 30);
+});
+
+test("una palabra fuera de la escalera no se retira por acertar", () => {
+  const n = nextState({ stage: "mastered", intervalDays: 35, lastOutcome: "correct" }, "correct", 3, now);
+  assert.equal(n.intervalDays, 80);
+  assert.ok(n.dueAt);
+  assert.ok(!n.keepKnown);
 });
 
 test("«no me la preguntes»: fuera de la cola y no vuelve aunque practique", () => {

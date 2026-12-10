@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
-import { Eye, EyeOff, RotateCcw, Volume2, X } from "lucide-react";
+import { ArrowRight, Eye, EyeOff, RotateCcw, Volume2, X } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { markKnown, recordPracticeEvent } from "@/actions/student";
 import { CardBack } from "@/components/present/card-back";
@@ -104,12 +104,21 @@ export function StudyCard({ lesson, signedIn = false, bookmarked = [], favoriteS
     next();
   };
 
-  const mark = (kind: "known" | "dismissed") => {
-    if (!signedIn || !item.senseId) return;
+  // «Ya la sé»: pasa a la siguiente sin ver el reverso. La palabra vuelve a los 30 días,
+  // luego a los 60 más, y a la tercera se retira (src/lib/srs.ts).
+  const canMarkKnown = signedIn && !!item.senseId;
+  const markKnownNow = () => {
+    if (!canMarkKnown || !item.senseId) return;
+    touch();
     sessionId.current ??= crypto.randomUUID();
-    void markKnown(item.senseId, kind, sessionId.current, "recognize");
+    void markKnown(item.senseId, "known", sessionId.current, "recognize");
     next();
   };
+  const knownButton = (className?: string) => (
+    <Button variant="outline" size="lg" className={className} onClick={markKnownNow}>
+      {t("alreadyKnow")} <ArrowRight aria-hidden />
+    </Button>
+  );
 
   // Teclado: Espacio o Intro muestra la respuesta; 1–4 valora.
   const onKey = useRef<(e: KeyboardEvent) => void>(() => {});
@@ -236,16 +245,17 @@ export function StudyCard({ lesson, signedIn = false, bookmarked = [], favoriteS
               >
                 {prefs.studyPinyin ? <EyeOff /> : <Eye />} {prefs.studyPinyin ? t("hidePinyin") : t("showPinyin")}
               </Button>
+              {canMarkKnown && knownButton("max-sm:hidden")}
               <Button size="lg" className="max-sm:hidden" onClick={reveal}>{t("reveal")}</Button>
             </div>
-            {signedIn && item.senseId && (
-              <div className="flex flex-wrap items-center justify-center gap-1">
-                <Button variant="link" onClick={() => mark("known")}>{t("alreadyKnow")}</Button>
-                <Button variant="link" className="text-muted-foreground" onClick={() => mark("dismissed")}>{t("dismiss")}</Button>
-              </div>
-            )}
             <p className="hidden text-xs text-muted-foreground sm:block" aria-hidden>{t("spaceHint")}</p>
-            {bottomBar(<Button size="lg" className="h-12 w-full text-base" onClick={reveal}>{t("reveal")}</Button>, true)}
+            {bottomBar(
+              <div className={cn("grid gap-2", canMarkKnown ? "grid-cols-2" : "grid-cols-1")}>
+                {canMarkKnown && knownButton("h-12 w-full text-base")}
+                <Button size="lg" className="h-12 w-full text-base" onClick={reveal}>{t("reveal")}</Button>
+              </div>,
+              true,
+            )}
           </section>
         ) : (
           <>
