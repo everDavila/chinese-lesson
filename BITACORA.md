@@ -1905,3 +1905,10 @@ el prototipo usa glifos de color sin círculo (↶ ~ ✓ ✓✓); la tarjeta rea
 (círculo de color con icono solo en «No la sé» y «Fácil»; «Me costó» y «Bien» van
 como círculo liso). Pendiente de corregir en `study-card.tsx`; sin tocar todavía.
 
+**Segunda observación de Ever (2026-12-09).** Los botones de cada frase (Audio, Pinyin,
+Traducción) son cajas con borde dentro de la tarjeta de la frase, que a su vez es otra
+caja: «tarjetas sobre tarjetas». El prototipo los dibuja planos: texto en gris, sin
+borde ni fondo, repartidos en una fila bajo una línea divisoria, con el dorado solo
+cuando están activos. Además la columna izquierda (número + corazón) estrecha la frase.
+Pendiente de corregir en `SentenceRow` (`card-back.tsx`) solo en móvil; sin tocar todavía.
+
