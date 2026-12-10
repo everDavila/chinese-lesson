@@ -1980,3 +1980,10 @@ parte feo dentro de una cápsula). Pendiente en `CardBack` (`dense`); sin tocar 
   favoritas), el caso de varias categorías largas en 360 px y palabras de dos caracteres en 360 px.
 - Nota: en claro, `text-primary` es un rojo parduzco; los títulos dorados del oscuro salen rojizos.
 
+
+## 2026-12-10 — La radio seguía muda en el celular: catálogo de audios viejo en el navegador (rama `radio-cache-audio`)
+
+- **Síntoma.** Ever probó el juego en el celular (Opera y Edge, con voz de Azure funcionando en el resto de la app) y la radio no sonaba, tras el despliegue que agregó los audios de los caracteres.
+- **Causa.** El navegador recuerda 6 h el catálogo de textos con audio (`renshi:audios-voz:v1`). Quien lo guardó antes de generar los audios de 妈 爸 奶 孩 哥 姐 no los veía en el catálogo, así que `speakChinese` no pedía el mp3 y recurría a la voz del navegador (mudo en un móvil sin voz china). Los demás ejercicios no lo notaban porque sus textos ya estaban en ese catálogo. Reproducido contra producción sembrando un catálogo viejo: solo «voz del navegador: 妈», ningún mp3.
+- **Arreglo (`src/lib/speech.ts`).** Clave nueva `v2` (invalida los catálogos guardados) y, si el catálogo viene del almacenamiento y tiene más de 5 min, un texto que no figura se intenta igual como mp3 (si falla, suena la voz del navegador) y se recarga el catálogo en segundo plano. Así un audio nuevo ya no depende de que caduque el caché.
+- **Límite.** No pude levantar un servidor de desarrollo desde el worktree (Turbopack no resuelve `node_modules` enlazado); se verifica contra producción tras desplegar.

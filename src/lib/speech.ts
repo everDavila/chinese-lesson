@@ -21,28 +21,34 @@ function savedRate(): number {
 // La voz es una constante; cuando exista la segunda, será una preferencia del
 // alumno junto a audioRate (los audios ya se guardan por voz).
 export const VOZ_AUDIO = "zh-CN-XiaoxiaoNeural";
-const CLAVE_CACHE = "renshi:audios-voz:v1";
+// v2: invalida los catálogos guardados antes de que la radio tuviera sus audios (v1 los ocultaba hasta 6 h).
+const CLAVE_CACHE = "renshi:audios-voz:v2";
 const CACHE_MS = 6 * 60 * 60 * 1000;
 const REINTENTO_MS = 5 * 60 * 1000;
+// Un catálogo recordado más de esto puede ir atrasado: ante un texto que no figura, se prueba el mp3 y se recarga.
+const CACHE_DUDOSO_MS = 5 * 60 * 1000;
 
 // Qué textos tienen audio: se baja una vez (unos 3 000 hashes de 16 caracteres)
 // y se recuerda 6 h. Hasta que llega, todo suena con la voz del navegador.
 let conAudio: Set<string> | null = null;
 let cargando = false;
 let ultimoFallo = 0;
+// Cuándo se guardó el catálogo que se está usando, si salió del almacenamiento local (null: recién bajado de la red).
+let desdeCache: number | null = null;
 
 // Avisa a quien dependa de «¿puede sonar chino aquí?» cuando termina de bajar el catálogo.
 const oyentes = new Set<() => void>();
 const avisar = () => oyentes.forEach((cb) => cb());
 
-function cargarAudios() {
-  if (conAudio || cargando || typeof window === "undefined") return;
+function cargarAudios(forzar = false) {
+  if ((conAudio && !forzar) || cargando || typeof window === "undefined") return;
   if (Date.now() - ultimoFallo < REINTENTO_MS) return;
   try {
     const raw = localStorage.getItem(CLAVE_CACHE);
     const c = raw ? (JSON.parse(raw) as { t?: number; voz?: string; h?: unknown }) : null;
-    if (c && c.voz === VOZ_AUDIO && Array.isArray(c.h) && Date.now() - (c.t ?? 0) < CACHE_MS) {
+    if (!forzar && c && c.voz === VOZ_AUDIO && Array.isArray(c.h) && Date.now() - (c.t ?? 0) < CACHE_MS) {
       conAudio = new Set(c.h as string[]);
+      desdeCache = c.t ?? 0;
       setTimeout(avisar, 0);
       return;
     }
@@ -64,6 +70,7 @@ function cargarAudios() {
         if (filas.length < 1000) break;
       }
       conAudio = new Set(hashes);
+      desdeCache = null;
       avisar();
       try { localStorage.setItem(CLAVE_CACHE, JSON.stringify({ t: Date.now(), voz: VOZ_AUDIO, h: hashes })); } catch {}
     } catch {
@@ -117,7 +124,11 @@ export function speakChinese(text: string, rate = savedRate(), onEnd?: () => voi
   cargarAudios();
   cortarMp3();
   const hash = conAudio ? hashTexto(text) : "";
-  if (conAudio?.has(hash)) {
+  // Un texto ausente de un catálogo viejo puede tener audio desde hace poco (p. ej. los de la radio): se
+  // intenta el mp3 igual (si falla, suena la voz del navegador) y se recarga el catálogo para la próxima.
+  const catalogoViejo = !!conAudio && desdeCache !== null && Date.now() - desdeCache > CACHE_DUDOSO_MS;
+  if (catalogoViejo && !conAudio?.has(hash)) cargarAudios(true);
+  if (conAudio?.has(hash) || (catalogoViejo && hash)) {
     window.speechSynthesis?.cancel();
     // La velocidad del alumno se aplica al reproducir (el audio se generó a ritmo normal).
     const audio = new Audio(`${process.env.NEXT_PUBLIC_SUPABASE_URL}/storage/v1/object/public/audio/azure/${VOZ_AUDIO}/${hash}.mp3`);
