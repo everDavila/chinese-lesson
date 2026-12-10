@@ -1899,3 +1899,9 @@ interfaz esté en inglés, por diseño.
 
 Capturas: `bitacora-capturas/2026-12-09/repaso/` (`antes-*` y `despues-*`; es/en, oscuro/claro, 390 y 360 px).
 
+**Observación de Ever (2026-12-09, tras probar en el celular).** Los iconos de la barra
+de valoración («No la sé», «Me costó», «Bien», «Fácil») no son los del prototipo:
+el prototipo usa glifos de color sin círculo (↶ ~ ✓ ✓✓); la tarjeta real usa `RatingDot`
+(círculo de color con icono solo en «No la sé» y «Fácil»; «Me costó» y «Bien» van
+como círculo liso). Pendiente de corregir en `study-card.tsx`; sin tocar todavía.
+
