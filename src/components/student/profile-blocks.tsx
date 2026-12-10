@@ -164,7 +164,7 @@ async function ActivityChart({ activity }: { activity: Activity }) {
 /** C. Mi ritmo: constancia del periodo elegido (7 o 30 días), racha actual y mejor. */
 export async function RhythmBlock({ activity, streak, period }: { activity: Promise<Loaded<Activity>>; streak: Promise<Loaded<Streak>>; period: Period }) {
   const [t, act, st] = await Promise.all([getTranslations("StudentWorkspace"), activity, streak]);
-  const pill = "inline-flex min-h-9 items-center rounded-full px-3 text-sm font-medium transition-colors hover:bg-muted";
+  const pill = "inline-flex min-h-11 items-center rounded-full px-3 text-sm font-medium transition-colors hover:bg-muted";
   let body: React.ReactNode;
   if (!act.ok) body = <BlockErrorInline />;
   else if (!act.data.hasData) body = <p className="mt-4 rounded-2xl border border-dashed border-border p-4 text-sm text-muted-foreground">{t("pfRhythmEmpty", { days: period })}</p>;

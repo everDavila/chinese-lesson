@@ -1,6 +1,7 @@
 import "server-only";
 
 import type { Skill } from "@/actions/student";
+import { memo } from "./memo";
 import { masteryStars, type Stage } from "./srs";
 import { createClient } from "./supabase/server";
 import { computeStreak, dayKey, lastDays } from "./student-time";
@@ -84,18 +85,26 @@ export async function getLevelProgress(skill: Skill): Promise<LevelProgress[]> {
 // ── Rastreador de un nivel ──────────────────────────────────────────────
 export type TrackedWord = { senseId: string; hanzi: string; status: WordStatus };
 
-export async function getLevelWords(level: number, skill: Skill): Promise<TrackedWord[]> {
-  const supabase = await createClient();
-  const [words, states] = await Promise.all([
-    pageAll<{ sense_id: string | null; words: { hanzi: string } | { hanzi: string }[] | null }>((from, to) =>
+type LevelRow = { sense_id: string | null; words: { hanzi: string } | { hanzi: string }[] | null };
+
+/** Las palabras de un nivel en orden de temario: catálogo, igual para todos; en 7–9 son ~5 600 filas (6 viajes). */
+const levelCatalog = (supabase: Supabase, level: number) =>
+  memo(`level-words:${level}`, 10 * 60 * 1000, () =>
+    pageAll<LevelRow>((from, to) =>
       supabase
         .from("word_levels")
         .select("sense_id, words(hanzi)")
         .eq("standard", "hsk-3.0")
         .eq("level", level)
         .order("source_order", { ascending: true })
-        .range(from, to) as unknown as PromiseLike<{ data: { sense_id: string | null; words: { hanzi: string } | { hanzi: string }[] | null }[] | null }>,
+        .range(from, to) as unknown as PromiseLike<{ data: LevelRow[] | null }>,
     ),
+  );
+
+export async function getLevelWords(level: number, skill: Skill): Promise<TrackedWord[]> {
+  const supabase = await createClient();
+  const [words, states] = await Promise.all([
+    levelCatalog(supabase, level),
     pageAll<{ sense_id: string; stage: Stage; last_outcome: string | null }>((from, to) =>
       supabase.from("student_word_state").select("sense_id, stage, last_outcome").eq("skill", skill).range(from, to) as unknown as PromiseLike<{ data: { sense_id: string; stage: Stage; last_outcome: string | null }[] | null }>,
     ),

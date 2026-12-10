@@ -53,7 +53,7 @@ con lo que significa.
 
 ## Dato de nuestros datos
 
-De los 3088 caracteres con etimología en `data/characters.json`: 1937
+De los 3088 caracteres con etimología en nuestra base: 1937
 fonético-semánticos (63 %), 822 compuestos (27 %), 134 pictográficos (4 %) y 195
 sin dato (6 %). Esa fuente solo distingue tres tipos y mezcla indicativos con
 compuestos; no está revisada a mano.
