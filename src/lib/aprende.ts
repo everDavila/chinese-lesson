@@ -44,7 +44,19 @@ export function getChapter(slug: string): { chapter: Chapter; title: string; bod
   const text = readFileSync(path.join(DIR, chapter.file), "utf8");
   const title = text.match(/^# (.+)$/m)?.[1] ?? slug;
   // El título va aparte, en la cabecera de la página.
-  return { chapter, title, body: text.replace(/^# .+\r?\n/, "") };
+  return { chapter, title, body: stripAuthorNotes(text.replace(/^# .+\r?\n/, "")) };
+}
+
+/**
+ * Quita las notas de autor que el .md lleva para quien lo revisa y que el
+ * alumno no debe ver: el blockquote «BORRADOR para revisar…» y la sección
+ * «Pendiente de verificar antes de publicar» (hasta el siguiente `## `).
+ */
+export function stripAuthorNotes(body: string): string {
+  return body
+    .replace(/^> \*\*BORRADOR[^\n]*\r?\n(?:>[^\n]*\r?\n?)*/m, "")
+    .replace(/^## Pendiente de verificar[^\n]*\r?\n[\s\S]*?(?=^## |(?![\s\S]))/m, "")
+    .replace(/^\s+/, "");
 }
 
 export function listChapters(): { chapter: Chapter; title: string }[] {

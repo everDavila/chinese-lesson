@@ -12,7 +12,7 @@ export function LanguageSwitcher() {
   const router = useRouter();
   const pathname = usePathname();
   return (
-    <label className="flex h-10 items-center gap-1 rounded-lg px-2 text-sm transition-colors hover:bg-muted focus-within:ring-3 focus-within:ring-ring/50">
+    <label className="flex h-11 items-center gap-1 rounded-lg px-2 text-sm transition-colors hover:bg-muted focus-within:ring-3 focus-within:ring-ring/50">
       <Globe2 className="size-5" aria-hidden />
       <span className="sr-only">{t("language")}</span>
       <select

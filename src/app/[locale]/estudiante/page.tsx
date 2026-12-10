@@ -12,6 +12,7 @@ import { PracticeMemory } from "@/components/student/practice-memory";
 import { PairingGame } from "@/components/student/pairing-game";
 import { TonePractice } from "@/components/student/tone-practice";
 import { StudentCard } from "@/components/student/student-card";
+import { FreshAfterExit } from "@/components/student/exit-button";
 import { StudentShell } from "@/components/student/student-shell";
 import { StudyCard } from "@/components/student/study-card";
 import { StudySheet } from "@/components/student/study-sheet";
@@ -161,6 +162,7 @@ async function Practice({
           </div>
           <Link href="/aprende" className="inline-flex min-h-11 items-center text-sm text-muted-foreground underline underline-offset-4 hover:text-foreground">{t("pickToLearn")}</Link>
         </header>
+        <FreshAfterExit />
         <Suspense fallback={<div className="h-44 animate-pulse rounded-2xl bg-muted" aria-busy />}>
           <MemoryStrip />
         </Suspense>

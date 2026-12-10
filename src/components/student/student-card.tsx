@@ -266,13 +266,15 @@ export function StudentCard({ lesson: fullLesson, signedIn = false, bookmarked =
             )
           )}
         </header>
-        <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+        {/* grid-cols-1 = minmax(0,1fr): sin columna explícita, la pista crece con el
+            texto truncado y a 360 px la lista se sale por la derecha. */}
+        <ul className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
           {lesson.items.map((it, i) => {
             const key = it.senseId ?? `${it.word.hanzi}#${it.senseIndex}`;
             const record = progress[key];
             const s = it.word.senses[it.senseIndex];
             return (
-              <li key={key}>
+              <li key={key} className="min-w-0">
                 <button
                   type="button"
                   onClick={() => {

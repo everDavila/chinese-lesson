@@ -64,8 +64,8 @@ async function Chapter({ params }: { params: PageProps<"/[locale]/aprende/[slug]
         </div>
       )}
       <nav className="mt-10 flex items-center justify-between gap-3 border-t border-border pt-4 text-sm" aria-label={t("chapters")}>
-        {prev ? <Link href={`/aprende/${prev.slug}`} className="text-primary hover:underline">← {t("previous")}</Link> : <span />}
-        {next ? <Link href={`/aprende/${next.slug}`} className="text-primary hover:underline">{t("next")} →</Link> : <span />}
+        {prev ? <Link href={`/aprende/${prev.slug}`} className="inline-flex min-h-11 items-center text-primary hover:underline">← {t("previous")}</Link> : <span />}
+        {next ? <Link href={`/aprende/${next.slug}`} className="inline-flex min-h-11 items-center text-primary hover:underline">{t("next")} →</Link> : <span />}
       </nav>
     </AprendeFrame>
   );
