@@ -15,7 +15,7 @@ export function SentencePinyinToggle({ compact = false }: { compact?: boolean })
   const toggle = () => prefsStore.set({ ...prefs, sentencePinyin: !prefs.sentencePinyin });
   if (compact) {
     return (
-      <Button variant="ghost" className="-mr-2 h-11 px-3 text-primary" aria-pressed={prefs.sentencePinyin} aria-label={prefs.sentencePinyin ? t("sentencePinyinHide") : t("sentencePinyinShow")} onClick={toggle}>
+      <Button variant="ghost" className="-mr-2 h-11 px-3 font-normal text-primary" aria-pressed={prefs.sentencePinyin} aria-label={prefs.sentencePinyin ? t("sentencePinyinHide") : t("sentencePinyinShow")} onClick={toggle}>
         {prefs.sentencePinyin ? t("hideAllPinyin") : t("allPinyin")}
       </Button>
     );

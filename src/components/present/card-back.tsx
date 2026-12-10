@@ -4,6 +4,7 @@ import { XiaomoMoment } from "@/components/mascot/XiaomoMoment";
 import { useId, useState } from "react";
 import { Popover } from "@base-ui/react/popover";
 import { ChevronDown, Languages, Type, Volume2, X } from "lucide-react";
+import { RiceLines } from "@/components/hanzi/calligraphy-grid";
 import { StrokeArt } from "@/components/hanzi/stroke-art";
 import { Button } from "@/components/ui/button";
 import type { LessonItem, NoteTerm, Sentence } from "@/lib/lesson-types";
@@ -148,9 +149,12 @@ function SentenceRow({
   master,
   noteTerms,
   favorites,
+  dense = false,
 }: {
   /** Ids de las frases favoritas del alumno; si viene, cada frase de la base lleva su corazón. */
   favorites?: string[];
+  /** Repaso en celular (< sm): sin número, corazón arriba a la derecha y botones planos al pie. */
+  dense?: boolean;
   sentence: Sentence;
   keyword: string;
   noteTerms?: Record<string, NoteTerm>;
@@ -175,7 +179,12 @@ function SentenceRow({
   const prompt = mode === "zh" ? "" : sentence[mode] || sentence[mode === "es" ? "en" : "es"];
   const chineseFirst = mode === "zh" || !prompt;
   const other: ContentLanguage = lang === "es" ? "en" : "es";
-  const btn = "h-14 w-full flex-col gap-0.5 px-0 sm:size-9 sm:h-9 sm:flex-row sm:gap-1.5";
+  const btn = cn(
+    "h-14 w-full flex-col gap-0.5 px-0 sm:size-9 sm:h-9 sm:flex-row sm:gap-1.5",
+    // Planos en celular: texto gris con icono en línea, sin borde ni fondo; dorado si está activo.
+    dense && "max-sm:h-11 max-sm:w-auto max-sm:flex-1 max-sm:flex-row max-sm:gap-1.5 max-sm:border-transparent! max-sm:bg-transparent! max-sm:font-normal max-sm:text-muted-foreground max-sm:aria-pressed:text-primary",
+  );
+  const dn = dense ? "max-sm:order-2" : undefined;
   const short = (text: string) => <span className="text-xs font-normal sm:hidden" aria-hidden>{text}</span>;
   // Solo las frases de la base común (clave «s:<id>») se pueden guardar.
   const favoriteId = favorites && sentence.key?.startsWith("s:") ? sentence.key.slice(2) : null;
@@ -193,10 +202,10 @@ function SentenceRow({
     </Button>
   );
   const pinyinLine = pinyinVisible && (
-    <p id={pinyinId} lang="zh-Latn" className="mt-1 text-[clamp(1rem,1.6vw,1.375rem)] text-muted-foreground">{sentence.pinyin}</p>
+    <p id={pinyinId} lang="zh-Latn" className={cn("mt-1 text-[clamp(1rem,1.6vw,1.375rem)] text-muted-foreground", dn)}>{sentence.pinyin}</p>
   );
   const chinese = (
-    <p lang="zh-Hans" className="text-left font-hanzi text-[clamp(1.5rem,3.2vw,2.75rem)] leading-tight">
+    <p lang="zh-Hans" className={cn("text-left font-hanzi text-[clamp(1.5rem,3.2vw,2.75rem)] leading-tight", dense && favoriteId && "max-sm:pr-10")}>
       <SentenceText text={sentence.zh} keyword={keyword} noteTerms={noteTerms} lang={lang} labels={labels} />
     </p>
   );
@@ -208,24 +217,25 @@ function SentenceRow({
     <li
       className={cn(
         "relative flex gap-4 border-t border-border px-5 py-4 first:border-t-0",
+        dense && "max-sm:px-4 max-sm:py-3",
         master && "bg-card before:absolute before:inset-y-0 before:left-0 before:w-1 before:bg-primary/70",
       )}
     >
       {/* Número y, debajo, el corazón de favorita: guardar es una marca de la frase, no una acción sobre su contenido. */}
-      <div className={cn("flex shrink-0 flex-col items-center gap-1", favoriteId ? "w-11" : "w-7")}>
-        <span className="mt-2 flex size-7 items-center justify-center rounded-full bg-muted text-sm text-muted-foreground">
+      <div className={cn("flex shrink-0 flex-col items-center gap-1", favoriteId ? "w-11" : "w-7", dense && "max-sm:contents")}>
+        <span className={cn("mt-2 flex size-7 items-center justify-center rounded-full bg-muted text-sm text-muted-foreground", dense && "max-sm:hidden")}>
           {index + 1}
         </span>
         {favoriteId && (
-          <SentenceBookmarkButton sentenceId={favoriteId} initial={favorites?.includes(favoriteId) ?? false} className="border-transparent bg-transparent" />
+          <SentenceBookmarkButton sentenceId={favoriteId} initial={favorites?.includes(favoriteId) ?? false} className={cn("border-transparent bg-transparent", dense && "max-sm:absolute max-sm:top-0 max-sm:right-0")} />
         )}
       </div>
-      <div className="min-w-0 flex-1">
+      <div className={cn("min-w-0 flex-1", dense && "max-sm:flex max-sm:flex-col")}>
         {master && <p className="mb-1 text-xs font-medium tracking-wide text-primary uppercase">{labels.masterSentence}</p>}
-        <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
-          {chineseFirst ? chinese : <p className="text-left text-[clamp(1.25rem,2.4vw,2rem)] leading-snug">{prompt}</p>}
+        <div className={cn("flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between", dense && "max-sm:contents")}>
+          {chineseFirst ? chinese : <p className={cn("text-left text-[clamp(1.25rem,2.4vw,2rem)] leading-snug", dense && favoriteId && "max-sm:pr-10")}>{prompt}</p>}
           {/* Audio siempre primero. En 中文: pinyin y traducción; en ES/EN: chino y pinyin. */}
-          <div className="grid grid-cols-3 gap-2 sm:flex sm:shrink-0">
+          <div className={cn("grid grid-cols-3 gap-2 sm:flex sm:shrink-0", dense && "max-sm:order-3 max-sm:mt-3 max-sm:flex max-sm:gap-0 max-sm:border-t max-sm:border-border max-sm:pt-1")}>
             <Button variant="outline" className={btn} aria-label={labels.listenSentence} onClick={() => speakChinese(sentence.zh)}>
               <Volume2 className="size-5 sm:size-4" />
               {short(labels.audioShort)}
@@ -268,7 +278,7 @@ function SentenceRow({
             {pinyinLine}
             {/* Traducción en los dos idiomas: a veces se entiende mejor en inglés (Ever). */}
             {revealed && (
-              <div id={revealId} className="mt-1 text-[clamp(1rem,1.6vw,1.375rem)]">
+              <div id={revealId} className={cn("mt-1 text-[clamp(1rem,1.6vw,1.375rem)]", dn)}>
                 {sentence[lang] && <p>{sentence[lang]}</p>}
                 {sentence[other] && <p className="text-muted-foreground">{sentence[other]}</p>}
               </div>
@@ -276,7 +286,7 @@ function SentenceRow({
           </>
         ) : (
           <>
-            {revealed && <div id={revealId} className="mt-2">{chinese}</div>}
+            {revealed && <div id={revealId} className={cn("mt-2", dn)}>{chinese}</div>}
             {pinyinLine}
           </>
         )}
@@ -373,24 +383,26 @@ function DetailDisclosure({
   open,
   onToggle,
   children,
+  dense = false,
 }: {
   label: string;
   open: boolean;
   onToggle: () => void;
   children: React.ReactNode;
+  dense?: boolean;
 }) {
   return (
     <section className="border-b border-border last:border-b-0">
       <button
         type="button"
-        className="flex w-full items-center justify-between gap-3 px-5 py-3.5 text-left font-medium"
+        className={cn("flex w-full items-center justify-between gap-3 px-5 py-3.5 text-left font-medium", dense && "max-sm:min-h-12 max-sm:px-0 max-sm:text-primary")}
         onClick={onToggle}
         aria-expanded={open}
       >
         {label}
         <ChevronDown className={cn("size-4 shrink-0 transition-transform", open && "rotate-180")} />
       </button>
-      {open && <div className="px-5 pb-4 text-sm leading-relaxed">{children}</div>}
+      {open && <div className={cn("px-5 pb-4 text-sm leading-relaxed", dense && "max-sm:px-0 max-sm:text-muted-foreground")}>{children}</div>}
     </section>
   );
 }
@@ -421,14 +433,24 @@ export function CardBack({ item, showPinyin, showTranslations, sentenceMode = "z
               c.strokes ? (
                 // Key con índice: un carácter repetido (爸爸) duplicaría la key y
                 // React no desmontaría la casilla vieja (fantasma en la tarjeta).
-                <StrokeArt
+                // En el repaso del celular la casilla crece y lleva la retícula 米;
+                // desde sm el envoltorio desaparece (`contents`) y todo queda como antes.
+                <span
                   key={`${i}-${c.char}`}
-                  strokes={c.strokes}
-                  roles={c.info?.strokeRoles ?? []}
-                  mode="static"
-                  className="size-[clamp(4rem,8vw,7rem)] rounded-lg border border-grid-line bg-card p-2"
-                  title={c.char}
-                />
+                  className={cn(
+                    "relative",
+                    dense ? cn("max-sm:block max-sm:rounded-lg max-sm:border max-sm:border-grid-line max-sm:bg-card", item.characters.length > 1 ? "max-sm:size-[4.5rem]" : "max-sm:size-[5.5rem]", "sm:contents") : "contents",
+                  )}
+                >
+                  {dense && <RiceLines className="max-sm:p-0 sm:hidden" />}
+                  <StrokeArt
+                    strokes={c.strokes}
+                    roles={c.info?.strokeRoles ?? []}
+                    mode="static"
+                    className={cn("size-[clamp(4rem,8vw,7rem)] rounded-lg border border-grid-line bg-card p-2", dense && "max-sm:relative max-sm:size-full max-sm:border-0 max-sm:bg-transparent")}
+                    title={c.char}
+                  />
+                </span>
               ) : (
                 <span key={`${i}-${c.char}`} lang="zh-Hans" className="font-hanzi text-6xl sm:text-7xl">{c.char}</span>
               ),
@@ -441,7 +463,7 @@ export function CardBack({ item, showPinyin, showTranslations, sentenceMode = "z
                 <Volume2 />
               </Button>
               {headerAction && <span className="sm:hidden">{headerAction}</span>}
-              <span title={labels.hskNote} className="rounded-md bg-muted px-2 py-0.5 text-sm text-muted-foreground">
+              <span title={labels.hskNote} className={cn("rounded-md bg-muted px-2 py-0.5 text-sm text-muted-foreground", dense && "max-sm:basis-full max-sm:bg-transparent max-sm:p-0 max-sm:text-xs")}>
                 {/* HSK 3.0 agrupa 7, 8 y 9 en una banda: en la base es 7. */}
                 {/* Sin nivel: palabras fuera del temario (sin HSK, no «HSK 0»). */}
                 {word.hsk ? `HSK ${word.hsk === 7 ? "7–9" : word.hsk}` : labels.noHsk}
@@ -536,6 +558,7 @@ export function CardBack({ item, showPinyin, showTranslations, sentenceMode = "z
                     labels={labels}
                     noteTerms={noteTerms}
                     favorites={favoriteSentences}
+                    dense={dense}
                   />
                 );
                 const list = "overflow-hidden rounded-xl border border-border bg-background/60";
@@ -544,7 +567,7 @@ export function CardBack({ item, showPinyin, showTranslations, sentenceMode = "z
                   <>
                     <ol className={list}>{row(sense.sentences[0], 0)}</ol>
                     <details className="mt-3 group">
-                      <summary className="flex min-h-11 cursor-pointer list-none items-center gap-2 rounded-lg px-1 text-sm font-medium text-primary [&::-webkit-details-marker]:hidden">
+                      <summary className={cn("flex min-h-11 cursor-pointer list-none items-center gap-2 rounded-lg px-1 text-sm font-medium text-primary [&::-webkit-details-marker]:hidden", dense && "max-sm:font-normal")}>
                         <ChevronDown className="size-4 transition-transform group-open:rotate-180" aria-hidden />
                         {labels.moreExamples} ({sense.sentences.length - 1})
                       </summary>
@@ -564,14 +587,14 @@ export function CardBack({ item, showPinyin, showTranslations, sentenceMode = "z
           {hasDetails && (
             <section aria-label={labels.moreDetails}>
               <h2 className={cn("mb-2", SECTION_TITLE)}>{labels.moreDetails}</h2>
-              <div className="overflow-hidden rounded-xl border border-border bg-background/60">
+              <div className={cn("overflow-hidden rounded-xl border border-border bg-background/60", dense && "max-sm:rounded-none max-sm:border-x-0 max-sm:bg-transparent")}>
                 {sense.nuance && (
-                  <DetailDisclosure label={labels.nuance} open={detail === "nuance"} onToggle={() => setDetail(detail === "nuance" ? null : "nuance")}>
+                  <DetailDisclosure dense={dense} label={labels.nuance} open={detail === "nuance"} onToggle={() => setDetail(detail === "nuance" ? null : "nuance")}>
                     <Highlighted text={sense.nuance[lang]} keyword={word.hanzi} small noteTerms={noteTerms} lang={lang} labels={labels} />
                   </DetailDisclosure>
                 )}
                 {otherSenses.length > 0 && (
-                  <DetailDisclosure label={labels.otherUses} open={detail === "uses"} onToggle={() => setDetail(detail === "uses" ? null : "uses")}>
+                  <DetailDisclosure dense={dense} label={labels.otherUses} open={detail === "uses"} onToggle={() => setDetail(detail === "uses" ? null : "uses")}>
                     <ul className="space-y-2">
                       {otherSenses.map((s, i) => (
                         <li key={i}>
@@ -585,7 +608,7 @@ export function CardBack({ item, showPinyin, showTranslations, sentenceMode = "z
                   </DetailDisclosure>
                 )}
                 {word.culturalNote && (
-                  <DetailDisclosure label={labels.culturalNote} open={detail === "culture"} onToggle={() => setDetail(detail === "culture" ? null : "culture")}>
+                  <DetailDisclosure dense={dense} label={labels.culturalNote} open={detail === "culture"} onToggle={() => setDetail(detail === "culture" ? null : "culture")}>
                     <div className="flex items-start gap-3">
                       {mascot && <XiaomoMoment event="word.culture" scope={{ cardId: item.senseId ?? `${word.hanzi}:${senseIndex}` }} size={64} collapse className="shrink-0" />}
                       <div className="min-w-0 flex-1"><Highlighted text={word.culturalNote[lang]} keyword={word.hanzi} small noteTerms={noteTerms} lang={lang} labels={labels} /></div>

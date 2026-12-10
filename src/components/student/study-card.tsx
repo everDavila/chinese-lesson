@@ -16,7 +16,7 @@ import { cn } from "@/lib/utils";
 import { HskBadge } from "./hsk-badge";
 import { BookmarkButton } from "./bookmark-button";
 import { useRatingLabel } from "./rating-labels";
-import { RatingDot } from "./rating-dot";
+import { RatingGlyph } from "./rating-dot";
 import { prefsStore, type Rating } from "./student-store";
 import { clock, usePracticeClock } from "./use-practice-clock";
 
@@ -25,12 +25,7 @@ import { clock, usePracticeClock } from "./use-practice-clock";
 // Es la habilidad «recognize»; escribir con el dedo es otro ejercicio
 // (StudentCard). Texto en español mientras sea piloto, como la otra tarjeta.
 
-const RATINGS: { value: Rating; tone: string }[] = [
-  { value: 1, tone: "bg-rating-1" },
-  { value: 2, tone: "bg-rating-2" },
-  { value: 3, tone: "bg-rating-3" },
-  { value: 4, tone: "bg-rating-4" },
-];
+const RATINGS: { value: Rating }[] = [{ value: 1 }, { value: 2 }, { value: 3 }, { value: 4 }];
 
 export function StudyCard({ lesson, signedIn = false, bookmarked = [], favoriteSentences }: { lesson: Lesson; signedIn?: boolean; bookmarked?: string[]; favoriteSentences?: string[] }) {
   const t = useTranslations("StudyCard");
@@ -144,7 +139,7 @@ export function StudyCard({ lesson, signedIn = false, bookmarked = [], favoriteS
         <ul className="flex flex-wrap justify-center gap-3" aria-label={t("doneAria")}>
           {RATINGS.map((r) => (
             <li key={r.value} className="flex items-center gap-2 rounded-xl border border-border px-3 py-2 text-sm">
-              <span className={cn("size-3 rounded-full", r.tone)} aria-hidden /> {ratingLabel(r.value)}: <strong className="tabular-nums">{counts[r.value - 1]}</strong>
+              <RatingGlyph value={r.value} className="text-base" /> {ratingLabel(r.value)}: <strong className="tabular-nums">{counts[r.value - 1]}</strong>
             </li>
           ))}
         </ul>
@@ -181,14 +176,14 @@ export function StudyCard({ lesson, signedIn = false, bookmarked = [], favoriteS
             onClick={() => rate(r.value)}
             className="flex min-h-14 flex-col items-center justify-center gap-1 rounded-xl border-2 border-border px-1 py-2 text-sm leading-tight font-medium transition-colors hover:bg-muted focus-visible:ring-2 focus-visible:ring-ring sm:min-h-0 sm:flex-row sm:gap-2 sm:px-3 sm:py-2.5"
           >
-            <RatingDot value={r.value} tone={r.tone} />
+            <RatingGlyph value={r.value} />
             {ratingLabel(r.value)}
             <kbd className="hidden text-xs text-muted-foreground sm:inline" aria-hidden>{r.value}</kbd>
           </button>
         ))}
       </div>
       <div className="flex justify-center">
-        <Button variant="ghost" size="sm" onClick={() => setSide("front")}>{t("backToWord")}</Button>
+        <Button variant="ghost" size="sm" className="font-normal text-muted-foreground" onClick={() => setSide("front")}>{t("backToWord")}</Button>
       </div>
     </>,
   );

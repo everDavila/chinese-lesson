@@ -1918,3 +1918,18 @@ hoy es una casilla chica sin retícula. La etiqueta «HSK 1 · categoría» debe
 segunda línea y ser más discreta (en palabras de varias categorías, «Verbo / marcador», se
 parte feo dentro de una cápsula). Pendiente en `CardBack` (`dense`); sin tocar todavía.
 
+**Segunda tanda del repaso móvil (2026-12-09, GO de Ever a los ocho puntos).** Solo < sm.
+- Frases: sin número, corazón de la frase arriba a la derecha, botones Audio/Pinyin/Traducción
+  planos (gris, dorado al activarse) en una fila bajo una línea, al final de la frase
+  (después de pinyin y traducción). `CardBack` → `SentenceRow` con `dense`.
+- Detalles de la palabra planos (sin caja); títulos en dorado peso 500, cuerpo en gris peso 400.
+- Casilla del hanzi de 88 px (72 px con dos caracteres) con retícula 米 (`RiceLines`, extraída de
+  `CalligraphyGrid`); etiqueta HSK en segunda línea, sin cápsula.
+- Valoraciones con glifos `↶ ~ ✓ ✓✓` de color (`RatingGlyph`) en la barra y el resumen.
+- Peso visual: el cuerpo explicativo ya era peso 400; lo que pesaba era el color a máximo
+  contraste y los controles en 500. «Ver más ejemplos», «Todo el pinyin» y «Volver a la palabra»
+  pasan a 400.
+- Sin verificar con ojos: el corazón de la frase (el banco /lab no tiene sesión ni frases
+  favoritas), el caso de varias categorías largas en 360 px y palabras de dos caracteres en 360 px.
+- Nota: en claro, `text-primary` es un rojo parduzco; los títulos dorados del oscuro salen rojizos.
+
