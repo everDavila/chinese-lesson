@@ -1,0 +1,184 @@
+# Brief: La última puerta
+
+> Juego de **hablar** dentro de la sección Juegos. Dirección para quien lo construya (Ever, Claude,
+> Codex, Cline). Marco común: [BRIEF-JUEGOS-RENSHI.md](BRIEF-JUEGOS-RENSHI.md). Nace del piloto
+> «Dilo en chino» (`/lab/hablar`), que ya reconoce la voz con Azure.
+> Estado (2026-12-12): **propuesta y maqueta, sin GO para programar.** Prototipo de vistas (privado,
+> claude.ai): https://claude.ai/artifact/SGXzFaFvPG6QXVAfgA3Ldq. En la maqueta los botones «simular
+> lo que oiría Azure» reemplazan al micrófono.
+
+## En una frase
+
+Una tablilla con un carácter sube hacia la cerradura de la puerta de la ciudad; si lo dices bien, encaja
+con un clac y gira una llave; con seis llaves, la puerta se abre.
+
+## Historia y propósito
+
+**Historia.** Xiaomo se quedó fuera de la ciudad y perdió la voz de tanto llamar. El guardián pasa
+tablillas por debajo de la puerta y le dice «dilo en voz alta». Hablas tú por él.
+
+**Propósito del jugador.** *¿Por qué juega?* Para abrir la puerta y que Xiaomo cruce. *¿Qué gana?*
+Decir las palabras sin ayuda y con su tono. El avance coincide con el aprendizaje: cada llave es una
+palabra que dijiste bien y sin pista.
+
+Una entrada de la ciudad por tema (la del Este, la del Sur…). Abrir una habilita la siguiente.
+
+## Por qué
+
+- El piloto «Dilo en chino» funciona (Ever lo probó con su voz; umbral 75 a 80 le pareció bien), pero
+  es un ejercicio: sin apuesta, sin gancho, sin historia.
+- **El verbo, hablar, es el más físico que tiene Renshi.** Ningún otro juego lo usa.
+
+## Para quién y dónde
+
+Alumno hispanohablante, **móvil primero (360 px)**, un pulgar. Partida de 1 a 2 minutos. No mueve el
+repaso espaciado (decisión 1 del marco). Necesita micrófono: siempre hay salida sin castigo para quien
+no puede hablar en ese momento.
+
+## Bucle central
+
+1. Sube una tablilla de bambú hacia el molde de la cerradura. **Su recorrido es el reloj: 5 s para
+   empezar a hablar** (barra delgada de apoyo para accesibilidad).
+2. El micrófono está abierto. Al detectar voz, **el reloj se congela** y aparece la onda en vivo. Al
+   callar, la onda se apaga y la tablilla espera la lectura de Azure (1 a 2 s, sin reloj).
+3. Desenlace:
+   - **Encaja:** clac, la tablilla se hunde en el molde, gira una llave y la tarjeta se voltea:
+     «¡Encajó!», hanzi · pinyin · significado y Escuchar.
+   - **Rebota** (dijo otra cosa): golpe seco, la tablilla tiembla y retrocede, «Otra vez». **Sin
+     pista.**
+   - **Se acabó el tiempo:** la tablilla cae en diagonal, «Se acabó el tiempo» (nunca «lo dijiste
+     mal»). Gasta el intento igual que el rebote.
+   - **Lectura dudosa:** la tablilla queda suspendida, «No te entendí bien. Repite: conservas el
+     intento». Máximo una vez por tablilla.
+   - **Ruido** (se detectó algo, pero Azure no oyó voz): «No te escuché», no gasta el intento y la
+     tablilla sigue desde donde iba.
+4. Dos intentos por tablilla. Al fallar el segundo, la tarjeta se voltea con «Así se dice» y la
+   palabra va a la revancha.
+5. Fin: la puerta se abre **en el clac de la sexta llave**, o la partida termina en cuanto ya no
+   alcanzan las tablillas (tres perdidas).
+
+## Reglas
+
+| Pieza | Regla |
+|---|---|
+| Partida | 8 tablillas, 6 llaves. Cada tablilla, 2 intentos. Se pueden perder 2. |
+| Reloj | 5 s para **empezar** a hablar. Congelado al detectar voz, mientras Azure lee y mientras suena el comodín. Ever calibra el número con voz real. |
+| Llaves | Seis cerraduras visibles, tres a cada lado del arco. Cada acierto gira una llave de latón envejecido y queda puesta. Marcador: «Llaves N/6». |
+| Comodín | Uno por partida: oír la palabra antes de hablar. La tablilla resuelta con él no cuenta para la ronda perfecta. ⚠ **Nombre provisional**: lo decide Ever. |
+| Pistas | **Ninguna** (decisión de Ever). Lo que oyó Azure solo se ve en el resumen. |
+| Lectura dudosa | Reintento gratis solo si Azure oyó **otra sílaba** (no solo otro tono) **y** la evaluación con referencia pasó el umbral en todas las sílabas. Es el caso 水→谁. Uno por tablilla. |
+| Puerta | Se abre en el clac de la sexta llave. |
+| Ronda perfecta | Si llevas todo a la primera, sin comodín y sin «casi» (salvo en principiante), al abrir la puerta puedes seguir con las tablillas que quedan. 8 de 8: insignia dorada (fase 2). |
+| Partida perdida | Con tres tablillas perdidas termina en el acto. Xiaomo recoge las caídas; «Revancha» es la acción principal. |
+| Revancha | Un toque. Empieza por **las palabras que cayeron**. |
+
+### Severidad del tono (lo elige el alumno al empezar)
+
+| Modo | Si solo falla el tono («casi») | Ronda perfecta |
+|---|---|---|
+| Principiante | Encaja raspando y se marca el tono | Cuenta |
+| Intermedio | Encaja | No cuenta |
+| Avanzado | Rebota, como un error | — |
+
+- El modo viene propuesto según el nivel del alumno, pero lo elige él; no cambia a mitad de partida.
+- El **tono neutro nunca es error** (朋友, 谢谢): ya lo hace el piloto.
+- Los cambios de tono al hablar (你好 → *ní hǎo*) no afectan: Azure devuelve caracteres, no pinyin.
+- El reintento por lectura dudosa sigue activo en los tres modos.
+
+## Cómo se decide un acierto (lo que ya mide el piloto)
+
+- **Decide el reconocimiento libre**: se compara el pinyin de lo que oyó Azure con el esperado
+  (`matchHeard` de `src/lib/speaking-check.ts`). Distingue tonos: devuelve 卖, 十, 树, 睡.
+- **La evaluación con referencia no decide**: casi no castiga el tono (卖 contra 买 sacó 74, más que el
+  买 bien dicho). Sus cifras solo son **claridad**, en el resumen.
+- **Mejor palabra** del resumen = una que **encajó**, la de mayor precisión. Nunca solo por %.
+- Fluidez y completitud solo en palabras de dos sílabas: en una sola siempre salen 100.
+
+## Resumen al terminar
+
+Puerta abierta o cerrada, llaves, **mejor palabra** y **por mejorar**, y por tablilla: resultado
+(✓ encajó, ≈ solo el tono, ✕ cayó), pinyin, significado y precisión. Debajo, la entrada siguiente:
+bloqueada (silueta) o habilitada. Botones: Revancha y Volver al inicio.
+
+## Qué enseña (y qué no)
+
+Sí: decir la palabra en chino a partir del hanzi (o del significado, en el modo español), con su tono.
+No: escribir, ni frases. No da pistas de sílaba: el alumno tiene que saber la palabra.
+
+## Cómo engancha (checklist de la skill)
+
+| Capa | Pregunta | Respuesta |
+|---|---|---|
+| Micro | Verbo central | Hablar: tu voz empuja la tablilla. |
+| Micro | Sonido en cada acción | Madera que se desliza, clac metálico al encajar, golpe sordo al rebotar, caída, llave que gira, crujido y campanas al abrir. Vibración corta solo en Android. |
+| Micro | Error informativo | Rebote, caída y suspensión se distinguen por **forma y movimiento**, no por color. Al perder la tablilla, «Así se dice» con audio. |
+| Meso | Apuesta | 6 llaves con 8 tablillas: se puede perder. El comodín único es una decisión. Sin multiplicador: dos apuestas en 90 s son ruido. |
+| Meso | Qué falta | Las seis cerraduras: vacías o con llave. |
+| Meso | Gancho al terminar | Puerta abierta con Xiaomo cruzando, o «te faltaron N llaves» con Revancha de las caídas. Mejor palabra y por mejorar. Entrada siguiente a la vista. |
+| Macro | Qué se queda | Fase 2: entradas abiertas, mejor precisión por palabra, insignia dorada. |
+| Macro | Historia y propósito | Sección de arriba. |
+
+## Qué validar con el prototipo y luego con voz real
+
+Prueba de tres tarjetas (Ever):
+
+| Tarjeta | Qué mide | Señal buena |
+|---|---|---|
+| 买, encaje a la primera | ¿El clac da ganas de intentar otra? | Pide la siguiente sin pensar |
+| 茶, rebota y lo corrige | ¿Queda claro cómo corregir **sin** pista? | Corrige en el segundo intento |
+| 四, se calla a propósito | ¿«Se acabó el tiempo» se siente justo? | No se siente castigado |
+| Todas | ¿El resumen invita a mirar el desglose? | Lo abre |
+
+Con voz real, además: ¿5 s alcanzan? ¿Cuántas veces salta «No te escuché» o la lectura dudosa?
+
+## Contenido y política
+
+- Primera entrada: las 10 palabras del piloto (买 卖 四 十 书 茶 水 谢谢 老师 朋友); la maqueta usa 8.
+  ⚠ Agruparlas por tema es pendiente.
+- **Antes de abrir una entrada nueva**, pasar sus palabras por la voz de Xiaoxiao como se hizo con el
+  piloto y descartar las que Azure no reconoce de forma estable (muchas son de una sílaba: riesgo de
+  homófonos).
+- Significados de `data/characters.json`; lo `unreviewed` con aviso de borrador.
+
+## Dirección visual
+
+- Escenario: muralla de bajo contraste, luna suave, arco de piedra con puerta de madera. **El arco, no
+  el cuadrado redondeado**.
+- Tablilla de **bambú** con el hanzi grabado (`font-hanzi`). Molde: ranura hundida con sombra interior.
+  El encaje se lee por profundidad y luz que se cuela por los bordes.
+- Llaves de **latón envejecido**, más oscuras que el dorado claro, que queda **solo para botones**.
+- En modo significado (español), el molde va **vacío**: si mostrara el hanzi, regalaría la respuesta.
+- **Xiaomo es protagonista** (Ever, 2026-12-12). Solo el componente `Xiaomo` y sus poses oficiales:
+  neutral con bocadillo «…» al inicio, atento mientras hablas, pensando durante la lectura, sorprendido
+  con el rebote, confundido con la lectura dudosa, celebrando al encajar y al cruzar, animando al perder.
+- Final: la puerta se abre hacia dentro con linternas al fondo y Xiaomo cruza.
+- A 360 px, la escena ocupa como mucho el 50 % de la pantalla; la acción principal abajo, al alcance
+  del pulgar. Controles de 44 px como mínimo.
+- Movimiento reducido: la tablilla no se desliza (queda la barra), el volteo es un fundido y la puerta
+  aparece abierta.
+
+## Camino técnico (cuando haya GO)
+
+- Rama propia y piloto en `/lab/la-ultima-puerta` con la franja de laboratorio, registrado en
+  `src/lib/labs.ts`.
+- Reutiliza del piloto: `useRecorder` (detección de voz, parada por silencio), `trimSilence`,
+  `matchHeard` y la acción `assessPronunciation` con sus reintentos por silencio. Lo nuevo es la
+  máquina de estados de la partida y la escena.
+- Sube el límite de la acción: hoy son 20 intentos por minuto y una tablilla cada 8 s ya llega a unos 8.
+  Revisar con revanchas seguidas.
+- Costo: unos 1,5 s de audio por intento con el plan gratis de Azure (unas 5 h al mes).
+
+## Fase 2: progreso que se guarda
+
+Exige guardar partidas: rama aparte, respaldo y migración probada primero en `hanzi-dev`.
+
+- Entradas de la ciudad abiertas (una por tema).
+- Mejor precisión por palabra.
+- Insignia dorada: ronda perfecta (8 de 8) en avanzado.
+
+## Abierto
+
+- ⚠ Nombre del comodín.
+- ⚠ Temas de cada entrada.
+- ⚠ Los 5 s y el umbral, con voz real de alumnos, no solo la de Ever.
+- ⚠ Safari/iOS y Firefox sin probar (el piloto tampoco).
