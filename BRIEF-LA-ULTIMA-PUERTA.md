@@ -3,14 +3,17 @@
 > Juego de **hablar** dentro de la sección Juegos. Dirección para quien lo construya (Ever, Claude,
 > Codex, Cline). Marco común: [BRIEF-JUEGOS-RENSHI.md](BRIEF-JUEGOS-RENSHI.md). Nace del piloto
 > «Dilo en chino» (`/lab/hablar`), que ya reconoce la voz con Azure.
-> Estado (2026-12-12): **propuesta y maqueta, sin GO para programar.** Prototipo de vistas (privado,
+> Estado (2026-12-12): **propuesta y maqueta, sin GO para programar.** Revisado el mismo día: un
+> intento por tablilla; al fallar se raja y vuelve al final del mazo, y si falla rajada se rompe; la
+> respuesta se graba en la puerta, sin tarjeta abajo. Prototipo de vistas (privado,
 > claude.ai): https://claude.ai/artifact/SGXzFaFvPG6QXVAfgA3Ldq. En la maqueta los botones «simular
 > lo que oiría Azure» reemplazan al micrófono.
 
 ## En una frase
 
 Una tablilla con un carácter sube hacia la cerradura de la puerta de la ciudad; si lo dices bien, encaja
-con un clac y gira una llave; con seis llaves, la puerta se abre.
+con un clac, se funde con la puerta y gira una llave; si no, se raja, la puerta te graba cómo se dice y
+la tablilla vuelve al final del mazo; si falla rajada, se rompe. Con seis llaves, la puerta se abre.
 
 ## Historia y propósito
 
@@ -42,35 +45,44 @@ no puede hablar en ese momento.
 2. El micrófono está abierto. Al detectar voz, **el reloj se congela** y aparece la onda en vivo. Al
    callar, la onda se apaga y la tablilla espera la lectura de Azure (1 a 2 s, sin reloj).
 3. Desenlace:
-   - **Encaja:** clac, la tablilla se hunde en el molde, gira una llave y la tarjeta se voltea:
-     «¡Encajó!», hanzi · pinyin · significado y Escuchar.
-   - **Rebota** (dijo otra cosa): golpe seco, la tablilla tiembla y retrocede, «Otra vez». **Sin
-     pista.**
-   - **Se acabó el tiempo:** la tablilla cae en diagonal, «Se acabó el tiempo» (nunca «lo dijiste
-     mal»). Gasta el intento igual que el rebote.
-   - **Lectura dudosa:** la tablilla queda suspendida, «No te entendí bien. Repite: conservas el
-     intento». Máximo una vez por tablilla.
-   - **Ruido** (se detectó algo, pero Azure no oyó voz): «No te escuché», no gasta el intento y la
+   - **Encaja:** clac, la tablilla entra en el molde, **se funde con la puerta** y gira una llave. En
+     la madera, bajo el molde, quedan **grabados** el pinyin y el significado; tocar la puerta la hace
+     sonar. Si acertaste, sigue sola a los ~2,5 s («Quedarme aquí» lo detiene).
+   - **Rebota** (dijo otra cosa): golpe seco, la tablilla tiembla, **se raja** y se va al mazo. La
+     puerta graba «Así se dice» con pinyin y significado en el mismo lugar. Espera tu toque.
+   - **Se acabó el tiempo:** la tablilla cae en diagonal y se raja, «Se acabó el tiempo» (nunca «lo
+     dijiste mal») y la puerta graba «Así se dice».
+   - **Falla una tablilla rajada:** **se rompe** en pedazos, que quedan en el suelo; «Así se dice» y ya
+     no vuelve (queda para la revancha).
+   - **Lectura dudosa:** la tablilla queda suspendida, «No te entendí bien. Repite: la tablilla no se
+     raja». Máximo una vez por tablilla.
+   - **Ruido** (se detectó algo, pero Azure no oyó voz): «No te escuché», no la raja y la
      tablilla sigue desde donde iba.
-4. Dos intentos por tablilla. Al fallar el segundo, la tarjeta se voltea con «Así se dice» y la
-   palabra va a la revancha.
+4. **Un intento por tablilla, sin repetir en el momento** (como Duolingo, decisión de Ever del
+   2026-12-12). Lo fallado vuelve al final, rajado: cuando regresa, la palabra se **recuerda**, no se
+   repite de oído, y la grieta avisa de que es su última oportunidad.
 5. Fin: la puerta se abre **en el clac de la sexta llave**, o la partida termina en cuanto ya no
-   alcanzan las tablillas (tres perdidas).
+   quedan tablillas para las llaves que faltan (tres rotas).
 
 ## Reglas
 
 | Pieza | Regla |
 |---|---|
-| Partida | 8 tablillas, 6 llaves. Cada tablilla, 2 intentos. Se pueden perder 2. |
+| Partida | Mazo de 8 tablillas, 6 llaves. Un intento cada vez. Marcador: «Llaves N/6 · Rotas N/3». |
+| Primer fallo | La tablilla **se raja** y vuelve al final del mazo. La grieta es una **forma** (línea quebrada sobre el bambú), no un color. |
+| Segundo fallo | La tablilla rajada **se rompe**: crujido seco y pedazos en el suelo, sin sonidos de burla; Xiaomo, pose de ánimo. No vuelve. |
+| Mazo | Montón junto a la puerta con «quedan N»: se ven las enteras y las rajadas. |
+| Respuesta | Siempre **grabada en la puerta**, bajo el molde: pinyin grande y significado (hasta 3 líneas; «profesor, profesora» cabe). Tocar la puerta reproduce el audio. En el turno siguiente la madera vuelve a quedar lisa; solo se acumulan las llaves. |
+| Paso automático | Tras un acierto, sigue sola a los ~2,5 s; «Quedarme aquí» lo detiene. Tras un fallo espera el toque: es el momento de leer. |
 | Reloj | 5 s para **empezar** a hablar. Congelado al detectar voz, mientras Azure lee y mientras suena el comodín. Ever calibra el número con voz real. |
 | Llaves | Seis cerraduras visibles, tres a cada lado del arco. Cada acierto gira una llave de latón envejecido y queda puesta. Marcador: «Llaves N/6». |
 | Comodín | Uno por partida: oír la palabra antes de hablar. La tablilla resuelta con él no cuenta para la ronda perfecta. ⚠ **Nombre provisional**: lo decide Ever. |
 | Pistas | **Ninguna** (decisión de Ever). Lo que oyó Azure solo se ve en el resumen. |
-| Lectura dudosa | Reintento gratis solo si Azure oyó **otra sílaba** (no solo otro tono) **y** la evaluación con referencia pasó el umbral en todas las sílabas. Es el caso 水→谁. Uno por tablilla. |
+| Lectura dudosa | Reintento sin rajar la tablilla solo si Azure oyó **otra sílaba** (no solo otro tono) **y** la evaluación con referencia pasó el umbral en todas las sílabas. Es el caso 水→谁. Uno por tablilla. |
 | Puerta | Se abre en el clac de la sexta llave. |
-| Ronda perfecta | Si llevas todo a la primera, sin comodín y sin «casi» (salvo en principiante), al abrir la puerta puedes seguir con las tablillas que quedan. 8 de 8: insignia dorada (fase 2). |
-| Partida perdida | Con tres tablillas perdidas termina en el acto. Xiaomo recoge las caídas; «Revancha» es la acción principal. |
-| Revancha | Un toque. Empieza por **las palabras que cayeron**. |
+| Ronda perfecta | Si no has rajado ninguna, sin comodín y sin «casi» (salvo en principiante), al abrir la puerta puedes seguir con las tablillas que quedan. 8 de 8 sin grietas: insignia dorada (fase 2). |
+| Partida perdida | Con 3 rotas ya no alcanzan las tablillas para 6 llaves y termina en el acto. «Revancha» es la acción principal. |
+| Revancha | Solo al perder, en un toque. Empieza por **las rotas y luego las rajadas**. Lo fallado dentro de la partida ya vuelve solo, por el mazo. |
 
 ### Severidad del tono (lo elige el alumno al empezar)
 
@@ -78,12 +90,13 @@ no puede hablar en ese momento.
 |---|---|---|
 | Principiante | Encaja raspando y se marca el tono | Cuenta |
 | Intermedio | Encaja | No cuenta |
-| Avanzado | Rebota, como un error | — |
+| Avanzado | Rebota y se raja, como cualquier error | — |
 
 - El modo viene propuesto según el nivel del alumno, pero lo elige él; no cambia a mitad de partida.
 - El **tono neutro nunca es error** (朋友, 谢谢): ya lo hace el piloto.
 - Los cambios de tono al hablar (你好 → *ní hǎo*) no afectan: Azure devuelve caracteres, no pinyin.
 - El reintento por lectura dudosa sigue activo en los tres modos.
+- Las cuentas son algo más generosas que con turnos (cada palabra aguanta una grieta); el castigo real es romperla.
 
 ## Cómo se decide un acierto (lo que ya mide el piloto)
 
@@ -96,8 +109,9 @@ no puede hablar en ese momento.
 
 ## Resumen al terminar
 
-Puerta abierta o cerrada, llaves, **mejor palabra** y **por mejorar**, y por tablilla: resultado
-(✓ encajó, ≈ solo el tono, ✕ cayó), pinyin, significado y precisión. Debajo, la entrada siguiente:
+Puerta abierta o cerrada, llaves, **mejor palabra** y **por mejorar** (una rota, o si no una rajada),
+y por palabra: resultado (✓ a la primera, ✓ rajada al volver, ≈ solo el tono, ✕ se rompió), pinyin,
+significado y precisión. Debajo, la entrada siguiente:
 bloqueada (silueta) o habilitada. Botones: Revancha y Volver al inicio.
 
 ## Qué enseña (y qué no)
@@ -110,11 +124,11 @@ No: escribir, ni frases. No da pistas de sílaba: el alumno tiene que saber la p
 | Capa | Pregunta | Respuesta |
 |---|---|---|
 | Micro | Verbo central | Hablar: tu voz empuja la tablilla. |
-| Micro | Sonido en cada acción | Madera que se desliza, clac metálico al encajar, golpe sordo al rebotar, caída, llave que gira, crujido y campanas al abrir. Vibración corta solo en Android. |
-| Micro | Error informativo | Rebote, caída y suspensión se distinguen por **forma y movimiento**, no por color. Al perder la tablilla, «Así se dice» con audio. |
-| Meso | Apuesta | 6 llaves con 8 tablillas: se puede perder. El comodín único es una decisión. Sin multiplicador: dos apuestas en 90 s son ruido. |
-| Meso | Qué falta | Las seis cerraduras: vacías o con llave. |
-| Meso | Gancho al terminar | Puerta abierta con Xiaomo cruzando, o «te faltaron N llaves» con Revancha de las caídas. Mejor palabra y por mejorar. Entrada siguiente a la vista. |
+| Micro | Sonido en cada acción | Madera que se desliza, clac metálico al encajar, golpe y chasquido al rajarse, crujido al romperse, llave que gira, crujido y campanas al abrir. Vibración corta solo en Android. |
+| Micro | Error informativo | Rebote, caída, grieta y rotura se distinguen por **forma y movimiento**, no por color. La puerta graba «Así se dice» donde la tablilla debía encajar, y la palabra vuelve rajada para recordarla. |
+| Meso | Apuesta | 6 llaves con 8 tablillas que se rajan y se rompen: se puede perder. Una tablilla rajada que vuelve es tensión pura. El comodín único es una decisión. Sin multiplicador: dos apuestas en 90 s son ruido. |
+| Meso | Qué falta | Las seis cerraduras (vacías o con llave), el mazo con «quedan N», las rajadas y los pedazos de las rotas. |
+| Meso | Gancho al terminar | Puerta abierta con Xiaomo cruzando, o «se rompieron 3 tablillas» con Revancha de las que más costaron. Mejor palabra y por mejorar. Entrada siguiente a la vista. |
 | Macro | Qué se queda | Fase 2: entradas abiertas, mejor precisión por palabra, insignia dorada. |
 | Macro | Historia y propósito | Sección de arriba. |
 
@@ -125,7 +139,7 @@ Prueba de tres tarjetas (Ever):
 | Tarjeta | Qué mide | Señal buena |
 |---|---|---|
 | 买, encaje a la primera | ¿El clac da ganas de intentar otra? | Pide la siguiente sin pensar |
-| 茶, rebota y lo corrige | ¿Queda claro cómo corregir **sin** pista? | Corrige en el segundo intento |
+| 茶, se raja y vuelve al final | ¿Al volver rajada, la recuerda tras ver «Así se dice»? ¿La grieta da tensión sin frustrar? | Encaja en el regreso |
 | 四, se calla a propósito | ¿«Se acabó el tiempo» se siente justo? | No se siente castigado |
 | Todas | ¿El resumen invita a mirar el desglose? | Lo abre |
 
@@ -174,7 +188,7 @@ Exige guardar partidas: rama aparte, respaldo y migración probada primero en `h
 
 - Entradas de la ciudad abiertas (una por tema).
 - Mejor precisión por palabra.
-- Insignia dorada: ronda perfecta (8 de 8) en avanzado.
+- Insignia dorada: ronda perfecta (8 de 8 sin grietas) en avanzado.
 
 ## Abierto
 
