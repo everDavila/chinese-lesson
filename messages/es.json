@@ -529,6 +529,13 @@
     "tryPanda": "Pruébalo",
     "tryPandaHint": "Escribe un código inventado de seis letras: el panda sigue la casilla activa y reacciona si la clase no existe.",
     "items": {
+      "hablar": {
+        "title": "Dilo en chino",
+        "summary": "Ves una tarjeta (hanzi o significado en español) y la dices en voz alta: Azure evalúa la pronunciación. Dos intentos sin pistas; si fallas, ves la respuesta con su audio y vuelve en otra ronda.",
+        "history": {
+          "start": "Primer piloto: 10 palabras de HSK 1–2 (con pares que solo cambian de tono, como 买/卖 y 四/十) para medir si la evaluación de pronunciación de Azure distingue tonos y cuántos segundos de audio gasta cada intento. Panel técnico con los puntajes por palabra, sílaba y fonema y un umbral ajustable. No guarda nada."
+        }
+      },
       "arte-temas": {
         "title": "Arte de los temas",
         "summary": "Tarjeta ancha con la ilustración a la derecha y el texto a la izquierda, en claro y oscuro, para los 40 temas.",

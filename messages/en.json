@@ -529,6 +529,13 @@
     "tryPanda": "Try it",
     "tryPandaHint": "Type a made-up six-letter code: the panda follows the active box and reacts if the class doesn't exist.",
     "items": {
+      "hablar": {
+        "title": "Say it in Chinese",
+        "summary": "You see a card (hanzi or Spanish meaning) and say it aloud: Azure scores the pronunciation. Two attempts with no hints; if you miss, you see the answer with its audio and it comes back in another round.",
+        "history": {
+          "start": "First pilot: 10 HSK 1–2 words (with pairs that differ only in tone, like 买/卖 and 四/十) to measure whether Azure's pronunciation assessment tells tones apart and how many seconds of audio each attempt uses. Technical panel with word, syllable and phoneme scores and an adjustable threshold. Saves nothing."
+        }
+      },
       "arte-temas": {
         "title": "Theme artwork",
         "summary": "A wide card with the illustration on the right and the text on the left, in light and dark, for the 40 themes.",

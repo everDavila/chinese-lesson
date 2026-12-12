@@ -25,6 +25,11 @@ export type Lab = {
 // Textos en messages/*.json → Lab.items.<slug>.{title,summary,history}.
 const REGISTRY: Lab[] = [
   {
+    // Evaluación de pronunciación con Azure: lógica en src/lib/speaking-check.ts, envío en src/actions/pronunciation.ts.
+    slug: "hablar",
+    history: [{ date: "2026-12-12", id: "start" }],
+  },
+  {
     slug: "portada",
     usedIn: "/",
     ownNav: true,
