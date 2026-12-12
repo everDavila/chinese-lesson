@@ -71,11 +71,12 @@ no puede hablar en ese momento.
 | Partida | Mazo de 8 tablillas, 6 llaves. Un intento cada vez. Marcador: «Llaves N/6 · Rotas N/3». |
 | Primer fallo | La tablilla **se raja** y vuelve al final del mazo. La grieta es una **forma** (línea quebrada sobre el bambú), no un color. |
 | Segundo fallo | La tablilla rajada **se rompe**: crujido seco y pedazos en el suelo, sin sonidos de burla; Xiaomo, pose de ánimo. No vuelve. |
-| Mazo | Montón junto a la puerta con «quedan N»: se ven las enteras y las rajadas. |
+| Mazo | Montón **junto a Xiaomo** (el guardián se las pasa a él y él te las da) con «quedan N»: se ven las enteras y las rajadas; los pedazos de las rotas, a sus pies. Son **las palabras que quedan**, no «intentos»: lo que funciona como vida es la grieta. |
 | Respuesta | Siempre **grabada en la puerta**, bajo el molde: pinyin grande y significado (hasta 3 líneas; «profesor, profesora» cabe). Tocar la puerta reproduce el audio. En el turno siguiente la madera vuelve a quedar lisa; solo se acumulan las llaves. |
 | Paso automático | Tras un acierto, sigue sola a los ~2,5 s; «Quedarme aquí» lo detiene. Tras un fallo espera el toque: es el momento de leer. |
 | Reloj | 5 s para **empezar** a hablar. Congelado al detectar voz, mientras Azure lee y mientras suena el comodín. Ever calibra el número con voz real. |
-| Llaves | Seis cerraduras visibles, tres a cada lado del arco. Cada acierto gira una llave de latón envejecido y queda puesta. Marcador: «Llaves N/6». |
+| Llaves | **Una fila de seis cerraduras sobre el arco**, en un dintel, que se llena de izquierda a derecha como barra de progreso. Cada acierto gira una llave de latón envejecido y queda puesta. Marcador: «Llaves N/6». |
+| Palabras largas | Hasta **4 caracteres**. Tablilla de 62, 96, 128 o 150 px según 1 a 4 caracteres; letra de 34 px (30 px con 4). Pinyin a 24 px, a 20 px si pasa de 9 letras. Significado: la acepción corta, hasta 3 líneas; la completa, en el resumen. Si no cabe, se acorta en los datos, nunca se corta en pantalla. Más de 4 caracteres son frases: otro juego. |
 | Comodín | Uno por partida: oír la palabra antes de hablar. La tablilla resuelta con él no cuenta para la ronda perfecta. ⚠ **Nombre provisional**: lo decide Ever. |
 | Pistas | **Ninguna** (decisión de Ever). Lo que oyó Azure solo se ve en el resumen. |
 | Lectura dudosa | Reintento sin rajar la tablilla solo si Azure oyó **otra sílaba** (no solo otro tono) **y** la evaluación con referencia pasó el umbral en todas las sílabas. Es el caso 水→谁. Uno por tablilla. |
@@ -147,7 +148,9 @@ Con voz real, además: ¿5 s alcanzan? ¿Cuántas veces salta «No te escuché»
 
 ## Contenido y política
 
-- Primera entrada: las 10 palabras del piloto (买 卖 四 十 书 茶 水 谢谢 老师 朋友); la maqueta usa 8.
+- Primera entrada: las 10 palabras del piloto (买 卖 四 十 书 茶 水 谢谢 老师 朋友). La maqueta usa 6 de
+  ellas más 图书馆 y 不好意思, para ver palabras de 3 y 4 caracteres. Las palabras largas son **más fáciles
+  para Azure** (menos homófonos).
   ⚠ Agruparlas por tema es pendiente.
 - **Antes de abrir una entrada nueva**, pasar sus palabras por la voz de Xiaoxiao como se hizo con el
   piloto y descartar las que Azure no reconoce de forma estable (muchas son de una sílaba: riesgo de
@@ -156,20 +159,22 @@ Con voz real, además: ¿5 s alcanzan? ¿Cuántas veces salta «No te escuché»
 
 ## Dirección visual
 
-- Escenario: muralla de bajo contraste, luna suave, arco de piedra con puerta de madera. **El arco, no
-  el cuadrado redondeado**.
+- Escenario: muralla de bajo contraste, **sin luna** (no se entendía), arco de piedra con puerta de
+  madera. **El arco, no el cuadrado redondeado.** Puerta **ancha**: unos 248 px de 360, corrida a la
+  derecha; la columna izquierda es de Xiaomo y su mazo.
 - Tablilla de **bambú** con el hanzi grabado (`font-hanzi`). Molde: ranura hundida con sombra interior.
   El encaje se lee por profundidad y luz que se cuela por los bordes.
+- Respuesta grabada en la madera, bajo el molde, en crema con sombra de grabado (contraste alto).
 - Llaves de **latón envejecido**, más oscuras que el dorado claro, que queda **solo para botones**.
 - En modo significado (español), el molde va **vacío**: si mostrara el hanzi, regalaría la respuesta.
 - **Xiaomo es protagonista** (Ever, 2026-12-12). Solo el componente `Xiaomo` y sus poses oficiales:
   neutral con bocadillo «…» al inicio, atento mientras hablas, pensando durante la lectura, sorprendido
   con el rebote, confundido con la lectura dudosa, celebrando al encajar y al cruzar, animando al perder.
 - Final: la puerta se abre hacia dentro con linternas al fondo y Xiaomo cruza.
-- A 360 px, la escena ocupa como mucho el 50 % de la pantalla; la acción principal abajo, al alcance
-  del pulgar. Controles de 44 px como mínimo.
-- Movimiento reducido: la tablilla no se desliza (queda la barra), el volteo es un fundido y la puerta
-  aparece abierta.
+- A 360 px, la escena mide unos 400 px de alto (ya no hay tarjeta abajo); la acción principal abajo, al
+  alcance del pulgar. Controles de 44 px como mínimo.
+- Movimiento reducido: la tablilla no se desliza (queda la barra), el fundido con la puerta, la grieta y
+  la rotura son cambios sin animación, y la puerta aparece abierta.
 
 ## Camino técnico (cuando haya GO)
 
