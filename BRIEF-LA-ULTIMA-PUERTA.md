@@ -176,16 +176,91 @@ Con voz real, además: ¿5 s alcanzan? ¿Cuántas veces salta «No te escuché»
 - Movimiento reducido: la tablilla no se desliza (queda la barra), el fundido con la puerta, la grieta y
   la rotura son cambios sin animación, y la puerta aparece abierta.
 
-## Camino técnico (cuando haya GO)
+## Camino técnico y arquitectura (antes del piloto)
 
-- Rama propia y piloto en `/lab/la-ultima-puerta` con la franja de laboratorio, registrado en
-  `src/lib/labs.ts`.
-- Reutiliza del piloto: `useRecorder` (detección de voz, parada por silencio), `trimSilence`,
-  `matchHeard` y la acción `assessPronunciation` con sus reintentos por silencio. Lo nuevo es la
-  máquina de estados de la partida y la escena.
-- Sube el límite de la acción: hoy son 20 intentos por minuto y una tablilla cada 8 s ya llega a unos 8.
-  Revisar con revanchas seguidas.
-- Costo: unos 1,5 s de audio por intento con el plan gratis de Azure (unas 5 h al mes).
+Revisado contra el código del piloto el 2026-12-12. Rama propia y piloto en `/lab/la-ultima-puerta`
+con la franja de laboratorio, entrada en `src/lib/labs.ts` y textos en es/en/zh.
+
+**Orden recomendado:** primero el contenido (punto 4, el único que puede bloquear); luego el hook del
+micrófono y `last-door.ts` con sus pruebas; al final la escena.
+
+### 1. Micrófono siempre abierto (el cambio de fondo)
+
+Hoy `useRecorder` vive dentro de `src/components/lab/speaking-lab.tsx`: pide el micrófono en cada toque
+y solo avisa al terminar de grabar (`hasVoice` se calcula al final). El juego necesita:
+
+- **Micrófono abierto toda la partida**, con un solo permiso (pedirlo en cada tablilla añade espera y
+  falla en iOS).
+- **Aviso en vivo de «empezó la voz»** para congelar el reloj y mostrar la onda.
+- **Detección en pausa mientras suena algo** (comodín, audio de la puerta, efectos): si no, el juego se
+  oye a sí mismo, congela el reloj y lo manda a Azure.
+- **Soltar el micrófono** al salir o al pasar a segundo plano.
+
+Se extrae a un hook propio compartido por el piloto y el juego, y se evalúa cambiar `ScriptProcessor`
+(obsoleto) por `AudioWorklet`.
+
+### 2. Lógica del juego aparte y con pruebas
+
+Módulo puro `last-door.ts`, como `speaking-check.ts`: mazo, grietas, roturas, llaves, ronda perfecta,
+modos y fin de partida, con pruebas de unidad sin navegador. Los relojes viven en la interfaz.
+
+Pieza clave, **`classifyAttempt`**: lleva la respuesta de Azure a encaja / casi / otra palabra / lectura
+dudosa / silencio, según el modo. Distinguir «otra palabra» de «lectura dudosa» necesita las dos
+lecturas (libre y con referencia), que la acción ya devuelve.
+
+### 3. Servidor (`src/actions/pronunciation.ts`)
+
+- **Lista de palabras permitidas:** hoy solo las 10 del piloto. Hace falta una lista compartida de las
+  palabras del juego.
+- **Límite de 20 por minuto en memoria:** subirlo a unos 40. En Vercel cada instancia cuenta por su
+  lado: vale para un piloto, no como protección real.
+- **Costo:** cada intento son dos llamadas facturadas (unos 3 s de audio), unos 30 s por partida:
+  **unas 600 partidas al mes** con el plan gratis. Al agotarse, Azure responde 429 y el juego dice
+  «servicio no disponible» sin rajar la tablilla.
+- **Cualquier error de red o del servidor = «No te escuché».** Nunca se rompe una tablilla por culpa
+  nuestra.
+- **Arranque en frío:** la primera llamada tarda más; una llamada de calentamiento en la pantalla de
+  inicio lo evita.
+
+### 4. Contenido (hueco sin resolver)
+
+- El piloto tiene las palabras escritas a mano (`SPEAK_ITEMS`) y saca las lecturas de
+  `data/characters.json`, que es de **caracteres sueltos**.
+- Para 图书馆 o 不好意思 hacen falta palabra, pinyin, **acepción corta** para la puerta y tema por
+  entrada. Definir la fuente según `contenido/POLITICA-DE-CONTENIDO.md` antes de programar.
+- Cada palabra pasa antes por la voz de Xiaoxiao para comprobar que Azure la reconoce de forma estable.
+
+### 5. Audio de las palabras
+
+- Ya existen `src/lib/audio-hash.ts` y `src/lib/speech.ts` (rutas de Xiaoxiao en Supabase). Precargar el
+  audio del mazo al empezar, para que el comodín y el toque en la puerta suenen al instante.
+- **Riesgo en iOS:** con el micrófono abierto, el audio puede salir por el auricular o más bajo. Solo se
+  sabe en un iPhone real.
+- **Efectos:** un solo contexto de WebAudio (como `tone-sound.ts` y `radio-sound.ts`), activado con el
+  primer toque.
+
+### 6. Escena e interfaz
+
+- CSS y SVG, sin canvas, igual que la maqueta. Movimiento reducido con una sola regla.
+- Xiaomo con el componente existente y poses fijas: confirmar que todas las de la maqueta (atento,
+  pensando, sorprendido, confundido, celebrando, animando) están aprobadas en el componente, no solo
+  como imágenes sueltas.
+
+### 7. Datos y privacidad
+
+- **Fase 1 sin base de datos:** el progreso vive en memoria; sin migración.
+- **Calibración** (5 s, umbral): en el piloto basta registrar en el servidor qué oyó Azure frente a lo
+  esperado. Una tabla es fase 2, con migración.
+- **No se guarda audio.** Azure, por REST, tampoco lo guarda salvo que se active.
+
+### 8. Lo que solo se resuelve probando
+
+Safari en iOS, Firefox, un celular de gama baja y ruido real (bus, cafetería). Para probar sin voz se
+reutiliza el micrófono simulado de «Dilo en chino» (reproducir el audio de Xiaoxiao como si fuera el
+micrófono).
+
+Se reutiliza del piloto: `trimSilence`, `matchHeard`, `padWav` y la acción `assessPronunciation` con sus
+reintentos por silencio.
 
 ## Fase 2: progreso que se guarda
 
