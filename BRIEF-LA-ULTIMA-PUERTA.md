@@ -3,7 +3,8 @@
 > Juego de **hablar** dentro de la sección Juegos. Dirección para quien lo construya (Ever, Claude,
 > Codex, Cline). Marco común: [BRIEF-JUEGOS-RENSHI.md](BRIEF-JUEGOS-RENSHI.md). Nace del piloto
 > «Dilo en chino» (`/lab/hablar`), que ya reconoce la voz con Azure.
-> Estado (2026-12-12): **propuesta y maqueta, sin GO para programar.** Revisado el mismo día: un
+> Estado (2026-12-12): **piloto programado en `/lab/la-ultima-puerta`** (GO de Ever), sin probar con voz
+> humana ni en iOS. 水 salió del banco: Azure oye 谁 con la voz de Xiaoxiao. Antes: Revisado el mismo día: un
 > intento por tablilla; al fallar se raja y vuelve al final del mazo, y si falla rajada se rompe; la
 > respuesta se graba en la puerta, sin tarjeta abajo. Prototipo de vistas (privado,
 > claude.ai): https://claude.ai/artifact/SGXzFaFvPG6QXVAfgA3Ldq. En la maqueta los botones «simular

@@ -1,6 +1,7 @@
 "use server";
 
 import characters from "../../data/characters.json";
+import { LAST_DOOR_WORDS } from "@/lib/last-door";
 import {
   matchHeard,
   padWav,
@@ -22,11 +23,21 @@ import {
 // transcriptor gratis: solo acepta los textos del piloto, un audio de hasta 6 s y unos pocos
 // intentos por minuto (límite en memoria, por instancia: basta para un piloto; el recurso de
 // Azure es F0, que se corta solo al llegar a su cuota y no cobra).
+// También la usa «La última puerta» (/lab/la-ultima-puerta): sus palabras se suman a la lista y,
+// para calibrar el tiempo y el umbral, se registra en el log qué oyó Azure frente a lo esperado
+// (texto, nunca audio).
 
 const MAX_BYTES = 44 + SAMPLE_RATE * 2 * 6;
-const PER_MINUTE = 20;
+// 40: una partida de La última puerta son unos 10 intentos en 1 a 2 minutos.
+const PER_MINUTE = 40;
 const recent: number[] = [];
 const dict = characters as Record<string, { pinyin?: string[] }>;
+const ALLOWED = [...SPEAK_ITEMS, ...LAST_DOOR_WORDS.filter((w) => !SPEAK_ITEMS.some((i) => i.hanzi === w.hanzi))];
+
+/** Llamada vacía para despertar la función antes de la primera tablilla (arranque en frío). */
+export async function warmUpPronunciation(): Promise<boolean> {
+  return !!process.env.AZURE_SPEECH_KEY;
+}
 
 export type PronunciationResult =
   | {
@@ -50,7 +61,7 @@ export async function assessPronunciation(form: FormData): Promise<Pronunciation
 
   const reference = form.get("reference");
   const audio = form.get("audio");
-  const item = SPEAK_ITEMS.find((i) => i.hanzi === reference);
+  const item = ALLOWED.find((i) => i.hanzi === reference);
   if (!item) return { ok: false, error: "Texto no permitido." };
   if (!(audio instanceof Blob) || audio.size <= 44 || audio.size > MAX_BYTES) return { ok: false, error: "Audio vacío o demasiado largo." };
 
@@ -94,11 +105,26 @@ export async function assessPronunciation(form: FormData): Promise<Pronunciation
       call(body, { "Pronunciation-Assessment": Buffer.from(JSON.stringify(config), "utf8").toString("base64") }),
     ]);
     const recognition = parseRecognition(free);
+    const match = recognition.status === "ok" ? matchHeard(recognition.heard, item, (c) => dict[c]?.pinyin ?? []) : null;
+    const assessment = parseAssessment(ref);
+    if (form.get("game") === "ultima-puerta") {
+      console.info(
+        "[ultima-puerta]",
+        JSON.stringify({
+          expected: item.hanzi,
+          heard: recognition.status === "ok" ? recognition.heard : recognition.status,
+          ok: match?.ok ?? false,
+          toneOnly: match?.toneOnly ?? false,
+          accuracy: assessment.status === "ok" ? Math.round(assessment.accuracy) : null,
+          seconds: Number(billed.toFixed(2)),
+        }),
+      );
+    }
     return {
       ok: true,
       recognition,
-      match: recognition.status === "ok" ? matchHeard(recognition.heard, item, (c) => dict[c]?.pinyin ?? []) : null,
-      assessment: parseAssessment(ref),
+      match,
+      assessment,
       raw: { free, reference: ref },
       ms: Date.now() - started,
       seconds: billed,

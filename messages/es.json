@@ -529,6 +529,13 @@
     "tryPanda": "Pruébalo",
     "tryPandaHint": "Escribe un código inventado de seis letras: el panda sigue la casilla activa y reacciona si la clase no existe.",
     "items": {
+      "la-ultima-puerta": {
+        "title": "La última puerta",
+        "summary": "Juego de hablar: una tablilla sube hacia la cerradura y la dices en voz alta. Si encaja, gira una llave; si fallas, se raja y vuelve al final; si falla rajada, se rompe. Seis llaves abren la puerta.",
+        "history": {
+          "start": "Primer piloto: micrófono abierto toda la partida, 5 s para empezar a hablar (se congela al oír tu voz), mazo de 8 tablillas, 6 llaves, 3 rotas pierden, comodín único y tres modos de severidad del tono. Acierto por reconocimiento libre de Azure. Panel con simulación sin micrófono y la voz de Xiaoxiao como micrófono. No guarda nada."
+        }
+      },
       "hablar": {
         "title": "Dilo en chino",
         "summary": "Ves una tarjeta (hanzi o significado en español) y la dices en voz alta: Azure evalúa la pronunciación. Dos intentos sin pistas; si fallas, ves la respuesta con su audio y vuelve en otra ronda.",

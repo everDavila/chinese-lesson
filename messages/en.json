@@ -529,6 +529,13 @@
     "tryPanda": "Try it",
     "tryPandaHint": "Type a made-up six-letter code: the panda follows the active box and reacts if the class doesn't exist.",
     "items": {
+      "la-ultima-puerta": {
+        "title": "The Last Gate",
+        "summary": "Speaking game: a tablet rises toward the lock and you say it out loud. If it fits, a key turns; if you miss, it cracks and goes to the back; if it misses again, it breaks. Six keys open the gate.",
+        "history": {
+          "start": "First pilot: microphone open for the whole game, 5 s to start speaking (frozen when your voice is heard), deck of 8 tablets, 6 keys, 3 broken lose, one wildcard and three tone-strictness modes. Success decided by Azure free recognition. Panel with no-mic simulation and Xiaoxiao's voice as the mic. Saves nothing."
+        }
+      },
       "hablar": {
         "title": "Say it in Chinese",
         "summary": "You see a card (hanzi or Spanish meaning) and say it aloud: Azure scores the pronunciation. Two attempts with no hints; if you miss, you see the answer with its audio and it comes back in another round.",

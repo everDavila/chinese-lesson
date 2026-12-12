@@ -25,6 +25,11 @@ export type Lab = {
 // Textos en messages/*.json → Lab.items.<slug>.{title,summary,history}.
 const REGISTRY: Lab[] = [
   {
+    // Juego de hablar sobre «Dilo en chino». Brief en BRIEF-LA-ULTIMA-PUERTA.md; lógica en src/lib/last-door.ts.
+    slug: "la-ultima-puerta",
+    history: [{ date: "2026-12-12", id: "start" }],
+  },
+  {
     // Evaluación de pronunciación con Azure: lógica en src/lib/speaking-check.ts, envío en src/actions/pronunciation.ts.
     slug: "hablar",
     history: [{ date: "2026-12-12", id: "start" }],
