@@ -19,6 +19,7 @@ import {
   newSession,
   passes,
   SPEAK_ITEMS,
+  trimSilence,
   type Assessment,
   type HeardMatch,
   type Recognition,
@@ -45,6 +46,7 @@ type Last = {
   raw: { free: unknown; reference: unknown };
   ms: number;
   seconds: number;
+  freeTries: number;
   ok: boolean;
   reference: string;
 };
@@ -151,12 +153,14 @@ export function SpeakingLab() {
 
   const recorder = useRecorder(async (samples, rate) => {
     if (!session || !item) return;
-    const pcm = samples ? downsample(samples, rate) : null;
-    if (!pcm || !hasVoice(pcm, undefined, VOICE_RMS)) {
+    const full = samples ? downsample(samples, rate) : null;
+    if (!full || !hasVoice(full, undefined, VOICE_RMS)) {
       setPhase("silence");
       return;
     }
     setPhase("checking");
+    // Recorte ajustado; el servidor añade silencio y reintenta si Azure devuelve vacío (ver trimSilence).
+    const pcm = trimSilence(full);
     const form = new FormData();
     form.set("reference", item.hanzi);
     form.set("audio", new Blob([encodeWav(pcm) as BlobPart], { type: "audio/wav" }));
@@ -166,8 +170,8 @@ export function SpeakingLab() {
       setPhase("ready");
       return;
     }
-    // Dos envíos por intento (libre y con referencia): los dos se facturan.
-    setUsage((u) => ({ requests: u.requests + 2, seconds: u.seconds + res.seconds * 2 }));
+    // Libre (con sus reintentos) y con referencia: todo se factura.
+    setUsage((u) => ({ requests: u.requests + res.freeTries + 1, seconds: u.seconds + res.seconds }));
     const decider = method === "free" ? res.recognition : res.assessment;
     if (decider.status !== "ok") {
       setLast({ ...res, ok: false, reference: item.hanzi });
@@ -455,7 +459,7 @@ function TechPanel({
         {last && a && (
           <>
             <p>
-              Esperado <span lang="zh-Hans" className="font-hanzi">{last.reference}</span> · {last.seconds.toFixed(1)} s de audio (×2) · {last.ms} ms de respuesta ·{" "}
+              Esperado <span lang="zh-Hans" className="font-hanzi">{last.reference}</span> · {last.seconds.toFixed(1)} s facturados · {last.freeTries > 1 ? `${last.freeTries} envíos del libre · ` : ""}{last.ms} ms de respuesta ·{" "}
               <strong>{last.ok ? "acierto" : "fallo"}</strong>
             </p>
             <h3 className="font-medium">Reconocimiento libre</h3>

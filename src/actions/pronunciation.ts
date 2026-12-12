@@ -3,9 +3,11 @@
 import characters from "../../data/characters.json";
 import {
   matchHeard,
+  padWav,
   parseAssessment,
   parseRecognition,
   SAMPLE_RATE,
+  SILENCE_RETRIES,
   SPEAK_ITEMS,
   type Assessment,
   type HeardMatch,
@@ -15,7 +17,8 @@ import {
 // Piloto «Dilo en chino» (/lab/hablar): manda el mismo audio a Azure dos veces, en paralelo:
 // reconocimiento libre (decide el acierto comparando pinyin; ver speaking-check.ts) y
 // evaluación de pronunciación con texto de referencia (dato para el panel). En producción
-// bastaría una. La clave nunca sale del servidor. Para que la página pública no sirva de
+// bastaría una. Si el libre vuelve vacío habiendo voz, se reintenta con más silencio alrededor
+// (Azure falla así con palabras sueltas cortas; ver trimSilence): solo cuesta cuando pasa. La clave nunca sale del servidor. Para que la página pública no sirva de
 // transcriptor gratis: solo acepta los textos del piloto, un audio de hasta 6 s y unos pocos
 // intentos por minuto (límite en memoria, por instancia: basta para un piloto; el recurso de
 // Azure es F0, que se corta solo al llegar a su cuota y no cobra).
@@ -33,8 +36,10 @@ export type PronunciationResult =
       assessment: Assessment;
       raw: { free: unknown; reference: unknown };
       ms: number;
-      /** Segundos de audio de UN envío (se facturan dos: libre y con referencia). */
+      /** Segundos de audio facturados en total (libre con sus reintentos, más la referencia). */
       seconds: number;
+      /** Envíos del reconocimiento libre (1 si no hizo falta reintentar). */
+      freeTries: number;
     }
   | { ok: false; error: string };
 
@@ -54,7 +59,7 @@ export async function assessPronunciation(form: FormData): Promise<Pronunciation
   if (recent.length >= PER_MINUTE) return { ok: false, error: "Demasiados intentos: espera un minuto." };
   recent.push(now);
 
-  const body = await audio.arrayBuffer();
+  const body = new Uint8Array(await audio.arrayBuffer());
   const url = `https://${region}.stt.speech.microsoft.com/speech/recognition/conversation/cognitiveservices/v1?language=zh-CN&format=detailed`;
   const headers = {
     "Ocp-Apim-Subscription-Key": key,
@@ -62,17 +67,31 @@ export async function assessPronunciation(form: FormData): Promise<Pronunciation
     Accept: "application/json",
   };
   const config = { ReferenceText: item.hanzi, GradingSystem: "HundredMark", Granularity: "Phoneme", Dimension: "Comprehensive", EnableMiscue: true };
-  const call = async (extra: Record<string, string>) => {
-    const res = await fetch(url, { method: "POST", headers: { ...headers, ...extra }, body, cache: "no-store" });
+  const call = async (wav: Uint8Array, extra: Record<string, string>) => {
+    const res = await fetch(url, { method: "POST", headers: { ...headers, ...extra }, body: wav as BodyInit, cache: "no-store" });
     if (!res.ok) throw new Error(`Azure respondió ${res.status}: ${(await res.text()).slice(0, 200)}`);
     return (await res.json()) as unknown;
   };
 
   const started = Date.now();
   try {
-    const [free, ref] = await Promise.all([
-      call({}),
-      call({ "Pronunciation-Assessment": Buffer.from(JSON.stringify(config), "utf8").toString("base64") }),
+    const secondsOf = (wav: Uint8Array) => (wav.length - 44) / (SAMPLE_RATE * 2);
+    let billed = secondsOf(body);
+    const freeWithRetries = async () => {
+      let free: unknown = null;
+      let tries = 0;
+      for (const [lead, tail] of SILENCE_RETRIES) {
+        const wav = padWav(body, lead, tail);
+        tries++;
+        billed += secondsOf(wav);
+        free = await call(wav, {});
+        if (parseRecognition(free).status !== "silence") break;
+      }
+      return { free, tries };
+    };
+    const [{ free, tries }, ref] = await Promise.all([
+      freeWithRetries(),
+      call(body, { "Pronunciation-Assessment": Buffer.from(JSON.stringify(config), "utf8").toString("base64") }),
     ]);
     const recognition = parseRecognition(free);
     return {
@@ -82,7 +101,8 @@ export async function assessPronunciation(form: FormData): Promise<Pronunciation
       assessment: parseAssessment(ref),
       raw: { free, reference: ref },
       ms: Date.now() - started,
-      seconds: (audio.size - 44) / (SAMPLE_RATE * 2),
+      seconds: billed,
+      freeTries: tries,
     };
   } catch (e) {
     return { ok: false, error: e instanceof Error ? e.message : String(e) };

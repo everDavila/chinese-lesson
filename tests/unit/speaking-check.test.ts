@@ -14,6 +14,8 @@ import {
   parseRecognition,
   passes,
   SPEAK_ITEMS,
+  trimSilence,
+  padWav,
   type Assessment,
 } from "../../src/lib/speaking-check.ts";
 
@@ -174,4 +176,29 @@ test("«casi»: misma sílaba con otro tono, pero no si la sílaba es otra", () 
   const laoshi = matchHeard("老式", { hanzi: "老师", pinyin: "lǎoshī" }, readingsOf);
   assert.deepEqual([laoshi.ok, laoshi.toneOnly], [false, true]);
   assert.equal(matchHeard("买", { hanzi: "买", pinyin: "mǎi" }, readingsOf).toneOnly, false);
+});
+
+test("trimSilence deja 0,1 s antes y 0,3 s después (márgenes pedidos) de la voz, sin comerse una sílaba suave", () => {
+  const r = 16000;
+  const x = new Float32Array(r * 3); // 0,5 s silencio, 0,4 s fuerte, 0,2 s suave (tono neutro), resto silencio
+  for (let i = 0.5 * r; i < 0.9 * r; i++) x[i] = 0.3 * Math.sin(i / 5);
+  for (let i = 0.9 * r; i < 1.1 * r; i++) x[i] = 0.03 * Math.sin(i / 5);
+  const t = trimSilence(x, r, 0.1, 0.3);
+  assert.ok(Math.abs(t.length / r - (0.1 + 0.6 + 0.3)) < 0.03, `duración ${t.length / r}`);
+  // Tras el recorte: fuerte de 0,1 a 0,5 s, suave (la sílaba en tono neutro) de 0,5 a 0,7 s.
+  const soft = t.slice(0.55 * r, 0.65 * r);
+  assert.ok(soft.some((v) => Math.abs(v) > 0.01) && soft.every((v) => Math.abs(v) <= 0.03 + 1e-6));
+  assert.equal(trimSilence(new Float32Array(100), r).length, 100); // sin voz, no toca
+});
+
+test("padWav añade silencio y corrige la cabecera", () => {
+  const wav = encodeWav(new Float32Array([0.5, -0.5]), 16000);
+  const p = padWav(wav, 0.001, 0.002); // 16 y 32 muestras
+  assert.equal(p.length, 44 + (16 + 2 + 32) * 2);
+  const v = new DataView(p.buffer);
+  assert.equal(v.getUint32(40, true), (16 + 2 + 32) * 2);
+  assert.equal(v.getUint32(4, true), 36 + (16 + 2 + 32) * 2);
+  assert.equal(v.getInt16(44, true), 0);
+  assert.ok(v.getInt16(44 + 16 * 2, true) > 0);
+  assert.equal(padWav(wav, 0, 0), wav);
 });

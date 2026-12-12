@@ -264,3 +264,56 @@ export function hasVoice(samples: Float32Array, rate = SAMPLE_RATE, minRms = 0.0
   }
   return false;
 }
+
+/**
+ * Recorta el silencio de los bordes y deja `leadS` antes y `tailS` después de la voz.
+ * Medido el 2026-12-12 (audios de Xiaoxiao, 10 palabras × 6 márgenes): con palabras sueltas
+ * cortas, el reconocimiento libre de Azure devuelve VACÍO según el silencio exacto que las
+ * rodea; es determinista (el mismo audio da lo mismo siempre) pero no hay un margen que sirva
+ * para todas (朋友 falla con 0,5/1 s, 买 y 卖 con 0,1/0,3 s). Cada palabra sí funcionó con al
+ * menos dos de 0,05/0,2, 0,2/0,5 y 0,3/0,8: por eso el cliente recorta ajustado y el servidor
+ * reintenta con más silencio (`SILENCE_RETRIES`, `padWav`) si la respuesta viene vacía.
+ * El umbral es relativo al pico, para no comerse una sílaba en tono neutro (más suave), con
+ * un mínimo para no confundir ruido de fondo con voz.
+ */
+export function trimSilence(samples: Float32Array, rate = SAMPLE_RATE, leadS = 0.05, tailS = 0.2): Float32Array {
+  const win = Math.max(1, Math.floor(rate * 0.02));
+  const rms: number[] = [];
+  for (let i = 0; i < samples.length; i += win) {
+    let sum = 0;
+    const end = Math.min(samples.length, i + win);
+    for (let j = i; j < end; j++) sum += samples[j] * samples[j];
+    rms.push(Math.sqrt(sum / (end - i)));
+  }
+  const peak = Math.max(0, ...rms);
+  const threshold = Math.max(0.005, peak * 0.05);
+  const first = rms.findIndex((r) => r >= threshold);
+  if (first < 0) return samples;
+  let last = rms.length - 1;
+  while (last > first && rms[last] < threshold) last--;
+  const start = Math.max(0, first * win - Math.floor(leadS * rate));
+  const end = Math.min(samples.length, (last + 1) * win + Math.floor(tailS * rate));
+  return samples.slice(start, end);
+}
+
+/** Silencio que el servidor AÑADE en cada intento (sobre el recorte de 0,05/0,2): 0,05/0,2 → 0,2/0,5 → 0,3/0,8. */
+export const SILENCE_RETRIES: readonly (readonly [number, number])[] = [
+  [0, 0],
+  [0.15, 0.3],
+  [0.25, 0.6],
+];
+
+/** Añade silencio antes y después de un WAV PCM 16 bits mono (cabecera de 44 bytes). */
+export function padWav(wav: Uint8Array, leadS: number, tailS: number, rate = SAMPLE_RATE): Uint8Array {
+  if (leadS <= 0 && tailS <= 0) return wav;
+  const lead = Math.round(leadS * rate) * 2;
+  const tail = Math.round(tailS * rate) * 2;
+  const data = wav.subarray(44);
+  const out = new Uint8Array(44 + lead + data.length + tail);
+  out.set(wav.subarray(0, 44), 0);
+  out.set(data, 44 + lead);
+  const v = new DataView(out.buffer);
+  v.setUint32(4, 36 + lead + data.length + tail, true);
+  v.setUint32(40, lead + data.length + tail, true);
+  return out;
+}
