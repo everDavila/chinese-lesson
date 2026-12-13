@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useLayoutEffect, useRef, useState } from "react";
+import { type CSSProperties, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { assessPronunciation, warmUpPronunciation, type PronunciationResult } from "@/actions/pronunciation";
 import { Xiaomo } from "@/components/mascot/Xiaomo";
 import type { XiaomoExpression } from "@/components/mascot/Xiaomo.types";
@@ -32,7 +32,7 @@ import {
   type Word,
   type WordRow,
 } from "@/lib/last-door";
-import { audioContext, playDoorSound } from "@/lib/last-door-sound";
+import { audioContext, playAnswerAudio, playDoorSound, stopAnswerAudio } from "@/lib/last-door-sound";
 import { downsample, encodeWav, hasVoice, trimSilence } from "@/lib/speaking-check";
 import { speakChinese, stopChinese, VOZ_AUDIO } from "@/lib/speech";
 import { useOpenMic } from "@/lib/use-open-mic";
@@ -50,6 +50,16 @@ type Verdict = "fit" | "casi" | "returned" | "crack" | "break" | "timeout-crack"
 type Last = { expected: string; heard: string; readings: string; attempt: Attempt; accuracy: number | null; ms: number; source: string };
 
 const AUTO_NEXT_MS = 2500;
+// Fallo: la grieta tiembla, luego la tablilla se va (o revienta), se graba la respuesta y suena sola.
+const CRACK_MS = 320;
+const ENGRAVE_MS = 1050;
+const SPEAK_MS = 1250;
+const AFTER_AUDIO_MS = 800;
+// Si el audio no avisa que terminó (bloqueado, sin red), la partida sigue igual.
+const FAIL_FALLBACK_MS = 5500;
+
+const audioUrl = (hanzi: string) =>
+  `${process.env.NEXT_PUBLIC_SUPABASE_URL}/storage/v1/object/public/audio/azure/${VOZ_AUDIO}/${hashTexto(hanzi)}.mp3`;
 
 function shuffle<T>(items: T[]): T[] {
   const a = [...items];
@@ -94,6 +104,7 @@ export function LastDoorLab() {
   const [wildcardHere, setWildcardHere] = useState(false);
   const [tabFx, setTabFx] = useState("");
   const [tabGone, setTabGone] = useState(false);
+  const [burst, setBurst] = useState(false);
   const [fused, setFused] = useState(false);
   const [verdict, setVerdict] = useState<Verdict | null>(null);
   const [hold, setHold] = useState(false);
@@ -148,6 +159,7 @@ export function LastDoorLab() {
       if (document.visibilityState !== "hidden") return;
       mic.close();
       stopChinese();
+      stopAnswerAudio();
       const p = live.current.phase;
       if (live.current.screen === "turn" && (p === "advancing" || p === "listening" || p === "hearing")) setPhase("paused");
     };
@@ -253,13 +265,38 @@ export function LastDoorLab() {
   function failTablet(timeout: boolean, heard?: string) {
     const s = live.current;
     if (s.screen !== "turn") return;
+    const w = currentWord(s.game);
     const r = fail(s.game, { timeout, wildcard: s.wildcardHere, heard });
+    const token = turn.current;
     playDoorSound(r.broke ? "break" : "crack");
     setGame(r.game);
     setVerdict(`${timeout ? "timeout-" : ""}${r.broke ? "break" : "crack"}` as Verdict);
-    setTabFx(r.broke ? "shatter" : timeout ? "fall" : "bounce");
     setPhase("result");
-    later(() => setTabGone(true), 800);
+    if (r.broke) {
+      // La grieta se abre, tiembla y revienta en pedazos que caen al suelo.
+      setTabFx("tremble split");
+      later(() => {
+        setTabGone(true);
+        if (!reduced) setBurst(true);
+      }, CRACK_MS);
+    } else {
+      setTabFx("tremble crackdraw");
+      later(() => setTabFx(timeout ? "fall" : "bounce"), CRACK_MS);
+      later(() => setTabGone(true), CRACK_MS + 800);
+    }
+    later(() => setFused(true), ENGRAVE_MS);
+    // Fallo en la ronda perfecta: la partida termina aquí y se queda con su botón.
+    if (r.game.doorOpen) return;
+    const advance = () => {
+      const n = live.current;
+      if (turn.current === token && !n.hold && n.phase === "result" && n.screen === "turn") void goNext();
+    };
+    later(() => {
+      if (turn.current !== token || !w) return;
+      const done = () => later(advance, AFTER_AUDIO_MS);
+      playAnswerAudio(audioUrl(w.hanzi)).then(done, () => speakChinese(w.hanzi, undefined, done));
+    }, SPEAK_MS);
+    later(advance, SPEAK_MS + FAIL_FALLBACK_MS);
   }
 
   function beginTablet() {
@@ -271,6 +308,7 @@ export function LastDoorLab() {
     setWildcardHere(false);
     setTabFx("");
     setTabGone(false);
+    setBurst(false);
     setFused(false);
     setVerdict(null);
     setHold(false);
@@ -279,6 +317,7 @@ export function LastDoorLab() {
 
   async function goNext() {
     stopChinese();
+    stopAnswerAudio();
     const s = live.current;
     const step = nextStep(s.game, s.winShown);
     if (step === "win") {
@@ -333,11 +372,6 @@ export function LastDoorLab() {
     });
   }
 
-  function listen() {
-    const w = currentWord(game) ?? lastWord();
-    if (w) speakChinese(w.hanzi);
-  }
-
   // Tras resolverse, la tablilla ya salió del frente del mazo: la palabra en pantalla es la del último resultado.
   function lastWord(): Word | undefined {
     const r = game.results.at(-1);
@@ -367,8 +401,7 @@ export function LastDoorLab() {
     mic.disarm();
     setPhase("listening");
     try {
-      const url = `${process.env.NEXT_PUBLIC_SUPABASE_URL}/storage/v1/object/public/audio/azure/${VOZ_AUDIO}/${hashTexto(w.hanzi)}.mp3`;
-      const buf = await ac.decodeAudioData(await (await fetch(url)).arrayBuffer());
+      const buf = await ac.decodeAudioData(await (await fetch(audioUrl(w.hanzi))).arrayBuffer());
       await evaluate(downsample(buf.getChannelData(0), buf.sampleRate), "voz de Xiaoxiao");
     } catch {
       setPhase("advancing");
@@ -404,7 +437,7 @@ export function LastDoorLab() {
   const crackedNow = isCracked(game, word) || (isResult && failV);
   const pile = isResult ? game.deck : game.deck.slice(1);
   const opening = game.doorOpen && !winShown;
-  const autoOn = isResult && !failV && !hold && !opening;
+  const autoOn = isResult && !hold && !opening && !(failV && game.doorOpen);
   const expression: XiaomoExpression =
     screen === "intro" ? "neutral"
     : screen === "win" ? "celebrating"
@@ -412,7 +445,7 @@ export function LastDoorLab() {
     : phase === "listening" ? "trying"
     : phase === "checking" ? "thinking"
     : phase === "doubtful" ? "confused"
-    : isResult ? (failV ? (verdict?.endsWith("break") ? "encouraging" : "surprised") : "celebrating")
+    : isResult ? (failV ? "surprised" : "celebrating")
     : "neutral";
   const modeInfo = TONE_MODES.find((m) => m.id === mode)!;
   const v = verdict ? VERDICTS[verdict] : null;
@@ -440,10 +473,15 @@ export function LastDoorLab() {
               open={doorVisual}
               keys={game.keys}
               showMold={!doorVisual}
-              moldLit={isResult && (fused || failV)}
-              engrave={isResult && !doorVisual && (fused || failV)}
+              moldLit={isResult && fused}
+              engrave={isResult && !doorVisual && fused}
               failV={failV}
-              onListen={listen}
+              onListen={() => {
+                setHold(true); // quien vuelve a escuchar quiere quedarse
+                stopAnswerAudio();
+                speakChinese(word.hanzi);
+              }}
+              burst={burst}
               showPile={screen === "turn"}
               pile={pile.map((w) => game.status[w.hanzi] === "cracked")}
               broken={game.broken}
@@ -583,7 +621,7 @@ export function LastDoorLab() {
                 {verdictNote && <p className="text-[13.5px] text-[#D9CDB8]">{verdictNote}</p>}
                 {autoOn ? (
                   <>
-                    <p className="text-xs text-[#8E9AA3]">Sigue sola en un momento.</p>
+                    <p className="text-xs text-[#8E9AA3]">{failV ? "Escucha cómo se dice. Sigue sola al terminar." : "Sigue sola en un momento."}</p>
                     <div className="grid grid-cols-2 gap-2">
                       <button className="ld-secondary" onClick={() => setHold(true)}>
                         Quedarme aquí
@@ -689,6 +727,7 @@ function Scene(props: {
   engrave: boolean;
   failV: boolean;
   onListen: () => void;
+  burst: boolean;
   showPile: boolean;
   pile: boolean[];
   broken: number;
@@ -705,7 +744,7 @@ function Scene(props: {
   const moldW = metrics.width + 10;
   const pile = props.pile.slice(-5);
   return (
-    <div className={`ld-scene ${props.open ? "ld-open" : ""}`}>
+    <div className={`ld-scene ${props.open ? "ld-open" : ""} ${props.burst ? "ld-shake" : ""}`}>
       <div className="ld-crenel" />
       <div className="ld-wall" />
       {/* Dintel con las seis cerraduras */}
@@ -813,10 +852,48 @@ function Scene(props: {
           {word.hanzi}
           {props.tabCracked && (
             <svg width={metrics.width} height="70" viewBox="0 0 62 70" preserveAspectRatio="none" aria-hidden className="absolute left-0 top-0">
-              <path d="M20 0l7 18-6 9 9 14-4 9 6 20" fill="none" stroke="#2C2213" strokeWidth="2" />
+              <path className="ld-crackline" d="M20 0l7 18-6 9 9 14-4 9 6 20" fill="none" stroke="#2C2213" strokeWidth="2" />
+              {props.tabFx.includes("split") && (
+                <>
+                  <path className="ld-crackline" d="M46 0l-5 15 7 11-9 15 6 11-3 18" fill="none" stroke="#2C2213" strokeWidth="2" />
+                  <path className="ld-crackline" d="M0 40l12-5 9 6 10-4 9 3 12-5 10 4" fill="none" stroke="#2C2213" strokeWidth="1.6" />
+                </>
+              )}
             </svg>
           )}
         </div>
+      )}
+      {props.burst && (
+        <>
+          <div aria-hidden className="ld-dust" style={{ left: 220 - 50, top: props.tabTop - 15 }} />
+          {SHARDS.map((sh, i) => {
+            const dy = 374 - props.tabTop - sh.cy * 0.7;
+            return (
+              <div
+                key={i}
+                aria-hidden
+                lang="zh-Hans"
+                className="ld-tab ld-shard font-hanzi"
+                style={
+                  {
+                    left: 220 - metrics.width / 2,
+                    top: props.tabTop,
+                    width: metrics.width,
+                    fontSize: metrics.hanziPx,
+                    clipPath: `polygon(${sh.poly})`,
+                    transformOrigin: `${sh.cx}% ${sh.cy}%`,
+                    animationDelay: `${i * 18}ms`,
+                    "--dx": `${sh.dx}px`,
+                    "--dy": `${dy}px`,
+                    "--r": `${sh.r}deg`,
+                  } as CSSProperties
+                }
+              >
+                {word.hanzi}
+              </div>
+            );
+          })}
+        </>
       )}
       <div className="ld-xiaomo" style={{ left: props.xiaomoLeft }}>
         <Xiaomo expression={props.expression} size={80} theme="dark" alt="Xiaomo" />
@@ -835,6 +912,16 @@ function Scene(props: {
     </div>
   );
 }
+
+// Seis pedazos de la tablilla rota: recorte (en % de la tablilla), centro, salto lateral y giro.
+const SHARDS = [
+  { poly: "0% 0%, 38% 0%, 30% 45%, 0% 55%", cx: 17, cy: 25, dx: -78, r: -260 },
+  { poly: "38% 0%, 70% 0%, 62% 50%, 30% 45%", cx: 50, cy: 24, dx: -14, r: 190 },
+  { poly: "70% 0%, 100% 0%, 100% 40%, 62% 50%", cx: 83, cy: 22, dx: 72, r: 300 },
+  { poly: "0% 55%, 30% 45%, 42% 100%, 0% 100%", cx: 18, cy: 75, dx: -46, r: 140 },
+  { poly: "30% 45%, 62% 50%, 75% 100%, 42% 100%", cx: 52, cy: 74, dx: 18, r: -120 },
+  { poly: "62% 50%, 100% 40%, 100% 100%, 75% 100%", cx: 84, cy: 72, dx: 54, r: -220 },
+];
 
 const ROW_LABEL: Record<WordRow["outcome"], [string, string]> = {
   first: ["✓", "Encajó a la primera"],
