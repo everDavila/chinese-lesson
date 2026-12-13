@@ -14,9 +14,13 @@ import { downsample } from "./speaking-check";
 // aparte; cambiarlo por AudioWorklet queda para cuando salga del laboratorio.
 
 const BUFFER = 2048; // ~43 ms a 48 kHz: el aviso de voz llega rápido
+/** Umbral mínimo de voz; con ruido de fondo sube a NOISE_FACTOR veces el piso medido. */
 const VOICE_RMS = 0.02;
-/** Ventanas seguidas sobre el umbral para dar por empezada la voz (filtra golpes y clics). */
-const VOICE_RUN = 2;
+const NOISE_FACTOR = 3;
+/** Ventanas seguidas sobre el umbral para dar por empezada la voz (~130 ms: filtra golpes, clics y ruidos cortos). */
+const VOICE_RUN = 3;
+/** Corta zumbidos y golpes graves (ventilador, mesa) antes de medir y de grabar; la voz queda intacta. */
+const HIGHPASS_HZ = 100;
 const PREROLL_MS = 350;
 const SILENCE_STOP_MS = 1000;
 const MAX_UTTERANCE_MS = 4500;
@@ -24,7 +28,8 @@ const MAX_UTTERANCE_MS = 4500;
 export type OpenMic = {
   open: () => Promise<string | null>;
   close: () => void;
-  arm: () => void;
+  /** keepPreroll=false descarta lo oído antes (p. ej. la cola de un audio del propio juego). */
+  arm: (keepPreroll?: boolean) => void;
   disarm: () => void;
   isOpen: () => boolean;
 };
@@ -39,20 +44,23 @@ export function useOpenMic(handlers: { onVoiceStart: () => void; onUtterance: (p
     source: MediaStreamAudioSourceNode | null;
     proc: ScriptProcessorNode | null;
     mute: GainNode | null;
+    filter: BiquadFilterNode | null;
     armed: boolean;
+    /** Piso de ruido (RMS) medido en las ventanas sin voz. */
+    floor: number;
     capturing: boolean;
     run: number;
     preroll: Float32Array[];
     chunks: Float32Array[];
     voiceAt: number;
     startedAt: number;
-  }>({ stream: null, source: null, proc: null, mute: null, armed: false, capturing: false, run: 0, preroll: [], chunks: [], voiceAt: 0, startedAt: 0 });
+  }>({ stream: null, source: null, proc: null, mute: null, filter: null, armed: false, floor: 0, capturing: false, run: 0, preroll: [], chunks: [], voiceAt: 0, startedAt: 0 });
 
-  const reset = () => {
+  const reset = (keepPreroll = false) => {
     const s = st.current;
     s.capturing = false;
     s.run = 0;
-    s.preroll = [];
+    if (!keepPreroll) s.preroll = [];
     s.chunks = [];
   };
 
@@ -63,8 +71,9 @@ export function useOpenMic(handlers: { onVoiceStart: () => void; onUtterance: (p
     s.proc?.disconnect();
     s.source?.disconnect();
     s.mute?.disconnect();
+    s.filter?.disconnect();
     s.stream?.getTracks().forEach((t) => t.stop());
-    Object.assign(s, { stream: null, source: null, proc: null, mute: null });
+    Object.assign(s, { stream: null, source: null, proc: null, mute: null, filter: null, floor: 0 });
   };
 
   // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -88,15 +97,21 @@ export function useOpenMic(handlers: { onVoiceStart: () => void; onUtterance: (p
     const prerollMax = Math.ceil((PREROLL_MS / 1000) * rate / BUFFER);
     proc.onaudioprocess = (ev) => {
       const s = st.current;
-      if (!s.armed) return;
       const data = new Float32Array(ev.inputBuffer.getChannelData(0));
       let sum = 0;
       for (const x of data) sum += x * x;
-      const loud = Math.sqrt(sum / data.length) >= VOICE_RMS;
+      const rms = Math.sqrt(sum / data.length);
+      const loud = rms >= Math.max(VOICE_RMS, s.floor * NOISE_FACTOR);
       const now = performance.now();
       if (!s.capturing) {
+        // El colchón y el piso de ruido se llenan siempre, también desarmado: si el alumno habla
+        // justo cuando aparece la tablilla, el comienzo de la palabra (la «ch», la «m») no se pierde.
+        // Piso: aprende rápido el silencio y sube muy despacio con ruido constante (un ventilador
+        // que arranca); una voz corta casi no lo mueve.
+        s.floor = !s.floor ? rms : loud ? s.floor * 0.995 + rms * 0.005 : s.floor * 0.95 + rms * 0.05;
         s.preroll.push(data);
         if (s.preroll.length > prerollMax) s.preroll.shift();
+        if (!s.armed) return;
         s.run = loud ? s.run + 1 : 0;
         if (s.run >= VOICE_RUN) {
           s.capturing = true;
@@ -122,18 +137,21 @@ export function useOpenMic(handlers: { onVoiceStart: () => void; onUtterance: (p
         h.current.onUtterance(downsample(all, rate));
       }
     };
-    source.connect(proc);
+    const filter = ctx.createBiquadFilter();
+    filter.type = "highpass";
+    filter.frequency.value = HIGHPASS_HZ;
+    source.connect(filter).connect(proc);
     proc.connect(mute);
     mute.connect(ctx.destination);
-    Object.assign(st.current, { stream, source, proc, mute });
+    Object.assign(st.current, { stream, source, proc, mute, filter });
     return null;
   }
 
   return {
     open,
     close,
-    arm: () => {
-      reset();
+    arm: (keepPreroll = true) => {
+      reset(keepPreroll);
       st.current.armed = !!st.current.stream;
     },
     disarm: () => {

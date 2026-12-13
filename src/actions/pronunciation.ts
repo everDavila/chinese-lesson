@@ -1,7 +1,7 @@
 "use server";
 
 import characters from "../../data/characters.json";
-import { LAST_DOOR_WORDS } from "@/lib/last-door";
+import { heardForGame, LAST_DOOR_WORDS, unusableHearing } from "@/lib/last-door";
 import {
   matchHeard,
   padWav,
@@ -105,9 +105,12 @@ export async function assessPronunciation(form: FormData): Promise<Pronunciation
       call(body, { "Pronunciation-Assessment": Buffer.from(JSON.stringify(config), "utf8").toString("base64") }),
     ]);
     const recognition = parseRecognition(free);
-    const match = recognition.status === "ok" ? matchHeard(recognition.heard, item, (c) => dict[c]?.pinyin ?? []) : null;
+    const isGame = form.get("game") === "ultima-puerta";
+    // En el juego, «茶啊。» vale como «茶» y «卖了» como «卖»: lo de alrededor no es la respuesta.
+    const heardForMatch = recognition.status === "ok" ? (isGame ? heardForGame(recognition.heard, item.hanzi) : recognition.heard) : "";
+    const match = recognition.status === "ok" ? matchHeard(heardForMatch, item, (c) => dict[c]?.pinyin ?? []) : null;
     const assessment = parseAssessment(ref);
-    if (form.get("game") === "ultima-puerta") {
+    if (isGame) {
       console.info(
         "[ultima-puerta]",
         JSON.stringify({
@@ -115,6 +118,7 @@ export async function assessPronunciation(form: FormData): Promise<Pronunciation
           heard: recognition.status === "ok" ? recognition.heard : recognition.status,
           ok: match?.ok ?? false,
           toneOnly: match?.toneOnly ?? false,
+          unusable: recognition.status === "ok" ? unusableHearing(recognition.heard, item.hanzi) : null,
           accuracy: assessment.status === "ok" ? Math.round(assessment.accuracy) : null,
           seconds: Number(billed.toFixed(2)),
         }),

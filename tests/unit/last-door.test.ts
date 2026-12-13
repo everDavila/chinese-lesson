@@ -6,6 +6,7 @@ import {
   currentWord,
   DECK_SIZE,
   fail,
+  heardForGame,
   KEYS_TO_OPEN,
   LAST_DOOR_WORDS,
   MAX_BROKEN,
@@ -14,9 +15,11 @@ import {
   perfectRound,
   revengeDeck,
   spendWildcard,
+  stripFillers,
   succeed,
   summarize,
   tabletMetrics,
+  unusableHearing,
   type AzureReading,
   type Game,
 } from "../../src/lib/last-door.ts";
@@ -64,6 +67,29 @@ test("classifyAttempt: encaja, casi según el modo, otra palabra, silencio", () 
   assert.equal(classifyAttempt(reading("书", "买", 40), "principiante", false), "wrong");
   assert.equal(classifyAttempt({ recognition: { status: "silence" }, match: null, assessment: { status: "silence" } }, "avanzado", false), "noise");
   assert.equal(classifyAttempt({ recognition: { status: "error", detail: "x" }, match: null, assessment: { status: "silence" } }, "avanzado", false), "noise");
+});
+
+test("muletillas, otro idioma y capturas contaminadas no son respuesta (casos del log de producción)", () => {
+  assert.equal(stripFillers("茶啊。"), "茶");
+  assert.equal(heardForGame("卖了。", "卖"), "卖");
+  assert.equal(heardForGame("嗯，不好意思。", "不好意思"), "不好意思");
+  assert.equal(heardForGame("来，我好意思。", "不好意思"), "来我好意思");
+  assert.equal(matchHeard(heardForGame("卖了。", "卖"), word("卖"), readings).ok, true);
+  assert.equal(unusableHearing("啊。", "茶"), "filler");
+  assert.equal(unusableHearing("呃。", "图书馆"), "filler");
+  assert.equal(unusableHearing("My，uh。", "卖"), "foreign");
+  assert.equal(unusableHearing("She。", "十"), "foreign");
+  assert.equal(unusableHearing("都是我们。", "图书馆"), "crowded");
+  assert.equal(unusableHearing("一个passenger see no。", "买"), "crowded");
+  assert.equal(unusableHearing("Vendriyala pallavara。", "图书馆"), "foreign");
+  // Una palabra equivocada de verdad sí cuenta.
+  assert.equal(unusableHearing("是。", "四"), null);
+  assert.equal(unusableHearing("吃啊。", "茶"), null);
+  assert.equal(unusableHearing("不好意思。", "不好意思"), null);
+  // Con la palabra esperada, ruido; sin ella (llamadas viejas), como antes.
+  assert.equal(classifyAttempt(reading("啊", "茶", 40), "avanzado", false, "茶"), "noise");
+  assert.equal(classifyAttempt(reading("是", "四", 40), "avanzado", false, "四"), "wrong");
+  assert.equal(classifyAttempt(reading("茶", "茶"), "avanzado", false, "茶"), "fit");
 });
 
 test("lectura dudosa: otra sílaba pero la referencia aprobó todo, una sola vez", () => {

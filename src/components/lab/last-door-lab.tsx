@@ -31,6 +31,7 @@ import {
   type ToneMode,
   type Word,
   type WordRow,
+  unusableHearing,
 } from "@/lib/last-door";
 import { audioContext, playAnswerAudio, playDoorSound, stopAnswerAudio } from "@/lib/last-door-sound";
 import { downsample, encodeWav, hasVoice, trimSilence } from "@/lib/speaking-check";
@@ -50,6 +51,13 @@ type Verdict = "fit" | "casi" | "returned" | "crack" | "break" | "timeout-crack"
 type Last = { expected: string; heard: string; readings: string; attempt: Attempt; accuracy: number | null; ms: number; source: string };
 
 const AUTO_NEXT_MS = 2500;
+// Respiro al aparecer cada tablilla: el reloj no corre aún (el micrófono sí escucha: quien responde
+// rápido no debe perder la palabra; probado: 卖 dicho en los primeros 0,7 s se perdía).
+const BREATH_MS = 700;
+// Recorte del silencio antes de enviar: generoso delante para no comerse la consonante inicial
+// (la «ch» de 茶, la «m» de 买 son mucho más suaves que la vocal; con 0,05 s llegaban «啊», «哎»).
+const TRIM_LEAD_S = 0.25;
+const TRIM_TAIL_S = 0.3;
 // Fallo: la grieta tiembla, luego la tablilla se va (o revienta), se graba la respuesta y suena sola.
 const CRACK_MS = 320;
 const ENGRAVE_MS = 1050;
@@ -116,6 +124,10 @@ export function LastDoorLab() {
   const [micError, setMicError] = useState<string | null>(null);
   const [azureReady, setAzureReady] = useState<boolean | null>(null);
   const [last, setLast] = useState<Last | null>(null);
+  // Lo último que se mandó a Azure, para oírlo en el panel del piloto. Solo vive en este navegador.
+  const [sentUrl, setSentUrl] = useState<string | null>(null);
+  const readyAt = useRef(0);
+  const prevPhase = useRef<Phase>(phase);
   const [usage, setUsage] = useState({ requests: 0, seconds: 0 });
 
   // Lo que leen los temporizadores y el micrófono, que viven fuera del ciclo de render.
@@ -148,8 +160,12 @@ export function LastDoorLab() {
 
   // El micrófono solo escucha mientras sube la tablilla (y mientras capta la frase empezada).
   useEffect(() => {
-    if (screen === "turn" && phase === "advancing") mic.arm();
-    else if (phase !== "listening") mic.disarm();
+    const from = prevPhase.current;
+    prevPhase.current = phase;
+    if (screen === "turn" && phase === "advancing") {
+      // Tras el comodín, lo oído antes es la voz de Xiaoxiao: no entra en la respuesta.
+      mic.arm(from !== "hearing");
+    } else if (phase !== "listening") mic.disarm();
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [screen, phase]);
 
@@ -194,7 +210,12 @@ export function LastDoorLab() {
     const form = new FormData();
     form.set("reference", w.hanzi);
     form.set("game", "ultima-puerta");
-    form.set("audio", new Blob([encodeWav(trimSilence(pcm)) as BlobPart], { type: "audio/wav" }));
+    const wav = new Blob([encodeWav(trimSilence(pcm, undefined, TRIM_LEAD_S, TRIM_TAIL_S)) as BlobPart], { type: "audio/wav" });
+    form.set("audio", wav);
+    setSentUrl((old) => {
+      if (old) URL.revokeObjectURL(old);
+      return URL.createObjectURL(wav);
+    });
     let res: PronunciationResult;
     try {
       res = await assessPronunciation(form);
@@ -209,7 +230,7 @@ export function LastDoorLab() {
       return;
     }
     setUsage((u) => ({ requests: u.requests + res.freeTries + 1, seconds: u.seconds + res.seconds }));
-    const kind = classifyAttempt(res, live.current.mode, live.current.doubtfulUsed);
+    const kind = classifyAttempt(res, live.current.mode, live.current.doubtfulUsed, w.hanzi);
     const a = res.assessment;
     const scores: Scores | undefined = a.status === "ok" ? { accuracy: Math.round(a.accuracy), fluency: Math.round(a.fluency), completeness: Math.round(a.completeness) } : undefined;
     const heard = res.recognition.status === "ok" ? res.recognition.heard : undefined;
@@ -222,13 +243,14 @@ export function LastDoorLab() {
       ms: res.ms,
       source,
     });
-    resolve(kind, { scores, heard });
+    const why = kind === "noise" && heard ? unusableHearing(heard, w.hanzi) : null;
+    resolve(kind, { scores, heard, noise: why === "crowded" ? "Se coló otro sonido. Dilo otra vez." : undefined });
   }
 
-  function resolve(kind: Attempt, info: { scores?: Scores; heard?: string } = {}) {
+  function resolve(kind: Attempt, info: { scores?: Scores; heard?: string; noise?: string } = {}) {
     if (kind === "noise") {
       setPhase("advancing");
-      showToast("No te escuché. La tablilla sigue.");
+      showToast(info.noise ?? "No te escuché. La tablilla sigue.");
     } else if (kind === "doubtful") {
       setDoubtfulUsed(true);
       setPhase("doubtful");
@@ -301,6 +323,7 @@ export function LastDoorLab() {
 
   function beginTablet() {
     turn.current++;
+    readyAt.current = performance.now() + BREATH_MS;
     clearTimers();
     setPhase("advancing");
     setElapsed(0);
@@ -412,9 +435,10 @@ export function LastDoorLab() {
   // Reloj: solo corre mientras la tablilla sube; se congela con la voz, la lectura y el comodín.
   useEffect(() => {
     if (screen !== "turn" || phase !== "advancing") return;
-    let prev = performance.now();
+    let prev = Math.max(performance.now(), readyAt.current);
     const id = setInterval(() => {
       const now = performance.now();
+      if (now < prev) return; // respiro: el reloj aún no corre
       const next = live.current.elapsed + (now - prev);
       prev = now;
       if (next >= live.current.limitMs) {
@@ -712,6 +736,7 @@ export function LastDoorLab() {
         onXiaoxiao={() => void sendXiaoxiao()}
         last={last}
         usage={usage}
+        sentUrl={sentUrl}
       />
     </div>
   );
@@ -1044,6 +1069,7 @@ function PilotPanel(props: {
   onXiaoxiao: () => void;
   last: Last | null;
   usage: { requests: number; seconds: number };
+  sentUrl: string | null;
 }) {
   const sims: [Attempt | "silence", string][] = [
     ["fit", "Lo digo bien"],
@@ -1097,6 +1123,11 @@ function PilotPanel(props: {
           </p>
         ) : (
           <p className="text-muted-foreground">Aún no hay lecturas.</p>
+        )}
+        {props.sentUrl && (
+          <button onClick={() => void new Audio(props.sentUrl!).play()} className="min-h-9 w-full rounded-md border px-2 text-xs">
+            Oír lo que se mandó a Azure (el último intento; no se guarda en ningún lado)
+          </button>
         )}
       </div>
     </details>

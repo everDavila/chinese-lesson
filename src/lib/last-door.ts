@@ -65,12 +65,45 @@ function syllablesPass(a: Assessment, threshold: number): boolean {
  * concede si Azure oyó OTRA sílaba (no solo otro tono) y, a la vez, la evaluación con referencia
  * aprobó todas las sílabas: es el caso 水→谁. Una vez por tablilla.
  */
-export function classifyAttempt(r: AzureReading, mode: ToneMode, doubtfulUsed: boolean, threshold = DOUBTFUL_THRESHOLD): Attempt {
+export function classifyAttempt(r: AzureReading, mode: ToneMode, doubtfulUsed: boolean, expected?: string, threshold = DOUBTFUL_THRESHOLD): Attempt {
   if (r.recognition.status !== "ok" || !r.match) return "noise";
   if (r.match.ok) return "fit";
+  if (expected && unusableHearing(r.recognition.heard, expected)) return "noise";
   if (r.match.toneOnly) return mode === "avanzado" ? "wrong" : "casi";
   if (!doubtfulUsed && syllablesPass(r.assessment, threshold)) return "doubtful";
   return "wrong";
+}
+
+// ── Lo que no es una respuesta ────────────────────────────────────────────────────────
+// Medido en el log de producción (2026-12-12, voz de Ever): Azure devolvía «啊», «呃», «嗯», «哎»
+// (un «eh…» o ruido), «My», «She» (no oyó chino) y frases largas que se colaron del ambiente
+// («都是我们», «Vendriyala pallavara»). Ninguna es una palabra equivocada: no deben rajar.
+
+/** Muletillas e interjecciones: ninguna está en el banco de palabras del juego. */
+export const FILLERS = "啊呃嗯哎哦唉噢呀额欸诶嘛呢吧哈嘿喂";
+
+/** Quita muletillas y puntuación: «茶啊。» se compara como «茶». */
+export function stripFillers(heard: string): string {
+  return [...heard].filter((c) => /\p{Script=Han}/u.test(c) && !FILLERS.includes(c)).join("");
+}
+
+/**
+ * Lo que se compara con la palabra: sin muletillas y, si la palabra entera está dentro de lo oído,
+ * solo la palabra. «卖了» (log de producción) es 卖 dicho con algo detrás: encaja.
+ */
+export function heardForGame(heard: string, expected: string): string {
+  const han = stripFillers(heard);
+  return han.includes(expected) ? expected : han;
+}
+
+export type Unusable = "filler" | "foreign" | "crowded";
+
+/** Por qué lo oído no sirve como respuesta (null si sirve): solo muletillas, otro idioma, o más caracteres que la palabra (se coló otra voz). */
+export function unusableHearing(heard: string, expected: string): Unusable | null {
+  const han = stripFillers(heard);
+  if (!han) return /\p{Script=Han}/u.test(heard) || !/\p{L}/u.test(heard) ? "filler" : "foreign";
+  if (/[A-Za-z]{2,}/.test(heard) || han.length > [...expected].length) return "crowded";
+  return null;
 }
 
 // ── Partida ───────────────────────────────────────────────────────────────────────────
