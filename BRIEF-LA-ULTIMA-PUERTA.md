@@ -280,7 +280,15 @@ El piloto funciona, pero necesita mejoras. Lo medido está en `BITACORA.md` (ent
   - Candidatas (falta revisar el español y la fuente): 四月 «abril» o 第四 «cuarto» por 四; 十块 «diez yuanes» o 十月 «octubre» por 十; **买东西 / 卖东西** «comprar cosas / vender cosas» por 买/卖 (mantiene el contraste de tono, que es lo que se practica); 喝茶 «tomar té» o 红茶 «té negro» por 茶; 看书 «leer» por 书.
   - En el contenido del repo ya están 东西 y 红茶 (catálogo HSK 1-3) y 喝茶 (piloto de gramática). Las demás habría que añadirlas con la política de contenido: borrador con aviso mientras no estén revisadas.
   - Medir antes de cambiar: pasar cada candidata con la voz de Xiaoxiao por el reconocimiento libre y por la referencia (como el script de la prueba de NBest y la nota por sílaba), y quedarse con las que Azure oye estables.
-- **Frases cortas, más adelante.** Por ejemplo 我买茶 «compro té». Dan más contexto y se reconocen mejor, pero alargan el turno y cambian el juego (ya no es «una palabra, una llave»). Probarlo como modo aparte, no reemplazando las palabras.
+- **Frases cortas solo en avanzado** (propuesta aceptada por Ever, sin programar). Ejemplos: 我买茶 «compro té», 我去图书馆 «voy a la biblioteca». Avanzado deja de ser solo «severidad del tono» y pasa a ser también «más hanzi».
+  - **Por qué:** es más difícil de verdad, no solo más estricto. Con contexto Azure se confunde menos (no cae en la palabra frecuente, como en 四→是). Además se practica lo que se dice en la calle.
+  - **Mazo mixto:** en avanzado, la mitad de las tablillas son frases de 3 a 5 hanzi, armadas con palabras que ya salieron en la misma partida (la frase premia lo aprendido, no es un salto al vacío).
+  - **Sílaba fallada visible:** en una frase hay 3 a 5 tonos que pueden fallar. Al rajarse, la puerta muestra qué sílaba falló (la evaluación con referencia trae la nota por sílaba).
+  - **Cambios de tono marcados:** el 3.º tono que cambia (你好 → «ní hǎo») y 一/不 se escriben como se dicen, igual que en el resto del contenido.
+  - **Más margen de silencio:** hoy el micrófono corta tras 1 s de silencio, y una pausa a mitad de frase la mandaría incompleta. En frases, más margen (calibrar con voz real).
+  - **Contenido:** las frases salen del contenido revisado (por ejemplo, el piloto de gramática HSK 1, que ya trae 喝茶). Las que no estén revisadas van como borrador con aviso.
+  - **Costo:** más segundos de audio por intento. Entra en el ajuste de costo de abajo.
+  - **Medir antes:** pasar 5 o 6 frases con la voz de Xiaoxiao por el reconocimiento libre y la referencia, como con las palabras.
 - **Costo.** Cada intento factura ahora 1,5–3,5 s (antes ~1,1–1,6) por el margen más generoso al recortar. Ajustar antes de sacarlo del laboratorio.
 - **Vigilar en el log.** Que la regla de los dos aprobados no deje pasar sílabas equivocadas parecidas. Las palabras con nota baja aun bien dichas (水 59, 书 76 con Xiaoxiao) no se benefician de ella.
 
