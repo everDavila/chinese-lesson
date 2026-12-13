@@ -91,6 +91,19 @@ export function RetryHint({ className }: { className?: string }) {
   return <p className={cn("text-sm font-medium text-primary", className)}>Otra vez, la fallaste antes</p>;
 }
 
+/**
+ * Barra de acciones fija abajo, al alcance del pulgar, mientras no hay panel de
+ * resultado (Comprobar, Pista, Siguiente). `className` cambia solo la disposición
+ * interna (por defecto, una fila).
+ */
+export function PracticeActionBar({ className, children }: { className?: string; children: React.ReactNode }) {
+  return (
+    <div className="sticky bottom-0 z-10 border-t border-border bg-background/95 backdrop-blur">
+      <div className={cn("mx-auto flex max-w-3xl items-center gap-2 px-4 py-3 sm:px-6", className)}>{children}</div>
+    </div>
+  );
+}
+
 /** Lista de respuestas elegibles, una debajo de otra. */
 export function AnswerList({ children }: { children: React.ReactNode }) {
   return <ul className="flex flex-col gap-3">{children}</ul>;
@@ -172,17 +185,20 @@ export function PracticeEmpty({
   title = "Faltan palabras distintas",
   reason,
   xiaomo = false,
+  backLabel = "Elegir otra práctica",
 }: {
   title?: string;
   reason?: string;
   xiaomo?: boolean;
+  /** Texto del enlace de vuelta al selector (traducido, cuando la pantalla lo está). */
+  backLabel?: string;
 }) {
   return (
     <main className="mx-auto flex w-full max-w-xl flex-1 flex-col items-center justify-center gap-4 px-4 py-16 text-center">
       {xiaomo && <Xiaomo expression={EXPERIENCE_EVENTS["empty.student"].expression} size={96} />}
       <h1 className="text-2xl font-semibold">{title}</h1>
       {reason && <p className="text-muted-foreground">{reason}</p>}
-      <Link href="/estudiante" className={cn(buttonVariants())}>Elegir otra práctica</Link>
+      <Link href="/estudiante" className={cn(buttonVariants())}>{backLabel}</Link>
     </main>
   );
 }

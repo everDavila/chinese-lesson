@@ -1,18 +1,20 @@
 "use client";
 
-import { useEffect, useRef, useState, useSyncExternalStore } from "react";
-import { ArrowLeft, ArrowRight, Eye, EyeOff, HelpCircle, RotateCcw, Volume2, VolumeX } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
+import { ArrowLeft, ArrowRight, Eye, EyeOff, HelpCircle, RotateCcw, Volume2 } from "lucide-react";
 import { CardBack } from "@/components/present/card-back";
 import { CardFront } from "@/components/present/card-front";
 import { Button } from "@/components/ui/button";
 import { StrokeCells, type CellsProgress, type StrokeCellsHandle } from "@/components/student/stroke-cells";
-import { FichaEstudio, muteStore } from "@/components/student/ficha-estudio";
+import { FichaEstudio } from "@/components/student/ficha-estudio";
 import { useRatingLabel } from "@/components/student/rating-labels";
 import { RatingDot } from "@/components/student/rating-dot";
 import { suggestRating, type Rating } from "@/components/student/student-store";
 import type { Lesson } from "@/lib/lesson-types";
-import { speakChinese, stopChinese } from "@/lib/speech";
+import { speakChinese } from "@/lib/speech";
 import { cn } from "@/lib/utils";
+import { AutoAudioToggle, useAutoMuted } from "@/components/student/practice/audio-controls";
+import { PracticeActionBar } from "@/components/student/practice/practice-shell";
 
 // Prototipo (no guarda nada) de las tarjetas del alumno:
 // · Estudiar: ficha propia en una columna (palabra, pinyin, significado, una frase,
@@ -54,7 +56,7 @@ export function TarjetasPrototipo({ lesson }: { lesson: Lesson }) {
 // Conocer la palabra: todo visible, sin giro ni valoración. Solo avanzar.
 function Estudiar({ lesson }: { lesson: Lesson }) {
   const [index, setIndex] = useState(0);
-  const muted = useSyncExternalStore(muteStore.subscribe, muteStore.snapshot, muteStore.serverSnapshot);
+  const muted = useAutoMuted();
   const count = lesson.items.length;
   const item = lesson.items[index];
 
@@ -66,10 +68,6 @@ function Estudiar({ lesson }: { lesson: Lesson }) {
     return () => clearTimeout(t);
   }, [index, muted, item.word.hanzi]);
 
-  const toggleMute = () => {
-    if (!muted) stopChinese();
-    muteStore.set(!muted);
-  };
   const go = (n: number) => setIndex(Math.min(Math.max(n, 0), count - 1));
 
   return (
@@ -83,29 +81,19 @@ function Estudiar({ lesson }: { lesson: Lesson }) {
         <Button variant="outline" size="icon" aria-label="Escuchar la palabra" onClick={() => speakChinese(item.word.hanzi)}>
           <Volume2 />
         </Button>
-        <Button
-          variant={muted ? "outline" : "secondary"}
-          aria-pressed={!muted}
-          aria-label={muted ? "Activar el audio automático" : "Silenciar el audio automático"}
-          title={muted ? "Audio automático: apagado" : "Audio automático: encendido"}
-          onClick={toggleMute}
-        >
-          {muted && <VolumeX />} Auto
-        </Button>
+        <AutoAudioToggle title />
       </header>
       <main className="mx-auto flex w-full max-w-2xl flex-1 flex-col overflow-y-auto px-4 pb-4 sm:px-6">
         <FichaEstudio key={index} item={item} />
       </main>
-      <div className="sticky bottom-0 z-10 border-t border-border bg-background/95 backdrop-blur">
-        <div className="mx-auto flex max-w-3xl items-center gap-2 px-4 py-3 sm:px-6">
-          <Button variant="outline" size="icon-lg" aria-label="Palabra anterior" disabled={index === 0} onClick={() => go(index - 1)}>
-            <ArrowLeft />
-          </Button>
-          <Button size="lg" className="flex-1" disabled={index === count - 1} onClick={() => go(index + 1)}>
-            {index === count - 1 ? "Última palabra" : <>Siguiente palabra <ArrowRight /></>}
-          </Button>
-        </div>
-      </div>
+      <PracticeActionBar>
+        <Button variant="outline" size="icon-lg" aria-label="Palabra anterior" disabled={index === 0} onClick={() => go(index - 1)}>
+          <ArrowLeft />
+        </Button>
+        <Button size="lg" className="flex-1" disabled={index === count - 1} onClick={() => go(index + 1)}>
+          {index === count - 1 ? "Última palabra" : <>Siguiente palabra <ArrowRight /></>}
+        </Button>
+      </PracticeActionBar>
     </div>
   );
 }
@@ -172,43 +160,41 @@ function Repasar({ lesson }: { lesson: Lesson }) {
       </main>
 
       {/* Barra fija: la valoración solo con la respuesta a la vista; pasar, siempre. */}
-      <div className="sticky bottom-0 z-10 border-t border-border bg-background/95 backdrop-blur">
-        <div className="mx-auto flex max-w-3xl flex-col gap-3 px-4 py-3 sm:px-6">
-          {side === "back" && (
-            <div>
-              <p className="mb-2 text-center text-sm text-muted-foreground">¿Qué tal la recordabas?</p>
-              <div className="grid grid-cols-4 gap-2" role="group" aria-label="Valoración: guarda y pasa a la siguiente">
-                {RATINGS.map((r) => (
-                  <button
-                    key={r.value}
-                    type="button"
-                    onClick={() => rate(r.value)}
-                    className="flex flex-col items-center justify-center gap-1 rounded-xl border-2 border-border px-1 py-2.5 text-sm font-medium transition-colors hover:bg-muted sm:flex-row sm:gap-2"
-                  >
-                    <RatingDot value={r.value} tone={r.tone} />
-                    {ratingLabel(r.value)}
-                  </button>
-                ))}
-              </div>
-              <div className="mt-1 flex justify-center">
-                <Button variant="link" size="sm" className="text-muted-foreground" onClick={() => go(index + 1)}>No me la preguntes más</Button>
-              </div>
+      <PracticeActionBar className="flex-col items-stretch gap-3">
+        {side === "back" && (
+          <div>
+            <p className="mb-2 text-center text-sm text-muted-foreground">¿Qué tal la recordabas?</p>
+            <div className="grid grid-cols-4 gap-2" role="group" aria-label="Valoración: guarda y pasa a la siguiente">
+              {RATINGS.map((r) => (
+                <button
+                  key={r.value}
+                  type="button"
+                  onClick={() => rate(r.value)}
+                  className="flex flex-col items-center justify-center gap-1 rounded-xl border-2 border-border px-1 py-2.5 text-sm font-medium transition-colors hover:bg-muted sm:flex-row sm:gap-2"
+                >
+                  <RatingDot value={r.value} tone={r.tone} />
+                  {ratingLabel(r.value)}
+                </button>
+              ))}
             </div>
-          )}
-          <div className="flex items-center gap-2">
-            <Button variant="outline" size="icon-lg" aria-label="Palabra anterior" disabled={index === 0} onClick={() => go(index - 1)}>
-              <ArrowLeft />
-            </Button>
-            <Button variant="outline" size="lg" className="flex-1" onClick={() => setSide(side === "front" ? "back" : "front")}>
-              {side === "front" ? <><Eye /> Mostrar respuesta</> : <><RotateCcw /> Ver el frente</>}
-            </Button>
-            <Button size="lg" className="flex-1" disabled={index === count - 1} onClick={() => go(index + 1)}>
-              Siguiente palabra <ArrowRight />
-            </Button>
+            <div className="mt-1 flex justify-center">
+              <Button variant="link" size="sm" className="text-muted-foreground" onClick={() => go(index + 1)}>No me la preguntes más</Button>
+            </div>
           </div>
-          {rated[index] && <p className="text-center text-xs text-muted-foreground">Ya la valoraste: {ratingLabel(rated[index] as Rating)}</p>}
+        )}
+        <div className="flex items-center gap-2">
+          <Button variant="outline" size="icon-lg" aria-label="Palabra anterior" disabled={index === 0} onClick={() => go(index - 1)}>
+            <ArrowLeft />
+          </Button>
+          <Button variant="outline" size="lg" className="flex-1" onClick={() => setSide(side === "front" ? "back" : "front")}>
+            {side === "front" ? <><Eye /> Mostrar respuesta</> : <><RotateCcw /> Ver el frente</>}
+          </Button>
+          <Button size="lg" className="flex-1" disabled={index === count - 1} onClick={() => go(index + 1)}>
+            Siguiente palabra <ArrowRight />
+          </Button>
         </div>
-      </div>
+        {rated[index] && <p className="text-center text-xs text-muted-foreground">Ya la valoraste: {ratingLabel(rated[index] as Rating)}</p>}
+      </PracticeActionBar>
     </div>
   );
 }

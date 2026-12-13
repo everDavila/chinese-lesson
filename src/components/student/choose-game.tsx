@@ -1,18 +1,16 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { Volume2 } from "lucide-react";
-import { Button } from "@/components/ui/button";
 import type { Lesson } from "@/lib/lesson-types";
 import { buildQuestions, type ChooseCard, type ChooseQuestion } from "@/lib/choose";
 import { seedFrom, seededRng } from "@/lib/pairing";
-import { speakChinese } from "@/lib/speech";
 import { FeedbackPanel } from "./feedback-panel";
 import { ToneText } from "./tone-text";
 import { HanziCells } from "@/components/hanzi/hanzi-cells";
 import { AnswerOption, answerState } from "./practice/answer-option";
 import { AnswerList, PracticeBody, PracticeEmpty, MissedWords, PracticeFinished, PracticeFrame, firstTrySummary, PracticeHeader, nextLabel } from "./practice/practice-shell";
 import { usePracticeSession } from "./practice/use-practice-session";
+import { PinyinToggle, RetryNote, WordResult } from "./practice/word-result";
 
 // Ejercicio «Elegir» (multi opción): se ve la palabra y se elige su significado, o
 // se lee el significado y se elige su hanzi (se alternan). Como Escuchar y Completar,
@@ -52,7 +50,7 @@ export function ChooseGame({ lesson, signedIn = false }: { lesson: Lesson; signe
   return (
     <PracticeFrame>
       <PracticeHeader title={lesson.title} index={session.index} count={session.count}>
-        <Button variant={showPinyin ? "secondary" : "outline"} aria-pressed={showPinyin} onClick={() => setShowPinyin(!showPinyin)}>Pinyin</Button>
+        <PinyinToggle on={showPinyin} onChange={setShowPinyin} />
       </PracticeHeader>
       <PracticeBody prompt={toMeaning ? "¿Qué significa?" : "¿Cuál es la palabra?"} retry={session.isRetry && !checked}>
         <div className="rounded-xl border border-border bg-card px-4 py-6 text-center">
@@ -89,11 +87,8 @@ export function ChooseGame({ lesson, signedIn = false }: { lesson: Lesson; signe
       </PracticeBody>
       {checked && (
         <FeedbackPanel xiaomo result={right ? "right" : "wrong"} title={right ? "¡Bien!" : "Era esta"} actionLabel={nextLabel(session.isLast)} onAction={next}>
-          <p lang="zh-Hans" className="font-hanzi text-3xl">{card.hanzi}</p>
-          <ToneText pinyin={card.pinyin} colored className="text-xl" />
-          <p className="text-sm text-muted-foreground">{card.meaning}</p>
-          <Button variant="outline" className="mt-2" onClick={() => speakChinese(card.hanzi)}><Volume2 aria-hidden /> Oír la palabra</Button>
-          {!right && <p className="mt-1 text-sm text-muted-foreground">Esta vuelve al final.</p>}
+          <WordResult hanzi={card.hanzi} pinyin={card.pinyin} meaning={card.meaning} speak={{ text: card.hanzi, label: "Oír la palabra" }} />
+          {!right && <RetryNote />}
         </FeedbackPanel>
       )}
     </PracticeFrame>

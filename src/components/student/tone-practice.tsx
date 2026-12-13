@@ -1,21 +1,21 @@
 "use client";
 
-import { useEffect, useMemo, useState, useSyncExternalStore } from "react";
-import { ArrowLeft, Volume2, VolumeX } from "lucide-react";
+import { useEffect, useMemo, useState } from "react";
+import { ArrowLeft, Volume2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import type { Lesson } from "@/lib/lesson-types";
-import { speakChinese, stopChinese } from "@/lib/speech";
+import { speakChinese } from "@/lib/speech";
 import { allRight, gradeTones, toneItem, TONES, type Tone, type ToneItem } from "@/lib/tone-quiz";
 import { cn } from "@/lib/utils";
 import { FeedbackPanel } from "./feedback-panel";
-import { muteStore } from "./ficha-estudio";
-import { prefsStore } from "./student-store";
 import { ToneCurve } from "./tone-curves";
 import { TONE_COLOR, ToneText } from "./tone-text";
 import { AnswerOption, answerState } from "./practice/answer-option";
 import { ANSWER_TONE } from "./practice/answer-tone";
-import { PracticeBody, PracticeEmpty, MissedWords, PracticeFinished, PracticeFrame, firstTrySummary, PracticeHeader, RetryHint } from "./practice/practice-shell";
+import { PracticeBody, PracticeEmpty, MissedWords, PracticeFinished, PracticeFrame, firstTrySummary, PracticeHeader, RetryHint, PracticeActionBar } from "./practice/practice-shell";
 import { usePracticeSession } from "./practice/use-practice-session";
+import { AutoAudioToggle, VoiceRateButton, useAutoMuted } from "./practice/audio-controls";
+import { RetryNote } from "./practice/word-result";
 
 // Ejercicio «Tonos»: se oye la palabra (con su significado como pista) y se
 // elige el tono de cada sílaba sobre el pinyin sin marcas. Palabras de una sola
@@ -26,7 +26,6 @@ import { usePracticeSession } from "./practice/use-practice-session";
 // y mezclarlos movería el repaso sin motivo; solo suma tiempo a la sesión.
 
 const NAME: Record<Tone, string> = { 1: "primero, plano", 2: "segundo, sube", 3: "tercero, baja y sube", 4: "cuarto, baja", 5: "neutro" };
-const RATES = [0.6, 0.8, 1] as const;
 const identity = (item: ToneItem) => item;
 
 export function TonePractice({ lesson, signedIn = false }: { lesson: Lesson; signedIn?: boolean }) {
@@ -43,8 +42,7 @@ export function TonePractice({ lesson, signedIn = false }: { lesson: Lesson; sig
   // Lo marcado de la palabra en curso y lo ya contestado de cada posición (para volver atrás).
   const [given, setGiven] = useState<(Tone | null)[]>([]);
   const [done, setDone] = useState<Readonly<Record<number, (Tone | null)[]>>>({});
-  const muted = useSyncExternalStore(muteStore.subscribe, muteStore.snapshot, muteStore.serverSnapshot);
-  const prefs = useSyncExternalStore(prefsStore.subscribe, prefsStore.snapshot, prefsStore.serverSnapshot);
+  const muted = useAutoMuted();
 
   const { question: item, index, finished } = session;
 
@@ -80,11 +78,6 @@ export function TonePractice({ lesson, signedIn = false }: { lesson: Lesson; sig
   const grade = gradeTones(item.answer, current);
   const ready = current.every((t) => t !== null);
 
-  const toggleMute = () => {
-    if (!muted) stopChinese();
-    muteStore.set(!muted);
-  };
-  const cycleRate = () => prefsStore.set({ ...prefs, audioRate: RATES[(RATES.indexOf(prefs.audioRate) + 1) % RATES.length] });
 
   const check = (answers: (Tone | null)[]) => {
     setDone({ ...done, [index]: answers });
@@ -114,17 +107,8 @@ export function TonePractice({ lesson, signedIn = false }: { lesson: Lesson; sig
         <Button variant="outline" size="icon" aria-label="Escuchar la palabra" onClick={() => speakChinese(item.hanzi)}>
           <Volume2 />
         </Button>
-        <Button variant="outline" aria-label={`Velocidad de la voz: ${prefs.audioRate}. Cambiar`} onClick={cycleRate} className="tabular-nums">
-          {prefs.audioRate}x
-        </Button>
-        <Button
-          variant={muted ? "outline" : "secondary"}
-          aria-pressed={!muted}
-          aria-label={muted ? "Activar el audio automático" : "Silenciar el audio automático"}
-          onClick={toggleMute}
-        >
-          {muted && <VolumeX />} Auto
-        </Button>
+        <VoiceRateButton />
+        <AutoAudioToggle />
       </PracticeHeader>
       <PracticeBody prompt="Elige el tono de cada sílaba" retry={false} promptHidden>
         <div className="flex flex-col items-center gap-2 pt-4 text-center">
@@ -171,21 +155,19 @@ export function TonePractice({ lesson, signedIn = false }: { lesson: Lesson; sig
         >
           <p lang="zh-Hans" className="font-hanzi text-3xl">{item.hanzi}</p>
           <ToneText pinyin={item.pinyin} colored className="text-xl" />
-          {!allRight(grade) && <p className="mt-1 text-sm text-muted-foreground">El tono correcto de cada sílaba está marcado arriba. Esta vuelve al final.</p>}
+          {!allRight(grade) && <RetryNote>El tono correcto de cada sílaba está marcado arriba. Esta vuelve al final.</RetryNote>}
         </FeedbackPanel>
       ) : (
-        <div className="sticky bottom-0 z-10 border-t border-border bg-background/95 backdrop-blur">
-          <div className="mx-auto flex max-w-3xl items-center gap-2 px-4 py-3 sm:px-6">
-            {index > 0 && (
-              <Button variant="outline" size="icon-lg" aria-label="Palabra anterior" onClick={back}>
-                <ArrowLeft />
-              </Button>
-            )}
-            <Button size="lg" className="flex-1" onClick={() => check(current)} disabled={!ready || item.syllables.length === 1}>
-              {item.syllables.length === 1 ? "Elige un tono" : "Comprobar"}
+        <PracticeActionBar>
+          {index > 0 && (
+            <Button variant="outline" size="icon-lg" aria-label="Palabra anterior" onClick={back}>
+              <ArrowLeft />
             </Button>
-          </div>
-        </div>
+          )}
+          <Button size="lg" className="flex-1" onClick={() => check(current)} disabled={!ready || item.syllables.length === 1}>
+            {item.syllables.length === 1 ? "Elige un tono" : "Comprobar"}
+          </Button>
+        </PracticeActionBar>
       )}
     </PracticeFrame>
   );

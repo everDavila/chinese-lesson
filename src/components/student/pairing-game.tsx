@@ -13,7 +13,8 @@ import { muteStore } from "./ficha-estudio";
 import { ToneText } from "./tone-text";
 import { clock, usePracticeClock } from "./use-practice-clock";
 import { ANSWER_TONE } from "./practice/answer-tone";
-import { PracticeEmpty, PracticeFinished, PracticeFrame, PracticeHeader } from "./practice/practice-shell";
+import { PracticeEmpty, PracticeFinished, PracticeFrame, PracticeHeader, PracticeActionBar } from "./practice/practice-shell";
+import { PinyinToggle } from "./practice/word-result";
 
 // Ejercicio «Emparejar»: rondas de cinco palabras; une cada hanzi con su
 // significado (toca uno y luego el otro, en cualquier orden). Es reconocimiento
@@ -200,7 +201,7 @@ export function PairingGame({ lesson, signedIn = false }: { lesson: Lesson; sign
         headerRef={roundHeader}
         label={`Ronda ${roundIndex + 1} de ${allRounds.length}`}
       >
-        <Button variant={showPinyin ? "secondary" : "outline"} aria-pressed={showPinyin} onClick={() => setShowPinyin(!showPinyin)}>Pinyin</Button>
+        <PinyinToggle on={showPinyin} onChange={setShowPinyin} />
       </PracticeHeader>
       <main className="mx-auto flex w-full max-w-2xl flex-1 flex-col gap-4 overflow-y-auto px-4 pb-4 sm:px-6">
         <h1 className="sr-only">Empareja cada palabra con su significado</h1>
@@ -237,15 +238,13 @@ export function PairingGame({ lesson, signedIn = false }: { lesson: Lesson; sign
           onAction={next}
         />
       ) : (
-        <div className="sticky bottom-0 z-10 border-t border-border bg-background/95 backdrop-blur">
-          <div className="mx-auto flex max-w-3xl items-center gap-2 px-4 py-3 sm:px-6">
-            <Button variant="outline" size="lg" disabled={!pick} onClick={() => {
-              setWrongPair([]);
-              setHintVisible(true);
-            }}>Pista</Button>
-            <Button size="lg" className="flex-1" disabled>Siguiente ronda</Button>
-          </div>
-        </div>
+        <PracticeActionBar>
+          <Button variant="outline" size="lg" disabled={!pick} onClick={() => {
+            setWrongPair([]);
+            setHintVisible(true);
+          }}>Pista</Button>
+          <Button size="lg" className="flex-1" disabled>Siguiente ronda</Button>
+        </PracticeActionBar>
       )}
     </PracticeFrame>
   );

@@ -1,18 +1,16 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { Volume2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import type { Lesson } from "@/lib/lesson-types";
 import { buildQuestions, judgePinyin, type PinyinCard, type PinyinVerdict } from "@/lib/pinyin-answer";
-import { speakChinese } from "@/lib/speech";
 import { cn } from "@/lib/utils";
 import { FeedbackPanel } from "./feedback-panel";
-import { ToneText } from "./tone-text";
 import { HanziCells } from "@/components/hanzi/hanzi-cells";
 import { ANSWER_TONE } from "./practice/answer-tone";
 import { PracticeBody, PracticeEmpty, MissedWords, PracticeFinished, PracticeFrame, firstTrySummary, PracticeHeader, nextLabel } from "./practice/practice-shell";
 import { usePracticeSession } from "./practice/use-practice-session";
+import { RetryNote, WordResult } from "./practice/word-result";
 
 // Ejercicio «Pinyin»: se ve la palabra (y su significado, por si hay homógrafos) y
 // se escribe su pinyin, con marcas de tono o con números («ni3hao3»). Es
@@ -102,11 +100,8 @@ export function PinyinGame({ lesson, signedIn = false }: { lesson: Lesson; signe
           actionLabel={nextLabel(session.isLast)}
           onAction={next}
         >
-          <p lang="zh-Hans" className="font-hanzi text-3xl">{card.hanzi}</p>
-          <ToneText pinyin={card.pinyin} colored className="text-xl" />
-          <p className="text-sm text-muted-foreground">{card.meaning}</p>
-          <Button variant="outline" className="mt-2" onClick={() => speakChinese(card.hanzi)}><Volume2 aria-hidden /> Oír la palabra</Button>
-          {!right && <p className="mt-1 text-sm text-muted-foreground">Esta vuelve al final.</p>}
+          <WordResult hanzi={card.hanzi} pinyin={card.pinyin} meaning={card.meaning} speak={{ text: card.hanzi, label: "Oír la palabra" }} />
+          {!right && <RetryNote />}
         </FeedbackPanel>
       )}
     </PracticeFrame>

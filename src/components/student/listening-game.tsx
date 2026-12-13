@@ -1,26 +1,25 @@
 "use client";
 
-import { useEffect, useMemo, useState, useSyncExternalStore } from "react";
-import { Volume2, VolumeX } from "lucide-react";
+import { useEffect, useMemo, useState } from "react";
+import { Volume2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import type { Lesson } from "@/lib/lesson-types";
 import { buildQuestions, type ListenCard, type ListenQuestion } from "@/lib/listening";
 import { seedFrom, seededRng } from "@/lib/pairing";
-import { speakChinese, stopChinese } from "@/lib/speech";
+import { speakChinese } from "@/lib/speech";
 import { FeedbackPanel } from "./feedback-panel";
-import { muteStore } from "./ficha-estudio";
-import { prefsStore } from "./student-store";
 import { ToneText } from "./tone-text";
 import { AnswerOption, answerState } from "./practice/answer-option";
 import { AnswerList, PracticeBody, PracticeEmpty, MissedWords, PracticeFinished, PracticeFrame, firstTrySummary, PracticeHeader, nextLabel } from "./practice/practice-shell";
 import { usePracticeSession } from "./practice/use-practice-session";
+import { AutoAudioToggle, VoiceRateButton, useAutoMuted } from "./practice/audio-controls";
+import { PinyinToggle, RetryNote, WordResult } from "./practice/word-result";
 
 // Ejercicio «Escuchar»: suena una palabra y se elige su hanzi entre tres. Se
 // corrige al tocar. Es reconocimiento con apoyo (opciones); el recorrido, el
 // registro y los colores vienen de practice/. Aquí va lo propio: el audio
 // (automático, velocidad, repetir) y cómo se ve cada opción.
 
-const RATES = [0.6, 0.8, 1] as const;
 
 export function ListeningGame({ lesson, signedIn = false }: { lesson: Lesson; signedIn?: boolean }) {
   const initial = useMemo<ListenQuestion[]>(() => {
@@ -35,8 +34,7 @@ export function ListeningGame({ lesson, signedIn = false }: { lesson: Lesson; si
   const session = usePracticeSession({ initial, card: (q: ListenQuestion) => q.card, signedIn });
   const [chosen, setChosen] = useState<string | null>(null);
   const [showPinyin, setShowPinyin] = useState(false);
-  const muted = useSyncExternalStore(muteStore.subscribe, muteStore.snapshot, muteStore.serverSnapshot);
-  const prefs = useSyncExternalStore(prefsStore.subscribe, prefsStore.snapshot, prefsStore.serverSnapshot);
+  const muted = useAutoMuted();
 
   const { question, finished } = session;
 
@@ -53,11 +51,6 @@ export function ListeningGame({ lesson, signedIn = false }: { lesson: Lesson; si
   const checked = chosen !== null;
   const right = chosen === card.id;
 
-  const toggleMute = () => {
-    if (!muted) stopChinese();
-    muteStore.set(!muted);
-  };
-  const cycleRate = () => prefsStore.set({ ...prefs, audioRate: RATES[(RATES.indexOf(prefs.audioRate) + 1) % RATES.length] });
 
   const pick = (option: ListenCard) => {
     if (checked) return;
@@ -71,18 +64,9 @@ export function ListeningGame({ lesson, signedIn = false }: { lesson: Lesson; si
   return (
     <PracticeFrame>
       <PracticeHeader title={lesson.title} index={session.index} count={session.count}>
-        <Button variant={showPinyin ? "secondary" : "outline"} aria-pressed={showPinyin} onClick={() => setShowPinyin(!showPinyin)}>Pinyin</Button>
-        <Button variant="outline" aria-label={`Velocidad de la voz: ${prefs.audioRate}. Cambiar`} onClick={cycleRate} className="tabular-nums">
-          {prefs.audioRate}x
-        </Button>
-        <Button
-          variant={muted ? "outline" : "secondary"}
-          aria-pressed={!muted}
-          aria-label={muted ? "Activar el audio automático" : "Silenciar el audio automático"}
-          onClick={toggleMute}
-        >
-          {muted && <VolumeX />} Auto
-        </Button>
+        <PinyinToggle on={showPinyin} onChange={setShowPinyin} />
+        <VoiceRateButton />
+        <AutoAudioToggle />
       </PracticeHeader>
       <PracticeBody prompt="Elige la palabra que escuchas" retry={session.isRetry && !checked}>
         <div className="flex justify-center py-4">
@@ -109,10 +93,8 @@ export function ListeningGame({ lesson, signedIn = false }: { lesson: Lesson; si
       </PracticeBody>
       {checked && (
         <FeedbackPanel xiaomo result={right ? "right" : "wrong"} title={right ? "¡Bien!" : "Era esta"} actionLabel={nextLabel(session.isLast)} onAction={next}>
-          <p lang="zh-Hans" className="font-hanzi text-3xl">{card.hanzi}</p>
-          <ToneText pinyin={card.pinyin} colored className="text-xl" />
-          <p className="text-sm text-muted-foreground">{card.meaning}</p>
-          {!right && <p className="mt-1 text-sm text-muted-foreground">Esta vuelve al final.</p>}
+          <WordResult hanzi={card.hanzi} pinyin={card.pinyin} meaning={card.meaning} />
+          {!right && <RetryNote />}
         </FeedbackPanel>
       )}
     </PracticeFrame>

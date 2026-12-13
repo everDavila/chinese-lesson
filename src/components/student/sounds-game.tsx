@@ -1,17 +1,15 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { Volume2 } from "lucide-react";
-import { Button } from "@/components/ui/button";
 import type { Lesson } from "@/lib/lesson-types";
 import { buildQuestions, type SoundCard, type SoundQuestion } from "@/lib/sounds";
 import { seedFrom, seededRng } from "@/lib/pairing";
-import { speakChinese } from "@/lib/speech";
 import { FeedbackPanel } from "./feedback-panel";
 import { ToneText } from "./tone-text";
 import { AnswerOption, answerState } from "./practice/answer-option";
 import { AnswerList, MissedWords, PracticeBody, PracticeEmpty, PracticeFinished, PracticeFrame, PracticeHeader, firstTrySummary, nextLabel } from "./practice/practice-shell";
 import { usePracticeSession } from "./practice/use-practice-session";
+import { RetryNote, WordResult } from "./practice/word-result";
 
 // Ejercicio «Sonidos»: se ve el pinyin y se elige su hanzi, o se ve el hanzi y se elige
 // su pinyin (se alternan). Las opciones suenan parecido: mismo sonido con otro tono
@@ -85,11 +83,8 @@ export function SoundsGame({ lesson, signedIn = false }: { lesson: Lesson; signe
       </PracticeBody>
       {checked && (
         <FeedbackPanel xiaomo result={right ? "right" : "wrong"} title={right ? "¡Bien!" : "Era esta"} actionLabel={nextLabel(session.isLast)} onAction={next}>
-          <p lang="zh-Hans" className="font-hanzi text-3xl">{card.hanzi}</p>
-          <ToneText pinyin={card.pinyin} colored className="text-xl" />
-          <p className="text-sm text-muted-foreground">{card.meaning}</p>
-          <Button variant="outline" className="mt-2" onClick={() => speakChinese(card.hanzi)}><Volume2 aria-hidden /> Oír la palabra</Button>
-          {!right && <p className="mt-1 text-sm text-muted-foreground">Esta vuelve al final.</p>}
+          <WordResult hanzi={card.hanzi} pinyin={card.pinyin} meaning={card.meaning} speak={{ text: card.hanzi, label: "Oír la palabra" }} />
+          {!right && <RetryNote />}
         </FeedbackPanel>
       )}
     </PracticeFrame>

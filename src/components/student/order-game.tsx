@@ -12,6 +12,7 @@ import { ToneText } from "./tone-text";
 import { ANSWER_TONE } from "./practice/answer-tone";
 import { PracticeBody, PracticeEmpty, PracticeFinished, PracticeFrame, PracticeHeader, firstTrySummary, nextLabel } from "./practice/practice-shell";
 import { usePracticeSession } from "./practice/use-practice-session";
+import { PinyinToggle, RetryNote } from "./practice/word-result";
 
 // Ejercicio «Ordenar»: se lee la frase en español y se ponen en orden las palabras
 // de la frase en chino (se tocan para colocarlas y para quitarlas). Las frases no
@@ -107,7 +108,7 @@ export function OrderGame({ items, title, signedIn = false }: { items: OrderItem
   return (
     <PracticeFrame>
       <PracticeHeader title={title} index={session.index} count={session.count}>
-        <Button variant={showPinyin ? "secondary" : "outline"} aria-pressed={showPinyin} onClick={() => setShowPinyin(!showPinyin)}>Pinyin</Button>
+        <PinyinToggle on={showPinyin} onChange={setShowPinyin} />
       </PracticeHeader>
       <PracticeBody prompt="Ordena la frase" retry={session.isRetry && !checked}>
         <div className="rounded-xl border border-border bg-card px-4 py-6 text-center">
@@ -137,7 +138,7 @@ export function OrderGame({ items, title, signedIn = false }: { items: OrderItem
           <ToneText pinyin={item.tiles.map((t) => t.pinyin).join(" ")} colored className="text-lg" />
           <p className="text-sm text-muted-foreground">{item.es}</p>
           <Button variant="outline" className="mt-2" onClick={() => speakChinese(sentence)}><Volume2 aria-hidden /> Oír la frase</Button>
-          {!right && <p className="mt-1 text-sm text-muted-foreground">Esta vuelve al final.</p>}
+          {!right && <RetryNote />}
         </FeedbackPanel>
       )}
     </PracticeFrame>

@@ -1,12 +1,9 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { Volume2 } from "lucide-react";
-import { Button } from "@/components/ui/button";
 import type { Lesson } from "@/lib/lesson-types";
 import { buildQuestions, type ClozeCard, type ClozeQuestion } from "@/lib/cloze";
 import { seedFrom, seededRng } from "@/lib/pairing";
-import { speakChinese } from "@/lib/speech";
 import { cn } from "@/lib/utils";
 import { FeedbackPanel } from "./feedback-panel";
 import { ToneText } from "./tone-text";
@@ -14,6 +11,7 @@ import { AnswerOption, answerState } from "./practice/answer-option";
 import { ANSWER_TONE } from "./practice/answer-tone";
 import { AnswerList, PracticeBody, PracticeEmpty, MissedWords, PracticeFinished, PracticeFrame, firstTrySummary, PracticeHeader, nextLabel } from "./practice/practice-shell";
 import { usePracticeSession } from "./practice/use-practice-session";
+import { PinyinToggle, RetryNote, WordResult } from "./practice/word-result";
 
 // Ejercicio «Completar»: una frase de ejemplo con la palabra tapada; se elige
 // cuál va en el hueco. Es reconocimiento con apoyo (opciones); el recorrido, el
@@ -58,7 +56,7 @@ export function ClozeGame({ lesson, signedIn = false }: { lesson: Lesson; signed
   return (
     <PracticeFrame>
       <PracticeHeader title={lesson.title} index={session.index} count={session.count}>
-        <Button variant={showPinyin ? "secondary" : "outline"} aria-pressed={showPinyin} onClick={() => setShowPinyin(!showPinyin)}>Pinyin</Button>
+        <PinyinToggle on={showPinyin} onChange={setShowPinyin} />
       </PracticeHeader>
       <PracticeBody prompt="Elige la palabra que falta" retry={session.isRetry && !checked}>
         <div className="rounded-xl border border-border bg-card px-4 py-6 text-center">
@@ -91,11 +89,8 @@ export function ClozeGame({ lesson, signedIn = false }: { lesson: Lesson; signed
       </PracticeBody>
       {checked && (
         <FeedbackPanel xiaomo result={right ? "right" : "wrong"} title={right ? "¡Bien!" : "Era esta"} actionLabel={nextLabel(session.isLast)} onAction={next}>
-          <p lang="zh-Hans" className="font-hanzi text-3xl">{card.hanzi}</p>
-          <ToneText pinyin={card.pinyin} colored className="text-xl" />
-          <p className="text-sm text-muted-foreground">{card.meaning}</p>
-          <Button variant="outline" className="mt-2" onClick={() => speakChinese(question.sentence.zh)}><Volume2 aria-hidden /> Oír la frase</Button>
-          {!right && <p className="mt-1 text-sm text-muted-foreground">Esta vuelve al final.</p>}
+          <WordResult hanzi={card.hanzi} pinyin={card.pinyin} meaning={card.meaning} speak={{ text: question.sentence.zh, label: "Oír la frase" }} />
+          {!right && <RetryNote />}
         </FeedbackPanel>
       )}
     </PracticeFrame>
