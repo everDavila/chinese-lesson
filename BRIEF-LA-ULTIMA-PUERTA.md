@@ -271,6 +271,19 @@ Exige guardar partidas: rama aparte, respaldo y migración probada primero en `h
 - Mejor precisión por palabra.
 - Insignia dorada: ronda perfecta (8 de 8 sin grietas) en avanzado.
 
+## Mejoras pendientes tras probar con voz real (2026-12-12)
+
+El piloto funciona, pero necesita mejoras. Lo medido está en `BITACORA.md` (entradas del 2026-12-12).
+
+- **Sílabas sueltas.** Con una sílaba sola, Azure se va a la palabra más frecuente: 四→«是», 茶→«啥», 卖→«My». La regla «dos aprobados de la referencia encajan» es un parche. El arreglo de fondo es **no pedir sílabas sueltas**: usar palabras de dos o más sílabas que **tengan sentido por sí solas** y conserven lo que se practica.
+  - 四个 no sirve: «cuatro (de algo)» queda colgado sin el sustantivo y no se aprende nada útil.
+  - Candidatas (falta revisar el español y la fuente): 四月 «abril» o 第四 «cuarto» por 四; 十块 «diez yuanes» o 十月 «octubre» por 十; **买东西 / 卖东西** «comprar cosas / vender cosas» por 买/卖 (mantiene el contraste de tono, que es lo que se practica); 喝茶 «tomar té» o 红茶 «té negro» por 茶; 看书 «leer» por 书.
+  - En el contenido del repo ya están 东西 y 红茶 (catálogo HSK 1-3) y 喝茶 (piloto de gramática). Las demás habría que añadirlas con la política de contenido: borrador con aviso mientras no estén revisadas.
+  - Medir antes de cambiar: pasar cada candidata con la voz de Xiaoxiao por el reconocimiento libre y por la referencia (como el script de la prueba de NBest y la nota por sílaba), y quedarse con las que Azure oye estables.
+- **Frases cortas, más adelante.** Por ejemplo 我买茶 «compro té». Dan más contexto y se reconocen mejor, pero alargan el turno y cambian el juego (ya no es «una palabra, una llave»). Probarlo como modo aparte, no reemplazando las palabras.
+- **Costo.** Cada intento factura ahora 1,5–3,5 s (antes ~1,1–1,6) por el margen más generoso al recortar. Ajustar antes de sacarlo del laboratorio.
+- **Vigilar en el log.** Que la regla de los dos aprobados no deje pasar sílabas equivocadas parecidas. Las palabras con nota baja aun bien dichas (水 59, 书 76 con Xiaoxiao) no se benefician de ella.
+
 ## Abierto
 
 - ⚠ Nombre del comodín.
