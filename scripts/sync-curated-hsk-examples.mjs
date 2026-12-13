@@ -6,6 +6,9 @@ import { readFileSync } from "node:fs";
 const args = process.argv.slice(2);
 const path = args.find((arg) => !arg.startsWith("--"));
 const apply = args.includes("--apply");
+// Con --borrar-sobrantes se eliminan SOLO las frases sin revisar con envoltura «X说：“…”» que el lote ya no trae
+// (relleno de IA). Las frases añadidas después por otros scripts no se tocan.
+const borrarSobrantes = args.includes("--borrar-sobrantes");
 if (!path) throw new Error("Falta el archivo del lote curado.");
 const batch = JSON.parse(readFileSync(path, "utf8"));
 if (!batch.metadata?.curation) throw new Error("El archivo no declara metadata.curation.");
@@ -40,6 +43,7 @@ const bySense = Map.groupBy(existing, (sentence) => sentence.sense_id);
 const updates = [];
 const inserts = [];
 const skipped = [];
+const deletes = [];
 
 for (const row of batch.examples) {
   const sense = senseByOrder.get(row.sourceOrder);
@@ -49,7 +53,10 @@ for (const row of batch.examples) {
     skipped.push(`${row.hanzi}: contenido revisado`);
     continue;
   }
-  const byPosition = new Map(current.map((sentence) => [sentence.position, sentence]));
+  const zhLote = new Set(row.sentences.map((s) => s.zh));
+  const sobran = borrarSobrantes ? current.filter((old) => old.status === "unreviewed" && /^.{1,4}[问说]：“.+”$/.test(old.zh) && !zhLote.has(old.zh)) : [];
+  deletes.push(...sobran);
+  const byPosition = new Map(current.filter((s) => !sobran.includes(s)).map((sentence) => [sentence.position, sentence]));
   for (const [index, sentence] of row.sentences.entries()) {
     const position = index + 1;
     const fields = {
@@ -69,9 +76,10 @@ for (const row of batch.examples) {
   }
 }
 
-console.log(`${apply ? "[aplicar]" : "[simulación]"} ${updates.length} actualizaciones, ${inserts.length} inserciones, ${skipped.length} sentidos curados respetados.`);
+console.log(`${apply ? "[aplicar]" : "[simulación]"} ${updates.length} actualizaciones, ${inserts.length} inserciones, ${deletes.length} borrados, ${skipped.length} sentidos curados respetados.`);
 if (!apply) process.exit(0);
 
+for (const old of deletes) await api(`sentences?id=eq.${old.id}&status=eq.unreviewed`, { method: "DELETE", prefer: "return=minimal" });
 let cursor = 0;
 const workers = Array.from({ length: 10 }, async () => {
   while (cursor < updates.length) {

@@ -7,11 +7,12 @@ import { XiaomoMoment } from "@/components/mascot/XiaomoMoment";
 import { Button, buttonVariants } from "@/components/ui/button";
 import { Link } from "@/i18n/navigation";
 import type { Lesson } from "@/lib/lesson-types";
-import { speakChinese } from "@/lib/speech";
+import { speakChinese, stopChinese } from "@/lib/speech";
 import { cn } from "@/lib/utils";
 import { BookmarkButton } from "./bookmark-button";
 import { FichaEstudio, muteStore } from "./ficha-estudio";
 import { usePracticeClock } from "./use-practice-clock";
+import { ExitButton } from "./exit-button";
 
 // Ejercicio «Estudiar»: conocer palabras nuevas. Una ficha por palabra (la
 // palabra, su pinyin, el significado y una frase; el resto plegado), sin giro
@@ -40,7 +41,7 @@ export function StudySheet({ lesson, signedIn = false, bookmarked = [] }: { less
   }, [index, muted, finished, item.word.hanzi]);
 
   const toggleMute = () => {
-    if (!muted && typeof window !== "undefined") window.speechSynthesis?.cancel();
+    if (!muted) stopChinese();
     muteStore.set(!muted);
   };
 
@@ -85,7 +86,7 @@ export function StudySheet({ lesson, signedIn = false, bookmarked = [] }: { less
   return (
     <div className="flex min-h-0 flex-1 flex-col">
       <header className="flex items-center gap-3 px-4 py-3 sm:px-6">
-        <Link href="/estudiante" className={cn(buttonVariants({ variant: "ghost" }))}>Salir</Link>
+        <ExitButton answered={index > 0} />
         <div className="flex min-w-0 flex-1 flex-col gap-1">
           <p className="line-clamp-2 text-center text-sm leading-tight text-muted-foreground">{lesson.title}</p>
           <div className="h-1.5 overflow-hidden rounded-full bg-border" role="progressbar" aria-label="Avance de la práctica" aria-valuemin={0} aria-valuemax={count} aria-valuenow={index + 1}>

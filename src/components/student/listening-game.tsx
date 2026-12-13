@@ -9,13 +9,14 @@ import { Link } from "@/i18n/navigation";
 import type { Lesson } from "@/lib/lesson-types";
 import { buildQuestions, type ListenCard, type ListenQuestion } from "@/lib/listening";
 import { seedFrom, seededRng } from "@/lib/pairing";
-import { speakChinese } from "@/lib/speech";
+import { speakChinese, stopChinese } from "@/lib/speech";
 import { cn } from "@/lib/utils";
 import { FeedbackPanel } from "./feedback-panel";
 import { muteStore } from "./ficha-estudio";
 import { prefsStore } from "./student-store";
 import { ToneText } from "./tone-text";
 import { clock, usePracticeClock } from "./use-practice-clock";
+import { ExitButton } from "./exit-button";
 
 // Ejercicio «Escuchar»: suena una palabra y se elige su hanzi entre tres. Se
 // corrige al tocar. Como Emparejar, es reconocimiento con apoyo (opciones), más
@@ -73,7 +74,7 @@ export function ListeningGame({ lesson, signedIn = false }: { lesson: Lesson; si
   const isRetry = queue.slice(0, index).some((q) => q.card.id === card.id);
 
   const toggleMute = () => {
-    if (!muted && typeof window !== "undefined") window.speechSynthesis?.cancel();
+    if (!muted) stopChinese();
     muteStore.set(!muted);
   };
   const cycleRate = () => prefsStore.set({ ...prefs, audioRate: RATES[(RATES.indexOf(prefs.audioRate) + 1) % RATES.length] });
@@ -152,7 +153,7 @@ export function ListeningGame({ lesson, signedIn = false }: { lesson: Lesson; si
   return (
     <div className="flex min-h-0 flex-1 flex-col">
       <header className="flex items-center gap-2 px-4 py-3 sm:px-6">
-        <Link href="/estudiante" className={cn(buttonVariants({ variant: "ghost" }))}>Salir</Link>
+        <ExitButton answered={index > 0} />
         <div className="flex min-w-0 flex-1 flex-col gap-1">
           <p className="line-clamp-2 text-center text-sm leading-tight text-muted-foreground">{lesson.title}</p>
           <div className="h-1.5 overflow-hidden rounded-full bg-border" role="progressbar" aria-label="Avance de la práctica" aria-valuemin={0} aria-valuemax={count} aria-valuenow={index + 1}>

@@ -20,6 +20,7 @@ const norm = (s: string) => s.normalize("NFD").replace(/\p{Diacritic}/gu, "").to
 // Más específico primero: «quehaceres del hogar» es limpieza, no casa.
 const BY_TITLE: [RegExp, ThemeIconName][] = [
   [/quehacer|limpieza/, "brush-cleaning"],
+  [/numero|cifra|contar/, "hash"],
   [/fruta/, "apple"],
   [/color/, "palette"],
   [/comer|comida|bebida|restaurante|cocina|alimento/, "utensils"],
@@ -42,6 +43,8 @@ const BY_TITLE: [RegExp, ThemeIconName][] = [
   [/escuela|educacion|estudio|universidad|clase/, "graduation-cap"],
   [/deporte|ejercicio/, "dumbbell"],
   [/hora|calendario|fecha/, "clock"],
+  [/^tiempo$|frecuencia/, "clock"],
+  [/lugar|direccion|pais|ciudad/, "map-pin"],
 ];
 
 const BY_GROUP: Record<ThemeGroup, ThemeIconName> = {

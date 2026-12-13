@@ -9,7 +9,7 @@ import { XiaomoMoment } from "@/components/mascot/XiaomoMoment";
 import { Button, buttonVariants } from "@/components/ui/button";
 import { Link } from "@/i18n/navigation";
 import type { Lesson } from "@/lib/lesson-types";
-import { speakChinese } from "@/lib/speech";
+import { speakChinese, stopChinese } from "@/lib/speech";
 import { allRight, gradeTones, toneItem, TONES, type Tone, type ToneItem } from "@/lib/tone-quiz";
 import { cn } from "@/lib/utils";
 import { FeedbackPanel } from "./feedback-panel";
@@ -18,6 +18,7 @@ import { prefsStore } from "./student-store";
 import { ToneCurve } from "./tone-curves";
 import { TONE_COLOR, ToneText } from "./tone-text";
 import { usePracticeClock } from "./use-practice-clock";
+import { ExitButton } from "./exit-button";
 
 // Ejercicio «Tonos»: se oye la palabra (con su significado como pista) y se
 // elige el tono de cada sílaba sobre el pinyin sin marcas. Palabras de una sola
@@ -81,7 +82,7 @@ export function TonePractice({ lesson, signedIn = false }: { lesson: Lesson; sig
   const ready = current.every((t) => t !== null);
 
   const toggleMute = () => {
-    if (!muted && typeof window !== "undefined") window.speechSynthesis?.cancel();
+    if (!muted) stopChinese();
     muteStore.set(!muted);
   };
   const cycleRate = () => prefsStore.set({ ...prefs, audioRate: RATES[(RATES.indexOf(prefs.audioRate) + 1) % RATES.length] });
@@ -149,7 +150,7 @@ export function TonePractice({ lesson, signedIn = false }: { lesson: Lesson; sig
   return (
     <div className="flex min-h-0 flex-1 flex-col">
       <header className="flex items-center gap-2 px-4 py-3 sm:px-6">
-        <Link href="/estudiante" className={cn(buttonVariants({ variant: "ghost" }))}>Salir</Link>
+        <ExitButton answered={index > 0} />
         <div className="flex min-w-0 flex-1 flex-col gap-1">
           <p className="line-clamp-2 text-center text-sm leading-tight text-muted-foreground">{lesson.title}</p>
           <div className="h-1.5 overflow-hidden rounded-full bg-border" role="progressbar" aria-label="Avance de la práctica" aria-valuemin={0} aria-valuemax={count} aria-valuenow={index + 1}>

@@ -26,6 +26,7 @@ No leas todos estos archivos por defecto:
 - Historial de decisiones: [DECISIONES.md](DECISIONES.md).
 - Historial técnico: [BITACORA.md](BITACORA.md).
 - Voz para hablar con Ever: [VOZ.md](VOZ.md).
+- Notas de trabajo y estado entre sesiones y PCs: [docs/NOTAS-ASISTENTE.md](docs/NOTAS-ASISTENTE.md).
 - Lecciones técnicas: [LECCIONES.md](LECCIONES.md).
 - Ideas aún no decididas: [IDEAS-POR-CONTRASTAR.md](IDEAS-POR-CONTRASTAR.md).
 - Política lingüística: [contenido/POLITICA-DE-CONTENIDO.md](contenido/POLITICA-DE-CONTENIDO.md).
@@ -161,6 +162,10 @@ una tarea, commitea, sube la rama y actualiza solo tu fila de trabajo.
   despliegue a `master`, salvo petición explícita de Ever.
 - Toda migración se prueba primero en `hanzi-dev`, con respaldo previo mediante
   `npm run db:backup`. Vercel no lleva la clave secreta de Supabase.
+- El respaldo (`db:backup`, `db:dev:backup`) toma todas las tablas que crean las
+  migraciones y las cuentas de Auth sin contraseñas; no toma Storage. Se
+  restaura con `scripts/restaurar-db.mjs` (upsert por llave primaria; no borra
+  filas nuevas; para producción exige `--produccion`). Probado en `hanzi-dev`.
 - **Si un commit trae una migración, se aplica en producción antes de subirlo a
   `master`** (respaldo → `db push` → push), porque `master` se despliega solo:
   si el código llega primero, pide columnas o funciones que aún no existen. El

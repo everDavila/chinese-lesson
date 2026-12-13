@@ -1,9 +1,11 @@
 import "server-only";
 
 import type { Skill } from "@/actions/student";
+import { memo } from "./memo";
 import { masteryStars, type Stage } from "./srs";
 import { createClient } from "./supabase/server";
 import { computeStreak, dayKey, lastDays } from "./student-time";
+import { buildActivity, type Activity, type Period } from "./student-activity";
 
 // Datos del panel del alumno: progreso por nivel HSK, rastreador, racha, meta
 // diaria y favoritas. Todo se calcula al vuelo; RLS limita a las filas propias.
@@ -20,7 +22,8 @@ async function pageAll<T>(build: (from: number, to: number) => PromiseLike<{ dat
   }
 }
 
-export type WordStatus = "none" | "progress" | "mastered" | "dismissed";
+/** «known»: la marcó «Ya la sé» y va por su escalera (vuelve a los 30 y 90 días) o ya está retirada. Cuenta como dominada. */
+export type WordStatus = "none" | "progress" | "mastered" | "known" | "dismissed";
 
 /** Una palabra, varias habilidades: descartada si alguna lo está; dominada solo si todas lo están. */
 export function combineStatus(stages: Stage[]): WordStatus {
@@ -82,30 +85,57 @@ export async function getLevelProgress(skill: Skill): Promise<LevelProgress[]> {
 // ── Rastreador de un nivel ──────────────────────────────────────────────
 export type TrackedWord = { senseId: string; hanzi: string; status: WordStatus };
 
-export async function getLevelWords(level: number, skill: Skill): Promise<TrackedWord[]> {
-  const supabase = await createClient();
-  const [words, states] = await Promise.all([
-    pageAll<{ sense_id: string | null; words: { hanzi: string } | { hanzi: string }[] | null }>((from, to) =>
+type LevelRow = { sense_id: string | null; words: { hanzi: string } | { hanzi: string }[] | null };
+
+/** Las palabras de un nivel en orden de temario: catálogo, igual para todos; en 7–9 son ~5 600 filas (6 viajes). */
+const levelCatalog = (supabase: Supabase, level: number) =>
+  memo(`level-words:${level}`, 10 * 60 * 1000, () =>
+    pageAll<LevelRow>((from, to) =>
       supabase
         .from("word_levels")
         .select("sense_id, words(hanzi)")
         .eq("standard", "hsk-3.0")
         .eq("level", level)
         .order("source_order", { ascending: true })
-        .range(from, to) as unknown as PromiseLike<{ data: { sense_id: string | null; words: { hanzi: string } | { hanzi: string }[] | null }[] | null }>,
+        .range(from, to) as unknown as PromiseLike<{ data: LevelRow[] | null }>,
     ),
-    pageAll<{ sense_id: string; stage: Stage }>((from, to) =>
-      supabase.from("student_word_state").select("sense_id, stage").eq("skill", skill).range(from, to) as unknown as PromiseLike<{ data: { sense_id: string; stage: Stage }[] | null }>,
+  );
+
+export async function getLevelWords(level: number, skill: Skill): Promise<TrackedWord[]> {
+  const supabase = await createClient();
+  const [words, states] = await Promise.all([
+    levelCatalog(supabase, level),
+    pageAll<{ sense_id: string; stage: Stage; last_outcome: string | null }>((from, to) =>
+      supabase.from("student_word_state").select("sense_id, stage, last_outcome").eq("skill", skill).range(from, to) as unknown as PromiseLike<{ data: { sense_id: string; stage: Stage; last_outcome: string | null }[] | null }>,
     ),
   ]);
   const stages = new Map<string, Stage[]>();
-  for (const s of states) stages.set(s.sense_id, [...(stages.get(s.sense_id) ?? []), s.stage]);
+  const known = new Set<string>();
+  for (const s of states) {
+    stages.set(s.sense_id, [...(stages.get(s.sense_id) ?? []), s.stage]);
+    if (s.stage === "mastered" && s.last_outcome === "known") known.add(s.sense_id);
+  }
   return words
     .filter((w): w is typeof w & { sense_id: string } => !!w.sense_id)
     .map((w) => {
       const word = Array.isArray(w.words) ? w.words[0] : w.words;
-      return { senseId: w.sense_id, hanzi: word?.hanzi ?? "?", status: combineStatus(stages.get(w.sense_id) ?? []) };
+      const status = combineStatus(stages.get(w.sense_id) ?? []);
+      return { senseId: w.sense_id, hanzi: word?.hanzi ?? "?", status: status === "mastered" && known.has(w.sense_id) ? "known" : status };
     });
+}
+
+// ── Actividad diaria (Mi ritmo de Perfil) ────────────────────────────────
+export async function getActivity(period: Period): Promise<Activity> {
+  const supabase = await createClient();
+  // Un día de margen: el corte de día es el de Lima y `buildActivity` filtra por él.
+  const since = new Date(Date.now() - (period + 1) * 86_400_000).toISOString();
+  const [sessions, first] = await Promise.all([
+    supabase.from("student_sessions").select("started_at, active_ms").gte("started_at", since).order("started_at", { ascending: false }).limit(1000),
+    supabase.from("student_sessions").select("started_at").gt("active_ms", 0).order("started_at", { ascending: true }).limit(1),
+  ]);
+  if (sessions.error || first.error) throw new Error("activity");
+  const firstAt = (first.data?.[0] as { started_at: string } | undefined)?.started_at;
+  return buildActivity((sessions.data ?? []) as { started_at: string; active_ms: number }[], dayKey(Date.now()), period, firstAt ? dayKey(firstAt) : null);
 }
 
 // ── Racha y meta diaria ─────────────────────────────────────────────────
@@ -223,4 +253,15 @@ export async function getFirstSeenDays(): Promise<string[]> {
   const first = new Map<string, string>();
   for (const r of rows) if (!first.has(r.sense_id)) first.set(r.sense_id, dayKey(r.at));
   return [...first.values()];
+}
+
+// ── «Ya la sé» y descartadas ────────────────────────────────────────────
+/** Si la palabra salió del repaso por decisión del alumno: «Ya la sé» (en su escalera o retirada) o descartada. */
+export async function getWordRemoval(senseId: string): Promise<"known" | "dismissed" | null> {
+  const supabase = await createClient();
+  const { data } = await supabase.from("student_word_state").select("stage, last_outcome").eq("sense_id", senseId);
+  const rows = (data ?? []) as { stage: Stage; last_outcome: string | null }[];
+  if (rows.some((r) => r.stage === "dismissed")) return "dismissed";
+  if (rows.some((r) => r.stage === "mastered" && r.last_outcome === "known")) return "known";
+  return null;
 }

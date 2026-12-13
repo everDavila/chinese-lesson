@@ -13,6 +13,7 @@ import { PracticeMemory } from "@/components/student/practice-memory";
 import { PairingGame } from "@/components/student/pairing-game";
 import { TonePractice } from "@/components/student/tone-practice";
 import { StudentCard } from "@/components/student/student-card";
+import { FreshAfterExit } from "@/components/student/exit-button";
 import { StudentShell } from "@/components/student/student-shell";
 import { StudyCard } from "@/components/student/study-card";
 import { StudySheet } from "@/components/student/study-sheet";
@@ -44,9 +45,26 @@ export const metadata: Metadata = {
 export default function Page({ params, searchParams }: PageProps<"/[locale]/estudiante">) {
   return (
     <Suspense fallback={<PracticeSkeleton />}>
+      <KeyedPractice params={params} searchParams={searchParams} />
+    </Suspense>
+  );
+}
+
+// La clave nace de la URL: al cambiar de pantalla (p. ej. «Salir» de un ejercicio) React vuelve a mostrar el
+// esqueleto al instante en vez de dejar la pantalla anterior congelada hasta que el servidor responda.
+async function KeyedPractice({ params, searchParams }: PageProps<"/[locale]/estudiante">) {
+  const key = new URLSearchParams(Object.entries(await searchParams).flatMap(([k, v]) => (v === undefined ? [] : [[k, Array.isArray(v) ? v.join(",") : v]]))).toString();
+  return (
+    <Suspense key={key} fallback={<PracticeSkeleton />}>
       <Practice params={params} searchParams={searchParams} />
     </Suspense>
   );
+}
+
+// La franja de «lo que toca repasar»: lee el historial del alumno (lo más pesado de la página), así que llega por su cuenta y no retrasa el selector.
+async function MemoryStrip() {
+  const [stats, dueCards, dueWrite] = await Promise.all([getStudentStats(), getDueWords("recognize"), getDueWords("write")]);
+  return <PracticeMemory stats={stats} dueCards={dueCards} dueWrite={dueWrite} />;
 }
 
 const GROUP_ORDER: ThemeGroup[] = ["situations", "topics", "wordTypes", "functions", "other"];
@@ -87,7 +105,9 @@ async function Practice({
     return shell(<GrammarGame key={grammarItems.map((i) => i.prompt.es).join("|")} items={grammarItems} signedIn />);
   }
 
-  const [bookmarks, favoriteSentences] = await Promise.all([getBookmarkIds(), getSentenceBookmarkIds()]);
+  // Los favoritos solo hacen falta dentro de un ejercicio (o en el repaso de favoritas): el selector no los usa.
+  let bookmarksNow: Promise<string[]> | null = null;
+  const bookmarkIds = () => (bookmarksNow ??= getBookmarkIds());
   let title: string | null = null;
   let senseIds: string[] = [];
 
@@ -98,7 +118,7 @@ async function Practice({
       title = t("modeHard");
       if (!senseIds.length) return empty(t("hardEmptyTitle"), t("hardEmptyText"));
     } else if (repaso === "favoritas") {
-      senseIds = bookmarks;
+      senseIds = await bookmarkIds();
       title = t("favTitle");
       if (!senseIds.length) return empty(t("favEmptyTitle"), t("favNone"));
     } else {
@@ -115,12 +135,17 @@ async function Practice({
   }
 
   if (title === null) {
-    const [counts, themes, frequencyBlocks, radicalBlocks, levelProgress, stats, dueCards, dueWrite] = await Promise.all([hskLevelCounts(), listThemesWithProgress(), listFrequencyBlocks(), listRadicalBlocks(), getLevelProgress("recognize"), getStudentStats(), getDueWords("recognize"), getDueWords("write")]);
+    // El avance por nivel es lo más pesado (recorre todo el historial del alumno): llega después, sin retener el selector.
+    const levelDone: Promise<Record<string, number>> = getLevelProgress("recognize").then(
+      (rows) => Object.fromEntries(rows.map((p) => [`hsk-${p.level}`, p.mastered])),
+      () => ({}),
+    );
+    const [counts, themes, frequencyBlocks, radicalBlocks] = await Promise.all([hskLevelCounts(), listThemesWithProgress(), listFrequencyBlocks(), listRadicalBlocks()]);
     const levels = [1, 2, 3, 4, 5, 6, 7].map((l) => ({
       value: `hsk-${l}`,
       title: l === 7 ? t("levelBand") : t("levelName", { n: l }),
       hint: t("pickWords", { n: counts[l] ?? 0 }),
-      progress: { done: levelProgress.find((p) => p.level === l)?.mastered ?? 0, total: counts[l] ?? 0 },
+      progress: { done: 0, total: counts[l] ?? 0 },
     }));
     const frequency = frequencyBlocks.map((b) => ({ value: `frecuencia-${b.id}`, title: b.title, hint: t("pickWords", { n: b.words }) }));
     const radicals = radicalBlocks.map((b) => ({ value: `radicales-${b.id}`, title: b.title, hint: t("pickWords", { n: b.words }) }));
@@ -138,13 +163,16 @@ async function Practice({
           </div>
           <Link href="/aprende" className="inline-flex min-h-11 items-center text-sm text-muted-foreground underline underline-offset-4 hover:text-foreground">{t("pickToLearn")}</Link>
         </header>
-        <PracticeMemory stats={stats} dueCards={dueCards} dueWrite={dueWrite} />
-        <PracticePicker levels={levels} frequency={frequency} radicals={radicals} themeGroups={themeGroups} amounts={[...PRACTICE_AMOUNTS]} defaultAmount={DEFAULT_AMOUNT} defaultExercise={parseExerciseId(one(sp.ejercicio))} />
+        <FreshAfterExit />
+        <Suspense fallback={<div className="h-44 animate-pulse rounded-2xl bg-muted" aria-busy />}>
+          <MemoryStrip />
+        </Suspense>
+        <PracticePicker levels={levels} levelDone={levelDone} frequency={frequency} radicals={radicals} themeGroups={themeGroups} amounts={[...PRACTICE_AMOUNTS]} defaultAmount={DEFAULT_AMOUNT} defaultExercise={parseExerciseId(one(sp.ejercicio))} />
       </main>,
     );
   }
 
-  const lesson = await getPracticeLesson(title, senseIds);
+  const [lesson, bookmarks, favoriteSentences] = await Promise.all([getPracticeLesson(title, senseIds), bookmarkIds(), getSentenceBookmarkIds()]);
   if (!lesson) return empty(t("pickInvalid"), t("pickInvalidText"));
   // «Ordenar» parte las frases aquí, con el catálogo, y entrega al juego las piezas ya armadas.
   const orderItems =

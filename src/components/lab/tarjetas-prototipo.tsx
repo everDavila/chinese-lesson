@@ -11,7 +11,7 @@ import { useRatingLabel } from "@/components/student/rating-labels";
 import { RatingDot } from "@/components/student/rating-dot";
 import { suggestRating, type Rating } from "@/components/student/student-store";
 import type { Lesson } from "@/lib/lesson-types";
-import { speakChinese } from "@/lib/speech";
+import { speakChinese, stopChinese } from "@/lib/speech";
 import { cn } from "@/lib/utils";
 
 // Prototipo (no guarda nada) de las tarjetas del alumno:
@@ -67,7 +67,7 @@ function Estudiar({ lesson }: { lesson: Lesson }) {
   }, [index, muted, item.word.hanzi]);
 
   const toggleMute = () => {
-    if (!muted && typeof window !== "undefined") window.speechSynthesis?.cancel();
+    if (!muted) stopChinese();
     muteStore.set(!muted);
   };
   const go = (n: number) => setIndex(Math.min(Math.max(n, 0), count - 1));

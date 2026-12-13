@@ -3,11 +3,12 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { StudentShell } from "@/components/student/student-shell";
+import { ReturnToReview } from "@/components/student/return-to-review";
 import { WordConsult } from "@/components/student/word-consult";
 import { BackButton } from "@/components/back-button";
 import { requireProfile } from "@/lib/guard";
 import { getPracticeLesson } from "@/lib/lessons";
-import { getBookmarkIds, getSentenceBookmarkIds, getStars } from "@/lib/student-progress";
+import { getBookmarkIds, getSentenceBookmarkIds, getStars, getWordRemoval } from "@/lib/student-progress";
 
 // Ficha de una palabra, abierta desde el rastreador de nivel. Solo consulta:
 // no valora ni toca el avance. ?volver=… devuelve al rastreador con su filtro.
@@ -42,11 +43,12 @@ async function Word({
   const from = Array.isArray(sp.volver) ? sp.volver[0] : sp.volver;
   // Solo se vuelve al rastreador: un destino cualquiera sería un redirect abierto.
   const back = from && /^\/estudiante\/progreso(\?[\w=%&.-]*)?$/.test(from) ? from : "/estudiante/progreso";
-  const [lesson, bookmarks, favoriteSentences, stars] = await Promise.all([
+  const [lesson, bookmarks, favoriteSentences, stars, removal] = await Promise.all([
     getPracticeLesson("Palabra", [senseId]),
     getBookmarkIds(),
     getSentenceBookmarkIds(),
     getStars([senseId]),
+    getWordRemoval(senseId),
   ]);
   if (!lesson) notFound();
   const n = stars.get(senseId) ?? 0;
@@ -59,6 +61,7 @@ async function Word({
             <span aria-hidden>{"★".repeat(n)}{"☆".repeat(3 - n)}</span> {t("wordStars", { n })}
           </p>
         </header>
+        {removal && <ReturnToReview key={removal} senseId={senseId} kind={removal} />}
         <WordConsult lesson={lesson} bookmarked={bookmarks.includes(senseId)} favoriteSentences={favoriteSentences} />
       </main>
     </StudentShell>

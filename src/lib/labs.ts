@@ -17,11 +17,61 @@ export type Lab = {
   slug: string;
   /** Dónde se usa dentro de Renshi, si ya se implementó. */
   usedIn?: string;
+  /** La página trae su propia cabecera (p. ej. la maqueta de la portada): la franja se queda, la barra de Lab no. */
+  ownNav?: boolean;
   history: LabEvent[];
 };
 
 // Textos en messages/*.json → Lab.items.<slug>.{title,summary,history}.
 const REGISTRY: Lab[] = [
+  {
+    // Juego de hablar sobre «Dilo en chino». Brief en BRIEF-LA-ULTIMA-PUERTA.md; lógica en src/lib/last-door.ts.
+    slug: "la-ultima-puerta",
+    history: [{ date: "2026-12-12", id: "start" }],
+  },
+  {
+    // Evaluación de pronunciación con Azure: lógica en src/lib/speaking-check.ts, envío en src/actions/pronunciation.ts.
+    slug: "hablar",
+    history: [{ date: "2026-12-12", id: "start" }],
+  },
+  {
+    slug: "portada",
+    usedIn: "/",
+    ownNav: true,
+    history: [
+      { date: "2026-12-10", id: "start" },
+      { date: "2026-12-10", id: "real", implemented: true },
+    ],
+  },
+  {
+    // Rediseño de Cazador de tonos. Las cuatro primeras entradas son de la MAQUETA (sin código);
+    // «piloto» es el primer juego programado.
+    slug: "la-radio",
+    history: [
+      { date: "2026-12-09", id: "start" },
+      { date: "2026-12-09", id: "voz" },
+      { date: "2026-12-09", id: "xiaomo" },
+      { date: "2026-12-09", id: "niveles" },
+      { date: "2026-12-09", id: "piloto" },
+      { date: "2026-12-09", id: "mensaje" },
+    ],
+  },
+  {
+    slug: "cazador-tonos",
+    history: [
+      { date: "2026-12-08", id: "start" },
+      { date: "2026-12-08", id: "sonido" },
+      { date: "2026-12-08", id: "anillo" },
+      { date: "2026-12-08", id: "escucha" },
+      { date: "2026-12-08", id: "arrastre" },
+      // Su evolución es «La radio de Xiaomo» (/lab/la-radio); este piloto se queda como estaba, para comparar.
+      { date: "2026-12-09", id: "radio" },
+    ],
+  },
+  {
+    slug: "arte-temas",
+    history: [{ date: "2026-12-09", id: "start" }],
+  },
   {
     slug: "xiaomo",
     history: [
@@ -111,6 +161,21 @@ const REGISTRY: Lab[] = [
       { date: "2026-10-16", id: "connection" },
     ],
   },
+];
+
+/**
+ * Ideas descartadas, a la vista por si alguien les da la vuelta. Cada una sale de un descarte
+ * documentado (docs/PANEL-ALUMNO-IDEAS.md, IDEA.md); el título y el motivo van en
+ * messages/*.json → Lab.discarded.<slug>. No tienen página propia: se listan en /lab, cada una
+ * con su ancla (#descartada-<slug>) y un correo para proponer cómo rescatarla.
+ */
+export const DISCARDED: { slug: string; date: string }[] = [
+  { slug: "historias", date: "2026-11-14" },
+  { slug: "teclado-tonos", date: "2026-11-14" },
+  { slug: "camara-trazo", date: "2026-11-14" },
+  { slug: "clasificacion", date: "2026-11-14" },
+  { slug: "recordatorio", date: "2026-11-14" },
+  { slug: "fotos", date: "2026-10-10" },
 ];
 
 const statusOf = (l: Lab): LabStatus => (l.history.some((e) => e.implemented) ? "implemented" : "testing");

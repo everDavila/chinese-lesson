@@ -9,7 +9,7 @@ export function PracticeSkeleton() {
         <div className={`${block} h-5 w-72 max-w-full`} />
       </div>
       <div className={`${block} h-56`} />
-      <div className="grid gap-3 sm:grid-cols-2">
+      <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
         <div className={`${block} h-24`} />
         <div className={`${block} h-24`} />
         <div className={`${block} h-24`} />

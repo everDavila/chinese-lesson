@@ -5,6 +5,7 @@
 // Requiere `npm run dev` en marcha. Uso:
 //   npm run test:sesion -- admin
 //   npm run test:sesion -- laoshi
+//   npm run test:sesion -- alumno   (cuenta de alumno: para capturar sus pantallas)
 // Base de desarrollo (servidor `npm run dev:base-dev`, puerto 3001):
 //   npm run test:sesion:dev admin   (o laoshi)
 // La sesión va a tests/.auth-dev/ y no pisa la de producción. Ojo: en
@@ -16,8 +17,8 @@ import { mkdirSync } from "node:fs";
 const name = process.argv.slice(2).find((a) => !a.startsWith("--"));
 const dev = process.argv.includes("--dev");
 const dir = dev ? "tests/.auth-dev" : "tests/.auth";
-if (!["admin", "laoshi"].includes(name)) {
-  console.error("Uso: npm run test:sesion admin   (o laoshi; base de desarrollo: npm run test:sesion:dev admin)");
+if (!["admin", "laoshi", "alumno"].includes(name)) {
+  console.error("Uso: npm run test:sesion admin   (o laoshi o alumno; base de desarrollo: npm run test:sesion:dev admin)");
   process.exit(1);
 }
 const base = `http://localhost:${process.env.PLAYWRIGHT_PORT ?? (dev ? "3001" : "3000")}`;
@@ -42,11 +43,20 @@ const isAdmin = await Promise.race([
   page.getByRole("heading", { name: "Base común" }).waitFor({ timeout: 120_000 }).then(() => true),
   page.waitForURL((u) => !u.pathname.includes("/admin"), { timeout: 120_000 }).then(() => false),
 ]);
-if ((name === "admin") !== isAdmin) {
+// El alumno entra en su espacio (/estudiante) y no en /admin: se comprueba que /estudiante
+// no lo devuelva a otra parte (la docente y el admin no tienen ese espacio).
+let esAlumno = false;
+if (name === "alumno" && !isAdmin) {
+  await page.goto(`${base}/es/estudiante/perfil`, { waitUntil: "networkidle", timeout: 120_000 }).catch(() => {});
+  esAlumno = new URL(page.url()).pathname.includes("/estudiante");
+}
+if (name === "alumno" ? !esAlumno : (name === "admin") !== isAdmin) {
   console.error(
-    name === "admin"
-      ? "Esa cuenta no es admin. No se guardó nada."
-      : "Esa cuenta es admin; para laoshi usa la cuenta de la profesora. No se guardó nada.",
+    name === "alumno"
+      ? "Esa cuenta no es de alumno (no entra a /estudiante). No se guardó nada."
+      : name === "admin"
+        ? "Esa cuenta no es admin. No se guardó nada."
+        : "Esa cuenta es admin; para laoshi usa la cuenta de la profesora. No se guardó nada.",
   );
   await browser.close();
   process.exit(1);

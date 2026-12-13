@@ -2,11 +2,11 @@
 
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Check } from "lucide-react";
-import { markStudied, recordPracticeEvent } from "@/actions/student";
 import { XiaomoMoment } from "@/components/mascot/XiaomoMoment";
 import { Button, buttonVariants } from "@/components/ui/button";
 import { Link } from "@/i18n/navigation";
 import type { Lesson } from "@/lib/lesson-types";
+import { enqueueEvent, enqueueStudied } from "@/lib/outbox";
 import { buildRounds, layoutRound, seedFrom, seededRng, tap, type PairCard, type Pick } from "@/lib/pairing";
 import { speakChinese } from "@/lib/speech";
 import { cn } from "@/lib/utils";
@@ -14,6 +14,7 @@ import { FeedbackPanel } from "./feedback-panel";
 import { muteStore } from "./ficha-estudio";
 import { ToneText } from "./tone-text";
 import { clock, usePracticeClock } from "./use-practice-clock";
+import { ExitButton } from "./exit-button";
 
 // Ejercicio «Emparejar»: rondas de cinco palabras; une cada hanzi con su
 // significado (toca uno y luego el otro, en cualquier orden). Es reconocimiento
@@ -90,10 +91,11 @@ export function PairingGame({ lesson, signedIn = false }: { lesson: Lesson; sign
   const save = (card: PairCard, wrong: number) => {
     if (!signedIn || card.id.startsWith("n") || isRetry) return;
     sessionId.current ??= crypto.randomUUID();
+    // Primero se guarda en el teléfono y se manda cuando hay red: jugar no espera al servidor.
     if (wrong === 0) {
-      void markStudied({ sessionId: sessionId.current, senseId: card.id, activeMs: activeMs() });
+      enqueueStudied({ sessionId: sessionId.current, senseId: card.id, activeMs: activeMs() });
     } else {
-      void recordPracticeEvent({
+      enqueueEvent({
         skill: "recognize",
         sessionId: sessionId.current,
         senseId: card.id,
@@ -210,7 +212,7 @@ export function PairingGame({ lesson, signedIn = false }: { lesson: Lesson; sign
   return (
     <div className="flex min-h-0 flex-1 flex-col">
       <header ref={roundHeader} tabIndex={-1} aria-label={`Ronda ${roundIndex + 1} de ${allRounds.length}`} className="flex scroll-mt-16 items-center gap-3 px-4 py-3 sm:px-6">
-        <Link href="/estudiante" className={cn(buttonVariants({ variant: "ghost" }))}>Salir</Link>
+        <ExitButton answered={roundIndex > 0} />
         <div className="flex min-w-0 flex-1 flex-col gap-1">
           <p className="line-clamp-2 text-center text-sm leading-tight text-muted-foreground">{lesson.title}</p>
           <div className="h-1.5 overflow-hidden rounded-full bg-border" role="progressbar" aria-label="Palabras emparejadas" aria-valuemin={0} aria-valuemax={total} aria-valuenow={cards.filter((c) => matched.has(c.id)).length}>

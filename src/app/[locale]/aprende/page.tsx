@@ -2,13 +2,11 @@ import { Suspense } from "react";
 import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { AprendeFrame } from "@/components/aprende/frame";
-import { ContinueCard } from "@/components/student/continue-card";
-import { CollectionsList } from "@/components/student/collections-list";
-import { LevelProgressList } from "@/components/student/level-progress";
+import { StudentLearn, settle, type ChapterLink } from "@/components/aprende/student-learn";
 import { Link } from "@/i18n/navigation";
 import { listChapters } from "@/lib/aprende";
 import { getProfile } from "@/lib/content";
-import { getLevelProgress } from "@/lib/student-progress";
+import { getBookmarkIds, getLevelProgress, getSentenceBookmarkIds } from "@/lib/student-progress";
 import { listThemesWithProgress } from "@/lib/student-practice";
 
 // «Aprende»: cómo funciona la escritura china. Una sola lectura con tres
@@ -36,21 +34,27 @@ async function Index({ params }: { params: PageProps<"/[locale]/aprende">["param
   const start = all.filter(({ chapter }) => chapter.group === "start");
   const chapters = all.filter(({ chapter }) => chapter.group !== "start");
   const isStudent = profile?.role === "student";
-  // El alumno entra por lo que puede estudiar (colecciones y niveles con su avance);
-  // las lecturas sobre la escritura quedan debajo.
-  const [themes, levels] = isStudent ? await Promise.all([listThemesWithProgress(), getLevelProgress("recognize")]) : [[], []];
+  if (isStudent) {
+    // El alumno ve la biblioteca rediseñada: cada bloque pide sus datos (y falla) por separado.
+    const chapterLinks: ChapterLink[] = all.map(({ chapter, title }) => ({
+      slug: chapter.slug,
+      title: title.replace(/^(?:Cap\.|Paso) \d+ · /, ""),
+      minutes: chapter.minutes,
+      group: chapter.group === "start" ? "start" : "writing",
+    }));
+    return (
+      <AprendeFrame profile={profile} wide title={t("studentTitle")} crumbs={[{ label: t("studentTitle") }]}>
+        <StudentLearn
+          themes={settle(listThemesWithProgress())}
+          levels={settle(getLevelProgress("recognize"))}
+          saved={settle(Promise.all([getBookmarkIds(), getSentenceBookmarkIds()]).then(([w, s]) => ({ words: w.length, sentences: s.length })))}
+          chapters={chapterLinks}
+        />
+      </AprendeFrame>
+    );
+  }
   return (
-    <AprendeFrame profile={profile} title={isStudent ? t("studentTitle") : t("title")} crumbs={[{ label: isStudent ? t("studentTitle") : t("title") }]}>
-      {isStudent && (
-        <div className="mb-8 space-y-8">
-          <ContinueCard themes={themes} />
-          {themes.length > 0 && <CollectionsList themes={themes} />}
-          <section aria-labelledby="levels-title" className="space-y-3">
-            <h2 id="levels-title" className="text-lg font-semibold">{t("levelsTitle")}</h2>
-            <LevelProgressList levels={levels} />
-          </section>
-        </div>
-      )}
+    <AprendeFrame profile={profile} title={t("title")} crumbs={[{ label: t("title") }]}>
       {start.length > 0 && (
         <section aria-labelledby="start-title" className="mb-8 space-y-3">
           <div>

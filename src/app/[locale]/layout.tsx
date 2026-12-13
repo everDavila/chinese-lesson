@@ -7,6 +7,7 @@ import { routing } from "@/i18n/routing";
 import { Inter, Noto_Sans_SC, Noto_Serif_SC, Source_Serif_4 } from "next/font/google";
 import { HskNote } from "@/components/hsk-note";
 import { NavProgress } from "@/components/nav-progress";
+import { OutboxSync } from "@/components/outbox-sync";
 import { RegisterSW } from "@/components/register-sw";
 import { ThemeProvider } from "@/components/theme-provider";
 import "../globals.css";
@@ -24,15 +25,18 @@ const sourceSerif = Source_Serif_4({
 
 // Las fuentes CJK no tienen subset "chinese": no se precargan y el navegador
 // descarga solo los tramos de caracteres que la página usa.
+// Son fuentes variables: con pesos sueltos ("400", "600"…) Google declara una
+// @font-face por peso y tramo (303 por familia) que apuntan a los MISMOS 101
+// archivos. Con el eje variable son 101 caras, mismas descargas y mismos pesos.
 const notoSansSC = Noto_Sans_SC({
   variable: "--font-noto-sans-sc",
-  weight: ["400", "500", "700"],
+  weight: "variable",
   preload: false,
 });
 
 const notoSerifSC = Noto_Serif_SC({
   variable: "--font-noto-serif-sc",
-  weight: ["400", "600", "700"],
+  weight: "variable",
   preload: false,
 });
 
@@ -45,6 +49,9 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
+  // Sin «cover», iOS (y la PWA instalada) deja env(safe-area-inset-*) en 0 y la
+  // barra inferior queda bajo el indicador de inicio.
+  viewportFit: "cover",
   themeColor: [
     { media: "(prefers-color-scheme: light)", color: "#F5F1E8" },
     { media: "(prefers-color-scheme: dark)", color: "#101416" },
@@ -76,9 +83,10 @@ export default async function RootLayout({ children, params }: LayoutProps<"/[lo
       <body className="min-h-full flex flex-col">
         <NextIntlClientProvider>
           {/* Claro por defecto; el botón de tema de cada cabecera cambia a oscuro. */}
-          <ThemeProvider attribute="class" defaultTheme="light" enableSystem enableColorScheme={false}>
+          <ThemeProvider attribute="class" defaultTheme="system" enableSystem enableColorScheme={false}>
             {children}
             <RegisterSW />
+            <OutboxSync />
             {/* usePathname fuera de Suspense bloquea el prerender (Cache Components). */}
             <Suspense fallback={null}>
               <HskNote />

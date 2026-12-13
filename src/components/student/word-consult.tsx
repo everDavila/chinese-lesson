@@ -21,13 +21,13 @@ export function WordConsult({
 }) {
   const prefs = useSyncExternalStore(prefsStore.subscribe, prefsStore.snapshot, prefsStore.serverSnapshot);
   const item = lesson.items[0];
+  const bookmark = item.senseId ? <BookmarkButton senseId={item.senseId} initial={bookmarked} /> : null;
+  // Mismo reverso que el repaso: en celular el corazón va junto a la palabra y el
+  // pinyin de las frases junto a su título; en escritorio el corazón sigue arriba.
   return (
     <div className="flex flex-col gap-3">
-      <div className="flex flex-wrap items-center justify-end gap-2">
-        <SentencePinyinToggle />
-        {item.senseId && <BookmarkButton senseId={item.senseId} initial={bookmarked} />}
-      </div>
-      <CardBack mascot item={item} showPinyin={prefs.sentencePinyin} showTranslations lang="es" noteTerms={lesson.noteTerms} favoriteSentences={favoriteSentences} />
+      {bookmark && <div className="flex justify-end max-sm:hidden">{bookmark}</div>}
+      <CardBack mascot dense collapseExamples headerAction={bookmark} examplesAction={<SentencePinyinToggle compact />} item={item} showPinyin={prefs.sentencePinyin} showTranslations lang="es" noteTerms={lesson.noteTerms} favoriteSentences={favoriteSentences} />
     </div>
   );
 }

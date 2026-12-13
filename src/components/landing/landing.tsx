@@ -2,21 +2,18 @@
 
 import { useEffect, useRef, useState } from "react";
 import { useLocale, useTranslations } from "next-intl";
-import { ArrowRight, BookOpen, Flame, Headphones, Languages, Layers, Link2, Music, PenLine, Lightbulb, Play, RotateCcw, Type, Volume2 } from "lucide-react";
+import { BookOpen, Flame, Headphones, Languages, Layers, Link2, Music, PenLine, Play, RotateCcw, Type, Volume2 } from "lucide-react";
 import { CalligraphyGrid } from "@/components/hanzi/calligraphy-grid";
 import { StrokeArt, strokeTimings } from "@/components/hanzi/stroke-art";
-import { LanguageSwitcher } from "@/components/language-switcher";
 import { Highlighted } from "@/components/present/card-back";
-import { ThemeToggle } from "@/components/theme-toggle";
 import { Checkbox } from "@/components/ui/checkbox";
-import { Link } from "@/i18n/navigation";
-import type { Bilingual, LessonItem, NoteTerm, Sentence } from "@/lib/lesson-types";
+import type { Bilingual, LessonItem, Sentence } from "@/lib/lesson-types";
 import { studentLabels, type ContentLanguage } from "@/lib/student-labels";
 import { speakChinese } from "@/lib/speech";
 import { cn } from "@/lib/utils";
 
-// Portada pública para profesoras y profesores (2026-10-18, referencia de
-// Ever, aligerada y editada). Textos en messages/*.json ("Landing"); el
+// Piezas de la portada pública (nacieron el 2026-10-18 con la portada para profesoras; desde el
+// 2026-12-10 las arma landing-audiences.tsx, la portada de tres públicos). Textos en messages/*.json ("Landing"); el
 // contenido de 认识 (frases, matiz, nota) viene de la Lección de ejemplo y sale
 // en español con la interfaz en español y en inglés con las demás, como los
 // significados del resto de la app. Sin demo (base caída) quedan los textos y
@@ -24,17 +21,17 @@ import { cn } from "@/lib/utils";
 
 // Botón principal de la portada: token primary de la identidad (rojo sello en
 // claro, dorado en oscuro).
-const cta =
+export const cta =
   "inline-flex items-center justify-center gap-2 rounded-lg bg-primary px-5 py-3 font-medium text-primary-foreground shadow-sm transition-colors hover:bg-primary/85 focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none";
-const h2 = "font-hanzi text-[clamp(1.875rem,3.4vw,2.75rem)] leading-tight font-semibold";
+export const h2 = "font-hanzi text-[clamp(1.875rem,3.4vw,2.75rem)] leading-tight font-semibold";
 
 /** Idioma del contenido según la interfaz: español en español; inglés en las demás. */
-function useContentLanguage(): ContentLanguage {
+export function useContentLanguage(): ContentLanguage {
   return useLocale() === "es" ? "es" : "en";
 }
-const pick = (text: Bilingual, lang: ContentLanguage) => text[lang] || text.es || text.en;
+export const pick = (text: Bilingual, lang: ContentLanguage) => text[lang] || text.es || text.en;
 
-function Eyebrow({ n, children }: { n: string; children: React.ReactNode }) {
+export function Eyebrow({ n, children }: { n: string; children: React.ReactNode }) {
   return (
     <p className="flex items-center gap-3 text-xs font-medium tracking-widest text-muted-foreground uppercase">
       {n} / {children}
@@ -43,156 +40,9 @@ function Eyebrow({ n, children }: { n: string; children: React.ReactNode }) {
   );
 }
 
-export function Landing({ item, noteTerms }: { item: LessonItem | null; noteTerms?: Record<string, NoteTerm> }) {
-  const t = useTranslations("Landing");
-  const lang = useContentLanguage();
-  const labels = studentLabels(lang);
-  const sense = item?.word.senses[item.senseIndex];
-
-  return (
-    <div className="flex flex-1 flex-col bg-background">
-      <header className="mx-auto flex w-full max-w-6xl items-center gap-1 px-4 py-5 sm:gap-2 sm:px-6">
-        <Link href="/" className="mr-auto flex shrink-0 items-baseline gap-2 whitespace-nowrap">
-          <span lang="zh-Hans" className="font-hanzi text-2xl font-semibold">认识</span>
-          <span className="hidden font-hanzi text-lg text-muted-foreground sm:inline">Renshi</span>
-        </Link>
-        <nav className="flex items-center gap-1 text-sm sm:gap-2">
-          <a href="#como-funciona" className="hidden rounded-md px-2 py-1 hover:bg-muted md:inline">{t("howItWorks")}</a>
-          <Link href="/login" className="rounded-lg border border-border px-3 py-1.5 whitespace-nowrap hover:bg-muted">{t("login")}</Link>
-          <ThemeToggle />
-          <LanguageSwitcher />
-        </nav>
-      </header>
-
-      <main className="flex flex-1 flex-col">
-      {/* Inicio: el titular y la palabra dibujándose con tinta. */}
-      <section className="mx-auto grid w-full max-w-6xl items-center gap-10 px-4 pt-6 pb-16 sm:px-6 lg:grid-cols-[1.2fr_1fr] lg:pt-12">
-        <div className="flex flex-col gap-6">
-          <h1 className="font-hanzi text-[clamp(2.25rem,4vw,3.25rem)] leading-[1.1] font-semibold">
-            {t.rich("title", { hl: (chunks) => <span className="text-keyword-text">{chunks}</span> })}
-          </h1>
-          <p className="max-w-xl text-lg text-muted-foreground">{t("intro")}</p>
-          <div className="flex flex-wrap items-center gap-5">
-            <Link href="/present" className={cta}>
-              <Play className="size-4 fill-current" /> {t("ctaDemo")}
-            </Link>
-            <a href="#como-funciona" className="inline-flex items-center gap-1 font-medium text-keyword-text underline-offset-4 hover:underline">
-              {t("howItWorks")} <ArrowRight className="size-4" />
-            </a>
-          </div>
-          <p className="text-sm text-muted-foreground">{t("noSignup")}</p>
-        </div>
-        {item && sense && <TracedWord item={item} />}
-      </section>
-
-      {/* 01 · Preparar */}
-      <section id="como-funciona" className="scroll-mt-4 border-y border-border bg-card/50">
-        <div className="mx-auto grid w-full max-w-6xl items-center gap-10 px-4 py-16 sm:px-6 lg:grid-cols-[1fr_1fr]">
-          <div className="flex flex-col gap-4">
-            <Eyebrow n="01">{t("prepare")}</Eyebrow>
-            <h2 className={h2}>
-              {t("prepareTitle1")}
-              <br />
-              {t("prepareTitle2")}
-            </h2>
-            <p className="max-w-md text-muted-foreground">{t("prepareSub")}</p>
-          </div>
-          <CatalogPreview />
-        </div>
-      </section>
-
-      {/* 02 · Enseñar */}
-      <section className="mx-auto w-full max-w-6xl px-4 py-16 sm:px-6">
-        <div className="flex flex-col gap-4">
-          <Eyebrow n="02">{t("teach")}</Eyebrow>
-          <h2 className={h2}>{t("teachTitle")}</h2>
-          <p className="max-w-2xl text-muted-foreground">{t("teachSub")}</p>
-        </div>
-        {item && sense && (
-          <div className="mt-10 grid gap-4 lg:grid-cols-2">
-            <div className="rounded-2xl border border-border bg-card p-5">
-              <p className="mb-2 text-sm font-medium">{t("sentences")}</p>
-              <ol>
-                {sense.sentences.slice(0, 3).map((s, i) => (
-                  <SentencePreview key={i} index={i} sentence={s} keyword={item.word.hanzi} />
-                ))}
-              </ol>
-              <p className="mt-2 text-xs text-muted-foreground">{t("rotation")}</p>
-            </div>
-            <div className="rounded-2xl border border-border bg-card p-5">
-              <p className="mb-3 flex items-center gap-2 text-sm font-medium"><BookOpen className="size-4" /> {t("notes")}</p>
-              {sense.nuance && (
-                <p className="text-muted-foreground">
-                  <Highlighted text={pick(sense.nuance, lang)} keyword={item.word.hanzi} small noteTerms={noteTerms} lang={lang} labels={labels} />
-                </p>
-              )}
-              {item.word.culturalNote && (
-                <div className="mt-4 rounded-xl bg-keyword/10 p-4">
-                  <p className="mb-1 flex items-center gap-2 text-sm font-medium text-keyword-text"><Lightbulb className="size-4" /> {t("culturalNote")}</p>
-                  <ClampedText>
-                    <Highlighted text={pick(item.word.culturalNote, lang)} keyword={item.word.hanzi} small noteTerms={noteTerms} lang={lang} labels={labels} />
-                  </ClampedText>
-                </div>
-              )}
-              <p className="mt-3 text-xs text-muted-foreground">{t("tapHint")}</p>
-            </div>
-          </div>
-        )}
-      </section>
-
-      {/* 03 · Participar */}
-      <section className="border-y border-border bg-card/50">
-        <div className="mx-auto grid w-full max-w-6xl items-center gap-10 px-4 py-16 sm:px-6 lg:grid-cols-[1.1fr_0.9fr]">
-          <div className="flex flex-col gap-4">
-            <Eyebrow n="03">{t("participate")}</Eyebrow>
-            <h2 className={h2}>
-              {t("participateTitle1")}
-              <br />
-              {t("participateTitle2")}
-            </h2>
-            <p className="max-w-md text-muted-foreground">{t("participateSub")}</p>
-          </div>
-          {item && sense && <PhonePreview item={item} />}
-        </div>
-      </section>
-
-      {/* 04 · Estudiar: el lado del alumno. */}
-      <section className="mx-auto grid w-full max-w-6xl items-center gap-10 px-4 py-16 sm:px-6 lg:grid-cols-[0.9fr_1.1fr]">
-        <StudyPreview />
-        <div className="flex flex-col gap-4">
-          <Eyebrow n="04">{t("study")}</Eyebrow>
-          <h2 className={h2}>
-            {t("studyTitle1")}
-            <br />
-            {t("studyTitle2")}
-          </h2>
-          <p className="max-w-md text-muted-foreground">{t("studySub")}</p>
-          <Link href="/login" className="inline-flex items-center gap-1 font-medium text-keyword-text underline-offset-4 hover:underline">
-            {t("ctaStudy")} <ArrowRight className="size-4" />
-          </Link>
-        </div>
-      </section>
-
-      {/* Cierre: el lema, las cifras (secundarias) y la clase de ejemplo. */}
-      <section className="mx-auto flex w-full max-w-4xl flex-col items-center gap-3 px-4 py-16 text-center sm:px-6">
-        <p lang="zh-Hans" className="font-hanzi text-[clamp(1.5rem,3vw,2.25rem)]">认识一个词，不如认识一句话。</p>
-        <p lang="zh-Latn" className="text-muted-foreground">Rènshi yí ge cí, bùrú rènshi yí jù huà.</p>
-        {/* En chino el lema no necesita traducción. */}
-        {t("mottoTranslation") && <p className="text-muted-foreground">{t("mottoTranslation")}</p>}
-        <Link href="/present" className={cn(cta, "mt-6")}>
-          <Play className="size-4 fill-current" /> {t("ctaDemo")}
-        </Link>
-        <Link href="/lab#ideas" className="text-sm text-keyword-text underline-offset-4 hover:underline">{t("idea")}</Link>
-        <p className="mt-6 text-xs text-muted-foreground">{t("stats")}</p>
-      </section>
-      </main>
-    </div>
-  );
-}
-
 // Texto largo cortado a dos líneas, con «Ver más» si no cabe (la nota
 // cultural): el contenido no se recorta, solo se pliega.
-function ClampedText({ children }: { children: React.ReactNode }) {
+export function ClampedText({ children }: { children: React.ReactNode }) {
   const t = useTranslations("Landing");
   const ref = useRef<HTMLParagraphElement>(null);
   const [open, setOpen] = useState(false);
@@ -218,7 +68,7 @@ function ClampedText({ children }: { children: React.ReactNode }) {
 
 // La palabra en su cuadrícula, dibujándose con tinta china; con su pinyin,
 // audio y significado debajo.
-function TracedWord({ item }: { item: LessonItem }) {
+export function TracedWord({ item, cellClassName = "size-[min(40vw,13rem)]" }: { item: LessonItem; cellClassName?: string }) {
   const t = useTranslations("Landing");
   const lang = useContentLanguage();
   const labels = studentLabels(lang);
@@ -234,7 +84,7 @@ function TracedWord({ item }: { item: LessonItem }) {
         {item.characters.map((c, i) =>
           c.strokes ? (
             <CalligraphyGrid key={`${i}-${c.char}-${run}`} paper className={cn("bg-card", i > 0 && "-ml-px")}>
-              <div className="size-[min(40vw,13rem)] p-[6%]">
+              <div className={cn(cellClassName, "p-[6%]")}>
                 <StrokeArt strokes={c.strokes} roles={c.info?.strokeRoles ?? []} mode="animate" tone="ink" ink startDelay={starts[i]} className="size-full" title={c.char} />
               </div>
             </CalligraphyGrid>
@@ -256,7 +106,7 @@ function TracedWord({ item }: { item: LessonItem }) {
 }
 
 // Una frase como en la tarjeta: audio, pinyin y traducción a demanda.
-function SentencePreview({ sentence, keyword, index }: { sentence: Sentence; keyword: string; index: number }) {
+export function SentencePreview({ sentence, keyword, index }: { sentence: Sentence; keyword: string; index: number }) {
   const lang = useContentLanguage();
   const labels = studentLabels(lang);
   const [pinyin, setPinyin] = useState(false);
@@ -293,7 +143,7 @@ const PREVIEW_ROWS = [
   { hanzi: "认识", pinyin: "rènshi", meaning: "rowRenshi" },
 ] as const;
 
-function CatalogPreview() {
+export function CatalogPreview() {
   const t = useTranslations("Landing");
   const [checked, setChecked] = useState<Set<number>>(new Set([0, 2]));
   const toggle = (i: number, on: boolean) =>
@@ -342,7 +192,7 @@ function CatalogPreview() {
 // que /v, en el idioma de la interfaz); se puede tocar.
 const EMOJI = ["😕", "😣", "🙂", "😎"];
 
-function PhonePreview({ item }: { item: LessonItem }) {
+export function PhonePreview({ item }: { item: LessonItem }) {
   const t = useTranslations("Landing");
   const tv = useTranslations("Vote");
   const ratings = tv.raw("ratings") as string[];
@@ -391,7 +241,7 @@ const EXERCISES = [
   { key: "exListen", Icon: Headphones },
 ] as const;
 
-function StudyPreview() {
+export function StudyPreview() {
   const t = useTranslations("Landing");
   const R = 26;
   const C = 2 * Math.PI * R;

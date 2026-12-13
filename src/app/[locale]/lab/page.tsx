@@ -2,9 +2,10 @@ import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { Suspense } from "react";
 import { FlaskConical, Lightbulb } from "lucide-react";
+import { DiscardedList, type DiscardedCard } from "@/components/lab/discarded-list";
 import { LabList, type LabCard } from "@/components/lab/lab-list";
 import { mailto } from "@/lib/contact";
-import { LABS } from "@/lib/labs";
+import { DISCARDED, LABS } from "@/lib/labs";
 
 export async function generateMetadata({
   params,
@@ -15,7 +16,8 @@ export async function generateMetadata({
 }
 
 // Índice del laboratorio: lo que probamos, en prueba o ya implementado, y una
-// invitación a proponer ideas. Los experimentos salen de src/lib/labs.ts.
+// invitación a proponer ideas. Los experimentos y las ideas descartadas salen
+// de src/lib/labs.ts.
 export default async function LabIndex({ params }: PageProps<"/[locale]/lab">) {
   const { locale } = await params;
   setRequestLocale(locale);
@@ -29,6 +31,17 @@ export default async function LabIndex({ params }: PageProps<"/[locale]/lab">) {
     since: l.since,
     implementedOn: l.implementedOn,
   }));
+  const fmtMonth = new Intl.DateTimeFormat(locale, { month: "short", year: "numeric", timeZone: "UTC" });
+  const discarded: DiscardedCard[] = DISCARDED.map((d) => {
+    const title = t(`discarded.${d.slug}.title`);
+    return {
+      slug: d.slug,
+      title,
+      why: t(`discarded.${d.slug}.why`),
+      tag: t("discardedTag", { date: fmtMonth.format(new Date(`${d.date}T00:00:00Z`)) }),
+      mailHref: mailto(tc("rescueSubject", { title }), tc("rescueBody", { title })),
+    };
+  });
   return (
     <main className="mx-auto flex w-full max-w-4xl flex-1 flex-col gap-10 px-4 py-10 sm:px-6">
       <header className="flex flex-col gap-3">
@@ -44,6 +57,8 @@ export default async function LabIndex({ params }: PageProps<"/[locale]/lab">) {
       <Suspense fallback={null}>
         <LabList labs={cards} />
       </Suspense>
+
+      <DiscardedList items={discarded} />
 
       <section
         id="ideas"

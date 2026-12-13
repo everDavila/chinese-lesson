@@ -1,0 +1,68 @@
+/* «La última puerta» (piloto). Escena en CSS, sin canvas, igual que la maqueta del brief.
+   La escena es una ilustración nocturna: sus colores son fijos y no siguen el tema claro/oscuro.
+   El dorado claro (#D6AC69) queda solo para botones; las llaves son de latón envejecido. */
+.ld-root { background: #101416; color: #F5E9D6; }
+.ld-root button:focus-visible { outline: 2px solid #D6AC69; outline-offset: 2px; }
+.ld-root button:disabled { opacity: .4; cursor: default; }
+
+.ld-scene { position: relative; width: 360px; height: 400px; flex: none; overflow: hidden; background: #131A21; }
+.ld-wall { position: absolute; left: 0; right: 0; top: 78px; bottom: 0; background-color: #1A232B;
+  background-image: repeating-linear-gradient(0deg, transparent 0 21px, #151D24 21px 23px), repeating-linear-gradient(90deg, transparent 0 44px, #151D24 44px 46px); }
+.ld-crenel { position: absolute; left: 0; right: 0; top: 66px; height: 12px; background: repeating-linear-gradient(90deg, #1A232B 0 22px, transparent 22px 34px); }
+.ld-leaf { position: absolute; top: 0; bottom: 0; width: 50%; background: repeating-linear-gradient(90deg, #5B2F26 0 16px, #4E271F 16px 18px); transition: transform 1.4s ease-in-out; }
+.ld-leaf.l { left: 0; transform-origin: left center; }
+.ld-leaf.r { right: 0; transform-origin: right center; }
+.ld-open .ld-leaf.l { transform: perspective(420px) rotateY(78deg); }
+.ld-open .ld-leaf.r { transform: perspective(420px) rotateY(-78deg); }
+
+.ld-tab { position: absolute; height: 70px; box-sizing: border-box; border-radius: 7px; display: flex; align-items: center; justify-content: center;
+  background: repeating-linear-gradient(90deg, #B09D68 0 13px, #9F8C5A 13px 15px); box-shadow: 0 3px 0 #6B5C38; color: #2C2213; font-weight: 600;
+  text-shadow: 0 1px 0 rgba(255, 255, 255, .28); transition: top .06s linear; }
+.ld-tab.fit { box-shadow: 0 0 0 2px #EADBAA, 0 0 24px rgba(234, 219, 170, .6); transition: top .25s ease-out; }
+.ld-tab.fuse { opacity: 0; transform: scale(.9); transition: opacity .5s, transform .5s, top .25s ease-out; }
+.ld-tab.bounce { animation: ld-bounce .65s ease-out forwards; }
+.ld-tab.fall { animation: ld-fall .9s ease-in forwards; }
+.ld-tab.tremble { animation: ld-tremble .32s linear; }
+.ld-crackline { stroke-dasharray: 110; stroke-dashoffset: 0; }
+.ld-tab.crackdraw .ld-crackline, .ld-tab.split .ld-crackline { animation: ld-draw .28s ease-out; }
+/* Pedazos de la tablilla rota: saltan, caen con gravedad, rebotan una vez y se apagan en el suelo. */
+.ld-tab.ld-shard { box-shadow: none; transition: none; animation: ld-shard 1.5s linear forwards; }
+.ld-dust { position: absolute; width: 100px; height: 100px; border-radius: 50%; pointer-events: none;
+  background: radial-gradient(circle, rgba(196, 178, 128, .55), rgba(196, 178, 128, 0) 65%); animation: ld-dust .75s ease-out forwards; }
+.ld-scene.ld-shake { animation: ld-shake .38s linear; }
+.ld-tab.hover { animation: ld-hover 1.6s ease-in-out infinite alternate; }
+@keyframes ld-bounce { 0% { transform: translateY(0); } 15% { transform: translate(-4px, -3px) rotate(-3deg); } 30% { transform: translate(4px, 0) rotate(3deg); } 100% { transform: translateY(80px); opacity: .3; } }
+@keyframes ld-fall { to { transform: translate(90px, 170px) rotate(40deg); opacity: .5; } }
+@keyframes ld-tremble { 0%, 100% { transform: none; } 20% { transform: translate(-2px, 1px) rotate(-1.5deg); } 40% { transform: translate(2px, -1px) rotate(1.5deg); }
+  60% { transform: translate(-2px, 0) rotate(-1deg); } 80% { transform: translate(2px, 1px) rotate(1deg); } }
+@keyframes ld-draw { from { stroke-dashoffset: 110; } }
+@keyframes ld-shard {
+  0% { transform: none; animation-timing-function: ease-out; }
+  10% { transform: translate(calc(var(--dx) * .18), -18px) rotate(calc(var(--r) * .15)); animation-timing-function: ease-in; }
+  52% { transform: translate(calc(var(--dx) * .85), var(--dy)) rotate(calc(var(--r) * .85)); animation-timing-function: ease-out; }
+  62% { transform: translate(calc(var(--dx) * .93), calc(var(--dy) - 12px)) rotate(calc(var(--r) * .93)); animation-timing-function: ease-in; }
+  72% { transform: translate(var(--dx), var(--dy)) rotate(var(--r)); opacity: 1; }
+  100% { transform: translate(var(--dx), var(--dy)) rotate(var(--r)); opacity: 0; } }
+@keyframes ld-dust { from { transform: scale(.3); opacity: 1; } to { transform: scale(1.9); opacity: 0; } }
+@keyframes ld-shake { 0%, 100% { transform: none; } 15% { transform: translate(-4px, 2px); } 30% { transform: translate(4px, -2px); }
+  45% { transform: translate(-3px, -1px); } 60% { transform: translate(3px, 2px); } 80% { transform: translate(-1px, 0); } }
+@keyframes ld-hover { to { transform: translateY(-4px); } }
+
+.ld-engrave { color: #F3E2C4; text-shadow: 0 -1px 0 rgba(0, 0, 0, .6), 0 1px 0 rgba(255, 255, 255, .1); animation: ld-appear .5s ease-out; }
+@keyframes ld-appear { from { opacity: 0; } to { opacity: 1; } }
+
+.ld-bar { width: 4px; height: 4px; border-radius: 2px; background: #6F8291; }
+.ld-wave.on .ld-bar { background: #C9D6DF; animation: ld-wave .45s ease-in-out infinite alternate; }
+@keyframes ld-wave { to { height: 24px; } }
+
+.ld-xiaomo { position: absolute; bottom: 14px; width: 80px; height: 80px; transition: left 1.2s ease-in-out; }
+
+.ld-seg input { position: absolute; opacity: 0; pointer-events: none; }
+.ld-seg input:focus-visible + span { outline: 2px solid #D6AC69; outline-offset: 2px; }
+
+.ld-primary { height: 48px; border: 0; border-radius: 12px; background: #D6AC69; color: #101416; font-size: 15px; font-weight: 600; }
+.ld-secondary { height: 48px; border-radius: 12px; border: 1px solid rgba(214, 172, 105, .45); background: transparent; color: #F5E9D6; font-size: 14px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .ld-root *, .ld-root *::before, .ld-root *::after { animation: none !important; transition: none !important; }
+}

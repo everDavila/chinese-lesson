@@ -1,6 +1,7 @@
 "use client";
 
-import { BookOpen, ChevronDown, CircleUserRound, Home, LogOut, PenLine } from "lucide-react";
+import { useEffect, useState } from "react";
+import { BookOpen,ChevronDown, CircleUserRound, Gamepad2, Home, LogOut, PenLine } from "lucide-react";
 import { useSearchParams } from "next/navigation";
 import { useTranslations } from "next-intl";
 import { signOut } from "@/actions/auth";
@@ -15,13 +16,24 @@ import { cn } from "@/lib/utils";
 // colecciones. Solo enlaza lo que existe; las colecciones de estudio y el
 // progreso se suman cuando haya con qué llenarlos. Muestra quién tiene la
 // sesión abierta.
-export function StudentShellClient({ name, dueCount, children }: { name: string; dueCount: number; children: React.ReactNode }) {
+export function StudentShellClient({ name, dueCountPromise, children }: { name: string; dueCountPromise: Promise<number>; children: React.ReactNode }) {
+  // El punto de aviso llega cuando el servidor termina de contar; el marco no lo espera.
+  const [dueCount, setDueCount] = useState(0);
+  useEffect(() => {
+    let alive = true;
+    dueCountPromise.then((n) => alive && setDueCount(n), () => {});
+    return () => {
+      alive = false;
+    };
+  }, [dueCountPromise]);
   const t = useTranslations("StudentWorkspace");
   const tc = useTranslations("Common");
   const pathname = usePathname();
   // Dentro de un ejercicio (con ?fuente o ?repaso) la barra inferior estorba: los ejercicios traen su propia barra de acciones abajo.
   const params = useSearchParams();
-  const inExercise = pathname === "/estudiante" && (params.has("fuente") || params.has("repaso"));
+  const inExercise = (pathname === "/estudiante" && (params.has("fuente") || params.has("repaso"))) || /^\/juegos\/radio\/\d/.test(pathname);
+  // En la tarjeta de estudio, en celular, la cabecera general sobra: la tarjeta trae la suya (salir, avance) y cada píxel cuenta.
+  const inCardStudy = inExercise && params.get("ejercicio") === "tarjeta";
   // Cuatro pestañas (el máximo cómodo en móvil son cinco). «Perfil» reúne lo que
   // antes colgaba del inicio: progreso, favoritas, datos. «Practicar» avisa con un
   // punto cuando hay repaso pendiente.
@@ -30,6 +42,7 @@ export function StudentShellClient({ name, dueCount, children }: { name: string;
     { href: "/" as const, label: t("home"), icon: Home, active: pathname === "/" },
     { href: "/aprende" as const, label: t("learn"), icon: BookOpen, active: pathname.startsWith("/aprende") },
     { href: "/estudiante" as const, label: t("practice"), icon: PenLine, active: pathname === "/estudiante", badge: dueCount > 0 ? t("dueBadge") : undefined },
+    { href: "/juegos" as const, label: t("games"), icon: Gamepad2, active: pathname.startsWith("/juegos") },
     { href: "/estudiante/perfil" as const, label: t("profile"), icon: CircleUserRound, active: inProfile },
   ];
 
@@ -47,9 +60,9 @@ export function StudentShellClient({ name, dueCount, children }: { name: string;
         </nav>
       </aside>
       <div className={cn("flex min-w-0 flex-1 flex-col", !inExercise && BOTTOM_NAV_PADDING)}>
-        <header className="sticky top-0 z-20 border-b border-border bg-background/95 px-4 py-1 backdrop-blur sm:px-6 sm:py-3">
+        <header className={cn("sticky top-0 z-20 border-b border-border bg-background/95 px-4 pt-[max(0.25rem,env(safe-area-inset-top))] pb-1 backdrop-blur sm:px-6 sm:pt-[max(0.75rem,env(safe-area-inset-top))] sm:pb-3", inCardStudy && "max-sm:hidden")}>
           <div className="mx-auto flex max-w-7xl items-center gap-3">
-            <Link href="/" lang="zh-Hans" aria-label="Renshi" className="mr-auto font-hanzi text-xl font-semibold lg:hidden">认识</Link>
+            <Link href="/" lang="zh-Hans" aria-label="Renshi" className="mr-auto inline-flex min-h-11 items-center font-hanzi text-xl font-semibold lg:hidden">认识</Link>
             <div className="ml-auto flex shrink-0 items-center gap-1">
               <ThemeToggle />
               <LanguageSwitcher />

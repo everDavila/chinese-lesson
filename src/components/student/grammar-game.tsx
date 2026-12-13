@@ -9,6 +9,7 @@ import type { GrammarItem } from "@/lib/grammar-practice";
 import { cn } from "@/lib/utils";
 import { FeedbackPanel } from "./feedback-panel";
 import { usePracticeClock } from "./use-practice-clock";
+import { ExitButton } from "./exit-button";
 
 // Ejercicio «Gramática»: se lee una consigna en español y se escribe la frase en
 // chino con el punto de gramática pedido (teclado pinyin). La revisión es
@@ -118,7 +119,7 @@ export function GrammarGame({ items, signedIn = false }: { items: GrammarItem[];
   return (
     <div className="flex min-h-0 flex-1 flex-col">
       <header className="flex items-center gap-2 px-4 py-3 sm:px-6">
-        <Link href="/estudiante" className={cn(buttonVariants({ variant: "ghost" }))}>Salir</Link>
+        <ExitButton answered={index > 0} />
         <div className="flex min-w-0 flex-1 flex-col gap-1">
           <p className="truncate text-center text-sm text-muted-foreground">Gramática · HSK 1</p>
           <div className="h-1.5 overflow-hidden rounded-full bg-border" role="progressbar" aria-label="Avance de la práctica" aria-valuemin={0} aria-valuemax={count} aria-valuenow={index + 1}>

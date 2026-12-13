@@ -3,17 +3,26 @@
 // etapa y cuándo vuelve. El estado se puede recalcular desde los eventos.
 //
 // Escalera de intervalos en días: acertar sube un peldaño (dos si se valoró
-// «Fácil»); fallar o rendirse la devuelve a repasar en minutos. «Ya la sé» la
-// saca de la cola diaria pero vuelve en un chequeo esporádico a los 30 días,
-// y cada chequeo acertado alarga el intervalo.
+// «Fácil»); fallar o rendirse la devuelve a repasar en minutos.
+//
+// «Ya la sé» abre otra escalera, más corta: la palabra sale de la cola diaria y
+// vuelve a los 30 días; si al volver se vuelve a decir «Ya la sé» (o se valora
+// «Bien» o «Fácil») vuelve a los 60 días más (el día 90); a la tercera se
+// retira del todo. Fallarla («Otra vez», «Me costó») reinicia la escalera.
+// Se sabe que una palabra va por esa escalera porque su última marca es
+// «known»; no hace falta columna nueva.
 
 export type Stage = "seen" | "fragile" | "mastered" | "dismissed";
 export type SrsOutcome = "correct" | "wrong" | "gave_up" | "known";
-export type SrsState = { stage: Stage; intervalDays: number };
-export type SrsNext = { stage: Stage; intervalDays: number; dueAt: Date | null };
+export type SrsState = { stage: Stage; intervalDays: number; /** Último resultado guardado; «known» = va por la escalera de «Ya la sé». */ lastOutcome?: string | null };
+export type SrsNext = { stage: Stage; intervalDays: number; dueAt: Date | null; /** Conserva «known» como última marca, para seguir en la escalera de «Ya la sé». */ keepKnown?: boolean };
 
 export const LADDER = [0, 1, 3, 7, 16, 35, 80, 180];
-export const KNOWN_FIRST_CHECK_DAYS = 30;
+/** «Ya la sé»: días hasta que vuelve la 1.ª y la 2.ª vez; a la 3.ª se retira. */
+export const KNOWN_GAPS_DAYS = [30, 60];
+/** Intervalo acumulado que se guarda en cada peldaño de «Ya la sé» (30, 90) y al retirarla. */
+export const KNOWN_INTERVALS = [30, 90];
+export const KNOWN_RETIRED_DAYS = 180;
 export const RETRY_MINUTES = 10;
 /** Desde este intervalo la palabra se considera dominada. */
 export const MASTERED_FROM_DAYS = 7;
@@ -33,15 +42,21 @@ export function nextState(prev: SrsState | null, outcome: SrsOutcome, rating: nu
     return { stage: "fragile", intervalDays: 0, dueAt: new Date(now.getTime() + RETRY_MINUTES * 60_000) };
   }
 
-  if (outcome === "known") {
-    const days = Math.max(KNOWN_FIRST_CHECK_DAYS, prev ? stepAfter(prev.intervalDays, 0) : 0);
-    return { stage: "mastered", intervalDays: days, dueAt: new Date(now.getTime() + days * DAY) };
-  }
+  const onKnownLadder = prev?.stage === "mastered" && prev.lastOutcome === "known";
+  // Cuando una palabra de la escalera vuelve, acertarla («Bien», «Fácil») vale como decir «Ya la sé».
+  if (outcome === "known" || (outcome === "correct" && onKnownLadder)) return knownStep(onKnownLadder ? prev : null, now);
 
   // correct
   const days = stepAfter(prev?.intervalDays ?? 0, rating === 4 ? 1 : 0);
   const stage: Stage = days >= MASTERED_FROM_DAYS ? "mastered" : prev ? "fragile" : "seen";
   return { stage, intervalDays: days, dueAt: new Date(now.getTime() + days * DAY) };
+}
+
+/** Siguiente peldaño de «Ya la sé»: 30 días, luego 60 más, y a la tercera se retira. */
+function knownStep(prev: SrsState | null, now: Date): SrsNext {
+  const rung = !prev ? 0 : prev.intervalDays <= KNOWN_INTERVALS[0] ? 1 : prev.intervalDays <= KNOWN_INTERVALS[1] ? 2 : 3;
+  if (rung >= 2) return { stage: "mastered", intervalDays: KNOWN_RETIRED_DAYS, dueAt: null, keepKnown: true };
+  return { stage: "mastered", intervalDays: KNOWN_INTERVALS[rung], dueAt: new Date(now.getTime() + KNOWN_GAPS_DAYS[rung] * DAY), keepKnown: true };
 }
 
 /** «No me la preguntes más»: sale de la cola y no vuelve. */

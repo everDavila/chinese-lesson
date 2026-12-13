@@ -12,6 +12,8 @@ import { cn } from "@/lib/utils";
 import { FeedbackPanel } from "./feedback-panel";
 import { ToneText } from "./tone-text";
 import { clock, usePracticeClock } from "./use-practice-clock";
+import { HanziCells } from "@/components/hanzi/hanzi-cells";
+import { ExitButton } from "./exit-button";
 
 // Ejercicio «Pinyin»: se ve la palabra (y su significado, por si hay homógrafos) y
 // se escribe su pinyin, con marcas de tono o con números («ni3hao3»). Como Elegir,
@@ -132,7 +134,7 @@ export function PinyinGame({ lesson, signedIn = false }: { lesson: Lesson; signe
   return (
     <div className="flex min-h-0 flex-1 flex-col">
       <header className="flex items-center gap-2 px-4 py-3 sm:px-6">
-        <Link href="/estudiante" className={cn(buttonVariants({ variant: "ghost" }))}>Salir</Link>
+        <ExitButton answered={index > 0} />
         <div className="flex min-w-0 flex-1 flex-col gap-1">
           <p className="line-clamp-2 text-center text-sm leading-tight text-muted-foreground">{lesson.title}</p>
           <div className="h-1.5 overflow-hidden rounded-full bg-border" role="progressbar" aria-label="Avance de la práctica" aria-valuemin={0} aria-valuemax={count} aria-valuenow={index + 1}>
@@ -144,8 +146,8 @@ export function PinyinGame({ lesson, signedIn = false }: { lesson: Lesson; signe
       <main className="mx-auto flex w-full max-w-2xl flex-1 flex-col gap-6 overflow-y-auto px-4 pb-4 sm:px-6">
         <h1 className="text-lg font-medium">Escribe el pinyin</h1>
         {isRetry && !checked && <p className="-mt-4 text-sm font-medium text-primary">Otra vez, la fallaste antes</p>}
-        <div className="rounded-xl border border-border bg-card px-4 py-8 text-center">
-          <p lang="zh-Hans" className="font-hanzi text-5xl">{card.hanzi}</p>
+        <div className="rounded-xl border border-border bg-card px-4 py-6 text-center">
+          <HanziCells hanzi={card.hanzi} />
           {card.meaning && <p className="mt-2 text-muted-foreground">{card.meaning}</p>}
         </div>
         <form

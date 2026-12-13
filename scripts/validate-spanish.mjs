@@ -14,6 +14,26 @@ const findRegionalSpanish = (text) => {
     .find((word) => regionalWords.has(word) || /(?:áis|éis)$/u.test(word)) ?? null;
 };
 
+// Registro y léxico de España (auditoría 2026-12-10, §6.1). Se vigilan solo en los lotes curados,
+// que son los que ve el alumno; los «sin-curar» son la fuente tal cual llegó.
+const peninsularWords = new Set([
+  "camarero", "camarera", "camareros", "camareras", "tarta", "tartas", "afición", "aficiones",
+  "billete", "billetes", "zumo", "zumos", "gafas", "aparcar", "patata", "patatas", "melocotón", "apetece",
+]);
+const perfectRe = /(?<!\p{L})(?:he|has|ha|hemos|han)\s+(?:\p{L}*(?:ado|ido|ído)|visto|hecho|dicho|escrito|vuelto|puesto|abierto|roto|muerto|cubierto|resuelto|devuelto)(?!\p{L})/iu;
+const findPeninsularSpanish = (text) => {
+  const perfect = text.match(perfectRe);
+  if (perfect) return perfect[0];
+  if (/(?<!\p{L})(?:date|daos)\s+prisa(?!\p{L})/iu.test(text)) return "date prisa";
+  return (text.toLocaleLowerCase("es").match(/\p{L}+/gu) ?? []).find((word) => peninsularWords.has(word)) ?? null;
+};
+
+assert.equal(findPeninsularSpanish("¿Has cenado ya?"), "Has cenado");
+assert.equal(findPeninsularSpanish("¿Ya cenaste?"), null);
+assert.equal(findPeninsularSpanish("¡Date prisa!"), "date prisa");
+assert.equal(findPeninsularSpanish("Este pastel está muy dulce."), null);
+assert.equal(findPeninsularSpanish("Ha llegado el tren."), "Ha llegado");
+assert.equal(findPeninsularSpanish("Ha ido sola."), "Ha ido");
 assert.equal(findRegionalSpanish("¿Os conocéis?"), "os");
 assert.equal(findRegionalSpanish("Tiene ocho años."), null);
 assert.equal(findRegionalSpanish("El libro vale diez soles."), null);
@@ -28,7 +48,8 @@ for (const file of files) {
   const batch = JSON.parse(readFileSync(`contenido/${file}`, "utf8"));
   for (const example of batch.examples ?? []) {
     for (const sentence of example.sentences ?? []) {
-      const match = findRegionalSpanish(sentence.es ?? "");
+      const match = findRegionalSpanish(sentence.es ?? "") ??
+        (file.includes("curados") ? findPeninsularSpanish(sentence.es ?? "") : null);
       if (!match) continue;
       problems++;
       console.log(`✗ ${file} · ${example.hanzi} · «${match}»: ${sentence.es}`);
