@@ -29,6 +29,7 @@ export const CHAPTERS: Chapter[] = [
   { slug: "radicales", file: "cap-05-radicales.md", minutes: 4, labSlug: "radicales" },
   { slug: "cambio-de-forma", file: "cap-06-cambio-de-forma.md", minutes: 3 },
   { slug: "los-trazos", file: "cap-07-los-trazos.md", minutes: 5 },
+  { slug: "que-es-saber-chino", file: "paso-00-que-es-saber-chino.md", minutes: 3, group: "start" },
   { slug: "pinyin", file: "paso-01-pinyin.md", minutes: 5, group: "start", practiceExercise: "estudiar" },
   { slug: "tonos", file: "paso-02-tonos.md", minutes: 4, group: "start", practiceExercise: "tonos" },
 ];

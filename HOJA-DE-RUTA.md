@@ -10,6 +10,10 @@
 > [docs/PANEL-ALUMNO-IDEAS.md](docs/PANEL-ALUMNO-IDEAS.md). Ver
 > [DECISIONES.md](DECISIONES.md).
 
+> **Ruta de todo Renshi (2026-12-13, GO de Ever):** el mapa de
+> [docs/DIMENSIONES-DEL-APRENDIZAJE.md](docs/DIMENSIONES-DEL-APRENDIZAJE.md).
+> Ver la sección «Mapa de dimensiones» abajo.
+
 ## Estado actual
 
 Prioridades 1–3 en producción desde el 2026-10-17 (autorizado por Ever tras la
@@ -45,6 +49,29 @@ revisión en desarrollo). Sigue la 4.
 5. ✅ *(parece hecho: «Biblioteca Renshi» en `/library`, separada de Mis lecciones;
    no se revisó en navegador, 2026-11-17)* **Reorganizar "Mis lecciones" y "Mis colecciones"**, separando la biblioteca
    oficial de lo que crea o copia la docente.
+
+## Mapa de dimensiones (ruta del proyecto)
+
+Lo que Renshi quiere cubrir, a partir de lo que el chino separa: entender y
+producir, sonido y escritura (escuchar, hablar, leer, escribir), más conversar y
+traducir. En chino, además, percibir y producir tonos van aparte, y lo mismo
+reconocer, escribir a mano y teclear con pinyin, leer pinyin y leer hanzi,
+segmentar frases sin espacios, y los componentes del hanzi.
+
+Regla: **todo juego, ejercicio o capítulo nuevo declara qué dimensión entrena**
+(en su brief o en su entrada de la bitácora). Si no entrena ninguna, se discute
+antes de construirlo.
+
+Pendientes que salen del mapa, sin orden fijado:
+
+- ✅ *(2026-12-13, rama `dimensiones-aprendizaje`, sin desplegar)* Explicarlo en
+  la web: capítulo «Paso 0 · Qué significa saber chino» en /aprende.
+- Medir **escuchar** y **hablar** en el progreso del alumno: hoy solo existen
+  `recognize` y `write` (`src/lib/student-accuracy.ts`). Requiere que La radio,
+  Cazador de tonos y La última puerta guarden eventos.
+- Mapa visible en el progreso del alumno (qué dimensiones ya trabajó).
+- Huecos sin juego ni ejercicio: segmentar frases, teclear con pinyin y
+  conversar del lado del alumno.
 
 ## Reglas que acompañan la hoja de ruta
 
