@@ -123,8 +123,10 @@ escritorio es la misma columna centrada, no un rediseño.
 - **Ejercicios de Practicar: piezas comunes** (`src/components/student/practice/`).
   Un ejercicio nuevo pone solo su pregunta, sus respuestas y el detalle del panel:
   `usePracticeSession` (cola, la fallada vuelve una vez, registro), `PracticeHeader`
-  / `PracticeBody` / `PracticeFinished` / `PracticeEmpty` (carcasa), `AnswerOption`
-  (respuesta elegible) y `FeedbackPanel`. Acierto y fallo se pintan **solo** con
+  / `PracticeBody` / `PracticeActionBar` / `PracticeFinished` / `PracticeEmpty`
+  (carcasa), `AnswerOption` (respuesta elegible), `FeedbackPanel` con `WordResult`
+  y `RetryNote` (detalle de la palabra), `PinyinToggle`, y `AutoAudioToggle` /
+  `VoiceRateButton` (voz automática y velocidad). Acierto y fallo se pintan **solo** con
   `ANSWER_TONE` (verde `rating-3`, ámbar `rating-2`, rojo `rating-1`); `destructive`
   es para borrar, no para «fallaste». Excepción: texto pequeño en rojo sobre fondo
   claro, donde `rating-1` no llega al contraste AA. Los juegos con arte propio
