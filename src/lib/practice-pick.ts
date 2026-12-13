@@ -105,7 +105,7 @@ export function themeGroup(sourceNote: string | null): ThemeGroup | null {
 export type Exercise = "study" | "card" | "write" | "pair" | "tones" | "listen" | "fill" | "choose" | "pinyin" | "sounds" | "order" | "grammar";
 
 /** Los ejercicios con el nombre que llevan en la URL y en el selector. */
-export const EXERCISE_IDS = ["estudiar", "tarjeta", "escribir", "emparejar", "tonos", "escuchar", "completar", "elegir", "pinyin", "sonidos", "ordenar", "gramatica"] as const;
+export const EXERCISE_IDS = ["estudiar", "tarjeta", "escribir", "emparejar", "tonos", "escuchar", "completar", "elegir", "pinyin", "ordenar", "gramatica"] as const;
 export type ExerciseId = (typeof EXERCISE_IDS)[number];
 
 /** El ejercicio pedido en la URL, o undefined si no es uno de la lista (el selector arranca en «estudiar»). */
@@ -120,7 +120,6 @@ export function parseExercise(value: string | undefined): Exercise {
   if (value === "completar") return "fill";
   if (value === "elegir") return "choose";
   if (value === "pinyin") return "pinyin";
-  if (value === "sonidos") return "sounds";
   if (value === "ordenar") return "order";
   if (value === "gramatica") return "grammar";
   return value === "escribir" ? "write" : "card";

@@ -891,6 +891,13 @@
           "start": "Primera maqueta: la portada de estudiantes (aprende, practica, juega), la de profesores (la portada actual, con sus ventajas) y el Laboratorio como tercer botón. La portada real no cambia hasta el GO.",
           "real": "Pasa a ser la portada real (/): estudiantes por defecto, profesores y Laboratorio como botones; «Empieza a estudiar» lleva a la alfa cerrada (/alfa)."
         }
+      },
+      "sonidos": {
+        "title": "Sonidos",
+        "summary": "Ves el pinyin y eliges el hanzi, o ves el hanzi y eliges cómo suena. Las opciones se parecen a propósito: el mismo sonido con otro tono va primero.",
+        "history": {
+          "start": "Primer piloto: alterna «¿Qué hanzi es?» y «¿Cómo suena?» con 4 opciones sacadas de la propia práctica, ordenadas por parecido de sonido. Suena con la voz de Azure. Usa la lección de ejemplo y no guarda nada. Se sacó de Practicar para afinarlo antes de dárselo al alumno."
+        }
       }
     },
     "frasesStep1": "Abre la clase de ejemplo y gira la tarjeta (Espacio).",

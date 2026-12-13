@@ -2185,3 +2185,11 @@ parte feo dentro de una cápsula). Pendiente en `CardBack` (`dense`); sin tocar 
 - **Riesgo:** en 水 o 书, cuya nota es baja aun bien dichas, la regla no ayuda. Y con dos intentos un alumno que dice otra sílaba parecida podría sacar 75 dos veces: vigilar en el log.
 - Sin captura: cambio de texto en una pantalla ya capturada; comprobado leyendo la página.
 - **Confirmado con la voz de Ever (producción, 2026-12-13).** 8 intentos en el log (el resto ya no estaba: el plan gratuito de Vercel guarda poco). 四→«是» con 97 y luego 85: lectura dudosa y luego «Encajó · Azure dudó» (Ever lo vio en pantalla). 卖→«来» con 25: se rajó, como debía (otra sílaba de verdad; la regla no regala nada). 买, 书, 谢谢, 朋友 y 不好意思 encajaron a la primera (77–100). Costo: ~2 s facturados por intento, también en palabras de una sílaba (pendiente en el brief).
+
+## 2026-12-13 — «Sonidos» pasa al laboratorio (/lab/sonidos)
+
+- Pedido de Ever: al probarlo vio que aún no está como lo quiere; que vaya a lab y se despliegue. Antes notó que sonaba la voz del navegador: la rama había salido de `master` antes del audio de Azure.
+- Cambio: se integró `master` en la rama (`speakChinese` ya pide el mp3 de Xiaoxiao; conflicto en `exercise-tiles.tsx`, que `master` borró con el inicio nuevo). Sonidos sale de Practicar del alumno (fuera de la dimensión Fonética, de `EXERCISE_IDS` y de la página del estudiante) y queda como piloto en `/lab/sonidos` con la lección de ejemplo de la base (o la del banco de pruebas si falla), sin guardar nada. El juego (`src/lib/sounds.ts`, `sounds-game.tsx`) no cambia.
+- Verificado: `tsc`, `eslint`, 283 pruebas unitarias y `npm run build`. En el navegador: la página carga con la franja de laboratorio y 10 palabras, sin errores de consola; está en el índice de `/lab`; «Oír la palabra» pidió `audio/azure/zh-CN-XiaoxiaoNeural/….mp3` a Supabase.
+- Capturas: `bitacora-capturas/2026-12-13/03-lab-sonidos-piloto.png`.
+- Pendiente: que Ever diga qué le falta para darlo al alumno.
