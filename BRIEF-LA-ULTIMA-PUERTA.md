@@ -283,6 +283,13 @@ El piloto funciona, pero necesita mejoras. Lo medido está en `BITACORA.md` (ent
 - **Frases cortas solo en avanzado** (propuesta aceptada por Ever, sin programar). Ejemplos: 我买茶 «compro té», 我去图书馆 «voy a la biblioteca». Avanzado deja de ser solo «severidad del tono» y pasa a ser también «más hanzi».
   - **Por qué:** es más difícil de verdad, no solo más estricto. Con contexto Azure se confunde menos (no cae en la palabra frecuente, como en 四→是). Además se practica lo que se dice en la calle.
   - **Mazo mixto:** en avanzado, la mitad de las tablillas son frases de 3 a 5 hanzi, armadas con palabras que ya salieron en la misma partida (la frase premia lo aprendido, no es un salto al vacío).
+  - **Un tono de margen por frase** (aceptado por Ever). Un tono mal en una frase de 4 sílabas no debe rajar: sería castigo, no reto.
+    - **Palabras sueltas:** como hoy en avanzado. Si falla el tono, se raja.
+    - **Frase con un solo tono mal:** encaja como «casi», con la sílaba marcada. No cuenta para la ronda perfecta.
+    - **Frase con dos tonos mal o más:** se raja.
+    - **Frase con otra sílaba** (otra palabra, no otro tono): se raja.
+    - **Por qué no relajarlo del todo:** «más largo pero más blando» le quitaría el sentido a elegir avanzado. Con un tono de margen, quien domina los tonos sigue sacando la ronda perfecta y quien falla uno avanza y ve dónde.
+    - **Comprobar antes:** que Azure diga con fiabilidad *qué* sílaba tuvo el tono mal dentro de una frase. Va en la prueba de las 5 o 6 frases con Xiaoxiao.
   - **Sílaba fallada visible:** en una frase hay 3 a 5 tonos que pueden fallar. Al rajarse, la puerta muestra qué sílaba falló (la evaluación con referencia trae la nota por sílaba).
   - **Cambios de tono marcados:** el 3.º tono que cambia (你好 → «ní hǎo») y 一/不 se escriben como se dicen, igual que en el resto del contenido.
   - **Más margen de silencio:** hoy el micrófono corta tras 1 s de silencio, y una pausa a mitad de frase la mandaría incompleta. En frases, más margen (calibrar con voz real).
