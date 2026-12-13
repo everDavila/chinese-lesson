@@ -47,7 +47,7 @@ import "./last-door.css";
 
 type Screen = "intro" | "turn" | "win" | "lose" | "summary";
 type Phase = "advancing" | "listening" | "checking" | "hearing" | "doubtful" | "result" | "paused";
-type Verdict = "fit" | "casi" | "returned" | "crack" | "break" | "timeout-crack" | "timeout-break";
+type Verdict = "fit" | "casi" | "trusted" | "returned" | "crack" | "break" | "timeout-crack" | "timeout-break";
 type Last = { expected: string; heard: string; readings: string; attempt: Attempt; accuracy: number | null; ms: number; source: string };
 
 const AUTO_NEXT_MS = 2500;
@@ -93,6 +93,11 @@ function useReducedMotion() {
 const VERDICTS: Record<Verdict, { mark: string; title: string; note: (w: Word, mode: ToneMode) => string }> = {
   fit: { mark: "✓", title: "¡Encajó!", note: () => "" },
   casi: { mark: "≈", title: "Encajó raspando", note: (w, m) => `Ojo con el tono: ${w.pinyin}.${m === "intermedio" ? " No cuenta para la ronda perfecta." : ""}` },
+  trusted: {
+    mark: "✓",
+    title: "Encajó · Azure dudó",
+    note: (_w, m) => `Azure no te entendió dos veces, pero tu pronunciación aprobó las dos.${m === "principiante" ? "" : " No cuenta para la ronda perfecta."}`,
+  },
   returned: { mark: "✓", title: "Esta vez sí", note: () => "La tablilla rajada encajó: la recordaste." },
   crack: { mark: "✕", title: "Se rajó", note: () => "Vuelve al final del mazo. Si vuelve a fallar, se rompe." },
   "timeout-crack": { mark: "✕", title: "Se acabó el tiempo", note: () => "La tablilla se rajó y vuelve al final del mazo." },
@@ -255,16 +260,18 @@ export function LastDoorLab() {
       setDoubtfulUsed(true);
       setPhase("doubtful");
     } else if (kind === "fit" || kind === "casi") succeedTablet(kind === "casi", info);
+    // Azure dudó dos veces: en principiante encaja limpio; en los otros modos, como «casi».
+    else if (kind === "trusted") succeedTablet(live.current.mode !== "principiante", info, true);
     else failTablet(false, info.heard);
   }
 
-  function succeedTablet(casi: boolean, info: { scores?: Scores; heard?: string }) {
+  function succeedTablet(casi: boolean, info: { scores?: Scores; heard?: string }, trusted = false) {
     const s = live.current;
     const r = succeed(s.game, { casi, wildcard: s.wildcardHere, scores: info.scores, heard: info.heard });
     const token = turn.current;
     playDoorSound("clac");
     setGame(r.game);
-    setVerdict(r.returning ? "returned" : casi ? "casi" : "fit");
+    setVerdict(r.returning ? "returned" : trusted ? "trusted" : casi ? "casi" : "fit");
     setTabFx("fit");
     setPhase("result");
     later(() => {
@@ -410,7 +417,7 @@ export function LastDoorLab() {
     later(() => turn.current === token && setPhase("checking"), 700);
     later(() => {
       if (turn.current !== token) return;
-      const k = kind === "doubtful" && live.current.doubtfulUsed ? "wrong" : kind === "casi" && live.current.mode === "avanzado" ? "wrong" : kind;
+      const k = kind === "doubtful" && live.current.doubtfulUsed ? "trusted" : kind === "casi" && live.current.mode === "avanzado" ? "wrong" : kind;
       setLast({ expected: currentWord(live.current.game)?.hanzi ?? "", heard: "(simulado)", readings: "—", attempt: k, accuracy: null, ms: 0, source: "simulación" });
       resolve(k);
     }, 1500);
@@ -605,7 +612,7 @@ export function LastDoorLab() {
             {phase === "doubtful" && (
               <div className="flex flex-col gap-2 pt-1.5">
                 <h2 className="font-display text-[22px] font-semibold">No te entendí bien</h2>
-                <p className="text-sm text-[#D9CDB8]">Repite: la tablilla no se raja. Pasa una vez por tablilla.</p>
+                <p className="text-sm text-[#D9CDB8]">Repite: la tablilla no se raja. Si tu pronunciación vuelve a aprobar, encaja.</p>
                 <button
                   className="ld-primary"
                   onClick={() => {
@@ -1075,7 +1082,7 @@ function PilotPanel(props: {
     ["fit", "Lo digo bien"],
     ["casi", "Solo falla el tono"],
     ["wrong", "Digo otra palabra"],
-    ["doubtful", "Lectura dudosa"],
+    ["doubtful", props.doubtfulUsed ? "Dudosa otra vez (encaja)" : "Lectura dudosa"],
     ["noise", "Ruido (no es voz)"],
     ["silence", "Me quedo callado"],
   ];
@@ -1100,7 +1107,7 @@ function PilotPanel(props: {
               <button
                 key={k}
                 onClick={() => props.onSimulate(k)}
-                disabled={!props.canSimulate || (k === "doubtful" && props.doubtfulUsed)}
+                disabled={!props.canSimulate}
                 className="min-h-9 rounded-md border px-2 text-xs disabled:opacity-40"
               >
                 {label}

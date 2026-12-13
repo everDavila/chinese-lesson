@@ -48,9 +48,10 @@ export const TONE_MODES: readonly { id: ToneMode; label: string; description: st
 
 /**
  * fit: encaja · casi: solo falló el tono y el modo lo deja pasar · wrong: se raja (o se rompe) ·
- * doubtful: repetir sin rajar · noise: Azure no oyó voz (no cuenta).
+ * doubtful: repetir sin rajar · trusted: segunda vez que la referencia aprueba lo que el libre no
+ * entendió: encaja («Azure dudó») · noise: Azure no oyó voz (no cuenta).
  */
-export type Attempt = "fit" | "casi" | "wrong" | "doubtful" | "noise";
+export type Attempt = "fit" | "casi" | "trusted" | "wrong" | "doubtful" | "noise";
 
 export type AzureReading = { recognition: Recognition; match: HeardMatch | null; assessment: Assessment };
 
@@ -61,16 +62,22 @@ function syllablesPass(a: Assessment, threshold: number): boolean {
 }
 
 /**
- * Decide el reconocimiento libre comparado por pinyin (`matchHeard`). La lectura dudosa solo se
- * concede si Azure oyó OTRA sílaba (no solo otro tono) y, a la vez, la evaluación con referencia
- * aprobó todas las sílabas: es el caso 水→谁. Una vez por tablilla.
+ * Decide el reconocimiento libre comparado por pinyin (`matchHeard`). Si Azure oyó OTRA sílaba (no
+ * solo otro tono), o lo escribió en otro idioma («My» por 卖), pero la evaluación con referencia
+ * aprobó todas las sílabas: la primera vez es lectura dudosa (repetir sin rajar); la segunda, encaja
+ * («trusted»). Medido el 2026-12-12 con la voz de Xiaoxiao: la referencia sí separa sílabas y tonos
+ * (是 contra 四: 40; 买 contra 卖: 38; bien dichas, 96-98), mientras que el libre tira a la palabra
+ * más frecuente (四→是). Dos aprobados seguidos pesan más que lo que escribió el libre.
  */
 export function classifyAttempt(r: AzureReading, mode: ToneMode, doubtfulUsed: boolean, expected?: string, threshold = DOUBTFUL_THRESHOLD): Attempt {
   if (r.recognition.status !== "ok" || !r.match) return "noise";
   if (r.match.ok) return "fit";
-  if (expected && unusableHearing(r.recognition.heard, expected)) return "noise";
-  if (r.match.toneOnly) return mode === "avanzado" ? "wrong" : "casi";
-  if (!doubtfulUsed && syllablesPass(r.assessment, threshold)) return "doubtful";
+  const passed = syllablesPass(r.assessment, threshold);
+  const why = expected ? unusableHearing(r.recognition.heard, expected) : null;
+  // Muletillas y otras voces no son respuesta; otro idioma sí, si la referencia lo aprueba.
+  if (why && !(why === "foreign" && passed)) return "noise";
+  if (!why && r.match.toneOnly) return mode === "avanzado" ? "wrong" : "casi";
+  if (passed) return doubtfulUsed ? "trusted" : "doubtful";
   return "wrong";
 }
 

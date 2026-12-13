@@ -95,8 +95,27 @@ test("muletillas, otro idioma y capturas contaminadas no son respuesta (casos de
 test("lectura dudosa: otra sílaba pero la referencia aprobó todo, una sola vez", () => {
   // Otra sílaba para el libre (卖 por 书), pero la evaluación con referencia pasó.
   assert.equal(classifyAttempt(reading("卖", "书", 90), "avanzado", false), "doubtful");
-  assert.equal(classifyAttempt(reading("卖", "书", 90), "avanzado", true), "wrong");
   assert.equal(classifyAttempt(reading("卖", "书", 60), "principiante", false), "wrong");
+});
+
+test("dos aprobados seguidos de la referencia encajan aunque el libre oyera otra cosa (log: 四→是 77 y 81)", () => {
+  // Primer intento: lectura dudosa. Segundo con la referencia otra vez ≥ 75: encaja.
+  assert.equal(classifyAttempt(reading("是", "四", 77), "avanzado", false, "四"), "doubtful");
+  assert.equal(classifyAttempt(reading("是", "四", 81), "avanzado", true, "四"), "trusted");
+  assert.equal(classifyAttempt(reading("卖", "书", 90), "principiante", true), "trusted");
+  // Si la referencia no aprueba, se raja como siempre.
+  assert.equal(classifyAttempt(reading("是", "四", 74), "avanzado", true, "四"), "wrong");
+  assert.equal(classifyAttempt(reading("是", "四", 40), "principiante", false, "四"), "wrong");
+});
+
+test("otro idioma con la referencia aprobada cuenta como lectura dudosa (log: 卖→«My» 86 y 79)", () => {
+  assert.equal(classifyAttempt(reading("My，uh。", "卖", 86), "principiante", false, "卖"), "doubtful");
+  assert.equal(classifyAttempt(reading("My。", "卖", 79), "principiante", true, "卖"), "trusted");
+  // Sin aprobar, sigue siendo «no te escuché».
+  assert.equal(classifyAttempt(reading("My。", "卖", 60), "principiante", false, "卖"), "noise");
+  // Muletillas y otras voces nunca, aunque la nota salga alta.
+  assert.equal(classifyAttempt(reading("嗯。", "四", 90), "principiante", false, "四"), "noise");
+  assert.equal(classifyAttempt(reading("都是我们。", "图书馆", 90), "principiante", false, "图书馆"), "noise");
 });
 
 test("fallar raja y manda al final; fallar rajada rompe y no vuelve", () => {
