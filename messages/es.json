@@ -1322,7 +1322,45 @@
     "savedSentencesTitle": "Mis frases guardadas",
     "savedSentencesCount": "{n, plural, one {# frase guardada} other {# frases guardadas}}",
     "savedSentencesEmpty": "Guarda frases que quieras recordar.",
-    "title": "Saber más",
+    "title": "Lecturas",
+    "heroEyebrow": "Lecturas cortas, en español",
+    "heroTitle": "Cómo funciona el chino",
+    "heroQuote": "«Renshi empezó porque las palabras sueltas no me alcanzaban. Ahora quiere cubrir lo que el chino separa: oír un tono no es decirlo, y leer un carácter no es escribirlo.»",
+    "heroNote": "Las lecturas están en revisión con la profesora.",
+    "startHere": "Empieza aquí · {n} min",
+    "grid": {
+      "understand": "Entender",
+      "produce": "Producir",
+      "sound": "Sonido",
+      "writing": "Escritura",
+      "listen": "Escuchar",
+      "speak": "Hablar",
+      "read": "Leer",
+      "write": "Escribir",
+      "summary": "Cuadrícula: con sonido, escuchar (entender) y hablar (producir); con escritura, leer (entender) y escribir (producir)."
+    },
+    "dimension": {
+      "sound": {
+        "eyebrow": "Sonido · escuchar y hablar",
+        "title": "Cómo suena",
+        "hint": "Cómo se lee y cómo suena el mandarín."
+      },
+      "read": {
+        "eyebrow": "Escritura · leer",
+        "title": "Cómo se arman los caracteres",
+        "hint": "De dónde salen y qué reglas siguen, para reconocerlos."
+      },
+      "write": {
+        "eyebrow": "Escritura · escribir",
+        "title": "Cómo se escriben",
+        "hint": "El orden y la dirección de los trazos."
+      }
+    },
+    "missingTitle": "Conversar y traducir",
+    "missingText": "todavía no tienen lecturas. Llegarán cuando Renshi tenga algo honesto que decir sobre ellas.",
+    "inviteTitle": "¿Quieres practicar lo que lees?",
+    "inviteText": "Renshi está en alfa cerrada. Desde el celular, sin instalar nada.",
+    "inviteCta": "Solicitar acceso",
     "back": "Volver",
     "studentTitle": "Aprende",
     "collectionsTitle": "Colecciones",

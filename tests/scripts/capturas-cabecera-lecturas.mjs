@@ -15,7 +15,7 @@ for (const w of [360, 1440]) {
   await page.waitForTimeout(500);
   const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
   const link = await page.locator("header nav a").first().textContent();
-  await page.screenshot({ path: `${dir}/20-cabecera-${w}-${mode}.png` });
+  await page.screenshot({ path: `${dir}/30-cabecera-lecturas-${w}-${mode}.png` });
   report.push({ w, overflow, firstLink: link?.trim() });
   await page.close();
 }

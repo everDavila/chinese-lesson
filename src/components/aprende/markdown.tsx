@@ -1,8 +1,9 @@
 import type { ReactNode } from "react";
+import { DIMENSION_GRID_ES, DimensionGrid, darkPanel } from "./dimension-grid";
 import { StrokeIcon } from "./stroke-icons";
 
 // Renderizador mínimo del markdown de los capítulos: títulos, citas, tablas,
-// listas, párrafos y, en línea, negrita, cursiva, código y enlaces. Devuelve
+// listas, párrafos, la línea {{cuadricula-dimensiones}} (figura del Paso 0) y, en línea, negrita, cursiva, código y enlaces. Devuelve
 // elementos de React (nada de HTML crudo). Los tramos en chino llevan
 // lang="zh-Hans" y la fuente de hanzi.
 
@@ -59,6 +60,14 @@ export function Markdown({ source }: { source: string }) {
           {inline(quote.join(" "), k)}
         </blockquote>,
       );
+    } else if (l.trim() === "{{cuadricula-dimensiones}}") {
+      // La cuadrícula del Paso 0: en el celular una tabla se apilaba y perdía los dos ejes.
+      blocks.push(
+        <figure key={k} className={`${darkPanel} my-2 p-4 sm:p-5`}>
+          <DimensionGrid labels={DIMENSION_GRID_ES} notes={DIMENSION_GRID_ES.notes} />
+        </figure>,
+      );
+      i++;
     } else if (l.startsWith("|")) {
       const rows: string[] = [];
       while (lines[i]?.startsWith("|")) rows.push(lines[i++]);

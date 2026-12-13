@@ -1322,7 +1322,45 @@
     "savedSentencesTitle": "My saved sentences",
     "savedSentencesCount": "{n, plural, one {# saved sentence} other {# saved sentences}}",
     "savedSentencesEmpty": "Save sentences you want to remember.",
-    "title": "Learn more",
+    "title": "Readings",
+    "heroEyebrow": "Short readings, in Spanish",
+    "heroTitle": "How Chinese works",
+    "heroQuote": "“Renshi started because isolated words weren’t enough for me. Now it wants to cover what Chinese splits apart: hearing a tone is not saying it, and reading a character is not writing it.”",
+    "heroNote": "The readings are being reviewed by the teacher.",
+    "startHere": "Start here · {n} min",
+    "grid": {
+      "understand": "Understand",
+      "produce": "Produce",
+      "sound": "Sound",
+      "writing": "Writing",
+      "listen": "Listen",
+      "speak": "Speak",
+      "read": "Read",
+      "write": "Write",
+      "summary": "Grid: with sound, listening (understand) and speaking (produce); with writing, reading (understand) and writing (produce)."
+    },
+    "dimension": {
+      "sound": {
+        "eyebrow": "Sound · listen and speak",
+        "title": "How it sounds",
+        "hint": "How Mandarin is read and how it sounds."
+      },
+      "read": {
+        "eyebrow": "Writing · read",
+        "title": "How characters are built",
+        "hint": "Where they come from and the rules they follow, so you can recognize them."
+      },
+      "write": {
+        "eyebrow": "Writing · write",
+        "title": "How they are written",
+        "hint": "Stroke order and direction."
+      }
+    },
+    "missingTitle": "Conversation and translation",
+    "missingText": "have no readings yet. They will come when Renshi has something honest to say about them.",
+    "inviteTitle": "Want to practice what you read?",
+    "inviteText": "Renshi is in closed alpha. From your phone, nothing to install.",
+    "inviteCta": "Request access",
     "back": "Back",
     "studentTitle": "Learn",
     "collectionsTitle": "Collections",

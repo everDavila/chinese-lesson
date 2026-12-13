@@ -1322,7 +1322,45 @@
     "savedSentencesTitle": "我收藏的句子",
     "savedSentencesCount": "已收藏 {n} 个句子",
     "savedSentencesEmpty": "收藏你想记住的句子。",
-    "title": "了解更多",
+    "title": "阅读",
+    "heroEyebrow": "西班牙语短文",
+    "heroTitle": "汉语是怎么回事",
+    "heroQuote": "“Renshi 的起点是：单个的词对我来说不够。现在它想覆盖汉语分开的东西：听得出声调不等于说得出，认得字不等于写得出。”",
+    "heroNote": "这些短文正在由老师审阅。",
+    "startHere": "从这里开始 · {n} 分钟",
+    "grid": {
+      "understand": "理解",
+      "produce": "表达",
+      "sound": "声音",
+      "writing": "文字",
+      "listen": "听",
+      "speak": "说",
+      "read": "读",
+      "write": "写",
+      "summary": "表格：声音方面，听（理解）和说（表达）；文字方面，读（理解）和写（表达）。"
+    },
+    "dimension": {
+      "sound": {
+        "eyebrow": "声音 · 听和说",
+        "title": "怎么发音",
+        "hint": "普通话怎么读、怎么听。"
+      },
+      "read": {
+        "eyebrow": "文字 · 读",
+        "title": "汉字是怎么构成的",
+        "hint": "汉字从哪里来、遵循什么规则，帮助你认字。"
+      },
+      "write": {
+        "eyebrow": "文字 · 写",
+        "title": "怎么写",
+        "hint": "笔顺和笔画方向。"
+      }
+    },
+    "missingTitle": "对话和翻译",
+    "missingText": "还没有短文。等 Renshi 有真正可说的内容时再加。",
+    "inviteTitle": "想练习你读到的内容吗？",
+    "inviteText": "Renshi 处于封闭内测阶段。用手机即可，无需安装。",
+    "inviteCta": "申请使用",
     "back": "返回",
     "studentTitle": "学习",
     "collectionsTitle": "词集",

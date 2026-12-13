@@ -12,10 +12,9 @@ son dos memorias distintas**. Reconocer una palabra cuando la ves es mucho más 
 que recordarla cuando la necesitas. Por eso puedes entender una serie y no saber
 pedir un café.
 
-| | Entender | Producir |
-|---|---|---|
-| **Con sonido** | Escuchar | Hablar |
-| **Con escritura** | Leer | Escribir |
+{{cuadricula-dimensiones}}
+
+En chino, cada casilla trae su propia trampa. Se explican más abajo.
 
 A esas cuatro se suman dos más: **conversar**, que no es hablar y escuchar por
 separado sino las dos cosas a la vez y en tiempo real, y **traducir**, que es pasar
