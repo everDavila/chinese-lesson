@@ -120,6 +120,15 @@ escritorio es la misma columna centrada, no un rediseño.
   Practicar (pantalla funcional) que en Inicio (más emocional). Nunca
   compite con los caracteres chinos.
 - Practicar debe dejar **empezar a repasar sin hacer scroll**, también a 360×640.
+- **Ejercicios de Practicar: piezas comunes** (`src/components/student/practice/`).
+  Un ejercicio nuevo pone solo su pregunta, sus respuestas y el detalle del panel:
+  `usePracticeSession` (cola, la fallada vuelve una vez, registro), `PracticeHeader`
+  / `PracticeBody` / `PracticeFinished` / `PracticeEmpty` (carcasa), `AnswerOption`
+  (respuesta elegible) y `FeedbackPanel`. Acierto y fallo se pintan **solo** con
+  `ANSWER_TONE` (verde `rating-3`, ámbar `rating-2`, rojo `rating-1`); `destructive`
+  es para borrar, no para «fallaste». Excepción: texto pequeño en rojo sobre fondo
+  claro, donde `rating-1` no llega al contraste AA. Los juegos con arte propio
+  (La radio, La última puerta) no usan la carcasa.
 - Si va a empaquetarse como app Android: botón atrás que cierra modales antes
   de salir, y safe areas desde ya.
 

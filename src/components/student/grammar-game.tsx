@@ -2,24 +2,27 @@
 
 import { useRef, useState } from "react";
 import { recordSessionTime } from "@/actions/student";
-import { Button, buttonVariants } from "@/components/ui/button";
-import { Link } from "@/i18n/navigation";
+import { Button } from "@/components/ui/button";
 import { checkSentence, type CheckResult } from "@/lib/grammar-check";
 import type { GrammarItem } from "@/lib/grammar-practice";
 import { cn } from "@/lib/utils";
 import { FeedbackPanel } from "./feedback-panel";
 import { usePracticeClock } from "./use-practice-clock";
-import { ExitButton } from "./exit-button";
+import { ANSWER_TONE } from "./practice/answer-tone";
+import { PracticeBody, PracticeEmpty, PracticeFinished, PracticeFrame, PracticeHeader, nextLabel } from "./practice/practice-shell";
 
 // Ejercicio «Gramática»: se lee una consigna en español y se escribe la frase en
 // chino con el punto de gramática pedido (teclado pinyin). La revisión es
 // mínima: compara con las respuestas modelo y busca las piezas del patrón, así
 // que «usa la estructura» no es acierto ni fallo. No toca el repaso de
-// palabras; solo suma tiempo a la sesión. Texto en español mientras sea piloto.
+// palabras; solo suma tiempo a la sesión. Sin cola ni reintentos: avanza en
+// línea. La cabecera, el final y los colores vienen de practice/.
 
 type Verdict = Exclude<CheckResult["kind"], "empty" | "not-hanzi">;
 
 const PANEL = { match: "right", pattern: "neutral", avoid: "wrong", missing: "wrong", gave: "wrong" } as const;
+// Color del campo según el veredicto: igual que el panel (verde, ámbar, rojo).
+const FIELD = { match: "right", pattern: "partial", avoid: "wrong", missing: "wrong", gave: "wrong" } as const;
 const TITLE = {
   match: "¡Bien!",
   pattern: "Usa la estructura",
@@ -41,14 +44,7 @@ export function GrammarGame({ items, signedIn = false }: { items: GrammarItem[];
   const { touch, activeMs } = usePracticeClock(() => {});
 
   const item = items[index] as GrammarItem | undefined;
-  if (!item) {
-    return (
-      <main className="mx-auto flex w-full max-w-xl flex-1 flex-col items-center justify-center gap-4 px-4 py-16 text-center">
-        <h1 className="text-2xl font-semibold">No hay consignas</h1>
-        <Link href="/estudiante" className={cn(buttonVariants())}>Elegir otra práctica</Link>
-      </main>
-    );
-  }
+  if (!item) return <PracticeEmpty title="No hay consignas" />;
   const { point, prompt } = item;
   const count = items.length;
   const checked = verdict !== null;
@@ -99,37 +95,14 @@ export function GrammarGame({ items, signedIn = false }: { items: GrammarItem[];
   };
 
   if (finished) {
-    return (
-      <main className="mx-auto flex w-full max-w-xl flex-1 flex-col items-center justify-center gap-6 px-4 py-16 text-center">
-        <h1 className="text-3xl font-semibold">¡Listo!</h1>
-        <p className="text-muted-foreground">
-          {tally.match} de {count} coinciden con una respuesta modelo
-          {tally.pattern > 0 ? `, ${tally.pattern} usan la estructura` : ""}
-          {tally.wrong > 0 ? `, ${tally.wrong} para repasar` : ""}.
-        </p>
-        <div className="flex flex-wrap justify-center gap-3">
-          <Link href="/estudiante?ejercicio=gramatica&n=10" className={cn(buttonVariants())}>Otra ronda</Link>
-          <Link href="/estudiante" className={cn(buttonVariants({ variant: "outline" }))}>Elegir otra práctica</Link>
-          <Link href="/" className={cn(buttonVariants({ variant: "ghost" }))}>Volver al inicio</Link>
-        </div>
-      </main>
-    );
+    const summary = `${tally.match} de ${count} coinciden con una respuesta modelo${tally.pattern > 0 ? `, ${tally.pattern} usan la estructura` : ""}${tally.wrong > 0 ? `, ${tally.wrong} para repasar` : ""}.`;
+    return <PracticeFinished summary={summary} primary={{ href: "/estudiante?ejercicio=gramatica&n=10", label: "Otra ronda" }} />;
   }
 
   return (
-    <div className="flex min-h-0 flex-1 flex-col">
-      <header className="flex items-center gap-2 px-4 py-3 sm:px-6">
-        <ExitButton answered={index > 0} />
-        <div className="flex min-w-0 flex-1 flex-col gap-1">
-          <p className="truncate text-center text-sm text-muted-foreground">Gramática · HSK 1</p>
-          <div className="h-1.5 overflow-hidden rounded-full bg-border" role="progressbar" aria-label="Avance de la práctica" aria-valuemin={0} aria-valuemax={count} aria-valuenow={index + 1}>
-            <div className="h-full bg-primary transition-[width]" style={{ width: `${((index + 1) / count) * 100}%` }} />
-          </div>
-        </div>
-        <span className="text-sm tabular-nums text-muted-foreground">{index + 1} / {count}</span>
-      </header>
-      <main className="mx-auto flex w-full max-w-2xl flex-1 flex-col gap-5 overflow-y-auto px-4 pb-4 sm:px-6">
-        <h1 className="text-lg font-medium">Arma la frase en chino</h1>
+    <PracticeFrame>
+      <PracticeHeader title="Gramática · HSK 1" index={index} count={count} />
+      <PracticeBody prompt="Arma la frase en chino" retry={false} className="gap-5">
         <div className="rounded-xl border border-border bg-card px-4 py-6">
           <p className="text-sm text-muted-foreground">
             {point.title}
@@ -164,9 +137,7 @@ export function GrammarGame({ items, signedIn = false }: { items: GrammarItem[];
             className={cn(
               "min-h-14 w-full rounded-xl border-2 bg-card px-4 text-center font-hanzi text-2xl focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-ring/50",
               !checked && "border-input",
-              verdict === "match" && "border-rating-3 bg-rating-3/10",
-              verdict === "pattern" && "border-rating-2 bg-rating-2/10",
-              (verdict === "avoid" || verdict === "missing" || verdict === "gave") && "border-destructive bg-destructive/10",
+              checked && ANSWER_TONE[FIELD[verdict]].surface,
             )}
           />
           {warn && <p role="alert" className="text-center text-sm text-destructive">Escríbela en caracteres: en el celular, con el teclado de chino pinyin.</p>}
@@ -177,9 +148,9 @@ export function GrammarGame({ items, signedIn = false }: { items: GrammarItem[];
             </div>
           )}
         </form>
-      </main>
+      </PracticeBody>
       {checked && (
-        <FeedbackPanel result={PANEL[verdict]} title={TITLE[verdict]} actionLabel={index === count - 1 ? "Terminar" : "Siguiente"} onAction={next}>
+        <FeedbackPanel result={PANEL[verdict]} title={TITLE[verdict]} actionLabel={nextLabel(index === count - 1)} onAction={next}>
           {detail && <p className="text-sm">{detail}</p>}
           {verdict === "pattern" && <p className="text-sm">No coincide con las respuestas que tengo, pero puede estar bien. Compárala con el modelo.</p>}
           <p className="mt-1 text-sm text-muted-foreground">{prompt.answers.length > 1 ? "Respuestas modelo" : "Respuesta modelo"}</p>
@@ -193,6 +164,6 @@ export function GrammarGame({ items, signedIn = false }: { items: GrammarItem[];
           </p>
         </FeedbackPanel>
       )}
-    </div>
+    </PracticeFrame>
   );
 }

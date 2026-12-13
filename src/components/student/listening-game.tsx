@@ -12,7 +12,7 @@ import { muteStore } from "./ficha-estudio";
 import { prefsStore } from "./student-store";
 import { ToneText } from "./tone-text";
 import { AnswerOption, answerState } from "./practice/answer-option";
-import { AnswerList, PracticeBody, PracticeEmpty, PracticeFinished, PracticeFrame, PracticeHeader, nextLabel } from "./practice/practice-shell";
+import { AnswerList, PracticeBody, PracticeEmpty, MissedWords, PracticeFinished, PracticeFrame, firstTrySummary, PracticeHeader, nextLabel } from "./practice/practice-shell";
 import { usePracticeSession } from "./practice/use-practice-session";
 
 // Ejercicio «Escuchar»: suena una palabra y se elige su hanzi entre tres. Se
@@ -47,7 +47,7 @@ export function ListeningGame({ lesson, signedIn = false }: { lesson: Lesson; si
   }, [question, muted, finished]);
 
   if (!question) return <PracticeEmpty reason="Escuchar necesita varias palabras que suenen diferente para ofrecer opciones. Elige otra fuente." />;
-  if (finished) return <PracticeFinished total={session.total} misses={session.firstMisses} verb="oírlas" />;
+  if (finished) return <PracticeFinished xiaomo summary={firstTrySummary({ total: session.total, missed: session.firstMisses.length, verb: "oírlas" })}><MissedWords misses={session.firstMisses} /></PracticeFinished>;
 
   const { card, options } = question;
   const checked = chosen !== null;

@@ -5,6 +5,7 @@ import type HanziWriter from "hanzi-writer";
 import { Check, Eye } from "lucide-react";
 import { CalligraphyGrid } from "@/components/hanzi/calligraphy-grid";
 import { cn } from "@/lib/utils";
+import { ANSWER_TONE } from "./practice/answer-tone";
 import { limitFor, type AttemptChar, type WriteConfig } from "@/lib/write-stats";
 
 // Práctica de trazos de una palabra: una casilla por carácter, con el modo
@@ -256,7 +257,7 @@ export function StrokeCells({ chars, guide, onProgress, lockHint = false, config
             )}
             <div ref={(el) => void (targets.current[i] = el)} className="absolute inset-0" aria-label={`Casilla ${i + 1}: ${char}`} />
             {done[i] && !shown[i] && (
-              <span className="absolute top-2 right-2 flex size-6 items-center justify-center rounded-full bg-rating-3 text-black">
+              <span className={cn("absolute top-2 right-2 flex size-6 items-center justify-center rounded-full", ANSWER_TONE.right.solid)}>
                 <Check className="size-4" aria-hidden />
               </span>
             )}

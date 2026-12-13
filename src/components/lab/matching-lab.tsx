@@ -5,6 +5,7 @@ import { Check, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { bankOrder, grade, pickBatch, place, remaining, type MatchWord } from "@/lib/matching";
 import { cn } from "@/lib/utils";
+import { ANSWER_TONE } from "@/components/student/practice/answer-tone";
 
 // Piloto: emparejar hanzi con pinyin. En cada página se arrastra (o se toca)
 // cada ficha de hanzi al hueco de su pinyin y se corrige al pulsar «Enviar».
@@ -196,8 +197,8 @@ export function MatchingLab({ words }: { words: MatchWord[] }) {
                 className={cn(
                   "flex min-h-14 flex-1 items-center justify-center rounded-xl border-2 border-dashed border-border",
                   selected && !page.sent && "border-primary",
-                  ok === true && "border-solid border-green-600 bg-green-50 dark:bg-green-950",
-                  ok === false && "border-solid border-red-600 bg-red-50 dark:bg-red-950",
+                  ok === true && cn("border-solid", ANSWER_TONE.right.surface),
+                  ok === false && cn("border-solid", ANSWER_TONE.wrong.surface),
                 )}
               >
                 {placed ? chip(placed) : <span className="text-sm text-muted-foreground">{selected && !page.sent ? "Soltar aquí" : ""}</span>}
@@ -205,13 +206,13 @@ export function MatchingLab({ words }: { words: MatchWord[] }) {
               <span className="flex w-24 shrink-0 items-center gap-1 whitespace-nowrap text-sm" aria-live="polite">
                 {ok === true && (
                   <>
-                    <Check className="size-5 text-green-600" aria-hidden />
+                    <Check className={cn("size-5", ANSWER_TONE.right.text)} aria-hidden />
                     <span className="sr-only">Bien</span>
                   </>
                 )}
                 {ok === false && (
                   <>
-                    <X className="size-5 text-red-600" aria-hidden />
+                    <X className={cn("size-5", ANSWER_TONE.wrong.text)} aria-hidden />
                     <span lang="zh-Hans" className="font-hanzi text-lg" title="Respuesta correcta">{w.hanzi}</span>
                   </>
                 )}

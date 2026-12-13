@@ -14,7 +14,7 @@ import { ToneCurve } from "./tone-curves";
 import { TONE_COLOR, ToneText } from "./tone-text";
 import { AnswerOption, answerState } from "./practice/answer-option";
 import { ANSWER_TONE } from "./practice/answer-tone";
-import { PracticeBody, PracticeEmpty, PracticeFinished, PracticeFrame, PracticeHeader, RetryHint } from "./practice/practice-shell";
+import { PracticeBody, PracticeEmpty, MissedWords, PracticeFinished, PracticeFrame, firstTrySummary, PracticeHeader, RetryHint } from "./practice/practice-shell";
 import { usePracticeSession } from "./practice/use-practice-session";
 
 // Ejercicio «Tonos»: se oye la palabra (con su significado como pista) y se
@@ -65,7 +65,14 @@ export function TonePractice({ lesson, signedIn = false }: { lesson: Lesson; sig
     );
   }
   if (finished) {
-    return <PracticeFinished total={session.total} misses={session.firstMisses} verb="oírlas" qualifier="con todos los tonos bien a la primera" cards={false} />;
+    return (
+      <PracticeFinished xiaomo
+        summary={firstTrySummary({ total: session.total, missed: session.firstMisses.length, verb: "oírlas", qualifier: "con todos los tonos bien a la primera" })}
+        primary={null}
+      >
+        <MissedWords misses={session.firstMisses} />
+      </PracticeFinished>
+    );
   }
 
   const checked = index in done;

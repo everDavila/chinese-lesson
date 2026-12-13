@@ -2,9 +2,7 @@
 
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Check } from "lucide-react";
-import { XiaomoMoment } from "@/components/mascot/XiaomoMoment";
-import { Button, buttonVariants } from "@/components/ui/button";
-import { Link } from "@/i18n/navigation";
+import { Button } from "@/components/ui/button";
 import type { Lesson } from "@/lib/lesson-types";
 import { enqueueEvent, enqueueStudied } from "@/lib/outbox";
 import { buildRounds, layoutRound, seedFrom, seededRng, tap, type PairCard, type Pick } from "@/lib/pairing";
@@ -14,14 +12,16 @@ import { FeedbackPanel } from "./feedback-panel";
 import { muteStore } from "./ficha-estudio";
 import { ToneText } from "./tone-text";
 import { clock, usePracticeClock } from "./use-practice-clock";
-import { ExitButton } from "./exit-button";
+import { ANSWER_TONE } from "./practice/answer-tone";
+import { PracticeEmpty, PracticeFinished, PracticeFrame, PracticeHeader } from "./practice/practice-shell";
 
 // Ejercicio «Emparejar»: rondas de cinco palabras; une cada hanzi con su
 // significado (toca uno y luego el otro, en cualquier orden). Es reconocimiento
 // con apoyo visual, más fácil que la tarjeta, así que NO sube el intervalo de
 // repaso: acertar a la primera solo marca la palabra como vista (si era nueva)
-// y suma tiempo a la sesión; fallar la deja frágil, como en la tarjeta. Texto en
-// español mientras sea piloto, como los otros ejercicios.
+// y suma tiempo a la sesión; fallar la deja frágil, como en la tarjeta. Va por
+// rondas, no por preguntas, así que lleva su propio recorrido; la cabecera, el
+// final y los colores vienen de practice/.
 
 const tile =
   "flex min-h-16 w-full items-center justify-center rounded-xl border-2 px-3 py-2 text-center transition-colors focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-ring/50";
@@ -66,15 +66,7 @@ export function PairingGame({ lesson, signedIn = false }: { lesson: Lesson; sign
     roundHeader.current?.focus({ preventScroll: true });
   }, [roundIndex]);
 
-  if (rounds.length === 0) {
-    return (
-      <main className="mx-auto flex w-full max-w-xl flex-1 flex-col items-center justify-center gap-4 px-4 py-16 text-center">
-        <h1 className="text-2xl font-semibold">Faltan palabras distintas</h1>
-        <p className="text-muted-foreground">Emparejar necesita al menos dos palabras con significados distintos. Elige otra fuente.</p>
-        <Link href="/estudiante" className={cn(buttonVariants())}>Elegir otra práctica</Link>
-      </main>
-    );
-  }
+  if (rounds.length === 0) return <PracticeEmpty reason="Emparejar necesita al menos dos palabras con significados distintos. Elige otra fuente." />;
 
   const round = allRounds[roundIndex];
   const { left, right } = layouts[roundIndex];
@@ -157,7 +149,7 @@ export function PairingGame({ lesson, signedIn = false }: { lesson: Lesson; sign
   const state = (side: "left" | "right", card: PairCard) => {
     if (matched.has(card.id)) return "border-rating-3/40 bg-rating-3/10 text-muted-foreground";
     if (hint?.id === card.id && pick?.side !== side) return "border-dashed border-gold bg-gold/15";
-    if (wrongPair.some((tile) => tile.id === card.id && tile.side === side)) return "border-destructive bg-destructive/10";
+    if (wrongPair.some((tile) => tile.id === card.id && tile.side === side)) return ANSWER_TONE.wrong.surface;
     if (pick && pick.side === side && pick.id === card.id) return "border-foreground bg-muted";
     return "border-border bg-card hover:bg-muted";
   };
@@ -165,20 +157,9 @@ export function PairingGame({ lesson, signedIn = false }: { lesson: Lesson; sign
   if (finished) {
     const slips = cards.filter((c) => mistakes[c.id]);
     return (
-      <main className="mx-auto flex w-full max-w-xl flex-1 flex-col items-center justify-center gap-6 px-4 py-16 text-center">
-        <XiaomoMoment event="practice.complete" size={128} />
-        <h1 className="text-3xl font-semibold">¡Listo!</h1>
-        <p className="text-muted-foreground">
-          {firstTry} de {total} a la primera.
-          {slips.length > 0 ? " Las que fallaste vuelven pronto a tu repaso." : " Ninguna falló."}
-        </p>
+      <PracticeFinished xiaomo summary={`${firstTry} de ${total} a la primera.${slips.length > 0 ? " Las que fallaste vuelven pronto a tu repaso." : " Ninguna falló."}`}>
         {slips.length > 0 && <p lang="zh-Hans" className="font-hanzi text-3xl tracking-wider">{slips.slice(0, 8).map((c) => c.hanzi).join(" ")}</p>}
-        <div className="flex flex-wrap justify-center gap-3">
-          <Link href="/estudiante?repaso=1&ejercicio=tarjeta" className={cn(buttonVariants())}>Repasar con tarjetas</Link>
-          <Link href="/estudiante" className={cn(buttonVariants({ variant: "outline" }))}>Elegir otra práctica</Link>
-          <Link href="/" className={cn(buttonVariants({ variant: "ghost" }))}>Volver al inicio</Link>
-        </div>
-      </main>
+      </PracticeFinished>
     );
   }
 
@@ -210,18 +191,17 @@ export function PairingGame({ lesson, signedIn = false }: { lesson: Lesson; sign
   );
 
   return (
-    <div className="flex min-h-0 flex-1 flex-col">
-      <header ref={roundHeader} tabIndex={-1} aria-label={`Ronda ${roundIndex + 1} de ${allRounds.length}`} className="flex scroll-mt-16 items-center gap-3 px-4 py-3 sm:px-6">
-        <ExitButton answered={roundIndex > 0} />
-        <div className="flex min-w-0 flex-1 flex-col gap-1">
-          <p className="line-clamp-2 text-center text-sm leading-tight text-muted-foreground">{lesson.title}</p>
-          <div className="h-1.5 overflow-hidden rounded-full bg-border" role="progressbar" aria-label="Palabras emparejadas" aria-valuemin={0} aria-valuemax={total} aria-valuenow={cards.filter((c) => matched.has(c.id)).length}>
-            <div className="h-full bg-primary transition-[width]" style={{ width: `${(cards.filter((c) => matched.has(c.id)).length / total) * 100}%` }} />
-          </div>
-        </div>
-        <span className="text-sm tabular-nums text-muted-foreground">{roundIndex + 1} / {allRounds.length}</span>
+    <PracticeFrame>
+      <PracticeHeader
+        title={lesson.title}
+        index={roundIndex}
+        count={allRounds.length}
+        progress={{ value: cards.filter((c) => matched.has(c.id)).length, max: total, label: "Palabras emparejadas" }}
+        headerRef={roundHeader}
+        label={`Ronda ${roundIndex + 1} de ${allRounds.length}`}
+      >
         <Button variant={showPinyin ? "secondary" : "outline"} aria-pressed={showPinyin} onClick={() => setShowPinyin(!showPinyin)}>Pinyin</Button>
-      </header>
+      </PracticeHeader>
       <main className="mx-auto flex w-full max-w-2xl flex-1 flex-col gap-4 overflow-y-auto px-4 pb-4 sm:px-6">
         <h1 className="sr-only">Empareja cada palabra con su significado</h1>
         {!done && <p className={cn("text-sm", hint ? "font-medium text-foreground" : "text-muted-foreground")} aria-live="polite">
@@ -267,6 +247,6 @@ export function PairingGame({ lesson, signedIn = false }: { lesson: Lesson; sign
           </div>
         </div>
       )}
-    </div>
+    </PracticeFrame>
   );
 }

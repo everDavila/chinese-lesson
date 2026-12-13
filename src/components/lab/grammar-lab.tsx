@@ -4,6 +4,7 @@ import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { checkSentence, type CheckResult, type GrammarPrompt } from "@/lib/grammar-check";
 import { cn } from "@/lib/utils";
+import { ANSWER_TONE } from "@/components/student/practice/answer-tone";
 import data from "../../../contenido/gramatica-hsk1-piloto.json";
 
 // Piloto (no enlazado): armar una frase con un punto de gramática de HSK 1.
@@ -24,13 +25,13 @@ type Point = {
 const points = data.points as Point[];
 const items = points.flatMap((point) => point.prompts.map((prompt) => ({ point, prompt })));
 
-// Mismos colores que la valoración de la clase: verde, amarillo, rojo.
+// Mismos colores que Practicar (practice/answer-tone.ts): verde, ámbar, rojo.
 const TONE: Record<Exclude<CheckResult["kind"], "empty">, string> = {
-  match: "border-rating-3 bg-rating-3/25",
-  pattern: "border-rating-2 bg-rating-2/25",
-  "not-hanzi": "border-rating-2 bg-rating-2/25",
-  avoid: "border-rating-1 bg-rating-1/25",
-  missing: "border-rating-1 bg-rating-1/25",
+  match: ANSWER_TONE.right.surface,
+  pattern: ANSWER_TONE.partial.surface,
+  "not-hanzi": ANSWER_TONE.partial.surface,
+  avoid: ANSWER_TONE.wrong.surface,
+  missing: ANSWER_TONE.wrong.surface,
 };
 
 function feedbackText(result: CheckResult): string {

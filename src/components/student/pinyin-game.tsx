@@ -11,7 +11,7 @@ import { FeedbackPanel } from "./feedback-panel";
 import { ToneText } from "./tone-text";
 import { HanziCells } from "@/components/hanzi/hanzi-cells";
 import { ANSWER_TONE } from "./practice/answer-tone";
-import { PracticeBody, PracticeEmpty, PracticeFinished, PracticeFrame, PracticeHeader, nextLabel } from "./practice/practice-shell";
+import { PracticeBody, PracticeEmpty, MissedWords, PracticeFinished, PracticeFrame, firstTrySummary, PracticeHeader, nextLabel } from "./practice/practice-shell";
 import { usePracticeSession } from "./practice/use-practice-session";
 
 // Ejercicio «Pinyin»: se ve la palabra (y su significado, por si hay homógrafos) y
@@ -39,7 +39,7 @@ export function PinyinGame({ lesson, signedIn = false }: { lesson: Lesson; signe
 
   const card = session.question;
   if (!card) return <PracticeEmpty title="No hay palabras con pinyin" reason="Estas palabras no tienen pinyin guardado. Elige otra fuente." />;
-  if (session.finished) return <PracticeFinished total={session.total} misses={session.firstMisses} />;
+  if (session.finished) return <PracticeFinished summary={firstTrySummary({ total: session.total, missed: session.firstMisses.length })}><MissedWords misses={session.firstMisses} /></PracticeFinished>;
 
   const checked = verdict !== null;
   const right = verdict === "right";

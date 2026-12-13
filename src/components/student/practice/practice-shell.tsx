@@ -21,21 +21,36 @@ export function PracticeHeader({
   title,
   index,
   count,
+  progress,
+  headerRef,
+  label,
   children,
 }: {
   title: string;
+  /** Posición actual (pregunta o ronda) y cuántas hay: el contador «3 / 10». */
   index: number;
   count: number;
+  /** Lo que mide la barra, si no es la posición (Parejas: palabras emparejadas). */
+  progress?: { value: number; max: number; label: string };
+  /** Para llevar el foco a la cabecera al cambiar de ronda. */
+  headerRef?: React.Ref<HTMLElement>;
+  label?: string;
   /** Botones propios del ejercicio (Pinyin, velocidad, audio…). */
   children?: React.ReactNode;
 }) {
+  const bar = progress ?? { value: index + 1, max: count, label: "Avance de la práctica" };
   return (
-    <header className="flex items-center gap-2 px-4 py-3 sm:px-6">
+    <header
+      ref={headerRef}
+      tabIndex={headerRef ? -1 : undefined}
+      aria-label={label}
+      className="flex scroll-mt-16 items-center gap-2 px-4 py-3 sm:px-6"
+    >
       <ExitButton answered={index > 0} />
       <div className="flex min-w-0 flex-1 flex-col gap-1">
         <p className="line-clamp-2 text-center text-sm leading-tight text-muted-foreground">{title}</p>
-        <div className="h-1.5 overflow-hidden rounded-full bg-border" role="progressbar" aria-label="Avance de la práctica" aria-valuemin={0} aria-valuemax={count} aria-valuenow={index + 1}>
-          <div className="h-full bg-primary transition-[width]" style={{ width: `${((index + 1) / count) * 100}%` }} />
+        <div className="h-1.5 overflow-hidden rounded-full bg-border" role="progressbar" aria-label={bar.label} aria-valuemin={0} aria-valuemax={bar.max} aria-valuenow={bar.value}>
+          <div className="h-full bg-primary transition-[width]" style={{ width: `${(bar.value / bar.max) * 100}%` }} />
         </div>
       </div>
       <span className="text-sm tabular-nums text-muted-foreground">{index + 1} / {count}</span>
@@ -53,15 +68,18 @@ export function PracticeBody({
   prompt,
   retry,
   promptHidden = false,
+  className,
   children,
 }: {
   prompt: string;
   retry: boolean;
   promptHidden?: boolean;
+  /** Solo el espaciado entre bloques, si el ejercicio lo necesita más junto. */
+  className?: string;
   children: React.ReactNode;
 }) {
   return (
-    <main className="mx-auto flex w-full max-w-2xl flex-1 flex-col gap-6 overflow-y-auto px-4 pb-4 sm:px-6">
+    <main className={cn("mx-auto flex w-full max-w-2xl flex-1 flex-col gap-6 overflow-y-auto px-4 pb-4 sm:px-6", className)}>
       <h1 className={promptHidden ? "sr-only" : "text-lg font-medium"}>{prompt}</h1>
       {retry && !promptHidden && <RetryHint className="-mt-4" />}
       {children}
@@ -81,48 +99,71 @@ export function AnswerList({ children }: { children: React.ReactNode }) {
 /** Texto del botón del panel de resultado. */
 export const nextLabel = (isLast: boolean) => (isLast ? "Terminar" : "Siguiente");
 
-type Miss = { id: string; hanzi: string; pinyin: string };
-
-export function PracticeFinished({
+/** Resumen habitual del final: «N de M a la primera. Estas conviene volver a verlas:». */
+export function firstTrySummary({
   total,
-  misses,
+  missed,
   verb = "verlas",
   qualifier = "a la primera",
-  cards = true,
 }: {
   total: number;
-  misses: readonly Miss[];
+  missed: number;
   /** «verlas» u «oírlas»: cómo conviene repasar lo fallado. */
   verb?: "verlas" | "oírlas";
-  /** Qué cuenta como acierto en el resumen («N de M a la primera»). */
+  /** Qué cuenta como acierto («con todos los tonos bien a la primera»). */
   qualifier?: string;
-  /** Ofrecer «Repasar con tarjetas» (no en Tonos: no mueve el repaso). */
-  cards?: boolean;
+}) {
+  return `${total - missed} de ${total} ${qualifier}.${missed > 0 ? ` Estas conviene volver a ${verb}:` : ""}`;
+}
+
+export const REVIEW_CARDS = { href: "/estudiante?repaso=1&ejercicio=tarjeta", label: "Repasar con tarjetas" } as const;
+
+/**
+ * Pantalla final: «¡Listo!», el resumen, lo fallado (children) y las salidas.
+ * `xiaomo` muestra `practice.complete` encima: solo en las pantallas del piloto de
+ * Xiaomo (AGENTS.md, «Piloto v0.9»: Escuchar, Parejas y Tonos entre las prácticas);
+ * sumarlo a otra es decisión de Ever, no de la carcasa.
+ * `primary` es la salida destacada (por defecto, repasar con tarjetas); null la quita
+ * y destaca «Elegir otra práctica» (Tonos: no mueve el repaso).
+ */
+export function PracticeFinished({
+  summary,
+  primary = REVIEW_CARDS,
+  xiaomo = false,
+  children,
+}: {
+  summary: string;
+  xiaomo?: boolean;
+  primary?: { href: string; label: string } | null;
+  children?: React.ReactNode;
 }) {
   return (
     <main className="mx-auto flex w-full max-w-xl flex-1 flex-col items-center justify-center gap-6 px-4 py-16 text-center">
-      <XiaomoMoment event="practice.complete" size={128} />
+      {xiaomo && <XiaomoMoment event="practice.complete" size={128} />}
       <h1 className="text-3xl font-semibold">¡Listo!</h1>
-      <p className="text-muted-foreground">
-        {total - misses.length} de {total} {qualifier}.
-        {misses.length > 0 ? ` Estas conviene volver a ${verb}:` : ""}
-      </p>
-      {misses.length > 0 && (
-        <ul className="flex flex-wrap justify-center gap-x-6 gap-y-2">
-          {misses.map((m) => (
-            <li key={m.id} className="flex flex-col items-center">
-              <span lang="zh-Hans" className="font-hanzi text-3xl">{m.hanzi}</span>
-              <ToneText pinyin={m.pinyin} colored className="text-sm" />
-            </li>
-          ))}
-        </ul>
-      )}
+      <p className="text-muted-foreground">{summary}</p>
+      {children}
       <div className="flex flex-wrap justify-center gap-3">
-        {cards && <Link href="/estudiante?repaso=1&ejercicio=tarjeta" className={cn(buttonVariants())}>Repasar con tarjetas</Link>}
-        <Link href="/estudiante" className={cn(buttonVariants({ variant: cards ? "outline" : "default" }))}>Elegir otra práctica</Link>
+        {primary && <Link href={primary.href} className={cn(buttonVariants())}>{primary.label}</Link>}
+        <Link href="/estudiante" className={cn(buttonVariants({ variant: primary ? "outline" : "default" }))}>Elegir otra práctica</Link>
         <Link href="/" className={cn(buttonVariants({ variant: "ghost" }))}>Volver al inicio</Link>
       </div>
     </main>
+  );
+}
+
+/** Palabras falladas a la primera, con su pinyin coloreado; nada si no hubo. */
+export function MissedWords({ misses }: { misses: readonly { id: string; hanzi: string; pinyin: string }[] }) {
+  if (misses.length === 0) return null;
+  return (
+    <ul className="flex flex-wrap justify-center gap-x-6 gap-y-2">
+      {misses.map((m) => (
+        <li key={m.id} className="flex flex-col items-center">
+          <span lang="zh-Hans" className="font-hanzi text-3xl">{m.hanzi}</span>
+          <ToneText pinyin={m.pinyin} colored className="text-sm" />
+        </li>
+      ))}
+    </ul>
   );
 }
 
@@ -133,14 +174,14 @@ export function PracticeEmpty({
   xiaomo = false,
 }: {
   title?: string;
-  reason: string;
+  reason?: string;
   xiaomo?: boolean;
 }) {
   return (
     <main className="mx-auto flex w-full max-w-xl flex-1 flex-col items-center justify-center gap-4 px-4 py-16 text-center">
       {xiaomo && <Xiaomo expression={EXPERIENCE_EVENTS["empty.student"].expression} size={96} />}
       <h1 className="text-2xl font-semibold">{title}</h1>
-      <p className="text-muted-foreground">{reason}</p>
+      {reason && <p className="text-muted-foreground">{reason}</p>}
       <Link href="/estudiante" className={cn(buttonVariants())}>Elegir otra práctica</Link>
     </main>
   );

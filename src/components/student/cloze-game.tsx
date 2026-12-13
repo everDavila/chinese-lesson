@@ -12,7 +12,7 @@ import { FeedbackPanel } from "./feedback-panel";
 import { ToneText } from "./tone-text";
 import { AnswerOption, answerState } from "./practice/answer-option";
 import { ANSWER_TONE } from "./practice/answer-tone";
-import { AnswerList, PracticeBody, PracticeEmpty, PracticeFinished, PracticeFrame, PracticeHeader, nextLabel } from "./practice/practice-shell";
+import { AnswerList, PracticeBody, PracticeEmpty, MissedWords, PracticeFinished, PracticeFrame, firstTrySummary, PracticeHeader, nextLabel } from "./practice/practice-shell";
 import { usePracticeSession } from "./practice/use-practice-session";
 
 // Ejercicio «Completar»: una frase de ejemplo con la palabra tapada; se elige
@@ -40,7 +40,7 @@ export function ClozeGame({ lesson, signedIn = false }: { lesson: Lesson; signed
 
   const { question } = session;
   if (!question) return <PracticeEmpty reason="Completar necesita palabras con una frase de ejemplo y varias distintas para ofrecer opciones. Elige otra fuente." />;
-  if (session.finished) return <PracticeFinished total={session.total} misses={session.firstMisses} />;
+  if (session.finished) return <PracticeFinished summary={firstTrySummary({ total: session.total, missed: session.firstMisses.length })}><MissedWords misses={session.firstMisses} /></PracticeFinished>;
 
   const { card, options } = question;
   const checked = chosen !== null;

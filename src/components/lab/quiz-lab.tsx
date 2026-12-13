@@ -9,6 +9,7 @@ import { studentLabels } from "@/lib/student-labels";
 import { buildRound, RULES, score, type QuizMode, type QuizQuestion, type QuizWord } from "@/lib/quiz";
 import { speakChinese } from "@/lib/speech";
 import { cn } from "@/lib/utils";
+import { ANSWER_TONE } from "@/components/student/practice/answer-tone";
 
 // Piloto: quiz mixto. Una misma ronda alterna «elegir entre 4» y «verdadero o
 // falso», como Kahoot. Individual y sin base: los puntos se calculan aquí, así
@@ -211,7 +212,7 @@ export function QuizLab({ words, terms }: { words: QuizWord[]; terms?: Record<st
           <div
             className={cn(
               "flex flex-col gap-1 rounded-lg border px-4 py-3",
-              last.ok ? "border-rating-3 bg-rating-3/25" : "border-rating-1 bg-rating-1/25",
+              ANSWER_TONE[last.ok ? "right" : "wrong"].surface,
             )}
           >
             <p className="font-medium">

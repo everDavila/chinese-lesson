@@ -112,7 +112,7 @@ sello 墨.
     Emparejar, Tonos, Pinyin, Ordenar, Completar y Elegir; «Casi: el tono» es `incorrect`): `happy`/`encouraging` 64 px, cooldown de 15 s; nunca con las autoevaluaciones.
     Estados vacíos: un solo `EmptyState` (`src/components/empty-state.tsx`; `role` alumno → `neutral`,
     docente → `explaining`, quietos, sin mensaje propio) y `Empty mascot` en el panel docente. Banco
-    de pruebas: `?p=cultura|vacio-alumno|vacio-docente` y los `FeedbackPanel` de `parejas|oir|tonos|pinyin|ordenar|completar|elegir` (los cuatro últimos con
+    de pruebas: `?p=cultura|vacio-alumno|vacio-docente` y los `FeedbackPanel` de `parejas|oir|tonos|pinyin|ordenar|completar|elegir|sonidos|gramatica` (`gramatica`: 5 consignas con semilla fija; los de ejemplo, con
     datos fijos de `src/lib/xiaomo-bench-sample.ts`, sin base de datos).
   - Otros motores: `npx playwright install firefox webkit` (una vez), luego
     `npm run test:xiaomo:webkit` / `:firefox`. WebKit pasa las 38. En esta máquina
