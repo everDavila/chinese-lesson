@@ -1,7 +1,7 @@
 "use client";
 
 import { useRef, useState } from "react";
-import { markStudied, recordPracticeEvent } from "@/actions/student";
+import { markStudied, recordPracticeEvent, recordSessionTime } from "@/actions/student";
 import { clock, usePracticeClock } from "../use-practice-clock";
 
 // Recorrido común de los ejercicios de Practicar con una respuesta por pregunta:
@@ -10,7 +10,8 @@ import { clock, usePracticeClock } from "../use-practice-clock";
 //
 // Registro (solo con sesión, a la primera y con sentido real, no los ids `n…` de
 // ejemplo): acertar marca la palabra como vista y suma tiempo, sin subir el intervalo
-// (es reconocimiento con apoyo); fallar la deja frágil.
+// (es reconocimiento con apoyo); fallar la deja frágil. Con `record: "time"` (Tonos:
+// el tono no es reconocer la palabra) solo suma tiempo a la sesión, en cada respuesta.
 //
 // El ejercicio solo dice qué pregunta es de qué palabra (`card`) y, al corregir,
 // si acertó (`answer(hit)`).
@@ -19,10 +20,12 @@ export function usePracticeSession<Q, C extends { id: string }>({
   initial,
   card,
   signedIn,
+  record = "word",
 }: {
   initial: readonly Q[];
   card: (question: Q) => C;
   signedIn: boolean;
+  record?: "word" | "time";
 }) {
   const [queue, setQueue] = useState<readonly Q[]>(initial);
   const [index, setIndex] = useState(0);
@@ -30,6 +33,7 @@ export function usePracticeSession<Q, C extends { id: string }>({
   const [finished, setFinished] = useState(false);
   const sessionId = useRef<string | null>(null);
   const startedAt = useRef(clock());
+  const saves = useRef<Promise<unknown>>(Promise.resolve());
   const { touch, activeMs } = usePracticeClock(() => {});
 
   const question = queue[index] as Q | undefined;
@@ -44,8 +48,14 @@ export function usePracticeSession<Q, C extends { id: string }>({
       setFirstMisses([...firstMisses, current]);
       setQueue([...queue, question]);
     }
-    if (!signedIn || isRetry || current.id.startsWith("n")) return;
+    if (!signedIn) return;
     sessionId.current ??= crypto.randomUUID();
+    if (record === "time") {
+      const input = { sessionId: sessionId.current, activeMs: activeMs() };
+      saves.current = saves.current.then(() => recordSessionTime(input)).catch(() => false);
+      return;
+    }
+    if (isRetry || current.id.startsWith("n")) return;
     if (hit) {
       void markStudied({ sessionId: sessionId.current, senseId: current.id, activeMs: activeMs() });
       return;
@@ -77,6 +87,12 @@ export function usePracticeSession<Q, C extends { id: string }>({
     return true;
   };
 
+  /** Vuelve a la pregunta anterior (para revisar lo ya corregido). */
+  const back = () => {
+    touch();
+    if (index > 0) setIndex(index - 1);
+  };
+
   return {
     question,
     index,
@@ -89,6 +105,7 @@ export function usePracticeSession<Q, C extends { id: string }>({
     firstMisses,
     answer,
     next,
+    back,
     touch,
   };
 }

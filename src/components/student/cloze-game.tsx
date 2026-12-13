@@ -1,10 +1,8 @@
 "use client";
 
-import { useMemo, useRef, useState } from "react";
+import { useMemo, useState } from "react";
 import { Volume2 } from "lucide-react";
-import { markStudied, recordPracticeEvent } from "@/actions/student";
-import { Button, buttonVariants } from "@/components/ui/button";
-import { Link } from "@/i18n/navigation";
+import { Button } from "@/components/ui/button";
 import type { Lesson } from "@/lib/lesson-types";
 import { buildQuestions, type ClozeCard, type ClozeQuestion } from "@/lib/cloze";
 import { seedFrom, seededRng } from "@/lib/pairing";
@@ -12,14 +10,15 @@ import { speakChinese } from "@/lib/speech";
 import { cn } from "@/lib/utils";
 import { FeedbackPanel } from "./feedback-panel";
 import { ToneText } from "./tone-text";
-import { clock, usePracticeClock } from "./use-practice-clock";
-import { ExitButton } from "./exit-button";
+import { AnswerOption, answerState } from "./practice/answer-option";
+import { ANSWER_TONE } from "./practice/answer-tone";
+import { AnswerList, PracticeBody, PracticeEmpty, PracticeFinished, PracticeFrame, PracticeHeader, nextLabel } from "./practice/practice-shell";
+import { usePracticeSession } from "./practice/use-practice-session";
 
 // Ejercicio «Completar»: una frase de ejemplo con la palabra tapada; se elige
-// cuál va en el hueco. Como Escuchar, es reconocimiento con apoyo (opciones):
-// acertar a la primera NO sube el intervalo de repaso (solo marca la palabra como
-// vista y suma tiempo); fallar la deja frágil. Lo fallado vuelve una vez al final.
-// Texto en español mientras sea piloto, como los otros ejercicios.
+// cuál va en el hueco. Es reconocimiento con apoyo (opciones); el recorrido, el
+// registro y los colores vienen de practice/. Aquí va la frase con el hueco y
+// cómo se ve cada opción.
 
 export function ClozeGame({ lesson, signedIn = false }: { lesson: Lesson; signedIn?: boolean }) {
   const initial = useMemo<ClozeQuestion[]>(() => {
@@ -35,167 +34,63 @@ export function ClozeGame({ lesson, signedIn = false }: { lesson: Lesson; signed
     });
     return buildQuestions(cards, seededRng(seedFrom(cards.map((c) => c.id).join(","))));
   }, [lesson]);
-  const [queue, setQueue] = useState<ClozeQuestion[]>(initial);
-  const [index, setIndex] = useState(0);
+  const session = usePracticeSession({ initial, card: (q: ClozeQuestion) => q.card, signedIn });
   const [chosen, setChosen] = useState<string | null>(null);
-  const [firstMisses, setFirstMisses] = useState<ClozeCard[]>([]);
   const [showPinyin, setShowPinyin] = useState(false);
-  const [finished, setFinished] = useState(false);
-  const sessionId = useRef<string | null>(null);
-  const startedAt = useRef(clock());
-  const { touch, activeMs } = usePracticeClock(() => {});
 
-  const question = queue[index] as ClozeQuestion | undefined;
-
-  if (!question) {
-    return (
-      <main className="mx-auto flex w-full max-w-xl flex-1 flex-col items-center justify-center gap-4 px-4 py-16 text-center">
-        <h1 className="text-2xl font-semibold">Faltan palabras distintas</h1>
-        <p className="text-muted-foreground">Completar necesita palabras con una frase de ejemplo y varias distintas para ofrecer opciones. Elige otra fuente.</p>
-        <Link href="/estudiante" className={cn(buttonVariants())}>Elegir otra práctica</Link>
-      </main>
-    );
-  }
+  const { question } = session;
+  if (!question) return <PracticeEmpty reason="Completar necesita palabras con una frase de ejemplo y varias distintas para ofrecer opciones. Elige otra fuente." />;
+  if (session.finished) return <PracticeFinished total={session.total} misses={session.firstMisses} />;
 
   const { card, options } = question;
-  const count = queue.length;
   const checked = chosen !== null;
   const right = chosen === card.id;
-  const isRetry = queue.slice(0, index).some((q) => q.card.id === card.id);
 
   const pick = (option: ClozeCard) => {
     if (checked) return;
-    touch();
     setChosen(option.id);
-    const hit = option.id === card.id;
-    if (!hit && !isRetry) {
-      setFirstMisses([...firstMisses, card]);
-      setQueue([...queue, question]);
-    }
-    if (signedIn && !isRetry && !card.id.startsWith("n")) {
-      sessionId.current ??= crypto.randomUUID();
-      if (hit) {
-        void markStudied({ sessionId: sessionId.current, senseId: card.id, activeMs: activeMs() });
-      } else {
-        void recordPracticeEvent({
-          skill: "recognize",
-          sessionId: sessionId.current,
-          senseId: card.id,
-          outcome: "wrong",
-          rating: null,
-          mistakes: 1,
-          strokesTotal: null,
-          failedStrokes: [],
-          usedHelp: false,
-          msToFirstAction: null,
-          msTotal: clock() - startedAt.current,
-          activeMs: activeMs(),
-        });
-      }
-    }
+    session.answer(option.id === card.id);
   };
-
   const next = () => {
-    touch();
-    if (index === count - 1) {
-      setFinished(true);
-      return;
-    }
-    setIndex(index + 1);
-    setChosen(null);
+    if (session.next()) setChosen(null);
   };
-
-  if (finished) {
-    const total = initial.length;
-    return (
-      <main className="mx-auto flex w-full max-w-xl flex-1 flex-col items-center justify-center gap-6 px-4 py-16 text-center">
-        <h1 className="text-3xl font-semibold">¡Listo!</h1>
-        <p className="text-muted-foreground">
-          {total - firstMisses.length} de {total} a la primera.
-          {firstMisses.length > 0 ? " Estas conviene volver a verlas:" : ""}
-        </p>
-        {firstMisses.length > 0 && (
-          <ul className="flex flex-wrap justify-center gap-x-6 gap-y-2">
-            {firstMisses.map((m) => (
-              <li key={m.id} className="flex flex-col items-center">
-                <span lang="zh-Hans" className="font-hanzi text-3xl">{m.hanzi}</span>
-                <ToneText pinyin={m.pinyin} colored className="text-sm" />
-              </li>
-            ))}
-          </ul>
-        )}
-        <div className="flex flex-wrap justify-center gap-3">
-          <Link href="/estudiante?repaso=1&ejercicio=tarjeta" className={cn(buttonVariants())}>Repasar con tarjetas</Link>
-          <Link href="/estudiante" className={cn(buttonVariants({ variant: "outline" }))}>Elegir otra práctica</Link>
-          <Link href="/" className={cn(buttonVariants({ variant: "ghost" }))}>Volver al inicio</Link>
-        </div>
-      </main>
-    );
-  }
 
   return (
-    <div className="flex min-h-0 flex-1 flex-col">
-      <header className="flex items-center gap-2 px-4 py-3 sm:px-6">
-        <ExitButton answered={index > 0} />
-        <div className="flex min-w-0 flex-1 flex-col gap-1">
-          <p className="line-clamp-2 text-center text-sm leading-tight text-muted-foreground">{lesson.title}</p>
-          <div className="h-1.5 overflow-hidden rounded-full bg-border" role="progressbar" aria-label="Avance de la práctica" aria-valuemin={0} aria-valuemax={count} aria-valuenow={index + 1}>
-            <div className="h-full bg-primary transition-[width]" style={{ width: `${((index + 1) / count) * 100}%` }} />
-          </div>
-        </div>
-        <span className="text-sm tabular-nums text-muted-foreground">{index + 1} / {count}</span>
+    <PracticeFrame>
+      <PracticeHeader title={lesson.title} index={session.index} count={session.count}>
         <Button variant={showPinyin ? "secondary" : "outline"} aria-pressed={showPinyin} onClick={() => setShowPinyin(!showPinyin)}>Pinyin</Button>
-      </header>
-      <main className="mx-auto flex w-full max-w-2xl flex-1 flex-col gap-6 overflow-y-auto px-4 pb-4 sm:px-6">
-        <h1 className="text-lg font-medium">Elige la palabra que falta</h1>
-        {isRetry && !checked && <p className="-mt-4 text-sm font-medium text-primary">Otra vez, la fallaste antes</p>}
+      </PracticeHeader>
+      <PracticeBody prompt="Elige la palabra que falta" retry={session.isRetry && !checked}>
         <div className="rounded-xl border border-border bg-card px-4 py-6 text-center">
           <p lang="zh-Hans" className="font-hanzi text-3xl leading-relaxed">
             {question.before}
-            <span className={cn("mx-1 inline-block min-w-14 border-b-2 border-foreground px-1", checked && "border-rating-3")}>
-              {checked ? card.hanzi : "\u00a0"}
+            <span className={cn("mx-1 inline-block min-w-14 border-b-2 border-foreground px-1", checked && ANSWER_TONE.right.border)}>
+              {checked ? card.hanzi : " "}
             </span>
             {question.after}
           </p>
           {checked && <ToneText pinyin={question.sentence.pinyin} colored={false} className="mt-2 text-sm text-muted-foreground" />}
           {question.sentence.es && <p className="mt-3 text-muted-foreground">{question.sentence.es}</p>}
         </div>
-        <ul className="flex flex-col gap-3">
-          {options.map((o) => {
-            const isAnswer = o.id === card.id;
-            const on = chosen === o.id;
-            return (
-              <li key={o.id}>
-                <button
-                  type="button"
-                  onClick={() => pick(o)}
-                  disabled={checked}
-                  aria-pressed={on}
-                  lang="zh-Hans"
-                  className={cn(
-                    "flex min-h-20 w-full flex-col items-center justify-center rounded-xl border-2 px-3 py-3 transition-colors focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-ring/50",
-                    !checked && "border-border bg-card hover:bg-muted",
-                    checked && isAnswer && "border-rating-3 bg-rating-3/10",
-                    checked && on && !isAnswer && "border-destructive bg-destructive/10",
-                    checked && !on && !isAnswer && "border-border bg-card opacity-50",
-                  )}
-                >
-                  {(showPinyin || checked) && <ToneText pinyin={o.pinyin} colored={checked} className="text-sm text-muted-foreground" />}
-                  <span className="font-hanzi text-3xl">{o.hanzi}</span>
-                </button>
-              </li>
-            );
-          })}
-        </ul>
-      </main>
+        <AnswerList>
+          {options.map((o) => (
+            <li key={o.id}>
+              <AnswerOption
+                state={answerState({ checked, isAnswer: o.id === card.id, chosen: chosen === o.id })}
+                pressed={chosen === o.id}
+                onClick={() => pick(o)}
+                lang="zh-Hans"
+                className="min-h-20"
+              >
+                {(showPinyin || checked) && <ToneText pinyin={o.pinyin} colored={checked} className="text-sm text-muted-foreground" />}
+                <span className="font-hanzi text-3xl">{o.hanzi}</span>
+              </AnswerOption>
+            </li>
+          ))}
+        </AnswerList>
+      </PracticeBody>
       {checked && (
-        <FeedbackPanel
-          xiaomo
-          result={right ? "right" : "wrong"}
-          title={right ? "¡Bien!" : "Era esta"}
-          actionLabel={index === count - 1 ? "Terminar" : "Siguiente"}
-          onAction={next}
-        >
+        <FeedbackPanel xiaomo result={right ? "right" : "wrong"} title={right ? "¡Bien!" : "Era esta"} actionLabel={nextLabel(session.isLast)} onAction={next}>
           <p lang="zh-Hans" className="font-hanzi text-3xl">{card.hanzi}</p>
           <ToneText pinyin={card.pinyin} colored className="text-xl" />
           <p className="text-sm text-muted-foreground">{card.meaning}</p>
@@ -203,6 +98,6 @@ export function ClozeGame({ lesson, signedIn = false }: { lesson: Lesson; signed
           {!right && <p className="mt-1 text-sm text-muted-foreground">Esta vuelve al final.</p>}
         </FeedbackPanel>
       )}
-    </div>
+    </PracticeFrame>
   );
 }

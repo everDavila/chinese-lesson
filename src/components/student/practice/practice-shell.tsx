@@ -1,3 +1,5 @@
+import { Xiaomo } from "@/components/mascot";
+import { EXPERIENCE_EVENTS } from "@/components/mascot/experience";
 import { XiaomoMoment } from "@/components/mascot/XiaomoMoment";
 import { buttonVariants } from "@/components/ui/button";
 import { Link } from "@/i18n/navigation";
@@ -42,15 +44,33 @@ export function PracticeHeader({
   );
 }
 
-/** Cuerpo: enunciado y, si la pregunta ya se falló antes y aún no se corrige, el aviso. */
-export function PracticeBody({ prompt, retry, children }: { prompt: string; retry: boolean; children: React.ReactNode }) {
+/**
+ * Cuerpo: enunciado y, si la pregunta ya se falló antes y aún no se corrige, el aviso.
+ * Con `promptHidden` el enunciado queda solo para lectores de pantalla y el aviso de
+ * reintento lo pone el ejercicio con <RetryHint> donde le encaje (Tonos, centrado).
+ */
+export function PracticeBody({
+  prompt,
+  retry,
+  promptHidden = false,
+  children,
+}: {
+  prompt: string;
+  retry: boolean;
+  promptHidden?: boolean;
+  children: React.ReactNode;
+}) {
   return (
     <main className="mx-auto flex w-full max-w-2xl flex-1 flex-col gap-6 overflow-y-auto px-4 pb-4 sm:px-6">
-      <h1 className="text-lg font-medium">{prompt}</h1>
-      {retry && <p className="-mt-4 text-sm font-medium text-primary">Otra vez, la fallaste antes</p>}
+      <h1 className={promptHidden ? "sr-only" : "text-lg font-medium"}>{prompt}</h1>
+      {retry && !promptHidden && <RetryHint className="-mt-4" />}
       {children}
     </main>
   );
+}
+
+export function RetryHint({ className }: { className?: string }) {
+  return <p className={cn("text-sm font-medium text-primary", className)}>Otra vez, la fallaste antes</p>;
 }
 
 /** Lista de respuestas elegibles, una debajo de otra. */
@@ -67,18 +87,24 @@ export function PracticeFinished({
   total,
   misses,
   verb = "verlas",
+  qualifier = "a la primera",
+  cards = true,
 }: {
   total: number;
   misses: readonly Miss[];
   /** «verlas» u «oírlas»: cómo conviene repasar lo fallado. */
   verb?: "verlas" | "oírlas";
+  /** Qué cuenta como acierto en el resumen («N de M a la primera»). */
+  qualifier?: string;
+  /** Ofrecer «Repasar con tarjetas» (no en Tonos: no mueve el repaso). */
+  cards?: boolean;
 }) {
   return (
     <main className="mx-auto flex w-full max-w-xl flex-1 flex-col items-center justify-center gap-6 px-4 py-16 text-center">
       <XiaomoMoment event="practice.complete" size={128} />
       <h1 className="text-3xl font-semibold">¡Listo!</h1>
       <p className="text-muted-foreground">
-        {total - misses.length} de {total} a la primera.
+        {total - misses.length} de {total} {qualifier}.
         {misses.length > 0 ? ` Estas conviene volver a ${verb}:` : ""}
       </p>
       {misses.length > 0 && (
@@ -92,19 +118,28 @@ export function PracticeFinished({
         </ul>
       )}
       <div className="flex flex-wrap justify-center gap-3">
-        <Link href="/estudiante?repaso=1&ejercicio=tarjeta" className={cn(buttonVariants())}>Repasar con tarjetas</Link>
-        <Link href="/estudiante" className={cn(buttonVariants({ variant: "outline" }))}>Elegir otra práctica</Link>
+        {cards && <Link href="/estudiante?repaso=1&ejercicio=tarjeta" className={cn(buttonVariants())}>Repasar con tarjetas</Link>}
+        <Link href="/estudiante" className={cn(buttonVariants({ variant: cards ? "outline" : "default" }))}>Elegir otra práctica</Link>
         <Link href="/" className={cn(buttonVariants({ variant: "ghost" }))}>Volver al inicio</Link>
       </div>
     </main>
   );
 }
 
-/** Cuando la fuente no da para armar preguntas (pocas palabras distintas). */
-export function PracticeEmpty({ reason }: { reason: string }) {
+/** Cuando la fuente no da para armar preguntas (pocas palabras, o ninguna que sirva). */
+export function PracticeEmpty({
+  title = "Faltan palabras distintas",
+  reason,
+  xiaomo = false,
+}: {
+  title?: string;
+  reason: string;
+  xiaomo?: boolean;
+}) {
   return (
     <main className="mx-auto flex w-full max-w-xl flex-1 flex-col items-center justify-center gap-4 px-4 py-16 text-center">
-      <h1 className="text-2xl font-semibold">Faltan palabras distintas</h1>
+      {xiaomo && <Xiaomo expression={EXPERIENCE_EVENTS["empty.student"].expression} size={96} />}
+      <h1 className="text-2xl font-semibold">{title}</h1>
       <p className="text-muted-foreground">{reason}</p>
       <Link href="/estudiante" className={cn(buttonVariants())}>Elegir otra práctica</Link>
     </main>

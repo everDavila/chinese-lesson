@@ -1,13 +1,8 @@
 "use client";
 
-import { useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
+import { useEffect, useMemo, useState, useSyncExternalStore } from "react";
 import { ArrowLeft, Volume2, VolumeX } from "lucide-react";
-import { recordSessionTime } from "@/actions/student";
-import { Xiaomo } from "@/components/mascot";
-import { EXPERIENCE_EVENTS } from "@/components/mascot/experience";
-import { XiaomoMoment } from "@/components/mascot/XiaomoMoment";
-import { Button, buttonVariants } from "@/components/ui/button";
-import { Link } from "@/i18n/navigation";
+import { Button } from "@/components/ui/button";
 import type { Lesson } from "@/lib/lesson-types";
 import { speakChinese, stopChinese } from "@/lib/speech";
 import { allRight, gradeTones, toneItem, TONES, type Tone, type ToneItem } from "@/lib/tone-quiz";
@@ -17,20 +12,22 @@ import { muteStore } from "./ficha-estudio";
 import { prefsStore } from "./student-store";
 import { ToneCurve } from "./tone-curves";
 import { TONE_COLOR, ToneText } from "./tone-text";
-import { usePracticeClock } from "./use-practice-clock";
-import { ExitButton } from "./exit-button";
+import { AnswerOption, answerState } from "./practice/answer-option";
+import { ANSWER_TONE } from "./practice/answer-tone";
+import { PracticeBody, PracticeEmpty, PracticeFinished, PracticeFrame, PracticeHeader, RetryHint } from "./practice/practice-shell";
+import { usePracticeSession } from "./practice/use-practice-session";
 
 // Ejercicio «Tonos»: se oye la palabra (con su significado como pista) y se
 // elige el tono de cada sílaba sobre el pinyin sin marcas. Palabras de una sola
-// sílaba se corrigen al tocar; las demás con «Comprobar». Al corregir sube un
+// sílaba se corrigen al tocar; las demás con «Comprobar». Al corregir sube el
 // panel con la palabra y su pinyin coloreado, y se puede volver a las ya
-// contestadas. Cada palabra fallada vuelve una vez al final de la sesión. No
-// guarda avance por palabra: el tono no es lo mismo que reconocer la palabra, y
-// mezclarlos movería el repaso sin motivo. Solo suma tiempo a la sesión (racha y
-// meta). Texto en español mientras sea piloto, como los otros ejercicios.
+// contestadas. El recorrido y los colores vienen de practice/. No guarda avance
+// por palabra (`record: "time"`): el tono no es lo mismo que reconocer la palabra,
+// y mezclarlos movería el repaso sin motivo; solo suma tiempo a la sesión.
 
 const NAME: Record<Tone, string> = { 1: "primero, plano", 2: "segundo, sube", 3: "tercero, baja y sube", 4: "cuarto, baja", 5: "neutro" };
 const RATES = [0.6, 0.8, 1] as const;
+const identity = (item: ToneItem) => item;
 
 export function TonePractice({ lesson, signedIn = false }: { lesson: Lesson; signedIn?: boolean }) {
   const items = useMemo<ToneItem[]>(
@@ -42,20 +39,14 @@ export function TonePractice({ lesson, signedIn = false }: { lesson: Lesson; sig
       }),
     [lesson],
   );
-  // La cola crece: lo fallado se añade una vez al final. `done` guarda lo contestado de cada posición.
-  const [queue, setQueue] = useState<ToneItem[]>(items);
-  const [index, setIndex] = useState(0);
+  const session = usePracticeSession({ initial: items, card: identity, signedIn, record: "time" });
+  // Lo marcado de la palabra en curso y lo ya contestado de cada posición (para volver atrás).
   const [given, setGiven] = useState<(Tone | null)[]>([]);
   const [done, setDone] = useState<Readonly<Record<number, (Tone | null)[]>>>({});
-  const [firstMisses, setFirstMisses] = useState<ToneItem[]>([]);
-  const [finished, setFinished] = useState(false);
   const muted = useSyncExternalStore(muteStore.subscribe, muteStore.snapshot, muteStore.serverSnapshot);
   const prefs = useSyncExternalStore(prefsStore.subscribe, prefsStore.snapshot, prefsStore.serverSnapshot);
-  const sessionId = useRef<string | null>(null);
-  const saves = useRef<Promise<unknown>>(Promise.resolve());
-  const { touch, activeMs } = usePracticeClock(() => {});
 
-  const item = queue[index] as ToneItem | undefined;
+  const { question: item, index, finished } = session;
 
   // Al entrar en la palabra suena sola; la pausa evita que suene a medias si se pasa rápido.
   useEffect(() => {
@@ -66,16 +57,17 @@ export function TonePractice({ lesson, signedIn = false }: { lesson: Lesson; sig
 
   if (!item) {
     return (
-      <main className="mx-auto flex w-full max-w-xl flex-1 flex-col items-center justify-center gap-4 px-4 py-16 text-center">
-        <Xiaomo expression={EXPERIENCE_EVENTS["empty.student"].expression} size={96} />
-        <h1 className="text-2xl font-semibold">No hay palabras para tonos aquí</h1>
-        <p className="text-muted-foreground">Se saltan las que cambian de tono al hablar (como 你好 o 不是) y las de más de cuatro sílabas. Elige otra fuente.</p>
-        <Link href="/estudiante" className={cn(buttonVariants())}>Elegir otra práctica</Link>
-      </main>
+      <PracticeEmpty
+        xiaomo
+        title="No hay palabras para tonos aquí"
+        reason="Se saltan las que cambian de tono al hablar (como 你好 o 不是) y las de más de cuatro sílabas. Elige otra fuente."
+      />
     );
   }
+  if (finished) {
+    return <PracticeFinished total={session.total} misses={session.firstMisses} verb="oírlas" qualifier="con todos los tonos bien a la primera" cards={false} />;
+  }
 
-  const count = queue.length;
   const checked = index in done;
   const current = checked ? done[index] : given.length === item.answer.length ? given : item.answer.map(() => null);
   const grade = gradeTones(item.answer, current);
@@ -88,76 +80,30 @@ export function TonePractice({ lesson, signedIn = false }: { lesson: Lesson; sig
   const cycleRate = () => prefsStore.set({ ...prefs, audioRate: RATES[(RATES.indexOf(prefs.audioRate) + 1) % RATES.length] });
 
   const check = (answers: (Tone | null)[]) => {
-    touch();
     setDone({ ...done, [index]: answers });
-    // La primera vez que falla una palabra vuelve al final; la repetición no vuelve a añadirse.
-    if (!allRight(gradeTones(item.answer, answers)) && !firstMisses.some((m) => m.id === item.id)) {
-      setFirstMisses([...firstMisses, item]);
-      setQueue([...queue, item]);
-    }
-    if (signedIn) {
-      sessionId.current ??= crypto.randomUUID();
-      const input = { sessionId: sessionId.current, activeMs: activeMs() };
-      saves.current = saves.current.then(() => recordSessionTime(input)).catch(() => false);
-    }
+    session.answer(allRight(gradeTones(item.answer, answers)));
   };
 
   const choose = (syllable: number, tone: Tone) => {
     if (checked) return;
-    touch();
+    session.touch();
     const answers = current.map((t, i) => (i === syllable ? tone : t));
     setGiven(answers);
     // Una sola sílaba: no hay nada más que decidir.
     if (item.syllables.length === 1) check(answers);
   };
 
-  const go = (to: number) => {
-    touch();
-    setIndex(to);
+  const back = () => {
+    session.back();
     setGiven([]);
   };
-  const next = () => (index === count - 1 ? setFinished(true) : go(index + 1));
+  const next = () => {
+    if (session.next()) setGiven([]);
+  };
 
-  if (finished) {
-    const total = items.length;
-    return (
-      <main className="mx-auto flex w-full max-w-xl flex-1 flex-col items-center justify-center gap-6 px-4 py-16 text-center">
-        <XiaomoMoment event="practice.complete" size={128} />
-        <h1 className="text-3xl font-semibold">¡Listo!</h1>
-        <p className="text-muted-foreground">
-          {total - firstMisses.length} de {total} con todos los tonos bien a la primera.
-          {firstMisses.length > 0 ? " Estas conviene volver a oírlas:" : ""}
-        </p>
-        {firstMisses.length > 0 && (
-          <ul className="flex flex-wrap justify-center gap-x-6 gap-y-2">
-            {firstMisses.map((m) => (
-              <li key={m.id} className="flex flex-col items-center">
-                <span lang="zh-Hans" className="font-hanzi text-3xl">{m.hanzi}</span>
-                <ToneText pinyin={m.pinyin} colored className="text-sm" />
-              </li>
-            ))}
-          </ul>
-        )}
-        <div className="flex flex-wrap justify-center gap-3">
-          <Link href="/estudiante" className={cn(buttonVariants())}>Elegir otra práctica</Link>
-          <Link href="/" className={cn(buttonVariants({ variant: "ghost" }))}>Volver al inicio</Link>
-        </div>
-      </main>
-    );
-  }
-
-  const isRetry = queue.slice(0, index).some((q) => q.id === item.id);
   return (
-    <div className="flex min-h-0 flex-1 flex-col">
-      <header className="flex items-center gap-2 px-4 py-3 sm:px-6">
-        <ExitButton answered={index > 0} />
-        <div className="flex min-w-0 flex-1 flex-col gap-1">
-          <p className="line-clamp-2 text-center text-sm leading-tight text-muted-foreground">{lesson.title}</p>
-          <div className="h-1.5 overflow-hidden rounded-full bg-border" role="progressbar" aria-label="Avance de la práctica" aria-valuemin={0} aria-valuemax={count} aria-valuenow={index + 1}>
-            <div className="h-full bg-primary transition-[width]" style={{ width: `${((index + 1) / count) * 100}%` }} />
-          </div>
-        </div>
-        <span className="text-sm tabular-nums text-muted-foreground">{index + 1} / {count}</span>
+    <PracticeFrame>
+      <PracticeHeader title={lesson.title} index={index} count={session.count}>
         <Button variant="outline" size="icon" aria-label="Escuchar la palabra" onClick={() => speakChinese(item.hanzi)}>
           <Volume2 />
         </Button>
@@ -172,12 +118,11 @@ export function TonePractice({ lesson, signedIn = false }: { lesson: Lesson; sig
         >
           {muted && <VolumeX />} Auto
         </Button>
-      </header>
-      <main className="mx-auto flex w-full max-w-2xl flex-1 flex-col gap-6 overflow-y-auto px-4 pb-4 sm:px-6">
-        <h1 className="sr-only">Elige el tono de cada sílaba</h1>
+      </PracticeHeader>
+      <PracticeBody prompt="Elige el tono de cada sílaba" retry={false} promptHidden>
         <div className="flex flex-col items-center gap-2 pt-4 text-center">
-          {isRetry && !checked && <p className="text-sm font-medium text-primary">Otra vez, la fallaste antes</p>}
-          {!checked && !isRetry && <p className="text-sm text-muted-foreground">Escucha y elige el tono de cada sílaba.</p>}
+          {session.isRetry && !checked && <RetryHint />}
+          {!checked && !session.isRetry && <p className="text-sm text-muted-foreground">Escucha y elige el tono de cada sílaba.</p>}
           <p className="text-lg">{item.meaning}</p>
         </div>
 
@@ -188,41 +133,33 @@ export function TonePractice({ lesson, signedIn = false }: { lesson: Lesson; sig
               <span lang="zh-Latn" aria-hidden className="w-16 shrink-0 text-xl font-medium">{syllable}</span>
               <div className="grid flex-1 grid-cols-5 gap-2">
                 {TONES.map((tone) => {
-                  const on = current[s] === tone;
-                  const isAnswer = item.answer[s] === tone;
+                  const state = answerState({ checked, isAnswer: item.answer[s] === tone, chosen: current[s] === tone });
                   return (
-                    <button
+                    <AnswerOption
                       key={tone}
-                      type="button"
+                      state={state}
+                      pressed={current[s] === tone}
                       onClick={() => choose(s, tone)}
-                      disabled={checked}
-                      aria-pressed={on}
-                      aria-label={`Tono ${NAME[tone]}`}
-                      className={cn(
-                        "flex h-14 items-center justify-center rounded-xl border-2 transition-colors focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-ring/50",
-                        !checked && (on ? "border-primary bg-primary/10 text-primary" : "border-border bg-card hover:bg-muted"),
-                        checked && isAnswer && cn("border-rating-3 bg-rating-3/10", TONE_COLOR[tone]),
-                        checked && on && !isAnswer && "border-destructive bg-destructive/10 text-destructive",
-                        checked && !on && !isAnswer && "border-border bg-card opacity-50",
-                      )}
+                      label={`Tono ${NAME[tone]}`}
+                      className={cn("h-14 min-h-0 p-0", state === "right" && TONE_COLOR[tone], state === "wrong" && ANSWER_TONE.wrong.text)}
                     >
                       <ToneCurve tone={tone} className="h-6 w-8" />
-                    </button>
+                    </AnswerOption>
                   );
                 })}
               </div>
             </fieldset>
           ))}
         </div>
-      </main>
+      </PracticeBody>
       {checked ? (
         <FeedbackPanel
           xiaomo
           result={allRight(grade) ? "right" : "wrong"}
           title={allRight(grade) ? "¡Bien!" : `${grade.filter(Boolean).length} de ${grade.length} sílabas bien`}
-          actionLabel={index === count - 1 ? "Terminar" : "Siguiente palabra"}
+          actionLabel={session.isLast ? "Terminar" : "Siguiente palabra"}
           onAction={next}
-          onBack={index > 0 ? () => go(index - 1) : undefined}
+          onBack={index > 0 ? back : undefined}
           backLabel="Palabra anterior"
         >
           <p lang="zh-Hans" className="font-hanzi text-3xl">{item.hanzi}</p>
@@ -233,7 +170,7 @@ export function TonePractice({ lesson, signedIn = false }: { lesson: Lesson; sig
         <div className="sticky bottom-0 z-10 border-t border-border bg-background/95 backdrop-blur">
           <div className="mx-auto flex max-w-3xl items-center gap-2 px-4 py-3 sm:px-6">
             {index > 0 && (
-              <Button variant="outline" size="icon-lg" aria-label="Palabra anterior" onClick={() => go(index - 1)}>
+              <Button variant="outline" size="icon-lg" aria-label="Palabra anterior" onClick={back}>
                 <ArrowLeft />
               </Button>
             )}
@@ -243,6 +180,6 @@ export function TonePractice({ lesson, signedIn = false }: { lesson: Lesson; sig
           </div>
         </div>
       )}
-    </div>
+    </PracticeFrame>
   );
 }

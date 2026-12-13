@@ -1,15 +1,18 @@
 // Capturas de Practicar para la bitácora: mismos estados antes y después de
 // sacar la sesión, la carcasa y la opción de respuesta a componentes comunes.
-// Uso: node tests/scripts/capturas-practicar-componentes.mjs antes|despues [puerto] [ejercicios]
+// Uso: node tests/scripts/capturas-practicar-componentes.mjs antes|despues [puerto] [ejercicios] [primer número]
 //   ejercicios: lista separada por comas de ?p= del piloto (por defecto elegir,oir)
+//   admite: elegir, oir, completar (opciones), pinyin (escribir), tonos (tono por sílaba)
 // Sin sesión ni base de escritura: usa /lab/xiaomo/pilot (signedIn = false).
 // Guarda en <checkout principal>/bitacora-capturas/AAAA-MM-DD/ (ignorada por git).
+// No depende de clases CSS (cambian entre antes y después): la respuesta correcta se
+// lee del panel de resultado.
 import { execFileSync } from "node:child_process";
 import { mkdirSync } from "node:fs";
 import path from "node:path";
 import { chromium } from "playwright";
 
-const [mode = "despues", port = "3017", list = "elegir,oir"] = process.argv.slice(2);
+const [mode = "despues", port = "3017", list = "elegir,oir", first = "10"] = process.argv.slice(2);
 const base = `http://localhost:${port}/es/lab/xiaomo/pilot?p=`;
 const common = execFileSync("git", ["rev-parse", "--path-format=absolute", "--git-common-dir"], { encoding: "utf8" }).trim();
 const day = new Date().toISOString().slice(0, 10);
@@ -18,11 +21,52 @@ mkdirSync(dir, { recursive: true });
 
 const browser = await chromium.launch();
 const report = [];
-let n = 10;
+let n = Number(first);
 
-// Las opciones son los botones de la lista de respuestas (no los de la cabecera).
-const options = (page) => page.locator("main ul button");
 const panel = (page) => page.locator('[role="status"][aria-live="polite"]').last();
+const panelTitle = async (page) => (await panel(page).locator("p").first().innerText()).trim();
+const isRight = (title) => /bien!$/i.test(title) && !/sílabas/.test(title);
+const nextButton = (page) => panel(page).getByRole("button", { name: /Siguiente|Terminar/ });
+
+// Tono de una sílaba con marca (ā á ǎ à); sin marca, neutro.
+const toneOf = (syllable) => {
+  const marks = { "̄": 1, "́": 2, "̌": 3, "̀": 4 };
+  for (const ch of syllable.normalize("NFD")) if (marks[ch]) return marks[ch];
+  return 5;
+};
+
+// Cómo se responde cada ejercicio: `wrong`/`right` dejan la pregunta corregida;
+// `any` responde lo que sea (para llegar al final).
+const STRATEGY = {
+  options: {
+    ready: (page) => page.locator("main ul button").first().waitFor(),
+    count: (page) => page.locator("main ul button").count(),
+    pick: (page, i) => page.locator("main ul button").nth(i).click(),
+  },
+  pinyin: {
+    ready: (page) => page.locator("#pinyin-answer").waitFor(),
+    type: async (page, text) => {
+      await page.locator("#pinyin-answer").fill(text);
+      await page.getByRole("button", { name: "Comprobar" }).click();
+    },
+  },
+  tonos: {
+    ready: (page) => page.locator("main fieldset button").first().waitFor(),
+    answer: async (page, tones) => {
+      const sets = page.locator("main fieldset");
+      const k = await sets.count();
+      for (let s = 0; s < k; s++) await sets.nth(s).locator("button").nth((tones[s] ?? 1) - 1).click();
+      const check = page.getByRole("button", { name: "Comprobar" });
+      if (k > 1) await check.click();
+      return k;
+    },
+    correct: async (page) => {
+      const segs = await panel(page).locator('span[lang="zh-Latn"] > span').allInnerTexts();
+      return segs.filter((s) => /\p{L}/u.test(s)).map(toneOf);
+    },
+  },
+};
+const kind = (p) => (p === "pinyin" ? "pinyin" : p === "tonos" ? "tonos" : "options");
 
 async function open(p, scheme) {
   const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, colorScheme: scheme });
@@ -30,7 +74,7 @@ async function open(p, scheme) {
   const errors = [];
   page.on("console", (m) => m.type() === "error" && errors.push(m.text().slice(0, 160)));
   await page.goto(base + p, { waitUntil: "networkidle" });
-  await options(page).first().waitFor();
+  await STRATEGY[kind(p)].ready(page);
   return { ctx, page, errors };
 }
 
@@ -42,37 +86,77 @@ async function shot(page, name, errors) {
   report.push({ file, overflow, errors: errors.length });
 }
 
+// Deja la pantalla con una respuesta acertada y otra fallada; captura ambas.
+async function rightAndWrong(p, scheme, tag) {
+  const s = STRATEGY[kind(p)];
+  if (kind(p) === "options") {
+    let { ctx, page, errors } = await open(p, scheme);
+    const total = await s.count(page);
+    const got = {};
+    for (let i = 0; i < total && !(got.bien && got.mal); i++) {
+      if (i > 0) {
+        await ctx.close();
+        ({ ctx, page, errors } = await open(p, scheme));
+      }
+      await s.pick(page, i);
+      const k = isRight(await panelTitle(page)) ? "bien" : "mal";
+      if (got[k]) continue;
+      got[k] = true;
+      await shot(page, `${tag}-${k}`, errors);
+    }
+    await ctx.close();
+    return;
+  }
+  if (kind(p) === "pinyin") {
+    let { ctx, page, errors } = await open(p, scheme);
+    await s.type(page, "zzz");
+    await shot(page, `${tag}-mal`, errors);
+    const answer = (await panel(page).locator('span[lang="zh-Latn"]').first().innerText()).trim();
+    await ctx.close();
+    ({ ctx, page, errors } = await open(p, scheme));
+    await s.type(page, answer);
+    await shot(page, `${tag}-bien`, errors);
+    await ctx.close();
+    return;
+  }
+  // tonos: primero todo tono 1; según salga, la otra captura con los tonos leídos del panel.
+  let { ctx, page, errors } = await open(p, scheme);
+  await s.answer(page, []);
+  const firstRight = isRight(await panelTitle(page));
+  await shot(page, `${tag}-${firstRight ? "bien" : "mal"}`, errors);
+  const correct = await s.correct(page);
+  await ctx.close();
+  ({ ctx, page, errors } = await open(p, scheme));
+  await s.answer(page, firstRight ? correct.map((t) => (t === 1 ? 2 : 1)) : correct);
+  await shot(page, `${tag}-${firstRight ? "mal" : "bien"}`, errors);
+  await ctx.close();
+}
+
+async function toTheEnd(p, page) {
+  const s = STRATEGY[kind(p)];
+  for (let guard = 0; guard < 80; guard++) {
+    if (await page.getByRole("heading", { name: "¡Listo!" }).count()) break;
+    if (kind(p) === "options") await s.pick(page, 0);
+    else if (kind(p) === "pinyin") await s.type(page, "zzz");
+    else await s.answer(page, []);
+    await nextButton(page).click();
+  }
+  await page.getByRole("heading", { name: "¡Listo!" }).waitFor();
+}
+
 for (const p of list.split(",")) {
   for (const scheme of ["light", "dark"]) {
     const tag = `${p}-${scheme === "dark" ? "oscuro" : "claro"}`;
-    // 1. Pregunta sin responder.
     let { ctx, page, errors } = await open(p, scheme);
     await shot(page, `${tag}-pregunta`, errors);
-    // 2. Acierto y fallo: se prueba cada opción en una carga limpia hasta tener ambos.
-    const total = await options(page).count();
-    const got = {};
-    for (let i = 0; i < total && !(got.bien && got.mal); i++) {
-      if (i > 0) ({ ctx, page, errors } = await (async () => { await ctx.close(); return open(p, scheme); })());
-      await options(page).nth(i).click();
-      const title = await panel(page).locator("p").first().innerText();
-      const kind = /bien/i.test(title) ? "bien" : "mal";
-      if (got[kind]) continue;
-      got[kind] = true;
-      await shot(page, `${tag}-${kind}`, errors);
-    }
-    // 3. Pantalla final: responder siempre la primera opción hasta terminar.
-    if (scheme === "light") {
-      await ctx.close();
-      ({ ctx, page, errors } = await open(p, scheme));
-      for (let guard = 0; guard < 60; guard++) {
-        if (await page.getByRole("heading", { name: "¡Listo!" }).count()) break;
-        await options(page).first().click();
-        await panel(page).getByRole("button", { name: /Siguiente|Terminar/ }).click();
-      }
-      await page.getByRole("heading", { name: "¡Listo!" }).waitFor();
-      await shot(page, `${tag}-final`, errors);
-    }
     await ctx.close();
+    await rightAndWrong(p, scheme, tag);
+    if (scheme === "light") {
+      ({ ctx, page, errors } = await open(p, scheme));
+      await toTheEnd(p, page);
+      await shot(page, `${tag}-final`, errors);
+      await ctx.close();
+    }
   }
 }
 await browser.close();

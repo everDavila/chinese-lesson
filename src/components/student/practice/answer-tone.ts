@@ -5,6 +5,6 @@
 export type AnswerTone = "right" | "wrong";
 
 export const ANSWER_TONE = {
-  right: { surface: "border-rating-3 bg-rating-3/15", solid: "bg-rating-3 text-black", text: "text-rating-3" },
-  wrong: { surface: "border-rating-1 bg-rating-1/15", solid: "bg-rating-1 text-black", text: "text-rating-1" },
+  right: { border: "border-rating-3", surface: "border-rating-3 bg-rating-3/15", solid: "bg-rating-3 text-black", text: "text-rating-3" },
+  wrong: { border: "border-rating-1", surface: "border-rating-1 bg-rating-1/15", solid: "bg-rating-1 text-black", text: "text-rating-1" },
 } as const;
