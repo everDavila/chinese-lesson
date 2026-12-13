@@ -2,6 +2,7 @@ import { ArrowLeft, Check, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { XiaomoMoment } from "@/components/mascot/XiaomoMoment";
 import { cn } from "@/lib/utils";
+import { ANSWER_TONE } from "./practice/answer-tone";
 
 // Panel de resultado de los ejercicios: sustituye a la barra de acciones cuando
 // ya se corrigió. Va abajo, al alcance del pulgar, con el color del resultado
@@ -9,8 +10,8 @@ import { cn } from "@/lib/utils";
 // respuesta y un único botón para seguir. El color no es lo único que informa:
 // lleva icono y título.
 const STYLE = {
-  right: { panel: "border-rating-3 bg-rating-3/15", icon: "bg-rating-3 text-black" },
-  wrong: { panel: "border-rating-1 bg-rating-1/15", icon: "bg-rating-1 text-black" },
+  right: { panel: ANSWER_TONE.right.surface, icon: ANSWER_TONE.right.solid },
+  wrong: { panel: ANSWER_TONE.wrong.surface, icon: ANSWER_TONE.wrong.solid },
   neutral: { panel: "border-border bg-card", icon: "bg-muted text-foreground" },
 } as const;
 

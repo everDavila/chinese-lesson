@@ -1,0 +1,94 @@
+"use client";
+
+import { useRef, useState } from "react";
+import { markStudied, recordPracticeEvent } from "@/actions/student";
+import { clock, usePracticeClock } from "../use-practice-clock";
+
+// Recorrido común de los ejercicios de Practicar con una respuesta por pregunta:
+// la cola, la pregunta fallada que vuelve UNA vez al final (sin contar de nuevo),
+// las falladas a la primera para el resumen, terminar y el registro.
+//
+// Registro (solo con sesión, a la primera y con sentido real, no los ids `n…` de
+// ejemplo): acertar marca la palabra como vista y suma tiempo, sin subir el intervalo
+// (es reconocimiento con apoyo); fallar la deja frágil.
+//
+// El ejercicio solo dice qué pregunta es de qué palabra (`card`) y, al corregir,
+// si acertó (`answer(hit)`).
+
+export function usePracticeSession<Q, C extends { id: string }>({
+  initial,
+  card,
+  signedIn,
+}: {
+  initial: readonly Q[];
+  card: (question: Q) => C;
+  signedIn: boolean;
+}) {
+  const [queue, setQueue] = useState<readonly Q[]>(initial);
+  const [index, setIndex] = useState(0);
+  const [firstMisses, setFirstMisses] = useState<C[]>([]);
+  const [finished, setFinished] = useState(false);
+  const sessionId = useRef<string | null>(null);
+  const startedAt = useRef(clock());
+  const { touch, activeMs } = usePracticeClock(() => {});
+
+  const question = queue[index] as Q | undefined;
+  const current = question === undefined ? undefined : card(question);
+  const count = queue.length;
+  const isRetry = current !== undefined && queue.slice(0, index).some((q) => card(q).id === current.id);
+
+  const answer = (hit: boolean) => {
+    if (question === undefined || current === undefined) return;
+    touch();
+    if (!hit && !isRetry) {
+      setFirstMisses([...firstMisses, current]);
+      setQueue([...queue, question]);
+    }
+    if (!signedIn || isRetry || current.id.startsWith("n")) return;
+    sessionId.current ??= crypto.randomUUID();
+    if (hit) {
+      void markStudied({ sessionId: sessionId.current, senseId: current.id, activeMs: activeMs() });
+      return;
+    }
+    void recordPracticeEvent({
+      skill: "recognize",
+      sessionId: sessionId.current,
+      senseId: current.id,
+      outcome: "wrong",
+      rating: null,
+      mistakes: 1,
+      strokesTotal: null,
+      failedStrokes: [],
+      usedHelp: false,
+      msToFirstAction: null,
+      msTotal: clock() - startedAt.current,
+      activeMs: activeMs(),
+    });
+  };
+
+  /** Pasa a la siguiente pregunta, o termina si era la última. Devuelve si sigue. */
+  const next = () => {
+    touch();
+    if (index === count - 1) {
+      setFinished(true);
+      return false;
+    }
+    setIndex(index + 1);
+    return true;
+  };
+
+  return {
+    question,
+    index,
+    count,
+    isRetry,
+    isLast: index === count - 1,
+    finished,
+    /** Preguntas distintas (sin contar las que vuelven al final). */
+    total: initial.length,
+    firstMisses,
+    answer,
+    next,
+    touch,
+  };
+}

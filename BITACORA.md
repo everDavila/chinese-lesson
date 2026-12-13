@@ -2193,3 +2193,13 @@ parte feo dentro de una cápsula). Pendiente en `CardBack` (`dense`); sin tocar 
 - Verificado: `tsc`, `eslint`, 283 pruebas unitarias y `npm run build`. En el navegador: la página carga con la franja de laboratorio y 10 palabras, sin errores de consola; está en el índice de `/lab`; «Oír la palabra» pidió `audio/azure/zh-CN-XiaoxiaoNeural/….mp3` a Supabase.
 - Capturas: `bitacora-capturas/2026-12-13/03-lab-sonidos-piloto.png`.
 - Pendiente: que Ever diga qué le falta para darlo al alumno.
+
+## 2026-12-13 — Practicar: sesión, carcasa y respuesta comunes (Elegir y Escuchar)
+
+- Pedido de Ever: que acierto/fallo se vea igual en todos los ejercicios, y no solo el color: que el recorrido y la respuesta sean componentes y cada ejercicio ponga solo su pregunta y sus respuestas.
+- Hallazgo: `FeedbackPanel` ya era común, pero las 8 prácticas copiaban cabecera, pantalla final, cola con reintento y registro; y la opción fallada usaba `destructive` (rojo de borrar) mientras el panel usaba `rating-1`: dos rojos distintos en la misma pantalla.
+- Cambio (rama `practicar-componentes`): `src/components/student/practice/` con `answer-tone.ts` (verde `rating-3`, rojo `rating-1`, una fuente para panel y opciones), `answer-option.tsx` (estados sin corregir / correcta / incorrecta / apagada), `use-practice-session.ts` (cola, la fallada vuelve una vez, falladas a la primera, registro) y `practice-shell.tsx` (cabecera, cuerpo con aviso de reintento, final, «faltan palabras»). Elegir y Escuchar migrados: de 209 y 229 líneas a ~100 y ~125.
+- Diferencias visibles, a propósito: la opción fallada pasa al rojo del panel; las respuestas marcadas van al /15 como el panel (antes /10); Elegir termina con Xiaomo, como Escuchar. Comparación píxel a píxel: preguntas y final de Escuchar idénticos.
+- Verificado: `tsc`, `eslint`, 283 pruebas unitarias. La suite de Xiaomo (`test:xiaomo`) se cortó a mano: sin resultado.
+- Falta: migrar Completar, Pinyin y Tonos (usan `AnswerOption`) y Ordenar, Parejas y Gramática (solo sesión y carcasa).
+- Capturas: `bitacora-capturas/2026-12-13/10…23-practicar-*-antes.png` y `-despues.png` (Elegir y Escuchar; claro/oscuro; pregunta, bien, mal, final; 390 px). Script: `tests/scripts/capturas-practicar-componentes.mjs`.
