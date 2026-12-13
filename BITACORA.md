@@ -2193,3 +2193,20 @@ parte feo dentro de una cápsula). Pendiente en `CardBack` (`dense`); sin tocar 
 - Verificado: `tsc`, `eslint`, 283 pruebas unitarias y `npm run build`. En el navegador: la página carga con la franja de laboratorio y 10 palabras, sin errores de consola; está en el índice de `/lab`; «Oír la palabra» pidió `audio/azure/zh-CN-XiaoxiaoNeural/….mp3` a Supabase.
 - Capturas: `bitacora-capturas/2026-12-13/03-lab-sonidos-piloto.png`.
 - Pendiente: que Ever diga qué le falta para darlo al alumno.
+
+## 2026-12-13 — «Sonidos» pasa a ser «¿Cómo se lee?»: rediseño en /lab/sonidos
+
+- **Por qué.** Ever vio la pantalla funcional pero fea, y el nombre engañaba: «Sonidos» mide si el alumno sabe **leer** (hanzi ↔ pinyin), no si oye. Un primer prototipo mío (audio antes de elegir, «Oye y elige») estaba mal de concepto: si suena antes, el alumno ya sabe qué elegir, y eso ya lo hace Escuchar. Ever dio capturas de referencia y se acordó la dirección; solo se conservó mi pantalla de cierre.
+- **Dimensión que entrena:** lectura (leer pinyin y leer hanzi, según el mapa de HOJA-DE-RUTA.md). En Practicar viviría dentro de Fonética.
+- **Cambios.**
+  - Nada suena antes de elegir. Al tocar una opción suena la correcta; si fallaste, franja «Elegiste / Era» con audio de las dos. «Siguiente» no avanza solo.
+  - Las dos direcciones van mezcladas al azar, mitad y mitad (`buildQuestions`), sin selector: cada pregunta avisa con su título, su rótulo y el color del modo (jade al leer el pinyin, rojo sello al leer el hanzi).
+  - Tarjeta de papel con textura, filete rojo sello y esquinas de greca 回纹. El hanzi sigue en Noto Serif SC: Ever probó una letra de pincel en el prototipo y la descartó.
+  - Solo la vocal con tono va en el color de su tono, con tokens nuevos `--tone-1` a `--tone-4` en `globals.css` (los pigmentos de tinta: sello, jade, índigo, ciruela; también en oscuro). Se conectó `--hanzi-ink` a Tailwind (`text-hanzi-ink`).
+  - Cierre: «N de M leídas bien a la primera», el par de tonos que más se cruzó (`hardestTonePair`), los pares confundidos con audio y «Practicar estos pares» (vuelve a preguntar solo esas palabras).
+  - Arreglo de paso: en «pinyin → hanzi» podían salir dos distractores con el mismo pinyin (百 y 摆, los dos bǎi); ya no.
+  - En el laboratorio pasa a llamarse «¿Cómo se lee?» (el slug sigue siendo `sonidos`).
+- **Dirección de diseño guardada** para las prácticas con la misma estructura (tarjeta + opciones 2×2): `design/practicar/DIRECCION-VISUAL.md`.
+- **Verificado:** `tsc`, `eslint`, pruebas unitarias (5 nuevas en `sounds.test.ts`) y `npm run build`. Recorrido con `scripts/captura-como-se-lee.mjs` a 390 px: las dos direcciones, acierto, fallo y cierre; **cero peticiones de audio antes de elegir**, sin desbordamiento horizontal ni errores de consola. En el laboratorio, el fallo desplaza un poco por la franja de 76 px; sin ella cabe.
+- **Capturas:** `bitacora-capturas/2026-12-13/30-como-se-lee-pinyin-a-hanzi.png`, `31-como-se-lee-hanzi-a-pinyin.png`, `32-como-se-lee-acierto.png`, `33-como-se-lee-fallo.png`, `34-como-se-lee-cierre.png`, `35-como-se-lee-oscuro.png`. El «antes» es `03-lab-sonidos-piloto.png`.
+- **Pendiente:** distractores de un catálogo de homófonos (con pocas palabras salen opciones poco parecidas, como jiā contra 了解); ToneText del resto de la app sigue con los colores de Tailwind; probar en un celular real; decidir si entra a Practicar.

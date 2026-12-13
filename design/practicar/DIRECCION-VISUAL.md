@@ -1,0 +1,79 @@
+# Dirección visual: prácticas con tarjeta y opciones
+
+> Acordada con Ever el 2026-12-13 al rediseñar «¿Cómo se lee?» (antes «Sonidos»),
+> a partir de sus capturas de referencia. Implementación de referencia:
+> `src/components/student/sounds-game.tsx` (piloto en `/lab/sonidos`).
+> Prototipo de vistas: lienzo privado «Sonidos: rediseño de la práctica» en claude.ai.
+
+Vale para toda práctica de Practicar con la misma estructura: **una tarjeta protagonista
+con lo que se pregunta y opciones en cuadrícula** (Elegir, «¿Cómo se lee?» y las que
+vengan). No es para juegos (ver `.claude/skills/diseno-juegos-renshi`).
+
+## Regla de oro
+
+**Los colores y las tipografías salen de los tokens de `src/app/globals.css`.** Nada de
+hex inventados ni aproximados a ojo. Si falta un token, se agrega ahí (con su versión
+oscura) y se usa por su nombre.
+
+## Estructura, de arriba abajo
+
+1. **Línea de contexto:** «PRÁCTICA · <DIMENSIÓN>» en versalitas (`text-gold`, 12 px,
+   tracking 0.14em) y el contador `01 / 10` a la derecha; debajo, una barra de 4 px
+   (`bg-muted`) con el avance en el color del modo. La dimensión es la que entrena
+   la práctica, según el mapa de HOJA-DE-RUTA.md (p. ej. «Lectura»).
+2. **Encabezado del modo:** una línea pequeña en el color del modo («LEE EL PINYIN»,
+   «LEE EL HANZI») y un título en serif (`font-display`, 30 px). Sin duplicar el
+   contador.
+3. **Tarjeta protagonista** (ver abajo), con un rótulo mínimo («PINYIN», «HANZI») en
+   `text-gold`.
+4. **La pregunta** en texto pequeño justo encima de las opciones (`text-muted-foreground`,
+   15 px): «¿Qué carácter se lee así?».
+5. **Opciones en cuadrícula 2×2**, 80 px de alto, `bg-card`, borde `border-border`,
+   esquinas `rounded-xl`. Hanzi en `font-hanzi`; pinyin en sans seminegrita.
+6. **Pie tranquilo:** «Una pregunta a la vez, sin cronómetro.» Desaparece al responder.
+
+## La tarjeta
+
+- **Papel:** degradado de `card` a `accent` con una textura de ruido muy suave
+  (filtro SVG `feTurbulence`), sombra amplia y difusa.
+- **Marco chino:** un filete de `seal` al 80 % por dentro del borde y **esquinas de
+  greca 回纹** en rojo sello. Nada de rayitas decorativas ni círculos de adorno.
+- **Tipografía:** el hanzi con la de siempre (`font-hanzi`, Noto Serif SC). Se probó
+  una de pincel (kaishu) y Ever la descartó: no ayuda a leer.
+- **Al responder se compacta** (menos alto, glifo más chico) para que el feedback y
+  «Siguiente» quepan a 390 px.
+
+## Color
+
+- **Modo de la pregunta:** cada dirección tiene su color, que tiñe la barra y la línea
+  pequeña: jade (`--dim-ctx`) al leer el pinyin, rojo sello (`--seal`) al leer el hanzi.
+  El cambio de color avisa del cambio de modo cuando las direcciones van mezcladas.
+- **Tonos:** solo la **vocal con la marca** toma el color de su tono, con los tokens
+  `--tone-1` a `--tone-4` (los pigmentos de tinta: sello, jade, índigo, ciruela). Las
+  consonantes van en `hanzi-ink`. Las opciones de pinyin van en tinta hasta responder.
+- **Estados:** correcta con borde `rating-3` y fondo `rating-3/15`; la tuya, si fallaste,
+  con borde `destructive` y fondo `destructive/8`; las demás al 40 %. Cada estado lleva
+  además su icono (✓ / ✗): el color nunca informa solo.
+
+## Feedback
+
+- **Al tocar**, sin paso de confirmación: cambian los estados, suena la respuesta
+  correcta y aparece un botón «Oír otra vez» dentro de la tarjeta.
+- **Acierto:** una línea «Bien leído.» con el hanzi, el pinyin y el significado.
+- **Fallo:** franja «Elegiste / Era» lado a lado, cada mitad con su pinyin, su audio y
+  su significado. Es lo que enseña: la diferencia entre lo que creíste y lo que era.
+- **«Siguiente»** abajo, en `primary`; nunca avanza solo.
+- **Audio:** si la práctica mide lectura, **nada suena antes de elegir**. El audio llega
+  como confirmación.
+
+## Cierre
+
+Xiaomo celebrando, «N de M» en serif grande, una tarjeta con **lo que más cuesta** (por
+ejemplo el par de tonos que más se cruzó, con sus curvas), la lista de **pares que
+confundiste** con audio, y los botones «Practicar estos pares» (solo esos), «Empezar de
+nuevo» y volver.
+
+## Lo que no va
+
+Puntos, vidas, rachas, cronómetros ni historia: es práctica, no juego. Tampoco
+degradados llamativos, bordes laterales de color ni emojis.

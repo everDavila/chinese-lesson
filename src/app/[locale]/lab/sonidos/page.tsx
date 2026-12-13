@@ -6,11 +6,11 @@ import { SoundsGame } from "@/components/student/sounds-game";
 import { getDemoLesson } from "@/lib/demo-lesson";
 import { benchLesson } from "@/lib/xiaomo-bench-sample";
 
-// Piloto «Sonidos»: pinyin → hanzi y hanzi → pinyin entre sonidos parecidos. Aún no está en
+// Piloto «¿Cómo se lee?» (antes «Sonidos»): lectura pinyin → hanzi y hanzi → pinyin. Aún no está en
 // Practicar del alumno: Ever lo quiere afinar antes. Usa la lección de ejemplo de la base (o la del
 // banco de pruebas si la base falla) y no guarda nada. Lógica en src/lib/sounds.ts.
 export const metadata: Metadata = {
-  title: "Sonidos · piloto · Renshi",
+  title: "¿Cómo se lee? · piloto · Renshi",
   robots: { index: false },
 };
 

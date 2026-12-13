@@ -893,10 +893,11 @@
         }
       },
       "sonidos": {
-        "title": "Sonidos",
-        "summary": "Ves el pinyin y eliges el hanzi, o ves el hanzi y eliges cómo suena. Las opciones se parecen a propósito: el mismo sonido con otro tono va primero.",
+        "title": "¿Cómo se lee?",
+        "summary": "Ves el pinyin y eliges el hanzi, o ves el hanzi y eliges cómo se lee; las dos direcciones van mezcladas. Mide lectura: el audio suena solo después de elegir.",
         "history": {
-          "start": "Primer piloto: alterna «¿Qué hanzi es?» y «¿Cómo suena?» con 4 opciones sacadas de la propia práctica, ordenadas por parecido de sonido. Suena con la voz de Azure. Usa la lección de ejemplo y no guarda nada. Se sacó de Practicar para afinarlo antes de dárselo al alumno."
+          "start": "Primer piloto: alterna «¿Qué hanzi es?» y «¿Cómo suena?» con 4 opciones sacadas de la propia práctica, ordenadas por parecido de sonido. Suena con la voz de Azure. Usa la lección de ejemplo y no guarda nada. Se sacó de Practicar para afinarlo antes de dárselo al alumno.",
+          "rediseno": "Rediseño: pasa a llamarse «¿Cómo se lee?» y mide lectura, no oído (nada suena antes de elegir). Direcciones mezcladas al azar, tarjeta de papel con marco chino, vocal del tono en su color, comparación «Elegiste / Era» con audio al fallar y cierre con el par de tonos que más cuesta y «Practicar estos pares»."
         }
       }
     },

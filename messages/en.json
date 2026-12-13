@@ -893,10 +893,11 @@
         }
       },
       "sonidos": {
-        "title": "Sounds",
-        "summary": "You see the pinyin and pick the hanzi, or see the hanzi and pick how it sounds. The options are alike on purpose: the same sound with another tone comes first.",
+        "title": "How is it read?",
+        "summary": "You see the pinyin and pick the hanzi, or see the hanzi and pick how it is read; both directions are mixed. It measures reading: audio plays only after you choose.",
         "history": {
-          "start": "First pilot: alternates “Which hanzi is it?” and “How does it sound?” with 4 options taken from the practice itself, ordered by how alike they sound. Plays with the Azure voice. Uses the sample lesson and saves nothing. Taken out of Practice to be polished before students get it."
+          "start": "First pilot: alternates “Which hanzi is it?” and “How does it sound?” with 4 options taken from the practice itself, ordered by how alike they sound. Plays with the Azure voice. Uses the sample lesson and saves nothing. Taken out of Practice to be polished before students get it.",
+          "rediseno": "Redesign: renamed “How is it read?” and measures reading, not listening (nothing plays before you choose). Randomly mixed directions, paper card with a Chinese frame, the tone vowel in its color, a “You chose / It was” comparison with audio when you miss, and a closing screen with the hardest tone pair and “Practice these pairs”."
         }
       }
     },
