@@ -76,7 +76,7 @@ function LandingHeader() {
         <span className="hidden font-hanzi text-lg text-muted-foreground sm:inline">Renshi</span>
       </Link>
       <nav className="flex items-center gap-1 text-sm sm:gap-2">
-        <a href="#como-funciona" className="hidden rounded-md px-2 py-1 hover:bg-muted md:inline">{t("howItWorks")}</a>
+        <Link href="/aprende" className="rounded-md px-2 py-1 whitespace-nowrap hover:bg-muted">{t("readings")}</Link>
         <Link href="/login" className="rounded-lg border border-border px-3 py-1.5 whitespace-nowrap hover:bg-muted">{t("login")}</Link>
         <ThemeToggle />
         <LanguageSwitcher compact />
