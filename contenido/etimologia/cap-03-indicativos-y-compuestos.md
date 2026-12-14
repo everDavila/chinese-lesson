@@ -4,6 +4,8 @@
 > y varias son discutidas entre especialistas; la docente debe confirmarlas antes de
 > publicar. Duración prevista: 4 min.
 
+Entradilla: Un árbol se puede dibujar. «Arriba» o «bueno», no. Para eso el chino inventó dos trucos: señalar y sumar.
+
 ## Idea central
 
 Un pictograma sirve para lo que se puede dibujar: el sol, un árbol, una boca. Pero

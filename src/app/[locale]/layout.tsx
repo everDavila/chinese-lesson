@@ -20,7 +20,9 @@ const inter = Inter({
 const sourceSerif = Source_Serif_4({
   variable: "--font-source-serif",
   subsets: ["latin", "latin-ext"],
-  weight: ["600", "700"],
+  // 400 y cursiva: entradillas y pinyin de «Lecturas» (sin ellas el navegador las imita).
+  weight: ["400", "600", "700"],
+  style: ["normal", "italic"],
 });
 
 // Las fuentes CJK no tienen subset "chinese": no se precargan y el navegador

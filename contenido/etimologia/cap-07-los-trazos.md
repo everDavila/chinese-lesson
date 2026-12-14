@@ -5,6 +5,8 @@
 > fuente (algunas cuentan 8, otras 25 o más). La docente debe revisarlo antes de
 > publicar. Duración prevista: 5 min.
 
+Entradilla: Todo carácter, por enredado que parezca, se escribe con unas pocas líneas básicas. Conocerlas es saber por dónde empezar.
+
 ## Idea central
 
 Cada carácter se construye con unas pocas **líneas básicas**, los *trazos* (笔画 bǐhuà).

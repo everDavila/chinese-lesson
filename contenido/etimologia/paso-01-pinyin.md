@@ -4,6 +4,8 @@
 > aproximadas y no están contrastadas con una docente de fonética. Hay que revisarlas
 > antes de publicar (y, si se puede, acompañarlas con audio). Duración prevista: 5 min.
 
+Entradilla: Antes del primer carácter, el chino se lee con letras. El pinyin no es chino: es la ayuda para leerlo en voz alta.
+
 ## Idea central
 
 El **pinyin** (拼音 pīnyīn) es la forma de escribir cómo suena el chino con letras

@@ -4,6 +4,8 @@
 > HSK 1 a 3 en nuestros datos. Los significados de los radicales siguen
 > `src/lib/radicals.ts`. Duración prevista: 4 min.
 
+Entradilla: 氵 es agua, 亻 es persona, 口 es boca. Con una docena de piezas ya tienes una pista de qué trata un carácter que nunca viste.
+
 ## Idea central
 
 Un **radical** (部首 bùshǒu) es la pieza de un carácter que **lo clasifica por

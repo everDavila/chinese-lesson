@@ -3,18 +3,14 @@
 > **BORRADOR para revisar.** Las descripciones del tono son las habituales en los
 > métodos de chino; la docente debe revisarlas y añadir audio. Duración prevista: 4 min.
 
+Entradilla: Di «ma» subiendo la voz y dices cáñamo. Bájala de golpe y estás regañando. En chino el tono no adorna la palabra: la cambia.
+
 ## Idea central
 
 En chino, **el tono cambia el significado**. La misma sílaba `ma` dice cosas distintas
 según cómo suba o baje la voz. Hay cuatro tonos y un quinto, el neutro.
 
-| Tono | Marca | Cómo suena | Ejemplo |
-|---|---|---|---|
-| 1.º | `ā` | Alto y **llano**, como sostener una nota | mā 妈 (mamá) |
-| 2.º | `á` | **Sube**, como al preguntar «¿sí?» | má 麻 (cáñamo) |
-| 3.º | `ǎ` | **Baja y vuelve a subir**, como dudando | mǎ 马 (caballo) |
-| 4.º | `à` | **Cae** de golpe, como una orden: «¡ya!» | mà 骂 (regañar) |
-| neutro | `a` | Corto, **ligero**, sin marca | ma 吗 (partícula de pregunta) |
+{{tonos}}
 
 Una buena manera de recordarlos: son **cuatro dibujos de la voz**. En la ficha de
 palabra y en el ejercicio de Tonos cada sílaba se colorea según su tono, para que lo

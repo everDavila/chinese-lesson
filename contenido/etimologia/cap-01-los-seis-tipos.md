@@ -5,6 +5,8 @@
 > no están contrastados con el *Shuowen* ni con un especialista: que los revise la
 > docente antes de publicar. Duración prevista: 4 min.
 
+Entradilla: Los caracteres no son miles de dibujos sueltos. Casi todos siguen unas pocas reglas, y hace casi dos mil años alguien ya las había ordenado.
+
 ## Idea central
 
 Los caracteres chinos no son dibujos sueltos que haya que memorizar uno a uno. Casi
