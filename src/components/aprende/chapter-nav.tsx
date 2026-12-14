@@ -32,6 +32,8 @@ function useReading(sections: TocSection[]) {
         const el = document.getElementById(s.id);
         if (el && el.getBoundingClientRect().top < 140) current = s.id;
       }
+      // Al final de la página la última sección no llega arriba: se marca igual.
+      if (max > 0 && doc.scrollTop >= max - 4 && sections.length) current = sections[sections.length - 1].id;
       setActive(current);
     };
     const onScroll = () => { if (!frame) frame = requestAnimationFrame(update); };
@@ -115,12 +117,12 @@ function TocList({ groups, current, sections, active, inThisArticle, onPick, big
 }
 
 /** Índice fijo a la izquierda, solo en pantallas anchas, y la barra de progreso. */
-export function ChapterSidebar({ groups, current, sections, labels }: { groups: TocGroup[]; current: string; sections: TocSection[]; labels: Labels }) {
+export function ChapterSidebar({ groups, current, sections, labels, inShell }: { groups: TocGroup[]; current: string; sections: TocSection[]; labels: Labels; inShell?: boolean }) {
   const { active, progress } = useReading(sections);
   return (
     <>
       <div aria-hidden className="fixed inset-x-0 top-0 z-50 h-[3px] origin-left bg-[var(--a)]" style={{ transform: `scaleX(${progress})` }} />
-      <nav aria-label={labels.readings} className="sticky top-6 hidden max-h-[calc(100vh-3rem)] overflow-y-auto pr-2 pb-8 lg:block">
+      <nav aria-label={labels.readings} className={cn("sticky overflow-y-auto pr-2 pb-8", inShell ? "top-24 max-h-[calc(100vh-7rem)]" : "top-6 max-h-[calc(100vh-3rem)]")}>
         <p className="mb-4 text-xs font-semibold text-muted-foreground">{labels.readings}</p>
         <TocList groups={groups} current={current} sections={sections} active={active} inThisArticle={labels.inThisArticle} />
         <Link href="/aprende" className={cn("mt-5 inline-flex min-h-11 items-center text-sm font-medium text-primary hover:underline", focusRing)}>{labels.all}</Link>
@@ -130,15 +132,15 @@ export function ChapterSidebar({ groups, current, sections, labels }: { groups: 
 }
 
 /** Celular: botón abajo («3 / 10 · título») que abre la lista en una hoja. */
-export function ChapterSheet({ groups, current, sections, labels, position, title, aboveNav }: {
+export function ChapterSheet({ groups, current, sections, labels, position, title, inShell }: {
   groups: TocGroup[];
   current: string;
   sections: TocSection[];
   labels: Labels;
   position: string;
   title: string;
-  /** Hay barra de navegación inferior (alumno o docente): el botón va encima. */
-  aboveNav?: boolean;
+  /** Dentro del marco con sesión: hasta lg hay barra inferior (el botón va encima) y el índice lateral empieza en xl. */
+  inShell?: boolean;
 }) {
   const { active, progress } = useReading(sections);
   const [open, setOpen] = useState(false);
@@ -164,10 +166,10 @@ export function ChapterSheet({ groups, current, sections, labels, position, titl
   }
 
   return (
-    <div className="lg:hidden">
+    <div className={inShell ? "xl:hidden" : "lg:hidden"}>
       {/* Hueco para que el botón no tape el final del texto. */}
       <div aria-hidden className="h-20" />
-      <div className={cn("fixed inset-x-3 z-30", aboveNav ? "bottom-[calc(4.75rem+env(safe-area-inset-bottom))]" : "bottom-[calc(0.75rem+env(safe-area-inset-bottom))]")}>
+      <div className={cn("fixed inset-x-3 z-30", inShell ? "bottom-[calc(4.75rem+env(safe-area-inset-bottom))] lg:bottom-[calc(0.75rem+env(safe-area-inset-bottom))] lg:left-[calc(16rem+0.75rem)]" : "bottom-[calc(0.75rem+env(safe-area-inset-bottom))]")}>
         <button
           ref={trigger}
           type="button"

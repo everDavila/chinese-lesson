@@ -25,6 +25,16 @@ type Kind = "start" | NonNullable<ChapterInfo["dimension"]>;
 const kindOf = (c: ChapterInfo): Kind => c.dimension ?? "start";
 const ACCENT: Record<Kind, string> = { start: "var(--dim-voc)", sound: "var(--dim-fon)", read: "var(--dim-esc)", write: "var(--dim-esc)" };
 
+/**
+ * Con sesión, el capítulo vive dentro del marco del alumno o de la docente, que
+ * trae su propio menú lateral y una cabecera fija: el índice baja bajo la cabecera
+ * y solo va al lado desde xl; antes, el texto quedaba en ~420 px a 1024.
+ */
+const chapterBreakpoint = (inShell: boolean) => ({
+  grid: inShell ? "xl:grid-cols-[15rem_minmax(0,1fr)] xl:gap-14" : "lg:grid-cols-[15rem_minmax(0,1fr)] lg:gap-14",
+  aside: inShell ? "max-xl:hidden" : "max-lg:hidden",
+});
+
 export async function generateMetadata({ params }: PageProps<"/[locale]/aprende/[slug]">): Promise<Metadata> {
   const { slug } = await params;
   const found = getChapter(slug);
@@ -60,6 +70,8 @@ async function Chapter({ params }: { params: PageProps<"/[locale]/aprende/[slug]
     items: CHAPTERS.flatMap((c, i) => (kindOf(c) === k ? [{ slug: c.slug, n: i + 1, title: titles.get(c.slug) ?? c.slug }] : [])),
   }));
   const sections = chapterSections(found.body);
+  const inShell = !!profile;
+  const bp = chapterBreakpoint(inShell);
   const labels = { readings: t("title"), inThisArticle: t("inThisArticle"), open: t("openIndex"), close: t("closeIndex"), all: t("allReadings") };
 
   // Al final del capítulo: practicar su colección. Solo el alumno practica; sin
@@ -94,9 +106,9 @@ async function Chapter({ params }: { params: PageProps<"/[locale]/aprende/[slug]
 
   return (
     <AprendeFrame profile={profile} chapter title={title} subtitle={t("minutes", { n: chapter.minutes })} crumbs={[{ label: t("title"), href: "/aprende" }, { label: title }]}>
-      <div style={{ "--a": ACCENT[kind] } as CSSProperties} className="grid gap-10 lg:grid-cols-[15rem_minmax(0,1fr)] lg:gap-14">
-        <div className="max-lg:hidden">
-          <ChapterSidebar groups={groups} current={slug} sections={sections} labels={labels} />
+      <div style={{ "--a": ACCENT[kind] } as CSSProperties} className={cn("grid gap-10", bp.grid)}>
+        <div className={bp.aside}>
+          <ChapterSidebar groups={groups} current={slug} sections={sections} labels={labels} inShell={inShell} />
         </div>
 
         <article className="min-w-0">
@@ -149,7 +161,7 @@ async function Chapter({ params }: { params: PageProps<"/[locale]/aprende/[slug]
         </article>
       </div>
       <div style={{ "--a": ACCENT[kind] } as CSSProperties}>
-        <ChapterSheet groups={groups} current={slug} sections={sections} labels={labels} position={`${index + 1} / ${total}`} title={title} aboveNav={!!profile} />
+        <ChapterSheet groups={groups} current={slug} sections={sections} labels={labels} position={`${index + 1} / ${total}`} title={title} inShell={inShell} />
       </div>
     </AprendeFrame>
   );
