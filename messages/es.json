@@ -1402,7 +1402,21 @@
       "estudiar": "Estudiar palabras",
       "tonos": "Practicar los tonos",
       "pinyin": "Practicar el pinyin"
-    }
+    },
+    "kind": {
+      "start": "Inicio",
+      "sound": "Sonido",
+      "read": "Leer",
+      "write": "Escribir"
+    },
+    "chapterOf": "capítulo {n} de {total}",
+    "inThisArticle": "En este artículo",
+    "openIndex": "Abrir el índice de lecturas",
+    "closeIndex": "Cerrar",
+    "allReadings": "Ver todas las lecturas",
+    "prevShort": "Anterior",
+    "nextShort": "Siguiente",
+    "minutesShort": "{n} min"
   },
   "WriteClass": {
     "modeLabel": "Ronda",

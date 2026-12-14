@@ -4,6 +4,8 @@
 > tradicionales y no están contrastadas con un especialista. La lista completa y su
 > clasificación están en `pictogramas-hsk1-3.json`. Duración prevista: 3 min.
 
+Entradilla: El sol, la luna, una montaña de tres picos. Son pocos, pero de estos dibujos sale casi todo lo demás.
+
 ## Idea central
 
 Los pictogramas son el punto de partida de la escritura china: un **dibujo

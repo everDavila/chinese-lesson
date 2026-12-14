@@ -1402,7 +1402,21 @@
       "estudiar": "学习词语",
       "tonos": "练习声调",
       "pinyin": "练习拼音"
-    }
+    },
+    "kind": {
+      "start": "开始",
+      "sound": "声音",
+      "read": "阅读",
+      "write": "书写"
+    },
+    "chapterOf": "第 {n} 章，共 {total} 章",
+    "inThisArticle": "本文内容",
+    "openIndex": "打开阅读目录",
+    "closeIndex": "关闭",
+    "allReadings": "查看全部阅读",
+    "prevShort": "上一章",
+    "nextShort": "下一章",
+    "minutesShort": "{n} 分钟"
   },
   "WriteClass": {
     "modeLabel": "环节",

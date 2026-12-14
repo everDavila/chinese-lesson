@@ -24,33 +24,55 @@ export type Chapter = {
   group?: "start";
   /** Ejercicio que el capítulo propone al final (id de la URL de Practicar). */
   practiceExercise?: "estudiar" | "tonos" | "pinyin";
+  /** Carácter protagonista de la cabecera del capítulo y su glosa breve. */
+  hanzi?: string;
+  hanziGloss?: string;
 };
 
+/**
+ * Orden de lectura único: el índice, el menú del capítulo y «anterior / siguiente»
+ * salen de esta lista. Primero el Paso 0 (el mapa), luego sonido, leer y escribir.
+ */
 export const CHAPTERS: Chapter[] = [
-  { slug: "seis-tipos", dimension: "read", file: "cap-01-los-seis-tipos.md", minutes: 4 },
-  { slug: "pictogramas", dimension: "read", file: "cap-02-pictogramas.md", minutes: 3, practiceTheme: "Pictogramas" },
-  { slug: "indicativos-compuestos", dimension: "read", file: "cap-03-indicativos-y-compuestos.md", minutes: 4 },
-  { slug: "fonetico-semanticos", dimension: "read", file: "cap-04-fonetico-semanticos.md", minutes: 5 },
-  { slug: "radicales", dimension: "read", file: "cap-05-radicales.md", minutes: 4, labSlug: "radicales" },
-  { slug: "cambio-de-forma", dimension: "read", file: "cap-06-cambio-de-forma.md", minutes: 3 },
-  { slug: "los-trazos", dimension: "write", file: "cap-07-los-trazos.md", minutes: 5 },
-  { slug: "que-es-saber-chino", file: "paso-00-que-es-saber-chino.md", minutes: 3, group: "start" },
-  { slug: "pinyin", dimension: "sound", file: "paso-01-pinyin.md", minutes: 5, group: "start", practiceExercise: "estudiar" },
-  { slug: "tonos", dimension: "sound", file: "paso-02-tonos.md", minutes: 4, group: "start", practiceExercise: "tonos" },
+  { slug: "que-es-saber-chino", file: "paso-00-que-es-saber-chino.md", minutes: 3, group: "start", hanzi: "认", hanziGloss: "rèn · reconocer" },
+  { slug: "pinyin", dimension: "sound", file: "paso-01-pinyin.md", minutes: 5, group: "start", practiceExercise: "estudiar", hanzi: "音", hanziGloss: "yīn · sonido" },
+  { slug: "tonos", dimension: "sound", file: "paso-02-tonos.md", minutes: 4, group: "start", practiceExercise: "tonos", hanzi: "声", hanziGloss: "shēng · sonido, tono" },
+  { slug: "seis-tipos", dimension: "read", file: "cap-01-los-seis-tipos.md", minutes: 4, hanzi: "六", hanziGloss: "liù · seis" },
+  { slug: "pictogramas", dimension: "read", file: "cap-02-pictogramas.md", minutes: 3, practiceTheme: "Pictogramas", hanzi: "山", hanziGloss: "shān · montaña" },
+  { slug: "indicativos-compuestos", dimension: "read", file: "cap-03-indicativos-y-compuestos.md", minutes: 4, hanzi: "明", hanziGloss: "míng · claro: sol y luna" },
+  { slug: "fonetico-semanticos", dimension: "read", file: "cap-04-fonetico-semanticos.md", minutes: 5, hanzi: "清", hanziGloss: "qīng · agua + qīng" },
+  { slug: "radicales", dimension: "read", file: "cap-05-radicales.md", minutes: 4, labSlug: "radicales", hanzi: "氵", hanziGloss: "el radical del agua" },
+  { slug: "cambio-de-forma", dimension: "read", file: "cap-06-cambio-de-forma.md", minutes: 3, hanzi: "書", hanziGloss: "shū · libro, en tradicional" },
+  { slug: "los-trazos", dimension: "write", file: "cap-07-los-trazos.md", minutes: 5, hanzi: "永", hanziGloss: "yǒng · los ocho trazos" },
 ];
 
-/** Los capítulos de un grupo, en orden: «start» son los primeros pasos; el resto, la escritura. */
-export const chaptersOf = (group: "start" | "writing") => CHAPTERS.filter((c) => (group === "start") === (c.group === "start"));
+/** Posición (desde 0) del capítulo en el orden de lectura, y sus vecinos. */
+export function readingPosition(slug: string) {
+  const index = CHAPTERS.findIndex((c) => c.slug === slug);
+  return { index, total: CHAPTERS.length, prev: CHAPTERS[index - 1], next: CHAPTERS[index + 1] };
+}
 
 const DIR = path.join(process.cwd(), "contenido", "etimologia");
 
-export function getChapter(slug: string): { chapter: Chapter; title: string; body: string } | null {
+export function getChapter(slug: string): { chapter: Chapter; title: string; lede: string | null; body: string } | null {
   const chapter = CHAPTERS.find((c) => c.slug === slug);
   if (!chapter) return null;
   const text = readFileSync(path.join(DIR, chapter.file), "utf8");
   const title = text.match(/^# (.+)$/m)?.[1] ?? slug;
-  // El título va aparte, en la cabecera de la página.
-  return { chapter, title, body: stripAuthorNotes(text.replace(/^# .+\r?\n/, "")) };
+  // El título y la entradilla van aparte, en la cabecera de la página.
+  const { lede, body } = splitLede(stripAuthorNotes(text.replace(/^# .+\r?\n/, "")));
+  return { chapter, title, lede, body };
+}
+
+/**
+ * La entradilla es una línea «Entradilla: …» del .md. Si la hay, sale del cuerpo
+ * y el título «## Idea central» sobra: su texto queda como apertura sin título.
+ */
+export function splitLede(body: string): { lede: string | null; body: string } {
+  const m = body.match(/^Entradilla: (.+)\r?\n?/m);
+  if (!m) return { lede: null, body };
+  const rest = body.replace(m[0], "").replace(/^## Idea central\r?\n/m, "").replace(/^\s+/, "");
+  return { lede: m[1].trim(), body: rest };
 }
 
 /**

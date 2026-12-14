@@ -4,6 +4,8 @@
 > Referencia (MCER) y el estándar HSK 3.0 de 2021. No está contrastado fuente por
 > fuente: que lo revise la docente antes de publicar. Duración prevista: 3 min.
 
+Entradilla: Puedes entender una serie en chino y no saber pedir un café. No es falta de esfuerzo: entender y producir son dos memorias distintas.
+
 ## Idea central
 
 Se suele decir que aprender un idioma es aprender a **leer, escribir, escuchar y

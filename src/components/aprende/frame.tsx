@@ -18,6 +18,7 @@ export async function AprendeFrame({
   back,
   wide,
   bare,
+  chapter,
   children,
 }: {
   profile: Profile | null;
@@ -30,6 +31,8 @@ export async function AprendeFrame({
   wide?: boolean;
   /** Sin sesión: sin cabecera de título ni invitación (la página trae las suyas) y a todo el ancho. */
   bare?: boolean;
+  /** Capítulo de «Lecturas»: trae su cabecera y su índice; ancho para el índice lateral. */
+  chapter?: boolean;
   children: React.ReactNode;
 }) {
   const t = await getTranslations("Learn");
@@ -44,8 +47,8 @@ export async function AprendeFrame({
   if (profile?.role === "student") {
     return (
       <StudentShell name={profile.displayName}>
-        <main className={cn("mx-auto flex w-full flex-1 flex-col gap-6 px-4 sm:px-6", wide ? "max-w-5xl py-5 sm:py-8" : "max-w-3xl py-8")}>
-          {!wide && head}
+        <main className={cn("mx-auto flex w-full flex-1 flex-col gap-6 px-4 sm:px-6", chapter ? "max-w-6xl py-5 sm:py-8" : wide ? "max-w-5xl py-5 sm:py-8" : "max-w-3xl py-8")}>
+          {!wide && !chapter && head}
           <div>{children}</div>
         </main>
       </StudentShell>
@@ -55,22 +58,22 @@ export async function AprendeFrame({
   if (profile) {
     return (
       <ManageShell isAdmin={profile.role === "admin"} crumbs={crumbs} title={title} subtitle={subtitle}>
-        <div className="max-w-3xl">{children}</div>
+        <div className={chapter ? "max-w-6xl" : "max-w-3xl"}>{children}</div>
       </ManageShell>
     );
   }
 
   return (
-    <main className={cn("mx-auto flex w-full flex-1 flex-col gap-6 px-4 py-8 sm:px-6", bare ? "max-w-6xl" : "max-w-3xl")}>
+    <main className={cn("mx-auto flex w-full flex-1 flex-col gap-6 px-4 py-8 sm:px-6", bare || chapter ? "max-w-6xl" : "max-w-3xl")}>
       <div className="flex items-center gap-3">
         <Link href="/" lang="zh-Hans" aria-label="Renshi" className="mr-auto font-hanzi text-2xl font-semibold">认识</Link>
         <ThemeToggle />
         <LanguageSwitcher />
         <Link href="/login" className="rounded-lg px-3 py-2 text-sm font-medium text-primary hover:bg-muted">{t("signIn")}</Link>
       </div>
-      {!bare && head}
+      {!bare && !chapter && head}
       <div>{children}</div>
-      {!bare && <p className="rounded-xl border border-border bg-card p-4 text-sm text-muted-foreground">{t("publicInvite")}</p>}
+      {!bare && !chapter && <p className="rounded-xl border border-border bg-card p-4 text-sm text-muted-foreground">{t("publicInvite")}</p>}
     </main>
   );
 }

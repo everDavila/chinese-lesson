@@ -1,9 +1,12 @@
 import type { ReactNode } from "react";
 import { DIMENSION_GRID_ES, DimensionGrid, darkPanel } from "./dimension-grid";
 import { StrokeIcon } from "./stroke-icons";
+import { ToneCards } from "./tone-cards";
 
 // Renderizador mínimo del markdown de los capítulos: títulos, citas, tablas,
-// listas, párrafos, la línea {{cuadricula-dimensiones}} (figura del Paso 0) y, en línea, negrita, cursiva, código y enlaces. Devuelve
+// listas, párrafos, las líneas {{cuadricula-dimensiones}} (figura del Paso 0) y
+// {{tonos}} (fichas de los tonos) y, en línea, negrita, cursiva, código y enlaces.
+// Las tablas cuya primera columna es un carácter se muestran como fichas. Devuelve
 // elementos de React (nada de HTML crudo). Los tramos en chino llevan
 // lang="zh-Hans" y la fuente de hanzi.
 
@@ -25,7 +28,7 @@ function inline(text: string, key = "i"): ReactNode[] {
     if (at > last) out.push(...cjk(text.slice(last, at), `${key}${n}t`));
     const k = `${key}${n++}`;
     if (m[1] !== undefined) out.push(<strong key={k}>{inline(m[1], k)}</strong>);
-    else if (m[2] !== undefined) out.push(<code key={k} className="rounded bg-muted px-1 py-0.5 text-[0.9em]">{m[2]}</code>);
+    else if (m[2] !== undefined) out.push(<code key={k} className="rounded-md border border-border bg-card px-1.5 font-display text-[1.05em] italic">{m[2]}</code>);
     else if (m[3] !== undefined) out.push(<a key={k} href={m[4]} target="_blank" rel="noreferrer" className="text-primary underline underline-offset-2">{m[3]}</a>);
     else if (m[6] !== undefined) out.push(<StrokeIcon key={k} name={m[6]} />);
     else out.push(<em key={k}>{inline(m[5], k)}</em>);
@@ -37,9 +40,33 @@ function inline(text: string, key = "i"): ReactNode[] {
 
 const isListLine = (l: string) => /^(\d+\.|-) /.test(l);
 
+/** Texto plano de un título (sin marcas de markdown), para el índice y las anclas. */
+const plain = (text: string) => text.replace(/\*\*|`|\{\{[^}]+\}\}/g, "").replace(/(?<![*\w])\*(?!\*)(.+?)\*(?![*\w])/g, "$1").trim();
+const slugify = (text: string) =>
+  plain(text).normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") || "seccion";
+
+/** Las secciones (`## `) de un capítulo, con el ancla que les pone `Markdown`. */
+export function chapterSections(source: string): { id: string; title: string }[] {
+  const seen = new Map<string, number>();
+  return source.split(/\r?\n/).filter((l) => /^## /.test(l)).map((l) => {
+    const title = plain(l.slice(3));
+    const base = slugify(title);
+    const n = (seen.get(base) ?? 0) + 1;
+    seen.set(base, n);
+    return { id: n > 1 ? `${base}-${n}` : base, title };
+  });
+}
+
+/** Tabla de caracteres: la primera columna es un hanzi (o unos pocos) por fila. */
+const HANZI_ONLY = /^[\u3400-\u9fff\uf900-\ufaff ]{1,7}$/;
+const isHanziTable = (labels: string[], body: string[][]) =>
+  labels.length >= 3 && body.length > 0 && body.every((r) => HANZI_ONLY.test(r[0] ?? ""));
+
 export function Markdown({ source }: { source: string }) {
   const lines = source.split(/\r?\n/);
   const blocks: ReactNode[] = [];
+  const sections = chapterSections(source);
+  let section = 0;
   let i = 0;
   let key = 0;
   while (i < lines.length) {
@@ -48,9 +75,15 @@ export function Markdown({ source }: { source: string }) {
     if (/^#{2,3} /.test(l)) {
       const level = l.match(/^#+/)![0].length;
       const text = l.replace(/^#+ /, "");
-      blocks.push(level === 2
-        ? <h2 key={k} className="mt-8 text-xl font-semibold">{inline(text, k)}</h2>
-        : <h3 key={k} className="mt-6 text-lg font-semibold">{inline(text, k)}</h3>);
+      if (level === 2) {
+        const n = section++;
+        blocks.push(
+          <h2 key={k} id={sections[n]?.id} className="mt-10 flex scroll-mt-24 items-baseline gap-3 font-display text-2xl leading-tight font-semibold tracking-tight sm:mt-12 sm:text-[1.75rem]">
+            <span aria-hidden className="-translate-y-1 font-sans text-sm font-medium text-[var(--a,var(--primary))] tabular-nums">{n + 1}</span>
+            <span>{inline(text, k)}</span>
+          </h2>,
+        );
+      } else blocks.push(<h3 key={k} className="mt-6 font-display text-xl font-semibold">{inline(text, k)}</h3>);
       i++;
     } else if (l.startsWith(">")) {
       const quote: string[] = [];
@@ -68,12 +101,35 @@ export function Markdown({ source }: { source: string }) {
         </figure>,
       );
       i++;
+    } else if (l.trim() === "{{tonos}}") {
+      blocks.push(<ToneCards key={k} />);
+      i++;
     } else if (l.startsWith("|")) {
       const rows: string[] = [];
       while (lines[i]?.startsWith("|")) rows.push(lines[i++]);
       const cells = (r: string) => r.replace(/^\||\|$/g, "").split("|").map((c) => c.trim());
       const [head, , ...body] = rows;
       const labels = cells(head);
+      const bodyCells = body.map(cells);
+      if (isHanziTable(labels, bodyCells)) {
+        // Fichas: el carácter es el protagonista, grande; el resto, debajo.
+        blocks.push(
+          <ul key={k} className="not-prose grid grid-cols-2 gap-2.5 sm:grid-cols-3 sm:gap-3">
+            {bodyCells.map((r, ri) => (
+              <li key={ri} className="flex flex-col gap-1 rounded-2xl border border-border bg-card p-3.5">
+                <span lang="zh-Hans" className="font-hanzi text-4xl leading-tight sm:text-5xl">{r[0]}</span>
+                {r.slice(1).map((c, j) => (
+                  <span key={j} lang={HANZI_ONLY.test(c) ? "zh-Hans" : undefined} className={HANZI_ONLY.test(c) ? "font-hanzi text-2xl leading-tight text-muted-foreground" : j === 0 ? "font-display text-lg italic" : j === 1 ? "font-medium leading-snug" : "text-sm leading-snug text-muted-foreground"}>
+                    <span className="sr-only">{labels[j + 1]}: </span>
+                    {inline(c, `${k}r${ri}c${j}`)}
+                  </span>
+                ))}
+              </li>
+            ))}
+          </ul>,
+        );
+        continue;
+      }
       // Sin barra de desplazamiento: en pantallas anchas la tabla ajusta el
       // texto a varias líneas; en estrechas cada fila pasa a ser una tarjeta
       // con el nombre de la columna sobre cada dato.
@@ -123,5 +179,5 @@ export function Markdown({ source }: { source: string }) {
       blocks.push(<p key={k}>{inline(para.join(" "), k)}</p>);
     }
   }
-  return <div className="flex flex-col gap-4 leading-relaxed">{blocks}</div>;
+  return <div className="flex flex-col gap-4 text-[17px] leading-relaxed">{blocks}</div>;
 }
