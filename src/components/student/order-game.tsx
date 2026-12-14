@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useRef, useState } from "react";
+import { useLayoutEffect, useMemo, useRef, useState } from "react";
 import { Check, Volume2, X } from "lucide-react";
 import { markStudied, recordPracticeEvent } from "@/actions/student";
 import { Button, buttonVariants } from "@/components/ui/button";
@@ -21,6 +21,9 @@ import { ExitButton } from "./exit-button";
 // NO sube el intervalo de repaso (solo marca la palabra como vista y suma tiempo);
 // fallar la deja frágil. Lo fallado vuelve una vez al final. Texto en español
 // mientras sea piloto.
+// Feedback: al fallar, tu frase se queda (en rojo, pieza por pieza) y debajo, en «Era así»,
+// las mismas piezas bajan una a una desde tu frase hasta su sitio. El panel solo dice el
+// resultado.
 
 type Entry = { item: OrderItem; mixed: OrderTile[] };
 
@@ -37,6 +40,7 @@ export function OrderGame({ items, title, signedIn = false }: { items: OrderItem
   const [showPinyin, setShowPinyin] = useState(false);
   const [finished, setFinished] = useState(false);
   const sessionId = useRef<string | null>(null);
+  const placedRow = useRef<HTMLDivElement>(null);
   const startedAt = useRef(clock());
   const { touch, activeMs } = usePracticeClock(() => {});
 
@@ -146,6 +150,7 @@ export function OrderGame({ items, title, signedIn = false }: { items: OrderItem
   const tileButton = (tile: OrderTile, onClick: () => void, label: string, fit?: boolean) => (
     <button
       key={tile.id}
+      data-order-tile={tile.id}
       type="button"
       onClick={onClick}
       disabled={checked}
@@ -185,7 +190,9 @@ export function OrderGame({ items, title, signedIn = false }: { items: OrderItem
         <div className="rounded-xl border border-border bg-card px-4 py-6 text-center">
           <p className="text-xl">{item.es}</p>
         </div>
+        {checked && !right && <p className="-mb-4 text-xs font-semibold tracking-[0.12em] text-destructive uppercase">Tu orden</p>}
         <div
+          ref={placedRow}
           aria-label="Tu frase"
           className={cn(
             "flex min-h-20 flex-wrap items-center gap-2 rounded-xl border-2 border-dashed p-3",
@@ -197,23 +204,138 @@ export function OrderGame({ items, title, signedIn = false }: { items: OrderItem
           {placed.length === 0 && <span className="w-full text-center text-sm text-muted-foreground">Toca las palabras en orden</span>}
           {placed.map((t, i) => tileButton(t, () => remove(t), `Quitar ${t.zh}`, result ? result.fits[i] : undefined))}
           {placed.length > 0 && item.tail && <span lang="zh-Hans" className="font-hanzi text-2xl text-muted-foreground">{item.tail}</span>}
+          {checked && right && <PlayButton sentence={sentence} />}
         </div>
-        <div className="flex flex-wrap items-center justify-center gap-2" aria-label="Palabras">
-          {bank.map((t) => tileButton(t, () => place(t), `Poner ${t.zh}`))}
-        </div>
+        {checked && !right ? (
+          <OrderAnswer
+            key={`${index}-${item.id}`}
+            tiles={item.tiles}
+            tail={item.tail}
+            sentence={sentence}
+            source={placedRow}
+            explanation={result?.diagnosis ? describeOrder(result.diagnosis) : null}
+          />
+        ) : (
+          <div className="flex flex-wrap items-center justify-center gap-2" aria-label="Palabras">
+            {bank.map((t) => tileButton(t, () => place(t), `Poner ${t.zh}`))}
+          </div>
+        )}
         {!checked && <Button size="lg" disabled={placed.length !== item.tiles.length} onClick={check}>Comprobar</Button>}
       </main>
       {checked && (
-        <FeedbackPanel xiaomo result={right ? "right" : "wrong"} title={right ? "¡Bien!" : "Era así"} actionLabel={index === count - 1 ? "Terminar" : "Siguiente"} onAction={next}>
-          {result?.diagnosis && <p className="text-sm font-medium">{describeOrder(result.diagnosis)}</p>}
-          <p lang="zh-Hans" className="font-hanzi text-2xl">{sentence}</p>
-          <ToneText pinyin={item.tiles.map((t) => t.pinyin).join(" ")} colored className="text-lg" />
-          <p className="text-sm text-muted-foreground">{item.es}</p>
-          <Button variant="outline" className="mt-2" onClick={() => speakChinese(sentence)}><Volume2 aria-hidden /> Oír la frase</Button>
-          {!right && <p className="mt-1 text-sm text-muted-foreground">Esta vuelve al final.</p>}
-        </FeedbackPanel>
+        <FeedbackPanel
+          result={right ? "right" : "wrong"}
+          title={right ? "¡Bien!" : "No era así"}
+          note={right ? undefined : "Esta vuelve al final."}
+          actionLabel={index === count - 1 ? "Terminar" : "Siguiente"}
+          onAction={next}
+        />
       )}
     </div>
+  );
+}
+
+function PlayButton({ sentence }: { sentence: string }) {
+  return (
+    <Button size="icon-lg" className="ml-auto rounded-full" aria-label="Oír la frase" onClick={() => speakChinese(sentence)}>
+      <Volume2 aria-hidden />
+    </Button>
+  );
+}
+
+// «Era así»: las piezas en su orden. Cada una sale de donde la pusiste en tu frase y baja a
+// su sitio, una tras otra (unos 1,2 s en total). Tocar la fila lo salta; con movimiento
+// reducido aparece ya armada. Al terminar la fila se pone verde y salen el audio y el porqué.
+function OrderAnswer({
+  tiles,
+  tail,
+  sentence,
+  source,
+  explanation,
+}: {
+  tiles: OrderTile[];
+  tail: string;
+  sentence: string;
+  source: React.RefObject<HTMLDivElement | null>;
+  explanation: string | null;
+}) {
+  const row = useRef<HTMLDivElement>(null);
+  const animations = useRef<Animation[]>([]);
+  const [done, setDone] = useState(false);
+
+  useLayoutEffect(() => {
+    const target = row.current;
+    const from = source.current;
+    if (!target || !from || typeof target.animate !== "function" || matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      setDone(true);
+      return;
+    }
+    const step = tiles.length > 1 ? Math.min(220, 600 / (tiles.length - 1)) : 0;
+    const list = tiles.flatMap((tile, i) => {
+      const el = target.querySelector<HTMLElement>(`[data-answer-tile="${CSS.escape(String(tile.id))}"]`);
+      const origin = from.querySelector<HTMLElement>(`[data-order-tile="${CSS.escape(String(tile.id))}"]`);
+      if (!el || !origin) return [];
+      const a = origin.getBoundingClientRect();
+      const b = el.getBoundingClientRect();
+      const dx = a.left + a.width / 2 - (b.left + b.width / 2);
+      const dy = a.top + a.height / 2 - (b.top + b.height / 2);
+      return [
+        el.animate(
+          [
+            { transform: `translate(${dx}px, ${dy}px)`, opacity: 0 },
+            { transform: `translate(${dx}px, ${dy - 6}px) scale(1.06)`, opacity: 1, offset: 0.15 },
+            { transform: "translate(0, 3px) scale(1.02)", offset: 0.85 },
+            { transform: "none", opacity: 1 },
+          ],
+          { duration: 550, delay: 150 + i * step, easing: "ease-in-out", fill: "backwards" },
+        ),
+      ];
+    });
+    animations.current = list;
+    let alive = true;
+    Promise.all(list.map((an) => an.finished))
+      .then(() => alive && setDone(true))
+      .catch(() => {});
+    return () => {
+      alive = false;
+      list.forEach((an) => an.cancel());
+    };
+  }, [tiles, source]);
+
+  const skip = () => {
+    if (!done) animations.current.forEach((an) => an.finish());
+  };
+
+  return (
+    <section aria-label="Era así" className="flex flex-col gap-3">
+      <p className="-mb-1 text-xs font-semibold tracking-[0.12em] text-tone-2 uppercase">Era así</p>
+      <div
+        ref={row}
+        onClick={skip}
+        className={cn(
+          "flex min-h-20 flex-wrap items-center gap-2 rounded-xl border-2 p-3 transition-colors duration-300",
+          done ? "border-rating-3 bg-rating-3/10" : "border-dashed border-border",
+        )}
+      >
+        {tiles.map((t) => (
+          <span
+            key={t.id}
+            data-answer-tile={t.id}
+            className="flex min-h-14 min-w-14 flex-col items-center justify-center rounded-xl border-2 border-border bg-card px-3 py-2"
+          >
+            <ToneText pinyin={t.pinyin} colored className="text-xs" />
+            <span lang="zh-Hans" className="font-hanzi text-2xl">{t.zh}</span>
+          </span>
+        ))}
+        {tail && <span lang="zh-Hans" className="font-hanzi text-2xl text-muted-foreground">{tail}</span>}
+      </div>
+      {done && (
+        <div className="flex animate-in items-center gap-3 fade-in">
+          <p className="flex-1 text-[15px]">{explanation}</p>
+          <PlayButton sentence={sentence} />
+        </div>
+      )}
+    </section>
   );
 }
 

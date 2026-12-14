@@ -217,7 +217,6 @@ export function TonePractice({ lesson, signedIn = false }: { lesson: Lesson; sig
       </main>
       {checked ? (
         <FeedbackPanel
-          xiaomo
           result={allRight(grade) ? "right" : "wrong"}
           title={allRight(grade) ? "¡Bien!" : `${grade.filter(Boolean).length} de ${grade.length} sílabas bien`}
           actionLabel={index === count - 1 ? "Terminar" : "Siguiente palabra"}

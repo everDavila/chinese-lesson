@@ -2238,6 +2238,13 @@ parte feo dentro de una cápsula). Pendiente en `CardBack` (`dense`); sin tocar 
 - **Pendiente:** bloque de ejemplo grande al abrir cada capítulo (idea del prototipo), cuando la docente revise los ejemplos.
 - Capturas: antes, bitacora-capturas/2026-12-13/40-lecturas-390-antes.png, 41-lecturas-1440-antes.png, 42-lecturas-390-oscuro-antes.png, 43-paso-0-390-antes.png (producción); después, las mismas con `-despues`.
 
+## 2026-12-14 — Feedback de Practicar sin Xiaomo
+
+- **Por qué (Ever).** Simplificar el feedback de acierto y fallo ahora que hay componentes compartidos; primer paso: sacar a Xiaomo de él.
+- **Cambio.** `FeedbackPanel` (`src/components/student/feedback-panel.tsx`) pierde el prop `xiaomo` y el `XiaomoMoment` de 64 px; se quita en las siete prácticas que lo pedían (elegir, completar, oír, ordenar, parejas, pinyin, tonos). Xiaomo sigue en los cierres («practice.complete»), el saludo y el repaso; los eventos `practice.correct`/`practice.incorrect` quedan sin uso fuera del laboratorio de Xiaomo.
+- **Probado:** `tsc` y `eslint` limpios; Elegir en `/lab/xiaomo/pilot?p=elegir` a 390 px, acierto y fallo, sin errores de consola. El panel queda unos 24 px más bajo. Las otras seis prácticas no se miraron una por una (el cambio es el mismo componente).
+- Capturas: bitacora-capturas/2026-12-14/01-feedback-elegir-mal-antes.png, 02-feedback-elegir-bien-antes.png; después, las mismas con `-despues`. Script: `scripts/capturas-feedback-sin-xiaomo.mjs`.
+
 ## 2026-12-14 — Capítulos de Lecturas como artículos: índice a mano y cabecera editorial
 
 - **Por qué (Ever).** «Entro a uno, después a otro, doy atrás y me regresa al artículo anterior. No hay una lista ni un menú para llegar rápido a otra sección.» Además, lo veía todo plano y quería un formato de blog o revista, con una cabecera que enganche: por ahora hanzi y letras, sin imagen.
@@ -2277,3 +2284,11 @@ parte feo dentro de una cápsula). Pendiente en `CardBack` (`dense`); sin tocar 
   - El capítulo sigue la regla con sesión: índice lateral desde xl y, antes, el botón con la hoja. Sin caja de práctica para la docente.
 - **Probado:** `tsc`, `eslint` y 287 pruebas unitarias. Tonos a 390, 1024 y 1440 px e índice a 390 y 1440 px con sesión de docente: un solo título, sin desborde ni errores de consola.
 - Capturas (cuenta difuminada): bitacora-capturas/2026-12-14/70-docente-tonos-390.png, 71-docente-tonos-1024.png, 72-docente-tonos-1440.png, 73-docente-indice-1440.png, 74-docente-indice-390.png (cada una con su `-completa`). Las del «antes» se sobrescribieron al repetir el script con los mismos nombres; el fallo queda descrito arriba. Script: `tests/scripts/capturas-capitulo-docente.mjs`.
+
+## 2026-12-14 — Feedback de Elegir y Ordenar: la respuesta en el contenido
+
+- **Origen (Ever).** Tras sacar a Xiaomo, unificar el feedback. Se iteró en un lienzo de claude.ai («Practicar: feedback unificado (Elegiste / Era)»): la primera versión llevaba la comparación «Elegiste / Era» dentro del panel; Ever pidió mantener el rojo y el verde del panel, dar la respuesta arriba, en el contenido, como otras apps, y en Ordenar no borrar el error sino reordenar las piezas debajo, bajando una a una. Reportar: solo la bandera, sin texto. GO para Elegir y luego Ordenar.
+- **Cambio.** `FeedbackPanel` gana `note` (línea bajo el título). Elegir (`choose-game.tsx`): audio en la tarjeta, ✓/✗ en las opciones, la que elegiste mal dice lo que es, panel sin detalle («No era esa»). Ordenar (`order-game.tsx`): «Tu orden» se queda; nuevo `OrderAnswer` con «Era así», piezas animadas con la Web Animations API desde su posición real en tu frase (550 ms cada una, escalonadas, ~1,2 s; tocar lo salta; movimiento reducido = armada), luego fila verde, explicación de `describeOrder` y audio. Dirección visual actualizada en `design/practicar/DIRECCION-VISUAL.md`.
+- **Pruebas.** `tests/xiaomo/xiaomo-experience.spec.ts` exigía a Xiaomo en el panel: ahora exige que no esté y prueba «Era así» con y sin movimiento reducido. De paso se arreglaron dos fallos previos de la suite: buscaba el hanzi en un `<p>` (desde `4f938ee` va en casillas) y solo espiaba la síntesis de voz (las palabras suenan con audio de Azure). 44 de 44 en verde; 287 unitarias; `tsc` y `eslint` limpios.
+- **Sin hacer.** Reportar (falta dónde guardarlo); el porqué de Ordenar es posicional (««我» va al principio…»), explicar la gramática es trabajo de contenido; Completar, Oír, Pinyin y Tonos siguen con el detalle en el panel; el acierto de Ordenar no se capturó (el script toca las piezas a ciegas).
+- Capturas: bitacora-capturas/2026-12-14/01-feedback-elegir-mal-despues.png y 02-feedback-elegir-bien-despues.png (antes: sin Xiaomo, detalle en el panel) → 01-feedback-elegir-mal-despues2.png, 02-feedback-elegir-bien-despues2.png; 03-feedback-ordenar-mal-antes.png → 03-feedback-ordenar-mal-despues2.png, 03-feedback-ordenar-movimiento-despues2.png (a media animación), 03-feedback-ordenar-mal-oscuro-despues2.png, 03-feedback-ordenar-movimiento-oscuro-despues2.png.

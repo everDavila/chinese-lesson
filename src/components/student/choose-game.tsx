@@ -1,7 +1,7 @@
 "use client";
 
 import { useMemo, useRef, useState } from "react";
-import { Volume2 } from "lucide-react";
+import { Check, Volume2, X } from "lucide-react";
 import { markStudied, recordPracticeEvent } from "@/actions/student";
 import { Button, buttonVariants } from "@/components/ui/button";
 import { Link } from "@/i18n/navigation";
@@ -21,6 +21,8 @@ import { ExitButton } from "./exit-button";
 // es reconocimiento con apoyo (opciones): acertar a la primera NO sube el intervalo de
 // repaso (solo marca la palabra como vista y suma tiempo); fallar la deja frágil. Lo
 // fallado vuelve una vez al final. Texto en español mientras sea piloto.
+// Feedback: la respuesta se ve en el contenido (la correcta en verde, la tuya en rojo con
+// lo que de verdad es) y el audio en la tarjeta; el panel solo dice el resultado.
 
 export function ChooseGame({ lesson, signedIn = false }: { lesson: Lesson; signedIn?: boolean }) {
   const initial = useMemo<ChooseQuestion[]>(() => {
@@ -145,7 +147,7 @@ export function ChooseGame({ lesson, signedIn = false }: { lesson: Lesson; signe
       <main className="mx-auto flex w-full max-w-2xl flex-1 flex-col gap-6 overflow-y-auto px-4 pb-4 sm:px-6">
         <h1 className="text-lg font-medium">{toMeaning ? "¿Qué significa?" : "¿Cuál es la palabra?"}</h1>
         {isRetry && !checked && <p className="-mt-4 text-sm font-medium text-primary">Otra vez, la fallaste antes</p>}
-        <div className="rounded-xl border border-border bg-card px-4 py-6 text-center">
+        <div className="relative rounded-xl border border-border bg-card px-4 py-6 text-center">
           {toMeaning ? (
             <>
               <HanziCells hanzi={card.hanzi} />
@@ -153,6 +155,16 @@ export function ChooseGame({ lesson, signedIn = false }: { lesson: Lesson; signe
             </>
           ) : (
             <p className="text-2xl">{card.meaning}</p>
+          )}
+          {checked && (
+            <Button
+              size="icon-lg"
+              className="absolute right-2 bottom-2 rounded-full"
+              aria-label={`Oír ${card.pinyin} otra vez`}
+              onClick={() => speakChinese(card.hanzi)}
+            >
+              <Volume2 aria-hidden />
+            </Button>
           )}
         </div>
         <ul className="flex flex-col gap-3">
@@ -168,7 +180,7 @@ export function ChooseGame({ lesson, signedIn = false }: { lesson: Lesson; signe
                   aria-pressed={on}
                   lang={toMeaning ? "es" : "zh-Hans"}
                   className={cn(
-                    "flex min-h-16 w-full flex-col items-center justify-center rounded-xl border-2 px-3 py-3 transition-colors focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-ring/50",
+                    "relative flex min-h-16 w-full flex-col items-center justify-center rounded-xl border-2 px-10 py-3 transition-colors focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-ring/50",
                     !checked && "border-border bg-card hover:bg-muted",
                     checked && isAnswer && "border-rating-3 bg-rating-3/10",
                     checked && on && !isAnswer && "border-destructive bg-destructive/10",
@@ -183,6 +195,22 @@ export function ChooseGame({ lesson, signedIn = false }: { lesson: Lesson; signe
                       <span lang="zh-Hans" className="font-hanzi text-3xl">{o.hanzi}</span>
                     </>
                   )}
+                  {/* La que elegiste mal dice lo que de verdad es: ahí está lo que enseña el fallo. */}
+                  {checked && on && !isAnswer && (
+                    <span className="mt-0.5 text-sm text-muted-foreground">
+                      {toMeaning ? (
+                        <>es <span lang="zh-Hans">{o.hanzi}</span> <ToneText pinyin={o.pinyin} colored /></>
+                      ) : (
+                        <span lang="es">es «{o.meaning}»</span>
+                      )}
+                    </span>
+                  )}
+                  {checked && (isAnswer || on) && (
+                    <span className={cn("absolute right-4 top-1/2 -translate-y-1/2", isAnswer ? "text-rating-3" : "text-destructive")} aria-hidden>
+                      {isAnswer ? <Check className="size-5" strokeWidth={3} /> : <X className="size-5" strokeWidth={3} />}
+                    </span>
+                  )}
+                  {checked && (isAnswer || on) && <span className="sr-only">{isAnswer ? "(la correcta)" : "(tu respuesta, incorrecta)"}</span>}
                 </button>
               </li>
             );
@@ -191,18 +219,12 @@ export function ChooseGame({ lesson, signedIn = false }: { lesson: Lesson; signe
       </main>
       {checked && (
         <FeedbackPanel
-          xiaomo
           result={right ? "right" : "wrong"}
-          title={right ? "¡Bien!" : "Era esta"}
+          title={right ? "¡Bien!" : "No era esa"}
+          note={right ? undefined : "Esta vuelve al final."}
           actionLabel={index === count - 1 ? "Terminar" : "Siguiente"}
           onAction={next}
-        >
-          <p lang="zh-Hans" className="font-hanzi text-3xl">{card.hanzi}</p>
-          <ToneText pinyin={card.pinyin} colored className="text-xl" />
-          <p className="text-sm text-muted-foreground">{card.meaning}</p>
-          <Button variant="outline" className="mt-2" onClick={() => speakChinese(card.hanzi)}><Volume2 aria-hidden /> Oír la palabra</Button>
-          {!right && <p className="mt-1 text-sm text-muted-foreground">Esta vuelve al final.</p>}
-        </FeedbackPanel>
+        />
       )}
     </div>
   );

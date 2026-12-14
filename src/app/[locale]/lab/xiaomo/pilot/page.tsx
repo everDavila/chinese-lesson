@@ -27,7 +27,7 @@ import { BENCH_LEXICON, BENCH_WORDS, benchLesson } from "@/lib/xiaomo-bench-samp
 // pinyin, ordenar, completar y elegir son los otros cuatro ejercicios objetivos: usan los
 // componentes reales con datos de ejemplo fijos (src/lib/xiaomo-bench-sample.ts), sin base
 // de datos y sin guardar nada (signedIn = false), para que las pruebas sepan la respuesta.
-// parejas, oir y tonos incluyen su FeedbackPanel (correcto/incorrecto de Xiaomo); cultura muestra
+// parejas, oir y tonos incluyen su FeedbackPanel (correcto/incorrecto); cultura muestra
 // el reverso con una nota cultural de ejemplo (si la lección no trae ninguna se le inventa una aquí).
 export const metadata: Metadata = {
   title: "Xiaomo · pantallas piloto · prueba · Renshi",
