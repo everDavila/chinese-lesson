@@ -94,7 +94,6 @@ export function PinyinGame({ lesson, signedIn = false }: { lesson: Lesson; signe
       </PracticeBody>
       {checked && (
         <FeedbackPanel
-          xiaomo
           result={right ? "right" : "wrong"}
           title={right ? "¡Bien!" : verdict === "tones" ? "Casi: el tono" : "Era esta"}
           actionLabel={nextLabel(session.isLast)}

@@ -57,12 +57,24 @@ oscura) y se usa por su nombre.
 
 ## Feedback
 
-- **Al tocar**, sin paso de confirmación: cambian los estados, suena la respuesta
-  correcta y aparece un botón «Oír otra vez» dentro de la tarjeta.
-- **Acierto:** una línea «Bien leído.» con el hanzi, el pinyin y el significado.
-- **Fallo:** franja «Elegiste / Era» lado a lado, cada mitad con su pinyin, su audio y
-  su significado. Es lo que enseña: la diferencia entre lo que creíste y lo que era.
-- **«Siguiente»** abajo, en `primary`; nunca avanza solo.
+> Revisado con Ever el 2026-12-14 (lienzo «Practicar: feedback unificado» en claude.ai).
+> Implementado en Elegir y Ordenar; «¿Cómo se lee?» y las demás todavía con su versión anterior.
+
+- **Al tocar**, sin paso de confirmación: cambian los estados y aparece el audio en la
+  tarjeta (botón redondo en `primary`, «Oír … otra vez»).
+- **La respuesta va en el contenido, no en el panel.** La correcta en verde con ✓; la tuya,
+  si fallaste, en rojo con ✗ y **lo que de verdad es** («es 朋友 péngyou», o «es "amigo"»).
+  Nada se repite: lo que ya está en pantalla no vuelve a salir abajo.
+- **Ordenar:** tu orden se queda en rojo (pieza por pieza). Debajo, «Era así»: las mismas
+  piezas bajan una a una desde tu frase hasta su sitio (unos 1,2 s, tocar lo salta, con
+  movimiento reducido aparece armada); al terminar la fila se pone verde y salen el porqué y
+  el audio.
+- **Panel de abajo:** teñido de verde (acierto) o rojo (fallo), con icono, título («¡Bien!»,
+  «No era esa», «No era así»), una línea «Esta vuelve al final.» al fallar y «Siguiente» en
+  `primary`. Nunca avanza solo. Sin mascota: Xiaomo queda para el cierre.
+- **Reportar** (pendiente de programar): solo el icono de bandera en el panel, también al
+  acertar; abre «¿Qué está mal?» con: la respuesta correcta está mal, mi respuesta también
+  vale, la pregunta está mal, otro problema. Falta decidir dónde se guardan los reportes.
 - **Audio:** si la práctica mide lectura, **nada suena antes de elegir**. El audio llega
   como confirmación.
 

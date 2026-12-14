@@ -88,7 +88,7 @@ export function ClozeGame({ lesson, signedIn = false }: { lesson: Lesson; signed
         </AnswerList>
       </PracticeBody>
       {checked && (
-        <FeedbackPanel xiaomo result={right ? "right" : "wrong"} title={right ? "¡Bien!" : "Era esta"} actionLabel={nextLabel(session.isLast)} onAction={next}>
+        <FeedbackPanel result={right ? "right" : "wrong"} title={right ? "¡Bien!" : "Era esta"} actionLabel={nextLabel(session.isLast)} onAction={next}>
           <WordResult hanzi={card.hanzi} pinyin={card.pinyin} meaning={card.meaning} speak={{ text: question.sentence.zh, label: "Oír la frase" }} />
           {!right && <RetryNote />}
         </FeedbackPanel>
