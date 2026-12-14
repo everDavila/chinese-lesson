@@ -631,6 +631,12 @@ test.describe("Piloto · ejercicios objetivos", () => {
         configurable: true,
         value: { speak: (u: { text: string }) => w.__speech.push(u.text), cancel: () => {}, getVoices: () => [] },
       });
+      // La voz suena con el mp3 de Azure si existe (speakChinese) y cae a la del navegador: se espían los dos.
+      (window as unknown as Record<string, unknown>).Audio = function (this: Record<string, unknown>, src: string) {
+        this.src = src;
+        this.play = () => { w.__speech.push(src); return Promise.resolve(); };
+        this.pause = () => {};
+      };
       if (!("SpeechSynthesisUtterance" in window)) {
         (window as unknown as Record<string, unknown>).SpeechSynthesisUtterance = function (this: { text: string }, t: string) { this.text = t; };
       }

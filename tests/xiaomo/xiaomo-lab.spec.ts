@@ -108,7 +108,8 @@ test.describe("Xiaomo Lab", () => {
     expect(jsx).toContain('animation="blink"');
     expect(jsx).toContain("size={128}");
     await page.getByRole("button", { name: "Copiar" }).click();
-    if (browserName === "chromium") expect(await page.evaluate(() => navigator.clipboard.readText())).toBe(jsx);
+    // El portapapeles de Windows guarda los saltos como \r\n.
+    if (browserName === "chromium") expect((await page.evaluate(() => navigator.clipboard.readText())).replace(/\r\n/g, "\n")).toBe(jsx);
     await testInfo.attach("configurador", { body: await page.locator("[aria-labelledby=xiaomo-config]").screenshot(), contentType: "image/png" });
   });
 
