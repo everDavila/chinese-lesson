@@ -2263,3 +2263,17 @@ parte feo dentro de una cápsula). Pendiente en `CardBack` (`dense`); sin tocar 
 - **Probado:** `tsc`, `eslint` y 287 pruebas unitarias. Capturas a 390, 1024 y 1440 px con sesión, y la vista pública otra vez a 390 y 1440 px: sin desborde ni errores de consola.
 - **Sin probar:** la docente con sesión (usa la misma regla que el alumno).
 - Capturas (nombre del alumno difuminado): bitacora-capturas/2026-12-14/60-alumno-tonos-390.png, 61-alumno-tonos-1024.png, 62-alumno-tonos-1440.png, 63-alumno-pictogramas-390.png, 64-alumno-que-es-saber-chino-390.png, 65-alumno-indice-390.png (cada una con su `-completa`). Script: `tests/scripts/capturas-capitulo-alumno.mjs`.
+
+## 2026-12-14 — Lecturas con sesión de la docente
+
+- **Revisión con sesión de la docente** (sesión guardada por Ever en `tests/.auth/laoshi.json`, fuera de git; la anterior, de octubre, había vencido).
+- **Fallos encontrados.**
+  - El título salía dos veces: el marco de la docente ponía migas, título y minutos, y debajo el capítulo repetía «← Lecturas», el título y los minutos. En su índice pasaba igual: «Lecturas» encima de «Cómo funciona el chino».
+  - La página editorial quedaba en una columna angosta (`max-w-3xl`).
+  - Su menú seguía diciendo «Saber más».
+- **Cambio.**
+  - En Lecturas (índice y capítulo), el marco de la docente ya no pone migas ni título; la página trae los suyos y ocupa el ancho del marco, así que el índice va en dos columnas.
+  - `TeacherWorkspace.learn` pasa a «Lecturas» / «Readings» / «阅读».
+  - El capítulo sigue la regla con sesión: índice lateral desde xl y, antes, el botón con la hoja. Sin caja de práctica para la docente.
+- **Probado:** `tsc`, `eslint` y 287 pruebas unitarias. Tonos a 390, 1024 y 1440 px e índice a 390 y 1440 px con sesión de docente: un solo título, sin desborde ni errores de consola.
+- Capturas (cuenta difuminada): bitacora-capturas/2026-12-14/70-docente-tonos-390.png, 71-docente-tonos-1024.png, 72-docente-tonos-1440.png, 73-docente-indice-1440.png, 74-docente-indice-390.png (cada una con su `-completa`). Las del «antes» se sobrescribieron al repetir el script con los mismos nombres; el fallo queda descrito arriba. Script: `tests/scripts/capturas-capitulo-docente.mjs`.

@@ -57,8 +57,9 @@ export async function AprendeFrame({
 
   if (profile) {
     return (
-      <ManageShell isAdmin={profile.role === "admin"} crumbs={crumbs} title={title} subtitle={subtitle}>
-        <div className={chapter ? "max-w-6xl" : "max-w-3xl"}>{children}</div>
+      // Lecturas (índice y capítulo) traen su propia cabecera y su «← Lecturas»: sin migas ni título del marco, que los repetían.
+      <ManageShell isAdmin={profile.role === "admin"} crumbs={bare || chapter ? [] : crumbs} title={bare || chapter ? null : title} subtitle={bare || chapter ? undefined : subtitle}>
+        <div className={bare || chapter ? "w-full" : "max-w-3xl"}>{children}</div>
       </ManageShell>
     );
   }
