@@ -2276,3 +2276,28 @@ parte feo dentro de una cápsula). Pendiente en `CardBack` (`dense`); sin tocar 
 - **Probado:** `tsc` y `eslint` limpios; 287 pruebas unitarias. Capturas en local a 1440 y 390 px, claro y oscuro, con la hoja abierta: sin desborde ni errores de consola. Pictogramas en el celular baja de 6.400 a 5.100 px.
 - **Sin probar:** alumno y docente con sesión (el botón del celular debería quedar sobre la barra inferior; la docente verá el título dos veces, el de su marco y el del artículo); inglés y chino solo como texto (los capítulos siguen en español).
 - Capturas: antes (producción), bitacora-capturas/2026-12-14/50-capitulo-tonos-1440-antes.png, 51-capitulo-tonos-390-antes.png, 52-capitulo-tonos-390-oscuro-antes.png, 53-capitulo-pictogramas-390-antes.png, 54-capitulo-que-es-saber-chino-1440-antes.png; después (local), 50-capitulo-tonos-1440-despues.png, 51-capitulo-tonos-390-despues.png, 52-capitulo-hoja-indice-390-despues.png, 53-capitulo-tonos-390-oscuro-despues.png, 54-capitulo-pictogramas-390-despues.png, 55-capitulo-que-es-saber-chino-1440-despues.png. Script: `tests/scripts/capturas-capitulo-lecturas.mjs`.
+
+## 2026-12-14 — Capítulos de Lecturas con sesión de alumno
+
+- **Revisión con sesión de alumno** (la sesión la guardó Ever en `tests/.auth/alumno.json`, fuera de git). Celular bien: el botón «3 / 10» queda encima de la barra inferior y la práctica lleva a su ejercicio (Tonos, la colección de Pictogramas). La biblioteca del alumno no cambia: Fundamentos sigue con «Primeros pasos · 3 lecturas» y «Los caracteres · 7 lecturas».
+- **Dos fallos en escritorio, ya corregidos.**
+  - La cabecera fija del alumno tapaba el inicio del índice lateral: ahora baja (`top-24`).
+  - A 1024 px convivían el menú del alumno y el índice, y el texto quedaba en 424 px. Con sesión, el índice lateral empieza en xl (1280 px); por debajo se usa el botón con la hoja, que a partir de lg (ya sin barra inferior) arranca después del menú lateral.
+- Además, al llegar al final de la página «En este artículo» marca la última sección.
+- **Probado:** `tsc`, `eslint` y 287 pruebas unitarias. Capturas a 390, 1024 y 1440 px con sesión, y la vista pública otra vez a 390 y 1440 px: sin desborde ni errores de consola.
+- **Sin probar:** la docente con sesión (usa la misma regla que el alumno).
+- Capturas (nombre del alumno difuminado): bitacora-capturas/2026-12-14/60-alumno-tonos-390.png, 61-alumno-tonos-1024.png, 62-alumno-tonos-1440.png, 63-alumno-pictogramas-390.png, 64-alumno-que-es-saber-chino-390.png, 65-alumno-indice-390.png (cada una con su `-completa`). Script: `tests/scripts/capturas-capitulo-alumno.mjs`.
+
+## 2026-12-14 — Lecturas con sesión de la docente
+
+- **Revisión con sesión de la docente** (sesión guardada por Ever en `tests/.auth/laoshi.json`, fuera de git; la anterior, de octubre, había vencido).
+- **Fallos encontrados.**
+  - El título salía dos veces: el marco de la docente ponía migas, título y minutos, y debajo el capítulo repetía «← Lecturas», el título y los minutos. En su índice pasaba igual: «Lecturas» encima de «Cómo funciona el chino».
+  - La página editorial quedaba en una columna angosta (`max-w-3xl`).
+  - Su menú seguía diciendo «Saber más».
+- **Cambio.**
+  - En Lecturas (índice y capítulo), el marco de la docente ya no pone migas ni título; la página trae los suyos y ocupa el ancho del marco, así que el índice va en dos columnas.
+  - `TeacherWorkspace.learn` pasa a «Lecturas» / «Readings» / «阅读».
+  - El capítulo sigue la regla con sesión: índice lateral desde xl y, antes, el botón con la hoja. Sin caja de práctica para la docente.
+- **Probado:** `tsc`, `eslint` y 287 pruebas unitarias. Tonos a 390, 1024 y 1440 px e índice a 390 y 1440 px con sesión de docente: un solo título, sin desborde ni errores de consola.
+- Capturas (cuenta difuminada): bitacora-capturas/2026-12-14/70-docente-tonos-390.png, 71-docente-tonos-1024.png, 72-docente-tonos-1440.png, 73-docente-indice-1440.png, 74-docente-indice-390.png (cada una con su `-completa`). Las del «antes» se sobrescribieron al repetir el script con los mismos nombres; el fallo queda descrito arriba. Script: `tests/scripts/capturas-capitulo-docente.mjs`.

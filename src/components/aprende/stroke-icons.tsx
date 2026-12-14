@@ -1,4 +1,4 @@
-// Esquemas de los trazos del capítulo «Los trazos» (Saber más). Dibujos propios,
+// Esquemas de los trazos del capítulo «Los trazos» (Lecturas). Dibujos propios,
 // hechos a mano como líneas: no son glifos de ninguna fuente. El punto marca dónde
 // empieza el trazo y la línea sigue el recorrido. Se pintan con `{{trazo:nombre}}`
 // dentro del markdown de los capítulos (ver markdown.tsx).
