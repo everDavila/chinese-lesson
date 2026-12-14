@@ -17,6 +17,7 @@ export async function AprendeFrame({
   crumbs,
   back,
   wide,
+  bare,
   children,
 }: {
   profile: Profile | null;
@@ -27,6 +28,8 @@ export async function AprendeFrame({
   back?: string;
   /** Alumno: sin cabecera de título (la página trae la suya) y con más ancho. */
   wide?: boolean;
+  /** Sin sesión: sin cabecera de título ni invitación (la página trae las suyas) y a todo el ancho. */
+  bare?: boolean;
   children: React.ReactNode;
 }) {
   const t = await getTranslations("Learn");
@@ -58,16 +61,16 @@ export async function AprendeFrame({
   }
 
   return (
-    <main className="mx-auto flex w-full max-w-3xl flex-1 flex-col gap-6 px-4 py-8 sm:px-6">
+    <main className={cn("mx-auto flex w-full flex-1 flex-col gap-6 px-4 py-8 sm:px-6", bare ? "max-w-6xl" : "max-w-3xl")}>
       <div className="flex items-center gap-3">
         <Link href="/" lang="zh-Hans" aria-label="Renshi" className="mr-auto font-hanzi text-2xl font-semibold">认识</Link>
         <ThemeToggle />
         <LanguageSwitcher />
         <Link href="/login" className="rounded-lg px-3 py-2 text-sm font-medium text-primary hover:bg-muted">{t("signIn")}</Link>
       </div>
-      {head}
+      {!bare && head}
       <div>{children}</div>
-      <p className="rounded-xl border border-border bg-card p-4 text-sm text-muted-foreground">{t("publicInvite")}</p>
+      {!bare && <p className="rounded-xl border border-border bg-card p-4 text-sm text-muted-foreground">{t("publicInvite")}</p>}
     </main>
   );
 }

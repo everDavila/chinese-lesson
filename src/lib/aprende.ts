@@ -7,7 +7,12 @@ import path from "node:path";
 // contenido/etimologia/*.md (se edita ahí, no en el código). Solo en español
 // por ahora; la interfaz sí cambia de idioma.
 
+/** Dimensión del idioma que trabaja el capítulo (ver docs/DIMENSIONES-DEL-APRENDIZAJE.md). */
+export type Dimension = "sound" | "read" | "write";
+
 export type Chapter = {
+  /** Para agrupar en «Lecturas». Sin dimensión: el Paso 0, que es el mapa de todas. */
+  dimension?: Dimension;
   slug: string;
   file: string;
   minutes: number;
@@ -22,15 +27,16 @@ export type Chapter = {
 };
 
 export const CHAPTERS: Chapter[] = [
-  { slug: "seis-tipos", file: "cap-01-los-seis-tipos.md", minutes: 4 },
-  { slug: "pictogramas", file: "cap-02-pictogramas.md", minutes: 3, practiceTheme: "Pictogramas" },
-  { slug: "indicativos-compuestos", file: "cap-03-indicativos-y-compuestos.md", minutes: 4 },
-  { slug: "fonetico-semanticos", file: "cap-04-fonetico-semanticos.md", minutes: 5 },
-  { slug: "radicales", file: "cap-05-radicales.md", minutes: 4, labSlug: "radicales" },
-  { slug: "cambio-de-forma", file: "cap-06-cambio-de-forma.md", minutes: 3 },
-  { slug: "los-trazos", file: "cap-07-los-trazos.md", minutes: 5 },
-  { slug: "pinyin", file: "paso-01-pinyin.md", minutes: 5, group: "start", practiceExercise: "estudiar" },
-  { slug: "tonos", file: "paso-02-tonos.md", minutes: 4, group: "start", practiceExercise: "tonos" },
+  { slug: "seis-tipos", dimension: "read", file: "cap-01-los-seis-tipos.md", minutes: 4 },
+  { slug: "pictogramas", dimension: "read", file: "cap-02-pictogramas.md", minutes: 3, practiceTheme: "Pictogramas" },
+  { slug: "indicativos-compuestos", dimension: "read", file: "cap-03-indicativos-y-compuestos.md", minutes: 4 },
+  { slug: "fonetico-semanticos", dimension: "read", file: "cap-04-fonetico-semanticos.md", minutes: 5 },
+  { slug: "radicales", dimension: "read", file: "cap-05-radicales.md", minutes: 4, labSlug: "radicales" },
+  { slug: "cambio-de-forma", dimension: "read", file: "cap-06-cambio-de-forma.md", minutes: 3 },
+  { slug: "los-trazos", dimension: "write", file: "cap-07-los-trazos.md", minutes: 5 },
+  { slug: "que-es-saber-chino", file: "paso-00-que-es-saber-chino.md", minutes: 3, group: "start" },
+  { slug: "pinyin", dimension: "sound", file: "paso-01-pinyin.md", minutes: 5, group: "start", practiceExercise: "estudiar" },
+  { slug: "tonos", dimension: "sound", file: "paso-02-tonos.md", minutes: 4, group: "start", practiceExercise: "tonos" },
 ];
 
 /** Los capítulos de un grupo, en orden: «start» son los primeros pasos; el resto, la escritura. */

@@ -428,6 +428,7 @@
   },
   "Landing": {
     "howItWorks": "How it works",
+    "readings": "Readings",
     "login": "Log in",
     "title": "Teach Chinese vocabulary <hl>in context,</hl> without making flashcards or slides.",
     "intro": "Pick words from HSK 3.0 or paste the ones from your textbook. Renshi prepares the sentences, the audio and the strokes. You teach.",
@@ -893,10 +894,11 @@
         }
       },
       "sonidos": {
-        "title": "Sounds",
-        "summary": "You see the pinyin and pick the hanzi, or see the hanzi and pick how it sounds. The options are alike on purpose: the same sound with another tone comes first.",
+        "title": "How is it read?",
+        "summary": "You see the pinyin and pick the hanzi, or see the hanzi and pick how it is read; both directions are mixed. It measures reading: audio plays only after you choose.",
         "history": {
-          "start": "First pilot: alternates “Which hanzi is it?” and “How does it sound?” with 4 options taken from the practice itself, ordered by how alike they sound. Plays with the Azure voice. Uses the sample lesson and saves nothing. Taken out of Practice to be polished before students get it."
+          "start": "First pilot: alternates “Which hanzi is it?” and “How does it sound?” with 4 options taken from the practice itself, ordered by how alike they sound. Plays with the Azure voice. Uses the sample lesson and saves nothing. Taken out of Practice to be polished before students get it.",
+          "rediseno": "Redesign: renamed “How is it read?” and measures reading, not listening (nothing plays before you choose). Randomly mixed directions, paper card with a Chinese frame, the tone vowel in its color, a “You chose / It was” comparison with audio when you miss, and a closing screen with the hardest tone pair and “Practice these pairs”."
         }
       }
     },
@@ -1306,8 +1308,8 @@
     "levelProgressLabel": "{mastered} mastered and {inProgress} in progress out of {total}",
     "foundationsTitle": "Chinese foundations",
     "foundationsHint": "Learn the basics of the language and how it works.",
-    "pinyinGroupTitle": "Pinyin and tones",
-    "pinyinGroupHint": "How Chinese is pronounced",
+    "pinyinGroupTitle": "First steps",
+    "pinyinGroupHint": "What knowing Chinese means, pinyin and tones",
     "charsGroupTitle": "Characters (汉字)",
     "charsGroupHint": "Origin, structure and writing",
     "readings": "{n, plural, one {# reading} other {# readings}}",
@@ -1320,7 +1322,45 @@
     "savedSentencesTitle": "My saved sentences",
     "savedSentencesCount": "{n, plural, one {# saved sentence} other {# saved sentences}}",
     "savedSentencesEmpty": "Save sentences you want to remember.",
-    "title": "Learn more",
+    "title": "Readings",
+    "heroEyebrow": "Short readings, in Spanish",
+    "heroTitle": "How Chinese works",
+    "heroQuote": "“Renshi started because isolated words weren’t enough for me. Now it wants to cover what Chinese splits apart: hearing a tone is not saying it, and reading a character is not writing it.”",
+    "heroNote": "The readings are being reviewed by the teacher.",
+    "startHere": "Start here · {n} min",
+    "grid": {
+      "understand": "Understand",
+      "produce": "Produce",
+      "sound": "Sound",
+      "writing": "Writing",
+      "listen": "Listen",
+      "speak": "Speak",
+      "read": "Read",
+      "write": "Write",
+      "summary": "Grid: with sound, listening (understand) and speaking (produce); with writing, reading (understand) and writing (produce)."
+    },
+    "dimension": {
+      "sound": {
+        "eyebrow": "Sound · listen and speak",
+        "title": "How it sounds",
+        "hint": "How Mandarin is read and how it sounds."
+      },
+      "read": {
+        "eyebrow": "Writing · read",
+        "title": "How characters are built",
+        "hint": "Where they come from and the rules they follow, so you can recognize them."
+      },
+      "write": {
+        "eyebrow": "Writing · write",
+        "title": "How they are written",
+        "hint": "Stroke order and direction."
+      }
+    },
+    "missingTitle": "Conversation and translation",
+    "missingText": "have no readings yet. They will come when Renshi has something honest to say about them.",
+    "inviteTitle": "Want to practice what you read?",
+    "inviteText": "Renshi is in closed alpha. From your phone, nothing to install.",
+    "inviteCta": "Request access",
     "back": "Back",
     "studentTitle": "Learn",
     "collectionsTitle": "Collections",
@@ -1354,7 +1394,7 @@
     "practiceHint": "Practise this chapter's characters with your review queue.",
     "practiceLogin": "You need a student account to practise these characters.",
     "startTitle": "First steps",
-    "startHint": "Before characters: how Chinese is read and how it sounds. Two short readings, with practice at the end.",
+    "startHint": "Before characters: what knowing Chinese means, how it is read and how it sounds. Three short readings, with practice at the end.",
     "writingTitle": "How writing works",
     "practiceExerciseHint": "Move from reading to practice: pick a source and how many words.",
     "practiceExerciseLogin": "You need a student account to practice.",

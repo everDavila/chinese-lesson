@@ -428,6 +428,7 @@
   },
   "Landing": {
     "howItWorks": "Cómo funciona",
+    "readings": "Lecturas",
     "login": "Ingresar",
     "title": "Enseña vocabulario chino <hl>en contexto,</hl> sin crear tarjetas ni diapositivas.",
     "intro": "Elige palabras del HSK 3.0 o pega las de tu libro. Renshi prepara las frases, el audio y los trazos. Tú enseñas.",
@@ -893,10 +894,11 @@
         }
       },
       "sonidos": {
-        "title": "Sonidos",
-        "summary": "Ves el pinyin y eliges el hanzi, o ves el hanzi y eliges cómo suena. Las opciones se parecen a propósito: el mismo sonido con otro tono va primero.",
+        "title": "¿Cómo se lee?",
+        "summary": "Ves el pinyin y eliges el hanzi, o ves el hanzi y eliges cómo se lee; las dos direcciones van mezcladas. Mide lectura: el audio suena solo después de elegir.",
         "history": {
-          "start": "Primer piloto: alterna «¿Qué hanzi es?» y «¿Cómo suena?» con 4 opciones sacadas de la propia práctica, ordenadas por parecido de sonido. Suena con la voz de Azure. Usa la lección de ejemplo y no guarda nada. Se sacó de Practicar para afinarlo antes de dárselo al alumno."
+          "start": "Primer piloto: alterna «¿Qué hanzi es?» y «¿Cómo suena?» con 4 opciones sacadas de la propia práctica, ordenadas por parecido de sonido. Suena con la voz de Azure. Usa la lección de ejemplo y no guarda nada. Se sacó de Practicar para afinarlo antes de dárselo al alumno.",
+          "rediseno": "Rediseño: pasa a llamarse «¿Cómo se lee?» y mide lectura, no oído (nada suena antes de elegir). Direcciones mezcladas al azar, tarjeta de papel con marco chino, vocal del tono en su color, comparación «Elegiste / Era» con audio al fallar y cierre con el par de tonos que más cuesta y «Practicar estos pares»."
         }
       }
     },
@@ -1306,8 +1308,8 @@
     "levelProgressLabel": "{mastered} dominadas y {inProgress} en progreso de {total}",
     "foundationsTitle": "Fundamentos del chino",
     "foundationsHint": "Conoce las bases del idioma y cómo funciona.",
-    "pinyinGroupTitle": "Pinyin y tonos",
-    "pinyinGroupHint": "La pronunciación del chino",
+    "pinyinGroupTitle": "Primeros pasos",
+    "pinyinGroupHint": "Qué es saber chino, el pinyin y los tonos",
     "charsGroupTitle": "Los caracteres (汉字)",
     "charsGroupHint": "Origen, estructura y escritura",
     "readings": "{n, plural, one {# lectura} other {# lecturas}}",
@@ -1320,7 +1322,45 @@
     "savedSentencesTitle": "Mis frases guardadas",
     "savedSentencesCount": "{n, plural, one {# frase guardada} other {# frases guardadas}}",
     "savedSentencesEmpty": "Guarda frases que quieras recordar.",
-    "title": "Saber más",
+    "title": "Lecturas",
+    "heroEyebrow": "Lecturas cortas, en español",
+    "heroTitle": "Cómo funciona el chino",
+    "heroQuote": "«Renshi empezó porque las palabras sueltas no me alcanzaban. Ahora quiere cubrir lo que el chino separa: oír un tono no es decirlo, y leer un carácter no es escribirlo.»",
+    "heroNote": "Las lecturas están en revisión con la profesora.",
+    "startHere": "Empieza aquí · {n} min",
+    "grid": {
+      "understand": "Entender",
+      "produce": "Producir",
+      "sound": "Sonido",
+      "writing": "Escritura",
+      "listen": "Escuchar",
+      "speak": "Hablar",
+      "read": "Leer",
+      "write": "Escribir",
+      "summary": "Cuadrícula: con sonido, escuchar (entender) y hablar (producir); con escritura, leer (entender) y escribir (producir)."
+    },
+    "dimension": {
+      "sound": {
+        "eyebrow": "Sonido · escuchar y hablar",
+        "title": "Cómo suena",
+        "hint": "Cómo se lee y cómo suena el mandarín."
+      },
+      "read": {
+        "eyebrow": "Escritura · leer",
+        "title": "Cómo se arman los caracteres",
+        "hint": "De dónde salen y qué reglas siguen, para reconocerlos."
+      },
+      "write": {
+        "eyebrow": "Escritura · escribir",
+        "title": "Cómo se escriben",
+        "hint": "El orden y la dirección de los trazos."
+      }
+    },
+    "missingTitle": "Conversar y traducir",
+    "missingText": "todavía no tienen lecturas. Llegarán cuando Renshi tenga algo honesto que decir sobre ellas.",
+    "inviteTitle": "¿Quieres practicar lo que lees?",
+    "inviteText": "Renshi está en alfa cerrada. Desde el celular, sin instalar nada.",
+    "inviteCta": "Solicitar acceso",
     "back": "Volver",
     "studentTitle": "Aprende",
     "collectionsTitle": "Colecciones",
@@ -1354,7 +1394,7 @@
     "practiceHint": "Practica los caracteres de este capítulo con tu cola de repaso.",
     "practiceLogin": "Para practicar estos caracteres necesitas una cuenta de alumno.",
     "startTitle": "Primeros pasos",
-    "startHint": "Antes de los caracteres: cómo se lee y cómo suena el chino. Dos lecturas cortas, con práctica al final.",
+    "startHint": "Antes de los caracteres: qué significa saber chino, cómo se lee y cómo suena. Tres lecturas cortas, con práctica al final.",
     "writingTitle": "Cómo funciona la escritura",
     "practiceExerciseHint": "Pasa de leer a practicar: eliges la fuente y cuántas palabras.",
     "practiceExerciseLogin": "Para practicar necesitas una cuenta de alumno.",

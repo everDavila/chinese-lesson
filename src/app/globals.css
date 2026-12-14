@@ -12,6 +12,11 @@
   --font-display: var(--font-source-serif), var(--font-noto-serif-sc), serif;
   --color-seal: var(--seal);
   --color-gold: var(--gold);
+  --color-tone-1: var(--tone-1);
+  --color-tone-2: var(--tone-2);
+  --color-tone-3: var(--tone-3);
+  --color-tone-4: var(--tone-4);
+  --color-hanzi-ink: var(--hanzi-ink);
   --color-keyword: var(--keyword);
   --color-keyword-text: var(--keyword-text);
   --color-radical: var(--radical);
@@ -108,6 +113,12 @@
   --dim-fon: #7A4F8F;
   --dim-esc: #A7352B;
   --dim-ctx: #3F7A5E;
+  /* Tonos con los pigmentos de tinta (1 sello, 2 jade, 3 índigo, 4 ciruela): la misma convención rojo,
+     verde, azul y violeta, más apagada. Por ahora solo los usa «¿Cómo se lee?»; ToneText sigue con Tailwind. */
+  --tone-1: var(--dim-esc);
+  --tone-2: var(--dim-ctx);
+  --tone-3: var(--dim-aud);
+  --tone-4: var(--dim-fon);
   --sidebar: oklch(0.94 0.014 86);
   --sidebar-foreground: oklch(0.254 0.009 75);
   --sidebar-primary: oklch(0.496 0.151 29);
@@ -176,6 +187,12 @@
   --dim-fon: #B39AD0;
   --dim-esc: #E0705F;
   --dim-ctx: #8DBB90;
+  /* Tonos con los pigmentos de tinta (1 sello, 2 jade, 3 índigo, 4 ciruela): la misma convención rojo,
+     verde, azul y violeta, más apagada. Por ahora solo los usa «¿Cómo se lee?»; ToneText sigue con Tailwind. */
+  --tone-1: var(--dim-esc);
+  --tone-2: var(--dim-ctx);
+  --tone-3: var(--dim-aud);
+  --tone-4: var(--dim-fon);
   --sidebar-foreground: oklch(0.938 0.028 79);
   --sidebar-primary: oklch(0.768 0.098 78);
   --sidebar-primary-foreground: oklch(0.188 0.007 229);

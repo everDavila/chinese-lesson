@@ -2194,6 +2194,50 @@ parte feo dentro de una cápsula). Pendiente en `CardBack` (`dense`); sin tocar 
 - Capturas: `bitacora-capturas/2026-12-13/03-lab-sonidos-piloto.png`.
 - Pendiente: que Ever diga qué le falta para darlo al alumno.
 
+## 2026-12-13 — Las dimensiones del idioma como posible ruta de Renshi
+
+- **Origen.** Ever preguntó cuáles son las dimensiones del aprendizaje de un idioma, en general y en chino. Respuesta guardada en `docs/DIMENSIONES-DEL-APRENDIZAJE.md`: dos ejes (recibir/producir × oral/escrito), interacción y mediación (MCER) y lo que el chino parte en dos (percibir ≠ producir tonos; reconocer, escribir a mano y teclear con pinyin; pinyin ≠ hanzi; segmentar sin espacios; componentes; homófonos). Marco oficial: HSK 3.0, cuatro elementos y cinco habilidades (听说读写译).
+- **Hallazgo.** Cruzado con el código: el progreso del alumno solo mide `recognize` y `write` (`src/lib/student-accuracy.ts`). La radio, Cazador de tonos, Dilo en chino y La última puerta entrenan escuchar y hablar, pero no dejan rastro. Huecos: segmentar frases, teclear con pinyin e interacción del lado del alumno.
+- **GO de Ever a tres cosas (mismo día, rama `dimensiones-aprendizaje`, sin commit).** (1) El mapa es la ruta del proyecto: sección «Mapa de dimensiones» en `HOJA-DE-RUTA.md` (cada juego, ejercicio o capítulo declara qué dimensión entrena), entrada en `DECISIONES.md` y enlace en `AGENTS.md`. (2) La voz de Ever, completa y con muestras, en `PARA-BITACORA.md`; el puntero roto a `appclima/CLAUDE.md` ahora apunta a `appclima/docs/bitacora.md`. Se añade que Renshi se presenta como proyecto personal en construcción, no como producto (Ever rechazó el eslogan «te entrena en las cuatro direcciones del idioma» por pretencioso y porque contradecía el propio marco). (3) Capítulo «Paso 0 · Qué significa saber chino» (`contenido/etimologia/paso-00-que-es-saber-chino.md`, slug `que-es-saber-chino`), primero de «Primeros pasos» en `src/lib/aprende.ts`. Lleva la frase elegida por Ever: «Renshi empezó porque las palabras sueltas no me alcanzaban…». Textos del grupo en es/en/zh: «Tres lecturas» y, en la vista del alumno, «Primeros pasos» en vez de «Pinyin y tonos».
+- **Probado:** 276 pruebas unitarias en verde, `tsc` limpio; el capítulo y el índice público a 390 px en el servidor local, sin desbordes ni errores en consola.
+- **Sin probar:** la vista del alumno (Fundamentos → Primeros pasos): el servidor local usaba `.env.local` y la sesión de pruebas del alumno es de la base de desarrollo. Modo oscuro sin revisar. En móvil, la tabla de dos ejes se apila en tarjetas (se lee bien, pero pierde la cuadrícula). Pendiente de revisión por la docente (el capítulo es BORRADOR, como los demás).
+- Capturas (script `tests/scripts/capturas-paso-0.mjs`): antes, bitacora-capturas/2026-12-13/01-aprende-publico-antes.png (producción); después, bitacora-capturas/2026-12-13/01-aprende-publico-despues.png y 02-paso-0-capitulo.png. Captura pendiente: Fundamentos del alumno con «Primeros pasos» abierto y el Paso 0 dentro.
+
+## 2026-12-13 — «Sonidos» pasa a ser «¿Cómo se lee?»: rediseño en /lab/sonidos
+
+- **Por qué.** Ever vio la pantalla funcional pero fea, y el nombre engañaba: «Sonidos» mide si el alumno sabe **leer** (hanzi ↔ pinyin), no si oye. Un primer prototipo mío (audio antes de elegir, «Oye y elige») estaba mal de concepto: si suena antes, el alumno ya sabe qué elegir, y eso ya lo hace Escuchar. Ever dio capturas de referencia y se acordó la dirección; solo se conservó mi pantalla de cierre.
+- **Dimensión que entrena:** lectura (leer pinyin y leer hanzi, según el mapa de HOJA-DE-RUTA.md). En Practicar viviría dentro de Fonética.
+- **Cambios.**
+  - Nada suena antes de elegir. Al tocar una opción suena la correcta; si fallaste, franja «Elegiste / Era» con audio de las dos. «Siguiente» no avanza solo.
+  - Las dos direcciones van mezcladas al azar, mitad y mitad (`buildQuestions`), sin selector: cada pregunta avisa con su título, su rótulo y el color del modo (jade al leer el pinyin, rojo sello al leer el hanzi).
+  - Tarjeta de papel con textura, filete rojo sello y esquinas de greca 回纹. El hanzi sigue en Noto Serif SC: Ever probó una letra de pincel en el prototipo y la descartó.
+  - Solo la vocal con tono va en el color de su tono, con tokens nuevos `--tone-1` a `--tone-4` en `globals.css` (los pigmentos de tinta: sello, jade, índigo, ciruela; también en oscuro). Se conectó `--hanzi-ink` a Tailwind (`text-hanzi-ink`).
+  - Cierre: «N de M leídas bien a la primera», el par de tonos que más se cruzó (`hardestTonePair`), los pares confundidos con audio y «Practicar estos pares» (vuelve a preguntar solo esas palabras).
+  - Arreglo de paso: en «pinyin → hanzi» podían salir dos distractores con el mismo pinyin (百 y 摆, los dos bǎi); ya no.
+  - En el laboratorio pasa a llamarse «¿Cómo se lee?» (el slug sigue siendo `sonidos`).
+- **Dirección de diseño guardada** para las prácticas con la misma estructura (tarjeta + opciones 2×2): `design/practicar/DIRECCION-VISUAL.md`.
+- **Verificado:** `tsc`, `eslint`, pruebas unitarias (5 nuevas en `sounds.test.ts`) y `npm run build`. Recorrido con `scripts/captura-como-se-lee.mjs` a 390 px: las dos direcciones, acierto, fallo y cierre; **cero peticiones de audio antes de elegir**, sin desbordamiento horizontal ni errores de consola. En el laboratorio, el fallo desplaza un poco por la franja de 76 px; sin ella cabe.
+- **Capturas:** `bitacora-capturas/2026-12-13/30-como-se-lee-pinyin-a-hanzi.png`, `31-como-se-lee-hanzi-a-pinyin.png`, `32-como-se-lee-acierto.png`, `33-como-se-lee-fallo.png`, `34-como-se-lee-cierre.png`, `35-como-se-lee-oscuro.png`. El «antes» es `03-lab-sonidos-piloto.png`.
+- **Pendiente:** distractores de un catálogo de homófonos (con pocas palabras salen opciones poco parecidas, como jiā contra 了解); ToneText del resto de la app sigue con los colores de Tailwind; probar en un celular real; decidir si entra a Practicar.
+
+## 2026-12-13 — Portada: «Lecturas» en la cabecera, en vez de «Cómo funciona»
+
+- **Por qué (Ever).** «Cómo funciona» no decía nada: cambia entre alumno y docente, en Laboratorio no llevaba a ningún lado (no hay `#como-funciona`), no se veía en el celular y cada hero ya tiene el suyo. Ese espacio pasa a enlazar las lecturas de Aprende, empezando por el Paso 0.
+- **Cambio.** `LandingHeader` (`src/components/landing/landing-audiences.tsx`): enlace «Lecturas» → `/aprende`, visible en todos los anchos; clave `Landing.readings` en es/en/zh. `/aprende` sigue sin indexarse (capítulos en borrador).
+- **Publicado (GO de Ever).** Rebasado sobre master (que había avanzado con «¿Cómo se lee?»), avance rápido y push: `2b9e322`, despliegue READY. Comprobado en producción a 360 y 1440 px: sin desborde.
+- **Tropiezos.** El servidor local de Ever se quedó con los mensajes en caché (`MISSING_MESSAGE` pese a tener la clave). En un worktree con `node_modules` enlazado, Turbopack no encuentra Next y webpack no procesa Tailwind. Se verificó en producción.
+- **Publicación del Paso 0.** Lo de la entrada anterior también está en producción (`a514836`).
+- Capturas: bitacora-capturas/2026-12-13/30-cabecera-lecturas-360-despues.png, 30-cabecera-lecturas-1440-despues.png. El antes a 360 px se tomó y se vio, pero el script lo sobrescribió al capturar producción ya desplegada. Captura pendiente: no hay forma de recuperar el antes; la referencia es la portada con «Cómo funciona» en cualquier captura previa al 2026-12-13.
+
+## 2026-12-13 — «Lecturas» rediseñada: editorial y agrupada por dimensiones
+
+- **Origen.** Ever trajo un prototipo HTML hecho aparte (`renshi-aprende-v01.html`). Se rescató la estructura editorial (título grande, filas finas, dos columnas, bloque oscuro, grupos «sonido» y «escritura») y se descartaron sus textos reescritos, el verde ajeno a la marca y el enlace a un sitio externo. Ever pidió agrupar los capítulos por las dimensiones del mapa y dio GO para programar y desplegar directo (sin maqueta HTML aparte; la maqueta en canvas quedó como referencia).
+- **Cambio.** `/aprende` sin cuenta y de la docente (`src/components/aprende/public-learn.tsx`): «Cómo funciona el chino» con la frase de Ever, aviso de revisión y la cuadrícula del Paso 0 en un bloque carbón y dorado como puerta (`dimension-grid.tsx`). Capítulos agrupados por `dimension` (`src/lib/aprende.ts`): sonido (pinyin, tonos), leer (los seis de cómo se arman), escribir (trazos). Conversar y traducir aparecen como «todavía sin lecturas». Invitación a la alfa solo sin cuenta. Contenedor `@container`: en el panel de la docente (más angosto) va en una columna. `Learn.title` pasa de «Saber más» a «Lecturas». Paso 0: la tabla se reemplaza por la línea `{{cuadricula-dimensiones}}`, que el renderizador dibuja como la cuadrícula con la trampa de cada casilla. La vista del alumno no cambia.
+- **Probado** en el servidor local (3000): 390 px claro y oscuro, 1440 px, y el Paso 0 a 390 px; sin desborde ni errores en consola. 287 pruebas en verde, `tsc` y `eslint` limpios.
+- **Sin probar:** vista de la docente con sesión (una columna, lista de pictogramas al final); inglés y chino solo revisados como texto.
+- **Pendiente:** bloque de ejemplo grande al abrir cada capítulo (idea del prototipo), cuando la docente revise los ejemplos.
+- Capturas: antes, bitacora-capturas/2026-12-13/40-lecturas-390-antes.png, 41-lecturas-1440-antes.png, 42-lecturas-390-oscuro-antes.png, 43-paso-0-390-antes.png (producción); después, las mismas con `-despues`.
+
 ## 2026-12-13 — Practicar: sesión, carcasa y respuesta comunes (Elegir y Escuchar)
 
 - Pedido de Ever: que acierto/fallo se vea igual en todos los ejercicios, y no solo el color: que el recorrido y la respuesta sean componentes y cada ejercicio ponga solo su pregunta y sus respuestas.
@@ -2215,3 +2259,5 @@ parte feo dentro de una cápsula). Pendiente en `CardBack` (`dense`); sin tocar 
 - Capturas: `bitacora-capturas/2026-12-13/96…99-ficha-*-antes.png` y `-despues.png`. Script: `tests/scripts/capturas-ficha.mjs`.
 - Capturas de la segunda tanda: `bitacora-capturas/2026-12-13/30…50-practicar-{completar,pinyin,tonos}-*-antes.png` y `-despues.png`.
 - Capturas: `bitacora-capturas/2026-12-13/10…23-practicar-*-antes.png` y `-despues.png` (Elegir y Escuchar; claro/oscuro; pregunta, bien, mal, final; 390 px). Script: `tests/scripts/capturas-practicar-componentes.mjs`.
+- Al integrar a master (2026-12-14): Sonidos ya venía rediseñado como «¿Cómo se lee?» con su propia dirección visual; se conservó esa versión y queda fuera de las piezas comunes.
+
