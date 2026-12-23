@@ -58,7 +58,9 @@ oscura) y se usa por su nombre.
 ## Feedback
 
 > Revisado con Ever el 2026-12-14 (lienzo «Practicar: feedback unificado» en claude.ai).
-> Implementado en Elegir y Ordenar; «¿Cómo se lee?» y las demás todavía con su versión anterior.
+> Implementado en Elegir, Ordenar, Completar, Oír y Pinyin (2026-12-23) con las piezas comunes
+> `AnswerMark`, `AnswerNote` (`practice/answer-option.tsx`) y `ReplayButton` (`practice/word-result.tsx`).
+> «¿Cómo se lee?», Tonos y Parejas todavía con su versión anterior.
 
 - **Al tocar**, sin paso de confirmación: cambian los estados y aparece el audio en la
   tarjeta (botón redondo en `primary`, «Oír … otra vez»).

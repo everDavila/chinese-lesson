@@ -567,13 +567,13 @@ test.describe("Piloto · ejercicios objetivos", () => {
     id: string;
     /** Responde la pregunta que hay en pantalla, bien o mal, y deja el panel de resultado visible. */
     answer(page: Page, ok: boolean): Promise<void>;
-    /** El botón de audio tras responder: en el panel o, donde la respuesta va en el contenido, en la pantalla. */
+    /** El botón de audio tras responder: va en el contenido (la tarjeta o la respuesta), no en el panel. */
     audio(page: Page): Locator;
   };
   const GAMES: Game[] = [
     {
       id: "pinyin",
-      audio: (page) => panel(page).getByRole("button", { name: /Oír la palabra/ }),
+      audio: (page) => page.getByRole("button", { name: /^Oír .+ otra vez$/ }),
       async answer(page, ok) {
         const w = await wordByHanzi(page);
         await page.locator("#pinyin-answer").fill(ok ? w.pinyin : "zzz");
@@ -597,7 +597,7 @@ test.describe("Piloto · ejercicios objetivos", () => {
     },
     {
       id: "completar",
-      audio: (page) => panel(page).getByRole("button", { name: /Oír la frase/ }),
+      audio: (page) => page.getByRole("button", { name: "Oír la frase otra vez" }),
       async answer(page, ok) {
         await pickByHanzi(page, await wordBySentence(page), ok);
       },
@@ -714,6 +714,28 @@ test.describe("Piloto · ejercicios objetivos", () => {
       await expect(answer.locator("[data-answer-tile]")).toHaveText(w.sentence.tiles.map((t) => new RegExp(`${t}$`)));
       if (reduce) await expect(answer.getByRole("button", { name: "Oír la frase" })).toBeVisible({ timeout: 300 });
       else await expect(answer.getByRole("button", { name: "Oír la frase" })).toBeVisible();
+    }
+  });
+
+  test("la respuesta va en el contenido: el panel de Completar, Oír y Pinyin solo dice el resultado", async ({ page }) => {
+    for (const id of ["completar", "oir", "pinyin"]) {
+      await open(page, `${PILOT}?p=${id}`);
+      if (id === "pinyin") {
+        await page.locator("#pinyin-answer").fill("zzz");
+        await page.getByRole("button", { name: "Comprobar" }).click();
+        // La tarjeta muestra cómo se escribe, con su audio.
+        await expect(page.locator("main").getByText("Se escribe:")).toBeAttached();
+      } else {
+        await options(page).first().click();
+        // La correcta lleva ✓ y, en Oír, su significado; si fallaste, la tuya dice qué es.
+        const correct = options(page).filter({ hasText: "(la correcta)" });
+        await expect(correct).toHaveCount(1);
+        if (id === "oir") await expect(correct).toContainText("«");
+        const mine = options(page).filter({ hasText: "(tu respuesta, incorrecta)" });
+        if (await mine.count()) await expect(mine).toContainText("es «");
+      }
+      await expect(panel(page).locator('[lang="zh-Hans"]')).toHaveCount(0);
+      await expect(panel(page).getByRole("button")).toHaveCount(1);
     }
   });
 

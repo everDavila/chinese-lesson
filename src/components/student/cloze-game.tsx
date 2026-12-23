@@ -7,16 +7,19 @@ import { seedFrom, seededRng } from "@/lib/pairing";
 import { cn } from "@/lib/utils";
 import { FeedbackPanel } from "./feedback-panel";
 import { ToneText } from "./tone-text";
-import { AnswerOption, answerState } from "./practice/answer-option";
+import { AnswerMark, AnswerNote, AnswerOption, answerState } from "./practice/answer-option";
 import { ANSWER_TONE } from "./practice/answer-tone";
 import { AnswerList, PracticeBody, PracticeEmpty, MissedWords, PracticeFinished, PracticeFrame, firstTrySummary, PracticeHeader, nextLabel } from "./practice/practice-shell";
 import { usePracticeSession } from "./practice/use-practice-session";
-import { PinyinToggle, RetryNote, WordResult } from "./practice/word-result";
+import { PinyinToggle, ReplayButton } from "./practice/word-result";
 
 // Ejercicio «Completar»: una frase de ejemplo con la palabra tapada; se elige
 // cuál va en el hueco. Es reconocimiento con apoyo (opciones); el recorrido, el
 // registro y los colores vienen de practice/. Aquí va la frase con el hueco y
 // cómo se ve cada opción.
+// Feedback: la respuesta queda en el hueco de la frase (en verde) y en las opciones (✓, y
+// la tuya en rojo con lo que significa); el audio de la frase va en la tarjeta. El panel
+// solo dice el resultado.
 
 export function ClozeGame({ lesson, signedIn = false }: { lesson: Lesson; signedIn?: boolean }) {
   const initial = useMemo<ClozeQuestion[]>(() => {
@@ -59,7 +62,7 @@ export function ClozeGame({ lesson, signedIn = false }: { lesson: Lesson; signed
         <PinyinToggle on={showPinyin} onChange={setShowPinyin} />
       </PracticeHeader>
       <PracticeBody prompt="Elige la palabra que falta" retry={session.isRetry && !checked}>
-        <div className="rounded-xl border border-border bg-card px-4 py-6 text-center">
+        <div className="relative rounded-xl border border-border bg-card px-4 py-6 text-center">
           <p lang="zh-Hans" className="font-hanzi text-3xl leading-relaxed">
             {question.before}
             <span className={cn("mx-1 inline-block min-w-14 border-b-2 border-foreground px-1", checked && ANSWER_TONE.right.border)}>
@@ -68,30 +71,33 @@ export function ClozeGame({ lesson, signedIn = false }: { lesson: Lesson; signed
             {question.after}
           </p>
           {checked && <ToneText pinyin={question.sentence.pinyin} colored={false} className="mt-2 text-sm text-muted-foreground" />}
-          {question.sentence.es && <p className="mt-3 text-muted-foreground">{question.sentence.es}</p>}
+          {question.sentence.es && <p className={cn("mt-3 text-muted-foreground", checked && "px-10")}>{question.sentence.es}</p>}
+          {checked && <ReplayButton text={question.sentence.zh} label="Oír la frase otra vez" />}
         </div>
         <AnswerList>
-          {options.map((o) => (
-            <li key={o.id}>
-              <AnswerOption
-                state={answerState({ checked, isAnswer: o.id === card.id, chosen: chosen === o.id })}
-                pressed={chosen === o.id}
-                onClick={() => pick(o)}
-                lang="zh-Hans"
-                className="min-h-20"
-              >
-                {(showPinyin || checked) && <ToneText pinyin={o.pinyin} colored={checked} className="text-sm text-muted-foreground" />}
-                <span className="font-hanzi text-3xl">{o.hanzi}</span>
-              </AnswerOption>
-            </li>
-          ))}
+          {options.map((o) => {
+            const state = answerState({ checked, isAnswer: o.id === card.id, chosen: chosen === o.id });
+            return (
+              <li key={o.id}>
+                <AnswerOption state={state} pressed={chosen === o.id} onClick={() => pick(o)} lang="zh-Hans" className="min-h-20 px-10">
+                  {(showPinyin || checked) && <ToneText pinyin={o.pinyin} colored={checked} className="text-sm text-muted-foreground" />}
+                  <span className="font-hanzi text-3xl">{o.hanzi}</span>
+                  {state === "wrong" && <AnswerNote lang="es">es «{o.meaning}»</AnswerNote>}
+                  <AnswerMark state={state} />
+                </AnswerOption>
+              </li>
+            );
+          })}
         </AnswerList>
       </PracticeBody>
       {checked && (
-        <FeedbackPanel result={right ? "right" : "wrong"} title={right ? "¡Bien!" : "Era esta"} actionLabel={nextLabel(session.isLast)} onAction={next}>
-          <WordResult hanzi={card.hanzi} pinyin={card.pinyin} meaning={card.meaning} speak={{ text: question.sentence.zh, label: "Oír la frase" }} />
-          {!right && <RetryNote />}
-        </FeedbackPanel>
+        <FeedbackPanel
+          result={right ? "right" : "wrong"}
+          title={right ? "¡Bien!" : "No era esa"}
+          note={right ? undefined : "Esta vuelve al final."}
+          actionLabel={nextLabel(session.isLast)}
+          onAction={next}
+        />
       )}
     </PracticeFrame>
   );

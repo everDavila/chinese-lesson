@@ -1,3 +1,4 @@
+import { Check, X } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { ANSWER_TONE } from "./answer-tone";
 
@@ -54,7 +55,7 @@ export function AnswerOption({
       aria-label={label}
       lang={lang}
       className={cn(
-        "flex min-h-16 w-full flex-col items-center justify-center rounded-xl border-2 px-3 py-3 transition-colors focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-ring/50",
+        "relative flex min-h-16 w-full flex-col items-center justify-center rounded-xl border-2 px-3 py-3 transition-colors focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-ring/50",
         STATE[state],
         className,
       )}
@@ -62,4 +63,27 @@ export function AnswerOption({
       {children}
     </button>
   );
+}
+
+/**
+ * Marca de una opción ya corregida: ✓ en la correcta, ✗ en la tuya si fallaste, y el
+ * mismo dato en texto para lectores de pantalla (el color nunca informa solo). Va dentro
+ * de `AnswerOption`; deja sitio a la derecha con `px-10` en la opción.
+ */
+export function AnswerMark({ state }: { state: AnswerState }) {
+  if (state !== "right" && state !== "wrong") return null;
+  const right = state === "right";
+  return (
+    <>
+      <span className={cn("absolute right-4 top-1/2 -translate-y-1/2", ANSWER_TONE[state].text)} aria-hidden>
+        {right ? <Check className="size-5" strokeWidth={3} /> : <X className="size-5" strokeWidth={3} />}
+      </span>
+      <span className="sr-only">{right ? "(la correcta)" : "(tu respuesta, incorrecta)"}</span>
+    </>
+  );
+}
+
+/** Línea pequeña bajo una opción corregida: lo que de verdad es («es "amigo"»). */
+export function AnswerNote({ lang, children }: { lang?: string; children: React.ReactNode }) {
+  return <span lang={lang} className="mt-0.5 text-sm text-muted-foreground">{children}</span>;
 }

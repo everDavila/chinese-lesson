@@ -9,16 +9,18 @@ import { seedFrom, seededRng } from "@/lib/pairing";
 import { speakChinese } from "@/lib/speech";
 import { FeedbackPanel } from "./feedback-panel";
 import { ToneText } from "./tone-text";
-import { AnswerOption, answerState } from "./practice/answer-option";
+import { AnswerMark, AnswerNote, AnswerOption, answerState } from "./practice/answer-option";
 import { AnswerList, PracticeBody, PracticeEmpty, MissedWords, PracticeFinished, PracticeFrame, firstTrySummary, PracticeHeader, nextLabel } from "./practice/practice-shell";
 import { usePracticeSession } from "./practice/use-practice-session";
 import { AutoAudioToggle, VoiceRateButton, useAutoMuted } from "./practice/audio-controls";
-import { PinyinToggle, RetryNote, WordResult } from "./practice/word-result";
+import { PinyinToggle } from "./practice/word-result";
 
 // Ejercicio «Escuchar»: suena una palabra y se elige su hanzi entre tres. Se
 // corrige al tocar. Es reconocimiento con apoyo (opciones); el recorrido, el
 // registro y los colores vienen de practice/. Aquí va lo propio: el audio
 // (automático, velocidad, repetir) y cómo se ve cada opción.
+// Feedback: en las opciones (✓ en la que sonó, ✗ en la tuya) y cada una dice qué significa;
+// el botón grande sigue sirviendo para volver a oír. El panel solo dice el resultado.
 
 
 export function ListeningGame({ lesson, signedIn = false }: { lesson: Lesson; signedIn?: boolean }) {
@@ -75,27 +77,30 @@ export function ListeningGame({ lesson, signedIn = false }: { lesson: Lesson; si
           </Button>
         </div>
         <AnswerList>
-          {options.map((o) => (
-            <li key={o.id}>
-              <AnswerOption
-                state={answerState({ checked, isAnswer: o.id === card.id, chosen: chosen === o.id })}
-                pressed={chosen === o.id}
-                onClick={() => pick(o)}
-                lang="zh-Hans"
-                className="min-h-20"
-              >
-                {(showPinyin || checked) && <ToneText pinyin={o.pinyin} colored={checked} className="text-sm text-muted-foreground" />}
-                <span className="font-hanzi text-3xl">{o.hanzi}</span>
-              </AnswerOption>
-            </li>
-          ))}
+          {options.map((o) => {
+            const state = answerState({ checked, isAnswer: o.id === card.id, chosen: chosen === o.id });
+            return (
+              <li key={o.id}>
+                <AnswerOption state={state} pressed={chosen === o.id} onClick={() => pick(o)} lang="zh-Hans" className="min-h-20 px-10">
+                  {(showPinyin || checked) && <ToneText pinyin={o.pinyin} colored={checked} className="text-sm text-muted-foreground" />}
+                  <span className="font-hanzi text-3xl">{o.hanzi}</span>
+                  {state === "right" && <AnswerNote lang="es">«{o.meaning}»</AnswerNote>}
+                  {state === "wrong" && <AnswerNote lang="es">es «{o.meaning}»</AnswerNote>}
+                  <AnswerMark state={state} />
+                </AnswerOption>
+              </li>
+            );
+          })}
         </AnswerList>
       </PracticeBody>
       {checked && (
-        <FeedbackPanel result={right ? "right" : "wrong"} title={right ? "¡Bien!" : "Era esta"} actionLabel={nextLabel(session.isLast)} onAction={next}>
-          <WordResult hanzi={card.hanzi} pinyin={card.pinyin} meaning={card.meaning} />
-          {!right && <RetryNote />}
-        </FeedbackPanel>
+        <FeedbackPanel
+          result={right ? "right" : "wrong"}
+          title={right ? "¡Bien!" : "No era esa"}
+          note={right ? undefined : "Esta vuelve al final."}
+          actionLabel={nextLabel(session.isLast)}
+          onAction={next}
+        />
       )}
     </PracticeFrame>
   );

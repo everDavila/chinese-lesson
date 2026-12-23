@@ -7,16 +7,19 @@ import { buildQuestions, judgePinyin, type PinyinCard, type PinyinVerdict } from
 import { cn } from "@/lib/utils";
 import { FeedbackPanel } from "./feedback-panel";
 import { HanziCells } from "@/components/hanzi/hanzi-cells";
+import { ToneText } from "./tone-text";
 import { ANSWER_TONE } from "./practice/answer-tone";
 import { PracticeBody, PracticeEmpty, MissedWords, PracticeFinished, PracticeFrame, firstTrySummary, PracticeHeader, nextLabel } from "./practice/practice-shell";
 import { usePracticeSession } from "./practice/use-practice-session";
-import { RetryNote, WordResult } from "./practice/word-result";
+import { ReplayButton } from "./practice/word-result";
 
 // Ejercicio «Pinyin»: se ve la palabra (y su significado, por si hay homógrafos) y
 // se escribe su pinyin, con marcas de tono o con números («ni3hao3»). Es
 // reconocimiento; el recorrido, el registro y los colores vienen de practice/.
 // Letras bien con el tono mal cuenta como fallo, pero avisa de que fue el tono.
 // Aquí va lo propio: el campo de texto y su corrección.
+// Feedback: lo que escribiste se queda en el campo (verde o rojo) y la tarjeta muestra el
+// pinyin correcto con su audio. El panel solo dice el resultado.
 
 const identity = (card: PinyinCard) => card;
 
@@ -58,9 +61,16 @@ export function PinyinGame({ lesson, signedIn = false }: { lesson: Lesson; signe
     <PracticeFrame>
       <PracticeHeader title={lesson.title} index={session.index} count={session.count} />
       <PracticeBody prompt="Escribe el pinyin" retry={session.isRetry && !checked}>
-        <div className="rounded-xl border border-border bg-card px-4 py-6 text-center">
+        <div className="relative rounded-xl border border-border bg-card px-4 py-6 text-center">
           <HanziCells hanzi={card.hanzi} />
-          {card.meaning && <p className="mt-2 text-muted-foreground">{card.meaning}</p>}
+          {checked && (
+            <p className="mt-2 text-2xl">
+              <span className="sr-only">Se escribe: </span>
+              <ToneText pinyin={card.pinyin} colored />
+            </p>
+          )}
+          {card.meaning && <p className={cn("mt-2 text-muted-foreground", checked && "px-10")}>{card.meaning}</p>}
+          {checked && <ReplayButton text={card.hanzi} label={`Oír ${card.pinyin} otra vez`} />}
         </div>
         <form
           className="flex flex-col gap-2"
@@ -88,20 +98,18 @@ export function PinyinGame({ lesson, signedIn = false }: { lesson: Lesson; signe
               checked && ANSWER_TONE[right ? "right" : "wrong"].surface,
             )}
           />
-          <p className="text-center text-sm text-muted-foreground">Pon el tono con la marca (ǎ) o con un número después de la sílaba (ni3). La ü se escribe v.</p>
+          {!checked && <p className="text-center text-sm text-muted-foreground">Pon el tono con la marca (ǎ) o con un número después de la sílaba (ni3). La ü se escribe v.</p>}
           {!checked && <Button type="submit" size="lg" disabled={!typed.trim()}>Comprobar</Button>}
         </form>
       </PracticeBody>
       {checked && (
         <FeedbackPanel
           result={right ? "right" : "wrong"}
-          title={right ? "¡Bien!" : verdict === "tones" ? "Casi: el tono" : "Era esta"}
+          title={right ? "¡Bien!" : verdict === "tones" ? "Casi: el tono" : "No era así"}
+          note={right ? undefined : "Esta vuelve al final."}
           actionLabel={nextLabel(session.isLast)}
           onAction={next}
-        >
-          <WordResult hanzi={card.hanzi} pinyin={card.pinyin} meaning={card.meaning} speak={{ text: card.hanzi, label: "Oír la palabra" }} />
-          {!right && <RetryNote />}
-        </FeedbackPanel>
+        />
       )}
     </PracticeFrame>
   );
