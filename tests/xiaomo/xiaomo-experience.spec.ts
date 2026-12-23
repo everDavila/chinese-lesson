@@ -551,8 +551,8 @@ test.describe("Piloto · ejercicios objetivos", () => {
   const toneless = (s: string) => s.normalize("NFD").replace(/[̀-ͯ]/g, "");
   const exact = (s: string) => new RegExp(`^${s}$`);
   const wordByHanzi = async (page: Page): Promise<Word> => {
-    // La pregunta dibuja el hanzi en casillas 米字格 (HanziCells: un div lang="zh-Hans" con un span por carácter).
-    const hanzi = (await page.locator('main div.rounded-xl div[lang="zh-Hans"]').first().textContent())!.replace(/\s/g, "");
+    // La pregunta pinta el hanzi en casillas 米字格 (HanziCells), una por carácter.
+    const hanzi = (await page.locator('main div[lang="zh-Hans"]').first().textContent())!.replace(/\s/g, "");
     return WORDS.find((w) => w.hanzi === hanzi)!;
   };
   const wordBySentence = async (page: Page): Promise<Word> => {
@@ -624,6 +624,12 @@ test.describe("Piloto · ejercicios objetivos", () => {
         configurable: true,
         value: { speak: (u: { text: string }) => w.__speech.push(u.text), cancel: () => {}, getVoices: () => [] },
       });
+      // La voz suena con el mp3 de Azure si existe (speakChinese) y cae a la del navegador: se espían los dos.
+      (window as unknown as Record<string, unknown>).Audio = function (this: Record<string, unknown>, src: string) {
+        this.src = src;
+        this.play = () => { w.__speech.push(src); return Promise.resolve(); };
+        this.pause = () => {};
+      };
       if (!("SpeechSynthesisUtterance" in window)) {
         (window as unknown as Record<string, unknown>).SpeechSynthesisUtterance = function (this: { text: string }, t: string) { this.text = t; };
       }
@@ -693,7 +699,7 @@ test.describe("Piloto · ejercicios objetivos", () => {
     await page.getByRole("button", { name: "Comprobar" }).click();
     await expect(panel(page)).toContainText("Casi: el tono");
     // La evaluación no cambió: se marca en rojo y la palabra vuelve al final.
-    await expect(page.locator("#pinyin-answer")).toHaveClass(/border-destructive/);
+    await expect(page.locator("#pinyin-answer")).toHaveClass(/border-rating-1/);
     await expect(panel(page)).toContainText("Esta vuelve al final.");
   });
 

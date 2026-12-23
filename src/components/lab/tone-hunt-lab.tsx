@@ -21,6 +21,7 @@ import {
   type HuntTone,
 } from "@/lib/tone-hunt";
 import { cn } from "@/lib/utils";
+import { ANSWER_TONE } from "@/components/student/practice/answer-tone";
 
 // Piloto «Cazador de tonos»: suena un carácter y hay que cazar su tono antes de
 // que se cierre el anillo, que solo corre DESPUÉS de oír (fase «listening»: se
@@ -547,7 +548,7 @@ export function ToneHuntLab({ items }: { items: HuntItem[] }) {
               drag && "opacity-40",
               !resolved && "rounded-full border-primary/60",
               resolved && "rounded-3xl",
-              resolved && (right ? "border-rating-3" : "border-dashed border-muted-foreground"),
+              resolved && (right ? ANSWER_TONE.right.border : "border-dashed border-muted-foreground"),
             )}
           >
             {resolved || !listenOnly ? (
@@ -560,7 +561,7 @@ export function ToneHuntLab({ items }: { items: HuntItem[] }) {
         {resolved ? (
           <p className="relative flex w-full flex-col items-center">
             <ToneText pinyin={item.pinyin} colored className="text-3xl font-medium" />
-            <span className={cn("text-sm font-medium", right ? "text-rating-3" : "text-foreground")}>
+            <span className={cn("text-sm font-medium", right ? ANSWER_TONE.right.text : "text-foreground")}>
               {right
                 ? healed ? "¡Capturado! · +1 corazón" : "¡Capturado!"
                 : `${answer === "timeout" ? "Se acabó el tiempo" : "Se escapó"} · era el tono ${item.tone} (${NAME[item.tone]})`}
@@ -615,14 +616,14 @@ export function ToneHuntLab({ items }: { items: HuntItem[] }) {
                 "relative flex flex-col items-center gap-1 rounded-2xl border-2 bg-card px-1 pt-6 pb-3 transition-colors sm:px-3 sm:py-4",
                 !resolved && "hover:bg-muted focus-visible:ring-3 focus-visible:ring-ring/50",
                 !resolved && drag?.over === t && "border-primary bg-muted ring-2 ring-primary/50",
-                resolved && isAnswer && "border-rating-3 bg-rating-3/20",
+                resolved && isAnswer && ANSWER_TONE.right.surface,
                 resolved && isPicked && !isAnswer && "border-foreground/60 bg-muted",
                 resolved && !isAnswer && !isPicked && "opacity-50",
               )}
             >
               <span aria-hidden className={cn("absolute inset-x-4 top-0 h-1 rounded-b-full bg-current", TONE_COLOR[t])} />
               <span className="absolute top-2 left-2 text-xs text-muted-foreground tabular-nums" aria-hidden>{t}</span>
-              {resolved && isAnswer && <Check className="absolute top-1.5 right-1.5 size-4 text-rating-3" aria-hidden />}
+              {resolved && isAnswer && <Check className={cn("absolute top-1.5 right-1.5 size-4", ANSWER_TONE.right.text)} aria-hidden />}
               {resolved && isPicked && !isAnswer && <X className="absolute top-1.5 right-1.5 size-4 text-foreground" aria-hidden />}
               <span data-curve><ToneCurve tone={t} className={cn("h-8 w-11 sm:h-10 sm:w-14", TONE_COLOR[t])} /></span>
               <span className="text-center text-[11px] leading-tight text-foreground/80 sm:text-xs">{NAME[t]}</span>

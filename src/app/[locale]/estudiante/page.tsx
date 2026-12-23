@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { PracticePicker } from "@/components/student/practice-picker";
 import { GrammarGame } from "@/components/student/grammar-game";
+import { PracticeEmpty } from "@/components/student/practice/practice-shell";
 import { OrderGame } from "@/components/student/order-game";
 import { PinyinGame } from "@/components/student/pinyin-game";
 import { ChooseGame } from "@/components/student/choose-game";
@@ -26,9 +27,7 @@ import { DEFAULT_AMOUNT, PRACTICE_AMOUNTS, parseAmount, parseExercise, parseExer
 import { getBookmarkIds, getLevelProgress, getSentenceBookmarkIds } from "@/lib/student-progress";
 import { listFrequencyBlocks, listRadicalBlocks, getLexicon, listThemesWithProgress, planPractice } from "@/lib/student-practice";
 import { getDueWords, getStudentStats } from "@/lib/student-stats";
-import { Xiaomo } from "@/components/mascot";
 import { PracticeSkeleton } from "@/components/student/practice-skeleton";
-import { EXPERIENCE_EVENTS } from "@/components/mascot/experience";
 
 // Práctica del alumno. Sin parámetros: elige ejercicio, cantidad y fuente
 // (nivel HSK o tema del sistema). Con ?fuente=hsk-1&n=20&ejercicio=tarjeta
@@ -88,15 +87,7 @@ async function Practice({
   const exercise = one(sp.repaso) && requested === "study" ? "card" : requested;
   const skill = skillOf(exercise);
   const shell = (children: React.ReactNode) => <StudentShell name={profile.displayName}>{children}</StudentShell>;
-  const empty = (title: string, text: string) =>
-    shell(
-      <main className="mx-auto flex w-full max-w-3xl flex-1 flex-col items-center justify-center gap-4 px-4 py-16 text-center">
-        <Xiaomo expression={EXPERIENCE_EVENTS["empty.student"].expression} size={96} />
-        <h1 className="text-2xl font-semibold">{title}</h1>
-        <p className="text-muted-foreground">{text}</p>
-        <Link href="/estudiante" className="text-primary hover:underline">{t("pickBack")}</Link>
-      </main>,
-    );
+  const empty = (title: string, text: string) => shell(<PracticeEmpty xiaomo title={title} reason={text} backLabel={t("pickBack")} />);
 
   // «Gramática» no parte de palabras ni de una fuente: consignas del temario HSK 1, mezcladas.
   if (exercise === "grammar" && !one(sp.repaso)) {

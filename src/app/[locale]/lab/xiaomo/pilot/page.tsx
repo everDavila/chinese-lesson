@@ -8,6 +8,7 @@ import { CardBack } from "@/components/present/card-back";
 import { ChooseGame } from "@/components/student/choose-game";
 import { SoundsGame } from "@/components/student/sounds-game";
 import { ClozeGame } from "@/components/student/cloze-game";
+import { GrammarGame } from "@/components/student/grammar-game";
 import { ListeningGame } from "@/components/student/listening-game";
 import { OrderGame } from "@/components/student/order-game";
 import { PairingGame } from "@/components/student/pairing-game";
@@ -16,6 +17,8 @@ import { StudyCard } from "@/components/student/study-card";
 import { StudySheet } from "@/components/student/study-sheet";
 import { TonePractice } from "@/components/student/tone-practice";
 import { getDemoLesson } from "@/lib/demo-lesson";
+import { buildSession as buildGrammarSession } from "@/lib/grammar-practice";
+import { seededRng } from "@/lib/pairing";
 import { buildQuestions as buildOrderQuestions } from "@/lib/order";
 import { BENCH_LEXICON, BENCH_WORDS, benchLesson } from "@/lib/xiaomo-bench-sample";
 
@@ -23,7 +26,8 @@ import { BENCH_LEXICON, BENCH_WORDS, benchLesson } from "@/lib/xiaomo-bench-samp
 // ejemplo y sin sesión (signedIn = false: no guardan nada ni llaman a la base). Sirve para
 // ver y probar la pantalla de resultados con Xiaomo sin necesitar una cuenta de alumno.
 // ?p=tarjeta | ficha | parejas | oir | tonos | cultura | vacio-alumno | vacio-docente
-//   | pinyin | ordenar | completar | elegir | sonidos
+//   | pinyin | ordenar | completar | elegir | sonidos | gramatica
+// gramatica: 5 consignas HSK 1 con semilla fija (siempre las mismas), sin sesión.
 // pinyin, ordenar, completar y elegir son los otros cuatro ejercicios objetivos: usan los
 // componentes reales con datos de ejemplo fijos (src/lib/xiaomo-bench-sample.ts), sin base
 // de datos y sin guardar nada (signedIn = false), para que las pruebas sepan la respuesta.
@@ -51,6 +55,7 @@ async function Pilot({ params, searchParams }: Pick<PageProps<"/[locale]/lab/xia
     case "completar": return <ClozeGame lesson={benchLesson()} />;
     case "elegir": return <ChooseGame lesson={benchLesson()} />;
     case "sonidos": return <SoundsGame lesson={benchLesson()} />;
+    case "gramatica": return <GrammarGame items={buildGrammarSession(5, seededRng(1))} />;
     case "ordenar": {
       const cards = BENCH_WORDS.map((w, i) => ({ id: `n${i}`, hanzi: w.hanzi, pinyin: w.pinyin, meaning: w.es, sentences: [{ zh: w.sentence.zh, pinyin: w.sentence.pinyin, es: w.sentence.es }] }));
       return <OrderGame title="Ejemplo de Xiaomo" items={buildOrderQuestions(cards, BENCH_LEXICON)} />;
