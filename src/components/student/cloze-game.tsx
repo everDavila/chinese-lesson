@@ -42,7 +42,7 @@ export function ClozeGame({ lesson, signedIn = false }: { lesson: Lesson; signed
 
   const { question } = session;
   if (!question) return <PracticeEmpty reason="Completar necesita palabras con una frase de ejemplo y varias distintas para ofrecer opciones. Elige otra fuente." />;
-  if (session.finished) return <PracticeFinished summary={firstTrySummary({ total: session.total, missed: session.firstMisses.length })}><MissedWords misses={session.firstMisses} /></PracticeFinished>;
+  if (session.finished) return <PracticeFinished words={session.words} summary={firstTrySummary({ total: session.total, missed: session.firstMisses.length })}><MissedWords misses={session.firstMisses} /></PracticeFinished>;
 
   const { card, options } = question;
   const checked = chosen !== null;

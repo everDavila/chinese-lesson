@@ -2360,3 +2360,54 @@ parte feo dentro de una cápsula). Pendiente en `CardBack` (`dense`); sin tocar 
 - **Probado.** `tsc` y `eslint` limpios; 294 pruebas unitarias; `test:xiaomo` con 3 pruebas nuevas (oración en Elegir, Oír y Pinyin). Practicar con la sesión de alumno de prueba: el selector muestra «¿Cómo se lee?» y HSK 2 funciona con la oración real. Visto a 390 px en claro y oscuro, sin errores de consola.
 - Capturas: bitacora-capturas/2026-12-26/03…08-{elegir,oir,pinyin}-{bien,mal}-antes.png y `-despues` (y `-oscuro-despues`, `-completa`); 02-sonidos-mal-despues-pieza-comun.png; 09-practicar-selector-fonetica-antes.png y `-despues`; 10-practicar-sonidos-hsk2-pregunta-despues.png, 11-practicar-sonidos-hsk2-respondida-despues.png. Scripts: `scripts/capturas-oracion-practicar.mjs`, `scripts/capturas-sonidos-practicar.mjs`.
 - **Opciones en dos columnas (Ever: «una debajo de otra ocupan mucho espacio»).** `AnswerList` pasa a cuadrícula de dos; si son impares (Oír trae 3), la última va centrada a media anchura. La ✓/✗ va en la esquina de arriba a la derecha, como en «¿Cómo se lee?». Vale para Elegir, Oír y Completar; la correcta ya no queda tapada por el panel a 390 px. `test:xiaomo` 67/67. Capturas: 03…08-{elegir,oir,pinyin}-{bien,mal}-dos-columnas.png, 12-13-completar-{bien,mal}-dos-columnas.png (y `-oscuro-`).
+
+
+## 2026-12-26 — Emparejar suelda el par acertado; «N palabras más» al terminar
+
+- **Por qué.** Ever: al acertar en Emparejar, el hanzi y su significado quedaban en filas distintas, sin nada que los uniera. Y con 20 de 20 a la primera, la salida principal era «Repasar con tarjetas», cuando lo natural es seguir con más palabras.
+- **Cambio.**
+  - **Emparejar:** al acertar, el significado se desliza a la fila de su hanzi (unos 260 ms; instantáneo con movimiento reducido) y el que ocupaba esa fila sube al hueco. Los dos quedan soldados en una sola ficha verde: sin el borde de en medio y con un puente sobre el hueco. El tablero pasa de dos columnas sueltas a filas, así que cada hanzi y su significado miden lo mismo de alto. `alignMatch` (nuevo, puro, en `src/lib/pairing.ts`) calcula el intercambio.
+  - **Pantalla final de las prácticas:** la salida principal por defecto es `MorePracticeLink` (nuevo): el mismo ejercicio con la misma fuente y cantidad, con el texto «N palabras más», o «Seguir repasando» en un repaso o con `nuevas=no`. Funciona porque `planPractice` pone primero lo vencido y luego lo nuevo, y lo recién practicado ya quedó con su próxima fecha. Un parámetro `otra`, que el servidor ignora, obliga a armar la página de nuevo. Fuera de /estudiante (banco de pruebas) sigue «Repasar con tarjetas». Estudiar («Repasarlas ahora»), Gramática («Otra ronda») y Tonos (sin salida destacada) conservan la suya.
+- **Probado.** `tsc` y `eslint` limpios; 295 pruebas unitarias (1 nueva de `alignMatch`); `test:xiaomo` 67/67. Emparejar visto a 390 px en claro y oscuro, en el banco de pruebas.
+- **Sin probar.** «N palabras más» en una práctica real de /estudiante: la sesión de prueba de hanzi-dev venció y la clave la escribe Ever (`npm run test:sesion:dev alumno`).
+- Capturas: bitacora-capturas/2026-12-26/14-emparejar-par-acertado-antes.png y `-despues` (y `-oscuro-`); 15-emparejar-final-antes.png y `-despues` (en el banco de pruebas no cambia). Script: `scripts/capturas-emparejar-union.mjs`.
+- Captura pendiente: pantalla final de una práctica de /estudiante con «20 palabras más».
+
+
+## 2026-12-26 — Avance visible por bloque, fin de las tandas repetidas y paso a tarjetas
+
+- **Por qué.** Ever: eligiendo siempre «Frecuencia 1–50» no se sabía qué estaba hecho y salía lo mismo. Había un fallo detrás: acertar en Emparejar, Elegir, Oír, Completar, Pinyin, Ordenar o «¿Cómo se lee?» dejaba la palabra «vista» y vencida en el acto, y volver a acertarla no movía la fecha. Como lo vencido va primero, la tanda siguiente eran las mismas palabras.
+- **Cambio.**
+  - `markStudied({ recognized: true })`: acertar deja la palabra para mañana (si es nueva o está vencida), sin subir intervalo ni etapa. Dominar se sigue ganando con la tarjeta. «Estudiar» no cambia: lo que enseña queda para repasar ya.
+  - Selector: barra de dos tonos (vistas y dominadas) en Frecuencia, Radicales, HSK y Temas; en Frecuencia y Radicales, además, «N por repasar», «Al día» y «✓ Dominado». «Sigue aquí» marca y deja elegido el primer bloque con repaso o palabras sin ver. Las palabras descartadas no cuentan en el total.
+  - Tarjetas: al terminar, «Repasar estas N con tarjetas» (`?repaso=estas&palabras=…`) abre justo esas; antes de empezar, «Repasar con tarjetas N que ya viste» (`&vistas=si`). «Repasarlas ahora», de Estudiar, también lleva a las recién vistas (antes, a las vencidas más antiguas).
+  - Sin migración: `getBlockProgress` calcula el avance con lo ya guardado.
+- **Probado.** `tsc` y `eslint` limpios; 300 pruebas unitarias (5 nuevas, `source-progress`); `test:xiaomo` 67/67. Recorrido Emparejar → final → tarjetas con la cuenta de alumno de prueba y los envíos bloqueados.
+- **Sin probar.** El guardado real de la nueva fecha en la base: la sesión de alumno de la base dev caducó y no se escribió en producción.
+- Capturas: bitacora-capturas/2026-12-26/16-avance-alta-frecuencia, 17-avance-radicales, 18-avance-nivel-hsk (`-antes`, `-despues` y `-oscuro-`); 19-final-repasar-con-tarjetas-despues.png, 20-tarjetas-de-lo-practicado-despues.png. Scripts: `scripts/capturas-avance-bloques.mjs`, `scripts/capturas-final-tarjetas.mjs`. Captura pendiente: la pantalla final de «¿Cómo se lee?» con su botón de tarjetas.
+
+
+## 2026-12-26 — Audio: lo que faltaba de Alta frecuencia y una versión lenta de verdad
+
+- **Por qué.** Ever: «no suena tan natural». Lo revisé en producción: todos los ejercicios pasan por `speakChinese`, pero (1) de las 1 000 palabras de Alta frecuencia solo 626 tenían mp3 de Azure (HSK 1-3 completo; 与, 经, 使用… sonaban con la voz del navegador) y (2) la velocidad por defecto, 0.8, estiraba el mp3 normal con `playbackRate`, y eso deja la voz arrastrada.
+- **Cambio.**
+  - `generar-audios-azure.mjs`: `--fuente frecuencia` (palabras de la colección y sus frases) y `--lento` (la misma voz al 80 % con `<prosody rate="-20%">`, guardada como `zh-CN-XiaoxiaoNeural-lento` en la tabla y en la carpeta).
+  - `speech.ts`: el catálogo baja también qué textos tienen versión lenta (caché `v3`). A 0.8 suena la lenta tal cual; a 0.6, la lenta al 75 %. Sin versión lenta, como antes.
+  - Generación en producción (GO de Ever): 472 textos de frecuencia (~3 000 caracteres), luego la lenta de HSK 1-3 (3 643) y de frecuencia (2 740), ~61 000 caracteres en total, dentro del tramo gratis. Corre en segundo plano, a 18 por minuto.
+- **Probado.** `tsc` y `eslint` limpios; simulaciones del script. El reproductor con versión lenta no está probado en el navegador: los audios lentos se están generando.
+- **Sin captura:** el cambio es de sonido.
+
+
+## 2026-12-26 — Emparejar de corrido: un solo resultado al final y «Practicar errores»
+
+- **Por qué.** Ever: la lista y el botón después de cada ronda cortaban el ritmo de las 20 palabras. Pidió pasar solo de una ronda a otra, ver todo el resultado al final y poder practicar solo los errores.
+- **Cambio.**
+  - **Rondas:** el tablero resuelto queda 1,5 s a la vista y entra el siguiente; un toque lo adelanta. La barra tiene un tramo por ronda. El pinyin aparece al acertar. Los significados se muestran «Querer · deber» (solo la presentación).
+  - **Resultado:** «17 de 20 a la primera», las palabras con las de «Reforzar» primero, y abajo fijos «Practicar errores (N)» y «N palabras más». Sin porcentaje ni tiempo.
+  - **Practicar errores:** opcional (antes era una ronda obligatoria). Solo lo pendiente, en rondas de hasta cinco; con una o dos se completa a tres pares. No guarda nada ni cambia el resultado original.
+  - **Pista:** la palabra pasa a «Reforzar» y se guarda como vista, ya no como reconocida (`recognized: false`).
+  - Archivos: `pairing-game.tsx` (qué se guarda y qué sigue), `pairing-rounds.tsx` (tablero) y `pairing-results.tsx` (resultado), estos dos nuevos.
+- **Probado.** `tsc` y `eslint` limpios; 303 pruebas unitarias (3 nuevas); `test:xiaomo` 70/70, con 3 recorridos nuevos en `tests/xiaomo/pairing.spec.ts`. Visto a 390 px en claro y oscuro en el banco `/lab/xiaomo/pilot?p=parejas20`.
+- **Sin probar.** Una práctica real con cuenta (el guardado con pista en la base) y un celular real. `scripts/prueba-offline-parejas.mjs` busca los botones y la disposición anteriores: hay que adaptarlo antes de volver a usarlo.
+- Capturas: bitacora-capturas/2026-12-26/21-emparejar-inicio, 22-emparejar-fallo, 23-emparejar-fin-de-ronda, 24-emparejar-resultado (`-antes`, `-despues` y `-oscuro-`). Script: `scripts/capturas-emparejar-flujo.mjs`.
+- **Al integrar con el avance por bloque.** El resultado nuevo conserva el paso a tarjetas («Repasar estas N con tarjetas») y lo acertado a la primera vuelve mañana. `scripts/capturas-final-tarjetas.mjs` adaptado a las rondas seguidas. Sobre el conjunto: 303 unitarias, `test:xiaomo` 70/70, `tsc` y `eslint` limpios. Capturas: bitacora-capturas/2026-12-26/25-emparejar-resultado-con-tarjetas-despues.png, 26-tarjetas-tras-emparejar-despues.png.

@@ -3,7 +3,7 @@ import "server-only";
 import type { Skill } from "@/actions/student";
 import { allPages } from "./in-chunks";
 import { resolveThemeIcon, type ThemeIconName } from "./theme-icons.ts";
-import { difficultyOf, isFrequencyCollection, isRadicalCollection, parseAmount, parseSource, pickForPractice, pickNew, themeGroup, type Difficulty, type PickState, type ThemeGroup } from "./practice-pick";
+import { difficultyOf, isFrequencyCollection, isRadicalCollection, parseAmount, parseSource, pickForPractice, pickNew, pickSeen, progressOf, themeGroup, type Difficulty, type PickState, type SourceProgress, type ThemeGroup } from "./practice-pick";
 import { memo } from "./memo";
 import { createClient } from "./supabase/server";
 
@@ -100,6 +100,24 @@ async function loadBlocks(titlePattern: string): Promise<FrequencyBlock[]> {
     .filter((l) => l.words > 0);
 }
 
+/** Lo que lleva el alumno en cada bloque de frecuencia y de radicales (id de lección → avance). */
+export async function getBlockProgress(): Promise<Record<string, SourceProgress>> {
+  const [frequency, radicals] = await Promise.all([listFrequencyBlocks(), listRadicalBlocks()]);
+  const ids = [...frequency, ...radicals].map((b) => b.id);
+  if (!ids.length) return {};
+  const [items, states] = await Promise.all([
+    memo(`block-items:${ids.join(",")}`, CATALOG_TTL, async () => {
+      const supabase = await createClient();
+      return allPages<{ lesson_id: string; sense_id: string }>((from, to) => supabase.from("lesson_items").select("lesson_id, sense_id").in("lesson_id", ids).order("lesson_id").order("position").range(from, to));
+    }),
+    skillStates("recognize"),
+  ]);
+  const byLesson = new Map<string, string[]>(ids.map((id) => [id, []]));
+  for (const i of items) byLesson.get(i.lesson_id)?.push(i.sense_id);
+  const now = new Date();
+  return Object.fromEntries([...byLesson].map(([id, senses]) => [id, progressOf(senses, states, now)]));
+}
+
 // Las palabras del catálogo (solo el hanzi, ~11 000), para partir las frases de «Ordenar».
 // Se guardan en memoria unos minutos: el catálogo casi no cambia y pedirlas cuesta una
 // docena de consultas.
@@ -128,7 +146,7 @@ async function skillStates(skill: Skill): Promise<Map<string, PickState>> {
 export type PracticePlan = { title: string; senseIds: string[]; /** La fuente no tiene palabras nuevas ni por repasar. */ done: boolean };
 
 /** Arma la práctica de `n` palabras de una fuente (`hsk-3`, `tema-<id>`, `frecuencia-<id de lección>`, `radicales-<id de lección>`). null si la fuente no es válida. */
-export async function planPractice(sourceParam: string | undefined, amountParam: string | undefined, skill: Skill, reviewOnly = false, newOnly = false): Promise<PracticePlan | null> {
+export async function planPractice(sourceParam: string | undefined, amountParam: string | undefined, skill: Skill, reviewOnly = false, newOnly = false, seenOnly = false): Promise<PracticePlan | null> {
   const source = parseSource(sourceParam);
   if (!source) return null;
   const n = parseAmount(amountParam);
@@ -136,7 +154,7 @@ export async function planPractice(sourceParam: string | undefined, amountParam:
   const states = await skillStates(skill);
   const now = new Date();
   // «Estudiar» enseña solo lo nuevo; los demás ejercicios, primero lo vencido y luego lo nuevo.
-  const pick = (ids: string[]) => (newOnly ? pickNew(ids, states, n) : pickForPractice(ids, states, n, now, reviewOnly));
+  const pick = (ids: string[]) => (seenOnly ? pickSeen(ids, states, n) : newOnly ? pickNew(ids, states, n) : pickForPractice(ids, states, n, now, reviewOnly));
 
   if (source.kind === "hsk") {
     // En el orden oficial, página a página, hasta tener suficientes palabras nuevas.
@@ -155,7 +173,9 @@ export async function planPractice(sourceParam: string | undefined, amountParam:
       const picked = pick(seen);
       const nowIso = now.toISOString();
       // Sin nuevas, lo que hay que juntar son las vencidas; con nuevas, las que aún no se han visto.
-      const enough = reviewOnly
+      const enough = seenOnly
+        ? picked.length
+        : reviewOnly
         ? seen.filter((id) => { const st = states.get(id); return !!st && st.stage !== "dismissed" && !!st.dueAt && st.dueAt <= nowIso; }).length
         : seen.filter((id) => !states.has(id)).length;
       if (enough >= n || !data || data.length < 200) {

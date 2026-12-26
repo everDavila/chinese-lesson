@@ -84,3 +84,42 @@ export function tap(pick: Pick, side: "left" | "right", id: string): Tap {
   if (pick.side === side) return { pick: pick.id === id ? null : { side, id } };
   return pick.id === id ? { pick: null, matched: id } : { pick: null, mistake: pick.id };
 }
+
+/**
+ * Tras acertar `id`, su significado pasa a la fila de su hanzi: se intercambia
+ * con el que ocupaba esa fila. Devuelve el nuevo orden de la columna derecha.
+ */
+export function alignMatch(left: readonly PairCard[], right: readonly string[], id: string): string[] {
+  const row = left.findIndex((c) => c.id === id);
+  const from = right.indexOf(id);
+  if (row < 0 || from < 0 || row === from) return [...right];
+  const next = [...right];
+  [next[row], next[from]] = [next[from], next[row]];
+  return next;
+}
+
+/**
+ * Rondas de «Practicar errores»: solo `targets`, repartidas parejo en rondas de hasta
+ * `size` (6 → 3 + 3, no 5 + 1). Con una o dos se completa hasta tres pares con otras ya
+ * practicadas, para que la respuesta no salga por descarte.
+ */
+export function buildReinforcement(targets: readonly PairCard[], practiced: readonly PairCard[], rng: () => number, size = ROUND_SIZE): PairCard[][] {
+  if (targets.length === 0) return [];
+  const ids = new Set(targets.map((c) => c.id));
+  const others = shuffled(practiced.filter((c) => !ids.has(c.id)), rng);
+  const cards = [...targets, ...others.slice(0, Math.max(0, MIN_ROUND - targets.length))];
+  const count = Math.ceil(cards.length / size);
+  const rounds: PairCard[][] = [];
+  for (let i = 0, from = 0; i < count; i++) {
+    const to = from + Math.ceil((cards.length - from) / (count - i));
+    rounds.push(cards.slice(from, to));
+    from = to;
+  }
+  return rounds;
+}
+
+/** El significado como se muestra en la ficha: «querer; deber» → «Querer · deber». El contenido no cambia. */
+export function displayMeaning(meaning: string): string {
+  const text = meaning.split(";").map((part) => part.trim()).filter(Boolean).join(" · ");
+  return text.charAt(0).toLocaleUpperCase("es") + text.slice(1);
+}
