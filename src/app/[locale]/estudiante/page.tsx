@@ -24,9 +24,9 @@ import { requireProfile } from "@/lib/guard";
 import { buildSession as buildGrammarSession } from "@/lib/grammar-practice";
 import { buildQuestions as buildOrderQuestions } from "@/lib/order";
 import { getPracticeLesson } from "@/lib/lessons";
-import { DEFAULT_AMOUNT, PRACTICE_AMOUNTS, parseAmount, parseExercise, parseExerciseId, skillOf, type ThemeGroup } from "@/lib/practice-pick";
+import { DEFAULT_AMOUNT, PRACTICE_AMOUNTS, parseAmount, parseExercise, parseExerciseId, parseWordIds, skillOf, type SourceProgress, type ThemeGroup } from "@/lib/practice-pick";
 import { getBookmarkIds, getLevelProgress, getSentenceBookmarkIds } from "@/lib/student-progress";
-import { listFrequencyBlocks, listRadicalBlocks, getLexicon, listThemesWithProgress, planPractice } from "@/lib/student-practice";
+import { getBlockProgress, listFrequencyBlocks, listRadicalBlocks, getLexicon, listThemesWithProgress, planPractice } from "@/lib/student-practice";
 import { getDueWords, getStudentStats } from "@/lib/student-stats";
 import { PracticeSkeleton } from "@/components/student/practice-skeleton";
 
@@ -35,7 +35,8 @@ import { PracticeSkeleton } from "@/components/student/practice-skeleton";
 // abre esa práctica: «estudiar» (la ficha de palabras nuevas, sin valorar),
 // «tarjeta» (repasar: ve cómo se dibuja, recuerda y se valora), «escribir» (trazos) o «emparejar» (unir palabra y significado) «tonos» (oír y elegir el tono de cada sílaba) o «escuchar» (oír y elegir el hanzi) o «completar» (elegir la palabra que falta en una frase). ?repaso=1 (vencidas), ?repaso=dificiles o
 // ?repaso=favoritas practican esas palabras, vengan del nivel o tema que
-// vengan. Pide sesión: sin ella, al login.
+// vengan; ?repaso=estas&palabras=<ids> repasa justo esas (las de la práctica que se acaba de
+// terminar) y ?fuente=…&vistas=si, lo ya visto y sin dominar de una fuente. Pide sesión: sin ella, al login.
 export const metadata: Metadata = {
   title: "Aprender · Renshi",
   robots: { index: false },
@@ -112,13 +113,17 @@ async function Practice({
       senseIds = await bookmarkIds();
       title = t("favTitle");
       if (!senseIds.length) return empty(t("favEmptyTitle"), t("favNone"));
+    } else if (repaso === "estas") {
+      senseIds = parseWordIds(one(sp.palabras));
+      title = t("modeThese");
+      if (!senseIds.length) return empty(t("pickInvalid"), t("pickInvalidText"));
     } else {
       senseIds = (await getDueWords(skill)).map((d) => d.senseId);
       title = t("modeDue");
       if (!senseIds.length) return empty(t("reviewUpToDate"), t("reviewNone"));
     }
   } else if (one(sp.fuente)) {
-    const plan = await planPractice(one(sp.fuente), one(sp.n), skill, one(sp.nuevas) === "no", exercise === "study");
+    const plan = await planPractice(one(sp.fuente), one(sp.n), skill, one(sp.nuevas) === "no", exercise === "study", one(sp.vistas) === "si");
     if (!plan) return empty(t("pickInvalid"), t("pickInvalidText"));
     if (plan.done) return exercise === "study" ? empty(t("pickDoneStudyTitle"), t("pickDoneStudyText")) : empty(t("pickDoneTitle"), t("pickDoneText"));
     title = plan.title;
@@ -127,23 +132,23 @@ async function Practice({
 
   if (title === null) {
     // El avance por nivel es lo más pesado (recorre todo el historial del alumno): llega después, sin retener el selector.
-    const levelDone: Promise<Record<string, number>> = getLevelProgress("recognize").then(
-      (rows) => Object.fromEntries(rows.map((p) => [`hsk-${p.level}`, p.mastered])),
+    const levelProgress: Promise<Record<string, SourceProgress>> = getLevelProgress("recognize").then(
+      (rows) => Object.fromEntries(rows.map((p) => [`hsk-${p.level}`, { total: p.total - p.dismissed, seen: p.mastered + p.inProgress, mastered: p.mastered }])),
       () => ({}),
     );
+    const blockProgress: Promise<Record<string, SourceProgress>> = getBlockProgress().catch(() => ({}));
     const [counts, themes, frequencyBlocks, radicalBlocks] = await Promise.all([hskLevelCounts(), listThemesWithProgress(), listFrequencyBlocks(), listRadicalBlocks()]);
     const levels = [1, 2, 3, 4, 5, 6, 7].map((l) => ({
       value: `hsk-${l}`,
       title: l === 7 ? t("levelBand") : t("levelName", { n: l }),
       hint: t("pickWords", { n: counts[l] ?? 0 }),
-      progress: { done: 0, total: counts[l] ?? 0 },
     }));
     const frequency = frequencyBlocks.map((b) => ({ value: `frecuencia-${b.id}`, title: b.title, hint: t("pickWords", { n: b.words }) }));
     const radicals = radicalBlocks.map((b) => ({ value: `radicales-${b.id}`, title: b.title, hint: t("pickWords", { n: b.words }) }));
     const themeGroups = GROUP_ORDER.map((g) => ({
       key: g,
       title: t(GROUP_KEY[g]),
-      options: themes.filter((th) => th.group === g).map((th) => ({ value: `tema-${th.id}`, title: th.title, hint: t("pickWords", { n: th.words }), progress: { done: th.mastered, total: th.words }, icon: { name: th.icon, group: th.group }, difficulty: th.difficulty ? { level: th.difficulty, label: t(DIFFICULTY_KEY[th.difficulty]) } : undefined })),
+      options: themes.filter((th) => th.group === g).map((th) => ({ value: `tema-${th.id}`, title: th.title, hint: t("pickWords", { n: th.words }), progress: { total: th.words, seen: th.mastered + th.inProgress, mastered: th.mastered }, icon: { name: th.icon, group: th.group }, difficulty: th.difficulty ? { level: th.difficulty, label: t(DIFFICULTY_KEY[th.difficulty]) } : undefined })),
     })).filter((g) => g.options.length > 0);
     return shell(
       <main className="mx-auto flex w-full max-w-5xl flex-1 flex-col gap-4 px-4 pt-4 sm:gap-6 sm:px-6 sm:pt-8">
@@ -158,7 +163,7 @@ async function Practice({
         <Suspense fallback={<div className="h-44 animate-pulse rounded-2xl bg-muted" aria-busy />}>
           <MemoryStrip />
         </Suspense>
-        <PracticePicker levels={levels} levelDone={levelDone} frequency={frequency} radicals={radicals} themeGroups={themeGroups} amounts={[...PRACTICE_AMOUNTS]} defaultAmount={DEFAULT_AMOUNT} defaultExercise={parseExerciseId(one(sp.ejercicio))} />
+        <PracticePicker levels={levels} levelProgress={levelProgress} blockProgress={blockProgress} frequency={frequency} radicals={radicals} themeGroups={themeGroups} amounts={[...PRACTICE_AMOUNTS]} defaultAmount={DEFAULT_AMOUNT} defaultExercise={parseExerciseId(one(sp.ejercicio))} />
       </main>,
     );
   }

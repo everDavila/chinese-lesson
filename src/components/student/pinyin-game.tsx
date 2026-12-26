@@ -43,7 +43,7 @@ export function PinyinGame({ lesson, signedIn = false }: { lesson: Lesson; signe
 
   const card = session.question;
   if (!card) return <PracticeEmpty title="No hay palabras con pinyin" reason="Estas palabras no tienen pinyin guardado. Elige otra fuente." />;
-  if (session.finished) return <PracticeFinished summary={firstTrySummary({ total: session.total, missed: session.firstMisses.length })}><MissedWords misses={session.firstMisses} /></PracticeFinished>;
+  if (session.finished) return <PracticeFinished words={session.words} summary={firstTrySummary({ total: session.total, missed: session.firstMisses.length })}><MissedWords misses={session.firstMisses} /></PracticeFinished>;
 
   const checked = verdict !== null;
   const right = verdict === "right";

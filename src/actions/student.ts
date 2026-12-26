@@ -269,8 +269,12 @@ export async function recordSessionTime(input: { sessionId: string; activeMs: nu
  * marca la palabra como vista en la habilidad de reconocer, lista para
  * repasarla ya, y suma su tiempo activo a la sesión (cuenta para la racha y la
  * meta). Si la palabra ya tenía estado, no lo toca.
+ *
+ * Con `recognized` (acertada en un ejercicio con opciones a la vista) la palabra vuelve
+ * mañana en vez de ya mismo, y si estaba vencida también se pasa a mañana: así la práctica
+ * siguiente trae otras. No sube el intervalo ni la etapa: dominar se gana con la tarjeta.
  */
-export async function markStudied(input: { sessionId: string; senseId: string; activeMs: number }): Promise<boolean> {
+export async function markStudied(input: { sessionId: string; senseId: string; activeMs: number; recognized?: boolean }): Promise<boolean> {
   if (!UUID.test(input.sessionId) || !UUID.test(input.senseId) || int(input.activeMs, 86_400_000) === null) return false;
   const { supabase, id } = await userId();
   if (!id) return false;
@@ -281,6 +285,8 @@ export async function markStudied(input: { sessionId: string; senseId: string; a
     console.error("Sesión del alumno:", session.error.message);
     return false;
   }
+  const now = new Date();
+  const dueAt = input.recognized === true ? new Date(now.getTime() + 24 * 3600 * 1000) : now;
   const { error } = await supabase.from("student_word_state").upsert(
     {
       student_id: id,
@@ -288,12 +294,23 @@ export async function markStudied(input: { sessionId: string; senseId: string; a
       skill: "recognize",
       stage: "seen",
       interval_days: 0,
-      due_at: new Date().toISOString(),
+      due_at: dueAt.toISOString(),
       last_outcome: null,
-      updated_at: new Date().toISOString(),
+      updated_at: now.toISOString(),
     },
     { onConflict: "student_id,sense_id,skill", ignoreDuplicates: true },
   );
   if (error) console.error("Estado de la palabra estudiada:", error.message);
-  return !error;
+  if (error || input.recognized !== true) return !error;
+  // Solo lo vencido: si la tarjeta ya le dio una fecha posterior, un envío atrasado no la pisa.
+  const moved = await supabase
+    .from("student_word_state")
+    .update({ due_at: dueAt.toISOString(), updated_at: now.toISOString() })
+    .eq("student_id", id)
+    .eq("sense_id", input.senseId)
+    .eq("skill", "recognize")
+    .neq("stage", "dismissed")
+    .lte("due_at", now.toISOString());
+  if (moved.error) console.error("Próximo repaso:", moved.error.message);
+  return !moved.error;
 }

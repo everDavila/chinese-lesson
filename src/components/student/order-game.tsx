@@ -49,7 +49,7 @@ export function OrderGame({ items, title, signedIn = false }: { items: OrderItem
   if (!entry) return <PracticeEmpty title="No hay frases para ordenar" reason="Ordenar necesita frases de ejemplo de entre 3 y 8 palabras. Elige otra fuente." />;
   if (session.finished) {
     return (
-      <PracticeFinished summary={firstTrySummary({ total: session.total, missed: session.firstMisses.length })}>
+      <PracticeFinished words={session.words} summary={firstTrySummary({ total: session.total, missed: session.firstMisses.length })}>
         {session.firstMisses.length > 0 && (
           <ul className="flex flex-col gap-2">
             {session.firstMisses.map((m) => <li key={m.id} lang="zh-Hans" className="font-hanzi text-xl">{sentenceOf(m)}</li>)}

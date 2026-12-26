@@ -38,7 +38,7 @@ export function ChooseGame({ lesson, signedIn = false }: { lesson: Lesson; signe
 
   const { question } = session;
   if (!question) return <PracticeEmpty reason="Elegir necesita varias palabras con significados distintos para ofrecer opciones. Elige otra fuente." />;
-  if (session.finished) return <PracticeFinished summary={firstTrySummary({ total: session.total, missed: session.firstMisses.length })}><MissedWords misses={session.firstMisses} /></PracticeFinished>;
+  if (session.finished) return <PracticeFinished words={session.words} summary={firstTrySummary({ total: session.total, missed: session.firstMisses.length })}><MissedWords misses={session.firstMisses} /></PracticeFinished>;
 
   const { card, options, direction } = question;
   const toMeaning = direction === "hanzi-meaning";

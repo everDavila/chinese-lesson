@@ -6,6 +6,7 @@ import { markStudied, recordPracticeEvent } from "@/actions/student";
 import { Xiaomo } from "@/components/mascot";
 import { buttonVariants } from "@/components/ui/button";
 import { Link } from "@/i18n/navigation";
+import { cardsForWordsHref } from "@/lib/practice-pick";
 import type { Lesson } from "@/lib/lesson-types";
 import { buildQuestions, hardestTonePair, markedParts, type SoundCard, type SoundQuestion } from "@/lib/sounds";
 import { seedFrom, seededRng } from "@/lib/pairing";
@@ -163,6 +164,7 @@ export function SoundsGame({ lesson, signedIn = false }: { lesson: Lesson; signe
   }
 
   if (finished || !question) {
+    const cardsHref = signedIn ? cardsForWordsHref(cards.map((c) => c.id)) : null;
     const right = roundSize - misses.length;
     const tones = hardestTonePair(misses.map((m) => ({ right: m.card.pinyin, chosen: m.chosen.pinyin })));
     const pairs = new Set(misses.flatMap((m) => [m.card.hanzi, m.chosen.hanzi]).filter(Boolean));
@@ -224,6 +226,7 @@ export function SoundsGame({ lesson, signedIn = false }: { lesson: Lesson; signe
           <button type="button" onClick={() => start(buildQuestions(cards, seededRng(seed + round + 1)))} className={cn(buttonVariants({ variant: misses.length > 0 ? "outline" : "default", size: "lg" }), "h-12 rounded-xl")}>
             Empezar de nuevo
           </button>
+          {cardsHref && <Link href={cardsHref} className={cn(buttonVariants({ variant: "outline", size: "lg" }), "h-12 rounded-xl")}>Repasar estas {cards.length} con tarjetas</Link>}
           <Link href={signedIn ? "/estudiante" : "/lab"} className={cn(buttonVariants({ variant: "ghost" }))}>
             {signedIn ? "Volver a Practicar" : "Volver al laboratorio"}
           </Link>
@@ -253,7 +256,7 @@ export function SoundsGame({ lesson, signedIn = false }: { lesson: Lesson; signe
     if (signedIn && !isRetry && !card.id.startsWith("n")) {
       sessionId.current ??= crypto.randomUUID();
       if (hit) {
-        void markStudied({ sessionId: sessionId.current, senseId: card.id, activeMs: activeMs() });
+        void markStudied({ sessionId: sessionId.current, senseId: card.id, activeMs: activeMs(), recognized: true });
       } else {
         void recordPracticeEvent({
           skill: "recognize",

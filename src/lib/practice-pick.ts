@@ -34,6 +34,51 @@ export function pickNew(candidates: string[], states: Map<string, PickState>, n:
   return out;
 }
 
+/** Solo lo ya visto y aún no dominado: primero lo que vence antes. Es lo que se lleva a las tarjetas para dominarlo. */
+export function pickSeen(candidates: string[], states: Map<string, PickState>, n: number): string[] {
+  const due = (id: string) => states.get(id)?.dueAt ?? "";
+  return [...new Set(candidates)]
+    .filter((id) => ["seen", "fragile"].includes(states.get(id)?.stage ?? ""))
+    .sort((a, b) => due(a).localeCompare(due(b)))
+    .slice(0, n);
+}
+
+/** Cuánto lleva el alumno de una fuente. `total` no cuenta lo descartado; `seen` incluye lo dominado; `due` es lo que toca repasar ya (solo en los bloques). */
+export type SourceProgress = { total: number; seen: number; mastered: number; due?: number };
+
+export function progressOf(ids: string[], states: Map<string, PickState>, now: Date): SourceProgress {
+  const nowIso = now.toISOString();
+  const out = { total: 0, seen: 0, mastered: 0, due: 0 };
+  for (const id of new Set(ids)) {
+    const s = states.get(id);
+    if (s?.stage === "dismissed") continue;
+    out.total++;
+    if (!s) continue;
+    out.seen++;
+    if (s.stage === "mastered") out.mastered++;
+    if (s.dueAt && s.dueAt <= nowIso) out.due++;
+  }
+  return out;
+}
+
+/** «Sigue aquí»: el primer bloque con palabras por repasar o sin ver. undefined si todos están al día. */
+export const nextBlock = <T extends { value: string }>(blocks: readonly T[], progress: Readonly<Record<string, SourceProgress>>): T | undefined =>
+  blocks.find((b) => {
+    const p = progress[b.value];
+    return !p || p.seen < p.total || (p.due ?? 0) > 0;
+  });
+
+const SENSE_ID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+
+/** Enlace que repasa con tarjetas justo esas palabras; null si no hay ninguna real (los ids `n…` son de ejemplo). */
+export function cardsForWordsHref(ids: readonly string[]): string | null {
+  const real = parseWordIds(ids.join(","));
+  return real.length ? `/estudiante?repaso=estas&palabras=${real.join(",")}&ejercicio=tarjeta` : null;
+}
+
+/** Los sentidos de `?palabras=`: sin repetir, solo ids válidos y hasta el máximo de una práctica. */
+export const parseWordIds = (value: string | undefined): string[] => [...new Set((value ?? "").split(",").filter((id) => SENSE_ID.test(id)))].slice(0, 60);
+
 export const PRACTICE_AMOUNTS = [10, 20, 40] as const;
 export const DEFAULT_AMOUNT = 20;
 

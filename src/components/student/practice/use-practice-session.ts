@@ -9,8 +9,8 @@ import { clock, usePracticeClock } from "../use-practice-clock";
 // las falladas a la primera para el resumen, terminar y el registro.
 //
 // Registro (solo con sesión, a la primera y con sentido real, no los ids `n…` de
-// ejemplo): acertar marca la palabra como vista y suma tiempo, sin subir el intervalo
-// (es reconocimiento con apoyo); fallar la deja frágil. Con `record: "time"` (Tonos:
+// ejemplo): acertar marca la palabra como vista, la deja para mañana y suma tiempo, sin subir
+// el intervalo (es reconocimiento con apoyo); fallar la deja frágil. Con `record: "time"` (Tonos:
 // el tono no es reconocer la palabra) solo suma tiempo a la sesión, en cada respuesta.
 //
 // El ejercicio solo dice qué pregunta es de qué palabra (`card`) y, al corregir,
@@ -61,7 +61,7 @@ export function usePracticeSession<Q, C extends { id: string }>({
     }
     if (isRetry || current.id.startsWith("n")) return;
     if (hit) {
-      void markStudied({ sessionId: sessionId.current, senseId: current.id, activeMs: activeMs() });
+      void markStudied({ sessionId: sessionId.current, senseId: current.id, activeMs: activeMs(), recognized: true });
       return;
     }
     void recordPracticeEvent({
@@ -106,6 +106,8 @@ export function usePracticeSession<Q, C extends { id: string }>({
     finished,
     /** Preguntas distintas (sin contar las que vuelven al final). */
     total: initial.length,
+    /** Ids de las palabras practicadas: la pantalla final las ofrece con tarjetas. */
+    words: initial.map((q) => card(q).id),
     firstMisses,
     answer,
     next,

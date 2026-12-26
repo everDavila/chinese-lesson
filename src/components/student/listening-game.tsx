@@ -51,7 +51,7 @@ export function ListeningGame({ lesson, signedIn = false }: { lesson: Lesson; si
   }, [question, muted, finished]);
 
   if (!question) return <PracticeEmpty reason="Escuchar necesita varias palabras que suenen diferente para ofrecer opciones. Elige otra fuente." />;
-  if (finished) return <PracticeFinished xiaomo summary={firstTrySummary({ total: session.total, missed: session.firstMisses.length, verb: "oírlas" })}><MissedWords misses={session.firstMisses} /></PracticeFinished>;
+  if (finished) return <PracticeFinished xiaomo words={session.words} summary={firstTrySummary({ total: session.total, missed: session.firstMisses.length, verb: "oírlas" })}><MissedWords misses={session.firstMisses} /></PracticeFinished>;
 
   const { card, options } = question;
   const checked = chosen !== null;

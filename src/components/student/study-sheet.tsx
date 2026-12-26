@@ -5,6 +5,7 @@ import { ArrowLeft, ArrowRight, Volume2 } from "lucide-react";
 import { markStudied } from "@/actions/student";
 import { Button } from "@/components/ui/button";
 import type { Lesson } from "@/lib/lesson-types";
+import { cardsForWordsHref } from "@/lib/practice-pick";
 import { speakChinese } from "@/lib/speech";
 import { BookmarkButton } from "./bookmark-button";
 import { FichaEstudio } from "./ficha-estudio";
@@ -64,7 +65,7 @@ export function StudySheet({ lesson, signedIn = false, bookmarked = [] }: { less
       <PracticeFinished
         xiaomo
         summary={`Conociste ${count} ${count === 1 ? "palabra nueva" : "palabras nuevas"}. Ya están en tu repaso: cuanto antes las recuerdes, mejor se fijan.`}
-        primary={{ ...REVIEW_CARDS, label: "Repasarlas ahora" }}
+        primary={{ href: cardsForWordsHref(lesson.items.flatMap((i) => i.senseId ?? [])) ?? REVIEW_CARDS.href, label: "Repasarlas ahora" }}
       >
         <p lang="zh-Hans" className="font-hanzi text-3xl tracking-wider">{lesson.items.slice(0, 8).map((i) => i.word.hanzi).join(" ")}{count > 8 ? " …" : ""}</p>
       </PracticeFinished>

@@ -1,7 +1,7 @@
 "use client";
 
 import { NAV_START } from "@/components/nav-progress";
-import { Suspense, use, useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { Dialog } from "@base-ui/react/dialog";
 import { Check, Search, X } from "lucide-react";
 import { useTranslations } from "next-intl";
@@ -10,13 +10,13 @@ import { useRouter } from "@/i18n/navigation";
 import { cn } from "@/lib/utils";
 import { GRAMMAR_TOTAL } from "@/lib/grammar-practice";
 import { DIMENSIONS, PRACTICE_EXERCISES, type DimensionKey } from "@/lib/practice-dimensions";
-import { PRACTICE_MINUTES, minutesForWords, wordsForMinutes, type Difficulty, type ExerciseId, type ThemeGroup } from "@/lib/practice-pick";
+import { PRACTICE_MINUTES, minutesForWords, nextBlock, wordsForMinutes, type Difficulty, type ExerciseId, type SourceProgress, type ThemeGroup } from "@/lib/practice-pick";
 import { DifficultyBadge } from "./difficulty-badge";
 import { DimensionArt } from "./dimension-art";
 import type { ThemeIconName } from "@/lib/theme-icons";
 import { ThemeIcon } from "./theme-icon";
 
-type Option = { value: string; title: string; hint: string; /** Cuántas palabras de la fuente ya domina el alumno. */ progress?: { done: number; total: number }; /** Icono del tema (solo temas). */ icon?: { name: ThemeIconName; group: ThemeGroup }; /** Dificultad del tema, ya traducida (solo temas). */ difficulty?: { level: Difficulty; label: string } };
+type Option = { value: string; title: string; hint: string; /** Lo que lleva el alumno de la fuente, si ya se conoce. */ progress?: SourceProgress; /** Icono del tema (solo temas). */ icon?: { name: ThemeIconName; group: ThemeGroup }; /** Dificultad del tema, ya traducida (solo temas). */ difficulty?: { level: Difficulty; label: string } };
 type Group = { key: string; title: string; options: Option[] };
 
 type Tab = "hsk" | "frecuencia" | "radicales" | "temas";
@@ -42,18 +42,21 @@ const card =
 // escritura, contexto) o, si prefiere, empezar por el vocabulario. Al elegir
 // sube una hoja con la fuente, la cantidad y el botón de empezar.
 export function PracticePicker({
-  levels,
-  levelDone,
-  frequency,
-  radicals,
+  levels: hskLevels,
+  levelProgress,
+  blockProgress,
+  frequency: frequencyBlocks,
+  radicals: radicalBlocks,
   themeGroups,
   amounts,
   defaultAmount,
   defaultExercise,
 }: {
   levels: Option[];
-  /** Lo que domina el alumno por nivel (value → palabras): llega aparte porque tarda más que el resto. */
-  levelDone: Promise<Record<string, number>>;
+  /** Avance por nivel (`hsk-1` → avance): llega aparte porque tarda más que el resto. */
+  levelProgress: Promise<Record<string, SourceProgress>>;
+  /** Avance por bloque de frecuencia y radicales (id de lección → avance): también aparte. */
+  blockProgress: Promise<Record<string, SourceProgress>>;
   frequency: Option[];
   radicals: Option[];
   themeGroups: Group[];
@@ -78,10 +81,28 @@ export function PracticePicker({
   const noSource = exercise === "gramatica";
   const effective = noSource ? Math.min(requestedAmount, GRAMMAR_TOTAL) : requestedAmount;
   const [tab, setTab] = useState<Tab>("hsk");
-  const [source, setSource] = useState(levels[0]?.value ?? "");
+  // null: nadie ha elegido todavía y manda la sugerida de la pestaña (en frecuencia y radicales, «Sigue aquí»).
+  const [picked, setSource] = useState<string | null>(null);
+  const [progress, setProgress] = useState<Readonly<Record<string, SourceProgress>>>({});
+  useEffect(() => {
+    let live = true;
+    const add = (more: Record<string, SourceProgress>) => { if (live) setProgress((prev) => ({ ...prev, ...more })); };
+    void levelProgress.then(add);
+    void blockProgress.then((byId) => add(Object.fromEntries(Object.entries(byId).flatMap(([id, p]) => [[`frecuencia-${id}`, p], [`radicales-${id}`, p]]))));
+    return () => { live = false; };
+  }, [levelProgress, blockProgress]);
+  const [levels, frequency, radicals] = useMemo(
+    () => [hskLevels, frequencyBlocks, radicalBlocks].map((list) => list.map((o) => ({ ...o, progress: progress[o.value] }))),
+    [hskLevels, frequencyBlocks, radicalBlocks, progress],
+  );
   const [query, setQuery] = useState("");
 
   const all = useMemo(() => [...levels, ...frequency, ...radicals, ...themeGroups.flatMap((g) => g.options)], [levels, frequency, radicals, themeGroups]);
+  // «Sigue aquí» espera a conocer el avance: antes señalaría siempre el primer bloque.
+  const suggestedIn = (list: Option[]) => (list.some((o) => o.progress) ? nextBlock(list, progress)?.value : undefined);
+  const suggested = tab === "frecuencia" ? suggestedIn(frequency) : tab === "radicales" ? suggestedIn(radicals) : undefined;
+  const firstOf = tab === "hsk" ? levels[0] : tab === "frecuencia" ? frequency[0] : tab === "radicales" ? radicals[0] : undefined;
+  const source = picked ?? suggested ?? firstOf?.value ?? "";
   const selected = all.find((o) => o.value === source);
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();
@@ -90,8 +111,7 @@ export function PracticePicker({
       .filter((g) => g.options.length > 0);
   }, [themeGroups, query]);
 
-  const firstOf = (v: Tab) => (v === "hsk" ? levels[0]?.value : v === "frecuencia" ? frequency[0]?.value : v === "radicales" ? radicals[0]?.value : "") ?? "";
-  const changeTab = (v: Tab) => { setTab(v); setSource(firstOf(v)); };
+  const changeTab = (v: Tab) => { setTab(v); setSource(null); };
   const openWith = (next: ExerciseId | null, nextTab?: Tab) => {
     setExercise(next);
     if (nextTab && nextTab !== tab) changeTab(nextTab);
@@ -105,7 +125,10 @@ export function PracticePicker({
       {label}
     </label>
   );
-  const mastered = (o: Option) => t("pickMastered", { done: o.progress?.done ?? 0, total: o.progress?.total ?? 0 });
+  // Lo ya visto y sin dominar de la fuente elegida: se puede llevar a las tarjetas antes de empezar.
+  const toMaster = noSource || exercise === "escribir" || !selected?.progress ? 0 : selected.progress.seen - selected.progress.mastered;
+  const cardsAmount = Math.min(toMaster, effective);
+  const sourceChoice = (o: Option) => choice("fuente", o.value, source, setSource, <OptionBody o={o} suggested={o.value === suggested} />, card);
 
   return (
     <div className="space-y-6">
@@ -205,9 +228,7 @@ export function PracticePicker({
                       <fieldset>
                         <legend className="sr-only">{t("pickLevels")}</legend>
                         <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
-                          <Suspense fallback={levels.map((o) => choice("fuente", o.value, source, setSource, <OptionBody o={{ ...o, progress: undefined }} doneLabel="" />, card))}>
-                            <LevelChoices levels={levels} done={levelDone} render={(o) => choice("fuente", o.value, source, setSource, <OptionBody o={o} doneLabel={mastered(o)} />, card)} />
-                          </Suspense>
+                          {levels.map(sourceChoice)}
                         </div>
                       </fieldset>
                     ) : tab === "frecuencia" ? (
@@ -215,7 +236,7 @@ export function PracticePicker({
                         <legend className="sr-only">{t("pickTabFrequency")}</legend>
                         <p className="text-sm text-muted-foreground">{t("pickFrequencyHint")}</p>
                         <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
-                          {frequency.map((o) => choice("fuente", o.value, source, setSource, <OptionBody o={o} doneLabel={mastered(o)} />, card))}
+                          {frequency.map(sourceChoice)}
                         </div>
                       </fieldset>
                     ) : tab === "radicales" ? (
@@ -223,7 +244,7 @@ export function PracticePicker({
                         <legend className="sr-only">{t("pickTabRadicals")}</legend>
                         <p className="text-sm text-muted-foreground">{t("pickRadicalsHint")}</p>
                         <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
-                          {radicals.map((o) => choice("fuente", o.value, source, setSource, <OptionBody o={o} doneLabel={mastered(o)} />, card))}
+                          {radicals.map(sourceChoice)}
                         </div>
                       </fieldset>
                     ) : (
@@ -245,7 +266,7 @@ export function PracticePicker({
                             <legend className="sr-only">{g.title}</legend>
                             <h3 className="text-sm font-semibold text-muted-foreground" aria-hidden>{g.title}</h3>
                             <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
-                              {g.options.map((o) => choice("fuente", o.value, source, setSource, <OptionBody o={o} doneLabel={mastered(o)} />, card))}
+                              {g.options.map(sourceChoice)}
                             </div>
                           </fieldset>
                         ))}
@@ -289,6 +310,18 @@ export function PracticePicker({
                       ? t("pickSummary", { exercise: t(EXERCISE_NAME[exercise]), source: selected?.title ?? t("groupGrammarSource"), n: effective, min: minutesForWords(effective, exercise) })
                       : t("pickChooseSource")}
                 </p>
+                {toMaster > 0 && (
+                  <button
+                    type="button"
+                    onClick={() => {
+                      window.dispatchEvent(new Event(NAV_START));
+                      router.push(`/estudiante?fuente=${encodeURIComponent(source)}&n=${effective}&ejercicio=tarjeta&vistas=si`);
+                    }}
+                    className="order-first min-h-11 w-full cursor-pointer text-left text-sm text-primary underline-offset-4 hover:underline"
+                  >
+                    {t("pickMasterWithCards", { n: cardsAmount })}
+                  </button>
+                )}
                 <Button type="submit" size="lg" className="h-12 min-w-40" disabled={!canStart}>
                   {canStart && exercise ? t("pickStartWith", { n: effective, min: minutesForWords(effective, exercise) }) : t("pickStart")}
                 </Button>
@@ -301,30 +334,43 @@ export function PracticePicker({
   );
 }
 
-// Los niveles con su avance: espera la promesa del servidor mientras el resto del selector ya se ve.
-function LevelChoices({ levels, done, render }: { levels: Option[]; done: Promise<Record<string, number>>; render: (o: Option) => React.ReactNode }) {
-  const byLevel = use(done);
-  return <>{levels.map((o) => render({ ...o, progress: { done: byLevel[o.value] ?? 0, total: o.progress?.total ?? 0 } }))}</>;
-}
-
-// Una fuente: su nombre, cuántas palabras tiene y, si se conoce, lo que el alumno ya domina.
-function OptionBody({ o, doneLabel }: { o: Option; doneLabel: string }) {
-  const pct = o.progress && o.progress.total > 0 ? Math.round((o.progress.done / o.progress.total) * 100) : null;
+// Una fuente: su nombre y cuántas palabras tiene; si el alumno ya la empezó, cuánto ha visto y
+// cuánto domina (barra de dos tonos), lo que toca repasar y si la terminó o está al día.
+function OptionBody({ o, suggested }: { o: Option; suggested: boolean }) {
+  const t = useTranslations("StudentWorkspace");
+  const p = o.progress && o.progress.seen > 0 ? o.progress : null;
+  const pct = (n: number) => `${p && p.total > 0 ? (Math.min(n, p.total) / p.total) * 100 : 0}%`;
+  const due = p?.due ?? 0;
+  const status = !p
+    ? null
+    : p.mastered >= p.total
+      ? t("pickBlockDone")
+      : due === 0 && p.due !== undefined && p.seen >= p.total
+        ? t("pickBlockUpToDate")
+        : null;
   return (
     <>
       <Check aria-hidden className="absolute top-2 right-2 size-4 text-primary opacity-0 group-has-checked:opacity-100" />
       {o.icon && <ThemeIcon name={o.icon.name} group={o.icon.group} className="mb-1 size-9" />}
-      <span className="font-medium">{o.title}</span>
+      <span className="pr-4 font-medium">{o.title}</span>
       <span className="flex items-center justify-between gap-2">
-        <span className="text-sm text-muted-foreground">{o.hint}</span>
+        {!p && <span className="text-sm text-muted-foreground">{o.hint}</span>}
         {o.difficulty && <DifficultyBadge level={o.difficulty.level} label={o.difficulty.label} />}
       </span>
-      {pct !== null && (
-        <span className="mt-1 flex items-center gap-2">
-          <span className="h-1.5 flex-1 overflow-hidden rounded-full bg-border" aria-hidden>
-            <span className="block h-full bg-primary" style={{ width: `${pct}%` }} />
+      {p && (
+        <>
+          <span className="relative mt-1 h-1.5 overflow-hidden rounded-full bg-border" aria-hidden>
+            <span className="absolute inset-y-0 left-0 bg-primary/40" style={{ width: pct(p.seen) }} />
+            <span className="absolute inset-y-0 left-0 bg-primary" style={{ width: pct(p.mastered) }} />
           </span>
-          <span className="text-xs text-muted-foreground tabular-nums">{doneLabel}</span>
+          <span className="text-xs text-muted-foreground tabular-nums">{t("pickSeenMastered", { seen: p.seen, total: p.total, mastered: p.mastered })}</span>
+        </>
+      )}
+      {(status || due > 0 || suggested) && (
+        <span className="flex flex-wrap gap-x-2 text-xs font-medium">
+          {suggested && <span className="text-primary">{t("pickContinueHere")}</span>}
+          {status && <span>{status}</span>}
+          {due > 0 && <span>{t("pickBlockDue", { n: due })}</span>}
         </span>
       )}
     </>
