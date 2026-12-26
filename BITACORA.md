@@ -2339,3 +2339,11 @@ parte feo dentro de una cápsula). Pendiente en `CardBack` (`dense`); sin tocar 
 - **Pendiente.** Para marcar también los irregulares, cada oración tendría que guardar qué palabras de la traducción corresponden al hanzi (trabajo de contenido). Llevar la oración a Elegir, Oír y Pinyin.
 - **Probado.** `tsc` y `eslint` limpios; pruebas unitarias (5 nuevas de `sentence-highlight`); `test:xiaomo` (prueba nueva: oración solo tras responder, resaltada en las tres líneas, con audio, sin «Elegiste»). Visto a 390 px en claro y oscuro, sin errores de consola.
 - Capturas: bitacora-capturas/2026-12-26/01-sonidos-bien-antes.png, 02-sonidos-mal-antes.png (y `-completa`); con la oración, `-despues`; sin la caja, `-sin-comparacion` y `-oscuro-sin-comparacion`. Script: `scripts/capturas-oracion-sonidos.mjs`.
+
+
+## 2026-12-26 — La pregunta fallada vuelve con las opciones en otro sitio
+
+- **Por qué.** Ever: cuando una pregunta vuelve al final, las opciones salían en el mismo orden y se responde por la posición que acabas de ver («la de arriba a la derecha»), no por la palabra.
+- **Cambio.** `src/lib/reorder.ts` (nuevo, puro): `moveAnswer` rota las opciones un puesto, así cada una (la correcta incluida) cambia de sitio seguro, sin depender del azar; `rescramble` da a las piezas de Ordenar otro desorden que no deje la frase resuelta. `usePracticeSession` acepta `reorder` y lo aplica a la pregunta que vuelve: Elegir, Completar, Oír y Ordenar; «¿Cómo se lee?» lo hace en su propia cola. Tonos no: sus botones 1-4 son un teclado fijo.
+- **Pendiente (antes de la alfa).** El orden inicial sale de una semilla con los ids de la lección: la misma práctica pone la correcta en el mismo sitio cada vez que se abre. Hacerlo con una semilla por visita, junto con el modo sin conexión.
+- **Probado.** `tsc` y `eslint` limpios; pruebas unitarias (2 nuevas de `reorder`); `test:xiaomo` (prueba nueva: en Elegir, la fallada vuelve con cada opción en otro sitio). Sin cambio visual que capturar.

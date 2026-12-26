@@ -11,6 +11,7 @@ import { AnswerMark, AnswerNote, AnswerOption, answerState } from "./practice/an
 import { AnswerList, PracticeBody, PracticeEmpty, MissedWords, PracticeFinished, PracticeFrame, firstTrySummary, PracticeHeader, nextLabel } from "./practice/practice-shell";
 import { usePracticeSession } from "./practice/use-practice-session";
 import { PinyinToggle, ReplayButton } from "./practice/word-result";
+import { moveAnswer } from "@/lib/reorder";
 
 // Ejercicio «Elegir» (multi opción): se ve la palabra y se elige su significado, o
 // se lee el significado y se elige su hanzi (se alternan). Como Escuchar y Completar,
@@ -27,7 +28,7 @@ export function ChooseGame({ lesson, signedIn = false }: { lesson: Lesson; signe
     });
     return buildQuestions(cards, seededRng(seedFrom(cards.map((c) => c.id).join(","))));
   }, [lesson]);
-  const session = usePracticeSession({ initial, card: (q: ChooseQuestion) => q.card, signedIn });
+  const session = usePracticeSession({ initial, card: (q: ChooseQuestion) => q.card, signedIn, reorder: (q) => ({ ...q, options: moveAnswer(q.options) }) });
   const [chosen, setChosen] = useState<string | null>(null);
   const [showPinyin, setShowPinyin] = useState(false);
 

@@ -14,18 +14,22 @@ import { clock, usePracticeClock } from "../use-practice-clock";
 // el tono no es reconocer la palabra) solo suma tiempo a la sesión, en cada respuesta.
 //
 // El ejercicio solo dice qué pregunta es de qué palabra (`card`) y, al corregir,
-// si acertó (`answer(hit)`).
+// si acertó (`answer(hit)`). Con `reorder`, la pregunta que vuelve al final trae sus
+// opciones en otro sitio (src/lib/reorder.ts): no se responde por la posición.
 
 export function usePracticeSession<Q, C extends { id: string }>({
   initial,
   card,
   signedIn,
   record = "word",
+  reorder,
 }: {
   initial: readonly Q[];
   card: (question: Q) => C;
   signedIn: boolean;
   record?: "word" | "time";
+  /** La misma pregunta con las opciones cambiadas de sitio, para cuando vuelve. */
+  reorder?: (question: Q) => Q;
 }) {
   const [queue, setQueue] = useState<readonly Q[]>(initial);
   const [index, setIndex] = useState(0);
@@ -46,7 +50,7 @@ export function usePracticeSession<Q, C extends { id: string }>({
     touch();
     if (!hit && !isRetry) {
       setFirstMisses([...firstMisses, current]);
-      setQueue([...queue, question]);
+      setQueue([...queue, reorder ? reorder(question) : question]);
     }
     if (!signedIn) return;
     sessionId.current ??= crypto.randomUUID();

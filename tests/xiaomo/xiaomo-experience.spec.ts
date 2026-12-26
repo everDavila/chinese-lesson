@@ -758,6 +758,24 @@ test.describe("Piloto · ejercicios objetivos", () => {
     }
   });
 
+  test("la pregunta fallada vuelve al final con las opciones en otro sitio", async ({ page }) => {
+    const elegir = GAMES.find((g) => g.id === "elegir")!;
+    await open(page, `${PILOT}?p=elegir`);
+    const order = async () => (await options(page).allTextContents()).map((t) => t.trim());
+    const first = await order();
+    await elegir.answer(page, false);
+    // Las demás, bien, hasta que vuelve la fallada (la última de la cola).
+    for (let i = 0; i < 4; i++) {
+      await panel(page).getByRole("button").last().click();
+      await elegir.answer(page, true);
+    }
+    await panel(page).getByRole("button").last().click();
+    await expect(page.getByText("Otra vez, la fallaste antes")).toBeVisible();
+    const again = await order();
+    expect([...again].sort()).toEqual([...first].sort());
+    again.forEach((o, i) => expect(o).not.toBe(first[i]));
+  });
+
   test("ninguna mascota durante la práctica, ni al responder ni entre preguntas", async ({ page }) => {
     await open(page, `${PILOT}?p=pinyin`);
     for (let i = 0; i < 4; i++) {

@@ -12,6 +12,7 @@ import { ANSWER_TONE } from "./practice/answer-tone";
 import { AnswerList, PracticeBody, PracticeEmpty, MissedWords, PracticeFinished, PracticeFrame, firstTrySummary, PracticeHeader, nextLabel } from "./practice/practice-shell";
 import { usePracticeSession } from "./practice/use-practice-session";
 import { PinyinToggle, ReplayButton } from "./practice/word-result";
+import { moveAnswer } from "@/lib/reorder";
 
 // Ejercicio «Completar»: una frase de ejemplo con la palabra tapada; se elige
 // cuál va en el hueco. Es reconocimiento con apoyo (opciones); el recorrido, el
@@ -35,7 +36,7 @@ export function ClozeGame({ lesson, signedIn = false }: { lesson: Lesson; signed
     });
     return buildQuestions(cards, seededRng(seedFrom(cards.map((c) => c.id).join(","))));
   }, [lesson]);
-  const session = usePracticeSession({ initial, card: (q: ClozeQuestion) => q.card, signedIn });
+  const session = usePracticeSession({ initial, card: (q: ClozeQuestion) => q.card, signedIn, reorder: (q) => ({ ...q, options: moveAnswer(q.options) }) });
   const [chosen, setChosen] = useState<string | null>(null);
   const [showPinyin, setShowPinyin] = useState(false);
 

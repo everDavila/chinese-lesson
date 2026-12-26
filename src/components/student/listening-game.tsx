@@ -14,6 +14,7 @@ import { AnswerList, PracticeBody, PracticeEmpty, MissedWords, PracticeFinished,
 import { usePracticeSession } from "./practice/use-practice-session";
 import { AutoAudioToggle, VoiceRateButton, useAutoMuted } from "./practice/audio-controls";
 import { PinyinToggle } from "./practice/word-result";
+import { moveAnswer } from "@/lib/reorder";
 
 // Ejercicio «Escuchar»: suena una palabra y se elige su hanzi entre tres. Se
 // corrige al tocar. Es reconocimiento con apoyo (opciones); el recorrido, el
@@ -33,7 +34,7 @@ export function ListeningGame({ lesson, signedIn = false }: { lesson: Lesson; si
     }));
     return buildQuestions(cards, seededRng(seedFrom(cards.map((c) => c.id).join(","))));
   }, [lesson]);
-  const session = usePracticeSession({ initial, card: (q: ListenQuestion) => q.card, signedIn });
+  const session = usePracticeSession({ initial, card: (q: ListenQuestion) => q.card, signedIn, reorder: (q) => ({ ...q, options: moveAnswer(q.options) }) });
   const [chosen, setChosen] = useState<string | null>(null);
   const [showPinyin, setShowPinyin] = useState(false);
   const muted = useAutoMuted();

@@ -13,6 +13,7 @@ import { speakChinese, stopChinese } from "@/lib/speech";
 import { cn } from "@/lib/utils";
 import { findHanzi, findMeaning, findPinyin, type Span } from "@/lib/sentence-highlight";
 import { clock, usePracticeClock } from "./use-practice-clock";
+import { moveAnswer } from "@/lib/reorder";
 
 // Práctica «¿Cómo se lee?» (antes «Sonidos»): mide LECTURA, no oído. Se ve el pinyin y se elige
 // el hanzi, o se ve el hanzi y se elige el pinyin, con las dos direcciones mezcladas al azar.
@@ -287,7 +288,8 @@ export function SoundsGame({ lesson, signedIn = false }: { lesson: Lesson; signe
     const hit = option.id === card.id;
     if (!hit && !isRetry) {
       setMisses([...misses, { card, chosen: option }]);
-      setQueue([...queue, question]);
+      // Vuelve al final con las opciones en otro sitio: no se responde por la posición.
+      setQueue([...queue, { ...question, options: moveAnswer(question.options) }]);
     }
     if (signedIn && !isRetry && !card.id.startsWith("n")) {
       sessionId.current ??= crypto.randomUUID();
