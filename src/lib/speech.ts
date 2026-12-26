@@ -21,8 +21,12 @@ function savedRate(): number {
 // La voz es una constante; cuando exista la segunda, será una preferencia del
 // alumno junto a audioRate (los audios ya se guardan por voz).
 export const VOZ_AUDIO = "zh-CN-XiaoxiaoNeural";
-// v2: invalida los catálogos guardados antes de que la radio tuviera sus audios (v1 los ocultaba hasta 6 h).
-const CLAVE_CACHE = "renshi:audios-voz:v2";
+// Versión lenta de la misma voz, generada por Azure al 80 % (generar-audios-azure.mjs --lento). A 0.8 y 0.6
+// suena esa, a 1 y 0.75 de velocidad: estirar el mp3 normal hasta 0.8 deja la voz arrastrada y algo metálica.
+const VOZ_LENTA = `${VOZ_AUDIO}-lento`;
+const RITMO_LENTO = 0.8;
+// v3: el catálogo guarda también qué textos tienen versión lenta (v2 solo la normal).
+const CLAVE_CACHE = "renshi:audios-voz:v3";
 const CACHE_MS = 6 * 60 * 60 * 1000;
 const REINTENTO_MS = 5 * 60 * 1000;
 // Un catálogo recordado más de esto puede ir atrasado: ante un texto que no figura, se prueba el mp3 y se recarga.
@@ -31,6 +35,7 @@ const CACHE_DUDOSO_MS = 5 * 60 * 1000;
 // Qué textos tienen audio: se baja una vez (unos 3 000 hashes de 16 caracteres)
 // y se recuerda 6 h. Hasta que llega, todo suena con la voz del navegador.
 let conAudio: Set<string> | null = null;
+let conLento: Set<string> = new Set();
 let cargando = false;
 let ultimoFallo = 0;
 // Cuándo se guardó el catálogo que se está usando, si salió del almacenamiento local (null: recién bajado de la red).
@@ -45,9 +50,10 @@ function cargarAudios(forzar = false) {
   if (Date.now() - ultimoFallo < REINTENTO_MS) return;
   try {
     const raw = localStorage.getItem(CLAVE_CACHE);
-    const c = raw ? (JSON.parse(raw) as { t?: number; voz?: string; h?: unknown }) : null;
+    const c = raw ? (JSON.parse(raw) as { t?: number; voz?: string; h?: unknown; l?: unknown }) : null;
     if (!forzar && c && c.voz === VOZ_AUDIO && Array.isArray(c.h) && Date.now() - (c.t ?? 0) < CACHE_MS) {
       conAudio = new Set(c.h as string[]);
+      conLento = new Set(Array.isArray(c.l) ? (c.l as string[]) : []);
       desdeCache = c.t ?? 0;
       setTimeout(avisar, 0);
       return;
@@ -58,21 +64,26 @@ function cargarAudios(forzar = false) {
   if (!base || !key) return;
   cargando = true;
   (async () => {
-    try {
+    const bajar = async (voz: string) => {
       const hashes: string[] = [];
       for (let desde = 0; ; desde += 1000) {
-        const r = await fetch(`${base}/rest/v1/audios_voz?select=texto_hash&voz=eq.${VOZ_AUDIO}&order=texto_hash`, {
+        const r = await fetch(`${base}/rest/v1/audios_voz?select=texto_hash&voz=eq.${voz}&order=texto_hash`, {
           headers: { apikey: key, Range: `${desde}-${desde + 999}`, "Range-Unit": "items" },
         });
         if (!r.ok) throw new Error(String(r.status));
         const filas = (await r.json()) as { texto_hash: string }[];
         hashes.push(...filas.map((f) => f.texto_hash));
-        if (filas.length < 1000) break;
+        if (filas.length < 1000) return hashes;
       }
+    };
+    try {
+      // La lenta es un extra: si falla, todo suena con la normal.
+      const [hashes, lentos] = await Promise.all([bajar(VOZ_AUDIO), bajar(VOZ_LENTA).catch(() => [] as string[])]);
       conAudio = new Set(hashes);
+      conLento = new Set(lentos);
       desdeCache = null;
       avisar();
-      try { localStorage.setItem(CLAVE_CACHE, JSON.stringify({ t: Date.now(), voz: VOZ_AUDIO, h: hashes })); } catch {}
+      try { localStorage.setItem(CLAVE_CACHE, JSON.stringify({ t: Date.now(), voz: VOZ_AUDIO, h: hashes, l: lentos })); } catch {}
     } catch {
       ultimoFallo = Date.now();
     } finally {
@@ -130,9 +141,11 @@ export function speakChinese(text: string, rate = savedRate(), onEnd?: () => voi
   if (catalogoViejo && !conAudio?.has(hash)) cargarAudios(true);
   if (conAudio?.has(hash) || (catalogoViejo && hash)) {
     window.speechSynthesis?.cancel();
-    // La velocidad del alumno se aplica al reproducir (el audio se generó a ritmo normal).
-    const audio = new Audio(`${process.env.NEXT_PUBLIC_SUPABASE_URL}/storage/v1/object/public/audio/azure/${VOZ_AUDIO}/${hash}.mp3`);
-    audio.playbackRate = rate;
+    // La velocidad del alumno se aplica al reproducir. Por debajo de 1, si hay versión lenta, se parte de ella
+    // (generada al 80 %) y apenas se toca: 0.8 suena tal cual y 0.6 al 75 %.
+    const lento = rate < 1 && conLento.has(hash);
+    const audio = new Audio(`${process.env.NEXT_PUBLIC_SUPABASE_URL}/storage/v1/object/public/audio/azure/${lento ? VOZ_LENTA : VOZ_AUDIO}/${hash}.mp3`);
+    audio.playbackRate = lento ? rate / RITMO_LENTO : rate;
     const e = { audio, onEnd };
     enCurso = e;
     const alFallar = () => {

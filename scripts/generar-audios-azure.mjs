@@ -8,7 +8,10 @@
 // Opciones: --dev (base hanzi-dev), --aplicar (sin ella solo cuenta),
 // --limite N, --voz zh-CN-XiaoxiaoNeural, --niveles 3 (máximo), --estandar hsk-3.0,
 // --ritmo 18 (peticiones por minuto; F0 admite unas 20),
-// --texto "认识|你们认识吗？" (genera solo esos textos, separados por |; para pruebas).
+// --texto "认识|你们认识吗？" (genera solo esos textos, separados por |; para pruebas),
+// --fuente frecuencia (en vez de HSK 1-N: las palabras de la colección «Alta frecuencia» y sus frases),
+// --lento (versión lenta, al 80 % con <prosody> de Azure, guardada como voz «<voz>-lento»: el reproductor
+// la usa para las velocidades 0.8 y 0.6 en vez de estirar el mp3 normal, que suena arrastrado).
 // Reanudable: lo que ya está en `audios_voz` se salta. Cada hanzi cuenta ×2 en
 // la facturación de Azure.
 import { createHash } from "node:crypto";
@@ -24,6 +27,9 @@ const aplicar = flag("aplicar");
 const dev = flag("dev");
 const limite = Number(opt("limite", 0)) || Infinity;
 const VOZ = opt("voz", "zh-CN-XiaoxiaoNeural");
+const LENTO = flag("lento");
+// Clave con que se guarda (tabla y carpeta): la voz, o «<voz>-lento» para la versión lenta.
+const VOZ_CLAVE = LENTO ? `${VOZ}-lento` : VOZ;
 const NIVEL_MAX = Number(opt("niveles", 3));
 const ESTANDAR = opt("estandar", "hsk-3.0");
 const RITMO = Number(opt("ritmo", 18));
@@ -50,7 +56,7 @@ if (!SUPA_URL || !SUPA_KEY) throw new Error("Faltan NEXT_PUBLIC_SUPABASE_URL o S
 if (aplicar && (!AZ_KEY || !AZ_REGION)) throw new Error("Faltan AZURE_SPEECH_KEY o AZURE_SPEECH_REGION en .env.local.");
 
 const destino = new URL(SUPA_URL).hostname.split(".")[0];
-console.log(`Base: ${dev ? "DESARROLLO" : "PRODUCCIÓN"} (${destino.slice(0, 4)}…) · voz ${VOZ} · ${aplicar ? "APLICAR" : "SIMULAR"}`);
+console.log(`Base: ${dev ? "DESARROLLO" : "PRODUCCIÓN"} (${destino.slice(0, 4)}…) · voz ${VOZ_CLAVE} · ${aplicar ? "APLICAR" : "SIMULAR"}`);
 
 const cab = { apikey: SUPA_KEY, Authorization: `Bearer ${SUPA_KEY}` };
 async function todo(ruta) {
@@ -68,8 +74,19 @@ async function todo(ruta) {
 export const hashTexto = (t) => createHash("sha256").update(t, "utf8").digest("hex").slice(0, 16);
 const hanzi = (s) => (s.match(/[一-鿿]/g) ?? []).length;
 
-// 1. Textos de HSK 1-N: palabras y frases de sus sentidos.
-const niveles = await todo(`word_levels?select=sense_id,words(hanzi)&standard=eq.${ESTANDAR}&level=lte.${NIVEL_MAX}&order=id`);
+// 1. Textos de HSK 1-N (o de Alta frecuencia): palabras y frases de sus sentidos.
+async function deFrecuencia() {
+  const cols = await todo(`collections?select=id&title=ilike.${encodeURIComponent("Alta frecuencia*")}&owner_id=is.null`);
+  if (!cols.length) throw new Error("No encontré la colección «Alta frecuencia».");
+  const lecciones = await todo(`lessons?select=lesson_items(sense_id)&archived_at=is.null&collection_id=in.(${cols.map((c) => c.id).join(",")})`);
+  const ids = [...new Set(lecciones.flatMap((l) => l.lesson_items.map((i) => i.sense_id)).filter(Boolean))];
+  const filas = [];
+  for (let i = 0; i < ids.length; i += 100) filas.push(...(await todo(`senses?select=id,words(hanzi)&id=in.(${ids.slice(i, i + 100).join(",")})`)));
+  return filas.map((f) => ({ sense_id: f.id, words: f.words }));
+}
+const niveles = opt("fuente", "") === "frecuencia"
+  ? await deFrecuencia()
+  : await todo(`word_levels?select=sense_id,words(hanzi)&standard=eq.${ESTANDAR}&level=lte.${NIVEL_MAX}&order=id`);
 const textos = new Map(); // hash → { texto, tipo }
 for (const f of niveles) if (f.words?.hanzi) textos.set(hashTexto(f.words.hanzi), { texto: f.words.hanzi, tipo: "palabra" });
 const nPalabras = textos.size;
@@ -91,7 +108,7 @@ if (soloTextos) {
 // 2. Qué falta (lo ya generado con esta voz se salta).
 let hechos = new Set();
 try {
-  hechos = new Set((await todo(`audios_voz?select=texto_hash&voz=eq.${encodeURIComponent(VOZ)}`)).map((f) => f.texto_hash));
+  hechos = new Set((await todo(`audios_voz?select=texto_hash&voz=eq.${encodeURIComponent(VOZ_CLAVE)}`)).map((f) => f.texto_hash));
 } catch (e) {
   if (aplicar || !/PGRST205/.test(e.message)) throw e;
   console.log("Aviso: la tabla audios_voz aún no existe en esta base (falta aplicar la migración). Cuento todo como pendiente.");
@@ -118,7 +135,7 @@ const espera = (ms) => new Promise((r) => setTimeout(r, ms));
 const intervalo = 60_000 / RITMO;
 
 async function sintetizar(texto) {
-  const ssml = `<speak version="1.0" xml:lang="zh-CN"><voice name="${VOZ}">${esc(texto)}</voice></speak>`;
+  const ssml = `<speak version="1.0" xml:lang="zh-CN"><voice name="${VOZ}">${LENTO ? `<prosody rate="-20%">${esc(texto)}</prosody>` : esc(texto)}</voice></speak>`;
   for (let intento = 0; intento < 6; intento++) {
     const r = await fetch(`https://${AZ_REGION}.tts.speech.microsoft.com/cognitiveservices/v1`, {
       method: "POST",
@@ -147,7 +164,7 @@ for (const [h, v] of pendientes) {
   const t0 = Date.now();
   try {
     const mp3 = await sintetizar(v.texto);
-    const subir = await fetch(`${SUPA_URL}/storage/v1/object/audio/azure/${VOZ}/${h}.mp3`, {
+    const subir = await fetch(`${SUPA_URL}/storage/v1/object/audio/azure/${VOZ_CLAVE}/${h}.mp3`, {
       method: "POST",
       headers: { ...cab, "Content-Type": "audio/mpeg", "x-upsert": "true" },
       body: mp3,
@@ -156,7 +173,7 @@ for (const [h, v] of pendientes) {
     const reg = await fetch(`${SUPA_URL}/rest/v1/audios_voz`, {
       method: "POST",
       headers: { ...cab, "Content-Type": "application/json", Prefer: "resolution=merge-duplicates" },
-      body: JSON.stringify({ voz: VOZ, texto_hash: h, texto: v.texto, bytes: mp3.length }),
+      body: JSON.stringify({ voz: VOZ_CLAVE, texto_hash: h, texto: v.texto, bytes: mp3.length }),
     });
     if (!reg.ok) throw new Error(`Tabla ${reg.status}: ${(await reg.text()).slice(0, 150)}`);
     hechosAhora++;

@@ -2372,3 +2372,27 @@ parte feo dentro de una cápsula). Pendiente en `CardBack` (`dense`); sin tocar 
 - **Sin probar.** «N palabras más» en una práctica real de /estudiante: la sesión de prueba de hanzi-dev venció y la clave la escribe Ever (`npm run test:sesion:dev alumno`).
 - Capturas: bitacora-capturas/2026-12-26/14-emparejar-par-acertado-antes.png y `-despues` (y `-oscuro-`); 15-emparejar-final-antes.png y `-despues` (en el banco de pruebas no cambia). Script: `scripts/capturas-emparejar-union.mjs`.
 - Captura pendiente: pantalla final de una práctica de /estudiante con «20 palabras más».
+
+
+## 2026-12-26 — Avance visible por bloque, fin de las tandas repetidas y paso a tarjetas
+
+- **Por qué.** Ever: eligiendo siempre «Frecuencia 1–50» no se sabía qué estaba hecho y salía lo mismo. Había un fallo detrás: acertar en Emparejar, Elegir, Oír, Completar, Pinyin, Ordenar o «¿Cómo se lee?» dejaba la palabra «vista» y vencida en el acto, y volver a acertarla no movía la fecha. Como lo vencido va primero, la tanda siguiente eran las mismas palabras.
+- **Cambio.**
+  - `markStudied({ recognized: true })`: acertar deja la palabra para mañana (si es nueva o está vencida), sin subir intervalo ni etapa. Dominar se sigue ganando con la tarjeta. «Estudiar» no cambia: lo que enseña queda para repasar ya.
+  - Selector: barra de dos tonos (vistas y dominadas) en Frecuencia, Radicales, HSK y Temas; en Frecuencia y Radicales, además, «N por repasar», «Al día» y «✓ Dominado». «Sigue aquí» marca y deja elegido el primer bloque con repaso o palabras sin ver. Las palabras descartadas no cuentan en el total.
+  - Tarjetas: al terminar, «Repasar estas N con tarjetas» (`?repaso=estas&palabras=…`) abre justo esas; antes de empezar, «Repasar con tarjetas N que ya viste» (`&vistas=si`). «Repasarlas ahora», de Estudiar, también lleva a las recién vistas (antes, a las vencidas más antiguas).
+  - Sin migración: `getBlockProgress` calcula el avance con lo ya guardado.
+- **Probado.** `tsc` y `eslint` limpios; 300 pruebas unitarias (5 nuevas, `source-progress`); `test:xiaomo` 67/67. Recorrido Emparejar → final → tarjetas con la cuenta de alumno de prueba y los envíos bloqueados.
+- **Sin probar.** El guardado real de la nueva fecha en la base: la sesión de alumno de la base dev caducó y no se escribió en producción.
+- Capturas: bitacora-capturas/2026-12-26/16-avance-alta-frecuencia, 17-avance-radicales, 18-avance-nivel-hsk (`-antes`, `-despues` y `-oscuro-`); 19-final-repasar-con-tarjetas-despues.png, 20-tarjetas-de-lo-practicado-despues.png. Scripts: `scripts/capturas-avance-bloques.mjs`, `scripts/capturas-final-tarjetas.mjs`. Captura pendiente: la pantalla final de «¿Cómo se lee?» con su botón de tarjetas.
+
+
+## 2026-12-26 — Audio: lo que faltaba de Alta frecuencia y una versión lenta de verdad
+
+- **Por qué.** Ever: «no suena tan natural». Lo revisé en producción: todos los ejercicios pasan por `speakChinese`, pero (1) de las 1 000 palabras de Alta frecuencia solo 626 tenían mp3 de Azure (HSK 1-3 completo; 与, 经, 使用… sonaban con la voz del navegador) y (2) la velocidad por defecto, 0.8, estiraba el mp3 normal con `playbackRate`, y eso deja la voz arrastrada.
+- **Cambio.**
+  - `generar-audios-azure.mjs`: `--fuente frecuencia` (palabras de la colección y sus frases) y `--lento` (la misma voz al 80 % con `<prosody rate="-20%">`, guardada como `zh-CN-XiaoxiaoNeural-lento` en la tabla y en la carpeta).
+  - `speech.ts`: el catálogo baja también qué textos tienen versión lenta (caché `v3`). A 0.8 suena la lenta tal cual; a 0.6, la lenta al 75 %. Sin versión lenta, como antes.
+  - Generación en producción (GO de Ever): 472 textos de frecuencia (~3 000 caracteres), luego la lenta de HSK 1-3 (3 643) y de frecuencia (2 740), ~61 000 caracteres en total, dentro del tramo gratis. Corre en segundo plano, a 18 por minuto.
+- **Probado.** `tsc` y `eslint` limpios; simulaciones del script. El reproductor con versión lenta no está probado en el navegador: los audios lentos se están generando.
+- **Sin captura:** el cambio es de sonido.
