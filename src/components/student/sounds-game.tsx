@@ -11,9 +11,10 @@ import { buildQuestions, hardestTonePair, markedParts, type SoundCard, type Soun
 import { seedFrom, seededRng } from "@/lib/pairing";
 import { speakChinese, stopChinese } from "@/lib/speech";
 import { cn } from "@/lib/utils";
-import { findHanzi, findMeaning, findPinyin, type Span } from "@/lib/sentence-highlight";
+import { ExampleSentence, pickExample } from "./practice/example-sentence";
 import { clock, usePracticeClock } from "./use-practice-clock";
 import { moveAnswer } from "@/lib/reorder";
+import { ExitButton } from "./exit-button";
 
 // Práctica «¿Cómo se lee?» (antes «Sonidos»): mide LECTURA, no oído. Se ve el pinyin y se elige
 // el hanzi, o se ve el hanzi y se elige el pinyin, con las dos direcciones mezcladas al azar.
@@ -94,46 +95,6 @@ function SpeakButton({ label, onClick, small = false }: { label: string; onClick
   );
 }
 
-/**
- * La palabra en una oración de ejemplo, al responder (acierto o fallo): cierra el
- * círculo de leerla a entenderla en contexto. La palabra va resaltada en el color
- * del modo; la frase suena solo si se toca (nada suena antes de elegir).
- */
-function ExampleSentence({ card, sentence }: { card: SoundCard; sentence: NonNullable<SoundCard["sentence"]> }) {
-  return (
-    <section aria-label="En contexto" className="mt-2 flex w-full flex-col items-center gap-0.5 border-t border-seal/25 pt-3">
-      <div className="flex items-center gap-2">
-        <p lang="zh-Hans" className="font-hanzi text-xl leading-snug text-hanzi-ink">
-          <Marked text={sentence.zh} span={findHanzi(sentence.zh, card.hanzi)} />
-        </p>
-        <SpeakButton small label="Oír la frase" onClick={() => speakChinese(sentence.zh)} />
-      </div>
-      {sentence.pinyin && (
-        <p lang="zh-Latn" className="text-sm text-muted-foreground">
-          <Marked text={sentence.pinyin} span={findPinyin(sentence.pinyin, card.pinyin)} />
-        </p>
-      )}
-      {sentence.es && (
-        <p lang="es" className="text-sm text-muted-foreground">
-          <Marked text={sentence.es} span={findMeaning(sentence.es, card.meaning)} />
-        </p>
-      )}
-    </section>
-  );
-}
-
-/** El texto con la palabra resaltada en el color del modo; sin tramo, el texto tal cual. */
-function Marked({ text, span }: { text: string; span: Span | null }) {
-  if (!span) return <>{text}</>;
-  return (
-    <>
-      {text.slice(0, span.start)}
-      <strong className="font-semibold text-(--mode)">{text.slice(span.start, span.end)}</strong>
-      {text.slice(span.end)}
-    </>
-  );
-}
-
 function PlayButton({ label, onClick, strong = false }: { label: string; onClick: () => void; strong?: boolean }) {
   return (
     <button
@@ -155,14 +116,12 @@ export function SoundsGame({ lesson, signedIn = false }: { lesson: Lesson; signe
     () =>
       lesson.items.map((it, i) => {
         const sense = it.word.senses[it.senseIndex];
-        // La oración de ejemplo que se muestra al responder: la maestra si la hay, si no la primera.
-        const s = sense?.sentences.find((x) => x.master) ?? sense?.sentences[0];
         return {
           id: it.senseId ?? `n${i}`,
           hanzi: it.word.hanzi,
           pinyin: sense?.pinyin ?? "",
           meaning: sense?.meaning.es ?? "",
-          sentence: s?.zh ? { zh: s.zh, pinyin: s.pinyin, es: s.es } : undefined,
+          sentence: pickExample(sense?.sentences),
         };
       }),
     [lesson],
@@ -327,8 +286,10 @@ export function SoundsGame({ lesson, signedIn = false }: { lesson: Lesson; signe
 
   return (
     <main className="mx-auto flex w-full max-w-md flex-1 flex-col px-5 pt-5 pb-6" style={{ "--mode": MODE_COLOR[direction] } as CSSProperties}>
-      <div className="flex items-baseline justify-between">
-        <span className="text-xs font-semibold tracking-[0.14em] text-gold uppercase">Práctica · Lectura</span>
+      {/* En Practicar (con sesión) se sale al selector, con aviso si ya respondió; en el laboratorio no hace falta. */}
+      <div className="flex items-center justify-between gap-3">
+        {signedIn && <ExitButton answered={index > 0 || chosen !== null} className="-ml-3" />}
+        <span className="flex-1 text-xs font-semibold tracking-[0.14em] text-gold uppercase">Práctica · Lectura</span>
         <span className="text-[13px] font-semibold tabular-nums">{String(index + 1).padStart(2, "0")} / {String(count).padStart(2, "0")}</span>
       </div>
       <div className="mt-2 h-1 overflow-hidden rounded-full bg-muted" role="progressbar" aria-label="Avance de la práctica" aria-valuemin={0} aria-valuemax={count} aria-valuenow={index + 1}>
@@ -351,7 +312,9 @@ export function SoundsGame({ lesson, signedIn = false }: { lesson: Lesson; signe
             )}
             {checked && <SpeakButton label={`Oír ${card.pinyin} otra vez`} onClick={() => speakChinese(card.hanzi)} />}
           </div>
-          {checked && card.sentence && <ExampleSentence card={card} sentence={card.sentence} />}
+          {checked && card.sentence && (
+            <ExampleSentence word={card} sentence={card.sentence} markClassName="text-(--mode)" audioClassName="text-seal" className="mt-2 border-t border-seal/25 pt-3" />
+          )}
         </PaperCard>
       </div>
 

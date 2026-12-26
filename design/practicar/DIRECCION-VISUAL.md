@@ -64,7 +64,8 @@ oscura) y se usa por su nombre.
 > tarjeta muestra la palabra en una **oración de ejemplo** (maestra o primera), resaltada en hanzi, pinyin y
 > traducción (`src/lib/sentence-highlight.ts`). Tonos y Parejas todavía con su versión anterior.
 >
-> **Regla de Ever (2026-12-26): al responder, siempre la palabra en contexto.** Llevarla a Elegir, Oír y Pinyin.
+> **Regla de Ever (2026-12-26): al responder, siempre la palabra en contexto.** Hecho en Elegir, Oír y Pinyin
+> con `practice/example-sentence.tsx`; falta en Completar, Ordenar, Tonos y Parejas.
 
 - **Al tocar**, sin paso de confirmación: cambian los estados y aparece el audio en la
   tarjeta (botón redondo en `primary`, «Oír … otra vez»).

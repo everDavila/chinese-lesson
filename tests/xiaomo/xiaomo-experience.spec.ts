@@ -758,6 +758,26 @@ test.describe("Piloto · ejercicios objetivos", () => {
     }
   });
 
+  for (const game of ["elegir", "oir", "pinyin"]) {
+    test(`${game}: al responder, la palabra sale en una oración de ejemplo`, async ({ page }) => {
+      await open(page, `${PILOT}?p=${game}`);
+      const context = page.getByRole("region", { name: "En contexto" });
+      for (let i = 0; i < 2; i++) {
+        await expect(context).toHaveCount(0);
+        if (game === "pinyin") {
+          await page.locator("#pinyin-answer").fill("xx");
+          await page.getByRole("button", { name: "Comprobar" }).click();
+        } else {
+          await page.locator("main ul li button").nth(i).click();
+        }
+        await expect(context).toBeVisible();
+        await expect(context.locator('[lang="zh-Hans"] strong')).toHaveCount(1);
+        await expect(context.getByRole("button", { name: "Oír la frase" })).toBeVisible();
+        await page.getByRole("button", { name: /^(Siguiente|Terminar)$/ }).click();
+      }
+    });
+  }
+
   test("la pregunta fallada vuelve al final con las opciones en otro sitio", async ({ page }) => {
     const elegir = GAMES.find((g) => g.id === "elegir")!;
     await open(page, `${PILOT}?p=elegir`);

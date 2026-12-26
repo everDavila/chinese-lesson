@@ -80,7 +80,7 @@ export function ClozeGame({ lesson, signedIn = false }: { lesson: Lesson; signed
             const state = answerState({ checked, isAnswer: o.id === card.id, chosen: chosen === o.id });
             return (
               <li key={o.id}>
-                <AnswerOption state={state} pressed={chosen === o.id} onClick={() => pick(o)} lang="zh-Hans" className="min-h-20 px-10">
+                <AnswerOption state={state} pressed={chosen === o.id} onClick={() => pick(o)} lang="zh-Hans" className="min-h-20 px-7">
                   {(showPinyin || checked) && <ToneText pinyin={o.pinyin} colored={checked} className="text-sm text-muted-foreground" />}
                   <span className="font-hanzi text-3xl">{o.hanzi}</span>
                   {state === "wrong" && <AnswerNote lang="es">es «{o.meaning}»</AnswerNote>}

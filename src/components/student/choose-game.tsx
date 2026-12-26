@@ -12,6 +12,8 @@ import { AnswerList, PracticeBody, PracticeEmpty, MissedWords, PracticeFinished,
 import { usePracticeSession } from "./practice/use-practice-session";
 import { PinyinToggle, ReplayButton } from "./practice/word-result";
 import { moveAnswer } from "@/lib/reorder";
+import { cn } from "@/lib/utils";
+import { ExampleSentence, pickExample } from "./practice/example-sentence";
 
 // Ejercicio «Elegir» (multi opción): se ve la palabra y se elige su significado, o
 // se lee el significado y se elige su hanzi (se alternan). Como Escuchar y Completar,
@@ -28,6 +30,8 @@ export function ChooseGame({ lesson, signedIn = false }: { lesson: Lesson; signe
     });
     return buildQuestions(cards, seededRng(seedFrom(cards.map((c) => c.id).join(","))));
   }, [lesson]);
+  // La oración de cada palabra, para mostrarla al responder (regla: siempre en contexto).
+  const examples = useMemo(() => new Map(lesson.items.map((it, i) => [it.senseId ?? `n${i}`, pickExample(it.word.senses[it.senseIndex]?.sentences)])), [lesson]);
   const session = usePracticeSession({ initial, card: (q: ChooseQuestion) => q.card, signedIn, reorder: (q) => ({ ...q, options: moveAnswer(q.options) }) });
   const [chosen, setChosen] = useState<string | null>(null);
   const [showPinyin, setShowPinyin] = useState(false);
@@ -40,6 +44,7 @@ export function ChooseGame({ lesson, signedIn = false }: { lesson: Lesson; signe
   const toMeaning = direction === "hanzi-meaning";
   const checked = chosen !== null;
   const right = chosen === card.id;
+  const example = examples.get(card.id);
 
   const pick = (option: ChooseCard) => {
     if (checked) return;
@@ -56,16 +61,20 @@ export function ChooseGame({ lesson, signedIn = false }: { lesson: Lesson; signe
         <PinyinToggle on={showPinyin} onChange={setShowPinyin} />
       </PracticeHeader>
       <PracticeBody prompt={toMeaning ? "¿Qué significa?" : "¿Cuál es la palabra?"} retry={session.isRetry && !checked}>
-        <div className="relative rounded-xl border border-border bg-card px-4 py-6 text-center">
-          {toMeaning ? (
-            <>
-              <HanziCells hanzi={card.hanzi} />
-              {(showPinyin || checked) && <ToneText pinyin={card.pinyin} colored={checked} className="mt-2 text-lg text-muted-foreground" />}
-            </>
-          ) : (
-            <p className="text-2xl">{card.meaning}</p>
-          )}
-          {checked && <ReplayButton text={card.hanzi} label={`Oír ${card.pinyin} otra vez`} />}
+        {/* Al responder se compacta (hanzi más chico, pinyin al lado): la oración cabe y la correcta sigue a la vista. */}
+        <div className={cn("relative rounded-xl border border-border bg-card px-4 text-center", checked ? "py-4" : "py-6")}>
+          <div className="relative">
+            {toMeaning ? (
+              <div className={cn(checked && "flex items-center justify-center gap-3")}>
+                <HanziCells hanzi={card.hanzi} max={checked ? "3.25rem" : undefined} />
+                {(showPinyin || checked) && <ToneText pinyin={card.pinyin} colored={checked} className={cn("text-lg text-muted-foreground", !checked && "mt-2 block")} />}
+              </div>
+            ) : (
+              <p className="px-12 text-2xl">{card.meaning}</p>
+            )}
+            {checked && <ReplayButton text={card.hanzi} label={`Oír ${card.pinyin} otra vez`} />}
+          </div>
+          {checked && example && <ExampleSentence word={card} sentence={example} className="mt-3 border-t border-border pt-2" />}
         </div>
         <AnswerList>
           {options.map((o) => {
@@ -77,7 +86,7 @@ export function ChooseGame({ lesson, signedIn = false }: { lesson: Lesson; signe
                   pressed={chosen === o.id}
                   onClick={() => pick(o)}
                   lang={toMeaning ? "es" : "zh-Hans"}
-                  className="px-10"
+                  className="px-7"
                 >
                   {toMeaning ? (
                     <span className="text-lg">{o.meaning}</span>

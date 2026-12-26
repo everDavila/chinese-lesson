@@ -26,11 +26,13 @@ export type Lab = {
 const REGISTRY: Lab[] = [
   {
     // Práctica «¿Cómo se lee?» (antes «Sonidos»): lectura hanzi ↔ pinyin. Lógica en src/lib/sounds.ts;
-    // fuera de Practicar hasta afinarla. Dirección visual: design/practicar/DIRECCION-VISUAL.md.
+    // en Practicar (Fonética) desde 2026-12-26. Dirección visual: design/practicar/DIRECCION-VISUAL.md.
     slug: "sonidos",
+    usedIn: "/estudiante",
     history: [
       { date: "2026-12-13", id: "start" },
       { date: "2026-12-13", id: "rediseno" },
+      { date: "2026-12-26", id: "practicar", implemented: true },
     ],
   },
   {
