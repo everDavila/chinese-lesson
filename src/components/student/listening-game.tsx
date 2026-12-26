@@ -15,6 +15,7 @@ import { usePracticeSession } from "./practice/use-practice-session";
 import { AutoAudioToggle, VoiceRateButton, useAutoMuted } from "./practice/audio-controls";
 import { PinyinToggle } from "./practice/word-result";
 import { moveAnswer } from "@/lib/reorder";
+import { ExampleSentence, pickExample } from "./practice/example-sentence";
 
 // Ejercicio «Escuchar»: suena una palabra y se elige su hanzi entre tres. Se
 // corrige al tocar. Es reconocimiento con apoyo (opciones); el recorrido, el
@@ -34,6 +35,8 @@ export function ListeningGame({ lesson, signedIn = false }: { lesson: Lesson; si
     }));
     return buildQuestions(cards, seededRng(seedFrom(cards.map((c) => c.id).join(","))));
   }, [lesson]);
+  // La oración de cada palabra, para mostrarla al responder (regla: siempre en contexto).
+  const examples = useMemo(() => new Map(lesson.items.map((it, i) => [it.senseId ?? `n${i}`, pickExample(it.word.senses[it.senseIndex]?.sentences)])), [lesson]);
   const session = usePracticeSession({ initial, card: (q: ListenQuestion) => q.card, signedIn, reorder: (q) => ({ ...q, options: moveAnswer(q.options) }) });
   const [chosen, setChosen] = useState<string | null>(null);
   const [showPinyin, setShowPinyin] = useState(false);
@@ -53,6 +56,7 @@ export function ListeningGame({ lesson, signedIn = false }: { lesson: Lesson; si
   const { card, options } = question;
   const checked = chosen !== null;
   const right = chosen === card.id;
+  const example = examples.get(card.id);
 
 
   const pick = (option: ListenCard) => {
@@ -72,17 +76,27 @@ export function ListeningGame({ lesson, signedIn = false }: { lesson: Lesson; si
         <AutoAudioToggle />
       </PracticeHeader>
       <PracticeBody prompt="Elige la palabra que escuchas" retry={session.isRetry && !checked}>
-        <div className="flex justify-center py-4">
-          <Button variant="outline" size="lg" className="h-20 w-20 rounded-full" aria-label="Escuchar otra vez" onClick={() => speakChinese(card.hanzi)}>
-            <Volume2 className="size-8" />
-          </Button>
-        </div>
+        {/* Al responder, el botón grande cede su sitio a la oración (mismo alto): las opciones no se mueven. */}
+        {checked && example ? (
+          <div className="flex items-center gap-3 rounded-xl border border-border bg-card px-3 py-3">
+            <Button variant="outline" size="icon-lg" className="rounded-full" aria-label="Escuchar otra vez" onClick={() => speakChinese(card.hanzi)}>
+              <Volume2 aria-hidden />
+            </Button>
+            <ExampleSentence word={card} sentence={example} className="min-w-0 flex-1" />
+          </div>
+        ) : (
+          <div className="flex justify-center py-4">
+            <Button variant="outline" size="lg" className="h-20 w-20 rounded-full" aria-label="Escuchar otra vez" onClick={() => speakChinese(card.hanzi)}>
+              <Volume2 className="size-8" />
+            </Button>
+          </div>
+        )}
         <AnswerList>
           {options.map((o) => {
             const state = answerState({ checked, isAnswer: o.id === card.id, chosen: chosen === o.id });
             return (
               <li key={o.id}>
-                <AnswerOption state={state} pressed={chosen === o.id} onClick={() => pick(o)} lang="zh-Hans" className="min-h-20 px-10">
+                <AnswerOption state={state} pressed={chosen === o.id} onClick={() => pick(o)} lang="zh-Hans" className="min-h-20 px-7">
                   {(showPinyin || checked) && <ToneText pinyin={o.pinyin} colored={checked} className="text-sm text-muted-foreground" />}
                   <span className="font-hanzi text-3xl">{o.hanzi}</span>
                   {state === "right" && <AnswerNote lang="es">«{o.meaning}»</AnswerNote>}

@@ -55,7 +55,7 @@ export function AnswerOption({
       aria-label={label}
       lang={lang}
       className={cn(
-        "relative flex min-h-16 w-full flex-col items-center justify-center rounded-xl border-2 px-3 py-3 transition-colors focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-ring/50",
+        "relative flex h-full min-h-16 w-full flex-col items-center justify-center rounded-xl border-2 px-3 py-3 transition-colors focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-ring/50",
         STATE[state],
         className,
       )}
@@ -68,14 +68,14 @@ export function AnswerOption({
 /**
  * Marca de una opción ya corregida: ✓ en la correcta, ✗ en la tuya si fallaste, y el
  * mismo dato en texto para lectores de pantalla (el color nunca informa solo). Va dentro
- * de `AnswerOption`; deja sitio a la derecha con `px-10` en la opción.
+ * de `AnswerOption`, en la esquina de arriba a la derecha (las opciones van en dos columnas); deja sitio con `px-7`.
  */
 export function AnswerMark({ state }: { state: AnswerState }) {
   if (state !== "right" && state !== "wrong") return null;
   const right = state === "right";
   return (
     <>
-      <span className={cn("absolute right-4 top-1/2 -translate-y-1/2", ANSWER_TONE[state].text)} aria-hidden>
+      <span className={cn("absolute top-2 right-2", ANSWER_TONE[state].text)} aria-hidden>
         {right ? <Check className="size-5" strokeWidth={3} /> : <X className="size-5" strokeWidth={3} />}
       </span>
       <span className="sr-only">{right ? "(la correcta)" : "(tu respuesta, incorrecta)"}</span>

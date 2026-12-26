@@ -105,8 +105,9 @@ export function PracticeActionBar({ className, children }: { className?: string;
 }
 
 /** Lista de respuestas elegibles, una debajo de otra. */
+/** Opciones en dos columnas (Ever, 2026-12-26: una debajo de otra ocupaban mucho); si son impares, la última va centrada. */
 export function AnswerList({ children }: { children: React.ReactNode }) {
-  return <ul className="flex flex-col gap-3">{children}</ul>;
+  return <ul className="grid grid-cols-2 gap-3 [&>li:last-child:nth-child(odd)]:col-span-2 [&>li:last-child:nth-child(odd)]:mx-auto [&>li:last-child:nth-child(odd)]:w-[calc(50%-0.375rem)]">{children}</ul>;
 }
 
 /** Texto del botón del panel de resultado. */
