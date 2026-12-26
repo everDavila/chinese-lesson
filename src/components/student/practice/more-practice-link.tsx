@@ -14,14 +14,14 @@ import { cn } from "@/lib/utils";
  * página se arme de nuevo (la práctica va con key por parámetros); el servidor lo ignora.
  * Fuera de una práctica de /estudiante (el banco de pruebas) muestra `fallback`.
  */
-export function MorePracticeLink({ fallback }: { fallback: { href: string; label: string } }) {
+export function MorePracticeLink({ fallback, ...look }: { fallback: { href: string; label: string } } & Pick<NonNullable<Parameters<typeof buttonVariants>[0]>, "variant" | "size">) {
   const params = useSearchParams();
   const fromSource = !!params.get("fuente");
   if (!fromSource && !params.get("repaso")) {
-    return <Link href={fallback.href} className={cn(buttonVariants())}>{fallback.label}</Link>;
+    return <Link href={fallback.href} className={cn(buttonVariants(look))}>{fallback.label}</Link>;
   }
   const next = new URLSearchParams(params);
   next.set("otra", String((Number(params.get("otra")) || 0) + 1));
   const label = fromSource && params.get("nuevas") !== "no" ? `${parseAmount(params.get("n") ?? undefined)} palabras más` : "Seguir repasando";
-  return <Link href={`/estudiante?${next}`} className={cn(buttonVariants())}>{label}</Link>;
+  return <Link href={`/estudiante?${next}`} className={cn(buttonVariants(look))}>{label}</Link>;
 }

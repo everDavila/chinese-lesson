@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { alignMatch, buildRounds, layoutRound, seedFrom, seededRng, shuffled, tap, type PairCard } from "../../src/lib/pairing.ts";
+import { alignMatch, buildReinforcement, buildRounds, displayMeaning, layoutRound, seedFrom, seededRng, shuffled, tap, type PairCard } from "../../src/lib/pairing.ts";
 
 const cards = (n: number): PairCard[] => Array.from({ length: n }, (_, i) => ({ id: `s${i}`, hanzi: `字${i}`, meaning: `significado ${i}` }));
 
@@ -55,4 +55,29 @@ test("al acertar, el significado pasa a la fila de su hanzi y el desplazado ocup
   // Ya alineado o id ajeno: el orden no cambia.
   assert.deepEqual(alignMatch(left, ["s0", "s2", "s1", "s3"], "s0"), ["s0", "s2", "s1", "s3"]);
   assert.deepEqual(alignMatch(left, ["s0", "s1"], "x"), ["s0", "s1"]);
+});
+
+test("practicar errores: rondas parejas de hasta cinco, solo con las falladas", () => {
+  const all = cards(20);
+  const sizes = (n: number) => buildReinforcement(all.slice(0, n), all, seededRng(1)).map((r) => r.length);
+  assert.deepEqual([3, 5, 6, 11, 20].map(sizes), [[3], [5], [3, 3], [4, 4, 3], [5, 5, 5, 5]]);
+  assert.deepEqual(buildReinforcement(all.slice(0, 6), all, seededRng(1)).flat().map((c) => c.id), ["s0", "s1", "s2", "s3", "s4", "s5"]);
+  assert.deepEqual(buildReinforcement([], all, seededRng(1)), []);
+});
+
+test("practicar errores: con una o dos se completa hasta tres pares distintos", () => {
+  const all = cards(20);
+  for (const n of [1, 2]) {
+    const [round, ...rest] = buildReinforcement(all.slice(0, n), all, seededRng(3));
+    assert.equal(rest.length, 0);
+    assert.equal(new Set(round.map((c) => c.id)).size, 3);
+    assert.deepEqual(round.slice(0, n), all.slice(0, n));
+  }
+  assert.equal(buildReinforcement(all.slice(0, 1), all.slice(0, 2), seededRng(3))[0].length, 2);
+});
+
+test("el significado se muestra con · y mayúscula inicial", () => {
+  assert.equal(displayMeaning("querer; haber de;deber"), "Querer · haber de · deber");
+  assert.equal(displayMeaning("él"), "Él");
+  assert.equal(displayMeaning(""), "");
 });

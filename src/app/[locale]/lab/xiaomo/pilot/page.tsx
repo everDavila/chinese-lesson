@@ -20,13 +20,14 @@ import { getDemoLesson } from "@/lib/demo-lesson";
 import { buildSession as buildGrammarSession } from "@/lib/grammar-practice";
 import { seededRng } from "@/lib/pairing";
 import { buildQuestions as buildOrderQuestions } from "@/lib/order";
-import { BENCH_LEXICON, BENCH_WORDS, benchLesson } from "@/lib/xiaomo-bench-sample";
+import { BENCH_LEXICON, BENCH_WORDS, benchLesson, benchPairsLesson } from "@/lib/xiaomo-bench-sample";
 
 // Banco de pruebas del piloto v0.9: las pantallas REALES de práctica con la lección de
 // ejemplo y sin sesión (signedIn = false: no guardan nada ni llaman a la base). Sirve para
 // ver y probar la pantalla de resultados con Xiaomo sin necesitar una cuenta de alumno.
 // ?p=tarjeta | ficha | parejas | oir | tonos | cultura | vacio-alumno | vacio-docente
 //   | pinyin | ordenar | completar | elegir | sonidos | gramatica
+// parejas20: cuatro rondas con 20 palabras fijas; con &fuente=x&n=20 el final ofrece «20 palabras más».
 // gramatica: 5 consignas HSK 1 con semilla fija (siempre las mismas), sin sesión.
 // pinyin, ordenar, completar y elegir son los otros cuatro ejercicios objetivos: usan los
 // componentes reales con datos de ejemplo fijos (src/lib/xiaomo-bench-sample.ts), sin base
@@ -54,6 +55,7 @@ async function Pilot({ params, searchParams }: Pick<PageProps<"/[locale]/lab/xia
     case "pinyin": return <PinyinGame lesson={benchLesson()} />;
     case "completar": return <ClozeGame lesson={benchLesson()} />;
     case "elegir": return <ChooseGame lesson={benchLesson()} />;
+    case "parejas20": return <PairingGame lesson={benchPairsLesson()} />;
     case "sonidos": return <SoundsGame lesson={benchLesson()} />;
     case "gramatica": return <GrammarGame items={buildGrammarSession(5, seededRng(1))} />;
     case "ordenar": {

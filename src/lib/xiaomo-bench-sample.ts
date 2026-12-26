@@ -26,3 +26,20 @@ export function benchLesson(): Lesson {
   }));
   return { title: "Ejemplo de Xiaomo", items, componentMeanings: {} };
 }
+
+/** Las 20 palabras de `?p=parejas20`: cuatro rondas de Emparejar, con significados como los del catálogo («querer; deber»). */
+export const BENCH_PAIRS: readonly (readonly [hanzi: string, pinyin: string, es: string])[] = [
+  ["了", "le", "partícula que indica cambio o acción completada"], ["是", "shì", "es; ser; sí"], ["你", "nǐ", "tú"], ["要", "yào", "querer; haber de; deber"], ["也", "yě", "también"],
+  ["我", "wǒ", "yo"], ["他", "tā", "él"], ["不", "bù", "no"], ["有", "yǒu", "tener; haber"], ["人", "rén", "persona"],
+  ["这", "zhè", "este; esto"], ["好", "hǎo", "bueno; bien"], ["来", "lái", "venir"], ["去", "qù", "ir"], ["说", "shuō", "decir; hablar"],
+  ["看", "kàn", "mirar; leer"], ["想", "xiǎng", "pensar; extrañar"], ["会", "huì", "saber hacer; poder"], ["在", "zài", "estar en"], ["朋友", "péngyou", "amigo"],
+];
+
+export function benchPairsLesson(): Lesson {
+  const items: LessonItem[] = BENCH_PAIRS.map(([hanzi, pinyin, es]) => ({
+    word: { hanzi, hsk: 1, senses: [{ pinyin, category: "ejemplo", meaning: { es, en: es }, sentences: [] }] },
+    senseIndex: 0,
+    characters: [],
+  }));
+  return { title: "Frecuencia 1–50", items, componentMeanings: {} };
+}

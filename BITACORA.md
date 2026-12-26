@@ -2396,3 +2396,18 @@ parte feo dentro de una cápsula). Pendiente en `CardBack` (`dense`); sin tocar 
   - Generación en producción (GO de Ever): 472 textos de frecuencia (~3 000 caracteres), luego la lenta de HSK 1-3 (3 643) y de frecuencia (2 740), ~61 000 caracteres en total, dentro del tramo gratis. Corre en segundo plano, a 18 por minuto.
 - **Probado.** `tsc` y `eslint` limpios; simulaciones del script. El reproductor con versión lenta no está probado en el navegador: los audios lentos se están generando.
 - **Sin captura:** el cambio es de sonido.
+
+
+## 2026-12-26 — Emparejar de corrido: un solo resultado al final y «Practicar errores»
+
+- **Por qué.** Ever: la lista y el botón después de cada ronda cortaban el ritmo de las 20 palabras. Pidió pasar solo de una ronda a otra, ver todo el resultado al final y poder practicar solo los errores.
+- **Cambio.**
+  - **Rondas:** el tablero resuelto queda 1,5 s a la vista y entra el siguiente; un toque lo adelanta. La barra tiene un tramo por ronda. El pinyin aparece al acertar. Los significados se muestran «Querer · deber» (solo la presentación).
+  - **Resultado:** «17 de 20 a la primera», las palabras con las de «Reforzar» primero, y abajo fijos «Practicar errores (N)» y «N palabras más». Sin porcentaje ni tiempo.
+  - **Practicar errores:** opcional (antes era una ronda obligatoria). Solo lo pendiente, en rondas de hasta cinco; con una o dos se completa a tres pares. No guarda nada ni cambia el resultado original.
+  - **Pista:** la palabra pasa a «Reforzar» y se guarda como vista, ya no como reconocida (`recognized: false`).
+  - Archivos: `pairing-game.tsx` (qué se guarda y qué sigue), `pairing-rounds.tsx` (tablero) y `pairing-results.tsx` (resultado), estos dos nuevos.
+- **Probado.** `tsc` y `eslint` limpios; 303 pruebas unitarias (3 nuevas); `test:xiaomo` 70/70, con 3 recorridos nuevos en `tests/xiaomo/pairing.spec.ts`. Visto a 390 px en claro y oscuro en el banco `/lab/xiaomo/pilot?p=parejas20`.
+- **Sin probar.** Una práctica real con cuenta (el guardado con pista en la base) y un celular real. `scripts/prueba-offline-parejas.mjs` busca los botones y la disposición anteriores: hay que adaptarlo antes de volver a usarlo.
+- Capturas: bitacora-capturas/2026-12-26/21-emparejar-inicio, 22-emparejar-fallo, 23-emparejar-fin-de-ronda, 24-emparejar-resultado (`-antes`, `-despues` y `-oscuro-`). Script: `scripts/capturas-emparejar-flujo.mjs`.
+- **Al integrar con el avance por bloque.** El resultado nuevo conserva el paso a tarjetas («Repasar estas N con tarjetas») y lo acertado a la primera vuelve mañana. `scripts/capturas-final-tarjetas.mjs` adaptado a las rondas seguidas. Sobre el conjunto: 303 unitarias, `test:xiaomo` 70/70, `tsc` y `eslint` limpios. Capturas: bitacora-capturas/2026-12-26/25-emparejar-resultado-con-tarjetas-despues.png, 26-tarjetas-tras-emparejar-despues.png.

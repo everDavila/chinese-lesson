@@ -17,30 +17,27 @@ await dialog.getByText("Alta frecuencia", { exact: true }).click();
 await dialog.getByText("Sigue aquí").waitFor();
 const source = await dialog.locator("input[name=fuente]:checked").inputValue();
 await page.goto(`${base}?fuente=${source}&n=5&ejercicio=emparejar`, { timeout: 40_000 });
-const left = page.locator("main button[lang='zh-Hans']"), right = page.locator("main button[lang='es']");
+const left = page.locator("main button[lang='zh-Hans']");
 await left.first().waitFor();
 const hanzi = await left.allInnerTexts();
-for (let guard = 0; guard < 12 && !(await page.getByText("¡Listo!").count()); guard++) {
-  const next = page.getByRole("button", { name: /Siguiente ronda|Repasar los fallos|Terminar/ }).and(page.locator(":enabled"));
-  if (await next.count()) { await next.first().click(); await page.waitForTimeout(400); continue; }
-  for (let i = 0; i < (await left.count()); i++) {
-    for (let j = 0; j < (await right.count()); j++) {
-      if (!(await left.nth(i).count()) || (await left.nth(i).isDisabled())) break;
-      if (await right.nth(j).isDisabled()) continue;
-      if ((await left.nth(i).getAttribute("aria-pressed")) !== "true") await left.nth(i).click();
-      await right.nth(j).click();
-      await page.waitForTimeout(150);
-    }
-  }
+const finished = page.getByRole("heading", { name: "¡Práctica completada!" });
+const skip = page.getByRole("button", { name: /^(Siguiente ronda|Ver el resultado)$/ });
+for (let guard = 0; guard < 60 && !(await finished.count()); guard++) {
+  if (await skip.count()) { await skip.click({ timeout: 1000 }).catch(() => {}); continue; }
+  const free = page.locator("main button[lang='zh-Hans']:enabled"), options = page.locator("main button[lang='es']:enabled");
+  if (!(await free.count())) { await page.waitForTimeout(100); continue; }
+  if ((await free.first().getAttribute("aria-pressed")) !== "true") await free.first().click();
+  await options.nth(guard % (await options.count())).click();
+  await page.waitForTimeout(100);
 }
-await page.getByText("¡Listo!").waitFor();
+await finished.waitFor();
 await page.addStyleTag({ content: "nextjs-portal{display:none!important}" });
-await page.screenshot({ path: `${dir}/19-final-repasar-con-tarjetas-despues.png` });
+await page.screenshot({ path: `${dir}/25-emparejar-resultado-con-tarjetas-despues.png` });
 await page.getByRole("link", { name: /con tarjeta/ }).click();
 await page.waitForURL(/repaso=estas/);
 await page.getByText("Las que acabas de practicar").first().waitFor();
 await page.waitForTimeout(800);
-await page.screenshot({ path: `${dir}/20-tarjetas-de-lo-practicado-despues.png` });
+await page.screenshot({ path: `${dir}/26-tarjetas-tras-emparejar-despues.png` });
 console.log({ hanzi, ids: new URL(page.url()).searchParams.get("palabras").split(",").length, blocked });
 await page.goto(`${base}?fuente=${source}&n=20&ejercicio=tarjeta&vistas=si`, { timeout: 40_000 });
 await page.waitForTimeout(1000);
