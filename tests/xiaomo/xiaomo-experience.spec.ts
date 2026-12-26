@@ -567,13 +567,13 @@ test.describe("Piloto · ejercicios objetivos", () => {
     id: string;
     /** Responde la pregunta que hay en pantalla, bien o mal, y deja el panel de resultado visible. */
     answer(page: Page, ok: boolean): Promise<void>;
-    /** El botón de audio tras responder: en el panel o, donde la respuesta va en el contenido, en la pantalla. */
+    /** El botón de audio tras responder: va en el contenido (la tarjeta o la respuesta), no en el panel. */
     audio(page: Page): Locator;
   };
   const GAMES: Game[] = [
     {
       id: "pinyin",
-      audio: (page) => panel(page).getByRole("button", { name: /Oír la palabra/ }),
+      audio: (page) => page.getByRole("button", { name: /^Oír .+ otra vez$/ }),
       async answer(page, ok) {
         const w = await wordByHanzi(page);
         await page.locator("#pinyin-answer").fill(ok ? w.pinyin : "zzz");
@@ -597,7 +597,7 @@ test.describe("Piloto · ejercicios objetivos", () => {
     },
     {
       id: "completar",
-      audio: (page) => panel(page).getByRole("button", { name: /Oír la frase/ }),
+      audio: (page) => page.getByRole("button", { name: "Oír la frase otra vez" }),
       async answer(page, ok) {
         await pickByHanzi(page, await wordBySentence(page), ok);
       },
@@ -715,6 +715,65 @@ test.describe("Piloto · ejercicios objetivos", () => {
       if (reduce) await expect(answer.getByRole("button", { name: "Oír la frase" })).toBeVisible({ timeout: 300 });
       else await expect(answer.getByRole("button", { name: "Oír la frase" })).toBeVisible();
     }
+  });
+
+  test("la respuesta va en el contenido: el panel de Completar, Oír y Pinyin solo dice el resultado", async ({ page }) => {
+    for (const id of ["completar", "oir", "pinyin"]) {
+      await open(page, `${PILOT}?p=${id}`);
+      if (id === "pinyin") {
+        await page.locator("#pinyin-answer").fill("zzz");
+        await page.getByRole("button", { name: "Comprobar" }).click();
+        // La tarjeta muestra cómo se escribe, con su audio.
+        await expect(page.locator("main").getByText("Se escribe:")).toBeAttached();
+      } else {
+        await options(page).first().click();
+        // La correcta lleva ✓ y, en Oír, su significado; si fallaste, la tuya dice qué es.
+        const correct = options(page).filter({ hasText: "(la correcta)" });
+        await expect(correct).toHaveCount(1);
+        if (id === "oir") await expect(correct).toContainText("«");
+        const mine = options(page).filter({ hasText: "(tu respuesta, incorrecta)" });
+        if (await mine.count()) await expect(mine).toContainText("es «");
+      }
+      await expect(panel(page).locator('[lang="zh-Hans"]')).toHaveCount(0);
+      await expect(panel(page).getByRole("button")).toHaveCount(1);
+    }
+  });
+
+  test("¿Cómo se lee?: al responder, acierto o fallo, la palabra sale en una oración de ejemplo", async ({ page }) => {
+    await open(page, `${PILOT}?p=sonidos`);
+    const context = page.getByRole("region", { name: "En contexto" });
+    for (let i = 0; i < 3; i++) {
+      // Antes de elegir no hay oración (nada se adelanta a la lectura).
+      await expect(context).toHaveCount(0);
+      await page.locator("main ul li button").nth(i % 2).click();
+      await expect(context).toBeVisible();
+      // La palabra va resaltada en las tres líneas (hanzi, pinyin y traducción), con su audio.
+      for (const lang of ["zh-Hans", "zh-Latn", "es"]) await expect(context.locator(`[lang="${lang}"] strong`)).toHaveCount(1);
+      await expect(context.getByRole("button", { name: "Oír la frase" })).toBeVisible();
+      // Sin caja «Elegiste / Era»: si fallaste, tu opción dice lo que de verdad es.
+      await expect(page.getByText("Elegiste", { exact: true })).toHaveCount(0);
+      const mine = page.locator("main ul li button").filter({ has: page.locator("svg.lucide-x") });
+      if (await mine.count()) await expect(mine).toContainText("es ");
+      await page.getByRole("button", { name: /^(Siguiente|Terminar)$/ }).click();
+    }
+  });
+
+  test("la pregunta fallada vuelve al final con las opciones en otro sitio", async ({ page }) => {
+    const elegir = GAMES.find((g) => g.id === "elegir")!;
+    await open(page, `${PILOT}?p=elegir`);
+    const order = async () => (await options(page).allTextContents()).map((t) => t.trim());
+    const first = await order();
+    await elegir.answer(page, false);
+    // Las demás, bien, hasta que vuelve la fallada (la última de la cola).
+    for (let i = 0; i < 4; i++) {
+      await panel(page).getByRole("button").last().click();
+      await elegir.answer(page, true);
+    }
+    await panel(page).getByRole("button").last().click();
+    await expect(page.getByText("Otra vez, la fallaste antes")).toBeVisible();
+    const again = await order();
+    expect([...again].sort()).toEqual([...first].sort());
+    again.forEach((o, i) => expect(o).not.toBe(first[i]));
   });
 
   test("ninguna mascota durante la práctica, ni al responder ni entre preguntas", async ({ page }) => {

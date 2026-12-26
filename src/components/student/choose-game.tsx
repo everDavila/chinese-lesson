@@ -1,21 +1,17 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { Check, Volume2, X } from "lucide-react";
-import { Button } from "@/components/ui/button";
 import type { Lesson } from "@/lib/lesson-types";
 import { buildQuestions, type ChooseCard, type ChooseQuestion } from "@/lib/choose";
 import { seedFrom, seededRng } from "@/lib/pairing";
-import { speakChinese } from "@/lib/speech";
-import { cn } from "@/lib/utils";
 import { FeedbackPanel } from "./feedback-panel";
 import { ToneText } from "./tone-text";
 import { HanziCells } from "@/components/hanzi/hanzi-cells";
-import { AnswerOption, answerState } from "./practice/answer-option";
+import { AnswerMark, AnswerNote, AnswerOption, answerState } from "./practice/answer-option";
 import { AnswerList, PracticeBody, PracticeEmpty, MissedWords, PracticeFinished, PracticeFrame, firstTrySummary, PracticeHeader, nextLabel } from "./practice/practice-shell";
 import { usePracticeSession } from "./practice/use-practice-session";
-import { ANSWER_TONE } from "./practice/answer-tone";
-import { PinyinToggle } from "./practice/word-result";
+import { PinyinToggle, ReplayButton } from "./practice/word-result";
+import { moveAnswer } from "@/lib/reorder";
 
 // Ejercicio «Elegir» (multi opción): se ve la palabra y se elige su significado, o
 // se lee el significado y se elige su hanzi (se alternan). Como Escuchar y Completar,
@@ -32,7 +28,7 @@ export function ChooseGame({ lesson, signedIn = false }: { lesson: Lesson; signe
     });
     return buildQuestions(cards, seededRng(seedFrom(cards.map((c) => c.id).join(","))));
   }, [lesson]);
-  const session = usePracticeSession({ initial, card: (q: ChooseQuestion) => q.card, signedIn });
+  const session = usePracticeSession({ initial, card: (q: ChooseQuestion) => q.card, signedIn, reorder: (q) => ({ ...q, options: moveAnswer(q.options) }) });
   const [chosen, setChosen] = useState<string | null>(null);
   const [showPinyin, setShowPinyin] = useState(false);
 
@@ -69,56 +65,40 @@ export function ChooseGame({ lesson, signedIn = false }: { lesson: Lesson; signe
           ) : (
             <p className="text-2xl">{card.meaning}</p>
           )}
-          {checked && (
-            <Button
-              size="icon-lg"
-              className="absolute right-2 bottom-2 rounded-full"
-              aria-label={`Oír ${card.pinyin} otra vez`}
-              onClick={() => speakChinese(card.hanzi)}
-            >
-              <Volume2 aria-hidden />
-            </Button>
-          )}
+          {checked && <ReplayButton text={card.hanzi} label={`Oír ${card.pinyin} otra vez`} />}
         </div>
         <AnswerList>
-          {options.map((o) => (
-            <li key={o.id}>
-              <AnswerOption
-                state={answerState({ checked, isAnswer: o.id === card.id, chosen: chosen === o.id })}
-                pressed={chosen === o.id}
-                onClick={() => pick(o)}
-                lang={toMeaning ? "es" : "zh-Hans"}
-                className="relative px-10"
-              >
-                {toMeaning ? (
-                  <span className="text-lg">{o.meaning}</span>
-                ) : (
-                  <>
-                    {(showPinyin || checked) && <ToneText pinyin={o.pinyin} colored={checked} className="text-sm text-muted-foreground" />}
-                    <span lang="zh-Hans" className="font-hanzi text-3xl">{o.hanzi}</span>
-                  </>
-                )}
-                {/* La que elegiste mal dice lo que de verdad es: ahí está lo que enseña el fallo. */}
-                {checked && chosen === o.id && o.id !== card.id && (
-                  <span className="mt-0.5 text-sm text-muted-foreground">
-                    {toMeaning ? (
-                      <>es <span lang="zh-Hans">{o.hanzi}</span> <ToneText pinyin={o.pinyin} colored /></>
+          {options.map((o) => {
+            const state = answerState({ checked, isAnswer: o.id === card.id, chosen: chosen === o.id });
+            return (
+              <li key={o.id}>
+                <AnswerOption
+                  state={state}
+                  pressed={chosen === o.id}
+                  onClick={() => pick(o)}
+                  lang={toMeaning ? "es" : "zh-Hans"}
+                  className="px-10"
+                >
+                  {toMeaning ? (
+                    <span className="text-lg">{o.meaning}</span>
+                  ) : (
+                    <>
+                      {(showPinyin || checked) && <ToneText pinyin={o.pinyin} colored={checked} className="text-sm text-muted-foreground" />}
+                      <span lang="zh-Hans" className="font-hanzi text-3xl">{o.hanzi}</span>
+                    </>
+                  )}
+                  {/* La que elegiste mal dice lo que de verdad es: ahí está lo que enseña el fallo. */}
+                  {state === "wrong" &&
+                    (toMeaning ? (
+                      <AnswerNote>es <span lang="zh-Hans">{o.hanzi}</span> <ToneText pinyin={o.pinyin} colored /></AnswerNote>
                     ) : (
-                      <span lang="es">es «{o.meaning}»</span>
-                    )}
-                  </span>
-                )}
-                {checked && (o.id === card.id || chosen === o.id) && (
-                  <>
-                    <span className={cn("absolute right-4 top-1/2 -translate-y-1/2", o.id === card.id ? ANSWER_TONE.right.text : ANSWER_TONE.wrong.text)} aria-hidden>
-                      {o.id === card.id ? <Check className="size-5" strokeWidth={3} /> : <X className="size-5" strokeWidth={3} />}
-                    </span>
-                    <span className="sr-only">{o.id === card.id ? "(la correcta)" : "(tu respuesta, incorrecta)"}</span>
-                  </>
-                )}
-              </AnswerOption>
-            </li>
-          ))}
+                      <AnswerNote lang="es">es «{o.meaning}»</AnswerNote>
+                    ))}
+                  <AnswerMark state={state} />
+                </AnswerOption>
+              </li>
+            );
+          })}
         </AnswerList>
       </PracticeBody>
       {checked && (

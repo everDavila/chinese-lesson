@@ -11,12 +11,15 @@ import { buildQuestions, hardestTonePair, markedParts, type SoundCard, type Soun
 import { seedFrom, seededRng } from "@/lib/pairing";
 import { speakChinese, stopChinese } from "@/lib/speech";
 import { cn } from "@/lib/utils";
+import { findHanzi, findMeaning, findPinyin, type Span } from "@/lib/sentence-highlight";
 import { clock, usePracticeClock } from "./use-practice-clock";
+import { moveAnswer } from "@/lib/reorder";
 
 // Práctica «¿Cómo se lee?» (antes «Sonidos»): mide LECTURA, no oído. Se ve el pinyin y se elige
 // el hanzi, o se ve el hanzi y se elige el pinyin, con las dos direcciones mezcladas al azar.
-// Nada suena antes de elegir; al tocar una opción suena la correcta y, si fallaste, aparece la
-// comparación «Elegiste / Era» con audio de las dos. Como Elegir, es reconocimiento con apoyo:
+// Nada suena antes de elegir; al tocar una opción suena la correcta, la tarjeta muestra la palabra
+// en una oración de ejemplo (resaltada en hanzi, pinyin y traducción) y, si fallaste, tu opción
+// dice lo que de verdad es («es 水 · agua»). Como Elegir, es reconocimiento con apoyo:
 // acertar a la primera solo marca la palabra como vista; fallar la deja frágil. Lo fallado vuelve
 // una vez al final. Dirección visual: design/practicar/DIRECCION-VISUAL.md. Textos en español
 // mientras sea piloto.
@@ -74,6 +77,63 @@ function PaperCard({ label, compact = false, children }: { label: string; compac
   );
 }
 
+/** Botón redondo de audio dentro de la tarjeta (solo icono, con nombre accesible). */
+function SpeakButton({ label, onClick, small = false }: { label: string; onClick: () => void; small?: boolean }) {
+  return (
+    <button
+      type="button"
+      aria-label={label}
+      onClick={onClick}
+      className={cn(
+        "flex shrink-0 items-center justify-center rounded-full border border-border bg-card/90 text-seal transition-colors hover:bg-muted",
+        small ? "size-9" : "size-11",
+      )}
+    >
+      <Volume2 aria-hidden className={small ? "size-4" : "size-5"} />
+    </button>
+  );
+}
+
+/**
+ * La palabra en una oración de ejemplo, al responder (acierto o fallo): cierra el
+ * círculo de leerla a entenderla en contexto. La palabra va resaltada en el color
+ * del modo; la frase suena solo si se toca (nada suena antes de elegir).
+ */
+function ExampleSentence({ card, sentence }: { card: SoundCard; sentence: NonNullable<SoundCard["sentence"]> }) {
+  return (
+    <section aria-label="En contexto" className="mt-2 flex w-full flex-col items-center gap-0.5 border-t border-seal/25 pt-3">
+      <div className="flex items-center gap-2">
+        <p lang="zh-Hans" className="font-hanzi text-xl leading-snug text-hanzi-ink">
+          <Marked text={sentence.zh} span={findHanzi(sentence.zh, card.hanzi)} />
+        </p>
+        <SpeakButton small label="Oír la frase" onClick={() => speakChinese(sentence.zh)} />
+      </div>
+      {sentence.pinyin && (
+        <p lang="zh-Latn" className="text-sm text-muted-foreground">
+          <Marked text={sentence.pinyin} span={findPinyin(sentence.pinyin, card.pinyin)} />
+        </p>
+      )}
+      {sentence.es && (
+        <p lang="es" className="text-sm text-muted-foreground">
+          <Marked text={sentence.es} span={findMeaning(sentence.es, card.meaning)} />
+        </p>
+      )}
+    </section>
+  );
+}
+
+/** El texto con la palabra resaltada en el color del modo; sin tramo, el texto tal cual. */
+function Marked({ text, span }: { text: string; span: Span | null }) {
+  if (!span) return <>{text}</>;
+  return (
+    <>
+      {text.slice(0, span.start)}
+      <strong className="font-semibold text-(--mode)">{text.slice(span.start, span.end)}</strong>
+      {text.slice(span.end)}
+    </>
+  );
+}
+
 function PlayButton({ label, onClick, strong = false }: { label: string; onClick: () => void; strong?: boolean }) {
   return (
     <button
@@ -95,7 +155,15 @@ export function SoundsGame({ lesson, signedIn = false }: { lesson: Lesson; signe
     () =>
       lesson.items.map((it, i) => {
         const sense = it.word.senses[it.senseIndex];
-        return { id: it.senseId ?? `n${i}`, hanzi: it.word.hanzi, pinyin: sense?.pinyin ?? "", meaning: sense?.meaning.es ?? "" };
+        // La oración de ejemplo que se muestra al responder: la maestra si la hay, si no la primera.
+        const s = sense?.sentences.find((x) => x.master) ?? sense?.sentences[0];
+        return {
+          id: it.senseId ?? `n${i}`,
+          hanzi: it.word.hanzi,
+          pinyin: sense?.pinyin ?? "",
+          meaning: sense?.meaning.es ?? "",
+          sentence: s?.zh ? { zh: s.zh, pinyin: s.pinyin, es: s.es } : undefined,
+        };
       }),
     [lesson],
   );
@@ -220,7 +288,8 @@ export function SoundsGame({ lesson, signedIn = false }: { lesson: Lesson; signe
     const hit = option.id === card.id;
     if (!hit && !isRetry) {
       setMisses([...misses, { card, chosen: option }]);
-      setQueue([...queue, question]);
+      // Vuelve al final con las opciones en otro sitio: no se responde por la posición.
+      setQueue([...queue, { ...question, options: moveAnswer(question.options) }]);
     }
     if (signedIn && !isRetry && !card.id.startsWith("n")) {
       sessionId.current ??= crypto.randomUUID();
@@ -274,21 +343,15 @@ export function SoundsGame({ lesson, signedIn = false }: { lesson: Lesson; signe
 
       <div className="mt-4">
         <PaperCard label={toHanzi ? "Pinyin" : "Hanzi"} compact={checked}>
-          {toHanzi ? (
-            <TonedPinyin pinyin={card.pinyin} className={cn("font-display leading-none font-medium text-hanzi-ink", checked ? "text-6xl" : "text-7xl sm:text-8xl")} />
-          ) : (
-            <span lang="zh-Hans" className={cn("font-hanzi leading-none font-semibold text-hanzi-ink", checked ? "text-6xl" : "text-8xl")}>{card.hanzi}</span>
-          )}
-          {checked && (
-            <button
-              type="button"
-              onClick={() => speakChinese(card.hanzi)}
-              className="mt-2 flex min-h-10 items-center gap-2 rounded-full border border-border bg-card/90 px-3.5 text-sm font-medium focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none"
-            >
-              <Volume2 aria-hidden className="size-5 text-seal" />
-              Oír otra vez · <TonedPinyin pinyin={card.pinyin} />
-            </button>
-          )}
+          <div className="flex items-center gap-3">
+            {toHanzi ? (
+              <TonedPinyin pinyin={card.pinyin} className={cn("font-display leading-none font-medium text-hanzi-ink", checked ? "text-6xl" : "text-7xl sm:text-8xl")} />
+            ) : (
+              <span lang="zh-Hans" className={cn("font-hanzi leading-none font-semibold text-hanzi-ink", checked ? "text-6xl" : "text-8xl")}>{card.hanzi}</span>
+            )}
+            {checked && <SpeakButton label={`Oír ${card.pinyin} otra vez`} onClick={() => speakChinese(card.hanzi)} />}
+          </div>
+          {checked && card.sentence && <ExampleSentence card={card} sentence={card.sentence} />}
         </PaperCard>
       </div>
 
@@ -297,16 +360,18 @@ export function SoundsGame({ lesson, signedIn = false }: { lesson: Lesson; signe
         {options.map((o) => {
           const isAnswer = o.id === card.id;
           const mine = chosen?.id === o.id;
+          // Lo que de verdad es tu opción fallada («es 水 · agua»): lo que antes decía «Elegiste».
+          const note = checked && mine && !isAnswer ? `es ${toHanzi ? o.pinyin : o.hanzi || "otro tono"}${o.hanzi && o.meaning ? ` · ${o.meaning}` : ""}` : null;
           return (
             <li key={o.id}>
               <button
                 type="button"
                 onClick={() => pick(o)}
                 disabled={checked}
-                aria-label={checked ? `${toHanzi ? o.hanzi : o.pinyin}${isAnswer ? ", correcta" : mine ? ", tu respuesta, incorrecta" : ""}` : undefined}
+                aria-label={checked ? `${toHanzi ? o.hanzi : o.pinyin}${isAnswer ? ", correcta" : mine ? `, tu respuesta, incorrecta: ${note}` : ""}` : undefined}
                 lang={toHanzi ? "zh-Hans" : "zh-Latn"}
                 className={cn(
-                  "relative flex w-full items-center justify-center rounded-xl border transition-colors focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none",
+                  "relative flex w-full flex-col items-center justify-center rounded-xl border transition-colors focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none",
                   checked ? "h-17" : "h-20",
                   !checked && "border-border bg-card shadow-xs hover:bg-muted",
                   checked && isAnswer && "border-2 border-rating-3 bg-rating-3/15",
@@ -319,6 +384,7 @@ export function SoundsGame({ lesson, signedIn = false }: { lesson: Lesson; signe
                 ) : (
                   <TonedPinyin pinyin={o.pinyin} colored={checked} className="text-2xl font-semibold text-hanzi-ink" />
                 )}
+                {note && <span lang={toHanzi ? "zh-Latn" : "zh-Hans"} className="mt-0.5 max-w-full truncate px-2 text-xs text-muted-foreground">{note}</span>}
                 {checked && (isAnswer || mine) && (
                   <span aria-hidden className={cn("absolute top-2 right-2 flex size-5 items-center justify-center rounded-full text-card", isAnswer ? "bg-tone-2" : "bg-destructive")}>
                     {isAnswer ? <Check className="size-3.5" strokeWidth={3} /> : <X className="size-3.5" strokeWidth={3} />}
@@ -339,26 +405,6 @@ export function SoundsGame({ lesson, signedIn = false }: { lesson: Lesson; signe
           <TonedPinyin pinyin={card.pinyin} />
           <span className="text-muted-foreground">· {card.meaning}</span>
         </p>
-      )}
-
-      {checked && !right && chosen && (
-        <div className="mt-3 flex gap-3 rounded-xl border border-border bg-card px-3.5 py-3" aria-live="polite">
-          {[
-            { tag: "Elegiste", tagClass: "text-destructive", c: chosen, strong: false },
-            { tag: "Era", tagClass: "text-tone-2", c: card, strong: true },
-          ].map((side, i) => (
-            <div key={side.tag} className={cn("flex min-w-0 flex-1 flex-col gap-1", i === 1 && "border-l border-border pl-3")}>
-              <span className={cn("text-[11px] font-semibold tracking-[0.12em] uppercase", side.tagClass)}>{side.tag}</span>
-              <div className="flex items-center gap-2">
-                <TonedPinyin pinyin={side.c.pinyin} className="text-[22px] font-semibold" />
-                {side.c.hanzi && <PlayButton label={`Oír ${side.c.pinyin}`} onClick={() => speakChinese(side.c.hanzi)} strong={side.strong} />}
-              </div>
-              <span className="truncate text-[13px] text-muted-foreground">
-                {side.c.hanzi ? <><span lang="zh-Hans">{side.c.hanzi}</span>{side.c.meaning ? ` · ${side.c.meaning}` : ""}</> : "otro tono"}
-              </span>
-            </div>
-          ))}
-        </div>
       )}
 
       {checked && (

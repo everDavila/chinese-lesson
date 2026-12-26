@@ -13,6 +13,7 @@ import { ANSWER_TONE } from "./practice/answer-tone";
 import { PracticeBody, PracticeEmpty, PracticeFinished, PracticeFrame, PracticeHeader, firstTrySummary, nextLabel } from "./practice/practice-shell";
 import { usePracticeSession } from "./practice/use-practice-session";
 import { PinyinToggle } from "./practice/word-result";
+import { rescramble } from "@/lib/reorder";
 
 // Ejercicio «Ordenar»: se lee la frase en español y se ponen en orden las palabras
 // de la frase en chino (se tocan para colocarlas y para quitarlas). Las frases no
@@ -33,7 +34,12 @@ export function OrderGame({ items, title, signedIn = false }: { items: OrderItem
     const rng = seededRng(seedFrom(items.map((i) => i.id).join(",")));
     return items.map((item) => ({ item, mixed: scramble(item.tiles, rng) }));
   }, [items]);
-  const session = usePracticeSession({ initial, card: itemOf, signedIn });
+  const session = usePracticeSession({
+    initial,
+    card: itemOf,
+    signedIn,
+    reorder: (e) => ({ ...e, mixed: rescramble(e.mixed, (tiles) => tiles.every((t, i) => t.id === i)) }),
+  });
   const [placed, setPlaced] = useState<OrderTile[]>([]);
   const [verdict, setVerdict] = useState<"right" | "wrong" | null>(null);
   const [showPinyin, setShowPinyin] = useState(false);

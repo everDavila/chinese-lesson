@@ -2316,3 +2316,34 @@ parte feo dentro de una cápsula). Pendiente en `CardBack` (`dense`); sin tocar 
 - **Sin hacer.** Reportar (falta dónde guardarlo); el porqué de Ordenar es posicional (««我» va al principio…»), explicar la gramática es trabajo de contenido; Completar, Oír, Pinyin y Tonos siguen con el detalle en el panel; el acierto de Ordenar no se capturó (el script toca las piezas a ciegas).
 - Capturas: bitacora-capturas/2026-12-14/01-feedback-elegir-mal-despues.png y 02-feedback-elegir-bien-despues.png (antes: sin Xiaomo, detalle en el panel) → 01-feedback-elegir-mal-despues2.png, 02-feedback-elegir-bien-despues2.png; 03-feedback-ordenar-mal-antes.png → 03-feedback-ordenar-mal-despues2.png, 03-feedback-ordenar-movimiento-despues2.png (a media animación), 03-feedback-ordenar-mal-oscuro-despues2.png, 03-feedback-ordenar-movimiento-oscuro-despues2.png.
 - **Al integrar a master (2026-12-14):** master ya traía las piezas comunes de Practicar (`practicar-componentes`). Elegir y Ordenar se rehicieron sobre ellas: `AnswerOption` con la nota «es …» y ✓/✗ dentro, y el rojo de fallo pasa a `rating-1` (`ANSWER_TONE`) en «Tu orden», las ✗ y la fila de «Era así» al terminar. Completar y Oír conservan su `WordResult` en el panel, sin Xiaomo. `tsc`, `eslint`, 287 pruebas unitarias y `test:xiaomo` 61/61 en verde. Capturas: bitacora-capturas/2026-12-14/01-feedback-elegir-mal-master.png, 02-feedback-elegir-bien-master.png, 03-feedback-ordenar-mal-master.png, 03-feedback-ordenar-movimiento-master.png.
+
+## 2026-12-23 — Completar, Oír y Pinyin con la respuesta en el contenido
+
+- **Por qué.** El primer review de unslop-anything (`.unslop-anything/visits/2026-12-23-0237-practicar.md`, 18/24) señaló como lo más notable que estos tres ejercicios repetían la palabra en el panel de fallo (茶 chá té, ya visible) y que a 375 px el panel tapaba las opciones, la correcta incluida. Ever pidió migrarlos al patrón de Elegir.
+- **Cambio.** Piezas comunes nuevas: `AnswerMark` (✓/✗ con texto para lector de pantalla) y `AnswerNote` («es "libro"») en `practice/answer-option.tsx`; `ReplayButton` (audio redondo en la esquina de la tarjeta) en `practice/word-result.tsx`, que sustituye a `WordResult` (sin usos). Elegir pasa a usarlas sin cambio visible.
+  - **Completar:** la palabra ya queda en el hueco en verde; la opción fallada dice qué significa; «Oír la frase otra vez» en la tarjeta.
+  - **Oír:** la correcta y la tuya dicen qué significan; el botón grande sigue sirviendo para volver a oír.
+  - **Pinyin:** la tarjeta muestra el pinyin correcto con su audio; lo que escribiste se queda en el campo (rojo o verde); la ayuda de cómo escribir se oculta al corregir.
+  - En los tres el panel solo dice el resultado («No era esa», «No era así», «Casi: el tono») y «Esta vuelve al final.».
+- **Probado.** `tsc` y `eslint` limpios; 287 pruebas unitarias; `test:xiaomo` 62/62 (prueba nueva: el panel de los tres no trae hanzi ni otro botón que «Siguiente»). Visto a 390 px en claro y oscuro, sin errores de consola.
+- Capturas: bitacora-capturas/2026-12-23/01-feedback-completar-mal-antes.png, 02-feedback-oir-mal-antes.png, 03-feedback-pinyin-mal-antes.png; después, las mismas con `-despues`, y en oscuro `-mal-oscuro-despues`. Script: `scripts/capturas-feedback-migracion.mjs`.
+
+
+## 2026-12-26 — «¿Cómo se lee?»: la palabra en una oración al responder, sin «Elegiste / Era»
+
+- **Por qué.** Ever: al acertar (y al fallar) falta cerrar el círculo de leer a entender en contexto; «siempre debemos tener la oración en contexto». Y la caja «Elegiste / Era» repetía lo que ya dicen las opciones (✓/✗): mejor ese espacio para la oración.
+- **Cambio.**
+  - Al responder, la tarjeta muestra una oración de ejemplo de la palabra (la maestra, si no la primera; sin oración, nada). La palabra va resaltada en el color del modo en las tres líneas: hanzi, pinyin y traducción. La frase suena solo si se toca (nada suena antes de elegir). «Oír otra vez» pasa a icono junto a la palabra.
+  - `src/lib/sentence-highlight.ts` (nuevo, puro): encuentra la palabra en el pinyin sin importar espacios ni mayúsculas, con respaldo sin tonos para el sandhi; en la traducción, la acepción exacta y si no otras formas regulares del mismo vocablo (bebo, bebió, amigos, alta). Ever: «si es el mismo hanzi debe marcarse igual». Los irregulares (voy por «ir») no se marcan: mejor nada que mal.
+  - Fuera la caja «Elegiste / Era». Tu opción fallada lleva «es 水 · agua» (o «es shū · libro» al leer el pinyin). El contraste con audio sigue en el cierre, en «Pares que confundiste». Al fallar, «Siguiente» ya cabe a 390 px sin desplazar.
+- **Pendiente.** Para marcar también los irregulares, cada oración tendría que guardar qué palabras de la traducción corresponden al hanzi (trabajo de contenido). Llevar la oración a Elegir, Oír y Pinyin.
+- **Probado.** `tsc` y `eslint` limpios; pruebas unitarias (5 nuevas de `sentence-highlight`); `test:xiaomo` (prueba nueva: oración solo tras responder, resaltada en las tres líneas, con audio, sin «Elegiste»). Visto a 390 px en claro y oscuro, sin errores de consola.
+- Capturas: bitacora-capturas/2026-12-26/01-sonidos-bien-antes.png, 02-sonidos-mal-antes.png (y `-completa`); con la oración, `-despues`; sin la caja, `-sin-comparacion` y `-oscuro-sin-comparacion`. Script: `scripts/capturas-oracion-sonidos.mjs`.
+
+
+## 2026-12-26 — La pregunta fallada vuelve con las opciones en otro sitio
+
+- **Por qué.** Ever: cuando una pregunta vuelve al final, las opciones salían en el mismo orden y se responde por la posición que acabas de ver («la de arriba a la derecha»), no por la palabra.
+- **Cambio.** `src/lib/reorder.ts` (nuevo, puro): `moveAnswer` rota las opciones un puesto, así cada una (la correcta incluida) cambia de sitio seguro, sin depender del azar; `rescramble` da a las piezas de Ordenar otro desorden que no deje la frase resuelta. `usePracticeSession` acepta `reorder` y lo aplica a la pregunta que vuelve: Elegir, Completar, Oír y Ordenar; «¿Cómo se lee?» lo hace en su propia cola. Tonos no: sus botones 1-4 son un teclado fijo.
+- **Pendiente (antes de la alfa).** El orden inicial sale de una semilla con los ids de la lección: la misma práctica pone la correcta en el mismo sitio cada vez que se abre. Hacerlo con una semilla por visita, junto con el modo sin conexión.
+- **Probado.** `tsc` y `eslint` limpios; pruebas unitarias (2 nuevas de `reorder`); `test:xiaomo` (prueba nueva: en Elegir, la fallada vuelve con cada opción en otro sitio). Sin cambio visual que capturar.

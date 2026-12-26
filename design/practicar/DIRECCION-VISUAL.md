@@ -58,7 +58,13 @@ oscura) y se usa por su nombre.
 ## Feedback
 
 > Revisado con Ever el 2026-12-14 (lienzo «Practicar: feedback unificado» en claude.ai).
-> Implementado en Elegir y Ordenar; «¿Cómo se lee?» y las demás todavía con su versión anterior.
+> Implementado en Elegir, Ordenar, Completar, Oír y Pinyin (2026-12-23) con las piezas comunes
+> `AnswerMark`, `AnswerNote` (`practice/answer-option.tsx`) y `ReplayButton` (`practice/word-result.tsx`).
+> «¿Cómo se lee?» (2026-12-26): sin la caja «Elegiste / Era»; tu opción fallada dice «es 水 · agua» y la
+> tarjeta muestra la palabra en una **oración de ejemplo** (maestra o primera), resaltada en hanzi, pinyin y
+> traducción (`src/lib/sentence-highlight.ts`). Tonos y Parejas todavía con su versión anterior.
+>
+> **Regla de Ever (2026-12-26): al responder, siempre la palabra en contexto.** Llevarla a Elegir, Oír y Pinyin.
 
 - **Al tocar**, sin paso de confirmación: cambian los estados y aparece el audio en la
   tarjeta (botón redondo en `primary`, «Oír … otra vez»).

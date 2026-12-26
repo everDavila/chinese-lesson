@@ -1,34 +1,18 @@
 import { Volume2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { speakChinese } from "@/lib/speech";
-import { ToneText } from "../tone-text";
 
-// Piezas del panel de resultado y de la cabecera que repetían los ejercicios.
+// Piezas de la tarjeta, el panel y la cabecera que repetían los ejercicios.
 
-/** La palabra corregida: hanzi, pinyin coloreado, significado y, si se pide, un botón para oírla. */
-export function WordResult({
-  hanzi,
-  pinyin,
-  meaning,
-  speak,
-}: {
-  hanzi: string;
-  pinyin: string;
-  meaning?: string;
-  /** Qué suena y cómo se llama el botón («Oír la palabra», «Oír la frase»). */
-  speak?: { text: string; label: string };
-}) {
+/**
+ * Volver a oír la respuesta, ya corregida: botón redondo en la esquina de la tarjeta
+ * (la tarjeta debe ser `relative`). El audio llega como confirmación, nunca antes de elegir.
+ */
+export function ReplayButton({ text, label }: { text: string; label: string }) {
   return (
-    <>
-      <p lang="zh-Hans" className="font-hanzi text-3xl">{hanzi}</p>
-      <ToneText pinyin={pinyin} colored className="text-xl" />
-      {meaning && <p className="text-sm text-muted-foreground">{meaning}</p>}
-      {speak && (
-        <Button variant="outline" className="mt-2" onClick={() => speakChinese(speak.text)}>
-          <Volume2 aria-hidden /> {speak.label}
-        </Button>
-      )}
-    </>
+    <Button size="icon-lg" className="absolute right-2 bottom-2 rounded-full" aria-label={label} onClick={() => speakChinese(text)}>
+      <Volume2 aria-hidden />
+    </Button>
   );
 }
 

@@ -197,6 +197,13 @@ una tarea, commitea, sube la rama y actualiza solo tu fila de trabajo.
 - Si cambia una decisión de arquitectura, actualiza [DECISIONES.md](DECISIONES.md)
   y la bitácora. Si termina algo relevante, actualiza
   [ESTADO-ACTUAL.md](ESTADO-ACTUAL.md).
+- Diseño visual: la skill `frontend-design` (Anthropic, en `.claude/skills/`)
+  se usa para piezas **sin dirección fijada** (portadas, juegos, carátulas).
+  Donde ya hay dirección mandan los tokens de `src/app/globals.css` y
+  [design/practicar/DIRECCION-VISUAL.md](design/practicar/DIRECCION-VISUAL.md):
+  el fondo crema, la serif y el rojo sello de Renshi son decisión, no «sello de
+  IA» como dice la skill. Diseña desde capturas de Ever y revisa con
+  `design:design-critique`.
 - Cuando Ever diga **«para bitácora»**, lee y sigue
   [PARA-BITACORA.md](PARA-BITACORA.md). No publiques ni despliegues.
 
