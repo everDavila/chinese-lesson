@@ -1,11 +1,11 @@
 "use client";
 
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { Check } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import type { Lesson } from "@/lib/lesson-types";
 import { enqueueEvent, enqueueStudied } from "@/lib/outbox";
-import { buildRounds, layoutRound, seedFrom, seededRng, tap, type PairCard, type Pick } from "@/lib/pairing";
+import { alignMatch, buildRounds, layoutRound, seedFrom, seededRng, tap, type PairCard, type Pick } from "@/lib/pairing";
 import { speakChinese } from "@/lib/speech";
 import { cn } from "@/lib/utils";
 import { FeedbackPanel } from "./feedback-panel";
@@ -19,7 +19,7 @@ import { PinyinToggle } from "./practice/word-result";
 // Ejercicio «Emparejar»: rondas de cinco palabras; une cada hanzi con su
 // significado (toca uno y luego el otro, en cualquier orden). Es reconocimiento
 // con apoyo visual, más fácil que la tarjeta, así que NO sube el intervalo de
-// repaso: acertar a la primera solo marca la palabra como vista (si era nueva)
+// repaso: acertar a la primera marca la palabra como vista, la deja para mañana
 // y suma tiempo a la sesión; fallar la deja frágil, como en la tarjeta. Va por
 // rondas, no por preguntas, así que lleva su propio recorrido; la cabecera, el
 // final y los colores vienen de practice/.
@@ -53,6 +53,11 @@ export function PairingGame({ lesson, signedIn = false }: { lesson: Lesson; sign
   const [hintVisible, setHintVisible] = useState(false);
   const [finished, setFinished] = useState(false);
   const [mistakes, setMistakes] = useState<Readonly<Record<string, number>>>({});
+  // Orden de la columna derecha por ronda, una vez que los aciertos movieron fichas (ver alignMatch).
+  const [rightOrders, setRightOrders] = useState<Readonly<Record<number, string[]>>>({});
+  const rightEls = useRef(new Map<string, HTMLElement>());
+  // Dónde estaba cada significado antes de reordenar: el efecto lo desliza desde ahí (FLIP).
+  const slideFrom = useRef<Map<string, DOMRect> | null>(null);
   const roundHeader = useRef<HTMLElement>(null);
   const startedAt = useRef(clock());
   const sessionId = useRef<string | null>(null);
@@ -60,6 +65,20 @@ export function PairingGame({ lesson, signedIn = false }: { lesson: Lesson; sign
   const { touch, activeMs } = usePracticeClock(() => {});
 
   useEffect(() => () => clearTimeout(wrongTimer.current), []);
+
+  useLayoutEffect(() => {
+    const before = slideFrom.current;
+    slideFrom.current = null;
+    if (!before || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    for (const [id, el] of rightEls.current) {
+      const was = before.get(id);
+      if (!was) continue;
+      const now = el.getBoundingClientRect();
+      const dy = was.top - now.top;
+      if (!dy) continue;
+      el.animate([{ transform: `translateY(${dy}px)` }, { transform: "translateY(0)" }], { duration: 260, easing: "cubic-bezier(0.2, 0, 0, 1)" });
+    }
+  }, [rightOrders]);
 
   useEffect(() => {
     if (roundIndex === 0) return;
@@ -70,7 +89,8 @@ export function PairingGame({ lesson, signedIn = false }: { lesson: Lesson; sign
   if (rounds.length === 0) return <PracticeEmpty reason="Emparejar necesita al menos dos palabras con significados distintos. Elige otra fuente." />;
 
   const round = allRounds[roundIndex];
-  const { left, right } = layouts[roundIndex];
+  const { left } = layouts[roundIndex];
+  const right = (rightOrders[roundIndex] ?? layouts[roundIndex].right.map((c) => c.id)).map((id) => round.find((c) => c.id === id)!);
   const isRetry = roundIndex >= rounds.length;
   const done = round.every((c) => matched.has(c.id));
   const hint = hintVisible && pick ? round.find((card) => card.id === pick.id) : undefined;
@@ -86,7 +106,7 @@ export function PairingGame({ lesson, signedIn = false }: { lesson: Lesson; sign
     sessionId.current ??= crypto.randomUUID();
     // Primero se guarda en el teléfono y se manda cuando hay red: jugar no espera al servidor.
     if (wrong === 0) {
-      enqueueStudied({ sessionId: sessionId.current, senseId: card.id, activeMs: activeMs() });
+      enqueueStudied({ sessionId: sessionId.current, senseId: card.id, activeMs: activeMs(), recognized: true });
     } else {
       enqueueEvent({
         skill: "recognize",
@@ -115,7 +135,13 @@ export function PairingGame({ lesson, signedIn = false }: { lesson: Lesson; sign
     setHintVisible(false);
     setPick(result.mistake ? pick : result.pick);
     if (result.matched) {
-      setMatched(new Set([...matched, result.matched]));
+      const id = result.matched;
+      const order = alignMatch(left, right.map((c) => c.id), id);
+      if (order.some((rid, i) => rid !== right[i].id)) {
+        slideFrom.current = new Map([...rightEls.current].map(([rid, el]) => [rid, el.getBoundingClientRect()]));
+        setRightOrders({ ...rightOrders, [roundIndex]: order });
+      }
+      setMatched(new Set([...matched, id]));
       const found = round.find((c) => c.id === result.matched);
       if (found) save(found, mistakes[found.id] ?? 0);
     } else if (result.mistake) {
@@ -158,38 +184,43 @@ export function PairingGame({ lesson, signedIn = false }: { lesson: Lesson; sign
   if (finished) {
     const slips = cards.filter((c) => mistakes[c.id]);
     return (
-      <PracticeFinished xiaomo summary={`${firstTry} de ${total} a la primera.${slips.length > 0 ? " Las que fallaste vuelven pronto a tu repaso." : " Ninguna falló."}`}>
+      <PracticeFinished xiaomo words={rounds.flat().map((c) => c.id)} summary={`${firstTry} de ${total} a la primera.${slips.length > 0 ? " Las que fallaste vuelven pronto a tu repaso." : " Ninguna falló."}`}>
         {slips.length > 0 && <p lang="zh-Hans" className="font-hanzi text-3xl tracking-wider">{slips.slice(0, 8).map((c) => c.hanzi).join(" ")}</p>}
       </PracticeFinished>
     );
   }
 
-  const column = (side: "left" | "right", list: PairCard[]) => (
-    <ul className="flex flex-col gap-3">
-      {list.map((card) => (
-        <li key={card.id}>
-          <button
-            type="button"
-            onClick={() => press(side, card)}
-            disabled={matched.has(card.id)}
-            aria-pressed={!!pick && pick.side === side && pick.id === card.id}
-            lang={side === "left" ? "zh-Hans" : "es"}
-            className={cn(tile, state(side, card), side === "left" ? "font-hanzi text-2xl" : "text-base")}
-          >
-            {matched.has(card.id) && <Check className="mr-2 size-4 shrink-0" aria-hidden />}
-            {side === "left" ? (
-              <span className="flex flex-col items-center leading-tight">
-                {showPinyin && card.pinyin && <ToneText pinyin={card.pinyin} colored className="text-sm" />}
-                {card.hanzi}
-              </span>
-            ) : (
-              card.meaning
-            )}
-          </button>
-        </li>
-      ))}
-    </ul>
-  );
+  // Una ficha. Acertada, se suelda con su pareja de la misma fila: pierde el borde y las
+  // esquinas del lado de adentro, y la de la izquierda tiende un puente sobre el hueco.
+  const tileButton = (side: "left" | "right", card: PairCard) => {
+    const welded = matched.has(card.id);
+    return (
+      <button
+        type="button"
+        onClick={() => press(side, card)}
+        disabled={welded}
+        aria-pressed={!!pick && pick.side === side && pick.id === card.id}
+        lang={side === "left" ? "zh-Hans" : "es"}
+        className={cn(
+          tile,
+          state(side, card),
+          side === "left" ? "font-hanzi text-2xl" : "text-base",
+          welded && side === "left" && "relative rounded-r-none border-r-0 after:absolute after:-top-0.5 after:-bottom-0.5 after:left-full after:w-3 after:border-y-2 after:border-rating-3/40 after:bg-rating-3/10",
+          welded && side === "right" && "rounded-l-none border-l-0",
+        )}
+      >
+        {welded && side === "left" && <Check className="mr-2 size-4 shrink-0" aria-hidden />}
+        {side === "left" ? (
+          <span className="flex flex-col items-center leading-tight">
+            {showPinyin && card.pinyin && <ToneText pinyin={card.pinyin} colored className="text-sm" />}
+            {card.hanzi}
+          </span>
+        ) : (
+          card.meaning
+        )}
+      </button>
+    );
+  };
 
   return (
     <PracticeFrame>
@@ -209,9 +240,17 @@ export function PairingGame({ lesson, signedIn = false }: { lesson: Lesson; sign
           {hint ? `Pista: ${hint.hanzi} — ${hint.meaning}` : wrongPair.length > 0 ? "No coinciden. Intenta con otra ficha." : isRetry ? "Repaso de las que fallaste: toca una palabra y luego su significado." : "Toca una palabra y luego su significado."}
         </p>}
         {!done ? (
+          // Fila a fila (no dos columnas sueltas): así cada hanzi y el significado de su fila
+          // miden lo mismo de alto, y el par acertado se suelda sin escalones.
           <div className="grid grid-cols-2 gap-3">
-            {column("left", left)}
-            {column("right", right)}
+            {left.map((card, i) => (
+              <div key={card.id} className="contents">
+                {tileButton("left", card)}
+                <div ref={(el) => { if (el) rightEls.current.set(right[i].id, el); else rightEls.current.delete(right[i].id); }} className="flex">
+                  {tileButton("right", right[i])}
+                </div>
+              </div>
+            ))}
           </div>
         ) : (
           // El resumen de la ronda vive aquí, no dentro del panel: el panel queda corto

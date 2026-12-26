@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { buildRounds, layoutRound, seedFrom, seededRng, shuffled, tap, type PairCard } from "../../src/lib/pairing.ts";
+import { alignMatch, buildRounds, layoutRound, seedFrom, seededRng, shuffled, tap, type PairCard } from "../../src/lib/pairing.ts";
 
 const cards = (n: number): PairCard[] => Array.from({ length: n }, (_, i) => ({ id: `s${i}`, hanzi: `字${i}`, meaning: `significado ${i}` }));
 
@@ -47,4 +47,12 @@ test("toques: seleccionar, cambiar, quitar, acertar y fallar", () => {
   assert.deepEqual(tap({ side: "left", id: "a" }, "right", "a"), { pick: null, matched: "a" });
   assert.deepEqual(tap({ side: "left", id: "a" }, "right", "b"), { pick: null, mistake: "a" });
   assert.deepEqual(tap({ side: "right", id: "b" }, "left", "a"), { pick: null, mistake: "b" });
+});
+
+test("al acertar, el significado pasa a la fila de su hanzi y el desplazado ocupa su hueco", () => {
+  const left = cards(4);
+  assert.deepEqual(alignMatch(left, ["s2", "s0", "s3", "s1"], "s1"), ["s2", "s1", "s3", "s0"]);
+  // Ya alineado o id ajeno: el orden no cambia.
+  assert.deepEqual(alignMatch(left, ["s0", "s2", "s1", "s3"], "s0"), ["s0", "s2", "s1", "s3"]);
+  assert.deepEqual(alignMatch(left, ["s0", "s1"], "x"), ["s0", "s1"]);
 });

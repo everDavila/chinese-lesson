@@ -3,8 +3,11 @@ import { EXPERIENCE_EVENTS } from "@/components/mascot/experience";
 import { XiaomoMoment } from "@/components/mascot/XiaomoMoment";
 import { buttonVariants } from "@/components/ui/button";
 import { Link } from "@/i18n/navigation";
+import { cardsForWordsHref } from "@/lib/practice-pick";
 import { cn } from "@/lib/utils";
+import { Suspense } from "react";
 import { ExitButton } from "../exit-button";
+import { MorePracticeLink } from "./more-practice-link";
 import { ToneText } from "../tone-text";
 
 // Carcasa común de los ejercicios de Practicar: cabecera con avance, cuerpo con
@@ -137,20 +140,28 @@ export const REVIEW_CARDS = { href: "/estudiante?repaso=1&ejercicio=tarjeta", la
  * `xiaomo` muestra `practice.complete` encima: solo en las pantallas del piloto de
  * Xiaomo (AGENTS.md, «Piloto v0.9»: Escuchar, Parejas y Tonos entre las prácticas);
  * sumarlo a otra es decisión de Ever, no de la carcasa.
- * `primary` es la salida destacada (por defecto, repasar con tarjetas); null la quita
- * y destaca «Elegir otra práctica» (Tonos: no mueve el repaso).
+ * `primary` es la salida destacada. Por defecto, «N palabras más» (o «Seguir repasando»):
+ * el mismo ejercicio otra vez, que trae las siguientes (MorePracticeLink); fuera de
+ * /estudiante, repasar con tarjetas. null la quita y destaca «Elegir otra práctica»
+ * (Tonos: no mueve el repaso, así que repetir traería las mismas).
+ * `words` (ids de lo practicado) añade «Repasar estas N con tarjetas»: acertar entre opciones
+ * no domina una palabra, recordarla en la tarjeta sí.
  */
 export function PracticeFinished({
   summary,
-  primary = REVIEW_CARDS,
+  primary,
+  words = [],
   xiaomo = false,
   children,
 }: {
   summary: string;
   xiaomo?: boolean;
+  words?: readonly string[];
   primary?: { href: string; label: string } | null;
   children?: React.ReactNode;
 }) {
+  const cardsHref = cardsForWordsHref(words);
+  const count = new Set(words).size;
   return (
     <main className="mx-auto flex w-full max-w-xl flex-1 flex-col items-center justify-center gap-6 px-4 py-16 text-center">
       {xiaomo && <XiaomoMoment event="practice.complete" size={128} />}
@@ -158,10 +169,16 @@ export function PracticeFinished({
       <p className="text-muted-foreground">{summary}</p>
       {children}
       <div className="flex flex-wrap justify-center gap-3">
-        {primary && <Link href={primary.href} className={cn(buttonVariants())}>{primary.label}</Link>}
-        <Link href="/estudiante" className={cn(buttonVariants({ variant: primary ? "outline" : "default" }))}>Elegir otra práctica</Link>
+        {primary === undefined ? (
+          <Suspense fallback={null}><MorePracticeLink fallback={REVIEW_CARDS} /></Suspense>
+        ) : (
+          primary && <Link href={primary.href} className={cn(buttonVariants())}>{primary.label}</Link>
+        )}
+        {cardsHref && <Link href={cardsHref} className={cn(buttonVariants({ variant: "outline" }))}>{count === 1 ? "Repasarla con tarjeta" : `Repasar estas ${count} con tarjetas`}</Link>}
+        <Link href="/estudiante" className={cn(buttonVariants({ variant: primary === null ? "default" : cardsHref ? "ghost" : "outline" }))}>Elegir otra práctica</Link>
         <Link href="/" className={cn(buttonVariants({ variant: "ghost" }))}>Volver al inicio</Link>
       </div>
+      {cardsHref && <p className="text-sm text-balance text-muted-foreground">Las palabras se dominan con tarjetas: ahí las recuerdas sin ver las opciones.</p>}
     </main>
   );
 }

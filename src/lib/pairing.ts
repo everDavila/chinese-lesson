@@ -84,3 +84,16 @@ export function tap(pick: Pick, side: "left" | "right", id: string): Tap {
   if (pick.side === side) return { pick: pick.id === id ? null : { side, id } };
   return pick.id === id ? { pick: null, matched: id } : { pick: null, mistake: pick.id };
 }
+
+/**
+ * Tras acertar `id`, su significado pasa a la fila de su hanzi: se intercambia
+ * con el que ocupaba esa fila. Devuelve el nuevo orden de la columna derecha.
+ */
+export function alignMatch(left: readonly PairCard[], right: readonly string[], id: string): string[] {
+  const row = left.findIndex((c) => c.id === id);
+  const from = right.indexOf(id);
+  if (row < 0 || from < 0 || row === from) return [...right];
+  const next = [...right];
+  [next[row], next[from]] = [next[from], next[row]];
+  return next;
+}
