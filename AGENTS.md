@@ -153,6 +153,27 @@ Lo grande o riesgoso —auth, modelo de datos o cambios globales— va en una ra
 o worktree aparte. Lo pequeño puede ir directo. Antes de cambiar de PC o cerrar
 una tarea, commitea, sube la rama y actualiza solo tu fila de trabajo.
 
+## Equipo de agentes y modelos
+
+Regla de Ever (2026-12-26): el trabajo de código lo hace un equipo de agentes con el modelo justo para cada
+parte, y lo más automatizado posible. Los roles están en `.claude/agents/`; el flujo, en
+`.claude/workflows/construir.js`. Con «corre construir <tarea>» se programa, se revisa (código, seguridad y
+privacidad en paralelo), se corrige, se prueba y queda el commit en la rama.
+
+| Modelo | Cuándo (Ever lo autoriza de forma permanente) |
+|---|---|
+| **Fable** | Lo más fuerte: diseño difícil, migraciones, permisos y RLS, sesión, seguridad de cambios sensibles, bugs que nadie entiende. Rol `arquitecto`; `seguridad` cuando el cambio toca sesión, base o `src/actions/`. |
+| **Opus** | Programar y revisar: `programador`, `revisor`, `seguridad` en lo normal. Es el modelo por defecto de la sesión. |
+| **Sonnet** | Lo mecánico con criterio: `privacidad` (lista fija), `pruebas` (comandos y capturas), `integrador` (bitácora y commit). |
+| **Haiku** | Búsquedas baratas: `buscador`. |
+
+- Siguen valiendo las reglas de siempre: nada nuevo sin propuesta y GO. Correr `construir` con una tarea es el GO
+  para el commit en la rama. Integrar a `master` y hacer push solo con `integrar: master` o un GO explícito.
+  Producción, nunca sin GO.
+- Para un cambio chico (un texto, un color) no hace falta el equipo: lo hace la sesión directo.
+- El flujo se detiene sin integrar si las pruebas fallan, si queda un hallazgo bloqueante tras dos rondas o si
+  un revisor no respondió, y lo dice.
+
 ## Seguridad, datos y despliegue
 
 - Nunca subas secretos ni `.env*`, `input-externo/`, `backups/` o
