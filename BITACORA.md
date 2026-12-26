@@ -2327,3 +2327,15 @@ parte feo dentro de una cápsula). Pendiente en `CardBack` (`dense`); sin tocar 
   - En los tres el panel solo dice el resultado («No era esa», «No era así», «Casi: el tono») y «Esta vuelve al final.».
 - **Probado.** `tsc` y `eslint` limpios; 287 pruebas unitarias; `test:xiaomo` 62/62 (prueba nueva: el panel de los tres no trae hanzi ni otro botón que «Siguiente»). Visto a 390 px en claro y oscuro, sin errores de consola.
 - Capturas: bitacora-capturas/2026-12-23/01-feedback-completar-mal-antes.png, 02-feedback-oir-mal-antes.png, 03-feedback-pinyin-mal-antes.png; después, las mismas con `-despues`, y en oscuro `-mal-oscuro-despues`. Script: `scripts/capturas-feedback-migracion.mjs`.
+
+
+## 2026-12-26 — «¿Cómo se lee?»: la palabra en una oración al responder, sin «Elegiste / Era»
+
+- **Por qué.** Ever: al acertar (y al fallar) falta cerrar el círculo de leer a entender en contexto; «siempre debemos tener la oración en contexto». Y la caja «Elegiste / Era» repetía lo que ya dicen las opciones (✓/✗): mejor ese espacio para la oración.
+- **Cambio.**
+  - Al responder, la tarjeta muestra una oración de ejemplo de la palabra (la maestra, si no la primera; sin oración, nada). La palabra va resaltada en el color del modo en las tres líneas: hanzi, pinyin y traducción. La frase suena solo si se toca (nada suena antes de elegir). «Oír otra vez» pasa a icono junto a la palabra.
+  - `src/lib/sentence-highlight.ts` (nuevo, puro): encuentra la palabra en el pinyin sin importar espacios ni mayúsculas, con respaldo sin tonos para el sandhi; en la traducción, la acepción exacta y si no otras formas regulares del mismo vocablo (bebo, bebió, amigos, alta). Ever: «si es el mismo hanzi debe marcarse igual». Los irregulares (voy por «ir») no se marcan: mejor nada que mal.
+  - Fuera la caja «Elegiste / Era». Tu opción fallada lleva «es 水 · agua» (o «es shū · libro» al leer el pinyin). El contraste con audio sigue en el cierre, en «Pares que confundiste». Al fallar, «Siguiente» ya cabe a 390 px sin desplazar.
+- **Pendiente.** Para marcar también los irregulares, cada oración tendría que guardar qué palabras de la traducción corresponden al hanzi (trabajo de contenido). Llevar la oración a Elegir, Oír y Pinyin.
+- **Probado.** `tsc` y `eslint` limpios; pruebas unitarias (5 nuevas de `sentence-highlight`); `test:xiaomo` (prueba nueva: oración solo tras responder, resaltada en las tres líneas, con audio, sin «Elegiste»). Visto a 390 px en claro y oscuro, sin errores de consola.
+- Capturas: bitacora-capturas/2026-12-26/01-sonidos-bien-antes.png, 02-sonidos-mal-antes.png (y `-completa`); con la oración, `-despues`; sin la caja, `-sin-comparacion` y `-oscuro-sin-comparacion`. Script: `scripts/capturas-oracion-sonidos.mjs`.

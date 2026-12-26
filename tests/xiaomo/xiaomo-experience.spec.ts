@@ -739,6 +739,25 @@ test.describe("Piloto · ejercicios objetivos", () => {
     }
   });
 
+  test("¿Cómo se lee?: al responder, acierto o fallo, la palabra sale en una oración de ejemplo", async ({ page }) => {
+    await open(page, `${PILOT}?p=sonidos`);
+    const context = page.getByRole("region", { name: "En contexto" });
+    for (let i = 0; i < 3; i++) {
+      // Antes de elegir no hay oración (nada se adelanta a la lectura).
+      await expect(context).toHaveCount(0);
+      await page.locator("main ul li button").nth(i % 2).click();
+      await expect(context).toBeVisible();
+      // La palabra va resaltada en las tres líneas (hanzi, pinyin y traducción), con su audio.
+      for (const lang of ["zh-Hans", "zh-Latn", "es"]) await expect(context.locator(`[lang="${lang}"] strong`)).toHaveCount(1);
+      await expect(context.getByRole("button", { name: "Oír la frase" })).toBeVisible();
+      // Sin caja «Elegiste / Era»: si fallaste, tu opción dice lo que de verdad es.
+      await expect(page.getByText("Elegiste", { exact: true })).toHaveCount(0);
+      const mine = page.locator("main ul li button").filter({ has: page.locator("svg.lucide-x") });
+      if (await mine.count()) await expect(mine).toContainText("es ");
+      await page.getByRole("button", { name: /^(Siguiente|Terminar)$/ }).click();
+    }
+  });
+
   test("ninguna mascota durante la práctica, ni al responder ni entre preguntas", async ({ page }) => {
     await open(page, `${PILOT}?p=pinyin`);
     for (let i = 0; i < 4; i++) {

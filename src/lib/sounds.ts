@@ -9,7 +9,14 @@ import { toneVariants } from "./quiz.ts";
 // sílabas o letras, y en la pregunta de pinyin se completa con la misma sílaba
 // en otros tonos. Lógica pura: arma las preguntas y sus distractores.
 
-export type SoundCard = { id: string; hanzi: string; pinyin: string; meaning: string };
+export type SoundCard = {
+  id: string;
+  hanzi: string;
+  pinyin: string;
+  meaning: string;
+  /** Oración de ejemplo de la palabra, para verla en contexto al responder. */
+  sentence?: { zh: string; pinyin: string; es: string };
+};
 export type SoundDirection = "pinyin-hanzi" | "hanzi-pinyin";
 export type SoundQuestion = {
   card: SoundCard;
