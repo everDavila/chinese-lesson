@@ -22,7 +22,7 @@ export type AnswerInput = {
   senseId?: string;
   item?: string;
   hit: boolean;
-  /** Obligatorio si falló; se ignora si acertó. */
+  /** Obligatorio si falló; si acertó se ignora, salvo `expected` en Tonos. */
   detail?: AnswerDetail;
   msTotal?: number;
 };
@@ -79,7 +79,8 @@ export function toAnswerRow(a: AnswerInput, id: string, at: string, now: Date): 
     error_kind: d?.kind ?? null,
     chosen_sense: uuid(d?.chosenSense),
     chosen: text(d?.chosen, 80),
-    expected: text(d?.expected, 80),
+    // En Tonos también al acertar: sin los tonos de la palabra no se sabe qué par se superó.
+    expected: text((a.exercise === "tonos" ? a.detail : d)?.expected, 80),
     ms_total: Number.isInteger(ms) && (ms as number) >= 0 && (ms as number) <= 86_400_000 ? (ms as number) : null,
     at: new Date(when > now.getTime() + MAX_SKEW_MS ? now : when).toISOString(),
   };

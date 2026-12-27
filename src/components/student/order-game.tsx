@@ -65,9 +65,11 @@ export function OrderGame({ items, lesson, signedIn = false, seed = 0 }: { items
   const checked = verdict !== null;
   const right = verdict === "right";
   // Al fallar: qué piezas estaban en su sitio y qué tipo de error fue.
-  const result = checked && !right ? checkOrder(placed, item.tiles) : null;
+  const result = checked && !right ? checkOrder(placed, item.tiles, item.others) : null;
   const bank = mixed.filter((t) => !placed.some((p) => p.id === t.id));
   const sentence = sentenceOf(item);
+  // Acertó con otro orden válido: se le enseña también el de la frase original.
+  const otherOrder = right && placed.some((t, i) => t.zh !== item.tiles[i]?.zh);
 
   const place = (tile: OrderTile) => {
     if (checked) return;
@@ -81,7 +83,7 @@ export function OrderGame({ items, lesson, signedIn = false, seed = 0 }: { items
   };
   const check = () => {
     if (checked || placed.length !== item.tiles.length) return;
-    const hit = isCorrect(placed, item.tiles);
+    const hit = isCorrect(placed, item.tiles, item.others);
     setVerdict(hit ? "right" : "wrong");
     session.answer(hit, { kind: "order", chosen: placed.map((p) => p.zh).join(" "), expected: item.tiles.map((p) => p.zh).join(" ") });
   };
@@ -145,9 +147,9 @@ export function OrderGame({ items, lesson, signedIn = false, seed = 0 }: { items
         {checked && !right ? (
           <OrderAnswer
             key={`${session.index}-${item.id}`}
-            tiles={item.tiles}
+            tiles={result?.answer ?? item.tiles}
             tail={item.tail}
-            sentence={sentence}
+            sentence={result ? result.answer.map((t) => t.zh).join("") + item.tail : sentence}
             source={placedRow}
             explanation={result?.diagnosis ? describeOrder(result.diagnosis) : null}
           />
@@ -175,7 +177,13 @@ export function OrderGame({ items, lesson, signedIn = false, seed = 0 }: { items
               correct: right,
             },
           }}
-        />
+        >
+          {otherOrder && (
+            <p className="text-sm">
+              Tu orden también vale. La frase original: <span lang="zh-Hans" className="inline-block font-hanzi text-base">{sentence}</span>
+            </p>
+          )}
+        </FeedbackPanel>
       )}
     </PracticeFrame>
   );

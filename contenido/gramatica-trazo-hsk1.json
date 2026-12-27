@@ -1,0 +1,36 @@
+{
+  "metadata": {
+    "purpose": "Piloto /lab/gramatica-trazo: «Traza la pieza». Una frase de HSK 1 con un hueco; el alumno escribe a mano, de memoria, la pieza del punto de gramática. No entra en Supabase.",
+    "level": 1,
+    "source": "Sale de contenido/gramatica-hsk1-piloto.json: misma frase (la primera respuesta modelo, a veces acortada) y mismo punto. El hueco va entre corchetes en zh y en pinyin.",
+    "origin": "ai",
+    "status": "unreviewed",
+    "note": "Pista, «Por qué» y pinyin redactados por Claude Code el 2026-12-27; falta revisión humana. Pinyin con el cambio de tono de 一 y 不 marcado."
+  },
+  "items": [
+    { "id": "xiang-yao-1", "point": "xiang-yao", "zh": "我[想]去中国。", "pinyin": "wǒ [xiǎng] qù Zhōngguó.", "es": "Quiero ir a China.", "hint": "querer hacer algo", "why": "想 va justo antes del verbo: 想 + 去 = «quiero ir»." },
+    { "id": "xiang-yao-2", "point": "xiang-yao", "zh": "我[想]吃米饭。", "pinyin": "wǒ [xiǎng] chī mǐfàn.", "es": "Quiero comer arroz.", "hint": "querer hacer algo", "why": "想 + verbo: primero el «querer», luego lo que quieres hacer." },
+    { "id": "hen-adjetivo-1", "point": "hen-adjetivo", "zh": "我的老师[很]好。", "pinyin": "wǒ de lǎoshī [hěn] hǎo.", "es": "Mi maestra es muy buena.", "hint": "el adjetivo no lleva 是", "why": "Con un adjetivo no va 是: se dice 很 + adjetivo." },
+    { "id": "hen-adjetivo-2", "point": "hen-adjetivo", "zh": "这个苹果[很]大。", "pinyin": "zhège píngguǒ [hěn] dà.", "es": "Esta manzana es muy grande.", "hint": "el adjetivo no lleva 是", "why": "大 es adjetivo: va con 很, no con 是." },
+    { "id": "dou-1", "point": "dou", "zh": "我们[都]是朋友。", "pinyin": "wǒmen [dōu] shì péngyou.", "es": "Todos somos amigos.", "hint": "todos", "why": "都 va después de quiénes (我们) y antes del verbo (是)." },
+    { "id": "dou-2", "point": "dou", "zh": "我爸爸妈妈[都]是老师。", "pinyin": "wǒ bàba māma [dōu] shì lǎoshī.", "es": "Mi papá y mi mamá son maestros (los dos).", "hint": "los dos", "why": "都 resume a los dos (爸爸妈妈) y va antes del verbo." },
+    { "id": "zai-lugar-1", "point": "zai-lugar", "zh": "我[在]家学习中文。", "pinyin": "wǒ [zài] jiā xuéxí Zhōngwén.", "es": "Estudio chino en casa.", "hint": "dónde pasa la acción", "why": "在 + lugar va antes del verbo: primero dónde, luego qué haces." },
+    { "id": "zai-lugar-2", "point": "zai-lugar", "zh": "我爸爸[在]医院工作。", "pinyin": "wǒ bàba [zài] yīyuàn gōngzuò.", "es": "Mi papá trabaja en el hospital.", "hint": "dónde pasa la acción", "why": "在医院 (en el hospital) va antes de 工作 (trabajar)." },
+    { "id": "mei-1", "point": "mei", "zh": "我昨天[没]去学校。", "pinyin": "wǒ zuótiān [méi] qù xuéxiào.", "es": "Ayer no fui a la escuela.", "hint": "niega lo que no pasó", "why": "«Ayer» ya pasó: lo que no pasó se niega con 没, no con 不." },
+    { "id": "mei-2", "point": "mei", "zh": "我朋友[没]来。", "pinyin": "wǒ péngyou [méi] lái.", "es": "Mi amigo no vino.", "hint": "niega lo que no pasó", "why": "No vino = no pasó: 没 + verbo, y sin 了." },
+    { "id": "le-completado-1", "point": "le-completado", "zh": "我买[了]两个杯子。", "pinyin": "wǒ mǎi [le] liǎng ge bēizi.", "es": "Compré dos tazas.", "hint": "la acción ya terminó", "why": "了 justo después del verbo dice que la compra ya ocurrió." },
+    { "id": "le-completado-2", "point": "le-completado", "zh": "我昨天看[了]一个电影。", "pinyin": "wǒ zuótiān kàn [le] yí ge diànyǐng.", "es": "Ayer vi una película.", "hint": "la acción ya terminó", "why": "看了: el 了 pegado al verbo marca que ya la viste." },
+    { "id": "ma-1", "point": "ma", "zh": "您是老师[吗]？", "pinyin": "nín shì lǎoshī [ma]?", "es": "¿Usted es maestra?", "hint": "pregunta de sí o no", "why": "吗 al final convierte la frase en una pregunta de sí o no." },
+    { "id": "ma-2", "point": "ma", "zh": "你喜欢喝茶[吗]？", "pinyin": "nǐ xǐhuan hē chá [ma]?", "es": "¿Te gusta tomar té?", "hint": "pregunta de sí o no", "why": "La frase no cambia de orden: solo se agrega 吗 al final." },
+    { "id": "v-bu-v-1", "point": "v-bu-v", "zh": "你明天去[不]去学校？", "pinyin": "nǐ míngtiān qù [bu] qù xuéxiào?", "es": "¿Mañana vas a la escuela o no?", "hint": "verbo + … + verbo", "why": "Verbo + 不 + verbo ya pregunta «¿sí o no?»: no lleva 吗." },
+    { "id": "v-bu-v-2", "point": "v-bu-v", "zh": "你有[没]有时间？", "pinyin": "nǐ yǒu [méi] yǒu shíjiān?", "es": "¿Tienes tiempo o no?", "hint": "con 有 no se usa 不", "why": "有 se niega siempre con 没, así que la pregunta es 有没有." },
+    { "id": "ba-sugerencia-1", "point": "ba-sugerencia", "zh": "我们去吃饭[吧]。", "pinyin": "wǒmen qù chīfàn [ba].", "es": "Vamos a comer.", "hint": "una sugerencia", "why": "吧 al final convierte la frase en una propuesta: «vamos a…»." },
+    { "id": "ba-sugerencia-2", "point": "ba-sugerencia", "zh": "你是学生[吧]？", "pinyin": "nǐ shì xuésheng [ba]?", "es": "Eres estudiante, ¿no?", "hint": "supones algo", "why": "Con 吧 supones la respuesta y pides que te la confirmen; con 吗 no sabes." },
+    { "id": "liangci-1", "point": "liangci", "zh": "我有三[本]书。", "pinyin": "wǒ yǒu sān [běn] shū.", "es": "Tengo tres libros.", "hint": "la medida de los libros", "why": "Entre el número y el sustantivo va la palabra de medida: 三本书." },
+    { "id": "liangci-2", "point": "liangci", "zh": "我要一[杯]水。", "pinyin": "wǒ yào yì [bēi] shuǐ.", "es": "Quiero un vaso de agua.", "hint": "un vaso de…", "why": "El agua se cuenta por vasos: 一杯水." },
+    { "id": "liandong-1", "point": "liandong", "zh": "我[去]饭店吃饭。", "pinyin": "wǒ [qù] fàndiàn chīfàn.", "es": "Voy al restaurante a comer.", "hint": "ir a un lugar a hacer algo", "why": "去 + lugar + lo que vas a hacer allí, en ese orden." },
+    { "id": "liandong-2", "point": "liandong", "zh": "我朋友[来]中国学习。", "pinyin": "wǒ péngyou [lái] Zhōngguó xuéxí.", "es": "Mi amigo viene a China a estudiar.", "hint": "venir a un lugar a hacer algo", "why": "来 + lugar + para qué: 来中国学习." },
+    { "id": "qing-buyao-1", "point": "qing-buyao", "zh": "[不要]看手机。", "pinyin": "[bú yào] kàn shǒujī.", "es": "No mires el celular.", "hint": "prohibir algo", "why": "不要 + verbo: «no hagas eso». Son dos caracteres." },
+    { "id": "qing-buyao-2", "point": "qing-buyao", "zh": "[请]坐。", "pinyin": "[qǐng] zuò.", "es": "Por favor, siéntese.", "hint": "pedir con cortesía", "why": "请 + verbo: pedir algo con cortesía." }
+  ]
+}
