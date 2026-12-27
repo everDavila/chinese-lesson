@@ -138,9 +138,7 @@ carpeta sí permite pisarse archivos, dependencias y cambios de rama.
 
 **Tanda del 2026-12-27 (rama `pendientes-2026-12-27`): en producción.** Respaldo
 `backups/supabase-2026-12-27T1613.json`, migración `20261227020000_reportes_de_contenido.sql` aplicada en
-hanzi-dev y producción, master `1550751` subido y desplegado. Los audios de Xiaoxiao de las
-14 palabras y frases nuevas de «La última puerta» están sin generar (el comando está en su brief; escribe
-en producción). «Habla» y «Preguntar con IA»: brief y prototipo, sin GO para programar.
+hanzi-dev y producción, master `1550751` subido y desplegado. Los audios de Xiaoxiao de las 14 palabras y frases nuevas de «La última puerta», generados en producción. «Habla» y «Preguntar con IA»: brief y prototipo, sin GO para programar.
 
 Revisado el 2026-12-27 contra `origin/master`: estas ramas ya no tienen commits fuera de `master`,
 así que salen de la tabla. Lo que les faltaba sigue pendiente:
