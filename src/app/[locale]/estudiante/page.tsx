@@ -188,7 +188,7 @@ async function Practice({
     ) : exercise === "pair" ? (
       <PairingGame key={key} lesson={lesson} signedIn />
     ) : exercise === "order" ? (
-      <OrderGame key={key} title={lesson.title} signedIn items={orderItems} />
+      <OrderGame key={key} lesson={lesson} signedIn items={orderItems} />
     ) : exercise === "pinyin" ? (
       <PinyinGame key={key} lesson={lesson} signedIn />
     ) : exercise === "sounds" ? (

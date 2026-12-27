@@ -61,11 +61,11 @@ test("sin errores: 20 de 20 y «20 palabras más» como única acción principal
   await playRounds(page, [5, 5, 5, 5]);
   await expect(title(page)).toBeFocused();
   await expect(page.getByText("20 de 20 a la primera")).toBeVisible();
-  await expect(page.getByRole("button", { name: /Practicar errores/ })).toHaveCount(0);
+  await expect(page.getByRole("button", { name: /^Reforzar \d/ })).toHaveCount(0);
   await expect(page.getByRole("link", { name: "20 palabras más" })).toBeInViewport();
 });
 
-test("fallos y pista van a «Reforzar»; practicar errores repite solo lo pendiente", async ({ page }) => {
+test("fallos y pista van a «Reforzar»; reforzar repite solo lo pendiente", async ({ page }) => {
   await open(page);
   await playRounds(page, [5, 5, 5, 5], ["要", "这"], ["好"]);
   await expect(page.getByText("17 de 20 a la primera")).toBeVisible();
@@ -74,18 +74,18 @@ test("fallos y pista van a «Reforzar»; practicar errores repite solo lo pendie
   // Como secundario lleva el color de texto normal, no el del botón lleno (salía invisible).
   const color = (el: Element) => getComputedStyle(el).color;
   expect(await page.getByRole("link", { name: "20 palabras más" }).evaluate(color)).toBe(await title(page).evaluate(color));
-  await page.getByRole("button", { name: "Practicar errores (3)" }).click();
+  await page.getByRole("button", { name: "Reforzar 3 palabras" }).click();
 
   await playRounds(page, [3], ["这"]);
-  await expect(page.getByText("Recuperaste 2 de 3 practicando errores.")).toBeVisible();
+  await expect(page.getByText("Recuperaste 2 de 3 al reforzar.")).toBeVisible();
   await expect(page.getByText("17 de 20 a la primera")).toBeVisible();
-  await page.getByRole("button", { name: "Practicar errores (1)" }).click();
+  await page.getByRole("button", { name: "Reforzar 1 palabra" }).click();
 
   // Una sola: se completa a tres pares, y fallar una de relleno no la suma a los errores.
   const filler = (await left(page).allInnerTexts()).map((t) => t.trim()).filter((w) => w !== "这");
   await playRounds(page, [3], filler);
-  await expect(page.getByText("Recuperaste 3 de 3 practicando errores.")).toBeVisible();
-  await expect(page.getByRole("button", { name: /Practicar errores/ })).toHaveCount(0);
+  await expect(page.getByText("Recuperaste 3 de 3 al reforzar.")).toBeVisible();
+  await expect(page.getByRole("button", { name: /^Reforzar \d/ })).toHaveCount(0);
 });
 
 test("tocar una palabra del resultado abre su ficha en contexto, sin salir de la lista", async ({ page }) => {
@@ -112,7 +112,7 @@ test("tocar una palabra del resultado abre su ficha en contexto, sin salir de la
   await page.keyboard.press("Escape");
   await expect(sheet).toHaveCount(0);
   await expect(page.getByText("19 de 20 a la primera")).toBeVisible();
-  await expect(page.getByRole("button", { name: "Practicar errores (1)" })).toBeVisible();
+  await expect(page.getByRole("button", { name: "Reforzar 1 palabra" })).toBeVisible();
 });
 
 test("en pantallas anchas el resultado va en dos columnas y los botones en una fila", async ({ page }) => {
@@ -127,6 +127,6 @@ test("en pantallas anchas el resultado va en dos columnas y los botones en una f
   await expect(rows.nth(1)).toContainText("Reforzar");
   expect(await top(rows.nth(1))).toBe(await top(rows.nth(0)));
   expect(await top(rows.nth(2))).toBeGreaterThan(await top(rows.nth(0)));
-  expect(Math.abs((await top(page.getByRole("button", { name: "Practicar errores (2)" }))) - (await top(page.getByRole("link", { name: "20 palabras más" }))))).toBeLessThanOrEqual(1);
+  expect(Math.abs((await top(page.getByRole("button", { name: "Reforzar 2 palabras" }))) - (await top(page.getByRole("link", { name: "20 palabras más" }))))).toBeLessThanOrEqual(1);
   expect(await page.evaluate(() => document.documentElement.scrollWidth > innerWidth)).toBe(false);
 });

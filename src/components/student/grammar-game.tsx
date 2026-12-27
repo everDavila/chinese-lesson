@@ -10,7 +10,8 @@ import { cn } from "@/lib/utils";
 import { FeedbackPanel } from "./feedback-panel";
 import { usePracticeClock } from "./use-practice-clock";
 import { ANSWER_TONE } from "./practice/answer-tone";
-import { PracticeBody, PracticeEmpty, PracticeFinished, PracticeFrame, PracticeHeader, nextLabel } from "./practice/practice-shell";
+import { PracticeFinished } from "./practice/practice-results";
+import { PracticeBody, PracticeEmpty, PracticeFrame, PracticeHeader, nextLabel } from "./practice/practice-shell";
 
 // Ejercicio «Gramática»: se lee una consigna en español y se escribe la frase en
 // chino con el punto de gramática pedido (teclado pinyin). La revisión es
@@ -104,7 +105,7 @@ export function GrammarGame({ items, signedIn = false }: { items: GrammarItem[];
   return (
     <PracticeFrame>
       <PracticeHeader title="Gramática · HSK 1" index={index} count={count} />
-      <PracticeBody prompt="Arma la frase en chino" retry={false} className="gap-5">
+      <PracticeBody prompt="Arma la frase en chino" className="gap-5">
         <div className="rounded-xl border border-border bg-card px-4 py-6">
           <p className="text-sm text-muted-foreground">
             {point.title}

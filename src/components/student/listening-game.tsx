@@ -10,8 +10,8 @@ import { speakChinese } from "@/lib/speech";
 import { FeedbackPanel } from "./feedback-panel";
 import { ToneText } from "./tone-text";
 import { AnswerMark, AnswerNote, AnswerOption, answerState } from "./practice/answer-option";
-import { MissedWords } from "./practice/missed-words";
-import { AnswerList, PracticeBody, PracticeEmpty, PracticeFinished, PracticeFrame, firstTrySummary, PracticeHeader, nextLabel } from "./practice/practice-shell";
+import { itemsById, PracticeResults, REINFORCE_TITLE } from "./practice/practice-results";
+import { AnswerList, PracticeBody, PracticeEmpty, PracticeFrame, PracticeHeader, nextLabel } from "./practice/practice-shell";
 import { usePracticeSession } from "./practice/use-practice-session";
 import { AutoAudioToggle, VoiceRateButton, useAutoMuted } from "./practice/audio-controls";
 import { PinyinToggle } from "./practice/word-result";
@@ -52,7 +52,7 @@ export function ListeningGame({ lesson, signedIn = false }: { lesson: Lesson; si
   }, [question, muted, finished]);
 
   if (!question) return <PracticeEmpty reason="Escuchar necesita varias palabras que suenen diferente para ofrecer opciones. Elige otra fuente." />;
-  if (finished) return <PracticeFinished xiaomo words={session.words} summary={firstTrySummary({ total: session.total, missed: session.firstMisses.length, verb: "oírlas" })}><MissedWords misses={session.firstMisses} lesson={lesson} /></PracticeFinished>;
+  if (finished) return <PracticeResults {...session.results} rows={session.cards} items={itemsById(lesson)} />;
 
   const { card, options } = question;
   const checked = chosen !== null;
@@ -66,17 +66,18 @@ export function ListeningGame({ lesson, signedIn = false }: { lesson: Lesson; si
     session.answer(option.id === card.id);
   };
   const next = () => {
-    if (session.next()) setChosen(null);
+    session.next();
+    setChosen(null);
   };
 
   return (
     <PracticeFrame>
-      <PracticeHeader title={lesson.title} index={session.index} count={session.count}>
+      <PracticeHeader title={session.reinforcing ? REINFORCE_TITLE : lesson.title} index={session.index} count={session.count}>
         <PinyinToggle on={showPinyin} onChange={setShowPinyin} />
         <VoiceRateButton />
         <AutoAudioToggle />
       </PracticeHeader>
-      <PracticeBody prompt="Elige la palabra que escuchas" retry={session.isRetry && !checked}>
+      <PracticeBody prompt="Elige la palabra que escuchas">
         {/* Al responder, el botón grande cede su sitio a la oración (mismo alto): las opciones no se mueven. */}
         {checked && example ? (
           <div className="flex items-center gap-3 rounded-xl border border-border bg-card px-3 py-3">
@@ -113,7 +114,6 @@ export function ListeningGame({ lesson, signedIn = false }: { lesson: Lesson; si
         <FeedbackPanel
           result={right ? "right" : "wrong"}
           title={right ? "¡Bien!" : "No era esa"}
-          note={right ? undefined : "Esta vuelve al final."}
           actionLabel={nextLabel(session.isLast)}
           onAction={next}
         />

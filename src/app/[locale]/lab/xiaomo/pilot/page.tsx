@@ -60,7 +60,7 @@ async function Pilot({ params, searchParams }: Pick<PageProps<"/[locale]/lab/xia
     case "gramatica": return <GrammarGame items={buildGrammarSession(5, seededRng(1))} />;
     case "ordenar": {
       const cards = BENCH_WORDS.map((w, i) => ({ id: `n${i}`, hanzi: w.hanzi, pinyin: w.pinyin, meaning: w.es, sentences: [{ zh: w.sentence.zh, pinyin: w.sentence.pinyin, es: w.sentence.es }] }));
-      return <OrderGame title="Ejemplo de Xiaomo" items={buildOrderQuestions(cards, BENCH_LEXICON)} />;
+      return <OrderGame lesson={benchLesson()} items={buildOrderQuestions(cards, BENCH_LEXICON)} />;
     }
   }
   const lesson = await getDemoLesson();

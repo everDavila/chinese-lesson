@@ -12,11 +12,10 @@ import { ToneCurve } from "./tone-curves";
 import { TONE_COLOR, ToneText } from "./tone-text";
 import { AnswerOption, answerState } from "./practice/answer-option";
 import { ANSWER_TONE } from "./practice/answer-tone";
-import { MissedWords } from "./practice/missed-words";
-import { PracticeBody, PracticeEmpty, PracticeFinished, PracticeFrame, firstTrySummary, PracticeHeader, RetryHint, PracticeActionBar } from "./practice/practice-shell";
+import { itemsById, PracticeResults, REINFORCE_TITLE } from "./practice/practice-results";
+import { PracticeBody, PracticeEmpty, PracticeFrame, PracticeHeader, PracticeActionBar } from "./practice/practice-shell";
 import { usePracticeSession } from "./practice/use-practice-session";
 import { AutoAudioToggle, VoiceRateButton, useAutoMuted } from "./practice/audio-controls";
-import { RetryNote } from "./practice/word-result";
 
 // Ejercicio «Tonos»: se oye la palabra (con su significado como pista) y se
 // elige el tono de cada sílaba sobre el pinyin sin marcas. Palabras de una sola
@@ -64,13 +63,20 @@ export function TonePractice({ lesson, signedIn = false }: { lesson: Lesson; sig
     );
   }
   if (finished) {
+    const { onReinforce, ...results } = session.results;
     return (
-      <PracticeFinished xiaomo
-        summary={firstTrySummary({ total: session.total, missed: session.firstMisses.length, verb: "oírlas", qualifier: "con todos los tonos bien a la primera" })}
-        primary={null}
-      >
-        <MissedWords misses={session.firstMisses} lesson={lesson} />
-      </PracticeFinished>
+      <PracticeResults
+        {...results}
+        // Lo contestado se guarda por posición: el refuerzo empieza en blanco.
+        onReinforce={() => {
+          setDone({});
+          onReinforce();
+        }}
+        rows={session.cards}
+        items={itemsById(lesson)}
+        qualifier="con todos los tonos bien a la primera"
+        more={null}
+      />
     );
   }
 
@@ -99,22 +105,22 @@ export function TonePractice({ lesson, signedIn = false }: { lesson: Lesson; sig
     setGiven([]);
   };
   const next = () => {
-    if (session.next()) setGiven([]);
+    session.next();
+    setGiven([]);
   };
 
   return (
     <PracticeFrame>
-      <PracticeHeader title={lesson.title} index={index} count={session.count}>
+      <PracticeHeader title={session.reinforcing ? REINFORCE_TITLE : lesson.title} index={index} count={session.count}>
         <Button variant="outline" size="icon" aria-label="Escuchar la palabra" onClick={() => speakChinese(item.hanzi)}>
           <Volume2 />
         </Button>
         <VoiceRateButton />
         <AutoAudioToggle />
       </PracticeHeader>
-      <PracticeBody prompt="Elige el tono de cada sílaba" retry={false} promptHidden>
+      <PracticeBody prompt="Elige el tono de cada sílaba" promptHidden>
         <div className="flex flex-col items-center gap-2 pt-4 text-center">
-          {session.isRetry && !checked && <RetryHint />}
-          {!checked && !session.isRetry && <p className="text-sm text-muted-foreground">Escucha y elige el tono de cada sílaba.</p>}
+          {!checked && <p className="text-sm text-muted-foreground">Escucha y elige el tono de cada sílaba.</p>}
           <p className="text-lg">{item.meaning}</p>
         </div>
 
@@ -155,7 +161,7 @@ export function TonePractice({ lesson, signedIn = false }: { lesson: Lesson; sig
         >
           <p lang="zh-Hans" className="font-hanzi text-3xl">{item.hanzi}</p>
           <ToneText pinyin={item.pinyin} colored className="text-xl" />
-          {!allRight(grade) && <RetryNote>El tono correcto de cada sílaba está marcado arriba. Esta vuelve al final.</RetryNote>}
+          {!allRight(grade) && <p className="mt-1 text-sm text-muted-foreground">El tono correcto de cada sílaba está marcado arriba.</p>}
         </FeedbackPanel>
       ) : (
         <PracticeActionBar>

@@ -9,8 +9,8 @@ import { FeedbackPanel } from "./feedback-panel";
 import { ToneText } from "./tone-text";
 import { AnswerMark, AnswerNote, AnswerOption, answerState } from "./practice/answer-option";
 import { ANSWER_TONE } from "./practice/answer-tone";
-import { MissedWords } from "./practice/missed-words";
-import { AnswerList, PracticeBody, PracticeEmpty, PracticeFinished, PracticeFrame, firstTrySummary, PracticeHeader, nextLabel } from "./practice/practice-shell";
+import { itemsById, PracticeResults, REINFORCE_TITLE } from "./practice/practice-results";
+import { AnswerList, PracticeBody, PracticeEmpty, PracticeFrame, PracticeHeader, nextLabel } from "./practice/practice-shell";
 import { usePracticeSession } from "./practice/use-practice-session";
 import { PinyinToggle, ReplayButton } from "./practice/word-result";
 import { moveAnswer } from "@/lib/reorder";
@@ -43,7 +43,7 @@ export function ClozeGame({ lesson, signedIn = false }: { lesson: Lesson; signed
 
   const { question } = session;
   if (!question) return <PracticeEmpty reason="Completar necesita palabras con una frase de ejemplo y varias distintas para ofrecer opciones. Elige otra fuente." />;
-  if (session.finished) return <PracticeFinished words={session.words} summary={firstTrySummary({ total: session.total, missed: session.firstMisses.length })}><MissedWords misses={session.firstMisses} lesson={lesson} /></PracticeFinished>;
+  if (session.finished) return <PracticeResults {...session.results} rows={session.cards} items={itemsById(lesson)} />;
 
   const { card, options } = question;
   const checked = chosen !== null;
@@ -55,15 +55,16 @@ export function ClozeGame({ lesson, signedIn = false }: { lesson: Lesson; signed
     session.answer(option.id === card.id);
   };
   const next = () => {
-    if (session.next()) setChosen(null);
+    session.next();
+    setChosen(null);
   };
 
   return (
     <PracticeFrame>
-      <PracticeHeader title={lesson.title} index={session.index} count={session.count}>
+      <PracticeHeader title={session.reinforcing ? REINFORCE_TITLE : lesson.title} index={session.index} count={session.count}>
         <PinyinToggle on={showPinyin} onChange={setShowPinyin} />
       </PracticeHeader>
-      <PracticeBody prompt="Elige la palabra que falta" retry={session.isRetry && !checked}>
+      <PracticeBody prompt="Elige la palabra que falta">
         <div className="relative rounded-xl border border-border bg-card px-4 py-6 text-center">
           <p lang="zh-Hans" className="font-hanzi text-3xl leading-relaxed">
             {question.before}
@@ -96,7 +97,6 @@ export function ClozeGame({ lesson, signedIn = false }: { lesson: Lesson; signed
         <FeedbackPanel
           result={right ? "right" : "wrong"}
           title={right ? "¡Bien!" : "No era esa"}
-          note={right ? undefined : "Esta vuelve al final."}
           actionLabel={nextLabel(session.isLast)}
           onAction={next}
         />

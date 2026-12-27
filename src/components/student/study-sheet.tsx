@@ -11,7 +11,8 @@ import { BookmarkButton } from "./bookmark-button";
 import { FichaEstudio } from "./ficha-estudio";
 import { usePracticeClock } from "./use-practice-clock";
 import { AutoAudioToggle, useAutoMuted } from "./practice/audio-controls";
-import { PracticeFinished, PracticeFrame, PracticeHeader, REVIEW_CARDS, PracticeActionBar } from "./practice/practice-shell";
+import { PracticeFinished } from "./practice/practice-results";
+import { PracticeFrame, PracticeHeader, REVIEW_CARDS, PracticeActionBar } from "./practice/practice-shell";
 import { NextExercises } from "./practice/next-exercises";
 
 // Ejercicio «Estudiar»: conocer palabras nuevas. Una ficha por palabra (la
@@ -64,13 +65,12 @@ export function StudySheet({ lesson, signedIn = false, bookmarked = [] }: { less
   if (finished) {
     return (
       <PracticeFinished
-        xiaomo
         summary={`Conociste ${count} ${count === 1 ? "palabra nueva" : "palabras nuevas"}. Ya están en tu repaso: cuanto antes las recuerdes, mejor se fijan.`}
         primary={{ href: cardsForWordsHref(lesson.items.flatMap((i) => i.senseId ?? [])) ?? REVIEW_CARDS.href, label: "Repasarlas ahora" }}
       >
-        <p lang="zh-Hans" className="font-hanzi text-3xl tracking-wider">{lesson.items.slice(0, 8).map((i) => i.word.hanzi).join(" ")}{count > 8 ? " …" : ""}</p>
+        <p lang="zh-Hans" className="text-center font-hanzi text-3xl tracking-wider">{lesson.items.slice(0, 8).map((i) => i.word.hanzi).join(" ")}{count > 8 ? " …" : ""}</p>
         {/* «Repasarlas ahora» ya es Tarjetas: la fila ofrece los demás. */}
-        <Suspense fallback={null}><NextExercises words={lesson.items.flatMap((i) => i.senseId ?? [])} current="estudiar" exclude={["tarjeta"]} /></Suspense>
+        <Suspense fallback={null}><NextExercises words={lesson.items.flatMap((i) => i.senseId ?? [])} current="estudiar" className="md:text-center" exclude={["tarjeta"]} /></Suspense>
       </PracticeFinished>
     );
   }

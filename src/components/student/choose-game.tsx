@@ -8,8 +8,8 @@ import { FeedbackPanel } from "./feedback-panel";
 import { ToneText } from "./tone-text";
 import { HanziCells } from "@/components/hanzi/hanzi-cells";
 import { AnswerMark, AnswerNote, AnswerOption, answerState } from "./practice/answer-option";
-import { MissedWords } from "./practice/missed-words";
-import { AnswerList, PracticeBody, PracticeEmpty, PracticeFinished, PracticeFrame, firstTrySummary, PracticeHeader, nextLabel } from "./practice/practice-shell";
+import { itemsById, PracticeResults, REINFORCE_TITLE } from "./practice/practice-results";
+import { AnswerList, PracticeBody, PracticeEmpty, PracticeFrame, PracticeHeader, nextLabel } from "./practice/practice-shell";
 import { usePracticeSession } from "./practice/use-practice-session";
 import { PinyinToggle, ReplayButton } from "./practice/word-result";
 import { moveAnswer } from "@/lib/reorder";
@@ -39,7 +39,7 @@ export function ChooseGame({ lesson, signedIn = false }: { lesson: Lesson; signe
 
   const { question } = session;
   if (!question) return <PracticeEmpty reason="Elegir necesita varias palabras con significados distintos para ofrecer opciones. Elige otra fuente." />;
-  if (session.finished) return <PracticeFinished words={session.words} summary={firstTrySummary({ total: session.total, missed: session.firstMisses.length })}><MissedWords misses={session.firstMisses} lesson={lesson} /></PracticeFinished>;
+  if (session.finished) return <PracticeResults {...session.results} rows={session.cards} items={itemsById(lesson)} />;
 
   const { card, options, direction } = question;
   const toMeaning = direction === "hanzi-meaning";
@@ -53,15 +53,16 @@ export function ChooseGame({ lesson, signedIn = false }: { lesson: Lesson; signe
     session.answer(option.id === card.id);
   };
   const next = () => {
-    if (session.next()) setChosen(null);
+    session.next();
+    setChosen(null);
   };
 
   return (
     <PracticeFrame>
-      <PracticeHeader title={lesson.title} index={session.index} count={session.count}>
+      <PracticeHeader title={session.reinforcing ? REINFORCE_TITLE : lesson.title} index={session.index} count={session.count}>
         <PinyinToggle on={showPinyin} onChange={setShowPinyin} />
       </PracticeHeader>
-      <PracticeBody prompt={toMeaning ? "¿Qué significa?" : "¿Cuál es la palabra?"} retry={session.isRetry && !checked}>
+      <PracticeBody prompt={toMeaning ? "¿Qué significa?" : "¿Cuál es la palabra?"}>
         {/* Al responder se compacta (hanzi más chico, pinyin al lado): la oración cabe y la correcta sigue a la vista. */}
         <div className={cn("relative rounded-xl border border-border bg-card px-4 text-center", checked ? "py-4" : "py-6")}>
           <div className="relative">
@@ -115,7 +116,6 @@ export function ChooseGame({ lesson, signedIn = false }: { lesson: Lesson; signe
         <FeedbackPanel
           result={right ? "right" : "wrong"}
           title={right ? "¡Bien!" : "No era esa"}
-          note={right ? undefined : "Esta vuelve al final."}
           actionLabel={nextLabel(session.isLast)}
           onAction={next}
         />
