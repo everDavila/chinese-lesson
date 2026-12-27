@@ -1,0 +1,4820 @@
+{
+  "metadata": {
+    "level": 1,
+    "standard": "hsk-3.0",
+    "format": "BRIEF-GRAMATICA-NIVELES.md (versión HSK 1: ordena, elige, al-reves, traza)",
+    "origin": "ai",
+    "generatedBy": "Claude, 2026-12-27",
+    "reviewed": false,
+    "note": "Borrador. Puntos del temario HSK 3.0 (Gushi, CC BY-SA 4.0) como en el piloto. Solo vocabulario HSK 1. Pinyin con cambio de tono de 一/不. Al alumno solo llega status reviewed."
+  },
+  "points": [
+    {
+      "id": "xiang-yao",
+      "point": "能愿动词“想、要”",
+      "title": "想 / 要 + verbo: querer hacer algo",
+      "explanation": "Los verbos modales 想 y 要 antes de un verbo expresan querer o tener la intención de hacer algo.",
+      "items": [
+        {
+          "id": "xiang-yao-ordena-1",
+          "type": "ordena",
+          "status": "draft",
+          "pieces": [
+            "我",
+            "想",
+            "谢谢",
+            "你"
+          ],
+          "pinyin": [
+            "wǒ",
+            "xiǎng",
+            "xièxie",
+            "nǐ"
+          ],
+          "end": "。",
+          "es": "Quiero darte las gracias.",
+          "why": "想 va antes del verbo: 想 + 谢谢 = «quiero agradecer».",
+          "answers": [
+            [
+              "我",
+              "想",
+              "谢谢",
+              "你"
+            ]
+          ]
+        },
+        {
+          "id": "xiang-yao-ordena-2",
+          "type": "ordena",
+          "status": "draft",
+          "pieces": [
+            "晚上",
+            "我们",
+            "想",
+            "看",
+            "电视"
+          ],
+          "pinyin": [
+            "wǎnshang",
+            "wǒmen",
+            "xiǎng",
+            "kàn",
+            "diànshì"
+          ],
+          "end": "。",
+          "es": "En la noche queremos ver la tele.",
+          "why": "想 va justo antes de 看: primero el «querer», luego lo que quieren hacer.",
+          "answers": [
+            [
+              "晚上",
+              "我们",
+              "想",
+              "看",
+              "电视"
+            ],
+            [
+              "我们",
+              "晚上",
+              "想",
+              "看",
+              "电视"
+            ]
+          ]
+        },
+        {
+          "id": "xiang-yao-ordena-3",
+          "type": "ordena",
+          "status": "draft",
+          "pieces": [
+            "她",
+            "要",
+            "买",
+            "一些",
+            "水果"
+          ],
+          "pinyin": [
+            "tā",
+            "yào",
+            "mǎi",
+            "yìxiē",
+            "shuǐguǒ"
+          ],
+          "end": "。",
+          "es": "Ella quiere comprar algo de fruta.",
+          "why": "要 + verbo: 要 va antes de 买 y dice lo que ella quiere hacer.",
+          "answers": [
+            [
+              "她",
+              "要",
+              "买",
+              "一些",
+              "水果"
+            ]
+          ]
+        },
+        {
+          "id": "xiang-yao-ordena-4",
+          "type": "ordena",
+          "status": "draft",
+          "pieces": [
+            "你们",
+            "谁",
+            "想",
+            "吃",
+            "面条儿"
+          ],
+          "pinyin": [
+            "nǐmen",
+            "shéi",
+            "xiǎng",
+            "chī",
+            "miàntiáor"
+          ],
+          "end": "？",
+          "es": "¿Quién de ustedes quiere comer fideos?",
+          "why": "想 va después de quién (谁) y antes del verbo (吃).",
+          "answers": [
+            [
+              "你们",
+              "谁",
+              "想",
+              "吃",
+              "面条儿"
+            ]
+          ]
+        },
+        {
+          "id": "xiang-yao-elige-1",
+          "type": "elige",
+          "status": "draft",
+          "pieces": [
+            "我",
+            "要",
+            "一",
+            "杯",
+            "牛奶"
+          ],
+          "pinyin": [
+            "wǒ",
+            "yào",
+            "yì",
+            "bēi",
+            "niúnǎi"
+          ],
+          "end": "。",
+          "es": "Quiero un vaso de leche.",
+          "why": "Para pedir una cosa, va 要 + la cosa.",
+          "gap": 1,
+          "wrong": {
+            "piece": "想",
+            "pinyin": "xiǎng",
+            "why": "想 necesita un verbo detrás (想喝); para pedir una cosa directa se dice 要."
+          }
+        },
+        {
+          "id": "xiang-yao-elige-2",
+          "type": "elige",
+          "status": "draft",
+          "pieces": [
+            "我",
+            "想",
+            "开",
+            "出租车"
+          ],
+          "pinyin": [
+            "wǒ",
+            "xiǎng",
+            "kāi",
+            "chūzūchē"
+          ],
+          "end": "。",
+          "es": "Quiero manejar un taxi.",
+          "why": "想 + verbo (开) dice lo que quieres hacer.",
+          "gap": 1,
+          "wrong": {
+            "piece": "很",
+            "pinyin": "hěn",
+            "why": "很 va con adjetivos (很好); para decir que quieres hacer algo va 想 antes del verbo."
+          }
+        },
+        {
+          "id": "xiang-yao-elige-3",
+          "type": "elige",
+          "status": "draft",
+          "pieces": [
+            "你",
+            "要",
+            "几",
+            "本",
+            "书"
+          ],
+          "pinyin": [
+            "nǐ",
+            "yào",
+            "jǐ",
+            "běn",
+            "shū"
+          ],
+          "end": "？",
+          "es": "¿Cuántos libros quieres?",
+          "why": "要 + cosa: aquí no hay verbo, se pide la cosa directa.",
+          "gap": 1,
+          "wrong": {
+            "piece": "想",
+            "pinyin": "xiǎng",
+            "why": "Sin verbo detrás, 想 no sirve para pedir; con una cosa directa va 要."
+          }
+        },
+        {
+          "id": "xiang-yao-elige-4",
+          "type": "elige",
+          "status": "draft",
+          "pieces": [
+            "我",
+            "想",
+            "给",
+            "妈妈",
+            "打电话"
+          ],
+          "pinyin": [
+            "wǒ",
+            "xiǎng",
+            "gěi",
+            "māma",
+            "dǎ diànhuà"
+          ],
+          "end": "。",
+          "es": "Quiero llamar a mi mamá.",
+          "why": "想 va antes de lo que quieres hacer (给妈妈打电话).",
+          "gap": 1,
+          "wrong": {
+            "piece": "太",
+            "pinyin": "tài",
+            "why": "太 va con adjetivos (太大了); antes de un verbo, para decir que quieres, va 想."
+          }
+        },
+        {
+          "id": "xiang-yao-al-reves-1",
+          "type": "al-reves",
+          "status": "draft",
+          "pieces": [
+            "下课",
+            "后",
+            "你",
+            "想",
+            "做",
+            "什么"
+          ],
+          "pinyin": [
+            "xiàkè",
+            "hòu",
+            "nǐ",
+            "xiǎng",
+            "zuò",
+            "shénme"
+          ],
+          "end": "？",
+          "es": "¿Qué quieres hacer después de clase?",
+          "why": "想 + 做 pregunta qué quieres hacer, no qué hiciste.",
+          "options": [
+            {
+              "es": "¿Qué quieres hacer después de clase?",
+              "ok": true
+            },
+            {
+              "es": "¿Qué hiciste después de clase?",
+              "why": "想 es querer hacer algo; no habla de lo que ya hiciste."
+            },
+            {
+              "es": "¿Qué no quieres hacer después de clase?",
+              "why": "No hay 不: la pregunta es qué quieres, no qué no quieres."
+            }
+          ]
+        },
+        {
+          "id": "xiang-yao-al-reves-2",
+          "type": "al-reves",
+          "status": "draft",
+          "pieces": [
+            "我",
+            "还",
+            "想",
+            "问",
+            "一",
+            "个",
+            "问题"
+          ],
+          "pinyin": [
+            "wǒ",
+            "hái",
+            "xiǎng",
+            "wèn",
+            "yí",
+            "gè",
+            "wèntí"
+          ],
+          "end": "。",
+          "es": "Quiero hacer otra pregunta.",
+          "why": "想 + 问: quieres preguntar; todavía no lo hiciste.",
+          "options": [
+            {
+              "es": "Quiero hacer otra pregunta.",
+              "ok": true
+            },
+            {
+              "es": "Hice otra pregunta.",
+              "why": "想 dice que quieres preguntar; no dice que ya preguntaste."
+            },
+            {
+              "es": "No quiero hacer otra pregunta.",
+              "why": "No hay 不 antes de 想: sí quieres preguntar."
+            }
+          ]
+        },
+        {
+          "id": "xiang-yao-traza-1",
+          "type": "traza",
+          "status": "draft",
+          "pieces": [
+            "我",
+            "想",
+            "去",
+            "中国"
+          ],
+          "pinyin": [
+            "wǒ",
+            "xiǎng",
+            "qù",
+            "Zhōngguó"
+          ],
+          "end": "。",
+          "es": "Quiero ir a China.",
+          "why": "想 va justo antes del verbo: 想 + 去 = «quiero ir».",
+          "gap": 1,
+          "hint": "querer hacer algo"
+        },
+        {
+          "id": "xiang-yao-traza-2",
+          "type": "traza",
+          "status": "draft",
+          "pieces": [
+            "我",
+            "想",
+            "吃",
+            "米饭"
+          ],
+          "pinyin": [
+            "wǒ",
+            "xiǎng",
+            "chī",
+            "mǐfàn"
+          ],
+          "end": "。",
+          "es": "Quiero comer arroz.",
+          "why": "想 + verbo: primero el «querer», luego lo que quieres hacer.",
+          "gap": 1,
+          "hint": "querer hacer algo"
+        }
+      ]
+    },
+    {
+      "id": "hen-adjetivo",
+      "point": "程度副词“很、太、非常、真、有点儿”",
+      "title": "很 + adjetivo: el adjetivo no lleva 是",
+      "explanation": "Los adverbios de grado van antes de los adjetivos; un predicado adjetivo a secas suele llevar 很.",
+      "items": [
+        {
+          "id": "hen-adjetivo-ordena-1",
+          "type": "ordena",
+          "status": "draft",
+          "pieces": [
+            "中国",
+            "菜",
+            "很",
+            "好吃"
+          ],
+          "pinyin": [
+            "Zhōngguó",
+            "cài",
+            "hěn",
+            "hǎochī"
+          ],
+          "end": "。",
+          "es": "La comida china es muy rica.",
+          "why": "好吃 es adjetivo: va con 很 y sin 是.",
+          "answers": [
+            [
+              "中国",
+              "菜",
+              "很",
+              "好吃"
+            ]
+          ]
+        },
+        {
+          "id": "hen-adjetivo-ordena-2",
+          "type": "ordena",
+          "status": "draft",
+          "pieces": [
+            "这个",
+            "房间",
+            "有点儿",
+            "热"
+          ],
+          "pinyin": [
+            "zhège",
+            "fángjiān",
+            "yǒudiǎnr",
+            "rè"
+          ],
+          "end": "。",
+          "es": "En este cuarto hace un poco de calor.",
+          "why": "有点儿 va antes del adjetivo (热) y suena a queja.",
+          "answers": [
+            [
+              "这个",
+              "房间",
+              "有点儿",
+              "热"
+            ]
+          ]
+        },
+        {
+          "id": "hen-adjetivo-ordena-3",
+          "type": "ordena",
+          "status": "draft",
+          "pieces": [
+            "那",
+            "本",
+            "书",
+            "非常",
+            "好看"
+          ],
+          "pinyin": [
+            "nà",
+            "běn",
+            "shū",
+            "fēicháng",
+            "hǎokàn"
+          ],
+          "end": "。",
+          "es": "Ese libro es muy bueno.",
+          "why": "非常 va antes del adjetivo 好看, sin 是.",
+          "answers": [
+            [
+              "那",
+              "本",
+              "书",
+              "非常",
+              "好看"
+            ]
+          ]
+        },
+        {
+          "id": "hen-adjetivo-ordena-4",
+          "type": "ordena",
+          "status": "draft",
+          "pieces": [
+            "今天",
+            "课",
+            "很",
+            "多"
+          ],
+          "pinyin": [
+            "jīntiān",
+            "kè",
+            "hěn",
+            "duō"
+          ],
+          "end": "。",
+          "es": "Hoy hay muchas clases.",
+          "why": "多 funciona como adjetivo: va con 很 antes.",
+          "answers": [
+            [
+              "今天",
+              "课",
+              "很",
+              "多"
+            ]
+          ]
+        },
+        {
+          "id": "hen-adjetivo-ordena-5",
+          "type": "ordena",
+          "status": "draft",
+          "pieces": [
+            "这里",
+            "人",
+            "很",
+            "少"
+          ],
+          "pinyin": [
+            "zhèlǐ",
+            "rén",
+            "hěn",
+            "shǎo"
+          ],
+          "end": "。",
+          "es": "Aquí hay poca gente.",
+          "why": "Con adjetivo (少) no va 是: 很 + adjetivo.",
+          "answers": [
+            [
+              "这里",
+              "人",
+              "很",
+              "少"
+            ]
+          ]
+        },
+        {
+          "id": "hen-adjetivo-elige-1",
+          "type": "elige",
+          "status": "draft",
+          "pieces": [
+            "那个",
+            "超市",
+            "很",
+            "便宜"
+          ],
+          "pinyin": [
+            "nàge",
+            "chāoshì",
+            "hěn",
+            "piányi"
+          ],
+          "end": "。",
+          "es": "Ese súper es muy barato.",
+          "why": "便宜 es adjetivo: va con 很.",
+          "gap": 2,
+          "wrong": {
+            "piece": "是",
+            "pinyin": "shì",
+            "why": "便宜 es adjetivo: no lleva 是, lleva 很."
+          }
+        },
+        {
+          "id": "hen-adjetivo-elige-2",
+          "type": "elige",
+          "status": "draft",
+          "pieces": [
+            "这个",
+            "桌子",
+            "有点儿",
+            "小"
+          ],
+          "pinyin": [
+            "zhège",
+            "zhuōzi",
+            "yǒudiǎnr",
+            "xiǎo"
+          ],
+          "end": "。",
+          "es": "Esta mesa es un poco chica.",
+          "why": "有点儿 va antes del adjetivo (小).",
+          "gap": 2,
+          "wrong": {
+            "piece": "一点儿",
+            "pinyin": "yìdiǎnr",
+            "why": "一点儿 va después del adjetivo o del verbo; antes del adjetivo va 有点儿."
+          }
+        },
+        {
+          "id": "hen-adjetivo-elige-3",
+          "type": "elige",
+          "status": "draft",
+          "pieces": [
+            "你",
+            "的",
+            "狗",
+            "真",
+            "大"
+          ],
+          "pinyin": [
+            "nǐ",
+            "de",
+            "gǒu",
+            "zhēn",
+            "dà"
+          ],
+          "end": "！",
+          "es": "¡Tu perro es muy grande!",
+          "why": "真 + adjetivo: «¡qué…!», sin 是.",
+          "gap": 3,
+          "wrong": {
+            "piece": "是",
+            "pinyin": "shì",
+            "why": "大 es adjetivo: no lleva 是; aquí va 真 (¡qué grande!)."
+          }
+        },
+        {
+          "id": "hen-adjetivo-elige-4",
+          "type": "elige",
+          "status": "draft",
+          "pieces": [
+            "我",
+            "现在",
+            "有点儿",
+            "忙"
+          ],
+          "pinyin": [
+            "wǒ",
+            "xiànzài",
+            "yǒudiǎnr",
+            "máng"
+          ],
+          "end": "。",
+          "es": "Ahora estoy un poco ocupado.",
+          "why": "有点儿 va antes de 忙.",
+          "gap": 2,
+          "wrong": {
+            "piece": "一点儿",
+            "pinyin": "yìdiǎnr",
+            "why": "一点儿 no va antes del adjetivo; para «un poco ocupado» va 有点儿忙."
+          }
+        },
+        {
+          "id": "hen-adjetivo-al-reves-1",
+          "type": "al-reves",
+          "status": "draft",
+          "pieces": [
+            "七",
+            "十",
+            "元",
+            "太",
+            "贵",
+            "了"
+          ],
+          "pinyin": [
+            "qī",
+            "shí",
+            "yuán",
+            "tài",
+            "guì",
+            "le"
+          ],
+          "end": "！",
+          "es": "¡Setenta yuanes es demasiado caro!",
+          "why": "太…了 dice «demasiado».",
+          "options": [
+            {
+              "es": "¡Setenta yuanes es demasiado caro!",
+              "ok": true
+            },
+            {
+              "es": "Setenta yuanes es un poco caro.",
+              "why": "«Un poco» sería 有点儿贵; 太…了 es demasiado."
+            },
+            {
+              "es": "Setenta yuanes no es caro.",
+              "why": "No hay 不: sí es caro, y mucho."
+            }
+          ]
+        },
+        {
+          "id": "hen-adjetivo-al-reves-2",
+          "type": "al-reves",
+          "status": "draft",
+          "pieces": [
+            "今天",
+            "天气",
+            "有点儿",
+            "冷"
+          ],
+          "pinyin": [
+            "jīntiān",
+            "tiānqì",
+            "yǒudiǎnr",
+            "lěng"
+          ],
+          "end": "。",
+          "es": "Hoy hace un poco de frío.",
+          "why": "有点儿 + adjetivo: «un poco», con tono de queja.",
+          "options": [
+            {
+              "es": "Hoy hace un poco de frío.",
+              "ok": true
+            },
+            {
+              "es": "Hoy hace mucho frío.",
+              "why": "«Mucho» sería 很冷; 有点儿 es solo un poco."
+            },
+            {
+              "es": "Hoy no hace frío.",
+              "why": "No hay 不: sí hace frío, un poco."
+            }
+          ]
+        },
+        {
+          "id": "hen-adjetivo-traza-1",
+          "type": "traza",
+          "status": "draft",
+          "pieces": [
+            "我",
+            "的",
+            "老师",
+            "很",
+            "好"
+          ],
+          "pinyin": [
+            "wǒ",
+            "de",
+            "lǎoshī",
+            "hěn",
+            "hǎo"
+          ],
+          "end": "。",
+          "es": "Mi maestra es muy buena.",
+          "why": "Con un adjetivo no va 是: se dice 很 + adjetivo.",
+          "gap": 3,
+          "hint": "el adjetivo no lleva 是"
+        },
+        {
+          "id": "hen-adjetivo-traza-2",
+          "type": "traza",
+          "status": "draft",
+          "pieces": [
+            "这个",
+            "苹果",
+            "很",
+            "大"
+          ],
+          "pinyin": [
+            "zhège",
+            "píngguǒ",
+            "hěn",
+            "dà"
+          ],
+          "end": "。",
+          "es": "Esta manzana es muy grande.",
+          "why": "大 es adjetivo: va con 很, no con 是.",
+          "gap": 2,
+          "hint": "el adjetivo no lleva 是"
+        }
+      ]
+    },
+    {
+      "id": "dou",
+      "point": "范围副词“都”",
+      "title": "都: todos, los dos",
+      "explanation": "El adverbio 都 antes del verbo significa \"todos / ambos\" y abarca todo lo mencionado antes.",
+      "items": [
+        {
+          "id": "dou-ordena-1",
+          "type": "ordena",
+          "status": "draft",
+          "pieces": [
+            "她们",
+            "也",
+            "都",
+            "是",
+            "大学生"
+          ],
+          "pinyin": [
+            "tāmen",
+            "yě",
+            "dōu",
+            "shì",
+            "dàxuéshēng"
+          ],
+          "end": "。",
+          "es": "Ellas también son todas universitarias.",
+          "why": "都 va después de quiénes (她们) y antes del verbo; 也 va antes de 都.",
+          "answers": [
+            [
+              "她们",
+              "也",
+              "都",
+              "是",
+              "大学生"
+            ]
+          ]
+        },
+        {
+          "id": "dou-ordena-2",
+          "type": "ordena",
+          "status": "draft",
+          "pieces": [
+            "我们",
+            "都",
+            "爱",
+            "唱",
+            "歌"
+          ],
+          "pinyin": [
+            "wǒmen",
+            "dōu",
+            "ài",
+            "chàng",
+            "gē"
+          ],
+          "end": "。",
+          "es": "A todos nos encanta cantar.",
+          "why": "都 abarca a 我们 y va antes del verbo 爱.",
+          "answers": [
+            [
+              "我们",
+              "都",
+              "爱",
+              "唱",
+              "歌"
+            ]
+          ]
+        },
+        {
+          "id": "dou-ordena-3",
+          "type": "ordena",
+          "status": "draft",
+          "pieces": [
+            "同学",
+            "们",
+            "今天",
+            "都",
+            "来",
+            "了"
+          ],
+          "pinyin": [
+            "tóngxué",
+            "men",
+            "jīntiān",
+            "dōu",
+            "lái",
+            "le"
+          ],
+          "end": "。",
+          "es": "Hoy vinieron todos los compañeros.",
+          "why": "都 va justo antes del verbo (来), después de quiénes y cuándo.",
+          "answers": [
+            [
+              "同学",
+              "们",
+              "今天",
+              "都",
+              "来",
+              "了"
+            ],
+            [
+              "今天",
+              "同学",
+              "们",
+              "都",
+              "来",
+              "了"
+            ]
+          ]
+        },
+        {
+          "id": "dou-ordena-4",
+          "type": "ordena",
+          "status": "draft",
+          "pieces": [
+            "星期日",
+            "我们",
+            "都",
+            "不",
+            "上课"
+          ],
+          "pinyin": [
+            "xīngqīrì",
+            "wǒmen",
+            "dōu",
+            "bú",
+            "shàngkè"
+          ],
+          "end": "。",
+          "es": "El domingo ninguno de nosotros tiene clase.",
+          "why": "都不 = ninguno: 都 va antes de 不.",
+          "answers": [
+            [
+              "星期日",
+              "我们",
+              "都",
+              "不",
+              "上课"
+            ],
+            [
+              "我们",
+              "星期日",
+              "都",
+              "不",
+              "上课"
+            ]
+          ]
+        },
+        {
+          "id": "dou-ordena-5",
+          "type": "ordena",
+          "status": "draft",
+          "pieces": [
+            "那些",
+            "学生",
+            "都",
+            "是",
+            "中国",
+            "人"
+          ],
+          "pinyin": [
+            "nàxiē",
+            "xuésheng",
+            "dōu",
+            "shì",
+            "Zhōngguó",
+            "rén"
+          ],
+          "end": "。",
+          "es": "Todos esos estudiantes son chinos.",
+          "why": "都 va después de los que son varios (那些学生) y antes del verbo.",
+          "answers": [
+            [
+              "那些",
+              "学生",
+              "都",
+              "是",
+              "中国",
+              "人"
+            ]
+          ]
+        },
+        {
+          "id": "dou-elige-1",
+          "type": "elige",
+          "status": "draft",
+          "pieces": [
+            "他们",
+            "都",
+            "是",
+            "医生"
+          ],
+          "pinyin": [
+            "tāmen",
+            "dōu",
+            "shì",
+            "yīshēng"
+          ],
+          "end": "。",
+          "es": "Todos ellos son médicos.",
+          "why": "都 resume a varias personas (他们).",
+          "gap": 0,
+          "wrong": {
+            "piece": "他",
+            "pinyin": "tā",
+            "why": "都 necesita a varios antes; 他 es una sola persona, por eso va 他们."
+          }
+        },
+        {
+          "id": "dou-elige-2",
+          "type": "elige",
+          "status": "draft",
+          "pieces": [
+            "这些",
+            "东西",
+            "都",
+            "是",
+            "她",
+            "的"
+          ],
+          "pinyin": [
+            "zhèxiē",
+            "dōngxi",
+            "dōu",
+            "shì",
+            "tā",
+            "de"
+          ],
+          "end": "。",
+          "es": "Todas estas cosas son de ella.",
+          "why": "都 abarca varias cosas (这些东西).",
+          "gap": 0,
+          "wrong": {
+            "piece": "这个",
+            "pinyin": "zhège",
+            "why": "都 abarca varias cosas; con 这个 (una sola) no va, con 这些 sí."
+          }
+        },
+        {
+          "id": "dou-elige-3",
+          "type": "elige",
+          "status": "draft",
+          "pieces": [
+            "男",
+            "同学",
+            "都",
+            "会",
+            "说",
+            "中文"
+          ],
+          "pinyin": [
+            "nán",
+            "tóngxué",
+            "dōu",
+            "huì",
+            "shuō",
+            "Zhōngwén"
+          ],
+          "end": "。",
+          "es": "Todos los compañeros hombres hablan chino.",
+          "why": "都 va antes del verbo y abarca a todos los compañeros.",
+          "gap": 2,
+          "wrong": {
+            "piece": "多",
+            "pinyin": "duō",
+            "why": "多 (duō) es «mucho»; el que significa «todos» es 都 (dōu)."
+          }
+        },
+        {
+          "id": "dou-elige-4",
+          "type": "elige",
+          "status": "draft",
+          "pieces": [
+            "你们",
+            "都",
+            "叫",
+            "什么",
+            "名字"
+          ],
+          "pinyin": [
+            "nǐmen",
+            "dōu",
+            "jiào",
+            "shénme",
+            "míngzi"
+          ],
+          "end": "？",
+          "es": "¿Cómo se llaman ustedes?",
+          "why": "都 pregunta a todos (你们) a la vez.",
+          "gap": 0,
+          "wrong": {
+            "piece": "你",
+            "pinyin": "nǐ",
+            "why": "都 abarca a varios; con 你 (una sola persona) no va, con 你们 sí."
+          }
+        },
+        {
+          "id": "dou-al-reves-1",
+          "type": "al-reves",
+          "status": "draft",
+          "pieces": [
+            "我们",
+            "都",
+            "不",
+            "是",
+            "中学生"
+          ],
+          "pinyin": [
+            "wǒmen",
+            "dōu",
+            "bú",
+            "shì",
+            "zhōngxuéshēng"
+          ],
+          "end": "。",
+          "es": "Ninguno de nosotros es estudiante de secundaria.",
+          "why": "都不是 = ninguno lo es.",
+          "options": [
+            {
+              "es": "Ninguno de nosotros es estudiante de secundaria.",
+              "ok": true
+            },
+            {
+              "es": "No todos somos estudiantes de secundaria.",
+              "why": "Eso sería 不都是; 都不是 quiere decir que ninguno lo es."
+            },
+            {
+              "es": "Todos somos estudiantes de secundaria.",
+              "why": "Hay 不: la frase niega."
+            }
+          ]
+        },
+        {
+          "id": "dou-al-reves-2",
+          "type": "al-reves",
+          "status": "draft",
+          "pieces": [
+            "他们",
+            "两",
+            "个",
+            "都",
+            "五",
+            "岁"
+          ],
+          "pinyin": [
+            "tāmen",
+            "liǎng",
+            "gè",
+            "dōu",
+            "wǔ",
+            "suì"
+          ],
+          "end": "。",
+          "es": "Los dos tienen cinco años.",
+          "why": "都 dice que cada uno de los dos tiene cinco años.",
+          "options": [
+            {
+              "es": "Los dos tienen cinco años.",
+              "ok": true
+            },
+            {
+              "es": "Uno de los dos tiene cinco años.",
+              "why": "都 abarca a los dos, no a uno."
+            },
+            {
+              "es": "Entre los dos tienen cinco años.",
+              "why": "都 no suma: dice que cada uno tiene cinco."
+            }
+          ]
+        },
+        {
+          "id": "dou-traza-1",
+          "type": "traza",
+          "status": "draft",
+          "pieces": [
+            "我们",
+            "都",
+            "是",
+            "朋友"
+          ],
+          "pinyin": [
+            "wǒmen",
+            "dōu",
+            "shì",
+            "péngyou"
+          ],
+          "end": "。",
+          "es": "Todos somos amigos.",
+          "why": "都 va después de quiénes (我们) y antes del verbo (是).",
+          "gap": 1,
+          "hint": "todos"
+        },
+        {
+          "id": "dou-traza-2",
+          "type": "traza",
+          "status": "draft",
+          "pieces": [
+            "我",
+            "爸爸",
+            "妈妈",
+            "都",
+            "是",
+            "老师"
+          ],
+          "pinyin": [
+            "wǒ",
+            "bàba",
+            "māma",
+            "dōu",
+            "shì",
+            "lǎoshī"
+          ],
+          "end": "。",
+          "es": "Mi papá y mi mamá son maestros (los dos).",
+          "why": "都 resume a los dos (爸爸妈妈) y va antes del verbo.",
+          "gap": 3,
+          "hint": "los dos"
+        }
+      ]
+    },
+    {
+      "id": "zai-lugar",
+      "point": "介词“在”（引出时间、处所）",
+      "title": "在 + lugar + verbo",
+      "explanation": "La preposición 在 introduce el lugar o el momento de una acción, antes del verbo.",
+      "items": [
+        {
+          "id": "zai-lugar-ordena-1",
+          "type": "ordena",
+          "status": "draft",
+          "pieces": [
+            "她",
+            "在",
+            "店",
+            "里",
+            "买",
+            "东西"
+          ],
+          "pinyin": [
+            "tā",
+            "zài",
+            "diàn",
+            "lǐ",
+            "mǎi",
+            "dōngxi"
+          ],
+          "end": "。",
+          "es": "Ella compra cosas en la tienda.",
+          "why": "在 + lugar (店里) va antes del verbo (买).",
+          "answers": [
+            [
+              "她",
+              "在",
+              "店",
+              "里",
+              "买",
+              "东西"
+            ]
+          ]
+        },
+        {
+          "id": "zai-lugar-ordena-2",
+          "type": "ordena",
+          "status": "draft",
+          "pieces": [
+            "小朋友",
+            "们",
+            "在",
+            "那里",
+            "玩"
+          ],
+          "pinyin": [
+            "xiǎopéngyou",
+            "men",
+            "zài",
+            "nàlǐ",
+            "wán"
+          ],
+          "end": "。",
+          "es": "Los niños juegan allá.",
+          "why": "Primero dónde (在那里), luego qué hacen (玩).",
+          "answers": [
+            [
+              "小朋友",
+              "们",
+              "在",
+              "那里",
+              "玩"
+            ]
+          ]
+        },
+        {
+          "id": "zai-lugar-ordena-3",
+          "type": "ordena",
+          "status": "draft",
+          "pieces": [
+            "请问",
+            "你",
+            "在",
+            "哪里",
+            "工作"
+          ],
+          "pinyin": [
+            "qǐngwèn",
+            "nǐ",
+            "zài",
+            "nǎlǐ",
+            "gōngzuò"
+          ],
+          "end": "？",
+          "es": "Disculpa, ¿dónde trabajas?",
+          "why": "Para preguntar dónde: 在哪里 va antes del verbo.",
+          "answers": [
+            [
+              "请问",
+              "你",
+              "在",
+              "哪里",
+              "工作"
+            ]
+          ]
+        },
+        {
+          "id": "zai-lugar-ordena-4",
+          "type": "ordena",
+          "status": "draft",
+          "pieces": [
+            "我们",
+            "能",
+            "在",
+            "这儿",
+            "坐",
+            "吗"
+          ],
+          "pinyin": [
+            "wǒmen",
+            "néng",
+            "zài",
+            "zhèr",
+            "zuò",
+            "ma"
+          ],
+          "end": "？",
+          "es": "¿Podemos sentarnos aquí?",
+          "why": "在这儿 va antes del verbo 坐; 能 va antes de 在.",
+          "answers": [
+            [
+              "我们",
+              "能",
+              "在",
+              "这儿",
+              "坐",
+              "吗"
+            ]
+          ]
+        },
+        {
+          "id": "zai-lugar-elige-1",
+          "type": "elige",
+          "status": "draft",
+          "pieces": [
+            "我们",
+            "上午",
+            "在",
+            "这边",
+            "见",
+            "吧"
+          ],
+          "pinyin": [
+            "wǒmen",
+            "shàngwǔ",
+            "zài",
+            "zhèbiān",
+            "jiàn",
+            "ba"
+          ],
+          "end": "。",
+          "es": "Veámonos aquí en la mañana.",
+          "why": "在 + lugar (这边) va antes del verbo 见.",
+          "gap": 2,
+          "wrong": {
+            "piece": "是",
+            "pinyin": "shì",
+            "why": "«Estar en» no es 是: para decir dónde pasa algo va 在."
+          }
+        },
+        {
+          "id": "zai-lugar-elige-2",
+          "type": "elige",
+          "status": "draft",
+          "pieces": [
+            "我",
+            "妹妹",
+            "在",
+            "中学",
+            "读书"
+          ],
+          "pinyin": [
+            "wǒ",
+            "mèimei",
+            "zài",
+            "zhōngxué",
+            "dúshū"
+          ],
+          "end": "。",
+          "es": "Mi hermana menor estudia en la secundaria.",
+          "why": "在 + lugar (中学) va antes del verbo (读书).",
+          "gap": 2,
+          "wrong": {
+            "piece": "有",
+            "pinyin": "yǒu",
+            "why": "有 es tener; para decir dónde pasa la acción va 在."
+          }
+        },
+        {
+          "id": "zai-lugar-elige-3",
+          "type": "elige",
+          "status": "draft",
+          "pieces": [
+            "你们",
+            "在",
+            "哪儿",
+            "吃",
+            "早饭"
+          ],
+          "pinyin": [
+            "nǐmen",
+            "zài",
+            "nǎr",
+            "chī",
+            "zǎofàn"
+          ],
+          "end": "？",
+          "es": "¿Dónde desayunan ustedes?",
+          "why": "Después de 在 va un lugar; para preguntarlo se usa 哪儿.",
+          "gap": 2,
+          "wrong": {
+            "piece": "什么",
+            "pinyin": "shénme",
+            "why": "Después de 在 va un lugar: para preguntar dónde se usa 哪儿, no 什么."
+          }
+        },
+        {
+          "id": "zai-lugar-elige-4",
+          "type": "elige",
+          "status": "draft",
+          "pieces": [
+            "我们",
+            "在",
+            "课",
+            "上",
+            "学",
+            "汉字"
+          ],
+          "pinyin": [
+            "wǒmen",
+            "zài",
+            "kè",
+            "shàng",
+            "xué",
+            "Hànzì"
+          ],
+          "end": "。",
+          "es": "En clase aprendemos caracteres chinos.",
+          "why": "在课上 dice dónde aprenden, antes del verbo 学.",
+          "gap": 1,
+          "wrong": {
+            "piece": "是",
+            "pinyin": "shì",
+            "why": "«Estar en» no se dice con 是: el lugar de la acción va con 在."
+          }
+        },
+        {
+          "id": "zai-lugar-elige-5",
+          "type": "elige",
+          "status": "draft",
+          "pieces": [
+            "我们",
+            "在",
+            "小学",
+            "前",
+            "边",
+            "见",
+            "吧"
+          ],
+          "pinyin": [
+            "wǒmen",
+            "zài",
+            "xiǎoxué",
+            "qián",
+            "bian",
+            "jiàn",
+            "ba"
+          ],
+          "end": "。",
+          "gap": 1,
+          "es": "Veámonos enfrente de la primaria.",
+          "why": "在 + lugar va antes del verbo: dice dónde pasa la acción.",
+          "wrong": {
+            "piece": "是",
+            "pinyin": "shì",
+            "why": "是 une dos cosas («A es B»); para decir dónde se hace algo se usa 在 + lugar."
+          }
+        },
+        {
+          "id": "zai-lugar-al-reves-1",
+          "type": "al-reves",
+          "status": "draft",
+          "pieces": [
+            "小学生",
+            "在",
+            "学校",
+            "吃",
+            "午饭"
+          ],
+          "pinyin": [
+            "xiǎoxuéshēng",
+            "zài",
+            "xuéxiào",
+            "chī",
+            "wǔfàn"
+          ],
+          "end": "。",
+          "es": "Los niños de primaria almuerzan en la escuela.",
+          "why": "在学校 dice dónde comen.",
+          "options": [
+            {
+              "es": "Los niños de primaria almuerzan en la escuela.",
+              "ok": true
+            },
+            {
+              "es": "Los niños de primaria están en la escuela.",
+              "why": "Falta 吃午饭: aquí 在学校 dice dónde almuerzan."
+            },
+            {
+              "es": "Los niños de primaria van a la escuela a almorzar.",
+              "why": "«Ir» sería 去学校; 在 dice dónde están, no a dónde van."
+            }
+          ]
+        },
+        {
+          "id": "zai-lugar-al-reves-2",
+          "type": "al-reves",
+          "status": "draft",
+          "pieces": [
+            "我",
+            "女朋友",
+            "在",
+            "家",
+            "休息"
+          ],
+          "pinyin": [
+            "wǒ",
+            "nǚpéngyou",
+            "zài",
+            "jiā",
+            "xiūxi"
+          ],
+          "end": "。",
+          "es": "Mi novia descansa en casa.",
+          "why": "在家 va antes de 休息: dice dónde descansa.",
+          "options": [
+            {
+              "es": "Mi novia descansa en casa.",
+              "ok": true
+            },
+            {
+              "es": "Mi novia está en casa.",
+              "why": "Falta 休息: 在家 va con lo que hace ahí."
+            },
+            {
+              "es": "Mi novia va a casa a descansar.",
+              "why": "«Ir a casa» sería 回家; 在家 dice dónde está."
+            }
+          ]
+        },
+        {
+          "id": "zai-lugar-traza-1",
+          "type": "traza",
+          "status": "draft",
+          "pieces": [
+            "我",
+            "在",
+            "家",
+            "学习",
+            "中文"
+          ],
+          "pinyin": [
+            "wǒ",
+            "zài",
+            "jiā",
+            "xuéxí",
+            "Zhōngwén"
+          ],
+          "end": "。",
+          "es": "Estudio chino en casa.",
+          "why": "在 + lugar va antes del verbo: primero dónde, luego qué haces.",
+          "gap": 1,
+          "hint": "dónde pasa la acción"
+        },
+        {
+          "id": "zai-lugar-traza-2",
+          "type": "traza",
+          "status": "draft",
+          "pieces": [
+            "我",
+            "爸爸",
+            "在",
+            "医院",
+            "工作"
+          ],
+          "pinyin": [
+            "wǒ",
+            "bàba",
+            "zài",
+            "yīyuàn",
+            "gōngzuò"
+          ],
+          "end": "。",
+          "es": "Mi papá trabaja en el hospital.",
+          "why": "在医院 (en el hospital) va antes de 工作 (trabajar).",
+          "gap": 2,
+          "hint": "dónde pasa la acción"
+        }
+      ]
+    },
+    {
+      "id": "mei",
+      "point": "否定副词“没（有）”",
+      "title": "没 (有): lo que no pasó",
+      "explanation": "没(有) niega la posesión y las acciones completadas: \"no tener / no hizo\".",
+      "items": [
+        {
+          "id": "mei-ordena-1",
+          "type": "ordena",
+          "status": "draft",
+          "pieces": [
+            "他",
+            "没",
+            "听",
+            "老师",
+            "说话"
+          ],
+          "pinyin": [
+            "tā",
+            "méi",
+            "tīng",
+            "lǎoshī",
+            "shuōhuà"
+          ],
+          "end": "。",
+          "es": "Él no escuchó lo que dijo el maestro.",
+          "why": "没 va antes del verbo: dice que lo de escuchar no pasó.",
+          "answers": [
+            [
+              "他",
+              "没",
+              "听",
+              "老师",
+              "说话"
+            ]
+          ]
+        },
+        {
+          "id": "mei-ordena-2",
+          "type": "ordena",
+          "status": "draft",
+          "pieces": [
+            "他们",
+            "没",
+            "看见",
+            "那",
+            "只",
+            "猫"
+          ],
+          "pinyin": [
+            "tāmen",
+            "méi",
+            "kànjiàn",
+            "nà",
+            "zhī",
+            "māo"
+          ],
+          "end": "。",
+          "es": "Ellos no vieron al gato.",
+          "why": "No lo vieron = no pasó: 没 + verbo.",
+          "answers": [
+            [
+              "他们",
+              "没",
+              "看见",
+              "那",
+              "只",
+              "猫"
+            ]
+          ]
+        },
+        {
+          "id": "mei-ordena-3",
+          "type": "ordena",
+          "status": "draft",
+          "pieces": [
+            "我",
+            "哪儿",
+            "都",
+            "没",
+            "去"
+          ],
+          "pinyin": [
+            "wǒ",
+            "nǎr",
+            "dōu",
+            "méi",
+            "qù"
+          ],
+          "end": "。",
+          "es": "No fui a ningún lado.",
+          "why": "哪儿都 + 没 + verbo: «a ningún lado» en algo que ya pasó.",
+          "answers": [
+            [
+              "我",
+              "哪儿",
+              "都",
+              "没",
+              "去"
+            ]
+          ]
+        },
+        {
+          "id": "mei-ordena-4",
+          "type": "ordena",
+          "status": "draft",
+          "pieces": [
+            "我",
+            "没有",
+            "多少",
+            "钱"
+          ],
+          "pinyin": [
+            "wǒ",
+            "méiyǒu",
+            "duōshao",
+            "qián"
+          ],
+          "end": "。",
+          "es": "No tengo mucho dinero.",
+          "why": "有 «tener» se niega con 没: 没有钱 es «no tener dinero».",
+          "answers": [
+            [
+              "我",
+              "没有",
+              "多少",
+              "钱"
+            ]
+          ]
+        },
+        {
+          "id": "mei-elige-1",
+          "type": "elige",
+          "status": "draft",
+          "pieces": [
+            "昨天",
+            "下午",
+            "没",
+            "下雨"
+          ],
+          "pinyin": [
+            "zuótiān",
+            "xiàwǔ",
+            "méi",
+            "xiàyǔ"
+          ],
+          "end": "。",
+          "es": "Ayer en la tarde no llovió.",
+          "why": "Ayer ya pasó: que no llovió se dice con 没.",
+          "gap": 2,
+          "wrong": {
+            "piece": "不",
+            "pinyin": "bú",
+            "why": "La tarde de ayer ya pasó: lo que no pasó se niega con 没, no con 不."
+          }
+        },
+        {
+          "id": "mei-elige-2",
+          "type": "elige",
+          "status": "draft",
+          "pieces": [
+            "我",
+            "没有",
+            "你",
+            "的",
+            "电话"
+          ],
+          "pinyin": [
+            "wǒ",
+            "méiyǒu",
+            "nǐ",
+            "de",
+            "diànhuà"
+          ],
+          "end": "。",
+          "es": "No tengo tu número de teléfono.",
+          "why": "No tener = 没有; 有 nunca se niega con 不.",
+          "gap": 1,
+          "wrong": {
+            "piece": "不",
+            "pinyin": "bù",
+            "why": "有 nunca se niega con 不: «no tener» es siempre 没有."
+          }
+        },
+        {
+          "id": "mei-elige-3",
+          "type": "elige",
+          "status": "draft",
+          "pieces": [
+            "医院",
+            "后",
+            "边",
+            "没有",
+            "书店"
+          ],
+          "pinyin": [
+            "yīyuàn",
+            "hòu",
+            "bian",
+            "méiyǒu",
+            "shūdiàn"
+          ],
+          "end": "。",
+          "es": "Detrás del hospital no hay ninguna librería.",
+          "why": "«No hay» se dice con 没有.",
+          "gap": 3,
+          "wrong": {
+            "piece": "不",
+            "pinyin": "bù",
+            "why": "«Hay» es 有, y 有 solo se niega con 没: 没有书店."
+          }
+        },
+        {
+          "id": "mei-elige-4",
+          "type": "elige",
+          "status": "draft",
+          "pieces": [
+            "公司",
+            "里",
+            "没有",
+            "人"
+          ],
+          "pinyin": [
+            "gōngsī",
+            "li",
+            "méiyǒu",
+            "rén"
+          ],
+          "end": "。",
+          "es": "En la empresa no hay nadie.",
+          "why": "«No hay nadie» = 没有人.",
+          "gap": 2,
+          "wrong": {
+            "piece": "不",
+            "pinyin": "bù",
+            "why": "有 no se niega con 不: «no hay» es 没有."
+          }
+        },
+        {
+          "id": "mei-elige-5",
+          "type": "elige",
+          "status": "draft",
+          "pieces": [
+            "她",
+            "没有",
+            "男朋友"
+          ],
+          "pinyin": [
+            "tā",
+            "méiyǒu",
+            "nánpéngyou"
+          ],
+          "end": "。",
+          "gap": 1,
+          "es": "Ella no tiene novio.",
+          "why": "«No tener» se dice siempre 没有.",
+          "wrong": {
+            "piece": "不",
+            "pinyin": "bù",
+            "why": "有 nunca se niega con 不: «no tener» es 没有."
+          }
+        },
+        {
+          "id": "mei-al-reves-1",
+          "type": "al-reves",
+          "status": "draft",
+          "pieces": [
+            "有些",
+            "人",
+            "没",
+            "来"
+          ],
+          "pinyin": [
+            "yǒuxiē",
+            "rén",
+            "méi",
+            "lái"
+          ],
+          "end": "。",
+          "es": "Algunas personas no vinieron.",
+          "why": "有些人 + 没 + verbo: algunas personas no vinieron.",
+          "options": [
+            {
+              "es": "Algunas personas no vinieron.",
+              "ok": true
+            },
+            {
+              "es": "Nadie vino.",
+              "why": "Para «nadie» se diría 都没来; 有些 es «algunas»."
+            },
+            {
+              "es": "Algunas personas vinieron.",
+              "why": "没 niega: esas personas no vinieron."
+            }
+          ]
+        },
+        {
+          "id": "mei-al-reves-2",
+          "type": "al-reves",
+          "status": "draft",
+          "pieces": [
+            "他",
+            "没",
+            "说",
+            "再见"
+          ],
+          "pinyin": [
+            "tā",
+            "méi",
+            "shuō",
+            "zàijiàn"
+          ],
+          "end": "。",
+          "es": "Él no se despidió.",
+          "why": "没 + verbo: no dijo adiós esta vez.",
+          "options": [
+            {
+              "es": "Él no se despidió.",
+              "ok": true
+            },
+            {
+              "es": "Él se despidió.",
+              "why": "没 niega: no dijo adiós."
+            },
+            {
+              "es": "Él nunca se despide.",
+              "why": "Una costumbre se niega con 不; 没 dice que esta vez no pasó."
+            }
+          ]
+        },
+        {
+          "id": "mei-traza-1",
+          "type": "traza",
+          "status": "draft",
+          "pieces": [
+            "我",
+            "昨天",
+            "没",
+            "去",
+            "学校"
+          ],
+          "pinyin": [
+            "wǒ",
+            "zuótiān",
+            "méi",
+            "qù",
+            "xuéxiào"
+          ],
+          "end": "。",
+          "es": "Ayer no fui a la escuela.",
+          "why": "«Ayer» ya pasó: lo que no pasó se niega con 没, no con 不.",
+          "gap": 2,
+          "hint": "niega lo que no pasó"
+        },
+        {
+          "id": "mei-traza-2",
+          "type": "traza",
+          "status": "draft",
+          "pieces": [
+            "我",
+            "朋友",
+            "没",
+            "来"
+          ],
+          "pinyin": [
+            "wǒ",
+            "péngyou",
+            "méi",
+            "lái"
+          ],
+          "end": "。",
+          "es": "Mi amigo no vino.",
+          "why": "No vino = no pasó: 没 + verbo, y sin 了.",
+          "gap": 2,
+          "hint": "niega lo que no pasó"
+        }
+      ]
+    },
+    {
+      "id": "le-completado",
+      "point": "动态助词“了”",
+      "title": "verbo + 了: acción completada",
+      "explanation": "La partícula de aspecto 了 justo tras el verbo marca una acción completada.",
+      "items": [
+        {
+          "id": "le-completado-ordena-1",
+          "type": "ordena",
+          "status": "draft",
+          "pieces": [
+            "哥哥",
+            "睡",
+            "了",
+            "八",
+            "个",
+            "小时"
+          ],
+          "pinyin": [
+            "gēge",
+            "shuì",
+            "le",
+            "bā",
+            "ge",
+            "xiǎoshí"
+          ],
+          "end": "。",
+          "es": "Mi hermano mayor durmió ocho horas.",
+          "why": "睡了: el 了 tras el verbo dice que ya durmió; luego va cuánto tiempo.",
+          "answers": [
+            [
+              "哥哥",
+              "睡",
+              "了",
+              "八",
+              "个",
+              "小时"
+            ]
+          ]
+        },
+        {
+          "id": "le-completado-ordena-2",
+          "type": "ordena",
+          "status": "draft",
+          "pieces": [
+            "孩子",
+            "吃",
+            "了",
+            "六",
+            "个",
+            "包子"
+          ],
+          "pinyin": [
+            "háizi",
+            "chī",
+            "le",
+            "liù",
+            "ge",
+            "bāozi"
+          ],
+          "end": "。",
+          "es": "El niño se comió seis baozi.",
+          "why": "吃了 + cantidad: la acción ya terminó.",
+          "answers": [
+            [
+              "孩子",
+              "吃",
+              "了",
+              "六",
+              "个",
+              "包子"
+            ]
+          ]
+        },
+        {
+          "id": "le-completado-ordena-3",
+          "type": "ordena",
+          "status": "draft",
+          "pieces": [
+            "老师",
+            "写",
+            "了",
+            "九",
+            "个",
+            "字"
+          ],
+          "pinyin": [
+            "lǎoshī",
+            "xiě",
+            "le",
+            "jiǔ",
+            "ge",
+            "zì"
+          ],
+          "end": "。",
+          "es": "La maestra escribió nueve caracteres.",
+          "why": "写了: el 了 va pegado al verbo, antes de lo que se escribió.",
+          "answers": [
+            [
+              "老师",
+              "写",
+              "了",
+              "九",
+              "个",
+              "字"
+            ]
+          ]
+        },
+        {
+          "id": "le-completado-ordena-4",
+          "type": "ordena",
+          "status": "draft",
+          "pieces": [
+            "我",
+            "找",
+            "了",
+            "你",
+            "十",
+            "分钟"
+          ],
+          "pinyin": [
+            "wǒ",
+            "zhǎo",
+            "le",
+            "nǐ",
+            "shí",
+            "fēnzhōng"
+          ],
+          "end": "。",
+          "es": "Te busqué diez minutos.",
+          "why": "找了: ya pasó; el tiempo que duró va al final.",
+          "answers": [
+            [
+              "我",
+              "找",
+              "了",
+              "你",
+              "十",
+              "分钟"
+            ]
+          ]
+        },
+        {
+          "id": "le-completado-elige-1",
+          "type": "elige",
+          "status": "draft",
+          "pieces": [
+            "他",
+            "在",
+            "中国",
+            "住",
+            "了",
+            "一",
+            "年"
+          ],
+          "pinyin": [
+            "tā",
+            "zài",
+            "Zhōngguó",
+            "zhù",
+            "le",
+            "yì",
+            "nián"
+          ],
+          "end": "。",
+          "es": "Él vivió un año en China.",
+          "why": "住了一年: el 了 tras el verbo marca que ese año ya pasó.",
+          "gap": 4,
+          "wrong": {
+            "piece": "吗",
+            "pinyin": "ma",
+            "why": "吗 va al final y vuelve la frase pregunta; pegado al verbo, para decir que ya pasó, va 了."
+          }
+        },
+        {
+          "id": "le-completado-elige-2",
+          "type": "elige",
+          "status": "draft",
+          "pieces": [
+            "我",
+            "在",
+            "书店",
+            "买",
+            "了",
+            "一",
+            "本",
+            "书"
+          ],
+          "pinyin": [
+            "wǒ",
+            "zài",
+            "shūdiàn",
+            "mǎi",
+            "le",
+            "yì",
+            "běn",
+            "shū"
+          ],
+          "end": "。",
+          "es": "Compré un libro en la librería.",
+          "why": "买了: la compra ya ocurrió.",
+          "gap": 4,
+          "wrong": {
+            "piece": "不",
+            "pinyin": "bù",
+            "why": "不 va antes del verbo y niega; después de 买 va 了 para decir que ya compraste."
+          }
+        },
+        {
+          "id": "le-completado-elige-3",
+          "type": "elige",
+          "status": "draft",
+          "pieces": [
+            "爸爸",
+            "早上",
+            "开车",
+            "去",
+            "了",
+            "公司"
+          ],
+          "pinyin": [
+            "bàba",
+            "zǎoshang",
+            "kāichē",
+            "qù",
+            "le",
+            "gōngsī"
+          ],
+          "end": "。",
+          "es": "Papá se fue a la empresa en carro en la mañana.",
+          "why": "去了: el 了 tras el verbo dice que ya se fue.",
+          "gap": 4,
+          "wrong": {
+            "piece": "吧",
+            "pinyin": "ba",
+            "why": "吧 va al final de la frase para sugerir o suponer; tras el verbo, para decir que ya pasó, va 了."
+          }
+        },
+        {
+          "id": "le-completado-elige-4",
+          "type": "elige",
+          "status": "draft",
+          "pieces": [
+            "姐姐",
+            "穿",
+            "了",
+            "一",
+            "件",
+            "新",
+            "衣服"
+          ],
+          "pinyin": [
+            "jiějie",
+            "chuān",
+            "le",
+            "yí",
+            "jiàn",
+            "xīn",
+            "yīfu"
+          ],
+          "end": "。",
+          "es": "Mi hermana mayor se puso ropa nueva.",
+          "why": "穿了: ya se la puso.",
+          "gap": 2,
+          "wrong": {
+            "piece": "呢",
+            "pinyin": "ne",
+            "why": "呢 va al final de la frase; pegado al verbo, para decir que ya se la puso, va 了."
+          }
+        },
+        {
+          "id": "le-completado-al-reves-1",
+          "type": "al-reves",
+          "status": "draft",
+          "pieces": [
+            "我",
+            "学",
+            "了",
+            "三",
+            "个",
+            "月",
+            "中文"
+          ],
+          "pinyin": [
+            "wǒ",
+            "xué",
+            "le",
+            "sān",
+            "ge",
+            "yuè",
+            "Zhōngwén"
+          ],
+          "end": "。",
+          "es": "Estudié chino tres meses.",
+          "why": "学了: el 了 tras el verbo dice que esos tres meses ya pasaron.",
+          "options": [
+            {
+              "es": "Estudié chino tres meses.",
+              "ok": true
+            },
+            {
+              "es": "Voy a estudiar chino tres meses.",
+              "why": "了 tras el verbo dice que ya pasó, no que va a pasar."
+            },
+            {
+              "es": "No estudié chino en tres meses.",
+              "why": "No hay 没有: la frase dice que sí estudiaste."
+            }
+          ]
+        },
+        {
+          "id": "le-completado-al-reves-2",
+          "type": "al-reves",
+          "status": "draft",
+          "pieces": [
+            "妈妈",
+            "做",
+            "了",
+            "太",
+            "多",
+            "饭"
+          ],
+          "pinyin": [
+            "māma",
+            "zuò",
+            "le",
+            "tài",
+            "duō",
+            "fàn"
+          ],
+          "end": "。",
+          "es": "Mamá hizo demasiada comida.",
+          "why": "做了: la comida ya está hecha.",
+          "options": [
+            {
+              "es": "Mamá hizo demasiada comida.",
+              "ok": true
+            },
+            {
+              "es": "Mamá va a hacer demasiada comida.",
+              "why": "做了 dice que ya lo hizo, no que lo hará."
+            },
+            {
+              "es": "Mamá no hizo comida.",
+              "why": "Para negar se diría 没做; 了 dice que sí lo hizo."
+            }
+          ]
+        },
+        {
+          "id": "le-completado-traza-1",
+          "type": "traza",
+          "status": "draft",
+          "pieces": [
+            "我",
+            "买",
+            "了",
+            "两",
+            "个",
+            "杯子"
+          ],
+          "pinyin": [
+            "wǒ",
+            "mǎi",
+            "le",
+            "liǎng",
+            "ge",
+            "bēizi"
+          ],
+          "end": "。",
+          "es": "Compré dos tazas.",
+          "why": "了 justo después del verbo dice que la compra ya ocurrió.",
+          "gap": 2,
+          "hint": "la acción ya terminó"
+        },
+        {
+          "id": "le-completado-traza-2",
+          "type": "traza",
+          "status": "draft",
+          "pieces": [
+            "我",
+            "昨天",
+            "看",
+            "了",
+            "一",
+            "个",
+            "电影"
+          ],
+          "pinyin": [
+            "wǒ",
+            "zuótiān",
+            "kàn",
+            "le",
+            "yí",
+            "ge",
+            "diànyǐng"
+          ],
+          "end": "。",
+          "es": "Ayer vi una película.",
+          "why": "看了: el 了 pegado al verbo marca que ya la viste.",
+          "gap": 3,
+          "hint": "la acción ya terminó"
+        }
+      ]
+    },
+    {
+      "id": "ma",
+      "point": "语气助词“吗”",
+      "title": "… 吗？: pregunta de sí o no",
+      "explanation": "El 吗 final de oración convierte una afirmación en una pregunta de sí o no.",
+      "items": [
+        {
+          "id": "ma-ordena-1",
+          "type": "ordena",
+          "status": "draft",
+          "pieces": [
+            "火车",
+            "到",
+            "了",
+            "吗"
+          ],
+          "pinyin": [
+            "huǒchē",
+            "dào",
+            "le",
+            "ma"
+          ],
+          "end": "？",
+          "es": "¿Ya llegó el tren?",
+          "why": "吗 al final pregunta «¿sí o no?»: ¿llegó o no?",
+          "answers": [
+            [
+              "火车",
+              "到",
+              "了",
+              "吗"
+            ]
+          ]
+        },
+        {
+          "id": "ma-ordena-2",
+          "type": "ordena",
+          "status": "draft",
+          "pieces": [
+            "大家",
+            "都",
+            "来",
+            "了",
+            "吗"
+          ],
+          "pinyin": [
+            "dàjiā",
+            "dōu",
+            "lái",
+            "le",
+            "ma"
+          ],
+          "end": "？",
+          "es": "¿Ya llegaron todos?",
+          "why": "La frase queda igual y 吗 va al final.",
+          "answers": [
+            [
+              "大家",
+              "都",
+              "来",
+              "了",
+              "吗"
+            ]
+          ]
+        },
+        {
+          "id": "ma-ordena-3",
+          "type": "ordena",
+          "status": "draft",
+          "pieces": [
+            "明年",
+            "你",
+            "去",
+            "中国",
+            "吗"
+          ],
+          "pinyin": [
+            "míngnián",
+            "nǐ",
+            "qù",
+            "Zhōngguó",
+            "ma"
+          ],
+          "end": "？",
+          "es": "¿Vas a ir a China el próximo año?",
+          "why": "吗 siempre va al final; 明年 puede ir antes o después de 你.",
+          "answers": [
+            [
+              "明年",
+              "你",
+              "去",
+              "中国",
+              "吗"
+            ],
+            [
+              "你",
+              "明年",
+              "去",
+              "中国",
+              "吗"
+            ]
+          ]
+        },
+        {
+          "id": "ma-ordena-4",
+          "type": "ordena",
+          "status": "draft",
+          "pieces": [
+            "明天",
+            "下",
+            "雪",
+            "吗"
+          ],
+          "pinyin": [
+            "míngtiān",
+            "xià",
+            "xuě",
+            "ma"
+          ],
+          "end": "？",
+          "es": "¿Mañana va a nevar?",
+          "why": "Afirmación + 吗 = pregunta de sí o no.",
+          "answers": [
+            [
+              "明天",
+              "下",
+              "雪",
+              "吗"
+            ]
+          ]
+        },
+        {
+          "id": "ma-ordena-5",
+          "type": "ordena",
+          "status": "draft",
+          "pieces": [
+            "你",
+            "知道",
+            "他",
+            "的",
+            "名字",
+            "吗"
+          ],
+          "pinyin": [
+            "nǐ",
+            "zhīdào",
+            "tā",
+            "de",
+            "míngzi",
+            "ma"
+          ],
+          "end": "？",
+          "es": "¿Sabes su nombre?",
+          "why": "吗 al final convierte la frase en pregunta de sí o no.",
+          "answers": [
+            [
+              "你",
+              "知道",
+              "他",
+              "的",
+              "名字",
+              "吗"
+            ]
+          ]
+        },
+        {
+          "id": "ma-ordena-6",
+          "type": "ordena",
+          "status": "draft",
+          "pieces": [
+            "我",
+            "可以",
+            "坐",
+            "这儿",
+            "吗"
+          ],
+          "pinyin": [
+            "wǒ",
+            "kěyǐ",
+            "zuò",
+            "zhèr",
+            "ma"
+          ],
+          "end": "？",
+          "es": "¿Puedo sentarme aquí?",
+          "why": "Para pedir permiso: 可以 + verbo + 吗 al final.",
+          "answers": [
+            [
+              "我",
+              "可以",
+              "坐",
+              "这儿",
+              "吗"
+            ]
+          ]
+        },
+        {
+          "id": "ma-ordena-7",
+          "type": "ordena",
+          "status": "draft",
+          "pieces": [
+            "你",
+            "女儿",
+            "上学",
+            "了",
+            "吗"
+          ],
+          "pinyin": [
+            "nǐ",
+            "nǚ'ér",
+            "shàngxué",
+            "le",
+            "ma"
+          ],
+          "end": "？",
+          "es": "¿Tu hija ya va a la escuela?",
+          "why": "吗 va al final, después de 了.",
+          "answers": [
+            [
+              "你",
+              "女儿",
+              "上学",
+              "了",
+              "吗"
+            ]
+          ]
+        },
+        {
+          "id": "ma-elige-1",
+          "type": "elige",
+          "status": "draft",
+          "pieces": [
+            "这",
+            "件",
+            "衣服",
+            "漂亮",
+            "吗"
+          ],
+          "pinyin": [
+            "zhè",
+            "jiàn",
+            "yīfu",
+            "piàoliang",
+            "ma"
+          ],
+          "end": "？",
+          "es": "¿Esta ropa está bonita?",
+          "why": "吗 al final: ¿está bonita o no?",
+          "gap": 4,
+          "wrong": {
+            "piece": "呢",
+            "pinyin": "ne",
+            "why": "呢 no hace preguntas de sí o no; para eso va 吗."
+          }
+        },
+        {
+          "id": "ma-elige-2",
+          "type": "elige",
+          "status": "draft",
+          "pieces": [
+            "你",
+            "家",
+            "有",
+            "三",
+            "口",
+            "人",
+            "吗"
+          ],
+          "pinyin": [
+            "nǐ",
+            "jiā",
+            "yǒu",
+            "sān",
+            "kǒu",
+            "rén",
+            "ma"
+          ],
+          "end": "？",
+          "es": "¿En tu familia son tres?",
+          "why": "Se pregunta «¿sí o no?» con 吗 al final.",
+          "gap": 6,
+          "wrong": {
+            "piece": "呢",
+            "pinyin": "ne",
+            "why": "呢 no convierte una afirmación en pregunta de sí o no; eso lo hace 吗."
+          }
+        },
+        {
+          "id": "ma-elige-3",
+          "type": "elige",
+          "status": "draft",
+          "pieces": [
+            "你",
+            "吃",
+            "午饭",
+            "了",
+            "吗"
+          ],
+          "pinyin": [
+            "nǐ",
+            "chī",
+            "wǔfàn",
+            "le",
+            "ma"
+          ],
+          "end": "？",
+          "es": "¿Ya almorzaste?",
+          "why": "吗 va después de 了, al final de todo.",
+          "gap": 4,
+          "wrong": {
+            "piece": "呢",
+            "pinyin": "ne",
+            "why": "呢 no pide «sí o no»; para preguntar si ya almorzaste va 吗."
+          }
+        },
+        {
+          "id": "ma-elige-4",
+          "type": "elige",
+          "status": "draft",
+          "pieces": [
+            "白天",
+            "你",
+            "上班",
+            "吗"
+          ],
+          "pinyin": [
+            "báitiān",
+            "nǐ",
+            "shàngbān",
+            "ma"
+          ],
+          "end": "？",
+          "es": "¿Trabajas de día?",
+          "why": "吗 al final pide una respuesta de sí o no.",
+          "gap": 3,
+          "wrong": {
+            "piece": "什么",
+            "pinyin": "shénme",
+            "why": "什么 pregunta «qué»; aquí se responde sí o no, así que va 吗."
+          }
+        },
+        {
+          "id": "ma-al-reves-1",
+          "type": "al-reves",
+          "status": "draft",
+          "pieces": [
+            "那",
+            "个",
+            "女士",
+            "是",
+            "你",
+            "姐姐",
+            "吗"
+          ],
+          "pinyin": [
+            "nà",
+            "ge",
+            "nǚshì",
+            "shì",
+            "nǐ",
+            "jiějie",
+            "ma"
+          ],
+          "end": "？",
+          "es": "¿Esa señora es tu hermana mayor?",
+          "why": "吗 al final vuelve la frase una pregunta de sí o no.",
+          "options": [
+            {
+              "es": "¿Esa señora es tu hermana mayor?",
+              "ok": true
+            },
+            {
+              "es": "Esa señora es tu hermana mayor.",
+              "why": "El 吗 final la vuelve pregunta; sin 吗 sería una afirmación."
+            },
+            {
+              "es": "¿Quién es esa señora?",
+              "why": "«¿Quién?» se pregunta con 谁; 吗 pide sí o no."
+            }
+          ]
+        },
+        {
+          "id": "ma-al-reves-2",
+          "type": "al-reves",
+          "status": "draft",
+          "pieces": [
+            "你",
+            "弟弟",
+            "起床",
+            "了",
+            "吗"
+          ],
+          "pinyin": [
+            "nǐ",
+            "dìdi",
+            "qǐchuáng",
+            "le",
+            "ma"
+          ],
+          "end": "？",
+          "es": "¿Ya se levantó tu hermano menor?",
+          "why": "吗 al final: ¿se levantó o no?",
+          "options": [
+            {
+              "es": "¿Ya se levantó tu hermano menor?",
+              "ok": true
+            },
+            {
+              "es": "Tu hermano menor ya se levantó.",
+              "why": "El 吗 final la vuelve pregunta."
+            },
+            {
+              "es": "¿A qué hora se levanta tu hermano menor?",
+              "why": "La hora se pregunta con 几点; 吗 solo pide sí o no."
+            }
+          ]
+        },
+        {
+          "id": "ma-traza-1",
+          "type": "traza",
+          "status": "draft",
+          "pieces": [
+            "您",
+            "是",
+            "老师",
+            "吗"
+          ],
+          "pinyin": [
+            "nín",
+            "shì",
+            "lǎoshī",
+            "ma"
+          ],
+          "end": "？",
+          "es": "¿Usted es maestra?",
+          "why": "吗 al final convierte la frase en una pregunta de sí o no.",
+          "gap": 3,
+          "hint": "pregunta de sí o no"
+        },
+        {
+          "id": "ma-traza-2",
+          "type": "traza",
+          "status": "draft",
+          "pieces": [
+            "你",
+            "喜欢",
+            "喝",
+            "茶",
+            "吗"
+          ],
+          "pinyin": [
+            "nǐ",
+            "xǐhuan",
+            "hē",
+            "chá",
+            "ma"
+          ],
+          "end": "？",
+          "es": "¿Te gusta tomar té?",
+          "why": "La frase no cambia de orden: solo se agrega 吗 al final.",
+          "gap": 4,
+          "hint": "pregunta de sí o no"
+        }
+      ]
+    },
+    {
+      "id": "v-bu-v",
+      "point": "正反问句",
+      "title": "verbo + 不 + verbo: ¿sí o no?",
+      "explanation": "Una pregunta de sí o no formada yuxtaponiendo las formas positiva y negativa del verbo o adjetivo.",
+      "items": [
+        {
+          "id": "v-bu-v-ordena-1",
+          "type": "ordena",
+          "status": "draft",
+          "pieces": [
+            "你",
+            "在",
+            "不",
+            "在",
+            "家"
+          ],
+          "pinyin": [
+            "nǐ",
+            "zài",
+            "bu",
+            "zài",
+            "jiā"
+          ],
+          "end": "？",
+          "es": "¿Estás en casa?",
+          "why": "在不在 ya pregunta «¿sí o no?»: no lleva 吗.",
+          "answers": [
+            [
+              "你",
+              "在",
+              "不",
+              "在",
+              "家"
+            ]
+          ]
+        },
+        {
+          "id": "v-bu-v-ordena-2",
+          "type": "ordena",
+          "status": "draft",
+          "pieces": [
+            "那儿",
+            "的",
+            "椅子",
+            "贵",
+            "不",
+            "贵"
+          ],
+          "pinyin": [
+            "nàr",
+            "de",
+            "yǐzi",
+            "guì",
+            "bu",
+            "guì"
+          ],
+          "end": "？",
+          "es": "¿Las sillas de allá son caras?",
+          "why": "Con adjetivos también: 贵不贵 = «¿caras o no?».",
+          "answers": [
+            [
+              "那儿",
+              "的",
+              "椅子",
+              "贵",
+              "不",
+              "贵"
+            ]
+          ]
+        },
+        {
+          "id": "v-bu-v-ordena-3",
+          "type": "ordena",
+          "status": "draft",
+          "pieces": [
+            "你",
+            "星期天",
+            "上班",
+            "不",
+            "上班"
+          ],
+          "pinyin": [
+            "nǐ",
+            "xīngqītiān",
+            "shàngbān",
+            "bu",
+            "shàngbān"
+          ],
+          "end": "？",
+          "es": "¿Trabajas el domingo?",
+          "why": "上班不上班: verbo + 不 + verbo, sin 吗.",
+          "answers": [
+            [
+              "你",
+              "星期天",
+              "上班",
+              "不",
+              "上班"
+            ],
+            [
+              "星期天",
+              "你",
+              "上班",
+              "不",
+              "上班"
+            ]
+          ]
+        },
+        {
+          "id": "v-bu-v-ordena-4",
+          "type": "ordena",
+          "status": "draft",
+          "pieces": [
+            "你",
+            "想",
+            "不",
+            "想",
+            "吃",
+            "米饭"
+          ],
+          "pinyin": [
+            "nǐ",
+            "xiǎng",
+            "bu",
+            "xiǎng",
+            "chī",
+            "mǐfàn"
+          ],
+          "end": "？",
+          "es": "¿Quieres comer arroz?",
+          "why": "想不想 va antes de lo que quieres hacer.",
+          "answers": [
+            [
+              "你",
+              "想",
+              "不",
+              "想",
+              "吃",
+              "米饭"
+            ]
+          ]
+        },
+        {
+          "id": "v-bu-v-elige-1",
+          "type": "elige",
+          "status": "draft",
+          "pieces": [
+            "这些",
+            "字",
+            "对",
+            "不",
+            "对"
+          ],
+          "pinyin": [
+            "zhèxiē",
+            "zì",
+            "duì",
+            "bu",
+            "duì"
+          ],
+          "end": "？",
+          "es": "¿Estos caracteres están bien?",
+          "why": "对不对 pregunta «¿bien o no?».",
+          "gap": 3,
+          "wrong": {
+            "piece": "吗",
+            "pinyin": "ma",
+            "why": "吗 va al final, nunca entre los dos 对; aquí va 不."
+          }
+        },
+        {
+          "id": "v-bu-v-elige-2",
+          "type": "elige",
+          "status": "draft",
+          "pieces": [
+            "那边",
+            "的",
+            "学生",
+            "多",
+            "不",
+            "多"
+          ],
+          "pinyin": [
+            "nàbiān",
+            "de",
+            "xuéshēng",
+            "duō",
+            "bu",
+            "duō"
+          ],
+          "end": "？",
+          "es": "¿Hay muchos estudiantes por allá?",
+          "why": "多不多 = «¿muchos o no?».",
+          "gap": 4,
+          "wrong": {
+            "piece": "很",
+            "pinyin": "hěn",
+            "why": "很 no hace pregunta; entre los dos 多 va 不."
+          }
+        },
+        {
+          "id": "v-bu-v-elige-3",
+          "type": "elige",
+          "status": "draft",
+          "pieces": [
+            "他",
+            "唱",
+            "歌",
+            "好听",
+            "不",
+            "好听"
+          ],
+          "pinyin": [
+            "tā",
+            "chàng",
+            "gē",
+            "hǎotīng",
+            "bu",
+            "hǎotīng"
+          ],
+          "end": "？",
+          "es": "¿Canta bonito?",
+          "why": "好听不好听: adjetivo + 不 + adjetivo.",
+          "gap": 4,
+          "wrong": {
+            "piece": "也",
+            "pinyin": "yě",
+            "why": "也 es «también»; para preguntar «¿sí o no?» entre los dos 好听 va 不."
+          }
+        },
+        {
+          "id": "v-bu-v-elige-4",
+          "type": "elige",
+          "status": "draft",
+          "pieces": [
+            "我们",
+            "明天",
+            "去",
+            "书店",
+            "，",
+            "好",
+            "不",
+            "好"
+          ],
+          "pinyin": [
+            "wǒmen",
+            "míngtiān",
+            "qù",
+            "shūdiàn",
+            ",",
+            "hǎo",
+            "bu",
+            "hǎo"
+          ],
+          "end": "？",
+          "es": "Mañana vamos a la librería, ¿te parece?",
+          "why": "好不好 al final pide tu opinión: ¿sí o no?",
+          "gap": 6,
+          "wrong": {
+            "piece": "了",
+            "pinyin": "le",
+            "why": "了 no va entre los dos 好; la pregunta «¿sí o no?» se forma con 不."
+          }
+        },
+        {
+          "id": "v-bu-v-al-reves-1",
+          "type": "al-reves",
+          "status": "draft",
+          "pieces": [
+            "你",
+            "会",
+            "不",
+            "会",
+            "开车"
+          ],
+          "pinyin": [
+            "nǐ",
+            "huì",
+            "bu",
+            "huì",
+            "kāichē"
+          ],
+          "end": "？",
+          "es": "¿Sabes manejar?",
+          "why": "会不会 pregunta si sabes o no.",
+          "options": [
+            {
+              "es": "¿Sabes manejar?",
+              "ok": true
+            },
+            {
+              "es": "Sabes manejar.",
+              "why": "会不会 no afirma: es una pregunta de sí o no."
+            },
+            {
+              "es": "No sabes manejar.",
+              "why": "El 不 entre los dos 会 no niega: arma la pregunta."
+            }
+          ]
+        },
+        {
+          "id": "v-bu-v-al-reves-2",
+          "type": "al-reves",
+          "status": "draft",
+          "pieces": [
+            "这个",
+            "车",
+            "是",
+            "不",
+            "是",
+            "你",
+            "的"
+          ],
+          "pinyin": [
+            "zhège",
+            "chē",
+            "shì",
+            "bu",
+            "shì",
+            "nǐ",
+            "de"
+          ],
+          "end": "？",
+          "es": "¿Este carro es tuyo?",
+          "why": "是不是 pregunta «¿sí o no?» sin 吗.",
+          "options": [
+            {
+              "es": "¿Este carro es tuyo?",
+              "ok": true
+            },
+            {
+              "es": "Este carro no es tuyo.",
+              "why": "El 不 entre los dos 是 no niega: arma la pregunta."
+            },
+            {
+              "es": "¿De quién es este carro?",
+              "why": "«¿De quién?» se pregunta con 谁的; 是不是 pide sí o no."
+            }
+          ]
+        },
+        {
+          "id": "v-bu-v-traza-1",
+          "type": "traza",
+          "status": "draft",
+          "pieces": [
+            "你",
+            "明天",
+            "去",
+            "不",
+            "去",
+            "学校"
+          ],
+          "pinyin": [
+            "nǐ",
+            "míngtiān",
+            "qù",
+            "bu",
+            "qù",
+            "xuéxiào"
+          ],
+          "end": "？",
+          "es": "¿Mañana vas a la escuela o no?",
+          "why": "Verbo + 不 + verbo ya pregunta «¿sí o no?»: no lleva 吗.",
+          "gap": 3,
+          "hint": "verbo + … + verbo"
+        },
+        {
+          "id": "v-bu-v-traza-2",
+          "type": "traza",
+          "status": "draft",
+          "pieces": [
+            "你",
+            "有",
+            "没",
+            "有",
+            "时间"
+          ],
+          "pinyin": [
+            "nǐ",
+            "yǒu",
+            "méi",
+            "yǒu",
+            "shíjiān"
+          ],
+          "end": "？",
+          "es": "¿Tienes tiempo o no?",
+          "why": "有 se niega siempre con 没, así que la pregunta es 有没有.",
+          "gap": 2,
+          "hint": "con 有 no se usa 不"
+        }
+      ]
+    },
+    {
+      "id": "ba-sugerencia",
+      "point": "语气助词“吧”",
+      "title": "… 吧: sugerencia o suposición",
+      "explanation": "El 吧 final de oración hace una sugerencia o marca una suposición que el hablante espera acertada.",
+      "items": [
+        {
+          "id": "ba-sugerencia-ordena-1",
+          "type": "ordena",
+          "status": "draft",
+          "pieces": [
+            "你",
+            "觉得",
+            "它",
+            "很",
+            "好玩儿",
+            "吧"
+          ],
+          "pinyin": [
+            "nǐ",
+            "juéde",
+            "tā",
+            "hěn",
+            "hǎowánr",
+            "ba"
+          ],
+          "end": "？",
+          "es": "Te parece muy divertido, ¿verdad?",
+          "why": "Con 吧 al final supones algo y esperas que te lo confirmen.",
+          "answers": [
+            [
+              "你",
+              "觉得",
+              "它",
+              "很",
+              "好玩儿",
+              "吧"
+            ]
+          ]
+        },
+        {
+          "id": "ba-sugerencia-ordena-2",
+          "type": "ordena",
+          "status": "draft",
+          "pieces": [
+            "你",
+            "今天",
+            "很",
+            "高兴",
+            "吧"
+          ],
+          "pinyin": [
+            "nǐ",
+            "jīntiān",
+            "hěn",
+            "gāoxìng",
+            "ba"
+          ],
+          "end": "？",
+          "es": "Hoy estás muy contento, ¿verdad?",
+          "why": "吧 marca una suposición: crees que está contento y esperas un «sí».",
+          "answers": [
+            [
+              "你",
+              "今天",
+              "很",
+              "高兴",
+              "吧"
+            ],
+            [
+              "今天",
+              "你",
+              "很",
+              "高兴",
+              "吧"
+            ]
+          ]
+        },
+        {
+          "id": "ba-sugerencia-ordena-3",
+          "type": "ordena",
+          "status": "draft",
+          "pieces": [
+            "下",
+            "星期",
+            "去",
+            "看",
+            "朋友",
+            "吧"
+          ],
+          "pinyin": [
+            "xià",
+            "xīngqī",
+            "qù",
+            "kàn",
+            "péngyou",
+            "ba"
+          ],
+          "end": "。",
+          "es": "Vamos a visitar a los amigos la próxima semana.",
+          "why": "吧 al final convierte la frase en una propuesta: «vamos a…».",
+          "answers": [
+            [
+              "下",
+              "星期",
+              "去",
+              "看",
+              "朋友",
+              "吧"
+            ]
+          ]
+        },
+        {
+          "id": "ba-sugerencia-ordena-4",
+          "type": "ordena",
+          "status": "draft",
+          "pieces": [
+            "它们",
+            "是",
+            "你",
+            "的",
+            "猫",
+            "吧"
+          ],
+          "pinyin": [
+            "tāmen",
+            "shì",
+            "nǐ",
+            "de",
+            "māo",
+            "ba"
+          ],
+          "end": "？",
+          "es": "Son tus gatos, ¿verdad?",
+          "why": "Con 吧 supones la respuesta: crees que son tuyos.",
+          "answers": [
+            [
+              "它们",
+              "是",
+              "你",
+              "的",
+              "猫",
+              "吧"
+            ]
+          ]
+        },
+        {
+          "id": "ba-sugerencia-elige-1",
+          "type": "elige",
+          "status": "draft",
+          "pieces": [
+            "我们",
+            "唱",
+            "歌",
+            "吧"
+          ],
+          "pinyin": [
+            "wǒmen",
+            "chàng",
+            "gē",
+            "ba"
+          ],
+          "end": "。",
+          "gap": 3,
+          "es": "Cantemos.",
+          "why": "吧 al final hace una propuesta: «cantemos».",
+          "wrong": {
+            "piece": "吗",
+            "pinyin": "ma",
+            "why": "吗 hace una pregunta de sí o no; aquí propones algo y la frase termina en punto."
+          }
+        },
+        {
+          "id": "ba-sugerencia-elige-2",
+          "type": "elige",
+          "status": "draft",
+          "pieces": [
+            "有",
+            "时间",
+            "来",
+            "我",
+            "家",
+            "玩",
+            "吧"
+          ],
+          "pinyin": [
+            "yǒu",
+            "shíjiān",
+            "lái",
+            "wǒ",
+            "jiā",
+            "wán",
+            "ba"
+          ],
+          "end": "。",
+          "gap": 6,
+          "es": "Ven a mi casa cuando tengas tiempo.",
+          "why": "吧 suaviza la invitación: «ven cuando puedas».",
+          "wrong": {
+            "piece": "的",
+            "pinyin": "de",
+            "why": "的 no cierra una invitación; para invitar o proponer va 吧."
+          }
+        },
+        {
+          "id": "ba-sugerencia-elige-3",
+          "type": "elige",
+          "status": "draft",
+          "pieces": [
+            "我们",
+            "一",
+            "人",
+            "一半",
+            "吧"
+          ],
+          "pinyin": [
+            "wǒmen",
+            "yì",
+            "rén",
+            "yíbàn",
+            "ba"
+          ],
+          "end": "。",
+          "gap": 4,
+          "es": "Hagamos mitad y mitad.",
+          "why": "吧 propone algo al otro: «hagamos…».",
+          "wrong": {
+            "piece": "吗",
+            "pinyin": "ma",
+            "why": "Con 吗 sería una pregunta; aquí propones repartir y la frase termina en punto."
+          }
+        },
+        {
+          "id": "ba-sugerencia-elige-4",
+          "type": "elige",
+          "status": "draft",
+          "pieces": [
+            "我们",
+            "早",
+            "一点儿",
+            "睡觉",
+            "吧"
+          ],
+          "pinyin": [
+            "wǒmen",
+            "zǎo",
+            "yìdiǎnr",
+            "shuìjiào",
+            "ba"
+          ],
+          "end": "。",
+          "gap": 4,
+          "es": "Vamos a dormirnos un poco más temprano.",
+          "why": "吧 al final propone hacer algo juntos.",
+          "wrong": {
+            "piece": "呢",
+            "pinyin": "ne",
+            "why": "呢 no sirve para proponer; para decir «hagamos…» se usa 吧."
+          }
+        },
+        {
+          "id": "ba-sugerencia-al-reves-1",
+          "type": "al-reves",
+          "status": "draft",
+          "pieces": [
+            "我们",
+            "坐",
+            "飞机",
+            "去",
+            "吧"
+          ],
+          "pinyin": [
+            "wǒmen",
+            "zuò",
+            "fēijī",
+            "qù",
+            "ba"
+          ],
+          "end": "。",
+          "es": "Vamos en avión.",
+          "why": "吧 al final convierte la frase en una propuesta.",
+          "options": [
+            {
+              "es": "Vamos en avión.",
+              "ok": true
+            },
+            {
+              "es": "Fuimos en avión.",
+              "why": "Nada dice que ya pasó: 吧 propone hacerlo."
+            },
+            {
+              "es": "No vamos en avión.",
+              "why": "No hay 不: 吧 propone ir en avión, no lo niega."
+            }
+          ]
+        },
+        {
+          "id": "ba-sugerencia-al-reves-2",
+          "type": "al-reves",
+          "status": "draft",
+          "pieces": [
+            "你",
+            "认识",
+            "我",
+            "女儿",
+            "吧"
+          ],
+          "pinyin": [
+            "nǐ",
+            "rènshi",
+            "wǒ",
+            "nǚ'ér",
+            "ba"
+          ],
+          "end": "？",
+          "es": "Conoces a mi hija, ¿verdad?",
+          "why": "吧 marca una suposición que esperas que te confirmen.",
+          "options": [
+            {
+              "es": "Conoces a mi hija, ¿verdad?",
+              "ok": true
+            },
+            {
+              "es": "¿Conoces a mi hija?",
+              "why": "Esa pregunta neutra iría con 吗; con 吧 ya supones que sí."
+            },
+            {
+              "es": "No conoces a mi hija.",
+              "why": "No hay 不: con 吧 supones que sí la conoces."
+            }
+          ]
+        },
+        {
+          "id": "ba-sugerencia-traza-1",
+          "type": "traza",
+          "status": "draft",
+          "pieces": [
+            "我们",
+            "去",
+            "吃",
+            "饭",
+            "吧"
+          ],
+          "pinyin": [
+            "wǒmen",
+            "qù",
+            "chī",
+            "fàn",
+            "ba"
+          ],
+          "end": "。",
+          "gap": 4,
+          "es": "Vamos a comer.",
+          "hint": "una sugerencia",
+          "why": "吧 al final convierte la frase en una propuesta: «vamos a…»."
+        },
+        {
+          "id": "ba-sugerencia-traza-2",
+          "type": "traza",
+          "status": "draft",
+          "pieces": [
+            "你",
+            "是",
+            "学生",
+            "吧"
+          ],
+          "pinyin": [
+            "nǐ",
+            "shì",
+            "xuésheng",
+            "ba"
+          ],
+          "end": "？",
+          "gap": 3,
+          "es": "Eres estudiante, ¿no?",
+          "hint": "supones algo",
+          "why": "Con 吧 supones la respuesta y pides que te la confirmen; con 吗 no sabes."
+        }
+      ]
+    },
+    {
+      "id": "liangci",
+      "point": "名量词（本、个、家、口、块、件、只、元；杯）",
+      "title": "número + palabra de medida + sustantivo",
+      "explanation": "Una palabra de medida debe ir entre un número o un demostrativo y su sustantivo; 个 es la más general.",
+      "items": [
+        {
+          "id": "liangci-ordena-1",
+          "type": "ordena",
+          "status": "draft",
+          "pieces": [
+            "我",
+            "家",
+            "有",
+            "四",
+            "口",
+            "人"
+          ],
+          "pinyin": [
+            "wǒ",
+            "jiā",
+            "yǒu",
+            "sì",
+            "kǒu",
+            "rén"
+          ],
+          "end": "。",
+          "es": "En mi familia somos cuatro.",
+          "why": "口 es la palabra de medida para contar a los miembros de la familia.",
+          "answers": [
+            [
+              "我",
+              "家",
+              "有",
+              "四",
+              "口",
+              "人"
+            ]
+          ]
+        },
+        {
+          "id": "liangci-ordena-2",
+          "type": "ordena",
+          "status": "draft",
+          "pieces": [
+            "这",
+            "家",
+            "商店",
+            "卖",
+            "手机"
+          ],
+          "pinyin": [
+            "zhè",
+            "jiā",
+            "shāngdiàn",
+            "mài",
+            "shǒujī"
+          ],
+          "end": "。",
+          "es": "Esta tienda vende celulares.",
+          "why": "家 es la palabra de medida de tiendas y restaurantes: 这家商店.",
+          "answers": [
+            [
+              "这",
+              "家",
+              "商店",
+              "卖",
+              "手机"
+            ]
+          ]
+        },
+        {
+          "id": "liangci-ordena-3",
+          "type": "ordena",
+          "status": "draft",
+          "pieces": [
+            "这",
+            "个",
+            "苹果",
+            "真",
+            "好吃"
+          ],
+          "pinyin": [
+            "zhè",
+            "ge",
+            "píngguǒ",
+            "zhēn",
+            "hǎochī"
+          ],
+          "end": "。",
+          "es": "Esta manzana está muy rica.",
+          "why": "Entre 这 y el sustantivo también va la palabra de medida: 这个苹果.",
+          "answers": [
+            [
+              "这",
+              "个",
+              "苹果",
+              "真",
+              "好吃"
+            ]
+          ]
+        },
+        {
+          "id": "liangci-ordena-4",
+          "type": "ordena",
+          "status": "draft",
+          "pieces": [
+            "妈妈",
+            "买",
+            "了",
+            "三",
+            "块",
+            "面包"
+          ],
+          "pinyin": [
+            "māma",
+            "mǎi",
+            "le",
+            "sān",
+            "kuài",
+            "miànbāo"
+          ],
+          "end": "。",
+          "es": "Mamá compró tres pedazos de pan.",
+          "why": "块 cuenta pedazos: 三块面包.",
+          "answers": [
+            [
+              "妈妈",
+              "买",
+              "了",
+              "三",
+              "块",
+              "面包"
+            ]
+          ]
+        },
+        {
+          "id": "liangci-elige-1",
+          "type": "elige",
+          "status": "draft",
+          "pieces": [
+            "我",
+            "去年",
+            "买",
+            "了",
+            "一",
+            "个",
+            "电脑"
+          ],
+          "pinyin": [
+            "wǒ",
+            "qùnián",
+            "mǎi",
+            "le",
+            "yí",
+            "gè",
+            "diànnǎo"
+          ],
+          "end": "。",
+          "gap": 5,
+          "es": "Compré una computadora el año pasado.",
+          "why": "Entre 一 y el sustantivo va la palabra de medida; 个 es la más general.",
+          "wrong": {
+            "piece": "本",
+            "pinyin": "běn",
+            "why": "本 es para libros y cuadernos, no para una computadora."
+          }
+        },
+        {
+          "id": "liangci-elige-2",
+          "type": "elige",
+          "status": "draft",
+          "pieces": [
+            "桌子",
+            "上",
+            "有",
+            "两",
+            "个",
+            "杯子"
+          ],
+          "pinyin": [
+            "zhuōzi",
+            "shang",
+            "yǒu",
+            "liǎng",
+            "gè",
+            "bēizi"
+          ],
+          "end": "。",
+          "gap": 4,
+          "es": "Hay dos vasos en la mesa.",
+          "why": "两 + 个 + 杯子: número, medida y sustantivo.",
+          "wrong": {
+            "piece": "件",
+            "pinyin": "jiàn",
+            "why": "件 cuenta ropa o asuntos, no vasos."
+          }
+        },
+        {
+          "id": "liangci-elige-3",
+          "type": "elige",
+          "status": "draft",
+          "pieces": [
+            "我",
+            "妹妹",
+            "喜欢",
+            "那",
+            "本",
+            "书"
+          ],
+          "pinyin": [
+            "wǒ",
+            "mèimei",
+            "xǐhuan",
+            "nà",
+            "běn",
+            "shū"
+          ],
+          "end": "。",
+          "gap": 4,
+          "es": "A mi hermana menor le gusta ese libro.",
+          "why": "Entre 那 y 书 va la medida de los libros: 那本书.",
+          "wrong": {
+            "piece": "块",
+            "pinyin": "kuài",
+            "why": "块 cuenta pedazos o dinero; los libros se cuentan con 本."
+          }
+        },
+        {
+          "id": "liangci-elige-4",
+          "type": "elige",
+          "status": "draft",
+          "pieces": [
+            "外边",
+            "有",
+            "一",
+            "只",
+            "狗"
+          ],
+          "pinyin": [
+            "wàibian",
+            "yǒu",
+            "yì",
+            "zhī",
+            "gǒu"
+          ],
+          "end": "。",
+          "gap": 3,
+          "es": "Afuera hay un perro.",
+          "why": "Los animales como el perro se cuentan con 只: 一只狗.",
+          "wrong": {
+            "piece": "本",
+            "pinyin": "běn",
+            "why": "本 es para libros; un perro no se cuenta con 本."
+          }
+        },
+        {
+          "id": "liangci-al-reves-1",
+          "type": "al-reves",
+          "status": "draft",
+          "pieces": [
+            "我",
+            "有",
+            "两",
+            "个",
+            "儿子"
+          ],
+          "pinyin": [
+            "wǒ",
+            "yǒu",
+            "liǎng",
+            "gè",
+            "érzi"
+          ],
+          "end": "。",
+          "es": "Tengo dos hijos.",
+          "why": "两 + 个 + persona: dos hijos.",
+          "options": [
+            {
+              "es": "Tengo dos hijos.",
+              "ok": true
+            },
+            {
+              "es": "Tengo un hijo.",
+              "why": "两 es «dos»: 两个儿子 son dos hijos."
+            },
+            {
+              "es": "Tengo un hijo de dos años.",
+              "why": "La edad se dice con 岁; 两个 cuenta personas: dos hijos."
+            }
+          ]
+        },
+        {
+          "id": "liangci-al-reves-2",
+          "type": "al-reves",
+          "status": "draft",
+          "pieces": [
+            "这",
+            "件",
+            "衣服",
+            "一",
+            "百",
+            "块"
+          ],
+          "pinyin": [
+            "zhè",
+            "jiàn",
+            "yīfu",
+            "yì",
+            "bǎi",
+            "kuài"
+          ],
+          "end": "。",
+          "es": "Esta prenda cuesta cien yuanes.",
+          "why": "件 va con 这 y 衣服 («esta prenda»); 块 es la medida del dinero.",
+          "options": [
+            {
+              "es": "Esta prenda cuesta cien yuanes.",
+              "ok": true
+            },
+            {
+              "es": "Estas cien prendas de ropa.",
+              "why": "件 va con 这: «esta prenda»; 一百块 es el precio."
+            },
+            {
+              "es": "Esta prenda cuesta mil yuanes.",
+              "why": "百 es cien; mil sería 千."
+            }
+          ]
+        },
+        {
+          "id": "liangci-al-reves-3",
+          "type": "al-reves",
+          "status": "draft",
+          "pieces": [
+            "这个",
+            "手机",
+            "两",
+            "千",
+            "块"
+          ],
+          "pinyin": [
+            "zhège",
+            "shǒujī",
+            "liǎng",
+            "qiān",
+            "kuài"
+          ],
+          "end": "。",
+          "es": "Este celular cuesta dos mil yuanes.",
+          "why": "块 es la palabra de medida del dinero: número + 块.",
+          "options": [
+            {
+              "es": "Este celular cuesta dos mil yuanes.",
+              "ok": true
+            },
+            {
+              "es": "Este celular cuesta doscientos yuanes.",
+              "why": "千 es «mil»; «doscientos» sería 两百."
+            },
+            {
+              "es": "Estos dos celulares cuestan mil yuanes.",
+              "why": "这个 es «este», uno solo; 两 va con 千, no con 手机."
+            }
+          ]
+        },
+        {
+          "id": "liangci-traza-1",
+          "type": "traza",
+          "status": "draft",
+          "pieces": [
+            "我",
+            "有",
+            "三",
+            "本",
+            "书"
+          ],
+          "pinyin": [
+            "wǒ",
+            "yǒu",
+            "sān",
+            "běn",
+            "shū"
+          ],
+          "end": "。",
+          "gap": 3,
+          "es": "Tengo tres libros.",
+          "hint": "la medida de los libros",
+          "why": "Entre el número y el sustantivo va la palabra de medida: 三本书."
+        },
+        {
+          "id": "liangci-traza-2",
+          "type": "traza",
+          "status": "draft",
+          "pieces": [
+            "我",
+            "要",
+            "一",
+            "杯",
+            "水"
+          ],
+          "pinyin": [
+            "wǒ",
+            "yào",
+            "yì",
+            "bēi",
+            "shuǐ"
+          ],
+          "end": "。",
+          "gap": 3,
+          "es": "Quiero un vaso de agua.",
+          "hint": "un vaso de…",
+          "why": "El agua se cuenta por vasos: 一杯水."
+        }
+      ]
+    },
+    {
+      "id": "liandong",
+      "point": "连动句1",
+      "title": "去 / 来 + lugar + verbo: ir a hacer algo",
+      "explanation": "Dos verbos en sucesión comparten un sujeto; el primero es a menudo 去/来 indicando propósito o medio.",
+      "items": [
+        {
+          "id": "liandong-ordena-1",
+          "type": "ordena",
+          "status": "draft",
+          "pieces": [
+            "爸爸",
+            "去",
+            "商店",
+            "买",
+            "鸡蛋"
+          ],
+          "pinyin": [
+            "bàba",
+            "qù",
+            "shāngdiàn",
+            "mǎi",
+            "jīdàn"
+          ],
+          "end": "。",
+          "es": "Papá va a la tienda a comprar huevos.",
+          "why": "去 + lugar + lo que va a hacer: 去商店买鸡蛋.",
+          "answers": [
+            [
+              "爸爸",
+              "去",
+              "商店",
+              "买",
+              "鸡蛋"
+            ]
+          ]
+        },
+        {
+          "id": "liandong-ordena-2",
+          "type": "ordena",
+          "status": "draft",
+          "pieces": [
+            "我们",
+            "明天",
+            "去",
+            "电影院",
+            "看",
+            "电影"
+          ],
+          "pinyin": [
+            "wǒmen",
+            "míngtiān",
+            "qù",
+            "diànyǐngyuàn",
+            "kàn",
+            "diànyǐng"
+          ],
+          "end": "。",
+          "es": "Mañana vamos al cine a ver una película.",
+          "why": "Primero adónde (去电影院), después para qué (看电影).",
+          "answers": [
+            [
+              "我们",
+              "明天",
+              "去",
+              "电影院",
+              "看",
+              "电影"
+            ],
+            [
+              "明天",
+              "我们",
+              "去",
+              "电影院",
+              "看",
+              "电影"
+            ]
+          ]
+        },
+        {
+          "id": "liandong-ordena-3",
+          "type": "ordena",
+          "status": "draft",
+          "pieces": [
+            "她",
+            "今年",
+            "来",
+            "中国",
+            "工作"
+          ],
+          "pinyin": [
+            "tā",
+            "jīnnián",
+            "lái",
+            "Zhōngguó",
+            "gōngzuò"
+          ],
+          "end": "。",
+          "es": "Este año ella viene a China a trabajar.",
+          "why": "来 + lugar + verbo: viene a China, y a trabajar.",
+          "answers": [
+            [
+              "她",
+              "今年",
+              "来",
+              "中国",
+              "工作"
+            ],
+            [
+              "今年",
+              "她",
+              "来",
+              "中国",
+              "工作"
+            ]
+          ]
+        },
+        {
+          "id": "liandong-ordena-4",
+          "type": "ordena",
+          "status": "draft",
+          "pieces": [
+            "我",
+            "六",
+            "点",
+            "回",
+            "家",
+            "做饭"
+          ],
+          "pinyin": [
+            "wǒ",
+            "liù",
+            "diǎn",
+            "huí",
+            "jiā",
+            "zuòfàn"
+          ],
+          "end": "。",
+          "es": "A las seis vuelvo a casa a cocinar.",
+          "why": "回 + lugar + verbo: vuelvo a casa a cocinar.",
+          "answers": [
+            [
+              "我",
+              "六",
+              "点",
+              "回",
+              "家",
+              "做饭"
+            ],
+            [
+              "六",
+              "点",
+              "我",
+              "回",
+              "家",
+              "做饭"
+            ]
+          ]
+        },
+        {
+          "id": "liandong-elige-1",
+          "type": "elige",
+          "status": "draft",
+          "pieces": [
+            "我们",
+            "下班",
+            "去",
+            "外边",
+            "吃",
+            "晚饭"
+          ],
+          "pinyin": [
+            "wǒmen",
+            "xiàbān",
+            "qù",
+            "wàibian",
+            "chī",
+            "wǎnfàn"
+          ],
+          "end": "。",
+          "gap": 2,
+          "es": "Al salir del trabajo vamos a cenar fuera.",
+          "why": "去 + lugar + verbo: vamos afuera, a cenar.",
+          "wrong": {
+            "piece": "是",
+            "pinyin": "shì",
+            "why": "是 une dos cosas («ser»); para ir a un lugar a hacer algo va 去."
+          }
+        },
+        {
+          "id": "liandong-elige-2",
+          "type": "elige",
+          "status": "draft",
+          "pieces": [
+            "她",
+            "来",
+            "这里",
+            "学习",
+            "汉语"
+          ],
+          "pinyin": [
+            "tā",
+            "lái",
+            "zhèlǐ",
+            "xuéxí",
+            "Hànyǔ"
+          ],
+          "end": "。",
+          "gap": 1,
+          "es": "Ella viene aquí a estudiar chino.",
+          "why": "来 + lugar + verbo: viene aquí a estudiar.",
+          "wrong": {
+            "piece": "有",
+            "pinyin": "yǒu",
+            "why": "有 es «tener» o «haber»; para venir a un lugar a hacer algo va 来."
+          }
+        },
+        {
+          "id": "liandong-elige-3",
+          "type": "elige",
+          "status": "draft",
+          "pieces": [
+            "女儿",
+            "昨天",
+            "去",
+            "大学",
+            "上课",
+            "了"
+          ],
+          "pinyin": [
+            "nǚ'ér",
+            "zuótiān",
+            "qù",
+            "dàxué",
+            "shàngkè",
+            "le"
+          ],
+          "end": "。",
+          "gap": 2,
+          "es": "Ayer mi hija fue a la universidad a tomar clases.",
+          "why": "去 + lugar + verbo: va a la universidad, a clase.",
+          "wrong": {
+            "piece": "喜欢",
+            "pinyin": "xǐhuan",
+            "why": "喜欢 es «gustar» y no lleva a un lugar; para ir a la universidad a tomar clase va 去."
+          }
+        },
+        {
+          "id": "liandong-elige-4",
+          "type": "elige",
+          "status": "draft",
+          "pieces": [
+            "朋友",
+            "中午",
+            "来",
+            "我",
+            "家",
+            "吃",
+            "饺子"
+          ],
+          "pinyin": [
+            "péngyou",
+            "zhōngwǔ",
+            "lái",
+            "wǒ",
+            "jiā",
+            "chī",
+            "jiǎozi"
+          ],
+          "end": "。",
+          "gap": 2,
+          "es": "Un amigo viene a mi casa a comer jiaozi al mediodía.",
+          "why": "来 + lugar + verbo: viene a mi casa a comer.",
+          "wrong": {
+            "piece": "想",
+            "pinyin": "xiǎng",
+            "why": "想 es «querer» y no dice el movimiento; para venir a un lugar a hacer algo va 来."
+          }
+        },
+        {
+          "id": "liandong-al-reves-1",
+          "type": "al-reves",
+          "status": "draft",
+          "pieces": [
+            "他",
+            "回",
+            "国",
+            "看",
+            "家人"
+          ],
+          "pinyin": [
+            "tā",
+            "huí",
+            "guó",
+            "kàn",
+            "jiārén"
+          ],
+          "end": "。",
+          "es": "Él vuelve a su país a ver a su familia.",
+          "why": "回 + lugar + verbo: vuelve a su país para ver a su familia.",
+          "options": [
+            {
+              "es": "Él vuelve a su país a ver a su familia.",
+              "ok": true
+            },
+            {
+              "es": "Él viene de su país a ver a su familia.",
+              "why": "回国 es volver a su país, no venir desde allí."
+            },
+            {
+              "es": "Su familia vuelve al país a verlo.",
+              "why": "Los dos verbos tienen el mismo sujeto: él vuelve y él ve."
+            }
+          ]
+        },
+        {
+          "id": "liandong-al-reves-2",
+          "type": "al-reves",
+          "status": "draft",
+          "pieces": [
+            "你们",
+            "去",
+            "哪个",
+            "饭店",
+            "吃",
+            "饭"
+          ],
+          "pinyin": [
+            "nǐmen",
+            "qù",
+            "nǎge",
+            "fàndiàn",
+            "chī",
+            "fàn"
+          ],
+          "end": "？",
+          "es": "¿A qué restaurante van a comer?",
+          "why": "去 + lugar + verbo: a qué restaurante van, y a comer.",
+          "options": [
+            {
+              "es": "¿A qué restaurante van a comer?",
+              "ok": true
+            },
+            {
+              "es": "¿De qué restaurante vienen?",
+              "why": "去 es ir hacia el lugar, no venir de él."
+            },
+            {
+              "es": "¿En qué restaurante trabajan?",
+              "why": "去 + lugar + 吃饭: van allí a comer, no a trabajar."
+            }
+          ]
+        },
+        {
+          "id": "liandong-al-reves-3",
+          "type": "al-reves",
+          "status": "draft",
+          "pieces": [
+            "你",
+            "什么",
+            "时候",
+            "来",
+            "中国",
+            "学习"
+          ],
+          "pinyin": [
+            "nǐ",
+            "shénme",
+            "shíhou",
+            "lái",
+            "Zhōngguó",
+            "xuéxí"
+          ],
+          "end": "？",
+          "es": "¿Cuándo vienes a China a estudiar?",
+          "why": "来 + lugar + verbo: primero adónde vienes, luego a qué.",
+          "options": [
+            {
+              "es": "¿Cuándo vienes a China a estudiar?",
+              "ok": true
+            },
+            {
+              "es": "¿Por qué vienes a China a estudiar?",
+              "why": "什么时候 pregunta «cuándo», no «por qué»."
+            },
+            {
+              "es": "¿Cuándo estudias chino?",
+              "why": "来中国 es «venir a China»; la frase no habla del idioma."
+            }
+          ]
+        },
+        {
+          "id": "liandong-traza-1",
+          "type": "traza",
+          "status": "draft",
+          "pieces": [
+            "我",
+            "去",
+            "饭店",
+            "吃",
+            "饭"
+          ],
+          "pinyin": [
+            "wǒ",
+            "qù",
+            "fàndiàn",
+            "chī",
+            "fàn"
+          ],
+          "end": "。",
+          "gap": 1,
+          "es": "Voy al restaurante a comer.",
+          "hint": "ir a un lugar a hacer algo",
+          "why": "去 + lugar + lo que vas a hacer allí, en ese orden."
+        },
+        {
+          "id": "liandong-traza-2",
+          "type": "traza",
+          "status": "draft",
+          "pieces": [
+            "我",
+            "朋友",
+            "来",
+            "中国",
+            "学习"
+          ],
+          "pinyin": [
+            "wǒ",
+            "péngyou",
+            "lái",
+            "Zhōngguó",
+            "xuéxí"
+          ],
+          "end": "。",
+          "gap": 2,
+          "es": "Mi amigo viene a China a estudiar.",
+          "hint": "venir a un lugar a hacer algo",
+          "why": "来 + lugar + para qué: 来中国学习."
+        }
+      ]
+    },
+    {
+      "id": "qing-buyao",
+      "point": "祈使句（请／不要）",
+      "title": "请 / 不要: pedir y prohibir",
+      "explanation": "Los imperativos usan 请 para peticiones corteses y 不要 para decir a alguien que no haga algo.",
+      "items": [
+        {
+          "id": "qing-buyao-ordena-1",
+          "type": "ordena",
+          "status": "draft",
+          "pieces": [
+            "请",
+            "你",
+            "读",
+            "一下",
+            "这个",
+            "字"
+          ],
+          "pinyin": [
+            "qǐng",
+            "nǐ",
+            "dú",
+            "yíxià",
+            "zhège",
+            "zì"
+          ],
+          "end": "。",
+          "es": "Por favor, lee este carácter.",
+          "why": "请 + persona + verbo: pides algo con cortesía.",
+          "answers": [
+            [
+              "请",
+              "你",
+              "读",
+              "一下",
+              "这个",
+              "字"
+            ]
+          ]
+        },
+        {
+          "id": "qing-buyao-ordena-2",
+          "type": "ordena",
+          "status": "draft",
+          "pieces": [
+            "请",
+            "大家",
+            "不要",
+            "说话"
+          ],
+          "pinyin": [
+            "qǐng",
+            "dàjiā",
+            "bú yào",
+            "shuōhuà"
+          ],
+          "end": "。",
+          "es": "Por favor, no hablen.",
+          "why": "请 pide con amabilidad y 不要 + verbo prohíbe: 请 va primero, 不要 justo antes de lo que no se debe hacer.",
+          "answers": [
+            [
+              "请",
+              "大家",
+              "不要",
+              "说话"
+            ]
+          ]
+        },
+        {
+          "id": "qing-buyao-ordena-3",
+          "type": "ordena",
+          "status": "draft",
+          "pieces": [
+            "请",
+            "您",
+            "喝",
+            "茶"
+          ],
+          "pinyin": [
+            "qǐng",
+            "nín",
+            "hē",
+            "chá"
+          ],
+          "end": "。",
+          "es": "Tome un té, por favor.",
+          "why": "请 va al inicio y vuelve amable el pedido; con 您 es aún más cortés.",
+          "answers": [
+            [
+              "请",
+              "您",
+              "喝",
+              "茶"
+            ]
+          ]
+        },
+        {
+          "id": "qing-buyao-ordena-4",
+          "type": "ordena",
+          "status": "draft",
+          "pieces": [
+            "不要",
+            "和",
+            "小",
+            "狗",
+            "玩"
+          ],
+          "pinyin": [
+            "bú yào",
+            "hé",
+            "xiǎo",
+            "gǒu",
+            "wán"
+          ],
+          "end": "。",
+          "es": "No juegues con el perrito.",
+          "why": "不要 + verbo prohíbe: «no hagas eso».",
+          "answers": [
+            [
+              "不要",
+              "和",
+              "小",
+              "狗",
+              "玩"
+            ]
+          ]
+        },
+        {
+          "id": "qing-buyao-elige-1",
+          "type": "elige",
+          "status": "draft",
+          "pieces": [
+            "对不起",
+            "，",
+            "请",
+            "再",
+            "说",
+            "一下"
+          ],
+          "pinyin": [
+            "duìbuqǐ",
+            ",",
+            "qǐng",
+            "zài",
+            "shuō",
+            "yíxià"
+          ],
+          "end": "。",
+          "gap": 2,
+          "es": "Perdón, repítelo, por favor.",
+          "why": "请 + verbo: pides con cortesía que lo repita.",
+          "wrong": {
+            "piece": "不要",
+            "pinyin": "bú yào",
+            "why": "Con 再…一下 pides que lo repita; 不要 lo prohibiría."
+          }
+        },
+        {
+          "id": "qing-buyao-elige-2",
+          "type": "elige",
+          "status": "draft",
+          "pieces": [
+            "下",
+            "雨",
+            "了",
+            "，",
+            "不要",
+            "去",
+            "外边"
+          ],
+          "pinyin": [
+            "xià",
+            "yǔ",
+            "le",
+            ",",
+            "bú yào",
+            "qù",
+            "wàibian"
+          ],
+          "end": "。",
+          "gap": 4,
+          "es": "Está lloviendo: no salgas.",
+          "why": "不要 + verbo: «no vayas afuera».",
+          "wrong": {
+            "piece": "请",
+            "pinyin": "qǐng",
+            "why": "Si llueve, lo lógico es prohibir salir con 不要; 请 invitaría a salir."
+          }
+        },
+        {
+          "id": "qing-buyao-elige-3",
+          "type": "elige",
+          "status": "draft",
+          "pieces": [
+            "你",
+            "生病",
+            "了",
+            "，",
+            "请",
+            "多",
+            "休息"
+          ],
+          "pinyin": [
+            "nǐ",
+            "shēngbìng",
+            "le",
+            ",",
+            "qǐng",
+            "duō",
+            "xiūxi"
+          ],
+          "end": "。",
+          "gap": 4,
+          "es": "Estás enfermo: descansa mucho, por favor.",
+          "why": "请 + verbo: pides con cortesía que descanse.",
+          "wrong": {
+            "piece": "不要",
+            "pinyin": "bú yào",
+            "why": "A alguien enfermo no se le prohíbe descansar; se le pide con 请."
+          }
+        },
+        {
+          "id": "qing-buyao-elige-4",
+          "type": "elige",
+          "status": "draft",
+          "pieces": [
+            "很",
+            "晚",
+            "了",
+            "，",
+            "不要",
+            "打电话",
+            "了"
+          ],
+          "pinyin": [
+            "hěn",
+            "wǎn",
+            "le",
+            ",",
+            "bú yào",
+            "dǎ diànhuà",
+            "le"
+          ],
+          "end": "。",
+          "gap": 4,
+          "es": "Ya es muy tarde: no llames.",
+          "why": "不要 + verbo prohíbe: «no llames».",
+          "wrong": {
+            "piece": "请",
+            "pinyin": "qǐng",
+            "why": "Tan tarde no se pide llamar; se prohíbe con 不要."
+          }
+        },
+        {
+          "id": "qing-buyao-al-reves-1",
+          "type": "al-reves",
+          "status": "draft",
+          "pieces": [
+            "不要",
+            "喝",
+            "那个",
+            "水"
+          ],
+          "pinyin": [
+            "bú yào",
+            "hē",
+            "nàge",
+            "shuǐ"
+          ],
+          "end": "。",
+          "es": "No tomes esa agua.",
+          "why": "不要 + verbo prohíbe: «no la tomes».",
+          "options": [
+            {
+              "es": "No tomes esa agua.",
+              "ok": true
+            },
+            {
+              "es": "Toma esa agua, por favor.",
+              "why": "不要 prohíbe; para pedir que la tome iría 请."
+            },
+            {
+              "es": "No quiero tomar esa agua.",
+              "why": "Sin sujeto, 不要 + verbo es una orden: «no lo hagas»."
+            }
+          ]
+        },
+        {
+          "id": "qing-buyao-al-reves-2",
+          "type": "al-reves",
+          "status": "draft",
+          "pieces": [
+            "请",
+            "您",
+            "写",
+            "汉字"
+          ],
+          "pinyin": [
+            "qǐng",
+            "nín",
+            "xiě",
+            "hànzì"
+          ],
+          "end": "。",
+          "es": "Por favor, escriba en caracteres chinos.",
+          "why": "请 + persona + verbo: una petición cortés.",
+          "options": [
+            {
+              "es": "Por favor, escriba en caracteres chinos.",
+              "ok": true
+            },
+            {
+              "es": "No escriba caracteres chinos.",
+              "why": "请 pide con cortesía; para prohibir sería 不要."
+            },
+            {
+              "es": "¿Escribe caracteres chinos?",
+              "why": "No hay 吗: 请 + verbo es una petición, no una pregunta."
+            }
+          ]
+        },
+        {
+          "id": "qing-buyao-traza-1",
+          "type": "traza",
+          "status": "draft",
+          "pieces": [
+            "不要",
+            "看",
+            "手机"
+          ],
+          "pinyin": [
+            "bú yào",
+            "kàn",
+            "shǒujī"
+          ],
+          "end": "。",
+          "gap": 0,
+          "es": "No mires el celular.",
+          "hint": "prohibir algo",
+          "why": "不要 + verbo: «no hagas eso». Son dos caracteres."
+        },
+        {
+          "id": "qing-buyao-traza-2",
+          "type": "traza",
+          "status": "draft",
+          "pieces": [
+            "请",
+            "坐"
+          ],
+          "pinyin": [
+            "qǐng",
+            "zuò"
+          ],
+          "end": "。",
+          "gap": 0,
+          "es": "Por favor, siéntese.",
+          "hint": "pedir con cortesía",
+          "why": "请 + verbo: pedir algo con cortesía."
+        }
+      ]
+    }
+  ]
+}

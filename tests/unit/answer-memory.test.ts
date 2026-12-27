@@ -87,3 +87,18 @@ test("una palabra que falla sola en un ejercicio (Pinyin) se dice por palabra", 
   assert.equal(s.type, "word");
   assert.equal(s.exercise, "pinyin");
 });
+
+test("un par de tonos sale de la lista con tres aciertos seguidos, guardados como los guarda la app", () => {
+  const stored = (expected: string, chosen: string, day: number): PastAnswer => {
+    const row = toAnswerRow({ exercise: "tonos", sessionId: id(9), senseId: buy.id, hit: chosen === expected, detail: { kind: "tone", chosen, expected } }, id(10), at(day), now);
+    assert.ok(row);
+    return { exercise: row.exercise, senseId: row.sense_id, item: row.item, hit: row.hit, kind: row.error_kind, chosenSense: row.chosen_sense, chosen: row.chosen, expected: row.expected, at: row.at };
+  };
+  const misses = [stored("2", "3", 20), stored("2-4", "3-4", 21), stored("3", "2", 22)];
+  const hits = [stored("2", "2", 23), stored("3-1", "3-1", 24), stored("2", "2", 25)];
+  assert.deepEqual(findStruggles(misses).map((x) => x.key), ["t:2-3"]);
+  assert.deepEqual(findStruggles([...misses, ...hits.slice(0, 2)]).map((x) => [x.misses, x.attempts]), [[3, 5]]);
+  assert.deepEqual(findStruggles([...misses, ...hits]), []);
+  // Acertar otros tonos no cuenta como haber superado este par.
+  assert.equal(findStruggles([...misses, stored("1", "1", 23), stored("4", "4", 24), stored("1-4", "1-4", 25)]).length, 1);
+});
