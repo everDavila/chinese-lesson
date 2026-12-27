@@ -148,6 +148,12 @@ const REGISTRY: Lab[] = [
     ],
   },
   {
+    // «Traza la pieza»: escribir a mano la pieza de gramática que falta. Lógica en src/lib/grammar-trace.ts;
+    // brief en BRIEF-GRAMATICA-NIVELES.md.
+    slug: "gramatica-trazo",
+    history: [{ date: "2026-12-27", id: "start" }],
+  },
+  {
     slug: "frases",
     history: [
       { date: "2026-10-20", id: "start" },

@@ -568,6 +568,13 @@
           "ia": "Pilot: when a sentence is not in the answer key, AI (DeepSeek) checks whether it is correct, with a shared cache and a list for the team to confirm or correct."
         }
       },
+      "gramatica-trazo": {
+        "title": "Trace the piece",
+        "summary": "An HSK 1 sentence with a gap: you handwrite, from memory, the missing grammar piece (没, 了, 吗…).",
+        "history": {
+          "start": "Pilot: 24 HSK 1 sentences with a gap. You write the piece by hand with the Write strokes, no outline; after the second mistake a grammar hint appears, and at the end, the reason. It replaces the pinyin keyboard. Nothing is saved."
+        }
+      },
       "tinta": {
         "title": "Chinese ink",
         "summary": "The character is drawn with brush edges, bleeding ink and rice paper.",
