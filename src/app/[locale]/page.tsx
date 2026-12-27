@@ -1,7 +1,7 @@
 import { Suspense } from "react";
 import { getLocale, setRequestLocale } from "next-intl/server";
 import { LandingAudiences } from "@/components/landing/landing-audiences";
-import { StudentHome } from "@/components/student/student-home";
+import { HomeSkeleton, StudentHome } from "@/components/student/student-home";
 import { TeacherDashboard } from "@/components/manage/teacher-dashboard";
 import { redirect } from "@/i18n/navigation";
 import { getDemoLesson } from "@/lib/demo-lesson";
@@ -15,7 +15,7 @@ export default async function Home({ params }: PageProps<"/[locale]">) {
   const { locale } = await params;
   setRequestLocale(locale);
   return (
-    <Suspense fallback={<main className="flex-1" aria-busy />}>
+    <Suspense fallback={<HomeSkeleton />}>
       <HomeContent />
     </Suspense>
   );

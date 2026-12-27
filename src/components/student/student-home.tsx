@@ -1,4 +1,3 @@
-import { Suspense } from "react";
 import { ArrowRight } from "lucide-react";
 import { getFormatter, getTranslations } from "next-intl/server";
 import { buttonVariants } from "@/components/ui/button";
@@ -18,60 +17,62 @@ import { WeekStreak } from "./week-streak";
 // detallado en «Perfil»; aquí solo hay un resumen y la puerta a cada uno.
 // Móvil: una columna. Escritorio (lg): dos columnas (hoy y continuar | ritmo y logros) y el
 // refuerzo a todo el ancho.
-// El marco, el saludo y un esqueleto con la forma de cada bloque salen al instante; el
+// Mientras se consulta se ve un esqueleto (HomeSkeleton, en el bloque de la página); el
 // contenido llega todo junto en cuanto están los datos (consultas en paralelo, ver
-// student-home-data). No hay pantalla en blanco mientras se consulta.
+// student-home-data).
 const eyebrow = "text-xs tracking-widest text-muted-foreground uppercase";
 const sectionTitle = "font-display text-xl font-semibold";
 const bone = "rounded-2xl bg-muted motion-safe:animate-pulse";
 
 export async function StudentHome({ name, userId }: { name: string; userId: string }) {
   const t = await getTranslations("StudentWorkspace");
-  // La cabecera de texto (eyebrow y saludo) también va dentro: así el esqueleto ya trae el
-  // nombre y la línea de introducción (que depende de si es nuevo) llega con lo demás.
-  const heading = (intro: React.ReactNode) => (
-    <header className="min-w-0 pr-28">
-      <p className={eyebrow}>{t("homeEyebrow")}</p>
-      <h1 className="mt-2 font-display text-2xl font-semibold sm:text-4xl">{t("greeting", { name })}</h1>
-      {intro}
-    </header>
-  );
+  // Sin <Suspense> propio: todo el inicio espera en el bloque de la página (con su
+  // esqueleto, ver HomeSkeleton). React muestra los <Suspense> en tandas de al menos
+  // 300 ms; uno dentro de otro sumaba dos tandas y el inicio llegaba a los ~600 ms.
+  // Los bloques piden sus datos en paralelo (student-home-data) y llegan todos juntos.
   return (
     <StudentShell name={name}>
-      <main className="relative mx-auto flex w-full max-w-5xl flex-1 flex-col gap-6 px-4 py-5 sm:px-6 sm:py-8">
-        {/* Fuera del bloque que espera los datos: Xiaomo no se vuelve a montar al llegar. */}
-        <div className="absolute top-5 right-4 sm:top-8 sm:right-6">
-          <StudentGreeting userId={userId} />
-        </div>
-        {/* Un solo bloque: React muestra los <Suspense> en tandas de al menos 300 ms, y con
-            uno por sección el último llegaba hasta 900 ms aunque los datos estuvieran a los 450. */}
-        <Suspense fallback={<HomeBones heading={heading(<div aria-hidden className={cn(bone, "mt-2 h-5 w-56 rounded-md")} />)} />}>
-          {heading(<HomeIntro />)}
-          <div className="grid gap-6 lg:grid-cols-2 lg:gap-x-6 lg:gap-y-6">
-            <TodaySection />
-            <ContinueSection />
-            <RhythmSection />
-            <AchievedSection />
-            <ReinforceSection />
+      <main className="mx-auto flex w-full max-w-5xl flex-1 flex-col gap-6 px-4 py-5 sm:px-6 sm:py-8">
+        <header className="flex items-center justify-between gap-4">
+          <div className="min-w-0">
+            <p className={eyebrow}>{t("homeEyebrow")}</p>
+            <h1 className="mt-2 font-display text-2xl font-semibold sm:text-4xl">{t("greeting", { name })}</h1>
+            <HomeIntro />
           </div>
-        </Suspense>
+          <StudentGreeting userId={userId} />
+        </header>
+        <div className="grid gap-6 lg:grid-cols-2 lg:gap-x-6 lg:gap-y-6">
+          <TodaySection />
+          <ContinueSection />
+          <RhythmSection />
+          <AchievedSection />
+          <ReinforceSection />
+        </div>
       </main>
     </StudentShell>
   );
 }
 
-/** Esqueleto de la página mientras llegan los datos: la cabecera real y un hueso por bloque. */
-function HomeBones({ heading }: { heading: React.ReactNode }) {
+/**
+ * Esqueleto del inicio mientras se lee la sesión y los datos. Lo ve cualquiera que entra
+ * a «/» antes de saber si es alumno, docente o visita, así que es neutro: bloques grises
+ * con la forma general, sin saludo ni mascota.
+ */
+export function HomeSkeleton() {
   return (
-    <>
-      {heading}
+    <main aria-busy className="mx-auto flex w-full max-w-5xl flex-1 flex-col gap-6 px-4 py-5 sm:px-6 sm:py-8">
+      <div aria-hidden className="space-y-3">
+        <div className={cn(bone, "h-4 w-40 rounded-md")} />
+        <div className={cn(bone, "h-8 w-56 rounded-md")} />
+        <div className={cn(bone, "h-5 w-64 rounded-md")} />
+      </div>
       <div aria-hidden className="grid gap-6 lg:grid-cols-2 lg:gap-x-6 lg:gap-y-6">
         <div className={cn(bone, "h-64 lg:col-start-1 lg:row-start-1")} />
         <SectionBone className="lg:col-start-1 lg:row-start-2" height="h-24" />
         <SectionBone className="lg:col-start-2 lg:row-start-1" height="h-40" />
         <SectionBone className="lg:col-start-2 lg:row-start-2" height="h-44" />
       </div>
-    </>
+    </main>
   );
 }
 
