@@ -1,6 +1,8 @@
+import { recordAnswer } from "@/actions/answers";
 import { markStudied, recordPracticeEvent, type PracticeEventInput } from "@/actions/student";
 import { createOutbox, type Job, type JobStore } from "./outbox-core";
 import { noteHomeChange } from "./home-freshness";
+import type { AnswerInput } from "./answer-memory";
 
 // Enlace de la cola con el navegador: IndexedDB para que lo pendiente sobreviva a
 // cerrar la app, y las server actions como envío. Si IndexedDB no está (modo
@@ -43,6 +45,7 @@ function memoryStore(): JobStore {
 // Una server action devuelve false si el servidor la rechazó y lanza si no hubo red.
 async function send(job: Job): Promise<boolean> {
   if (job.kind === "studied") return markStudied(job.payload as Parameters<typeof markStudied>[0]);
+  if (job.kind === "answer") return recordAnswer(job.payload as AnswerInput, job.id, job.createdAt);
   return recordPracticeEvent({ ...(job.payload as PracticeEventInput), eventId: job.id, at: job.createdAt });
 }
 
@@ -72,4 +75,9 @@ export function enqueueEvent(input: Omit<PracticeEventInput, "eventId" | "at">):
 /** Guarda «palabra vista» (idempotente en el servidor) y la manda en cuanto se pueda. */
 export function enqueueStudied(input: Parameters<typeof markStudied>[0]): void {
   noteHomeChange(outbox().add("studied", input).then(flushOutbox, () => {}));
+}
+
+/** Guarda la respuesta en la memoria del alumno («Lo que te cuesta»). No cambia ninguna cifra del inicio. */
+export function enqueueAnswer(input: AnswerInput): void {
+  void outbox().add("answer", input).then(flushOutbox, () => {});
 }

@@ -1013,6 +1013,21 @@
     "pfDiagIntro": "Qué palabras te cuestan y cómo vas en cada habilidad. Se calcula con tus últimos intentos.",
     "pfDiagWords": "Palabras difíciles",
     "pfDiagMistakes": "{n, plural, one {# error en total} other {# errores en total}}",
+    "strugTitle": "Lo que te cuesta",
+    "strugPair": "<a></a> y <b></b>",
+    "strugTones": "Tono {a} y tono {b}",
+    "strugPairWhy": "Las confundes entre sí.",
+    "strugPairToneWhy": "Las confundes entre sí: solo cambia el tono.",
+    "strugTonesWhy": "Se te cruzan al marcar los tonos.",
+    "strugGrammarWhy": "Este punto de gramática se te resiste.",
+    "strugWordWhy": "Se te resiste en «{exercise}».",
+    "strugPractice": "Practicar esto",
+    "strugPracticeGrammar": "Practicar gramática",
+    "strugExit": "Algo aparece aquí si lo fallas 3 veces en días distintos, y se va cuando lo aciertas 3 veces seguidas.",
+    "strugLearningTitle": "Todavía te estoy conociendo",
+    "strugLearningText": "Cuando falles lo mismo 3 veces en días distintos, aparecerá aquí. Un mal día no cuenta.",
+    "strugRecent": "Lo último que fallaste",
+    "strugAnswered": "respondiste {answer}",
     "pfDiagEmpty": "Aún no hay práctica registrada. Practica una palabra y aquí aparecerá tu diagnóstico.",
     "home": "Inicio",
     "profile": "Perfil",
@@ -1777,7 +1792,7 @@
     },
     "practice": {
       "title": "Lo que guarda tu práctica",
-      "text": "Tus respuestas, las palabras que estudias, cómo te fue con cada una, el tiempo de práctica, lo que guardas y tus ajustes. Sirve para mostrarte tu progreso y decidir qué repasar. Si reportas un problema, se guardan la pregunta, tu respuesta, el motivo y tu comentario, para revisarlo. Todo va unido a tu cuenta y se guarda mientras la tengas."
+      "text": "Tus respuestas, las palabras que estudias, cómo te fue con cada una, en qué te equivocas, el tiempo de práctica, lo que guardas y tus ajustes. Sirve para mostrarte tu progreso y decidir qué repasar. Si reportas un problema, se guardan la pregunta, tu respuesta, el motivo y tu comentario, para revisarlo. Todo va unido a tu cuenta y se guarda mientras la tengas."
     },
     "classroom": {
       "title": "En clase",

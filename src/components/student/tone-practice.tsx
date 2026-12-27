@@ -38,7 +38,7 @@ export function TonePractice({ lesson, signedIn = false }: { lesson: Lesson; sig
       }),
     [lesson],
   );
-  const session = usePracticeSession({ initial: items, card: identity, signedIn, record: "time" });
+  const session = usePracticeSession({ initial: items, card: identity, signedIn, exercise: "tonos", record: "time" });
   // Lo marcado de la palabra en curso y lo ya contestado de cada posición (para volver atrás).
   const [given, setGiven] = useState<(Tone | null)[]>([]);
   const [done, setDone] = useState<Readonly<Record<number, (Tone | null)[]>>>({});
@@ -88,7 +88,7 @@ export function TonePractice({ lesson, signedIn = false }: { lesson: Lesson; sig
 
   const check = (answers: (Tone | null)[]) => {
     setDone({ ...done, [index]: answers });
-    session.answer(allRight(gradeTones(item.answer, answers)));
+    session.answer(allRight(gradeTones(item.answer, answers)), { kind: "tone", chosen: answers.join("-"), expected: item.answer.join("-") });
   };
 
   const choose = (syllable: number, tone: Tone) => {

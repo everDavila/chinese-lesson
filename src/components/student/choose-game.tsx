@@ -1,6 +1,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
+import { wrongOption } from "@/lib/answer-memory";
 import type { Lesson } from "@/lib/lesson-types";
 import { buildQuestions, type ChooseCard, type ChooseQuestion } from "@/lib/choose";
 import { seedFrom, seededRng } from "@/lib/pairing";
@@ -33,7 +34,7 @@ export function ChooseGame({ lesson, signedIn = false, seed = 0 }: { lesson: Les
   }, [lesson, seed]);
   // La oración de cada palabra, para mostrarla al responder (regla: siempre en contexto).
   const examples = useMemo(() => new Map(lesson.items.map((it, i) => [it.senseId ?? `n${i}`, pickExample(it.word.senses[it.senseIndex]?.sentences)])), [lesson]);
-  const session = usePracticeSession({ initial, card: (q: ChooseQuestion) => q.card, signedIn, reorder: (q) => ({ ...q, options: moveAnswer(q.options) }) });
+  const session = usePracticeSession({ initial, card: (q: ChooseQuestion) => q.card, signedIn, exercise: "elegir", reorder: (q) => ({ ...q, options: moveAnswer(q.options) }) });
   const [chosen, setChosen] = useState<string | null>(null);
   const [showPinyin, setShowPinyin] = useState(false);
 
@@ -50,7 +51,7 @@ export function ChooseGame({ lesson, signedIn = false, seed = 0 }: { lesson: Les
   const pick = (option: ChooseCard) => {
     if (checked) return;
     setChosen(option.id);
-    session.answer(option.id === card.id);
+    session.answer(option.id === card.id, wrongOption(card, option));
   };
   const next = () => {
     session.next();

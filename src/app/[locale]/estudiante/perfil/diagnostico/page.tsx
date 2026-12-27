@@ -4,6 +4,7 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 import { BackButton } from "@/components/back-button";
 import { AccuracyRow, FEW_ATTEMPTS } from "@/components/student/profile-blocks";
 import { MasteryStars } from "@/components/student/mastery-stars";
+import { Struggles } from "@/components/student/struggles";
 import { StudentShell } from "@/components/student/student-shell";
 import { ToneCurves } from "@/components/student/tone-curves";
 import { buttonVariants } from "@/components/ui/button";
@@ -44,6 +45,8 @@ async function Diagnostic({ params }: { params: PageProps<"/[locale]/estudiante/
           <h1 className="font-display text-3xl font-semibold sm:text-4xl">{t("pfDiagTitle")}</h1>
           <p className="text-muted-foreground">{t("pfDiagIntro")}</p>
         </header>
+
+        <Struggles />
 
         {stats.wordsPracticed === 0 ? (
           <p className="rounded-2xl border border-dashed border-border p-4 text-sm text-muted-foreground">{t("pfDiagEmpty")}</p>
