@@ -3,9 +3,12 @@ import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { StudentShell } from "@/components/student/student-shell";
 import { BackButton } from "@/components/back-button";
+import { buttonVariants } from "@/components/ui/button";
+import { ArrowRight } from "lucide-react";
 import { Link } from "@/i18n/navigation";
 import { requireProfile } from "@/lib/guard";
 import { getLevelWords, LEVELS, type WordStatus } from "@/lib/student-progress";
+import { DEFAULT_AMOUNT } from "@/lib/practice-pick";
 import { cn } from "@/lib/utils";
 
 export const metadata: Metadata = {
@@ -76,6 +79,14 @@ async function Tracker({
     for (const [k, v] of Object.entries({ ...base, pagina: "", ...over })) if (v !== "" && v !== undefined) q.set(k, String(v));
     return `/estudiante/progreso?${q}`;
   };
+  // Desde aquí se aprende el nivel que se está mirando: palabras nuevas (Estudiar, o
+  // Escribir en esa pestaña) y, si hay palabras a medias, un repaso de esas. Con el nivel
+  // completo, solo el repaso. Misma práctica que en Practicar con ?fuente=hsk-N.
+  const levelName = level === 7 ? t("levelBand") : t("levelName", { n: level });
+  const practice = (q: Record<string, string>) => `/estudiante?${new URLSearchParams({ fuente: `hsk-${level}`, n: String(DEFAULT_AMOUNT), ...q })}`;
+  const exercise = skill === "write" ? "escribir" : "tarjeta";
+  const fresh = count("none");
+  const learning = count("progress");
   // min-h-11: 44 px de alto táctil (antes 32–34 px).
   const pill = "inline-flex min-h-11 items-center rounded-full px-4 text-sm font-medium transition-colors hover:bg-muted";
 
@@ -107,6 +118,23 @@ async function Tracker({
             <p className="text-sm text-muted-foreground tabular-nums">
               {t("trackerSummary", { mastered: count("mastered") + count("known"), progress: count("progress"), none: count("none") + count("dismissed") })}
             </p>
+
+            <div className="flex flex-col gap-2 sm:flex-row">
+              <Link
+                href={fresh > 0 ? practice({ ejercicio: skill === "write" ? "escribir" : "estudiar" }) : practice({ ejercicio: exercise })}
+                className={cn(buttonVariants({ size: "lg" }), "h-12 justify-between gap-3 px-5 text-base sm:min-w-72")}
+              >
+                {fresh > 0
+                  ? t(skill === "write" ? "trackerWrite" : "trackerLearn", { level: levelName, n: Math.min(fresh, DEFAULT_AMOUNT) })
+                  : t("trackerReviewLevel", { level: levelName })}
+                <ArrowRight className="size-5 shrink-0" aria-hidden />
+              </Link>
+              {fresh > 0 && learning > 0 && (
+                <Link href={practice({ ejercicio: exercise, vistas: "si" })} className={cn(buttonVariants({ size: "lg", variant: "outline" }), "h-12 px-5 text-base")}>
+                  {t("trackerReviewSeen", { n: Math.min(learning, DEFAULT_AMOUNT) })}
+                </Link>
+              )}
+            </div>
 
             <div className="flex flex-wrap items-center justify-between gap-3">
               <ul className="flex flex-wrap gap-x-4 gap-y-1 text-sm">
