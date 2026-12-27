@@ -11,6 +11,7 @@ import { speakChinese } from "@/lib/speech";
 import { cn } from "@/lib/utils";
 import { FeedbackPanel } from "./feedback-panel";
 import { ANSWER_TONE } from "./practice/answer-tone";
+import { useClassFlow } from "./practice/class-flow";
 import { ResultsLayout } from "./practice/practice-results";
 import { PracticeBody, PracticeEmpty, PracticeFrame, PracticeHeader, nextLabel } from "./practice/practice-shell";
 import { ToneText } from "./tone-text";
@@ -49,7 +50,7 @@ function Reasons({ verdict, hidden = false }: { verdict: Verdict; /** Al reescri
   return <ul className="flex flex-col gap-2">{reasons.map((r) => <li key={r.text}>{hidden ? hideAnswer(r.text, corrected) : r.text}</li>)}</ul>;
 }
 
-export function FreeCorrectionGame({ tasks, signedIn, more }: { tasks: Task[]; signedIn: boolean; more: React.ReactNode }) {
+export function FreeCorrectionGame({ tasks, signedIn, more }: { tasks: Task[]; signedIn: boolean; more?: React.ReactNode }) {
   const [index, setIndex] = useState(0);
   const [phase, setPhase] = useState<Phase>("write");
   const [typed, setTyped] = useState("");
@@ -60,6 +61,7 @@ export function FreeCorrectionGame({ tasks, signedIn, more }: { tasks: Task[]; s
   const [tally, setTally] = useState({ right: 0, corrected: 0 });
   const [finished, setFinished] = useState(false);
   const sessionId = useRef<string | null>(null);
+  const classId = useClassFlow()?.classId;
 
   const task = tasks[index] as Task | undefined;
   if (!task) return <PracticeEmpty />;
@@ -87,6 +89,7 @@ export function FreeCorrectionGame({ tasks, signedIn, more }: { tasks: Task[]; s
       senseId: a.senseId,
       item: correction.point ?? undefined,
       hit: correction.correct,
+      classId,
       detail: kind && { kind, expected: `${a.hanzi} + ${b.hanzi}` },
     });
   };

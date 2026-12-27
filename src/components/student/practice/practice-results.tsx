@@ -10,6 +10,7 @@ import { displayMeaning } from "@/lib/pairing";
 import { cardsForWordsHref } from "@/lib/practice-pick";
 import { cn } from "@/lib/utils";
 import { ToneText } from "../tone-text";
+import { ContinueClass, useClassFlow } from "./class-flow";
 import { MorePracticeLink } from "./more-practice-link";
 import { NextExercises } from "./next-exercises";
 import { PracticeActionBar, PracticeFrame, REVIEW_CARDS } from "./practice-shell";
@@ -33,12 +34,15 @@ export function ResultsLayout({ title = "¡Práctica completada!", summary, deta
   bar: React.ReactNode;
   children?: React.ReactNode;
 }) {
+  const flow = useClassFlow();
   const heading = useRef<HTMLHeadingElement>(null);
   // Se llega desde la última pregunta: se empieza a leer desde arriba, por el título.
   useEffect(() => {
     window.scrollTo({ top: 0 });
     heading.current?.focus({ preventScroll: true });
   }, []);
+  // Dentro de «Clase de hoy» no hay resultados en medio: el cierre es uno solo.
+  if (flow) return <ContinueClass />;
   return (
     <PracticeFrame>
       <main className="mx-auto flex w-full max-w-2xl flex-1 flex-col gap-6 px-4 py-6 sm:px-6 md:max-w-4xl">

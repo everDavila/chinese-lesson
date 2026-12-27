@@ -1,0 +1,277 @@
+import "server-only";
+
+import { randomInt } from "node:crypto";
+import { limaDay } from "./answer-memory";
+import { accuracyOnNew, BLOCK_TITLE, buildPlan, CLASS_MINUTES, firstAnswers, HALF_BATCH, isClassMinutes, isStartLevel, parsePlan, pickGrammar, unknownPieces, wordsToRetry, type ClassAnswer, type ClassBlock, type ClassMinutes, type ClassPlan, type FreshWord, type StartLevel } from "./class-plan";
+import { buildClassTasks, levelWord, withSenses } from "./correction-data";
+import type { Task } from "./free-correction";
+import { questionsOf, type Question } from "./grammar-levels";
+import { allPages } from "./in-chunks";
+import { getPracticeLesson } from "./lessons";
+import type { Lesson } from "./lesson-types";
+import { buildQuestionsFor as buildSentenceQuestions, type SentenceQuestion } from "./listen-sentence";
+import { memo } from "./memo";
+import { orderItemsOf, type OrderItem } from "./order";
+import { ORDER_ADJUSTS } from "./order-adjusts";
+import { seededRng } from "./pairing";
+import { entriesOfLesson } from "./practice-sentences";
+import { getEntries, getSyllables } from "./practice-sentences-data";
+import { fitSentences } from "./sentence-fit";
+import { getLexicon, getSeenWords, skillStates } from "./student-practice";
+import { getBookmarkIds, getSentenceBookmarkIds } from "./student-progress";
+import { getStruggles } from "./student-struggles";
+import { batchOf, inStudyOrder } from "./study-order";
+import { createClient } from "./supabase/server";
+import { buildQuestionsFor as buildTypeQuestions, type TypeQuestion } from "./type-word";
+
+// Lo que «Clase de hoy» necesita de la base: los datos con los que se decide el plan, la clase guardada,
+// el material de cada bloque y el cierre. Las reglas están en class-plan.ts. RLS limita todo a lo propio.
+
+const DAY = 24 * 3600_000;
+const WEEK = 7 * DAY;
+
+type CatalogWord = { senseId: string; level: number; official: number; hanzi: string };
+
+/** Las palabras de HSK 1–3 en orden de estudio. No dependen del alumno. */
+const loadCatalog = () => memo("class-catalog", 10 * 60_000, async (): Promise<CatalogWord[]> => {
+  const supabase = await createClient();
+  type Row = { sense_id: string; level: number; source_order: number; words: { hanzi: string } };
+  const rows = await allPages<Row>((from, to) =>
+    supabase.from("word_levels").select("sense_id, level, source_order, words!inner(hanzi)").eq("standard", "hsk-3.0").lte("level", 3).not("sense_id", "is", null).order("source_order").range(from, to) as unknown as PromiseLike<{ data: Row[] | null; error: unknown }>,
+  );
+  const all = rows.map((r) => ({ senseId: r.sense_id, level: r.level, official: r.source_order, hanzi: r.words.hanzi }));
+  return [1, 2, 3].flatMap((level) => inStudyOrder(all.filter((w) => w.level === level), (w) => w.official));
+});
+
+type AnswerRow = { exercise: string; sense_id: string | null; item: string | null; hit: boolean; at: string };
+const toAnswer = (r: AnswerRow): ClassAnswer => ({ exercise: r.exercise, senseId: r.sense_id, item: r.item, hit: r.hit, at: r.at });
+
+async function answersOf(classId: string): Promise<ClassAnswer[]> {
+  const supabase = await createClient();
+  const { data, error } = await supabase.from("student_answers").select("exercise, sense_id, item, hit, at").eq("class_id", classId).order("at").limit(1000);
+  if (error) throw error;
+  return (data as AnswerRow[]).map(toAnswer);
+}
+
+// ── Ajustes y clase guardada ────────────────────────────────────────────
+
+export type ClassSettings = { minutes: ClassMinutes; /** null: aún no se le ha preguntado. */ startLevel: StartLevel | null };
+
+export async function getClassSettings(): Promise<ClassSettings> {
+  const supabase = await createClient();
+  const { data, error } = await supabase.from("student_settings").select("class_minutes, start_level").maybeSingle();
+  if (error) throw error;
+  return { minutes: isClassMinutes(data?.class_minutes) ? data.class_minutes : 30, startLevel: isStartLevel(data?.start_level) ? data.start_level : null };
+}
+
+export type StoredClass = { id: string; plan: ClassPlan; block: number; activeMs: number; createdAt: string; finished: boolean };
+type ClassRow = { id: string; plan: unknown; block: number; active_ms: number; created_at: string; finished_at: string | null };
+const CLASS_COLUMNS = "id, plan, block, active_ms, created_at, finished_at";
+
+const toClass = (r: ClassRow | null): StoredClass | null => {
+  const plan = r && parsePlan(r.plan);
+  return r && plan ? { id: r.id, plan, block: r.block, activeMs: r.active_ms, createdAt: r.created_at, finished: r.finished_at !== null } : null;
+};
+
+/** La última clase de hoy, abierta o terminada. */
+export async function getTodayClass(): Promise<StoredClass | null> {
+  const supabase = await createClient();
+  const { data, error } = await supabase.from("student_classes").select(CLASS_COLUMNS).eq("day", limaDay(new Date().toISOString())).order("created_at", { ascending: false }).limit(1).maybeSingle();
+  if (error) throw error;
+  return toClass(data as ClassRow | null);
+}
+
+export async function getClass(id: string): Promise<StoredClass | null> {
+  const supabase = await createClient();
+  const { data, error } = await supabase.from("student_classes").select(CLASS_COLUMNS).eq("id", id).maybeSingle();
+  if (error) throw error;
+  return toClass(data as ClassRow | null);
+}
+
+// ── El plan ─────────────────────────────────────────────────────────────
+
+/** El plan de hoy para cada duración pedida, con los datos del alumno en este momento. */
+export async function planToday(startLevel: StartLevel, minutes: readonly ClassMinutes[] = CLASS_MINUTES): Promise<ClassPlan[]> {
+  const supabase = await createClient();
+  const [catalog, states, seenHanzi, struggles, grammarRows, lastRow] = await Promise.all([
+    loadCatalog(),
+    skillStates("recognize"),
+    getSeenWords(),
+    getStruggles(),
+    supabase.from("student_answers").select("exercise, sense_id, item, hit, at").eq("exercise", "gramatica").order("at", { ascending: false }).limit(1000),
+    supabase.from("student_classes").select(CLASS_COLUMNS).order("created_at", { ascending: false }).limit(1).maybeSingle(),
+  ]);
+  if (grammarRows.error) throw grammarRows.error;
+  if (lastRow.error) throw lastRow.error;
+
+  const now = Date.now();
+  const live = [...states].filter(([, s]) => s.stage !== "dismissed");
+  const at = (iso: string | null | undefined) => (iso ? Date.parse(iso) : 0);
+  const overdue = live.filter(([, s]) => s.dueAt && at(s.dueAt) <= now).sort((a, b) => at(a[1].dueAt) - at(b[1].dueAt)).map(([id]) => id);
+  // Lo de la semana: primero lo frágil, luego lo más reciente.
+  const recent = live
+    .filter(([, s]) => at(s.updatedAt) > now - WEEK)
+    .sort((a, b) => Number(b[1].stage === "fragile") - Number(a[1].stage === "fragile") || at(b[1].updatedAt) - at(a[1].updatedAt))
+    .map(([id]) => id);
+  const fresh: FreshWord[] = catalog.filter((w) => w.level >= startLevel && !states.has(w.senseId)).map((w) => ({ senseId: w.senseId, level: w.level, batch: batchOf(w.official) }));
+
+  const lastClass = toClass(lastRow.data as ClassRow | null);
+  const last = lastClass?.plan.newSenses.length ? accuracyOnNew(await answersOf(lastClass.id), lastClass.plan.newSenses) : null;
+
+  const hanziOf = new Map(catalog.map((w) => [w.senseId, w.hanzi]));
+  const names = (ids: readonly string[]) => ids.flatMap((id) => hanziOf.get(id) ?? []);
+  // Lo de los niveles anteriores al suyo se da por sabido, sin marcarlo como dominado.
+  const base = new Set([...seenHanzi, ...catalog.filter((w) => w.level < startLevel).map((w) => w.hanzi)]);
+  const past = (grammarRows.data as AnswerRow[]).map(toAnswer);
+  const questions = questionsOf(1);
+  const pointOfItem = new Map(questions.map((q) => [q.item.id, q.point.id]));
+  const practiced = new Map<string, string>();
+  // De lo más reciente a lo más antiguo: se queda la primera fecha de cada punto.
+  for (const a of past) {
+    const point = a.item && pointOfItem.get(a.item);
+    if (point && !practiced.has(point)) practiced.set(point, a.at);
+  }
+  const solved = new Set(past.filter((a) => a.hit).flatMap((a) => a.item ?? []));
+  const hard = (struggles?.struggles ?? []).flatMap((s) => (s.type === "grammar" && s.point ? [s.point] : []));
+
+  const seed = randomInt(2 ** 30);
+  const plans = minutes.map((m) =>
+    buildPlan({
+      minutes: m,
+      overdue,
+      fresh,
+      recent,
+      last,
+      grammar: (newSenses, n) => pickGrammar({ questions, known: new Set([...base, ...names(newSenses)]), explained: (piece) => Boolean(levelWord(piece)?.meaning), struggles: hard, practiced, solved }, n),
+      tasks: (newSenses, n) => buildClassTasks(names(newSenses), names(recent), n, seededRng(seed)),
+    }),
+  );
+  // Los sentidos de «Tu frase», con una sola consulta para todas las duraciones.
+  const tasks = plans.flatMap((p) => p.blocks.flatMap((b) => b.tasks ?? []));
+  if (tasks.length) {
+    const resolved = await withSenses(tasks);
+    let i = 0;
+    for (const p of plans) for (const b of p.blocks) if (b.tasks) b.tasks = b.tasks.map(() => resolved[i++]);
+  }
+  return plans;
+}
+
+// ── El material de un bloque ────────────────────────────────────────────
+
+/** Una palabra de Gramática que aún no vio, con su significado a la vista. */
+export type Gloss = { hanzi: string; pinyin: string; meaning: string };
+
+export type LoadedBlock =
+  /** No quedó nada que hacer: `reason` se le dice al alumno. */
+  | { kind: "empty"; reason: string }
+  | { kind: "lesson"; block: ClassBlock["kind"]; lesson: Lesson; seed: number; ask?: string[]; bookmarks: string[]; favorites: string[]; order?: OrderItem[]; sentences?: SentenceQuestion[]; typing?: TypeQuestion[] }
+  | { kind: "grammar"; questions: { question: Question; glosses: Gloss[] }[] }
+  | { kind: "own"; tasks: Task[] };
+
+/** Qué palabras lleva el bloque en este momento: al retomar, sin las que ya se repasaron o conocieron. */
+async function sensesOf(stored: StoredClass, block: ClassBlock): Promise<{ senses: string[]; ask?: string[]; reason: string }> {
+  if (block.kind === "repaso" || block.kind === "nuevas") {
+    const states = await skillStates("recognize");
+    const since = Date.parse(stored.createdAt);
+    const left = (block.senses ?? []).filter((id) => {
+      const s = states.get(id);
+      return block.kind === "nuevas" ? !s : !!s && Date.parse(s.updatedAt ?? "") < since;
+    });
+    return { senses: left, reason: block.kind === "nuevas" ? "Ya conociste las palabras de hoy." : "Ya repasaste lo de hoy." };
+  }
+  if (block.kind === "fallos") {
+    const [answers, struggles] = await Promise.all([answersOf(stored.id), getStruggles()]);
+    const hard = (struggles?.struggles ?? []).flatMap((s) => (s.type === "grammar" ? [] : s.words.map((w) => w.senseId)));
+    const ask = wordsToRetry(answers, hard, block.size);
+    // Las demás palabras de la clase solo dan las opciones falsas.
+    const others = stored.plan.blocks.flatMap((b) => b.senses ?? []).filter((id) => !ask.includes(id));
+    return { senses: ask.length ? [...new Set([...ask, ...others])].slice(0, ask.length + 2 * HALF_BATCH) : [], ask, reason: "Todo salió a la primera: no hay nada que volver a preguntar." };
+  }
+  return { senses: block.senses ?? [], reason: "" };
+}
+
+export async function loadBlock(stored: StoredClass, index: number): Promise<LoadedBlock> {
+  const block = stored.plan.blocks[index];
+  const none = (reason = "Este bloque se quedó sin material.") => ({ kind: "empty", reason }) as const;
+  if (!block) return none();
+  if (block.kind === "frase") return block.tasks?.length ? { kind: "own", tasks: block.tasks } : none();
+  if (block.kind === "gramatica") {
+    const byId = new Map(questionsOf(1).map((q) => [q.item.id, q]));
+    const picked = (block.items ?? []).flatMap((id) => byId.get(id) ?? []);
+    if (!picked.length) return none();
+    const [seen, catalog, { startLevel }] = await Promise.all([getSeenWords(), loadCatalog(), getClassSettings()]);
+    const known = new Set([...seen, ...catalog.filter((w) => w.level < (startLevel ?? 1) || stored.plan.newSenses.includes(w.senseId)).map((w) => w.hanzi)]);
+    return {
+      kind: "grammar",
+      questions: picked.map((question) => ({
+        question,
+        glosses: unknownPieces(question, known).flatMap((h) => { const w = levelWord(h); return w ? [{ hanzi: h, pinyin: w.pinyin, meaning: w.meaning }] : []; }),
+      })),
+    };
+  }
+
+  const { senses, ask, reason } = await sensesOf(stored, block);
+  if (!senses.length) return none(reason);
+  const [base, seen, bookmarks, favorites] = await Promise.all([getPracticeLesson(BLOCK_TITLE[block.kind], senses), getSeenWords().catch(() => new Set<string>()), getBookmarkIds(), getSentenceBookmarkIds()]);
+  if (!base) return none();
+  const lesson = fitSentences(base, seen);
+  const seed = randomInt(2 ** 30);
+  const out = { kind: "lesson", block: block.kind, lesson, seed, ask, bookmarks, favorites } as const;
+  if (block.kind === "ordenar") {
+    const order = orderItemsOf(lesson, await getLexicon(), ORDER_ADJUSTS);
+    return order.length ? { ...out, order } : none();
+  }
+  if (block.kind === "frases" || block.kind === "teclear") {
+    const entries = entriesOfLesson(lesson, await getLexicon());
+    if (block.kind === "frases") {
+      const sentences = buildSentenceQuestions(entries, [...getEntries(), ...entries.flat()], seededRng(seed));
+      return sentences.length ? { ...out, sentences } : none();
+    }
+    const typing = buildTypeQuestions(entries, getSyllables(), seededRng(seed));
+    return typing.length ? { ...out, typing } : none();
+  }
+  return out;
+}
+
+// ── El cierre ───────────────────────────────────────────────────────────
+
+export type ClosingWord = { senseId: string; hanzi: string; pinyin: string; meaning: string };
+export type ClassClosing = {
+  minutes: number;
+  /** Las nuevas que de verdad vio. */
+  learned: ClosingWord[];
+  /** A la primera, en todos los ejercicios que corrigen. */
+  hits: number;
+  total: number;
+  missed: ClosingWord[];
+  /** El punto de gramática que no salió entero. */
+  missedPoint: string | null;
+  /** Cuántas palabras le tocan de aquí al final de mañana. */
+  dueTomorrow: number;
+};
+
+export async function closingOf(stored: StoredClass): Promise<ClassClosing> {
+  const supabase = await createClient();
+  const endOfTomorrow = new Date(Date.parse(`${limaDay(new Date().toISOString())}T05:00:00Z`) + 2 * DAY).toISOString();
+  const [answers, states] = await Promise.all([answersOf(stored.id), skillStates("recognize")]);
+  const first = firstAnswers(answers);
+  const learned = stored.plan.newSenses.filter((id) => states.has(id));
+  const missed = wordsToRetry(answers, [], 60);
+  const ids = [...new Set([...learned, ...missed])];
+  const words = new Map<string, ClosingWord>();
+  if (ids.length) {
+    const { data, error } = await supabase.from("senses").select("id, pinyin, meaning_es, words(hanzi)").in("id", ids);
+    if (error) throw error;
+    for (const s of data as unknown as { id: string; pinyin: string; meaning_es: string | null; words: { hanzi: string } }[]) words.set(s.id, { senseId: s.id, hanzi: s.words.hanzi, pinyin: s.pinyin, meaning: s.meaning_es ?? "" });
+  }
+  const failedItem = first.find((a) => a.exercise === "gramatica" && !a.hit)?.item;
+  return {
+    minutes: Math.max(1, Math.round(stored.activeMs / 60_000)),
+    learned: learned.flatMap((id) => words.get(id) ?? []),
+    hits: first.filter((a) => a.hit).length,
+    total: first.length,
+    missed: missed.flatMap((id) => words.get(id) ?? []),
+    missedPoint: questionsOf(1).find((q) => q.item.id === failedItem)?.point.title ?? null,
+    dueTomorrow: [...states.values()].filter((s) => s.stage !== "dismissed" && s.dueAt !== null && s.dueAt !== undefined && Date.parse(s.dueAt) < Date.parse(endOfTomorrow)).length,
+  };
+}

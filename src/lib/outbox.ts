@@ -67,6 +67,17 @@ export async function flushOutbox(): Promise<void> {
   }
 }
 
+/** Espera a que salga lo pendiente, como mucho `maxMs`. Devuelve si quedó vacía. */
+export async function drainOutbox(maxMs = 6000): Promise<boolean> {
+  const until = Date.now() + maxMs;
+  for (;;) {
+    await flushOutbox();
+    if ((await outbox().pending().catch(() => 0)) === 0) return true;
+    if (Date.now() > until) return false;
+    await new Promise((r) => setTimeout(r, 200));
+  }
+}
+
 /** Guarda un intento y lo manda en cuanto se pueda; el llamador no espera. */
 export function enqueueEvent(input: Omit<PracticeEventInput, "eventId" | "at">): void {
   noteHomeChange(outbox().add("event", input).then(flushOutbox, () => {}));

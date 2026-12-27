@@ -2,7 +2,7 @@ import { createClient } from "@/lib/supabase/server";
 
 // Descarga de todo el avance del alumno en un JSON. Es su dato: lo ve y se lo
 // lleva. RLS limita cada tabla a sus propias filas, así que basta pedir todo.
-const TABLES = ["student_sessions", "student_events", "student_answers", "student_word_state", "student_known_flags", "student_bookmarks", "student_settings"] as const;
+const TABLES = ["student_sessions", "student_events", "student_answers", "student_classes", "student_word_state", "student_known_flags", "student_bookmarks", "student_settings"] as const;
 
 export async function GET() {
   const supabase = await createClient();

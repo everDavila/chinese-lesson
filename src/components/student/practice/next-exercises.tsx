@@ -5,6 +5,7 @@ import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
 import { parseWordIds, type ExerciseId } from "@/lib/practice-pick";
 import { cn } from "@/lib/utils";
+import { useClassFlow } from "./class-flow";
 
 // Otro ejercicio con las mismas palabras: primero se reconoce, luego se oye, luego se escribe.
 // `min`: palabras que necesita para armarse (Emparejar y Elegir buscan opciones entre ellas).
@@ -31,7 +32,8 @@ export function NextExercises({ words, current, exclude = [], className }: { wor
   const t = useTranslations("StudentWorkspace");
   const params = useSearchParams();
   const ids = parseWordIds(words.join(","));
-  if (!ids.length) return null;
+  // La clase ya decidió qué sigue.
+  if (useClassFlow() || !ids.length) return null;
   const done = current ?? params.get("ejercicio") ?? "";
   const options = NEXT.filter((o) => o.id !== done && !exclude.includes(o.id) && ids.length >= o.min);
   const chip = "inline-flex min-h-11 items-center justify-center rounded-full border border-border px-4 text-sm font-medium";

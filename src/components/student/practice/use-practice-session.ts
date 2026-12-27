@@ -6,6 +6,7 @@ import type { AnswerDetail, AnswerExercise } from "@/lib/answer-memory";
 import { noteHomeChange } from "@/lib/home-freshness";
 import { enqueueAnswer } from "@/lib/outbox";
 import { clock, usePracticeClock } from "../use-practice-clock";
+import { useClassFlow } from "./class-flow";
 
 // Recorrido común de los ejercicios de Practicar con una respuesta por pregunta:
 // la tanda, las falladas a la primera para el resultado, terminar, reforzar y el registro.
@@ -56,6 +57,7 @@ export function usePracticeSession<Q, C extends { id: string }>({
   const shownAt = useRef(clock());
   const saves = useRef<Promise<unknown>>(Promise.resolve());
   const { touch, activeMs } = usePracticeClock(() => {});
+  const classId = useClassFlow()?.classId;
 
   const question = queue[index] as Q | undefined;
   const current = question === undefined ? undefined : card(question);
@@ -74,7 +76,7 @@ export function usePracticeSession<Q, C extends { id: string }>({
     if (!signedIn) return;
     sessionId.current ??= crypto.randomUUID();
     if (!reinforcing && !current.id.startsWith("n")) {
-      enqueueAnswer({ exercise, sessionId: sessionId.current, senseId: current.id, hit, detail, msTotal: Math.round(clock() - shownAt.current) });
+      enqueueAnswer({ exercise, sessionId: sessionId.current, senseId: current.id, hit, detail, classId, msTotal: Math.round(clock() - shownAt.current) });
     }
     if (record === "time") {
       const input = { sessionId: sessionId.current, activeMs: activeMs() };
