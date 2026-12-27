@@ -1,7 +1,7 @@
 import { blank } from "./cloze.ts";
 import { shuffled } from "./pairing.ts";
 import { splitPinyin, toneless } from "./pinyin.ts";
-import type { SentenceEntry } from "./practice-sentences.ts";
+import { byFit, type SentenceEntry } from "./practice-sentences.ts";
 
 // Ejercicio «Teclea la palabra»: una frase con hueco y su traducción; se escribe el pinyin de la
 // palabra (sin tonos, como en un teclado) y luego se elige cada carácter entre los que suenan
@@ -93,7 +93,7 @@ export function buildQuestionsFor(words: readonly (readonly SentenceEntry[])[], 
       return { card, before: card.zh.slice(0, at), after: card.zh.slice(at + card.hanzi.length).replaceAll(card.hanzi, "＿".repeat([...card.hanzi].length)) };
     }));
     const rich = usable.filter((u) => u.card.tiles.length >= 3);
-    const pick = shuffled(rich.length ? rich : usable, rng)[0];
+    const pick = shuffled(rich.length ? rich : usable, rng).sort((a, b) => byFit(a.card, b.card))[0];
     const syllables = pick && syllablesOf(pick.card.hanzi, pick.card.pinyin, index, rng);
     return syllables ? [{ ...pick, syllables }] : [];
   });
