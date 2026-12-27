@@ -1,5 +1,6 @@
 import { markStudied, recordPracticeEvent, type PracticeEventInput } from "@/actions/student";
 import { createOutbox, type Job, type JobStore } from "./outbox-core";
+import { noteHomeChange } from "./home-freshness";
 
 // Enlace de la cola con el navegador: IndexedDB para que lo pendiente sobreviva a
 // cerrar la app, y las server actions como envío. Si IndexedDB no está (modo
@@ -65,10 +66,10 @@ export async function flushOutbox(): Promise<void> {
 
 /** Guarda un intento y lo manda en cuanto se pueda; el llamador no espera. */
 export function enqueueEvent(input: Omit<PracticeEventInput, "eventId" | "at">): void {
-  void outbox().add("event", input).then(flushOutbox, () => {});
+  noteHomeChange(outbox().add("event", input).then(flushOutbox, () => {}));
 }
 
 /** Guarda «palabra vista» (idempotente en el servidor) y la manda en cuanto se pueda. */
 export function enqueueStudied(input: Parameters<typeof markStudied>[0]): void {
-  void outbox().add("studied", input).then(flushOutbox, () => {});
+  noteHomeChange(outbox().add("studied", input).then(flushOutbox, () => {}));
 }

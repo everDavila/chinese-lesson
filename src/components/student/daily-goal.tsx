@@ -4,6 +4,7 @@ import { useState, useTransition } from "react";
 import { SlidersHorizontal } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { setDailyGoal } from "@/actions/student";
+import { noteHomeChange } from "@/lib/home-freshness";
 
 // Círculo de la meta diaria en minutos activos, con selector de la meta.
 export function DailyGoal({ todayMs, goalMinutes, options, bare = false }: { todayMs: number; goalMinutes: number; options: number[]; /** Sin marco propio: va dentro de otra tarjeta. */ bare?: boolean }) {
@@ -41,7 +42,7 @@ export function DailyGoal({ todayMs, goalMinutes, options, bare = false }: { tod
             onChange={(e) => {
               const next = Number(e.target.value);
               setGoal(next);
-              startTransition(() => void setDailyGoal(next));
+              startTransition(() => void noteHomeChange(setDailyGoal(next)));
             }}
             className="rounded-lg border border-border bg-background px-2 py-1.5"
           >

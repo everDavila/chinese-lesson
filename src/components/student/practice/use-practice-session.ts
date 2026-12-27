@@ -2,6 +2,7 @@
 
 import { useRef, useState } from "react";
 import { markStudied, recordPracticeEvent, recordSessionTime } from "@/actions/student";
+import { noteHomeChange } from "@/lib/home-freshness";
 import { clock, usePracticeClock } from "../use-practice-clock";
 
 // Recorrido común de los ejercicios de Practicar con una respuesta por pregunta:
@@ -57,14 +58,15 @@ export function usePracticeSession<Q, C extends { id: string }>({
     if (record === "time") {
       const input = { sessionId: sessionId.current, activeMs: activeMs() };
       saves.current = saves.current.then(() => recordSessionTime(input)).catch(() => false);
+      noteHomeChange(saves.current);
       return;
     }
     if (isRetry || current.id.startsWith("n")) return;
     if (hit) {
-      void markStudied({ sessionId: sessionId.current, senseId: current.id, activeMs: activeMs(), recognized: true });
+      noteHomeChange(markStudied({ sessionId: sessionId.current, senseId: current.id, activeMs: activeMs(), recognized: true }));
       return;
     }
-    void recordPracticeEvent({
+    noteHomeChange(recordPracticeEvent({
       skill: "recognize",
       sessionId: sessionId.current,
       senseId: current.id,
@@ -77,7 +79,7 @@ export function usePracticeSession<Q, C extends { id: string }>({
       msToFirstAction: null,
       msTotal: clock() - startedAt.current,
       activeMs: activeMs(),
-    });
+    }));
   };
 
   /** Pasa a la siguiente pregunta, o termina si era la última. Devuelve si sigue. */

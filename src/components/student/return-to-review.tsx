@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import { RotateCcw } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { clearKnown } from "@/actions/student";
+import { noteHomeChange } from "@/lib/home-freshness";
 import { Button } from "@/components/ui/button";
 
 // Devuelve al repaso una palabra que el alumno marcó «Ya la sé» o quitó. Vive en
@@ -25,7 +26,7 @@ export function ReturnToReview({ senseId, kind }: { senseId: string; kind: "know
           disabled={pending}
           onClick={() =>
             start(async () => {
-              if (await clearKnown(senseId)) {
+              if (await noteHomeChange(clearKnown(senseId))) {
                 setDone(true);
                 router.refresh();
               }
