@@ -22,7 +22,7 @@ import { usePracticeSession } from "./practice/use-practice-session";
 // Feedback: la frase aparece en la tarjeta con su audio y cada opción fallada dice de qué frase es.
 
 export function SentenceListeningGame({ lesson, questions, signedIn = false, more }: { lesson: Lesson; questions: readonly SentenceQuestion[]; signedIn?: boolean; /** Para seguir al terminar; por defecto, «N palabras más». */ more?: React.ReactNode }) {
-  const session = usePracticeSession({ initial: questions, card: (q: SentenceQuestion) => q.card, signedIn, reorder: (q) => ({ ...q, options: moveAnswer(q.options) }) });
+  const session = usePracticeSession({ initial: questions, card: (q: SentenceQuestion) => q.card, signedIn, exercise: "frases", reorder: (q) => ({ ...q, options: moveAnswer(q.options) }) });
   const [chosen, setChosen] = useState<string | null>(null);
   const muted = useAutoMuted();
   const { question, finished } = session;
@@ -58,7 +58,7 @@ export function SentenceListeningGame({ lesson, questions, signedIn = false, mor
   const pick = (zh: string) => {
     if (checked) return;
     setChosen(zh);
-    session.answer(zh === card.zh);
+    session.answer(zh === card.zh, { kind: "meaning" });
   };
   const next = () => {
     stopChinese();

@@ -52,7 +52,7 @@ try {
   };
   await diag("sin-datos-390");
 
-  const status = page.getByRole("status").filter({ has: page.getByRole("button", { name: /^(Siguiente( palabra)?|Terminar)$/ }) });
+  const status = page.getByRole("button", { name: /^(Siguiente( palabra)?|Terminar)$/ });
   const PLAY = {
     escuchar: () => page.locator("main li button[aria-pressed]").first().click(),
     elegir: () => page.locator("main li button[aria-pressed]").first().click(),
@@ -62,8 +62,10 @@ try {
     tonos: async () => {
       const groups = page.locator("main fieldset");
       for (let i = 0; i < (await groups.count()) && !(await status.count()); i++) await groups.nth(i).getByRole("button").first().click();
-      if (!(await status.count())) await page.getByRole("button", { name: "Comprobar" }).click();
+      if (await page.locator("main fieldset").count() > 1) await page.getByRole("button", { name: "Comprobar" }).click();
     },
+    frases: () => page.locator("main li button[aria-pressed]").first().click(),
+    teclear: async () => { await page.locator("#type-word-answer").fill("xo"); await page.locator("#type-word-answer").press("Enter"); },
     ordenar: async () => {
       const ok = page.getByRole("button", { name: "Comprobar" });
       for (let i = 0; i < 10 && !(await ok.isEnabled()); i++) await page.getByRole("button", { name: /^(Poner|Colocar|Añadir)/ }).first().click();
@@ -85,7 +87,7 @@ try {
       await page.screenshot({ path: path.join(process.env.TEMP ?? ".", `memoria-falla-${exercise}.png`) });
       continue;
     }
-    const right = /¡Bien!/.test(await status.innerText());
+    const right = /¡Bien!|Bien leído/.test(await page.locator("body").innerText());
     let list = await rows();
     for (let i = 0; i < 20 && list.length === before; i++) { await page.waitForTimeout(300); list = await rows(); }
     const r = list.at(-1);

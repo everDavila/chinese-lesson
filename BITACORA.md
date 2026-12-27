@@ -2676,3 +2676,16 @@ Capturas: antes `bitacora-capturas/2026-12-27/01…06-gramatica-ia-{estructura,s
 - **Sin probar:** celular real, teclado chino real, Safari; 7 visuales omitidas (6 piden sesión de profesora y una no aplica en celular).
 - **Escritura en `hanzi-dev`:** una tanda más de cada ejercicio en la cuenta de alumno de prueba. Producción, sin tocar.
 - Capturas: sin nuevas; valen las de las dos entradas anteriores.
+
+## 2026-12-27 — Memoria de respuestas y «Lo que te cuesta» (rama `memoria-errores`)
+
+- **Por qué.** Ever quiere que Renshi se parezca a un profesor particular. Un profesor recuerda en qué te equivocas; la app solo recordaba qué palabra fallaste, no con qué la confundiste. Es la mejora más chica con impacto alto de la lista, y la base de «Clase de hoy» (`BRIEF-CLASE-DE-HOY.md`).
+- **Qué guarda.** La primera respuesta de cada pregunta, acierto o fallo, en los once ejercicios que corrigen: qué ejercicio, qué palabra, qué respondió, qué era y el tipo de error (otra palabra, sonido, tono, sílaba, orden…). Lo clasifica el código: no usa IA ni cuesta tokens. El refuerzo no se guarda. En Gramática no se guarda la frase del alumno, solo la consigna y el tipo de error.
+- **Qué ve el alumno.** Perfil → Diagnóstico abre con «Lo que te cuesta»: pares que confunde (买 y 卖), tonos que se le cruzan, puntos de gramática y palabras que se resisten, cada uno con su práctica. Entra con 3 fallos en al menos 2 días distintos y sale con 3 aciertos seguidos. Mira los últimos 60 días.
+- **Por qué una tabla aparte** (`student_answers`) y no `student_events`: allí dos aciertos seguidos cuentan como palabra dominada. Guardar aciertos de opción múltiple habría inflado las cifras. `test:db` comprueba que la memoria no las mueve.
+- **Sin red.** Las respuestas van por la misma cola que el resto del avance y no se duplican al reenviarse.
+- **Privacidad.** Cada alumno solo lee e inserta lo suyo (RLS). Entra en «Exportar mis datos», se borra con la cuenta y la página de privacidad lo dice.
+- **Probado.** `tsc` y `eslint` limpios; 358 unitarias; `test:db`; `next build`. Recorrido con sesión contra `hanzi-dev` (`tests/scripts/memoria-respuestas.mjs`): una respuesta por ejercicio en diez de ellos, guardada con el resultado que se vio en pantalla. Emparejar, aparte y cortando la red (`scripts/prueba-offline-parejas.mjs`). Los patrones de varios días se sembraron en la base: nadie practicó varios días de verdad.
+- **Sin probar:** celular real, Safari, y si los umbrales (3 fallos, 2 días) se sienten bien con uso real.
+- **`hanzi-dev`:** respaldo previo y dos migraciones aplicadas; los alumnos temporales se borraron. **Producción, sin tocar.**
+- Capturas: (`bitacora-capturas/2026-12-27/`, pantalla nueva: no hay «antes») `memoria-sin-datos-390.png`, `memoria-pocos-datos-390.png`, `memoria-con-patrones-390.png`, `memoria-con-patrones-390-oscuro.png`. En las largas, la barra inferior sale a media página por ser captura completa.
