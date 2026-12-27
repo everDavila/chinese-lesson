@@ -98,6 +98,23 @@ export function composeVerdict(usesPattern: boolean, j: Pick<AiJudgement, "corre
   return usesPattern ? "right" : "pattern";
 }
 
+/** «Usa 想» → «usa 想»: para «Bien dicho, pero usa 想.» */
+const lowerFirst = (s: string) => s.charAt(0).toLowerCase() + s.slice(1);
+
+/** Título del veredicto que ve el alumno (piloto y Practicar). `hint` es la pista de la consigna. */
+export function aiVerdictTitle(verdict: AiVerdict, hint: string): string {
+  switch (verdict) {
+    case "right":
+      return "¡Bien! Otra forma correcta.";
+    case "pattern":
+      return `Bien dicho, pero ${lowerFirst(hint).replace(/\.$/, "")}.`;
+    case "meaning":
+      return "Casi: cambia el sentido.";
+    case "wrong":
+      return "Revisa esto.";
+  }
+}
+
 /** Costo aproximado en USD con la tarifa de hora pico de deepseek-flash (lo que lleva el tope diario). */
 export function costUsd(promptTokens: number, completionTokens: number): number {
   return (promptTokens * 0.44 + completionTokens * 1.32) / 1e6;

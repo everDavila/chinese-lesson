@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { setRequestLocale } from "next-intl/server";
 import { EmptyState } from "@/components/empty-state";
+import { GrammarGameAiBench } from "@/components/lab/grammar-game-bench";
 import { Empty } from "@/components/manage/shell";
 import { CardBack } from "@/components/present/card-back";
 import { ChooseGame } from "@/components/student/choose-game";
@@ -17,18 +18,20 @@ import { StudyCard } from "@/components/student/study-card";
 import { StudySheet } from "@/components/student/study-sheet";
 import { TonePractice } from "@/components/student/tone-practice";
 import { getDemoLesson } from "@/lib/demo-lesson";
-import { buildSession as buildGrammarSession } from "@/lib/grammar-practice";
+import { buildSession as buildGrammarSession, flattenPoints, type GrammarPoint } from "@/lib/grammar-practice";
 import { seededRng } from "@/lib/pairing";
 import { buildQuestions as buildOrderQuestions } from "@/lib/order";
+import grammarData from "../../../../../../contenido/gramatica-hsk1-piloto.json";
 import { BENCH_LEXICON, BENCH_WORDS, benchLesson, benchPairsLesson } from "@/lib/xiaomo-bench-sample";
 
 // Banco de pruebas del piloto v0.9: las pantallas REALES de práctica con la lección de
 // ejemplo y sin sesión (signedIn = false: no guardan nada ni llaman a la base). Sirve para
 // ver y probar la pantalla de resultados con Xiaomo sin necesitar una cuenta de alumno.
 // ?p=tarjeta | ficha | parejas | oir | tonos | cultura | vacio-alumno | vacio-docente
-//   | pinyin | ordenar | completar | elegir | sonidos | gramatica
+//   | pinyin | ordenar | completar | elegir | sonidos | gramatica | gramatica-ia
 // parejas20: cuatro rondas con 20 palabras fijas; con &fuente=x&n=20 el final ofrece «20 palabras más».
 // gramatica: 5 consignas HSK 1 con semilla fija (siempre las mismas), sin sesión.
+// gramatica-ia: las consignas de 想 y 很 con la revisión de la IA simulada (no llama a DeepSeek).
 // pinyin, ordenar, completar y elegir son los otros cuatro ejercicios objetivos: usan los
 // componentes reales con datos de ejemplo fijos (src/lib/xiaomo-bench-sample.ts), sin base
 // de datos y sin guardar nada (signedIn = false), para que las pruebas sepan la respuesta.
@@ -58,6 +61,7 @@ async function Pilot({ params, searchParams }: Pick<PageProps<"/[locale]/lab/xia
     case "parejas20": return <PairingGame lesson={benchPairsLesson()} />;
     case "sonidos": return <SoundsGame lesson={benchLesson()} />;
     case "gramatica": return <GrammarGame items={buildGrammarSession(5, seededRng(1))} />;
+    case "gramatica-ia": return <GrammarGameAiBench items={flattenPoints(grammarData.points as GrammarPoint[]).filter((i) => /^(xiang-yao|hen-adjetivo)-/.test(i.prompt.id ?? ""))} />;
     case "ordenar": {
       const cards = BENCH_WORDS.map((w, i) => ({ id: `n${i}`, hanzi: w.hanzi, pinyin: w.pinyin, meaning: w.es, sentences: [{ zh: w.sentence.zh, pinyin: w.sentence.pinyin, es: w.sentence.es }] }));
       return <OrderGame lesson={benchLesson()} items={buildOrderQuestions(cards, BENCH_LEXICON)} />;
