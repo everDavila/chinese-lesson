@@ -8,7 +8,8 @@ import { FeedbackPanel } from "./feedback-panel";
 import { ToneText } from "./tone-text";
 import { HanziCells } from "@/components/hanzi/hanzi-cells";
 import { AnswerMark, AnswerNote, AnswerOption, answerState } from "./practice/answer-option";
-import { AnswerList, PracticeBody, PracticeEmpty, MissedWords, PracticeFinished, PracticeFrame, firstTrySummary, PracticeHeader, nextLabel } from "./practice/practice-shell";
+import { MissedWords } from "./practice/missed-words";
+import { AnswerList, PracticeBody, PracticeEmpty, PracticeFinished, PracticeFrame, firstTrySummary, PracticeHeader, nextLabel } from "./practice/practice-shell";
 import { usePracticeSession } from "./practice/use-practice-session";
 import { PinyinToggle, ReplayButton } from "./practice/word-result";
 import { moveAnswer } from "@/lib/reorder";
@@ -38,7 +39,7 @@ export function ChooseGame({ lesson, signedIn = false }: { lesson: Lesson; signe
 
   const { question } = session;
   if (!question) return <PracticeEmpty reason="Elegir necesita varias palabras con significados distintos para ofrecer opciones. Elige otra fuente." />;
-  if (session.finished) return <PracticeFinished words={session.words} summary={firstTrySummary({ total: session.total, missed: session.firstMisses.length })}><MissedWords misses={session.firstMisses} /></PracticeFinished>;
+  if (session.finished) return <PracticeFinished words={session.words} summary={firstTrySummary({ total: session.total, missed: session.firstMisses.length })}><MissedWords misses={session.firstMisses} lesson={lesson} /></PracticeFinished>;
 
   const { card, options, direction } = question;
   const toMeaning = direction === "hanzi-meaning";

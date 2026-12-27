@@ -2444,3 +2444,19 @@ parte feo dentro de una cápsula). Pendiente en `CardBack` (`dense`); sin tocar 
 - **Pendiente.** Llevarla al final de Elegir, Completar, Oír y Pinyin, cuando Ever la pruebe en Emparejar.
 - **Probado.** `tsc` y `eslint` limpios; 303 unitarias; `test:xiaomo` 71/71, con un recorrido nuevo (ficha con y sin oración, orden, cierre y foco). Visto a 390 px en claro y oscuro con datos reales y los envíos bloqueados. **Sin probar:** celular real.
 - Capturas: bitacora-capturas/2026-12-26/27-emparejar-resultado-filas (`-antes`, `-despues` y `-oscuro-`), 28-emparejar-ficha-despues.png y `-oscuro-despues`. Script: `scripts/capturas-emparejar-ficha.mjs`.
+
+
+## 2026-12-26 — La ficha en contexto, también en Elegir, Completar, Oír y Pinyin
+
+- **Por qué.** Ever probó la ficha en Emparejar y pidió llevarla a estos cuatro.
+- **Cambio.** Al final, cada palabra fallada es un botón que abre su ficha (`WordSheet`), con la línea «Toca una palabra para verla en una frase.». `MissedWords` sale de `practice-shell.tsx` a `practice/missed-words.tsx` y recibe `lesson`; sin ella se ve como antes (Tonos). Solo aparecen las falladas: sin fallos no hay lista.
+- **Probado.** `tsc` y `eslint` limpios; 303 unitarias; `test:xiaomo` 75/75, con 4 recorridos nuevos (uno por ejercicio). Visto a 390 px en claro y oscuro en el banco de pruebas. **Sin probar:** celular real.
+- Capturas: bitacora-capturas/2026-12-26/29-elegir, 30-completar, 31-oir y 32-pinyin, cada una con `-final-falladas` (`-antes`, `-despues`) y `-ficha-despues`, también en `-oscuro-`. Script: `scripts/capturas-falladas-ficha.mjs`.
+
+
+## 2026-12-26 — El inicio, en un solo bloque
+
+- **Por qué.** Medido en producción después de desplegar el inicio por partes: los bloques aparecían en saltos de ~300 ms (301, 608, 914), porque React muestra los `<Suspense>` en tandas separadas por al menos 300 ms. Con cinco bloques, el último llegaba a los 620–920 ms aunque los datos estuvieran a los ~450: peor que antes para terminar de cargar, aunque ya no hubiera pantalla en blanco.
+- **Cambio.** Un solo `<Suspense>` para la cabecera de texto y los bloques. El esqueleto trae el saludo con el nombre y un hueso por bloque, y el contenido llega todo junto. Xiaomo pasa a la esquina con posición absoluta, fuera del bloque que espera, para que no se vuelva a montar.
+- **Probado.** `tsc` y `eslint` limpios. Visto a 390 px en claro y oscuro, en local contra producción: misma vista que antes; mientras carga, saludo y esqueleto.
+- Capturas: bitacora-capturas/2026-12-26/31-inicio-cargado-un-bloque.png y 32-inicio-saludo-visible-un-bloque.png (y `-oscuro-`).

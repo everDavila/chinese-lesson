@@ -9,7 +9,8 @@ import { FeedbackPanel } from "./feedback-panel";
 import { ToneText } from "./tone-text";
 import { AnswerMark, AnswerNote, AnswerOption, answerState } from "./practice/answer-option";
 import { ANSWER_TONE } from "./practice/answer-tone";
-import { AnswerList, PracticeBody, PracticeEmpty, MissedWords, PracticeFinished, PracticeFrame, firstTrySummary, PracticeHeader, nextLabel } from "./practice/practice-shell";
+import { MissedWords } from "./practice/missed-words";
+import { AnswerList, PracticeBody, PracticeEmpty, PracticeFinished, PracticeFrame, firstTrySummary, PracticeHeader, nextLabel } from "./practice/practice-shell";
 import { usePracticeSession } from "./practice/use-practice-session";
 import { PinyinToggle, ReplayButton } from "./practice/word-result";
 import { moveAnswer } from "@/lib/reorder";
@@ -42,7 +43,7 @@ export function ClozeGame({ lesson, signedIn = false }: { lesson: Lesson; signed
 
   const { question } = session;
   if (!question) return <PracticeEmpty reason="Completar necesita palabras con una frase de ejemplo y varias distintas para ofrecer opciones. Elige otra fuente." />;
-  if (session.finished) return <PracticeFinished words={session.words} summary={firstTrySummary({ total: session.total, missed: session.firstMisses.length })}><MissedWords misses={session.firstMisses} /></PracticeFinished>;
+  if (session.finished) return <PracticeFinished words={session.words} summary={firstTrySummary({ total: session.total, missed: session.firstMisses.length })}><MissedWords misses={session.firstMisses} lesson={lesson} /></PracticeFinished>;
 
   const { card, options } = question;
   const checked = chosen !== null;
