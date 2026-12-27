@@ -8,7 +8,7 @@ import { cn } from "@/lib/utils";
 
 // Otro ejercicio con las mismas palabras: primero se reconoce, luego se oye, luego se escribe.
 // `min`: palabras que necesita para armarse (Emparejar y Elegir buscan opciones entre ellas).
-const NEXT: { id: ExerciseId; key: "exerciseCard" | "exerciseWrite" | "exerciseListen" | "exerciseTones" | "exercisePair" | "exerciseFill" | "exercisePinyin" | "exerciseChoose"; min: number }[] = [
+const NEXT: { id: ExerciseId; key: "exerciseCard" | "exerciseWrite" | "exerciseListen" | "exerciseTones" | "exercisePair" | "exerciseFill" | "exercisePinyin" | "exerciseChoose" | "exerciseSentences" | "exerciseType"; min: number }[] = [
   { id: "tarjeta", key: "exerciseCard", min: 1 },
   { id: "escribir", key: "exerciseWrite", min: 1 },
   { id: "escuchar", key: "exerciseListen", min: 4 },
@@ -17,6 +17,8 @@ const NEXT: { id: ExerciseId; key: "exerciseCard" | "exerciseWrite" | "exerciseL
   { id: "completar", key: "exerciseFill", min: 4 },
   { id: "pinyin", key: "exercisePinyin", min: 1 },
   { id: "elegir", key: "exerciseChoose", min: 4 },
+  { id: "frases", key: "exerciseSentences", min: 1 },
+  { id: "teclear", key: "exerciseType", min: 1 },
 ];
 
 /**

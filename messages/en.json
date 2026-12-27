@@ -903,6 +903,22 @@
           "rediseno": "Redesign: renamed “How is it read?” and measures reading, not listening (nothing plays before you choose). Randomly mixed directions, paper card with a Chinese frame, the tone vowel in its color, a “You chose / It was” comparison with audio when you miss, and a closing screen with the hardest tone pair and “Practice these pairs”.",
           "practicar": "Moves to Practice, under Phonetics: it plays with any source (HSK 1 to 3, topics, frequency or radicals) and saves progress. No “You chose / It was” box: when you answer, your wrong option says what it really is and the word appears in an example sentence."
         }
+      },
+      "escucha-la-frase": {
+        "title": "Listen to the sentence",
+        "summary": "You hear a whole sentence and choose what it means out of three. The other two share words with it, so catching one word is not enough.",
+        "history": {
+          "start": "First pilot: ten sentences per round from HSK 1, 2 or 3, in Xiaoxiao's voice. The Chinese stays hidden until you answer. Saves nothing.",
+          "practicar": "Moves to Practice, under Listening, as “Sentences”: any source, and progress is saved. The demo stays here, no account needed."
+        }
+      },
+      "teclea-la-palabra": {
+        "title": "Type the word",
+        "summary": "A sentence with a gap: recall the word, type its pinyin without tones and pick each character among those that sound the same.",
+        "history": {
+          "start": "First pilot: ten sentences per round from HSK 1, 2 or 3. It also accepts the word typed with a Chinese keyboard. Saves nothing.",
+          "practicar": "Moves to Practice, under Writing, as “Type”: any source, and progress is saved. The demo stays here, no account needed."
+        }
       }
     },
     "frasesStep1": "Open the sample class and flip the card (Space).",
@@ -1268,11 +1284,9 @@
     "exerciseGrammarHint": "Build a sentence with an HSK 1 grammar point",
     "groupGrammarSource": "HSK 1 syllabus",
     "pickGrammarNoSource": "No source: {total} prompts covering the 12 HSK 1 grammar points, mixed. It does not change your word review.",
-    "exerciseSounds": "Sounds",
-    "exerciseSoundsHint": "See the pinyin and pick its hanzi, or the other way round, among similar sounds",
-    "exerciseOrder": "Order",
     "exerciseSounds": "How is it read?",
     "exerciseSoundsHint": "Read the pinyin and pick the hanzi, or read the hanzi and pick how it sounds",
+    "exerciseOrder": "Order",
     "exerciseOrderHint": "Put a sentence's words in order",
     "tileDue": "{n} to review",
     "tilesLearn": "Learn and review",
@@ -1304,7 +1318,11 @@
     "homeReinforceCount": "{n, plural, one {One word is giving you trouble} other {# words are giving you trouble}}",
     "homeReinforceTitle": "Strengthen your memory",
     "homeReinforceText": "Take a moment to reinforce them.",
-    "games": "Games"
+    "games": "Games",
+    "exerciseSentences": "Sentences",
+    "exerciseSentencesHint": "Hear a whole sentence and pick what it means",
+    "exerciseType": "Type",
+    "exerciseTypeHint": "Recall the word and type it in pinyin, as on your phone"
   },
   "Learn": {
     "exploreCollections": "Explore collections",
