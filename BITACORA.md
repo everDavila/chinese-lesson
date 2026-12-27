@@ -2731,3 +2731,11 @@ Capturas: antes `bitacora-capturas/2026-12-27/01…06-gramatica-ia-{estructura,s
 - **Probado.** `tsc` y `eslint` limpios; 348 unitarias (3 nuevas: piezas completas y en orden, etiquetas de la lista, ejemplos que cumplen el molde); `next build` pasa. Recorrido de las 10 frases a 390 px claro y oscuro y a 1366, sin errores ni desborde. Los 306 archivos responden con su tamaño, y en el piloto no sonó la voz del navegador. **Sin probar:** celular real.
 - **Pendiente.** Revisión de una persona que sepa bien chino, y que Ever apruebe el formato antes de escribir las demás.
 - Capturas: `bitacora-capturas/2026-12-27/descompon-{ordena,ordena-fallo,elige,al-reves}[-cerrado|-entero]-{390,390-oscuro,1366}.png`. Función nueva: el «antes» es `23` a `25-niveles-*-respuesta-*.png`. Script: `scripts/capturas-descompon.mjs`.
+
+## 2026-12-27 — Integración de `descompon` a `master` y subida a producción
+
+- **Qué entra.** «Descompón» en 10 frases de `/lab/gramatica-niveles` (entrada anterior). Merge `2b8e4b8`. Con GO de Ever se sube junto con los pilotos de gramática. Sin migraciones ni variables nuevas.
+- **Choques.** Esta bitácora (se conservan todas las entradas) y la tabla de `TRABAJO-EN-CURSO.md` (se conservan las dos filas). En el código, ninguno.
+- **Probado sobre el resultado unido, antes de subir.** `tsc`; `eslint` de los archivos cambiados; 364 unitarias; validador; `next build`; 29 visuales sin sesión; Xiaomo, 82 (dos solo en desarrollo, por el 404 de la analítica de Vercel); las 10 frases de «Descompón», los pilotos y Escribir en el navegador.
+- **Sin probar:** celular real. Las explicaciones siguen en borrador, sin revisión humana.
+- Capturas: sin nuevas; valen las de la entrada anterior.

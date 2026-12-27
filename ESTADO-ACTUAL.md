@@ -33,8 +33,8 @@
 - **«Frases» y «Teclear» (2026-12-27, en producción):** dos ejercicios
   más en Practicar que guardan avance (`recognize`): oír una frase y elegir su significado, y
   escribir en pinyin la palabra que falta. Detalle en `BITACORA.md`.
-- **Pilotos de gramática de HSK 1 (2026-12-27, en `master` local, sin subir):** `/lab/gramatica-niveles`
-  (Ordena, Elige y Al revés) y `/lab/gramatica-trazo` («Traza la pieza»). No guardan nada; contenido
+- **Pilotos de gramática de HSK 1 (2026-12-27, en producción):** `/lab/gramatica-niveles`
+  (Ordena, Elige y Al revés, con «Descompón» en 10 frases) y `/lab/gramatica-trazo` («Traza la pieza»). No guardan nada; contenido
   en borrador, sin revisión de la profesora. Detalle en `BITACORA.md`.
 - **Escritura en clase (en `master` desde 2026-11-18):** en la clase en vivo cada
   alumno escribe en su dispositivo y la profesora ve el resultado; el alumno entra con
