@@ -55,13 +55,13 @@ hanzi, el verde al confirmar y los textos de los alumnos. La rama se conserva.
 ## Pendiente de Ever (en casa): revisar las ramas sin integrar
 
 Ever pidió (2026-11-20) revisar **todas las ramas que no se integraron por algún
-motivo**. Revisión del día: de todas las ramas de GitHub, solo dos tienen commits que
-`master` no tiene:
+motivo**. Revisado de nuevo el 2026-12-27: `documentacion-producto` ya está en `master`
+(commit `a370371`, en `docs/especificacion-2026-10-15/`) y la rama ya no existe en GitHub. Siguen
+fuera `ux-voto-alumno`, `voto-preview`, `trazos-sobre-caracter` y `ensambla-mercado` (ver la tabla):
 
 | Rama | Commits | Por qué no se integró |
 |---|---|---|
 | `ux-voto-alumno` | 4 (2026-10-12) | Rediseño de la votación del alumno. Choca con 4 archivos y `master` va 207 commits por delante: integrarla es portar el diseño. Ever quiere verla en pantalla antes de decidir (capturas en `reports/design-qa-voto/` de la propia rama) |
-| `documentacion-producto` | 1 (2026-10-15) | «Consolida la especificación operativa de Renshi en seis documentos». **No revisé por qué quedó fuera**; hay que ver si sigue vigente o ya está recogida en `docs/especificacion-2026-10-15/` |
 
 El resto de las ramas, locales y remotas, ya está dentro de `master`. Al revisar, decidir
 por rama: integrar, portar, archivar (conservarla) o borrarla; **nunca borrar sin
@@ -136,17 +136,22 @@ carpeta sí permite pisarse archivos, dependencias y cambios de rama.
 
 ### Pendientes de tareas ya integradas
 
+**Tanda del 2026-12-27 (rama `pendientes-2026-12-27`): en producción.** Respaldo
+`backups/supabase-2026-12-27T1613.json`, migración `20261227020000_reportes_de_contenido.sql` aplicada en
+hanzi-dev y producción, master `1550751` subido y desplegado. Los audios de Xiaoxiao de las 14 palabras y frases nuevas de «La última puerta», generados en producción. «Habla» y «Preguntar con IA»: brief y prototipo, sin GO para programar.
+
 Revisado el 2026-12-27 contra `origin/master`: estas ramas ya no tienen commits fuera de `master`,
 así que salen de la tabla. Lo que les faltaba sigue pendiente:
 
 - **Prácticas: 10 son 10 y un solo final** (`dimensiones-aprendizaje`, integrada a `master` el
-  2026-12-27): sin probar en celular real ni el guardado contra la base dev. Escribir sigue sin
-  pantalla final; «Ya la sé» en la última palabra vuelve a la lista sin «Sigue con estas palabras».
-- **Gramática con IA** (`gramatica-ia`): en producción desde el 2026-12-27, solo en `/lab/gramatica`.
-  Llevarla a Practicar pide GO.
+  2026-12-27): sin probar en celular real. «Ya la sé» en la última palabra de Escribir ya muestra
+  «Sigue con estas palabras» (2026-12-27); el orden de opciones cambia por visita.
+- **Gramática con IA** (`gramatica-ia`, `gramatica-ia-practicar`): en producción desde el 2026-12-27,
+  en `/lab/gramatica` y en el ejercicio de gramática de Practicar. Falta probarla en el celular.
 - **Piloto de gramática** (`lab-gramatica`): consignas sin revisar; falta probarlo en el celular y en clase.
 - **Practicar, repaso visual** (`practicar-visual-limpio`, PR #34 mergeado): sin probar el estado
-  «al día», el modo oscuro en el celular ni el contraste en claro; falta revisar `tests/emparejar-touch.mjs`.
+  «al día», el modo oscuro en el celular ni el contraste en claro. `tests/emparejar-touch.mjs` revisado y
+  pasando (2026-12-27).
 - **Repaso móvil** (`repaso-movil`): falta probar con sesión real y dedo.
 - **Practicar, componentes comunes** (`practicar-componentes`): captura pendiente de los vacíos de
   `/estudiante` (requiere sesión).

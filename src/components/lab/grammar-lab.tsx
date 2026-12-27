@@ -1,12 +1,13 @@
 "use client";
 
-import { useRef, useState } from "react";
-import { disputeGrammarVerdict, reviewGrammarAnswer, type GrammarAiResult } from "@/actions/grammar-ai";
+import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { checkSentence, type CheckResult, type GrammarPrompt } from "@/lib/grammar-check";
-import { needsAi, type AiVerdict } from "@/lib/grammar-ai";
+import { aiVerdictTitle, needsAi } from "@/lib/grammar-ai";
 import { cn } from "@/lib/utils";
 import { ANSWER_TONE } from "@/components/student/practice/answer-tone";
+import { AI_VERDICT_TONE, GrammarAiLoading, GrammarAiSource, GrammarAiSuggested } from "@/components/student/practice/grammar-ai-feedback";
+import { useGrammarAi } from "@/components/student/practice/use-grammar-ai";
 import data from "../../../contenido/gramatica-hsk1-piloto.json";
 
 // Piloto (no enlazado): armar una frase con un punto de gramática de HSK 1.
@@ -40,31 +41,6 @@ const TONE: Record<Exclude<CheckResult["kind"], "empty">, string> = {
   missing: ANSWER_TONE.wrong.surface,
 };
 
-const AI_TONE: Record<AiVerdict, string> = {
-  right: ANSWER_TONE.right.surface,
-  pattern: ANSWER_TONE.partial.surface,
-  meaning: ANSWER_TONE.partial.surface,
-  wrong: ANSWER_TONE.wrong.surface,
-};
-
-/** «Usa 想» → «usa 想»: para «Bien dicho, pero usa 想.» */
-const lowerFirst = (s: string) => s.charAt(0).toLowerCase() + s.slice(1);
-
-function aiTitle(verdict: AiVerdict, hint: string): string {
-  switch (verdict) {
-    case "right":
-      return "¡Bien! Otra forma correcta.";
-    case "pattern":
-      return `Bien dicho, pero ${lowerFirst(hint).replace(/\.$/, "")}.`;
-    case "meaning":
-      return "Casi: cambia el sentido.";
-    case "wrong":
-      return "Revisa esto.";
-  }
-}
-
-type AiState = { kind: "loading" } | { kind: "not-hanzi-only" } | GrammarAiResult;
-
 function feedbackText(result: CheckResult): string {
   switch (result.kind) {
     case "match":
@@ -88,18 +64,12 @@ export function GrammarLab() {
   const [result, setResult] = useState<CheckResult | null>(null);
   const [revealed, setRevealed] = useState(false);
   const [projecting, setProjecting] = useState(false);
-  const [ai, setAi] = useState<AiState | null>(null);
-  const [disputed, setDisputed] = useState(false);
-  // Cada revisión lleva un número: si el alumno cambia la frase o la consigna mientras la IA
-  // responde, esa respuesta vieja se descarta.
-  const request = useRef(0);
+  const { state: ai, disputed, ask, show, reset, dispute } = useGrammarAi();
   const { point, prompt } = items[index];
 
   const clear = () => {
-    request.current++;
     setResult(null);
-    setAi(null);
-    setDisputed(false);
+    reset();
   };
   const go = (next: number) => {
     setIndex((next + items.length) % items.length);
@@ -107,25 +77,14 @@ export function GrammarLab() {
     clear();
     setRevealed(false);
   };
-  const askAi = async (text: string) => {
-    const id = ++request.current;
-    setAi({ kind: "loading" });
-    setDisputed(false);
-    let r: GrammarAiResult;
-    try {
-      r = await reviewGrammarAnswer(prompt.id ?? "", text);
-    } catch {
-      r = { kind: "unavailable" };
-    }
-    if (id === request.current) setAi(r);
-  };
+  const askAi = (text: string) => void ask(prompt.id ?? "", text);
   const check = () => {
     const r = checkSentence(answer, prompt);
     setResult(r);
-    if (r.kind !== "pattern" && r.kind !== "missing") return setAi(null);
+    if (r.kind !== "pattern" && r.kind !== "missing") return show(null);
     // Solo hanzi y corta: lo demás no va a la IA (ni al caché), y se dice por qué.
-    if (!needsAi(answer, prompt)) return setAi({ kind: "not-hanzi-only" });
-    void askAi(answer);
+    if (!needsAi(answer, prompt)) return show({ kind: "not-hanzi-only" });
+    askAi(answer);
   };
   const shown = result && result.kind !== "empty" ? result : null;
   const loading = ai?.kind === "loading";
@@ -205,43 +164,14 @@ export function GrammarLab() {
 
         <div aria-live="polite" className={cn(projecting && "text-lg")}>
           {loading ? (
-            <p className="flex items-center gap-2 rounded-lg border border-dashed border-primary px-3 py-2 text-sm">
-              Revisando tu frase
-              <span aria-hidden className="inline-flex gap-1">
-                {[0, 150, 300].map((d) => (
-                  <span key={d} className="size-1.5 animate-pulse rounded-full bg-primary motion-reduce:animate-none" style={{ animationDelay: `${d}ms` }} />
-                ))}
-              </span>
-            </p>
+            <GrammarAiLoading />
           ) : aiResult?.kind === "verdict" ? (
-            <div className={cn("flex flex-col gap-1 rounded-lg border px-3 py-2 text-sm", AI_TONE[aiResult.verdict])}>
+            <div className={cn("flex flex-col gap-1 rounded-lg border px-3 py-2 text-sm", ANSWER_TONE[AI_VERDICT_TONE[aiResult.verdict]].surface)}>
               <p>
-                <strong>{aiTitle(aiResult.verdict, prompt.hint)}</strong> {aiResult.explanation}
+                <strong>{aiVerdictTitle(aiResult.verdict, prompt.hint)}</strong> {aiResult.explanation}
               </p>
-              {aiResult.verdict !== "right" && aiResult.suggested && (
-                <p>
-                  <span className="text-muted-foreground">Más cerca de lo que escribiste: </span>
-                  <span lang="zh-Hans" className="font-hanzi text-lg whitespace-nowrap">{aiResult.suggested}</span>
-                </p>
-              )}
-              <div className="flex flex-wrap items-center justify-between gap-x-3 text-xs text-muted-foreground">
-                <span>{aiResult.reviewed ? "Revisada por el equipo" : "Revisada con IA · puede equivocarse"}</span>
-                {!aiResult.reviewed &&
-                  (disputed ? (
-                    <span>Gracias: la revisaremos.</span>
-                  ) : (
-                    <button
-                      type="button"
-                      className="min-h-11 underline underline-offset-2"
-                      onClick={() => {
-                        setDisputed(true);
-                        void disputeGrammarVerdict(prompt.id ?? "", answer);
-                      }}
-                    >
-                      ¿No estás de acuerdo?
-                    </button>
-                  ))}
-              </div>
+              <GrammarAiSuggested verdict={aiResult.verdict} suggested={aiResult.suggested} />
+              <GrammarAiSource reviewed={aiResult.reviewed} disputed={disputed} onDispute={() => dispute(prompt.id ?? "", answer)} />
             </div>
           ) : aiResult ? (
             <div className="flex flex-col gap-2 rounded-lg border border-border bg-muted/40 px-3 py-2 text-sm">
@@ -257,7 +187,7 @@ export function GrammarLab() {
                 <span lang="zh-Hans" className="font-hanzi text-lg whitespace-nowrap">{prompt.answers[0]}</span>
               </p>
               {aiResult.kind === "unavailable" && (
-                <Button variant="outline" onClick={() => void askAi(answer)}>
+                <Button variant="outline" onClick={() => askAi(answer)}>
                   Reintentar
                 </Button>
               )}

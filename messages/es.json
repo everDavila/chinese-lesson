@@ -7,6 +7,7 @@
     "theme": "Cambiar tema",
     "hskNote": "Basado en el nuevo HSK 3.0 (2025), que contempla 9 niveles.",
     "credits": "Créditos",
+    "privacy": "Privacidad",
     "lab": "Laboratorio"
   },
   "Home": {
@@ -1120,7 +1121,7 @@
     "pageOf": "{from}–{to} de {total}",
     "pageLabel": "Páginas del rastreador",
     "levelPicker": "Nivel",
-    "trackerSummary": "{mastered} dominadas · {progress} en progreso · {none} por aprender",
+    "trackerSummary": "{mastered, plural, one {# dominada} other {# dominadas}} · {progress} en progreso · {none} por aprender",
     "nextTitle": "Sigue con estas {n} palabras",
     "nextOneTitle": "Sigue con esta palabra",
     "nextSpeak": "Habla",
@@ -1780,5 +1781,50 @@
     "lab": "Mientras tanto, prueba el Laboratorio",
     "login": "¿Ya tienes invitación? Ingresar",
     "back": "Volver a la portada"
+  },
+  "Privacy": {
+    "title": "Privacidad",
+    "intro": "Renshi es un proyecto personal en construcción y está en alfa cerrada. Aquí cuento qué datos guarda, para qué y con quién se comparten. Si algo no queda claro, escríbeme a {email}.",
+    "account": {
+      "title": "Tu cuenta",
+      "text": "Para entrar, Renshi guarda tu correo y el nombre que uses. La contraseña la gestiona Supabase, el servicio de cuentas: yo no la veo. Durante la alfa, las cuentas se crean a mano."
+    },
+    "practice": {
+      "title": "Lo que guarda tu práctica",
+      "text": "Tus respuestas, las palabras que estudias, cómo te fue con cada una, el tiempo de práctica, lo que guardas y tus ajustes. Sirve para mostrarte tu progreso y decidir qué repasar. Si reportas un problema, se guardan la pregunta, tu respuesta, el motivo y tu comentario, para revisarlo. Todo va unido a tu cuenta y se guarda mientras la tengas."
+    },
+    "classroom": {
+      "title": "En clase",
+      "text": "Si entras a una clase con un apodo, se guardan el apodo y lo que escribes, para que la docente lo vea en vivo. Los votos sobre cuánto entendiste una palabra son anónimos para la docente."
+    },
+    "ai": {
+      "title": "Inteligencia artificial en Gramática",
+      "text": "En Gramática (en Practicar y en el laboratorio), cuando tu frase no está entre las respuestas previstas, se manda a DeepSeek para que diga si es correcta. Solo van la consigna y tu frase, desde el servidor, sin tu nombre, tu correo ni ningún identificador. DeepSeek es una empresa con sede en China y procesa los datos allí; su política dice que puede usar lo que recibe para mejorar sus modelos y no da un plazo de borrado. Por eso, no escribas datos personales en tus frases. La frase y la respuesta se guardan en Renshi, para no volver a preguntar lo mismo y para que el equipo las revise, y se cuenta cuántas consultas haces al día para poner un techo contra abusos. Las respuestas las genera una IA y pueden equivocarse."
+    },
+    "voice": {
+      "title": "Tu voz",
+      "text": "En los juegos de hablar del laboratorio, el audio (unos segundos) se manda a Azure Speech, de Microsoft, para reconocer lo que dijiste y evaluar la pronunciación. Renshi no guarda el audio. En «La última puerta» se anota en el registro del servidor qué entendió Azure frente a lo esperado, solo como texto y sin tu cuenta, para ajustar el juego."
+    },
+    "browser": {
+      "title": "Tu navegador",
+      "text": "Renshi usa una cookie para mantener tu sesión abierta y el almacenamiento del navegador para tus ajustes (tema, idioma, sonido), una copia de tu inicio para que cargue rápido y los audios ya descargados. No hay cookies de publicidad."
+    },
+    "analytics": {
+      "title": "Estadísticas de uso",
+      "text": "Para saber qué partes se usan, Vercel Web Analytics cuenta las visitas a cada página de forma agregada, sin cookies y sin identificarte."
+    },
+    "providers": {
+      "title": "Dónde se guardan",
+      "text": "La web se aloja en Vercel y los datos y las cuentas están en Supabase. Además de DeepSeek y Microsoft para lo descrito arriba, no comparto tus datos con nadie ni los vendo."
+    },
+    "minors": {
+      "title": "Menores de edad",
+      "text": "Si tienes menos de 18 años, usa Renshi con el permiso de tu madre, tu padre o la persona que te cuida."
+    },
+    "rights": {
+      "title": "Ver, corregir o borrar tus datos",
+      "text": "Puedes pedirme una copia de tus datos, que los corrija o que borre tu cuenta con todo lo que guarda: escríbeme a {email} y lo hago a mano."
+    },
+    "updated": "Última actualización: 27 de diciembre de 2026."
   }
 }

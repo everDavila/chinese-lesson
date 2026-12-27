@@ -158,6 +158,17 @@ export function TonePractice({ lesson, signedIn = false }: { lesson: Lesson; sig
           onAction={next}
           onBack={index > 0 ? back : undefined}
           backLabel="Palabra anterior"
+          report={{
+            signedIn,
+            target: {
+              exercise: "tonos",
+              itemId: item.id,
+              question: `Elige el tono de cada sílaba: ${item.hanzi} · ${item.meaning}`,
+              expected: item.pinyin,
+              answer: item.syllables.map((syllable, s) => `${syllable}${current[s] ?? "?"}`).join(" "),
+              correct: allRight(grade),
+            },
+          }}
         >
           <p lang="zh-Hans" className="font-hanzi text-3xl">{item.hanzi}</p>
           <ToneText pinyin={item.pinyin} colored className="text-xl" />

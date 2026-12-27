@@ -24,12 +24,16 @@ const HIGHPASS_HZ = 100;
 const PREROLL_MS = 350;
 const SILENCE_STOP_MS = 1000;
 const MAX_UTTERANCE_MS = 4500;
+// Frases (avanzado): una pausa a mitad de frase no debe mandarla incompleta. Por calibrar con voz real;
+// el tope queda bajo los 6 s que acepta el servidor.
+const PHRASE_SILENCE_STOP_MS = 1600;
+const PHRASE_MAX_UTTERANCE_MS = 5500;
 
 export type OpenMic = {
   open: () => Promise<string | null>;
   close: () => void;
-  /** keepPreroll=false descarta lo oído antes (p. ej. la cola de un audio del propio juego). */
-  arm: (keepPreroll?: boolean) => void;
+  /** keepPreroll=false descarta lo oído antes (p. ej. la cola de un audio del propio juego). phrase: más margen de silencio. */
+  arm: (keepPreroll?: boolean, phrase?: boolean) => void;
   disarm: () => void;
   isOpen: () => boolean;
 };
@@ -46,6 +50,8 @@ export function useOpenMic(handlers: { onVoiceStart: () => void; onUtterance: (p
     mute: GainNode | null;
     filter: BiquadFilterNode | null;
     armed: boolean;
+    /** Lo armado es una frase: más margen de silencio y de duración. */
+    phrase: boolean;
     /** Piso de ruido (RMS) medido en las ventanas sin voz. */
     floor: number;
     capturing: boolean;
@@ -54,7 +60,7 @@ export function useOpenMic(handlers: { onVoiceStart: () => void; onUtterance: (p
     chunks: Float32Array[];
     voiceAt: number;
     startedAt: number;
-  }>({ stream: null, source: null, proc: null, mute: null, filter: null, armed: false, floor: 0, capturing: false, run: 0, preroll: [], chunks: [], voiceAt: 0, startedAt: 0 });
+  }>({ stream: null, source: null, proc: null, mute: null, filter: null, armed: false, phrase: false, floor: 0, capturing: false, run: 0, preroll: [], chunks: [], voiceAt: 0, startedAt: 0 });
 
   const reset = (keepPreroll = false) => {
     const s = st.current;
@@ -124,7 +130,8 @@ export function useOpenMic(handlers: { onVoiceStart: () => void; onUtterance: (p
       }
       s.chunks.push(data);
       if (loud) s.voiceAt = now;
-      if (now - s.voiceAt >= SILENCE_STOP_MS || now - s.startedAt >= MAX_UTTERANCE_MS) {
+      const [silenceMs, maxMs] = s.phrase ? [PHRASE_SILENCE_STOP_MS, PHRASE_MAX_UTTERANCE_MS] : [SILENCE_STOP_MS, MAX_UTTERANCE_MS];
+      if (now - s.voiceAt >= silenceMs || now - s.startedAt >= maxMs) {
         const total = s.chunks.reduce((n, c) => n + c.length, 0);
         const all = new Float32Array(total);
         let o = 0;
@@ -150,8 +157,9 @@ export function useOpenMic(handlers: { onVoiceStart: () => void; onUtterance: (p
   return {
     open,
     close,
-    arm: (keepPreroll = true) => {
+    arm: (keepPreroll = true, phrase = false) => {
       reset(keepPreroll);
+      st.current.phrase = phrase;
       st.current.armed = !!st.current.stream;
     },
     disarm: () => {

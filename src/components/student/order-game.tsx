@@ -31,11 +31,11 @@ type Entry = { item: OrderItem; mixed: OrderTile[] };
 const itemOf = (entry: Entry) => entry.item;
 const sentenceOf = (item: OrderItem) => item.tiles.map((t) => t.zh).join("") + item.tail;
 
-export function OrderGame({ items, lesson, signedIn = false }: { items: OrderItem[]; lesson: Lesson; signedIn?: boolean }) {
+export function OrderGame({ items, lesson, signedIn = false, seed = 0 }: { items: OrderItem[]; lesson: Lesson; signedIn?: boolean; seed?: number }) {
   const initial = useMemo<Entry[]>(() => {
-    const rng = seededRng(seedFrom(items.map((i) => i.id).join(",")));
+    const rng = seededRng(seedFrom(items.map((i) => i.id).join(",")) + seed);
     return items.map((item) => ({ item, mixed: scramble(item.tiles, rng) }));
-  }, [items]);
+  }, [items, seed]);
   const session = usePracticeSession({
     initial,
     card: itemOf,
@@ -163,6 +163,17 @@ export function OrderGame({ items, lesson, signedIn = false }: { items: OrderIte
           title={right ? "¡Bien!" : "No era así"}
           actionLabel={nextLabel(session.isLast)}
           onAction={next}
+          report={{
+            signedIn,
+            target: {
+              exercise: "ordenar",
+              itemId: item.id,
+              question: `Ordena la frase: ${item.es}`,
+              expected: sentence,
+              answer: placed.map((t) => t.zh).join(" ") + item.tail,
+              correct: right,
+            },
+          }}
         />
       )}
     </PracticeFrame>

@@ -11,6 +11,7 @@ import { cn } from "@/lib/utils";
 import { ExampleSentence, pickExample } from "./practice/example-sentence";
 import { itemsById, PracticeResults, REINFORCE_TITLE } from "./practice/practice-results";
 import { nextLabel, PracticeEmpty } from "./practice/practice-shell";
+import { ReportButton } from "./practice/report-button";
 import { usePracticeSession } from "./practice/use-practice-session";
 import { moveAnswer } from "@/lib/reorder";
 import { ExitButton } from "./exit-button";
@@ -26,9 +27,10 @@ import { ExitButton } from "./exit-button";
 
 /** Color del modo: jade al leer el pinyin, rojo sello al leer el hanzi (pigmentos de globals.css). */
 const MODE_COLOR = { "pinyin-hanzi": "var(--dim-ctx)", "hanzi-pinyin": "var(--seal)" } as const;
-const TONE_TEXT = { 1: "text-tone-1", 2: "text-tone-2", 3: "text-tone-3", 4: "text-tone-4" } as const;
-const TONE_NAME: Record<number, string> = { 1: "1.er tono", 2: "2.º tono", 3: "3.er tono", 4: "4.º tono" };
-const TONE_CURVE: Record<number, string> = { 1: "M6 8H38", 2: "M6 22L38 8", 3: "M6 13Q15 27 24 24T38 9", 4: "M6 8L38 22" };
+// El 5 es el tono neutro: tonePair lo devuelve cuando se cruza con uno de los cuatro.
+const TONE_TEXT: Record<number, string> = { 1: "text-tone-1", 2: "text-tone-2", 3: "text-tone-3", 4: "text-tone-4", 5: "text-muted-foreground" };
+const TONE_NAME: Record<number, string> = { 1: "1.er tono", 2: "2.º tono", 3: "3.er tono", 4: "4.º tono", 5: "tono neutro" };
+const TONE_CURVE: Record<number, string> = { 1: "M6 8H38", 2: "M6 22L38 8", 3: "M6 13Q15 27 24 24T38 9", 4: "M6 8L38 22", 5: "M18 15H26" };
 
 /** Pinyin con la vocal del tono en el color de su tono; sin color, todo en tinta. */
 function TonedPinyin({ pinyin, colored = true, className }: { pinyin: string; colored?: boolean; className?: string }) {
@@ -92,13 +94,13 @@ function SpeakButton({ label, onClick, small = false }: { label: string; onClick
   );
 }
 
-export function SoundsGame(props: { lesson: Lesson; signedIn?: boolean }) {
+export function SoundsGame(props: { lesson: Lesson; signedIn?: boolean; seed?: number }) {
   // Solo en la demo del laboratorio: empezar de nuevo, con otra baraja.
   const [round, setRound] = useState(0);
   return <SoundsRound key={round} {...props} round={round} onRestart={() => setRound(round + 1)} />;
 }
 
-function SoundsRound({ lesson, signedIn = false, round, onRestart }: { lesson: Lesson; signedIn?: boolean; round: number; onRestart: () => void }) {
+function SoundsRound({ lesson, signedIn = false, seed = 0, round, onRestart }: { lesson: Lesson; signedIn?: boolean; seed?: number; round: number; onRestart: () => void }) {
   const cards = useMemo<SoundCard[]>(
     () =>
       lesson.items.map((it, i) => {
@@ -113,7 +115,7 @@ function SoundsRound({ lesson, signedIn = false, round, onRestart }: { lesson: L
       }),
     [lesson],
   );
-  const initial = useMemo<SoundQuestion[]>(() => buildQuestions(cards, seededRng(seedFrom(cards.map((c) => c.id).join(",")) + round)), [cards, round]);
+  const initial = useMemo<SoundQuestion[]>(() => buildQuestions(cards, seededRng(seedFrom(cards.map((c) => c.id).join(",")) + seed + round)), [cards, seed, round]);
   const session = usePracticeSession({ initial, card: (q: SoundQuestion) => q.card, signedIn, reorder: (q) => ({ ...q, options: moveAnswer(q.options) }) });
   const [chosen, setChosen] = useState<SoundCard | null>(null);
   // Lo que elegiste en lugar de cada fallada, para el resultado.
@@ -138,7 +140,7 @@ function SoundsRound({ lesson, signedIn = false, round, onRestart }: { lesson: L
           <div className="flex items-center gap-4 rounded-2xl border border-border bg-card p-4">
             <div className="flex shrink-0 gap-1.5">
               {tones.tones.map((t) => (
-                <span key={t} className={cn("flex size-13 items-center justify-center rounded-xl bg-muted", TONE_TEXT[t as 1 | 2 | 3 | 4])}>
+                <span key={t} className={cn("flex size-13 items-center justify-center rounded-xl bg-muted", TONE_TEXT[t])}>
                   <svg role="img" aria-label={TONE_NAME[t]} viewBox="0 0 44 30" className="h-6.5 w-9"><path d={TONE_CURVE[t]} stroke="currentColor" strokeWidth="3.5" strokeLinecap="round" fill="none" /></svg>
                 </span>
               ))}
@@ -261,8 +263,19 @@ function SoundsRound({ lesson, signedIn = false, round, onRestart }: { lesson: L
       )}
 
       {checked && (
-        <div className="mt-auto flex flex-col gap-2 pt-4">
-          <button type="button" onClick={next} className={cn(buttonVariants({ size: "lg" }), "h-13 rounded-xl text-base")}>
+        <div className="mt-auto flex items-center gap-2 pt-4">
+          <ReportButton
+            signedIn={signedIn}
+            target={{
+              exercise: "sonidos",
+              itemId: card.id,
+              question: toHanzi ? `¿Qué carácter se lee así? ${card.pinyin}` : `¿Cómo se lee este carácter? ${card.hanzi}`,
+              expected: `${card.hanzi} ${card.pinyin}`,
+              answer: chosen ? `${chosen.hanzi} ${chosen.pinyin}` : "",
+              correct: right,
+            }}
+          />
+          <button type="button" onClick={next} className={cn(buttonVariants({ size: "lg" }), "h-13 flex-1 rounded-xl text-base")}>
             {nextLabel(session.isLast)}
           </button>
         </div>

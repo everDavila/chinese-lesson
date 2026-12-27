@@ -360,3 +360,11 @@
 .profile-copper { --a: color-mix(in oklab, var(--gold) 38%, var(--seal)); }
 .profile-bar { background: color-mix(in srgb, var(--a) 70%, transparent); }
 .profile-bar-today { background: var(--a); }
+
+/* El pie del sitio va después del contenido del panel: con la barra inferior del celular
+   a la vista quedaba debajo de ella y no se podía tocar Créditos ni Privacidad. */
+@media (width < 64rem) {
+  body:has([data-bottom-nav]) [data-site-footer] {
+    padding-bottom: calc(4rem + env(safe-area-inset-bottom) + 0.75rem);
+  }
+}

@@ -23,7 +23,7 @@ import { moveAnswer } from "@/lib/reorder";
 // la tuya en rojo con lo que significa); el audio de la frase va en la tarjeta. El panel
 // solo dice el resultado.
 
-export function ClozeGame({ lesson, signedIn = false }: { lesson: Lesson; signedIn?: boolean }) {
+export function ClozeGame({ lesson, signedIn = false, seed = 0 }: { lesson: Lesson; signedIn?: boolean; seed?: number }) {
   const initial = useMemo<ClozeQuestion[]>(() => {
     const cards: ClozeCard[] = lesson.items.map((it, i) => {
       const sense = it.word.senses[it.senseIndex];
@@ -35,8 +35,8 @@ export function ClozeGame({ lesson, signedIn = false }: { lesson: Lesson; signed
         sentences: sense?.sentences ?? [],
       };
     });
-    return buildQuestions(cards, seededRng(seedFrom(cards.map((c) => c.id).join(","))));
-  }, [lesson]);
+    return buildQuestions(cards, seededRng(seedFrom(cards.map((c) => c.id).join(",")) + seed));
+  }, [lesson, seed]);
   const session = usePracticeSession({ initial, card: (q: ClozeQuestion) => q.card, signedIn, reorder: (q) => ({ ...q, options: moveAnswer(q.options) }) });
   const [chosen, setChosen] = useState<string | null>(null);
   const [showPinyin, setShowPinyin] = useState(false);
@@ -99,6 +99,17 @@ export function ClozeGame({ lesson, signedIn = false }: { lesson: Lesson; signed
           title={right ? "¡Bien!" : "No era esa"}
           actionLabel={nextLabel(session.isLast)}
           onAction={next}
+          report={{
+            signedIn,
+            target: {
+              exercise: "completar",
+              itemId: card.id,
+              question: `${question.before}＿${question.after} · ${question.sentence.es}`,
+              expected: `${card.hanzi} ${card.pinyin}`,
+              answer: options.filter((o) => o.id === chosen).map((o) => `${o.hanzi} ${o.pinyin}`).join(""),
+              correct: right,
+            },
+          }}
         />
       )}
     </PracticeFrame>

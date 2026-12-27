@@ -87,3 +87,7 @@ test("sin pinyin o con una sola palabra no hay preguntas", () => {
 test("la misma semilla da las mismas preguntas", () => {
   assert.deepEqual(buildQuestions(pool, seededRng(7)), buildQuestions(pool, seededRng(7)));
 });
+
+test("hardestTonePair puede devolver el tono neutro (5): la pantalla final debe nombrarlo", () => {
+  assert.deepEqual(hardestTonePair([{ right: "bàba", chosen: "bàbà" }]), { tones: [4, 5], count: 1 });
+});

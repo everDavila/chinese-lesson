@@ -21,7 +21,7 @@ import { clock, usePracticeClock } from "./use-practice-clock";
 /** Resultado de la práctica: las que costaron y, de esas, las que faltan recuperar. */
 type Outcome = { weak: ReadonlySet<string>; pending: ReadonlySet<string> };
 
-export function PairingGame({ lesson, signedIn = false }: { lesson: Lesson; signedIn?: boolean }) {
+export function PairingGame({ lesson, signedIn = false, seed: visit = 0 }: { lesson: Lesson; signedIn?: boolean; seed?: number }) {
   const cards = useMemo<PairCard[]>(
     () =>
       lesson.items.map((it, i) => ({
@@ -34,7 +34,7 @@ export function PairingGame({ lesson, signedIn = false }: { lesson: Lesson; sign
   );
   const rounds = useMemo(() => buildRounds(cards), [cards]);
   const practiced = useMemo(() => rounds.flat(), [rounds]);
-  const seed = useMemo(() => seedFrom(cards.map((c) => c.id).join(",")), [cards]);
+  const seed = useMemo(() => seedFrom(cards.map((c) => c.id).join(",")) + visit, [cards, visit]);
 
   const [showPinyin, setShowPinyin] = useState(false);
   const [outcome, setOutcome] = useState<Outcome | null>(null);

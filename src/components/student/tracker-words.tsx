@@ -116,7 +116,11 @@ export function TrackerWords({ words, view, backHref, exercise }: { words: Track
                   : <Circle aria-hidden className="size-6 shrink-0 text-muted-foreground" />)}
                 <span lang="zh-Hans" className="w-16 shrink-0 font-hanzi text-2xl leading-tight sm:w-20">{w.hanzi}</span>
                 <span className="flex min-w-0 flex-1 flex-col">
-                  <span className="font-medium">{w.pinyin}</span>
+                  <span className="font-medium">
+                    {w.pinyin}
+                    {/* En el celular la etiqueta de la derecha se oculta: el estado se dice aquí, salvo «Por aprender», que es lo normal. */}
+                    {w.status !== "none" && <span aria-hidden className="ml-2 text-xs font-normal text-muted-foreground sm:hidden">{t(STATUS_KEY[w.status])}</span>}
+                  </span>
                   <span className="truncate text-sm text-muted-foreground">{w.meaning}</span>
                 </span>
                 <span className="flex shrink-0 items-center gap-2 text-sm text-muted-foreground">

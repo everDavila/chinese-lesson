@@ -3,6 +3,7 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 import {
   GRAMMAR_AI_MAX,
+  aiVerdictTitle,
   composeVerdict,
   costUsd,
   grammarAiMessages,
@@ -85,6 +86,14 @@ test("composeVerdict: el patrón lo pone el código", () => {
   assert.equal(composeVerdict(true, { correct: true, sameMeaning: false }), "meaning");
   assert.equal(composeVerdict(true, { correct: false, sameMeaning: true }), "wrong");
   assert.equal(composeVerdict(false, { correct: false, sameMeaning: false }), "wrong");
+});
+
+test("aiVerdictTitle: un título por veredicto, con la pista de la consigna", () => {
+  assert.equal(aiVerdictTitle("right", "Usa 想"), "¡Bien! Otra forma correcta.");
+  assert.equal(aiVerdictTitle("pattern", "Usa 想"), "Bien dicho, pero usa 想.");
+  assert.equal(aiVerdictTitle("pattern", "Usa 很."), "Bien dicho, pero usa 很.");
+  assert.equal(aiVerdictTitle("meaning", "Usa 想"), "Casi: cambia el sentido.");
+  assert.equal(aiVerdictTitle("wrong", "Usa 想"), "Revisa esto.");
 });
 
 test("costUsd con la tarifa de hora pico", () => {

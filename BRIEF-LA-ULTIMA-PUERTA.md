@@ -4,7 +4,8 @@
 > Codex, Cline). Marco común: [BRIEF-JUEGOS-RENSHI.md](BRIEF-JUEGOS-RENSHI.md). Nace del piloto
 > «Dilo en chino» (`/lab/hablar`), que ya reconoce la voz con Azure.
 > Estado (2026-12-12): **piloto programado en `/lab/la-ultima-puerta`** (GO de Ever), sin probar con voz
-> humana ni en iOS. 水 salió del banco: Azure oye 谁 con la voz de Xiaoxiao. Antes: Revisado el mismo día: un
+> humana ni en iOS. 2026-12-27: banco curado sin sílabas sueltas y frases cortas en avanzado (rama
+> `ultima-puerta-palabras`; ver «Mejoras pendientes»). 水 salió del banco: Azure oye 谁 con la voz de Xiaoxiao. Antes: Revisado el mismo día: un
 > intento por tablilla; al fallar se raja y vuelve al final del mazo, y si falla rajada se rompe; la
 > respuesta se graba en la puerta, sin tarjeta abajo. Prototipo de vistas (privado,
 > claude.ai): https://claude.ai/artifact/SGXzFaFvPG6QXVAfgA3Ldq. En la maqueta los botones «simular
@@ -153,6 +154,8 @@ Con voz real, además: ¿5 s alcanzan? ¿Cuántas veces salta «No te escuché»
   ellas más 图书馆 y 不好意思, para ver palabras de 3 y 4 caracteres. Las palabras largas son **más fáciles
   para Azure** (menos homófonos).
   ⚠ Agruparlas por tema es pendiente.
+  Desde el 2026-12-27 el banco ya no tiene sílabas sueltas (14 palabras curadas y 6 frases para avanzado):
+  ver «Mejoras pendientes».
 - **Antes de abrir una entrada nueva**, pasar sus palabras por la voz de Xiaoxiao como se hizo con el
   piloto y descartar las que Azure no reconoce de forma estable (muchas son de una sílaba: riesgo de
   homófonos).
@@ -275,29 +278,53 @@ Exige guardar partidas: rama aparte, respaldo y migración probada primero en `h
 
 El piloto funciona, pero necesita mejoras. Lo medido está en `BITACORA.md` (entradas del 2026-12-12).
 
-- **Sílabas sueltas.** Con una sílaba sola, Azure se va a la palabra más frecuente: 四→«是», 茶→«啥», 卖→«My». La regla «dos aprobados de la referencia encajan» es un parche. El arreglo de fondo es **no pedir sílabas sueltas**: usar palabras de dos o más sílabas que **tengan sentido por sí solas** y conserven lo que se practica.
-  - 四个 no sirve: «cuatro (de algo)» queda colgado sin el sustantivo y no se aprende nada útil.
-  - Candidatas (falta revisar el español y la fuente): 四月 «abril» o 第四 «cuarto» por 四; 十块 «diez yuanes» o 十月 «octubre» por 十; **买东西 / 卖东西** «comprar cosas / vender cosas» por 买/卖 (mantiene el contraste de tono, que es lo que se practica); 喝茶 «tomar té» o 红茶 «té negro» por 茶; 看书 «leer» por 书.
-  - En el contenido del repo ya están 东西 y 红茶 (catálogo HSK 1-3) y 喝茶 (piloto de gramática). Las demás habría que añadirlas con la política de contenido: borrador con aviso mientras no estén revisadas.
-  - Medir antes de cambiar: pasar cada candidata con la voz de Xiaoxiao por el reconocimiento libre y por la referencia (como el script de la prueba de NBest y la nota por sílaba), y quedarse con las que Azure oye estables.
-- **Decisión de Ever (2026-12-13): palabras curadas.** El camino es un banco de palabras elegidas para que Azure no las confunda, no más parches en la regla. Las de una sílaba fallan por un motivo concreto: «mai», «shi», «cha» suenan igual que «my», «she», «cha» en inglés, y el reconocedor de chino (que conoce palabras inglesas) se va a ellas si el tono no es marcado (segunda partida de Ever: 15 de 24 intentos salieron en letras latinas). Probar con varias voces de Azure quedó descartado por ahora.
+- **Sílabas sueltas → banco curado (programado el 2026-12-27, GO de Ever).** Con una sílaba sola, Azure se va a la palabra más frecuente o al inglés: 四→«是», 茶→«啥», 卖→«My» (segunda partida de Ever: 15 de 24 intentos salieron en letras latinas). Decisión de Ever (2026-12-13): banco de palabras curadas, no más parches en la regla. Ya no hay sílabas sueltas en el juego: 买 卖 四 十 书 茶 se cambiaron por palabras de dos o más sílabas con sentido propio que conservan lo que se practicaba (4/10, el contraste de tono 买/卖, 茶, 书). Banco: 四月 «abril», 十月 «octubre», 四十 «cuarenta», 十块 «diez yuanes», 买东西 «comprar cosas», 卖东西 «vender cosas», 喝茶 «tomar té», 红茶 «té negro», 看书 «leer», más 谢谢, 老师, 朋友, 图书馆 y 不好意思 (14). 四个 no entró: «cuatro (de algo)» queda colgado.
+  - **Medición (2026-12-27, voz de Xiaoxiao, `scripts/medir-ultima-puerta-azure.mjs`).** Mismo camino que el servidor: recorte como el cliente, reconocimiento libre con sus reintentos por silencio y evaluación con referencia. Cada palabra, también al 70 % de velocidad (otra grabación, solo el libre). Ninguna necesitó reintento por silencio.
+
+    | Palabra | Oyó el libre (normal / lento) | ¿Encaja? | Referencia (sílabas) |
+    |---|---|---|---|
+    | 四月 | 四月 / 四月 | sí | 100 (100, 100) |
+    | 第四 | 第四 / 第四 | sí | 100 (100, 100) |
+    | 四十 | 四十 / 四十 | sí | 100 (100, 99) |
+    | 十四 | **14 / 14** | **no** (cifras) | 98 (99, 100) |
+    | 十月 | 十月 / 十月 | sí | 100 (100, 100) |
+    | 十块 | 十块 / 十块 | sí | 98 (100, 97) |
+    | 买东西 | 买东西 / 买东西 | sí | 97 (97, 97, 97) |
+    | 卖东西 | 卖东西 / 卖东西 | sí | 98 (100, 97, 97) |
+    | 喝茶 | 喝茶 / 喝茶 | sí | 99 (100, 97) |
+    | 红茶 | 红茶 / 红茶 | sí | 99 (100, 97) |
+    | 看书 | 看书 / 看书 | sí | 100 (100, 100) |
+
+    - Fuera **十四**: el libre lo escribe en cifras («14»; el léxico sí trae «十 四»), y el juego compara caracteres. 四十, 四月 y 十月 no salieron en cifras con esta voz, pero con otra voz podría pasar: vigilar en el log.
+    - **第四** se oyó bien, pero no entró: «cuarto» se confunde con la habitación.
+    - **Contraste de tono:** 卖东西 dicho contra 买东西 → el libre oyó 卖东西 (en avanzado se raja, como una palabra cualquiera). La referencia le dio 88 a la sílaba fallada: sigue sin castigar el tono, como el 2026-12-12.
+  - **Contenido:** 红茶 está en el catálogo HSK y 喝茶 en el piloto de gramática; las otras siete nuevas van marcadas como borrador (`draft`, «borrador» en el resumen y aviso en la pantalla de inicio), según la política de contenido.
+  - **Audio:** las palabras y frases nuevas no tenían mp3 de Xiaoxiao. **Generadas en producción el 2026-12-27** (14, sin fallos) con `node scripts/generar-audios-azure.mjs --aplicar --texto "四月|十月|四十|十块|买东西|卖东西|喝茶|看书|我喝茶|我看书|我去图书馆|他卖东西|谢谢老师|我的朋友"` (14 textos, ~82 caracteres; escribe en Storage y en `audios_voz` de producción). Mientras tanto suena la voz del navegador, y «la voz de Xiaoxiao como micrófono» del panel no sirve con ellas.
 - **Repetir sin fin** («No te escuché» hasta que se acaba el tiempo): a Ever no le gusta, pero para el piloto se queda así. Revisarlo antes de sacarlo del laboratorio.
-- **Frases cortas solo en avanzado** (propuesta aceptada por Ever, sin programar). Ejemplos: 我买茶 «compro té», 我去图书馆 «voy a la biblioteca». Avanzado deja de ser solo «severidad del tono» y pasa a ser también «más hanzi».
-  - **Por qué:** es más difícil de verdad, no solo más estricto. Con contexto Azure se confunde menos (no cae en la palabra frecuente, como en 四→是). Además se practica lo que se dice en la calle.
-  - **Mazo mixto:** en avanzado, la mitad de las tablillas son frases de 3 a 5 hanzi, armadas con palabras que ya salieron en la misma partida (la frase premia lo aprendido, no es un salto al vacío).
-  - **Un tono de margen por frase** (aceptado por Ever). Un tono mal en una frase de 4 sílabas no debe rajar: sería castigo, no reto.
-    - **Palabras sueltas:** como hoy en avanzado. Si falla el tono, se raja.
-    - **Frase con un solo tono mal:** encaja como «casi», con la sílaba marcada. No cuenta para la ronda perfecta.
-    - **Frase con dos tonos mal o más:** se raja.
-    - **Frase con otra sílaba** (otra palabra, no otro tono): se raja.
-    - **Por qué no relajarlo del todo:** «más largo pero más blando» le quitaría el sentido a elegir avanzado. Con un tono de margen, quien domina los tonos sigue sacando la ronda perfecta y quien falla uno avanza y ve dónde.
-    - **Comprobar antes:** que Azure diga con fiabilidad *qué* sílaba tuvo el tono mal dentro de una frase. Va en la prueba de las 5 o 6 frases con Xiaoxiao.
-  - **Sílaba fallada visible:** en una frase hay 3 a 5 tonos que pueden fallar. Al rajarse, la puerta muestra qué sílaba falló (la evaluación con referencia trae la nota por sílaba).
-  - **Cambios de tono marcados:** el 3.º tono que cambia (你好 → «ní hǎo») y 一/不 se escriben como se dicen, igual que en el resto del contenido.
-  - **Más margen de silencio:** hoy el micrófono corta tras 1 s de silencio, y una pausa a mitad de frase la mandaría incompleta. En frases, más margen (calibrar con voz real).
-  - **Contenido:** las frases salen del contenido revisado (por ejemplo, el piloto de gramática HSK 1, que ya trae 喝茶). Las que no estén revisadas van como borrador con aviso.
-  - **Costo:** más segundos de audio por intento. Entra en el ajuste de costo de abajo.
-  - **Medir antes:** pasar 5 o 6 frases con la voz de Xiaoxiao por el reconocimiento libre y la referencia, como con las palabras.
+- **Frases cortas solo en avanzado (programado el 2026-12-27, GO de Ever).** Avanzado deja de ser solo «severidad del tono» y pasa a ser también «más hanzi»: es más difícil de verdad, con contexto Azure se confunde menos y se practica lo que se dice en la calle.
+  - **Mazo mixto:** en avanzado, 4 de las 8 tablillas son frases de 3 a 5 hanzi. Cada frase repasa una palabra del banco y sale **después** de ella en la misma partida (`dealMixedDeck`: primero las palabras, luego las frases). La revancha de avanzado sale del mismo mazo.
+  - **Frases** (borrador, ninguna está en el contenido revisado): 我喝茶 «tomo té», 我看书 «leo», 我去图书馆 «voy a la biblioteca», 他卖东西 «él vende cosas», 谢谢老师 «gracias, profesor», 我的朋友 «mi amigo, mi amiga». Sin cambios de tono al hablar que confundan la comparación por pinyin: 我买茶 (el ejemplo de arriba) y 我买东西 se dicen «wó mǎi»; además, 我买东西 lo cortó el libre en «我买».
+  - **Un tono de margen por frase:** palabra suelta, como antes (si falla el tono, se raja). Frase con **un** tono mal y las demás sílabas bien → encaja como «casi», con la sílaba marcada; no cuenta para la ronda perfecta. **Dos** tonos o más → se raja. **Otra sílaba** → se raja. Lo decide el reconocimiento libre, sílaba por sílaba (`phraseMisses`).
+  - **Sílaba fallada visible:** al rajarse o al encajar raspando, la puerta subraya la sílaba en el pinyin grabado (forma, no color) y el texto la nombra («Falló «qù»», «Un tono de margen: ojo con «hē»»). Si lo oído no tiene tantos caracteres como sílabas, se marcan las que la referencia dejó bajo 75.
+  - **Más margen de silencio:** en frases el micrófono corta tras 1,6 s de silencio (1 s en palabras) y a los 5,5 s como máximo (4,5 s). Por calibrar con voz real.
+  - **Medición de frases (2026-12-27, voz de Xiaoxiao):**
+
+    | Frase dicha | Esperada | Oyó el libre | Resultado en avanzado | Referencia (sílabas) |
+    |---|---|---|---|---|
+    | 我喝茶 | 我喝茶 | 我喝茶 | encaja | 98 (100, 100, 91) |
+    | 我看书 | 我看书 | 我看书 | encaja | 96 (100, 93, 100) |
+    | 我去图书馆 | 我去图书馆 | 我去图书馆 | encaja | 100 (100 × 5) |
+    | 他卖东西 | 他卖东西 | 他卖东西 | encaja | 97 (92, 100, 97, 97) |
+    | 谢谢老师 | 谢谢老师 | 谢谢老师 | encaja | 94 |
+    | 我的朋友 | 我的朋友 | 我的朋友 | encaja | 92 (…, 友 75) |
+    | 我买东西 | 我买东西 | **我买** | lectura dudosa | 98 — fuera del banco |
+    | 他买东西 | 他卖东西 | 他买东西 | casi, marca «mài» | 90 (97, **86**, 97, 97) |
+    | 我砍树 | 我看书 | 我砍树 | se raja (dos tonos) | 78 (100, 58, 79) |
+    | 我起土书馆 | 我去图书馆 | 我旗图书馆 | se raja, marca «qù» | 68 (100, **9**, 86, 100, 100) |
+    | 我去土书馆 | 我去图书馆 | **我去图书馆** | encaja | 99 (100, 100, **92**, 100, 100) |
+
+    - **Lo que se comprobó:** el libre sí dice qué sílaba falló cuando escribe otro carácter (买 por 卖, 旗 por 去), y la referencia lo confirma cuando es otra sílaba (9 en «qù»). Con solo el tono, la referencia apenas baja (86, 92): no sirve para marcar tonos.
+    - **Hueco:** un tono mal **dentro de una palabra conocida** no se ve. 图 dicho «tǔ» en 图书馆 → el libre escribe 图书馆 igual (el modelo de lenguaje corrige hacia la palabra). El margen de un tono es, en la práctica, más generoso de lo que parece. Lo mismo pasa ya con 图书馆 o 不好意思 como palabras.
 - **Costo.** Cada intento factura ahora 1,5–3,5 s (antes ~1,1–1,6) por el margen más generoso al recortar. Ajustar antes de sacarlo del laboratorio.
 - **Vigilar en el log.** Que la regla de los dos aprobados no deje pasar sílabas equivocadas parecidas. Las palabras con nota baja aun bien dichas (水 59, 书 76 con Xiaoxiao) no se benefician de ella.
 

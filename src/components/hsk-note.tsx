@@ -12,19 +12,26 @@ export function HskNote() {
   const pathname = usePathname();
   if (pathname.startsWith("/present") || pathname.endsWith("/preview")) return null;
   // Enlaza la fuente oficial del temario (Chinese Test International).
+  // La nota del HSK va en su línea y los enlaces en otra, con «·» solo entre ellos: así ningún punto
+  // queda colgando al final ni al principio de una línea.
   return (
-    <footer className="px-4 py-3 text-center text-xs text-muted-foreground">
+    <footer data-site-footer className="px-4 py-3 text-center text-xs text-muted-foreground">
       <a href="https://www.chinesetest.cn/syllabus" target="_blank" rel="noreferrer" className="inline-flex min-h-11 items-center underline-offset-2 hover:underline">
         {t("hskNote")}
       </a>
-      {" · "}
-      <Link href="/creditos" className="inline-flex min-h-11 items-center underline-offset-2 hover:underline">
-        {t("credits")}
-      </Link>
-      {" · "}
-      <Link href="/lab" className="inline-flex min-h-11 items-center underline-offset-2 hover:underline">
-        {t("lab")}
-      </Link>
+      <div>
+        <Link href="/creditos" className="inline-flex min-h-11 items-center underline-offset-2 hover:underline">
+          {t("credits")}
+        </Link>
+        {" · "}
+        <Link href="/privacidad" className="inline-flex min-h-11 items-center underline-offset-2 hover:underline">
+          {t("privacy")}
+        </Link>
+        {" · "}
+        <Link href="/lab" className="inline-flex min-h-11 items-center underline-offset-2 hover:underline">
+          {t("lab")}
+        </Link>
+      </div>
     </footer>
   );
 }

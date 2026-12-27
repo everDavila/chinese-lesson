@@ -1,13 +1,14 @@
-// Prueba manual del piloto /lab/emparejar con toque real (CDP) y ratón. Requiere el servidor en localhost:3001. Uso: node tests/emparejar-touch.mjs
+// Prueba manual del piloto /lab/emparejar con toque real (CDP) y ratón. Requiere un servidor local
+// (por defecto localhost:3001; otro con BASE=http://localhost:3000). Uso: node tests/emparejar-touch.mjs
 import { chromium } from "@playwright/test";
 
-const url = "http://localhost:3001/es/lab/emparejar";
+const url = `${process.env.BASE ?? "http://localhost:3001"}/es/lab/emparejar`;
 const browser = await chromium.launch();
 const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true });
 const page = await ctx.newPage();
 const cdp = await ctx.newCDPSession(page);
 page.setDefaultTimeout(30000);
-await page.goto(url, { waitUntil: "networkidle" });
+await page.goto(url);
 await page.getByRole("button", { name: "Empezar" }).click();
 
 const slotsFilled = () => page.locator("[data-slot] [lang='zh-Hans']").count();

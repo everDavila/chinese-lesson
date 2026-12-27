@@ -1,30 +1,58 @@
 // Juego «La última puerta» (piloto en /lab/la-ultima-puerta; brief en BRIEF-LA-ULTIMA-PUERTA.md).
-// Una tablilla con un carácter sube hacia el molde de la puerta; el alumno lo dice en voz alta.
+// Una tablilla con una palabra (o una frase corta, en avanzado) sube hacia el molde de la puerta; el alumno
+// la dice en voz alta.
 // Si encaja, gira una llave; si falla, se raja y vuelve al final del mazo; si falla rajada, se
 // rompe. Seis llaves abren la puerta; tres rotas la dejan cerrada. Lógica pura, probable sin
 // navegador: los relojes, el micrófono y los sonidos viven en la interfaz.
+import { splitPinyin, toneless, toneOf } from "./pinyin.ts";
 import { passes, type Assessment, type HeardMatch, type Recognition, type SpeakItem } from "./speaking-check.ts";
 
-export type Word = SpeakItem;
+export type Word = SpeakItem & {
+  /** Frase corta (3 a 5 hanzi): solo en avanzado, con un tono de margen. */
+  phrase?: boolean;
+  /** La palabra del banco que la frase repasa: la frase sale después de ella en la misma partida. */
+  uses?: string;
+  /** Fuera del contenido revisado (política de contenido): se avisa como borrador. */
+  draft?: boolean;
+};
 
 // Contenido del piloto, escrito a mano como SPEAK_ITEMS (el hueco de contenido del brief, punto 4,
-// sigue abierto): las palabras de «Dilo en chino» más dos largas, para ver 3 y 4 caracteres.
-// Todas tienen audio de Xiaoxiao. Significado: la acepción corta que cabe grabada en la puerta.
-// Fuera 水 (2026-12-12): con el audio de Xiaoxiao, Azure oye siempre 谁 (shuí), que el juego toma
-// por «solo falló el tono»; en avanzado rajaría una pronunciación correcta. El brief manda
-// descartar lo que Azure no reconoce de forma estable.
+// sigue abierto). Significado: la acepción corta que cabe grabada en la puerta.
+// Banco curado (decisión de Ever, 2026-12-13): sin sílabas sueltas. Con una sola sílaba Azure se va a
+// la palabra más frecuente o al inglés (四→«是», 茶→«啥», 卖→«My»); cada una se cambió por una palabra
+// de dos o más sílabas con sentido propio que conserva lo que se practicaba (四/十, el contraste de
+// tono de 买/卖, 茶, 书). Medidas con la voz de Xiaoxiao el 2026-12-27 (tabla en el brief,
+// scripts/medir-ultima-puerta-azure.mjs): todas encajan por el libre, también al 70 % de velocidad, y la
+// referencia les da 97-100. Fuera 十四: el libre lo escribe en cifras («14»). Antes salieron 水 (Azure oye 谁) y las
+// sílabas sueltas 买 卖 四 十 书 茶. `draft`: fuera del contenido revisado (política de contenido).
 export const LAST_DOOR_WORDS: readonly Word[] = [
-  { hanzi: "买", pinyin: "mǎi", meaning: "comprar" },
-  { hanzi: "卖", pinyin: "mài", meaning: "vender" },
-  { hanzi: "四", pinyin: "sì", meaning: "cuatro" },
-  { hanzi: "十", pinyin: "shí", meaning: "diez" },
-  { hanzi: "书", pinyin: "shū", meaning: "libro" },
-  { hanzi: "茶", pinyin: "chá", meaning: "té" },
+  { hanzi: "四月", pinyin: "sìyuè", meaning: "abril", draft: true },
+  { hanzi: "十月", pinyin: "shíyuè", meaning: "octubre", draft: true },
+  { hanzi: "四十", pinyin: "sìshí", meaning: "cuarenta", draft: true },
+  { hanzi: "十块", pinyin: "shí kuài", meaning: "diez yuanes", draft: true },
+  { hanzi: "买东西", pinyin: "mǎi dōngxi", meaning: "comprar cosas", draft: true },
+  { hanzi: "卖东西", pinyin: "mài dōngxi", meaning: "vender cosas", draft: true },
+  { hanzi: "喝茶", pinyin: "hē chá", meaning: "tomar té" },
+  { hanzi: "红茶", pinyin: "hóngchá", meaning: "té negro" },
+  { hanzi: "看书", pinyin: "kàn shū", meaning: "leer", draft: true },
   { hanzi: "谢谢", pinyin: "xièxie", meaning: "gracias" },
   { hanzi: "老师", pinyin: "lǎoshī", meaning: "profesor, profesora" },
   { hanzi: "朋友", pinyin: "péngyou", meaning: "amigo, amiga" },
   { hanzi: "图书馆", pinyin: "túshūguǎn", meaning: "biblioteca" },
   { hanzi: "不好意思", pinyin: "bù hǎoyìsi", meaning: "disculpa; me da pena" },
+];
+
+// Frases cortas, solo en avanzado (propuesta aceptada por Ever). Cada una repasa una palabra del banco
+// (`uses`) y sale después de ella en la misma partida. Sin cambios de tono al hablar que confundan la
+// comparación por pinyin (我买东西 se dice «wó mǎi»: además, el libre lo cortó en «我买»). Todas encajan
+// con la voz de Xiaoxiao (referencia 92-100). Borrador: ninguna está en el contenido revisado.
+export const LAST_DOOR_PHRASES: readonly Word[] = [
+  { hanzi: "我喝茶", pinyin: "wǒ hē chá", meaning: "tomo té", phrase: true, uses: "喝茶", draft: true },
+  { hanzi: "我看书", pinyin: "wǒ kàn shū", meaning: "leo", phrase: true, uses: "看书", draft: true },
+  { hanzi: "我去图书馆", pinyin: "wǒ qù túshūguǎn", meaning: "voy a la biblioteca", phrase: true, uses: "图书馆", draft: true },
+  { hanzi: "他卖东西", pinyin: "tā mài dōngxi", meaning: "él vende cosas", phrase: true, uses: "卖东西", draft: true },
+  { hanzi: "谢谢老师", pinyin: "xièxie lǎoshī", meaning: "gracias, profesor", phrase: true, uses: "老师", draft: true },
+  { hanzi: "我的朋友", pinyin: "wǒ de péngyou", meaning: "mi amigo, mi amiga", phrase: true, uses: "朋友", draft: true },
 ];
 
 export const DECK_SIZE = 8;
@@ -41,7 +69,11 @@ export type ToneMode = "principiante" | "intermedio" | "avanzado";
 export const TONE_MODES: readonly { id: ToneMode; label: string; description: string }[] = [
   { id: "principiante", label: "Principiante", description: "Si falla solo el tono, encaja raspando y te lo marca." },
   { id: "intermedio", label: "Intermedio", description: "Si falla solo el tono, encaja, pero no cuenta para la ronda perfecta." },
-  { id: "avanzado", label: "Avanzado", description: "Si falla el tono, la tablilla se raja como en cualquier error." },
+  {
+    id: "avanzado",
+    label: "Avanzado",
+    description: "Si falla el tono, la tablilla se raja. La mitad son frases cortas: en ellas, un tono mal encaja raspando; dos, la rajan.",
+  },
 ];
 
 // ── Clasificar lo que devolvió Azure ──────────────────────────────────────────────────
@@ -69,16 +101,65 @@ function syllablesPass(a: Assessment, threshold: number): boolean {
  * (是 contra 四: 40; 买 contra 卖: 38; bien dichas, 96-98), mientras que el libre tira a la palabra
  * más frecuente (四→是). Dos aprobados seguidos pesan más que lo que escribió el libre.
  */
-export function classifyAttempt(r: AzureReading, mode: ToneMode, doubtfulUsed: boolean, expected?: string, threshold = DOUBTFUL_THRESHOLD): Attempt {
+export function classifyAttempt(
+  r: AzureReading,
+  mode: ToneMode,
+  doubtfulUsed: boolean,
+  expected?: string,
+  threshold = DOUBTFUL_THRESHOLD,
+  /** Pinyin de la frase, si la tablilla es una frase: un tono de margen (brief, «Frases cortas»). */
+  phrasePinyin?: string,
+): Attempt {
   if (r.recognition.status !== "ok" || !r.match) return "noise";
   if (r.match.ok) return "fit";
   const passed = syllablesPass(r.assessment, threshold);
   const why = expected ? unusableHearing(r.recognition.heard, expected) : null;
   // Muletillas y otras voces no son respuesta; otro idioma sí, si la referencia lo aprueba.
   if (why && !(why === "foreign" && passed)) return "noise";
+  if (!why && phrasePinyin && expected) {
+    // Frase con UN solo tono mal y todas las sílabas bien: encaja como «casi». Dos tonos o más, se raja.
+    const m = phraseMisses(r.match, { hanzi: expected, pinyin: phrasePinyin });
+    if (m && m.other.length === 0 && m.tone.length === 1) return "casi";
+  }
   if (!why && r.match.toneOnly) return mode === "avanzado" ? "wrong" : "casi";
   if (passed) return doubtfulUsed ? "trusted" : "doubtful";
   return "wrong";
+}
+
+/**
+ * Sílaba por sílaba, qué falló en lo que oyó el reconocimiento libre: `tone`, la sílaba se oyó con
+ * otro tono; `other`, se oyó otra sílaba. Índices sobre `splitPinyin(item.pinyin)`. null si lo oído
+ * no tiene tantos caracteres como sílabas (no se puede alinear).
+ */
+export function phraseMisses(match: HeardMatch, item: Pick<Word, "hanzi" | "pinyin">): { tone: number[]; other: number[] } | null {
+  const expected = splitPinyin(item.pinyin);
+  if (match.chars.join("") === item.hanzi) return { tone: [], other: [] };
+  if (match.chars.length !== expected.length) return null;
+  const tone: number[] = [];
+  const other: number[] = [];
+  expected.forEach((e, i) => {
+    const base = toneless(e);
+    const t = toneOf(e);
+    const readings = match.readings[i] ?? [];
+    if (match.chars[i] === [...item.hanzi][i]) return;
+    if (readings.some((r) => toneless(r) === base && (t === 5 || toneOf(r) === t))) return;
+    if (readings.some((r) => toneless(r) === base)) tone.push(i);
+    else other.push(i);
+  });
+  return { tone, other };
+}
+
+/**
+ * Sílabas que se marcan en la puerta al fallar (o al encajar raspando) una frase. Decide lo que oyó
+ * el libre; si no se puede alinear, las sílabas que la evaluación con referencia dejó bajo el umbral.
+ */
+export function failedSyllables(r: AzureReading, item: Pick<Word, "hanzi" | "pinyin">, threshold = DOUBTFUL_THRESHOLD): number[] {
+  const m = r.match ? phraseMisses(r.match, item) : null;
+  if (m) return [...m.tone, ...m.other].sort((a, b) => a - b);
+  if (r.assessment.status !== "ok") return [];
+  const sylls = r.assessment.words.filter((w) => w.errorType !== "Insertion").flatMap((w) => w.syllables);
+  if (sylls.length !== splitPinyin(item.pinyin).length) return [];
+  return sylls.flatMap((s, i) => (s.accuracy < threshold ? [i] : []));
 }
 
 // ── Lo que no es una respuesta ────────────────────────────────────────────────────────
@@ -265,9 +346,46 @@ export function dealDeck(pool: readonly Word[], size = DECK_SIZE, shuffle: (w: W
   return shuffle([...pool]).slice(0, size);
 }
 
-/** Medidas de la tablilla según la longitud (brief, «Palabras largas»). */
+/** Trozos del pinyin tal como se escribe, con las sílabas `marks` aparte para marcarlas («wǒ qù túshūguǎn», [1] → «wǒ », «qù», « túshūguǎn»). */
+export function markedPinyin(pinyin: string, marks: readonly number[]): { text: string; marked: boolean }[] {
+  if (!marks.length) return [{ text: pinyin, marked: false }];
+  const parts: { text: string; marked: boolean }[] = [];
+  let seek = 0;
+  let cursor = 0;
+  splitPinyin(pinyin).forEach((syl, i) => {
+    const at = pinyin.indexOf(syl, seek);
+    if (at < 0) return;
+    seek = at + syl.length;
+    if (!marks.includes(i)) return;
+    if (at > cursor) parts.push({ text: pinyin.slice(cursor, at), marked: false });
+    parts.push({ text: syl, marked: true });
+    cursor = seek;
+  });
+  if (cursor < pinyin.length) parts.push({ text: pinyin.slice(cursor), marked: false });
+  return parts;
+}
+
+/**
+ * Mazo de avanzado: la mitad son frases y cada frase sale después de la palabra que repasa (la frase
+ * premia lo aprendido en la partida, no es un salto al vacío). Primero las palabras, luego las frases.
+ * Si no hay frases para la mitad, se completa con palabras.
+ */
+export function dealMixedDeck(words: readonly Word[], phrases: readonly Word[], size = DECK_SIZE, shuffle: (w: Word[]) => Word[]): Word[] {
+  const chosen: Word[] = [];
+  const bases: Word[] = [];
+  for (const p of shuffle([...phrases])) {
+    const base = words.find((w) => w.hanzi === p.uses);
+    if (!base || bases.includes(base) || chosen.length >= Math.floor(size / 2)) continue;
+    chosen.push(p);
+    bases.push(base);
+  }
+  const fill = shuffle(words.filter((w) => !bases.includes(w))).slice(0, size - chosen.length * 2);
+  return [...shuffle([...bases, ...fill]), ...shuffle(chosen)];
+}
+
+/** Medidas de la tablilla según la longitud (brief, «Palabras largas»; frases de avanzado hasta 5). */
 export function tabletMetrics(w: Word) {
   const n = [...w.hanzi].length;
-  const width = [62, 62, 96, 128, 150][Math.min(n, 4)];
-  return { width, hanziPx: n >= 4 ? 30 : 34, pinyinPx: w.pinyin.replace(/\s/g, "").length > 9 ? 20 : 24 };
+  const width = [62, 62, 96, 128, 150, 172][Math.min(n, 5)];
+  return { width, hanziPx: n >= 5 ? 27 : n >= 4 ? 30 : 34, pinyinPx: w.pinyin.replace(/\s/g, "").length > 9 ? 20 : 24 };
 }
