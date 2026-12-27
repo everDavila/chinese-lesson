@@ -2667,3 +2667,12 @@ Capturas: antes `bitacora-capturas/2026-12-27/01…06-gramatica-ia-{estructura,s
 - **Pendiente:** «Reportar» no está en estos dos (pide migración de `content_reports`). `hanzi-dev` solo tiene 877 audios de los 8435 de producción: allí muchas frases suenan con la voz del navegador.
 - **Escritura en hanzi-dev:** avance de prueba en la cuenta de alumno (tres tandas de cada ejercicio, HSK 2 y 3). Producción, solo lectura.
 - Capturas (`bitacora-capturas/2026-12-27/`): selector, `practicar-ejercicios-390[-oscuro]-{antes,despues}.png` (sin la barra inferior, que tapaba una sección); ejercicios, `practicar-frases-390-{pregunta,fallo,final}.png` y `practicar-teclear-390-oscuro-{pregunta,fallo,final}.png`.
+
+## 2026-12-27 — Integración de `ejercicios-nuevos` a `master` (local)
+
+- **Qué entra.** «Frases» y «Teclear» en Practicar y sus demos en `/lab` (las dos entradas anteriores). Merge `e138e5d`, sin conflictos; el árbol quedó idéntico al de la rama, así que valen las pruebas hechas en ella. Sin migraciones ni variables nuevas.
+- **Probado por la sesión integradora.** `tsc`; `eslint` de los archivos cambiados; 348 unitarias; `next build`; 29 visuales sin sesión (celular claro y escritorio oscuro); avance guardado contra `hanzi-dev`, 10 de 10 en cada ejercicio; recorrido completo del laboratorio sobre el build.
+- **Xiaomo:** 80 de 82 sobre el build. Las dos que fallaron, y los errores de consola del laboratorio, son el 404 de `/_vercel/insights/script.js`, que solo existe en Vercel; las dos pasan en el servidor de desarrollo.
+- **Sin probar:** celular real, teclado chino real, Safari; 7 visuales omitidas (6 piden sesión de profesora y una no aplica en celular).
+- **Escritura en `hanzi-dev`:** una tanda más de cada ejercicio en la cuenta de alumno de prueba. Producción, sin tocar.
+- Capturas: sin nuevas; valen las de las dos entradas anteriores.

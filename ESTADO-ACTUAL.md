@@ -30,7 +30,7 @@
   migración nueva. El rastreador y el progreso por nivel se leen por habilidad
   (por defecto reconocer). Probado en un navegador contra `hanzi-dev` con un
   alumno temporal; sin probar en un celular real.
-- **«Frases» y «Teclear» (2026-12-27, rama `ejercicios-nuevos`, sin integrar):** dos ejercicios
+- **«Frases» y «Teclear» (2026-12-27, en `master` local, sin subir):** dos ejercicios
   más en Practicar que guardan avance (`recognize`): oír una frase y elegir su significado, y
   escribir en pinyin la palabra que falta. Detalle en `BITACORA.md`.
 - **Escritura en clase (en `master` desde 2026-11-18):** en la clase en vivo cada
