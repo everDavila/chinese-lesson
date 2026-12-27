@@ -22,6 +22,10 @@ export function HskNote() {
         {t("credits")}
       </Link>
       {" · "}
+      <Link href="/privacidad" className="inline-flex min-h-11 items-center underline-offset-2 hover:underline">
+        {t("privacy")}
+      </Link>
+      {" · "}
       <Link href="/lab" className="inline-flex min-h-11 items-center underline-offset-2 hover:underline">
         {t("lab")}
       </Link>

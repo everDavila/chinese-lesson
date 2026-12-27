@@ -5,6 +5,7 @@ import { hasLocale, NextIntlClientProvider } from "next-intl";
 import { setRequestLocale } from "next-intl/server";
 import { routing } from "@/i18n/routing";
 import { Inter, Noto_Sans_SC, Noto_Serif_SC, Source_Serif_4 } from "next/font/google";
+import { Analytics } from "@vercel/analytics/next";
 import { HskNote } from "@/components/hsk-note";
 import { NavProgress } from "@/components/nav-progress";
 import { OutboxSync } from "@/components/outbox-sync";
@@ -93,6 +94,8 @@ export default async function RootLayout({ children, params }: LayoutProps<"/[lo
             <Suspense fallback={null}>
               <HskNote />
               <NavProgress />
+              {/* Visitas por página, agregadas y sin cookies (ver /privacidad). Solo cuenta en Vercel. */}
+              <Analytics />
             </Suspense>
           </ThemeProvider>
         </NextIntlClientProvider>
