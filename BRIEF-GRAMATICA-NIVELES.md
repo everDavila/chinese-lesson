@@ -131,6 +131,20 @@ Un archivo por nivel, `contenido/gramatica/hsk-<n>.json`, con los puntos y sus e
 - Se queda en JSON dentro del repo, como el piloto. Supabase solo si luego hace falta editar
   desde el panel.
 
+### Formato real de HSK 1 (2026-12-27)
+
+`contenido/gramatica/hsk-1.json`: 12 puntos, 153 ejercicios en borrador; lo valida `scripts/gramatica-validar.mjs`
+(también como prueba unitaria). Cambios frente a la propuesta de arriba:
+
+- `pieces` es la frase correcta cortada en palabras de HSK 1, y `pinyin` es una lista paralela (una entrada por
+  pieza), para poder mostrar el hueco en el pinyin. `end` lleva el signo final (。？！).
+- Cambio de tono: 不 → bú antes de 4.º tono; en verbo + 不 + verbo (去不去) va átono, `bu`.
+- `elige`: `gap` (índice de la pieza) + `wrong: { piece, pinyin, why }`. `al-reves`: 3 `options` en español.
+  `traza`: `gap` + `hint` (que no nombre la pieza). `ordena`: `answers` con todos los órdenes válidos.
+- Una coma dentro de la frase va como pieza fija `，` (pinyin `,`), solo en elige, al-reves y traza.
+- Vocabulario: las 300 palabras de HSK 1 (HSK 3.0), más 没 suelto y 杯 como medida. Cubre 272 (91 %).
+- Hoja de revisión para Ever y la profesora: `scripts/gramatica-hoja-revision.mjs` genera las tablas por punto.
+
 ## Contenido que falta
 
 - **Puntos:** el temario HSK 3.0 de Gushi (CC BY-SA 4.0) ya se usó para HSK 1; habría que traer

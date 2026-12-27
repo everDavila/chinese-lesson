@@ -2589,3 +2589,13 @@ Capturas: antes `bitacora-capturas/2026-12-27/01…06-gramatica-ia-{estructura,s
 - Capturas: `bitacora-capturas/2026-12-27/16-traza-inicio-390.png`, `17-traza-frase-{390,1366}[-oscuro].png`, `18-traza-pista-390[-oscuro].png`, `19-traza-mostrada-390[-oscuro].png`, `20-traza-final-390[-oscuro].png` (página nueva: no hay «antes»). Script: `scripts/capturas-traza-pieza.mjs`.
 - **Arreglo 2 (mismo día).** La casilla ya cabe en la pantalla: `StrokeCells` acepta un tope opcional (`maxSide`, por defecto el de siempre) y el piloto usa `min(30rem, max(14rem, 100dvh − 34rem))`. En el celular, con la pista abierta, solo las esquinas de abajo rozan la barra; bajando se ve entera. Sin contorno, el nombre accesible de la casilla ya no dice el carácter («Casilla 1 de 1»); esto también vale para Escribir en clase sin guía. `tsc`, `eslint` y las 322 unitarias, limpios.
 - Capturas: `bitacora-capturas/2026-12-27/21-traza-casilla-1366-{antes,despues}.png`; 16 a 20 rehechas con el arreglo.
+
+## 2026-12-27 — Gramática HSK 1: 153 ejercicios en borrador y hoja de revisión
+
+- **Por qué.** Tanda 2 del brief de gramática por niveles (decisión de Ever: primero el contenido). Ever pidió que no se quede en las 24 frases del piloto: que use todo o casi todo el vocabulario de HSK 1.
+- **Qué hay.** `contenido/gramatica/hsk-1.json`: los 12 puntos del piloto, cada uno con 4–7 Ordena, 4–5 Elige, 2–3 Al revés y 2 Traza (las 24 frases de «Traza la pieza» pasadas al formato nuevo). Usa 272 de las 300 palabras de HSK 1 (91 %); las que faltan son frases hechas con coma (不客气, 没关系, 你好, 喂) o fechas y números (号, 日, 第, 零). Todo `status: "draft"`, redactado por Claude (tres agentes en paralelo y revisión mía): **sin revisión humana**.
+- **Validador.** `scripts/gramatica-validar.mjs`: piezas solo de HSK 1 (más 没 y 杯), pinyin por pieza con el cambio de tono de 不 (y `bu` átono en 去不去), órdenes de Ordena con las mismas fichas, una sola opción correcta, pista de Traza que no nombra la pieza y con datos de trazos, coma solo como pieza fija. Imprime la cobertura. Corre también en `tests/unit/grammar-hsk1-content.test.ts`.
+- **Corregido al revisar.** 没 y 有没有 (el primer validador no aceptaba 没 suelto); 喂你在不在家, 你好先生请喝茶 y cinco frases sin coma interior; 有问题请问老师 (se leía 请问 como «disculpa»).
+- **Hoja de revisión.** Documento de Claude «Gramática HSK 1 · hoja de revisión», con cómo revisar, la cobertura, las frases con duda y una tabla por punto (`scripts/gramatica-hoja-revision.mjs`).
+- **Probado.** `tsc` y `eslint` limpios; 325 unitarias (3 nuevas). Sin cambio visual en la app: no hay capturas.
+- **Pendiente.** Revisión de Ever y de la profesora; luego la tanda 3 (código de los tipos de HSK 1 sobre este contenido).
