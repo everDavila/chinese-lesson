@@ -1,0 +1,1105 @@
+{
+ "nota": "Propuesta de tandas de HSK 2 (Claude, 2026-12-27). SIN APROBAR: la app no la lee. `orden` es el sourceOrder oficial: 过 y 花 salen dos veces con sentidos distintos. Las muestras no las ha revisado un nativo.",
+ "tandas": [
+  {
+   "titulo": "Presentar a alguien",
+   "palabras": [
+    {
+     "hanzi": "姓",
+     "orden": 464
+    },
+    {
+     "hanzi": "姓名",
+     "orden": 465
+    },
+    {
+     "hanzi": "名",
+     "orden": 404
+    },
+    {
+     "hanzi": "位",
+     "orden": 453
+    },
+    {
+     "hanzi": "介绍",
+     "orden": 369
+    },
+    {
+     "hanzi": "丈夫",
+     "orden": 487
+    },
+    {
+     "hanzi": "妻子",
+     "orden": 417
+    },
+    {
+     "hanzi": "自己",
+     "orden": 494
+    },
+    {
+     "hanzi": "不好意思",
+     "orden": 313
+    },
+    {
+     "hanzi": "外国",
+     "orden": 446
+    }
+   ],
+   "muestras": [
+    {
+     "zh": "不好意思，您姓什么？",
+     "es": "Disculpe, ¿cuál es su apellido?"
+    },
+    {
+     "zh": "这位是我妻子。",
+     "es": "Ella es mi esposa."
+    }
+   ]
+  },
+  {
+   "titulo": "Los abuelos y los niños",
+   "palabras": [
+    {
+     "hanzi": "爷爷",
+     "orden": 470
+    },
+    {
+     "hanzi": "奶奶",
+     "orden": 409
+    },
+    {
+     "hanzi": "男孩儿",
+     "orden": 410
+    },
+    {
+     "hanzi": "女孩儿",
+     "orden": 412
+    },
+    {
+     "hanzi": "小孩儿",
+     "orden": 461
+    },
+    {
+     "hanzi": "小时候",
+     "orden": 462
+    },
+    {
+     "hanzi": "从小",
+     "orden": 325
+    },
+    {
+     "hanzi": "笑",
+     "orden": 463
+    },
+    {
+     "hanzi": "教",
+     "orden": 367
+    },
+    {
+     "hanzi": "画",
+     "orden": 359
+    }
+   ],
+   "muestras": [
+    {
+     "zh": "小时候，爷爷教我画画。",
+     "es": "Cuando era niño, mi abuelo me enseñó a dibujar."
+    },
+    {
+     "zh": "那个小孩儿很爱笑。",
+     "es": "A ese niño le encanta reír."
+    }
+   ]
+  },
+  {
+   "titulo": "Cómo es una persona",
+   "palabras": [
+    {
+     "hanzi": "高",
+     "orden": 341
+    },
+    {
+     "hanzi": "个子",
+     "orden": 344
+    },
+    {
+     "hanzi": "长",
+     "orden": 314
+    },
+    {
+     "hanzi": "头",
+     "orden": 445
+    },
+    {
+     "hanzi": "眼睛",
+     "orden": 467
+    },
+    {
+     "hanzi": "手",
+     "orden": 433
+    },
+    {
+     "hanzi": "比",
+     "orden": 309
+    },
+    {
+     "hanzi": "那么",
+     "orden": 406
+    },
+    {
+     "hanzi": "这么",
+     "orden": 488
+    },
+    {
+     "hanzi": "最",
+     "orden": 498
+    }
+   ],
+   "muestras": [
+    {
+     "zh": "姐姐比我高。",
+     "es": "Mi hermana mayor es más alta que yo."
+    },
+    {
+     "zh": "谁的眼睛最大？",
+     "es": "¿Quién tiene los ojos más grandes?"
+    }
+   ]
+  },
+  {
+   "titulo": "Ropa y colores",
+   "palabras": [
+    {
+     "hanzi": "颜色",
+     "orden": 466
+    },
+    {
+     "hanzi": "黑色",
+     "orden": 353
+    },
+    {
+     "hanzi": "白色",
+     "orden": 303
+    },
+    {
+     "hanzi": "红色",
+     "orden": 355
+    },
+    {
+     "hanzi": "绿色",
+     "orden": 396
+    },
+    {
+     "hanzi": "裤子",
+     "orden": 383
+    },
+    {
+     "hanzi": "条",
+     "orden": 443
+    },
+    {
+     "hanzi": "商场",
+     "orden": 424
+    },
+    {
+     "hanzi": "花",
+     "orden": 357
+    },
+    {
+     "hanzi": "万",
+     "orden": 449
+    }
+   ],
+   "muestras": [
+    {
+     "zh": "我想买一条黑色的裤子。",
+     "es": "Quiero comprar un pantalón negro."
+    },
+    {
+     "zh": "我在商场花了一万块。",
+     "es": "Gasté diez mil yuanes en el centro comercial."
+    }
+   ]
+  },
+  {
+   "titulo": "Pedir en un restaurante",
+   "palabras": [
+    {
+     "hanzi": "饭馆",
+     "orden": 339
+    },
+    {
+     "hanzi": "点",
+     "orden": 336
+    },
+    {
+     "hanzi": "肉",
+     "orden": 423
+    },
+    {
+     "hanzi": "鱼",
+     "orden": 483
+    },
+    {
+     "hanzi": "咖啡",
+     "orden": 377
+    },
+    {
+     "hanzi": "红茶",
+     "orden": 354
+    },
+    {
+     "hanzi": "绿茶",
+     "orden": 395
+    },
+    {
+     "hanzi": "奶茶",
+     "orden": 408
+    },
+    {
+     "hanzi": "还是",
+     "orden": 352
+    },
+    {
+     "hanzi": "不错",
+     "orden": 312
+    }
+   ],
+   "muestras": [
+    {
+     "zh": "你喝红茶还是绿茶？",
+     "es": "¿Tomas té negro o té verde?"
+    },
+    {
+     "zh": "这个饭馆的鱼很不错。",
+     "es": "El pescado de este restaurante es muy bueno."
+    }
+   ]
+  },
+  {
+   "titulo": "En el salón",
+   "palabras": [
+    {
+     "hanzi": "教室",
+     "orden": 368
+    },
+    {
+     "hanzi": "班",
+     "orden": 304
+    },
+    {
+     "hanzi": "书包",
+     "orden": 435
+    },
+    {
+     "hanzi": "本子",
+     "orden": 308
+    },
+    {
+     "hanzi": "笔",
+     "orden": 310
+    },
+    {
+     "hanzi": "词",
+     "orden": 322
+    },
+    {
+     "hanzi": "题",
+     "orden": 442
+    },
+    {
+     "hanzi": "懂",
+     "orden": 337
+    },
+    {
+     "hanzi": "拿",
+     "orden": 405
+    },
+    {
+     "hanzi": "忘",
+     "orden": 452
+    }
+   ],
+   "muestras": [
+    {
+     "zh": "我忘了拿书包。",
+     "es": "Olvidé traer la mochila."
+    },
+    {
+     "zh": "这个词我不懂。",
+     "es": "No entiendo esta palabra."
+    }
+   ]
+  },
+  {
+   "titulo": "Los exámenes",
+   "palabras": [
+    {
+     "hanzi": "考试",
+     "orden": 381
+    },
+    {
+     "hanzi": "考",
+     "orden": 380
+    },
+    {
+     "hanzi": "准备",
+     "orden": 493
+    },
+    {
+     "hanzi": "开学",
+     "orden": 379
+    },
+    {
+     "hanzi": "开始",
+     "orden": 378
+    },
+    {
+     "hanzi": "完",
+     "orden": 448
+    },
+    {
+     "hanzi": "错",
+     "orden": 326
+    },
+    {
+     "hanzi": "记得",
+     "orden": 365
+    },
+    {
+     "hanzi": "高中",
+     "orden": 342
+    },
+    {
+     "hanzi": "得",
+     "orden": 332
+    }
+   ],
+   "muestras": [
+    {
+     "zh": "考试开始了，你准备好了吗？",
+     "es": "Ya empezó el examen, ¿estás listo?"
+    },
+    {
+     "zh": "他汉语说得很好。",
+     "es": "Él habla muy bien chino."
+    }
+   ]
+  },
+  {
+   "titulo": "Tiempo libre",
+   "palabras": [
+    {
+     "hanzi": "爱好",
+     "orden": 302
+    },
+    {
+     "hanzi": "跳舞",
+     "orden": 444
+    },
+    {
+     "hanzi": "上网",
+     "orden": 428
+    },
+    {
+     "hanzi": "网上",
+     "orden": 451
+    },
+    {
+     "hanzi": "有意思",
+     "orden": 479
+    },
+    {
+     "hanzi": "没意思",
+     "orden": 398
+    },
+    {
+     "hanzi": "有时",
+     "orden": 480
+    },
+    {
+     "hanzi": "经常",
+     "orden": 374
+    },
+    {
+     "hanzi": "每",
+     "orden": 399
+    },
+    {
+     "hanzi": "周",
+     "orden": 492
+    }
+   ],
+   "muestras": [
+    {
+     "zh": "你有什么爱好？",
+     "es": "¿Qué pasatiempos tienes?"
+    },
+    {
+     "zh": "我每周都去跳舞，很有意思。",
+     "es": "Voy a bailar todas las semanas; es muy divertido."
+    }
+   ]
+  },
+  {
+   "titulo": "Deporte",
+   "palabras": [
+    {
+     "hanzi": "运动",
+     "orden": 485
+    },
+    {
+     "hanzi": "跑步",
+     "orden": 415
+    },
+    {
+     "hanzi": "跑",
+     "orden": 414
+    },
+    {
+     "hanzi": "游泳",
+     "orden": 478
+    },
+    {
+     "hanzi": "游",
+     "orden": 477
+    },
+    {
+     "hanzi": "篮球",
+     "orden": 387
+    },
+    {
+     "hanzi": "足球",
+     "orden": 497
+    },
+    {
+     "hanzi": "球",
+     "orden": 421
+    },
+    {
+     "hanzi": "踢",
+     "orden": 441
+    },
+    {
+     "hanzi": "打",
+     "orden": 327
+    }
+   ],
+   "muestras": [
+    {
+     "zh": "我喜欢跑步和游泳。",
+     "es": "Me gusta correr y nadar."
+    },
+    {
+     "zh": "他们在踢足球。",
+     "es": "Están jugando fútbol."
+    }
+   ]
+  },
+  {
+   "titulo": "Me siento mal",
+   "palabras": [
+    {
+     "hanzi": "身体",
+     "orden": 429
+    },
+    {
+     "hanzi": "舒服",
+     "orden": 436
+    },
+    {
+     "hanzi": "疼",
+     "orden": 440
+    },
+    {
+     "hanzi": "累",
+     "orden": 388
+    },
+    {
+     "hanzi": "药",
+     "orden": 468
+    },
+    {
+     "hanzi": "药店",
+     "orden": 469
+    },
+    {
+     "hanzi": "因为",
+     "orden": 476
+    },
+    {
+     "hanzi": "所以",
+     "orden": 439
+    },
+    {
+     "hanzi": "为什么",
+     "orden": 454
+    },
+    {
+     "hanzi": "次",
+     "orden": 323
+    }
+   ],
+   "muestras": [
+    {
+     "zh": "你为什么不舒服？",
+     "es": "¿Por qué te sientes mal?"
+    },
+    {
+     "zh": "因为头疼，所以我去药店买药。",
+     "es": "Como me duele la cabeza, voy a la farmacia a comprar medicina."
+    }
+   ]
+  },
+  {
+   "titulo": "Moverse por la ciudad",
+   "palabras": [
+    {
+     "hanzi": "地铁",
+     "orden": 335
+    },
+    {
+     "hanzi": "公交车",
+     "orden": 346
+    },
+    {
+     "hanzi": "打车",
+     "orden": 328
+    },
+    {
+     "hanzi": "站",
+     "orden": 486
+    },
+    {
+     "hanzi": "车站",
+     "orden": 315
+    },
+    {
+     "hanzi": "快",
+     "orden": 384
+    },
+    {
+     "hanzi": "慢",
+     "orden": 397
+    },
+    {
+     "hanzi": "等",
+     "orden": 334
+    },
+    {
+     "hanzi": "从",
+     "orden": 324
+    },
+    {
+     "hanzi": "一会儿",
+     "orden": 471
+    }
+   ],
+   "muestras": [
+    {
+     "zh": "从这儿坐地铁很快。",
+     "es": "Desde aquí, en metro es rápido."
+    },
+    {
+     "zh": "你等一会儿，我打车去。",
+     "es": "Espera un rato, voy en taxi."
+    }
+   ]
+  },
+  {
+   "titulo": "Dar direcciones",
+   "palabras": [
+    {
+     "hanzi": "离",
+     "orden": 389
+    },
+    {
+     "hanzi": "远",
+     "orden": 484
+    },
+    {
+     "hanzi": "近",
+     "orden": 371
+    },
+    {
+     "hanzi": "路",
+     "orden": 392
+    },
+    {
+     "hanzi": "往",
+     "orden": 450
+    },
+    {
+     "hanzi": "走",
+     "orden": 495
+    },
+    {
+     "hanzi": "左",
+     "orden": 499
+    },
+    {
+     "hanzi": "右",
+     "orden": 481
+    },
+    {
+     "hanzi": "左边",
+     "orden": 500
+    },
+    {
+     "hanzi": "右边",
+     "orden": 482
+    }
+   ],
+   "muestras": [
+    {
+     "zh": "学校离这儿很近。",
+     "es": "La escuela está cerca de aquí."
+    },
+    {
+     "zh": "往右走，饭馆在左边。",
+     "es": "Ve hacia la derecha; el restaurante está a la izquierda."
+    }
+   ]
+  },
+  {
+   "titulo": "Dónde está cada cosa",
+   "palabras": [
+    {
+     "hanzi": "前面",
+     "orden": 419
+    },
+    {
+     "hanzi": "后面",
+     "orden": 356
+    },
+    {
+     "hanzi": "旁边",
+     "orden": 413
+    },
+    {
+     "hanzi": "上面",
+     "orden": 426
+    },
+    {
+     "hanzi": "下面",
+     "orden": 459
+    },
+    {
+     "hanzi": "里面",
+     "orden": 390
+    },
+    {
+     "hanzi": "外面",
+     "orden": 447
+    },
+    {
+     "hanzi": "楼",
+     "orden": 391
+    },
+    {
+     "hanzi": "门口",
+     "orden": 401
+    },
+    {
+     "hanzi": "面",
+     "orden": 403
+    }
+   ],
+   "muestras": [
+    {
+     "zh": "饭馆在商场旁边。",
+     "es": "El restaurante está al lado del centro comercial."
+    },
+    {
+     "zh": "他在楼里面，不在外面。",
+     "es": "Está dentro del edificio, no afuera."
+    }
+   ]
+  },
+  {
+   "titulo": "En casa",
+   "palabras": [
+    {
+     "hanzi": "床",
+     "orden": 321
+    },
+    {
+     "hanzi": "间",
+     "orden": 366
+    },
+    {
+     "hanzi": "门",
+     "orden": 400
+    },
+    {
+     "hanzi": "打开",
+     "orden": 329
+    },
+    {
+     "hanzi": "坏",
+     "orden": 360
+    },
+    {
+     "hanzi": "洗",
+     "orden": 456
+    },
+    {
+     "hanzi": "洗手间",
+     "orden": 457
+    },
+    {
+     "hanzi": "着",
+     "orden": 490
+    },
+    {
+     "hanzi": "正",
+     "orden": 491
+    },
+    {
+     "hanzi": "起来",
+     "orden": 418
+    }
+   ],
+   "muestras": [
+    {
+     "zh": "洗手间的门坏了。",
+     "es": "La puerta del baño está rota."
+    },
+    {
+     "zh": "门开着，他正洗手呢。",
+     "es": "La puerta está abierta; se está lavando las manos."
+    }
+   ]
+  },
+  {
+   "titulo": "Entrar y salir",
+   "palabras": [
+    {
+     "hanzi": "进",
+     "orden": 370
+    },
+    {
+     "hanzi": "进来",
+     "orden": 372
+    },
+    {
+     "hanzi": "进去",
+     "orden": 373
+    },
+    {
+     "hanzi": "出",
+     "orden": 316
+    },
+    {
+     "hanzi": "出来",
+     "orden": 318
+    },
+    {
+     "hanzi": "出去",
+     "orden": 320
+    },
+    {
+     "hanzi": "过来",
+     "orden": 348
+    },
+    {
+     "hanzi": "别",
+     "orden": 311
+    },
+    {
+     "hanzi": "动",
+     "orden": 338
+    },
+    {
+     "hanzi": "啊",
+     "orden": 301
+    }
+   ],
+   "muestras": [
+    {
+     "zh": "外面很冷，快进来啊！",
+     "es": "¡Afuera hace frío, entra rápido!"
+    },
+    {
+     "zh": "别出去，下雨了。",
+     "es": "No salgas, está lloviendo."
+    }
+   ]
+  },
+  {
+   "titulo": "Ir y volver",
+   "palabras": [
+    {
+     "hanzi": "上来",
+     "orden": 425
+    },
+    {
+     "hanzi": "上去",
+     "orden": 427
+    },
+    {
+     "hanzi": "下来",
+     "orden": 458
+    },
+    {
+     "hanzi": "下去",
+     "orden": 460
+    },
+    {
+     "hanzi": "回来",
+     "orden": 361
+    },
+    {
+     "hanzi": "回去",
+     "orden": 362
+    },
+    {
+     "hanzi": "过去",
+     "orden": 350
+    },
+    {
+     "hanzi": "走路",
+     "orden": 496
+    },
+    {
+     "hanzi": "快要",
+     "orden": 386
+    },
+    {
+     "hanzi": "就",
+     "orden": 376
+    }
+   ],
+   "muestras": [
+    {
+     "zh": "妈妈快要回来了。",
+     "es": "Mamá está por volver."
+    },
+    {
+     "zh": "我们走路回去吧。",
+     "es": "Volvamos caminando."
+    }
+   ]
+  },
+  {
+   "titulo": "Viajar",
+   "palabras": [
+    {
+     "hanzi": "旅游",
+     "orden": 394
+    },
+    {
+     "hanzi": "出国",
+     "orden": 317
+    },
+    {
+     "hanzi": "飞",
+     "orden": 340
+    },
+    {
+     "hanzi": "机场",
+     "orden": 363
+    },
+    {
+     "hanzi": "机票",
+     "orden": 364
+    },
+    {
+     "hanzi": "酒店",
+     "orden": 375
+    },
+    {
+     "hanzi": "票",
+     "orden": 416
+    },
+    {
+     "hanzi": "门票",
+     "orden": 402
+    },
+    {
+     "hanzi": "希望",
+     "orden": 455
+    },
+    {
+     "hanzi": "过",
+     "orden": 351
+    }
+   ],
+   "muestras": [
+    {
+     "zh": "我去过中国。",
+     "es": "He ido a China."
+    },
+    {
+     "zh": "我希望明年出国旅游。",
+     "es": "Espero viajar al extranjero el próximo año."
+    }
+   ]
+  },
+  {
+   "titulo": "Cumpleaños y fiestas",
+   "palabras": [
+    {
+     "hanzi": "生日",
+     "orden": 430
+    },
+    {
+     "hanzi": "送",
+     "orden": 437
+    },
+    {
+     "hanzi": "手表",
+     "orden": 434
+    },
+    {
+     "hanzi": "包",
+     "orden": 307
+    },
+    {
+     "hanzi": "花",
+     "orden": 358
+    },
+    {
+     "hanzi": "快乐",
+     "orden": 385
+    },
+    {
+     "hanzi": "过",
+     "orden": 347
+    },
+    {
+     "hanzi": "过年",
+     "orden": 349
+    },
+    {
+     "hanzi": "一起",
+     "orden": 473
+    },
+    {
+     "hanzi": "跟",
+     "orden": 345
+    }
+   ],
+   "muestras": [
+    {
+     "zh": "生日快乐！",
+     "es": "¡Feliz cumpleaños!"
+    },
+    {
+     "zh": "我想跟你一起过年。",
+     "es": "Quiero pasar el Año Nuevo contigo."
+    }
+   ]
+  },
+  {
+   "titulo": "El tiempo y los planes",
+   "palabras": [
+    {
+     "hanzi": "阴",
+     "orden": 475
+    },
+    {
+     "hanzi": "晴",
+     "orden": 420
+    },
+    {
+     "hanzi": "出门",
+     "orden": 319
+    },
+    {
+     "hanzi": "路上",
+     "orden": 393
+    },
+    {
+     "hanzi": "可能",
+     "orden": 382
+    },
+    {
+     "hanzi": "虽然",
+     "orden": 438
+    },
+    {
+     "hanzi": "但是",
+     "orden": 331
+    },
+    {
+     "hanzi": "但",
+     "orden": 330
+    },
+    {
+     "hanzi": "鸟",
+     "orden": 411
+    },
+    {
+     "hanzi": "地",
+     "orden": 333
+    }
+   ],
+   "muestras": [
+    {
+     "zh": "虽然是阴天，但是不冷。",
+     "es": "Aunque está nublado, no hace frío."
+    },
+    {
+     "zh": "路上可能会下雨。",
+     "es": "Puede que llueva en el camino."
+    }
+   ]
+  },
+  {
+   "titulo": "Pedir ayuda",
+   "palabras": [
+    {
+     "hanzi": "帮",
+     "orden": 305
+    },
+    {
+     "hanzi": "帮忙",
+     "orden": 306
+    },
+    {
+     "hanzi": "事情",
+     "orden": 432
+    },
+    {
+     "hanzi": "告诉",
+     "orden": 343
+    },
+    {
+     "hanzi": "意思",
+     "orden": 474
+    },
+    {
+     "hanzi": "让",
+     "orden": 422
+    },
+    {
+     "hanzi": "这样",
+     "orden": 489
+    },
+    {
+     "hanzi": "那样",
+     "orden": 407
+    },
+    {
+     "hanzi": "已经",
+     "orden": 472
+    },
+    {
+     "hanzi": "时",
+     "orden": 431
+    }
+   ],
+   "muestras": [
+    {
+     "zh": "请告诉我这个词的意思。",
+     "es": "Por favor, dime qué significa esta palabra."
+    },
+    {
+     "zh": "谢谢你帮忙，事情已经做完了。",
+     "es": "Gracias por ayudar; el asunto ya está hecho."
+    }
+   ]
+  }
+ ]
+}
