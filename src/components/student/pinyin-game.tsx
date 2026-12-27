@@ -9,7 +9,8 @@ import { FeedbackPanel } from "./feedback-panel";
 import { HanziCells } from "@/components/hanzi/hanzi-cells";
 import { ToneText } from "./tone-text";
 import { ANSWER_TONE } from "./practice/answer-tone";
-import { PracticeBody, PracticeEmpty, MissedWords, PracticeFinished, PracticeFrame, firstTrySummary, PracticeHeader, nextLabel } from "./practice/practice-shell";
+import { MissedWords } from "./practice/missed-words";
+import { PracticeBody, PracticeEmpty, PracticeFinished, PracticeFrame, firstTrySummary, PracticeHeader, nextLabel } from "./practice/practice-shell";
 import { usePracticeSession } from "./practice/use-practice-session";
 import { ReplayButton } from "./practice/word-result";
 import { ExampleSentence, pickExample } from "./practice/example-sentence";
@@ -43,7 +44,7 @@ export function PinyinGame({ lesson, signedIn = false }: { lesson: Lesson; signe
 
   const card = session.question;
   if (!card) return <PracticeEmpty title="No hay palabras con pinyin" reason="Estas palabras no tienen pinyin guardado. Elige otra fuente." />;
-  if (session.finished) return <PracticeFinished words={session.words} summary={firstTrySummary({ total: session.total, missed: session.firstMisses.length })}><MissedWords misses={session.firstMisses} /></PracticeFinished>;
+  if (session.finished) return <PracticeFinished words={session.words} summary={firstTrySummary({ total: session.total, missed: session.firstMisses.length })}><MissedWords misses={session.firstMisses} lesson={lesson} /></PracticeFinished>;
 
   const checked = verdict !== null;
   const right = verdict === "right";

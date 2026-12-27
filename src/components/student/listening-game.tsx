@@ -10,7 +10,8 @@ import { speakChinese } from "@/lib/speech";
 import { FeedbackPanel } from "./feedback-panel";
 import { ToneText } from "./tone-text";
 import { AnswerMark, AnswerNote, AnswerOption, answerState } from "./practice/answer-option";
-import { AnswerList, PracticeBody, PracticeEmpty, MissedWords, PracticeFinished, PracticeFrame, firstTrySummary, PracticeHeader, nextLabel } from "./practice/practice-shell";
+import { MissedWords } from "./practice/missed-words";
+import { AnswerList, PracticeBody, PracticeEmpty, PracticeFinished, PracticeFrame, firstTrySummary, PracticeHeader, nextLabel } from "./practice/practice-shell";
 import { usePracticeSession } from "./practice/use-practice-session";
 import { AutoAudioToggle, VoiceRateButton, useAutoMuted } from "./practice/audio-controls";
 import { PinyinToggle } from "./practice/word-result";
@@ -51,7 +52,7 @@ export function ListeningGame({ lesson, signedIn = false }: { lesson: Lesson; si
   }, [question, muted, finished]);
 
   if (!question) return <PracticeEmpty reason="Escuchar necesita varias palabras que suenen diferente para ofrecer opciones. Elige otra fuente." />;
-  if (finished) return <PracticeFinished xiaomo words={session.words} summary={firstTrySummary({ total: session.total, missed: session.firstMisses.length, verb: "oírlas" })}><MissedWords misses={session.firstMisses} /></PracticeFinished>;
+  if (finished) return <PracticeFinished xiaomo words={session.words} summary={firstTrySummary({ total: session.total, missed: session.firstMisses.length, verb: "oírlas" })}><MissedWords misses={session.firstMisses} lesson={lesson} /></PracticeFinished>;
 
   const { card, options } = question;
   const checked = chosen !== null;

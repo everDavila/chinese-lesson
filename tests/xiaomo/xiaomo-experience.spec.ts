@@ -796,6 +796,31 @@ test.describe("Piloto · ejercicios objetivos", () => {
     again.forEach((o, i) => expect(o).not.toBe(first[i]));
   });
 
+  for (const id of ["elegir", "completar", "oir", "pinyin"]) {
+    test(`${id}: al final, cada palabra fallada abre su ficha con la frase`, async ({ page }) => {
+      await open(page, `${PILOT}?p=${id}`);
+      const done = page.getByRole("heading", { name: "¡Listo!" });
+      // Siempre la primera opción (o una letra suelta): así hay falladas.
+      for (let i = 0; i < 40 && !(await done.count()); i++) {
+        if (id === "pinyin") {
+          await page.locator("#pinyin-answer").fill("x");
+          await page.getByRole("button", { name: "Comprobar" }).click();
+        } else await page.locator("main ul li button").first().click();
+        await page.getByRole("button", { name: /^(Siguiente|Terminar)$/ }).click();
+      }
+      await expect(done).toBeVisible();
+      const word = page.locator("main li button").first();
+      const hanzi = (await word.locator("[lang='zh-Hans']").innerText()).trim();
+      await word.click();
+      const sheet = page.getByRole("dialog");
+      await expect(sheet.getByRole("region", { name: "Frase en contexto" })).toContainText(hanzi);
+      await page.keyboard.press("Escape");
+      await expect(sheet).toHaveCount(0);
+      await expect(word).toBeFocused();
+      await expect(done).toBeVisible();
+    });
+  }
+
   test("ninguna mascota durante la práctica, ni al responder ni entre preguntas", async ({ page }) => {
     await open(page, `${PILOT}?p=pinyin`);
     for (let i = 0; i < 4; i++) {

@@ -8,7 +8,6 @@ import { cn } from "@/lib/utils";
 import { Suspense } from "react";
 import { ExitButton } from "../exit-button";
 import { MorePracticeLink } from "./more-practice-link";
-import { ToneText } from "../tone-text";
 
 // Carcasa común de los ejercicios de Practicar: cabecera con avance, cuerpo con
 // el enunciado y el aviso de reintento, pantalla final y pantalla de «faltan
@@ -180,21 +179,6 @@ export function PracticeFinished({
       </div>
       {cardsHref && <p className="text-sm text-balance text-muted-foreground">Las palabras se dominan con tarjetas: ahí las recuerdas sin ver las opciones.</p>}
     </main>
-  );
-}
-
-/** Palabras falladas a la primera, con su pinyin coloreado; nada si no hubo. */
-export function MissedWords({ misses }: { misses: readonly { id: string; hanzi: string; pinyin: string }[] }) {
-  if (misses.length === 0) return null;
-  return (
-    <ul className="flex flex-wrap justify-center gap-x-6 gap-y-2">
-      {misses.map((m) => (
-        <li key={m.id} className="flex flex-col items-center">
-          <span lang="zh-Hans" className="font-hanzi text-3xl">{m.hanzi}</span>
-          <ToneText pinyin={m.pinyin} colored className="text-sm" />
-        </li>
-      ))}
-    </ul>
   );
 }
 

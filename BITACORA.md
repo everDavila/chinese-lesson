@@ -2444,3 +2444,11 @@ parte feo dentro de una cápsula). Pendiente en `CardBack` (`dense`); sin tocar 
 - **Pendiente.** Llevarla al final de Elegir, Completar, Oír y Pinyin, cuando Ever la pruebe en Emparejar.
 - **Probado.** `tsc` y `eslint` limpios; 303 unitarias; `test:xiaomo` 71/71, con un recorrido nuevo (ficha con y sin oración, orden, cierre y foco). Visto a 390 px en claro y oscuro con datos reales y los envíos bloqueados. **Sin probar:** celular real.
 - Capturas: bitacora-capturas/2026-12-26/27-emparejar-resultado-filas (`-antes`, `-despues` y `-oscuro-`), 28-emparejar-ficha-despues.png y `-oscuro-despues`. Script: `scripts/capturas-emparejar-ficha.mjs`.
+
+
+## 2026-12-26 — La ficha en contexto, también en Elegir, Completar, Oír y Pinyin
+
+- **Por qué.** Ever probó la ficha en Emparejar y pidió llevarla a estos cuatro.
+- **Cambio.** Al final, cada palabra fallada es un botón que abre su ficha (`WordSheet`), con la línea «Toca una palabra para verla en una frase.». `MissedWords` sale de `practice-shell.tsx` a `practice/missed-words.tsx` y recibe `lesson`; sin ella se ve como antes (Tonos). Solo aparecen las falladas: sin fallos no hay lista.
+- **Probado.** `tsc` y `eslint` limpios; 303 unitarias; `test:xiaomo` 75/75, con 4 recorridos nuevos (uno por ejercicio). Visto a 390 px en claro y oscuro en el banco de pruebas. **Sin probar:** celular real.
+- Capturas: bitacora-capturas/2026-12-26/29-elegir, 30-completar, 31-oir y 32-pinyin, cada una con `-final-falladas` (`-antes`, `-despues`) y `-ficha-despues`, también en `-oscuro-`. Script: `scripts/capturas-falladas-ficha.mjs`.
