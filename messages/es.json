@@ -912,6 +912,13 @@
           "practicar": "Pasa a Practicar, en Comprensión auditiva, como «Frases»: con cualquier fuente y guardando el avance. Aquí queda la demo, sin cuenta."
         }
       },
+      "corregir-mi-chino": {
+        "title": "Corregir mi chino",
+        "summary": "Escribes tu propia frase con dos palabras que estás aprendiendo y una IA te dice qué falló y por qué.",
+        "history": {
+          "start": "Primer piloto: cinco frases por tanda de HSK 1, 2 o 3, con cuenta. La frase no se guarda; las palabras y el tipo de error van a «Lo que te cuesta»."
+        }
+      },
       "teclea-la-palabra": {
         "title": "Teclea la palabra",
         "summary": "Una frase con un hueco: recuerdas la palabra, escribes su pinyin sin tonos y eliges cada carácter entre los que suenan igual.",
@@ -1337,6 +1344,7 @@
     "exerciseSentences": "Frases",
     "exerciseSentencesHint": "Oye una frase entera y elige qué significa",
     "exerciseType": "Teclear",
+    "exerciseCorrect": "Corregir mi chino",
     "exerciseTypeHint": "Recuerda la palabra y escríbela en pinyin, como en el teléfono"
   },
   "Learn": {
@@ -1817,8 +1825,8 @@
       "text": "Si entras a una clase con un apodo, se guardan el apodo y lo que escribes, para que la docente lo vea en vivo. Los votos sobre cuánto entendiste una palabra son anónimos para la docente."
     },
     "ai": {
-      "title": "Inteligencia artificial en Gramática",
-      "text": "En Gramática (en Practicar y en el laboratorio), cuando tu frase no está entre las respuestas previstas, se manda a DeepSeek para que diga si es correcta. Solo van la consigna y tu frase, desde el servidor, sin tu nombre, tu correo ni ningún identificador. DeepSeek es una empresa con sede en China y procesa los datos allí; su política dice que puede usar lo que recibe para mejorar sus modelos y no da un plazo de borrado. Por eso, no escribas datos personales en tus frases. La frase y la respuesta se guardan en Renshi, para no volver a preguntar lo mismo y para que el equipo las revise, y se cuenta cuántas consultas haces al día para poner un techo contra abusos. Las respuestas las genera una IA y pueden equivocarse."
+      "title": "Inteligencia artificial en Gramática y Corregir mi chino",
+      "text": "En Gramática (en Practicar y en el laboratorio), cuando tu frase no está entre las respuestas previstas, se manda a DeepSeek para que diga si es correcta. Solo van la consigna y tu frase, desde el servidor, sin tu nombre, tu correo ni ningún identificador. DeepSeek es una empresa con sede en China y procesa los datos allí; su política dice que puede usar lo que recibe para mejorar sus modelos y no da un plazo de borrado. Por eso, no escribas datos personales en tus frases. La frase y la respuesta se guardan en Renshi, para no volver a preguntar lo mismo y para que el equipo las revise, y se cuenta cuántas consultas haces al día para poner un techo contra abusos. Las respuestas las genera una IA y pueden equivocarse. En «Corregir mi chino» (laboratorio) se mandan a DeepSeek, de la misma forma, tu frase, las dos palabras pedidas y lo que quisiste decir, si lo escribes. Ahí Renshi no guarda la frase: solo las palabras, si acertaste y el tipo de error. Si reportas una corrección, la frase sí se envía al equipo."
     },
     "voice": {
       "title": "Tu voz",

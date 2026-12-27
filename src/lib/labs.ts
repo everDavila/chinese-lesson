@@ -25,6 +25,12 @@ export type Lab = {
 // Textos en messages/*.json → Lab.items.<slug>.{title,summary,history}.
 const REGISTRY: Lab[] = [
   {
+    // Una frase propia con dos palabras de la tanda, corregida por DeepSeek. Brief en
+    // BRIEF-CORREGIR-MI-CHINO.md; lógica en src/lib/free-correction.ts y correction-tasks.ts.
+    slug: "corregir-mi-chino",
+    history: [{ date: "2026-12-27", id: "start" }],
+  },
+  {
     // Entender de oído una frase entera. Brief en BRIEF-EJERCICIOS-NUEVOS.md; lógica en src/lib/listen-sentence.ts.
     slug: "escucha-la-frase",
     usedIn: "/estudiante",

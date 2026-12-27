@@ -13,7 +13,7 @@ export const REPORT_REASON_LABEL: Record<ReportReason, string> = {
   other: "Otro problema",
 };
 
-export const REPORT_EXERCISES = ["elegir", "completar", "oir", "pinyin", "tonos", "ordenar", "sonidos", "gramatica"] as const;
+export const REPORT_EXERCISES = ["elegir", "completar", "oir", "pinyin", "tonos", "ordenar", "sonidos", "gramatica", "corregir"] as const;
 export type ReportExercise = (typeof REPORT_EXERCISES)[number];
 
 export const REPORT_EXERCISE_LABEL: Record<ReportExercise, string> = {
@@ -25,6 +25,7 @@ export const REPORT_EXERCISE_LABEL: Record<ReportExercise, string> = {
   ordenar: "Ordenar",
   sonidos: "¿Cómo se lee?",
   gramatica: "Gramática",
+  corregir: "Corregir mi chino",
 };
 
 export const REPORT_LIMITS = { itemId: 80, text: 300, comment: 500 } as const;

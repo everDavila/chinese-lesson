@@ -2702,3 +2702,16 @@ Capturas: antes `bitacora-capturas/2026-12-27/01…06-gramatica-ia-{estructura,s
 - **Costo:** una consulta más al abrir una práctica (las palabras ya vistas), en paralelo con las otras.
 - **Probado.** `tsc` y `eslint` limpios; 358 unitarias (10 nuevas); `next build`. Con sesión contra `hanzi-dev` (`tests/scripts/tandas-hsk1.mjs`): primera tanda, octava con siete ya vistas, vencidas primero y los ejercicios abren. El alumno temporal se borró. **Sin probar:** celular real, Safari, y cuánto tarda la consulta nueva con un historial largo.
 - Capturas: (`bitacora-capturas/2026-12-27/`) `tandas-primera-390-antes.png`, `tandas-primera-390-despues.png`, `tandas-ordenar-390-despues.png`.
+
+## 2026-12-27 — Piloto de «Corregir mi chino» en `/lab` (rama `corregir-mi-chino`)
+
+- **Qué es.** El alumno escribe su propia frase con dos palabras de su tanda; DeepSeek dice si está bien, qué falló y por qué; él la escribe de nuevo con la corrección tapada. Cinco frases por tanda, HSK 1 a 3, con cuenta. Brief: `BRIEF-CORREGIR-MI-CHINO.md`.
+- **Qué se guarda.** Las palabras, si acertó, el tipo de error y el punto de gramática, que suma en «Lo que te cuesta» con los de Gramática. **La frase no se guarda**; solo llega al equipo si el alumno la reporta. A DeepSeek no van nombre, correo ni id. `/privacidad` lo dice en los tres idiomas.
+- **Gasto.** Tope propio de USD 1 al día y 100 frases por alumno; se reserva el peor caso antes de llamar y se ajusta después con el token del servidor. Usa las variables que ya existen.
+- **Sondeo** (`scripts/sondeo-corregir.mjs`, 42 frases inventadas, dos pasadas): 40 y 41 aciertos, ninguna falsa alarma. Falla sobre todo cuando la frase está bien escrita pero no dice lo que quiso decir. Las explicaciones las leyó Claude, **no un nativo**.
+- **Corregido al ver las capturas:** el panel tapaba el motivo; el motivo regalaba la respuesta al reescribir; la marca partía 大学 por la mitad.
+- **Pinyin de la corregida:** lo pone el código con las lecturas del temario, no la IA. Un carácter con varias lecturas puede salir mal.
+- **Migración** `20261227050000`, aplicada en `hanzi-dev` con respaldo previo. Allí ya estaba `20261228000000` de `mazos-alumno` (otra sesión): se copió su archivo solo para que la herramienta aceptara el historial y se borró; no se reparó nada. **Producción, sin tocar.**
+- **Probado.** `tsc` y `eslint` limpios; 381 unitarias; `test:db`; `next build`; recorrido con sesión, IA real y corte de red (`tests/scripts/corregir-mi-chino.mjs`). El alumno temporal se borró.
+- **Sin probar:** celular real, teclado chino real, Safari, el envío de un reporte desde aquí y qué tan útil es con frases de un alumno de verdad.
+- Capturas: (`bitacora-capturas/2026-12-27/`, pantalla nueva: no hay «antes») `corregir-1-escribir-390.png`, `corregir-2-correccion-390.png`, `corregir-2-correccion-390-oscuro.png`, `corregir-3-reescribir-390.png`, `corregir-4-bien-390.png`, `corregir-5-final-390.png`.

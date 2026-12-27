@@ -1,6 +1,6 @@
 # Brief — «Corregir mi chino»
 
-Propuesta del 2026-12-27. **Sin GO para programar.** Segunda mejora de «Renshi como profesor particular»,
+Propuesta del 2026-12-27, con **GO de Ever para el piloto en `/lab`** el mismo día. Pasar a Practicar pide otro GO. Segunda mejora de «Renshi como profesor particular»,
 después de la memoria de errores (`memoria-errores`), de la que depende.
 
 ## Tesis
@@ -10,7 +10,8 @@ y un profesor le dice qué falló y por qué. Es pasar de reconocer a producir.
 
 ## Bucle
 
-1. En Practicar, grupo Producir: sale una palabra de la fuente elegida, con pinyin y significado.
+1. Salen **dos palabras de la misma tanda** (喝 y 茶), con pinyin y significado: una cosa y lo que se hace con ella o
+   cómo es. En HSK 2 y 3, sin tandas todavía, dos que ya salen juntas en una frase del temario. Ver `src/lib/correction-tasks.ts`.
 2. El alumno escribe su frase en hanzi. Opcional: «¿Qué quisiste decir?», en español. Sin eso, 我卖了一本书
    está bien aunque quisiera decir «compré».
 3. Respuesta: su frase con el cambio marcado, el motivo en una línea (dos como mucho), el pinyin de la
@@ -69,3 +70,15 @@ puede filtrarse así: el aviso es la única defensa. Hay que actualizar `/privac
 ## Fuera de alcance
 
 Voz, chat de varios turnos, corregir párrafos o fotos.
+
+## Lo que cambió al programarlo (2026-12-27)
+
+- **La IA dice primero qué significa la frase** y luego juzga. Sin eso daba por buena 我想喝汤 a quien quiso decir «quiero comer dulces».
+- **El punto de gramática lo comprueba el código:** la IA puso «在 + lugar» a una frase sin 在.
+- **Al reescribir se tapa la respuesta también en el motivo**, porque la IA suele citarla entera.
+- **Sondeo final** (`scripts/sondeo-corregir.mjs`, 42 frases, dos pasadas con las instrucciones definitivas): 40 y 41 aciertos, ninguna falsa
+  alarma. Se le escapó una por pasada, de las que piden comparar con lo que quiso decir, y una respuesta se cortó
+  por larga (el alumno ve «prueba de nuevo»). No responde igual siempre: hay que mirar varias pasadas.
+- **Costo:** USD 0,0009 por frase con la tarifa del tope, unos USD 0,26 al mes con 10 frases al día. Es más del doble de lo
+  estimado arriba: instrucciones más largas y más razonamiento. El tope de USD 1 diario da para unas 1100 frases.
+- **Espera:** mediana 1,9 s; la más lenta, 7,6 s.
