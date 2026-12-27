@@ -2676,6 +2676,7 @@ Capturas: antes `bitacora-capturas/2026-12-27/01…06-gramatica-ia-{estructura,s
 - **Sin probar:** celular real, teclado chino real, Safari; 7 visuales omitidas (6 piden sesión de profesora y una no aplica en celular).
 - **Escritura en `hanzi-dev`:** una tanda más de cada ejercicio en la cuenta de alumno de prueba. Producción, sin tocar.
 - Capturas: sin nuevas; valen las de las dos entradas anteriores.
+
 ## 2026-12-27 — Piloto «Traza la pieza»: gramática escrita a mano, sin teclado pinyin
 
 - **Por qué.** Ever probó «Arma la frase» y escribir con el teclado pinyin del celular es mala experiencia (hay que instalarlo, y construir uno propio es mucho trabajo). Eligió escribir a mano, como en Escribir. Forma parte de la propuesta de gramática por niveles (`BRIEF-GRAMATICA-NIVELES.md`, rama `gramatica-niveles`).
@@ -2707,3 +2708,13 @@ Capturas: antes `bitacora-capturas/2026-12-27/01…06-gramatica-ia-{estructura,s
 - **Probado.** `tsc` y `eslint` limpios; 330 unitarias (5 nuevas en `grammar-levels.test.ts`). En el navegador, a 390 px claro y oscuro y a 1366: inicio, los tres tipos antes y después de responder (acierto y fallo) y el final. **Sin probar:** celular real.
 - **Pendiente.** Revisión del contenido por la profesora; con eso, llevarlo a Practicar solo con lo `reviewed` y el nivel según el HSK del alumno.
 - Capturas: `bitacora-capturas/2026-12-27/22-niveles-inicio-{390,390-oscuro,1366}.png`, `23-niveles-ordena[-respuesta]-*.png`, `24-niveles-elige[-respuesta]-*.png`, `25-niveles-al-reves[-respuesta]-*.png`, `26-niveles-final-*.png`; antes y después de la barra al pie: `27-23-niveles-ordena-390-antes.png`, `27-24-niveles-elige-respuesta-390-antes.png` frente a `23-niveles-ordena-390.png` y `24-niveles-elige-respuesta-390.png`. Script: `scripts/capturas-gramatica-niveles.mjs`.
+
+## 2026-12-27 — Integración de `gramatica-niveles` a `master` (local)
+
+- **Qué entra.** Los pilotos «Gramática por niveles» y «Traza la pieza» en `/lab`, el contenido de HSK 1 en borrador y su validador (las tres entradas anteriores). Merge `235009c`. Único choque, en esta bitácora: se conservaron las entradas de las dos ramas. Sin migraciones ni variables nuevas.
+- **Probado sobre el resultado unido.** `tsc`; `eslint` de los archivos cambiados; 361 unitarias; validador (153 ejercicios); `next build`; 29 visuales sin sesión. Pilotos en el navegador: 10 de 10 respondiendo bien (390 px claro y oscuro, y 1366) y recorrido con fallos; «Traza la pieza», 10 de 10 con trazos correctos.
+- **`StrokeCells` es compartido.** Escribir (con guía, en `/lab/estudiante`) conserva tamaño y nombre accesible y se completa con trazos reales; Escritura en clase pasa entera contra `hanzi-dev` (usuarios temporales borrados).
+- **Xiaomo:** 80 de 82 sobre el build; las dos que fallan son el 404 de la analítica de Vercel y pasan en desarrollo.
+- **Visto, sin arreglar:** al fallar en Ordena a 390 px, el panel de resultado puede tapar parte de «Era así»; bajando se ve entera. En la pantalla de clase de la profesora salió un aviso de hidratación en desarrollo; esta rama no toca esa pantalla y la causa no se investigó.
+- **Sin probar:** celular real con el dedo; Escribir sin guía en pantalla (solo se probó «Traza la pieza», que usa la misma casilla sin guía).
+- Capturas: sin nuevas; valen las de las entradas anteriores.
