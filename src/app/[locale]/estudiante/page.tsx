@@ -26,6 +26,7 @@ import { hskLevelCounts } from "@/lib/content";
 import { requireProfile } from "@/lib/guard";
 import { buildSession as buildGrammarSession } from "@/lib/grammar-practice";
 import { buildQuestions as buildOrderQuestions } from "@/lib/order";
+import { getDeck } from "@/lib/student-decks";
 import { getPracticeLesson } from "@/lib/lessons";
 import { buildQuestionsFor as buildSentenceQuestions } from "@/lib/listen-sentence";
 import { seededRng } from "@/lib/pairing";
@@ -121,6 +122,11 @@ async function Practice({
       senseIds = await bookmarkIds();
       title = t("favTitle");
       if (!senseIds.length) return empty(t("favEmptyTitle"), t("favNone"));
+    } else if (repaso === "mazo") {
+      const deck = await getDeck(one(sp.mazo) ?? "");
+      if (!deck?.senseIds.length) return empty(t("deckMissingTitle"), t("deckMissingText"));
+      senseIds = deck.senseIds;
+      title = deck.name;
     } else if (repaso === "estas") {
       senseIds = parseWordIds(one(sp.palabras));
       title = t("modeThese");
