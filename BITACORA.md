@@ -2419,3 +2419,19 @@ parte feo dentro de una cápsula). Pendiente en `CardBack` (`dense`); sin tocar 
 - **Cambio.** Juega dos rondas sin red y comprueba: el paso solo de una a otra, el resultado, que la cola distinga falladas, con pista y a la primera, y que «Practicar errores» no guarde nada. Con la base dev, además: la cola se vacía al volver la red, llega un evento por fallada y lo acertado a la primera vuelve mañana o después. Nuevo `--sin-guardar`: bloquea todo envío y sirve sin la base dev. Sale con error si algo falla.
 - **Probado.** `--sin-guardar`: 9 de 9 comprobaciones en 12 s; `eslint` limpio. **Sin probar:** el modo completo, porque la sesión de alumno de la base dev caducó (`npm run test:sesion:dev alumno`).
 - **Sin captura:** es un script de prueba.
+
+
+## 2026-12-26 — El inicio del alumno se pinta por partes
+
+- **Por qué.** Ever: «cuando termino una práctica y vuelvo al inicio, sigue demorando». Medido en producción con el alumno de prueba: ~0,45 s con la función despierta y ~1,8 s en frío (Vercel: mediana 378 ms, máximo 1 774 ms en `/es`), con la pantalla vacía todo ese tiempo. La base no era el cuello (el avance por temas tarda 65 ms con RLS). El inicio esperaba seis consultas antes de pintar nada.
+- **Cambio.**
+  - `StudentHome` ya no recibe datos. Pinta el marco y el saludo enseguida, y cada bloque (introducción, «Hoy», «Sigue aprendiendo», «Tu ritmo», «Tu progreso», refuerzo) va en su propio `<Suspense>`, con un esqueleto de su forma (`bg-muted motion-safe:animate-pulse`). El marcado de cada bloque no cambia.
+  - `src/lib/student-home-data.ts` (nuevo): los cargadores con `cache()` de React, para que dos bloques que piden lo mismo hagan una sola consulta.
+  - «Alumno nuevo» ya no espera el avance por temas: sin práctica, sin palabras con estado de repaso y sin nada vencido. El estado cuenta porque estudiar o acertar en Emparejar (`markStudied`) deja estado pero no evento.
+  - **Cifras ligeras:** migración `20261226000000_resumen_inicio_alumno.sql` con la función `student_home_stats()` (security invoker, solo `authenticated`). Calcula en la base las cuatro cifras del inicio con las mismas reglas y la misma ventana de 2 000 eventos que `getStudentStats`, que traía hasta 2 000 eventos con su palabra. `getHomeStats()` vuelve a la cuenta de siempre si la función no existe, así que el orden de despliegue no rompe nada.
+- **Migración.** Aplicada en hanzi-dev, con respaldo antes (`backups/supabase-dev-2026-12-27T0007.json`; hubo que despertar la base, estaba pausada). **No aplicada en producción**: va antes de subir a `master` (respaldo → `db push`). Comprobada con datos reales en modo solo lectura: 39 practicadas, 3 que sabe y 13 que le cuestan, igual que el cálculo en JavaScript.
+- **Probado.** `tsc` y `eslint` limpios; 303 pruebas unitarias. Visto a 390 px en claro y oscuro contra la base de producción, sin la función: probé el camino de respaldo. Ya cargado, el inicio queda igual que antes; mientras carga, se ven el saludo y los esqueletos.
+- **Pendiente.**
+  - Mientras se lee el perfil (antes de saber si es alumno, docente o visita), sigue el `<main>` vacío. En desarrollo se nota; en producción son unos 100 ms. Un esqueleto ahí también lo vería quien entra a la portada sin cuenta.
+  - Medir en producción después del despliegue.
+- Capturas: bitacora-capturas/2026-12-26/30-inicio-volviendo-antes.png y `-despues` (a los 150 ms); 32-inicio-saludo-visible-antes.png y `-despues`; 31-inicio-cargado-antes.png y `-despues` (y `-oscuro-`). «Antes» sale de producción y «después» del servidor local. Script: `scripts/capturas-inicio-por-partes.mjs`.
