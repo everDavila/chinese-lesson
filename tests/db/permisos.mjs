@@ -592,3 +592,107 @@ for (const fn of [`give_example_lesson('${T2}')`, `lesson_payload('00000000-0000
   try { await asAnon(`update keepalive set pings = 0`); console.log("✗ anon escribió keepalive"); process.exitCode = 1; }
   catch { console.log("✓ anon NO escribe la tabla keepalive directamente"); }
 }
+
+// ── Gramática con IA (20261227000000) ───────────────────────────────────
+{
+  console.log("\n— Gramática con IA (20261227000000) —");
+  const ok = (cond, label, extra = "") => {
+    console.log(`${cond ? "✓" : "✗"} ${label}${extra ? " " + extra : ""}`);
+    if (!cond) process.exitCode = 1;
+  };
+  const G = "00000000-0000-0000-0000-0000000000f1"; // alumno
+  await db.exec(`insert into auth.users (id, email) values ('${G}', 'g@x')`);
+  const rol = (await db.query(`select role from profiles where id = '${G}'`)).rows[0]?.role;
+  ok(rol === "student", "el alumno de prueba es student");
+
+  // Escritura directa: bloqueada para alumno y docente (RLS sin políticas de escritura).
+  await expectFail("el alumno NO escribe veredictos directamente", G,
+    `insert into grammar_ai_verdicts (prompt_id, answer, prompt_hash, correct, same_meaning, explanation) values ('p-1', '我', 'h', true, true, 'x') returning id`);
+  await expectFail("la docente NO escribe veredictos directamente", T1,
+    `insert into grammar_ai_verdicts (prompt_id, answer, prompt_hash, correct, same_meaning, explanation) values ('p-1', '我', 'h', true, true, 'x') returning id`);
+  await expectFail("el alumno NO toca su techo directamente", G,
+    `insert into grammar_ai_usage (student_id, day, calls) values ('${G}', current_date, 0) returning calls`);
+  await expectFail("el alumno NO toca el gasto del día", G,
+    `insert into grammar_ai_spend (day, usd) values (current_date, 0) returning day`);
+
+  // Guardar exige el token del servidor.
+  try {
+    await as(G, `select grammar_ai_save('falso', 'p-1', '我', 'h', true, true, 'x', '', 'm', 1, 1, 0.001)`);
+    ok(false, "grammar_ai_save con token falso debía fallar");
+  } catch (e) { ok(/no autorizado/.test(e.message), "grammar_ai_save rechaza un token falso"); }
+  try {
+    await as(G, `select grammar_ai_save(null, 'p-1', '我', 'h', true, true, 'x', '', 'm', 1, 1, 0.001)`);
+    ok(false, "grammar_ai_save sin token debía fallar");
+  } catch (e) { ok(/no autorizado/.test(e.message), "grammar_ai_save rechaza sin token"); }
+  const secret = process.env.GRAMMAR_AI_SECRET;
+  if (secret) {
+    await as(G, `select grammar_ai_save('${secret.replace(/'/g, "''")}', 'p-1', '我很想', 'h', true, true, 'Bien.', '我很想', 'm', 600, 70, 0.0004)`);
+    const v = (await db.query(`select correct, status from grammar_ai_verdicts where answer = '我很想'`)).rows[0];
+    ok(v?.correct === true && v?.status === "ai", "con el token del servidor SÍ guarda el veredicto");
+    const s = (await db.query(`select calls, usd from grammar_ai_spend`)).rows[0];
+    ok(Number(s?.calls) === 1 && Number(s?.usd) > 0, "y suma el gasto del día");
+  } else console.log("· sin GRAMMAR_AI_SECRET en el entorno: no se prueba el guardado con el token bueno");
+
+  // Un veredicto de prueba, sembrado como dueño.
+  await db.exec(`insert into grammar_ai_verdicts (prompt_id, answer, prompt_hash, correct, same_meaning, explanation)
+                 values ('p-2', '我要去', 'h2', true, true, 'Correcta.')`);
+
+  const look = await as(G, `select * from grammar_ai_lookup('p-2', '我要去', 'h2')`);
+  ok(look.rows.length === 1 && look.rows[0].correct === true, "el alumno lee un veredicto guardado con grammar_ai_lookup");
+  ok((await as(G, `select * from grammar_ai_lookup('p-2', '我要去', 'otra-huella')`)).rows.length === 0, "con otra huella de consigna no lo encuentra");
+  try { await asAnon(`select * from grammar_ai_lookup('p-2', '我要去', 'h2')`); ok(false, "anon NO debía llamar a grammar_ai_lookup"); }
+  catch { ok(true, "anon NO llama a grammar_ai_lookup"); }
+  await expectFail("el alumno NO lee la lista de veredictos", G, `select id from grammar_ai_verdicts`);
+  await expectOk("la docente SÍ lee la lista de veredictos", T1, `select answer, seen from grammar_ai_verdicts where prompt_id = 'p-2'`);
+
+  // Techo diario: 100 llamadas por alumno.
+  let reserved = 0;
+  for (let i = 0; i < 101; i++) if ((await as(G, `select grammar_ai_reserve() as r`)).rows[0].r) reserved++;
+  ok(reserved === 100, "el techo deja 100 llamadas al día por alumno", `(${reserved})`);
+  // Cada reserva aparta el peor caso (dos llamadas, USD 0,0018) en el tope ANTES de llamar a la IA.
+  const reservado = Number((await db.query(`select reserved_usd from grammar_ai_spend`)).rows[0].reserved_usd);
+  ok(Math.abs(reservado - 100 * 0.0018) < 1e-9, "las 100 reservas apartan el peor caso en el tope", `(USD ${reservado})`);
+  // Tope global: con USD 1 gastados, nadie reserva.
+  const T3 = "00000000-0000-0000-0000-0000000000f2";
+  await db.exec(`insert into auth.users (id, email) values ('${T3}', 'g2@x');
+                 insert into grammar_ai_spend (day, reserved_usd) values ((now() at time zone 'America/Lima')::date, 1.0)
+                 on conflict (day) do update set reserved_usd = 1.0`);
+  ok((await as(T3, `select grammar_ai_reserve() as r`)).rows[0].r === false, "con el tope de gasto del día alcanzado, nadie reserva");
+
+  // «Vista»: el alumno no la infla con lookup; solo el servidor con su token (touch).
+  const seenAntes = Number((await db.query(`select seen from grammar_ai_verdicts where prompt_id = 'p-2'`)).rows[0].seen);
+  for (let i = 0; i < 5; i++) await as(G, `select * from grammar_ai_lookup('p-2', '我要去', 'h2')`);
+  ok(Number((await db.query(`select seen from grammar_ai_verdicts where prompt_id = 'p-2'`)).rows[0].seen) === seenAntes, "lookup no cuenta «vista» (nadie infla el orden de la revisión)");
+  try { await as(G, `select grammar_ai_touch('falso', 'p-2', '我要去', 'h2')`); ok(false, "touch con token falso debía fallar"); }
+  catch (e) { ok(/no autorizado/.test(e.message), "grammar_ai_touch exige el token del servidor"); }
+  if (secret) {
+    await as(G, `select grammar_ai_touch('${secret.replace(/'/g, "''")}', 'p-2', '我要去', 'h2')`);
+    ok(Number((await db.query(`select seen from grammar_ai_verdicts where prompt_id = 'p-2'`)).rows[0].seen) === seenAntes + 1, "con el token, touch suma una «vista»");
+    // Una llamada fallida (sin veredicto) anota el gasto real y no guarda nada en el caché.
+    const antes = Number((await db.query(`select count(*) from grammar_ai_verdicts`)).rows[0].count);
+    await as(G, `select grammar_ai_save('${secret.replace(/'/g, "''")}', 'p-3', '我们', 'h3', null, null, '', '', 'm', 700, 400, 0.0008)`);
+    ok(Number((await db.query(`select count(*) from grammar_ai_verdicts`)).rows[0].count) === antes, "una respuesta inútil de la IA no entra al caché");
+  }
+
+  // Disputa y revisión.
+  await as(G, `select grammar_ai_dispute('p-2', '我要去', 'h2')`);
+  ok((await db.query(`select status, disputes from grammar_ai_verdicts where prompt_id = 'p-2'`)).rows[0].status === "disputed", "«¿No estás de acuerdo?» lo marca como disputado");
+  const vid = (await db.query(`select id from grammar_ai_verdicts where prompt_id = 'p-2'`)).rows[0].id;
+  try { await as(G, `select grammar_ai_review(${vid}, false, true, 'x', '')`); ok(false, "el alumno NO debía revisar"); }
+  catch (e) { ok(/no autorizado/.test(e.message), "el alumno NO revisa veredictos"); }
+  await as(T1, `select grammar_ai_review(${vid}, false, true, 'El orden está mal.', '我想去')`);
+  const r = (await db.query(`select status, correct, reviewed_by from grammar_ai_verdicts where id = ${vid}`)).rows[0];
+  ok(r.status === "corrected" && r.correct === false && r.reviewed_by === T1, "la docente corrige el veredicto y queda firmado");
+
+  // Disputas: como mucho 20 al día por alumno.
+  const disputasAntes = Number((await db.query(`select disputes from grammar_ai_verdicts where id = ${vid}`)).rows[0].disputes);
+  for (let i = 0; i < 30; i++) await as(G, `select grammar_ai_dispute('p-2', '我要去', 'h2')`);
+  const disputas = Number((await db.query(`select disputes from grammar_ai_verdicts where id = ${vid}`)).rows[0].disputes) - disputasAntes;
+  ok(disputas === 19, "las disputas tienen techo diario por alumno (20 en total)", `(+${disputas} tras la primera)`);
+
+  // Borrar: solo el equipo.
+  try { await as(G, `select grammar_ai_delete(${vid})`); ok(false, "el alumno NO debía borrar"); }
+  catch (e) { ok(/no autorizado/.test(e.message), "el alumno NO borra veredictos"); }
+  await as(T1, `select grammar_ai_delete(${vid})`);
+  ok((await db.query(`select count(*) from grammar_ai_verdicts where id = ${vid}`)).rows[0].count == 0, "la docente borra una frase guardada");
+}

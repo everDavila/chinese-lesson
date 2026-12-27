@@ -564,7 +564,8 @@
         "summary": "Armar frases con 12 puntos de gramática de HSK 1, con un modo para proyectar en clase.",
         "history": {
           "start": "Piloto: armar frases con 12 puntos de gramática de HSK 1, con consignas y un modo para proyectar en clase.",
-          "app": "Pasa a Practicar como el ejercicio «Gramática»: consigna en español, frase en chino y respuesta modelo con los 12 puntos de HSK 1. El modo para proyectar en clase sigue solo aquí."
+          "app": "Pasa a Practicar como el ejercicio «Gramática»: consigna en español, frase en chino y respuesta modelo con los 12 puntos de HSK 1. El modo para proyectar en clase sigue solo aquí.",
+          "ia": "Piloto: si la frase no está en la base, la revisa la IA (DeepSeek) y dice si es correcta, con caché compartido y una lista para que el equipo confirme o corrija."
         }
       },
       "tinta": {

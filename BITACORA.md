@@ -2526,3 +2526,28 @@ Capturas: `bitacora-capturas/2026-12-26/38-fin-{tarjetas,estudiar}-{390,1366}[-o
 **Pendiente:** «Ya la sé» en la última palabra vuelve a la lista sin la fila.
 
 Capturas: `bitacora-capturas/2026-12-26/40-fin-escribir-{390,1366}[-oscuro]-{antes,despues}.png`.
+
+## 2026-12-27 — Gramática con IA: piloto en /lab/gramatica (DeepSeek, caché compartido y revisión del equipo)
+
+**Qué:** en el piloto «Gramática: arma la frase», cuando la frase no coincide con las respuestas base (ni es un error típico escrito), la revisa DeepSeek (`deepseek-flash`, sin razonamiento, temperatura 0). El patrón lo sigue decidiendo el código (`checkSentence`); la IA solo dice si es chino correcto y si dice lo pedido. Cuatro veredictos: «¡Bien! Otra forma correcta», «Bien dicho, pero usa 想», «Casi: cambia el sentido» y «Revisa esto» (con la forma sugerida). Si la IA no responde tras un reintento: «No pude revisarla ahora» + Reintentar y la respuesta modelo, sin inventar veredicto. Sin sesión: «Inicia sesión para que la IA revise tu frase». Con letras o cifras no va a la IA. Cada veredicto se guarda en un caché compartido: la misma frase para la misma consigna se paga una sola vez, para todos. «¿No estás de acuerdo?» la marca para el equipo. Nueva lista `/lab/gramatica/revision` (docente, revisor, admin): confirmar, corregir o borrar; la corrección vale para todos al instante. En «Proyectar en clase» se pega una respuesta del chat y se revisa con todos. Aviso visible en la página: «Revisión con IA: piloto en prueba», con DeepSeek, China y «No escribas datos personales».
+
+**Por qué:** Ever (2026-12-27): en Gramática una respuesta puede tener varias formas; si no está en la base, que la valide la IA y diga el error, y que cada consulta alimente la base. Brief: `BRIEF-GRAMATICA-IA.md` (decisiones de Ever: «sí a las cuatro»). Prototipo de vistas: artefacto «Gramática con IA · prototipo».
+
+**Seguridad:** Vercel no lleva la clave secreta de Supabase, así que el caché se escribe solo por `grammar_ai_save`/`grammar_ai_touch`, que exigen el token del servidor (`GRAMMAR_AI_SECRET`; en la migración va su huella SHA-256). Techo de 100 reservas por alumno al día y tope global de USD 1 al día contado ANTES de llamar (cada reserva aparta el peor caso, USD 0,0018), porque la revisión de seguridad mostró que las llamadas fallidas no sumaban. «Vista» solo la cuenta el servidor; disputas con techo de 20 al día por alumno. Revisiones de seguridad y privacidad (agentes del proyecto) aplicadas en la segunda migración.
+
+**Privacidad:** a DeepSeek van solo la consigna y la frase (sin nombre, correo ni id; la llamada sale del servidor). Las frases se guardan sin datos del alumno; el uso por alumno va en otra tabla sin frases.
+
+**Datos:** migraciones `20261227000000_gramatica_ia.sql` y `20261227010000_gramatica_ia_ajustes.sql` (tablas `grammar_ai_verdicts`, `grammar_ai_usage`, `grammar_ai_spend`; funciones `grammar_ai_lookup/reserve/save/touch/dispute/review/delete`). **Aplicadas en hanzi-dev** con respaldo (`backups/supabase-dev-2026-12-27T0527.json` y `T0536.json`). **Producción NO.** Cada consigna del material lleva ahora un id fijo (`<punto>-<n>`), clave del caché.
+
+**Probado:** `tsc`, `eslint`, 317 pruebas unitarias (9 nuevas en `grammar-ai.test.ts`), `test:db` con 27 comprobaciones nuevas (escritura directa bloqueada, token, techo, tope reservado, «vista», disputas, revisión y borrado por rol). Contra hanzi-dev con sesiones de prueba: sin sesión, los tres casos con alumno (correcta, sin patrón, mal orden), caché (seis revisiones, tres llamadas, USD 0,001), tope alcanzado («No pude revisarla ahora»), modo de clase, y el recorrido borrar → desacuerdo → corrección de la admin → el alumno recibe «Revisada por el equipo» (`tests/scripts/recorrido-gramatica-ia.mjs`).
+
+**Archivos:** `src/actions/grammar-ai.ts`, `src/lib/grammar-ai.ts`, `src/lib/deepseek.ts`, `src/lib/grammar-check.ts` (id), `src/components/lab/grammar-lab.tsx`, `src/components/lab/grammar-review.tsx`, `src/app/[locale]/lab/gramatica/revision/page.tsx`, `src/lib/labs.ts` + `messages/*.json` (paso «ia» en la historia), `contenido/gramatica-hsk1-piloto.json` (ids), `.env.example`, `tests/unit/grammar-ai.test.ts`, `tests/db/permisos.mjs`, `tests/scripts/capturas-gramatica-ia.mjs`, `tests/scripts/recorrido-gramatica-ia.mjs`, `BRIEF-GRAMATICA-IA.md`.
+
+**Pendiente:**
+- Producción: respaldo → aplicar las dos migraciones → `GRAMMAR_AI_SECRET` en Vercel (Production) → push. Sin el token en Vercel, la IA responde siempre «No pude revisarla ahora».
+- Página de privacidad (no existe) y revisar retención/entrenamiento en los términos de la API de DeepSeek, antes de abrirlo a la alfa.
+- Comprobar en el panel de Supabase si el registro público sigue abierto: con la alfa cerrada debería estar cerrado (cada cuenta suma su techo diario).
+- Guardar la frase para revisarla más tarde cuando la IA no responde; pasar a la base (JSON) las frases confirmadas y los errores repetidos como `avoid`; llevar la revisión con IA a Gramática de Practicar.
+- La IA a veces explica de más (en 我去想中国 dijo «falta 去»): para eso está la revisión del equipo.
+
+Capturas: antes `bitacora-capturas/2026-12-27/01…06-gramatica-ia-{estructura,sin-patron,orden}-{claro,oscuro}-antes.png`; después `07…12-…-despues.png`, `13-gramatica-ia-revision-claro-despues.png`, `14-gramatica-ia-sin-respuesta-claro-despues.png`, `15-gramatica-ia-clase-claro-despues.png`.
