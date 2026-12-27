@@ -4,6 +4,7 @@ import { useEffect, useMemo, useRef, useState, useSyncExternalStore } from "reac
 import { Popover } from "@base-ui/react/popover";
 import { ArrowLeft, ArrowRight, ChevronUp, HelpCircle, RotateCcw, Settings, Volume2 } from "lucide-react";
 import { importLocalProgress, markKnown, recordPracticeEvent } from "@/actions/student";
+import { noteHomeChange } from "@/lib/home-freshness";
 import { CardBack } from "@/components/present/card-back";
 import { SentencePinyinToggle } from "./sentence-pinyin-toggle";
 import { HskBadge } from "./hsk-badge";
@@ -142,7 +143,7 @@ export function StudentCard({ lesson: fullLesson, signedIn = false, bookmarked =
     sessionId.current ??= crypto.randomUUID();
     const suggestedRating = suggestRating(p.progress.mistakes, p.progress.total, p.progress.revealed);
     const effective = rating ?? suggestedRating;
-    void recordPracticeEvent({
+    noteHomeChange(recordPracticeEvent({
       sessionId: sessionId.current,
       senseId: p.senseId,
       outcome: p.progress.revealed ? "gave_up" : effective >= 3 ? "correct" : "wrong",
@@ -154,14 +155,14 @@ export function StudentCard({ lesson: fullLesson, signedIn = false, bookmarked =
       msToFirstAction: p.progress.msToFirstAction,
       msTotal: p.progress.msTotal,
       activeMs: Math.round(activity.current.activeMs),
-    });
+    }));
   };
   // «Ya la sé» / «No me la preguntes más»: lo marca y pasa a la siguiente palabra.
   const mark = (kind: "known" | "dismissed") => {
     if (!signedIn || !item.senseId) return;
     pending.current = null;
     sessionId.current ??= crypto.randomUUID();
-    void markKnown(item.senseId, kind, sessionId.current);
+    noteHomeChange(markKnown(item.senseId, kind, sessionId.current));
     if (index < count - 1) go(index + 1);
     else setView("list");
   };
@@ -193,7 +194,7 @@ export function StudentCard({ lesson: fullLesson, signedIn = false, bookmarked =
       const records = Object.entries(progressStore.snapshot())
         .filter(([key]) => UUID.test(key))
         .map(([senseId, r]) => ({ senseId, rating: r.rating, mistakes: r.mistakes, mode: r.mode, gaveUp: r.gaveUp, at: r.at }));
-      void importLocalProgress(records).then((ok) => {
+      noteHomeChange(importLocalProgress(records)).then((ok) => {
         if (ok) localStorage.setItem(UPLOADED_KEY, new Date().toISOString());
       });
     } catch {}

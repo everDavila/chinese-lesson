@@ -1,33 +1,41 @@
 import "server-only";
 
 import { cache } from "react";
-import { createClient } from "./supabase/server";
+import { cacheLife } from "next/cache";
+import { createClient, inPrivateCache } from "./supabase/server";
 import { getStreak } from "./student-progress";
 import { listThemesWithProgress } from "./student-practice";
 import { getDueWords, getHomeStats } from "./student-stats";
 
-// Lo que lee el inicio del alumno. Cada bloque del inicio pide lo suyo y se muestra en
-// cuanto llega (cada uno va en su <Suspense>). cache(): si dos bloques piden lo mismo en
-// una visita, la consulta corre una sola vez.
-export const homeDueCards = cache(() => getDueWords("recognize"));
-export const homeDueWrite = cache(() => getDueWords("write"));
-export const homeStats = cache(getHomeStats);
-export const homeStreak = cache(getStreak);
-export const homeThemes = cache(listThemesWithProgress);
+// Lo que lee el inicio del alumno: todo de una vez, en paralelo, en una «foto».
+//
+// 'use cache: private': son datos de cada alumno (lee su sesión), así que Next no los guarda
+// en el servidor entre visitas; pero le dice al navegador que puede reusar la página ya
+// armada durante `stale` segundos. Al volver al inicio desde una práctica, la página sale al
+// instante desde la memoria del navegador, y HomeRefresher pide la foto nueva por detrás
+// (con las cifras marcadas como «calculando» mientras tanto). Ver student-home.tsx.
+async function loadSnapshot() {
+  "use cache: private";
+  cacheLife({ stale: 300, revalidate: 300, expire: 300 });
+  return inPrivateCache(readSnapshot);
+}
 
-/** ¿Tiene alguna palabra con estado de repaso? Estudiar o acertar en Emparejar deja estado pero no evento. */
-const homeHasState = cache(async () => {
+async function readSnapshot() {
   const supabase = await createClient();
-  const { data } = await supabase.from("student_word_state").select("sense_id").limit(1);
-  return (data ?? []).length > 0;
-});
+  const [dueCards, dueWrite, stats, anyState, streak, themes] = await Promise.all([
+    getDueWords("recognize"),
+    getDueWords("write"),
+    getHomeStats(),
+    supabase.from("student_word_state").select("sense_id").limit(1),
+    getStreak(),
+    listThemesWithProgress(),
+  ]);
+  // Alumno nuevo: sin práctica registrada, sin palabras con estado de repaso (estudiar o
+  // acertar en Emparejar deja estado pero no evento) y nada que repasar.
+  const isNew = stats.wordsPracticed === 0 && (anyState.data ?? []).length === 0 && dueCards.length + dueWrite.length === 0;
+  return { dueCards, dueWrite, stats, streak, themes, isNew, takenAt: Date.now() };
+}
 
-/**
- * Alumno nuevo: sin práctica registrada, sin palabras con estado y nada que repasar.
- * Antes se miraba si tenía un tema empezado, pero eso obligaba a esperar el avance por
- * temas (lo más lento) para pintar el saludo y «Hoy»; un tema empezado ya deja estado.
- */
-export const homeIsNew = cache(async () => {
-  const [stats, hasState, cards, write] = await Promise.all([homeStats(), homeHasState(), homeDueCards(), homeDueWrite()]);
-  return stats.wordsPracticed === 0 && !hasState && cards.length + write.length === 0;
-});
+/** La foto del inicio; cache(): los bloques la comparten en una misma visita. */
+export const homeSnapshot = cache(loadSnapshot);
+export type HomeSnapshot = Awaited<ReturnType<typeof loadSnapshot>>;

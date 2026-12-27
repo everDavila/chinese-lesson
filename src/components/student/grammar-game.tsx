@@ -2,6 +2,7 @@
 
 import { useRef, useState } from "react";
 import { recordSessionTime } from "@/actions/student";
+import { noteHomeChange } from "@/lib/home-freshness";
 import { Button } from "@/components/ui/button";
 import { checkSentence, type CheckResult } from "@/lib/grammar-check";
 import type { GrammarItem } from "@/lib/grammar-practice";
@@ -54,6 +55,7 @@ export function GrammarGame({ items, signedIn = false }: { items: GrammarItem[];
     sessionId.current ??= crypto.randomUUID();
     const input = { sessionId: sessionId.current, activeMs: activeMs() };
     saves.current = saves.current.then(() => recordSessionTime(input)).catch(() => false);
+      noteHomeChange(saves.current);
   };
 
   const settle = (v: Verdict | "gave", why = "") => {

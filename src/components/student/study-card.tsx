@@ -4,6 +4,7 @@ import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { ArrowRight, Eye, EyeOff, RotateCcw, Volume2, X } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { markKnown, recordPracticeEvent } from "@/actions/student";
+import { noteHomeChange } from "@/lib/home-freshness";
 import { CardBack } from "@/components/present/card-back";
 import { SentencePinyinToggle } from "./sentence-pinyin-toggle";
 import { CardFront } from "@/components/present/card-front";
@@ -86,7 +87,7 @@ export function StudyCard({ lesson, signedIn = false, bookmarked = [], favoriteS
     setCounts((c) => c.map((n, i) => (i === rating - 1 ? n + 1 : n)) as [number, number, number, number]);
     if (signedIn && item.senseId) {
       sessionId.current ??= crypto.randomUUID();
-      void recordPracticeEvent({
+      noteHomeChange(recordPracticeEvent({
         skill: "recognize",
         sessionId: sessionId.current,
         senseId: item.senseId,
@@ -99,7 +100,7 @@ export function StudyCard({ lesson, signedIn = false, bookmarked = [], favoriteS
         msToFirstAction: revealMs.current,
         msTotal: clock() - shownAt.current,
         activeMs: activeMs(),
-      });
+      }));
     }
     next();
   };
@@ -111,7 +112,7 @@ export function StudyCard({ lesson, signedIn = false, bookmarked = [], favoriteS
     if (!canMarkKnown || !item.senseId) return;
     touch();
     sessionId.current ??= crypto.randomUUID();
-    void markKnown(item.senseId, "known", sessionId.current, "recognize");
+    noteHomeChange(markKnown(item.senseId, "known", sessionId.current, "recognize"));
     next();
   };
   const knownButton = (className?: string) => (

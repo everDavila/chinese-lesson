@@ -1,4 +1,5 @@
 import { Suspense } from "react";
+import { cacheLife } from "next/cache";
 import { getLocale, setRequestLocale } from "next-intl/server";
 import { LandingAudiences } from "@/components/landing/landing-audiences";
 import { HomeSkeleton, StudentHome } from "@/components/student/student-home";
@@ -7,6 +8,7 @@ import { redirect } from "@/i18n/navigation";
 import { getDemoLesson } from "@/lib/demo-lesson";
 import { heroWords } from "@/lib/hero-words";
 import { getProfile, listTeacherLessons, listTeacherPins } from "@/lib/content";
+import { inPrivateCache } from "@/lib/supabase/server";
 
 // Inicio. Sin sesión: la portada pública con tres botones (estudiantes, profesores y
 // Laboratorio; con la Lección de ejemplo). Con sesión: /admin o el espacio de preparación docente. Lo que lee la sesión va dentro de <Suspense> (Cache
@@ -21,12 +23,19 @@ export default async function Home({ params }: PageProps<"/[locale]">) {
   );
 }
 
+// El perfil, recordado por el navegador como la foto del inicio (student-home-data): si
+// algo de la página se leyera sin caché, el navegador no podría reusar el inicio al volver.
+async function sessionProfile() {
+  "use cache: private";
+  cacheLife({ stale: 300, revalidate: 300, expire: 300 });
+  return inPrivateCache(getProfile);
+}
+
 async function HomeContent() {
   // Con sesión: el admin a la base común; la docente prepara desde aquí.
-  const profile = await getProfile();
+  const profile = await sessionProfile();
   if (profile?.role === "admin") redirect({ href: "/admin", locale: await getLocale() });
-  // El alumno no tiene el panel de docente: tiene el suyo. Sale enseguida con el marco y
-  // el saludo; cada bloque trae sus datos y se pinta en cuanto llegan (ver StudentHome).
+  // El alumno no tiene el panel de docente: tiene el suyo (ver StudentHome).
   if (profile?.role === "student") return <StudentHome name={profile.displayName} userId={profile.id} />;
   if (profile) {
     const [lessons, pins] = await Promise.all([listTeacherLessons(), listTeacherPins()]);
