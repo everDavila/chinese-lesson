@@ -1,12 +1,13 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { Check, RotateCcw, Volume2, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { FeedbackPanel } from "@/components/student/feedback-panel";
 import { AnswerMark, AnswerOption, answerState } from "@/components/student/practice/answer-option";
 import { ANSWER_TONE } from "@/components/student/practice/answer-tone";
 import { PracticeActionBar } from "@/components/student/practice/practice-shell";
+import { SentenceBreakdown } from "@/components/student/practice/sentence-breakdown";
 import { ToneText } from "@/components/student/tone-text";
 import {
   AVAILABLE_LEVELS,
@@ -27,6 +28,7 @@ import {
   type Question,
 } from "@/lib/grammar-levels";
 import { seedFrom, seededRng, shuffled } from "@/lib/pairing";
+import { breakdownOf, breakdownQuestions } from "@/lib/sentence-breakdown";
 import { speakChinese } from "@/lib/speech";
 import { cn } from "@/lib/utils";
 
@@ -60,7 +62,7 @@ export function GrammarLevelsLab() {
     setRound((r) => r + 1);
   };
 
-  if (!session) return <Setup level={level} onLevel={setLevel} point={point} onPoint={setPoint} onStart={() => start()} />;
+  if (!session) return <Setup level={level} onLevel={setLevel} point={point} onPoint={setPoint} onStart={() => start()} onSample={() => start(breakdownQuestions())} />;
   if (index >= session.length) return <Finished results={results} onAgain={() => start()} onRetry={(qs) => start(qs)} onSetup={() => setSession(null)} />;
 
   const question = session[index];
@@ -126,17 +128,34 @@ function PlayButton({ item }: { item: GrammarItem }) {
   );
 }
 
-function ResultPanel({ ok, isLast, onNext, why, miss }: { ok: boolean; isLast: boolean; onNext: () => void; why: string; miss?: string }) {
+function ResultPanel({ ok, isLast, onNext, item, miss, open, onOpen }: { ok: boolean; isLast: boolean; onNext: () => void; item: GrammarItem; miss?: string; open: number | null; onOpen: (piece: number | null) => void }) {
+  const isOpen = open !== null;
   return (
     <FeedbackPanel result={ok ? "right" : "wrong"} title={ok ? "¡Bien!" : "No era así"} actionLabel={isLast ? "Terminar" : "Siguiente"} onAction={onNext}>
-      {miss && <p className="mb-1 text-[15px] leading-relaxed">{miss}</p>}
-      <p className="text-[15px] leading-relaxed"><b>Por qué:</b> {why}</p>
+      {/* Con «Descompón» abierto, el porqué largo ya está arriba: el panel deja sitio. */}
+      {!isOpen && miss && <p className="mb-1 text-[15px] leading-relaxed">{miss}</p>}
+      {!isOpen && <p className="text-[15px] leading-relaxed"><b>Por qué:</b> {item.why}</p>}
+      {breakdownOf(item.id) && <Button variant="outline" className={cn("w-full", !isOpen && "mt-3")} aria-expanded={isOpen} onClick={() => onOpen(isOpen ? null : 0)}>{isOpen ? "Cerrar" : "Descompón"}</Button>}
     </FeedbackPanel>
   );
 }
 
+/** «Descompón» de la frase, abierto en la pieza `open` (null, cerrado). Se abre desde el panel o tocando una ficha. */
+function Descompon({ item, open, onOpen }: { item: GrammarItem; open: number | null; onOpen: (piece: number) => void }) {
+  const breakdown = breakdownOf(item.id);
+  const box = useRef<HTMLDivElement>(null);
+  const isOpen = open !== null;
+  // Sale debajo de lo que estaba a la vista: se trae a la pantalla.
+  useEffect(() => {
+    if (isOpen) box.current?.scrollIntoView({ block: "start", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+  }, [isOpen]);
+  if (!breakdown || open === null) return null;
+  return <div ref={box} className="scroll-mt-20"><SentenceBreakdown item={item} breakdown={breakdown} selected={open} onSelect={onOpen} /></div>;
+}
+
 // ——— Ordena: fichas exactas; vale cualquiera de los órdenes aceptados. ———
 function Ordena({ item, question, answered, onAnswer, isLast, onNext }: ExerciseProps<OrdenaItem>) {
+  const [open, setOpen] = useState<number | null>(null);
   const tiles = useMemo(() => item.pieces.map((zh, id) => ({ id, zh, pinyin: item.pinyin[id] })), [item]);
   const mixed = useMemo(() => {
     const rng = seededRng(seedFrom(item.id));
@@ -148,6 +167,8 @@ function Ordena({ item, question, answered, onAnswer, isLast, onNext }: Exercise
   const checked = answered !== null;
   const result = checked ? checkOrdena(placed.map((t) => t.zh), item.answers) : null;
   const pinyinOfPiece = (zh: string) => item.pinyin[item.pieces.indexOf(zh)];
+  // Ya corregida, tocar una ficha la explica (si la frase tiene «Descompón»).
+  const explains = checked && !!breakdownOf(item.id);
   const bank = mixed.filter((t) => !placed.some((p) => p.id === t.id));
 
   const tile = (t: (typeof tiles)[number], onClick: () => void, label: string, fit?: boolean) => {
@@ -156,9 +177,9 @@ function Ordena({ item, question, answered, onAnswer, isLast, onNext }: Exercise
       <button
         key={t.id}
         type="button"
-        onClick={onClick}
-        disabled={checked}
-        aria-label={fit === undefined ? label : `${t.zh}: ${fit ? "en su sitio" : "fuera de su sitio"}`}
+        onClick={explains ? () => setOpen(t.id) : onClick}
+        disabled={checked && !explains}
+        aria-label={fit === undefined ? label : `${t.zh}: ${fit ? "en su sitio" : "fuera de su sitio"}${explains ? ". Ver qué hace" : ""}`}
         className={cn(
           "relative flex min-h-14 min-w-14 flex-col items-center justify-center rounded-xl border-2 border-border bg-card px-3 py-2 transition-colors hover:bg-muted focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-ring/50 disabled:opacity-100",
           tone?.surface,
@@ -193,10 +214,17 @@ function Ordena({ item, question, answered, onAnswer, isLast, onNext }: Exercise
           <p className="text-xs font-semibold tracking-[0.12em] text-tone-2 uppercase">Era así</p>
           <div className={cn("flex min-h-20 flex-wrap items-center gap-2 rounded-xl border-2 p-3", ANSWER_TONE.right.surface)}>
             {result.answer.map((zh, i) => (
-              <span key={i} className="flex min-h-14 min-w-14 flex-col items-center justify-center rounded-xl border-2 border-border bg-card px-3 py-2">
+              <button
+                key={i}
+                type="button"
+                disabled={!explains}
+                aria-label={explains ? `${zh}. Ver qué hace` : undefined}
+                onClick={() => setOpen(item.pieces.indexOf(zh))}
+                className="flex min-h-14 min-w-14 flex-col items-center justify-center rounded-xl border-2 border-border bg-card px-3 py-2 focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none enabled:hover:bg-muted"
+              >
                 <ToneText pinyin={pinyinOfPiece(zh)} colored className="text-xs" />
                 <span lang="zh-Hans" className="font-hanzi text-2xl">{zh}</span>
-              </span>
+              </button>
             ))}
             <span lang="zh-Hans" className="font-hanzi text-2xl text-muted-foreground">{item.end}</span>
             <span className="ml-auto"><PlayButton item={item} /></span>
@@ -205,6 +233,7 @@ function Ordena({ item, question, answered, onAnswer, isLast, onNext }: Exercise
       ) : (
         !checked && <div className="flex flex-wrap items-center justify-center gap-2" aria-label="Palabras">{bank.map((t) => tile(t, () => setPlaced([...placed, t]), `Poner ${t.zh}`))}</div>
       )}
+      {checked && <Descompon item={item} open={open} onOpen={setOpen} />}
       {/* Empuja la barra y el panel de resultado al pie de la pantalla, al alcance del pulgar. */}
       <div aria-hidden className="flex-1" />
       {!checked && (
@@ -214,13 +243,14 @@ function Ordena({ item, question, answered, onAnswer, isLast, onNext }: Exercise
           </Button>
         </PracticeActionBar>
       )}
-      {checked && result && <ResultPanel ok={result.ok} isLast={isLast} onNext={onNext} why={item.why} />}
+      {checked && result && <ResultPanel ok={result.ok} isLast={isLast} onNext={onNext} item={item} open={open} onOpen={setOpen} />}
     </>
   );
 }
 
 // ——— Elige: dos piezas para el hueco; la mala trae su porqué. ———
 function Elige({ item, question, answered, onAnswer, isLast, onNext }: ExerciseProps<EligeItem>) {
+  const [open, setOpen] = useState<number | null>(null);
   const options = useMemo(() => eligeOptions(item, seededRng(seedFrom(item.id))), [item]);
   const [chosen, setChosen] = useState<string | null>(null);
   const checked = answered !== null;
@@ -269,14 +299,16 @@ function Elige({ item, question, answered, onAnswer, isLast, onNext }: ExerciseP
           );
         })}
       </ul>
+      {checked && <Descompon item={item} open={open} onOpen={setOpen} />}
       <div aria-hidden className="flex-1" />
-      {checked && <ResultPanel ok={answered === true} isLast={isLast} onNext={onNext} why={item.why} miss={answered ? undefined : `«${item.wrong.piece}» no va: ${item.wrong.why}`} />}
+      {checked && <ResultPanel ok={answered === true} isLast={isLast} onNext={onNext} item={item} open={open} onOpen={setOpen} miss={answered ? undefined : `«${item.wrong.piece}» no va: ${item.wrong.why}`} />}
     </>
   );
 }
 
 // ——— Al revés: se lee el chino y se elige el significado entre tres. ———
 function AlReves({ item, question, answered, onAnswer, isLast, onNext }: ExerciseProps<AlRevesItem>) {
+  const [open, setOpen] = useState<number | null>(null);
   const options = useMemo(() => shuffled(item.options, seededRng(seedFrom(item.id))), [item]);
   const [chosen, setChosen] = useState<string | null>(null);
   const checked = answered !== null;
@@ -314,14 +346,15 @@ function AlReves({ item, question, answered, onAnswer, isLast, onNext }: Exercis
           );
         })}
       </ul>
+      {checked && <Descompon item={item} open={open} onOpen={setOpen} />}
       <div aria-hidden className="flex-1" />
-      {checked && <ResultPanel ok={answered === true} isLast={isLast} onNext={onNext} why={item.why} miss={wrongPick?.why ? `«${wrongPick.es}» no: ${wrongPick.why}` : undefined} />}
+      {checked && <ResultPanel ok={answered === true} isLast={isLast} onNext={onNext} item={item} open={open} onOpen={setOpen} miss={wrongPick?.why ? `«${wrongPick.es}» no: ${wrongPick.why}` : undefined} />}
     </>
   );
 }
 
 // ——— Inicio: nivel y punto. ———
-function Setup({ level, onLevel, point, onPoint, onStart }: { level: Level; onLevel: (l: Level) => void; point: string; onPoint: (p: string) => void; onStart: () => void }) {
+function Setup({ level, onLevel, point, onPoint, onStart, onSample }: { level: Level; onLevel: (l: Level) => void; point: string; onPoint: (p: string) => void; onStart: () => void; onSample: () => void }) {
   const points = pointsOf(level);
   const choice = (selected: boolean) =>
     cn("rounded-xl border-2 px-3 py-2.5 text-left transition-colors focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-ring/50", selected ? "border-primary bg-primary/10" : "border-border bg-card hover:bg-muted");
@@ -363,7 +396,10 @@ function Setup({ level, onLevel, point, onPoint, onStart }: { level: Level; onLe
         </div>
       </fieldset>
       <p className="text-sm text-muted-foreground">Contenido en borrador, sin revisar por la profesora. No se guarda nada.</p>
-      <Button size="lg" onClick={onStart}>Empezar</Button>
+      <div className="flex flex-col gap-2">
+        <Button size="lg" onClick={onStart}>Empezar</Button>
+        <Button size="lg" variant="outline" onClick={onSample}>Probar «Descompón» · {breakdownQuestions().length} frases</Button>
+      </div>
     </main>
   );
 }
