@@ -1,19 +1,17 @@
 "use client";
 
-import { useMemo, useRef, useState, type CSSProperties, type ReactNode } from "react";
-import { Check, Play, Volume2, X } from "lucide-react";
-import { markStudied, recordPracticeEvent } from "@/actions/student";
-import { Xiaomo } from "@/components/mascot";
-import { buttonVariants } from "@/components/ui/button";
-import { Link } from "@/i18n/navigation";
-import { cardsForWordsHref } from "@/lib/practice-pick";
+import { useMemo, useState, type CSSProperties, type ReactNode } from "react";
+import { Check, Volume2, X } from "lucide-react";
+import { Button, buttonVariants } from "@/components/ui/button";
 import type { Lesson } from "@/lib/lesson-types";
 import { buildQuestions, hardestTonePair, markedParts, type SoundCard, type SoundQuestion } from "@/lib/sounds";
 import { seedFrom, seededRng } from "@/lib/pairing";
 import { speakChinese, stopChinese } from "@/lib/speech";
 import { cn } from "@/lib/utils";
 import { ExampleSentence, pickExample } from "./practice/example-sentence";
-import { clock, usePracticeClock } from "./use-practice-clock";
+import { itemsById, PracticeResults, REINFORCE_TITLE } from "./practice/practice-results";
+import { nextLabel, PracticeEmpty } from "./practice/practice-shell";
+import { usePracticeSession } from "./practice/use-practice-session";
 import { moveAnswer } from "@/lib/reorder";
 import { ExitButton } from "./exit-button";
 
@@ -22,8 +20,8 @@ import { ExitButton } from "./exit-button";
 // Nada suena antes de elegir; al tocar una opción suena la correcta, la tarjeta muestra la palabra
 // en una oración de ejemplo (resaltada en hanzi, pinyin y traducción) y, si fallaste, tu opción
 // dice lo que de verdad es («es 水 · agua»). Como Elegir, es reconocimiento con apoyo:
-// acertar a la primera solo marca la palabra como vista; fallar la deja frágil. Lo fallado vuelve
-// una vez al final. Dirección visual: design/practicar/DIRECCION-VISUAL.md. Textos en español
+// acertar a la primera solo marca la palabra como vista; fallar la deja frágil. El recorrido, el
+// registro y el resultado vienen de practice/. Dirección visual: design/practicar/DIRECCION-VISUAL.md. Textos en español
 // mientras sea piloto.
 
 /** Color del modo: jade al leer el pinyin, rojo sello al leer el hanzi (pigmentos de globals.css). */
@@ -31,8 +29,6 @@ const MODE_COLOR = { "pinyin-hanzi": "var(--dim-ctx)", "hanzi-pinyin": "var(--se
 const TONE_TEXT = { 1: "text-tone-1", 2: "text-tone-2", 3: "text-tone-3", 4: "text-tone-4" } as const;
 const TONE_NAME: Record<number, string> = { 1: "1.er tono", 2: "2.º tono", 3: "3.er tono", 4: "4.º tono" };
 const TONE_CURVE: Record<number, string> = { 1: "M6 8H38", 2: "M6 22L38 8", 3: "M6 13Q15 27 24 24T38 9", 4: "M6 8L38 22" };
-
-type Miss = { card: SoundCard; chosen: SoundCard };
 
 /** Pinyin con la vocal del tono en el color de su tono; sin color, todo en tinta. */
 function TonedPinyin({ pinyin, colored = true, className }: { pinyin: string; colored?: boolean; className?: string }) {
@@ -96,23 +92,13 @@ function SpeakButton({ label, onClick, small = false }: { label: string; onClick
   );
 }
 
-function PlayButton({ label, onClick, strong = false }: { label: string; onClick: () => void; strong?: boolean }) {
-  return (
-    <button
-      type="button"
-      aria-label={label}
-      onClick={onClick}
-      className={cn(
-        "flex size-11 shrink-0 items-center justify-center rounded-full border border-border focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none",
-        strong ? "border-transparent bg-tone-2 text-card" : "bg-background text-foreground hover:bg-muted",
-      )}
-    >
-      <Play aria-hidden className="size-3.5 fill-current" />
-    </button>
-  );
+export function SoundsGame(props: { lesson: Lesson; signedIn?: boolean }) {
+  // Solo en la demo del laboratorio: empezar de nuevo, con otra baraja.
+  const [round, setRound] = useState(0);
+  return <SoundsRound key={round} {...props} round={round} onRestart={() => setRound(round + 1)} />;
 }
 
-export function SoundsGame({ lesson, signedIn = false }: { lesson: Lesson; signedIn?: boolean }) {
+function SoundsRound({ lesson, signedIn = false, round, onRestart }: { lesson: Lesson; signedIn?: boolean; round: number; onRestart: () => void }) {
   const cards = useMemo<SoundCard[]>(
     () =>
       lesson.items.map((it, i) => {
@@ -127,58 +113,27 @@ export function SoundsGame({ lesson, signedIn = false }: { lesson: Lesson; signe
       }),
     [lesson],
   );
-  const seed = useMemo(() => seedFrom(cards.map((c) => c.id).join(",")), [cards]);
-  const initial = useMemo<SoundQuestion[]>(() => buildQuestions(cards, seededRng(seed)), [cards, seed]);
-  const [round, setRound] = useState(0);
-  const [queue, setQueue] = useState<SoundQuestion[]>(initial);
-  const [roundSize, setRoundSize] = useState(initial.length);
-  const [index, setIndex] = useState(0);
+  const initial = useMemo<SoundQuestion[]>(() => buildQuestions(cards, seededRng(seedFrom(cards.map((c) => c.id).join(",")) + round)), [cards, round]);
+  const session = usePracticeSession({ initial, card: (q: SoundQuestion) => q.card, signedIn, reorder: (q) => ({ ...q, options: moveAnswer(q.options) }) });
   const [chosen, setChosen] = useState<SoundCard | null>(null);
-  const [misses, setMisses] = useState<Miss[]>([]);
-  const [finished, setFinished] = useState(false);
-  const sessionId = useRef<string | null>(null);
-  const startedAt = useRef(clock());
-  const { touch, activeMs } = usePracticeClock(() => {});
+  // Lo que elegiste en lugar de cada fallada, para el resultado.
+  const [mixups, setMixups] = useState<ReadonlyMap<string, SoundCard>>(new Map());
 
-  const start = (next: SoundQuestion[]) => {
-    stopChinese();
-    setRound(round + 1);
-    setQueue(next);
-    setRoundSize(next.length);
-    setIndex(0);
-    setChosen(null);
-    setMisses([]);
-    setFinished(false);
-  };
+  const { question } = session;
+  if (!question) return <PracticeEmpty reason="Esta práctica necesita varias palabras con pinyin distinto para ofrecer opciones. Elige otra fuente." />;
 
-  const question = queue[index] as SoundQuestion | undefined;
-
-  if (!question && !finished) {
+  if (session.finished) {
+    const tones = hardestTonePair(session.cards.flatMap((c) => { const m = mixups.get(c.id); return m ? [{ right: c.pinyin, chosen: m.pinyin }] : []; }));
     return (
-      <main className="mx-auto flex w-full max-w-xl flex-1 flex-col items-center justify-center gap-4 px-4 py-16 text-center">
-        <h1 className="font-display text-2xl font-semibold">Faltan palabras distintas</h1>
-        <p className="text-muted-foreground">Esta práctica necesita varias palabras con pinyin distinto para ofrecer opciones. Elige otra fuente.</p>
-        <Link href="/estudiante" className={cn(buttonVariants())}>Elegir otra práctica</Link>
-      </main>
-    );
-  }
-
-  if (finished || !question) {
-    const cardsHref = signedIn ? cardsForWordsHref(cards.map((c) => c.id)) : null;
-    const right = roundSize - misses.length;
-    const tones = hardestTonePair(misses.map((m) => ({ right: m.card.pinyin, chosen: m.chosen.pinyin })));
-    const pairs = new Set(misses.flatMap((m) => [m.card.hanzi, m.chosen.hanzi]).filter(Boolean));
-    return (
-      <main className="mx-auto flex w-full max-w-md flex-1 flex-col gap-6 px-5 py-8">
-        <span className="text-xs font-semibold tracking-[0.14em] text-gold uppercase">Lectura · terminado</span>
-        <div className="flex items-center gap-4">
-          <Xiaomo expression="celebrating" size={92} className="shrink-0" />
-          <div>
-            <h1 className="font-display text-5xl leading-none font-semibold">{right} de {roundSize}</h1>
-            <p className="mt-1 text-muted-foreground">leídas bien a la primera</p>
-          </div>
-        </div>
-
+      <PracticeResults
+        {...session.results}
+        rows={session.cards.map((c) => {
+          const m = mixups.get(c.id);
+          return { ...c, note: m && <>elegiste {m.hanzi && <span lang="zh-Hans">{m.hanzi} </span>}<TonedPinyin pinyin={m.pinyin} /></> };
+        })}
+        items={itemsById(lesson)}
+        more={signedIn ? undefined : <Button size="lg" variant={session.results.pending.size > 0 ? "outline" : "default"} onClick={onRestart}>Empezar de nuevo</Button>}
+      >
         {tones && (
           <div className="flex items-center gap-4 rounded-2xl border border-border bg-card p-4">
             <div className="flex shrink-0 gap-1.5">
@@ -189,101 +144,34 @@ export function SoundsGame({ lesson, signedIn = false }: { lesson: Lesson; signe
               ))}
             </div>
             <div className="flex flex-col gap-0.5">
-              <span className="text-xs font-semibold tracking-[0.08em] text-gold uppercase">Lo que más te cuesta</span>
-              <span className="font-display text-lg font-semibold">{TONE_NAME[tones.tones[0]]} contra {TONE_NAME[tones.tones[1]].replace(" tono", "")}</span>
+              <span className="text-sm text-muted-foreground">Lo que más te cuesta</span>
+              <span className="font-medium">{TONE_NAME[tones.tones[0]]} contra {TONE_NAME[tones.tones[1]].replace(" tono", "")}</span>
               <span className="text-sm text-muted-foreground">{tones.count === 1 ? "Se te cruzaron una vez." : `Se te cruzaron ${tones.count} veces.`}</span>
             </div>
           </div>
         )}
-
-        {misses.length > 0 && (
-          <section className="flex flex-col gap-2">
-            <h2 className="text-[15px] font-semibold">Pares que confundiste</h2>
-            {misses.map((m) => (
-              <div key={m.card.id} className="flex items-center gap-2.5 rounded-2xl border border-border bg-card px-3 py-2.5">
-                <PlayButton label={`Oír ${m.card.pinyin}`} onClick={() => speakChinese(m.card.hanzi)} />
-                <div className="flex min-w-12 flex-col items-center">
-                  <span lang="zh-Hans" className="font-hanzi text-3xl leading-tight font-semibold">{m.card.hanzi}</span>
-                  <TonedPinyin pinyin={m.card.pinyin} className="text-sm" />
-                </div>
-                <span className="min-w-0 flex-1 text-center text-xs text-muted-foreground">era · elegiste</span>
-                <div className="flex min-w-12 flex-col items-center">
-                  {m.chosen.hanzi && <span lang="zh-Hans" className="font-hanzi text-3xl leading-tight font-semibold">{m.chosen.hanzi}</span>}
-                  <TonedPinyin pinyin={m.chosen.pinyin} className={m.chosen.hanzi ? "text-sm" : "text-lg font-semibold"} />
-                </div>
-                {m.chosen.hanzi ? <PlayButton label={`Oír ${m.chosen.pinyin}`} onClick={() => speakChinese(m.chosen.hanzi)} /> : <span className="size-11 shrink-0" />}
-              </div>
-            ))}
-          </section>
-        )}
-
-        <div className="mt-auto flex flex-col gap-2.5">
-          {misses.length > 0 && (
-            <button type="button" onClick={() => start(buildQuestions(cards, seededRng(seed + round + 1), undefined, pairs))} className={cn(buttonVariants({ size: "lg" }), "h-13 rounded-xl text-base")}>
-              Practicar estos pares
-            </button>
-          )}
-          <button type="button" onClick={() => start(buildQuestions(cards, seededRng(seed + round + 1)))} className={cn(buttonVariants({ variant: misses.length > 0 ? "outline" : "default", size: "lg" }), "h-12 rounded-xl")}>
-            Empezar de nuevo
-          </button>
-          {cardsHref && <Link href={cardsHref} className={cn(buttonVariants({ variant: "outline", size: "lg" }), "h-12 rounded-xl")}>Repasar estas {cards.length} con tarjetas</Link>}
-          <Link href={signedIn ? "/estudiante" : "/lab"} className={cn(buttonVariants({ variant: "ghost" }))}>
-            {signedIn ? "Volver a Practicar" : "Volver al laboratorio"}
-          </Link>
-        </div>
-      </main>
+      </PracticeResults>
     );
   }
 
   const { card, options, direction } = question;
   const toHanzi = direction === "pinyin-hanzi";
-  const count = queue.length;
+  const { index, count } = session;
   const checked = chosen !== null;
   const right = chosen?.id === card.id;
-  const isRetry = queue.slice(0, index).some((q) => q.card.id === card.id);
 
   const pick = (option: SoundCard) => {
     if (checked) return;
-    touch();
     setChosen(option);
     speakChinese(card.hanzi);
     const hit = option.id === card.id;
-    if (!hit && !isRetry) {
-      setMisses([...misses, { card, chosen: option }]);
-      // Vuelve al final con las opciones en otro sitio: no se responde por la posición.
-      setQueue([...queue, { ...question, options: moveAnswer(question.options) }]);
-    }
-    if (signedIn && !isRetry && !card.id.startsWith("n")) {
-      sessionId.current ??= crypto.randomUUID();
-      if (hit) {
-        void markStudied({ sessionId: sessionId.current, senseId: card.id, activeMs: activeMs(), recognized: true });
-      } else {
-        void recordPracticeEvent({
-          skill: "recognize",
-          sessionId: sessionId.current,
-          senseId: card.id,
-          outcome: "wrong",
-          rating: null,
-          mistakes: 1,
-          strokesTotal: null,
-          failedStrokes: [],
-          usedHelp: false,
-          msToFirstAction: null,
-          msTotal: clock() - startedAt.current,
-          activeMs: activeMs(),
-        });
-      }
-    }
+    if (!hit && !session.reinforcing) setMixups(new Map([...mixups, [card.id, option]]));
+    session.answer(hit);
   };
 
   const next = () => {
-    touch();
     stopChinese();
-    if (index === count - 1) {
-      setFinished(true);
-      return;
-    }
-    setIndex(index + 1);
+    session.next();
     setChosen(null);
   };
 
@@ -292,7 +180,7 @@ export function SoundsGame({ lesson, signedIn = false }: { lesson: Lesson; signe
       {/* En Practicar (con sesión) se sale al selector, con aviso si ya respondió; en el laboratorio no hace falta. */}
       <div className="flex items-center justify-between gap-3">
         {signedIn && <ExitButton answered={index > 0 || chosen !== null} className="-ml-3" />}
-        <span className="flex-1 text-xs font-semibold tracking-[0.14em] text-gold uppercase">Práctica · Lectura</span>
+        <span className="flex-1 text-xs font-semibold tracking-[0.14em] text-gold uppercase">{session.reinforcing ? `${REINFORCE_TITLE} · Lectura` : "Práctica · Lectura"}</span>
         <span className="text-[13px] font-semibold tabular-nums">{String(index + 1).padStart(2, "0")} / {String(count).padStart(2, "0")}</span>
       </div>
       <div className="mt-2 h-1 overflow-hidden rounded-full bg-muted" role="progressbar" aria-label="Avance de la práctica" aria-valuemin={0} aria-valuemax={count} aria-valuenow={index + 1}>
@@ -302,7 +190,6 @@ export function SoundsGame({ lesson, signedIn = false }: { lesson: Lesson; signe
       <div className="mt-6 flex flex-col gap-1">
         <span className="text-[11px] font-semibold tracking-[0.14em] text-(--mode) uppercase">{toHanzi ? "Lee el pinyin" : "Lee el hanzi"}</span>
         <h1 className="font-display text-[30px] leading-tight font-semibold">{toHanzi ? "Encuentra el hanzi" : "Descubre cómo se lee"}</h1>
-        {isRetry && !checked && <p className="text-sm font-medium text-seal">Otra vez: esta la fallaste antes.</p>}
       </div>
 
       <div className="mt-4">
@@ -375,9 +262,8 @@ export function SoundsGame({ lesson, signedIn = false }: { lesson: Lesson; signe
 
       {checked && (
         <div className="mt-auto flex flex-col gap-2 pt-4">
-          {!right && <p className="text-center text-[13px] text-muted-foreground">Esta vuelve al final.</p>}
           <button type="button" onClick={next} className={cn(buttonVariants({ size: "lg" }), "h-13 rounded-xl text-base")}>
-            {index === count - 1 ? "Terminar" : "Siguiente"}
+            {nextLabel(session.isLast)}
           </button>
         </div>
       )}

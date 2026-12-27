@@ -77,7 +77,7 @@ oscura) y se usa por su nombre.
   movimiento reducido aparece armada); al terminar la fila se pone verde y salen el porqué y
   el audio.
 - **Panel de abajo:** teñido de verde (acierto) o rojo (fallo), con icono, título («¡Bien!»,
-  «No era esa», «No era así»), una línea «Esta vuelve al final.» al fallar y «Siguiente» en
+  «No era esa», «No era así») y «Siguiente» en
   `primary`. Nunca avanza solo. Sin mascota: Xiaomo queda para el cierre.
 - **Reportar** (pendiente de programar): solo el icono de bandera en el panel, también al
   acertar; abre «¿Qué está mal?» con: la respuesta correcta está mal, mi respuesta también
@@ -87,10 +87,16 @@ oscura) y se usa por su nombre.
 
 ## Cierre
 
-Xiaomo celebrando, «N de M» en serif grande, una tarjeta con **lo que más cuesta** (por
-ejemplo el par de tonos que más se cruzó, con sus curvas), la lista de **pares que
-confundiste** con audio, y los botones «Practicar estos pares» (solo esos), «Empezar de
-nuevo» y volver.
+**Regla de Ever (2026-12-27): 10 son 10.** En las prácticas, lo fallado nunca vuelve a la tanda
+ni aumenta el total (en los juegos sí puede volver). El final lo muestra y el alumno decide.
+
+**Un mismo final en todas** (`practice/practice-results.tsx`): Xiaomo, «¡Práctica completada!»,
+«N de M a la primera», «Palabras para reforzar · N» y «Correctas · N» (recuadro con el hanzi en
+una línea, pinyin, significado; al tocar se abre la ficha) y, fijos abajo, «Reforzar N palabras» y
+«N palabras más». Reforzar es otra tanda aparte, con su contador; el resultado no cambia, solo
+añade «Recuperaste X de N». «¿Cómo se lee?» suma **lo que más cuesta** (el par de tonos que más
+se cruzó) y lo que elegiste en cada fallada. Gramática, Estudiar y Tarjetas usan el mismo armazón
+con sus propios datos.
 
 ## Lo que no va
 

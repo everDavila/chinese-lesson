@@ -411,18 +411,18 @@ test.describe("Piloto · pantalla de resultados", () => {
   const moment = (page: Page) => page.locator("[data-xiaomo-moment]");
 
   async function finishCard(page: Page) {
-    for (let i = 0; i < 40 && !(await page.getByRole("heading", { name: "¡Listo!" }).isVisible()); i++) {
+    for (let i = 0; i < 40 && !(await page.getByRole("heading", { name: "¡Práctica completada!" }).isVisible()); i++) {
       const show = page.getByRole("button", { name: "Mostrar respuesta" });
       if (await show.isVisible()) await show.click();
       else await page.getByRole("group", { name: /Qué tal la recordabas/ }).getByRole("button", { name: "Bien", exact: true }).click();
     }
-    await expect(page.getByRole("heading", { name: "¡Listo!" })).toBeVisible();
+    await expect(page.getByRole("heading", { name: "¡Práctica completada!" })).toBeVisible();
   }
   async function finishSheet(page: Page) {
-    for (let i = 0; i < 40 && !(await page.getByRole("heading", { name: "¡Listo!" }).isVisible()); i++) {
+    for (let i = 0; i < 40 && !(await page.getByRole("heading", { name: "¡Práctica completada!" }).isVisible()); i++) {
       await page.getByRole("button", { name: /Siguiente|Terminar|Seguir|Continuar|Listo/ }).last().click();
     }
-    await expect(page.getByRole("heading", { name: "¡Listo!" })).toBeVisible();
+    await expect(page.getByRole("heading", { name: "¡Práctica completada!" })).toBeVisible();
   }
 
   test("tarjeta de estudio: al terminar, Xiaomo celebra una vez, decorativo y sin mover el botón", async ({ page }) => {
@@ -435,7 +435,7 @@ test.describe("Piloto · pantalla de resultados", () => {
     await expect(m.locator("img")).toHaveAttribute("alt", "");
     await expect(m.locator(".xiaomo-root")).toHaveAttribute("data-xiaomo-state", "playing");
     await expect(m.locator("img")).toHaveAttribute("data-motion", "celebrate");
-    expect((await m.boundingBox())!.height).toBe(128);
+    expect((await m.boundingBox())!.height).toBe(96);
     await expect(page.getByRole("link", { name: "Elegir otra práctica" })).toBeVisible();
     expect(requests.filter((u) => /\/motion\/webp\//.test(u))).toEqual([]);
     expect(errors).toEqual([]);
@@ -508,7 +508,7 @@ test.describe("Piloto · nota cultural, respuestas objetivas y estados vacíos",
       await expect(moment(page)).toHaveCount(0);
       answered++;
       await page.getByRole("status").getByRole("button").last().click();
-      if (await page.getByRole("heading", { name: "¡Listo!" }).isVisible()) break;
+      if (await page.getByRole("heading", { name: "¡Práctica completada!" }).isVisible()) break;
     }
     expect(answered).toBeGreaterThan(1);
   });
@@ -653,10 +653,10 @@ test.describe("Piloto · ejercicios objetivos", () => {
         const { errors } = await open(page, `${PILOT}?p=${g.id}`);
         await g.answer(page, false);
         await expect(panel(page)).toBeVisible();
-        await expect(panel(page)).toContainText("Esta vuelve al final.");
+        await expect(panel(page)).not.toContainText("vuelve");
         await expect(moment(page)).toHaveCount(0);
         await panel(page).getByRole("button").last().click();
-        await g.answer(page, true); // la fallada vuelve al final: ahora hay otra pregunta
+        await g.answer(page, true); // lo fallado no vuelve: ahora hay otra pregunta
         await expect(panel(page)).toContainText("¡Bien!");
         await expect(moment(page)).toHaveCount(0);
         expect(errors).toEqual([]);
@@ -698,9 +698,8 @@ test.describe("Piloto · ejercicios objetivos", () => {
     await page.locator("#pinyin-answer").fill(toneless(w.pinyin)); // las letras bien, sin los tonos
     await page.getByRole("button", { name: "Comprobar" }).click();
     await expect(panel(page)).toContainText("Casi: el tono");
-    // La evaluación no cambió: se marca en rojo y la palabra vuelve al final.
+    // La evaluación no cambió: se marca en rojo y el panel solo dice el resultado.
     await expect(page.locator("#pinyin-answer")).toHaveClass(/border-rating-1/);
-    await expect(panel(page)).toContainText("Esta vuelve al final.");
   });
 
   test("ordenar · al fallar, tu orden se queda y «Era así» arma la frase; con movimiento reducido, ya armada", async ({ page }) => {
@@ -778,28 +777,51 @@ test.describe("Piloto · ejercicios objetivos", () => {
     });
   }
 
-  test("la pregunta fallada vuelve al final con las opciones en otro sitio", async ({ page }) => {
+  test("10 son 10: lo fallado no vuelve a la tanda, se refuerza aparte y el resultado no cambia", async ({ page }) => {
     const elegir = GAMES.find((g) => g.id === "elegir")!;
     await open(page, `${PILOT}?p=elegir`);
     const order = async () => (await options(page).allTextContents()).map((t) => t.trim());
+    const counter = (n: number, of: number) => page.getByText(`${n} / ${of}`, { exact: true });
+    const next = () => panel(page).getByRole("button").last().click();
+    const total = WORDS.length;
     const first = await order();
-    await elegir.answer(page, false);
-    // Las demás, bien, hasta que vuelve la fallada (la última de la cola).
-    for (let i = 0; i < 4; i++) {
-      await panel(page).getByRole("button").last().click();
-      await elegir.answer(page, true);
+    // Falla las dos primeras y acierta el resto: el total no se mueve.
+    for (let i = 0; i < total; i++) {
+      await expect(counter(i + 1, total)).toBeVisible();
+      await elegir.answer(page, i > 1);
+      await expect(counter(i + 1, total)).toBeVisible();
+      await next();
     }
-    await panel(page).getByRole("button").last().click();
-    await expect(page.getByText("Otra vez, la fallaste antes")).toBeVisible();
+    await expect(page.getByRole("heading", { name: "¡Práctica completada!" })).toBeFocused();
+    await expect(page.getByText(`${total - 2} de ${total} a la primera`)).toBeVisible();
+    await expect(page.getByRole("heading", { name: "Palabras para reforzar · 2" })).toBeVisible();
+    await expect(page.getByRole("heading", { name: `Correctas · ${total - 2}` })).toBeVisible();
+
+    // El refuerzo es otra tanda, de 2, con las opciones en otro sitio.
+    await page.getByRole("button", { name: "Reforzar 2 palabras" }).click();
+    await expect(counter(1, 2)).toBeVisible();
     const again = await order();
     expect([...again].sort()).toEqual([...first].sort());
     again.forEach((o, i) => expect(o).not.toBe(first[i]));
+    await elegir.answer(page, true);
+    await next();
+    await elegir.answer(page, false);
+    await expect(counter(2, 2)).toBeVisible();
+    await next();
+    await expect(page.getByText(`${total - 2} de ${total} a la primera`)).toBeVisible();
+    await expect(page.getByText("Recuperaste 1 de 2 al reforzar.")).toBeVisible();
+
+    await page.getByRole("button", { name: "Reforzar 1 palabra" }).click();
+    await elegir.answer(page, true);
+    await next();
+    await expect(page.getByText("Recuperaste 2 de 2 al reforzar.")).toBeVisible();
+    await expect(page.getByRole("button", { name: /^Reforzar \d/ })).toHaveCount(0);
   });
 
-  for (const id of ["elegir", "completar", "oir", "pinyin", "tonos"]) {
+  for (const id of ["elegir", "completar", "oir", "pinyin", "tonos", "ordenar", "sonidos"]) {
     test(`${id}: al final, cada palabra fallada abre su ficha con la frase`, async ({ page }) => {
       await open(page, `${PILOT}?p=${id}`);
-      const done = page.getByRole("heading", { name: "¡Listo!" });
+      const done = page.getByRole("heading", { name: "¡Práctica completada!" });
       // Siempre la primera opción (o una letra suelta): así hay falladas.
       for (let i = 0; i < 40 && !(await done.count()); i++) {
         if (id === "pinyin") {
@@ -810,15 +832,21 @@ test.describe("Piloto · ejercicios objetivos", () => {
           for (let s = 0; s < (await rows.count()); s++) await rows.nth(s).getByRole("button").first().click();
           const check = page.getByRole("button", { name: "Comprobar" });
           if (await check.count()) await check.click();
+        } else if (id === "ordenar") {
+          await GAMES[3].answer(page, false);
         } else await page.locator("main ul li button").first().click();
         await page.getByRole("button", { name: /^(Siguiente( palabra)?|Terminar)$/ }).click();
       }
       await expect(done).toBeVisible();
+      // El mismo final en todas, y ningún hanzi se sale de su recuadro.
+      await expect(page.getByRole("heading", { name: /^(Palabras|Frases) para reforzar · \d+$/ })).toBeVisible();
+      await expect(page.getByRole("button", { name: /^Reforzar \d+ (palabra|frase)s?$/ })).toBeVisible();
+      for (const box of await page.locator("main li [lang='zh-Hans']").all()) expect(await box.evaluate((e) => e.scrollWidth <= e.clientWidth + 1 && e.scrollHeight <= e.clientHeight + 1 || getComputedStyle(e).display === "inline")).toBe(true);
       const word = page.locator("main li button").first();
-      const hanzi = (await word.locator("[lang='zh-Hans']").innerText()).trim();
+      const hanzi = (await word.locator("[lang='zh-Hans']").first().innerText()).trim();
       await word.click();
       const sheet = page.getByRole("dialog");
-      await expect(sheet.getByRole("region", { name: "Frase en contexto" })).toContainText(hanzi);
+      await expect(sheet.getByRole("region", { name: "Frase en contexto" })).toContainText(id === "ordenar" ? hanzi.slice(0, 2) : hanzi);
       await page.keyboard.press("Escape");
       await expect(sheet).toHaveCount(0);
       await expect(word).toBeFocused();

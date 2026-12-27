@@ -2,6 +2,7 @@
 
 import { Suspense, useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { NextExercises } from "./practice/next-exercises";
+import { ResultsLayout } from "./practice/practice-results";
 import { ArrowRight, Eye, EyeOff, RotateCcw, Volume2, X } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { markKnown, recordPracticeEvent } from "@/actions/student";
@@ -9,7 +10,6 @@ import { noteHomeChange } from "@/lib/home-freshness";
 import { CardBack } from "@/components/present/card-back";
 import { SentencePinyinToggle } from "./sentence-pinyin-toggle";
 import { CardFront } from "@/components/present/card-front";
-import { XiaomoMoment } from "@/components/mascot/XiaomoMoment";
 import { Button, buttonVariants } from "@/components/ui/button";
 import { Link } from "@/i18n/navigation";
 import type { Lesson } from "@/lib/lesson-types";
@@ -144,10 +144,16 @@ export function StudyCard({ lesson, signedIn = false, bookmarked = [], favoriteS
   if (finished) {
     const total = counts.reduce((a, b) => a + b, 0);
     return (
-      <main className="mx-auto flex w-full max-w-xl flex-1 flex-col items-center justify-center gap-6 px-4 py-16 text-center">
-        <XiaomoMoment event="practice.complete" size={128} />
-        <h1 className="text-3xl font-semibold">{t("doneTitle")}</h1>
-        <p className="text-muted-foreground">{t("doneBody", { count: total })}</p>
+      <ResultsLayout
+        title={t("doneTitle")}
+        summary={t("doneBody", { count: total })}
+        bar={
+          <>
+            <Link href="/estudiante" className={cn(buttonVariants({ size: "lg" }))}>{t("pickOther")}</Link>
+            <Link href="/" className={cn(buttonVariants({ size: "lg", variant: "outline" }))}>{t("goHome")}</Link>
+          </>
+        }
+      >
         <ul className="flex flex-wrap justify-center gap-3" aria-label={t("doneAria")}>
           {RATINGS.map((r) => (
             <li key={r.value} className="flex items-center gap-2 rounded-xl border border-border px-3 py-2 text-sm">
@@ -155,12 +161,8 @@ export function StudyCard({ lesson, signedIn = false, bookmarked = [], favoriteS
             </li>
           ))}
         </ul>
-        <Suspense fallback={null}><NextExercises words={lesson.items.flatMap((i) => i.senseId ?? [])} current="tarjeta" /></Suspense>
-        <div className="flex flex-wrap justify-center gap-3">
-          <Link href="/estudiante" className={cn(buttonVariants())}>{t("pickOther")}</Link>
-          <Link href="/" className={cn(buttonVariants({ variant: "outline" }))}>{t("goHome")}</Link>
-        </div>
-      </main>
+        <Suspense fallback={null}><NextExercises words={lesson.items.flatMap((i) => i.senseId ?? [])} current="tarjeta" className="md:text-center" /></Suspense>
+      </ResultsLayout>
     );
   }
 

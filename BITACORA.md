@@ -2460,7 +2460,6 @@ parte feo dentro de una cápsula). Pendiente en `CardBack` (`dense`); sin tocar 
 - **Cambio.** Un solo `<Suspense>` para la cabecera de texto y los bloques. El esqueleto trae el saludo con el nombre y un hueso por bloque, y el contenido llega todo junto. Xiaomo pasa a la esquina con posición absoluta, fuera del bloque que espera, para que no se vuelva a montar.
 - **Probado.** `tsc` y `eslint` limpios. Visto a 390 px en claro y oscuro, en local contra producción: misma vista que antes; mientras carga, saludo y esqueleto.
 - Capturas: bitacora-capturas/2026-12-26/31-inicio-cargado-un-bloque.png y 32-inicio-saludo-visible-un-bloque.png (y `-oscuro-`).
-- **Corrección, mismo día.** Medido en producción, un solo bloque dentro de `StudentHome` seguía en ~605–625 ms: quedaban dos bloques anidados (el de `page.tsx`, que espera la sesión, y el del inicio) y sus tandas de 300 ms se sumaban. Ahora el único bloque es el de `page.tsx`, con `HomeSkeleton` como espera: es neutro (bloques grises, sin saludo ni mascota), porque también lo ve quien entra a la portada sin cuenta. Antes, esa espera era un `<main>` vacío. La cabecera del alumno vuelve a ser la original. Capturas: 30-inicio-volviendo-bloque-pagina.png, 31-inicio-cargado-bloque-pagina.png (y `-oscuro-`), 33-portada-visita-cargando-oscuro-bloque-pagina.png.
 
 
 ## 2026-12-26 — Emparejar: el tablero en pantallas anchas
@@ -2567,3 +2566,14 @@ Capturas: `bitacora-capturas/2026-12-26/40-fin-escribir-{390,1366}[-oscuro]-{ant
 - La IA a veces explica de más (en 我去想中国 dijo «falta 去»): para eso está la revisión del equipo.
 
 Capturas: antes `bitacora-capturas/2026-12-27/01…06-gramatica-ia-{estructura,sin-patron,orden}-{claro,oscuro}-antes.png`; después `07…12-…-despues.png`, `13-gramatica-ia-revision-claro-despues.png`, `14-gramatica-ia-sin-respuesta-claro-despues.png`, `15-gramatica-ia-clase-claro-despues.png`.
+
+
+## 2026-12-27 — En las prácticas, 10 son 10, y un mismo final para todas
+
+- **Por qué.** Ever: eligió 10 palabras, falló 3 y la práctica pasó de 10 a 13. Lo fallado se muestra al final y él decide si lo refuerza. Además, el final debe ser igual o muy parecido en todas.
+- **Dónde estaba.** `use-practice-session.ts` añadía la fallada al final de la cola (Elegir, Completar, Oír, Pinyin, Tonos y Ordenar) y `sounds-game.tsx` lo repetía con código propio. Los juegos no se tocan.
+- **Cambio.** El total ya no crece. «Reforzar N palabras» abre otra tanda, solo con lo pendiente y las opciones en otro sitio; el resultado no cambia y añade «Recuperaste X de N». Reforzar no guarda nada de las palabras: cuenta la primera respuesta.
+- **Un solo final** (`practice/practice-results.tsx`) para los ocho ejercicios que corrigen; sustituye a `pairing-results.tsx` y `missed-words.tsx`. Gramática, Estudiar y Tarjetas comparten el armazón. Xiaomo sale ahora en todos. «¿Cómo se lee?» pasa a usar el recorrido común.
+- **Probado.** `tsc` y `eslint` limpios; 308 unitarias; las 79 de `test:xiaomo` (tres partes; una de las nuevas falló por su selector y pasó al corregirlo). Con la sesión de prueba, sin guardar nada: Elegir, HSK 1, 10 palabras. **Sin probar:** celular real y el guardado contra la base dev.
+- **Pendiente.** Escribir sigue sin pantalla final (decisión anterior).
+- Capturas: `bitacora-capturas/2026-12-27/{elegir,completar,oir,pinyin,tonos,ordenar,sonidos}-{primer-fallo-390,refuerzo-390,resumen-390,resumen-1366,resumen-reforzado-390}[-oscuro]-{antes,despues}.png` y `{parejas20,tarjeta,ficha,gramatica}-resumen-{390,1366}[-oscuro]-{antes,despues}.png` (estos «antes», desde producción); `alumno-elegir-resumen-390-despues.png`. Script: `scripts/capturas-tanda-fija.mjs`.

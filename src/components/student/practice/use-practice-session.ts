@@ -6,16 +6,18 @@ import { noteHomeChange } from "@/lib/home-freshness";
 import { clock, usePracticeClock } from "../use-practice-clock";
 
 // Recorrido común de los ejercicios de Practicar con una respuesta por pregunta:
-// la cola, la pregunta fallada que vuelve UNA vez al final (sin contar de nuevo),
-// las falladas a la primera para el resumen, terminar y el registro.
+// la tanda, las falladas a la primera para el resultado, terminar, reforzar y el registro.
+// 10 son 10 (Ever, 2026-12-27): lo fallado NO vuelve a la tanda; el resultado lo muestra y
+// ofrece reforzarlo, que es otra tanda aparte (`results.onReinforce`) solo con lo pendiente.
 //
 // Registro (solo con sesión, a la primera y con sentido real, no los ids `n…` de
 // ejemplo): acertar marca la palabra como vista, la deja para mañana y suma tiempo, sin subir
 // el intervalo (es reconocimiento con apoyo); fallar la deja frágil. Con `record: "time"` (Tonos:
 // el tono no es reconocer la palabra) solo suma tiempo a la sesión, en cada respuesta.
+// Reforzar no guarda nada de las palabras: cuenta la primera respuesta.
 //
 // El ejercicio solo dice qué pregunta es de qué palabra (`card`) y, al corregir,
-// si acertó (`answer(hit)`). Con `reorder`, la pregunta que vuelve al final trae sus
+// si acertó (`answer(hit)`). Con `reorder`, la pregunta que se refuerza trae sus
 // opciones en otro sitio (src/lib/reorder.ts): no se responde por la posición.
 
 export function usePracticeSession<Q, C extends { id: string }>({
@@ -29,10 +31,14 @@ export function usePracticeSession<Q, C extends { id: string }>({
   card: (question: Q) => C;
   signedIn: boolean;
   record?: "word" | "time";
-  /** La misma pregunta con las opciones cambiadas de sitio, para cuando vuelve. */
+  /** La misma pregunta con las opciones cambiadas de sitio, para cuando se refuerza. */
   reorder?: (question: Q) => Q;
 }) {
   const [queue, setQueue] = useState<readonly Q[]>(initial);
+  // Los refuerzos que van; en curso si `reinforcing`.
+  const [rounds, setRounds] = useState(0);
+  const [reinforcing, setReinforcing] = useState(false);
+  const [pending, setPending] = useState<ReadonlySet<string>>(new Set());
   const [index, setIndex] = useState(0);
   const [firstMisses, setFirstMisses] = useState<C[]>([]);
   const [finished, setFinished] = useState(false);
@@ -44,14 +50,16 @@ export function usePracticeSession<Q, C extends { id: string }>({
   const question = queue[index] as Q | undefined;
   const current = question === undefined ? undefined : card(question);
   const count = queue.length;
-  const isRetry = current !== undefined && queue.slice(0, index).some((q) => card(q).id === current.id);
 
   const answer = (hit: boolean) => {
     if (question === undefined || current === undefined) return;
     touch();
-    if (!hit && !isRetry) {
+    // En la práctica se apunta lo fallado; en el refuerzo, lo que ya salió bien deja de estar pendiente.
+    if (reinforcing) {
+      if (hit) setPending(new Set([...pending].filter((id) => id !== current.id)));
+    } else if (!hit) {
       setFirstMisses([...firstMisses, current]);
-      setQueue([...queue, reorder ? reorder(question) : question]);
+      setPending(new Set([...pending, current.id]));
     }
     if (!signedIn) return;
     sessionId.current ??= crypto.randomUUID();
@@ -61,7 +69,7 @@ export function usePracticeSession<Q, C extends { id: string }>({
       noteHomeChange(saves.current);
       return;
     }
-    if (isRetry || current.id.startsWith("n")) return;
+    if (reinforcing || current.id.startsWith("n")) return;
     if (hit) {
       noteHomeChange(markStudied({ sessionId: sessionId.current, senseId: current.id, activeMs: activeMs(), recognized: true }));
       return;
@@ -93,6 +101,16 @@ export function usePracticeSession<Q, C extends { id: string }>({
     return true;
   };
 
+  /** Otra tanda, solo con lo pendiente y con las opciones en otro sitio que la vez anterior. */
+  const reinforce = () => {
+    const again = (q: Q) => Array.from({ length: rounds + 1 }).reduce<Q>((x) => (reorder ? reorder(x) : x), q);
+    setQueue(initial.filter((q) => pending.has(card(q).id)).map(again));
+    setRounds(rounds + 1);
+    setReinforcing(true);
+    setIndex(0);
+    setFinished(false);
+  };
+
   /** Vuelve a la pregunta anterior (para revisar lo ya corregido). */
   const back = () => {
     touch();
@@ -103,14 +121,14 @@ export function usePracticeSession<Q, C extends { id: string }>({
     question,
     index,
     count,
-    isRetry,
     isLast: index === count - 1,
     finished,
-    /** Preguntas distintas (sin contar las que vuelven al final). */
-    total: initial.length,
-    /** Ids de las palabras practicadas: la pantalla final las ofrece con tarjetas. */
-    words: initial.map((q) => card(q).id),
-    firstMisses,
+    /** Si lo que hay en pantalla es la tanda de refuerzo. */
+    reinforcing,
+    /** Todo lo practicado, en su orden. */
+    cards: initial.map(card),
+    /** Lo que <PracticeResults> necesita de la sesión. */
+    results: { missed: new Set(firstMisses.map((c) => c.id)), pending, reinforced: rounds > 0, onReinforce: reinforce },
     answer,
     next,
     back,

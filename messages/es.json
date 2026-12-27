@@ -1680,7 +1680,7 @@
     "ratePrompt": "¿Qué tal la recordabas?",
     "rateHelp": "Toca para guardar y pasar a la siguiente",
     "backToWord": "Volver a la palabra",
-    "doneTitle": "¡Listo!",
+    "doneTitle": "¡Práctica completada!",
     "doneBody": "Estudiaste {count, plural, one {# palabra} other {# palabras}}. Lo que te costó volverá pronto; lo que te salió fácil, más adelante.",
     "doneAria": "Cómo te fue",
     "pickOther": "Elegir otra práctica",

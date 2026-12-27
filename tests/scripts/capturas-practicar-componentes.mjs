@@ -227,7 +227,7 @@ async function rightAndWrong(p, scheme, tag) {
 async function toTheEnd(p, page) {
   const s = STRATEGY[kind(p)];
   for (let guard = 0; guard < 80; guard++) {
-    if (await page.getByRole("heading", { name: "¡Listo!" }).count()) break;
+    if (await page.getByRole("heading", { name: "¡Práctica completada!" }).count()) break;
     if (kind(p) === "options") await s.pick(page, 0);
     else if (kind(p) === "pinyin") await s.type(page, "zzz");
     else if (kind(p) === "ordenar") await s.any(page);
@@ -236,7 +236,7 @@ async function toTheEnd(p, page) {
     else await s.answer(page, []);
     await panel(page).getByRole("button", { name: /Siguiente|Terminar|Repasar los fallos/ }).click();
   }
-  await page.getByRole("heading", { name: "¡Listo!" }).waitFor();
+  await page.getByRole("heading", { name: "¡Práctica completada!" }).waitFor();
 }
 
 for (const p of list.split(",")) {

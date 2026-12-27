@@ -26,10 +26,10 @@ for (const scheme of ["light", "dark"]) {
     report.push({ file, errors: errors.length });
   };
   await shot("palabra");
-  for (let guard = 0; guard < 40 && !(await page.getByRole("heading", { name: "¡Listo!" }).count()); guard++) {
+  for (let guard = 0; guard < 40 && !(await page.getByRole("heading", { name: "¡Práctica completada!" }).count()); guard++) {
     await page.getByRole("button", { name: /Siguiente palabra|Terminar/ }).click();
   }
-  await page.getByRole("heading", { name: "¡Listo!" }).waitFor();
+  await page.getByRole("heading", { name: "¡Práctica completada!" }).waitFor();
   await shot("final");
 }
 await browser.close();

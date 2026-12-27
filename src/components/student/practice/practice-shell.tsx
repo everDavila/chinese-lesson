@@ -1,18 +1,12 @@
 import { Xiaomo } from "@/components/mascot";
 import { EXPERIENCE_EVENTS } from "@/components/mascot/experience";
-import { XiaomoMoment } from "@/components/mascot/XiaomoMoment";
 import { buttonVariants } from "@/components/ui/button";
 import { Link } from "@/i18n/navigation";
-import { cardsForWordsHref } from "@/lib/practice-pick";
 import { cn } from "@/lib/utils";
-import { Suspense } from "react";
 import { ExitButton } from "../exit-button";
-import { MorePracticeLink } from "./more-practice-link";
-import { NextExercises } from "./next-exercises";
 
 // Carcasa común de los ejercicios de Practicar: cabecera con avance, cuerpo con
-// el enunciado y el aviso de reintento, pantalla final y pantalla de «faltan
-// palabras». El ejercicio solo pone su pregunta, sus respuestas y el detalle del
+// el enunciado y pantalla de «faltan palabras» (el final, en practice-results.tsx). El ejercicio solo pone su pregunta, sus respuestas y el detalle del
 // panel de resultado. Texto en español mientras Practicar sea piloto.
 
 /** Contenedor de pantalla: cabecera, cuerpo con scroll y panel de resultado abajo. */
@@ -62,20 +56,14 @@ export function PracticeHeader({
   );
 }
 
-/**
- * Cuerpo: enunciado y, si la pregunta ya se falló antes y aún no se corrige, el aviso.
- * Con `promptHidden` el enunciado queda solo para lectores de pantalla y el aviso de
- * reintento lo pone el ejercicio con <RetryHint> donde le encaje (Tonos, centrado).
- */
+/** Cuerpo con el enunciado. Con `promptHidden` queda solo para lectores de pantalla (Tonos). */
 export function PracticeBody({
   prompt,
-  retry,
   promptHidden = false,
   className,
   children,
 }: {
   prompt: string;
-  retry: boolean;
   promptHidden?: boolean;
   /** Solo el espaciado entre bloques, si el ejercicio lo necesita más junto. */
   className?: string;
@@ -84,14 +72,9 @@ export function PracticeBody({
   return (
     <main className={cn("mx-auto flex w-full max-w-2xl flex-1 flex-col gap-6 overflow-y-auto px-4 pb-4 sm:px-6", className)}>
       <h1 className={promptHidden ? "sr-only" : "text-lg font-medium"}>{prompt}</h1>
-      {retry && !promptHidden && <RetryHint className="-mt-4" />}
       {children}
     </main>
   );
-}
-
-export function RetryHint({ className }: { className?: string }) {
-  return <p className={cn("text-sm font-medium text-primary", className)}>Otra vez, la fallaste antes</p>;
 }
 
 /**
@@ -116,74 +99,7 @@ export function AnswerList({ children }: { children: React.ReactNode }) {
 /** Texto del botón del panel de resultado. */
 export const nextLabel = (isLast: boolean) => (isLast ? "Terminar" : "Siguiente");
 
-/** Resumen habitual del final: «N de M a la primera. Estas conviene volver a verlas:». */
-export function firstTrySummary({
-  total,
-  missed,
-  verb = "verlas",
-  qualifier = "a la primera",
-}: {
-  total: number;
-  missed: number;
-  /** «verlas» u «oírlas»: cómo conviene repasar lo fallado. */
-  verb?: "verlas" | "oírlas";
-  /** Qué cuenta como acierto («con todos los tonos bien a la primera»). */
-  qualifier?: string;
-}) {
-  return `${total - missed} de ${total} ${qualifier}.${missed > 0 ? ` Estas conviene volver a ${verb}:` : ""}`;
-}
-
 export const REVIEW_CARDS = { href: "/estudiante?repaso=1&ejercicio=tarjeta", label: "Repasar con tarjetas" } as const;
-
-/**
- * Pantalla final: «¡Listo!», el resumen, lo fallado (children) y las salidas.
- * `xiaomo` muestra `practice.complete` encima: solo en las pantallas del piloto de
- * Xiaomo (AGENTS.md, «Piloto v0.9»: Escuchar, Parejas y Tonos entre las prácticas);
- * sumarlo a otra es decisión de Ever, no de la carcasa.
- * `primary` es la salida destacada. Por defecto, «N palabras más» (o «Seguir repasando»):
- * el mismo ejercicio otra vez, que trae las siguientes (MorePracticeLink); fuera de
- * /estudiante, repasar con tarjetas. null la quita y destaca «Elegir otra práctica»
- * (Tonos: no mueve el repaso, así que repetir traería las mismas).
- * `words` (ids de lo practicado) añade «Repasar estas N con tarjetas»: acertar entre opciones
- * no domina una palabra, recordarla en la tarjeta sí.
- */
-export function PracticeFinished({
-  summary,
-  primary,
-  words = [],
-  xiaomo = false,
-  children,
-}: {
-  summary: string;
-  xiaomo?: boolean;
-  words?: readonly string[];
-  primary?: { href: string; label: string } | null;
-  children?: React.ReactNode;
-}) {
-  const cardsHref = cardsForWordsHref(words);
-  const count = new Set(words).size;
-  return (
-    <main className="mx-auto flex w-full max-w-xl flex-1 flex-col items-center justify-center gap-6 px-4 py-16 text-center">
-      {xiaomo && <XiaomoMoment event="practice.complete" size={128} />}
-      <h1 className="text-3xl font-semibold">¡Listo!</h1>
-      <p className="text-muted-foreground">{summary}</p>
-      {children}
-      {/* Otro ejercicio con las mismas palabras; Tarjetas no, que ya tiene su botón abajo. */}
-      {words.length > 0 && <Suspense fallback={null}><NextExercises words={words} exclude={cardsHref ? ["tarjeta"] : []} /></Suspense>}
-      <div className="flex flex-wrap justify-center gap-3">
-        {primary === undefined ? (
-          <Suspense fallback={null}><MorePracticeLink fallback={REVIEW_CARDS} /></Suspense>
-        ) : (
-          primary && <Link href={primary.href} className={cn(buttonVariants())}>{primary.label}</Link>
-        )}
-        {cardsHref && <Link href={cardsHref} className={cn(buttonVariants({ variant: "outline" }))}>{count === 1 ? "Repasarla con tarjeta" : `Repasar estas ${count} con tarjetas`}</Link>}
-        <Link href="/estudiante" className={cn(buttonVariants({ variant: primary === null ? "default" : cardsHref ? "ghost" : "outline" }))}>Elegir otra práctica</Link>
-        <Link href="/" className={cn(buttonVariants({ variant: "ghost" }))}>Volver al inicio</Link>
-      </div>
-      {cardsHref && <p className="text-sm text-balance text-muted-foreground">Las palabras se dominan con tarjetas: ahí las recuerdas sin ver las opciones.</p>}
-    </main>
-  );
-}
 
 /** Cuando la fuente no da para armar preguntas (pocas palabras, o ninguna que sirva). */
 export function PracticeEmpty({

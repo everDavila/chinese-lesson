@@ -130,19 +130,26 @@ carpeta sí permite pisarse archivos, dependencias y cambios de rama.
 
 | Agente | Rama | Carpeta | Puerto | Tarea | Estado (fecha) |
 |---|---|---|---|---|---|
-| Codex | `ux-voto-alumno` | `codex-chinese-lesson-ux-voto-alumno` | — | Rediseño de la votación del alumno (4 commits: responder sin interrupciones, nota HSK ocultada, verde al confirmar) con `design-qa.md` y capturas | No integrar (2026-11-20): Ever la revisa en pantalla antes de decidir; integrarla exige portar el diseño al componente actual (2026-10-17 ya chocaba con el aviso de conexión) |
-| Codex | `landing-publica` | — | 3006 | Portada pública de Renshi basada en la propuesta visual elegida, con una sección 3 menos densa | En construcción desde `master` (2026-10-18) |
-| Codex | `rediseno-tarjeta-profesor` | `codex-chinese-lesson-rediseno-tarjeta-profesor` | 3009 | Rediseño visual del reverso en modo profesor: cabecera palabra/composición, ejemplos con frase maestra y panel docente; comprensión del grupo solo con votos | Integrado a `master` (2026-10-20): suite visual y recorridos en verde. Pendiente de Ever: barra que se oculta a los 3 s y «frase maestra» = primera frase |
-| Claude Code | `admin-editor-frases` | `claude-code-chinese-lesson-admin-editor-frases` | 3011 | Editor de palabra del admin: frase maestra con estrella (respetada por la rotación), reordenar frases, nombres iguales a la tarjeta y rediseño del formulario | Integrado a `master` y desplegado (2026-10-20): migración en producción, recorridos y suite visual en verde contra `hanzi-dev` |
-| Cline | `inicio-profesor` | `cline-chinese-lesson-inicio-profesor` | 3003 | Home del profesor previo a clase: pantalla donde ve sus recursos (colecciones, plantillas, lecciones) antes de presentar | Creado el worktree desde `master` (f79a28a), `.env`/sesiones copiados, `npm ci` OK (2026-10-16) |
-| Claude Code | `lab-gramatica` | `claude-code-chinese-lesson-lab-gramatica` | 3008 | Piloto `/lab/gramatica`: armar frases con 12 puntos de gramática HSK 1 (Gushi + consignas IA), revisión mínima y modo proyectar; sin base | Rama subida (`9e4be29`): piloto, franja de laboratorio para todo `/lab`, regla en `REGLAS-DESARROLLO.md` y bitácora. Consignas sin revisar; falta probarlo en celular y en clase (2026-10-19) |
-| Claude Code | `escritura-en-clase` | `claude-code-chinese-lesson-estudiante-tarjeta` | 3001 | Escritura en clase: cada alumno escribe en su dispositivo y la profesora ve el resultado en vivo (cuenta o apodo, límites por carácter configurables, % de trazos acertados a la primera, mediana) | Integrada a `master` (2026-11-18); migración `20261118000000` figura aplicada en producción (2026-11-20). Sin probar con dedo ni clase real. Fase 2 sin empezar |
-| Claude Code | `escritura-desde-busqueda` | — | — | Clase de escritura: «Escribir selección» abre una clase en modo escribir, sin selector | Integrada a `master` (2026-11-20). Fase B (añadir palabras a una clase en marcha) sin empezar |
-| Claude Code | `saber-mas-trazos`, `trazos-dibujados` | — | — | «Saber más», capítulo 7 sobre los trazos, con los 25 trazos dibujados | Integradas a `master` (2026-11-20) como borrador; dibujos aproximados y ejemplos sin cotejar |
-| Claude Code | `trazos-sobre-caracter` | — | — | Capítulo 7: el trazo de cada ejemplo, marcado en verde sobre el carácter | Subida (`0679afb`), **sin integrar**: Ever aún no la ve en pantalla (2026-11-20) |
-| Claude Code | `coleccion-quehaceres` | — | — | Colección «Quehaceres del hogar» (57 palabras, 22 nuevas) | Integrada a `master` (2026-11-23). Cargada solo en `hanzi-dev`; producción pendiente |
-| Claude Code | `practicar-visual-limpio` | `claude-code-chinese-lesson-practicar-visual-limpio` | 3014 | Practicar del alumno, repaso visual: tinte plano, ilustraciones pequeñas por dimensión, chips solo con glifo y nombre, y franja «Hoy te toca» con Xiaomo grande | Subida con PR #34, **sin mergear** (2026-12-07). Sin probar: estado «al día», móvil dark, contraste en light. Falta revisar `tests/emparejar-touch.mjs` (flujo antiguo) |
-| Claude Code | `ensambla-mercado` | `chinese-lesson-ensambla` (⚠ nombre fuera de convenio) | — | Rediseño de «Ensambla el hanzi» como un mercado nocturno: maqueta de vistas (artefacto privado de claude.ai, código en `design/juegos/ensambla-hanzi/maqueta-mercado.html`), `BRIEF-ENSAMBLA-HANZI.md` y la carpeta del juego. **Sin código del juego** | Subida (`b800d04`), **sin integrar** (2026-12-09). Falta: Ever juega la maqueta y contesta H1–H8; decidir dónde se guarda lo abierto, cómo se conecta Mi mercado con Mi colección y si comparte escenario con La radio; Ever deja la carátula y la explicación en `design/juegos/ensambla-hanzi/`. **Sin GO para programar.** La rama `ensambla-hanzi` (v1, subida de respaldo) está obsoleta: la sustituye esta |
-| Claude Code | `repaso-movil` | `claude-code-chinese-lesson-repaso-movil` | 3015 | Repaso del alumno (`StudyCard`) pensado para móvil: cabecera mínima, reverso compacto con «Cómo se forma» plegado, barra inferior única, i18n completo del repaso | Fases 0–2 hechas en local (2026-12-09), sin integrar. Falta probar con sesión real y dedo; sin intervalos bajo los botones ni pantalla de entrada ni pista (fuera de alcance) |
-| Claude Code | `aprende-rediseno` | — | — | Rediseño de Aprende del alumno (biblioteca editorial: sigue aprendiendo, colecciones, HSK, fundamentos, mi biblioteca) | Terminado en local, sin integrar ni subir (2026-12-09) |
-| Claude Code | `practicar-componentes` | `claude-code-chinese-lesson-practicar-componentes` | — | Practicar: sesión, carcasa y opción de respuesta comunes a los 8 ejercicios (cola, reintento, pantalla final, registro, colores de acierto/fallo); cada ejercicio solo pone su pregunta y sus respuestas | Integrada a master (50aaa0d), subida y desplegada en producción el 2026-12-14; test:xiaomo 68 en verde. Captura pendiente: vacíos de /estudiante (requiere sesión) |
+| Codex | `ux-voto-alumno`, `voto-preview` | `codex-chinese-lesson-ux-voto-alumno` | — | Rediseño de la votación del alumno (4 + 2 commits, con laboratorio y capturas de QA) | No integrar (2026-11-20): Ever la revisa en pantalla antes de decidir; integrarla exige portar el diseño al componente actual |
+| Claude Code | `trazos-sobre-caracter` | — | — | Capítulo 7 de «Saber más»: el trazo de cada ejemplo, marcado en verde sobre el carácter | Subida (1 commit), **sin integrar**: Ever aún no la ve en pantalla (2026-11-20) |
+| Claude Code | `ensambla-mercado` | `chinese-lesson-ensambla` (⚠ nombre fuera de convenio) | — | Rediseño de «Ensambla el hanzi» como un mercado nocturno: maqueta, `BRIEF-ENSAMBLA-HANZI.md` y la carpeta del juego. **Sin código del juego** | Subida (2 commits), **sin integrar** (2026-12-09). Falta: Ever juega la maqueta y contesta H1–H8. **Sin GO para programar** |
+
+### Pendientes de tareas ya integradas
+
+Revisado el 2026-12-27 contra `origin/master`: estas ramas ya no tienen commits fuera de `master`,
+así que salen de la tabla. Lo que les faltaba sigue pendiente:
+
+- **Prácticas: 10 son 10 y un solo final** (`dimensiones-aprendizaje`, integrada a `master` el
+  2026-12-27): sin probar en celular real ni el guardado contra la base dev. Escribir sigue sin
+  pantalla final; «Ya la sé» en la última palabra vuelve a la lista sin «Sigue con estas palabras».
+- **Gramática con IA** (`gramatica-ia`): en producción desde el 2026-12-27, solo en `/lab/gramatica`.
+  Llevarla a Practicar pide GO.
+- **Piloto de gramática** (`lab-gramatica`): consignas sin revisar; falta probarlo en el celular y en clase.
+- **Practicar, repaso visual** (`practicar-visual-limpio`, PR #34 mergeado): sin probar el estado
+  «al día», el modo oscuro en el celular ni el contraste en claro; falta revisar `tests/emparejar-touch.mjs`.
+- **Repaso móvil** (`repaso-movil`): falta probar con sesión real y dedo.
+- **Practicar, componentes comunes** (`practicar-componentes`): captura pendiente de los vacíos de
+  `/estudiante` (requiere sesión).
+- **Tarjeta en modo profesor** (`rediseno-tarjeta-profesor`): Ever decide la barra que se oculta a
+  los 3 s y si la «frase maestra» es la primera frase.
+- Escritura en clase, clase de escritura y «Quehaceres del hogar»: ver «Aviso para la otra PC» arriba.

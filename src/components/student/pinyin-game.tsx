@@ -9,8 +9,8 @@ import { FeedbackPanel } from "./feedback-panel";
 import { HanziCells } from "@/components/hanzi/hanzi-cells";
 import { ToneText } from "./tone-text";
 import { ANSWER_TONE } from "./practice/answer-tone";
-import { MissedWords } from "./practice/missed-words";
-import { PracticeBody, PracticeEmpty, PracticeFinished, PracticeFrame, firstTrySummary, PracticeHeader, nextLabel } from "./practice/practice-shell";
+import { itemsById, PracticeResults, REINFORCE_TITLE } from "./practice/practice-results";
+import { PracticeBody, PracticeEmpty, PracticeFrame, PracticeHeader, nextLabel } from "./practice/practice-shell";
 import { usePracticeSession } from "./practice/use-practice-session";
 import { ReplayButton } from "./practice/word-result";
 import { ExampleSentence, pickExample } from "./practice/example-sentence";
@@ -44,7 +44,7 @@ export function PinyinGame({ lesson, signedIn = false }: { lesson: Lesson; signe
 
   const card = session.question;
   if (!card) return <PracticeEmpty title="No hay palabras con pinyin" reason="Estas palabras no tienen pinyin guardado. Elige otra fuente." />;
-  if (session.finished) return <PracticeFinished words={session.words} summary={firstTrySummary({ total: session.total, missed: session.firstMisses.length })}><MissedWords misses={session.firstMisses} lesson={lesson} /></PracticeFinished>;
+  if (session.finished) return <PracticeResults {...session.results} rows={session.cards} items={itemsById(lesson)} />;
 
   const checked = verdict !== null;
   const right = verdict === "right";
@@ -57,15 +57,15 @@ export function PinyinGame({ lesson, signedIn = false }: { lesson: Lesson; signe
     session.answer(result === "right");
   };
   const next = () => {
-    if (!session.next()) return;
+    session.next();
     setTyped("");
     setVerdict(null);
   };
 
   return (
     <PracticeFrame>
-      <PracticeHeader title={lesson.title} index={session.index} count={session.count} />
-      <PracticeBody prompt="Escribe el pinyin" retry={session.isRetry && !checked}>
+      <PracticeHeader title={session.reinforcing ? REINFORCE_TITLE : lesson.title} index={session.index} count={session.count} />
+      <PracticeBody prompt="Escribe el pinyin">
         <div className="relative rounded-xl border border-border bg-card px-4 py-6 text-center">
           <div className="relative">
             <HanziCells hanzi={card.hanzi} />
@@ -114,7 +114,6 @@ export function PinyinGame({ lesson, signedIn = false }: { lesson: Lesson; signe
         <FeedbackPanel
           result={right ? "right" : "wrong"}
           title={right ? "¡Bien!" : verdict === "tones" ? "Casi: el tono" : "No era así"}
-          note={right ? undefined : "Esta vuelve al final."}
           actionLabel={nextLabel(session.isLast)}
           onAction={next}
         />

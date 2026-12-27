@@ -1768,7 +1768,7 @@
     "ratePrompt": "你记得怎么样？",
     "rateHelp": "点按保存并进入下一个",
     "backToWord": "回到这个词",
-    "doneTitle": "完成！",
+    "doneTitle": "练习完成！",
     "doneBody": "你学习了 {count} 个词。觉得难的很快会再出现，觉得容易的会晚一些。",
     "doneAria": "完成情况",
     "pickOther": "选择其他练习",

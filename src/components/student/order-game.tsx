@@ -3,6 +3,7 @@
 import { useLayoutEffect, useMemo, useRef, useState } from "react";
 import { Check, Volume2, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import type { Lesson } from "@/lib/lesson-types";
 import { checkOrder, isCorrect, scramble, type OrderDiagnosis, type OrderItem, type OrderTile } from "@/lib/order";
 import { seedFrom, seededRng } from "@/lib/pairing";
 import { speakChinese } from "@/lib/speech";
@@ -10,7 +11,8 @@ import { cn } from "@/lib/utils";
 import { FeedbackPanel } from "./feedback-panel";
 import { ToneText } from "./tone-text";
 import { ANSWER_TONE } from "./practice/answer-tone";
-import { PracticeBody, PracticeEmpty, PracticeFinished, PracticeFrame, PracticeHeader, firstTrySummary, nextLabel } from "./practice/practice-shell";
+import { itemsById, PracticeResults } from "./practice/practice-results";
+import { PracticeBody, PracticeEmpty, PracticeFrame, PracticeHeader, nextLabel } from "./practice/practice-shell";
 import { usePracticeSession } from "./practice/use-practice-session";
 import { PinyinToggle } from "./practice/word-result";
 import { rescramble } from "@/lib/reorder";
@@ -29,7 +31,7 @@ type Entry = { item: OrderItem; mixed: OrderTile[] };
 const itemOf = (entry: Entry) => entry.item;
 const sentenceOf = (item: OrderItem) => item.tiles.map((t) => t.zh).join("") + item.tail;
 
-export function OrderGame({ items, title, signedIn = false }: { items: OrderItem[]; title: string; signedIn?: boolean }) {
+export function OrderGame({ items, lesson, signedIn = false }: { items: OrderItem[]; lesson: Lesson; signedIn?: boolean }) {
   const initial = useMemo<Entry[]>(() => {
     const rng = seededRng(seedFrom(items.map((i) => i.id).join(",")));
     return items.map((item) => ({ item, mixed: scramble(item.tiles, rng) }));
@@ -49,13 +51,12 @@ export function OrderGame({ items, title, signedIn = false }: { items: OrderItem
   if (!entry) return <PracticeEmpty title="No hay frases para ordenar" reason="Ordenar necesita frases de ejemplo de entre 3 y 8 palabras. Elige otra fuente." />;
   if (session.finished) {
     return (
-      <PracticeFinished words={session.words} summary={firstTrySummary({ total: session.total, missed: session.firstMisses.length })}>
-        {session.firstMisses.length > 0 && (
-          <ul className="flex flex-col gap-2">
-            {session.firstMisses.map((m) => <li key={m.id} lang="zh-Hans" className="font-hanzi text-xl">{sentenceOf(m)}</li>)}
-          </ul>
-        )}
-      </PracticeFinished>
+      <PracticeResults
+        {...session.results}
+        rows={session.cards.map((c) => ({ id: c.id, hanzi: sentenceOf(c), meaning: c.es, wide: true }))}
+        items={itemsById(lesson)}
+        nouns={["frase", "frases"]}
+      />
     );
   }
 
@@ -84,7 +85,7 @@ export function OrderGame({ items, title, signedIn = false }: { items: OrderItem
     session.answer(hit);
   };
   const next = () => {
-    if (!session.next()) return;
+    session.next();
     setPlaced([]);
     setVerdict(null);
   };
@@ -118,10 +119,10 @@ export function OrderGame({ items, title, signedIn = false }: { items: OrderItem
 
   return (
     <PracticeFrame>
-      <PracticeHeader title={title} index={session.index} count={session.count}>
+      <PracticeHeader title={session.reinforcing ? "Frases para reforzar" : lesson.title} index={session.index} count={session.count}>
         <PinyinToggle on={showPinyin} onChange={setShowPinyin} />
       </PracticeHeader>
-      <PracticeBody prompt="Ordena la frase" retry={session.isRetry && !checked}>
+      <PracticeBody prompt="Ordena la frase">
         <div className="rounded-xl border border-border bg-card px-4 py-6 text-center">
           <p className="text-xl">{item.es}</p>
         </div>
@@ -160,7 +161,6 @@ export function OrderGame({ items, title, signedIn = false }: { items: OrderItem
         <FeedbackPanel
           result={right ? "right" : "wrong"}
           title={right ? "¡Bien!" : "No era así"}
-          note={right ? undefined : "Esta vuelve al final."}
           actionLabel={nextLabel(session.isLast)}
           onAction={next}
         />

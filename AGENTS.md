@@ -103,9 +103,9 @@ sello 墨.
     animado solo en la primera visita registrada (localStorage por usuario, sin Supabase);
     después `neutral` quieta. Informe: `design/xiaomo/experience/CONSOLIDACION.md`.
   - **Piloto v0.9 (en pantallas reales):** (1) saludo del inicio (`StudentGreeting`); (2) `practice.complete`
-    en las cinco pantallas «¡Listo!» (`study-card`, `study-sheet`, `pairing-game`, `listening-game`,
-    `tone-practice`) con `<XiaomoMoment event="practice.complete" size={128} />`: decorativo, sin texto
-    extra, alto reservado, motor compartido por pestaña (cooldown de 15 s). Banco de pruebas sin sesión:
+    en el final de todas las prácticas, que es uno solo desde 2026-12-27 (`ResultsLayout` en
+    `practice/practice-results.tsx`; Escribir no tiene pantalla final), a 96 px: decorativo, sin texto
+    extra, motor compartido por pestaña (cooldown de 15 s). Banco de pruebas sin sesión:
     `/lab/xiaomo/pilot?p=tarjeta|ficha|parejas|oir|tonos`. No hay más comportamientos en pantallas.
   - **Piloto, segunda tanda:** `word.culture` dentro de la nota cultural de `CardBack` (prop
     `mascot`, solo pantallas del alumno; nunca en la presentación): `discovering` 64 px, `appear`,

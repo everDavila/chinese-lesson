@@ -1680,7 +1680,7 @@
     "ratePrompt": "How well did you remember it?",
     "rateHelp": "Tap to save and go to the next one",
     "backToWord": "Back to the word",
-    "doneTitle": "Done!",
+    "doneTitle": "Practice complete!",
     "doneBody": "You studied {count, plural, one {# word} other {# words}}. What was hard will come back soon; what was easy, later on.",
     "doneAria": "How it went",
     "pickOther": "Pick another practice",

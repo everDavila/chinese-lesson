@@ -111,8 +111,8 @@ try {
   check("la cola guarda cada palabra como toca (falladas, con pista, a la primera)", JSON.stringify(kinds) === JSON.stringify(expected), { cola: kinds, jugado: expected });
   check("una sola vez cada palabra", new Set(jobs.map((j) => j.payload.senseId)).size === WORDS && jobs.length === WORDS, jobs.length);
 
-  // «Practicar errores» no guarda nada.
-  await page.getByRole("button", { name: /^Practicar errores/ }).click();
+  // «Reforzar» no guarda nada.
+  await page.getByRole("button", { name: /^Reforzar \d/ }).click();
   await left.first().waitFor();
   await left.first().click();
   await page.getByRole("button", { name: "Pista" }).click();

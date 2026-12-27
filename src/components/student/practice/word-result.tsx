@@ -16,11 +16,6 @@ export function ReplayButton({ text, label }: { text: string; label: string }) {
   );
 }
 
-/** Aviso de que lo fallado vuelve al final de la sesión. */
-export function RetryNote({ children = "Esta vuelve al final." }: { children?: React.ReactNode }) {
-  return <p className="mt-1 text-sm text-muted-foreground">{children}</p>;
-}
-
 /** Mostrar u ocultar el pinyin de las opciones. */
 export function PinyinToggle({ on, onChange }: { on: boolean; onChange: (on: boolean) => void }) {
   return (
