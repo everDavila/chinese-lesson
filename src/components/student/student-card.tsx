@@ -119,6 +119,8 @@ export function StudentCard({ lesson: fullLesson, signedIn = false, bookmarked =
   const [side, setSide] = useState<"front" | "back">("front");
   const [run, setRun] = useState(0);
   const [listOpen, setListOpen] = useState(false);
+  // «Ya la sé» en la última palabra vuelve a la lista: ahí sigue la fila «Sigue con estas palabras».
+  const [finishedByMark, setFinishedByMark] = useState(false);
   const [state, setState] = useState<{ key: string; progress: CellsProgress } | null>(null);
 
   const pending = useRef<Pending | null>(null);
@@ -165,7 +167,10 @@ export function StudentCard({ lesson: fullLesson, signedIn = false, bookmarked =
     sessionId.current ??= crypto.randomUUID();
     noteHomeChange(markKnown(item.senseId, kind, sessionId.current));
     if (index < count - 1) go(index + 1);
-    else setView("list");
+    else {
+      if (count > 1) setFinishedByMark(true);
+      setView("list");
+    }
   };
   const flushRef = useRef(flush);
   useEffect(() => {
@@ -268,6 +273,11 @@ export function StudentCard({ lesson: fullLesson, signedIn = false, bookmarked =
             )
           )}
         </header>
+        {finishedByMark && (
+          <Suspense fallback={null}>
+            <NextExercises words={lesson.items.flatMap((it) => it.senseId ?? [])} current="escribir" />
+          </Suspense>
+        )}
         {/* grid-cols-1 = minmax(0,1fr): sin columna explícita, la pista crece con el
             texto truncado y a 360 px la lista se sale por la derecha. */}
         <ul className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
