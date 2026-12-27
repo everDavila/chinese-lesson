@@ -26,6 +26,7 @@ import { hskLevelCounts } from "@/lib/content";
 import { requireProfile } from "@/lib/guard";
 import { buildSession as buildGrammarSession } from "@/lib/grammar-practice";
 import { buildQuestions as buildOrderQuestions } from "@/lib/order";
+import { ORDER_ADJUSTS } from "@/lib/order-adjusts";
 import { getPracticeLesson } from "@/lib/lessons";
 import { buildQuestionsFor as buildSentenceQuestions } from "@/lib/listen-sentence";
 import { seededRng } from "@/lib/pairing";
@@ -187,6 +188,7 @@ async function Practice({
             return { id: it.senseId ?? `n${i}`, hanzi: it.word.hanzi, pinyin: sense?.pinyin ?? "", meaning: sense?.meaning.es ?? "", sentences: sense?.sentences ?? [] };
           }),
           await getLexicon(),
+          ORDER_ADJUSTS,
         )
       : [];
   const key = `${exercise}:${title}:${senseIds.join(",")}`;

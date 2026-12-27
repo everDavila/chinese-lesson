@@ -2739,3 +2739,13 @@ Capturas: antes `bitacora-capturas/2026-12-27/01…06-gramatica-ia-{estructura,s
 - **Probado sobre el resultado unido, antes de subir.** `tsc`; `eslint` de los archivos cambiados; 364 unitarias; validador; `next build`; 29 visuales sin sesión; Xiaomo, 82 (dos solo en desarrollo, por el 404 de la analítica de Vercel); las 10 frases de «Descompón», los pilotos y Escribir en el navegador.
 - **Sin probar:** celular real. Las explicaciones siguen en borrador, sin revisión humana.
 - Capturas: sin nuevas; valen las de la entrada anterior.
+
+## 2026-12-27 — «Ordenar»: acepta otros órdenes válidos y corrige 42 frases mal partidas
+
+- **Por qué.** Ever puso un orden correcto en «Ordenar» y se lo marcó mal. El borrador del catálogo (`reports/orden/` en la carpeta principal, sin subir) encontró que 100 de las 1060 frases admiten otro orden (我今天不舒服 ⇄ 今天我不舒服) y que el corte automático parte mal 41 frases (十个人 → 十 / 个人, 离不开水 con 开水, 十分钟 → 十分 / 钟). Ever eligió empezar por «órdenes y piezas»; las notas del «Por qué» van después de revisar las reglas con la profesora.
+- **Cambio.** `contenido/ordenar-ajustes.json`, por frase (clave: el chino tal como está en la base), guarda `piezas` (el corte revisado) y `otrosOrdenes`. 137 frases: 42 cortes y 98 con otros órdenes (se quitaron 我爱你爸爸, que se lee «amo a tu papá», y 谢谢我没事). Sin migración: la página del alumno lo pasa a `buildQuestions`. En `src/lib/order.ts`, `cutWith` parte con el corte guardado y reparte el pinyin, `isCorrect` acepta cualquier orden válido y `checkOrder` marca contra el orden válido más cercano; «Era así» muestra ese. Si se acierta con otro orden: «Tu orden también vale. La frase original: …».
+- **Comprobado contra la base:** las claves existen y su pinyin encaja con el corte.
+- **Probado.** `tsc` y `eslint` limpios; 336 unitarias en verde (4 nuevas en `order-adjusts.test.ts`). En dev (hanzi-dev, alumno de pruebas, 390 px): 今天我不舒服 cuenta como acierto, y 我只能给你十分钟 sale con 十 / 分钟.
+- **Sin probar:** celular real y modo oscuro. Los órdenes y cortes son del borrador de Claude, **sin revisar por la profesora**. Las traducciones con problemas (78, con voseo) van con la auditoría de ejemplos.
+- Capturas (`bitacora-capturas/2026-12-27/`, 390 px): `28-ordenar-otro-orden-390-{antes,despues}.png`, `29-ordenar-corte-390-{antes,despues}.png`. Script: `scripts/capturas-ordenar-ordenes.mjs`.
+- **Hoja de revisión** para Ever y la profesora (Claude Docs, «Ordenar · hoja de revisión de reglas»): https://claude.ai/artifact/9ETSCEbcR3wVDi8U9Rthrr. Tiene las 22 reglas y las 9 propuestas con una columna para cada uno, los 98 otros órdenes y los 42 cortes.
