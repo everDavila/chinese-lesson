@@ -903,6 +903,22 @@
           "rediseno": "改版：改名为“怎么读？”，练认读而不是听力（选之前不播放任何声音）。两个方向随机混合，带中式边框的纸质卡片，声调元音用对应颜色，答错时显示“你选的 / 正确答案”并可听两者，结束页显示最容易混淆的声调组合和“练习这些词对”。",
           "practicar": "移到“练习”的“语音”里：可以用任何来源（HSK 1–3、主题、频率或部首）练习，并保存进度。去掉“你选的 / 正确答案”框：回答后，选错的选项会写出它实际是什么，这个词还会出现在例句里。"
         }
+      },
+      "escucha-la-frase": {
+        "title": "听句子",
+        "summary": "听一整句话，从三个意思里选出正确的。另外两个句子和它有相同的词，只听懂一个词是不够的。",
+        "history": {
+          "start": "第一个试验版：每组十句，选自 HSK 1、2 或 3 级，由晓晓朗读。回答之前不显示中文。不保存任何数据。",
+          "practicar": "进入“练习”的听力理解部分，名为“句子”：可用任何来源，并保存进度。这里保留无需账号的演示。"
+        }
+      },
+      "teclea-la-palabra": {
+        "title": "打出词语",
+        "summary": "句子里缺一个词：想起这个词，输入不带声调的拼音，再从同音字里选出每个汉字。",
+        "history": {
+          "start": "第一个试验版：每组十句，选自 HSK 1、2 或 3 级。也可以用中文输入法直接输入。不保存任何数据。",
+          "practicar": "进入“练习”的书写部分，名为“打字”：可用任何来源，并保存进度。这里保留无需账号的演示。"
+        }
       }
     },
     "frasesStep1": "打开示例课，翻到卡片背面（空格键）。",
@@ -1283,11 +1299,9 @@
     "exerciseGrammarHint": "用一个 HSK 1 语法点造句",
     "groupGrammarSource": "HSK 1 大纲",
     "pickGrammarNoSource": "无需选择来源：涵盖 12 个 HSK 1 语法点的 {total} 道题，随机混合。不影响你的单词复习。",
-    "exerciseSounds": "音近",
-    "exerciseSoundsHint": "看拼音选汉字，或看汉字选拼音，选项读音相近",
-    "exerciseOrder": "排序",
     "exerciseSounds": "怎么读？",
     "exerciseSoundsHint": "看拼音选汉字，或看汉字选读音",
+    "exerciseOrder": "排序",
     "exerciseOrderHint": "把句子里的词排成正确的顺序",
     "tileDue": "待复习 {n}",
     "tilesLearn": "学习与复习",
@@ -1319,7 +1333,11 @@
     "homeReinforceCount": "有 {n} 个词让你吃力",
     "homeReinforceTitle": "巩固你的记忆",
     "homeReinforceText": "花一点时间巩固它们。",
-    "games": "游戏"
+    "games": "游戏",
+    "exerciseSentences": "句子",
+    "exerciseSentencesHint": "听一整句话，选出它的意思",
+    "exerciseType": "打字",
+    "exerciseTypeHint": "想起这个词，像用手机一样输入拼音"
   },
   "Learn": {
     "exploreCollections": "浏览词集",

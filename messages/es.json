@@ -903,6 +903,22 @@
           "rediseno": "Rediseño: pasa a llamarse «¿Cómo se lee?» y mide lectura, no oído (nada suena antes de elegir). Direcciones mezcladas al azar, tarjeta de papel con marco chino, vocal del tono en su color, comparación «Elegiste / Era» con audio al fallar y cierre con el par de tonos que más cuesta y «Practicar estos pares».",
           "practicar": "Pasa a Practicar, en Fonética: se juega con cualquier fuente (HSK 1 a 3, temas, frecuencia o radicales) y guarda el avance. Sin la caja «Elegiste / Era»: al responder, tu opción fallada dice lo que de verdad es y la palabra sale en una oración de ejemplo."
         }
+      },
+      "escucha-la-frase": {
+        "title": "Escucha la frase",
+        "summary": "Suena una frase entera y eliges qué significa entre tres. Las otras dos comparten palabras con ella: no basta con pescar una.",
+        "history": {
+          "start": "Primer piloto: diez frases por tanda de HSK 1, 2 o 3, con la voz de Xiaoxiao. El chino no se ve hasta responder. No guarda nada.",
+          "practicar": "Pasa a Practicar, en Comprensión auditiva, como «Frases»: con cualquier fuente y guardando el avance. Aquí queda la demo, sin cuenta."
+        }
+      },
+      "teclea-la-palabra": {
+        "title": "Teclea la palabra",
+        "summary": "Una frase con un hueco: recuerdas la palabra, escribes su pinyin sin tonos y eliges cada carácter entre los que suenan igual.",
+        "history": {
+          "start": "Primer piloto: diez frases por tanda de HSK 1, 2 o 3. También acepta la palabra escrita con un teclado chino. No guarda nada.",
+          "practicar": "Pasa a Practicar, en Escritura, como «Teclear»: con cualquier fuente y guardando el avance. Aquí queda la demo, sin cuenta."
+        }
       }
     },
     "frasesStep1": "Abre la clase de ejemplo y gira la tarjeta (Espacio).",
@@ -1283,11 +1299,9 @@
     "exerciseGrammarHint": "Arma una frase con un punto de gramática de HSK 1",
     "groupGrammarSource": "Temario HSK 1",
     "pickGrammarNoSource": "Sin fuente: {total} consignas de los 12 puntos de gramática de HSK 1, mezcladas. No cambia tu repaso de palabras.",
-    "exerciseSounds": "Sonidos",
-    "exerciseSoundsHint": "Ve el pinyin y elige su hanzi, o al revés, entre sonidos parecidos",
-    "exerciseOrder": "Ordenar",
     "exerciseSounds": "¿Cómo se lee?",
     "exerciseSoundsHint": "Lee el pinyin y elige el hanzi, o lee el hanzi y elige cómo se lee",
+    "exerciseOrder": "Ordenar",
     "exerciseOrderHint": "Pon en orden las palabras de una frase",
     "tileDue": "{n} por repasar",
     "tilesLearn": "Aprender y repasar",
@@ -1319,7 +1333,11 @@
     "homeReinforceCount": "{n, plural, one {Una palabra te cuesta} other {# palabras te cuestan}}",
     "homeReinforceTitle": "Refuerza tu memoria",
     "homeReinforceText": "Dedica un momento a reforzarlas.",
-    "games": "Juegos"
+    "games": "Juegos",
+    "exerciseSentences": "Frases",
+    "exerciseSentencesHint": "Oye una frase entera y elige qué significa",
+    "exerciseType": "Teclear",
+    "exerciseTypeHint": "Recuerda la palabra y escríbela en pinyin, como en el teléfono"
   },
   "Learn": {
     "exploreCollections": "Explorar colecciones",

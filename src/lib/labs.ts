@@ -25,6 +25,24 @@ export type Lab = {
 // Textos en messages/*.json → Lab.items.<slug>.{title,summary,history}.
 const REGISTRY: Lab[] = [
   {
+    // Entender de oído una frase entera. Brief en BRIEF-EJERCICIOS-NUEVOS.md; lógica en src/lib/listen-sentence.ts.
+    slug: "escucha-la-frase",
+    usedIn: "/estudiante",
+    history: [
+      { date: "2026-12-27", id: "start" },
+      { date: "2026-12-27", id: "practicar", implemented: true },
+    ],
+  },
+  {
+    // Recordar la palabra y escribirla como en un teclado chino. Mismo brief; lógica en src/lib/type-word.ts.
+    slug: "teclea-la-palabra",
+    usedIn: "/estudiante",
+    history: [
+      { date: "2026-12-27", id: "start" },
+      { date: "2026-12-27", id: "practicar", implemented: true },
+    ],
+  },
+  {
     // Práctica «¿Cómo se lee?» (antes «Sonidos»): lectura hanzi ↔ pinyin. Lógica en src/lib/sounds.ts;
     // en Practicar (Fonética) desde 2026-12-26. Dirección visual: design/practicar/DIRECCION-VISUAL.md.
     slug: "sonidos",
