@@ -2792,3 +2792,13 @@ Capturas: antes `bitacora-capturas/2026-12-27/01…06-gramatica-ia-{estructura,s
 - **Arreglo.** `toAnswerRow` guarda `expected` en Tonos también al acertar. Sin migración: el `check` de la tabla solo liga `hit` con `error_kind`. Nunca llegó a producción.
 - **Por qué no se vio.** Las pruebas de «sale con 3 aciertos» usaban filas hechas a mano. La nueva pasa por `toAnswerRow`; falla sin el arreglo.
 - Capturas: sin nuevas, la pantalla no cambia de aspecto.
+
+## 2026-12-27 — Integración de `memoria-errores` a `master` (local)
+
+- **Qué entra.** La memoria de respuestas y «Lo que te cuesta», con el arreglo de los pares de tonos (entrada anterior). Merge `e02999f`, con GO de Ever y sin choques.
+- **Bloquea la subida.** Las migraciones `20261227030000` y `20261227040000` están en `hanzi-dev` y no en producción. `master` no se sube hasta aplicarlas allí, con respaldo y GO.
+- **Probado sobre el resultado unido.** `tsc`; `eslint` de los archivos cambiados; 389 unitarias; `test:db`, 284 comprobaciones; `next build`; 29 visuales sin sesión; Xiaomo, 82 (dos solo en desarrollo, por el 404 de la analítica de Vercel).
+- **Con sesión contra `hanzi-dev`** (alumnos temporales, borrados). `memoria-respuestas.mjs` entero. El par «Tono 2 y tono 3» entra con 3 fallos, sigue con 2 aciertos y sale con el tercero, respondiendo en pantalla.
+- **«Ordenar»:** un orden alternativo válido se guarda como acierto y uno malo como error de orden. Con la cuenta de alumno de esa base, que queda con avance de prueba, pasan también la práctica sin red y el guardado de «Frases» y «Teclear».
+- **Sin probar:** celular real y Safari.
+- Capturas: sin nuevas; valen las de la rama.
