@@ -575,6 +575,13 @@
           "start": "Pilot: 24 HSK 1 sentences with a gap. You write the piece by hand with the Write strokes, no outline; after the second mistake a grammar hint appears, and at the end, the reason. It replaces the pinyin keyboard. Nothing is saved."
         }
       },
+      "gramatica-niveles": {
+        "title": "Grammar by level",
+        "summary": "Order, Choose and Reverse with the 12 HSK 1 grammar points: pick the level and the point, or all mixed.",
+        "history": {
+          "start": "Pilot: 129 draft HSK 1 exercises (Order with exact tiles, Choose between two pieces, Reverse among three meanings), with visible pinyin and the reason for each answer. HSK 2 and 3 coming soon. Nothing is saved."
+        }
+      },
       "tinta": {
         "title": "Chinese ink",
         "summary": "The character is drawn with brush edges, bleeding ink and rice paper.",

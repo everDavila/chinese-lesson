@@ -154,6 +154,11 @@ const REGISTRY: Lab[] = [
     history: [{ date: "2026-12-27", id: "start" }],
   },
   {
+    // Ordena, Elige y Al revés de HSK 1 sobre contenido/gramatica/hsk-1.json (en borrador).
+    slug: "gramatica-niveles",
+    history: [{ date: "2026-12-27", id: "start" }],
+  },
+  {
     slug: "frases",
     history: [
       { date: "2026-10-20", id: "start" },
