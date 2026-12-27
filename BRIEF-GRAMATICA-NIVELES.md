@@ -151,13 +151,15 @@ Un archivo por nivel, `contenido/gramatica/hsk-<n>.json`, con los puntos y sus e
 4. **HSK 2:** puntos + trampas + Encuentra el error + Transforma.
 5. **HSK 3:** puntos + Banco de palabras + sin pinyin.
 
-## Decisiones para Ever
+## Decisiones de Ever (2026-12-27)
 
-1. ¿La escalera de arriba (cantidad de trampas, cuándo se oculta el pinyin) está bien?
-2. ¿Al revés (elegir y escribir) en español solo, o también en inglés desde el inicio?
-3. ¿El nivel lo elige el alumno, o sale de su HSK actual?
-4. ¿Quién revisa el contenido antes de que llegue al alumno: la profesora, Ever o ambos?
-5. ¿Empezamos por la tanda 2 (contenido de HSK 1) o por la 3 (código con el contenido actual)?
+1. **Escalera:** se queda como está arriba. Se ajusta después de probarla.
+2. **Al revés:** solo español por ahora; inglés cuando haya alumnos en inglés.
+3. **Nivel:** por defecto, el HSK que el alumno está estudiando; puede cambiarlo con un selector.
+4. **Revisión:** ambos. Ever lo prueba como alumno y la profesora valida el chino; un ejercicio
+   pasa a `status: "reviewed"` solo con el visto de ella.
+5. **Orden:** primero el contenido de HSK 1 (tanda 2), luego el código (tanda 3) sobre contenido
+   revisado.
 
 ## Fuera de alcance
 
