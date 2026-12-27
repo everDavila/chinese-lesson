@@ -226,7 +226,7 @@ export async function HskBlock({ levels, firstSeen }: { levels: Promise<Loaded<L
             const studied = studiedOf({ total: l.total, mastered: l.mastered, inProgress: l.inProgress });
             return (
               <li key={l.level}>
-                <Link href={`/estudiante/progreso?nivel=${l.level}`} className={cn("-mx-2 flex min-h-12 items-center gap-3 rounded-xl px-2 py-1 transition-colors hover:bg-[color-mix(in_srgb,var(--a)_10%,transparent)]", focusRing)}>
+                <Link href={`/aprende/hsk/${l.level}`} className={cn("-mx-2 flex min-h-12 items-center gap-3 rounded-xl px-2 py-1 transition-colors hover:bg-[color-mix(in_srgb,var(--a)_10%,transparent)]", focusRing)}>
                   <span className="w-16 shrink-0 font-display text-lg font-semibold whitespace-nowrap">{l.level === 7 ? t("levelBand") : t("levelName", { n: l.level })}</span>
                   <span className="flex min-w-0 flex-1 flex-col gap-1.5">
                     <span className="flex items-baseline justify-between gap-2 text-sm whitespace-nowrap text-muted-foreground tabular-nums">
@@ -245,7 +245,7 @@ export async function HskBlock({ levels, firstSeen }: { levels: Promise<Loaded<L
             {projection.status === "done" ? t("projDone") : projection.weeksMax === null ? t("projAtLeast", { level: levelName, min: projection.weeksMin }) : t("projRange", { level: levelName, min: projection.weeksMin, max: projection.weeksMax })}
           </p>
         )}
-        <Link href="/estudiante/progreso" className={cn("mt-3 -ml-2 inline-flex min-h-11 items-center gap-1.5 rounded-lg px-2 text-sm font-medium text-primary underline underline-offset-4 hover:bg-muted", focusRing)}>
+        <Link href="/aprende/hsk/1" className={cn("mt-3 -ml-2 inline-flex min-h-11 items-center gap-1.5 rounded-lg px-2 text-sm font-medium text-primary underline underline-offset-4 hover:bg-muted", focusRing)}>
           {t("pfHskCta")}
           <ArrowRight className="size-4" aria-hidden />
         </Link>

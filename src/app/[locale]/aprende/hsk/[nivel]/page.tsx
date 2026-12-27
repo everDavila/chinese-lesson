@@ -1,5 +1,6 @@
 import { Suspense } from "react";
 import type { Metadata } from "next";
+import { notFound } from "next/navigation";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { ArrowRight } from "lucide-react";
 import { StudentShell } from "@/components/student/student-shell";
@@ -21,7 +22,7 @@ export const metadata: Metadata = {
   robots: { index: false },
 };
 
-export default function Page({ params, searchParams }: PageProps<"/[locale]/estudiante/progreso">) {
+export default function Page({ params, searchParams }: PageProps<"/[locale]/aprende/hsk/[nivel]">) {
   return (
     <Suspense fallback={<main className="flex-1" aria-busy />}>
       <Tracker params={params} searchParams={searchParams} />
@@ -45,15 +46,18 @@ async function Tracker({
   params,
   searchParams,
 }: {
-  params: PageProps<"/[locale]/estudiante/progreso">["params"];
-  searchParams: PageProps<"/[locale]/estudiante/progreso">["searchParams"];
+  params: PageProps<"/[locale]/aprende/hsk/[nivel]">["params"];
+  searchParams: PageProps<"/[locale]/aprende/hsk/[nivel]">["searchParams"];
 }) {
-  const { locale } = await params;
+  const { locale, nivel } = await params;
   setRequestLocale(locale);
   const profile = await requireProfile();
   const t = await getTranslations("StudentWorkspace");
   const sp = await searchParams;
-  const level = LEVELS.find((l) => String(l) === sp.nivel) ?? 1;
+  // El nivel va en la ruta: /aprende/hsk/1. Los enlaces viejos (/estudiante/progreso?nivel=N)
+  // llegan aquí por la redirección de next.config.ts.
+  const level = LEVELS.find((l) => String(l) === nivel);
+  if (!level) notFound();
   const skill = sp.habilidad === "escribir" ? "write" : "recognize";
   const all = await getLevelWords(level, skill);
   // Niveles grandes (7–9: ~5 600 palabras) abren en puntos; el mapa y la lista se paginan.
@@ -80,8 +84,9 @@ async function Tracker({
   };
   const href = (over: Partial<typeof base> = {}) => {
     const q = new URLSearchParams();
-    for (const [k, v] of Object.entries({ ...base, pagina: "", ...over })) if (v !== "" && v !== undefined) q.set(k, String(v));
-    return `/estudiante/progreso?${q}`;
+    const { nivel: to, ...rest } = { ...base, pagina: "", ...over };
+    for (const [k, v] of Object.entries(rest)) if (v !== "" && v !== undefined) q.set(k, String(v));
+    return `/aprende/hsk/${to}${q.size ? `?${q}` : ""}`;
   };
 
   // Avance como en Aprende: empezadas (dominadas + en progreso) sobre el total del nivel.
@@ -108,7 +113,7 @@ async function Tracker({
           columna, en este orden (cabecera, panel, mapa), para que el botón quede arriba. */}
       <main className="mx-auto grid w-full max-w-6xl flex-1 content-start gap-6 px-4 py-6 sm:px-6 sm:py-8 lg:grid-cols-[minmax(0,1fr)_24rem] lg:gap-x-8">
         <header className="min-w-0 space-y-3 lg:col-start-1">
-          <BackButton fallback="/" label={t("trackerBack")} />
+          <BackButton fallback="/aprende" label={t("trackerBack")} />
           <div>
             <p className="text-xs font-semibold tracking-[0.12em] text-primary uppercase">{t("trackerEyebrow")}</p>
             <h1 className="mt-1 font-display text-4xl font-semibold">{levelName}</h1>

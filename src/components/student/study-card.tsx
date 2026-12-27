@@ -1,6 +1,7 @@
 "use client";
 
-import { useEffect, useRef, useState, useSyncExternalStore } from "react";
+import { Suspense, useEffect, useRef, useState, useSyncExternalStore } from "react";
+import { NextExercises } from "./practice/next-exercises";
 import { ArrowRight, Eye, EyeOff, RotateCcw, Volume2, X } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { markKnown, recordPracticeEvent } from "@/actions/student";
@@ -154,6 +155,7 @@ export function StudyCard({ lesson, signedIn = false, bookmarked = [], favoriteS
             </li>
           ))}
         </ul>
+        <Suspense fallback={null}><NextExercises words={lesson.items.flatMap((i) => i.senseId ?? [])} current="tarjeta" /></Suspense>
         <div className="flex flex-wrap justify-center gap-3">
           <Link href="/estudiante" className={cn(buttonVariants())}>{t("pickOther")}</Link>
           <Link href="/" className={cn(buttonVariants({ variant: "outline" }))}>{t("goHome")}</Link>

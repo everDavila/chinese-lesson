@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { Suspense, useEffect, useRef, useState } from "react";
 import { ArrowLeft, ArrowRight, Volume2 } from "lucide-react";
 import { markStudied } from "@/actions/student";
 import { Button } from "@/components/ui/button";
@@ -12,6 +12,7 @@ import { FichaEstudio } from "./ficha-estudio";
 import { usePracticeClock } from "./use-practice-clock";
 import { AutoAudioToggle, useAutoMuted } from "./practice/audio-controls";
 import { PracticeFinished, PracticeFrame, PracticeHeader, REVIEW_CARDS, PracticeActionBar } from "./practice/practice-shell";
+import { NextExercises } from "./practice/next-exercises";
 
 // Ejercicio «Estudiar»: conocer palabras nuevas. Una ficha por palabra (la
 // palabra, su pinyin, el significado y una frase; el resto plegado), sin giro
@@ -68,6 +69,8 @@ export function StudySheet({ lesson, signedIn = false, bookmarked = [] }: { less
         primary={{ href: cardsForWordsHref(lesson.items.flatMap((i) => i.senseId ?? [])) ?? REVIEW_CARDS.href, label: "Repasarlas ahora" }}
       >
         <p lang="zh-Hans" className="font-hanzi text-3xl tracking-wider">{lesson.items.slice(0, 8).map((i) => i.word.hanzi).join(" ")}{count > 8 ? " …" : ""}</p>
+        {/* «Repasarlas ahora» ya es Tarjetas: la fila ofrece los demás. */}
+        <Suspense fallback={null}><NextExercises words={lesson.items.flatMap((i) => i.senseId ?? [])} current="estudiar" exclude={["tarjeta"]} /></Suspense>
       </PracticeFinished>
     );
   }
