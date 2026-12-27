@@ -2652,3 +2652,4 @@ Capturas: antes `bitacora-capturas/2026-12-27/01…06-gramatica-ia-{estructura,s
 - **Probado.** `tsc` y `eslint` limpios; 336 unitarias en verde (4 nuevas en `order-adjusts.test.ts`). En dev (hanzi-dev, alumno de pruebas, 390 px): 今天我不舒服 cuenta como acierto, y 我只能给你十分钟 sale con 十 / 分钟.
 - **Sin probar:** celular real y modo oscuro. Los órdenes y cortes son del borrador de Claude, **sin revisar por la profesora**. Las traducciones con problemas (78, con voseo) van con la auditoría de ejemplos.
 - Capturas (`bitacora-capturas/2026-12-27/`, 390 px): `28-ordenar-otro-orden-390-{antes,despues}.png`, `29-ordenar-corte-390-{antes,despues}.png`. Script: `scripts/capturas-ordenar-ordenes.mjs`.
+- **Hoja de revisión** para Ever y la profesora (Claude Docs, «Ordenar · hoja de revisión de reglas»): https://claude.ai/artifact/9ETSCEbcR3wVDi8U9Rthrr. Tiene las 22 reglas y las 9 propuestas con una columna para cada uno, los 98 otros órdenes y los 42 cortes.
