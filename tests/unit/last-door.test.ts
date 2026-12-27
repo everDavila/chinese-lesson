@@ -4,15 +4,20 @@ import { readFileSync } from "node:fs";
 import {
   classifyAttempt,
   currentWord,
+  dealMixedDeck,
   DECK_SIZE,
   fail,
+  failedSyllables,
   heardForGame,
   KEYS_TO_OPEN,
+  LAST_DOOR_PHRASES,
   LAST_DOOR_WORDS,
+  markedPinyin,
   MAX_BROKEN,
   newGame,
   nextStep,
   perfectRound,
+  phraseMisses,
   revengeDeck,
   spendWildcard,
   stripFillers,
@@ -23,11 +28,12 @@ import {
   type AzureReading,
   type Game,
 } from "../../src/lib/last-door.ts";
-import { matchHeard, type Assessment } from "../../src/lib/speaking-check.ts";
+import { matchHeard, SPEAK_ITEMS, type Assessment } from "../../src/lib/speaking-check.ts";
 
 const dict = JSON.parse(readFileSync(new URL("../../data/characters.json", import.meta.url), "utf8")) as Record<string, { pinyin?: string[] }>;
 const readings = (c: string) => dict[c]?.pinyin ?? [];
-const word = (h: string) => LAST_DOOR_WORDS.find((w) => w.hanzi === h)!;
+// Las sílabas sueltas (买, 卖, 四…) ya no están en el banco, pero los casos del log siguen sirviendo para la regla.
+const word = (h: string) => [...LAST_DOOR_WORDS, ...LAST_DOOR_PHRASES, ...SPEAK_ITEMS].find((w) => w.hanzi === h)!;
 const deck = LAST_DOOR_WORDS.slice(0, DECK_SIZE);
 
 const assessment = (accuracy: number): Assessment => ({
@@ -45,12 +51,96 @@ const reading = (heard: string, expected: string, acc = 90): AzureReading => ({
   assessment: assessment(acc),
 });
 
-test("el banco tiene 11 palabras distintas de hasta 4 caracteres, con pinyin y significado", () => {
-  assert.equal(LAST_DOOR_WORDS.length, 11);
-  assert.equal(new Set(LAST_DOOR_WORDS.map((w) => w.hanzi)).size, 11);
-  assert.ok(!LAST_DOOR_WORDS.some((w) => w.hanzi === "水"), "水 se descartó: Azure oye 谁");
-  assert.ok(LAST_DOOR_WORDS.every((w) => w.pinyin && w.meaning && [...w.hanzi].length <= 4));
+test("el banco curado: 14 palabras de 2 a 4 caracteres, sin sílabas sueltas, con pinyin y significado", () => {
+  assert.equal(LAST_DOOR_WORDS.length, 14);
+  assert.equal(new Set(LAST_DOOR_WORDS.map((w) => w.hanzi)).size, 14);
+  assert.ok(LAST_DOOR_WORDS.every((w) => w.pinyin && w.meaning && [...w.hanzi].length >= 2 && [...w.hanzi].length <= 4 && !w.phrase));
+  assert.ok(!LAST_DOOR_WORDS.some((w) => w.hanzi === "十四"), "十四: el libre lo escribe «14»");
+  // Las sustitutas conservan lo que se practicaba: 四/十 y el contraste de tono de 买/卖.
+  for (const h of ["四月", "十月", "四十", "买东西", "卖东西", "喝茶", "看书"]) assert.ok(word(h), h);
+  // Cada palabra se lee sílaba por sílaba con el diccionario (sin cifras ni lecturas que falten).
+  for (const w of LAST_DOOR_WORDS) assert.equal(matchHeard(w.hanzi, w, readings).ok, true, w.hanzi);
   assert.equal(MAX_BROKEN, 3);
+});
+
+test("las frases de avanzado: 3 a 5 hanzi, repasan una palabra del banco y van como borrador", () => {
+  assert.ok(LAST_DOOR_PHRASES.length >= DECK_SIZE / 2);
+  for (const p of LAST_DOOR_PHRASES) {
+    const n = [...p.hanzi].length;
+    assert.ok(p.phrase && p.draft && n >= 3 && n <= 5, p.hanzi);
+    assert.ok(LAST_DOOR_WORDS.some((w) => w.hanzi === p.uses && p.hanzi.includes(w.hanzi)), p.hanzi);
+  }
+  assert.equal(new Set(LAST_DOOR_PHRASES.map((p) => p.uses)).size, LAST_DOOR_PHRASES.length);
+});
+
+test("frases: un tono de margen; dos tonos u otra sílaba rajan (medido con Xiaoxiao)", () => {
+  const ph = word("他卖东西");
+  const r = (heard: string, acc = 90) => ({ ...reading(heard, "他卖东西", acc) });
+  // 他买东西 dicho contra 他卖东西: un solo tono mal, en la segunda sílaba.
+  assert.deepEqual(phraseMisses(r("他买东西").match!, ph), { tone: [1], other: [] });
+  assert.equal(classifyAttempt(r("他买东西"), "avanzado", false, ph.hanzi, undefined, ph.pinyin), "casi");
+  assert.deepEqual(failedSyllables(r("他买东西"), ph), [1]);
+  // Sin el margen de frase (una palabra), el mismo error raja en avanzado.
+  assert.equal(classifyAttempt(r("他买东西"), "avanzado", false, ph.hanzi), "wrong");
+  // 我砍树 contra 我看书: dos tonos mal → se raja.
+  const ks = word("我看书");
+  const two = reading("我砍树", "我看书", 78);
+  assert.deepEqual(phraseMisses(two.match!, ks), { tone: [1, 2], other: [] });
+  assert.equal(classifyAttempt(two, "avanzado", false, ks.hanzi, undefined, ks.pinyin), "wrong");
+  // 我旗图书馆 contra 我去图书馆: otra sílaba (qí por qù) → se raja y se marca la sílaba.
+  const lib = word("我去图书馆");
+  const other = reading("我旗图书馆", "我去图书馆", 68);
+  assert.deepEqual(phraseMisses(other.match!, lib), { tone: [], other: [1] });
+  assert.equal(classifyAttempt(other, "avanzado", false, lib.hanzi, undefined, lib.pinyin), "wrong");
+  // La frase bien dicha encaja; el tono neutro (的, 友) no es error.
+  assert.equal(classifyAttempt(reading("我的朋友。", "我的朋友"), "avanzado", false, "我的朋友", undefined, word("我的朋友").pinyin), "fit");
+});
+
+test("sílabas falladas: si no se puede alinear lo oído, las que la referencia dejó bajo el umbral", () => {
+  const lib = word("我去图书馆");
+  const syl = (accs: number[]): Assessment => ({
+    status: "ok",
+    heard: "",
+    pron: 60,
+    accuracy: 60,
+    fluency: 100,
+    completeness: 100,
+    words: [{ word: "x", accuracy: 60, errorType: "None", syllables: accs.map((accuracy) => ({ syllable: "", accuracy })), phonemes: [] }],
+  });
+  const cut = { recognition: { status: "ok" as const, heard: "我去" }, match: matchHeard("我去", lib, readings), assessment: syl([100, 9, 86, 100, 100]) };
+  assert.equal(phraseMisses(cut.match, lib), null);
+  assert.deepEqual(failedSyllables(cut, lib), [1]);
+  assert.deepEqual(failedSyllables({ ...cut, assessment: syl([100, 9]) }, lib), [], "sin alinear tampoco con la referencia: nada");
+});
+
+test("pinyin marcado: la sílaba fallada aparte, el resto como se escribe", () => {
+  assert.deepEqual(markedPinyin("wǒ qù túshūguǎn", []), [{ text: "wǒ qù túshūguǎn", marked: false }]);
+  assert.deepEqual(markedPinyin("wǒ qù túshūguǎn", [1]), [
+    { text: "wǒ ", marked: false },
+    { text: "qù", marked: true },
+    { text: " túshūguǎn", marked: false },
+  ]);
+  assert.deepEqual(markedPinyin("wǒ qù túshūguǎn", [3]), [
+    { text: "wǒ qù tú", marked: false },
+    { text: "shū", marked: true },
+    { text: "guǎn", marked: false },
+  ]);
+  assert.deepEqual(markedPinyin("xièxie lǎoshī", [0]), [
+    { text: "xiè", marked: true },
+    { text: "xie lǎoshī", marked: false },
+  ]);
+});
+
+test("mazo de avanzado: mitad frases, cada una después de su palabra", () => {
+  const id = <T>(x: T[]) => x;
+  const d = dealMixedDeck(LAST_DOOR_WORDS, LAST_DOOR_PHRASES, DECK_SIZE, id);
+  assert.equal(d.length, DECK_SIZE);
+  assert.equal(new Set(d).size, DECK_SIZE);
+  const phrases = d.filter((w) => w.phrase);
+  assert.equal(phrases.length, DECK_SIZE / 2);
+  for (const p of phrases) assert.ok(d.findIndex((w) => w.hanzi === p.uses) < d.indexOf(p), p.hanzi);
+  // Sin frases, solo palabras.
+  assert.ok(dealMixedDeck(LAST_DOOR_WORDS, [], DECK_SIZE, id).every((w) => !w.phrase));
 });
 
 test("las palabras largas se leen sílaba por sílaba (图书馆, 不好意思)", () => {
@@ -219,6 +309,8 @@ test("revancha: rotas primero, luego rajadas, y completa hasta 8", () => {
 
 test("medidas de la tablilla según la longitud", () => {
   assert.deepEqual(tabletMetrics(word("买")), { width: 62, hanziPx: 34, pinyinPx: 24 });
+  assert.equal(tabletMetrics(word("喝茶")).width, 96);
   assert.equal(tabletMetrics(word("图书馆")).width, 128);
   assert.deepEqual(tabletMetrics(word("不好意思")), { width: 150, hanziPx: 30, pinyinPx: 24 });
+  assert.deepEqual(tabletMetrics(word("我去图书馆")), { width: 172, hanziPx: 27, pinyinPx: 20 });
 });

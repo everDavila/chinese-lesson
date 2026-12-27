@@ -1,7 +1,7 @@
 "use server";
 
 import characters from "../../data/characters.json";
-import { heardForGame, LAST_DOOR_WORDS, unusableHearing } from "@/lib/last-door";
+import { heardForGame, LAST_DOOR_PHRASES, LAST_DOOR_WORDS, unusableHearing } from "@/lib/last-door";
 import {
   matchHeard,
   padWav,
@@ -32,7 +32,7 @@ const MAX_BYTES = 44 + SAMPLE_RATE * 2 * 6;
 const PER_MINUTE = 40;
 const recent: number[] = [];
 const dict = characters as Record<string, { pinyin?: string[] }>;
-const ALLOWED = [...SPEAK_ITEMS, ...LAST_DOOR_WORDS.filter((w) => !SPEAK_ITEMS.some((i) => i.hanzi === w.hanzi))];
+const ALLOWED = [...SPEAK_ITEMS, ...[...LAST_DOOR_WORDS, ...LAST_DOOR_PHRASES].filter((w) => !SPEAK_ITEMS.some((i) => i.hanzi === w.hanzi))];
 
 /** Llamada vacía para despertar la función antes de la primera tablilla (arranque en frío). */
 export async function warmUpPronunciation(): Promise<boolean> {
