@@ -83,17 +83,19 @@ export async function getLevelProgress(skill: Skill): Promise<LevelProgress[]> {
 }
 
 // ── Rastreador de un nivel ──────────────────────────────────────────────
-export type TrackedWord = { senseId: string; hanzi: string; status: WordStatus };
+export type TrackedWord = { senseId: string; hanzi: string; pinyin: string; meaningEs: string; meaningEn: string; status: WordStatus };
 
-type LevelRow = { sense_id: string | null; words: { hanzi: string } | { hanzi: string }[] | null };
+type SenseText = { pinyin: string | null; meaning_es: string | null; meaning_en: string | null };
+type LevelRow = { sense_id: string | null; words: { hanzi: string } | { hanzi: string }[] | null; senses: SenseText | SenseText[] | null };
 
-/** Las palabras de un nivel en orden de temario: catálogo, igual para todos; en 7–9 son ~5 600 filas (6 viajes). */
+/** Las palabras de un nivel en orden de temario, con pinyin y significado (el mapa y la lista los muestran):
+ * catálogo, igual para todos; en 7–9 son ~5 600 filas (6 viajes). */
 const levelCatalog = (supabase: Supabase, level: number) =>
-  memo(`level-words:${level}`, 10 * 60 * 1000, () =>
+  memo(`level-words-v2:${level}`, 10 * 60 * 1000, () =>
     pageAll<LevelRow>((from, to) =>
       supabase
         .from("word_levels")
-        .select("sense_id, words(hanzi)")
+        .select("sense_id, words(hanzi), senses(pinyin, meaning_es, meaning_en)")
         .eq("standard", "hsk-3.0")
         .eq("level", level)
         .order("source_order", { ascending: true })
@@ -119,8 +121,16 @@ export async function getLevelWords(level: number, skill: Skill): Promise<Tracke
     .filter((w): w is typeof w & { sense_id: string } => !!w.sense_id)
     .map((w) => {
       const word = Array.isArray(w.words) ? w.words[0] : w.words;
+      const sense = Array.isArray(w.senses) ? w.senses[0] : w.senses;
       const status = combineStatus(stages.get(w.sense_id) ?? []);
-      return { senseId: w.sense_id, hanzi: word?.hanzi ?? "?", status: status === "mastered" && known.has(w.sense_id) ? "known" : status };
+      return {
+        senseId: w.sense_id,
+        hanzi: word?.hanzi ?? "?",
+        pinyin: sense?.pinyin ?? "",
+        meaningEs: sense?.meaning_es ?? "",
+        meaningEn: sense?.meaning_en ?? "",
+        status: status === "mastered" && known.has(w.sense_id) ? "known" : status,
+      };
     });
 }
 
