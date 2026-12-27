@@ -927,6 +927,13 @@
           "practicar": "Moves to Practice, under Listening, as “Sentences”: any source, and progress is saved. The demo stays here, no account needed."
         }
       },
+      "di-la-palabra": {
+        "title": "Speak",
+        "summary": "You read a word aloud. The app says whether it was understood, and you compare your voice with the reference.",
+        "history": {
+          "start": "First pilot: ten words of two or more syllables from HSK 1, 2 or 3. It does not grade tones: in our earlier test, Azure accepted 43 of 58 mispronounced tones. Your voice is erased when you move to the next word. Saves nothing."
+        }
+      },
       "teclea-la-palabra": {
         "title": "Type the word",
         "summary": "A sentence with a gap: recall the word, type its pinyin without tones and pick each character among those that sound the same.",
@@ -1822,7 +1829,7 @@
     },
     "voice": {
       "title": "Your voice",
-      "text": "In the lab speaking games, the audio (a few seconds) is sent to Microsoft Azure Speech to recognise what you said and assess pronunciation. Renshi does not keep the audio. In «The last door», the server log notes what Azure heard versus what was expected, as text only and without your account, to tune the game."
+      "text": "In the lab speaking games and exercises, the audio (a few seconds) is sent to Microsoft Azure Speech to recognise what you said and assess pronunciation. Renshi does not keep the audio. In «The last door», the server log notes what Azure heard versus what was expected, as text only and without your account, to tune the game."
     },
     "browser": {
       "title": "Your browser",

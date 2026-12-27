@@ -1,6 +1,6 @@
 # Brief — «Habla»: di la palabra en voz alta
 
-Propuesta del 2026-12-27. **Sin GO para programar**: hoy solo existe el chip «Habla · Muy pronto»
+Propuesta del 2026-12-27. **Piloto sin nota de tono en el laboratorio**; en Practicar solo existe el chip «Habla · Muy pronto»
 en la fila «Sigue con estas palabras» (`src/components/student/practice/next-exercises.tsx`).
 Prototipo de las pantallas: artefacto «Habla y Preguntar con IA · prototipo»,
 https://claude.ai/artifact/UaEsk1H6HE72LeeCvagfTj (privado de Ever), fila «Habla».
@@ -63,7 +63,22 @@ Scripts: `scripts/medir-habla-azure.mjs` y `scripts/medir-habla-curva.mjs`.
 - La curva atrapa más, pero rechaza 26 de 64 bien dichas. Así no puede calificar.
 - Son voces sintéticas: falta medir con personas.
 
-**Consecuencia.** «Habla» no puede prometer «tu tono está bien». El bucle de arriba queda en pausa hasta que Ever decida.
+**Consecuencia.** «Habla» no puede prometer «tu tono está bien». Ever dio GO a un piloto **sin nota de tono** (2026-12-27).
+
+## Piloto en `/lab/di-la-palabra` (2026-12-27)
+
+Reemplaza el «Bucle» y «Qué cuenta como acierto» de arriba:
+
+1. Se ven el hanzi y el significado; «Ver pinyin» es opcional. Tocar para grabar y tocar para terminar (tope de 6 s).
+2. Azure dice solo **si se entendió**. Si oyó otra palabra, se muestra con su pinyin y no se puede marcar como igual.
+3. El alumno oye «Tu voz», «Cómo suena» o las dos seguidas, y elige «Repetir», «Me salió igual» o «Reforzar luego».
+4. El final cuenta lo que marcó el alumno: «8 de 9 te salieron igual». Las palabras saltadas no cuentan.
+
+- Ninguna pantalla dice que el tono está bien, y el resultado no va en verde.
+- Un solo envío a Azure por intento (reconocimiento), sin la evaluación con referencia.
+- 629 palabras posibles de HSK 1–3. En una muestra de 90 bien dichas por una voz sintética, Azure entendió 89.
+- Código: `src/lib/speak-word.ts`, `src/actions/speak-word.ts`, `src/lib/use-recorder.ts`, `src/components/student/speak-word-game.tsx`.
+- Falta: voces reales y celular. Pasarlo a Practicar pide otro GO.
 
 ## Hipótesis y cómo se miden
 

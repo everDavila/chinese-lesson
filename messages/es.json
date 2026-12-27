@@ -927,6 +927,13 @@
           "practicar": "Pasa a Practicar, en Comprensión auditiva, como «Frases»: con cualquier fuente y guardando el avance. Aquí queda la demo, sin cuenta."
         }
       },
+      "di-la-palabra": {
+        "title": "Habla",
+        "summary": "Lees una palabra en voz alta. La app dice si se entendió y tú comparas tu voz con la de referencia.",
+        "history": {
+          "start": "Primer piloto: diez palabras de dos sílabas o más de HSK 1, 2 o 3. No califica el tono: en la medición previa, Azure dio por buenos 43 de 58 tonos mal dichos. Tu voz se borra al pasar de palabra. No guarda nada."
+        }
+      },
       "teclea-la-palabra": {
         "title": "Teclea la palabra",
         "summary": "Una frase con un hueco: recuerdas la palabra, escribes su pinyin sin tonos y eliges cada carácter entre los que suenan igual.",
@@ -1822,7 +1829,7 @@
     },
     "voice": {
       "title": "Tu voz",
-      "text": "En los juegos de hablar del laboratorio, el audio (unos segundos) se manda a Azure Speech, de Microsoft, para reconocer lo que dijiste y evaluar la pronunciación. Renshi no guarda el audio. En «La última puerta» se anota en el registro del servidor qué entendió Azure frente a lo esperado, solo como texto y sin tu cuenta, para ajustar el juego."
+      "text": "En los juegos y ejercicios de hablar del laboratorio, el audio (unos segundos) se manda a Azure Speech, de Microsoft, para reconocer lo que dijiste y evaluar la pronunciación. Renshi no guarda el audio. En «La última puerta» se anota en el registro del servidor qué entendió Azure frente a lo esperado, solo como texto y sin tu cuenta, para ajustar el juego."
     },
     "browser": {
       "title": "Tu navegador",

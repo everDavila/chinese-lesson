@@ -2780,3 +2780,12 @@ Capturas: antes `bitacora-capturas/2026-12-27/01…06-gramatica-ia-{estructura,s
 - **Consecuencia.** No hay pantallas todavía: el ejercicio no puede calificar el tono y Ever decide el rumbo. Detalle en `BRIEF-HABLA.md`.
 - **Límite.** Voces sintéticas, no personas. Unos 133 s de audio enviados al reconocimiento, dentro de la cuota gratis.
 - Sin cambio visual. Scripts: `scripts/medir-habla-azure.mjs`, `scripts/medir-habla-curva.mjs`.
+
+## 2026-12-27 — «Habla» sin nota de tono: piloto en `/lab/di-la-palabra`
+
+- **Por qué.** Azure no sabe calificar el tono (entrada anterior). GO de Ever para que diga solo si se entendió y el alumno compare.
+- **Cambio.** Diez palabras de dos sílabas o más por tanda, de HSK 1, 2 o 3. Tocar para grabar y para terminar; «Tu voz», «Cómo suena» y «Una tras otra»; «Me salió igual», «Repetir» o «Reforzar luego». La grabación se borra al pasar de palabra y no se guarda avance.
+- **De paso.** La grabadora de «Dilo en chino» pasa a `src/lib/use-recorder.ts`, común a los dos. Si se sale mientras el navegador pide permiso, ahora el micrófono se suelta. El texto de privacidad menciona también los ejercicios.
+- **Probado.** `tsc` y `eslint` limpios; 384 unitarias; `next build`. Recorrido automático con un micrófono simulado que dice las palabras y el Azure real, a 360, 390 y 1366 px, claro y oscuro: entendida, otra palabra, silencio, sin permiso, saltar, corte a los 6 s, final y refuerzo. «Dilo en chino» sigue grabando y evaluando.
+- **Sin probar.** Una voz humana, un celular real y Safari.
+- Capturas: `bitacora-capturas/2026-12-27/habla-hsk1-390-{pregunta,grabando,silencio,se-entendio,otra-palabra,final}.png` y `habla-hsk{2-390-oscuro,3-360-oscuro,3-1366}-{pregunta,grabando,se-entendio,otra-palabra}.png`. Script: `scripts/capturas-habla.mjs`; muestra de palabras: `scripts/medir-habla-palabras.mjs`.
