@@ -49,22 +49,25 @@ export function sentenceFit(sentence: Pick<Sentence, "zh" | "pinyin">, own: stri
   return 2 * Math.min(linked, 2) + Number(reused) - unknown;
 }
 
+/** Lo que pierde una frase que ya salió con otra palabra de la tanda: repetir la pregunta no es conectar. Es el máximo que puede sumar. */
+const REPEATED = 5;
+
 /** La lección con las frases de cada palabra ordenadas por cuánto encajan. La maestra (la marca el admin) sigue primera. */
 export function fitSentences(lesson: Lesson, seen: ReadonlySet<string>): Lesson {
   const batch = new Set(lesson.items.map((it) => it.word.hanzi));
+  const used = new Set<string>();
+  const ordered = (sentences: readonly Sentence[], own: string) => {
+    const out = sentences
+      .map((s) => ({ ...s, fit: sentenceFit(s, own, batch, seen) - (used.has(s.zh) ? REPEATED : 0) }))
+      .sort((a, b) => Number(b.master ?? false) - Number(a.master ?? false) || b.fit - a.fit);
+    if (out[0]) used.add(out[0].zh);
+    return out;
+  };
   return {
     ...lesson,
     items: lesson.items.map((it) => ({
       ...it,
-      word: {
-        ...it.word,
-        senses: it.word.senses.map((sense, i) => (i !== it.senseIndex ? sense : {
-          ...sense,
-          sentences: sense.sentences
-            .map((s) => ({ ...s, fit: sentenceFit(s, it.word.hanzi, batch, seen) }))
-            .sort((a, b) => Number(b.master ?? false) - Number(a.master ?? false) || b.fit - a.fit),
-        })),
-      },
+      word: { ...it.word, senses: it.word.senses.map((sense, i) => (i === it.senseIndex ? { ...sense, sentences: ordered(sense.sentences, it.word.hanzi) } : sense)) },
     })),
   };
 }

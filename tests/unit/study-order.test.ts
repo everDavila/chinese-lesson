@@ -54,12 +54,12 @@ test("con erhua, que el pinyin no deja cortar, también reconoce las palabras", 
   assert.equal(sentenceFit(S("大学在哪儿？", "Dàxué zài nǎr?"), "大学", new Set(["大学", "哪儿"]), new Set(["在"])), 2);
 });
 
-const lesson = (sentences: ReturnType<typeof S>[]): Lesson => ({
+const lesson = (sentences: ReturnType<typeof S>[], second: ReturnType<typeof S>[] = []): Lesson => ({
   title: "t",
   componentMeanings: {},
   items: ["大学", "读"].map((hanzi) => ({
     senseId: hanzi, senseIndex: 0, characters: [],
-    word: { hanzi, hsk: 1, senses: [{ pinyin: "", category: "", meaning: { es: "", en: "" }, sentences: hanzi === "大学" ? sentences : [] }] },
+    word: { hanzi, hsk: 1, senses: [{ pinyin: "", category: "", meaning: { es: "", en: "" }, sentences: hanzi === "大学" ? sentences : second }] },
   })),
 });
 const order = (l: Lesson) => l.items[0].word.senses[0].sentences.map((s) => s.zh);
@@ -71,4 +71,11 @@ test("fitSentences pone primero la que encaja, conserva todas y respeta la maest
   assert.deepEqual(order(fitSentences(lesson([{ ...far, master: true }, near]), new Set(["他"]))), [far.zh, near.zh]);
   const twin = S("大学很贵。", "Dàxué hěn guì.");
   assert.deepEqual(order(fitSentences(lesson([far, twin]), new Set())), [far.zh, twin.zh]);
+});
+
+test("dos palabras de la tanda no abren con la misma frase si hay otra", () => {
+  const shared = S("他读大学。", "Tā dú dàxué.");
+  const other = S("他在读。", "Tā zài dú.");
+  const out = fitSentences(lesson([shared], [shared, other]), new Set(["他", "在"]));
+  assert.deepEqual(out.items[1].word.senses[0].sentences.map((s) => s.zh), [other.zh, shared.zh]);
 });
