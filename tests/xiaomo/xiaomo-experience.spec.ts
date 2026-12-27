@@ -796,7 +796,7 @@ test.describe("Piloto · ejercicios objetivos", () => {
     again.forEach((o, i) => expect(o).not.toBe(first[i]));
   });
 
-  for (const id of ["elegir", "completar", "oir", "pinyin"]) {
+  for (const id of ["elegir", "completar", "oir", "pinyin", "tonos"]) {
     test(`${id}: al final, cada palabra fallada abre su ficha con la frase`, async ({ page }) => {
       await open(page, `${PILOT}?p=${id}`);
       const done = page.getByRole("heading", { name: "¡Listo!" });
@@ -805,8 +805,13 @@ test.describe("Piloto · ejercicios objetivos", () => {
         if (id === "pinyin") {
           await page.locator("#pinyin-answer").fill("x");
           await page.getByRole("button", { name: "Comprobar" }).click();
+        } else if (id === "tonos") {
+          const rows = page.locator("main fieldset");
+          for (let s = 0; s < (await rows.count()); s++) await rows.nth(s).getByRole("button").first().click();
+          const check = page.getByRole("button", { name: "Comprobar" });
+          if (await check.count()) await check.click();
         } else await page.locator("main ul li button").first().click();
-        await page.getByRole("button", { name: /^(Siguiente|Terminar)$/ }).click();
+        await page.getByRole("button", { name: /^(Siguiente( palabra)?|Terminar)$/ }).click();
       }
       await expect(done).toBeVisible();
       const word = page.locator("main li button").first();

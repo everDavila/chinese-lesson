@@ -2472,6 +2472,14 @@ parte feo dentro de una cápsula). Pendiente en `CardBack` (`dense`); sin tocar 
 - **Corrección, mismo día.** Medido en producción, un solo bloque dentro de `StudentHome` seguía en ~605–625 ms: quedaban dos bloques anidados (el de `page.tsx`, que espera la sesión, y el del inicio) y sus tandas de 300 ms se sumaban. Ahora el único bloque es el de `page.tsx`, con `HomeSkeleton` como espera: es neutro (bloques grises, sin saludo ni mascota), porque también lo ve quien entra a la portada sin cuenta. Antes, esa espera era un `<main>` vacío. La cabecera del alumno vuelve a ser la original. Capturas: 30-inicio-volviendo-bloque-pagina.png, 31-inicio-cargado-bloque-pagina.png (y `-oscuro-`), 33-portada-visita-cargando-oscuro-bloque-pagina.png.
 
 
+## 2026-12-26 — La ficha en contexto, también en Tonos
+
+- **Por qué.** Ever pidió activarla donde faltaba.
+- **Cambio.** Las palabras falladas de Tonos abren su ficha, como en los otros cuatro. `MissedWords` exige ahora `lesson` y pierde la variante sin ficha, que ya nadie usaba. Tonos sigue sin mover el repaso.
+- **Probado.** `tsc` y `eslint` limpios; 308 unitarias; las 76 de `test:xiaomo` en verde (la nueva, de Tonos, tras corregir en ella el nombre del botón «Siguiente palabra»). Visto a 390 px en claro y oscuro en el banco de pruebas. **Sin probar:** celular real.
+- Capturas: bitacora-capturas/2026-12-26/33-tonos-final-falladas (`-antes`, desde producción, y `-despues`) y 33-tonos-ficha-despues.png, también en `-oscuro-`. Script: `scripts/capturas-falladas-ficha.mjs`.
+
+
 ## 2026-12-26 — El inicio sale al instante y recalcula por detrás
 
 - **Por qué.** Ever: volver de una práctica al inicio seguía lento (~450 ms con esqueleto) y preguntó si se podía recalcular por detrás. Pidió no mostrar un número y luego otro, sino «calculando», sin que parezca colgado ni bloquee otra práctica.
