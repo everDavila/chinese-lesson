@@ -165,6 +165,30 @@ export function speakChinese(text: string, rate = savedRate(), onEnd?: () => voi
   hablarConNavegador(text, rate, onEnd);
 }
 
+/**
+ * Llama a `cb` cuando ya se sabe qué textos tienen audio pregenerado, o pasado `maxWaitMs`. Para lo que
+ * suena solo al entrar: en la primera visita la lista aún está bajando y saldría la voz del navegador.
+ * Devuelve cómo cancelarlo.
+ */
+export function whenAudioReady(cb: () => void, maxWaitMs = 2500): () => void {
+  cargarAudios();
+  if (conAudio) {
+    cb();
+    return () => {};
+  }
+  const cancel = () => {
+    clearTimeout(timer);
+    oyentes.delete(done);
+  };
+  const done = () => {
+    cancel();
+    cb();
+  };
+  const timer = setTimeout(done, maxWaitMs);
+  oyentes.add(done);
+  return cancel;
+}
+
 // ¿Hay voz china en este dispositivo? Las voces cargan tarde (evento
 // «voiceschanged»), así que va como store para useSyncExternalStore. Sin voz, un
 // juego que esconde el carácter para que decida el oído no se puede jugar.

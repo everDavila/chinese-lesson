@@ -1,0 +1,59 @@
+import "server-only";
+
+import level1 from "../../contenido/hsk3-level1.json";
+import level2 from "../../contenido/hsk3-level2.json";
+import level3 from "../../contenido/hsk3-level3.json";
+import meanings1 from "../../contenido/significados-hsk1-sin-curar.json";
+import meanings2 from "../../contenido/significados-hsk2-sin-curar.json";
+import meanings3 from "../../contenido/significados-hsk3-sin-curar.json";
+import examples1 from "../../contenido/ejemplos-hsk1-curados-codex.json";
+import examples2 from "../../contenido/ejemplos-hsk2-curados-codex.json";
+import examples3 from "../../contenido/ejemplos-hsk3-curados-codex.json";
+import characters from "../../data/characters.json";
+import type { Lesson } from "./lesson-types";
+import { buildEntries, type SentenceEntry } from "./practice-sentences";
+import { indexSyllables, type SyllableIndex } from "./type-word";
+
+// El contenido de los pilotos /lab/escucha-la-frase y /lab/teclea-la-palabra. Sale de los JSON del
+// repo (los mismos textos que la base, así que tienen audio de Xiaoxiao): el laboratorio es público
+// y el catálogo pide sesión. Se parte una vez y queda en memoria.
+
+export const LAB_LEVELS = [1, 2, 3] as const;
+export type LabLevel = (typeof LAB_LEVELS)[number];
+/** Frases por tanda: 10 son 10. */
+export const LAB_AMOUNT = 10;
+
+/** `?nivel=` de la URL; cualquier otra cosa es HSK 1. */
+export const parseLabLevel = (value: string | string[] | undefined): LabLevel => LAB_LEVELS.find((l) => String(l) === value) ?? 1;
+
+let entries: SentenceEntry[] | null = null;
+export function getEntries(): SentenceEntry[] {
+  return (entries ??= buildEntries([
+    { level: 1, words: level1.words, meanings: meanings1.meanings, examples: examples1.examples },
+    { level: 2, words: level2.words, meanings: meanings2.meanings, examples: examples2.examples },
+    { level: 3, words: level3.words, meanings: meanings3.meanings, examples: examples3.examples },
+  ]));
+}
+
+let syllables: SyllableIndex | null = null;
+/** Los caracteres de HSK 1–3 por sílaba, los de niveles más fáciles primero. */
+export function getSyllables(): SyllableIndex {
+  const chars = [level1, level2, level3].flatMap((l) => l.words.flatMap((w) => [...w.hanzi]));
+  return (syllables ??= indexSyllables(chars, characters as Record<string, { pinyin: string[] }>));
+}
+
+/** La lección que abre la ficha de cada palabra en la pantalla final. */
+export function lessonOf(title: string, used: readonly SentenceEntry[]): { lesson: Lesson; ids: string[] } {
+  return {
+    ids: used.map((e) => e.id),
+    lesson: {
+      title,
+      componentMeanings: {},
+      items: used.map((e) => ({
+        senseIndex: 0,
+        characters: [],
+        word: { hanzi: e.hanzi, hsk: e.level, senses: [{ pinyin: e.pinyin, category: "", meaning: { es: e.meaning, en: "" }, sentences: [{ zh: e.zh, pinyin: e.zhPinyin, es: e.es, en: "" }] }] },
+      })),
+    },
+  };
+}

@@ -130,6 +130,7 @@ carpeta sí permite pisarse archivos, dependencias y cambios de rama.
 
 | Agente | Rama | Carpeta | Puerto | Tarea | Estado (fecha) |
 |---|---|---|---|---|---|
+| Claude Code | `ejercicios-nuevos` | `claude-code-chinese-lesson-ejercicios-nuevos` | 3057 | Pilotos `/lab/escucha-la-frase` y `/lab/teclea-la-palabra` (BRIEF-EJERCICIOS-NUEVOS.md) | Programados y probados en local, **sin integrar ni subir**: Ever aún no los ve (2026-12-27) |
 | Codex | `ux-voto-alumno`, `voto-preview` | `codex-chinese-lesson-ux-voto-alumno` | — | Rediseño de la votación del alumno (4 + 2 commits, con laboratorio y capturas de QA) | No integrar (2026-11-20): Ever la revisa en pantalla antes de decidir; integrarla exige portar el diseño al componente actual |
 | Claude Code | `trazos-sobre-caracter` | — | — | Capítulo 7 de «Saber más»: el trazo de cada ejemplo, marcado en verde sobre el carácter | Subida (1 commit), **sin integrar**: Ever aún no la ve en pantalla (2026-11-20) |
 | Claude Code | `ensambla-mercado` | `chinese-lesson-ensambla` (⚠ nombre fuera de convenio) | — | Rediseño de «Ensambla el hanzi» como un mercado nocturno: maqueta, `BRIEF-ENSAMBLA-HANZI.md` y la carpeta del juego. **Sin código del juego** | Subida (2 commits), **sin integrar** (2026-12-09). Falta: Ever juega la maqueta y contesta H1–H8. **Sin GO para programar** |
