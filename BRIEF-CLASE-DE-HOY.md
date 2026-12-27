@@ -1,12 +1,12 @@
 # Brief — «Clase de hoy» y la memoria de errores
 
-Propuesta del 2026-12-27. GO de Ever para el brief y el prototipo; **sin GO para programar**.
+Propuesta del 2026-12-27. GO de Ever para el brief y el prototipo, y después para programar el piloto.
 **Actualizado el mismo día** con lo que ya está hecho: memoria de errores, tandas, «Corregir mi chino», «Frases», «Teclear»
 y la gramática de HSK 1. Lo nuevo está resumido en «Qué cambió». Prototipo jugable del recorrido (privado de Ever): https://claude.ai/artifact/1VkN65YgAqf5QuxmSCKFmk
 
 **Decidido por Ever (2026-12-27):** sin conversación por voz (la practica con nativos o ChatGPT). Evaluar el audio del alumno («Habla») sí sigue en pie.
 
-**Estado:** la pieza 1 (memoria y «Lo que te cuesta») está hecha en la rama `memoria-errores`; el diseño final está en su código y en `BITACORA.md`. La pieza 2, la clase, sigue **sin GO para programar**.
+**Estado:** la pieza 1 (memoria y «Lo que te cuesta») está hecha en la rama `memoria-errores`; el diseño final está en su código y en `BITACORA.md`. La pieza 2, la clase, está programada como piloto en `/lab/clase` (rama `clase-de-hoy`, GO de Ever del 2026-12-27) y **falta que Ever la pruebe**. Donde este brief y el código difieran, manda el código. La etapa D sigue sin GO.
 Análisis del que sale: https://claude.ai/artifact/5RpFkG9VEnr2eAd6cUKSbn
 
 ## Qué cambió (2026-12-27)
@@ -35,7 +35,7 @@ Son dos piezas y van en este orden, porque la segunda se alimenta de la primera:
 Tabla `student_answers`, aparte de `student_events` para no mover las cifras que el alumno ya ve. «Lo que te cuesta»
 entra con 3 fallos en 2 días distintos y sale con 3 aciertos seguidos. Lógica en `src/lib/answer-memory.ts`.
 
-Falta para la clase: guardar en qué clase se dio cada respuesta (`class_id`).
+Desde el piloto, cada respuesta dada en una clase guarda cuál fue (`class_id`).
 
 ## Pieza 2: Clase de hoy
 
@@ -144,8 +144,8 @@ funcionaría sin ese bloque y con palabras en orden alfabético, bastante peor q
 
 ## Privacidad
 
-El apartado «Lo que guarda tu práctica» ya cubre las respuestas; conviene añadir «y en qué te equivocas». Nada
-sale a terceros. `student_answers` y `student_classes` entran en «Exportar» y en el respaldo, y se borran con la cuenta.
+El apartado «Lo que guarda tu práctica» ya cubre las respuestas; ahora también nombra las clases. A
+terceros solo sale «Tu frase», que va a DeepSeek como en «Corregir mi chino». `student_answers` y `student_classes` entran en «Exportar» y en el respaldo, y se borran con la cuenta.
 
 ## Camino técnico
 
@@ -158,7 +158,7 @@ sale a terceros. `student_answers` y `student_classes` entran en «Exportar» y 
 - Migración, primero en `hanzi-dev`: `class_id` en `student_answers` y las dos tablas que siguen, con RLS.
 - `student_classes`: día, minutos, plan guardado, bloque actual y fin. Una abierta por día.
 - `student_settings`: minutos de clase y nivel de partida.
-- Los ejercicios reciben `onFinish`: dentro de la clase avisan al terminar en vez de mostrar `PracticeResults`.
+- Los ejercicios leen el contexto `ClassFlow`: dentro de la clase avisan al terminar en vez de mostrar `PracticeResults`.
 
 **Etapa D:** reemplazar «Hoy te toca» en el inicio, con otro GO y después de usar el piloto.
 

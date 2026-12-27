@@ -51,7 +51,8 @@ export type AnswerRow = {
   chosen: string | null;
   expected: string | null;
   ms_total: number | null;
-  class_id: string | null;
+  /** Solo va si fue en una clase. */
+  class_id?: string;
   at: string;
 };
 
@@ -72,6 +73,7 @@ export function toAnswerRow(a: AnswerInput, id: string, at: string, now: Date): 
   const d = a.hit ? null : a.detail;
   if (!a.hit && (!d || !ERROR_KINDS.includes(d.kind))) return null;
   const ms = a.msTotal;
+  const classId = uuid(a.classId);
   return {
     id,
     session_id: a.sessionId,
@@ -85,7 +87,7 @@ export function toAnswerRow(a: AnswerInput, id: string, at: string, now: Date): 
     // En Tonos también al acertar: sin los tonos de la palabra no se sabe qué par se superó.
     expected: text((a.exercise === "tonos" ? a.detail : d)?.expected, 80),
     ms_total: Number.isInteger(ms) && (ms as number) >= 0 && (ms as number) <= 86_400_000 ? (ms as number) : null,
-    class_id: uuid(a.classId),
+    ...(classId ? { class_id: classId } : {}),
     at: new Date(when > now.getTime() + MAX_SKEW_MS ? now : when).toISOString(),
   };
 }

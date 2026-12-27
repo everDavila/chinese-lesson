@@ -1,6 +1,6 @@
 import { recordAnswer } from "@/actions/answers";
 import { markStudied, recordPracticeEvent, type PracticeEventInput } from "@/actions/student";
-import { createOutbox, type Job, type JobStore } from "./outbox-core";
+import { createOutbox, drain, type Job, type JobStore } from "./outbox-core";
 import { noteHomeChange } from "./home-freshness";
 import type { AnswerInput } from "./answer-memory";
 
@@ -67,15 +67,9 @@ export async function flushOutbox(): Promise<void> {
   }
 }
 
-/** Espera a que salga lo pendiente, como mucho `maxMs`. Devuelve si quedó vacía. */
-export async function drainOutbox(maxMs = 6000): Promise<boolean> {
-  const until = Date.now() + maxMs;
-  for (;;) {
-    await flushOutbox();
-    if ((await outbox().pending().catch(() => 0)) === 0) return true;
-    if (Date.now() > until) return false;
-    await new Promise((r) => setTimeout(r, 200));
-  }
+/** Espera a que salga lo pendiente mientras vaya avanzando. Devuelve si quedó vacía. */
+export function drainOutbox(): Promise<boolean> {
+  return drain(flushOutbox, () => outbox().pending().catch(() => 0));
 }
 
 /** Guarda un intento y lo manda en cuanto se pueda; el llamador no espera. */

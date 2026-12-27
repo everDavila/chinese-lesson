@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState, useTransition } from "react";
 import { Check } from "lucide-react";
-import { closeClass, finishBlock, openBlock, setStartLevel, startClass } from "@/actions/class-today";
+import { closeClass, openBlock, saveBlock, setStartLevel, startClass } from "@/actions/class-today";
 import { ClozeGame } from "@/components/student/cloze-game";
 import { ChooseGame } from "@/components/student/choose-game";
 import { ExitButton } from "@/components/student/exit-button";
@@ -21,6 +21,7 @@ import { TypeWordGame } from "@/components/student/type-word-game";
 import { usePracticeClock } from "@/components/student/use-practice-clock";
 import { Button, buttonVariants } from "@/components/ui/button";
 import { Link, useRouter } from "@/i18n/navigation";
+import { limaDay } from "@/lib/answer-memory";
 import type { ClassClosing, ClassSettings, ClosingWord, LoadedBlock, StoredClass } from "@/lib/class-data";
 import { BLOCK_TITLE, blockMinutes, planMinutes, type ClassBlock, type ClassMinutes, type ClassPlan, type StartLevel } from "@/lib/class-plan";
 import { drainOutbox } from "@/lib/outbox";
@@ -49,8 +50,8 @@ export function ClassToday({ settings, open, plans, closing: earlier }: { settin
   const { touch, activeMs } = usePracticeClock(() => {});
   // Lo ya cargado por adelantado, por bloque.
   const ready = useRef(new Map<number, Promise<LoadedBlock | null>>());
-  // Bloques terminados que aún no llegan a la base: se mandan en orden y se reintentan en el siguiente.
-  const unsaved = useRef<{ from: number; ms: number }[]>([]);
+  // Tiempo y bloques terminados que aún no llegan a la base: se mandan en orden y se reintentan en el siguiente.
+  const unsaved = useRef<{ from: number; ms: number; done: boolean }[]>([]);
   const saving = useRef<Promise<boolean>>(Promise.resolve(true));
   const counted = useRef(0);
   // La última pantalla pedida: una respuesta que llega tarde no pisa a la de ahora.
@@ -63,12 +64,35 @@ export function ClassToday({ settings, open, plans, closing: earlier }: { settin
   const save = (id: string) =>
     (saving.current = saving.current.then(async () => {
       while (unsaved.current.length) {
-        const { from, ms } = unsaved.current[0];
-        if (!(await finishBlock(id, from, ms).catch(() => false))) return false;
+        const { from, ms, done } = unsaved.current[0];
+        if (!(await saveBlock(id, from, ms, done).catch(() => false))) return false;
         unsaved.current.shift();
       }
       return true;
     }));
+
+  /** Apunta lo trabajado desde la última vez en el bloque de ahora. */
+  const note = (done: boolean) => {
+    touch();
+    const total = activeMs();
+    if (done || total > counted.current) unsaved.current.push({ from: block, ms: total - counted.current, done });
+    counted.current = total;
+  };
+
+  // Si cambia de app o cierra a mitad de un bloque, esos minutos también cuentan.
+  const onHidden = useRef(() => {});
+  useEffect(() => {
+    onHidden.current = () => {
+      if (!stored || view !== "block") return;
+      note(false);
+      void save(stored.id);
+    };
+  });
+  useEffect(() => {
+    const listen = () => { if (document.visibilityState === "hidden") onHidden.current(); };
+    document.addEventListener("visibilitychange", listen);
+    return () => document.removeEventListener("visibilitychange", listen);
+  }, []);
 
   const fetchBlock = (id: string, i: number) => {
     const known = ready.current.get(i);
@@ -86,8 +110,8 @@ export function ClassToday({ settings, open, plans, closing: earlier }: { settin
     setFailed(false);
     setView("intro");
     // «Lo que falló» sale de las respuestas de hoy: primero tienen que haber llegado todas.
-    if (cls.plan.blocks[i].kind === "fallos") await drainOutbox();
-    const got = await fetchBlock(cls.id, i);
+    const complete = cls.plan.blocks[i].kind !== "fallos" || (await drainOutbox());
+    const got = complete ? await fetchBlock(cls.id, i) : null;
     if (wanted.current !== i) return;
     setMaterial(got);
     setFailed(!got);
@@ -98,8 +122,8 @@ export function ClassToday({ settings, open, plans, closing: earlier }: { settin
     setClosing(null);
     setFailed(false);
     setView("closing");
-    await drainOutbox();
-    const summary = (await save(cls.id)) ? await closeClass(cls.id).catch(() => null) : null;
+    const sent = await drainOutbox();
+    const summary = (await save(cls.id)) && sent ? await closeClass(cls.id).catch(() => null) : null;
     setClosing(summary);
     setFailed(!summary);
   };
@@ -114,10 +138,7 @@ export function ClassToday({ settings, open, plans, closing: earlier }: { settin
 
   const finish = () => {
     if (!stored) return;
-    touch();
-    const total = activeMs();
-    unsaved.current.push({ from: block, ms: total - counted.current });
-    counted.current = total;
+    note(true);
     ready.current.delete(block);
     if (block + 1 >= stored.plan.blocks.length) return void close(stored);
     void save(stored.id);
@@ -126,21 +147,35 @@ export function ClassToday({ settings, open, plans, closing: earlier }: { settin
 
   const leave = () => {
     wanted.current = -1;
+    if (stored && view === "block") {
+      note(false);
+      void save(stored.id);
+    }
     // Al volver, el bloque se pide de nuevo: lo ya repasado no se repite.
     ready.current.delete(block);
     setMaterial(null);
     setView("home");
   };
 
-  if (!settings.startLevel || changingLevel) return <StartLevelPicker current={settings.startLevel} onCancel={settings.startLevel ? () => setChangingLevel(false) : undefined} />;
+  const refresh = () => startRefresh(() => router.refresh());
+
+  if (!settings.startLevel || changingLevel) {
+    return <StartLevelPicker current={settings.startLevel} busy={refreshing} onPicked={() => { setChangingLevel(false); refresh(); }} onCancel={settings.startLevel ? () => setChangingLevel(false) : undefined} />;
+  }
 
   if (view === "closing") {
-    if (closing) return <Closing closing={closing} onAgain={() => { setStored(null); setView("home"); startRefresh(() => router.refresh()); }} />;
+    if (closing) return <Closing closing={closing} onAgain={() => { setStored(null); setView("home"); refresh(); }} />;
     return <Waiting failed={failed} text="Cerrando la clase…" onRetry={() => stored && void close(stored)} />;
   }
 
   if (view === "home" || !stored) {
-    if (stored) return <Resume stored={stored} block={block} onResume={() => void prepare(stored, block)} />;
+    if (stored) return <Resume stored={stored} block={block} onResume={() => {
+      // La página pudo quedarse abierta desde ayer: esa clase no se arrastra.
+      if (stored.day === limaDay(new Date().toISOString())) return void prepare(stored, block);
+      setStored(null);
+      setBlock(0);
+      refresh();
+    }} />;
     return (
       <Start
         settings={settings}
@@ -212,7 +247,7 @@ function Waiting({ failed, text, onRetry }: { failed: boolean; text: string; onR
   return (
     <Page>
       <div className="flex flex-1 flex-col items-center justify-center gap-4 py-16 text-center" aria-live="polite">
-        <p className="text-lg">{failed ? "No pude conectar. Lo que respondiste sigue guardado en este dispositivo." : text}</p>
+        <p className="text-lg">{failed ? "No pude conectar. Deja esta pantalla abierta e inténtalo otra vez para cerrar la clase." : text}</p>
         {failed && <Button size="lg" onClick={onRetry}>Intentar de nuevo</Button>}
       </div>
     </Page>
@@ -327,7 +362,7 @@ function Intro({ block, index, count, material, failed, onBegin, onSkip, onRetry
       </div>
       <div className="flex flex-1 flex-col justify-center gap-3 text-center">
         <h1 ref={heading} tabIndex={-1} className="font-display text-4xl font-semibold outline-none">{BLOCK_TITLE[block.kind]}</h1>
-        <p className="text-lg text-balance">{material?.kind === "empty" ? material.reason : block.why}</p>
+        <p className="text-lg text-balance">{material?.kind === "empty" ? material.reason : (material?.kind === "lesson" && material.why) || block.why}</p>
         {!empty && !failed && <p className="text-muted-foreground tabular-nums">{block.kind === "fallos" && !material ? "Mirando tus respuestas…" : `${n} ${unit(block, n)} · unos ${blockMinutes({ kind: block.kind, size: n })} min`}</p>}
         {failed && <p role="alert" className="text-destructive">No pude traer este bloque. Revisa tu conexión.</p>}
       </div>
@@ -392,8 +427,7 @@ const LEVELS: { level: StartLevel; sample: string; hint: string }[] = [
   { level: 3, sample: "搬家 比赛 参加 成绩 办法", hint: "Ya sé las 500 de HSK 1 y 2" },
 ];
 
-function StartLevelPicker({ current, onCancel }: { current: StartLevel | null; onCancel?: () => void }) {
-  const router = useRouter();
+function StartLevelPicker({ current, busy, onPicked, onCancel }: { current: StartLevel | null; busy: boolean; onPicked: () => void; onCancel?: () => void }) {
   const [saving, startTransition] = useTransition();
   const [failed, setFailed] = useState(false);
   const pick = (level: StartLevel) => {
@@ -401,7 +435,7 @@ function StartLevelPicker({ current, onCancel }: { current: StartLevel | null; o
     startTransition(async () => {
       const ok = await setStartLevel(level).catch(() => false);
       setFailed(!ok);
-      if (ok) router.refresh();
+      if (ok) onPicked();
     });
   };
   return (
@@ -413,7 +447,7 @@ function StartLevelPicker({ current, onCancel }: { current: StartLevel | null; o
       <ul className="flex flex-col gap-3">
         {LEVELS.map(({ level, sample, hint }) => (
           <li key={level}>
-            <button type="button" disabled={saving} aria-pressed={level === current} onClick={() => pick(level)} className={cn("flex w-full flex-col gap-1 rounded-xl border-2 bg-card px-4 py-4 text-left transition-colors hover:bg-muted disabled:opacity-60", level === current ? "border-primary" : "border-border", FOCUS)}>
+            <button type="button" disabled={saving || busy} aria-pressed={level === current} onClick={() => pick(level)} className={cn("flex w-full flex-col gap-1 rounded-xl border-2 bg-card px-4 py-4 text-left transition-colors hover:bg-muted disabled:opacity-60", level === current ? "border-primary" : "border-border", FOCUS)}>
               <span className="font-medium">HSK {level}</span>
               <span lang="zh-Hans" className="font-hanzi text-2xl">{sample}</span>
               <span className="text-sm text-muted-foreground">{hint}</span>

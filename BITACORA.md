@@ -2817,3 +2817,17 @@ Capturas: antes `bitacora-capturas/2026-12-27/01…06-gramatica-ia-{estructura,s
 - **Sin migración ni variables.** Producción, sin tocar.
 - **Probado.** `tsc` y `eslint` limpios; 380 unitarias (2 nuevas); `next build`. Con sesión contra `hanzi-dev` (`tests/scripts/tandas-hsk2.mjs`): los números de la base coinciden, tandas 1, 4 y 18, quien ya venía por el orden alfabético no repite, lo vencido va primero y los ejercicios abren. El alumno temporal se borró. **Sin probar:** celular real, Safari.
 - Capturas: (`bitacora-capturas/2026-12-27/`) `tandas2-primera-390-despues.png`. No hay «antes»: la ficha no cambia de aspecto, solo la palabra que toca.
+
+## 2026-12-27 — Piloto de «Clase de hoy» en `/lab/clase` (rama `clase-de-hoy`)
+
+- **Qué es.** El alumno dice desde qué nivel empieza y cuánto tiempo tiene (15, 30 o 60 min). Renshi arma la clase y la conduce: repaso, tanda nueva, ejercicios con esas palabras, gramática, una frase propia y, al final, lo que falló. Se puede salir y retomar el mismo día. Brief: `BRIEF-CLASE-DE-HOY.md`.
+- **Cómo decide.** Reglas en `src/lib/class-plan.ts`, sin IA. Con mucho repaso vencido, o menos de 60 % en las palabras nuevas de la clase anterior, trae media tanda; con el doble de repaso, ninguna.
+- **Ejercicios.** Son los de Practicar. `ClassFlow` hace que, dentro de una clase, avisen al terminar en vez de mostrar su resultado.
+- **Qué se guarda.** `student_classes`: día, minutos, plan, bloque y tiempo activo. `student_settings`: nivel y minutos. `student_answers.class_id`, solo si fue en una clase. El alumno no puede cambiar el plan ni el día por la API, y hay un tope de 10 clases al día. Entran en «Exportar»; `/privacidad` lo dice en los tres idiomas.
+- **Fallo encontrado en el recorrido.** Al terminar una clase larga podía salir «No pude conectar» sin motivo: se esperaban unos 5 s a que salieran las respuestas, y la cola tardaba más. Ahora espera mientras avance; se rinde tras unos 6 s sin que salga nada, o a los 45 s. Pruebas en `outbox.test.ts`.
+- **Fallo anterior, corregido de paso** (`student-card.tsx`): en Escribir con una sola palabra, «Lista» se llamaba a sí misma sin fin. Sigue en producción hasta que se integre esta rama.
+- **Límites.** Gramática solo en HSK 1, con contenido en borrador. HSK 3 aún sale en orden alfabético: no tiene tandas.
+- **Migraciones** `20261228010000` y `20261228020000`, aplicadas en `hanzi-dev` con respaldo previo. **Producción, sin tocar.**
+- **Probado.** `tsc` y `eslint` limpios; 423 unitarias; permisos de la base; `next build`. Con sesión contra `hanzi-dev` (`tests/scripts/clase-de-hoy.mjs`), clases enteras de 15, 30 y 60 min, estas últimas en oscuro: retomar tras recargar, segunda clase, cambio de nivel, plan ilegible y clase de ayer. Los alumnos temporales se borraron.
+- **Sin probar:** celular real, Safari, corte de red a mitad de una clase y «Tu frase» con la IA real dentro de la clase (el recorrido la salta). Tampoco si los minutos anunciados son realistas: eso lo dirá una clase de verdad.
+- Capturas: (`bitacora-capturas/2026-12-27/`, pantalla nueva: no hay «antes») `clase-nivel-390.png`, `clase-portada-390.png`, `clase-retomar-390.png`, `clase-bloque-gramatica-390.png`, `clase-bloque-frase-390.png`, `clase-intro-fallos-390.png`, `clase-cierre-390.png`, `clase-portada-60-390-oscuro.png`, `clase-bloque-escribir-60-390-oscuro.png`, `clase-cierre-60-390-oscuro.png`, `clase-cierre-15-390.png`.

@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 import level1 from "../../contenido/hsk3-level1.json" with { type: "json" };
 import batches1 from "../../contenido/tandas-hsk1.json" with { type: "json" };
-import { grammarPoint } from "../../src/lib/answer-memory.ts";
+import { grammarPoint, toAnswerRow } from "../../src/lib/answer-memory.ts";
 import { accuracyOnNew, buildPlan, CLASS_MINUTES, newWordsToday, parsePlan, pickGrammar, pickNewWords, planMinutes, sizeOf, unknownPieces, wordsToRetry, type ClassAnswer, type FreshWord, type PlanInput } from "../../src/lib/class-plan.ts";
 import type { Task } from "../../src/lib/free-correction.ts";
 import { questionsOf } from "../../src/lib/grammar-levels.ts";
@@ -123,6 +123,13 @@ test("los ejercicios por niveles suman al mismo punto que los de Gramática", ()
   for (const q of questions) assert.equal(grammarPoint(q.item.id), q.point.id);
   assert.equal(grammarPoint("xiang-yao-3"), "xiang-yao");
   assert.equal(grammarPoint("orden-tiempo"), "orden-tiempo");
+});
+
+test("fuera de una clase, la respuesta no nombra la columna nueva", () => {
+  const id = "00000000-0000-4000-8000-000000000001";
+  const row = (classId?: string) => toAnswerRow({ exercise: "escuchar", sessionId: id, senseId: id, hit: true, classId }, id, "2026-12-27T10:00:00Z", new Date("2026-12-27T10:00:01Z"));
+  assert.ok(row() && !("class_id" in (row() as object)));
+  assert.equal(row(id)?.class_id, id);
 });
 
 // ── Lo que falló ────────────────────────────────────────────────────────

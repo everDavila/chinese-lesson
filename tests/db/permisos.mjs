@@ -803,6 +803,13 @@ for (const fn of [`give_example_lesson('${T2}')`, `lesson_payload('00000000-0000
   await expectFail("NO un nivel que no existe", K1, `update student_settings set start_level = 4 where student_id = '${K1}' returning student_id`);
   await expectOk("terminada la primera, abre otra", K1, `update student_classes set finished_at = now() where id = '${id}' returning id`);
   await expectOk("segunda clase del día", K1, open);
+  for (let i = 0; i < 8; i++) {
+    await as(K1, `update student_classes set finished_at = now() where finished_at is null`);
+    await as(K1, open);
+  }
+  await as(K1, `update student_classes set finished_at = now() where finished_at is null`);
+  await expectFail("la undécima clase del día: rechazada", K1, open);
+  await expectOk("el tope es de cada alumno", K2, open);
 }
 
 // Corregir mi chino (20261227050000): techo y tope propios; liberar gasto exige el token del servidor.

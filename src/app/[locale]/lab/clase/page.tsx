@@ -48,5 +48,5 @@ async function Today() {
     settings.startLevel && !open ? planToday(settings.startLevel) : [],
     stored?.finished ? closingOf(stored) : null,
   ]);
-  return <ClassToday key={`${settings.startLevel}`} settings={settings} open={open} plans={plans} closing={closing} />;
+  return <ClassToday settings={settings} open={open} plans={plans} closing={closing} />;
 }

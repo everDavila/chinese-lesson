@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { createOutbox, MAX_TRIES, type Job, type JobStore } from "../../src/lib/outbox-core.ts";
+import { createOutbox, drain, MAX_TRIES, type Job, type JobStore } from "../../src/lib/outbox-core.ts";
 
 const memory = (): JobStore & { jobs: Map<string, Job> } => {
   const jobs = new Map<string, Job>();
@@ -69,4 +69,31 @@ test("dos vaciados a la vez comparten una sola vuelta (no se envía dos veces)",
   const [a, b] = await Promise.all([box.flush(), box.flush()]);
   assert.equal(calls, 1);
   assert.equal(a, b);
+});
+
+test("esperar la cola: mientras avance no se rinde, aunque tarde", async () => {
+  let left = 40;
+  let ticks = 0;
+  // Otra vuelta ya está enviando, una respuesta cada diez esperas (2 s de verdad).
+  const ok = await drain(async () => {}, async () => left, async () => void (++ticks % 10 === 0 && left--));
+  assert.equal(ok, false, "a los 45 s se rinde");
+  assert.ok(left < 20);
+  left = 15;
+  assert.equal(await drain(async () => {}, async () => left, async () => void (++ticks % 10 === 0 && left--)), true);
+});
+
+test("esperar la cola: lo que el servidor rechaza no agota sus intentos", async () => {
+  const store = memory();
+  const box = createOutbox(store, async () => false, clock);
+  await box.add("answer", {}, "r");
+  const ok = await drain(async () => void (await box.flush()), box.pending, async () => {});
+  assert.equal(ok, false);
+  assert.ok((store.jobs.get("r")?.tries ?? MAX_TRIES) < MAX_TRIES);
+});
+
+test("esperar la cola: lo que entra durante una vuelta sale en la siguiente", async () => {
+  const store = memory();
+  const box = createOutbox(store, async (j) => (j.id === "a" && (await box.add("answer", {}, "b")), true), clock);
+  await box.add("answer", {}, "a");
+  assert.equal(await drain(async () => void (await box.flush()), box.pending, async () => {}), true);
 });

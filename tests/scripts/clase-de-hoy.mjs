@@ -30,14 +30,15 @@ if (le) throw le;
 const senseOf = new Map(levels.map((r) => [r.words.hanzi, r.sense_id]));
 const hanziOf = new Map(levels.map((r) => [r.sense_id, r.words.hanzi]));
 
-const email = `clase-${Date.now()}@example.com`;
+const email = `clase-${crypto.randomUUID()}@example.com`;
 const password = crypto.randomUUID();
 const { data: created, error } = await db.auth.admin.createUser({ email, password, email_confirm: true, user_metadata: { display_name: "xuesheng" } });
 if (error) throw error;
 const student = created.user.id;
 const browser = await chromium.launch();
+let page;
 try {
-  const page = await (await browser.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, reducedMotion: "reduce", colorScheme: theme })).newPage();
+  page = await (await browser.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, reducedMotion: "reduce", colorScheme: theme })).newPage();
   page.setDefaultTimeout(25_000);
   page.on("pageerror", (e) => check("sin errores de página", false, e.message));
   const shot = async (name) => { await page.addStyleTag({ content: "nextjs-portal{display:none!important}" }); await page.screenshot({ path: path.join(dir, `clase-${name.replace(/390$/, suffix)}.png`) }); };
@@ -60,6 +61,7 @@ try {
   await page.getByRole("button", { name: /^HSK 1/ }).click();
   await page.getByRole("heading", { name: "Tu clase de hoy" }).waitFor();
   await page.getByText(`${minutes} min`, { exact: true }).click();
+  await page.waitForTimeout(400);
   await shot("portada-390");
   check("dice qué tanda toca", (await page.locator("main").innerText()).includes(today.titulo), await page.locator("main").innerText());
   await page.getByRole("button", { name: "Empezar la clase" }).click();
@@ -114,6 +116,18 @@ try {
       await btn("Empezar").click();
       await between.waitFor({ state: "detached" });
     }
+    if (kind === "escribir") {
+      // Salir con una tarjeta abierta y volver: «Lista» tiene que responder al primer toque.
+      const card = page.locator("main ul button").first();
+      await card.click();
+      await btn("Salir").click();
+      await page.getByRole("alertdialog").or(page.getByRole("dialog")).getByRole("button", { name: "Salir" }).click();
+      await btn("Seguir la clase").click();
+      await btn("Empezar").click();
+      await card.click();
+      await btn("Lista").click();
+      check("«Lista» responde al primer toque", await page.getByText("Las palabras que aprenderás en esta lección").waitFor({ timeout: 4000 }).then(() => true, () => false));
+    }
     if (kind === "escribir") { await btn("Seguir con la clase").click(); continue; }
     const t0 = Date.now();
     let steps = 0;
@@ -124,7 +138,10 @@ try {
     }
     console.log(`   ${kind}: ${steps} pasos, ${Math.round((Date.now() - t0) / 1000)} s`);
   }
-  await page.getByRole("heading", { name: "Clase terminada" }).waitFor();
+  // El recorrido responde mucho más rápido que una persona: deja una cola larga por enviar.
+  const t1 = Date.now();
+  await page.getByRole("heading", { name: "Clase terminada" }).waitFor({ timeout: 50_000 });
+  console.log(`   el cierre tardó ${((Date.now() - t1) / 1000).toFixed(1)} s`);
   await shot("cierre-390");
   console.log(`   ${(await page.locator("main").innerText()).split("\n").filter(Boolean).slice(0, 4).join(" / ")}`);
   check("pasó por todos los bloques en orden", seen.length === plan.blocks.length, seen);
@@ -135,6 +152,9 @@ try {
   const per = Object.fromEntries([...new Set(answers.map((a) => a.exercise))].map((e) => [e, answers.filter((a) => a.exercise === e).length]));
   check("todas las respuestas llevan la clase", answers.length > 8 && answers.every((a) => a.class_id === done.id), per);
   console.log(`   respuestas: ${JSON.stringify(per)}`);
+  const exercised = answers.filter((a) => a.exercise !== "elegir");
+  const firsts = new Map(exercised.map((a) => [`${a.exercise}:${a.sense_id ?? a.item}`, a]));
+  check("el cierre no cuenta «Lo que falló»", (await page.locator("main").innerText()).includes(` de ${firsts.size} a la primera`), firsts.size);
   const missed = new Set(answers.filter((a) => !a.hit && a.sense_id && !["elegir", "corregir"].includes(a.exercise)).map((a) => a.sense_id));
   const retried = answers.filter((a) => a.exercise === "elegir").map((a) => a.sense_id);
   check("«Lo que falló» pregunta solo lo fallado hoy", retried.length > 0 && retried.every((id) => missed.has(id)), { missed: missed.size, retried: retried.length });
@@ -149,6 +169,29 @@ try {
   check("la segunda clase ya no repite la tanda", minutes === 15 || !text.includes(today.titulo), text.slice(0, 200));
   await shot("otra-390");
 
+  // Cambiar de nivel deja en la portada con las palabras del nivel nuevo, y se puede volver.
+  await btn("Cambiar").click();
+  await page.getByRole("button", { name: /^HSK 2/ }).click();
+  check("al pasar a HSK 2 toca su primera tanda", await page.getByText(/Presentar a alguien/).waitFor().then(() => true, () => false));
+
+  // Una clase que se quedó con un plan ilegible no deja al alumno sin clase.
+  const { error: be } = await db.from("student_classes").insert({ student_id: student, minutes: 30, plan: { version: 99 } });
+  check("se siembra una clase ilegible", !be, be);
+  await page.reload();
+  await btn("Hacer otra clase").or(btn("Empezar la clase")).first().click();
+  if (await visible(btn("Empezar la clase"))) await btn("Empezar la clase").click();
+  await btn("Empezar").waitFor();
+  check("aun así puede empezar", (await stored()).plan.version === 1);
+  // La página que se quedó abierta desde ayer.
+  await btn("Salir").click();
+  await page.clock.setFixedTime(new Date(Date.now() + 86_400_000));
+  await btn("Empezar").click();
+  check("la clase de ayer no se retoma", await btn("Empezar la clase").or(page.getByText("Preparando tu clase…")).first().waitFor().then(() => true, () => false));
+
+  await page.goto(`${base}/estudiante?repaso=estas&palabras=${senseOf.get("读")}&ejercicio=escribir`);
+  await btn("Lista").click();
+  check("Escribir con una sola palabra: «Lista» abre la lista", await page.getByText("Las palabras que aprenderás en esta lección").waitFor({ timeout: 4000 }).then(() => true, () => false));
+
   // Los permisos de verdad, con la sesión del alumno y la clave pública.
   const own = createClient(url, process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY ?? process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY, { auth: { persistSession: false } });
   await own.auth.signInWithPassword({ email, password });
@@ -157,7 +200,14 @@ try {
   const past = await own.from("student_classes").insert({ day: "2020-01-01", minutes: 30, plan: {} });
   check("ni elegir el día", past.error?.code === "42501", past.error);
 } catch (e) {
-  check("el recorrido terminó", false, e.message.split("\n").slice(0, 3).join(" "));
+  const queue = await page.evaluate(() => new Promise((done) => {
+    const open = indexedDB.open("renshi");
+    open.onsuccess = () => { const all = open.result.transaction("outbox").objectStore("outbox").getAll(); all.onsuccess = () => done(all.result.map((j) => `${j.kind} ${j.tries ?? ""}`)); };
+    open.onerror = () => done(null);
+  })).catch(() => null);
+  const screen = await page.locator("main").innerText().catch(() => "");
+  const { data: row } = await db.from("student_classes").select("block, active_ms, finished_at").eq("student_id", student);
+  check("el recorrido terminó", false, { error: e.message.split("\n").slice(0, 3).join(" "), screen: screen.slice(0, 300), queue, row });
 } finally {
   await browser.close();
   const { error: gone } = await db.auth.admin.deleteUser(student);

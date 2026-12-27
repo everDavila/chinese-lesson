@@ -2,7 +2,7 @@ import "server-only";
 
 import { randomInt } from "node:crypto";
 import { limaDay } from "./answer-memory";
-import { accuracyOnNew, BLOCK_TITLE, buildPlan, CLASS_MINUTES, firstAnswers, HALF_BATCH, isClassMinutes, isStartLevel, parsePlan, pickGrammar, unknownPieces, wordsToRetry, type ClassAnswer, type ClassBlock, type ClassMinutes, type ClassPlan, type FreshWord, type StartLevel } from "./class-plan";
+import { accuracyOnNew, BLOCK_TITLE, buildPlan, CLASS_MINUTES, firstAnswers, HALF_BATCH, RETRY_EXERCISE, isClassMinutes, isStartLevel, parsePlan, pickGrammar, unknownPieces, wordsToRetry, type ClassAnswer, type ClassBlock, type ClassMinutes, type ClassPlan, type FreshWord, type StartLevel } from "./class-plan";
 import { buildClassTasks, levelWord, withSenses } from "./correction-data";
 import type { Task } from "./free-correction";
 import { questionsOf, type Question } from "./grammar-levels";
@@ -27,6 +27,7 @@ import { buildQuestionsFor as buildTypeQuestions, type TypeQuestion } from "./ty
 // Lo que «Clase de hoy» necesita de la base: los datos con los que se decide el plan, la clase guardada,
 // el material de cada bloque y el cierre. Las reglas están en class-plan.ts. RLS limita todo a lo propio.
 
+const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 const DAY = 24 * 3600_000;
 const WEEK = 7 * DAY;
 
@@ -64,13 +65,14 @@ export async function getClassSettings(): Promise<ClassSettings> {
   return { minutes: isClassMinutes(data?.class_minutes) ? data.class_minutes : 30, startLevel: isStartLevel(data?.start_level) ? data.start_level : null };
 }
 
-export type StoredClass = { id: string; plan: ClassPlan; block: number; activeMs: number; createdAt: string; finished: boolean };
-type ClassRow = { id: string; plan: unknown; block: number; active_ms: number; created_at: string; finished_at: string | null };
-const CLASS_COLUMNS = "id, plan, block, active_ms, created_at, finished_at";
+export type StoredClass = { id: string; /** El día de Lima en que empezó. */ day: string; plan: ClassPlan; block: number; activeMs: number; createdAt: string; finished: boolean };
+type ClassRow = { id: string; day: string; plan: unknown; block: number; active_ms: number; created_at: string; finished_at: string | null };
+const CLASS_COLUMNS = "id, day, plan, block, active_ms, created_at, finished_at";
 
 const toClass = (r: ClassRow | null): StoredClass | null => {
-  const plan = r && parsePlan(r.plan);
-  return r && plan ? { id: r.id, plan, block: r.block, activeMs: r.active_ms, createdAt: r.created_at, finished: r.finished_at !== null } : null;
+  const parsed = r && parsePlan(r.plan);
+  const plan = parsed && [...parsed.newSenses, ...parsed.blocks.flatMap((b) => b.senses ?? [])].every((id) => UUID.test(id)) ? parsed : null;
+  return r && plan ? { id: r.id, day: r.day, plan, block: r.block, activeMs: r.active_ms, createdAt: r.created_at, finished: r.finished_at !== null } : null;
 };
 
 /** La última clase de hoy, abierta o terminada. */
@@ -164,12 +166,12 @@ export type Gloss = { hanzi: string; pinyin: string; meaning: string };
 export type LoadedBlock =
   /** No quedó nada que hacer: `reason` se le dice al alumno. */
   | { kind: "empty"; reason: string }
-  | { kind: "lesson"; block: ClassBlock["kind"]; lesson: Lesson; seed: number; ask?: string[]; bookmarks: string[]; favorites: string[]; order?: OrderItem[]; sentences?: SentenceQuestion[]; typing?: TypeQuestion[] }
+  | { kind: "lesson"; block: ClassBlock["kind"]; lesson: Lesson; seed: number; ask?: string[]; /** Si al armarlo cambió el motivo que decía el plan. */ why?: string; bookmarks: string[]; favorites: string[]; order?: OrderItem[]; sentences?: SentenceQuestion[]; typing?: TypeQuestion[] }
   | { kind: "grammar"; questions: { question: Question; glosses: Gloss[] }[] }
   | { kind: "own"; tasks: Task[] };
 
 /** Qué palabras lleva el bloque en este momento: al retomar, sin las que ya se repasaron o conocieron. */
-async function sensesOf(stored: StoredClass, block: ClassBlock): Promise<{ senses: string[]; ask?: string[]; reason: string }> {
+async function sensesOf(stored: StoredClass, block: ClassBlock): Promise<{ senses: string[]; ask?: string[]; why?: string; reason: string }> {
   if (block.kind === "repaso" || block.kind === "nuevas") {
     const states = await skillStates("recognize");
     const since = Date.parse(stored.createdAt);
@@ -183,9 +185,11 @@ async function sensesOf(stored: StoredClass, block: ClassBlock): Promise<{ sense
     const [answers, struggles] = await Promise.all([answersOf(stored.id), getStruggles()]);
     const hard = (struggles?.struggles ?? []).flatMap((s) => (s.type === "grammar" ? [] : s.words.map((w) => w.senseId)));
     const ask = wordsToRetry(answers, hard, block.size);
+    const today = wordsToRetry(answers, [], block.size).length;
+    const why = today === 0 ? "Hoy no falló ninguna palabra: van las que más se te repiten." : today < ask.length ? "Lo que falló hoy, preguntado de otra forma, y lo que más se te repite." : undefined;
     // Las demás palabras de la clase solo dan las opciones falsas.
     const others = stored.plan.blocks.flatMap((b) => b.senses ?? []).filter((id) => !ask.includes(id));
-    return { senses: ask.length ? [...new Set([...ask, ...others])].slice(0, ask.length + 2 * HALF_BATCH) : [], ask, reason: "Todo salió a la primera: no hay nada que volver a preguntar." };
+    return { senses: ask.length ? [...new Set([...ask, ...others])].slice(0, ask.length + 2 * HALF_BATCH) : [], ask, why, reason: "Hoy no falló ninguna palabra en los ejercicios: no hay nada que volver a preguntar." };
   }
   return { senses: block.senses ?? [], reason: "" };
 }
@@ -210,13 +214,13 @@ export async function loadBlock(stored: StoredClass, index: number): Promise<Loa
     };
   }
 
-  const { senses, ask, reason } = await sensesOf(stored, block);
+  const { senses, ask, why, reason } = await sensesOf(stored, block);
   if (!senses.length) return none(reason);
   const [base, seen, bookmarks, favorites] = await Promise.all([getPracticeLesson(BLOCK_TITLE[block.kind], senses), getSeenWords().catch(() => new Set<string>()), getBookmarkIds(), getSentenceBookmarkIds()]);
   if (!base) return none();
   const lesson = fitSentences(base, seen);
   const seed = randomInt(2 ** 30);
-  const out = { kind: "lesson", block: block.kind, lesson, seed, ask, bookmarks, favorites } as const;
+  const out = { kind: "lesson", block: block.kind, lesson, seed, ask, why, bookmarks, favorites } as const;
   if (block.kind === "ordenar") {
     const order = orderItemsOf(lesson, await getLexicon(), ORDER_ADJUSTS);
     return order.length ? { ...out, order } : none();
@@ -254,7 +258,8 @@ export async function closingOf(stored: StoredClass): Promise<ClassClosing> {
   const supabase = await createClient();
   const endOfTomorrow = new Date(Date.parse(`${limaDay(new Date().toISOString())}T05:00:00Z`) + 2 * DAY).toISOString();
   const [answers, states] = await Promise.all([answersOf(stored.id), skillStates("recognize")]);
-  const first = firstAnswers(answers);
+  // «Lo que falló» es aparte: no cambia el resultado de los otros bloques.
+  const first = firstAnswers(answers).filter((a) => a.exercise !== RETRY_EXERCISE);
   const learned = stored.plan.newSenses.filter((id) => states.has(id));
   const missed = wordsToRetry(answers, [], 60);
   const ids = [...new Set([...learned, ...missed])];

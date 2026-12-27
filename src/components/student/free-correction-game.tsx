@@ -61,7 +61,10 @@ export function FreeCorrectionGame({ tasks, signedIn, more }: { tasks: Task[]; s
   const [tally, setTally] = useState({ right: 0, corrected: 0 });
   const [finished, setFinished] = useState(false);
   const sessionId = useRef<string | null>(null);
-  const classId = useClassFlow()?.classId;
+  const flow = useClassFlow();
+  const classId = flow?.classId;
+  // La IA no respondió: en la clase, «Saltar» deja el bloque entero y no frase por frase.
+  const [down, setDown] = useState(false);
 
   const task = tasks[index] as Task | undefined;
   if (!task) return <PracticeEmpty />;
@@ -109,6 +112,7 @@ export function FreeCorrectionGame({ tasks, signedIn, more }: { tasks: Task[]; s
     const r = await correctSentence(typed, task.map((w) => w.hanzi), intent).catch((): CorrectionResult => ({ kind: "unavailable" }));
     if (r.kind !== "verdict") {
       setPhase("write");
+      setDown(r.kind === "unavailable");
       setWarning(r.kind === "signin" ? "Tu sesión se cerró. Entra de nuevo para que la revise." : r.kind === "invalid" ? "No puedo revisar esa frase. Prueba con otra." : "No pude revisarla ahora. Tu frase sigue aquí: prueba de nuevo o salta a la siguiente.");
       return;
     }
@@ -184,7 +188,7 @@ export function FreeCorrectionGame({ tasks, signedIn, more }: { tasks: Task[]; s
             </div>
             {warning && <p role="alert" className="text-sm text-destructive">{warning}</p>}
             <div className="flex gap-2">
-              <Button type="button" variant="outline" size="lg" onClick={next} disabled={phase === "checking"}>Saltar</Button>
+              <Button type="button" variant="outline" size="lg" onClick={flow && down ? flow.finish : next} disabled={phase === "checking"}>{flow && down ? "Seguir con la clase" : "Saltar"}</Button>
               <Button type="submit" size="lg" className="flex-1" disabled={!typed.trim() || phase === "checking"}>{phase === "checking" ? "Leyendo tu frase…" : "Revisar"}</Button>
             </div>
             <p className="text-xs text-muted-foreground">
