@@ -136,6 +136,12 @@ carpeta sí permite pisarse archivos, dependencias y cambios de rama.
 
 ### Pendientes de tareas ya integradas
 
+**Tanda del 2026-12-27 (rama `pendientes-2026-12-27`, integrada a `master` en local, SIN push).**
+Lleva la migración `20261227020000_reportes_de_contenido.sql` (Reportar), aplicada solo en hanzi-dev.
+Antes de subir master: `npm run db:backup` → `npm run db:migrate` → push. Los audios de Xiaoxiao de las
+14 palabras y frases nuevas de «La última puerta» están sin generar (el comando está en su brief; escribe
+en producción). «Habla» y «Preguntar con IA»: brief y prototipo, sin GO para programar.
+
 Revisado el 2026-12-27 contra `origin/master`: estas ramas ya no tienen commits fuera de `master`,
 así que salen de la tabla. Lo que les faltaba sigue pendiente:
 
