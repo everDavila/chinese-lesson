@@ -31,11 +31,11 @@ type Entry = { item: OrderItem; mixed: OrderTile[] };
 const itemOf = (entry: Entry) => entry.item;
 const sentenceOf = (item: OrderItem) => item.tiles.map((t) => t.zh).join("") + item.tail;
 
-export function OrderGame({ items, lesson, signedIn = false }: { items: OrderItem[]; lesson: Lesson; signedIn?: boolean }) {
+export function OrderGame({ items, lesson, signedIn = false, seed = 0 }: { items: OrderItem[]; lesson: Lesson; signedIn?: boolean; seed?: number }) {
   const initial = useMemo<Entry[]>(() => {
-    const rng = seededRng(seedFrom(items.map((i) => i.id).join(",")));
+    const rng = seededRng(seedFrom(items.map((i) => i.id).join(",")) + seed);
     return items.map((item) => ({ item, mixed: scramble(item.tiles, rng) }));
-  }, [items]);
+  }, [items, seed]);
   const session = usePracticeSession({
     initial,
     card: itemOf,

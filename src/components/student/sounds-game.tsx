@@ -92,13 +92,13 @@ function SpeakButton({ label, onClick, small = false }: { label: string; onClick
   );
 }
 
-export function SoundsGame(props: { lesson: Lesson; signedIn?: boolean }) {
+export function SoundsGame(props: { lesson: Lesson; signedIn?: boolean; seed?: number }) {
   // Solo en la demo del laboratorio: empezar de nuevo, con otra baraja.
   const [round, setRound] = useState(0);
   return <SoundsRound key={round} {...props} round={round} onRestart={() => setRound(round + 1)} />;
 }
 
-function SoundsRound({ lesson, signedIn = false, round, onRestart }: { lesson: Lesson; signedIn?: boolean; round: number; onRestart: () => void }) {
+function SoundsRound({ lesson, signedIn = false, seed = 0, round, onRestart }: { lesson: Lesson; signedIn?: boolean; seed?: number; round: number; onRestart: () => void }) {
   const cards = useMemo<SoundCard[]>(
     () =>
       lesson.items.map((it, i) => {
@@ -113,7 +113,7 @@ function SoundsRound({ lesson, signedIn = false, round, onRestart }: { lesson: L
       }),
     [lesson],
   );
-  const initial = useMemo<SoundQuestion[]>(() => buildQuestions(cards, seededRng(seedFrom(cards.map((c) => c.id).join(",")) + round)), [cards, round]);
+  const initial = useMemo<SoundQuestion[]>(() => buildQuestions(cards, seededRng(seedFrom(cards.map((c) => c.id).join(",")) + seed + round)), [cards, seed, round]);
   const session = usePracticeSession({ initial, card: (q: SoundQuestion) => q.card, signedIn, reorder: (q) => ({ ...q, options: moveAnswer(q.options) }) });
   const [chosen, setChosen] = useState<SoundCard | null>(null);
   // Lo que elegiste en lugar de cada fallada, para el resultado.

@@ -1,3 +1,4 @@
+import { randomInt } from "node:crypto";
 import { Suspense } from "react";
 import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
@@ -182,23 +183,26 @@ async function Practice({
         )
       : [];
   const key = `${exercise}:${title}:${senseIds.join(",")}`;
+  // Semilla por visita: la misma práctica no pone la correcta siempre en el mismo sitio.
+  // Sale del servidor para que el render y la hidratación barajen igual.
+  const seed = randomInt(2 ** 30);
   return shell(
     exercise === "study" ? (
       <StudySheet key={key} lesson={lesson} signedIn bookmarked={bookmarks} />
     ) : exercise === "pair" ? (
-      <PairingGame key={key} lesson={lesson} signedIn />
+      <PairingGame key={key} seed={seed} lesson={lesson} signedIn />
     ) : exercise === "order" ? (
-      <OrderGame key={key} lesson={lesson} signedIn items={orderItems} />
+      <OrderGame key={key} seed={seed} lesson={lesson} signedIn items={orderItems} />
     ) : exercise === "pinyin" ? (
       <PinyinGame key={key} lesson={lesson} signedIn />
     ) : exercise === "sounds" ? (
-      <SoundsGame key={key} lesson={lesson} signedIn />
+      <SoundsGame key={key} seed={seed} lesson={lesson} signedIn />
     ) : exercise === "choose" ? (
-      <ChooseGame key={key} lesson={lesson} signedIn />
+      <ChooseGame key={key} seed={seed} lesson={lesson} signedIn />
     ) : exercise === "fill" ? (
-      <ClozeGame key={key} lesson={lesson} signedIn />
+      <ClozeGame key={key} seed={seed} lesson={lesson} signedIn />
     ) : exercise === "listen" ? (
-      <ListeningGame key={key} lesson={lesson} signedIn />
+      <ListeningGame key={key} seed={seed} lesson={lesson} signedIn />
     ) : exercise === "tones" ? (
       <TonePractice key={key} lesson={lesson} signedIn />
     ) : exercise === "card" ? (

@@ -23,14 +23,14 @@ import { ExampleSentence, pickExample } from "./practice/example-sentence";
 // Feedback: la respuesta se ve en el contenido (la correcta en verde, la tuya en rojo con
 // lo que de verdad es) y el audio en la tarjeta; el panel solo dice el resultado.
 
-export function ChooseGame({ lesson, signedIn = false }: { lesson: Lesson; signedIn?: boolean }) {
+export function ChooseGame({ lesson, signedIn = false, seed = 0 }: { lesson: Lesson; signedIn?: boolean; seed?: number }) {
   const initial = useMemo<ChooseQuestion[]>(() => {
     const cards: ChooseCard[] = lesson.items.map((it, i) => {
       const sense = it.word.senses[it.senseIndex];
       return { id: it.senseId ?? `n${i}`, hanzi: it.word.hanzi, pinyin: sense?.pinyin ?? "", meaning: sense?.meaning.es ?? "" };
     });
-    return buildQuestions(cards, seededRng(seedFrom(cards.map((c) => c.id).join(","))));
-  }, [lesson]);
+    return buildQuestions(cards, seededRng(seedFrom(cards.map((c) => c.id).join(",")) + seed));
+  }, [lesson, seed]);
   // La oración de cada palabra, para mostrarla al responder (regla: siempre en contexto).
   const examples = useMemo(() => new Map(lesson.items.map((it, i) => [it.senseId ?? `n${i}`, pickExample(it.word.senses[it.senseIndex]?.sentences)])), [lesson]);
   const session = usePracticeSession({ initial, card: (q: ChooseQuestion) => q.card, signedIn, reorder: (q) => ({ ...q, options: moveAnswer(q.options) }) });

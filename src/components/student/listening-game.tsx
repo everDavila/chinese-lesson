@@ -26,7 +26,7 @@ import { ExampleSentence, pickExample } from "./practice/example-sentence";
 // el botón grande sigue sirviendo para volver a oír. El panel solo dice el resultado.
 
 
-export function ListeningGame({ lesson, signedIn = false }: { lesson: Lesson; signedIn?: boolean }) {
+export function ListeningGame({ lesson, signedIn = false, seed = 0 }: { lesson: Lesson; signedIn?: boolean; seed?: number }) {
   const initial = useMemo<ListenQuestion[]>(() => {
     const cards: ListenCard[] = lesson.items.map((it, i) => ({
       id: it.senseId ?? `n${i}`,
@@ -34,8 +34,8 @@ export function ListeningGame({ lesson, signedIn = false }: { lesson: Lesson; si
       pinyin: it.word.senses[it.senseIndex]?.pinyin ?? "",
       meaning: it.word.senses[it.senseIndex]?.meaning.es ?? "",
     }));
-    return buildQuestions(cards, seededRng(seedFrom(cards.map((c) => c.id).join(","))));
-  }, [lesson]);
+    return buildQuestions(cards, seededRng(seedFrom(cards.map((c) => c.id).join(",")) + seed));
+  }, [lesson, seed]);
   // La oración de cada palabra, para mostrarla al responder (regla: siempre en contexto).
   const examples = useMemo(() => new Map(lesson.items.map((it, i) => [it.senseId ?? `n${i}`, pickExample(it.word.senses[it.senseIndex]?.sentences)])), [lesson]);
   const session = usePracticeSession({ initial, card: (q: ListenQuestion) => q.card, signedIn, reorder: (q) => ({ ...q, options: moveAnswer(q.options) }) });
