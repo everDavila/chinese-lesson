@@ -87,3 +87,30 @@ test("fallos y pista van a «Reforzar»; practicar errores repite solo lo pendie
   await expect(page.getByText("Recuperaste 3 de 3 practicando errores.")).toBeVisible();
   await expect(page.getByRole("button", { name: /Practicar errores/ })).toHaveCount(0);
 });
+
+test("tocar una palabra del resultado abre su ficha en contexto, sin salir de la lista", async ({ page }) => {
+  await open(page);
+  await playRounds(page, [5, 5, 5, 5], ["要"]);
+  await expect(title(page)).toBeVisible();
+  const sheet = page.getByRole("dialog");
+  const row = page.locator("main li button").filter({ hasText: "朋友" });
+  await row.click();
+  await expect(sheet.getByRole("region", { name: "Frase en contexto" })).toContainText("他是我的朋友。");
+  await sheet.getByRole("button", { name: "Cerrar la ficha" }).click();
+  await expect(sheet).toHaveCount(0);
+  await expect(row).toBeFocused();
+
+  // Se recorre en el orden de la lista: primero la que hay que reforzar. Sin oración, no hay hueco vacío.
+  await page.locator("main li button").first().click();
+  await expect(sheet.getByText("1 de 20")).toBeVisible();
+  await expect(sheet.getByText("要", { exact: true }).last()).toBeVisible();
+  await expect(sheet.getByRole("region", { name: "Frase en contexto" })).toHaveCount(0);
+  await sheet.getByRole("button", { name: "Anterior" }).click({ force: true });
+  await expect(sheet.getByText("1 de 20")).toBeVisible();
+  await sheet.getByRole("button", { name: "Siguiente" }).click();
+  await expect(sheet.getByText("2 de 20")).toBeVisible();
+  await page.keyboard.press("Escape");
+  await expect(sheet).toHaveCount(0);
+  await expect(page.getByText("19 de 20 a la primera")).toBeVisible();
+  await expect(page.getByRole("button", { name: "Practicar errores (1)" })).toBeVisible();
+});

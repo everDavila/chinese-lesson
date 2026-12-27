@@ -32,6 +32,7 @@ export function PairingGame({ lesson, signedIn = false }: { lesson: Lesson; sign
       })),
     [lesson],
   );
+  const items = useMemo(() => new Map(lesson.items.map((it, i) => [it.senseId ?? `n${i}`, it])), [lesson]);
   const rounds = useMemo(() => buildRounds(cards), [cards]);
   const practiced = useMemo(() => rounds.flat(), [rounds]);
   const seed = useMemo(() => seedFrom(cards.map((c) => c.id).join(",")), [cards]);
@@ -86,6 +87,7 @@ export function PairingGame({ lesson, signedIn = false }: { lesson: Lesson; sign
     return (
       <PairingResults
         cards={practiced}
+        items={items}
         weak={outcome.weak}
         pending={outcome.pending}
         reinforced={retries > 0}

@@ -2435,3 +2435,12 @@ parte feo dentro de una cápsula). Pendiente en `CardBack` (`dense`); sin tocar 
   - Mientras se lee el perfil (antes de saber si es alumno, docente o visita), sigue el `<main>` vacío. En desarrollo se nota; en producción son unos 100 ms. Un esqueleto ahí también lo vería quien entra a la portada sin cuenta.
   - Medir en producción después del despliegue.
 - Capturas: bitacora-capturas/2026-12-26/30-inicio-volviendo-antes.png y `-despues` (a los 150 ms); 32-inicio-saludo-visible-antes.png y `-despues`; 31-inicio-cargado-antes.png y `-despues` (y `-oscuro-`). «Antes» sale de producción y «después» del servidor local. Script: `scripts/capturas-inicio-por-partes.mjs`.
+
+
+## 2026-12-26 — Emparejar: cada palabra del resultado abre su ficha en contexto
+
+- **Por qué.** Ever: desde el resumen, cada palabra debería llevar a una tarjeta con sus oraciones.
+- **Cambio.** Las filas de «Palabras practicadas» son botones: abren una hoja con la ficha de «Estudiar» (`FichaEstudio`: oración con audio, más frases, cómo se forma, matices). Anterior y Siguiente recorren la lista en su orden, primero lo que hay que reforzar. Es una hoja y no otra página para no perder el resultado ni «Practicar errores». Solo consulta: no guarda nada. Pieza nueva `practice/word-sheet.tsx`, pensada para los demás ejercicios.
+- **Pendiente.** Llevarla al final de Elegir, Completar, Oír y Pinyin, cuando Ever la pruebe en Emparejar.
+- **Probado.** `tsc` y `eslint` limpios; 303 unitarias; `test:xiaomo` 71/71, con un recorrido nuevo (ficha con y sin oración, orden, cierre y foco). Visto a 390 px en claro y oscuro con datos reales y los envíos bloqueados. **Sin probar:** celular real.
+- Capturas: bitacora-capturas/2026-12-26/27-emparejar-resultado-filas (`-antes`, `-despues` y `-oscuro-`), 28-emparejar-ficha-despues.png y `-oscuro-despues`. Script: `scripts/capturas-emparejar-ficha.mjs`.
