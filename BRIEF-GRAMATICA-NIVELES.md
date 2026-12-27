@@ -33,7 +33,7 @@
 | Trampas | ninguna | 1, y se avisa («Sobra 1 ficha») | 2–3, sin decir cuántas («Algunas fichas sobran») |
 | Pinyin | visible en cada ficha | visible | oculto; mantener la ficha la hace sonar |
 | Regla | se muestra antes (chip con el punto) | se muestra | no se muestra |
-| Tipos | Ordena, Elige (2 opciones), Al revés | + Encuentra el error, Transforma | + Banco de palabras, Escribir |
+| Tipos | Ordena, Elige (2 opciones), Al revés, Traza la pieza | + Encuentra el error, Transforma, Escribe en español | + Banco de palabras |
 
 ## Tipos de ejercicio
 
@@ -52,7 +52,19 @@
    - La traducción escrita libre necesitaría IA para corregirse; queda fuera por ahora.
 6. **Banco de palabras** (HSK 3). Un texto corto con 3 huecos y un banco de 5 palabras; sobran 2.
    Ya estaba en `IDEAS-POR-CONTRASTAR.md` (línea 76).
-7. **Escribir** (el «Arma la frase» de hoy) queda como cierre de HSK 3, o como modo opcional.
+7. **Escribir, sin teclado pinyin.** Ever probó «Arma la frase» y escribir con el teclado pinyin
+   del celular es mala experiencia (hay que instalarlo; construir uno propio es mucho trabajo).
+   Se reemplaza por dos formas (decisión del 2026-12-27):
+   - **Escribe en español** (HSK 2+): ves la frase en chino y la escribes con tus palabras.
+     Se corrige primero contra varias traducciones guardadas (sin tildes, mayúsculas ni
+     puntuación); si no coincide, la IA juzga **una vez** y el veredicto queda guardado y revisable,
+     con el caché, techo y tope de gasto que ya existen en `/lab/gramatica`.
+   - **Traza la pieza** (HSK 1+): solo el carácter del punto de gramática (不, 没, 了, 吗…) en el
+     hueco, a mano, con el trazo de Escribir que ya tiene la app. Ni teclado ni IA.
+   - «Arma la frase» con pinyin sale de Practicar y queda solo en `/lab/gramatica` (no se borra).
+   - Alternativa anotada, si algún día hace falta escribir frases enteras en chino: un pinyin
+     **limitado a las fichas del ejercicio** (escribes «mei» y solo salen 没 y la trampa 每), sin
+     diccionario completo. Mucho menos trabajo que un teclado propio.
 
 ## Las trampas
 
@@ -80,7 +92,8 @@
 - **Órdenes alternativos:** cada frase guarda todas las respuestas válidas (el análisis de Ordenar
   encontró que ~9 % de las frases aceptan otro orden, p. ej. 今天我不舒服 / 我今天不舒服).
 - **Elige / Al revés / Encuentra el error / Banco:** respuesta cerrada.
-- El veredicto con IA sigue solo para la frase libre (tipo 7).
+- **Escribe en español:** traducciones guardadas primero; IA solo si no coincide, una vez, guardada.
+- **Traza la pieza:** corrección de trazos de Escribir.
 
 ## Formato del contenido (propuesta)
 
@@ -109,7 +122,7 @@ Un archivo por nivel, `contenido/gramatica/hsk-<n>.json`, con los puntos y sus e
 }
 ```
 
-- `type`: `ordena` | `elige` | `error` | `transforma` | `al-reves` | `banco` | `escribe`.
+- `type`: `ordena` | `elige` | `error` | `transforma` | `al-reves` | `banco` | `escribe-es` | `traza`.
 - Campos según el tipo: `options` (elige, al-reves), `wrongIndex` (error), `source` + `target`
   (transforma), `text` + `gaps` + `bank` (banco).
 - `status`: `draft` → `reviewed` (por la profesora o Ever). Al alumno solo llega `reviewed`;
@@ -141,13 +154,13 @@ Un archivo por nivel, `contenido/gramatica/hsk-<n>.json`, con los puntos y sus e
 ## Decisiones para Ever
 
 1. ¿La escalera de arriba (cantidad de trampas, cuándo se oculta el pinyin) está bien?
-2. ¿Al revés en español solo, o también en inglés desde el inicio?
+2. ¿Al revés (elegir y escribir) en español solo, o también en inglés desde el inicio?
 3. ¿El nivel lo elige el alumno, o sale de su HSK actual?
 4. ¿Quién revisa el contenido antes de que llegue al alumno: la profesora, Ever o ambos?
 5. ¿Empezamos por la tanda 2 (contenido de HSK 1) o por la 3 (código con el contenido actual)?
 
 ## Fuera de alcance
 
-- IA en tiempo real para estos tipos (todos son cerrados).
-- Traducción libre escrita.
+- IA en tiempo real para los tipos cerrados (solo Escribe en español la usa, y con caché).
+- Teclado pinyin propio.
 - Puntos, vidas o cronómetro: es práctica, no juego (`design/practicar/DIRECCION-VISUAL.md`).
