@@ -46,6 +46,25 @@ leyéndola en hanzi.
   el acierto. Se usan los dos, como ya hace `pronunciation.ts`.
 - En zh-CN, Azure no da una nota por consonante, así que no se promete corregir la consonante.
 
+## Medición del tono (2026-12-27)
+
+Dieciséis palabras de dos sílabas, dichas bien y con un tono cambiado a propósito, con voces de Azure.
+Scripts: `scripts/medir-habla-azure.mjs` y `scripts/medir-habla-curva.mjs`.
+
+| Método | Bien dichas aceptadas | Mal dichas atrapadas |
+|---|---|---|
+| Reconocimiento libre de Azure (2 voces) | 32 de 32 | 15 de 58 |
+| Curva de altura contra Xiaoxiao, referencia más cercana (4 voces) | 38 de 64 | 96 de 116 |
+
+- Azure completa la palabra por contexto: 电影 con el tono cambiado sale «电影». La nota con referencia tampoco
+  sirve: muchas mal dichas sacan 95 o más.
+- En Xiaoxiao, 16 de las 29 mal dichas se apartan con claridad de la buena (1,5 semitonos o más); Azure atrapó 6.
+  En otras (时间 y 中国 con una variante) el cambio es pequeño, así que el total exacto es orientativo.
+- La curva atrapa más, pero rechaza 26 de 64 bien dichas. Así no puede calificar.
+- Son voces sintéticas: falta medir con personas.
+
+**Consecuencia.** «Habla» no puede prometer «tu tono está bien». El bucle de arriba queda en pausa hasta que Ever decida.
+
 ## Hipótesis y cómo se miden
 
 - H1. El alumno termina la tanda sin abandonar por la fricción del micrófono. Se mide con el
@@ -81,6 +100,8 @@ pulgar).
 3. ¿«Oír mi voz» (guarda el audio en el navegador, nunca en el servidor) o solo «Probar
    otra vez»?
 4. ¿Entra en Practicar desde el principio, o primero como piloto en `/lab`?
+
+**Decididas por Ever (2026-12-27):** 1, fuera las de una sílaba por ahora; 2, tocar para empezar y tocar para terminar, con corte a los 6 s; 3, sí a «Oír mi voz», y se borra al pasar de palabra; 4, primero en `/lab`.
 
 ## Fuera de alcance
 

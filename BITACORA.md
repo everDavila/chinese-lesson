@@ -2772,3 +2772,11 @@ Capturas: antes `bitacora-capturas/2026-12-27/01…06-gramatica-ia-{estructura,s
 - **Sin probar:** celular real, Safari, y cuánto tarda la consulta nueva con un historial largo.
 - **Queda aparte `memoria-errores`:** lleva dos migraciones que van antes en producción. Al unirla, comprobar que un orden alternativo válido no se guarde como error.
 - Capturas: sin nuevas; valen las de las dos entradas anteriores.
+
+## 2026-12-27 — «Habla»: Azure no atrapa los tonos en palabras de dos sílabas
+
+- **Por qué.** GO de Ever para «Habla». Antes de las pantallas, medir si Azure aprueba una palabra con el tono mal dicho.
+- **Resultado.** De 58 audios con un tono cambiado, Azure dio por buenos 43 (74 %); los 32 bien dichos, todos aceptados. Comparar la curva de altura con la de Xiaoxiao atrapó 96 de 116, pero rechazó 26 de 64 bien dichos.
+- **Consecuencia.** No hay pantallas todavía: el ejercicio no puede calificar el tono y Ever decide el rumbo. Detalle en `BRIEF-HABLA.md`.
+- **Límite.** Voces sintéticas, no personas. Unos 133 s de audio enviados al reconocimiento, dentro de la cuota gratis.
+- Sin cambio visual. Scripts: `scripts/medir-habla-azure.mjs`, `scripts/medir-habla-curva.mjs`.
