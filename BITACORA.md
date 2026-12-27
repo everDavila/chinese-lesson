@@ -2762,3 +2762,13 @@ Capturas: antes `bitacora-capturas/2026-12-27/01…06-gramatica-ia-{estructura,s
 - **Costo:** una consulta más al abrir una práctica (las palabras ya vistas), en paralelo con las otras.
 - **Probado.** `tsc` y `eslint` limpios; 358 unitarias (10 nuevas); `next build`. Con sesión contra `hanzi-dev` (`tests/scripts/tandas-hsk1.mjs`): primera tanda, octava con siete ya vistas, vencidas primero y los ejercicios abren. El alumno temporal se borró. **Sin probar:** celular real, Safari, y cuánto tarda la consulta nueva con un historial largo.
 - Capturas: (`bitacora-capturas/2026-12-27/`) `tandas-primera-390-antes.png`, `tandas-primera-390-despues.png`, `tandas-ordenar-390-despues.png`.
+
+## 2026-12-27 — Integración de `ordenar-ordenes` y `tandas-que-combinan` a `master` (local)
+
+- **Qué entra.** Las dos entradas anteriores. Merges `495bb4c` y `57ee4a9`, con GO de Ever. Choques solo en esta bitácora y en `TRABAJO-EN-CURSO.md`: se conservan todas las entradas y filas. Sin migraciones ni variables nuevas.
+- **Probado sobre el resultado unido.** `tsc`; `eslint` de los archivos cambiados; 378 unitarias; `next build`; 29 visuales sin sesión; Xiaomo, 82 (dos solo en desarrollo, por el 404 de la analítica de Vercel). Las 300 palabras de HSK 1 están en las tandas, una vez cada una.
+- **Con sesión contra `hanzi-dev`.** `tandas-hsk1.mjs` entero (alumno temporal, borrado). En «Ordenar»: el orden alternativo vale (claro y oscuro), el original también, y uno malo se corrige contra el orden válido más cercano. «Frases» y «Teclear» siguen guardando 10 de 10; dejan avance de prueba en la cuenta de alumno de esa base.
+- **Por el código, sin probar el sonido:** si se falla y lo más cercano es un orden alternativo, «Era así» lee ese orden, que puede no tener audio de Xiaoxiao y sonar con la voz del navegador.
+- **Sin probar:** celular real, Safari, y cuánto tarda la consulta nueva con un historial largo.
+- **Queda aparte `memoria-errores`:** lleva dos migraciones que van antes en producción. Al unirla, comprobar que un orden alternativo válido no se guarde como error.
+- Capturas: sin nuevas; valen las de las dos entradas anteriores.
