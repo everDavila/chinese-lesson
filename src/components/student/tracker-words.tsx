@@ -119,7 +119,7 @@ export function TrackerWords({ words, view, backHref, exercise }: { words: Track
                   <span className="font-medium">
                     {w.pinyin}
                     {/* En el celular la etiqueta de la derecha se oculta: el estado se dice aquí, salvo «Por aprender», que es lo normal. */}
-                    {w.status !== "none" && <span className="ml-2 text-xs font-normal text-muted-foreground sm:hidden">{t(STATUS_KEY[w.status])}</span>}
+                    {w.status !== "none" && <span aria-hidden className="ml-2 text-xs font-normal text-muted-foreground sm:hidden">{t(STATUS_KEY[w.status])}</span>}
                   </span>
                   <span className="truncate text-sm text-muted-foreground">{w.meaning}</span>
                 </span>
