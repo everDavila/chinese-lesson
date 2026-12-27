@@ -2514,3 +2514,15 @@ parte feo dentro de una cápsula). Pendiente en `CardBack` (`dense`); sin tocar 
 **Pendiente:** la pantalla final de Escribir no usa estas pantallas y no lleva la fila.
 
 Capturas: `bitacora-capturas/2026-12-26/38-fin-{tarjetas,estudiar}-{390,1366}[-oscuro]-{antes,despues}.png`, `39-rastreador-menu-{390,1366}[-oscuro]-{antes,despues}.png` (scripts `capturas-fin-siguiente.mjs`, `capturas-rastreador-aprende.mjs`).
+
+## 2026-12-26 — «Sigue con estas palabras» también al terminar Escribir
+
+**Qué:** Escribir no tiene pantalla «¡Listo!»: en la última palabra solo desaparecía «Siguiente palabra». Ahora, al terminar la última palabra, la fila «Sigue con estas N palabras» aparece bajo las acciones (con valoración o sin ella) y también arriba del detalle de esa palabra si ya se valoró. Ofrece Tarjetas, Escuchar, Tonos, Emparejar, Completar, Pinyin, Elegir y «Habla · Muy pronto»; Escribir no se repite. Lecciones de una sola palabra no la muestran.
+
+**Por qué:** Ever pidió la fila también al terminar Escribir.
+
+**Archivos:** `src/components/student/student-card.tsx`, `scripts/capturas-fin-escribir.mjs` (usa `/es/lab/estudiante`, sin sesión, no guarda).
+
+**Pendiente:** «Ya la sé» en la última palabra vuelve a la lista sin la fila.
+
+Capturas: `bitacora-capturas/2026-12-26/40-fin-escribir-{390,1366}[-oscuro]-{antes,despues}.png`.
