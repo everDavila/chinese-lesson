@@ -26,7 +26,7 @@ import { ToneText } from "./tone-text";
 type Step = { at: "typing" } | { at: "picking"; picked: string[] } | { at: "checked"; gave: string; right: boolean; /** El pinyin estaba bien y fallaron los caracteres. */ almost: boolean };
 
 export function TypeWordGame({ lesson, questions, signedIn = false, more }: { lesson: Lesson; questions: readonly TypeQuestion[]; signedIn?: boolean; /** Para seguir al terminar; por defecto, «N palabras más». */ more?: React.ReactNode }) {
-  const session = usePracticeSession({ initial: questions, card: (q: TypeQuestion) => q.card, signedIn });
+  const session = usePracticeSession({ initial: questions, card: (q: TypeQuestion) => q.card, signedIn, exercise: "teclear" });
   const [typed, setTyped] = useState("");
   const [step, setStep] = useState<Step>({ at: "typing" });
   const picker = useRef<HTMLDivElement>(null);
@@ -46,7 +46,8 @@ export function TypeWordGame({ lesson, questions, signedIn = false, more }: { le
 
   const finish = (gave: string, right: boolean, almost = false) => {
     setStep({ at: "checked", gave, right, almost });
-    session.answer(right);
+    // Pinyin bien y caracteres mal, o la palabra equivocada en chino: es otra palabra; si no, son otras letras.
+    session.answer(right, { kind: almost || /\p{Script=Han}/u.test(gave) ? "word" : "syllable", chosen: gave, expected: almost ? card.hanzi : `${card.hanzi} ${card.pinyin}` });
   };
   // Pasa a la siguiente sílaba con algo que elegir, o corrige si ya no queda ninguna.
   const advance = (chosen: readonly string[]) => {

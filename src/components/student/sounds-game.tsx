@@ -3,6 +3,7 @@
 import { useMemo, useState, type CSSProperties, type ReactNode } from "react";
 import { Check, Volume2, X } from "lucide-react";
 import { Button, buttonVariants } from "@/components/ui/button";
+import { wrongOption } from "@/lib/answer-memory";
 import type { Lesson } from "@/lib/lesson-types";
 import { buildQuestions, hardestTonePair, markedParts, type SoundCard, type SoundQuestion } from "@/lib/sounds";
 import { seedFrom, seededRng } from "@/lib/pairing";
@@ -116,7 +117,7 @@ function SoundsRound({ lesson, signedIn = false, seed = 0, round, onRestart }: {
     [lesson],
   );
   const initial = useMemo<SoundQuestion[]>(() => buildQuestions(cards, seededRng(seedFrom(cards.map((c) => c.id).join(",")) + seed + round)), [cards, seed, round]);
-  const session = usePracticeSession({ initial, card: (q: SoundQuestion) => q.card, signedIn, reorder: (q) => ({ ...q, options: moveAnswer(q.options) }) });
+  const session = usePracticeSession({ initial, card: (q: SoundQuestion) => q.card, signedIn, exercise: "sonidos", reorder: (q) => ({ ...q, options: moveAnswer(q.options) }) });
   const [chosen, setChosen] = useState<SoundCard | null>(null);
   // Lo que elegiste en lugar de cada fallada, para el resultado.
   const [mixups, setMixups] = useState<ReadonlyMap<string, SoundCard>>(new Map());
@@ -168,7 +169,7 @@ function SoundsRound({ lesson, signedIn = false, seed = 0, round, onRestart }: {
     speakChinese(card.hanzi);
     const hit = option.id === card.id;
     if (!hit && !session.reinforcing) setMixups(new Map([...mixups, [card.id, option]]));
-    session.answer(hit);
+    session.answer(hit, wrongOption(card, option, true));
   };
 
   const next = () => {

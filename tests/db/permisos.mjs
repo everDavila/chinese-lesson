@@ -748,3 +748,26 @@ for (const fn of [`give_example_lesson('${T2}')`, `lesson_payload('00000000-0000
   try { await asAnon(`select content_reports_today()`); ok(false, "anon NO debía contar reportes"); }
   catch { ok(true, "anon NO llama a content_reports_today"); }
 }
+
+// Memoria de respuestas (student_answers): solo lo propio, sin editar ni borrar, y sin mover cifras.
+{
+  const ok = (cond, label) => { console.log(`${cond ? "✓" : "✗"} ${label}`); if (!cond) process.exitCode = 1; };
+  const M1 = "00000000-0000-0000-0000-000000000a71";
+  const M2 = "00000000-0000-0000-0000-000000000a72";
+  await run("alumnos de la memoria", `insert into auth.users (id, email) values ('${M1}', 'm1@x'), ('${M2}', 'm2@x');`);
+  const add = (extra = "") => `insert into student_answers (exercise, sense_id, hit${extra ? ", error_kind, chosen, expected" : ""}) values ('escuchar', '${S}', ${extra ? `false, '${extra}', 'a', 'b'` : "true"})`;
+  await expectOk("el alumno guarda un acierto (student_id lo pone la base)", M1, `${add()} returning id`);
+  await expectOk("el alumno guarda un fallo con su tipo", M1, `${add("tone")} returning id`);
+  await expectOk("Gramática guarda la consigna, sin palabra", M1, `insert into student_answers (exercise, item, hit, error_kind) values ('gramatica', 'mei-1', false, 'incorrect') returning id`);
+  await expectFail("NO a nombre de otro", M1, `insert into student_answers (student_id, exercise, sense_id, hit) values ('${M2}', 'escuchar', '${S}', true) returning id`);
+  await expectFail("un fallo sin tipo: rechazado", M1, `insert into student_answers (exercise, sense_id, hit) values ('escuchar', '${S}', false) returning id`);
+  await expectFail("un tipo de error inventado: rechazado", M1, `${add("raro")} returning id`);
+  await expectFail("sin palabra ni consigna: rechazado", M1, `insert into student_answers (exercise, hit) values ('escuchar', true) returning id`);
+  await expectOk("lee las suyas", M1, `select id from student_answers`);
+  await expectFail("otro alumno NO las ve", M2, `select id from student_answers`);
+  await expectFail("la docente NO las ve", T1, `select id from student_answers`);
+  await expectFail("no se editan", M1, `update student_answers set hit = true returning id`);
+  await expectFail("no se borran", M1, `delete from student_answers returning id`);
+  const home = (await as(M1, `select words_practiced, words_known, hard_count from student_home_stats()`)).rows[0];
+  ok(home.words_practiced === 0 && home.words_known === 0 && home.hard_count === 0, "la memoria no mueve las cifras del inicio");
+}

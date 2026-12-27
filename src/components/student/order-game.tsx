@@ -40,6 +40,7 @@ export function OrderGame({ items, lesson, signedIn = false, seed = 0 }: { items
     initial,
     card: itemOf,
     signedIn,
+    exercise: "ordenar",
     reorder: (e) => ({ ...e, mixed: rescramble(e.mixed, (tiles) => tiles.every((t, i) => t.id === i)) }),
   });
   const [placed, setPlaced] = useState<OrderTile[]>([]);
@@ -84,7 +85,7 @@ export function OrderGame({ items, lesson, signedIn = false, seed = 0 }: { items
     if (checked || placed.length !== item.tiles.length) return;
     const hit = isCorrect(placed, item.tiles, item.others);
     setVerdict(hit ? "right" : "wrong");
-    session.answer(hit);
+    session.answer(hit, { kind: "order", chosen: placed.map((p) => p.zh).join(" "), expected: item.tiles.map((p) => p.zh).join(" ") });
   };
   const next = () => {
     session.next();

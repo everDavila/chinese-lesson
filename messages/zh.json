@@ -1044,6 +1044,21 @@
     "pfDiagIntro": "哪些词让你吃力，以及各项技能的表现。根据你最近的练习计算。",
     "pfDiagWords": "难词",
     "pfDiagMistakes": "共 {n} 个错误",
+    "strugTitle": "你的难点",
+    "strugPair": "<a></a> 和 <b></b>",
+    "strugTones": "第 {a} 声和第 {b} 声",
+    "strugPairWhy": "你常把它们弄混。",
+    "strugPairToneWhy": "你常把它们弄混：只有声调不同。",
+    "strugTonesWhy": "标声调时你常把它们弄混。",
+    "strugGrammarWhy": "这个语法点你常出错。",
+    "strugWordWhy": "你在“{exercise}”里常答错。",
+    "strugPractice": "练习这个",
+    "strugPracticeGrammar": "练习语法",
+    "strugExit": "同一内容在不同的日子答错 3 次会出现在这里，连续答对 3 次后消失。",
+    "strugLearningTitle": "我还在了解你",
+    "strugLearningText": "同一内容在不同的日子答错 3 次后，会出现在这里。偶尔一天状态不好不算。",
+    "strugRecent": "最近答错的",
+    "strugAnswered": "你答的是 {answer}",
     "pfDiagEmpty": "还没有练习记录。练习一个词，诊断就会出现在这里。",
     "home": "首页",
     "profile": "我的",
@@ -1898,7 +1913,7 @@
     },
     "practice": {
       "title": "练习保存的内容",
-      "text": "你的答案、学习的词语、每个词的掌握情况、练习时长、收藏的内容和设置。用于显示你的进度并决定复习什么。如果你报告问题，会保存题目、你的答案、原因和你的评论，以便审核。这些数据都与你的账号关联，在账号存在期间保存。"
+      "text": "你的答案、学习的词语、每个词的掌握情况、你答错的地方、练习时长、收藏的内容和设置。用于显示你的进度并决定复习什么。如果你报告问题，会保存题目、你的答案、原因和你的评论，以便审核。这些数据都与你的账号关联，在账号存在期间保存。"
     },
     "classroom": {
       "title": "课堂上",

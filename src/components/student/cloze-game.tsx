@@ -1,6 +1,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
+import { wrongOption } from "@/lib/answer-memory";
 import type { Lesson } from "@/lib/lesson-types";
 import { buildQuestions, type ClozeCard, type ClozeQuestion } from "@/lib/cloze";
 import { seedFrom, seededRng } from "@/lib/pairing";
@@ -37,7 +38,7 @@ export function ClozeGame({ lesson, signedIn = false, seed = 0 }: { lesson: Less
     });
     return buildQuestions(cards, seededRng(seedFrom(cards.map((c) => c.id).join(",")) + seed));
   }, [lesson, seed]);
-  const session = usePracticeSession({ initial, card: (q: ClozeQuestion) => q.card, signedIn, reorder: (q) => ({ ...q, options: moveAnswer(q.options) }) });
+  const session = usePracticeSession({ initial, card: (q: ClozeQuestion) => q.card, signedIn, exercise: "completar", reorder: (q) => ({ ...q, options: moveAnswer(q.options) }) });
   const [chosen, setChosen] = useState<string | null>(null);
   const [showPinyin, setShowPinyin] = useState(false);
 
@@ -52,7 +53,7 @@ export function ClozeGame({ lesson, signedIn = false, seed = 0 }: { lesson: Less
   const pick = (option: ClozeCard) => {
     if (checked) return;
     setChosen(option.id);
-    session.answer(option.id === card.id);
+    session.answer(option.id === card.id, wrongOption(card, option));
   };
   const next = () => {
     session.next();

@@ -2,7 +2,7 @@
 
 import { useMemo, useRef, useState } from "react";
 import type { Lesson } from "@/lib/lesson-types";
-import { enqueueEvent, enqueueStudied } from "@/lib/outbox";
+import { enqueueAnswer, enqueueEvent, enqueueStudied } from "@/lib/outbox";
 import { buildReinforcement, buildRounds, seedFrom, seededRng, type PairCard } from "@/lib/pairing";
 import { PairingRounds } from "./pairing-rounds";
 import { itemsById, PracticeResults, REINFORCE_TITLE } from "./practice/practice-results";
@@ -52,6 +52,8 @@ export function PairingGame({ lesson, signedIn = false, seed: visit = 0 }: { les
     touch();
     if (!signedIn || card.id.startsWith("n")) return;
     sessionId.current ??= crypto.randomUUID();
+    // Con pista y sin fallos no se sabe si la conocía: no entra en la memoria.
+    if (mistakes > 0 || !hinted) enqueueAnswer({ exercise: "emparejar", sessionId: sessionId.current, senseId: card.id, hit: mistakes === 0, detail: { kind: "word" } });
     // Primero se guarda en el teléfono y se manda cuando hay red: jugar no espera al servidor.
     if (mistakes === 0) {
       enqueueStudied({ sessionId: sessionId.current, senseId: card.id, activeMs: activeMs(), recognized: !hinted });
