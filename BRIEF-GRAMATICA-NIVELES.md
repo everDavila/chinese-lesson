@@ -1,0 +1,153 @@
+# Brief: Gramática por niveles
+
+> Borrador del 2026-12-27, rama `gramatica-niveles`. Ever pidió analizar cómo mejorar los
+> ejercicios de gramática. Estado: **propuesta, sin GO para programar**.
+> Prototipo de vistas: lienzo privado «Gramática por niveles: prototipo de vistas» en claude.ai
+> (https://claude.ai/artifact/EkG2QPyqDwSeJw7bxCFv6f).
+
+## Qué pidió Ever
+
+- Dificultad que sube con el nivel: HSK 1 simple, HSK 2 un poco más, HSK 3 más todavía.
+- **Distractores:** al ordenar, no todas las fichas tienen que ir; alguna sobra.
+- Otros tipos de ejercicio de gramática.
+- Quizá **al revés**: del chino al español o al inglés.
+
+## Cómo está hoy
+
+- Gramática (`/estudiante?ejercicio=gramatica`) tiene **un solo tipo**, «Arma la frase»: consigna
+  en español y se escribe la frase entera en chino con el teclado pinyin (`grammar-game.tsx`,
+  `grammar-check.ts`).
+- Contenido: **12 puntos de HSK 1, 24 consignas**, en `contenido/gramatica-hsk1-piloto.json`.
+  Las consignas son `origin: ai`, `status: unreviewed`. **No hay HSK 2 ni HSK 3.**
+- No hay nivel por punto, ni fichas, ni distractores. La cabecera y el prompt de la IA tienen
+  «HSK 1» escrito a mano.
+- Ordenar (`order.ts`, `order-game.tsx`) existe, pero es de vocabulario: usa todas las piezas
+  y no tiene distractores. Gramática no lo usa.
+- La validación con IA (DeepSeek) está solo en `/lab/gramatica` y sirve para la frase libre.
+
+## La escalera
+
+| | HSK 1 | HSK 2 | HSK 3 |
+|---|---|---|---|
+| Fichas | 3–5, exactas | 4–7 | 5–8 |
+| Trampas | ninguna | 1, y se avisa («Sobra 1 ficha») | 2–3, sin decir cuántas («Algunas fichas sobran») |
+| Pinyin | visible en cada ficha | visible | oculto; mantener la ficha la hace sonar |
+| Regla | se muestra antes (chip con el punto) | se muestra | no se muestra |
+| Tipos | Ordena, Elige (2 opciones), Al revés | + Encuentra el error, Transforma | + Banco de palabras, Escribir |
+
+## Tipos de ejercicio
+
+1. **Ordena con gramática.** Fichas para tocar, como Ordenar, pero con frases hechas para un
+   punto de gramática. En HSK 2 y 3 lleva trampas.
+2. **Elige la pieza.** Frase con un hueco y de 2 a 4 opciones que solo difieren en el punto
+   (不/没, 了/过, 在/是, 的/得).
+3. **Encuentra el error.** Frase en fichas con una pieza mal o de más; se toca esa pieza.
+   Sale de los `avoid` que ya tiene el JSON.
+4. **Transforma.** Afirmativa → negativa (不/没), → pregunta (吗, V不V). Con fichas y una trampa
+   (un 吗 cuando ya hay V不V).
+5. **Al revés (chino → español o inglés).** Sin IA:
+   - **Elegir entre 3 traducciones** que solo cambian en el punto de gramática
+     (我吃了: «Comí» / «Como» / «Voy a comer»). Mide si se entiende el punto, no solo las palabras.
+   - Más adelante, **armar la traducción con fichas en español**, con una trampa.
+   - La traducción escrita libre necesitaría IA para corregirse; queda fuera por ahora.
+6. **Banco de palabras** (HSK 3). Un texto corto con 3 huecos y un banco de 5 palabras; sobran 2.
+   Ya estaba en `IDEAS-POR-CONTRASTAR.md` (línea 76).
+7. **Escribir** (el «Arma la frase» de hoy) queda como cierre de HSK 3, o como modo opcional.
+
+## Las trampas
+
+- **No se eligen al azar.** Cada punto trae sus propias trampas, y cada trampa trae su
+  explicación. Ejemplos:
+
+  | Punto | Trampa | Por qué no va |
+  |---|---|---|
+  | 没 + pasado | 不 | 不 es para hábitos o lo que no quieres; lo que no pasó se niega con 没 |
+  | 很 + adjetivo | 是 | con adjetivo no va 是 |
+  | V不V | 吗 | V不V ya pregunta |
+  | 把 | 被 | 被 es la pasiva, al revés que 把 |
+  | clasificador | 本 / 个 equivocado | cada sustantivo tiene el suyo |
+  | 想 / 要 | 会 | 会 es «saber hacer», no «querer» |
+
+- **Una trampa nunca puede formar otra frase correcta.** Si con la trampa también sale una frase
+  válida, se descarta esa trampa (o se acepta esa frase como respuesta).
+- Si el alumno usa una trampa, el «Por qué» explica **esa** trampa, no una regla general.
+
+## Corrección (sin IA al practicar)
+
+- **Ordena / Transforma:** correcto si las fichas colocadas, en orden, forman una de las
+  respuestas aceptadas. Las que sobran se quedan fuera. Hoy `isCorrect` exige usar todas: hay que
+  cambiar esa regla solo para gramática.
+- **Órdenes alternativos:** cada frase guarda todas las respuestas válidas (el análisis de Ordenar
+  encontró que ~9 % de las frases aceptan otro orden, p. ej. 今天我不舒服 / 我今天不舒服).
+- **Elige / Al revés / Encuentra el error / Banco:** respuesta cerrada.
+- El veredicto con IA sigue solo para la frase libre (tipo 7).
+
+## Formato del contenido (propuesta)
+
+Un archivo por nivel, `contenido/gramatica/hsk-<n>.json`, con los puntos y sus ejercicios:
+
+```json
+{
+  "id": "mei-pasado",
+  "level": 2,
+  "point": "否定副词“没（有）”",
+  "title": "没 niega lo que no pasó",
+  "explanation": "…",
+  "items": [
+    {
+      "id": "mei-pasado-ordena-1",
+      "type": "ordena",
+      "es": "Ayer no fui a trabajar.",
+      "en": "I didn't go to work yesterday.",
+      "pieces": ["昨天", "我", "没", "去", "上班"],
+      "answers": [["昨天", "我", "没", "去", "上班"], ["我", "昨天", "没", "去", "上班"]],
+      "traps": [{ "piece": "不", "why": "«ayer» ya pasó: lo que no pasó se niega con 没; 不 es para hábitos." }],
+      "why": "Lo que no pasó se niega con 没.",
+      "status": "draft"
+    }
+  ]
+}
+```
+
+- `type`: `ordena` | `elige` | `error` | `transforma` | `al-reves` | `banco` | `escribe`.
+- Campos según el tipo: `options` (elige, al-reves), `wrongIndex` (error), `source` + `target`
+  (transforma), `text` + `gaps` + `bank` (banco).
+- `status`: `draft` → `reviewed` (por la profesora o Ever). Al alumno solo llega `reviewed`;
+  en `/lab` se ve todo.
+- Las piezas se escriben a mano (no con el `segment` voraz, que parte mal 十个人, 再见…).
+- Se queda en JSON dentro del repo, como el piloto. Supabase solo si luego hace falta editar
+  desde el panel.
+
+## Contenido que falta
+
+- **Puntos:** el temario HSK 3.0 de Gushi (CC BY-SA 4.0) ya se usó para HSK 1; habría que traer
+  los de HSK 2 y 3 de la misma fuente, con la misma atribución.
+- **Ejercicios:** Claude los genera fuera de línea, una sola vez, con el vocabulario del nivel;
+  luego se revisan. Meta inicial sugerida: 4–6 ejercicios por punto, mezclando tipos.
+- Las 24 consignas actuales de HSK 1 se revisan y se pasan al formato nuevo.
+- Las explicaciones se alinean con el catálogo de reglas de Ordenar
+  (`reports/orden/BORRADOR-catalogo-orden.md`, en el checkout principal, sin commit).
+
+## Tandas propuestas
+
+1. **Prototipo + brief** (esto). Ever revisa y elige.
+2. **Formato + HSK 1:** pasar el piloto al formato nuevo y generar Ordena, Elige y Al revés de
+   los 12 puntos. Revisión.
+3. **Código, tipos de HSK 1:** fichas de gramática (reutilizando `order-game`), Elige y Al revés;
+   nivel en la cabecera y en el selector.
+4. **HSK 2:** puntos + trampas + Encuentra el error + Transforma.
+5. **HSK 3:** puntos + Banco de palabras + sin pinyin.
+
+## Decisiones para Ever
+
+1. ¿La escalera de arriba (cantidad de trampas, cuándo se oculta el pinyin) está bien?
+2. ¿Al revés en español solo, o también en inglés desde el inicio?
+3. ¿El nivel lo elige el alumno, o sale de su HSK actual?
+4. ¿Quién revisa el contenido antes de que llegue al alumno: la profesora, Ever o ambos?
+5. ¿Empezamos por la tanda 2 (contenido de HSK 1) o por la 3 (código con el contenido actual)?
+
+## Fuera de alcance
+
+- IA en tiempo real para estos tipos (todos son cerrados).
+- Traducción libre escrita.
+- Puntos, vidas o cronómetro: es práctica, no juego (`design/practicar/DIRECCION-VISUAL.md`).
