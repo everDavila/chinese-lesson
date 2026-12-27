@@ -1,12 +1,13 @@
 "use client";
 
-import { useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
+import { Suspense, useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
 import { Popover } from "@base-ui/react/popover";
 import { ArrowLeft, ArrowRight, ChevronUp, HelpCircle, RotateCcw, Settings, Volume2 } from "lucide-react";
 import { importLocalProgress, markKnown, recordPracticeEvent } from "@/actions/student";
 import { noteHomeChange } from "@/lib/home-freshness";
 import { CardBack } from "@/components/present/card-back";
 import { SentencePinyinToggle } from "./sentence-pinyin-toggle";
+import { NextExercises } from "./practice/next-exercises";
 import { HskBadge } from "./hsk-badge";
 import { BookmarkButton } from "./bookmark-button";
 import { useRatingLabel } from "./rating-labels";
@@ -305,6 +306,15 @@ export function StudentCard({ lesson: fullLesson, signedIn = false, bookmarked =
     );
   }
 
+  // Escribir no tiene pantalla final: al terminar la última palabra, la fila «Sigue con estas
+  // palabras» ocupa el lugar de «Siguiente palabra» (y va también en su detalle).
+  const isLast = index === count - 1 && count > 1;
+  const nextRow = (
+    <Suspense fallback={null}>
+      <NextExercises words={lesson.items.flatMap((it) => it.senseId ?? [])} current="escribir" className="mt-2" />
+    </Suspense>
+  );
+
   const segment =
     "flex min-h-11 min-w-0 flex-1 cursor-pointer items-center justify-center rounded-full px-2 py-1.5 text-center sm:flex-none sm:px-4 text-sm font-medium transition-colors has-checked:bg-primary has-checked:text-primary-foreground has-focus-visible:ring-2 has-focus-visible:ring-ring hover:bg-muted has-checked:hover:bg-primary";
 
@@ -481,6 +491,7 @@ export function StudentCard({ lesson: fullLesson, signedIn = false, bookmarked =
                     <Button variant="ghost" size="sm" onClick={restart}>Reiniciar</Button>
                     <Button variant="ghost" size="sm" onClick={() => setSide("back")}>Ver detalle sin valorar</Button>
                   </div>
+                  {isLast && nextRow}
                 </>
               ) : (
                 <>
@@ -492,6 +503,7 @@ export function StudentCard({ lesson: fullLesson, signedIn = false, bookmarked =
                     {index < count - 1 && <Button onClick={() => go(index + 1)}>Siguiente palabra</Button>}
                     <Button variant="link" onClick={() => setSide("back")}>Ver detalle</Button>
                   </div>
+                  {isLast && nextRow}
                 </>
               )}
             </div>
@@ -499,6 +511,7 @@ export function StudentCard({ lesson: fullLesson, signedIn = false, bookmarked =
         ) : (
           <div className="min-h-0 flex-1">
             <SentencePinyinToggle />
+            {isLast && progress[itemKey] && <div className="mx-auto max-w-2xl px-4 pt-4">{nextRow}</div>}
             <CardBack mascot dense collapseExamples key={itemKey} item={item} showPinyin={prefs.sentencePinyin} showTranslations lang="es" noteTerms={lesson.noteTerms} favoriteSentences={signedIn ? favoriteSentences : undefined} />
           </div>
         )}
