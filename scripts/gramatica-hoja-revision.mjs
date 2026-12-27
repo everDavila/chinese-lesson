@@ -1,15 +1,25 @@
-// Hoja de revisión de gramática HSK 1 en markdown: una tabla por punto (para Ever y la profesora).
-// Uso: node scripts/gramatica-hoja-revision.mjs <salida-dir>  → escribe puntos-1.md, puntos-2.md, puntos-3.md (4 puntos cada uno)
+// Hoja de revisión de gramática en markdown: una tabla por punto (para Ever y la profesora).
+// Uso: node scripts/gramatica-hoja-revision.mjs <salida-dir> [nivel]  → puntos-1.md, puntos-2.md… (4 puntos cada uno)
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
-const data = JSON.parse(readFileSync(join(root, "contenido/gramatica/hsk-1.json"), "utf8"));
+const level = process.argv[3] ?? "1";
+const data = JSON.parse(readFileSync(join(root, `contenido/gramatica/hsk-${level}.json`), "utf8"));
 const out = process.argv[2] ?? ".";
 mkdirSync(out, { recursive: true });
 
-const TYPE = { ordena: "Ordena", elige: "Elige", "al-reves": "Al revés", traza: "Traza" };
+const TYPE = { ordena: "Ordena", elige: "Elige", "al-reves": "Al revés", traza: "Traza", error: "Encuentra el error", transforma: "Transforma" };
+const trap = (it) => (it.trap ? ` Sobra: ${it.trap.piece} (${it.trap.pinyin}). ${it.trap.why}` : "");
+/** Frase con el error a la vista: la pieza cambiada o la que sobra, tachada en la hoja. */
+function wrongSentence(it) {
+  const e = it.error;
+  const p = [...it.pieces];
+  if (e.kind === "swap") p[e.index] = `~~${e.piece}~~`;
+  else p.splice(e.index, 0, `~~${e.piece}~~`);
+  return p.join("") + it.end;
+}
 const cell = (s) => String(s).replace(/\|/g, "\\|").replace(/\n/g, " ");
 const bold = (arr, i) => arr.map((x, k) => (k === i ? `**${x}**` : x));
 
@@ -18,14 +28,19 @@ function row(it) {
   const zh = bold(it.pieces, gap).join("") + it.end;
   const py = bold(it.pinyin, gap).join(" ").replace(/ ,/g, ",");
   let extra = "";
-  if (it.type === "ordena" && it.answers.length > 1) extra = `También vale: ${it.answers.slice(1).map((a) => a.join("")).join(" / ")}`;
+  const alt = (it.answers?.length ?? 0) > 1 ? `También vale: ${it.answers.slice(1).map((a) => a.join("")).join(" / ")}.` : "";
+  if (it.type === "ordena") extra = alt + trap(it);
+  if (it.type === "transforma")
+    extra = `${it.task}. Parte de: ${it.from.pieces.join("")}${it.from.end} (${it.from.es}). ${alt}${trap(it)}`;
+  if (it.type === "error") extra = `El alumno ve: ${wrongSentence(it)} — ${it.error.why}`;
   if (it.type === "elige") extra = `Opción mala: ${it.wrong.piece} (${it.wrong.pinyin}). ${it.wrong.why}`;
   if (it.type === "al-reves") extra = `Distractores: ${it.options.filter((o) => !o.ok).map((o) => `«${o.es}» (${o.why})`).join("; ")}`;
   if (it.type === "traza") extra = `Pista: ${it.hint}`;
   return `| ${TYPE[it.type]} | ${cell(zh)} | ${cell(py)} | ${cell(it.es)} | ${cell(it.why)} | ${cell(extra)} |`;
 }
 
-const chunks = [data.points.slice(0, 4), data.points.slice(4, 8), data.points.slice(8, 12)];
+const chunks = [];
+for (let i = 0; i < data.points.length; i += 4) chunks.push(data.points.slice(i, i + 4));
 chunks.forEach((pts, k) => {
   const md = pts
     .map((p, j) => {

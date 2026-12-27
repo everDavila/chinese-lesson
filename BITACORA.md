@@ -2772,3 +2772,29 @@ Capturas: antes `bitacora-capturas/2026-12-27/01…06-gramatica-ia-{estructura,s
 - **Sin probar:** celular real, Safari, y cuánto tarda la consulta nueva con un historial largo.
 - **Queda aparte `memoria-errores`:** lleva dos migraciones que van antes en producción. Al unirla, comprobar que un orden alternativo válido no se guarde como error.
 - Capturas: sin nuevas; valen las de las dos entradas anteriores.
+
+## 2026-12-27 — Gramática HSK 2: 288 ejercicios en borrador y hoja de revisión
+
+- **Por qué.** Tanda 4 del brief de gramática por niveles, solo el contenido. Ever eligió «Contenido de gramática HSK 2» y dio GO a los 24 puntos propuestos.
+- **Temario.** Los 48 puntos de HSK 2 se leyeron de la página pública de Gushi con el Chrome de Ever (las descargas automáticas dan 403). La lista está en `contenido/gramatica/hsk-2-temario.md`, con la fuente y la licencia CC BY-SA 4.0.
+- **Qué hay.** `contenido/gramatica/hsk-2.json`: 24 puntos × 12 ejercicios, todos `draft`. Los redactaron cuatro agentes en paralelo con una especificación común, y luego los uní y validé.
+  - Por punto: 3 Ordena con trampa, 2 Elige, 2 Al revés, 1 Traza, 2 Encuentra el error y 2 Transforma.
+  - Usa 157 de las 198 palabras nuevas de HSK 2 (79 %).
+  - **Sin revisión humana.**
+- **Validador.** `gramatica-validar.mjs` ahora sabe de niveles (`metadata.level`).
+  - Ordena lleva 4–7 fichas en HSK 2. La trampa debe ser palabra del nivel y no estar ya en la frase.
+  - Revisa los tipos nuevos `error` y `transforma`.
+  - Acepta vocabulario de HSK 1 y 2 y mide la cobertura sobre las palabras del nivel.
+  - HSK 1 sigue en 0 errores y 272/300.
+  - Prueba nueva: `tests/unit/grammar-hsk2-content.test.ts`.
+- **Hoja de revisión.** Documento de Claude «Gramática HSK 2 · hoja de revisión», https://claude.ai/artifact/PybB12gqGuKX6Gwpsy2NYL (privado).
+  - Trae cómo revisar, la cobertura, 11 grupos de dudas y una tabla por punto.
+  - Se armó como .docx desde el JSON y se importó (`gramatica-hoja-revision.mjs` sirve ahora para los dos niveles).
+- **Dudas principales.**
+  - Algunas trampas de 了/过 forman otra frase correcta si reemplazan a una ficha (穿过 en vez de 穿着).
+  - Trampas flojas en 兼语 y 存现.
+  - 虽然/因为 sin coma en Ordena, Error y Transforma.
+  - Errores poco realistas (进去教室去了).
+  - 他走进来了 sale dos veces.
+- **Probado.** Validador sin errores en los dos niveles. Pruebas de gramática: 6 de 6. Sin cambio visual en la app: no hay capturas.
+- **Pendiente.** Revisión de Ever y de la profesora. Después, el código de las trampas, de Encuentra el error y de Transforma en `/lab/gramatica-niveles`.
