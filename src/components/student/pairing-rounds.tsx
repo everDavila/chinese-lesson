@@ -22,8 +22,11 @@ import { ToneText } from "./tone-text";
 const ROUND_PAUSE_MS = 1500;
 const WRONG_MS = 700;
 
+// En pantalla ancha la ficha crece con el alto disponible: las cinco filas caben en un portátil de 768 px,
+// y siempre hay sitio para el pinyin que aparece al acertar, así que las filas no se mueven.
+const TALL = "sm:[@media(min-height:880px)]:text-4xl";
 const tile =
-  "relative flex min-h-[4.5rem] w-full items-center justify-center rounded-xl border-2 px-5 py-2 text-center transition-colors focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-ring/50";
+  "relative flex min-h-[4.5rem] sm:min-h-[clamp(4.25rem,9vh,5.75rem)] w-full items-center justify-center rounded-xl border-2 px-5 py-2 sm:py-1 text-center transition-colors focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-ring/50";
 
 type Message = { kind: "right" | "wrong"; text: React.ReactNode };
 
@@ -31,6 +34,7 @@ export function PairingRounds({
   rounds,
   seed,
   title,
+  heading,
   instruction,
   showPinyin,
   onShowPinyin,
@@ -39,8 +43,10 @@ export function PairingRounds({
 }: {
   rounds: readonly PairCard[][];
   seed: number;
-  /** Nombre de la práctica, para lectores de pantalla. */
+  /** Nombre de la práctica: se ve en pantalla ancha. */
   title: string;
+  /** Título del tablero: se ve en pantalla ancha; en el celular queda para lectores de pantalla. */
+  heading: string;
   instruction: string;
   showPinyin: boolean;
   onShowPinyin: (on: boolean) => void;
@@ -171,7 +177,7 @@ export function PairingRounds({
         className={cn(
           tile,
           color,
-          side === "left" ? "font-hanzi text-2xl" : "text-base",
+          side === "left" ? cn("font-hanzi text-2xl sm:text-3xl", TALL) : "text-base sm:text-lg",
           welded && side === "left" && "rounded-r-none border-r-0 after:absolute after:-top-0.5 after:-bottom-0.5 after:left-full after:w-3 after:border-y-2 after:border-rating-3/40 after:bg-rating-3/10",
           welded && side === "right" && "rounded-l-none border-l-0",
         )}
@@ -192,10 +198,10 @@ export function PairingRounds({
 
   return (
     <PracticeFrame>
-      <header ref={header} tabIndex={-1} aria-label={`Ronda ${roundIndex + 1} de ${rounds.length}`} className="flex scroll-mt-16 items-center gap-2 px-4 py-3 outline-none sm:px-6">
+      <header ref={header} tabIndex={-1} aria-label={`Ronda ${roundIndex + 1} de ${rounds.length}`} className="mx-auto flex w-full max-w-3xl scroll-mt-16 items-center gap-2 px-4 py-3 outline-none sm:gap-4 sm:px-6">
         <ExitButton answered={matched.size > 0} />
         <div className="flex min-w-0 flex-1 flex-col gap-1.5">
-          <p className="flex flex-wrap justify-between gap-x-2 text-xs tabular-nums">
+          <p className="flex flex-wrap justify-between gap-x-2 text-xs tabular-nums sm:text-sm">
             <span className="font-medium">Ronda {roundIndex + 1} de {rounds.length}</span>
             <span className="text-muted-foreground">{matched.size} de {total} palabras</span>
           </p>
@@ -211,8 +217,16 @@ export function PairingRounds({
         <PinyinToggle on={showPinyin} onChange={onShowPinyin} />
       </header>
       <div className="relative flex min-h-0 flex-1 flex-col">
-        <main className="mx-auto flex w-full max-w-2xl flex-1 flex-col gap-3 overflow-y-auto px-4 pb-4 sm:px-6">
-          <h1 className="text-sm text-muted-foreground"><span className="sr-only">{title}. </span>{instruction}</h1>
+        <main className="mx-auto flex w-full max-w-3xl flex-1 flex-col gap-3 overflow-y-auto px-4 pb-4 sm:px-6">
+          <div className="flex flex-col sm:pt-1">
+            <p className="hidden text-xs font-semibold tracking-[0.14em] text-gold uppercase sm:block">{title}</p>
+            <h1 className="sr-only sm:not-sr-only sm:font-display sm:text-3xl">{heading}</h1>
+            <p className="text-sm text-muted-foreground sm:text-base">{instruction}</p>
+          </div>
+          <div className="-mb-1 hidden grid-cols-2 gap-3 px-1 text-xs font-medium text-muted-foreground sm:grid" aria-hidden>
+            <span>Hanzi</span>
+            <span>Significado</span>
+          </div>
           {/* Fila a fila (no dos columnas sueltas): así cada hanzi y el significado de su fila
               miden lo mismo de alto, y el par acertado se suelda sin escalones. */}
           <div key={roundIndex} className="grid grid-cols-2 gap-3 motion-safe:animate-in motion-safe:fade-in">
@@ -231,7 +245,7 @@ export function PairingRounds({
           </p>
         </main>
         <PracticeActionBar>
-          <Button variant="outline" size="lg" className="flex-1" disabled={!pick || done} onClick={showHint}>Pista</Button>
+          <Button variant="outline" size="lg" className="flex-1 sm:mx-auto sm:max-w-60" disabled={!pick || done} onClick={showHint}>Pista</Button>
         </PracticeActionBar>
         {/* Ronda resuelta: tocar en cualquier parte no espera a que pase sola. */}
         {done && <button type="button" className="absolute inset-0 z-20 cursor-pointer" aria-label={lastRound ? "Ver el resultado" : "Siguiente ronda"} onClick={advance} />}
