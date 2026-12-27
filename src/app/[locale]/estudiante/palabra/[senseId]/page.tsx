@@ -42,7 +42,7 @@ async function Word({
   const sp = await searchParams;
   const from = Array.isArray(sp.volver) ? sp.volver[0] : sp.volver;
   // Solo se vuelve al rastreador: un destino cualquiera sería un redirect abierto.
-  const back = from && /^\/estudiante\/progreso(\?[\w=%&.-]*)?$/.test(from) ? from : "/estudiante/progreso";
+  const back = from && /^\/aprende\/hsk\/[1-7](\?[\w=%&.-]*)?$/.test(from) ? from : "/aprende/hsk/1";
   const [lesson, bookmarks, favoriteSentences, stars, removal] = await Promise.all([
     getPracticeLesson("Palabra", [senseId]),
     getBookmarkIds(),

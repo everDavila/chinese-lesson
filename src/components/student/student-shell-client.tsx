@@ -37,7 +37,7 @@ export function StudentShellClient({ name, dueCountPromise, children }: { name: 
   // Cuatro pestañas (el máximo cómodo en móvil son cinco). «Perfil» reúne lo que
   // antes colgaba del inicio: progreso, favoritas, datos. «Practicar» avisa con un
   // punto cuando hay repaso pendiente.
-  const inProfile = pathname.startsWith("/estudiante/perfil") || pathname.startsWith("/estudiante/progreso") || pathname.startsWith("/estudiante/frases");
+  const inProfile = pathname.startsWith("/estudiante/perfil") || pathname.startsWith("/estudiante/frases");
   const nav = [
     { href: "/" as const, label: t("home"), icon: Home, active: pathname === "/" },
     { href: "/aprende" as const, label: t("learn"), icon: BookOpen, active: pathname.startsWith("/aprende") },

@@ -17,6 +17,12 @@ const nextConfig: NextConfig = {
       { source: "/v/:code", destination: "/live/:code", permanent: false },
       { source: "/:locale(es|en|zh)/v", destination: "/:locale/live", permanent: false },
       { source: "/:locale(es|en|zh)/v/:code", destination: "/:locale/live/:code", permanent: false },
+      // El rastreador HSK se mudó de Perfil a Aprende: /estudiante/progreso?nivel=N → /aprende/hsk/N.
+      // Next pasa el resto de la consulta (vista, estado, q…) tal cual.
+      ...["", "/:locale(es|en|zh)"].flatMap((pre) => [
+        { source: `${pre}/estudiante/progreso`, has: [{ type: "query" as const, key: "nivel", value: "(?<nivel>[1-7])" }], destination: `${pre.replace(/\(.*\)/, "")}/aprende/hsk/:nivel`, permanent: false },
+        { source: `${pre}/estudiante/progreso`, destination: `${pre.replace(/\(.*\)/, "")}/aprende/hsk/1`, permanent: false },
+      ]),
     ];
   },
   // «Aprende» lee los capítulos de contenido/etimologia en tiempo de ejecución:

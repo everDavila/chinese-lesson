@@ -2502,3 +2502,15 @@ parte feo dentro de una cápsula). Pendiente en `CardBack` (`dense`); sin tocar 
 - **Cambio.** Buscador por hanzi, pinyin o significado, sin exigir tonos ni tildes («bai» encuentra bǎi, «dianhua» diànhuà); en el significado cuenta el comienzo de una palabra, para que «dian» no traiga «estudiante». Filtra en el servidor (`?q=`) antes de paginar, así que sirve en los niveles grandes; se actualiza a los 250 ms de dejar de escribir. «Seleccionar palabras» cambia el toque, que ya no abre la ficha sino que marca la palabra (en el mapa y en la lista), con «Elegir N más» hasta 60, lo que cabe en una práctica; una barra pegada abajo, sobre el menú en el celular, muestra «N elegidas · Cancelar · Practicar ahora», que abre las tarjetas (o la escritura, en esa pestaña) con justo esas.
 - **Probado.** `tsc` y `eslint` limpios; 308 unitarias (5 nuevas del buscador). En local contra producción, a 390 y 1366 px en claro y oscuro: «dian» deja 13 palabras; 4 elegidas en el mapa abren la práctica con esas 4 (solo cargada). **Sin probar:** celular real.
 - Capturas: bitacora-capturas/2026-12-26/37-rastreador-buscar, 37-rastreador-seleccion-mapa y 37-rastreador-seleccion-lista (`-390`, `-1366`, `-oscuro`). Sin «antes»: no existían. Script: `scripts/capturas-rastreador-seleccion.mjs`.
+
+## 2026-12-26 — El rastreador HSK se muda a Aprende y las prácticas terminan con «Sigue con estas palabras»
+
+**Qué:** el rastreador vive ahora en `/aprende/hsk/N` y el menú marca Aprende (antes marcaba Perfil al entrar desde Aprende). «Volver a Aprende» en vez de «Volver al inicio». Los enlaces viejos `/estudiante/progreso?nivel=N` redirigen (307, en `next.config.ts`) conservando vista, filtro y búsqueda. Al terminar Tarjetas, Estudiar, Emparejar y las prácticas con la pantalla común (Elegir, Completar, Oír, Pinyin, Ordenar, Tonos), una fila «Sigue con estas N palabras» lleva a otro ejercicio con las mismas palabras, sin repetir el que se acaba de hacer. Oír, Emparejar, Completar y Elegir solo salen con 4 palabras o más (probado: con 1 dicen «Faltan palabras»). «Habla · Muy pronto» va desactivado, para no olvidar construirlo.
+
+**Por qué:** Ever: «si estoy en aprender y le doy al HSK1 me lleva a mi perfil»; y quería elegir otro tipo de práctica con las palabras recién practicadas.
+
+**Archivos:** `src/app/[locale]/aprende/hsk/[nivel]/page.tsx` (movido desde `estudiante/progreso`), `next.config.ts`, `src/components/student/practice/next-exercises.tsx`, `practice-shell.tsx`, `study-sheet.tsx`, `study-card.tsx`, `pairing-results.tsx`, `student-shell-client.tsx`, enlaces en `student-learn.tsx`, `level-progress.tsx`, `profile-blocks.tsx`, vuelta desde la ficha en `estudiante/palabra/[senseId]/page.tsx`, textos en `messages/*.json`.
+
+**Pendiente:** la pantalla final de Escribir no usa estas pantallas y no lleva la fila.
+
+Capturas: `bitacora-capturas/2026-12-26/38-fin-{tarjetas,estudiar}-{390,1366}[-oscuro]-{antes,despues}.png`, `39-rastreador-menu-{390,1366}[-oscuro]-{antes,despues}.png` (scripts `capturas-fin-siguiente.mjs`, `capturas-rastreador-aprende.mjs`).

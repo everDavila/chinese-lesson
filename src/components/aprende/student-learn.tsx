@@ -148,7 +148,7 @@ async function LevelRow({ l }: { l: LevelProgress }) {
   const studied = studiedOf({ total: l.total, mastered: l.mastered, inProgress: l.inProgress });
   return (
     <li className="border-b border-border last:border-b-0">
-      <Link href={`/estudiante/progreso?nivel=${l.level}`} className={cn("flex min-h-16 items-center gap-4 px-4 py-3 transition-colors hover:bg-[color-mix(in_srgb,var(--a)_10%,transparent)]", focusRing)}>
+      <Link href={`/aprende/hsk/${l.level}`} className={cn("flex min-h-16 items-center gap-4 px-4 py-3 transition-colors hover:bg-[color-mix(in_srgb,var(--a)_10%,transparent)]", focusRing)}>
         <span className="min-w-16 shrink-0 font-display text-lg font-semibold whitespace-nowrap">{l.level === 7 ? tw("levelBand") : tw("levelName", { n: l.level })}</span>
         <span className="flex min-w-0 flex-1 flex-col gap-1.5">
           <span className="flex items-baseline justify-between gap-2 text-sm whitespace-nowrap text-muted-foreground tabular-nums">

@@ -8,6 +8,7 @@ import { cn } from "@/lib/utils";
 import { Suspense } from "react";
 import { ExitButton } from "../exit-button";
 import { MorePracticeLink } from "./more-practice-link";
+import { NextExercises } from "./next-exercises";
 
 // Carcasa común de los ejercicios de Practicar: cabecera con avance, cuerpo con
 // el enunciado y el aviso de reintento, pantalla final y pantalla de «faltan
@@ -167,6 +168,8 @@ export function PracticeFinished({
       <h1 className="text-3xl font-semibold">¡Listo!</h1>
       <p className="text-muted-foreground">{summary}</p>
       {children}
+      {/* Otro ejercicio con las mismas palabras; Tarjetas no, que ya tiene su botón abajo. */}
+      {words.length > 0 && <Suspense fallback={null}><NextExercises words={words} exclude={cardsHref ? ["tarjeta"] : []} /></Suspense>}
       <div className="flex flex-wrap justify-center gap-3">
         {primary === undefined ? (
           <Suspense fallback={null}><MorePracticeLink fallback={REVIEW_CARDS} /></Suspense>

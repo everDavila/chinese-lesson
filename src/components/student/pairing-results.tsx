@@ -10,6 +10,7 @@ import { displayMeaning, type PairCard } from "@/lib/pairing";
 import { cardsForWordsHref } from "@/lib/practice-pick";
 import { cn } from "@/lib/utils";
 import { MorePracticeLink } from "./practice/more-practice-link";
+import { NextExercises } from "./practice/next-exercises";
 import { PracticeActionBar, PracticeFrame, REVIEW_CARDS } from "./practice/practice-shell";
 import { WordSheet } from "./practice/word-sheet";
 import { ToneText } from "./tone-text";
@@ -75,6 +76,7 @@ export function PairingResults({
             ))}
           </ul>
         </section>
+        <Suspense fallback={null}><NextExercises words={cards.map((c) => c.id)} current="emparejar" exclude={cardsHref ? ["tarjeta"] : []} /></Suspense>
         <div className="flex flex-wrap justify-center gap-x-2">
           {cardsHref && <Link href={cardsHref} className={cn(buttonVariants({ variant: "ghost" }))}>Repasar estas {cards.length} con tarjetas</Link>}
           <Link href="/estudiante" className={cn(buttonVariants({ variant: "ghost" }))}>Elegir otra práctica</Link>
