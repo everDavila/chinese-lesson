@@ -19,7 +19,8 @@ import { ToneText } from "./tone-text";
 // primera, las palabras (primero las que hay que reforzar) y qué hacer después, con los
 // botones fijos abajo. Tras «Practicar errores» se vuelve aquí: el resultado original no
 // cambia, solo se dice cuántas se recuperaron. Tocar una palabra abre su ficha, con la
-// oración en contexto.
+// oración en contexto. Desde `md` la cabecera va en horizontal, las palabras en dos columnas
+// (se leen por filas: las que hay que reforzar siguen arriba) y los botones en una fila.
 
 export function PairingResults({
   cards,
@@ -47,19 +48,21 @@ export function PairingResults({
   const cardsHref = cardsForWordsHref(cards.map((c) => c.id));
   return (
     <PracticeFrame>
-      <main className="mx-auto flex w-full max-w-2xl flex-1 flex-col gap-6 px-4 py-6 sm:px-6">
-        <div className="flex flex-col items-center gap-2 text-center">
+      <main className="mx-auto flex w-full max-w-2xl flex-1 flex-col gap-6 px-4 py-6 sm:px-6 md:max-w-4xl">
+        <div className="flex flex-col items-center gap-2 text-center md:flex-row md:gap-5 md:text-left">
           <XiaomoMoment event="practice.complete" size={96} collapse />
-          <h1 ref={headingRef} tabIndex={-1} className="scroll-mt-16 text-2xl font-semibold outline-none">¡Práctica completada!</h1>
+          <div className="flex flex-col gap-2 md:gap-1">
+          <h1 ref={headingRef} tabIndex={-1} className="scroll-mt-16 text-2xl font-semibold outline-none md:font-display md:text-3xl">¡Práctica completada!</h1>
           <p className="text-lg">{cards.length - weak.size} de {cards.length} a la primera</p>
           {reinforced && <p className="text-sm text-muted-foreground">Recuperaste {weak.size - pending.size} de {weak.size} practicando errores.</p>}
+          </div>
         </div>
         <section className="flex flex-col">
           <h2 className="border-b border-border pb-2 font-medium">Palabras practicadas</h2>
-          <ul>
+          <ul className="md:grid md:grid-cols-2 md:gap-x-10">
             {rows.map((c, i) => (
               <li key={c.id} className="border-b border-border">
-                <button type="button" aria-haspopup="dialog" onClick={() => setOpen(i)} className="flex w-full cursor-pointer items-center gap-3 rounded-lg py-3 text-left transition-colors hover:bg-muted focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none">
+                <button type="button" aria-haspopup="dialog" onClick={() => setOpen(i)} className="flex h-full w-full cursor-pointer items-center gap-3 rounded-lg py-3 text-left transition-colors hover:bg-muted focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none">
                   <span lang="zh-Hans" className="min-w-12 shrink-0 text-center font-hanzi text-2xl">{c.hanzi}</span>
                   <span className="flex min-w-0 flex-1 flex-col wrap-break-word">
                     {c.pinyin && <ToneText pinyin={c.pinyin} colored className="text-sm font-medium" />}
@@ -76,14 +79,14 @@ export function PairingResults({
             ))}
           </ul>
         </section>
-        <Suspense fallback={null}><NextExercises words={cards.map((c) => c.id)} current="emparejar" exclude={cardsHref ? ["tarjeta"] : []} /></Suspense>
+        <Suspense fallback={null}><NextExercises words={cards.map((c) => c.id)} current="emparejar" className="md:text-center" exclude={cardsHref ? ["tarjeta"] : []} /></Suspense>
         <div className="flex flex-wrap justify-center gap-x-2">
           {cardsHref && <Link href={cardsHref} className={cn(buttonVariants({ variant: "ghost" }))}>Repasar estas {cards.length} con tarjetas</Link>}
           <Link href="/estudiante" className={cn(buttonVariants({ variant: "ghost" }))}>Elegir otra práctica</Link>
         </div>
       </main>
       <WordSheet items={rows.flatMap((c) => items.get(c.id) ?? [])} index={open} onIndexChange={setOpen} />
-      <PracticeActionBar className="max-w-2xl flex-col items-stretch">
+      <PracticeActionBar className="max-w-2xl flex-col items-stretch md:max-w-4xl md:flex-row md:justify-center md:*:w-72">
         {pending.size > 0 && <Button size="lg" onClick={onReinforce}>Practicar errores ({pending.size})</Button>}
         <Suspense fallback={null}>
           <MorePracticeLink fallback={REVIEW_CARDS} size="lg" variant={pending.size > 0 ? "outline" : "default"} />

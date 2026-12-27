@@ -114,3 +114,19 @@ test("tocar una palabra del resultado abre su ficha en contexto, sin salir de la
   await expect(page.getByText("19 de 20 a la primera")).toBeVisible();
   await expect(page.getByRole("button", { name: "Practicar errores (1)" })).toBeVisible();
 });
+
+test("en pantallas anchas el resultado va en dos columnas y los botones en una fila", async ({ page }) => {
+  await page.setViewportSize({ width: 1366, height: 768 });
+  await open(page);
+  await playRounds(page, [5, 5, 5, 5], ["要", "这"]);
+  await expect(title(page)).toBeFocused();
+  const top = async (l: ReturnType<Page["locator"]>) => Math.round((await l.boundingBox())!.y);
+  const rows = page.locator("main li button");
+  // Las que hay que reforzar quedan juntas en la primera fila.
+  await expect(rows.nth(0)).toContainText("Reforzar");
+  await expect(rows.nth(1)).toContainText("Reforzar");
+  expect(await top(rows.nth(1))).toBe(await top(rows.nth(0)));
+  expect(await top(rows.nth(2))).toBeGreaterThan(await top(rows.nth(0)));
+  expect(Math.abs((await top(page.getByRole("button", { name: "Practicar errores (2)" }))) - (await top(page.getByRole("link", { name: "20 palabras más" }))))).toBeLessThanOrEqual(1);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth > innerWidth)).toBe(false);
+});

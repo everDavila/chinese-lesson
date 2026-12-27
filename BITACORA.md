@@ -2527,6 +2527,14 @@ Capturas: `bitacora-capturas/2026-12-26/38-fin-{tarjetas,estudiar}-{390,1366}[-o
 
 Capturas: `bitacora-capturas/2026-12-26/40-fin-escribir-{390,1366}[-oscuro]-{antes,despues}.png`.
 
+## 2026-12-26 — Emparejar: el resultado también aprovecha las pantallas anchas
+
+- **Por qué.** Ever pidió mejorar el resultado en ancho, después del tablero. Era la columna del celular en medio de la pantalla: 1 899 px de alto y 7 palabras a la vista a 1440×900.
+- **Cambio** (`src/components/student/pairing-results.tsx`, solo desde 768 px). Xiaomo a la izquierda del título y del «17 de 20 a la primera»; título con `font-display`, como el tablero; palabras en dos columnas que se leen por filas, así las de «Reforzar» siguen arriba; botones en una fila. Mismo ancho que la cabecera del sitio. En el celular no cambia nada.
+- **Medido** (banco, 20 palabras). Alto de página: de 1 899 a 1 149 px. Palabras a la vista: de 7 a 16 (1440×900), de 5 a 12 (1366×768) y de 8 a 20 (820×1000). A 390 px, igual que antes.
+- **Probado.** `tsc` y `eslint` limpios; 308 unitarias; `test:xiaomo` 77/77 (una nueva del diseño ancho). Práctica real de HSK 1 a 1366 px con la sesión de prueba, sin guardar nada: «Sigue con estas palabras» queda bien. **Sin probar:** el texto «Recuperaste N de M» visto en ancho; tableta real.
+- Capturas: `bitacora-capturas/2026-12-26/43-emparejar-resultado-{1440,1366-oscuro,820-oscuro,390-oscuro}[-final]-{antes,despues}.png` y `43-emparejar-resultado-sin-errores-1440-oscuro[-final]-{antes,despues}.png`. Script: `scripts/capturas-emparejar-resultado.mjs` (con `node --experimental-strip-types`).
+
 ## 2026-12-27 — Gramática con IA: piloto en /lab/gramatica (DeepSeek, caché compartido y revisión del equipo)
 
 **Qué:** en el piloto «Gramática: arma la frase», cuando la frase no coincide con las respuestas base (ni es un error típico escrito), la revisa DeepSeek (`deepseek-flash`, sin razonamiento, temperatura 0). El patrón lo sigue decidiendo el código (`checkSentence`); la IA solo dice si es chino correcto y si dice lo pedido. Cuatro veredictos: «¡Bien! Otra forma correcta», «Bien dicho, pero usa 想», «Casi: cambia el sentido» y «Revisa esto» (con la forma sugerida). Si la IA no responde tras un reintento: «No pude revisarla ahora» + Reintentar y la respuesta modelo, sin inventar veredicto. Sin sesión: «Inicia sesión para que la IA revise tu frase». Con letras o cifras no va a la IA. Cada veredicto se guarda en un caché compartido: la misma frase para la misma consigna se paga una sola vez, para todos. «¿No estás de acuerdo?» la marca para el equipo. Nueva lista `/lab/gramatica/revision` (docente, revisor, admin): confirmar, corregir o borrar; la corrección vale para todos al instante. En «Proyectar en clase» se pega una respuesta del chat y se revisa con todos. Aviso visible en la página: «Revisión con IA: piloto en prueba», con DeepSeek, China y «No escribas datos personales».
