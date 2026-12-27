@@ -696,3 +696,55 @@ for (const fn of [`give_example_lesson('${T2}')`, `lesson_payload('00000000-0000
   await as(T1, `select grammar_ai_delete(${vid})`);
   ok((await db.query(`select count(*) from grammar_ai_verdicts where id = ${vid}`)).rows[0].count == 0, "la docente borra una frase guardada");
 }
+
+// ── Reportes de contenido (20261227020000) ──────────────────────────────
+{
+  console.log("\n— Reportes de contenido (20261227020000) —");
+  const ok = (cond, label, extra = "") => {
+    console.log(`${cond ? "✓" : "✗"} ${label}${extra ? " " + extra : ""}`);
+    if (!cond) process.exitCode = 1;
+  };
+  const R1 = "00000000-0000-0000-0000-000000000ee1"; // alumno
+  const R2 = "00000000-0000-0000-0000-000000000ee2"; // otro alumno
+  await db.exec(`insert into auth.users (id, email) values ('${R1}', 'r1@x'), ('${R2}', 'r2@x')`);
+  const report = (comment = "") => `insert into content_reports (exercise, item_id, question, expected, answer, correct, reason, comment)
+    values ('elegir', '${S}', '¿Qué significa? 测试词', 'prueba', 'casa', false, 'wrong_answer', '${comment}')`;
+
+  await expectOk("el alumno manda un reporte (user_id lo pone la base)", R1, report("creo que es otra"));
+  ok((await db.query(`select user_id from content_reports`)).rows[0]?.user_id === R1, "el reporte queda a su nombre");
+  await expectFail("el alumno NO manda un reporte a nombre de otro", R1,
+    `insert into content_reports (user_id, exercise, item_id, question, correct, reason) values ('${R2}', 'oir', 'x', 'q', true, 'other')`);
+  await expectFail("motivo fuera de la lista: rechazado", R1,
+    `insert into content_reports (exercise, item_id, question, correct, reason) values ('oir', 'x', 'q', true, 'spam')`);
+  await expectFail("comentario de más de 500: rechazado", R1, report("a".repeat(501)));
+  try { await asAnon(report()); ok(false, "anon NO debía mandar reportes"); }
+  catch { ok(true, "sin sesión (anon) NO manda reportes"); }
+  await expectOk("el otro alumno manda el suyo", R2, report());
+  await expectFail("el alumno NO lee los reportes de otros", R1, `select id from content_reports where user_id = '${R2}'`);
+  await expectFail("el alumno NO lee ni los suyos", R1, `select id from content_reports where user_id = '${R1}'`);
+  await expectFail("el alumno NO borra reportes", R1, `delete from content_reports returning id`);
+  await expectFail("el alumno NO se marca resuelto", R1, `update content_reports set resolved_at = now() returning id`);
+
+  // Techo: 30 al día por alumno (ya mandó 1).
+  let sent = 1;
+  for (let i = 0; i < 35; i++) {
+    try { await as(R1, report()); sent++; } catch { /* el techo */ }
+  }
+  ok(sent === 30, "el techo deja 30 reportes al día por alumno", `(${sent})`);
+  await expectOk("el techo de uno no frena a otro alumno", R2, report());
+
+  // Equipo.
+  const total = Number((await db.query(`select count(*) from content_reports`)).rows[0].count);
+  const visto = await as(T1, `select count(*)::int as n from content_reports`);
+  ok(visto.rows[0].n === total, "la docente lee todos los reportes", `(${visto.rows[0].n})`);
+  const admin = await as(A, `select count(*)::int as n from content_reports`);
+  ok(admin.rows[0].n === total, "la admin lee todos los reportes");
+  const rid = (await db.query(`select id from content_reports order by id limit 1`)).rows[0].id;
+  try { await as(R1, `select content_report_resolve(${rid})`); ok(false, "el alumno NO debía resolver"); }
+  catch (e) { ok(/no autorizado/.test(e.message), "el alumno NO marca reportes como resueltos"); }
+  await as(T1, `select content_report_resolve(${rid})`);
+  const res = (await db.query(`select resolved_at, resolved_by from content_reports where id = ${rid}`)).rows[0];
+  ok(res.resolved_at !== null && res.resolved_by === T1, "la docente marca «Resuelto» y queda firmado");
+  try { await asAnon(`select content_reports_today()`); ok(false, "anon NO debía contar reportes"); }
+  catch { ok(true, "anon NO llama a content_reports_today"); }
+}

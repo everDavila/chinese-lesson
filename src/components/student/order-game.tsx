@@ -163,6 +163,17 @@ export function OrderGame({ items, lesson, signedIn = false }: { items: OrderIte
           title={right ? "¡Bien!" : "No era así"}
           actionLabel={nextLabel(session.isLast)}
           onAction={next}
+          report={{
+            signedIn,
+            target: {
+              exercise: "ordenar",
+              itemId: item.id,
+              question: `Ordena la frase: ${item.es}`,
+              expected: sentence,
+              answer: placed.map((t) => t.zh).join(" ") + item.tail,
+              correct: right,
+            },
+          }}
         />
       )}
     </PracticeFrame>

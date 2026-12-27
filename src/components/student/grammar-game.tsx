@@ -153,7 +153,23 @@ export function GrammarGame({ items, signedIn = false }: { items: GrammarItem[];
         </form>
       </PracticeBody>
       {checked && (
-        <FeedbackPanel result={PANEL[verdict]} title={TITLE[verdict]} actionLabel={nextLabel(index === count - 1)} onAction={next}>
+        <FeedbackPanel
+          result={PANEL[verdict]}
+          title={TITLE[verdict]}
+          actionLabel={nextLabel(index === count - 1)}
+          onAction={next}
+          report={{
+            signedIn,
+            target: {
+              exercise: "gramatica",
+              itemId: prompt.id ?? point.id,
+              question: `${prompt.es} (${prompt.hint})`,
+              expected: prompt.answers.join(" / "),
+              answer: verdict === "gave" ? "" : typed,
+              correct: verdict === "match",
+            },
+          }}
+        >
           {detail && <p className="text-sm">{detail}</p>}
           {verdict === "pattern" && <p className="text-sm">No coincide con las respuestas que tengo, pero puede estar bien. Compárala con el modelo.</p>}
           <p className="mt-1 text-sm text-muted-foreground">{prompt.answers.length > 1 ? "Respuestas modelo" : "Respuesta modelo"}</p>

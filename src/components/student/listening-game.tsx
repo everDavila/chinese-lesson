@@ -116,6 +116,17 @@ export function ListeningGame({ lesson, signedIn = false }: { lesson: Lesson; si
           title={right ? "¡Bien!" : "No era esa"}
           actionLabel={nextLabel(session.isLast)}
           onAction={next}
+          report={{
+            signedIn,
+            target: {
+              exercise: "oir",
+              itemId: card.id,
+              question: `Elige la palabra que escuchas (sonó ${card.hanzi})`,
+              expected: `${card.hanzi} ${card.pinyin} · ${card.meaning}`,
+              answer: options.filter((o) => o.id === chosen).map((o) => `${o.hanzi} ${o.pinyin}`).join(""),
+              correct: right,
+            },
+          }}
         />
       )}
     </PracticeFrame>

@@ -116,6 +116,10 @@ export function PinyinGame({ lesson, signedIn = false }: { lesson: Lesson; signe
           title={right ? "¡Bien!" : verdict === "tones" ? "Casi: el tono" : "No era así"}
           actionLabel={nextLabel(session.isLast)}
           onAction={next}
+          report={{
+            signedIn,
+            target: { exercise: "pinyin", itemId: card.id, question: `Escribe el pinyin: ${card.hanzi} · ${card.meaning}`, expected: card.pinyin, answer: typed, correct: right },
+          }}
         />
       )}
     </PracticeFrame>
