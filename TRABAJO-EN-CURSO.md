@@ -133,6 +133,7 @@ carpeta sí permite pisarse archivos, dependencias y cambios de rama.
 | Codex | `ux-voto-alumno`, `voto-preview` | `codex-chinese-lesson-ux-voto-alumno` | — | Rediseño de la votación del alumno (4 + 2 commits, con laboratorio y capturas de QA) | No integrar (2026-11-20): Ever la revisa en pantalla antes de decidir; integrarla exige portar el diseño al componente actual |
 | Claude Code | `trazos-sobre-caracter` | — | — | Capítulo 7 de «Saber más»: el trazo de cada ejemplo, marcado en verde sobre el carácter | Subida (1 commit), **sin integrar**: Ever aún no la ve en pantalla (2026-11-20) |
 | Claude Code | `ensambla-mercado` | `chinese-lesson-ensambla` (⚠ nombre fuera de convenio) | — | Rediseño de «Ensambla el hanzi» como un mercado nocturno: maqueta, `BRIEF-ENSAMBLA-HANZI.md` y la carpeta del juego. **Sin código del juego** | Subida (2 commits), **sin integrar** (2026-12-09). Falta: Ever juega la maqueta y contesta H1–H8. **Sin GO para programar** |
+| Claude Code | `ordenar-ordenes` | `claude-code-chinese-lesson-ordenar-ordenes` | 3002 | «Ordenar» acepta otros órdenes válidos (100 frases) y usa el corte revisado de 42 frases mal partidas (`contenido/ordenar-ajustes.json`) | **LISTA PARA INTEGRAR** (2026-12-27). Sin migración ni variables. Tras integrar: `npm run test:unit` y una frase de Ordenar en el celular (p. ej. 我今天不舒服 puesta como 今天我不舒服). Sin probar en celular real; los órdenes y cortes son del borrador de Claude, sin revisar por la profesora |
 
 ### Pendientes de tareas ya integradas
 

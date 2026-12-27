@@ -15,7 +15,13 @@ export type OrderQuestion = {
   /** Puntuación final de la frase (se muestra al resolver, no es una pieza). */
   tail: string;
   es: string;
+  /** Otros órdenes que también son correctos (el texto de cada pieza, en orden). */
+  others?: string[][];
 };
+
+/** Ajuste revisado de una frase: su corte en piezas y otros órdenes válidos. */
+export type OrderAdjust = { piezas?: string[]; otrosOrdenes?: string[][] };
+export type OrderAdjusts = Readonly<Record<string, OrderAdjust>>;
 
 export const MIN_TILES = 3;
 export const MAX_TILES = 8;
@@ -57,6 +63,30 @@ export function segment(zh: string, pinyin: string, lexicon: ReadonlySet<string>
     i += len;
   }
   return { tiles: refine(tiles, pinyin), tail };
+}
+
+/**
+ * Parte una frase con un corte ya revisado (`pieces`, sin puntuación). Reparte el
+ * pinyin por sílabas igual que segment. null si las piezas no forman la frase o el
+ * pinyin no encaja.
+ */
+export function cutWith(zh: string, pinyin: string, pieces: readonly string[]): { tiles: OrderTile[]; tail: string } | null {
+  const han = [...zh];
+  if (han.some((c) => !CJK.test(c) && !PUNCT.test(c))) return null;
+  const chars = han.filter((c) => CJK.test(c));
+  if (pieces.join("") !== chars.join("")) return null;
+  const syllables = pinyin.toLowerCase().split(/\s+/).flatMap((t) => splitPinyin(t.replace(/[^\p{L}']/gu, "")));
+  if (syllables.length !== chars.length) return null;
+  let last = han.length;
+  while (last > 0 && !CJK.test(han[last - 1])) last--;
+  let syl = 0;
+  const tiles = pieces.map((zhPiece, id) => {
+    const len = [...zhPiece].length;
+    const tile = { id, zh: zhPiece, pinyin: syllables.slice(syl, syl + len).join("") };
+    syl += len;
+    return tile;
+  });
+  return { tiles, tail: han.slice(last).join("").trim() };
 }
 
 /**
@@ -110,15 +140,18 @@ export type OrderItem = OrderQuestion & { id: string; hanzi: string; pinyin: str
  * partir en 3 a 8 piezas. Una frase con dos piezas iguales se descarta (el orden
  * correcto sería ambiguo). Una palabra sin frase que sirva se omite.
  */
-export function buildQuestions(cards: readonly OrderCard[], lexicon: ReadonlySet<string>): OrderItem[] {
+export function buildQuestions(cards: readonly OrderCard[], lexicon: ReadonlySet<string>, adjusts: OrderAdjusts = {}): OrderItem[] {
   const seen = new Set<string>();
   return cards.flatMap((card) => {
     if (seen.has(card.hanzi)) return [];
     seen.add(card.hanzi);
     const options = card.sentences.flatMap((s) => {
-      const seg = segment(s.zh, s.pinyin, lexicon);
+      const adjust = adjusts[s.zh];
+      const seg = (adjust?.piezas && cutWith(s.zh, s.pinyin, adjust.piezas)) || segment(s.zh, s.pinyin, lexicon);
       if (!seg || !usable(seg.tiles) || new Set(seg.tiles.map((t) => t.zh)).size !== seg.tiles.length) return [];
-      return [{ master: s.master === true, item: { id: card.id, hanzi: card.hanzi, pinyin: card.pinyin, meaning: card.meaning, tiles: seg.tiles, tail: seg.tail, es: s.es } }];
+      const others = (adjust?.otrosOrdenes ?? []).filter((o) => isPermutation(o, seg.tiles));
+      const item: OrderItem = { id: card.id, hanzi: card.hanzi, pinyin: card.pinyin, meaning: card.meaning, tiles: seg.tiles, tail: seg.tail, es: s.es };
+      return [{ master: s.master === true, item: others.length ? { ...item, others } : item }];
     });
     const pick = options.find((o) => o.master) ?? options[0];
     return pick ? [pick.item] : [];
@@ -134,8 +167,25 @@ export function scramble(tiles: readonly OrderTile[], rng: () => number): OrderT
   return [...tiles].reverse();
 }
 
-/** ¿Las piezas, en el orden puesto, forman la frase? Piezas con el mismo texto valen igual. */
-export const isCorrect = (placed: readonly OrderTile[], answer: readonly OrderTile[]) => placed.length === answer.length && placed.every((t, i) => t.zh === answer[i].zh);
+/** ¿`order` usa exactamente las piezas de la frase, en otro orden? */
+const isPermutation = (order: readonly string[], tiles: readonly OrderTile[]) => {
+  const own = tiles.map((t) => t.zh);
+  return order.length === own.length && [...order].sort().join("|") === [...own].sort().join("|") && order.join("|") !== own.join("|");
+};
+
+/** Todos los órdenes válidos de una pregunta, como piezas: el principal primero. */
+export function validOrders(answer: readonly OrderTile[], others: readonly (readonly string[])[] = []): OrderTile[][] {
+  const byZh = new Map(answer.map((t) => [t.zh, t]));
+  const rest = others.flatMap((o) => {
+    const tiles = o.map((zh) => byZh.get(zh));
+    return tiles.every((t): t is OrderTile => t !== undefined) && tiles.length === answer.length ? [tiles] : [];
+  });
+  return [[...answer], ...rest];
+}
+
+/** ¿Las piezas, en el orden puesto, forman la frase (en su orden o en otro válido)? Piezas con el mismo texto valen igual. */
+export const isCorrect = (placed: readonly OrderTile[], answer: readonly OrderTile[], others: readonly (readonly string[])[] = []) =>
+  validOrders(answer, others).some((order) => placed.length === order.length && placed.every((t, i) => t.zh === order[i].zh));
 
 export type OrderDiagnosis =
   /** Dos piezas están cambiadas entre sí. */
@@ -146,6 +196,8 @@ export type OrderDiagnosis =
   | { kind: "other"; wrong: number; total: number; first: string | null };
 
 export type OrderCheck = {
+  /** El orden válido más cercano al puesto: contra él se marca y se muestra. */
+  answer: OrderTile[];
   /** Por posición: ¿la pieza puesta es la que va ahí? */
   fits: boolean[];
   /** Qué falló, sin juicio gramatical; null si el orden es el correcto. */
@@ -158,7 +210,16 @@ export type OrderCheck = {
  * sabe de gramática, solo de posiciones. Las piezas se comparan por su texto
  * (buildQuestions descarta las frases con piezas repetidas).
  */
-export function checkOrder(placed: readonly OrderTile[], answer: readonly OrderTile[]): OrderCheck {
+export function checkOrder(placed: readonly OrderTile[], answer: readonly OrderTile[], others: readonly (readonly string[])[] = []): OrderCheck {
+  // Con varios órdenes válidos, se compara con el que tiene más piezas en su sitio (empate: el principal).
+  const closest = validOrders(answer, others).reduce((best, order) => {
+    const hits = (o: OrderTile[]) => o.filter((t, i) => placed[i]?.zh === t.zh).length;
+    return hits(order) > hits(best) ? order : best;
+  });
+  return { answer: closest, ...checkAgainst(placed, closest) };
+}
+
+function checkAgainst(placed: readonly OrderTile[], answer: readonly OrderTile[]): Omit<OrderCheck, "answer"> {
   const fits = answer.map((t, i) => placed[i]?.zh === t.zh);
   const wrong = fits.flatMap((ok, i) => (ok ? [] : [i]));
   if (wrong.length === 0 && placed.length === answer.length) return { fits, diagnosis: null };
