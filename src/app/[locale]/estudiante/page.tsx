@@ -26,7 +26,9 @@ import { hskLevelCounts } from "@/lib/content";
 import { requireProfile } from "@/lib/guard";
 import { buildSession as buildGrammarSession } from "@/lib/grammar-practice";
 import { buildQuestions as buildOrderQuestions } from "@/lib/order";
+import { ORDER_ADJUSTS } from "@/lib/order-adjusts";
 import { getPracticeLesson } from "@/lib/lessons";
+import { fitSentences } from "@/lib/sentence-fit";
 import { buildQuestionsFor as buildSentenceQuestions } from "@/lib/listen-sentence";
 import { seededRng } from "@/lib/pairing";
 import { entriesOfLesson } from "@/lib/practice-sentences";
@@ -34,7 +36,7 @@ import { getEntries, getSyllables } from "@/lib/practice-sentences-data";
 import { buildQuestionsFor as buildTypeQuestions } from "@/lib/type-word";
 import { DEFAULT_AMOUNT, PRACTICE_AMOUNTS, parseAmount, parseExercise, parseExerciseId, parseWordIds, skillOf, type SourceProgress, type ThemeGroup } from "@/lib/practice-pick";
 import { getBookmarkIds, getLevelProgress, getSentenceBookmarkIds } from "@/lib/student-progress";
-import { getBlockProgress, listFrequencyBlocks, listRadicalBlocks, getLexicon, listThemesWithProgress, planPractice } from "@/lib/student-practice";
+import { getSeenWords, getBlockProgress, listFrequencyBlocks, listRadicalBlocks, getLexicon, listThemesWithProgress, planPractice } from "@/lib/student-practice";
 import { getDueWords, getStudentStats } from "@/lib/student-stats";
 import { PracticeSkeleton } from "@/components/student/practice-skeleton";
 
@@ -176,8 +178,16 @@ async function Practice({
     );
   }
 
-  const [lesson, bookmarks, favoriteSentences] = await Promise.all([getPracticeLesson(title, senseIds), bookmarkIds(), getSentenceBookmarkIds()]);
-  if (!lesson) return empty(t("pickInvalid"), t("pickInvalidText"));
+  const [base, bookmarks, favoriteSentences, seenWords] = await Promise.all([
+    getPracticeLesson(title, senseIds),
+    bookmarkIds(),
+    getSentenceBookmarkIds(),
+    // Solo afina qué frase sale: si falla, la práctica sigue con lo de la propia tanda.
+    getSeenWords().catch(() => new Set<string>()),
+  ]);
+  if (!base) return empty(t("pickInvalid"), t("pickInvalidText"));
+  // En todos los ejercicios sale primero la frase que junta más palabras de la tanda o ya vistas.
+  const lesson = fitSentences(base, seenWords);
   // «Ordenar» parte las frases aquí, con el catálogo, y entrega al juego las piezas ya armadas.
   const orderItems =
     exercise === "order"
@@ -187,6 +197,7 @@ async function Practice({
             return { id: it.senseId ?? `n${i}`, hanzi: it.word.hanzi, pinyin: sense?.pinyin ?? "", meaning: sense?.meaning.es ?? "", sentences: sense?.sentences ?? [] };
           }),
           await getLexicon(),
+          ORDER_ADJUSTS,
         )
       : [];
   const key = `${exercise}:${title}:${senseIds.join(",")}`;

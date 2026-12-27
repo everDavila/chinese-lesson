@@ -2689,3 +2689,106 @@ Capturas: antes `bitacora-capturas/2026-12-27/01…06-gramatica-ia-{estructura,s
 - **Sin probar:** celular real, Safari, y si los umbrales (3 fallos, 2 días) se sienten bien con uso real.
 - **`hanzi-dev`:** respaldo previo y dos migraciones aplicadas; los alumnos temporales se borraron. **Producción, sin tocar.**
 - Capturas: (`bitacora-capturas/2026-12-27/`, pantalla nueva: no hay «antes») `memoria-sin-datos-390.png`, `memoria-pocos-datos-390.png`, `memoria-con-patrones-390.png`, `memoria-con-patrones-390-oscuro.png`. En las largas, la barra inferior sale a media página por ser captura completa.
+
+## 2026-12-27 — Piloto «Traza la pieza»: gramática escrita a mano, sin teclado pinyin
+
+- **Por qué.** Ever probó «Arma la frase» y escribir con el teclado pinyin del celular es mala experiencia (hay que instalarlo, y construir uno propio es mucho trabajo). Eligió escribir a mano, como en Escribir. Forma parte de la propuesta de gramática por niveles (`BRIEF-GRAMATICA-NIVELES.md`, rama `gramatica-niveles`).
+- **Qué hace.** `/lab/gramatica-trazo`: 10 frases de las 24 de HSK 1, cada una con un hueco (没, 了, 吗, 很, 都, 在, 想, 吧, 本, 杯, 去, 来, 请, 不要). Se escribe la pieza **de memoria, sin contorno**, con `StrokeCells` (Hanzi Writer valida cada trazo). Desde el 2.º fallo sale una pista de gramática que no nombra la pieza; Hanzi Writer marca el trazo desde el 3.º; «No me sale» la muestra. Al resolverse: la pieza en la frase, su pinyin, el punto y el «Por qué». 10 son 10: lo fallado se ofrece al final («Repasar N frases»). No guarda nada.
+- **Contenido.** `contenido/gramatica-trazo-hsk1.json`, sacado de las 24 consignas del piloto de gramática. Pista, «Por qué» y pinyin (con el cambio de tono de 一/不) redactados por Claude: **sin revisión humana**.
+- **Arreglado al verlo en pantalla.** El chip con el título del punto («verbo + 了…») delataba la respuesta: ahora sale solo al resolver. «No me sale» quedaba bajo el borde a 390 px: va en la barra fija de abajo. Al resolver, la frase se iba de la vista: cada frase, su resolución y el final empiezan arriba.
+- **Probado.** `tsc` y `eslint` limpios; 322 unitarias (5 nuevas en `grammar-trace.test.ts`, que valida las 24 frases). En el navegador, a 390 y 1366 px, claro y oscuro: trazos fallados, pista, «No me sale» y final. **Sin probar:** celular real con el dedo.
+- **Pendiente.** Sin audio (estas frases no tienen grabación). En la compu, la casilla queda un poco tapada por la barra de abajo. El nombre accesible de la casilla dice el carácter (viene de `StrokeCells`): un lector de pantalla lo delata.
+- Capturas: `bitacora-capturas/2026-12-27/16-traza-inicio-390.png`, `17-traza-frase-{390,1366}[-oscuro].png`, `18-traza-pista-390[-oscuro].png`, `19-traza-mostrada-390[-oscuro].png`, `20-traza-final-390[-oscuro].png` (página nueva: no hay «antes»). Script: `scripts/capturas-traza-pieza.mjs`.
+- **Arreglo 2 (mismo día).** La casilla ya cabe en la pantalla: `StrokeCells` acepta un tope opcional (`maxSide`, por defecto el de siempre) y el piloto usa `min(30rem, max(14rem, 100dvh − 34rem))`. En el celular, con la pista abierta, solo las esquinas de abajo rozan la barra; bajando se ve entera. Sin contorno, el nombre accesible de la casilla ya no dice el carácter («Casilla 1 de 1»); esto también vale para Escribir en clase sin guía. `tsc`, `eslint` y las 322 unitarias, limpios.
+- Capturas: `bitacora-capturas/2026-12-27/21-traza-casilla-1366-{antes,despues}.png`; 16 a 20 rehechas con el arreglo.
+
+## 2026-12-27 — Gramática HSK 1: 153 ejercicios en borrador y hoja de revisión
+
+- **Por qué.** Tanda 2 del brief de gramática por niveles (decisión de Ever: primero el contenido). Ever pidió que no se quede en las 24 frases del piloto: que use todo o casi todo el vocabulario de HSK 1.
+- **Qué hay.** `contenido/gramatica/hsk-1.json`: los 12 puntos del piloto, cada uno con 4–7 Ordena, 4–5 Elige, 2–3 Al revés y 2 Traza (las 24 frases de «Traza la pieza» pasadas al formato nuevo). Usa 272 de las 300 palabras de HSK 1 (91 %); las que faltan son frases hechas con coma (不客气, 没关系, 你好, 喂) o fechas y números (号, 日, 第, 零). Todo `status: "draft"`, redactado por Claude (tres agentes en paralelo y revisión mía): **sin revisión humana**.
+- **Validador.** `scripts/gramatica-validar.mjs`: piezas solo de HSK 1 (más 没 y 杯), pinyin por pieza con el cambio de tono de 不 (y `bu` átono en 去不去), órdenes de Ordena con las mismas fichas, una sola opción correcta, pista de Traza que no nombra la pieza y con datos de trazos, coma solo como pieza fija. Imprime la cobertura. Corre también en `tests/unit/grammar-hsk1-content.test.ts`.
+- **Corregido al revisar.** 没 y 有没有 (el primer validador no aceptaba 没 suelto); 喂你在不在家, 你好先生请喝茶 y cinco frases sin coma interior; 有问题请问老师 (se leía 请问 como «disculpa»).
+- **Hoja de revisión.** Documento de Claude «Gramática HSK 1 · hoja de revisión», con cómo revisar, la cobertura, las frases con duda y una tabla por punto (`scripts/gramatica-hoja-revision.mjs`).
+- **Probado.** `tsc` y `eslint` limpios; 325 unitarias (3 nuevas). Sin cambio visual en la app: no hay capturas.
+- **Pendiente.** Revisión de Ever y de la profesora; luego la tanda 3 (código de los tipos de HSK 1 sobre este contenido).
+
+## 2026-12-27 — Piloto «Gramática por niveles»: Ordena, Elige y Al revés de HSK 1
+
+- **Por qué.** Tanda 3 del brief de gramática por niveles. El contenido de HSK 1 sigue en borrador (sin revisión de la profesora), así que va en `/lab`, no en Practicar.
+- **Qué hace.** `/lab/gramatica-niveles`: eliges nivel (HSK 1; HSK 2 y 3 «Muy pronto») y punto (o todos mezclados), y salen 10 ejercicios de los 129 de HSK 1 (sin Traza, que tiene su piloto), sin el mismo punto dos veces seguidas. **Ordena**: fichas exactas con pinyin; vale cualquiera de los órdenes aceptados y, al fallar, «Era así» muestra el orden válido más parecido al tuyo. **Elige**: dos piezas para el hueco; al fallar se explica por qué no iba la otra. **Al revés**: lees el chino y eliges entre tres significados; el equivocado trae su porqué. Audio de la frase, «Por qué» en el panel y final con «Repasar N frases». Escalera de HSK 1: el punto de gramática a la vista, salvo en Elige, donde sale al responder porque su título nombra la pieza. No guarda nada.
+- **Código.** `src/lib/grammar-levels.ts` (lógica pura: tanda, corrección de Ordena con varios órdenes, opciones de Elige; `reviewedOnly` para cuando llegue al alumno), `src/components/lab/grammar-levels-lab.tsx`, página y entrada en `labs.ts` y en los mensajes es/en/zh (bloque insertado como texto).
+- **Arreglado al verlo.** Comprobar y el panel de resultado quedaban pegados al contenido, a media pantalla: ahora van al pie, al alcance del pulgar.
+- **Probado.** `tsc` y `eslint` limpios; 330 unitarias (5 nuevas en `grammar-levels.test.ts`). En el navegador, a 390 px claro y oscuro y a 1366: inicio, los tres tipos antes y después de responder (acierto y fallo) y el final. **Sin probar:** celular real.
+- **Pendiente.** Revisión del contenido por la profesora; con eso, llevarlo a Practicar solo con lo `reviewed` y el nivel según el HSK del alumno.
+- Capturas: `bitacora-capturas/2026-12-27/22-niveles-inicio-{390,390-oscuro,1366}.png`, `23-niveles-ordena[-respuesta]-*.png`, `24-niveles-elige[-respuesta]-*.png`, `25-niveles-al-reves[-respuesta]-*.png`, `26-niveles-final-*.png`; antes y después de la barra al pie: `27-23-niveles-ordena-390-antes.png`, `27-24-niveles-elige-respuesta-390-antes.png` frente a `23-niveles-ordena-390.png` y `24-niveles-elige-respuesta-390.png`. Script: `scripts/capturas-gramatica-niveles.mjs`.
+
+## 2026-12-27 — Integración de `gramatica-niveles` a `master` (local)
+
+- **Qué entra.** Los pilotos «Gramática por niveles» y «Traza la pieza» en `/lab`, el contenido de HSK 1 en borrador y su validador (las tres entradas anteriores). Merge `235009c`. Único choque, en esta bitácora: se conservaron las entradas de las dos ramas. Sin migraciones ni variables nuevas.
+- **Probado sobre el resultado unido.** `tsc`; `eslint` de los archivos cambiados; 361 unitarias; validador (153 ejercicios); `next build`; 29 visuales sin sesión. Pilotos en el navegador: 10 de 10 respondiendo bien (390 px claro y oscuro, y 1366) y recorrido con fallos; «Traza la pieza», 10 de 10 con trazos correctos.
+- **`StrokeCells` es compartido.** Escribir (con guía, en `/lab/estudiante`) conserva tamaño y nombre accesible y se completa con trazos reales; Escritura en clase pasa entera contra `hanzi-dev` (usuarios temporales borrados).
+- **Xiaomo:** 80 de 82 sobre el build; las dos que fallan son el 404 de la analítica de Vercel y pasan en desarrollo.
+- **Visto, sin arreglar:** al fallar en Ordena a 390 px, el panel de resultado puede tapar parte de «Era así»; bajando se ve entera. En la pantalla de clase de la profesora salió un aviso de hidratación en desarrollo; esta rama no toca esa pantalla y la causa no se investigó.
+- **Sin probar:** celular real con el dedo; Escribir sin guía en pantalla (solo se probó «Traza la pieza», que usa la misma casilla sin guía).
+- Capturas: sin nuevas; valen las de las entradas anteriores.
+
+## 2026-12-27 — «Descompón» en el piloto de Gramática por niveles, y sus audios
+
+- **Por qué.** Ever, practicando en el piloto: quiere saber qué significa cada pieza y por qué se dice así, como cuando le pide a una IA «descompón». Le gustó la estructura gramatical que devuelve GPT.
+- **Sin IA al usarlo.** Es igual para todos, así que está escrito de antemano (por Claude, en borrador) en `contenido/gramatica/descompon-hsk-1.json`. Antes se probó DeepSeek con 大家都来了吗？: respondió en 2-3 s, pero en un intento puso la frase correcta como error típico; por eso no va en vivo y no hay «error típico». «Preguntar», la duda libre con IA, queda para después y sin GO.
+- **Qué hace.** Al comprobar, el panel ofrece «Descompón». También se abre tocando una ficha en Ordena, incluidas las de «Era así». Cada pieza lleva significado y papel; al tocarla suena y se explica. Debajo, «¿Por qué así?» y el molde con otras frases del mismo contenido. Antes de responder no se ofrece.
+- **Etiquetas.** Lista cerrada en `src/lib/sentence-breakdown.ts` (Quién, Acción, Ya pasó, Pregunta…); el nombre técnico sale al tocar. El verde marca solo las piezas de gramática, para no chocar con los colores de los tonos.
+- **Muestra.** 10 frases, de 9 de los 12 puntos. En el inicio del piloto, «Probar «Descompón» · 10 frases» las da seguidas.
+- **Arreglado al verlo.** El botón quedaba tapado por el panel de resultado; ahora va dentro del panel.
+- **Audios (con GO de Ever: «genera lo que falta la voz de xiaoxiao»).** En producción: las 152 frases de `hsk-1.json` que no tenían y la palabra 杯, en normal y en lento. 306 generados, 0 fallos, ~4380 caracteres. Si la revisión cambia una frase, hay que generar la suya de nuevo.
+- **Probado.** `tsc` y `eslint` limpios; 348 unitarias (3 nuevas: piezas completas y en orden, etiquetas de la lista, ejemplos que cumplen el molde); `next build` pasa. Recorrido de las 10 frases a 390 px claro y oscuro y a 1366, sin errores ni desborde. Los 306 archivos responden con su tamaño, y en el piloto no sonó la voz del navegador. **Sin probar:** celular real.
+- **Pendiente.** Revisión de una persona que sepa bien chino, y que Ever apruebe el formato antes de escribir las demás.
+- Capturas: `bitacora-capturas/2026-12-27/descompon-{ordena,ordena-fallo,elige,al-reves}[-cerrado|-entero]-{390,390-oscuro,1366}.png`. Función nueva: el «antes» es `23` a `25-niveles-*-respuesta-*.png`. Script: `scripts/capturas-descompon.mjs`.
+
+## 2026-12-27 — Integración de `descompon` a `master` y subida a producción
+
+- **Qué entra.** «Descompón» en 10 frases de `/lab/gramatica-niveles` (entrada anterior). Merge `2b8e4b8`. Con GO de Ever se sube junto con los pilotos de gramática. Sin migraciones ni variables nuevas.
+- **Choques.** Esta bitácora (se conservan todas las entradas) y la tabla de `TRABAJO-EN-CURSO.md` (se conservan las dos filas). En el código, ninguno.
+- **Probado sobre el resultado unido, antes de subir.** `tsc`; `eslint` de los archivos cambiados; 364 unitarias; validador; `next build`; 29 visuales sin sesión; Xiaomo, 82 (dos solo en desarrollo, por el 404 de la analítica de Vercel); las 10 frases de «Descompón», los pilotos y Escribir en el navegador.
+- **Sin probar:** celular real. Las explicaciones siguen en borrador, sin revisión humana.
+- Capturas: sin nuevas; valen las de la entrada anterior.
+
+## 2026-12-27 — «Ordenar»: acepta otros órdenes válidos y corrige 42 frases mal partidas
+
+- **Por qué.** Ever puso un orden correcto en «Ordenar» y se lo marcó mal. El borrador del catálogo (`reports/orden/` en la carpeta principal, sin subir) encontró que 100 de las 1060 frases admiten otro orden (我今天不舒服 ⇄ 今天我不舒服) y que el corte automático parte mal 41 frases (十个人 → 十 / 个人, 离不开水 con 开水, 十分钟 → 十分 / 钟). Ever eligió empezar por «órdenes y piezas»; las notas del «Por qué» van después de revisar las reglas con la profesora.
+- **Cambio.** `contenido/ordenar-ajustes.json`, por frase (clave: el chino tal como está en la base), guarda `piezas` (el corte revisado) y `otrosOrdenes`. 137 frases: 42 cortes y 98 con otros órdenes (se quitaron 我爱你爸爸, que se lee «amo a tu papá», y 谢谢我没事). Sin migración: la página del alumno lo pasa a `buildQuestions`. En `src/lib/order.ts`, `cutWith` parte con el corte guardado y reparte el pinyin, `isCorrect` acepta cualquier orden válido y `checkOrder` marca contra el orden válido más cercano; «Era así» muestra ese. Si se acierta con otro orden: «Tu orden también vale. La frase original: …».
+- **Comprobado contra la base:** las claves existen y su pinyin encaja con el corte.
+- **Probado.** `tsc` y `eslint` limpios; 336 unitarias en verde (4 nuevas en `order-adjusts.test.ts`). En dev (hanzi-dev, alumno de pruebas, 390 px): 今天我不舒服 cuenta como acierto, y 我只能给你十分钟 sale con 十 / 分钟.
+- **Sin probar:** celular real y modo oscuro. Los órdenes y cortes son del borrador de Claude, **sin revisar por la profesora**. Las traducciones con problemas (78, con voseo) van con la auditoría de ejemplos.
+- Capturas (`bitacora-capturas/2026-12-27/`, 390 px): `28-ordenar-otro-orden-390-{antes,despues}.png`, `29-ordenar-corte-390-{antes,despues}.png`. Script: `scripts/capturas-ordenar-ordenes.mjs`.
+- **Hoja de revisión** para Ever y la profesora (Claude Docs, «Ordenar · hoja de revisión de reglas»): https://claude.ai/artifact/9ETSCEbcR3wVDi8U9Rthrr. Tiene las 22 reglas y las 9 propuestas con una columna para cada uno, los 98 otros órdenes y los 42 cortes.
+
+## 2026-12-27 — HSK 1 en tandas que combinan y frases que reutilizan lo aprendido (rama `tandas-que-combinan`)
+
+- **Por qué.** Ever: «los ejercicios deberían ir amarrados»: si aprende 读 y en el mismo mazo está 大学, el siguiente ejercicio debería juntarlas. No pasaba: HSK 1 salía en orden alfabético de pinyin (爱, 八, 爸爸, 吧…) y cada palabra mostraba siempre su primera frase.
+- **Orden de estudio.** `contenido/tandas-hsk1.json`: las 300 palabras en 30 tandas de 10 que forman frases entre sí. Agrupadas a criterio por Claude y aprobadas por Ever. Lo aplica `src/lib/study-order.ts` al elegir palabras nuevas. No toca lo aprendido; lo vencido sigue primero. Los demás niveles, los temas y el rastreador no cambian.
+- **Sin migración**, aunque se había anunciado una: `word_levels.source_order` ya identifica cada palabra, así que el orden vive en el repo.
+- **Elección de frase** (`src/lib/sentence-fit.ts`), en todas las fuentes y niveles: suma por cada otra palabra de la tanda (hasta dos) y por reutilizar una ya vista; resta por cada desconocida. La frase maestra, si el admin marca una, sigue primera. «Frases» y «Teclear» aún sortean, pero solo entre las que mejor encajan.
+- **Medido** con las frases de HSK 1 del repo, avanzando tanda por tanda: conectadas con otra palabra de su tanda, de 6 % a 30 %; sin ninguna palabra desconocida, de 44 % a 93 %; frases repetidas dentro de una tanda, de 6 a 1. El resto pide frases nuevas: hay 60 en `contenido/borradores/frases-tandas-hsk1.json`, con pinyin, **sin revisar y sin cargar**. Si se aprobaran todas, la conexión subiría de 30 % a 45 %. Se revisan en una página privada de Ever (https://claude.ai/artifact/EAqGE8WZwENeNJqdBnoZrU), que guarda aprobar, corregir o descartar.
+- **Fallo encontrado al probar:** 书 perdía 我在读书 porque 读书 contaba como palabra desconocida. Ahora una compuesta hecha de palabras conocidas cuenta como sus partes. Límite: una compuesta que no significa la suma de sus partes también pasa por conocida.
+- **Visto en la captura de «Ordenar»:** 读, 书 y 在 abrían con la misma frase, así que la pregunta salía tres veces. Una frase ya usada en la tanda queda detrás de las otras. Baja un poco la conexión (de 35 % a 30 %) a cambio de no repetir.
+- **Costo:** una consulta más al abrir una práctica (las palabras ya vistas), en paralelo con las otras.
+- **Probado.** `tsc` y `eslint` limpios; 358 unitarias (10 nuevas); `next build`. Con sesión contra `hanzi-dev` (`tests/scripts/tandas-hsk1.mjs`): primera tanda, octava con siete ya vistas, vencidas primero y los ejercicios abren. El alumno temporal se borró. **Sin probar:** celular real, Safari, y cuánto tarda la consulta nueva con un historial largo.
+- Capturas: (`bitacora-capturas/2026-12-27/`) `tandas-primera-390-antes.png`, `tandas-primera-390-despues.png`, `tandas-ordenar-390-despues.png`.
+
+## 2026-12-27 — Integración de `ordenar-ordenes` y `tandas-que-combinan` a `master` (local)
+
+- **Qué entra.** Las dos entradas anteriores. Merges `495bb4c` y `57ee4a9`, con GO de Ever. Choques solo en esta bitácora y en `TRABAJO-EN-CURSO.md`: se conservan todas las entradas y filas. Sin migraciones ni variables nuevas.
+- **Probado sobre el resultado unido.** `tsc`; `eslint` de los archivos cambiados; 378 unitarias; `next build`; 29 visuales sin sesión; Xiaomo, 82 (dos solo en desarrollo, por el 404 de la analítica de Vercel). Las 300 palabras de HSK 1 están en las tandas, una vez cada una.
+- **Con sesión contra `hanzi-dev`.** `tandas-hsk1.mjs` entero (alumno temporal, borrado). En «Ordenar»: el orden alternativo vale (claro y oscuro), el original también, y uno malo se corrige contra el orden válido más cercano. «Frases» y «Teclear» siguen guardando 10 de 10; dejan avance de prueba en la cuenta de alumno de esa base.
+- **Por el código, sin probar el sonido:** si se falla y lo más cercano es un orden alternativo, «Era así» lee ese orden, que puede no tener audio de Xiaoxiao y sonar con la voz del navegador.
+- **Sin probar:** celular real, Safari, y cuánto tarda la consulta nueva con un historial largo.
+- **Queda aparte `memoria-errores`:** lleva dos migraciones que van antes en producción. Al unirla, comprobar que un orden alternativo válido no se guarde como error.
+- Capturas: sin nuevas; valen las de las dos entradas anteriores.
+
+## 2026-12-27 — «Lo que te cuesta»: los pares de tonos ya salen de la lista (rama `memoria-errores`)
+
+- **Fallo**, encontrado por la sesión integradora antes de unir: un par de tonos entraba con 3 fallos y no salía aunque se acertara seguido. Al acertar no se guardaban los tonos esperados, y sin ellos ningún acierto contaba para el par.
+- **Arreglo.** `toAnswerRow` guarda `expected` en Tonos también al acertar. Sin migración: el `check` de la tabla solo liga `hit` con `error_kind`. Nunca llegó a producción.
+- **Por qué no se vio.** Las pruebas de «sale con 3 aciertos» usaban filas hechas a mano. La nueva pasa por `toAnswerRow`; falla sin el arreglo.
+- Capturas: sin nuevas, la pantalla no cambia de aspecto.

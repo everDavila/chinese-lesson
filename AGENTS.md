@@ -150,8 +150,27 @@ sello 墨.
    importante antes de añadirla.
 
 Lo grande o riesgoso —auth, modelo de datos o cambios globales— va en una rama
-o worktree aparte. Lo pequeño puede ir directo. Antes de cambiar de PC o cerrar
-una tarea, commitea, sube la rama y actualiza solo tu fila de trabajo.
+o worktree aparte. Lo pequeño (un texto, un color) puede ir directo: commit en
+`master` local, sin push. Si toca lógica, datos o varias pantallas, va en rama.
+Antes de cambiar de PC o cerrar una tarea, commitea y actualiza solo tu fila de
+trabajo. La rama se sube solo si Ever lo pide o si se va a seguir o integrar en
+otra PC.
+
+### Cerrar una rama: «LISTA PARA INTEGRAR» (Ever, 2026-12-27)
+
+Cada sesión trabaja en su rama y worktree, y no une a `master` ni sube: de eso se
+encarga la sesión integradora, con GO de Ever. Única excepción: `construir` con
+`integrar: master`, que Ever autoriza de forma explícita. Al terminar, con las
+pruebas hechas:
+
+1. En tu rama, pon al día `BITACORA.md` y marca tu fila de
+   [TRABAJO-EN-CURSO.md](TRABAJO-EN-CURSO.md) con «LISTA PARA INTEGRAR»: fecha, si
+   lleva migración o variables nuevas, qué comprobar después de unir y qué quedó
+   sin probar. Commit con rutas explícitas.
+2. No toques más la rama. Si no está terminada o Ever no la ha aprobado, no la
+   marques: escribe qué falta.
+3. Dale a Ever la rama y el commit para la integradora: la marca no se ve desde
+   `master`.
 
 ## Equipo de agentes y modelos
 
@@ -168,7 +187,8 @@ privacidad en paralelo), se corrige, se prueba y queda el commit en la rama.
 | **Haiku** | Búsquedas baratas: `buscador`. |
 
 - Siguen valiendo las reglas de siempre: nada nuevo sin propuesta y GO. Correr `construir` con una tarea es el GO
-  para el commit en la rama. Integrar a `master` y hacer push solo con `integrar: master` o un GO explícito.
+  para el commit en la rama. Integrar a `master` y hacer push solo con `integrar: master` o un GO explícito; si no,
+  la rama se cierra como «LISTA PARA INTEGRAR» (ver «Antes de editar»).
   Producción, nunca sin GO.
 - Para un cambio chico (un texto, un color) no hace falta el equipo: lo hace la sesión directo.
 - El flujo se detiene sin integrar si las pruebas fallan, si queda un hallazgo bloqueante tras dos rondas o si

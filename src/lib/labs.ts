@@ -166,6 +166,17 @@ const REGISTRY: Lab[] = [
     ],
   },
   {
+    // «Traza la pieza»: escribir a mano la pieza de gramática que falta. Lógica en src/lib/grammar-trace.ts;
+    // brief en BRIEF-GRAMATICA-NIVELES.md.
+    slug: "gramatica-trazo",
+    history: [{ date: "2026-12-27", id: "start" }],
+  },
+  {
+    // Ordena, Elige y Al revés de HSK 1 sobre contenido/gramatica/hsk-1.json (en borrador).
+    slug: "gramatica-niveles",
+    history: [{ date: "2026-12-27", id: "start" }, { date: "2026-12-27", id: "descompon" }],
+  },
+  {
     slug: "frases",
     history: [
       { date: "2026-10-20", id: "start" },

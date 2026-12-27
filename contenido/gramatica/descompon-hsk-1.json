@@ -1,0 +1,150 @@
+{
+  "frases": [
+    {
+      "id": "ma-ordena-2",
+      "status": "draft",
+      "piezas": [
+        {"zh":"大家","significa":"todos","etiqueta":"Quién","clase":"pronombre","aqui":"De quiénes hablas: todo el grupo."},
+        {"zh":"都","significa":"todos, sin excepción","etiqueta":"Refuerzo","clase":"adverbio","aqui":"Refuerza a 大家: no falta nadie. Va antes del verbo."},
+        {"zh":"来","significa":"venir","etiqueta":"Acción","clase":"verbo","aqui":"Venir hasta aquí; en español decimos «llegar»."},
+        {"zh":"了","significa":"ya","etiqueta":"Ya pasó","clase":"partícula","aqui":"Dice que ya ocurrió: de ahí el «ya» de la traducción."},
+        {"zh":"吗","significa":"¿sí o no?","etiqueta":"Pregunta","clase":"partícula","aqui":"Convierte toda la frase en pregunta."}
+      ],
+      "molde": "Quién + acción + 了 + 吗？",
+      "porque": "En español la pregunta se nota en la voz y en los signos. En chino dices la frase igual, 大家都来了, y le pones 吗 al final. No se mueve nada más.",
+      "ejemplos": ["ma-ordena-1","ma-al-reves-2"]
+    },
+    {
+      "id": "dou-ordena-4",
+      "status": "draft",
+      "piezas": [
+        {"zh":"星期日","significa":"domingo","etiqueta":"Cuándo","clase":"sustantivo","aqui":"El día va al inicio, sin «el» ni preposición."},
+        {"zh":"我们","significa":"nosotros","etiqueta":"Quién","clase":"pronombre","aqui":"De quiénes hablas."},
+        {"zh":"都","significa":"todos","etiqueta":"Refuerzo","clase":"adverbio","aqui":"Abarca a todo 我们."},
+        {"zh":"不","significa":"no","etiqueta":"Negación","clase":"adverbio","aqui":"Niega la acción. Suena bú porque 上 es cuarto tono."},
+        {"zh":"上课","significa":"tener clase","etiqueta":"Acción","clase":"verbo","aqui":"Ir a clase o tener clase."}
+      ],
+      "molde": "Quién + 都 + 不 + acción",
+      "porque": "Pieza por pieza dice «todos no tenemos clase», y eso es nuestro «ninguno». El orden importa: 都不 es «ninguno»; 不都 es «no todos».",
+      "ejemplos": ["dou-al-reves-1"]
+    },
+    {
+      "id": "hen-adjetivo-ordena-3",
+      "status": "draft",
+      "piezas": [
+        {"zh":"那","significa":"ese, esa","etiqueta":"Cuál","clase":"demostrativo","aqui":"Señala cuál de los libros."},
+        {"zh":"本","significa":"(medida de libros)","etiqueta":"Medida","clase":"clasificador","aqui":"Entre 那 y 书 va la medida; para libros es 本."},
+        {"zh":"书","significa":"libro","etiqueta":"Qué","clase":"sustantivo","aqui":"De qué hablas."},
+        {"zh":"非常","significa":"muy","etiqueta":"Cuánto","clase":"adverbio","aqui":"Más fuerte que 很. Va antes de cómo es."},
+        {"zh":"好看","significa":"bueno, entretenido","etiqueta":"Cómo es","clase":"adjetivo","aqui":"De un libro: que da gusto leerlo. De una persona: guapa."}
+      ],
+      "molde": "Qué + 很 / 非常 + cómo es",
+      "porque": "En español dices «el libro es muy bueno». En chino no va 是: 非常 se pone directo entre el libro y cómo es.",
+      "ejemplos": ["hen-adjetivo-ordena-1","hen-adjetivo-elige-1"]
+    },
+    {
+      "id": "zai-lugar-ordena-1",
+      "status": "draft",
+      "piezas": [
+        {"zh":"她","significa":"ella","etiqueta":"Quién","clase":"pronombre","aqui":"Quién compra."},
+        {"zh":"在","significa":"en","etiqueta":"Dónde","clase":"preposición","aqui":"Abre el lugar, como nuestro «en»."},
+        {"zh":"店","significa":"tienda","etiqueta":"Dónde","clase":"sustantivo","aqui":"El lugar."},
+        {"zh":"里","significa":"dentro","etiqueta":"Dónde","clase":"localizador","aqui":"Va detrás del lugar: 店里, «dentro de la tienda»."},
+        {"zh":"买","significa":"comprar","etiqueta":"Acción","clase":"verbo","aqui":"Lo que hace en ese lugar."},
+        {"zh":"东西","significa":"cosas","etiqueta":"Qué","clase":"sustantivo","aqui":"Lo que compra."}
+      ],
+      "molde": "Quién + 在 + lugar + acción",
+      "porque": "En español el lugar suele ir al final: «compra cosas en la tienda». En chino va antes de la acción: primero dónde, luego qué hace.",
+      "ejemplos": ["zai-lugar-al-reves-1","zai-lugar-elige-2"]
+    },
+    {
+      "id": "le-completado-ordena-2",
+      "status": "draft",
+      "piezas": [
+        {"zh":"孩子","significa":"niño","etiqueta":"Quién","clase":"sustantivo","aqui":"Quién comió. Sin «el»: el chino no usa artículos."},
+        {"zh":"吃","significa":"comer","etiqueta":"Acción","clase":"verbo","aqui":"El verbo no cambia de forma."},
+        {"zh":"了","significa":"ya","etiqueta":"Ya pasó","clase":"partícula","aqui":"Pegado al verbo: comió, ya terminó."},
+        {"zh":"六","significa":"seis","etiqueta":"Cuánto","clase":"número","aqui":"La cantidad."},
+        {"zh":"个","significa":"(medida general)","etiqueta":"Medida","clase":"clasificador","aqui":"Entre el número y la cosa siempre va una medida."},
+        {"zh":"包子","significa":"baozi (pan relleno)","etiqueta":"Qué","clase":"sustantivo","aqui":"Lo que comió. No cambia en plural."}
+      ],
+      "molde": "Quién + acción + 了 + cantidad + medida + qué",
+      "porque": "El verbo chino no se conjuga: 吃 es «comer» en cualquier tiempo. 了, justo detrás, dice que la acción se completó.",
+      "ejemplos": ["le-completado-ordena-3","le-completado-elige-4"]
+    },
+    {
+      "id": "mei-ordena-2",
+      "status": "draft",
+      "piezas": [
+        {"zh":"他们","significa":"ellos","etiqueta":"Quién","clase":"pronombre","aqui":"Quiénes no vieron."},
+        {"zh":"没","significa":"no","etiqueta":"Negación","clase":"adverbio","aqui":"Niega algo que no llegó a pasar. Va antes del verbo."},
+        {"zh":"看见","significa":"ver","etiqueta":"Acción","clase":"verbo","aqui":"看 es mirar; 看见 es llegar a ver."},
+        {"zh":"那","significa":"ese, esa","etiqueta":"Cuál","clase":"demostrativo","aqui":"Señala cuál gato. En español basta con «el»."},
+        {"zh":"只","significa":"(medida de animales)","etiqueta":"Medida","clase":"clasificador","aqui":"Muchos animales se cuentan con 只."},
+        {"zh":"猫","significa":"gato","etiqueta":"Qué","clase":"sustantivo","aqui":"Lo que no vieron."}
+      ],
+      "molde": "Quién + 没 + acción",
+      "porque": "En español usas «no» para todo. En chino, si algo no pasó, va 没. Y sin 了 detrás del verbo: 没 ya habla de lo que no ocurrió.",
+      "ejemplos": ["mei-al-reves-1","mei-al-reves-2"]
+    },
+    {
+      "id": "v-bu-v-ordena-4",
+      "status": "draft",
+      "piezas": [
+        {"zh":"你","significa":"tú","etiqueta":"Quién","clase":"pronombre","aqui":"A quién le preguntas."},
+        {"zh":"想","significa":"querer","etiqueta":"Deseo","clase":"verbo auxiliar","aqui":"La primera mitad: «quieres…»."},
+        {"zh":"不","significa":"no","etiqueta":"Negación","clase":"adverbio","aqui":"En medio de los dos 想. Suena suave: bu."},
+        {"zh":"想","significa":"querer","etiqueta":"Deseo","clase":"verbo auxiliar","aqui":"La segunda mitad: «…o no quieres»."},
+        {"zh":"吃","significa":"comer","etiqueta":"Acción","clase":"verbo","aqui":"Lo que quieres hacer."},
+        {"zh":"米饭","significa":"arroz","etiqueta":"Qué","clase":"sustantivo","aqui":"Lo que comerías."}
+      ],
+      "molde": "Quién + verbo + 不 + el mismo verbo",
+      "porque": "Literalmente ofreces las dos respuestas: «quieres, no quieres». Eso ya es una pregunta, así que no lleva 吗.",
+      "ejemplos": ["v-bu-v-al-reves-1","v-bu-v-ordena-1"]
+    },
+    {
+      "id": "liandong-ordena-1",
+      "status": "draft",
+      "piezas": [
+        {"zh":"爸爸","significa":"papá","etiqueta":"Quién","clase":"sustantivo","aqui":"Quién va y quién compra."},
+        {"zh":"去","significa":"ir","etiqueta":"Acción","clase":"verbo","aqui":"La primera acción."},
+        {"zh":"商店","significa":"tienda","etiqueta":"Dónde","clase":"sustantivo","aqui":"Adónde va. Pegado a 去, sin nada que diga «a»."},
+        {"zh":"买","significa":"comprar","etiqueta":"Acción","clase":"verbo","aqui":"La segunda acción: para qué va."},
+        {"zh":"鸡蛋","significa":"huevo","etiqueta":"Qué","clase":"sustantivo","aqui":"Lo que compra."}
+      ],
+      "molde": "Quién + 去 / 来 + lugar + acción",
+      "porque": "En español necesitas dos veces «a»: va a la tienda a comprar. En chino pones las acciones en el orden en que pasan, sin nada en medio.",
+      "ejemplos": ["liandong-ordena-2","liandong-ordena-3"]
+    },
+    {
+      "id": "xiang-yao-al-reves-1",
+      "status": "draft",
+      "piezas": [
+        {"zh":"下课","significa":"salir de clase","etiqueta":"Cuándo","clase":"verbo","aqui":"El momento que sirve de referencia."},
+        {"zh":"后","significa":"después","etiqueta":"Cuándo","clase":"localizador","aqui":"Va detrás: 下课后, «después de clase»."},
+        {"zh":"你","significa":"tú","etiqueta":"Quién","clase":"pronombre","aqui":"A quién le preguntas."},
+        {"zh":"想","significa":"querer","etiqueta":"Deseo","clase":"verbo auxiliar","aqui":"Va antes de lo que quieres hacer."},
+        {"zh":"做","significa":"hacer","etiqueta":"Acción","clase":"verbo","aqui":"La acción."},
+        {"zh":"什么","significa":"qué","etiqueta":"Qué","clase":"pronombre interrogativo","aqui":"Ocupa el lugar de la respuesta, al final."}
+      ],
+      "molde": "Cuándo + quién + 想 + acción + qué",
+      "porque": "En español «qué» salta al inicio: «¿Qué quieres hacer?». En chino 什么 se queda donde iría la respuesta: 做什么 → 做饭. Como ya pregunta, no lleva 吗.",
+      "ejemplos": ["xiang-yao-ordena-2","xiang-yao-ordena-4"]
+    },
+    {
+      "id": "dou-elige-2",
+      "status": "draft",
+      "piezas": [
+        {"zh":"这些","significa":"estos, estas","etiqueta":"Cuál","clase":"demostrativo","aqui":"Señala varias cosas cercanas."},
+        {"zh":"东西","significa":"cosas","etiqueta":"Qué","clase":"sustantivo","aqui":"De qué hablas."},
+        {"zh":"都","significa":"todas","etiqueta":"Refuerzo","clase":"adverbio","aqui":"Abarca todas las cosas. Va antes de 是."},
+        {"zh":"是","significa":"ser","etiqueta":"Es","clase":"verbo","aqui":"Une las cosas con su dueña."},
+        {"zh":"她","significa":"ella","etiqueta":"De quién","clase":"pronombre","aqui":"La dueña."},
+        {"zh":"的","significa":"de","etiqueta":"De quién","clase":"partícula","aqui":"Va detrás de la dueña: 她的, «de ella» o «suyas»."}
+      ],
+      "molde": "Qué + 是 + dueño + 的",
+      "porque": "En español «de» va antes: «de ella». En chino 的 va después: 她的. No hace falta repetir 东西, porque ya se sabe de qué hablas.",
+      "ejemplos": ["v-bu-v-al-reves-2"]
+    }
+  ]
+}

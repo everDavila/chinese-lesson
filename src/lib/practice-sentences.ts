@@ -24,7 +24,12 @@ export type SentenceEntry = {
   zhPinyin: string;
   es: string;
   tiles: string[];
+  /** Cuánto encaja con la tanda y lo ya visto (sentence-fit.ts). Sin dato, todas valen igual. */
+  fit?: number;
 };
+
+/** Las que mejor encajan primero; entre iguales, el orden en que llegan (así un sorteo previo se respeta). */
+export const byFit = (a: SentenceEntry, b: SentenceEntry) => (b.fit ?? 0) - (a.fit ?? 0);
 
 /**
  * Las frases que sirven: con traducción, que se dejan partir y donde la palabra sale como palabra
@@ -73,6 +78,7 @@ export function entriesOfLesson(lesson: Pick<Lesson, "items">, lexicon: Readonly
       zhPinyin: s.pinyin,
       es: s.es,
       tiles: segment(s.zh, s.pinyin, lexicon)?.tiles.map((t) => t.zh) ?? [],
+      fit: s.fit,
     }));
     const whole = all.filter((e) => e.tiles.includes(hanzi));
     return whole.length ? whole : all;
