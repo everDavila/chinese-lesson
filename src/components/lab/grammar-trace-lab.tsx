@@ -121,7 +121,15 @@ export function GrammarTraceLab() {
         <p className="text-[15px] text-muted-foreground">
           {item.chars.length > 1 ? `Escribe los ${item.chars.length} caracteres, trazo a trazo.` : "Escribe el carácter con el dedo, trazo a trazo."}
         </p>
-        <StrokeCells key={`${round}-${index}`} ref={cells} chars={item.chars} guide={false} onProgress={setProgress} />
+        {/* Encima van unos 28rem (franja, frase, pista) y la barra de abajo ocupa unos 4: la casilla cabe sin quedar debajo (mín. 14rem). */}
+        <StrokeCells
+          key={`${round}-${index}`}
+          ref={cells}
+          chars={item.chars}
+          guide={false}
+          maxSide="min(30rem, max(14rem, calc(100dvh - 34rem)))"
+          onProgress={setProgress}
+        />
       </main>
       {!done && (
         <PracticeActionBar className="justify-center">
