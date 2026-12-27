@@ -9,8 +9,9 @@ import { buildQuestions } from "@/lib/type-word";
 import { seededRng } from "@/lib/pairing";
 import { getEntries, getSyllables, LAB_AMOUNT, LAB_LEVELS, lessonOf, parseLabLevel } from "@/lib/practice-sentences-data";
 
-// Piloto «Teclea la palabra» (BRIEF-EJERCICIOS-NUEVOS.md): se escribe la palabra que falta como en un teclado chino.
+// Demo de «Teclea la palabra» (BRIEF-EJERCICIOS-NUEVOS.md): se escribe la palabra que falta como en un teclado chino.
 // ?nivel=1|2|3. Sin sesión ni base; no guarda nada. Cada visita arma otra tanda.
+// Con avance guardado está en Practicar (/estudiante?ejercicio=teclear).
 export const metadata: Metadata = {
   title: "Teclea la palabra · piloto · Renshi",
   robots: { index: false },
@@ -34,5 +35,5 @@ async function Game({ searchParams }: { searchParams: PageProps<"/[locale]/lab/t
   await connection();
   const level = parseLabLevel((await searchParams).nivel);
   const questions = buildQuestions(getEntries(), level, LAB_AMOUNT, getSyllables(), seededRng(randomInt(2 ** 30)));
-  return <SentencePracticeLab level={level} levels={LAB_LEVELS} {...lessonOf(`HSK ${level}`, questions.map((q) => q.card))} game={{ kind: "type", questions }} />;
+  return <SentencePracticeLab level={level} levels={LAB_LEVELS} lesson={lessonOf(`HSK ${level}`, questions.map((q) => q.card))} game={{ kind: "type", questions }} />;
 }

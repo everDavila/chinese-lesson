@@ -117,7 +117,7 @@ export const MAX_AMOUNT = 60;
 export const PRACTICE_MINUTES = [5, 10, 15] as const;
 
 /** Segundos estimados por palabra: una estimación, no una medición del alumno. */
-const SECONDS_PER_WORD = { estudiar: 40, tarjeta: 20, escribir: 45, emparejar: 12, tonos: 15, escuchar: 15, completar: 20, elegir: 10, pinyin: 20, sonidos: 12, ordenar: 25, gramatica: 45 } as const;
+const SECONDS_PER_WORD = { estudiar: 40, tarjeta: 20, escribir: 45, emparejar: 12, tonos: 15, escuchar: 15, completar: 20, elegir: 10, pinyin: 20, sonidos: 12, ordenar: 25, gramatica: 45, frases: 20, teclear: 25 } as const;
 
 /** Minutos estimados (mínimo 1) de practicar `words` palabras con un ejercicio. */
 export function minutesForWords(words: number, exercise: keyof typeof SECONDS_PER_WORD): number {
@@ -125,7 +125,7 @@ export function minutesForWords(words: number, exercise: keyof typeof SECONDS_PE
 }
 
 /** Cuántas palabras caben en `minutes` minutos de un ejercicio, dentro de los límites. */
-export function wordsForMinutes(minutes: number, exercise: "estudiar" | "tarjeta" | "escribir" | "emparejar" | "tonos" | "escuchar" | "completar" | "elegir" | "pinyin" | "sonidos" | "ordenar" | "gramatica"): number {
+export function wordsForMinutes(minutes: number, exercise: keyof typeof SECONDS_PER_WORD): number {
   return Math.min(MAX_AMOUNT, Math.max(MIN_AMOUNT, Math.round((minutes * 60) / SECONDS_PER_WORD[exercise])));
 }
 
@@ -147,10 +147,10 @@ export function themeGroup(sourceNote: string | null): ThemeGroup | null {
 }
 
 /** «estudiar» (la ficha de una palabra nueva), «tarjeta» (repasar), «escribir» o «emparejar» (unir palabra y significado) «tonos» (oír y elegir el tono) o «escuchar» (oír y elegir el hanzi) , «completar» (elegir la palabra que falta en una frase) o «elegir» (multi opción: palabra y significado). */
-export type Exercise = "study" | "card" | "write" | "pair" | "tones" | "listen" | "fill" | "choose" | "pinyin" | "sounds" | "order" | "grammar";
+export type Exercise = "study" | "card" | "write" | "pair" | "tones" | "listen" | "fill" | "choose" | "pinyin" | "sounds" | "order" | "grammar" | "sentences" | "type";
 
 /** Los ejercicios con el nombre que llevan en la URL y en el selector. */
-export const EXERCISE_IDS = ["estudiar", "tarjeta", "escribir", "emparejar", "tonos", "escuchar", "completar", "elegir", "pinyin", "sonidos", "ordenar", "gramatica"] as const;
+export const EXERCISE_IDS = ["estudiar", "tarjeta", "escribir", "emparejar", "tonos", "escuchar", "completar", "elegir", "pinyin", "sonidos", "ordenar", "gramatica", "frases", "teclear"] as const;
 export type ExerciseId = (typeof EXERCISE_IDS)[number];
 
 /** El ejercicio pedido en la URL, o undefined si no es uno de la lista (el selector arranca en «estudiar»). */
@@ -168,6 +168,8 @@ export function parseExercise(value: string | undefined): Exercise {
   if (value === "sonidos") return "sounds";
   if (value === "ordenar") return "order";
   if (value === "gramatica") return "grammar";
+  if (value === "frases") return "sentences";
+  if (value === "teclear") return "type";
   return value === "escribir" ? "write" : "card";
 }
 

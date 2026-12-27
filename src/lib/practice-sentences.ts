@@ -1,3 +1,4 @@
+import type { Lesson } from "./lesson-types.ts";
 import { segment } from "./order.ts";
 
 // Frases del temario HSK 1–3 para los ejercicios que parten de una frase («Escucha la frase» y
@@ -13,7 +14,7 @@ export type SourceLevel = {
 
 /** Una frase de ejemplo de una palabra, ya partida en palabras. */
 export type SentenceEntry = {
-  /** Con «n» delante: no es un sentido de la base, así que nada intenta guardar avance con él. */
+  /** El sentido en la base; en el laboratorio, con «n» delante: no hay sentido, así que no se guarda avance. */
   id: string;
   level: number;
   hanzi: string;
@@ -48,4 +49,32 @@ export function buildEntries(sources: readonly SourceLevel[]): SentenceEntry[] {
     }
   }
   return out;
+}
+
+/** Sin nivel en el temario: puede compararse con frases de cualquier nivel. */
+const NO_LEVEL = 9;
+
+/**
+ * Las frases de cada palabra de una práctica del alumno, en su orden. Aquí no se descarta una palabra porque
+ * sus frases no sean las ideales: volvería a salir en cada práctica sin avanzar nunca. Primero van las frases
+ * donde sale como palabra; si no hay, las que al menos la contienen. Sin ninguna, la lista queda vacía.
+ */
+export function entriesOfLesson(lesson: Pick<Lesson, "items">, lexicon: ReadonlySet<string>): SentenceEntry[][] {
+  return lesson.items.map((it, i) => {
+    const sense = it.word.senses[it.senseIndex];
+    const { hanzi } = it.word;
+    const all = (sense?.sentences ?? []).filter((s) => s.es && s.zh.includes(hanzi)).map((s): SentenceEntry => ({
+      id: it.senseId ?? `n${i}`,
+      level: it.word.hsk || NO_LEVEL,
+      hanzi,
+      pinyin: sense.pinyin,
+      meaning: sense.meaning.es,
+      zh: s.zh,
+      zhPinyin: s.pinyin,
+      es: s.es,
+      tiles: segment(s.zh, s.pinyin, lexicon)?.tiles.map((t) => t.zh) ?? [],
+    }));
+    const whole = all.filter((e) => e.tiles.includes(hanzi));
+    return whole.length ? whole : all;
+  });
 }

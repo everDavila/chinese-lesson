@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useTransition } from "react";
+import { useTransition } from "react";
 import { Button, buttonVariants } from "@/components/ui/button";
 import { SentenceListeningGame } from "@/components/student/sentence-listening-game";
 import { TypeWordGame } from "@/components/student/type-word-game";
@@ -15,11 +15,11 @@ import { cn } from "@/lib/utils";
 
 type Game = { kind: "listen"; questions: SentenceQuestion[] } | { kind: "type"; questions: TypeQuestion[] };
 
-export function SentencePracticeLab({ level, levels, lesson, ids, game }: { level: number; levels: readonly number[]; lesson: Lesson; ids: string[]; game: Game }) {
+export function SentencePracticeLab({ level, levels, lesson, game }: { level: number; levels: readonly number[]; lesson: Lesson; game: Game }) {
   const pathname = usePathname();
   const router = useRouter();
   const [loading, startTransition] = useTransition();
-  const items = useMemo(() => new Map(lesson.items.map((it, i) => [ids[i], it])), [lesson, ids]);
+  const key = lesson.items.map((it) => it.senseId).join();
   const more = (
     <Button size="lg" variant="outline" disabled={loading} onClick={() => startTransition(() => { router.refresh(); window.scrollTo({ top: 0 }); })}>
       {loading ? "Preparando…" : "Otras 10 frases"}
@@ -36,9 +36,9 @@ export function SentencePracticeLab({ level, levels, lesson, ids, game }: { leve
       </nav>
       {/* La clave son las preguntas: con otra tanda, el juego empieza de cero. */}
       {game.kind === "listen" ? (
-        <SentenceListeningGame key={ids.join()} title={lesson.title} questions={game.questions} items={items} more={more} />
+        <SentenceListeningGame key={key} lesson={lesson} questions={game.questions} more={more} />
       ) : (
-        <TypeWordGame key={ids.join()} title={lesson.title} questions={game.questions} items={items} more={more} />
+        <TypeWordGame key={key} lesson={lesson} questions={game.questions} more={more} />
       )}
     </>
   );

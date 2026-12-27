@@ -1,7 +1,8 @@
 # Brief — Ejercicios para las dimensiones que faltan
 
 Propuesta del 2026-12-27. **GO de Ever el mismo día para «Escucha la frase» y «Teclea la palabra»**: pilotos en
-`/lab/escucha-la-frase` y `/lab/teclea-la-palabra`. El resto sigue sin GO. Sale de cruzar
+`/lab/escucha-la-frase` y `/lab/teclea-la-palabra`, y luego en Practicar como «Frases» y «Teclear», guardando
+avance. El resto sigue sin GO. Sale de cruzar
 [docs/DIMENSIONES-DEL-APRENDIZAJE.md](docs/DIMENSIONES-DEL-APRENDIZAJE.md) con lo que hay hoy en
 Practicar. Son ejercicios, no juegos: misma carcasa, mismo panel, «10 son 10».
 
@@ -41,9 +42,10 @@ Prototipo jugable (privado de Ever): https://claude.ai/artifact/1jT9zLgU6JaxMUUg
   poco común con la correcta, del mismo nivel o menor. Hay que descartar las que también podrían valer
   («Lo encontré» y «Me encontré con él»). El texto chino no se ve hasta responder.
 - **Teclea la palabra.** Vale el pinyin sin tonos más la elección de caracteres, o la palabra con
-  teclado chino. Solo palabras que aparecen una vez en su frase. En el piloto, el pinyin se corrige al
+  teclado chino. Si la palabra se repite en todas sus frases, se tapan todas las apariciones. En el piloto, el pinyin se corrige al
   comprobar (en el prototipo los caracteres salían solos al acertar y se podía ir probando) y una
-  sílaba con un solo carácter posible se rellena sola. Fuera las palabras con erhua (玩儿).
+  sílaba con un solo carácter posible se rellena sola.
+  El 儿 del erhua se teclea «r» (玩儿: wan, r).
 - **Responde.** Una sola respuesta puede encajar. Las falsas repiten palabras de la pregunta.
 - **Lee un texto corto.** Palabras del nivel o menores, comprobadas con `level-check.ts`. Sin pinyin
   ni audio hasta corregir.
@@ -57,9 +59,11 @@ evento. Así no se puede saber si alguien falla de oído o de lectura. Con estos
 guardar el nombre real del ejercicio, también al acertar. Sin migración: `student_events.exercise` es
 texto libre. Antes hay que revisar qué estadísticas cuentan hoy los eventos `card`.
 
-## Para pasar los dos pilotos a Practicar
+## En Practicar
 
-- Tomar las palabras de la fuente que elija el alumno y guardar avance (hoy no guardan nada).
+- Hecho (2026-12-27): toman las palabras de la fuente elegida y guardan avance. Una palabra con frases
+  siempre tiene pregunta, aunque sea más fácil: si se saltara, volvería en cada tanda sin avanzar.
+- Sin hacer, de «Registro»: los fallos se siguen guardando como `card`.
 - «Reportar»: `content_reports.exercise` solo admite los ejercicios actuales; hace falta una migración.
 
 ## Preguntas abiertas

@@ -5,6 +5,8 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 import { PracticePicker } from "@/components/student/practice-picker";
 import { GrammarGame } from "@/components/student/grammar-game";
 import { PracticeEmpty } from "@/components/student/practice/practice-shell";
+import { SentenceListeningGame } from "@/components/student/sentence-listening-game";
+import { TypeWordGame } from "@/components/student/type-word-game";
 import { OrderGame } from "@/components/student/order-game";
 import { PinyinGame } from "@/components/student/pinyin-game";
 import { SoundsGame } from "@/components/student/sounds-game";
@@ -25,6 +27,11 @@ import { requireProfile } from "@/lib/guard";
 import { buildSession as buildGrammarSession } from "@/lib/grammar-practice";
 import { buildQuestions as buildOrderQuestions } from "@/lib/order";
 import { getPracticeLesson } from "@/lib/lessons";
+import { buildQuestionsFor as buildSentenceQuestions } from "@/lib/listen-sentence";
+import { seededRng } from "@/lib/pairing";
+import { entriesOfLesson } from "@/lib/practice-sentences";
+import { getEntries, getSyllables } from "@/lib/practice-sentences-data";
+import { buildQuestionsFor as buildTypeQuestions } from "@/lib/type-word";
 import { DEFAULT_AMOUNT, PRACTICE_AMOUNTS, parseAmount, parseExercise, parseExerciseId, parseWordIds, skillOf, type SourceProgress, type ThemeGroup } from "@/lib/practice-pick";
 import { getBookmarkIds, getLevelProgress, getSentenceBookmarkIds } from "@/lib/student-progress";
 import { getBlockProgress, listFrequencyBlocks, listRadicalBlocks, getLexicon, listThemesWithProgress, planPractice } from "@/lib/student-practice";
@@ -186,6 +193,8 @@ async function Practice({
   // Semilla por visita: la misma práctica no pone la correcta siempre en el mismo sitio.
   // Sale del servidor para que el render y la hidratación barajen igual.
   const seed = randomInt(2 ** 30);
+  // «Frases» y «Teclear» se arman aquí: necesitan el catálogo para partir las frases y las de otros niveles para las opciones.
+  const wordSentences = exercise === "sentences" || exercise === "type" ? entriesOfLesson(lesson, await getLexicon()) : [];
   return shell(
     exercise === "study" ? (
       <StudySheet key={key} lesson={lesson} signedIn bookmarked={bookmarks} />
@@ -193,6 +202,10 @@ async function Practice({
       <PairingGame key={key} seed={seed} lesson={lesson} signedIn />
     ) : exercise === "order" ? (
       <OrderGame key={key} seed={seed} lesson={lesson} signedIn items={orderItems} />
+    ) : exercise === "sentences" ? (
+      <SentenceListeningGame key={key} lesson={lesson} signedIn questions={buildSentenceQuestions(wordSentences, [...getEntries(), ...wordSentences.flat()], seededRng(seed))} />
+    ) : exercise === "type" ? (
+      <TypeWordGame key={key} lesson={lesson} signedIn questions={buildTypeQuestions(wordSentences, getSyllables(), seededRng(seed))} />
     ) : exercise === "pinyin" ? (
       <PinyinGame key={key} lesson={lesson} signedIn />
     ) : exercise === "sounds" ? (

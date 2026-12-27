@@ -28,12 +28,32 @@ export function indexSyllables(chars: Iterable<string>, info: Readonly<Record<st
   return out;
 }
 
-/** Cada carácter de la palabra con otros que suenan igual. null si no hay una sílaba por carácter (erhua: 玩儿 wánr). */
+/** «shéi/shuí» son dos lecturas de la misma palabra: se enseña la primera y valen las dos. */
+const readings = (pinyin: string): string[] => pinyin.split("/");
+
+/** Una sílaba tecleada por carácter; el 儿 del erhua no es sílaba y se teclea como «r» (玩儿 wánr → wan, r). null si no cuadran. */
+function typedParts(chars: readonly string[], pinyin: string): string[] | null {
+  const [reading] = readings(pinyin);
+  const syllables = splitPinyin(reading).map(typedForm);
+  const parts: string[] = [];
+  let at = 0;
+  chars.forEach((c, i) => {
+    const last = parts.length - 1;
+    // Sobra un carácter frente a las sílabas que quedan: es el erhua de la anterior (splitPinyin deja o no la «r»).
+    if (c === "儿" && last >= 0 && chars.length - i > syllables.length - at) {
+      parts[last] = parts[last].replace(/r$/, "");
+      parts.push("r");
+    } else if (at < syllables.length) parts.push(syllables[at++]);
+  });
+  // Lo que se pide teclear tiene que ser el pinyin entero, sin letras de más ni de menos.
+  return parts.length === chars.length && parts.join("") === typedForm(reading) ? parts : null;
+}
+
+/** Cada carácter de la palabra con otros que suenan igual. null si el pinyin no cuadra con los caracteres. */
 export function syllablesOf(hanzi: string, pinyin: string, index: SyllableIndex, rng: () => number): TypeSyllable[] | null {
   const chars = [...hanzi];
-  const parts = splitPinyin(pinyin).map(typedForm);
-  if (parts.length !== chars.length) return null;
-  return parts.map((typed, i) => ({
+  const parts = typedParts(chars, pinyin);
+  return parts && parts.map((typed, i) => ({
     typed,
     options: shuffled([chars[i], ...(index.get(typed) ?? []).filter((c) => c !== chars[i]).slice(0, MAX_OPTIONS - 1)], rng),
   }));
@@ -57,6 +77,28 @@ export function buildQuestions(pool: readonly SentenceEntry[], level: number, n:
   return out;
 }
 
+/**
+ * Una pregunta por palabra de una práctica (`words`: las frases de cada una), en su orden. Se prefiere una frase
+ * que diga algo más que la palabra; si no hay, la que haya. Si la palabra se repite en todas (一边…一边), se
+ * tapan también las otras apariciones para que no delaten el hueco.
+ */
+export function buildQuestionsFor(words: readonly (readonly SentenceEntry[])[], index: SyllableIndex, rng: () => number): TypeQuestion[] {
+  return words.flatMap((sentences) => {
+    const usable = sentences.flatMap((card) => {
+      const parts = blank(card.zh, card.hanzi);
+      return parts ? [{ card, ...parts }] : [];
+    });
+    if (!usable.length) usable.push(...sentences.map((card) => {
+      const at = card.zh.indexOf(card.hanzi);
+      return { card, before: card.zh.slice(0, at), after: card.zh.slice(at + card.hanzi.length).replaceAll(card.hanzi, "＿".repeat([...card.hanzi].length)) };
+    }));
+    const rich = usable.filter((u) => u.card.tiles.length >= 3);
+    const pick = shuffled(rich.length ? rich : usable, rng)[0];
+    const syllables = pick && syllablesOf(pick.card.hanzi, pick.card.pinyin, index, rng);
+    return syllables ? [{ ...pick, syllables }] : [];
+  });
+}
+
 /** Lo elegido hasta ahora, más las sílabas que siguen con un solo carácter posible: ahí no hay nada que elegir. */
 export function fillForced(picked: readonly string[], syllables: readonly TypeSyllable[]): string[] {
   const out = [...picked];
@@ -76,7 +118,7 @@ const HAN = /\p{Script=Han}/u;
  * Lo escrito, contra la palabra: «word» si ya es la palabra en chino, «sound» si el pinyin es ese (falta
  * elegir los caracteres) y «wrong» si no.
  */
-export function judgeTyped(typed: string, question: Pick<TypeQuestion, "card" | "syllables">): "word" | "sound" | "wrong" {
+export function judgeTyped(typed: string, question: Pick<TypeQuestion, "card">): "word" | "sound" | "wrong" {
   if (HAN.test(typed)) return typed.replace(/\s+/g, "") === question.card.hanzi ? "word" : "wrong";
-  return typedForm(typed) === question.syllables.map((s) => s.typed).join("") ? "sound" : "wrong";
+  return readings(question.card.pinyin).some((r) => typedForm(r) === typedForm(typed)) ? "sound" : "wrong";
 }

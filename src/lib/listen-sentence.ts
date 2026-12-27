@@ -61,6 +61,18 @@ export function frequencyOf(pool: readonly SentenceEntry[]): Map<string, number>
   return out;
 }
 
+/** Las dos opciones falsas, la primera que valga de `candidates` y otra que se distinga también de ella. */
+function pickWrong(candidates: Iterable<SentenceEntry>, differs: (a: SentenceEntry, b: SentenceEntry) => boolean): SentenceEntry[] | null {
+  const wrong: SentenceEntry[] = [];
+  for (const e of candidates) {
+    if (wrong.every((w) => w.zh !== e.zh && differs(w, e))) wrong.push(e);
+    if (wrong.length === OPTION_COUNT - 1) return wrong;
+  }
+  return null;
+}
+
+const question = (card: SentenceEntry, wrong: readonly SentenceEntry[], rng: () => number): SentenceQuestion => ({ card, options: shuffled([card, ...wrong], rng).map(({ zh, es }) => ({ zh, es })) });
+
 /** `n` preguntas de un nivel, cada una de una palabra y una frase distintas. Las falsas salen de ese nivel o de uno menor. */
 export function buildQuestions(pool: readonly SentenceEntry[], level: number, n: number, rng: () => number): SentenceQuestion[] {
   const frequency = frequencyOf(pool);
@@ -70,15 +82,39 @@ export function buildQuestions(pool: readonly SentenceEntry[], level: number, n:
   for (const card of shuffled(pool.filter((e) => e.level === level && e.tiles.length >= MIN_TILES), rng)) {
     if (out.length === n) break;
     if (words.has(card.hanzi) || texts.has(card.zh)) continue;
-    const wrong: SentenceEntry[] = [];
-    for (const e of lookalikes(card, pool, frequency)) {
-      if (wrong.length === OPTION_COUNT - 1) break;
-      if (wrong.every((w) => w.zh !== e.zh && distinct(w, e))) wrong.push(e);
-    }
-    if (wrong.length < OPTION_COUNT - 1) continue;
+    const wrong = pickWrong(lookalikes(card, pool, frequency), distinct);
+    if (!wrong) continue;
     words.add(card.hanzi);
     texts.add(card.zh);
-    out.push({ card, options: shuffled([card, ...wrong], rng).map(({ zh, es }) => ({ zh, es })) });
+    out.push(question(card, wrong, rng));
   }
   return out;
+}
+
+/**
+ * Una pregunta por palabra de una práctica (`words`: las frases de cada una), en su orden. Si ninguna de sus
+ * frases da para opciones parecidas, va la más larga con traducciones cualesquiera que no se confundan: más
+ * fácil, pero la palabra no se queda sin practicar. Solo se omite la que no tiene frases.
+ */
+export function buildQuestionsFor(words: readonly (readonly SentenceEntry[])[], pool: readonly SentenceEntry[], rng: () => number): SentenceQuestion[] {
+  const frequency = frequencyOf(pool);
+  const texts = new Set<string>();
+  return words.flatMap((sentences) => {
+    const fresh = shuffled(sentences.filter((e) => !texts.has(e.zh)), rng);
+    const pickFor = (): SentenceQuestion | null => {
+      for (const card of fresh.filter((e) => e.tiles.length >= MIN_TILES)) {
+        const wrong = pickWrong(lookalikes(card, pool, frequency), distinct);
+        if (wrong) return question(card, wrong, rng);
+      }
+      const card = [...fresh].sort((a, b) => b.zh.length - a.zh.length)[0];
+      if (!card) return null;
+      const clear = (a: SentenceEntry, b: SentenceEntry) => likeness(a.es, b.es) < TOO_ALIKE / 2;
+      const others = shuffled(pool.filter((e) => e.zh !== card.zh && isQuestion(e) === isQuestion(card) && Math.abs(e.es.length - card.es.length) <= MAX_LENGTH_GAP && clear(card, e)), rng);
+      const wrong = pickWrong(others, clear);
+      return wrong && question(card, wrong, rng);
+    };
+    const q = pickFor();
+    if (q) texts.add(q.card.zh);
+    return q ? [q] : [];
+  });
 }

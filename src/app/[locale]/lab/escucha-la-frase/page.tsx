@@ -9,8 +9,9 @@ import { buildQuestions } from "@/lib/listen-sentence";
 import { seededRng } from "@/lib/pairing";
 import { getEntries, LAB_AMOUNT, LAB_LEVELS, lessonOf, parseLabLevel } from "@/lib/practice-sentences-data";
 
-// Piloto «Escucha la frase» (BRIEF-EJERCICIOS-NUEVOS.md): suena una frase y se elige qué significa.
+// Demo de «Escucha la frase» (BRIEF-EJERCICIOS-NUEVOS.md): suena una frase y se elige qué significa.
 // ?nivel=1|2|3. Sin sesión ni base; no guarda nada. Cada visita arma otra tanda.
+// Con avance guardado está en Practicar (/estudiante?ejercicio=frases).
 export const metadata: Metadata = {
   title: "Escucha la frase · piloto · Renshi",
   robots: { index: false },
@@ -34,5 +35,5 @@ async function Game({ searchParams }: { searchParams: PageProps<"/[locale]/lab/e
   await connection();
   const level = parseLabLevel((await searchParams).nivel);
   const questions = buildQuestions(getEntries(), level, LAB_AMOUNT, seededRng(randomInt(2 ** 30)));
-  return <SentencePracticeLab level={level} levels={LAB_LEVELS} {...lessonOf(`HSK ${level}`, questions.map((q) => q.card))} game={{ kind: "listen", questions }} />;
+  return <SentencePracticeLab level={level} levels={LAB_LEVELS} lesson={lessonOf(`HSK ${level}`, questions.map((q) => q.card))} game={{ kind: "listen", questions }} />;
 }

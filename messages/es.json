@@ -908,14 +908,16 @@
         "title": "Escucha la frase",
         "summary": "Suena una frase entera y eliges qué significa entre tres. Las otras dos comparten palabras con ella: no basta con pescar una.",
         "history": {
-          "start": "Primer piloto: diez frases por tanda de HSK 1, 2 o 3, con la voz de Xiaoxiao. El chino no se ve hasta responder. No guarda nada."
+          "start": "Primer piloto: diez frases por tanda de HSK 1, 2 o 3, con la voz de Xiaoxiao. El chino no se ve hasta responder. No guarda nada.",
+          "practicar": "Pasa a Practicar, en Comprensión auditiva, como «Frases»: con cualquier fuente y guardando el avance. Aquí queda la demo, sin cuenta."
         }
       },
       "teclea-la-palabra": {
         "title": "Teclea la palabra",
         "summary": "Una frase con un hueco: recuerdas la palabra, escribes su pinyin sin tonos y eliges cada carácter entre los que suenan igual.",
         "history": {
-          "start": "Primer piloto: diez frases por tanda de HSK 1, 2 o 3. También acepta la palabra escrita con un teclado chino. No guarda nada."
+          "start": "Primer piloto: diez frases por tanda de HSK 1, 2 o 3. También acepta la palabra escrita con un teclado chino. No guarda nada.",
+          "practicar": "Pasa a Practicar, en Escritura, como «Teclear»: con cualquier fuente y guardando el avance. Aquí queda la demo, sin cuenta."
         }
       }
     },
@@ -1316,7 +1318,11 @@
     "homeReinforceCount": "{n, plural, one {Una palabra te cuesta} other {# palabras te cuestan}}",
     "homeReinforceTitle": "Refuerza tu memoria",
     "homeReinforceText": "Dedica un momento a reforzarlas.",
-    "games": "Juegos"
+    "games": "Juegos",
+    "exerciseSentences": "Frases",
+    "exerciseSentencesHint": "Oye una frase entera y elige qué significa",
+    "exerciseType": "Teclear",
+    "exerciseTypeHint": "Recuerda la palabra y escríbela en pinyin, como en el teléfono"
   },
   "Learn": {
     "exploreCollections": "Explorar colecciones",

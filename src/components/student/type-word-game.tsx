@@ -2,14 +2,14 @@
 
 import { useEffect, useRef, useState } from "react";
 import { Button } from "@/components/ui/button";
-import type { LessonItem } from "@/lib/lesson-types";
+import type { Lesson } from "@/lib/lesson-types";
 import { displayMeaning } from "@/lib/pairing";
 import { stopChinese } from "@/lib/speech";
 import { fillForced, judgeTyped, type TypeQuestion, undoPick } from "@/lib/type-word";
 import { cn } from "@/lib/utils";
 import { FeedbackPanel } from "./feedback-panel";
 import { ANSWER_TONE } from "./practice/answer-tone";
-import { PracticeResults, REINFORCE_TITLE } from "./practice/practice-results";
+import { itemsById, PracticeResults, REINFORCE_TITLE } from "./practice/practice-results";
 import { nextLabel, PracticeBody, PracticeEmpty, PracticeFrame, PracticeHeader } from "./practice/practice-shell";
 import { usePracticeSession } from "./practice/use-practice-session";
 import { ReplayButton } from "./practice/word-result";
@@ -18,15 +18,15 @@ import { ToneText } from "./tone-text";
 // Ejercicio «Teclea la palabra»: una frase con hueco; se recuerda la palabra y se escribe como en un
 // teclado chino: primero el pinyin sin tonos y después cada carácter entre los que suenan igual. Con
 // teclado chino se escribe la palabra y se salta el segundo paso. Las preguntas llegan armadas del
-// servidor (src/lib/type-word.ts). Piloto: no guarda nada.
+// servidor (src/lib/type-word.ts).
 // El pinyin se corrige al comprobar, no mientras se escribe: si los caracteres aparecieran solos al
 // acertar, se podría ir probando. Feedback: tu respuesta se queda en su sitio y el hueco muestra la buena.
 
 /** `gave`: lo que respondió, ya corregido. */
 type Step = { at: "typing" } | { at: "picking"; picked: string[] } | { at: "checked"; gave: string; right: boolean; /** El pinyin estaba bien y fallaron los caracteres. */ almost: boolean };
 
-export function TypeWordGame({ title, questions, items, more }: { title: string; questions: readonly TypeQuestion[]; /** Por id de la palabra, para su ficha en el final. */ items: ReadonlyMap<string, LessonItem>; more: React.ReactNode }) {
-  const session = usePracticeSession({ initial: questions, card: (q: TypeQuestion) => q.card, signedIn: false });
+export function TypeWordGame({ lesson, questions, signedIn = false, more }: { lesson: Lesson; questions: readonly TypeQuestion[]; signedIn?: boolean; /** Para seguir al terminar; por defecto, «N palabras más». */ more?: React.ReactNode }) {
+  const session = usePracticeSession({ initial: questions, card: (q: TypeQuestion) => q.card, signedIn });
   const [typed, setTyped] = useState("");
   const [step, setStep] = useState<Step>({ at: "typing" });
   const picker = useRef<HTMLDivElement>(null);
@@ -38,8 +38,8 @@ export function TypeWordGame({ title, questions, items, more }: { title: string;
   useEffect(() => stopChinese, []);
 
   const { question } = session;
-  if (!question) return <PracticeEmpty title="No hay frases" reason="No encontré frases que sirvan para este nivel." />;
-  if (session.finished) return <PracticeResults {...session.results} rows={session.cards.map((c) => ({ id: c.id, hanzi: c.hanzi, pinyin: c.pinyin, meaning: c.meaning }))} items={items} more={more} />;
+  if (!question) return <PracticeEmpty title="No hay frases" reason="Estas palabras aún no tienen frases de ejemplo. Elige otra fuente." />;
+  if (session.finished) return <PracticeResults {...session.results} rows={session.cards.map((c) => ({ id: c.id, hanzi: c.hanzi, pinyin: c.pinyin, meaning: c.meaning }))} items={itemsById(lesson)} more={more} />;
 
   const { card, before, after, syllables } = question;
   const checked = step.at === "checked";
@@ -77,7 +77,7 @@ export function TypeWordGame({ title, questions, items, more }: { title: string;
 
   return (
     <PracticeFrame>
-      <PracticeHeader title={session.reinforcing ? REINFORCE_TITLE : title} index={session.index} count={session.count} />
+      <PracticeHeader title={session.reinforcing ? REINFORCE_TITLE : lesson.title} index={session.index} count={session.count} />
       <PracticeBody prompt="Teclea la palabra que falta">
         <div className="relative rounded-xl border border-border bg-card px-4 py-6 text-center">
           <p lang="zh-Hans" className="font-hanzi text-3xl leading-relaxed">
@@ -85,7 +85,8 @@ export function TypeWordGame({ title, questions, items, more }: { title: string;
             <span className={cn("mx-1 inline-block border-b-2 border-foreground px-2 whitespace-nowrap", checked && ANSWER_TONE.right.border)}>
               {checked ? card.hanzi : syllables.map((_, i) => <span key={i} className={cn(!filled[i] && "text-muted-foreground/40")}>{filled[i] ?? "＿"}</span>)}
             </span>
-            {after}
+            {/* Ya corregida, la frase entera: `after` puede llevar tapada la misma palabra. */}
+            {checked ? card.zh.slice(before.length + card.hanzi.length) : after}
           </p>
           {checked && <ToneText pinyin={card.zhPinyin} colored={false} className="mt-2 text-sm text-muted-foreground" />}
           <p className={cn("mt-3", checked && "px-10")}>{card.es}</p>

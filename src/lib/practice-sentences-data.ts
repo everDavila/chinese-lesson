@@ -14,9 +14,10 @@ import type { Lesson } from "./lesson-types";
 import { buildEntries, type SentenceEntry } from "./practice-sentences";
 import { indexSyllables, type SyllableIndex } from "./type-word";
 
-// El contenido de los pilotos /lab/escucha-la-frase y /lab/teclea-la-palabra. Sale de los JSON del
-// repo (los mismos textos que la base, así que tienen audio de Xiaoxiao): el laboratorio es público
-// y el catálogo pide sesión. Se parte una vez y queda en memoria.
+// Las frases de HSK 1–3 de «Escucha la frase» y «Teclea la palabra». Salen de los JSON del repo (los mismos
+// textos que la base, así que tienen audio de Xiaoxiao): el laboratorio es público y el catálogo pide sesión.
+// En Practicar las preguntas usan las frases de la base; de aquí salen las opciones falsas y los caracteres
+// que suenan igual, sin otra consulta. Se parte una vez y queda en memoria.
 
 export const LAB_LEVELS = [1, 2, 3] as const;
 export type LabLevel = (typeof LAB_LEVELS)[number];
@@ -43,17 +44,15 @@ export function getSyllables(): SyllableIndex {
 }
 
 /** La lección que abre la ficha de cada palabra en la pantalla final. */
-export function lessonOf(title: string, used: readonly SentenceEntry[]): { lesson: Lesson; ids: string[] } {
+export function lessonOf(title: string, used: readonly SentenceEntry[]): Lesson {
   return {
-    ids: used.map((e) => e.id),
-    lesson: {
-      title,
-      componentMeanings: {},
-      items: used.map((e) => ({
-        senseIndex: 0,
-        characters: [],
-        word: { hanzi: e.hanzi, hsk: e.level, senses: [{ pinyin: e.pinyin, category: "", meaning: { es: e.meaning, en: "" }, sentences: [{ zh: e.zh, pinyin: e.zhPinyin, es: e.es, en: "" }] }] },
-      })),
-    },
+    title,
+    componentMeanings: {},
+    items: used.map((e) => ({
+      senseId: e.id,
+      senseIndex: 0,
+      characters: [],
+      word: { hanzi: e.hanzi, hsk: e.level, senses: [{ pinyin: e.pinyin, category: "", meaning: { es: e.meaning, en: "" }, sentences: [{ zh: e.zh, pinyin: e.zhPinyin, es: e.es, en: "" }] }] },
+    })),
   };
 }

@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import { Volume2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import type { LessonItem } from "@/lib/lesson-types";
+import type { Lesson } from "@/lib/lesson-types";
 import type { SentenceQuestion } from "@/lib/listen-sentence";
 import { moveAnswer } from "@/lib/reorder";
 import { speakChinese, stopChinese, whenAudioReady } from "@/lib/speech";
@@ -11,17 +11,18 @@ import { FeedbackPanel } from "./feedback-panel";
 import { AnswerMark, AnswerNote, AnswerOption, answerState } from "./practice/answer-option";
 import { AutoAudioToggle, useAutoMuted, VoiceRateButton } from "./practice/audio-controls";
 import { ExampleSentence } from "./practice/example-sentence";
-import { PracticeResults } from "./practice/practice-results";
+import { itemsById, PracticeResults } from "./practice/practice-results";
 import { nextLabel, PracticeBody, PracticeEmpty, PracticeFrame, PracticeHeader } from "./practice/practice-shell";
 import { usePracticeSession } from "./practice/use-practice-session";
 
 // Ejercicio «Escucha la frase»: suena una frase y se elige qué significa entre tres traducciones.
 // Entrena entender de oído una frase entera; por eso el chino no se ve hasta responder. Las
-// preguntas llegan armadas del servidor (src/lib/listen-sentence.ts). Piloto: no guarda nada.
+// preguntas llegan armadas del servidor (src/lib/listen-sentence.ts). Acertar o fallar
+// cuenta para la palabra de la que es la frase, como en los demás ejercicios.
 // Feedback: la frase aparece en la tarjeta con su audio y cada opción fallada dice de qué frase es.
 
-export function SentenceListeningGame({ title, questions, items, more }: { title: string; questions: readonly SentenceQuestion[]; /** Por id de la palabra, para su ficha en el final. */ items: ReadonlyMap<string, LessonItem>; more: React.ReactNode }) {
-  const session = usePracticeSession({ initial: questions, card: (q: SentenceQuestion) => q.card, signedIn: false, reorder: (q) => ({ ...q, options: moveAnswer(q.options) }) });
+export function SentenceListeningGame({ lesson, questions, signedIn = false, more }: { lesson: Lesson; questions: readonly SentenceQuestion[]; signedIn?: boolean; /** Para seguir al terminar; por defecto, «N palabras más». */ more?: React.ReactNode }) {
+  const session = usePracticeSession({ initial: questions, card: (q: SentenceQuestion) => q.card, signedIn, reorder: (q) => ({ ...q, options: moveAnswer(q.options) }) });
   const [chosen, setChosen] = useState<string | null>(null);
   const muted = useAutoMuted();
   const { question, finished } = session;
@@ -37,13 +38,13 @@ export function SentenceListeningGame({ title, questions, items, more }: { title
   }, [question, muted, finished]);
   useEffect(() => stopChinese, []);
 
-  if (!question) return <PracticeEmpty title="No hay frases" reason="No encontré frases que sirvan para este nivel." />;
+  if (!question) return <PracticeEmpty title="No hay frases" reason="Estas palabras aún no tienen frases de ejemplo. Elige otra fuente." />;
   if (finished) {
     return (
       <PracticeResults
         {...session.results}
         rows={session.cards.map((c) => ({ id: c.id, hanzi: c.zh, meaning: c.es, wide: true }))}
-        items={items}
+        items={itemsById(lesson)}
         nouns={["frase", "frases"]}
         more={more}
       />
@@ -67,7 +68,7 @@ export function SentenceListeningGame({ title, questions, items, more }: { title
 
   return (
     <PracticeFrame>
-      <PracticeHeader title={session.reinforcing ? "Frases para reforzar" : title} index={session.index} count={session.count}>
+      <PracticeHeader title={session.reinforcing ? "Frases para reforzar" : lesson.title} index={session.index} count={session.count}>
         <VoiceRateButton />
         <AutoAudioToggle />
       </PracticeHeader>
