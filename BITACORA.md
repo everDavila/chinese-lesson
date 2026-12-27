@@ -2676,3 +2676,15 @@ Capturas: antes `bitacora-capturas/2026-12-27/01…06-gramatica-ia-{estructura,s
 - **Sin probar:** celular real, teclado chino real, Safari; 7 visuales omitidas (6 piden sesión de profesora y una no aplica en celular).
 - **Escritura en `hanzi-dev`:** una tanda más de cada ejercicio en la cuenta de alumno de prueba. Producción, sin tocar.
 - Capturas: sin nuevas; valen las de las dos entradas anteriores.
+
+## 2026-12-27 — HSK 1 en tandas que combinan y frases que reutilizan lo aprendido (rama `tandas-que-combinan`)
+
+- **Por qué.** Ever: «los ejercicios deberían ir amarrados»: si aprende 读 y en el mismo mazo está 大学, el siguiente ejercicio debería juntarlas. No pasaba: HSK 1 salía en orden alfabético de pinyin (爱, 八, 爸爸, 吧…) y cada palabra mostraba siempre su primera frase.
+- **Orden de estudio.** `contenido/tandas-hsk1.json`: las 300 palabras en 30 tandas de 10 que forman frases entre sí. Agrupadas a criterio por Claude y aprobadas por Ever. Lo aplica `src/lib/study-order.ts` al elegir palabras nuevas. No toca lo aprendido; lo vencido sigue primero. Los demás niveles, los temas y el rastreador no cambian.
+- **Sin migración**, aunque se había anunciado una: `word_levels.source_order` ya identifica cada palabra, así que el orden vive en el repo.
+- **Elección de frase** (`src/lib/sentence-fit.ts`), en todas las fuentes y niveles: suma por cada otra palabra de la tanda (hasta dos) y por reutilizar una ya vista; resta por cada desconocida. La frase maestra, si el admin marca una, sigue primera. «Frases» y «Teclear» aún sortean, pero solo entre las que mejor encajan.
+- **Medido** con las frases de HSK 1 del repo, avanzando tanda por tanda: conectadas con otra palabra de su tanda, de 6 % a 35 %; sin ninguna palabra desconocida, de 44 % a 95 %. El resto pide frases nuevas: hay 60 de muestra en `contenido/borradores/frases-tandas-hsk1.json`, **sin revisar y sin cargar**.
+- **Fallo encontrado al probar:** 书 perdía 我在读书 porque 读书 contaba como palabra desconocida. Ahora una compuesta hecha de palabras conocidas cuenta como sus partes. Límite: una compuesta que no significa la suma de sus partes también pasa por conocida.
+- **Costo:** una consulta más al abrir una práctica (las palabras ya vistas), en paralelo con las otras.
+- **Probado.** `tsc` y `eslint` limpios; 357 unitarias (9 nuevas); `next build`. Con sesión contra `hanzi-dev` (`tests/scripts/tandas-hsk1.mjs`): primera tanda, octava con siete ya vistas, vencidas primero y los ejercicios abren. El alumno temporal se borró. **Sin probar:** celular real, Safari, y cuánto tarda la consulta nueva con un historial largo.
+- Capturas: (`bitacora-capturas/2026-12-27/`) `tandas-primera-390-antes.png`, `tandas-primera-390-despues.png`, `tandas-ordenar-390-despues.png`.

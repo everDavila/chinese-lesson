@@ -1,5 +1,5 @@
 import { shuffled } from "./pairing.ts";
-import type { SentenceEntry } from "./practice-sentences.ts";
+import { byFit, type SentenceEntry } from "./practice-sentences.ts";
 
 // Ejercicio «Escucha la frase»: suena una frase y se elige qué significa entre tres traducciones.
 // Las falsas son traducciones de otras frases del temario que comparten una palabra poco común con
@@ -100,7 +100,7 @@ export function buildQuestionsFor(words: readonly (readonly SentenceEntry[])[], 
   const frequency = frequencyOf(pool);
   const texts = new Set<string>();
   return words.flatMap((sentences) => {
-    const fresh = shuffled(sentences.filter((e) => !texts.has(e.zh)), rng);
+    const fresh = shuffled(sentences.filter((e) => !texts.has(e.zh)), rng).sort(byFit);
     const pickFor = (): SentenceQuestion | null => {
       for (const card of fresh.filter((e) => e.tiles.length >= MIN_TILES)) {
         const wrong = pickWrong(lookalikes(card, pool, frequency), distinct);

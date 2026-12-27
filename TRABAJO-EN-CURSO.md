@@ -130,6 +130,7 @@ carpeta sí permite pisarse archivos, dependencias y cambios de rama.
 
 | Agente | Rama | Carpeta | Puerto | Tarea | Estado (fecha) |
 |---|---|---|---|---|---|
+| Claude Code | `tandas-que-combinan` | `claude-code-chinese-lesson-tandas` | 3062 | HSK 1 en tandas de 10 que forman frases, y cada ejercicio elige la frase que más reutiliza lo que el alumno estudia | **En revisión: falta que Ever la pruebe.** No integrar todavía. Sin migración ni variables. Sin probar: celular real, Safari. Detalle: última entrada de `BITACORA.md` |
 | Claude Code | `ejercicios-nuevos` | `claude-code-chinese-lesson-ejercicios-nuevos` | 3057 | «Frases» y «Teclear» en Practicar, con avance, y sus demos `/lab/escucha-la-frase` y `/lab/teclea-la-palabra` (BRIEF-EJERCICIOS-NUEVOS.md) | **Integrada y en producción** (2026-12-27, `e138e5d`; subida en `2eeda07`). Sin migración ni variables nuevas. Sin probar: celular real, teclado chino, Safari. Detalle: última entrada de `BITACORA.md` |
 | Codex | `ux-voto-alumno`, `voto-preview` | `codex-chinese-lesson-ux-voto-alumno` | — | Rediseño de la votación del alumno (4 + 2 commits, con laboratorio y capturas de QA) | No integrar (2026-11-20): Ever la revisa en pantalla antes de decidir; integrarla exige portar el diseño al componente actual |
 | Claude Code | `trazos-sobre-caracter` | — | — | Capítulo 7 de «Saber más»: el trazo de cada ejemplo, marcado en verde sobre el carácter | Subida (1 commit), **sin integrar**: Ever aún no la ve en pantalla (2026-11-20) |

@@ -1,0 +1,305 @@
+{
+ "nota": "Frases de muestra de las tandas de HSK 1, escritas por Claude (2026-12-27). SIN REVISAR y sin cargar en ninguna base.",
+ "frases": [
+  {
+   "tanda": "Presentarte",
+   "zh": "你叫什么名字？",
+   "es": "¿Cómo te llamas?"
+  },
+  {
+   "tanda": "Presentarte",
+   "zh": "我叫大卫，你呢？",
+   "es": "Me llamo David, ¿y tú?"
+  },
+  {
+   "tanda": "De dónde eres",
+   "zh": "您是哪国人？",
+   "es": "¿De qué país es usted?"
+  },
+  {
+   "tanda": "De dónde eres",
+   "zh": "老师说汉语，我也说汉语。",
+   "es": "El profesor habla chino y yo también."
+  },
+  {
+   "tanda": "Tu familia",
+   "zh": "他有儿子，没有女儿。",
+   "es": "Él tiene un hijo, pero no una hija."
+  },
+  {
+   "tanda": "Tu familia",
+   "zh": "妈妈爱她的女儿。",
+   "es": "La mamá quiere a su hija."
+  },
+  {
+   "tanda": "Pedir de comer",
+   "zh": "我想喝茶，不想喝水。",
+   "es": "Quiero tomar té, no agua."
+  },
+  {
+   "tanda": "Pedir de comer",
+   "zh": "我要米饭和苹果。",
+   "es": "Quiero arroz y manzanas."
+  },
+  {
+   "tanda": "Cuántos son y qué edad tienen",
+   "zh": "你家有几口人？",
+   "es": "¿Cuántos son en tu familia?"
+  },
+  {
+   "tanda": "Cuántos son y qué edad tienen",
+   "zh": "他儿子三岁。",
+   "es": "Su hijo tiene tres años."
+  },
+  {
+   "tanda": "La hora",
+   "zh": "现在几点？",
+   "es": "¿Qué hora es?"
+  },
+  {
+   "tanda": "La hora",
+   "zh": "现在七点零五分。",
+   "es": "Son las siete y cinco."
+  },
+  {
+   "tanda": "Comprar",
+   "zh": "这个多少钱？",
+   "es": "¿Cuánto cuesta esto?"
+  },
+  {
+   "tanda": "Comprar",
+   "zh": "那个两百块。",
+   "es": "Ese cuesta doscientos yuanes."
+  },
+  {
+   "tanda": "Estudiar en la universidad",
+   "zh": "他在读大学，学习汉语。",
+   "es": "Está en la universidad y estudia chino."
+  },
+  {
+   "tanda": "Estudiar en la universidad",
+   "zh": "我的同学在学校读书。",
+   "es": "Mi compañero estudia en la escuela."
+  },
+  {
+   "tanda": "Regatear ropa",
+   "zh": "这个太贵了，便宜一点儿吧！",
+   "es": "Esto está muy caro, ¡más barato, por favor!"
+  },
+  {
+   "tanda": "Regatear ropa",
+   "zh": "她的衣服太漂亮了！",
+   "es": "¡Su ropa es lindísima!"
+  },
+  {
+   "tanda": "Ir de un lugar a otro",
+   "zh": "你怎么去学校？",
+   "es": "¿Cómo vas a la escuela?"
+  },
+  {
+   "tanda": "Ir de un lugar a otro",
+   "zh": "他坐火车来中国。",
+   "es": "Viene a China en tren."
+  },
+  {
+   "tanda": "Tu mañana",
+   "zh": "我早上七点起床。",
+   "es": "Me levanto a las siete de la mañana."
+  },
+  {
+   "tanda": "Tu mañana",
+   "zh": "早饭我吃鸡蛋和面包。",
+   "es": "De desayuno como huevos y pan."
+  },
+  {
+   "tanda": "En clase",
+   "zh": "他在写汉字。",
+   "es": "Está escribiendo caracteres."
+  },
+  {
+   "tanda": "En clase",
+   "zh": "下课了，学生问老师问题。",
+   "es": "Terminó la clase y los alumnos le hacen preguntas al profesor."
+  },
+  {
+   "tanda": "En el restaurante",
+   "zh": "这个饭店的饺子很好吃。",
+   "es": "Los jiaozi de este restaurante son muy ricos."
+  },
+  {
+   "tanda": "En el restaurante",
+   "zh": "请喝茶。谢谢！不客气！",
+   "es": "Toma té, por favor. ¡Gracias! ¡De nada!"
+  },
+  {
+   "tanda": "Buscar algo en casa",
+   "zh": "我在房间里找手机。",
+   "es": "Busco el celular en la habitación."
+  },
+  {
+   "tanda": "Buscar algo en casa",
+   "zh": "杯子在桌子上。",
+   "es": "El vaso está sobre la mesa."
+  },
+  {
+   "tanda": "El clima",
+   "zh": "今天天气怎么样？",
+   "es": "¿Qué tal el clima hoy?"
+  },
+  {
+   "tanda": "El clima",
+   "zh": "昨天下雨了，很冷。",
+   "es": "Ayer llovió, hacía frío."
+  },
+  {
+   "tanda": "Ir al médico",
+   "zh": "她生病了，去医院看病。",
+   "es": "Se enfermó y va al hospital a que la vean."
+  },
+  {
+   "tanda": "Ir al médico",
+   "zh": "医生请他多休息。",
+   "es": "El médico le pide que descanse más."
+  },
+  {
+   "tanda": "Ir al cine",
+   "zh": "明天晚上我和女朋友去看电影。",
+   "es": "Mañana en la noche voy al cine con mi novia."
+  },
+  {
+   "tanda": "Ir al cine",
+   "zh": "你什么时候去电影院？",
+   "es": "¿Cuándo vas al cine?"
+  },
+  {
+   "tanda": "Por teléfono",
+   "zh": "喂，您找谁？",
+   "es": "¿Aló? ¿A quién busca?"
+  },
+  {
+   "tanda": "Por teléfono",
+   "zh": "他给医生打电话。",
+   "es": "Llama por teléfono al médico."
+  },
+  {
+   "tanda": "La jornada de trabajo",
+   "zh": "爸爸下午六点下班回家。",
+   "es": "Papá sale del trabajo a las seis y vuelve a casa."
+  },
+  {
+   "tanda": "La jornada de trabajo",
+   "zh": "他今天工作了十个小时。",
+   "es": "Hoy trabajó diez horas."
+  },
+  {
+   "tanda": "Quedar un día",
+   "zh": "星期天见，好吗？",
+   "es": "Nos vemos el domingo, ¿sí?"
+  },
+  {
+   "tanda": "Quedar un día",
+   "zh": "今天是九月十日。",
+   "es": "Hoy es 10 de septiembre."
+  },
+  {
+   "tanda": "Hermanos",
+   "zh": "我哥哥今年十八岁。",
+   "es": "Mi hermano mayor tiene dieciocho años."
+  },
+  {
+   "tanda": "Hermanos",
+   "zh": "弟弟和妹妹都上学了。",
+   "es": "Mi hermano y mi hermana menores ya van a la escuela."
+  },
+  {
+   "tanda": "Jugar con el perro",
+   "zh": "孩子在外边和狗玩。",
+   "es": "El niño juega afuera con el perro."
+  },
+  {
+   "tanda": "Jugar con el perro",
+   "zh": "我家有两只猫，它们很好玩儿。",
+   "es": "En casa tenemos dos gatos, son muy divertidos."
+  },
+  {
+   "tanda": "Cantar y saber hacer",
+   "zh": "大家都会唱中文歌。",
+   "es": "Todos saben cantar canciones en chino."
+  },
+  {
+   "tanda": "Cantar y saber hacer",
+   "zh": "她唱的歌非常好听。",
+   "es": "Lo que canta suena muy bien."
+  },
+  {
+   "tanda": "Cocinar en casa",
+   "zh": "妈妈正在做饭。",
+   "es": "Mamá está cocinando."
+  },
+  {
+   "tanda": "Cocinar en casa",
+   "zh": "中午我去超市买了一些水果。",
+   "es": "Al mediodía fui al supermercado a comprar fruta."
+  },
+  {
+   "tanda": "En la librería",
+   "zh": "这本书是新的。",
+   "es": "Este libro es nuevo."
+  },
+  {
+   "tanda": "En la librería",
+   "zh": "那些书在哪个书店买的？",
+   "es": "¿En qué librería compraste esos libros?"
+  },
+  {
+   "tanda": "Dónde queda",
+   "zh": "你住在哪里？",
+   "es": "¿Dónde vives?"
+  },
+  {
+   "tanda": "Dónde queda",
+   "zh": "我家不在这儿，在那儿。",
+   "es": "Mi casa no está aquí, está allá."
+  },
+  {
+   "tanda": "Pedir perdón",
+   "zh": "对不起，我没有听见。",
+   "es": "Perdón, no te oí."
+  },
+  {
+   "tanda": "Pedir perdón",
+   "zh": "上课的时候不要说话。",
+   "es": "No hables durante la clase."
+  },
+  {
+   "tanda": "La escuela",
+   "zh": "他们是小学生，不是中学生。",
+   "es": "Ellos son de primaria, no de secundaria."
+  },
+  {
+   "tanda": "La escuela",
+   "zh": "那个女小朋友在读小学。",
+   "es": "Esa niña está en primaria."
+  },
+  {
+   "tanda": "Dinero y años",
+   "zh": "你们去年去了哪些商店？",
+   "es": "¿A qué tiendas fueron el año pasado?"
+  },
+  {
+   "tanda": "Dinero y años",
+   "zh": "一千元有点儿贵。",
+   "es": "Mil yuanes es un poco caro."
+  },
+  {
+   "tanda": "De día y de noche",
+   "zh": "他白天读书，晚上工作。",
+   "es": "De día estudia y de noche trabaja."
+  },
+  {
+   "tanda": "De día y de noche",
+   "zh": "有的人白天睡，晚上工作。",
+   "es": "Hay gente que duerme de día y trabaja de noche."
+  }
+ ]
+}
