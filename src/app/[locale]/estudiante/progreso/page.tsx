@@ -4,6 +4,7 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 import { ArrowRight } from "lucide-react";
 import { StudentShell } from "@/components/student/student-shell";
 import { BackButton } from "@/components/back-button";
+import { TrackerSearch } from "@/components/student/tracker-search";
 import { TrackerWords } from "@/components/student/tracker-words";
 import { buttonVariants } from "@/components/ui/button";
 import { Link } from "@/i18n/navigation";
@@ -12,6 +13,7 @@ import { requireProfile } from "@/lib/guard";
 import { DEFAULT_AMOUNT } from "@/lib/practice-pick";
 import { getLevelWords, LEVELS, type WordStatus } from "@/lib/student-progress";
 import { STATUS_DOT } from "@/lib/tracker-status";
+import { matchesQuery } from "@/lib/tracker-search";
 import { cn } from "@/lib/utils";
 
 export const metadata: Metadata = {
@@ -60,8 +62,10 @@ async function Tracker({
   const count = (f: Filter) => all.filter((w) => inFilter(w.status, f)).length;
   const filter = FILTERS.find((x) => x === sp.estado) ?? (sp.estado === "known" ? "mastered" : null);
   const byPending = sp.orden === "faltan";
+  // Búsqueda por hanzi, pinyin o significado: filtra antes de paginar (sirve en niveles grandes).
+  const query = typeof sp.q === "string" ? sp.q.slice(0, 40) : "";
   // El orden por defecto es el del temario; «faltan» sube las que aún no sabe.
-  const words = (filter ? all.filter((w) => inFilter(w.status, filter)) : all).toSorted((a, b) => (byPending ? PENDING_RANK[a.status] - PENDING_RANK[b.status] : 0));
+  const words = all.filter((w) => (!filter || inFilter(w.status, filter)) && matchesQuery(w, query)).toSorted((a, b) => (byPending ? PENDING_RANK[a.status] - PENDING_RANK[b.status] : 0));
   const pages = Math.max(1, Math.ceil(words.length / PAGE_SIZE));
   const pageNo = Math.min(pages, Math.max(1, Number.parseInt(String(sp.pagina ?? "1"), 10) || 1));
   const shown = view === "dots" ? words : words.slice((pageNo - 1) * PAGE_SIZE, pageNo * PAGE_SIZE);
@@ -72,6 +76,7 @@ async function Tracker({
     estado: filter ?? "",
     orden: byPending ? "faltan" : "",
     pagina: view === "dots" || pageNo === 1 ? "" : String(pageNo),
+    q: query,
   };
   const href = (over: Partial<typeof base> = {}) => {
     const q = new URLSearchParams();
@@ -110,7 +115,7 @@ async function Tracker({
           </div>
           <nav aria-label={t("levelPicker")} className="-mx-4 flex gap-1.5 overflow-x-auto px-4 pb-1 sm:mx-0 sm:flex-wrap sm:px-0">
             {LEVELS.map((l) => (
-              <Link key={l} href={href({ nivel: l, vista: base.vista === "puntos" ? "" : base.vista, estado: "" })} aria-current={l === level ? "page" : undefined} className={cn(pill, "border border-border", l === level && "border-primary bg-primary text-primary-foreground hover:bg-primary")}>
+              <Link key={l} href={href({ nivel: l, vista: base.vista === "puntos" ? "" : base.vista, estado: "", q: "" })} aria-current={l === level ? "page" : undefined} className={cn(pill, "border border-border", l === level && "border-primary bg-primary text-primary-foreground hover:bg-primary")}>
                 {l === 7 ? t("levelBand") : t("levelName", { n: l })}
               </Link>
             ))}
@@ -181,6 +186,8 @@ async function Tracker({
                 </nav>
               </div>
 
+              <TrackerSearch key={`${level}-${skill}`} initial={query} />
+
               <nav aria-label={t("filterLabel")} className="-mx-4 flex gap-2 overflow-x-auto px-4 pb-1 sm:mx-0 sm:flex-wrap sm:px-0">
                 <Link href={href({ estado: "" })} aria-current={!filter ? "page" : undefined} className={cn(pill, "gap-2 border border-border", !filter && "border-primary bg-primary text-primary-foreground hover:bg-primary")}>
                   {t("chipAll")} <span className="tabular-nums opacity-75">{all.length}</span>
@@ -210,6 +217,7 @@ async function Tracker({
               ) : (
                 <TrackerWords
                   view={view}
+                  exercise={exercise}
                   backHref={href({ pagina: base.pagina })}
                   words={shown.map((w) => ({ senseId: w.senseId, hanzi: w.hanzi, pinyin: w.pinyin, meaning: (locale === "en" ? w.meaningEn || w.meaningEs : w.meaningEs || w.meaningEn), status: w.status }))}
                 />

@@ -3,9 +3,10 @@
 import { useState } from "react";
 import { Dialog } from "@base-ui/react/dialog";
 import { useTranslations } from "next-intl";
-import { Check, X } from "lucide-react";
+import { Check, CheckCircle2, Circle, X } from "lucide-react";
 import { buttonVariants } from "@/components/ui/button";
 import { Link } from "@/i18n/navigation";
+import { parseWordIds } from "@/lib/practice-pick";
 import type { WordStatus } from "@/lib/student-progress";
 import { STATUS_DOT } from "@/lib/tracker-status";
 import { cn } from "@/lib/utils";
@@ -27,17 +28,56 @@ const done = (s: WordStatus) => s === "mastered" || s === "known";
 /** Las palabras con 3 o más caracteres bajan de tamaño para no partirse en dos líneas. */
 const hanziSize = (h: string) => (h.length <= 2 ? "text-xl" : h.length === 3 ? "text-lg" : "text-base");
 
+/** Lo más que cabe en una práctica (Practicar recorta ?palabras= a este número). */
+const MAX_SELECTED = 60;
+
 /**
  * El mapa (fichas con hanzi y pinyin) o la lista (hanzi, pinyin, significado y estado) de las
  * palabras de un nivel. Tocar una abre su ficha corta, con «Practicar esta palabra» y el enlace
  * a la palabra completa; `backHref` es el rastreador tal como está (nivel, filtro, orden).
+ * Con «Seleccionar palabras», tocar elige en vez de abrir, y una barra abajo lleva a practicar
+ * justo esas (`exercise`: tarjeta o escribir, según la habilidad que se mira).
  */
-export function TrackerWords({ words, view, backHref }: { words: TrackerWord[]; view: "map" | "list"; backHref: string }) {
+export function TrackerWords({ words, view, backHref, exercise }: { words: TrackerWord[]; view: "map" | "list"; backHref: string; exercise: "tarjeta" | "escribir" }) {
   const t = useTranslations("StudentWorkspace");
   const [open, setOpen] = useState<TrackerWord | null>(null);
+  const [selecting, setSelecting] = useState(false);
+  const [selected, setSelected] = useState<string[]>([]);
+  const full = selected.length >= MAX_SELECTED;
+  const isOn = (id: string) => selected.includes(id);
+  const tap = (w: TrackerWord) => {
+    if (!selecting) return setOpen(w);
+    setSelected((s) => (s.includes(w.senseId) ? s.filter((x) => x !== w.senseId) : s.length >= MAX_SELECTED ? s : [...s, w.senseId]));
+  };
+  const stop = () => {
+    setSelecting(false);
+    setSelected([]);
+  };
+  const visibleFree = words.filter((w) => !isOn(w.senseId)).slice(0, MAX_SELECTED - selected.length);
+  const practiceHref = `/estudiante?repaso=estas&palabras=${parseWordIds(selected.join(",")).join(",")}&ejercicio=${exercise}`;
+  // Marca de elegida: aro del color principal y un círculo con ✓ arriba a la izquierda.
+  const chosen = "ring-3 ring-primary ring-offset-2 ring-offset-background";
 
   return (
     <>
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        {selecting ? (
+          <>
+            <p className="text-sm text-muted-foreground" aria-live="polite">{full ? t("selectMax", { max: MAX_SELECTED }) : t("selectHint")}</p>
+            {visibleFree.length > 0 && !full && (
+              <button type="button" onClick={() => setSelected((s) => [...s, ...visibleFree.map((w) => w.senseId)])} className="inline-flex min-h-11 cursor-pointer items-center rounded-lg px-2 text-sm font-medium text-primary underline-offset-4 hover:underline">
+                {t("selectVisible", { n: visibleFree.length })}
+              </button>
+            )}
+          </>
+        ) : (
+          <button type="button" onClick={() => setSelecting(true)} className={cn(buttonVariants({ variant: "outline" }), "min-h-11 cursor-pointer gap-2 text-primary")}>
+            <CheckCircle2 aria-hidden className="size-4" />
+            {t("selectStart")}
+          </button>
+        )}
+      </div>
+
       {view === "map" ? (
         <ul className="grid grid-cols-4 gap-2 sm:grid-cols-[repeat(auto-fill,minmax(5.5rem,1fr))]">
           {words.map((w) => (
@@ -45,14 +85,18 @@ export function TrackerWords({ words, view, backHref }: { words: TrackerWord[]; 
               <button
                 type="button"
                 data-word-tile
-                onClick={() => setOpen(w)}
+                onClick={() => tap(w)}
+                aria-pressed={selecting ? isOn(w.senseId) : undefined}
                 aria-label={`${w.hanzi}, ${w.pinyin}: ${t(STATUS_KEY[w.status])}`}
-                className={cn("flex min-h-16 w-full cursor-pointer flex-col items-center justify-center gap-0.5 rounded-xl px-1 py-2 text-center transition-opacity hover:opacity-85 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring", TILE[w.status])}
+                className={cn("flex min-h-16 w-full cursor-pointer flex-col items-center justify-center gap-0.5 rounded-xl px-1 py-2 text-center transition-opacity hover:opacity-85 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring", TILE[w.status], selecting && isOn(w.senseId) && chosen)}
               >
                 <span lang="zh-Hans" className={cn("font-hanzi leading-tight whitespace-nowrap", hanziSize(w.hanzi))}>{w.hanzi}</span>
                 <span className="max-w-full truncate text-[11px] leading-tight opacity-75">{w.pinyin}</span>
               </button>
               {done(w.status) && <Check aria-hidden strokeWidth={3} className="pointer-events-none absolute top-1 right-1 size-3 opacity-70" />}
+              {selecting && (isOn(w.senseId)
+                ? <CheckCircle2 aria-hidden className="pointer-events-none absolute -top-1.5 -left-1.5 size-5 rounded-full bg-background text-primary" />
+                : <Circle aria-hidden className="pointer-events-none absolute top-1 left-1 size-4 opacity-40" />)}
             </li>
           ))}
         </ul>
@@ -63,9 +107,13 @@ export function TrackerWords({ words, view, backHref }: { words: TrackerWord[]; 
               <button
                 type="button"
                 data-word-row
-                onClick={() => setOpen(w)}
-                className="flex min-h-16 w-full cursor-pointer items-center gap-4 px-4 py-2 text-left transition-colors hover:bg-muted focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring"
+                onClick={() => tap(w)}
+                aria-pressed={selecting ? isOn(w.senseId) : undefined}
+                className={cn("flex min-h-16 w-full cursor-pointer items-center gap-4 px-4 py-2 text-left transition-colors hover:bg-muted focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring", selecting && isOn(w.senseId) && "bg-primary/10 hover:bg-primary/15")}
               >
+                {selecting && (isOn(w.senseId)
+                  ? <CheckCircle2 aria-hidden className="size-6 shrink-0 text-primary" />
+                  : <Circle aria-hidden className="size-6 shrink-0 text-muted-foreground" />)}
                 <span lang="zh-Hans" className="w-16 shrink-0 font-hanzi text-2xl leading-tight sm:w-20">{w.hanzi}</span>
                 <span className="flex min-w-0 flex-1 flex-col">
                   <span className="font-medium">{w.pinyin}</span>
@@ -79,6 +127,19 @@ export function TrackerWords({ words, view, backHref }: { words: TrackerWord[]; 
             </li>
           ))}
         </ul>
+      )}
+
+      {/* Barra de lo elegido: pegada abajo mientras se recorre la lista; en el celular, sobre el menú. */}
+      {selecting && (
+        <div className="sticky bottom-[calc(4.25rem+env(safe-area-inset-bottom))] z-20 flex items-center gap-2 rounded-2xl border border-border bg-card/95 p-2 pl-4 shadow-lg backdrop-blur lg:bottom-4">
+          <p className="min-w-0 flex-1 text-sm font-medium tabular-nums" aria-live="polite">{t("selectedCount", { n: selected.length })}</p>
+          <button type="button" onClick={stop} className="inline-flex min-h-11 cursor-pointer items-center rounded-lg px-3 text-sm font-medium text-muted-foreground hover:bg-muted">{t("selectCancel")}</button>
+          {selected.length > 0 ? (
+            <Link href={practiceHref} className={cn(buttonVariants(), "min-h-11 px-4")}>{t("practiceNow")}</Link>
+          ) : (
+            <span aria-disabled className={cn(buttonVariants(), "pointer-events-none min-h-11 px-4 opacity-50")}>{t("practiceNow")}</span>
+          )}
+        </div>
       )}
 
       <Dialog.Root open={open !== null} onOpenChange={(o) => !o && setOpen(null)}>
