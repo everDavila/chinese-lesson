@@ -1107,7 +1107,7 @@
     "pageOf": "{from}–{to} de {total}",
     "pageLabel": "Páginas del rastreador",
     "levelPicker": "Nivel",
-    "trackerSummary": "{mastered} dominadas · {progress} en progreso · {none} por aprender",
+    "trackerSummary": "{mastered, plural, one {# dominada} other {# dominadas}} · {progress} en progreso · {none} por aprender",
     "nextTitle": "Sigue con estas {n} palabras",
     "nextOneTitle": "Sigue con esta palabra",
     "nextSpeak": "Habla",
