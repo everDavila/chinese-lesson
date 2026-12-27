@@ -69,7 +69,7 @@ export function TonePractice({ lesson, signedIn = false }: { lesson: Lesson; sig
         summary={firstTrySummary({ total: session.total, missed: session.firstMisses.length, verb: "oírlas", qualifier: "con todos los tonos bien a la primera" })}
         primary={null}
       >
-        <MissedWords misses={session.firstMisses} />
+        <MissedWords misses={session.firstMisses} lesson={lesson} />
       </PracticeFinished>
     );
   }
