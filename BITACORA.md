@@ -2411,3 +2411,11 @@ parte feo dentro de una cápsula). Pendiente en `CardBack` (`dense`); sin tocar 
 - **Sin probar.** Una práctica real con cuenta (el guardado con pista en la base) y un celular real. `scripts/prueba-offline-parejas.mjs` busca los botones y la disposición anteriores: hay que adaptarlo antes de volver a usarlo.
 - Capturas: bitacora-capturas/2026-12-26/21-emparejar-inicio, 22-emparejar-fallo, 23-emparejar-fin-de-ronda, 24-emparejar-resultado (`-antes`, `-despues` y `-oscuro-`). Script: `scripts/capturas-emparejar-flujo.mjs`.
 - **Al integrar con el avance por bloque.** El resultado nuevo conserva el paso a tarjetas («Repasar estas N con tarjetas») y lo acertado a la primera vuelve mañana. `scripts/capturas-final-tarjetas.mjs` adaptado a las rondas seguidas. Sobre el conjunto: 303 unitarias, `test:xiaomo` 70/70, `tsc` y `eslint` limpios. Capturas: bitacora-capturas/2026-12-26/25-emparejar-resultado-con-tarjetas-despues.png, 26-tarjetas-tras-emparejar-despues.png.
+
+
+## 2026-12-26 — `prueba-offline-parejas.mjs` al día con el Emparejar de corrido
+
+- **Por qué.** Buscaba los botones y la disposición anteriores, y no cubría lo que ahora se guarda.
+- **Cambio.** Juega dos rondas sin red y comprueba: el paso solo de una a otra, el resultado, que la cola distinga falladas, con pista y a la primera, y que «Practicar errores» no guarde nada. Con la base dev, además: la cola se vacía al volver la red, llega un evento por fallada y lo acertado a la primera vuelve mañana o después. Nuevo `--sin-guardar`: bloquea todo envío y sirve sin la base dev. Sale con error si algo falla.
+- **Probado.** `--sin-guardar`: 9 de 9 comprobaciones en 12 s; `eslint` limpio. **Sin probar:** el modo completo, porque la sesión de alumno de la base dev caducó (`npm run test:sesion:dev alumno`).
+- **Sin captura:** es un script de prueba.
