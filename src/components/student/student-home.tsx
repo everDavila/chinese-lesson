@@ -18,55 +18,67 @@ import { WeekStreak } from "./week-streak";
 // detallado en «Perfil»; aquí solo hay un resumen y la puerta a cada uno.
 // Móvil: una columna. Escritorio (lg): dos columnas (hoy y continuar | ritmo y logros) y el
 // refuerzo a todo el ancho.
-// Se pinta por partes: el marco y el saludo al instante, y cada bloque (hoy, continuar,
-// ritmo, logros) en cuanto llegan sus datos, con un esqueleto de su forma mientras tanto.
-// Así lo lento (el avance por temas) no frena lo importante (lo que toca repasar).
+// El marco, el saludo y un esqueleto con la forma de cada bloque salen al instante; el
+// contenido llega todo junto en cuanto están los datos (consultas en paralelo, ver
+// student-home-data). No hay pantalla en blanco mientras se consulta.
 const eyebrow = "text-xs tracking-widest text-muted-foreground uppercase";
 const sectionTitle = "font-display text-xl font-semibold";
 const bone = "rounded-2xl bg-muted motion-safe:animate-pulse";
 
 export async function StudentHome({ name, userId }: { name: string; userId: string }) {
   const t = await getTranslations("StudentWorkspace");
+  // La cabecera de texto (eyebrow y saludo) también va dentro: así el esqueleto ya trae el
+  // nombre y la línea de introducción (que depende de si es nuevo) llega con lo demás.
+  const heading = (intro: React.ReactNode) => (
+    <header className="min-w-0 pr-28">
+      <p className={eyebrow}>{t("homeEyebrow")}</p>
+      <h1 className="mt-2 font-display text-2xl font-semibold sm:text-4xl">{t("greeting", { name })}</h1>
+      {intro}
+    </header>
+  );
   return (
     <StudentShell name={name}>
-      <main className="mx-auto flex w-full max-w-5xl flex-1 flex-col gap-6 px-4 py-5 sm:px-6 sm:py-8">
-        <header className="flex items-center justify-between gap-4">
-          <div className="min-w-0">
-            <p className={eyebrow}>{t("homeEyebrow")}</p>
-            <h1 className="mt-2 font-display text-2xl font-semibold sm:text-4xl">{t("greeting", { name })}</h1>
-            <Suspense fallback={<div aria-hidden className={cn(bone, "mt-2 h-5 w-56 rounded-md")} />}>
-              <HomeIntro />
-            </Suspense>
-          </div>
+      <main className="relative mx-auto flex w-full max-w-5xl flex-1 flex-col gap-6 px-4 py-5 sm:px-6 sm:py-8">
+        {/* Fuera del bloque que espera los datos: Xiaomo no se vuelve a montar al llegar. */}
+        <div className="absolute top-5 right-4 sm:top-8 sm:right-6">
           <StudentGreeting userId={userId} />
-        </header>
-
-        <div className="grid gap-6 lg:grid-cols-2 lg:gap-x-6 lg:gap-y-6">
-          <Suspense fallback={<div aria-hidden className={cn(bone, "h-64 lg:col-start-1 lg:row-start-1")} />}>
-            <TodaySection />
-          </Suspense>
-          <Suspense fallback={<SectionBone className="lg:col-start-1 lg:row-start-2" height="h-24" />}>
-            <ContinueSection />
-          </Suspense>
-          <Suspense fallback={<SectionBone className="lg:col-start-2 lg:row-start-1" height="h-40" />}>
-            <RhythmSection />
-          </Suspense>
-          <Suspense fallback={<SectionBone className="lg:col-start-2 lg:row-start-2" height="h-44" />}>
-            <AchievedSection />
-          </Suspense>
-          <Suspense fallback={null}>
-            <ReinforceSection />
-          </Suspense>
         </div>
+        {/* Un solo bloque: React muestra los <Suspense> en tandas de al menos 300 ms, y con
+            uno por sección el último llegaba hasta 900 ms aunque los datos estuvieran a los 450. */}
+        <Suspense fallback={<HomeBones heading={heading(<div aria-hidden className={cn(bone, "mt-2 h-5 w-56 rounded-md")} />)} />}>
+          {heading(<HomeIntro />)}
+          <div className="grid gap-6 lg:grid-cols-2 lg:gap-x-6 lg:gap-y-6">
+            <TodaySection />
+            <ContinueSection />
+            <RhythmSection />
+            <AchievedSection />
+            <ReinforceSection />
+          </div>
+        </Suspense>
       </main>
     </StudentShell>
+  );
+}
+
+/** Esqueleto de la página mientras llegan los datos: la cabecera real y un hueso por bloque. */
+function HomeBones({ heading }: { heading: React.ReactNode }) {
+  return (
+    <>
+      {heading}
+      <div aria-hidden className="grid gap-6 lg:grid-cols-2 lg:gap-x-6 lg:gap-y-6">
+        <div className={cn(bone, "h-64 lg:col-start-1 lg:row-start-1")} />
+        <SectionBone className="lg:col-start-1 lg:row-start-2" height="h-24" />
+        <SectionBone className="lg:col-start-2 lg:row-start-1" height="h-40" />
+        <SectionBone className="lg:col-start-2 lg:row-start-2" height="h-44" />
+      </div>
+    </>
   );
 }
 
 /** Esqueleto de un bloque con título: la barra del título y la tarjeta. */
 function SectionBone({ className, height }: { className: string; height: string }) {
   return (
-    <div aria-hidden className={cn("space-y-3", className)}>
+    <div className={cn("space-y-3", className)}>
       <div className={cn(bone, "h-7 w-40 rounded-md")} />
       <div className={cn(bone, height)} />
     </div>
