@@ -9,11 +9,15 @@ import {
   classifyAttempt,
   currentWord,
   dealDeck,
+  dealMixedDeck,
   DECK_SIZE,
   fail,
+  failedSyllables,
   isCracked,
   KEYS_TO_OPEN,
+  LAST_DOOR_PHRASES,
   LAST_DOOR_WORDS,
+  markedPinyin,
   MAX_BROKEN,
   newGame,
   nextStep,
@@ -34,6 +38,7 @@ import {
   unusableHearing,
 } from "@/lib/last-door";
 import { audioContext, playAnswerAudio, playDoorSound, stopAnswerAudio } from "@/lib/last-door-sound";
+import { splitPinyin } from "@/lib/pinyin";
 import { downsample, encodeWav, hasVoice, trimSilence } from "@/lib/speaking-check";
 import { speakChinese, stopChinese, VOZ_AUDIO } from "@/lib/speech";
 import { useOpenMic } from "@/lib/use-open-mic";
@@ -120,6 +125,8 @@ export function LastDoorLab() {
   const [burst, setBurst] = useState(false);
   const [fused, setFused] = useState(false);
   const [verdict, setVerdict] = useState<Verdict | null>(null);
+  // Frases: sílabas que fallaron (índices del pinyin), para marcarlas en la puerta.
+  const [marks, setMarks] = useState<number[]>([]);
   const [hold, setHold] = useState(false);
   const [doorVisual, setDoorVisual] = useState(false);
   const [winShown, setWinShown] = useState(false);
@@ -169,7 +176,7 @@ export function LastDoorLab() {
     prevPhase.current = phase;
     if (screen === "turn" && phase === "advancing") {
       // Tras el comodín, lo oído antes es la voz de Xiaoxiao: no entra en la respuesta.
-      mic.arm(from !== "hearing");
+      mic.arm(from !== "hearing", !!currentWord(live.current.game)?.phrase);
     } else if (phase !== "listening") mic.disarm();
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [screen, phase]);
@@ -235,7 +242,8 @@ export function LastDoorLab() {
       return;
     }
     setUsage((u) => ({ requests: u.requests + res.freeTries + 1, seconds: u.seconds + res.seconds }));
-    const kind = classifyAttempt(res, live.current.mode, live.current.doubtfulUsed, w.hanzi);
+    const kind = classifyAttempt(res, live.current.mode, live.current.doubtfulUsed, w.hanzi, undefined, w.phrase ? w.pinyin : undefined);
+    setMarks(w.phrase && (kind === "casi" || kind === "wrong") ? failedSyllables(res, w) : []);
     const a = res.assessment;
     const scores: Scores | undefined = a.status === "ok" ? { accuracy: Math.round(a.accuracy), fluency: Math.round(a.fluency), completeness: Math.round(a.completeness) } : undefined;
     const heard = res.recognition.status === "ok" ? res.recognition.heard : undefined;
@@ -341,6 +349,7 @@ export function LastDoorLab() {
     setBurst(false);
     setFused(false);
     setVerdict(null);
+    setMarks([]);
     setHold(false);
     setToast("");
   }
@@ -402,6 +411,11 @@ export function LastDoorLab() {
     });
   }
 
+  // Avanzado: la mitad de las tablillas son frases, después de la palabra que repasan.
+  const deal = () => (mode === "avanzado" ? dealMixedDeck(LAST_DOOR_WORDS, LAST_DOOR_PHRASES, DECK_SIZE, shuffle) : dealDeck(LAST_DOOR_WORDS, DECK_SIZE, shuffle));
+  // La revancha de avanzado sale del mismo mazo: sus frases solo usan palabras que ya salieron.
+  const revenge = () => revengeDeck(game, mode === "avanzado" ? words : LAST_DOOR_WORDS, DECK_SIZE, shuffle);
+
   // Tras resolverse, la tablilla ya salió del frente del mazo: la palabra en pantalla es la del último resultado.
   function lastWord(): Word | undefined {
     const r = game.results.at(-1);
@@ -417,7 +431,10 @@ export function LastDoorLab() {
     later(() => turn.current === token && setPhase("checking"), 700);
     later(() => {
       if (turn.current !== token) return;
-      const k = kind === "doubtful" && live.current.doubtfulUsed ? "trusted" : kind === "casi" && live.current.mode === "avanzado" ? "wrong" : kind;
+      const w = currentWord(live.current.game);
+      // En una frase, un solo tono mal encaja raspando también en avanzado; se simula que falló la segunda sílaba.
+      const k = kind === "doubtful" && live.current.doubtfulUsed ? "trusted" : kind === "casi" && live.current.mode === "avanzado" && !w?.phrase ? "wrong" : kind;
+      setMarks(w?.phrase && (k === "casi" || k === "wrong") ? [1] : []);
       setLast({ expected: currentWord(live.current.game)?.hanzi ?? "", heard: "(simulado)", readings: "—", attempt: k, accuracy: null, ms: 0, source: "simulación" });
       resolve(k);
     }, 1500);
@@ -480,7 +497,15 @@ export function LastDoorLab() {
     : "neutral";
   const modeInfo = TONE_MODES.find((m) => m.id === mode)!;
   const v = verdict ? VERDICTS[verdict] : null;
-  const verdictNote = failV && game.doorOpen ? "La puerta ya está abierta: aquí termina la ronda perfecta." : v?.note(word, mode);
+  const missed = marks.map((i) => splitPinyin(word.pinyin)[i]).filter(Boolean);
+  const verdictNote =
+    failV && game.doorOpen
+      ? "La puerta ya está abierta: aquí termina la ronda perfecta."
+      : word.phrase && missed.length && verdict === "casi"
+        ? `Un tono de margen: ojo con «${missed[0]}». No cuenta para la ronda perfecta.`
+        : word.phrase && missed.length && failV
+          ? `Falló ${missed.map((m) => `«${m}»`).join(", ")}. ${v?.note(word, mode)}`
+          : v?.note(word, mode);
   const summary = summarize(game, words);
   const hard = summary.rows.filter((r) => r.outcome === "broken" || r.outcome === "cracked" || r.outcome === "returned");
 
@@ -507,6 +532,7 @@ export function LastDoorLab() {
               moldLit={isResult && fused}
               engrave={isResult && !doorVisual && fused}
               failV={failV}
+              marks={marks}
               onListen={() => {
                 setHold(true); // quien vuelve a escuchar quiere quedarse
                 stopAnswerAudio();
@@ -550,12 +576,13 @@ export function LastDoorLab() {
             </div>
             <p className="text-xs text-[#B9AD99]">{modeInfo.description}</p>
             <p className="text-xs text-[#B9AD99]">El micrófono queda abierto durante la partida: el navegador te pedirá permiso al empezar.</p>
+            <p className="text-xs text-[#B9AD99]">Algunas palabras y frases son borrador, sin revisión humana: se marcan en el resumen.</p>
             {azureReady === false && (
               <p role="alert" className="rounded-lg border border-[#56626C] px-3 py-2 text-xs">
                 Este servidor no tiene Azure configurado: solo funciona la simulación del panel.
               </p>
             )}
-            <button className="ld-primary" onClick={() => void start(dealDeck(LAST_DOOR_WORDS, DECK_SIZE, shuffle))}>
+            <button className="ld-primary" onClick={() => void start(deal())}>
               Empezar · {DECK_SIZE} tablillas, {KEYS_TO_OPEN} llaves
             </button>
           </div>
@@ -708,7 +735,7 @@ export function LastDoorLab() {
               </span>
               .
             </p>
-            <button className="ld-primary" onClick={() => void start(revengeDeck(game, LAST_DOOR_WORDS, DECK_SIZE, shuffle))}>
+            <button className="ld-primary" onClick={() => void start(revenge())}>
               Revancha con las que más costaron
             </button>
             <button className="ld-secondary h-11" onClick={() => setScreen("summary")}>
@@ -721,8 +748,8 @@ export function LastDoorLab() {
           <Summary
             game={game}
             summary={summary}
-            onRevenge={() => void start(revengeDeck(game, LAST_DOOR_WORDS, DECK_SIZE, shuffle))}
-            onAgain={() => void start(dealDeck(LAST_DOOR_WORDS, DECK_SIZE, shuffle))}
+            onRevenge={() => void start(revenge())}
+            onAgain={() => void start(deal())}
             onHome={() => {
               mic.close();
               setScreen("intro");
@@ -758,6 +785,7 @@ function Scene(props: {
   moldLit: boolean;
   engrave: boolean;
   failV: boolean;
+  marks: number[];
   onListen: () => void;
   burst: boolean;
   showPile: boolean;
@@ -808,12 +836,21 @@ function Scene(props: {
       {props.engrave && (
         <button
           onClick={props.onListen}
-          aria-label={`Escuchar ${word.hanzi}, ${word.pinyin}`}
+          aria-label={`Escuchar ${word.hanzi}, ${word.pinyin}${props.marks.length ? `. Falló: ${props.marks.map((i) => splitPinyin(word.pinyin)[i]).join(", ")}` : ""}`}
           className="ld-engrave absolute left-[120px] top-[206px] flex h-[166px] w-[200px] flex-col items-center justify-start gap-1.5 border-0 bg-transparent px-1 py-1.5"
         >
           {props.failV && <span className="text-[10.5px] font-semibold tracking-[.12em]">ASÍ SE DICE</span>}
           <span className="font-semibold leading-[1.1]" style={{ fontSize: metrics.pinyinPx }}>
-            {word.pinyin}
+            {/* La sílaba fallada se marca con forma (subrayado grueso), no solo con color. */}
+            {markedPinyin(word.pinyin, props.marks).map((part, i) =>
+              part.marked ? (
+                <span key={i} className="underline decoration-[3px] underline-offset-[5px]">
+                  {part.text}
+                </span>
+              ) : (
+                <span key={i}>{part.text}</span>
+              ),
+            )}
           </span>
           <span className="text-center text-sm leading-[1.3]">{word.meaning}</span>
           <span className="mt-auto flex items-center gap-1 text-[11px] opacity-85">
@@ -1023,6 +1060,7 @@ function Summary({
                 </span>
                 <span className="text-[11px] text-[#9FA9B0]">
                   {r.word.pinyin} · {r.word.meaning}
+                  {r.word.draft ? " · borrador" : ""}
                   {multi ? ` · fluidez ${r.scores!.fluency} · completitud ${r.scores!.completeness}` : ""}
                 </span>
                 {r.heard.length > 0 && r.outcome !== "first" && (
@@ -1119,7 +1157,7 @@ function PilotPanel(props: {
           </button>
         </div>
         <p className="text-xs text-muted-foreground">
-          Partida: {props.usage.requests} envíos a Azure · {props.usage.seconds.toFixed(1)} s de audio facturable. Contenido del piloto escrito a mano ({LAST_DOOR_WORDS.length} palabras).
+          Partida: {props.usage.requests} envíos a Azure · {props.usage.seconds.toFixed(1)} s de audio facturable. Contenido del piloto escrito a mano ({LAST_DOOR_WORDS.length} palabras y {LAST_DOOR_PHRASES.length} frases para avanzado; las marcadas como borrador, sin revisión humana).
         </p>
         {props.last ? (
           <p>
