@@ -2,7 +2,7 @@ import "server-only";
 
 import { cache } from "react";
 import { cacheLife } from "next/cache";
-import { createClient } from "./supabase/server";
+import { createClient, inPrivateCache } from "./supabase/server";
 import { getStreak } from "./student-progress";
 import { listThemesWithProgress } from "./student-practice";
 import { getDueWords, getHomeStats } from "./student-stats";
@@ -17,6 +17,10 @@ import { getDueWords, getHomeStats } from "./student-stats";
 async function loadSnapshot() {
   "use cache: private";
   cacheLife({ stale: 300, revalidate: 300, expire: 300 });
+  return inPrivateCache(readSnapshot);
+}
+
+async function readSnapshot() {
   const supabase = await createClient();
   const [dueCards, dueWrite, stats, anyState, streak, themes] = await Promise.all([
     getDueWords("recognize"),

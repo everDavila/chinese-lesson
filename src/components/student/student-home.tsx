@@ -129,13 +129,13 @@ async function TodaySection() {
           <div className="mt-4 flex flex-col gap-2">
             {dueCards.length > 0 && (
               <Link href="/estudiante?repaso=1&ejercicio=tarjeta" className={cn(buttonVariants({ size: "lg" }), "h-12 justify-between bg-seal px-5 text-base text-[oklch(0.991_0.01_87)] hover:bg-seal/90")}>
-                <span className={recalc}>{t("memoryCardsBtn", { n: dueCards.length })}</span>
+                <CountLabel text={t("memoryCardsBtn", { n: COUNT_MARK })} n={dueCards.length} />
                 <ArrowRight className="size-5" aria-hidden />
               </Link>
             )}
             {dueWrite.length > 0 && (
               <Link href="/estudiante?repaso=1&ejercicio=escribir" className={cn(buttonVariants({ size: "lg", variant: dueCards.length > 0 ? "outline" : "default" }), "h-12 text-base")}>
-                <span className={recalc}>{t("memoryWriteBtn", { n: dueWrite.length })}</span>
+                <CountLabel text={t("memoryWriteBtn", { n: COUNT_MARK })} n={dueWrite.length} />
               </Link>
             )}
           </div>
@@ -238,6 +238,13 @@ async function AchievedSection() {
       </Link>
     </section>
   );
+}
+
+// Texto de botón con su cifra aparte, para que al recalcular se oculte solo la cifra.
+const COUNT_MARK = "\u2063";
+function CountLabel({ text, n }: { text: string; n: number }) {
+  const [before, after = ""] = text.split(COUNT_MARK);
+  return <>{before}<span className={cn("inline-block min-w-[2ch] text-start", recalc)}>{n}</span>{after}</>;
 }
 
 async function ReinforceSection() {

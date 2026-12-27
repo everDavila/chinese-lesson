@@ -8,6 +8,7 @@ import { redirect } from "@/i18n/navigation";
 import { getDemoLesson } from "@/lib/demo-lesson";
 import { heroWords } from "@/lib/hero-words";
 import { getProfile, listTeacherLessons, listTeacherPins } from "@/lib/content";
+import { inPrivateCache } from "@/lib/supabase/server";
 
 // Inicio. Sin sesión: la portada pública con tres botones (estudiantes, profesores y
 // Laboratorio; con la Lección de ejemplo). Con sesión: /admin o el espacio de preparación docente. Lo que lee la sesión va dentro de <Suspense> (Cache
@@ -27,7 +28,7 @@ export default async function Home({ params }: PageProps<"/[locale]">) {
 async function sessionProfile() {
   "use cache: private";
   cacheLife({ stale: 300, revalidate: 300, expire: 300 });
-  return getProfile();
+  return inPrivateCache(getProfile);
 }
 
 async function HomeContent() {
