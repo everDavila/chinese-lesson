@@ -2739,3 +2739,14 @@ Capturas: antes `bitacora-capturas/2026-12-27/01…06-gramatica-ia-{estructura,s
 - **Probado sobre el resultado unido, antes de subir.** `tsc`; `eslint` de los archivos cambiados; 364 unitarias; validador; `next build`; 29 visuales sin sesión; Xiaomo, 82 (dos solo en desarrollo, por el 404 de la analítica de Vercel); las 10 frases de «Descompón», los pilotos y Escribir en el navegador.
 - **Sin probar:** celular real. Las explicaciones siguen en borrador, sin revisión humana.
 - Capturas: sin nuevas; valen las de la entrada anterior.
+
+## 2026-12-27 — «Descompón» en las 129 frases del piloto
+
+- **Por qué.** Ever aprobó el formato de la muestra: «me gusta el formato, escribe las demás frases».
+- **Contenido.** 119 frases nuevas: con las 10 de la muestra, las 129 que da `/lab/gramatica-niveles` (692 piezas). Escritas por Claude, sin IA al usarlas. Cada palabra parte de un glosario común, para que se explique igual en todas; en cada frase se ajusta su papel. Las 24 de «Traza» de `hsk-1.json` quedan fuera: el piloto no las muestra (`/lab/gramatica-trazo` usa otro archivo).
+- **Etiquetas.** La lista cerrada crece con A quién, Con quién, Puede, Además, Cambio, Propuesta, Suposición, Cortesía, Énfasis y Plural. «Cambio» separa el 了 de «algo cambió» (下雨了) del de «ya pasó» (买了).
+- **Moldes.** Los ejemplos son otras frases del mismo contenido; 10 frases no tienen ninguna que siga su molde y no muestran ejemplos.
+- **Pantalla.** La coma va suelta entre las fichas. Se quita el botón «Probar «Descompón»» del inicio: ya está en todas.
+- **Probado.** `tsc` y `eslint` limpios; 364 unitarias; `next build` pasa. Recorrido automático por los 12 puntos a 390 px, claro y oscuro: en tres pasadas se abrieron las 129, tocando cada pieza, sin errores ni desborde. **Sin probar:** celular real.
+- **Pendiente.** Todo sigue en borrador: falta que lo revise una persona que sepa bien chino. No sale de `/lab`.
+- Capturas: `bitacora-capturas/2026-12-27/descompon-todas-{hen-adjetivo-al-reves-1,liangci-al-reves-2,qing-buyao-elige-4,v-bu-v-elige-4}-390-oscuro.png` y `descompon-todas-mei-ordena-3-390.png` (mismo formato que la muestra). Script: `scripts/capturas-descompon.mjs`.
