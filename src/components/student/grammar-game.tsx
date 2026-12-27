@@ -203,6 +203,17 @@ export function GrammarGame({ items, signedIn = false, ai: aiCalls }: { items: G
           title={aiVerdict ? aiVerdictTitle(aiVerdict.verdict, prompt.hint) : TITLE[verdict]}
           actionLabel={nextLabel(index === count - 1)}
           onAction={next}
+          report={{
+            signedIn,
+            target: {
+              exercise: "gramatica",
+              itemId: prompt.id ?? point.id,
+              question: `${prompt.es} (${prompt.hint})`,
+              expected: prompt.answers.join(" / "),
+              answer: verdict === "gave" ? "" : typed,
+              correct: aiVerdict ? aiVerdict.verdict === "right" || aiVerdict.verdict === "pattern" : verdict === "match",
+            },
+          }}
         >
           {aiVerdict ? (
             <div className="flex flex-col gap-1 text-sm">

@@ -99,6 +99,17 @@ export function ClozeGame({ lesson, signedIn = false, seed = 0 }: { lesson: Less
           title={right ? "¡Bien!" : "No era esa"}
           actionLabel={nextLabel(session.isLast)}
           onAction={next}
+          report={{
+            signedIn,
+            target: {
+              exercise: "completar",
+              itemId: card.id,
+              question: `${question.before}＿${question.after} · ${question.sentence.es}`,
+              expected: `${card.hanzi} ${card.pinyin}`,
+              answer: options.filter((o) => o.id === chosen).map((o) => `${o.hanzi} ${o.pinyin}`).join(""),
+              correct: right,
+            },
+          }}
         />
       )}
     </PracticeFrame>

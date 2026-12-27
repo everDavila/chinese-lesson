@@ -79,9 +79,12 @@ oscura) y se usa por su nombre.
 - **Panel de abajo:** teñido de verde (acierto) o rojo (fallo), con icono, título («¡Bien!»,
   «No era esa», «No era así») y «Siguiente» en
   `primary`. Nunca avanza solo. Sin mascota: Xiaomo queda para el cierre.
-- **Reportar** (pendiente de programar): solo el icono de bandera en el panel, también al
-  acertar; abre «¿Qué está mal?» con: la respuesta correcta está mal, mi respuesta también
-  vale, la pregunta está mal, otro problema. Falta decidir dónde se guardan los reportes.
+- **Reportar** (hecho 2026-12-27, `practice/report-button.tsx`): solo el icono de bandera en el
+  panel, también al acertar (en «¿Cómo se lee?», junto a «Siguiente»); abre «¿Qué está mal?» con:
+  la respuesta correcta está mal, mi respuesta también vale, la pregunta está mal, otro problema,
+  y un comentario opcional (500). Al enviar, «Gracias, lo revisamos» y se cierra solo; la práctica
+  no avanza. Se guarda en `content_reports` (máx. 30 al día por alumno); el equipo los revisa en
+  `/lab/reportes`. Sin sesión, Enviar queda desactivado: «Entra con tu cuenta para reportar».
 - **Audio:** si la práctica mide lectura, **nada suena antes de elegir**. El audio llega
   como confirmación.
 

@@ -118,6 +118,17 @@ export function ChooseGame({ lesson, signedIn = false, seed = 0 }: { lesson: Les
           title={right ? "¡Bien!" : "No era esa"}
           actionLabel={nextLabel(session.isLast)}
           onAction={next}
+          report={{
+            signedIn,
+            target: {
+              exercise: "elegir",
+              itemId: card.id,
+              question: toMeaning ? `¿Qué significa? ${card.hanzi}` : `¿Cuál es la palabra? ${card.meaning}`,
+              expected: toMeaning ? card.meaning : `${card.hanzi} ${card.pinyin}`,
+              answer: options.filter((o) => o.id === chosen).map((o) => (toMeaning ? o.meaning : `${o.hanzi} ${o.pinyin}`)).join(""),
+              correct: right,
+            },
+          }}
         />
       )}
     </PracticeFrame>

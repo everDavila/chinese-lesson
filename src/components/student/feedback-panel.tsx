@@ -1,7 +1,9 @@
 import { ArrowLeft, Check, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import type { ReportTarget } from "@/lib/content-report";
 import { cn } from "@/lib/utils";
 import { ANSWER_TONE } from "./practice/answer-tone";
+import { ReportButton } from "./practice/report-button";
 
 // Panel de resultado de los ejercicios: sustituye a la barra de acciones cuando
 // ya se corrigió. Va abajo, al alcance del pulgar, con el color del resultado
@@ -9,6 +11,7 @@ import { ANSWER_TONE } from "./practice/answer-tone";
 // seguir. El color no es lo único que informa: lleva icono y título. Las prácticas
 // con tarjeta y opciones (Elegir, Ordenar) muestran la respuesta en su contenido y
 // aquí solo dicen el resultado; las demás todavía pasan el detalle como children.
+// Con `report`, la bandera de «Reportar» a la derecha del título, también al acertar.
 const STYLE = {
   right: { panel: ANSWER_TONE.right.surface, icon: ANSWER_TONE.right.solid },
   wrong: { panel: ANSWER_TONE.wrong.surface, icon: ANSWER_TONE.wrong.solid },
@@ -23,6 +26,7 @@ export function FeedbackPanel({
   onBack,
   backLabel,
   note,
+  report,
   children,
 }: {
   result: keyof typeof STYLE;
@@ -34,6 +38,8 @@ export function FeedbackPanel({
   backLabel?: string;
   /** Línea corta bajo el título, p. ej. «Esta vuelve al final.». */
   note?: string;
+  /** La pregunta en pantalla, para «Reportar» (y si hay sesión para enviarlo). */
+  report?: { target: ReportTarget; signedIn: boolean };
   children?: React.ReactNode;
 }) {
   const s = STYLE[result];
@@ -48,6 +54,7 @@ export function FeedbackPanel({
             <p className="text-lg font-semibold">{title}</p>
             {note && <p className="text-sm text-muted-foreground">{note}</p>}
           </div>
+          {report && <ReportButton target={report.target} signedIn={report.signedIn} className="-mr-2" />}
         </div>
         {children && <div className="max-h-[40svh] min-w-0 overflow-y-auto wrap-break-word">{children}</div>}
         <div className="flex gap-2">

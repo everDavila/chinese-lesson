@@ -11,6 +11,7 @@ import { cn } from "@/lib/utils";
 import { ExampleSentence, pickExample } from "./practice/example-sentence";
 import { itemsById, PracticeResults, REINFORCE_TITLE } from "./practice/practice-results";
 import { nextLabel, PracticeEmpty } from "./practice/practice-shell";
+import { ReportButton } from "./practice/report-button";
 import { usePracticeSession } from "./practice/use-practice-session";
 import { moveAnswer } from "@/lib/reorder";
 import { ExitButton } from "./exit-button";
@@ -261,8 +262,19 @@ function SoundsRound({ lesson, signedIn = false, seed = 0, round, onRestart }: {
       )}
 
       {checked && (
-        <div className="mt-auto flex flex-col gap-2 pt-4">
-          <button type="button" onClick={next} className={cn(buttonVariants({ size: "lg" }), "h-13 rounded-xl text-base")}>
+        <div className="mt-auto flex items-center gap-2 pt-4">
+          <ReportButton
+            signedIn={signedIn}
+            target={{
+              exercise: "sonidos",
+              itemId: card.id,
+              question: toHanzi ? `¿Qué carácter se lee así? ${card.pinyin}` : `¿Cómo se lee este carácter? ${card.hanzi}`,
+              expected: `${card.hanzi} ${card.pinyin}`,
+              answer: chosen ? `${chosen.hanzi} ${chosen.pinyin}` : "",
+              correct: right,
+            }}
+          />
+          <button type="button" onClick={next} className={cn(buttonVariants({ size: "lg" }), "h-13 flex-1 rounded-xl text-base")}>
             {nextLabel(session.isLast)}
           </button>
         </div>

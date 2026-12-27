@@ -734,7 +734,9 @@ test.describe("Piloto · ejercicios objetivos", () => {
         if (await mine.count()) await expect(mine).toContainText("es «");
       }
       await expect(panel(page).locator('[lang="zh-Hans"]')).toHaveCount(0);
-      await expect(panel(page).getByRole("button")).toHaveCount(1);
+      // Solo «Siguiente» y la bandera de «Reportar».
+      await expect(panel(page).getByRole("button")).toHaveCount(2);
+      await expect(panel(page).getByRole("button", { name: /^Reportar/ })).toBeVisible();
     }
   });
 
@@ -862,5 +864,45 @@ test.describe("Piloto · ejercicios objetivos", () => {
       await panel(page).getByRole("button").last().click();
       await expect(page.locator(".xiaomo-root")).toHaveCount(0);
     }
+  });
+
+  test("Reportar: la bandera sale tras responder, también al acertar, y abre «¿Qué está mal?» con cuatro motivos", async ({ page }) => {
+    const reasons = ["La respuesta correcta está mal", "Mi respuesta también vale", "La pregunta está mal", "Otro problema"];
+    const flag = page.getByRole("button", { name: /^Reportar/ });
+    const { errors } = await open(page, `${PILOT}?p=elegir`);
+    // Antes de responder no hay bandera.
+    await expect(flag).toHaveCount(0);
+    const elegir = GAMES.find((g) => g.id === "elegir")!;
+    for (const ok of [true, false]) {
+      await elegir.answer(page, ok);
+      await expect(panel(page)).toHaveClass(ok ? /border-rating-3/ : /border-rating-1/);
+      await expect(panel(page).getByRole("button", { name: /^Reportar/ })).toBeVisible();
+      await flag.click();
+      const dialog = page.getByRole("dialog", { name: "¿Qué está mal?" });
+      await expect(dialog).toBeVisible();
+      await expect(dialog.getByRole("radio")).toHaveCount(4);
+      for (const r of reasons) await expect(dialog.getByRole("radio", { name: r })).toBeVisible();
+      await expect(dialog.getByRole("textbox", { name: "Cuéntanos más (opcional)" })).toHaveAttribute("maxlength", "500");
+      // Sin sesión (banco de pruebas): se puede elegir, pero Enviar queda desactivado y dice por qué.
+      await dialog.getByRole("radio", { name: reasons[3] }).check();
+      await expect(dialog.getByText("Entra con tu cuenta para reportar.")).toBeVisible();
+      await expect(dialog.getByRole("button", { name: "Enviar" })).toBeDisabled();
+      // Cerrar no avanza la práctica: el panel sigue y el foco vuelve a la bandera.
+      await page.keyboard.press("Escape");
+      await expect(dialog).toHaveCount(0);
+      await expect(flag).toBeFocused();
+      await expect(page.getByText(`${ok ? 1 : 2} / ${WORDS.length}`, { exact: true })).toBeVisible();
+      await panel(page).getByRole("button").last().click();
+    }
+    // Una sola pieza para todos: también en ¿Cómo se lee? (sin panel común) y en Gramática.
+    await open(page, `${PILOT}?p=sonidos`);
+    await page.locator("main ul li button").first().click();
+    await flag.click();
+    await expect(page.getByRole("dialog", { name: "¿Qué está mal?" }).getByRole("radio")).toHaveCount(4);
+    await page.keyboard.press("Escape");
+    await open(page, `${PILOT}?p=gramatica`);
+    await page.getByRole("button", { name: "No sé" }).click();
+    await expect(panel(page).getByRole("button", { name: /^Reportar/ })).toBeVisible();
+    expect(errors).toEqual([]);
   });
 });
