@@ -6,9 +6,6 @@ import { TeacherDashboard } from "@/components/manage/teacher-dashboard";
 import { redirect } from "@/i18n/navigation";
 import { getDemoLesson } from "@/lib/demo-lesson";
 import { heroWords } from "@/lib/hero-words";
-import { getStreak } from "@/lib/student-progress";
-import { listThemesWithProgress } from "@/lib/student-practice";
-import { getDueWords, getStudentStats } from "@/lib/student-stats";
 import { getProfile, listTeacherLessons, listTeacherPins } from "@/lib/content";
 
 // Inicio. Sin sesión: la portada pública con tres botones (estudiantes, profesores y
@@ -28,11 +25,9 @@ async function HomeContent() {
   // Con sesión: el admin a la base común; la docente prepara desde aquí.
   const profile = await getProfile();
   if (profile?.role === "admin") redirect({ href: "/admin", locale: await getLocale() });
-  // El alumno no tiene el panel de docente: tiene el suyo.
-  if (profile?.role === "student") {
-    const [stats, dueCards, dueWrite, streak, themes] = await Promise.all([getStudentStats(), getDueWords("recognize"), getDueWords("write"), getStreak(), listThemesWithProgress()]);
-    return <StudentHome name={profile.displayName} userId={profile.id} stats={stats} dueCards={dueCards} dueWrite={dueWrite} streak={streak} themes={themes} />;
-  }
+  // El alumno no tiene el panel de docente: tiene el suyo. Sale enseguida con el marco y
+  // el saludo; cada bloque trae sus datos y se pinta en cuanto llegan (ver StudentHome).
+  if (profile?.role === "student") return <StudentHome name={profile.displayName} userId={profile.id} />;
   if (profile) {
     const [lessons, pins] = await Promise.all([listTeacherLessons(), listTeacherPins()]);
     return <TeacherDashboard isAdmin={false} name={profile.displayName} lessons={lessons} pins={pins} />;

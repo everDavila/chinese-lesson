@@ -36,8 +36,10 @@ export const BENCH_PAIRS: readonly (readonly [hanzi: string, pinyin: string, es:
 ];
 
 export function benchPairsLesson(): Lesson {
+  // Solo 朋友 trae oración: así se prueba la ficha del resultado con y sin contexto.
+  const sentencesOf = (hanzi: string) => BENCH_WORDS.filter((w) => w.hanzi === hanzi).map(({ sentence: s }) => ({ zh: s.zh, pinyin: s.pinyin, es: s.es, en: s.es }));
   const items: LessonItem[] = BENCH_PAIRS.map(([hanzi, pinyin, es]) => ({
-    word: { hanzi, hsk: 1, senses: [{ pinyin, category: "ejemplo", meaning: { es, en: es }, sentences: [] }] },
+    word: { hanzi, hsk: 1, senses: [{ pinyin, category: "ejemplo", meaning: { es, en: es }, sentences: sentencesOf(hanzi) }] },
     senseIndex: 0,
     characters: [],
   }));

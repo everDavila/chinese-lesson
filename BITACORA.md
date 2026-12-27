@@ -2411,3 +2411,36 @@ parte feo dentro de una cápsula). Pendiente en `CardBack` (`dense`); sin tocar 
 - **Sin probar.** Una práctica real con cuenta (el guardado con pista en la base) y un celular real. `scripts/prueba-offline-parejas.mjs` busca los botones y la disposición anteriores: hay que adaptarlo antes de volver a usarlo.
 - Capturas: bitacora-capturas/2026-12-26/21-emparejar-inicio, 22-emparejar-fallo, 23-emparejar-fin-de-ronda, 24-emparejar-resultado (`-antes`, `-despues` y `-oscuro-`). Script: `scripts/capturas-emparejar-flujo.mjs`.
 - **Al integrar con el avance por bloque.** El resultado nuevo conserva el paso a tarjetas («Repasar estas N con tarjetas») y lo acertado a la primera vuelve mañana. `scripts/capturas-final-tarjetas.mjs` adaptado a las rondas seguidas. Sobre el conjunto: 303 unitarias, `test:xiaomo` 70/70, `tsc` y `eslint` limpios. Capturas: bitacora-capturas/2026-12-26/25-emparejar-resultado-con-tarjetas-despues.png, 26-tarjetas-tras-emparejar-despues.png.
+
+
+## 2026-12-26 — `prueba-offline-parejas.mjs` al día con el Emparejar de corrido
+
+- **Por qué.** Buscaba los botones y la disposición anteriores, y no cubría lo que ahora se guarda.
+- **Cambio.** Juega dos rondas sin red y comprueba: el paso solo de una a otra, el resultado, que la cola distinga falladas, con pista y a la primera, y que «Practicar errores» no guarde nada. Con la base dev, además: la cola se vacía al volver la red, llega un evento por fallada y lo acertado a la primera vuelve mañana o después. Nuevo `--sin-guardar`: bloquea todo envío y sirve sin la base dev. Sale con error si algo falla.
+- **Probado.** `--sin-guardar`: 9 de 9 comprobaciones en 12 s; `eslint` limpio. **Sin probar:** el modo completo, porque la sesión de alumno de la base dev caducó (`npm run test:sesion:dev alumno`).
+- **Sin captura:** es un script de prueba.
+
+
+## 2026-12-26 — El inicio del alumno se pinta por partes
+
+- **Por qué.** Ever: «cuando termino una práctica y vuelvo al inicio, sigue demorando». Medido en producción con el alumno de prueba: ~0,45 s con la función despierta y ~1,8 s en frío (Vercel: mediana 378 ms, máximo 1 774 ms en `/es`), con la pantalla vacía todo ese tiempo. La base no era el cuello (el avance por temas tarda 65 ms con RLS). El inicio esperaba seis consultas antes de pintar nada.
+- **Cambio.**
+  - `StudentHome` ya no recibe datos. Pinta el marco y el saludo enseguida, y cada bloque (introducción, «Hoy», «Sigue aprendiendo», «Tu ritmo», «Tu progreso», refuerzo) va en su propio `<Suspense>`, con un esqueleto de su forma (`bg-muted motion-safe:animate-pulse`). El marcado de cada bloque no cambia.
+  - `src/lib/student-home-data.ts` (nuevo): los cargadores con `cache()` de React, para que dos bloques que piden lo mismo hagan una sola consulta.
+  - «Alumno nuevo» ya no espera el avance por temas: sin práctica, sin palabras con estado de repaso y sin nada vencido. El estado cuenta porque estudiar o acertar en Emparejar (`markStudied`) deja estado pero no evento.
+  - **Cifras ligeras:** migración `20261226000000_resumen_inicio_alumno.sql` con la función `student_home_stats()` (security invoker, solo `authenticated`). Calcula en la base las cuatro cifras del inicio con las mismas reglas y la misma ventana de 2 000 eventos que `getStudentStats`, que traía hasta 2 000 eventos con su palabra. `getHomeStats()` vuelve a la cuenta de siempre si la función no existe, así que el orden de despliegue no rompe nada.
+- **Migración.** Aplicada en hanzi-dev, con respaldo antes (`backups/supabase-dev-2026-12-27T0007.json`; hubo que despertar la base, estaba pausada). Aplicada en producción el mismo día con GO de Ever (respaldo `backups/supabase-2026-12-27T0013.json` → `db push`; era la única pendiente). Allí devuelve 41 / 3 / 15 / 27 min para el alumno de prueba, igual que el inicio con el cálculo anterior. Comprobada con datos reales en modo solo lectura: 39 practicadas, 3 que sabe y 13 que le cuestan, igual que el cálculo en JavaScript.
+- **Probado.** `tsc` y `eslint` limpios; 303 pruebas unitarias. Visto a 390 px en claro y oscuro contra la base de producción, sin la función: probé el camino de respaldo. Ya cargado, el inicio queda igual que antes; mientras carga, se ven el saludo y los esqueletos.
+- **Pendiente.**
+  - Mientras se lee el perfil (antes de saber si es alumno, docente o visita), sigue el `<main>` vacío. En desarrollo se nota; en producción son unos 100 ms. Un esqueleto ahí también lo vería quien entra a la portada sin cuenta.
+  - Medir en producción después del despliegue.
+- Capturas: bitacora-capturas/2026-12-26/30-inicio-volviendo-antes.png y `-despues` (a los 150 ms); 32-inicio-saludo-visible-antes.png y `-despues`; 31-inicio-cargado-antes.png y `-despues` (y `-oscuro-`). «Antes» sale de producción y «después» del servidor local. Script: `scripts/capturas-inicio-por-partes.mjs`.
+
+
+## 2026-12-26 — Emparejar: cada palabra del resultado abre su ficha en contexto
+
+- **Por qué.** Ever: desde el resumen, cada palabra debería llevar a una tarjeta con sus oraciones.
+- **Cambio.** Las filas de «Palabras practicadas» son botones: abren una hoja con la ficha de «Estudiar» (`FichaEstudio`: oración con audio, más frases, cómo se forma, matices). Anterior y Siguiente recorren la lista en su orden, primero lo que hay que reforzar. Es una hoja y no otra página para no perder el resultado ni «Practicar errores». Solo consulta: no guarda nada. Pieza nueva `practice/word-sheet.tsx`, pensada para los demás ejercicios.
+- **Pendiente.** Llevarla al final de Elegir, Completar, Oír y Pinyin, cuando Ever la pruebe en Emparejar.
+- **Probado.** `tsc` y `eslint` limpios; 303 unitarias; `test:xiaomo` 71/71, con un recorrido nuevo (ficha con y sin oración, orden, cierre y foco). Visto a 390 px en claro y oscuro con datos reales y los envíos bloqueados. **Sin probar:** celular real.
+- Capturas: bitacora-capturas/2026-12-26/27-emparejar-resultado-filas (`-antes`, `-despues` y `-oscuro-`), 28-emparejar-ficha-despues.png y `-oscuro-despues`. Script: `scripts/capturas-emparejar-ficha.mjs`.

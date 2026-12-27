@@ -92,6 +92,26 @@ export async function getStudentStats(hardLimit = 5): Promise<StudentStats> {
   };
 }
 
+// ── Cifras del inicio ───────────────────────────────────────────────────
+export type HomeStats = Pick<StudentStats, "wordsPracticed" | "wordsKnown" | "hardCount" | "weekActiveMs">;
+
+/**
+ * Solo las cuatro cifras que muestra el inicio, contadas por la base (función
+ * student_home_stats, mismas reglas que getStudentStats). Si la base aún no tiene la
+ * función (la migración llega antes a producción que el código, pero por si acaso),
+ * se calcula como antes.
+ */
+export async function getHomeStats(): Promise<HomeStats> {
+  const supabase = await createClient();
+  const { data, error } = await supabase.rpc("student_home_stats").maybeSingle();
+  if (error || !data) {
+    const s = await getStudentStats(0);
+    return { wordsPracticed: s.wordsPracticed, wordsKnown: s.wordsKnown, hardCount: s.hardCount, weekActiveMs: s.weekActiveMs };
+  }
+  const r = data as { words_practiced: number; words_known: number; hard_count: number; week_active_ms: number | string };
+  return { wordsPracticed: r.words_practiced, wordsKnown: r.words_known, hardCount: r.hard_count, weekActiveMs: Number(r.week_active_ms) };
+}
+
 // ── Cola de repaso ──────────────────────────────────────────────────────
 export type DueWord = { senseId: string; hanzi: string; pinyin: string; meaningEs: string; dueAt: string; fragile: boolean };
 
