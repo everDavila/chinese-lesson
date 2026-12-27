@@ -5,6 +5,7 @@ import { allPages } from "./in-chunks";
 import { resolveThemeIcon, type ThemeIconName } from "./theme-icons.ts";
 import { difficultyOf, isFrequencyCollection, isRadicalCollection, parseAmount, parseSource, pickForPractice, pickNew, pickSeen, progressOf, themeGroup, type Difficulty, type PickState, type SourceProgress, type ThemeGroup } from "./practice-pick";
 import { memo } from "./memo";
+import { inStudyOrder, isReordered } from "./study-order";
 import { createClient } from "./supabase/server";
 
 // Material de práctica del alumno: el del sistema (niveles HSK y temas). El
@@ -143,6 +144,16 @@ async function skillStates(skill: Skill): Promise<Map<string, PickState>> {
   return new Map(rows.map((r) => [r.sense_id, { stage: r.stage, dueAt: r.due_at, updatedAt: r.updated_at }]));
 }
 
+/** Las palabras que el alumno ya vio alguna vez, en cualquier destreza: para elegir frases que las reutilicen. */
+export async function getSeenWords(): Promise<Set<string>> {
+  const supabase = await createClient();
+  type Row = { senses: { words: { hanzi: string } | null } | null };
+  const rows = await allPages<Row>(
+    (from, to) => supabase.from("student_word_state").select("senses(words(hanzi))").order("sense_id").order("skill").range(from, to) as unknown as PromiseLike<{ data: Row[] | null; error: unknown }>,
+  );
+  return new Set(rows.flatMap((r) => r.senses?.words?.hanzi ?? []));
+}
+
 export type PracticePlan = { title: string; senseIds: string[]; /** La fuente no tiene palabras nuevas ni por repasar. */ done: boolean };
 
 /** Arma la práctica de `n` palabras de una fuente (`hsk-3`, `tema-<id>`, `frecuencia-<id de lección>`, `radicales-<id de lección>`). null si la fuente no es válida. */
@@ -157,19 +168,23 @@ export async function planPractice(sourceParam: string | undefined, amountParam:
   const pick = (ids: string[]) => (seenOnly ? pickSeen(ids, states, n) : newOnly ? pickNew(ids, states, n) : pickForPractice(ids, states, n, now, reviewOnly));
 
   if (source.kind === "hsk") {
-    // En el orden oficial, página a página, hasta tener suficientes palabras nuevas.
+    // En el orden del temario, página a página, hasta tener suficientes palabras nuevas. Un nivel con
+    // orden de estudio propio (HSK 1, study-order.ts) se trae entero para poder ordenarlo.
+    const reordered = isReordered(source.level);
+    const size = reordered ? 1000 : 200;
     const seen: string[] = [];
-    for (let from = 0; ; from += 200) {
+    for (let from = 0; ; from += size) {
       const { data, error } = await supabase
         .from("word_levels")
-        .select("sense_id")
+        .select("sense_id, source_order")
         .eq("standard", "hsk-3.0")
         .eq("level", source.level)
         .not("sense_id", "is", null)
         .order("source_order", { ascending: true })
-        .range(from, from + 199);
+        .range(from, from + size - 1);
       if (error) throw error;
-      seen.push(...(data ?? []).map((r) => r.sense_id as string));
+      const rows = (data ?? []) as { sense_id: string; source_order: number }[];
+      seen.push(...(reordered ? inStudyOrder(rows, (r) => r.source_order) : rows).map((r) => r.sense_id));
       const picked = pick(seen);
       const nowIso = now.toISOString();
       // Sin nuevas, lo que hay que juntar son las vencidas; con nuevas, las que aún no se han visto.
@@ -178,7 +193,7 @@ export async function planPractice(sourceParam: string | undefined, amountParam:
         : reviewOnly
         ? seen.filter((id) => { const st = states.get(id); return !!st && st.stage !== "dismissed" && !!st.dueAt && st.dueAt <= nowIso; }).length
         : seen.filter((id) => !states.has(id)).length;
-      if (enough >= n || !data || data.length < 200) {
+      if (enough >= n || rows.length < size) {
         return { title: `${source.level === 7 ? "HSK 7–9" : `HSK ${source.level}`} · ${picked.length}`, senseIds: picked, done: picked.length === 0 };
       }
     }

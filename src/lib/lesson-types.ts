@@ -15,6 +15,8 @@ export type Sentence = {
   status?: "unreviewed" | "reviewed" | "corrected";
   /** Frase maestra: la marca el admin con una estrella; sale siempre y primera. */
   master?: boolean;
+  /** Cuánto encaja con lo que el alumno está aprendiendo (src/lib/sentence-fit.ts); solo en Practicar. */
+  fit?: number;
 };
 
 export type Sense = {
