@@ -84,7 +84,7 @@ export function ExampleSentence({
 }
 
 /** El texto con la palabra resaltada; sin tramo, el texto tal cual. */
-function Marked({ text, span, className }: { text: string; span: Span | null; className: string }) {
+export function Marked({ text, span, className }: { text: string; span: Span | null; className: string }) {
   if (!span) return <>{text}</>;
   return (
     <>
