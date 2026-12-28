@@ -3839,3 +3839,10 @@ Capturas: `bitacora-capturas/2026-12-28/reconoce-*.png` (antes: `2026-12-27/cort
 - **Probado:** validador (288 ejercicios, 0 errores, cobertura 157/198, igual que antes), `tsc`, `eslint`, 552 unitarias, `next build` y los recorridos `gramatica-temas` y `gramatica-niveles`.
 - **Sin probar:** celular real y revisión de una persona. HSK 1 no tuvo segunda lectura completa.
 - Captura pendiente: antes y después de `de-estado-error-1` en `/lab/gramatica-niveles`; el recorrido no elige ese ejercicio.
+
+## 2026-12-28 — Integración de `segunda-lectura-hsk2` a `master`
+
+- Merge `ee2284c`, en la revisión que ordenó Ever. Sin choques. Cambia contenido y una prueba unitaria; sin migración, variables ni dependencias.
+- **Comprobado:** los mismos ejercicios en los tres niveles (153, 288 y 360); cambian 2, 55 y 3, y ninguno cambia de estado.
+- **Probado:** GitHub en verde, validador de los tres niveles, `next build`, `tsc`, `eslint`, 552 unitarias, `validate:content`, los tres recorridos de gramática y Xiaomo (80 de 82; las otras dos son las de la analítica de Vercel en el build local).
+- **Sin probar:** celular real y la revisión del chino por una persona.
