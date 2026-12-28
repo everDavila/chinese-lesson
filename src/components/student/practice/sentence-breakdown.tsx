@@ -14,7 +14,7 @@ import { cn } from "@/lib/utils";
 
 const HANZI = /(\p{Script=Han}+)/u;
 /** Texto en español con hanzi dentro, cada parte en su letra. */
-function Mixed({ text }: { text: string }) {
+export function Mixed({ text }: { text: string }) {
   return text.split(HANZI).map((part, i) => (i % 2 ? <span key={i} lang="zh-Hans" className="font-hanzi text-[1.1em]">{part}</span> : part));
 }
 
@@ -56,7 +56,7 @@ export function SentenceBreakdown({ item, breakdown, selected, onSelect }: { ite
         <p className="mt-1 text-[15px] leading-relaxed"><Mixed text={breakdown.porque} /></p>
       </div>
       <div className="border-t border-border pt-4">
-        <h2 className="text-sm font-semibold">El molde</h2>
+        <h2 className="text-sm font-semibold">Estructura</h2>
         <p className="mt-1 text-[15px] font-medium text-(--dim-ctx)"><Mixed text={breakdown.molde} /></p>
         {breakdown.ejemplos.length > 0 && <ul className="mt-3 flex flex-col gap-3">
           {examplesOf(breakdown).map((e) => (

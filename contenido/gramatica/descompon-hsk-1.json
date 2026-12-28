@@ -1,4 +1,9 @@
 {
+  "recuerda": [
+    {"punto":"hen-adjetivo","status":"draft","frase":"hen-adjetivo-elige-1"},
+    {"punto":"le-completado","status":"draft","frase":"le-completado-elige-2","mal":["我","在","书店","了","买","一","本","书"]},
+    {"punto":"zai-lugar","status":"draft","frase":"zai-lugar-elige-4"}
+  ],
   "frases": [
     {
       "id": "xiang-yao-ordena-1",
@@ -150,6 +155,7 @@
         {"zh":"很","significa":"muy","etiqueta":"Cuánto","clase":"adverbio","aqui":"Une con cómo es. A veces pesa menos que «muy»."},
         {"zh":"好吃","significa":"rico","etiqueta":"Cómo es","clase":"adjetivo","aqui":"好 (bueno) + 吃 (comer)."}
       ],
+      "bloques": [{"papel":"De qué hablas","piezas":2},{"papel":"Cuánto","piezas":1},{"papel":"Cómo es","piezas":1}],
       "molde": "Qué + 很 + cómo es",
       "porque": "好吃 es «bueno de comer». 很 une las dos partes y muchas veces no pesa tanto como «muy». No va 是.",
       "ejemplos": ["hen-adjetivo-elige-1","hen-adjetivo-ordena-5"]
@@ -177,6 +183,7 @@
         {"zh":"非常","significa":"muy","etiqueta":"Cuánto","clase":"adverbio","aqui":"Más fuerte que 很. Va antes de cómo es."},
         {"zh":"好看","significa":"bueno, entretenido","etiqueta":"Cómo es","clase":"adjetivo","aqui":"De un libro: que da gusto leerlo. De una persona: guapa."}
       ],
+      "bloques": [{"papel":"De qué hablas","piezas":3},{"papel":"Cuánto","piezas":1},{"papel":"Cómo es","piezas":1}],
       "molde": "Qué + 很 / 非常 + cómo es",
       "porque": "En español dices «el libro es muy bueno». En chino no va 是: 非常 se pone directo entre el libro y cómo es.",
       "ejemplos": ["hen-adjetivo-ordena-1","hen-adjetivo-elige-1"]
@@ -216,6 +223,7 @@
         {"zh":"很","significa":"muy","etiqueta":"Cuánto","clase":"adverbio","aqui":"Une con cómo es. A veces pesa menos que «muy»."},
         {"zh":"便宜","significa":"barato","etiqueta":"Cómo es","clase":"adjetivo","aqui":"Lo contrario de 贵."}
       ],
+      "bloques": [{"papel":"De qué hablas","piezas":2},{"papel":"Cuánto","piezas":1},{"papel":"Cómo es","piezas":1}],
       "molde": "Qué + 很 + cómo es",
       "porque": "那个 junta «ese» y la medida 个. Con cómo es no se usa 是: 超市很便宜.",
       "ejemplos": ["hen-adjetivo-ordena-1","hen-adjetivo-ordena-5"]
@@ -457,6 +465,7 @@
         {"zh":"买","significa":"comprar","etiqueta":"Acción","clase":"verbo","aqui":"Lo que hace en ese lugar."},
         {"zh":"东西","significa":"cosas","etiqueta":"Qué","clase":"sustantivo","aqui":"Lo que compra."}
       ],
+      "bloques": [{"papel":"Quién","piezas":1},{"papel":"Dónde","piezas":3},{"papel":"Qué hace","piezas":2}],
       "molde": "Quién + 在 + lugar + acción",
       "porque": "En español el lugar suele ir al final: «compra cosas en la tienda». En chino va antes de la acción: primero dónde, luego qué hace.",
       "ejemplos": ["zai-lugar-al-reves-1","zai-lugar-elige-2"]
@@ -529,6 +538,7 @@
         {"zh":"中学","significa":"escuela secundaria","etiqueta":"Dónde","clase":"sustantivo","aqui":"中 (medio) + 学 (estudio)."},
         {"zh":"读书","significa":"estudiar","etiqueta":"Acción","clase":"verbo","aqui":"Al pie de la letra: «leer libros»."}
       ],
+      "bloques": [{"papel":"Quién","piezas":2},{"papel":"Dónde","piezas":2},{"papel":"Qué hace","piezas":1}],
       "molde": "Quién + 在 + lugar + acción",
       "porque": "«Mi hermana» es 我妹妹: con la familia se suele quitar 的. Y 妹妹 ya dice que es menor.",
       "ejemplos": ["zai-lugar-al-reves-1","zai-lugar-ordena-1"]
@@ -588,6 +598,7 @@
         {"zh":"吃","significa":"comer","etiqueta":"Acción","clase":"verbo","aqui":"El verbo no cambia de forma."},
         {"zh":"午饭","significa":"almuerzo","etiqueta":"Qué","clase":"sustantivo","aqui":"午 (mediodía) + 饭 (comida)."}
       ],
+      "bloques": [{"papel":"Quién","piezas":1},{"papel":"Dónde","piezas":2},{"papel":"Qué hace","piezas":2}],
       "molde": "Quién + 在 + lugar + acción",
       "porque": "«Almorzar» es 吃午饭, «comer el almuerzo». El lugar va antes: 在学校.",
       "ejemplos": ["zai-lugar-elige-2","zai-lugar-ordena-2"]
@@ -780,6 +791,7 @@
         {"zh":"个","significa":"(medida general)","etiqueta":"Medida","clase":"clasificador","aqui":"Entre el número y la cosa siempre va una medida."},
         {"zh":"包子","significa":"baozi (pan relleno)","etiqueta":"Qué","clase":"sustantivo","aqui":"Lo que comió. No cambia en plural."}
       ],
+      "bloques": [{"papel":"Quién","piezas":1},{"papel":"Acción + 了","piezas":2},{"papel":"Cuántos y qué","piezas":3}],
       "molde": "Quién + acción + 了 + cantidad + medida + qué",
       "porque": "El verbo chino no se conjuga: 吃 es «comer» en cualquier tiempo. 了, justo detrás, dice que la acción se completó.",
       "ejemplos": ["le-completado-ordena-3","le-completado-elige-4"]
@@ -795,6 +807,7 @@
         {"zh":"个","significa":"(medida general)","etiqueta":"Medida","clase":"clasificador","aqui":"Entre el número y la cosa siempre va una medida."},
         {"zh":"字","significa":"carácter","etiqueta":"Qué","clase":"sustantivo","aqui":"Lo que escribió."}
       ],
+      "bloques": [{"papel":"Quién","piezas":1},{"papel":"Acción + 了","piezas":2},{"papel":"Cuántos y qué","piezas":3}],
       "molde": "Quién + acción + 了 + cantidad + medida + qué",
       "porque": "En español el verbo cambia: escribe, escribió. En chino 写 no cambia; 了 hace ese trabajo.",
       "ejemplos": ["le-completado-ordena-2","le-completado-elige-4"]
@@ -874,6 +887,7 @@
         {"zh":"新","significa":"nuevo","etiqueta":"Cómo es","clase":"adjetivo","aqui":"Va antes de la cosa, al revés que en español."},
         {"zh":"衣服","significa":"ropa","etiqueta":"Qué","clase":"sustantivo","aqui":"Una prenda se cuenta con 件."}
       ],
+      "bloques": [{"papel":"Quién","piezas":1},{"papel":"Acción + 了","piezas":2},{"papel":"Cuántos y qué","piezas":4}],
       "molde": "Quién + acción + 了 + cantidad + medida + qué",
       "porque": "En español dices «ropa nueva». En chino cómo es va antes: 新衣服. Y la prenda se cuenta con 件.",
       "ejemplos": ["le-completado-ordena-2","le-completado-ordena-3"]

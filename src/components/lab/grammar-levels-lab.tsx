@@ -7,7 +7,8 @@ import { FeedbackPanel } from "@/components/student/feedback-panel";
 import { AnswerMark, AnswerOption, answerState } from "@/components/student/practice/answer-option";
 import { ANSWER_TONE } from "@/components/student/practice/answer-tone";
 import { PracticeActionBar } from "@/components/student/practice/practice-shell";
-import { SentenceBreakdown } from "@/components/student/practice/sentence-breakdown";
+import { Mixed, SentenceBreakdown } from "@/components/student/practice/sentence-breakdown";
+import { AnswerRow, SentenceStructure } from "@/components/student/practice/sentence-structure";
 import { ToneText } from "@/components/student/tone-text";
 import {
   AVAILABLE_LEVELS,
@@ -28,7 +29,7 @@ import {
   type Question,
 } from "@/lib/grammar-levels";
 import { seedFrom, seededRng, shuffled } from "@/lib/pairing";
-import { breakdownOf } from "@/lib/sentence-breakdown";
+import { breakdownOf, familyOf, hasStructure, STRUCTURE_IDS } from "@/lib/sentence-breakdown";
 import { speakChinese } from "@/lib/speech";
 import { cn } from "@/lib/utils";
 
@@ -62,7 +63,7 @@ export function GrammarLevelsLab() {
     setRound((r) => r + 1);
   };
 
-  if (!session) return <Setup level={level} onLevel={setLevel} point={point} onPoint={setPoint} onStart={() => start()} />;
+  if (!session) return <Setup level={level} onLevel={setLevel} point={point} onPoint={setPoint} onStart={() => start()} onStructure={() => start(questionsOf(1).filter((q) => hasStructure(q.item.id)))} />;
   if (index >= session.length) return <Finished results={results} onAgain={() => start()} onRetry={(qs) => start(qs)} onSetup={() => setSession(null)} />;
 
   const question = session[index];
@@ -150,7 +151,36 @@ function Descompon({ item, open, onOpen }: { item: GrammarItem; open: number | n
     if (isOpen) box.current?.scrollIntoView({ block: "start", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
   }, [isOpen]);
   if (!breakdown || open === null) return null;
-  return <div ref={box} className="scroll-mt-20"><SentenceBreakdown item={item} breakdown={breakdown} selected={open} onSelect={onOpen} /></div>;
+  const View = hasStructure(item.id) ? SentenceStructure : SentenceBreakdown;
+  return <div ref={box} className="scroll-mt-20"><View item={item} breakdown={breakdown} selected={open} onSelect={onOpen} /></div>;
+}
+
+/** Ordena ya corregida, con la pantalla nueva: primero si estuvo bien, y la estructura solo al pedirla. */
+function OrdenaResult({ item, placed, fits, answer, ok, isLast, onNext }: { item: OrdenaItem; placed: { id: number; zh: string }[]; fits: boolean[]; answer: string[]; ok: boolean; isLast: boolean; onNext: () => void }) {
+  const [open, setOpen] = useState<number | null>(null);
+  const isOpen = open !== null;
+  // Se abre en la primera palabra que arma la frase (本, 了, 在): es la que en español no se ve.
+  const first = Math.max(0, breakdownOf(item.id)?.piezas.findIndex((p) => familyOf(p.clase) === "link") ?? 0);
+  return (
+    <>
+      <div className="flex items-center gap-3">
+        <h1 className="flex-1 font-display text-2xl leading-tight font-semibold">{item.es}</h1>
+        <PlayButton item={item} />
+      </div>
+      <AnswerRow result={ok ? "right" : "wrong"} title={ok ? "Respuesta correcta" : "No era ese orden"} pieces={placed.map((t, i) => ({ zh: t.zh, index: t.id, fits: fits[i] }))} onPick={setOpen} />
+      {!ok && !isOpen && <AnswerRow result="right" title="El orden correcto" pieces={answer.map((zh) => ({ zh, index: item.pieces.indexOf(zh), fits: true }))} onPick={setOpen} />}
+      <Descompon item={item} open={open} onOpen={setOpen} />
+      <div aria-hidden className="flex-1" />
+      <FeedbackPanel
+        result={ok ? "right" : "wrong"}
+        title={ok ? "¡Bien!" : "No era así"}
+        note={isOpen ? undefined : <Mixed text={item.why} />}
+        secondary={{ label: isOpen ? "Cerrar" : "Descompón", expanded: isOpen, onClick: () => setOpen(isOpen ? null : first) }}
+        actionLabel={isLast ? "Terminar" : "Siguiente"}
+        onAction={onNext}
+      />
+    </>
+  );
 }
 
 // ——— Ordena: fichas exactas; vale cualquiera de los órdenes aceptados. ———
@@ -195,6 +225,8 @@ function Ordena({ item, question, answered, onAnswer, isLast, onNext }: Exercise
       </button>
     );
   };
+
+  if (result && hasStructure(item.id)) return <OrdenaResult item={item} placed={placed} {...result} isLast={isLast} onNext={onNext} />;
 
   return (
     <>
@@ -354,7 +386,7 @@ function AlReves({ item, question, answered, onAnswer, isLast, onNext }: Exercis
 }
 
 // ——— Inicio: nivel y punto. ———
-function Setup({ level, onLevel, point, onPoint, onStart }: { level: Level; onLevel: (l: Level) => void; point: string; onPoint: (p: string) => void; onStart: () => void }) {
+function Setup({ level, onLevel, point, onPoint, onStart, onStructure }: { level: Level; onLevel: (l: Level) => void; point: string; onPoint: (p: string) => void; onStart: () => void; onStructure: () => void }) {
   const points = pointsOf(level);
   const choice = (selected: boolean) =>
     cn("rounded-xl border-2 px-3 py-2.5 text-left transition-colors focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-ring/50", selected ? "border-primary bg-primary/10" : "border-border bg-card hover:bg-muted");
@@ -396,7 +428,10 @@ function Setup({ level, onLevel, point, onPoint, onStart }: { level: Level; onLe
         </div>
       </fieldset>
       <p className="text-sm text-muted-foreground">Contenido en borrador, sin revisar por la profesora. No se guarda nada.</p>
-      <Button size="lg" onClick={onStart}>Empezar</Button>
+      <div className="flex flex-col gap-2">
+        <Button size="lg" onClick={onStart}>Empezar</Button>
+        <Button size="lg" variant="outline" onClick={onStructure}>Probar la pantalla nueva · {STRUCTURE_IDS.length} frases</Button>
+      </div>
     </main>
   );
 }

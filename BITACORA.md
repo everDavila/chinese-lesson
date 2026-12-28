@@ -2833,3 +2833,16 @@ Capturas: antes `bitacora-capturas/2026-12-27/01…06-gramatica-ia-{estructura,s
 - **En el navegador.** Entre tres pasadas a 390 px, claro y oscuro, se abrieron las 129 frases tocando cada pieza, sin errores ni desborde. Los pilotos de gramática y Escribir siguen completos.
 - **Sin probar:** celular real. Las explicaciones siguen en borrador, sin revisión humana.
 - Capturas: sin nuevas; valen las de la entrada anterior.
+
+## 2026-12-27 — Gramática por niveles: «Estructura de la frase» en tres frases (rama `arreglos-interfaz`)
+
+- **Por qué.** A Ever la pantalla le parecía terrible: fichas sueltas, la frase repetida y, como único color fuerte, el de los tonos, que en Ordenar no se practican. Partió de una propuesta que trajo él; se validó con un prototipo antes de programar.
+- **Al responder.** Primero el resultado: tus fichas en verde con «Respuesta correcta», o en rojo con «No era ese orden» y debajo el orden correcto. El porqué corto pasa al panel, junto a «Descompón» y «Siguiente».
+- **«Descompón».** Palabras agrupadas por su papel (那本书 + 非常 + 好看), una explicación a la vez, el porqué, «Recuerda» y «Más frases con esta estructura», que empieza cerrado.
+- **Color por función, no por tono.** Cuatro familias que salen de `clase`, ya escrita en cada pieza: personas y cosas, acción y cómo es, lo que matiza, lo que arma la frase. Tokens `--grammar-*`, alias de los pigmentos que ya había. Ahí el pinyin va en gris.
+- **«Recuerda» es uno por punto, no por frase,** para que no crezca: la regla es el título del punto y el par ✗ / ✓ sale de un ejercicio de Elige. Hay 3 de 12. En unos 6 puntos la pieza equivocada es relleno y habrá que escribir el par, como se hizo con 了.
+- **Alcance.** Solo tres frases (`STRUCTURE_IDS`); las otras 126 siguen igual. Lo único que crece por frase son los `bloques`. «El molde» pasa a «Estructura» en todas: Ever dice que «molde» no suena natural.
+- **Acceso.** Botón «Probar la pantalla nueva» en el inicio del piloto, porque las tandas son al azar.
+- **Probado.** `tsc`, `eslint`, 393 unitarias y `next build`. Recorrido de las tres frases, acierto y fallo, a 360, 390 y 1366 px, claro y oscuro. La pantalla anterior, en 117 de las otras 126 en una pasada al azar. **Sin probar:** celular real y el sonido de oído.
+- **Pendiente.** Los bloques, los papeles y el ✗ de 了 los escribió Claude: falta que los revise alguien que sepa bien chino.
+- Capturas: `bitacora-capturas/2026-12-27/37-estructura-*-{antes,despues}.png`. Script: `scripts/capturas-estructura.mjs`.

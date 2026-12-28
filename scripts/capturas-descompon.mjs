@@ -12,6 +12,8 @@ const frases = JSON.parse(readFileSync("contenido/gramatica/descompon-hsk-1.json
 const points = JSON.parse(readFileSync("contenido/gramatica/hsk-1.json", "utf8")).points;
 const textOf = (f) => f.piezas.map((p) => p.zh).join("");
 const SHOTS = new Set(["v-bu-v-elige-4", "qing-buyao-elige-4", "mei-ordena-3", "hen-adjetivo-al-reves-1", "liangci-al-reves-2"]);
+// Estas tres llevan la pantalla nueva: las comprueba scripts/capturas-estructura.mjs.
+const NEW = new Set(["hen-adjetivo-ordena-3", "le-completado-ordena-2", "zai-lugar-ordena-1"]);
 let failed = false;
 const check = (ok, text) => { if (!ok) { failed = true; console.log("FALLA:", text); } };
 const seen = new Set();
@@ -48,6 +50,10 @@ async function run(point, scheme) {
     check(!!f, `${at}: piezas ${pieces.join(" ")}`);
     if (!f) break;
     seen.add(f.id);
+    if (NEW.has(f.id)) {
+      await page.getByRole("button", { name: /^(Siguiente|Terminar)$/ }).click();
+      continue;
+    }
     for (const [k, p] of f.piezas.filter((x) => x.etiqueta).entries()) {
       await tiles.nth(k).click();
       check((await box.locator("p[aria-live]").innerText()).includes(p.aqui), `${f.id}: no explica ${p.zh}`);
