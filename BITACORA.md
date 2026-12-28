@@ -3864,3 +3864,14 @@ Capturas: `bitacora-capturas/2026-12-28/reconoce-*.png` (antes: `2026-12-27/cort
 - **Comprobado:** los mismos 153 ejercicios de HSK 1; cambian 16, ninguna frase modelo ni estado.
 - **Probado:** GitHub en verde, validador, `next build`, `tsc`, `eslint`, 552 unitarias, `validate:content`, los tres recorridos de gramática, «Descompón» (solo el 404 de la analítica de Vercel en el build local), Xiaomo (80 de 82, por lo mismo) y las hojas 2, 3, 5 y 6.
 - **Sin probar:** celular real y la revisión del chino por una persona.
+
+## 2026-12-28 — Frases de ejemplo de HSK 1: español y pinyin (rama `ejemplos-hsk1`)
+
+- **Qué:** lectura completa de las 907 frases de ejemplo de HSK 1, las que salen en la ficha y en Practicar. HSK 2 y 3 ya tuvieron su revisión el 2026-12-27; HSK 1 no. Cambian 87 frases de HSK 1, 11 de HSK 2 y 22 de HSK 3. **Ningún cambio toca el chino**, así que los audios siguen sirviendo.
+- **Traducciones equivocadas:** 我妹妹上大学 decía «hermana mayor», 穿上衣服 «Arréglate», 我住在国外十年了 «Viví», 你们有什么菜 «verdura», 我不会卖的 «Yo no vendo», y otras.
+- **Español de España:** «Estudiad», «¿Cogemos un taxi?», «¿Lo veis?», «Echo de menos», «instituto», «conducir». También frases con 您 que traducían «tú».
+- **Pinyin:** partido por donde no era («huómiàn bāo» por hé miànbāo, «yǒudiàn shì» por yǒu diànshì), tonos (dìyī, hěndà, gēgē, liǎng zhǐ) y cifras sin leer (7 diǎn 30). 朋友, 名字, 喜欢, 多少, 东西, 衣服, 晚上 y 学生 quedan como en nuestra lista oficial.
+- **Base:** aplicado en `hanzi-dev` con `sync-curated-hsk-examples.mjs --apply`, sin inserciones ni borrados; al repetir la simulación, 0 cambios. **Producción pendiente del GO de Ever:** la simulación da los mismos 87, 11 y 22.
+- **Quedan para decidir, porque cambian el chino y piden audio nuevo:** 我小时候的时候还没有电脑 (redundante), 9号...我觉得 (frase rota), 你是中学学生吗 (lo normal es 中学生), 今天晚饭吃什么 con punto en vez de «？», y frases que no enseñan su palabra (分不开的 y 十分 en 分, 不会再见他 en 再见, 小看 en 小).
+- **Probado:** el pinyin de las frases sin cifras de los tres niveles, sílaba por sílaba y sin contar tonos, contra las lecturas oficiales (solo avisa de 穿不了, que está bien); `validate:content`, `validate-spanish` y 552 unitarias.
+- **Sin probar:** celular real y la revisión del chino por una persona. No se capturó: son textos dentro de pantallas que no cambian.

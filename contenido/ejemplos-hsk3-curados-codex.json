@@ -296,7 +296,7 @@
         },
         {
           "zh": "这个班级的学生很努力。",
-          "pinyin": "Zhège bānjí de xuésheng hěn nǔlì.",
+          "pinyin": "Zhège bānjí de xuéshēng hěn nǔlì.",
           "es": "Los alumnos de esta clase se esfuerzan mucho.",
           "en": "The students in this class work very hard.",
           "origin": "ai",
@@ -305,7 +305,7 @@
         },
         {
           "zh": "我们班级有二十个学生。",
-          "pinyin": "Wǒmen bānjí yǒu èrshí ge xuésheng.",
+          "pinyin": "Wǒmen bānjí yǒu èrshí ge xuéshēng.",
           "es": "Nuestra clase tiene veinte estudiantes.",
           "en": "Our class has twenty students.",
           "origin": "ai",
@@ -1147,7 +1147,7 @@
       "sentences": [
         {
           "zh": "那是一家宾馆。",
-          "pinyin": "Nà shi yìjiā bīnguǎn.",
+          "pinyin": "Nà shì yì jiā bīnguǎn.",
           "es": "Eso es un hotel.",
           "en": "That's the hotel.",
           "origin": "open_data",
@@ -2135,7 +2135,7 @@
       "sentences": [
         {
           "zh": "火车6点出发。",
-          "pinyin": "Huǒchē 6diǎn chūfā.",
+          "pinyin": "Huǒchē liù diǎn chūfā.",
           "es": "El tren sale a las seis.",
           "en": "The train leaves at six.",
           "origin": "open_data",
@@ -2154,7 +2154,7 @@
         },
         {
           "zh": "他早上4点出发了。",
-          "pinyin": "Tā zǎoshang 4 diǎn chūfā le.",
+          "pinyin": "Tā zǎoshang sì diǎn chūfā le.",
           "es": "Él se fue a las 4 de la mañana.",
           "en": "He set out at four in the morning.",
           "origin": "open_data",
@@ -3466,7 +3466,7 @@
       "sentences": [
         {
           "zh": "我不喜欢冬天。",
-          "pinyin": "Wǒ bù xǐhuān dōngtiān.",
+          "pinyin": "Wǒ bù xǐhuan dōngtiān.",
           "es": "No me gusta el invierno.",
           "en": "I don't like winter.",
           "origin": "open_data",
@@ -4357,7 +4357,7 @@
       "sentences": [
         {
           "zh": "学校3点半放学。",
-          "pinyin": "Xuéxiào 3diǎnbàn fàngxué.",
+          "pinyin": "Xuéxiào sān diǎn bàn fàngxué.",
           "es": "Las clases terminan a las 3:30.",
           "en": "School is over at 3:30.",
           "origin": "open_data",
@@ -5062,7 +5062,7 @@
         },
         {
           "zh": "他是80公斤。",
-          "pinyin": "Tā shì 80 gōngjīn.",
+          "pinyin": "Tā shì bāshí gōngjīn.",
           "es": "Pesa ochenta kilos.",
           "en": "It weighs eighty kilograms.",
           "origin": "open_data",
@@ -5707,7 +5707,7 @@
       "sentences": [
         {
           "zh": "电话号码是多少？",
-          "pinyin": "Diànhuà hàomǎ shì duōshǎo?",
+          "pinyin": "Diànhuà hàomǎ shì duōshao?",
           "es": "¿Cuál es el número?",
           "en": "What's the number?",
           "origin": "open_data",
@@ -5716,7 +5716,7 @@
         },
         {
           "zh": "我的电话号码是789。",
-          "pinyin": "Wǒ de diànhuà hàomǎ shì 789.",
+          "pinyin": "Wǒ de diànhuà hàomǎ shì qī bā jiǔ.",
           "es": "Mi número de teléfono es 789.",
           "en": "My telephone number is 789.",
           "origin": "open_data",
@@ -6667,7 +6667,7 @@
       "sentences": [
         {
           "zh": "您最喜欢哪个季节？",
-          "pinyin": "Nín zuì xǐhuān nǎge jìjié?",
+          "pinyin": "Nín zuì xǐhuan nǎge jìjié?",
           "es": "¿Qué estación te gusta más?",
           "en": "What season do you like the best?",
           "origin": "open_data",
@@ -7219,7 +7219,7 @@
       "sentences": [
         {
           "zh": "你听了我昨天晚上的节目吗？",
-          "pinyin": "Nǐ tīng le wǒ zuótiān wǎnshàng de jiémù ma?",
+          "pinyin": "Nǐ tīng le wǒ zuótiān wǎnshang de jiémù ma?",
           "es": "¿Escuchaste mi programa anoche?",
           "en": "Did you hear my show last night?",
           "origin": "open_data",
@@ -9351,7 +9351,7 @@
       "sentences": [
         {
           "zh": "他的名字不在名单里。",
-          "pinyin": "Tā de míngzì bú zài míngdān lǐ.",
+          "pinyin": "Tā de míngzi bú zài míngdān lǐ.",
           "es": "Su nombre no está en la lista.",
           "en": "His name is not on the list.",
           "origin": "open_data",
@@ -9623,7 +9623,7 @@
       "sentences": [
         {
           "zh": "这个班有多少男生？",
-          "pinyin": "Zhège bānyǒu duōshǎo nánshēng?",
+          "pinyin": "Zhège bān yǒu duōshao nánshēng?",
           "es": "¿Cuántos niños hay en esta clase?",
           "en": "How many boys are in this class?",
           "origin": "open_data",
@@ -10004,7 +10004,7 @@
       "sentences": [
         {
           "zh": "我喜欢拍照。",
-          "pinyin": "Wǒ xǐhuān pāizhào.",
+          "pinyin": "Wǒ xǐhuan pāizhào.",
           "es": "Disfruto tomando fotos.",
           "en": "I enjoy taking pictures.",
           "origin": "open_data",
@@ -10325,7 +10325,7 @@
         },
         {
           "zh": "其他学生都笑了。",
-          "pinyin": "Qítā xuésheng dōu xiào le.",
+          "pinyin": "Qítā xuéshēng dōu xiào le.",
           "es": "Los demás estudiantes rieron.",
           "en": "The other students laughed.",
           "origin": "open_data",
@@ -10905,7 +10905,7 @@
       "sentences": [
         {
           "zh": "学生应该认真学习。",
-          "pinyin": "Xuésheng yīnggāi rènzhēn xuéxí.",
+          "pinyin": "Xuéshēng yīnggāi rènzhēn xuéxí.",
           "es": "Los estudiantes deberían estudiar con diligencia.",
           "en": "Students should study diligently.",
           "origin": "open_data",
@@ -11666,7 +11666,7 @@
         },
         {
           "zh": "这本书很受学生喜欢。",
-          "pinyin": "Zhè běn shū hěn shòu xuésheng xǐhuan.",
+          "pinyin": "Zhè běn shū hěn shòu xuéshēng xǐhuan.",
           "es": "Este libro les gusta mucho a los estudiantes.",
           "en": "This book is very popular with students.",
           "origin": "ai",
@@ -12166,7 +12166,7 @@
       "sentences": [
         {
           "zh": "我知道你喜欢体育运动。",
-          "pinyin": "Wǒ zhīdào nǐ xǐhuān tǐyù yùndòng.",
+          "pinyin": "Wǒ zhīdào nǐ xǐhuan tǐyù yùndòng.",
           "es": "Sé que te gusta el deporte.",
           "en": "I know you like sports.",
           "origin": "open_data",
@@ -12650,7 +12650,7 @@
       "sentences": [
         {
           "zh": "我喜欢学习外语。",
-          "pinyin": "Wǒ xǐhuān xuéxí wàiyǔ.",
+          "pinyin": "Wǒ xǐhuan xuéxí wàiyǔ.",
           "es": "Me gusta estudiar lenguas extranjeras.",
           "en": "I like to study foreign languages.",
           "origin": "open_data",
@@ -13617,7 +13617,7 @@
       "sentences": [
         {
           "zh": "你不像学生。",
-          "pinyin": "Nǐ bú xiàng xuésheng.",
+          "pinyin": "Nǐ bú xiàng xuéshēng.",
           "es": "No pareces estudiante.",
           "en": "You don't look like a student.",
           "origin": "ai",
@@ -15084,7 +15084,7 @@
       "sentences": [
         {
           "zh": "你最喜欢的饮料是什么？",
-          "pinyin": "Nǐ zuì xǐhuān de yǐnliào shì shénme?",
+          "pinyin": "Nǐ zuì xǐhuan de yǐnliào shì shénme?",
           "es": "¿Cuál es tu bebida favorita?",
           "en": "What's your favorite drink?",
           "origin": "open_data",
