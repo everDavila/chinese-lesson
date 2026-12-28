@@ -3613,3 +3613,12 @@ Capturas: `bitacora-capturas/2026-12-28/reconoce-*.png` (antes: `2026-12-27/cort
 - **Probado.** `tsc`, `eslint` de lo tocado, `next build`, 531 unitarias, validador de gramática (153 ejercicios) y «Descompón» a 360 px: 104 de 129 frases, sin desborde. `capturas-descompon.mjs` estaba desfasado con la nueva entrada de Gramática; quedó al día.
 - **Sin probar:** celular real y las 25 frases que no salieron en la tanda al azar.
 - Capturas: `bitacora-capturas/2026-12-28/clasificador-descompon-{antes,despues}-390-{claro,oscuro}.png`.
+
+## 2026-12-28 — Integración de `clasificador` a `master` y subida a producción
+
+- Merge `06a6f93`, en la revisión automática que ordenó Ever. Choque solo en este documento. Sin migración, variables ni dependencias.
+- **Comprobado en el contenido:** en los 15 JSON cambiados, cada cambio es solo el término; ningún texto en chino cambió.
+- **Probado ya unida:** `next build`, `tsc`, `eslint`, 537 unitarias, validador de gramática, Xiaomo (82; dos se comprueban en desarrollo porque el build local no tiene la analítica de Vercel), visuales (29), «Descompón» (104 de 129 frases), «Reconoce las palabras» y «Responde».
+- **«Lee un texto» falla en local al oír audio, con la rama y sin ella;** en producción, antes de subir, el mismo recorrido pasó. Es del entorno local, no de esta rama.
+- **No se tocó la base de producción:** 64 significados siguen con «palabra de medida» hasta el GO de Ever. **Sin probar:** celular real.
+- Capturas: las de la rama; las pantallas no cambiaron al unirla.

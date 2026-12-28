@@ -9,10 +9,12 @@
 La integradora revisa GitHub cada 30 minutos, por orden de Ever, y pone al día este bloque.
 
 - **Subido a producción:** `precision-emparejar`, `regla-proactividad`, `clase-en-inicio`, `cotejo-temario`, `preguntar-real`,
-  `nivel-en-inicio`, `gramatica-hsk3-seis` y `elegir-cuaderno`.
+  `nivel-en-inicio`, `gramatica-hsk3-seis`, `elegir-cuaderno` y `clasificador`.
 - **Falló:** nada.
 - **Espera a Ever:** `conversa` (`b327657`). Trae la migración `20261228070000_conversa.sql`, sin aplicar en producción, y usa DeepSeek y Azure.
   Otra sesión avisó que Ever dio GO; su orden a la integradora fue dejar para él las que traen migración. Falta que lo confirme ahí.
+- **Espera a Ever:** pasar a «clasificador» 64 significados de la base de producción (`scripts/clasificador.mjs --base --aplicar`, con respaldo antes).
+  Mientras tanto, algunas fichas dicen todavía «palabra de medida».
 - **En pausa:** `auditoria-diseno`: Ever quiere probar antes el estilo.
 
 ## Aviso de producto (2026-12-08): el foco es el alumno
@@ -191,7 +193,7 @@ carpeta sí permite pisarse archivos, dependencias y cambios de rama.
 | Claude Code | `gramatica-entrada` | `claude-code-chinese-lesson-gramatica-entrada` | 3083 | Entrada por temas en `/lab/gramatica-niveles`: nivel, «Sigue con…», 8 familias, ficha del tema, avance en el navegador, botón Atrás por pasos y explicaciones de HSK 1 reescritas (BRIEF-GRAMATICA-NIVELES.md, «Entrada por temas») | **Integrada y en producción** (2026-12-28, `e9bdbe0`). Sale de `gramatica-lab-hsk23` (`1984513`): integrar esa antes, o esta la trae consigo. Al día con `master` `b4a5741` (2026-12-28). Sin migración ni variables; no toca la base. Tras unir: `tsc`, `test:unit`, `next build` y, con el servidor de desarrollo, `node tests/scripts/gramatica-temas.mjs <puerto>` y `node tests/scripts/gramatica-niveles.mjs despues <puerto>`. Sin probar: celular real, Safari |
 | Claude Code | `responde-conversacion` | `claude-code-chinese-lesson-lecturas-entrada` | 3084 | «Responde» como conversación de dos turnos en `/lab/responde` (BRIEF-RESPONDE.md) | **Integrada y en producción** (2026-12-28, `93419e8`). Sale de `master` `f5bee88`. Sin migración, variables ni dependencias. Tras unir: `test:unit`, `node scripts/dialogos-validar.mjs`, `node scripts/lecturas-validar.mjs` y `node --experimental-strip-types scripts/capturas-responde.mjs <puerto>`. Faltan 24 audios (otro GO) y la revisión del chino |
 | Claude Code | `hoja-responde` | `claude-code-chinese-lesson-lecturas-entrada` | — | Hoja 4 para la profesora: las 12 conversaciones de «Responde» (`contenido/revision/tanda-4.json`) | **Integrada** (2026-12-28, `998e092`). Sale de `responde-conversacion` y la trae completa. No toca la app: solo datos, scripts y su recorrido. Tras unir: `node scripts/hoja-dialogos.mjs <salida.html>` y `node tests/scripts/hoja-dialogos.mjs <salida.html>` |
-| Claude Code | `clasificador` | `claude-code-chinese-lesson-clasificador` | 3092 | «Clasificador» en vez de «palabra de medida» en contenido y gramática | **LISTA PARA INTEGRAR** (2026-12-28). Sin migración, variables ni dependencias. `next build` pasa. **No escribir en la base de producción:** 64 significados esperan el GO de Ever (`scripts/clasificador.mjs --base --aplicar`, con respaldo antes) |
+| Claude Code | `clasificador` | `claude-code-chinese-lesson-clasificador` | 3092 | «Clasificador» en vez de «palabra de medida» en contenido y gramática | **Integrada y en producción** (2026-12-28, `06a6f93`). Sin migración, variables ni dependencias. `next build` pasa. **No escribir en la base de producción:** 64 significados esperan el GO de Ever (`scripts/clasificador.mjs --base --aplicar`, con respaldo antes) |
 
 ### Pendientes de tareas ya integradas
 
