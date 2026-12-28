@@ -2863,6 +2863,26 @@ Capturas: antes `bitacora-capturas/2026-12-27/01…06-gramatica-ia-{estructura,s
 - **Sin probar:** voz humana, celular real y Safari.
 - Capturas: sin nuevas; valen las de la rama.
 
+## 2026-12-27 — El inicio sale al instante también tras una práctica larga (rama `inicio-60min`)
+
+- **Por qué.** Ever: volver al inicio al terminar un ejercicio demora. El navegador recordaba el inicio 5 minutos: tras una práctica más larga había que esperar otra vez al servidor.
+- **Cambio.** La memoria pasa de 5 a 60 minutos. Vence con el valor más corto de lo que lee la página, así que el perfil (`page.tsx`) y la foto (`student-home-data.ts`) comparten ahora `HOME_MEMORY` (`src/lib/home-memory.ts`).
+- **Medido** con el build de producción en local contra `hanzi-dev`, fallando una pregunta de verdad y adelantando el reloj del navegador, 3 veces por caso. Inicio visible: a los 8 min, de 823–920 ms a 53–96 ms; a los 59 min, 38–56 ms; a los 61 vence y vuelve a ~835 ms. Las cifras se ponen al día por detrás a los ~0,9 s, igual que antes.
+- **Costo aceptado.** Lo practicado en otro dispositivo, o lo que venza en ese rato, puede tardar hasta una hora en verse si no se practica en ese navegador ni se recarga.
+- **Probado.** `tsc`, `eslint` de lo cambiado, 389 unitarias y `next build`. Al cerrar sesión no queda el inicio del alumno en memoria. Script: `scripts/medir-vuelta-larga.mjs` (crea un alumno temporal y lo borra).
+- **Sin probar:** Vercel, celular real y Safari. Abrir la app desde cero no mejora: esa memoria muere al recargar.
+- Capturas: no aplica, sin cambio visual.
+
+## 2026-12-27 — Integración de `inicio-60min` a `master` (local)
+
+- **Qué entra.** El navegador recuerda el inicio 60 minutos (entrada anterior). Merge `4bd98d2`, con GO de Ever. Choque solo en esta bitácora. Sin migraciones ni variables nuevas.
+- **Probado sobre el resultado unido.** `tsc`; `eslint` de los archivos cambiados; 395 unitarias; `test:db`; `next build` contra `hanzi-dev`; 29 visuales sin sesión; Xiaomo, 82 (dos solo en desarrollo, por el 404 de la analítica de Vercel); memoria de respuestas, práctica sin red, «Frases» y «Teclear».
+- **Medido.** Inicio visible: a los 8 min, 41–132 ms (en `master`, 833–848 ms); a los 59 min, 53–74 ms; a los 61 vence y vuelve a unos 830 ms.
+- **Cambio de cuenta en la misma pestaña** (dos alumnos temporales, borrados): al entrar, al salir, con «atrás» y 40 minutos después, nunca sale el inicio del otro.
+- **Visto, ya estaba en `master`, sin arreglar:** si al volver la memoria ya venció, la página repite precargas del inicio hasta que llega (de 4 a 60 pedidos en menos de un segundo; luego para). Antes podía pasar a partir de los 5 minutos y ahora, a partir de los 60. Causa sin investigar.
+- **Sin probar:** Vercel, celular real y Safari. El paso del tiempo se simuló adelantando el reloj del navegador.
+- Capturas: no aplica, sin cambio visual.
+
 ## 2026-12-27 — «Lee un texto corto»: propuesta y tres textos de muestra (rama `lee-textos`)
 
 - **Por qué.** Practicar entrena palabras y frases sueltas; ningún ejercicio pide leer un texto seguido. GO de Ever solo para la propuesta y la muestra.
