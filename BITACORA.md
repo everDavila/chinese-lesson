@@ -3153,3 +3153,14 @@ Capturas: antes `bitacora-capturas/2026-12-27/01…06-gramatica-ia-{estructura,s
 - **Lo demás:** «Mis errores», memoria de respuestas, tandas de HSK 1 y 2, «Frases», «Teclear» y cambio de cuenta.
 - **Sin probar:** celular real, Safari y guardar un mazo con una cuenta real en producción.
 - Capturas: las de la rama; la pantalla no cambió al unirla.
+
+## 2026-12-27 — Piloto de «Resumen semanal» en `/lab` (rama `resumen-semanal`)
+
+- **Qué es.** La última semana cerrada (lunes a domingo, hora de Lima): días y minutos, palabras nuevas, las que ahora sí recuerda, lo que dejó de costarle, lo que le sigue costando y un solo botón para empezar la siguiente. Brief: `BRIEF-RESUMEN-SEMANAL.md`.
+- **Sin IA, sin migración y sin guardar nada.** Todo se calcula al abrir, con las reglas que ya usan el inicio y «Lo que te cuesta».
+- **Con un solo día de práctica** no diagnostica: propone 10 palabras. Las semanas anteriores se ven como estaban ese domingo.
+- **Añadido al programar:** sin cuenta, o con `?ejemplo=1`, se ve una semana inventada, rotulada. Hoy casi nadie tiene fallos guardados como para ver la pantalla completa.
+- **Toca `student-struggles.ts`:** `loadAnswers` acepta hasta cuándo leer, y ponerles nombre a los fallos es ahora una función aparte. «Lo que te cuesta» y «Mis errores» no cambian.
+- **Probado.** `tsc` y `eslint` limpios; unitarias; `next build`; `tests/scripts/resumen-semanal.mjs` compara cada cifra con lo sembrado en `hanzi-dev`; y los recorridos `memoria-respuestas.mjs` y `mis-errores.mjs`. Los alumnos temporales se borraron.
+- **Sin probar:** celular real, Safari, y con el historial de un alumno de verdad.
+- Capturas: (`bitacora-capturas/2026-12-27/`, pantalla nueva: no hay «antes») `semana-1-ejemplo-390-arriba.png`, `semana-1-ejemplo-390-abajo.png`, `semana-1-ejemplo-390-oscuro-arriba.png`, `semana-1-ejemplo-390-oscuro-abajo.png`, `semana-2-real-390-arriba.png`, `semana-2-real-390-abajo.png`, `semana-3-floja-390-arriba.png`, `semana-4-floja-ultima-390-arriba.png`.

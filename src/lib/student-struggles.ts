@@ -31,14 +31,17 @@ function practiceHref(s: Struggle): string {
   return `/estudiante?repaso=estas&palabras=${s.senses.slice(0, 20).join(",")}&ejercicio=${exercise}`;
 }
 
-/** La memoria de respuestas de los últimos 60 días, de lo más nuevo a lo más viejo. null si no se pudo leer. */
-export const loadAnswers = cache(async (): Promise<PastAnswer[] | null> => {
+/** La memoria de respuestas de los 60 días anteriores a `until` (ISO; hoy si falta), de lo más nuevo a lo más viejo. null si no se pudo leer. */
+export const loadAnswers = cache(async (until?: string): Promise<PastAnswer[] | null> => {
   const supabase = await createClient();
-  const since = new Date(Date.now() - WINDOW_DAYS * 24 * 3600_000).toISOString();
+  const end = until ? new Date(until) : new Date();
+  const since = new Date(end.getTime() - WINDOW_DAYS * 24 * 3600_000).toISOString();
   const { data, error } = await supabase
     .from("student_answers")
     .select("exercise, sense_id, item, hit, error_kind, chosen_sense, chosen, expected, at")
     .gte("at", since)
+    // Sin `until` entra todo, también una respuesta con el reloj del celular algo adelantado.
+    .lt("at", until ?? "9999-01-01")
     .order("at", { ascending: false })
     .limit(MAX_ANSWERS);
   if (error) {
@@ -51,30 +54,42 @@ export const loadAnswers = cache(async (): Promise<PastAnswer[] | null> => {
   }));
 });
 
+async function loadWords(ids: readonly string[]): Promise<Map<string, StruggleWord>> {
+  const words = new Map<string, StruggleWord>();
+  if (!ids.length) return words;
+  const supabase = await createClient();
+  const { data: senses } = await supabase.from("senses").select("id, pinyin, meaning_es, words(hanzi)").in("id", ids);
+  for (const s of (senses ?? []) as unknown as SenseRow[]) {
+    const w = Array.isArray(s.words) ? s.words[0] : s.words;
+    if (w) words.set(s.id, { senseId: s.id, hanzi: w.hanzi, pinyin: s.pinyin, meaningEs: s.meaning_es ?? "" });
+  }
+  return words;
+}
+
+const idsOf = (struggles: readonly Struggle[]) => struggles.flatMap((s) => s.senses.slice(0, 20));
+
+function withWords(struggles: readonly Struggle[], words: ReadonlyMap<string, StruggleWord>): StruggleView[] {
+  return struggles.map(({ senses, ...s }) => {
+    const list = senses.flatMap((id) => words.get(id) ?? []);
+    return { ...s, words: list, toneOnly: s.type === "pair" && list.length === 2 && tonePair(list[0].pinyin, list[1].pinyin) !== null, pointTitle: s.point && pointTitle(s.point), href: practiceHref({ senses, ...s }) };
+  }).filter((s) => (s.type === "grammar" ? s.pointTitle : s.type === "pair" ? s.words.length === 2 : s.words.length > 0));
+}
+
+/** Les pone nombre: las palabras, el título del punto y a dónde ir a practicarlo. */
+export const describeStruggles = async (struggles: readonly Struggle[]) => withWords(struggles, await loadWords([...new Set(idsOf(struggles))]));
+
 /** null si no se pudo leer: la página sigue sin esta sección. */
 export async function getStruggles(): Promise<StrugglesView | null> {
   const answers = await loadAnswers();
   if (!answers) return null;
-  const supabase = await createClient();
   const struggles = findStruggles(answers).slice(0, RECENT);
   // Lo último que falló, una vez cada cosa: es lo que se muestra mientras no hay nada que se repita.
   const recentRows = struggles.length ? [] : [...new Map(answers.filter((a) => !a.hit).reverse().map((a) => [a.senseId ?? a.item, a])).values()].sort((a, b) => b.at.localeCompare(a.at)).slice(0, RECENT);
 
-  const ids = [...new Set([...struggles.flatMap((s) => s.senses.slice(0, 20)), ...recentRows.flatMap((a) => (a.senseId ? [a.senseId] : []))])];
-  const words = new Map<string, StruggleWord>();
-  if (ids.length) {
-    const { data: senses } = await supabase.from("senses").select("id, pinyin, meaning_es, words(hanzi)").in("id", ids);
-    for (const s of (senses ?? []) as unknown as SenseRow[]) {
-      const w = Array.isArray(s.words) ? s.words[0] : s.words;
-      if (w) words.set(s.id, { senseId: s.id, hanzi: w.hanzi, pinyin: s.pinyin, meaningEs: s.meaning_es ?? "" });
-    }
-  }
+  const words = await loadWords([...new Set([...idsOf(struggles), ...recentRows.flatMap((a) => (a.senseId ? [a.senseId] : []))])]);
   return {
     answers: answers.length,
-    struggles: struggles.map(({ senses, ...s }) => {
-      const list = senses.flatMap((id) => words.get(id) ?? []);
-      return { ...s, words: list, toneOnly: s.type === "pair" && list.length === 2 && tonePair(list[0].pinyin, list[1].pinyin) !== null, pointTitle: s.point && pointTitle(s.point), href: practiceHref({ senses, ...s }) };
-    }).filter((s) => (s.type === "grammar" ? s.pointTitle : s.type === "pair" ? s.words.length === 2 : s.words.length > 0)),
+    struggles: withWords(struggles, words),
     recent: recentRows.flatMap((a) => {
       const word = a.senseId ? words.get(a.senseId) : undefined;
       const title = a.item ? pointTitle(grammarPoint(a.item)) : undefined;
