@@ -1114,6 +1114,7 @@ puntos no es tocable (16 px). Sin migración.
   teclado/lector, frases con piezas muy largas en pantallas pequeñas, hover y foco. Más
   eventos de práctica de laoshi en `hanzi-dev`. Con 7 juegos el último mosaico del inicio
   queda solo en su fila.
+
 ## 2026-12-07 · Portada pública al día con el producto
 
 - **Qué:** la portada (`src/components/landing/landing.tsx`) seguía en el 2026-10-19 y
@@ -1879,6 +1880,7 @@ palabra vuelve al final).
 - **Riesgos:** `getStudentStats` mira solo los últimos 2000 eventos, así que «estudiadas» y las difíciles se truncan en cuentas muy activas (ya pasaba en Inicio); la racha usa las últimas 1000 sesiones.
 - **Capturas:** `bitacora-capturas/2026-12-09/perfil/` (`v2-*` por ancho, `v4-*` escritorio final, `ritmo30-*`, `diag-*`, `en-*`, `zh-*`).
 - **Estado:** commit local en `perfil-rediseno`, **sin push, sin PR, sin despliegue**.
+
 ## 2026-12-09 — Arte de los temas: brief y maqueta de la tarjeta ancha
 
 - Decisiones de Ever: las tarjetas principales van a todo el ancho en el móvil y el catálogo completo vive en su página con búsqueda (`/aprende/colecciones`, ya en master); el arte va por capas (motivo ilustrado, fondo y contraste de la interfaz en claro y oscuro, variantes dobles solo si hace falta); WebP con transparencia, SVG solo para iconografía; sin texto ni hanzi dentro de la imagen; dirección de pintura oriental contemporánea con tinta y acuarela; 20–40 KB como objetivo de optimización, con los originales en alta resolución; antes de cerrar la especificación se validan 3 piezas piloto en los componentes reales, y no se produce la biblioteca hasta entonces. Ever hace las ilustraciones.
@@ -2261,6 +2263,7 @@ parte feo dentro de una cápsula). Pendiente en `CardBack` (`dense`); sin tocar 
 - Capturas: `bitacora-capturas/2026-12-13/10…23-practicar-*-antes.png` y `-despues.png` (Elegir y Escuchar; claro/oscuro; pregunta, bien, mal, final; 390 px). Script: `tests/scripts/capturas-practicar-componentes.mjs`.
 - Al integrar a master (2026-12-14): Sonidos ya venía rediseñado como «¿Cómo se lee?» con su propia dirección visual; se conservó esa versión y queda fuera de las piezas comunes.
 - `test:xiaomo` antes de integrar: 68 en verde. Se arreglaron tres pruebas que ya fallaban en master: el hanzi de la pregunta se lee de las casillas 米字格 (`HanziCells`, desde el 8 dic), el espía de voz también registra el mp3 de Azure (`speakChinese` lo prefiere desde el 8 dic) y el portapapeles de Windows guarda los saltos como `\r\n`.
+
 ## 2026-12-14 — Feedback de Practicar sin Xiaomo
 
 - **Por qué (Ever).** Simplificar el feedback de acierto y fallo ahora que hay componentes compartidos; primer paso: sacar a Xiaomo de él.
@@ -2811,3 +2814,14 @@ Capturas: antes `bitacora-capturas/2026-12-27/01…06-gramatica-ia-{estructura,s
 - **Tras el despliegue:** nueve páginas públicas y de `/lab` a 390 px, sin errores ni desborde.
 - **Sin probar:** guardar una respuesta real en producción (pide una cuenta).
 - Capturas: no aplica, sin cambio visual.
+
+## 2026-12-27 — «Descompón» en las 129 frases del piloto
+
+- **Por qué.** Ever aprobó el formato de la muestra: «me gusta el formato, escribe las demás frases».
+- **Contenido.** 119 frases nuevas: con las 10 de la muestra, las 129 que da `/lab/gramatica-niveles` (692 piezas). Escritas por Claude, sin IA al usarlas. Cada palabra parte de un glosario común, para que se explique igual en todas; en cada frase se ajusta su papel. Las 24 de «Traza» de `hsk-1.json` quedan fuera: el piloto no las muestra (`/lab/gramatica-trazo` usa otro archivo).
+- **Etiquetas.** La lista cerrada crece con A quién, Con quién, Puede, Además, Cambio, Propuesta, Suposición, Cortesía, Énfasis y Plural. «Cambio» separa el 了 de «algo cambió» (下雨了) del de «ya pasó» (买了).
+- **Moldes.** Los ejemplos son otras frases del mismo contenido; 10 frases no tienen ninguna que siga su molde y no muestran ejemplos.
+- **Pantalla.** La coma va suelta entre las fichas. Se quita el botón «Probar «Descompón»» del inicio: ya está en todas.
+- **Probado.** `tsc` y `eslint` limpios; 364 unitarias; `next build` pasa. Recorrido automático por los 12 puntos a 390 px, claro y oscuro: en tres pasadas se abrieron las 129, tocando cada pieza, sin errores ni desborde. **Sin probar:** celular real.
+- **Pendiente.** Todo sigue en borrador: falta que lo revise una persona que sepa bien chino. No sale de `/lab`.
+- Capturas: `bitacora-capturas/2026-12-27/descompon-todas-{hen-adjetivo-al-reves-1,liangci-al-reves-2,qing-buyao-elige-4,v-bu-v-elige-4}-390-oscuro.png` y `descompon-todas-mei-ordena-3-390.png` (mismo formato que la muestra). Script: `scripts/capturas-descompon.mjs`.

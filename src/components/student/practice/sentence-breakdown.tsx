@@ -24,6 +24,7 @@ export function SentenceBreakdown({ item, breakdown, selected, onSelect }: { ite
     <section aria-label="Descompón" className="flex flex-col gap-4 rounded-2xl border border-border bg-card p-4">
       <div className="flex flex-wrap gap-2">
         {breakdown.piezas.map((p, i) => {
+          if (!p.etiqueta) return <span key={i} lang="zh-Hans" className="self-center font-hanzi text-2xl text-muted-foreground">{p.zh}</span>;
           const grammar = isGrammarLabel(p.etiqueta);
           return (
             <button
@@ -57,7 +58,7 @@ export function SentenceBreakdown({ item, breakdown, selected, onSelect }: { ite
       <div className="border-t border-border pt-4">
         <h2 className="text-sm font-semibold">El molde</h2>
         <p className="mt-1 text-[15px] font-medium text-(--dim-ctx)"><Mixed text={breakdown.molde} /></p>
-        <ul className="mt-3 flex flex-col gap-3">
+        {breakdown.ejemplos.length > 0 && <ul className="mt-3 flex flex-col gap-3">
           {examplesOf(breakdown).map((e) => (
             <li key={e.id} className="flex items-center gap-3">
               <div className="min-w-0 flex-1">
@@ -68,7 +69,7 @@ export function SentenceBreakdown({ item, breakdown, selected, onSelect }: { ite
               <Button size="icon-lg" variant="ghost" className="shrink-0 rounded-full" aria-label={`Oír: ${e.es}`} onClick={() => speakChinese(sentenceOf(e))}><Volume2 aria-hidden /></Button>
             </li>
           ))}
-        </ul>
+        </ul>}
       </div>
       {breakdown.status === "draft" && <p className="text-xs text-muted-foreground">Borrador: falta que lo revise una persona que sepa bien chino.</p>}
     </section>

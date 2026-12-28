@@ -28,7 +28,7 @@ import {
   type Question,
 } from "@/lib/grammar-levels";
 import { seedFrom, seededRng, shuffled } from "@/lib/pairing";
-import { breakdownOf, breakdownQuestions } from "@/lib/sentence-breakdown";
+import { breakdownOf } from "@/lib/sentence-breakdown";
 import { speakChinese } from "@/lib/speech";
 import { cn } from "@/lib/utils";
 
@@ -62,7 +62,7 @@ export function GrammarLevelsLab() {
     setRound((r) => r + 1);
   };
 
-  if (!session) return <Setup level={level} onLevel={setLevel} point={point} onPoint={setPoint} onStart={() => start()} onSample={() => start(breakdownQuestions())} />;
+  if (!session) return <Setup level={level} onLevel={setLevel} point={point} onPoint={setPoint} onStart={() => start()} />;
   if (index >= session.length) return <Finished results={results} onAgain={() => start()} onRetry={(qs) => start(qs)} onSetup={() => setSession(null)} />;
 
   const question = session[index];
@@ -354,7 +354,7 @@ function AlReves({ item, question, answered, onAnswer, isLast, onNext }: Exercis
 }
 
 // ——— Inicio: nivel y punto. ———
-function Setup({ level, onLevel, point, onPoint, onStart, onSample }: { level: Level; onLevel: (l: Level) => void; point: string; onPoint: (p: string) => void; onStart: () => void; onSample: () => void }) {
+function Setup({ level, onLevel, point, onPoint, onStart }: { level: Level; onLevel: (l: Level) => void; point: string; onPoint: (p: string) => void; onStart: () => void }) {
   const points = pointsOf(level);
   const choice = (selected: boolean) =>
     cn("rounded-xl border-2 px-3 py-2.5 text-left transition-colors focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-ring/50", selected ? "border-primary bg-primary/10" : "border-border bg-card hover:bg-muted");
@@ -396,10 +396,7 @@ function Setup({ level, onLevel, point, onPoint, onStart, onSample }: { level: L
         </div>
       </fieldset>
       <p className="text-sm text-muted-foreground">Contenido en borrador, sin revisar por la profesora. No se guarda nada.</p>
-      <div className="flex flex-col gap-2">
-        <Button size="lg" onClick={onStart}>Empezar</Button>
-        <Button size="lg" variant="outline" onClick={onSample}>Probar «Descompón» · {breakdownQuestions().length} frases</Button>
-      </div>
+      <Button size="lg" onClick={onStart}>Empezar</Button>
     </main>
   );
 }
