@@ -1352,7 +1352,14 @@
     "exerciseSentences": "Frases",
     "exerciseSentencesHint": "Oye una frase entera y elige qué significa",
     "exerciseType": "Teclear",
-    "exerciseTypeHint": "Recuerda la palabra y escríbela en pinyin, como en el teléfono"
+    "exerciseTypeHint": "Recuerda la palabra y escríbela en pinyin, como en el teléfono",
+    "mistakesTitle": "Mis errores",
+    "mistakesCta": "Practicar mis errores ({n})",
+    "mistakesAll": "Practicar todo junto",
+    "mistakesEmptyTitle": "No hay errores que practicar",
+    "mistakesEmptyText": "Cuando falles algo en Practicar, aquí saldrá con el ejercicio que lo trabaja.",
+    "mistakesErrorTitle": "No se pudieron leer tus respuestas",
+    "mistakesErrorText": "Prueba de nuevo en un momento."
   },
   "Learn": {
     "exploreCollections": "Explorar colecciones",

@@ -17,6 +17,7 @@ import { ANSWER_TONE } from "./practice/answer-tone";
 import { AI_VERDICT_TONE, GrammarAiLoading, GrammarAiSource, GrammarAiSuggested } from "./practice/grammar-ai-feedback";
 import { useGrammarAi, type GrammarAiCalls } from "./practice/use-grammar-ai";
 import { PracticeFinished } from "./practice/practice-results";
+import { stepPosition, type MixedStep, type StepOutcome } from "./practice/mixed-step";
 import { PracticeBody, PracticeEmpty, PracticeFrame, PracticeHeader, nextLabel } from "./practice/practice-shell";
 
 // Ejercicio «Gramática»: se lee una consigna en español y se escribe la frase en
@@ -49,7 +50,7 @@ const AI_PANEL = { right: "right", pattern: "neutral", meaning: "neutral", wrong
 
 type AiVerdictResult = Extract<GrammarAiResult, { kind: "verdict" }>;
 
-export function GrammarGame({ items, signedIn = false, ai: aiCalls }: { items: GrammarItem[]; signedIn?: boolean; ai?: GrammarAiCalls }) {
+export function GrammarGame({ items, signedIn = false, ai: aiCalls, step }: { items: GrammarItem[]; signedIn?: boolean; ai?: GrammarAiCalls; step?: MixedStep }) {
   const [index, setIndex] = useState(0);
   const [typed, setTyped] = useState("");
   const [verdict, setVerdict] = useState<(Verdict | "gave") | null>(null);
@@ -59,7 +60,9 @@ export function GrammarGame({ items, signedIn = false, ai: aiCalls }: { items: G
   const [warn, setWarn] = useState(false);
   const [tally, setTally] = useState({ good: 0, pattern: 0, wrong: 0 });
   const [finished, setFinished] = useState(false);
-  const sessionId = useRef<string | null>(null);
+  const sessionId = useRef<string | null>(step?.sessionId ?? null);
+  // Cómo salió cada consigna, para el final de una práctica mezclada.
+  const outcomes = useRef<StepOutcome[]>([]);
   const saves = useRef<Promise<unknown>>(Promise.resolve());
   const { touch, activeMs } = usePracticeClock(() => {});
   const aiOn = signedIn || aiCalls !== undefined;
@@ -69,6 +72,7 @@ export function GrammarGame({ items, signedIn = false, ai: aiCalls }: { items: G
   if (!item) return <PracticeEmpty title="No hay consignas" />;
   const { point, prompt } = item;
   const count = items.length;
+  const shown = stepPosition(step, index, count);
   const checked = verdict !== null;
   const reviewing = ai.state?.kind === "loading";
 
@@ -97,6 +101,7 @@ export function GrammarGame({ items, signedIn = false, ai: aiCalls }: { items: G
     setAiVerdict(byAi);
     const bucket = byAi ? (byAi.verdict === "right" || byAi.verdict === "pattern" ? "good" : "wrong") : v === "match" ? "good" : v === "pattern" ? "pattern" : "wrong";
     setTally((t) => ({ ...t, [bucket]: t[bucket] + 1 }));
+    outcomes.current[index] = { id: prompt.id ?? `${point.id}-${index}`, hit: bucket === "good" ? true : bucket === "wrong" ? false : null };
     remember(v, byAi);
     saveTime();
   };
@@ -133,6 +138,7 @@ export function GrammarGame({ items, signedIn = false, ai: aiCalls }: { items: G
     touch();
     if (index === count - 1) {
       saveTime();
+      if (step) return step.onFinish(outcomes.current.filter(Boolean));
       setFinished(true);
       return;
     }
@@ -153,7 +159,7 @@ export function GrammarGame({ items, signedIn = false, ai: aiCalls }: { items: G
 
   return (
     <PracticeFrame>
-      <PracticeHeader title="Gramática · HSK 1" index={index} count={count} />
+      <PracticeHeader title={step?.title ?? "Gramática · HSK 1"} index={shown.index} count={shown.count} />
       <PracticeBody prompt="Arma la frase en chino" className="gap-5">
         <div className="rounded-xl border border-border bg-card px-4 py-6">
           <p className="text-sm text-muted-foreground">
@@ -215,7 +221,7 @@ export function GrammarGame({ items, signedIn = false, ai: aiCalls }: { items: G
         <FeedbackPanel
           result={aiVerdict ? AI_PANEL[aiVerdict.verdict] : PANEL[verdict]}
           title={aiVerdict ? aiVerdictTitle(aiVerdict.verdict, prompt.hint) : TITLE[verdict]}
-          actionLabel={nextLabel(index === count - 1)}
+          actionLabel={nextLabel(shown.isLast)}
           onAction={next}
           report={{
             signedIn,
