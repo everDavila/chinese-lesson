@@ -1,0 +1,12 @@
+{
+  "titulo": "72 ejercicios de gramática por revisar",
+  "nota": "Los seis puntos de contenido/gramatica/hsk-3.json añadidos el 2026-12-28, 12 ejercicios cada uno. El id del renglón es el del ejercicio sin el punto: ordena-1-B es otro orden que aceptamos; elige-1-mal y error-1-mal, frases que damos por malas; transforma-1-antes, la frase de partida; banco-1-2, la segunda oración del banco. `dudas`: lo que quien los escribió no tiene claro.",
+  "gramatica": [
+    { "id": "zhiyou-cai", "dudas": [["ordena-3-C", "¿Se entiende como «si el gerente está de acuerdo», o parece «tu gerente»?"], ["al-reves-1", "¿Suena natural, o hace falta 只有妈妈在的时候?"]] },
+    { "id": "weile", "dudas": [["ordena-1", "¿Aceptarías también la meta al final, sin 是: 他们一直努力工作，为了买房子?"], ["error-2", "¿Se diría así en un aviso?"]] },
+    { "id": "dui-laishuo", "dudas": [["transforma-1", "¿Vale 这个题, o hay que decir 这道题? 道 no está en las palabras del nivel."], ["banco-1-3", "¿Queda bien 也 aquí, para sumar otra ventaja?"]] },
+    { "id": "bi-geng", "dudas": [["ordena-3-B", "¿Este orden también es natural?"], ["al-reves-1", "¿Se entiende que quizá tardan lo mismo?"]] },
+    { "id": "zhe-accion", "dudas": [["ordena-2", "¿Mejor 走进了教室, con 了?"], ["error-1", "¿Suena bien 站着上课 hablando de quien enseña?"]] },
+    { "id": "qilai-xiaqu", "dudas": [["ordena-2", "¿Suena natural 听你说下去, o dirías otra cosa?"], ["traza-1", "¿Es mejor 会生病的 al final?"]] }
+  ]
+}
