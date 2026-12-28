@@ -4028,3 +4028,10 @@ Con GO de Ever a las cinco recomendaciones. En Practicar y en «Clase de hoy».
 - WebKit se pasó antes del último cambio, que solo toca el orden de las opciones.
 
 Capturas: `completar-antes-*`, `completar-despues-*` (390 y 1280, claro y oscuro, también respondida) y `completar-sesion-390-{claro,oscuro}.png`.
+
+## 2026-12-28 — Integración de `completar-cuaderno` a `master`
+
+- Merge `be1970a`, en la revisión que ordenó Ever. Sin choques, migración, variables ni dependencias. Según su sesión, Ever aprobó el prototipo, pero no ha visto la pantalla programada.
+- **Probado:** GitHub en verde, `next build`, `tsc`, `eslint`, 576 unitarias, `validate:content`, `completar-cuaderno.mjs` (154 respuestas), `escuchar-parecidas.mjs`, y contra `hanzi-dev` `completar-con-sesion`, `escuchar-con-sesion` en HSK 2, `clase-de-hoy` y `mis-errores`. Visuales, 29 pasan y 7 saltadas. Xiaomo, 80 de 82: las dos conocidas de la analítica de Vercel en el build local.
+- **Visto, sin corregir:** a 360 × 640 px y con la frase más larga del banco, el panel de abajo tapa parte de la segunda fila de opciones al responder; se ve al deslizar.
+- **Sin probar:** celular real, lector de pantalla y producción con sesión. La lista de palabras equivalentes no la revisó la profesora.
