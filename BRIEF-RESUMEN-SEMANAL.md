@@ -34,7 +34,7 @@ mejor, con riesgo de interpretarlas mal.
 
 Correos y avisos al celular, comparar con otros alumnos, predecir cuándo se llega a HSK 3, enseñárselo a la docente.
 
-## En Inicio (rama `semana-en-inicio`, espera el GO de Ever)
+## En Inicio (rama `semana-en-inicio`, GO de Ever el 2026-12-28)
 
 - Una fila en «Tu ritmo»: «Tu semana pasada», con días y minutos. Abre `/estudiante/semana`.
 - Está toda la semana, no solo el lunes. Si la semana pasada no hubo práctica, no sale.
