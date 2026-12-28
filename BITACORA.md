@@ -3931,3 +3931,9 @@ Capturas: `bitacora-capturas/2026-12-28/reconoce-*.png` (antes: `2026-12-27/cort
 - **Probado.** `tsc`, `eslint`, 561 unitarias, `next build`, `escuchar-parecidas.mjs` y Xiaomo, 80 de 82 (las dos de la analítica de Vercel). `clase-de-hoy.mjs` solo falla en el permiso del plan, ya explicado. Contra `hanzi-dev`, con alumnos temporales borrados, `escuchar-con-sesion.mjs`: con HSK 1 no sale ninguna; con HSK 2 sí, y el fallo queda guardado.
 - **Sin probar:** celular real y oír cada pareja con atención.
 - Capturas: `bitacora-capturas/2026-12-28/escuchar-tono-fallo-390-{claro,oscuro}.png`.
+
+## 2026-12-28 — Integración de `escuchar-tonos` a `master`
+
+- Merge `03cb3a4`, en la revisión que ordenó Ever. Sin choques, migración, variables ni dependencias.
+- **Probado:** GitHub en verde, `next build`, `tsc`, `eslint`, 561 unitarias, `validate:content`, `escuchar-parecidas.mjs` (108 respuestas), `escuchar-con-sesion.mjs` en HSK 1 y HSK 2 y «Mis errores» contra `hanzi-dev`, visuales (29 pasan, 7 saltadas) y Xiaomo (80 de 82: las dos conocidas de la analítica de Vercel en el build local).
+- **Sin probar:** celular real, producción con sesión y oír cada pareja con atención.

@@ -13,10 +13,10 @@ La integradora revisa GitHub cada 30 minutos, por orden de Ever, y pone al día 
   `semana-en-inicio`, `hoja-gramatica-seis`, `estructura-frase`, `puerta-espera`, `ci-pruebas`, `recorrido-frases`,
   `repaso-por-dia`, `resumen-cuaderno`, `conversa` (con su migración),
   `segunda-lectura-hsk3`, `segunda-lectura-hsk2`, `hoja-dudas-hsk1`,
-  `ejemplos-hsk1`, `escuchar-parecidas` y `segunda-lectura-resto`.
+  `ejemplos-hsk1`, `escuchar-parecidas`, `segunda-lectura-resto` y `escuchar-tonos`.
 - **Falló:** nada.
 - **Espera a Ever (GO):**
-  - `palabras-ya-sabidas`: programada y probada, trae la migración `20261228080000_comprobar.sql`. Al integrarla hay que ajustar `clase-de-hoy.mjs` y `tests/db/permisos.mjs`: comprueban que el alumno no cambia el plan, y la migración lo permite.
+  - `palabras-ya-sabidas` (9bc1d08): lista y probada por la integradora sobre `9c8afe2`, todo bien. Su migración `20261228080000_comprobar.sql` ya está en producción; la aplicó su sesión. Falta el GO de Ever para unirla y subirla.
 - **Base de producción:** 64 significados pasaron a «clasificador» el 2026-12-28, con GO de Ever y respaldo previo.
   El mismo día se cargaron el español y el pinyin de 120 frases de ejemplo de HSK 1 a 3, también con GO y respaldo.
 
@@ -213,7 +213,7 @@ carpeta sí permite pisarse archivos, dependencias y cambios de rama.
 | Claude Code | `puerta-espera` | `claude-code-chinese-lesson-puerta-espera` | 3095 | «La última puerta»: tras un fallo espera el toque (D31) | **Integrada y en producción** (2026-12-28, `999534d`). Sale de `estructura-frase`: unir esa antes. Sin migración, variables ni dependencias. **Tras unir:** `node tests/scripts/puerta-espera.mjs [url]` |
 | Claude Code | `resumen-cuaderno` | `claude-code-chinese-lesson-resumen-cuaderno` | 3094 | Resumen de práctica como página de cuaderno (D30), en los ejercicios que corrigen | **Integrada y en producción** (2026-12-28, `632e62d`). Ya trae `master` 8db2947. Sin migración, variables ni dependencias. **Tras unir:** `node --experimental-strip-types tests/scripts/resumen-cuaderno.mjs despues [puerto]` y `npm run test:xiaomo` |
 | Claude Code | `escuchar-parecidas` | `claude-code-chinese-lesson-escuchar` | 3096 | «Escuchar»: opciones que suenan parecido y comparación al fallar (D32), en Practicar, «Clase de hoy» y «Mis errores» | **Integrada en `master`** (2026-12-28, `8c07a48`), con GO de Ever. Sin migración, variables ni dependencias. **Tras unir:** `node --experimental-strip-types tests/scripts/escuchar-parecidas.mjs [puerto]` y `npm run test:xiaomo` |
-| Claude Code | `escuchar-tonos` | `claude-code-chinese-lesson-escuchar` | 3096 | «Escuchar»: desde HSK 2, una opción puede cambiar solo de tono (D33) | **LISTA PARA INTEGRAR** (2026-12-28). Sin migración, variables ni dependencias. **Tras unir:** `node --experimental-strip-types tests/scripts/escuchar-parecidas.mjs [puerto]` y `npm run test:xiaomo` |
+| Claude Code | `escuchar-tonos` | `claude-code-chinese-lesson-escuchar` | 3096 | «Escuchar»: desde HSK 2, una opción puede cambiar solo de tono (D33) | **Integrada en `master`** (2026-12-28, `03cb3a4`). Sin migración, variables ni dependencias. **Tras unir:** `node --experimental-strip-types tests/scripts/escuchar-parecidas.mjs [puerto]` y `npm run test:xiaomo` |
 
 ### Pendientes de tareas ya integradas
 
