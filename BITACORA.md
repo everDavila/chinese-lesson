@@ -2904,3 +2904,13 @@ Capturas: antes `bitacora-capturas/2026-12-27/01…06-gramatica-ia-{estructura,s
 - **Ojo.** Los archivos corregidos están solo en la rama: sincronizar producción desde `master` antes de integrarla desharía las correcciones. Los órdenes extra de «Ordenar» son código y llegan con el despliegue.
 - **Sin probar:** las fichas en producción con una cuenta. **Pendiente:** revisión nativa de las frases nuevas.
 - Capturas: valen las de la entrada anterior (misma pantalla en desarrollo; 包 aún decía «verbo»).
+
+## 2026-12-27 — HSK 2 en tandas que combinan (rama `tandas-hsk2`)
+
+- **Qué cambia.** Las palabras nuevas de HSK 2 salen en 20 tandas de 10 por situación (presentar a alguien, restaurante, viajar…) y no en orden alfabético. Lo aprendido y lo vencido no cambian. Los demás niveles, tampoco. Es el paso previo a «Clase de hoy».
+- **Dónde.** `contenido/tandas-hsk2.json`, leído por `src/lib/study-order.ts`. Agrupadas a criterio por Claude y aprobadas por Ever. Cada palabra lleva su número oficial, porque 过 y 花 están dos veces con sentidos distintos.
+- **Medido** con las frases del repo: palabras cuya frase incluye a otra de su tanda, de 12 % a 22 % (en HSK 1 llegó a 30 %). En tres tandas (En el salón, Tiempo libre, Dónde está cada cosa) no hay ninguna: faltan frases. Las que traen las tandas en `muestras` no se usan ni las ha revisado un nativo.
+- **Significados por corregir**, vistos en `contenido/significados-hsk2-sin-curar.json` y sin tocar: 点 dice «palabra de medida» y es «pedir (comida)»; 过去 dice «en el pasado» y es «ir para allá»; 不错 y 离, flojos.
+- **Sin migración ni variables.** Producción, sin tocar.
+- **Probado.** `tsc` y `eslint` limpios; 380 unitarias (2 nuevas); `next build`. Con sesión contra `hanzi-dev` (`tests/scripts/tandas-hsk2.mjs`): los números de la base coinciden, tandas 1, 4 y 18, quien ya venía por el orden alfabético no repite, lo vencido va primero y los ejercicios abren. El alumno temporal se borró. **Sin probar:** celular real, Safari.
+- Capturas: (`bitacora-capturas/2026-12-27/`) `tandas2-primera-390-despues.png`. No hay «antes»: la ficha no cambia de aspecto, solo la palabra que toca.
