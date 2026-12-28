@@ -1,6 +1,6 @@
 # Brief: «Tu clase de hoy» en Inicio
 
-**Estado:** programada en la rama `clase-en-inicio` (2026-12-28, GO de Ever para programar). Sin GO para integrar.
+**Estado:** programada en la rama `clase-en-inicio` (2026-12-28, GO de Ever para programar). Lista para integrar (GO de Ever, 2026-12-28).
 Es la etapa D de [BRIEF-CLASE-DE-HOY.md](BRIEF-CLASE-DE-HOY.md).
 Prototipo: https://claude.ai/artifact/3W757JWHrmp9jNZyNhNrHh
 
