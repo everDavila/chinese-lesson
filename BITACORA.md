@@ -3962,3 +3962,9 @@ salir a mitad, doble toque, sin red, en y zh), `clase-en-inicio`, `clase-de-hoy`
 
 Capturas: `bitacora-capturas/2026-12-28/comprobar-antes-*.png` (Inicio y sus bloques, antes) y `comprobar-inicio-*`,
 `comprobar-portada-*`, `comprobar-pregunta-*`, `comprobar-resultado-*`, `comprobar-nuevas-*` (después).
+
+## 2026-12-28 — Integración de `palabras-ya-sabidas` a `master`
+
+- Merge `2a2b898`, con GO de Ever. Choque solo en la bitácora. Su migración `20261228080000_comprobar.sql` ya estaba en producción, aplicada por su sesión; comprobado antes de subir: ninguna pendiente. Copia de su respaldo en `backups/supabase-2026-12-28T1537.json` de la carpeta principal.
+- **Probado sobre la unión exacta:** `next build`, `tsc`, `eslint`, 566 unitarias, `validate:content`, `test:db`, y contra `hanzi-dev` con alumnos temporales borrados: `ya-las-sabes` (mitad, todas y ninguna), `clase-de-hoy`, `clase-en-inicio`, `nivel-en-inicio`, `mis-errores` y `escuchar-con-sesion` en HSK 2. Xiaomo, 80 de 82: las dos conocidas de la analítica de Vercel en el build local.
+- **Sin probar:** celular real, Safari, la clase de 60 minutos y producción con sesión.
