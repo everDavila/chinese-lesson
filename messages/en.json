@@ -1368,7 +1368,14 @@
     "exerciseSentences": "Sentences",
     "exerciseSentencesHint": "Hear a whole sentence and pick what it means",
     "exerciseType": "Type",
-    "exerciseTypeHint": "Recall the word and type it in pinyin, as on your phone"
+    "exerciseTypeHint": "Recall the word and type it in pinyin, as on your phone",
+    "mistakesTitle": "My mistakes",
+    "mistakesCta": "Practice my mistakes ({n})",
+    "mistakesAll": "Practice it all together",
+    "mistakesEmptyTitle": "No mistakes to practice",
+    "mistakesEmptyText": "When you miss something in Practice, it will show up here with the exercise that trains it.",
+    "mistakesErrorTitle": "Your answers could not be read",
+    "mistakesErrorText": "Try again in a moment."
   },
   "Learn": {
     "exploreCollections": "Explore collections",

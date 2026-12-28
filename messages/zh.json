@@ -1368,7 +1368,14 @@
     "exerciseSentences": "句子",
     "exerciseSentencesHint": "听一整句话，选出它的意思",
     "exerciseType": "打字",
-    "exerciseTypeHint": "想起这个词，像用手机一样输入拼音"
+    "exerciseTypeHint": "想起这个词，像用手机一样输入拼音",
+    "mistakesTitle": "我的错题",
+    "mistakesCta": "练习我的错题（{n}）",
+    "mistakesAll": "一起练习",
+    "mistakesEmptyTitle": "没有要练习的错题",
+    "mistakesEmptyText": "在练习中答错的内容会出现在这里，并配上相应的练习。",
+    "mistakesErrorTitle": "无法读取你的答题记录",
+    "mistakesErrorText": "请稍后再试。"
   },
   "Learn": {
     "exploreCollections": "浏览词集",

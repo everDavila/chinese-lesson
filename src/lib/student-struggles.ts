@@ -1,5 +1,7 @@
 import "server-only";
 
+import { cache } from "react";
+
 import grammar from "../../contenido/gramatica-hsk1-piloto.json" with { type: "json" };
 import { findStruggles, grammarPoint, type AnswerExercise, type ErrorKind, type PastAnswer, type Struggle } from "./answer-memory";
 import { tonePair } from "./sounds";
@@ -29,8 +31,8 @@ function practiceHref(s: Struggle): string {
   return `/estudiante?repaso=estas&palabras=${s.senses.slice(0, 20).join(",")}&ejercicio=${exercise}`;
 }
 
-/** null si no se pudo leer: la página sigue sin esta sección. */
-export async function getStruggles(): Promise<StrugglesView | null> {
+/** La memoria de respuestas de los últimos 60 días, de lo más nuevo a lo más viejo. null si no se pudo leer. */
+export const loadAnswers = cache(async (): Promise<PastAnswer[] | null> => {
   const supabase = await createClient();
   const since = new Date(Date.now() - WINDOW_DAYS * 24 * 3600_000).toISOString();
   const { data, error } = await supabase
@@ -40,13 +42,20 @@ export async function getStruggles(): Promise<StrugglesView | null> {
     .order("at", { ascending: false })
     .limit(MAX_ANSWERS);
   if (error) {
-    console.error("Lo que te cuesta:", error.message);
+    console.error("Memoria de respuestas:", error.message);
     return null;
   }
-  const answers: PastAnswer[] = (data as Row[]).map((r) => ({
+  return (data as Row[]).map((r) => ({
     exercise: r.exercise as AnswerExercise, senseId: r.sense_id, item: r.item, hit: r.hit, kind: r.error_kind as ErrorKind | null,
     chosenSense: r.chosen_sense, chosen: r.chosen, expected: r.expected, at: r.at,
   }));
+});
+
+/** null si no se pudo leer: la página sigue sin esta sección. */
+export async function getStruggles(): Promise<StrugglesView | null> {
+  const answers = await loadAnswers();
+  if (!answers) return null;
+  const supabase = await createClient();
   const struggles = findStruggles(answers).slice(0, RECENT);
   // Lo último que falló, una vez cada cosa: es lo que se muestra mientras no hay nada que se repita.
   const recentRows = struggles.length ? [] : [...new Map(answers.filter((a) => !a.hit).reverse().map((a) => [a.senseId ?? a.item, a])).values()].sort((a, b) => b.at.localeCompare(a.at)).slice(0, RECENT);

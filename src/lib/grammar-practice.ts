@@ -26,6 +26,9 @@ const POINTS = data.points as GrammarPoint[];
 export const flattenPoints = (points: readonly GrammarPoint[]): GrammarItem[] =>
   points.flatMap(({ prompts, ...point }) => prompts.map((prompt) => ({ point, prompt })));
 
+/** Todas las consignas del temario, punto por punto. */
+export const allGrammarItems = (): GrammarItem[] => flattenPoints(POINTS);
+
 /** Cuántas consignas hay en total. */
 export const GRAMMAR_TOTAL = flattenPoints(POINTS).length;
 
