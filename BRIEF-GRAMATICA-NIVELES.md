@@ -164,8 +164,7 @@ Un archivo por nivel, `contenido/gramatica/hsk-<n>.json`, con los puntos y sus e
 - Vocabulario de HSK 1 y 2. Usa 157 de las 198 palabras nuevas de HSK 2 (79 %).
 - El validador toma el nivel de `metadata.level`. La hoja (`gramatica-hoja-revision.mjs <dir> 2`)
   tacha la pieza mala de Encuentra el error y muestra la trampa.
-- Falta la revisión. Falta también el código de Encuentra el error, Transforma y las trampas en
-  `/lab/gramatica-niveles` (el selector aún dice HSK 2 «Muy pronto»).
+- Falta la revisión. El código ya está en `/lab/gramatica-niveles` (ver «Código de HSK 2 y 3»).
 
 ## Contenido de HSK 3 (borrador, 2026-12-27)
 
@@ -180,7 +179,12 @@ Un archivo por nivel, `contenido/gramatica/hsk-<n>.json`, con los puntos y sus e
   - Banco de palabras: `sentences` (3 frases seguidas, cada una con `gap`) y `bank` (5 palabras: las 3
     respuestas y 2 que sobran, con `why`). `es` es el texto entero en español.
 - Vocabulario de HSK 1 a 3. El pinyin sigue en el contenido: ocultarlo en HSK 3 es cosa del código.
-- Falta la revisión, el cotejo del temario y el código de `banco`, `traps` y el pinyin oculto en `/lab/gramatica-niveles`.
+- Falta la revisión y el cotejo del temario.
+
+## Código de HSK 2 y 3 (2026-12-27)
+
+- En `/lab/gramatica-niveles`, con GO de Ever (rama `gramatica-lab-hsk23`). La escalera está en `LADDER` (`src/lib/grammar-levels.ts`); detalle en `BITACORA.md`.
+- Fuera por ahora: Traza dentro de la tanda (sigue en `/lab/gramatica-trazo`), Escribe en español y pasar a Practicar (pide contenido revisado y otro GO).
 
 ## Contenido que falta
 
@@ -201,6 +205,22 @@ Un archivo por nivel, `contenido/gramatica/hsk-<n>.json`, con los puntos y sus e
    nivel en la cabecera y en el selector.
 4. **HSK 2:** puntos + trampas + Encuentra el error + Transforma.
 5. **HSK 3:** puntos + Banco de palabras + sin pinyin.
+
+## Entrada por temas (2026-12-27)
+
+Prototipo aprobado por Ever el mismo día y programado en `/lab/gramatica-niveles` (rama `gramatica-entrada`).
+Prototipo: lienzo privado «Gramática y lecturas: prototipo de vistas» (https://claude.ai/artifact/PmQKEahdVwo9xPQBizGpnL).
+
+- **Nivel → tema → ficha → practicar.** Los 60 puntos van en 8 familias (`src/lib/grammar-topics.ts`); en cada nivel
+  solo salen las que tienen temas.
+- **«Sigue con…»:** el primer tema sin practicar, en el orden del contenido. Con el nivel completo, el que peor salió.
+- **Ficha del tema:** regla, un ejemplo y el error típico, sacados de los propios ejercicios. Esos dos ejercicios no
+  salen después en la práctica, salvo que queden menos de 8.
+- **«Todo mezclado»** no dice el tema hasta responder: reconocerlo es parte del ejercicio.
+- **Avance:** el último resultado de cada tema, solo en el navegador. Repasar lo fallado y «Todo mezclado» no lo cambian.
+- **Atrás del navegador:** práctica → tema → lista. Cada paso tiene dirección propia (`#2-bi`).
+- **Abierto:** si se entienden los nombres de las familias; guardar el avance en la cuenta (pide migración);
+  que la profesora revise las 12 explicaciones de HSK 1, reescritas el 2026-12-27, y si pasan también a Practicar.
 
 ## Decisiones de Ever (2026-12-27)
 

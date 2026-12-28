@@ -6,10 +6,10 @@ import { addLookup, countRight, evidenceIn, helpSummary, lineText, soundsAlone, 
 
 const load = () => JSON.parse(readFileSync("contenido/lecturas/muestra.json", "utf8")) as { texts: Reading[] };
 
-test("los textos de muestra pasan el validador y hay uno por nivel", () => {
+test("los textos de muestra pasan el validador y van en orden de nivel", () => {
   const data = load();
   assert.deepEqual(validate(data).errors, []);
-  assert.deepEqual(data.texts.map((t) => t.level), [1, 2, 3]);
+  assert.deepEqual(data.texts.map((t) => t.level), data.texts.map((t) => t.level).sort());
 });
 
 test("el validador atrapa una palabra de más nivel, un pinyin ajeno y una palabra sin significado", () => {
@@ -74,11 +74,8 @@ test("el resumen cuenta aciertos y dice la ayuda usada", () => {
 
 test("cada nivel pregunta en su idioma y una pregunta en español en HSK 2 no pasa", () => {
   const data = load();
-  assert.deepEqual(data.texts.map((t) => t.questions.map((q) => [typeof q.question, typeof q.options[0]].join())), [
-    Array(3).fill("string,string"),
-    Array(3).fill("object,string"),
-    Array(3).fill("object,object"),
-  ]);
-  data.texts[1].questions[0].question = "¿Dónde está?";
+  const languages = ["string,string", "object,string", "object,object"];
+  for (const t of data.texts) assert.deepEqual(t.questions.map((q) => [typeof q.question, typeof q.options[0]].join()), Array(3).fill(languages[t.level - 1]), t.id);
+  data.texts.find((t) => t.level === 2)!.questions[0].question = "¿Dónde está?";
   assert.match(validate(data).errors.join("\n"), /idioma de su nivel/);
 });

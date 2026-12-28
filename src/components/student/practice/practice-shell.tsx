@@ -15,11 +15,15 @@ export function PracticeFrame({ children }: { children: React.ReactNode }) {
   return <div className="flex min-h-0 flex-1 flex-col">{children}</div>;
 }
 
+export type PracticeStep = "right" | "partial" | "wrong" | "current" | "todo";
+const STEP: Record<PracticeStep, string> = { right: "bg-rating-3", partial: "bg-rating-2", wrong: "bg-rating-1", current: "bg-gold", todo: "bg-border" };
+
 export function PracticeHeader({
   title,
   index,
   count,
   progress,
+  steps,
   headerRef,
   label,
   onExit,
@@ -31,6 +35,8 @@ export function PracticeHeader({
   count: number;
   /** Lo que mide la barra, si no es la posición (Parejas: palabras emparejadas). */
   progress?: { value: number; max: number; label: string };
+  /** Un tramo por pregunta en vez de la barra seguida, con cómo salió cada una. */
+  steps?: readonly PracticeStep[];
   /** Para llevar el foco a la cabecera al cambiar de ronda. */
   headerRef?: React.Ref<HTMLElement>;
   label?: string;
@@ -50,8 +56,8 @@ export function PracticeHeader({
       {onExit ? <Button variant="ghost" onClick={onExit}>Salir</Button> : <ExitButton answered={index > 0} />}
       <div className="flex min-w-0 flex-1 flex-col gap-1">
         <p className="line-clamp-2 text-center text-sm leading-tight text-muted-foreground">{title}</p>
-        <div className="h-1.5 overflow-hidden rounded-full bg-border" role="progressbar" aria-label={bar.label} aria-valuemin={0} aria-valuemax={bar.max} aria-valuenow={bar.value}>
-          <div className="h-full bg-primary transition-[width]" style={{ width: `${(bar.value / bar.max) * 100}%` }} />
+        <div className={cn("h-1.5 overflow-hidden rounded-full", steps ? "flex gap-1" : "bg-border")} role="progressbar" aria-label={bar.label} aria-valuemin={0} aria-valuemax={bar.max} aria-valuenow={bar.value}>
+          {steps ? steps.map((s, i) => <span key={i} data-step={s} className={cn("h-full flex-1 rounded-full", STEP[s])} />) : <div className="h-full bg-primary transition-[width]" style={{ width: `${(bar.value / bar.max) * 100}%` }} />}
         </div>
       </div>
       <span className="text-sm tabular-nums text-muted-foreground">{index + 1} / {count}</span>

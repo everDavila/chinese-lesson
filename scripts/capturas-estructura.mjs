@@ -10,9 +10,9 @@ const port = process.argv[3] ?? "3082";
 const out = process.argv[4] ?? "d:/reposGIT/chinese-lesson/bitacora-capturas/2026-12-27";
 mkdirSync(out, { recursive: true });
 const FRASES = [
-  { slug: "hen", point: "很 + adjetivo: el adjetivo no lleva 是", es: "Ese libro es muy bueno.", ok: ["那", "本", "书", "非常", "好看"], mal: ["那", "本", "书", "好看", "非常"], bloques: ["De qué hablas", "Cuánto", "Cómo es"] },
-  { slug: "le", point: "verbo + 了: acción completada", es: "El niño se comió seis baozi.", ok: ["孩子", "吃", "了", "六", "个", "包子"], mal: ["孩子", "吃", "六", "了", "个", "包子"], bloques: ["Quién", "Acción + 了", "Cuántos y qué"] },
-  { slug: "zai", point: "在 + lugar + verbo", es: "Ella compra cosas en la tienda.", ok: ["她", "在", "店", "里", "买", "东西"], mal: ["她", "在", "里", "店", "买", "东西"], bloques: ["Quién", "Dónde", "Qué hace"] },
+  { slug: "hen", topic: "hen-adjetivo", es: "Ese libro es muy bueno.", ok: ["那", "本", "书", "非常", "好看"], mal: ["那", "本", "书", "好看", "非常"], bloques: ["De qué hablas", "Cuánto", "Cómo es"] },
+  { slug: "le", topic: "le-completado", es: "Mi hermano mayor durmió ocho horas.", ok: ["哥哥", "睡", "了", "八", "个", "小时"], mal: ["哥哥", "睡", "了", "八", "小时", "个"], bloques: ["Quién", "Acción + 了", "Cuánto tiempo"] },
+  { slug: "zai", topic: "zai-lugar", es: "Ella compra cosas en la tienda.", ok: ["她", "在", "店", "里", "买", "东西"], mal: ["她", "在", "里", "店", "买", "东西"], bloques: ["Quién", "Dónde", "Qué hace"] },
 ];
 let failed = false;
 const check = (ok, text) => { if (!ok) { failed = true; console.log("FALLA:", text); } };
@@ -30,11 +30,10 @@ async function run(f, right, scheme, width) {
   const target = page.locator("main").getByText(f.es, { exact: true });
   for (let tries = 0, found = false; !found; tries++) {
     if (tries === 8) throw new Error("no sale la frase");
-    await page.goto(`http://localhost:${port}/es/lab/gramatica-niveles`, { timeout: 90_000 });
+    await page.goto(`http://localhost:${port}/es/lab/gramatica-niveles?t=${tries}#1-${f.topic}`, { timeout: 90_000 });
     await page.addStyleTag({ content: "nextjs-portal{display:none!important}" });
     await page.waitForLoadState("networkidle").catch(() => {});
-    await page.getByRole("button", { name: f.point, exact: true }).click();
-    await page.getByRole("button", { name: "Empezar" }).click();
+    await page.getByRole("button", { name: /^Practicar \d+/ }).click();
     for (let i = 0; i < 10; i++) {
       const order = (await page.locator("h1").first().innerText()) === "Ordena la frase";
       if (order && (await target.count())) { found = true; break; }
@@ -43,7 +42,10 @@ async function run(f, right, scheme, width) {
         while (await bank.count()) await bank.first().click();
         await page.getByRole("button", { name: "Comprobar" }).click();
       } else await page.locator("main ul button").first().click();
-      await page.getByRole("button", { name: /^(Siguiente|Terminar)$/ }).click();
+      const go = page.getByRole("button", { name: /^(Siguiente|Terminar)$/ });
+      const last = (await go.textContent()) === "Terminar"; // un tema puede tener menos de 10
+      await go.click();
+      if (last) break;
     }
   }
   const shot = (what) => page.screenshot({ path: `${out}/37-estructura-${f.slug}-${right ? "acierto" : "fallo"}-${what}-${width}${scheme === "dark" ? "-oscuro" : ""}-${moment}.png` });

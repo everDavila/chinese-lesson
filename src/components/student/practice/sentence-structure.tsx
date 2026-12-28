@@ -28,8 +28,8 @@ const FAMILY_COLOR: Record<GrammarFamily, string> = {
 };
 const colorOf = (clase: string) => FAMILY_COLOR[familyOf(clase) ?? "thing"];
 
-/** La respuesta como la puso el alumno (o la que era), con el resultado escrito arriba. Tocar una ficha la explica. */
-export function AnswerRow({ result, title, pieces, onPick }: { result: "right" | "wrong"; title: string; pieces: { zh: string; /** Su lugar en la frase correcta. */ index: number; fits: boolean }[]; onPick: (index: number) => void }) {
+/** La respuesta como la puso el alumno (o la que era), con el resultado escrito arriba. Con `onPick`, tocar una ficha la explica. */
+export function AnswerRow({ result, title, pieces, onPick }: { result: "right" | "wrong"; title: string; pieces: { zh: string; /** Su lugar en la frase correcta; null si no es de ella. */ index: number | null; fits: boolean }[]; onPick?: (index: number) => void }) {
   return (
     <section aria-label={title} className={cn("flex flex-col gap-2.5 rounded-2xl border-2 p-3", ANSWER_TONE[result].surface)}>
       <p className="flex items-center gap-2 text-[15px] font-semibold">
@@ -39,15 +39,16 @@ export function AnswerRow({ result, title, pieces, onPick }: { result: "right" |
         {title}
       </p>
       <div className="flex flex-wrap gap-1.5">
-        {pieces.map((p, i) => (
+        {pieces.map(({ zh, index, fits }, i) => (
           <button
             key={i}
             type="button"
-            aria-label={`${p.zh}${p.fits ? "" : ": fuera de su sitio"}. Ver qué hace`}
-            onClick={() => onPick(p.index)}
-            className={cn("min-h-11 rounded-lg border-2 bg-card px-2 font-hanzi text-xl transition-colors hover:bg-muted focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none", p.fits ? "border-border" : ANSWER_TONE.wrong.border)}
+            disabled={!onPick || index === null}
+            aria-label={`${zh}${fits ? "" : index === null ? ": sobra" : ": fuera de su sitio"}${onPick && index !== null ? ". Ver qué hace" : ""}`}
+            onClick={() => index !== null && onPick?.(index)}
+            className={cn("min-h-11 rounded-lg border-2 bg-card px-2 font-hanzi text-xl transition-colors enabled:hover:bg-muted focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none", fits ? "border-border" : ANSWER_TONE.wrong.border)}
           >
-            <span lang="zh-Hans">{p.zh}</span>
+            <span lang="zh-Hans">{zh}</span>
           </button>
         ))}
       </div>

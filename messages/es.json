@@ -578,11 +578,13 @@
       },
       "gramatica-niveles": {
         "title": "Gramática por niveles",
-        "summary": "Ordena, Elige y Al revés con los 12 puntos de gramática de HSK 1: eliges el nivel y el punto, o todos mezclados.",
+        "summary": "Gramática de HSK 1 a 3: Ordena, Elige y Al revés; desde HSK 2, Encuentra el error y Transforma; en HSK 3, Banco de palabras. Eliges el nivel y el tema, o todo mezclado.",
         "history": {
           "start": "Piloto: 129 ejercicios de HSK 1 en borrador (Ordena con fichas exactas, Elige entre dos piezas, Al revés entre tres significados), con pinyin visible y el porqué de cada respuesta. HSK 2 y 3, muy pronto. No guarda nada.",
           "descompon": "«Descompón» en todas las frases: cada pieza con su significado y su papel, el porqué y la estructura, con otras frases. Escrito de antemano, en borrador.",
-          "estructura": "«Estructura de la frase» en las 129 frases: las palabras agrupadas por lo que hacen, «Recuerda» con el error típico y más frases con la misma estructura. En borrador."
+          "estructura": "«Estructura de la frase» en las 129 frases: las palabras agrupadas por lo que hacen, «Recuerda» con el error típico y más frases con la misma estructura. En borrador.",
+          "hsk-2-3": "HSK 2 y 3: 528 ejercicios en borrador. Al ordenar sobran fichas (una en HSK 2, y se avisa; dos o tres en HSK 3, sin decir cuántas), cada una con su porqué. Nuevos: Encuentra el error, Transforma y Banco de palabras. En HSK 3 el pinyin y la regla salen al responder; mantener una ficha la hace sonar.",
+          "temas": "Entrada por temas: los 60 puntos agrupados en 8 familias, «Sigue con…» según tu avance y una ficha por tema con la regla, un ejemplo y el error típico. En «Todo mezclado» el tema se dice al responder. El avance se guarda solo en el navegador."
         }
       },
       "tinta": {
@@ -920,6 +922,13 @@
           "practicar": "Pasa a Practicar, en Fonética: se juega con cualquier fuente (HSK 1 a 3, temas, frecuencia o radicales) y guarda el avance. Sin la caja «Elegiste / Era»: al responder, tu opción fallada dice lo que de verdad es y la palabra sale en una oración de ejemplo."
         }
       },
+      "resumen-semanal": {
+        "title": "Resumen semanal",
+        "summary": "Qué practicaste en la semana, qué cambió, qué te sigue costando y por dónde empezar la siguiente.",
+        "history": {
+          "start": "Primer piloto: la última semana cerrada y las anteriores, con tu cuenta. Sin cuenta se ve un ejemplo. Lo calcula el código, sin IA, y no guarda nada nuevo."
+        }
+      },
       "escucha-la-frase": {
         "title": "Escucha la frase",
         "summary": "Suena una frase entera y eliges qué significa entre tres. Las otras dos comparten palabras con ella: no basta con pescar una.",
@@ -933,13 +942,14 @@
         "summary": "Renshi decide qué toca hoy y te lleva de un ejercicio a otro: repaso, palabras nuevas, gramática, una frase tuya y lo que falló.",
         "history": {
           "start": "Primer piloto: clases de 15, 30 o 60 minutos con HSK 1, 2 y 3, con cuenta. La gramática es solo de HSK 1 y está en borrador."
-          }
-        },
-      "corta-la-frase": {
-        "title": "Corta la frase",
-        "summary": "El chino se escribe sin espacios. Tocas entre los caracteres donde termina cada palabra y ves cuáles partiste o dejaste pegadas.",
+        }
+      },
+      "reconoce-las-palabras": {
+        "title": "Reconoce las palabras",
+        "summary": "El chino se escribe sin espacios. Tocas entre los caracteres para separar la oración en palabras y ves qué significa cada una.",
         "history": {
-          "start": "Primer piloto: 24 oraciones por nivel, en tandas de ocho, con los cortes en borrador. Donde hay más de una forma correcta de cortar, valen todas. No guarda nada."
+          "start": "Primer piloto: 24 oraciones por nivel, en tandas de ocho, con los cortes en borrador. Donde hay más de una forma correcta de cortar, valen todas. No guarda nada.",
+          "bloques": "Segunda versión, sobre un diseño de Ever, y con otro nombre: antes era «Corta la frase». La oración es un bloque que se parte sin moverse, hay una pista por oración y la corrección sale justo debajo, palabra por palabra. Se puede volver a intentar."
         }
       },
       "corregir-mi-chino": {
@@ -964,7 +974,8 @@
           "start": "Primer piloto: un texto de HSK 1, uno de HSK 2 y uno de HSK 3, en borrador. Al corregir se resalta la línea donde estaba la respuesta. Sin audio. No guarda nada.",
           "ayudas": "Botón para mostrar el pinyin sobre cada palabra y audio de Xiaoxiao en cada oración; al terminar, el texto entero seguido. Lo que uses antes de responder se cuenta como ayuda.",
           "preguntas": "Las preguntas pasan a chino desde HSK 2 (con las opciones en español) y todo va en chino en HSK 3; el pinyin y el toque valen también en la pregunta. Al corregir se marca solo el trozo que responde.",
-          "niveles": "Se elige nivel y texto en una lista, con «Sigue con…» y los que faltan escribir. Cada texto tiene su propio enlace. Tu resultado se guarda solo en este navegador."
+          "niveles": "Se elige nivel y texto en una lista, con «Sigue con…» y los que faltan escribir. Cada texto tiene su propio enlace. Tu resultado se guarda solo en este navegador.",
+          "textos": "Doce textos más: cinco por nivel, entre relatos, chistes, cultura y perfiles. Siguen en borrador, sin revisión de la profesora."
         }
       },
       "di-la-palabra": {

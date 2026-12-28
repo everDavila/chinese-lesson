@@ -31,14 +31,19 @@ const REGISTRY: Lab[] = [
     history: [{ date: "2026-12-27", id: "start" }],
   },
   {
-    // Separar en palabras una oración seguida. Brief en BRIEF-CORTA-LA-FRASE.md; cortes en contenido/cortes/, lógica en src/lib/cuts.ts.
-    slug: "corta-la-frase",
-    history: [{ date: "2026-12-27", id: "start" }],
+    // Separar en palabras una oración seguida. Brief en BRIEF-RECONOCE-LAS-PALABRAS.md; cortes en contenido/cortes/, lógica en src/lib/cuts.ts.
+    slug: "reconoce-las-palabras",
+    history: [{ date: "2026-12-27", id: "start" }, { date: "2026-12-28", id: "bloques" }],
   },
   {
     // Una frase propia con dos palabras de la tanda, corregida por DeepSeek. Brief en
     // BRIEF-CORREGIR-MI-CHINO.md; lógica en src/lib/free-correction.ts y correction-tasks.ts.
     slug: "corregir-mi-chino",
+    history: [{ date: "2026-12-27", id: "start" }],
+  },
+  {
+    // Qué cambió en la semana, sin IA. Brief en BRIEF-RESUMEN-SEMANAL.md; lógica en src/lib/weekly-summary.ts.
+    slug: "resumen-semanal",
     history: [{ date: "2026-12-27", id: "start" }],
   },
   {
@@ -49,7 +54,7 @@ const REGISTRY: Lab[] = [
   {
     // Leer una historia corta y contestar tres preguntas. Brief en BRIEF-LEE-TEXTOS.md; textos en contenido/lecturas/.
     slug: "lee-un-texto",
-    history: [{ date: "2026-12-27", id: "start" }, { date: "2026-12-27", id: "ayudas" }, { date: "2026-12-27", id: "preguntas" }, { date: "2026-12-27", id: "niveles" }],
+    history: [{ date: "2026-12-27", id: "start" }, { date: "2026-12-27", id: "ayudas" }, { date: "2026-12-27", id: "preguntas" }, { date: "2026-12-27", id: "niveles" }, { date: "2026-12-27", id: "textos" }],
   },
   {
     // «Habla»: leer la palabra en voz alta y comparar la voz propia. Brief en BRIEF-HABLA.md; lógica en src/lib/speak-word.ts.
@@ -206,7 +211,7 @@ const REGISTRY: Lab[] = [
   {
     // Ordena, Elige y Al revés de HSK 1 sobre contenido/gramatica/hsk-1.json (en borrador).
     slug: "gramatica-niveles",
-    history: [{ date: "2026-12-27", id: "start" }, { date: "2026-12-27", id: "descompon" }, { date: "2026-12-27", id: "estructura" }],
+    history: [{ date: "2026-12-27", id: "start" }, { date: "2026-12-27", id: "descompon" }, { date: "2026-12-27", id: "estructura" }, { date: "2026-12-27", id: "hsk-2-3" }, { date: "2026-12-27", id: "temas" }],
   },
   {
     slug: "frases",
