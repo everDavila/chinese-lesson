@@ -3725,6 +3725,20 @@ Capturas: `bitacora-capturas/2026-12-28/reconoce-*.png` (antes: `2026-12-27/cort
 - **Sin probar:** micrófono y audio reales, y celular.
 - Capturas: las de la rama; la pantalla no cambió al unirla.
 
+## 2026-12-28 — Pruebas automáticas en GitHub Actions (rama `ci-pruebas`)
+
+- **Por qué.** Que la integradora no tenga que probar cada rama a mano y que algo roto subido de madrugada quede en rojo antes de unirlo.
+- **Qué hace.** `.github/workflows/pruebas.yml`: en cada push a cualquier rama y en cada PR corre `next typegen`, `tsc`, eslint, `test:unit`, `validate:content` y `next build`. Compila contra la base de desarrollo (URL escrita, clave publicable como secreto). No despliega ni toca producción. Si se sube otra vez la misma rama, cancela la corrida anterior.
+- **Hallazgo.** La primera corrida falló en eslint: 11 errores, todos en `.claude/skills/unslop-anything/` (scripts de una skill de terceros en CommonJS). `eslint.config.mjs` ahora ignora `.claude/`. Quedan 12 avisos de variables sin usar en scripts, que no hacen fallar.
+- **Probado.** Corrida en rojo con los errores reales y luego en verde: unos 3 min de GitHub. Con 2.000 min gratis al mes alcanza para unas 600 subidas.
+- `AGENTS.md`: la integradora mira el check verde antes de unir (`gh run list --branch <rama> -L 1`).
+
+## 2026-12-28 — Integración de `ci-pruebas` a `master`
+
+- Merge `92bc7ce`, con GO de Ever. Choque solo en este documento. No toca la app; sin migración, variables ni dependencias.
+- **Qué cambia:** cada push corre las pruebas en GitHub, y `AGENTS.md` pide a la integradora mirar que la rama esté en verde antes de unirla.
+- **Probado:** la última corrida de la rama en GitHub salió bien; en local, `next build`, `tsc`, `eslint` del repo completo (0 errores), 540 unitarias y `validate:content`.
+
 ## 2026-12-28 — La clase aprovecha el rato cuando no hay palabras nuevas (rama `repaso-por-dia`)
 
 - **Qué se encontró.** Al simular la clase 90 días seguidos con las reglas reales, el repaso se atascaba: con 85 % de acierto y 15 minutos diarios, 7 de cada 10 clases no traían palabras nuevas. Esos días la clase solo duraba menos.
