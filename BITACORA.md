@@ -2986,6 +2986,11 @@ Capturas: antes `bitacora-capturas/2026-12-27/01…06-gramatica-ia-{estructura,s
 - **El resto de `mis-errores` pasó** en el ensayo: `tsc`, `eslint`, 415 unitarias, `test:db`, `next build`, su recorrido, la memoria de respuestas, la práctica sin red, «Ordenar», «Frases», «Teclear», las tandas, Xiaomo y las visuales.
 - Capturas: no aplica, la app no cambia.
 
+## 2026-12-27 — El inicio de 60 minutos, probado en el celular
+
+- Ever lo probó en su celular con la versión de producción: al volver de una práctica, el inicio sale al instante. Cierra el «sin probar» en Vercel y celular real de `inicio-60min`. No consta el navegador ni cuánto duró la práctica; Safari sigue sin confirmar.
+- Capturas: no aplica, sin cambio visual.
+
 ## 2026-12-27 — Hoja de revisión para la profesora: primeras 20 frases (rama `hoja-profesora`)
 
 - **Por qué.** Se acumuló contenido en borrador y nadie que sepa bien chino lo ha revisado. GO de Ever para la hoja, sin enviarle nada.
