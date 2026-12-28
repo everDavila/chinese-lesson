@@ -53,7 +53,7 @@
         },
         {
           "zh": "那是爱吗？",
-          "pinyin": "Nà shi ài ma?",
+          "pinyin": "Nà shì ài ma?",
           "es": "¿Eso es amor?",
           "en": "Is this love?",
           "origin": "open_data",
@@ -153,7 +153,7 @@
         {
           "zh": "学吧！",
           "pinyin": "Xué ba!",
-          "es": "Estudiad.",
+          "es": "¡Estudia!",
           "en": "Study!",
           "origin": "open_data",
           "source": "tatoeba",
@@ -163,7 +163,7 @@
         {
           "zh": "你说吧。",
           "pinyin": "Nǐ shuō ba.",
-          "es": "Dilo ya.",
+          "es": "Dilo.",
           "en": "You talk!",
           "origin": "open_data",
           "source": "tatoeba",
@@ -188,7 +188,7 @@
         },
         {
           "zh": "他白天睡觉，晚上工作。",
-          "pinyin": "Tā báitiān shuìjiào, wǎnshàng gōngzuò.",
+          "pinyin": "Tā báitiān shuìjiào, wǎnshang gōngzuò.",
           "es": "Duerme de día y trabaja de noche.",
           "en": "He sleeps during the day and works at night.",
           "origin": "open_data",
@@ -465,7 +465,7 @@
         {
           "zh": "我不要。",
           "pinyin": "Wǒ bú yào.",
-          "es": "No los quiero.",
+          "es": "No lo quiero.",
           "en": "I don't want it.",
           "origin": "open_data",
           "source": "tatoeba",
@@ -569,7 +569,7 @@
         {
           "zh": "你们有什么菜？",
           "pinyin": "Nǐmen yǒu shénme cài?",
-          "es": "¿Qué tipos de verdura tienen?",
+          "es": "¿Qué platillos tienen?",
           "en": "What kind of food do you have?",
           "origin": "open_data",
           "source": "tatoeba",
@@ -794,7 +794,7 @@
         {
           "zh": "我们坐出租车吗？",
           "pinyin": "Wǒmen zuò chūzūchē ma?",
-          "es": "¿Cogemos un taxi?",
+          "es": "¿Tomamos un taxi?",
           "en": "Shall we take a taxi?",
           "origin": "open_data",
           "source": "tatoeba",
@@ -810,8 +810,8 @@
       "sentences": [
         {
           "zh": "穿上衣服。",
-          "pinyin": "Chuān shàng yīfú.",
-          "es": "Arréglate.",
+          "pinyin": "Chuān shàng yīfu.",
+          "es": "Ponte la ropa.",
           "en": "Dress up.",
           "origin": "open_data",
           "source": "gushi",
@@ -961,7 +961,7 @@
         {
           "zh": "我妹妹上大学。",
           "pinyin": "Wǒ mèimei shàng dàxué.",
-          "es": "Mi hermana mayor va a la universidad.",
+          "es": "Mi hermana menor va a la universidad.",
           "en": "My sister goes to a university.",
           "origin": "open_data",
           "source": "tatoeba",
@@ -1219,7 +1219,7 @@
         },
         {
           "zh": "明天我在一家书店买书。",
-          "pinyin": "Míngtiān wǒ zài yìjiā shūdiàn mǎi shū.",
+          "pinyin": "Míngtiān wǒ zài yì jiā shūdiàn mǎi shū.",
           "es": "Mañana estaré comprando libros en una librería.",
           "en": "Tomorrow I am going to the bookshop to buy books.",
           "origin": "open_data",
@@ -1270,7 +1270,7 @@
       "sentences": [
         {
           "zh": "我小时候的时候还没有电脑。",
-          "pinyin": "Wǒ xiǎoshíhòu de shíhòu hái méiyǒu diànnǎo.",
+          "pinyin": "Wǒ xiǎoshíhou de shíhou hái méiyǒu diànnǎo.",
           "es": "No teníamos computadoras cuando yo crecía.",
           "en": "We didn't have computers when I was growing up.",
           "origin": "open_data",
@@ -1315,7 +1315,7 @@
         },
         {
           "zh": "你有电视吗？",
-          "pinyin": "Nǐ yǒudiàn shì ma?",
+          "pinyin": "Nǐ yǒu diànshì ma?",
           "es": "¿Tienes una televisión?",
           "en": "Do you have a TV?",
           "origin": "open_data",
@@ -1451,7 +1451,7 @@
       "sentences": [
         {
           "zh": "那些狗都很大。",
-          "pinyin": "Nàxiē gǒu dōu hěndà.",
+          "pinyin": "Nàxiē gǒu dōu hěn dà.",
           "es": "Todos esos perros son grandes.",
           "en": "All of those dogs are big.",
           "origin": "open_data",
@@ -1460,7 +1460,7 @@
         },
         {
           "zh": "我们都是学生。",
-          "pinyin": "Wǒmen dōu shì xuésheng.",
+          "pinyin": "Wǒmen dōu shì xuéshēng.",
           "es": "Todos nosotros somos estudiantes.",
           "en": "We are all students.",
           "origin": "open_data",
@@ -1644,7 +1644,7 @@
         },
         {
           "zh": "学校有很多学生。",
-          "pinyin": "Xuéxiào yǒu hěn duō xuésheng.",
+          "pinyin": "Xuéxiào yǒu hěn duō xuéshēng.",
           "es": "La escuela tiene muchos estudiantes.",
           "en": "The school has many students.",
           "origin": "ai",
@@ -1716,7 +1716,7 @@
         },
         {
           "zh": "那是我儿子。",
-          "pinyin": "Nà shi wǒ érzi.",
+          "pinyin": "Nà shì wǒ érzi.",
           "es": "Ese es mi hijo.",
           "en": "This is my son.",
           "origin": "open_data",
@@ -1934,7 +1934,7 @@
         {
           "zh": "你坐飞机吧。",
           "pinyin": "Nǐ zuò fēijī ba.",
-          "es": "Coja un avión.",
+          "es": "Ve en avión.",
           "en": "Sit on the plane.",
           "origin": "open_data",
           "source": "tatoeba",
@@ -1971,7 +1971,7 @@
         {
           "zh": "他们是分不开的。",
           "pinyin": "Tāmen shì fēn bù kāi de.",
-          "es": "Ellas son inseparables.",
+          "es": "Ellos son inseparables.",
           "en": "They are inseparable.",
           "origin": "open_data",
           "source": "tatoeba",
@@ -1980,7 +1980,7 @@
         },
         {
           "zh": "现在7点30分了。",
-          "pinyin": "Xiànzài 7 diǎn 30 fēn le.",
+          "pinyin": "Xiànzài qī diǎn sānshí fēn le.",
           "es": "Ya son las siete treinta.",
           "en": "Right now it's 7:30.",
           "origin": "open_data",
@@ -2053,7 +2053,7 @@
         {
           "zh": "我太高兴了！",
           "pinyin": "Wǒ tài gāoxìng le!",
-          "es": "¡Soy demasiado feliz!",
+          "es": "¡Estoy contentísimo!",
           "en": "I am happy.",
           "origin": "open_data",
           "source": "tatoeba",
@@ -2189,7 +2189,7 @@
         {
           "zh": "给我！",
           "pinyin": "Gěi wǒ!",
-          "es": "Démelo.",
+          "es": "¡Dámelo!",
           "en": "Give it to me.",
           "origin": "open_data",
           "source": "tatoeba",
@@ -2223,7 +2223,7 @@
         },
         {
           "zh": "那是公司的钱。",
-          "pinyin": "Nà shi gōngsī de qián.",
+          "pinyin": "Nà shì gōngsī de qián.",
           "es": "El dinero pertenece a la compañía.",
           "en": "That's company money.",
           "origin": "open_data",
@@ -2233,7 +2233,7 @@
         },
         {
           "zh": "他的公司2005年开的。",
-          "pinyin": "Tā de gōngsī 2005 nián kāi de.",
+          "pinyin": "Tā de gōngsī èr líng líng wǔ nián kāi de.",
           "es": "Su compañía abrió el año 2005.",
           "en": "His company was set up in 2005.",
           "origin": "open_data",
@@ -2467,7 +2467,7 @@
       "sentences": [
         {
           "zh": "他也学习汉语。",
-          "pinyin": "Tā yě xuéxí hànyǔ.",
+          "pinyin": "Tā yě xuéxí Hànyǔ.",
           "es": "Él también estudia chino.",
           "en": "He studies Chinese as well.",
           "origin": "open_data",
@@ -2487,7 +2487,7 @@
         {
           "zh": "我会说汉语。",
           "pinyin": "Wǒ huì shuō Hànyǔ.",
-          "es": "Puedo hablar chino.",
+          "es": "Sé hablar chino.",
           "en": "I can speak Chinese.",
           "origin": "open_data",
           "source": "tatoeba",
@@ -2503,7 +2503,7 @@
       "sentences": [
         {
           "zh": "汉字有多少个？",
-          "pinyin": "Hànzì yǒu duōshǎo gè?",
+          "pinyin": "Hànzì yǒu duōshao gè?",
           "es": "¿Cuántos caracteres chinos hay?",
           "en": "How many Chinese characters are there?",
           "origin": "open_data",
@@ -2512,7 +2512,7 @@
         },
         {
           "zh": "我会写五十四个汉字。",
-          "pinyin": "Wǒ huì xiě wǔshí sì gè hànzì.",
+          "pinyin": "Wǒ huì xiě wǔshí sì gè Hànzì.",
           "es": "Sé escribir cincuenta y cuatro caracteres chinos.",
           "en": "I know how to write fifty-four Chinese characters.",
           "origin": "open_data",
@@ -2537,7 +2537,7 @@
       "sentences": [
         {
           "zh": "晚上好。",
-          "pinyin": "Wǎnshàng hǎo.",
+          "pinyin": "Wǎnshang hǎo.",
           "es": "Buenas noches.",
           "en": "Good evening.",
           "origin": "open_data",
@@ -2628,7 +2628,7 @@
         {
           "zh": "很好看。",
           "pinyin": "Hěn hǎokàn.",
-          "es": "Se ve muy bien",
+          "es": "Se ve muy bien.",
           "en": "Looks really nice.",
           "origin": "open_data",
           "source": "tatoeba",
@@ -2720,7 +2720,7 @@
         },
         {
           "zh": "9号...我觉得。",
-          "pinyin": "9 hào... wǒ juéde.",
+          "pinyin": "Jiǔ hào... wǒ juéde.",
           "es": "El número 9...me parece.",
           "en": "Size 9, I think.",
           "origin": "open_data",
@@ -2998,8 +2998,8 @@
       "sentences": [
         {
           "zh": "我不喜欢鸡蛋。",
-          "pinyin": "Wǒ bù xǐhuān jīdàn.",
-          "es": "Me disgustan los huevos.",
+          "pinyin": "Wǒ bù xǐhuan jīdàn.",
+          "es": "No me gustan los huevos.",
           "en": "I dislike eggs.",
           "origin": "open_data",
           "source": "gushi",
@@ -3035,7 +3035,7 @@
         {
           "zh": "您几点下课？",
           "pinyin": "Nín jǐdiǎn xiàkè?",
-          "es": "¿A qué hora termina tu clase?",
+          "es": "¿A qué hora termina su clase?",
           "en": "What time does your class end?",
           "origin": "open_data",
           "source": "gushi",
@@ -3091,7 +3091,7 @@
         {
           "zh": "我想家。",
           "pinyin": "Wǒ xiǎngjiā.",
-          "es": "Echo de menos mi casa.",
+          "es": "Extraño mi casa.",
           "en": "I feel homesick.",
           "origin": "open_data",
           "source": "tatoeba",
@@ -3136,7 +3136,7 @@
         {
           "zh": "这是你的家人吗？",
           "pinyin": "Zhè shì nǐ de jiārén ma?",
-          "es": "¿Es ésta tu familia?",
+          "es": "¿Es esta tu familia?",
           "en": "Is this your family?",
           "origin": "open_data",
           "source": "tatoeba",
@@ -3255,7 +3255,7 @@
       "sentences": [
         {
           "zh": "你叫什么名字？",
-          "pinyin": "Nǐ jiào shénme míngzì?",
+          "pinyin": "Nǐ jiào shénme míngzi?",
           "es": "¿Cómo te llamas?",
           "en": "What's your name?",
           "origin": "open_data",
@@ -3441,7 +3441,7 @@
         },
         {
           "zh": "9号...我觉得。",
-          "pinyin": "9 hào... wǒ juéde.",
+          "pinyin": "Jiǔ hào... wǒ juéde.",
           "es": "El número 9...me parece.",
           "en": "Size 9, I think.",
           "origin": "open_data",
@@ -3452,7 +3452,7 @@
         {
           "zh": "我觉得他不会来。",
           "pinyin": "Wǒ juéde tā bú huì lái.",
-          "es": "No pienso que venga.",
+          "es": "Creo que no va a venir.",
           "en": "I think he won't come.",
           "origin": "open_data",
           "source": "tatoeba",
@@ -3534,7 +3534,7 @@
         {
           "zh": "她会开车。",
           "pinyin": "Tā huì kāichē.",
-          "es": "Ella puede manejar un carro.",
+          "es": "Ella sabe manejar.",
           "en": "She can drive a car.",
           "origin": "open_data",
           "source": "tatoeba",
@@ -3628,7 +3628,7 @@
         {
           "zh": "您看见它了吗？",
           "pinyin": "Nín kànjiàn tā le ma?",
-          "es": "¿Lo viste?",
+          "es": "¿Lo vio usted?",
           "en": "Did you see it?",
           "origin": "open_data",
           "source": "gushi",
@@ -3637,7 +3637,7 @@
         {
           "zh": "你们能看见吗？",
           "pinyin": "Nǐmen néng kànjiàn ma?",
-          "es": "¿Lo veis?",
+          "es": "¿Pueden verlo?",
           "en": "See?",
           "origin": "open_data",
           "source": "tatoeba",
@@ -3664,7 +3664,7 @@
         {
           "zh": "我可以问你一件事吗？",
           "pinyin": "Wǒ kěyǐ wèn nǐ yí jiàn shì ma?",
-          "es": "¿Puedo hacerle una pregunta?",
+          "es": "¿Puedo preguntarte una cosa?",
           "en": "May I ask you a question?",
           "origin": "open_data",
           "source": "gushi",
@@ -3700,7 +3700,7 @@
         {
           "zh": "您几点下课？",
           "pinyin": "Nín jǐdiǎn xiàkè?",
-          "es": "¿A qué hora termina tu clase?",
+          "es": "¿A qué hora termina su clase?",
           "en": "What time does your class end?",
           "origin": "open_data",
           "source": "gushi",
@@ -4001,7 +4001,7 @@
         },
         {
           "zh": "我有两只猫。",
-          "pinyin": "Wǒ yǒu liǎng zhǐ māo.",
+          "pinyin": "Wǒ yǒu liǎng zhī māo.",
           "es": "Tengo dos gatos.",
           "en": "I have two cats.",
           "origin": "open_data",
@@ -4161,7 +4161,7 @@
         {
           "zh": "我去买！",
           "pinyin": "Wǒ qù mǎi!",
-          "es": "¡Me voy de compras!",
+          "es": "¡Yo voy a comprarlo!",
           "en": "I'm going shopping.",
           "origin": "open_data",
           "source": "tatoeba",
@@ -4197,7 +4197,7 @@
         {
           "zh": "我不会卖的。",
           "pinyin": "Wǒ bú huì mài de.",
-          "es": "Yo no vendo.",
+          "es": "No lo voy a vender.",
           "en": "I'm not going to sell it.",
           "origin": "open_data",
           "source": "tatoeba",
@@ -4433,7 +4433,7 @@
         {
           "zh": "我妹妹上大学。",
           "pinyin": "Wǒ mèimei shàng dàxué.",
-          "es": "Mi hermana mayor va a la universidad.",
+          "es": "Mi hermana menor va a la universidad.",
           "en": "My sister goes to a university.",
           "origin": "open_data",
           "source": "tatoeba",
@@ -4449,7 +4449,7 @@
       "sentences": [
         {
           "zh": "我们去哪儿？",
-          "pinyin": "Wǒmen qù nǎér?",
+          "pinyin": "Wǒmen qù nǎr?",
           "es": "¿Adónde vamos?",
           "en": "Where do we go?",
           "origin": "open_data",
@@ -4539,7 +4539,7 @@
         },
         {
           "zh": "我喜欢牛奶和面包。",
-          "pinyin": "Wǒ xǐhuan niúnǎi huómiàn bāo.",
+          "pinyin": "Wǒ xǐhuan niúnǎi hé miànbāo.",
           "es": "Me gustan el pan y la leche.",
           "en": "I like milk and bread.",
           "origin": "open_data",
@@ -4589,7 +4589,7 @@
       "sentences": [
         {
           "zh": "我明年17岁。",
-          "pinyin": "Wǒ míngnián 17suì.",
+          "pinyin": "Wǒ míngnián shíqī suì.",
           "es": "El año que viene cumpliré diecisiete.",
           "en": "I'll be seventeen next year.",
           "origin": "open_data",
@@ -4777,7 +4777,7 @@
         {
           "zh": "您住在哪里？",
           "pinyin": "Nín zhù zài nǎlǐ?",
-          "es": "¿Dónde vives?",
+          "es": "¿Dónde vive usted?",
           "en": "Where do you live?",
           "origin": "open_data",
           "source": "gushi",
@@ -4891,7 +4891,7 @@
         },
         {
           "zh": "那是爱吗？",
-          "pinyin": "Nà shi ài ma?",
+          "pinyin": "Nà shì ài ma?",
           "es": "¿Eso es amor?",
           "en": "Is this love?",
           "origin": "open_data",
@@ -4961,7 +4961,7 @@
         {
           "zh": "不要吃那个！",
           "pinyin": "Bú yào chī nàge!",
-          "es": "¡No coma eso!",
+          "es": "¡No comas eso!",
           "en": "Don't eat that!",
           "origin": "open_data",
           "source": "tatoeba",
@@ -5057,7 +5057,7 @@
       "sentences": [
         {
           "zh": "那些狗都很大。",
-          "pinyin": "Nàxiē gǒu dōu hěndà.",
+          "pinyin": "Nàxiē gǒu dōu hěn dà.",
           "es": "Esos perros son grandes.",
           "en": "Those dogs are big.",
           "origin": "open_data",
@@ -5308,7 +5308,7 @@
       "sentences": [
         {
           "zh": "你们是朋友？",
-          "pinyin": "Nǐmen shì péngyǒu?",
+          "pinyin": "Nǐmen shì péngyou?",
           "es": "¿Son amigos?",
           "en": "Are you friends?",
           "origin": "open_data",
@@ -5354,7 +5354,7 @@
         },
         {
           "zh": "2014年要到来了。",
-          "pinyin": "2014 nián yào dàolái le.",
+          "pinyin": "Èr líng yī sì nián yào dàolái le.",
           "es": "El año 2014 está llegando.",
           "en": "The year 2014 has arrived.",
           "origin": "open_data",
@@ -5382,7 +5382,7 @@
         {
           "zh": "您会唱歌吗？",
           "pinyin": "Nín huì chànggē ma?",
-          "es": "¿Sabes cantar?",
+          "es": "¿Sabe usted cantar?",
           "en": "Can you sing?",
           "origin": "open_data",
           "source": "gushi",
@@ -5436,7 +5436,7 @@
         },
         {
           "zh": "我喜欢牛奶和面包。",
-          "pinyin": "Wǒ xǐhuan niúnǎi huómiàn bāo.",
+          "pinyin": "Wǒ xǐhuan niúnǎi hé miànbāo.",
           "es": "Me gustan el pan y la leche.",
           "en": "I like milk and bread.",
           "origin": "open_data",
@@ -5490,7 +5490,7 @@
       "sentences": [
         {
           "zh": "她是我女儿。",
-          "pinyin": "Tā shì wǒ nǚér.",
+          "pinyin": "Tā shì wǒ nǚ'ér.",
           "es": "Es mi hija.",
           "en": "She's my daughter.",
           "origin": "open_data",
@@ -5778,7 +5778,7 @@
         {
           "zh": "我起床早。",
           "pinyin": "Wǒ qǐchuáng zǎo.",
-          "es": "Me levanté temprano.",
+          "es": "Me levanto temprano.",
           "en": "I got up early.",
           "origin": "open_data",
           "source": "gushi",
@@ -5787,7 +5787,7 @@
         {
           "zh": "他起床。",
           "pinyin": "Tā qǐchuáng.",
-          "es": "Él se levantó.",
+          "es": "Él se levanta.",
           "en": "He stood up.",
           "origin": "open_data",
           "source": "tatoeba",
@@ -5860,7 +5860,7 @@
         },
         {
           "zh": "6点前要回到家。",
-          "pinyin": "6 diǎn qián yào huídào jiā.",
+          "pinyin": "Liù diǎn qián yào huí dào jiā.",
           "es": "Vuelve a casa antes de las seis.",
           "en": "Come home before six.",
           "origin": "open_data",
@@ -5959,7 +5959,7 @@
       "sentences": [
         {
           "zh": "请问你的名字是？",
-          "pinyin": "Qǐngwèn nǐ de míngzì shì?",
+          "pinyin": "Qǐngwèn nǐ de míngzi shì?",
           "es": "¿Me dice su nombre, por favor?",
           "en": "May I have your name, please?",
           "origin": "open_data",
@@ -6005,7 +6005,7 @@
         {
           "zh": "我去买！",
           "pinyin": "Wǒ qù mǎi!",
-          "es": "¡Me voy de compras!",
+          "es": "¡Yo voy a comprarlo!",
           "en": "I'm going shopping.",
           "origin": "open_data",
           "source": "tatoeba",
@@ -6210,7 +6210,7 @@
       "sentences": [
         {
           "zh": "他有三个哥哥。",
-          "pinyin": "Tā yǒu sāngè gēgē.",
+          "pinyin": "Tā yǒu sān gè gēge.",
           "es": "Tiene tres hermanos.",
           "en": "He has three brothers.",
           "origin": "open_data",
@@ -6863,7 +6863,7 @@
         },
         {
           "zh": "明天我在一家书店买书。",
-          "pinyin": "Míngtiān wǒ zài yìjiā shūdiàn mǎi shū.",
+          "pinyin": "Míngtiān wǒ zài yì jiā shūdiàn mǎi shū.",
           "es": "Mañana estaré comprando libros en una librería.",
           "en": "Tomorrow I am going to the bookshop to buy books.",
           "origin": "open_data",
@@ -6998,7 +6998,7 @@
       "sentences": [
         {
           "zh": "他喜欢睡觉。",
-          "pinyin": "Tā xǐhuān shuìjiào.",
+          "pinyin": "Tā xǐhuan shuìjiào.",
           "es": "Le gusta dormir.",
           "en": "He likes sleeping.",
           "origin": "open_data",
@@ -7045,7 +7045,7 @@
         {
           "zh": "你说吧。",
           "pinyin": "Nǐ shuō ba.",
-          "es": "Dilo ya.",
+          "es": "Dilo.",
           "en": "You talk!",
           "origin": "open_data",
           "source": "tatoeba",
@@ -7622,7 +7622,7 @@
         {
           "zh": "我住在国外十年了。",
           "pinyin": "Wǒ zhù zài guówài shí nián le.",
-          "es": "Viví en el extranjero durante diez años.",
+          "es": "Llevo diez años viviendo en el extranjero.",
           "en": "I lived abroad for ten years.",
           "origin": "open_data",
           "source": "tatoeba",
@@ -7714,7 +7714,7 @@
       "sentences": [
         {
           "zh": "晚上好。",
-          "pinyin": "Wǎnshàng hǎo.",
+          "pinyin": "Wǎnshang hǎo.",
           "es": "Buenas noches.",
           "en": "Good evening.",
           "origin": "open_data",
@@ -7858,7 +7858,7 @@
       "sentences": [
         {
           "zh": "请问你的名字是？",
-          "pinyin": "Qǐngwèn nǐ de míngzì shì?",
+          "pinyin": "Qǐngwèn nǐ de míngzi shì?",
           "es": "¿Me dice su nombre, por favor?",
           "en": "May I have your name, please?",
           "origin": "open_data",
@@ -7967,7 +7967,7 @@
       "sentences": [
         {
           "zh": "我们去哪儿？",
-          "pinyin": "Wǒmen qù nǎér?",
+          "pinyin": "Wǒmen qù nǎr?",
           "es": "¿Adónde vamos?",
           "en": "Where do we go?",
           "origin": "open_data",
@@ -8236,7 +8236,7 @@
         {
           "zh": "您几点下课？",
           "pinyin": "Nín jǐdiǎn xiàkè?",
-          "es": "¿A qué hora termina tu clase?",
+          "es": "¿A qué hora termina su clase?",
           "en": "What time does your class end?",
           "origin": "open_data",
           "source": "gushi",
@@ -8490,7 +8490,7 @@
         },
         {
           "zh": "昨天睡了12个小时。",
-          "pinyin": "Zuótiān shuì le 12 gè xiǎoshí.",
+          "pinyin": "Zuótiān shuì le shí'èr gè xiǎoshí.",
           "es": "Dormí doce horas ayer.",
           "en": "I slept twelve hours yesterday.",
           "origin": "open_data",
@@ -8609,7 +8609,7 @@
       "sentences": [
         {
           "zh": "你会写多少汉字？",
-          "pinyin": "Nǐ huì xiě duōshǎo hànzì?",
+          "pinyin": "Nǐ huì xiě duōshao Hànzì?",
           "es": "¿Cuántos caracteres chinos sabes escribir?",
           "en": "How many Chinese characters can you write?",
           "origin": "open_data",
@@ -8864,7 +8864,7 @@
         {
           "zh": "学吧！",
           "pinyin": "Xué ba!",
-          "es": "Estudiad.",
+          "es": "¡Estudia!",
           "en": "Study!",
           "origin": "open_data",
           "source": "tatoeba",
@@ -9055,7 +9055,7 @@
         {
           "zh": "我不要。",
           "pinyin": "Wǒ bú yào.",
-          "es": "No los quiero.",
+          "es": "No lo quiero.",
           "en": "I don't want it.",
           "origin": "open_data",
           "source": "tatoeba",
@@ -9385,7 +9385,7 @@
         {
           "zh": "我会写一点儿汉字。",
           "pinyin": "Wǒ huì xiě yìdiǎnr Hànzì.",
-          "es": "Sé escribir un poco de caracteres.",
+          "es": "Sé escribir algunos caracteres chinos.",
           "en": "I can write a few characters.",
           "origin": "ai",
           "source": "codex-editorial"
@@ -9744,7 +9744,7 @@
       "sentences": [
         {
           "zh": "我不会再见他了。",
-          "pinyin": "Wǒ búhuì zàijiàn tā le.",
+          "pinyin": "Wǒ bú huì zài jiàn tā le.",
           "es": "No volveré a verlo.",
           "en": "I won't see him anymore.",
           "origin": "open_data",
@@ -9763,7 +9763,7 @@
         },
         {
           "zh": "我不想再见到你！",
-          "pinyin": "Wǒ bù xiǎng zàijiàn dào nǐ!",
+          "pinyin": "Wǒ bù xiǎng zài jiàndào nǐ!",
           "es": "¡No quiero volver a verte!",
           "en": "Get out of my life!",
           "origin": "open_data",
@@ -9959,7 +9959,7 @@
       "sentences": [
         {
           "zh": "我想找女朋友。",
-          "pinyin": "Wǒ xiǎng zhǎo nǚpéngyǒu.",
+          "pinyin": "Wǒ xiǎng zhǎo nǚpéngyou.",
           "es": "Quiero una novia.",
           "en": "I want a girlfriend.",
           "origin": "open_data",
@@ -10249,7 +10249,7 @@
       "sentences": [
         {
           "zh": "我正在吃东西。",
-          "pinyin": "Wǒ zhèngzài chī dōngxī.",
+          "pinyin": "Wǒ zhèngzài chī dōngxi.",
           "es": "Estoy comiendo.",
           "en": "I'm eating.",
           "origin": "open_data",
@@ -10394,7 +10394,7 @@
       "sentences": [
         {
           "zh": "学中文的学生只有他们几个。",
-          "pinyin": "Xué zhōngwén de xuéshēng zhǐyǒu tāmen jǐgè.",
+          "pinyin": "Xué Zhōngwén de xuéshēng zhǐyǒu tāmen jǐgè.",
           "es": "Son los únicos estudiantes que estudian chino.",
           "en": "They are the only students who study Chinese.",
           "origin": "open_data",
@@ -10472,8 +10472,8 @@
         },
         {
           "zh": "你是中学学生吗？",
-          "pinyin": "Nǐ shì zhōngxué xuésheng ma?",
-          "es": "¿Eres un estudiante de instituto?",
+          "pinyin": "Nǐ shì zhōngxué xuéshēng ma?",
+          "es": "¿Eres estudiante de secundaria?",
           "en": "Are you a high school student?",
           "origin": "open_data",
           "source": "tatoeba",
@@ -10515,7 +10515,7 @@
         },
         {
           "zh": "他的女儿是中学生。",
-          "pinyin": "Tā de nǚ’ér shì zhōngxuéshēng.",
+          "pinyin": "Tā de nǚ'ér shì zhōngxuéshēng.",
           "es": "Su hija es estudiante de secundaria.",
           "en": "His daughter is a middle school student.",
           "origin": "ai",
@@ -10531,7 +10531,7 @@
         {
           "zh": "您住在哪里？",
           "pinyin": "Nín zhù zài nǎlǐ?",
-          "es": "¿Dónde vives?",
+          "es": "¿Dónde vive usted?",
           "en": "Where do you live?",
           "origin": "open_data",
           "source": "gushi",
@@ -10613,7 +10613,7 @@
         {
           "zh": "她不会读书写字。",
           "pinyin": "Tā bú huì dúshū xiězì.",
-          "es": "Ella no puede escribir ni leer.",
+          "es": "Ella no sabe leer ni escribir.",
           "en": "She cannot write or read.",
           "origin": "open_data",
           "source": "tatoeba",
@@ -10696,7 +10696,7 @@
         {
           "zh": "你坐飞机吧。",
           "pinyin": "Nǐ zuò fēijī ba.",
-          "es": "Coja un avión.",
+          "es": "Ve en avión.",
           "en": "Sit on the plane.",
           "origin": "open_data",
           "source": "tatoeba",

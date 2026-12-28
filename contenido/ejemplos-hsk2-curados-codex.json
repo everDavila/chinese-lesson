@@ -103,7 +103,7 @@
       "sentences": [
         {
           "zh": "她穿着白色的衣服。",
-          "pinyin": "Tā chuānzhe báisè de yīfú.",
+          "pinyin": "Tā chuānzhe báisè de yīfu.",
           "es": "Va vestida de blanco.",
           "en": "She is dressed in white.",
           "origin": "open_data",
@@ -139,7 +139,7 @@
       "sentences": [
         {
           "zh": "我们班有二十个学生。",
-          "pinyin": "Wǒmen bān yǒu èrshí ge xuésheng.",
+          "pinyin": "Wǒmen bān yǒu èrshí ge xuéshēng.",
           "es": "En nuestra clase hay veinte estudiantes.",
           "en": "There are twenty students in our class.",
           "origin": "ai",
@@ -1111,7 +1111,7 @@
         },
         {
           "zh": "我是学生，但是他不是。",
-          "pinyin": "Wǒ shì xuésheng, dànshì tā bú shì.",
+          "pinyin": "Wǒ shì xuéshēng, dànshì tā bú shì.",
           "es": "Yo soy estudiante, pero él no.",
           "en": "I am a student, but he isn't.",
           "origin": "open_data",
@@ -1755,7 +1755,7 @@
       "sentences": [
         {
           "zh": "多少年过去了。",
-          "pinyin": "Duōshǎo nián guòqù le.",
+          "pinyin": "Duōshao nián guòqù le.",
           "es": "Pasaron los años.",
           "en": "Years passed.",
           "origin": "open_data",
@@ -2427,7 +2427,7 @@
         },
         {
           "zh": "我给你介绍介绍我的朋友。",
-          "pinyin": "Wǒ gěi nǐ jièshào jièshào wǒ de péngyǒu.",
+          "pinyin": "Wǒ gěi nǐ jièshào jièshào wǒ de péngyou.",
           "es": "Déjame presentarte a mis amigos.",
           "en": "Let me introduce my friends to you.",
           "origin": "open_data",
@@ -3603,7 +3603,7 @@
         },
         {
           "zh": "门票多少钱？",
-          "pinyin": "Ménpiào duōshǎo qián?",
+          "pinyin": "Ménpiào duōshao qián?",
           "es": "¿Cuánto cuesta la entrada?",
           "en": "How much is the admission?",
           "origin": "open_data",
@@ -3690,7 +3690,7 @@
         },
         {
           "zh": "这名学生很有名。",
-          "pinyin": "Zhè míng xuésheng hěn yǒumíng.",
+          "pinyin": "Zhè míng xuéshēng hěn yǒumíng.",
           "es": "Este estudiante es muy famoso.",
           "en": "This student is very famous.",
           "origin": "ai",
@@ -4052,7 +4052,7 @@
       "sentences": [
         {
           "zh": "我喜欢跑步。",
-          "pinyin": "Wǒ xǐhuān pǎobù.",
+          "pinyin": "Wǒ xǐhuan pǎobù.",
           "es": "Me gusta correr.",
           "en": "I like to run.",
           "origin": "open_data",
@@ -5243,7 +5243,7 @@
         },
         {
           "zh": "他给了我1万日元。",
-          "pinyin": "Tā gěi le wǒ 1 wàn Rìyuán.",
+          "pinyin": "Tā gěi le wǒ yí wàn Rìyuán.",
           "es": "Él me dio 10.000 yenes.",
           "en": "He gave me 10,000 yen.",
           "origin": "open_data",
@@ -6054,7 +6054,7 @@
         },
         {
           "zh": "已经9点了。",
-          "pinyin": "Yǐjīng 9 diǎn le.",
+          "pinyin": "Yǐjīng jiǔ diǎn le.",
           "es": "Ya son las nueve.",
           "en": "It's already nine o'clock.",
           "origin": "open_data",
@@ -6080,7 +6080,7 @@
         },
         {
           "zh": "我喜欢和你一起吃早饭。",
-          "pinyin": "Wǒ xǐhuān hé nǐ yìqǐ chī zǎofàn.",
+          "pinyin": "Wǒ xǐhuan hé nǐ yìqǐ chī zǎofàn.",
           "es": "Me gusta desayunar contigo.",
           "en": "I like having breakfast with you.",
           "origin": "open_data",
