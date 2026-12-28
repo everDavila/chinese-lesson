@@ -3762,3 +3762,16 @@ Capturas: `bitacora-capturas/2026-12-28/reconoce-*.png` (antes: `2026-12-27/cort
 - **Sin migración ni variables.** Una clase ya empezada conserva su plan.
 - **Probado.** `tsc`; `eslint`; 541 unitarias (una nueva: con mucho atraso, la clase sigue cabiendo en lo que promete); `next build`; sobre ese build y `hanzi-dev`, `clase-en-inicio.mjs` y `clase-de-hoy.mjs` de 15 min. Esos recorridos no llegan a tener tanto atraso: ese caso solo lo cubren las unitarias.
 - Sin capturas: no hay cambio visual, solo cifras.
+
+## 2026-12-28 — El resumen de práctica como página de cuaderno (rama `resumen-cuaderno`)
+
+- **Qué cambia (D30, Acompañamiento).** «N de M a la primera» es el titular, con Xiaomo al lado. Cada palabra ocupa un renglón de casillas 米字格: hueca si falta reforzarla, en tinta si salió bien o se recuperó. En escritorio, el resumen va a la izquierda y la hoja a la derecha.
+- **Cambio de Ever sobre la maqueta.** Los significados siguen a la vista en las correctas. Por eso usan el mismo renglón que las de reforzar, no la escritura de corrido de la maqueta, donde no cabían.
+- **El estado no depende solo de la tinta.** Una línea explica el hueco, «Recuperada» va escrita con ✓, y «Reforzar» y «Correcta» están para el lector de pantalla. Las frases enteras (Ordenar, Oír frases) no van huecas, porque a ese tamaño no se leen: conservan su estado escrito.
+- **Qué no cambia.** Mensaje y pose de Xiaomo, «Sigue con estas palabras», enlaces, ficha al tocar, foco en el título, refuerzo y «Clase de hoy». Los cierres sin aciertos por palabra (Gramática, Estudiar, Tarjetas) y los que arman su propia lista siguen como estaban.
+- **Dónde.** `practice/practice-results.tsx` y su `.css`; `NotebookCells` admite casillas vacías al final.
+- **Probado.** `tsc`, `eslint` de lo tocado, 538 unitarias, `next build`; las pruebas de Xiaomo que llegan a los resultados, con tres comprobaciones ajustadas al diseño nuevo; `tests/scripts/resumen-cuaderno.mjs`: 8 finales a 320, 360, 390, 768, 1024 y 1280 en Chromium, y dos de ellos en WebKit. Con sesión, una tanda de «Elegir» contra `hanzi-dev`, con su alumno temporal borrado.
+- **Sin probar:** celular real, lector de pantalla y el final de «Habla» (pide micrófono).
+- Capturas: `bitacora-capturas/2026-12-28/resumen-{antes,despues}-{reforzar,reforzada,perfecta,una,diez,frases,sonidos,tonos}-{360,390,1280}-{claro,oscuro}.png` y `resumen-despues-sesion-{390,1280}-claro.png`.
+- **Revisión posterior.** En móvil la cola de Xiaomo pisaba la hoja: ahora se apoya en la línea. Repetido todo: `next build`, 48 pantallas medidas y la batería completa de Xiaomo, 80 de 82; las otras dos fallan solo en el build local, por la analítica de Vercel.
+- **Aprobado por Ever, con dos ajustes.** La línea que explica el hueco dice «Las huecas te faltan; al recuperarlas, se llenan de tinta» (en singular si es una). Y si falta por recuperar más de la mitad, Xiaomo acompaña con su pose tranquila en vez de celebrar. Repetido sobre `master` 8db2947: `tsc`, `eslint`, `next build`, 540 unitarias y 54 pantallas en Chromium. La batería completa de Xiaomo da 80 de 82 (las dos de la analítica de Vercel); tras el último cambio de pose se repitieron los finales y las pruebas de resultados. Capturas: `bitacora-capturas/2026-12-28/resumen-despues-floja-{360,390,1280}-{claro,oscuro}.png`; las demás `resumen-despues-*` se rehicieron.

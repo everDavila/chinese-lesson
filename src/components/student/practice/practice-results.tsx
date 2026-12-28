@@ -1,7 +1,9 @@
 "use client";
 
+import "./practice-results.css";
 import { Suspense, useEffect, useRef, useState } from "react";
 import { Check, ChevronRight, RotateCcw } from "lucide-react";
+import { Xiaomo } from "@/components/mascot/Xiaomo";
 import { XiaomoMoment } from "@/components/mascot/XiaomoMoment";
 import { Button, buttonVariants } from "@/components/ui/button";
 import { Link } from "@/i18n/navigation";
@@ -13,6 +15,7 @@ import { ToneText } from "../tone-text";
 import { ContinueClass, useClassFlow } from "./class-flow";
 import { MorePracticeLink } from "./more-practice-link";
 import { NextExercises } from "./next-exercises";
+import { NotebookCells } from "./notebook";
 import { PracticeActionBar, PracticeFrame, REVIEW_CARDS } from "./practice-shell";
 import { WordSheet } from "./word-sheet";
 
@@ -20,22 +23,29 @@ import { WordSheet } from "./word-sheet";
 // (título, resumen, contenido y botones fijos abajo); `PracticeResults`, el resultado de los
 // ejercicios que corrigen (cuántas a la primera, las que hay que reforzar y las correctas), y
 // `PracticeFinished`, el cierre de los que no llevan aciertos por palabra (Gramática, Estudiar).
+// Este último es una página de cuaderno (D30, 2026-12-28): en tinta lo logrado, hueco lo que falta.
 // Lo fallado no vuelve a la tanda: 10 son 10, y aquí se decide si se refuerza.
 
 /** Título de la tanda de refuerzo, en la cabecera del ejercicio. */
 export const REINFORCE_TITLE = "Palabras para reforzar";
 
-export function ResultsLayout({ title = "¡Práctica completada!", summary, detail, bar, children }: {
+export function ResultsLayout({ title = "¡Práctica completada!", summary, detail, bar, aside, calm = false, children }: {
   title?: string;
   summary: string;
   /** Línea menor bajo el resumen (cuántas se recuperaron). */
   detail?: string;
   /** Los botones fijos de abajo: uno o dos. */
   bar: React.ReactNode;
+  /** Página de cuaderno: el resumen pasa a ser el titular y esto va debajo de la hoja (en escritorio, a su izquierda). */
+  aside?: React.ReactNode;
+  /** Falta más de la mitad: en la página de cuaderno, Xiaomo acompaña tranquilo en vez de celebrar. */
+  calm?: boolean;
   children?: React.ReactNode;
 }) {
   const flow = useClassFlow();
   const heading = useRef<HTMLHeadingElement>(null);
+  // Solo se monta en el navegador, al terminar: se puede medir la ventana.
+  const [wide] = useState(() => typeof window !== "undefined" && window.matchMedia("(min-width: 1024px)").matches);
   // Se llega desde la última pregunta: se empieza a leer desde arriba, por el título.
   useEffect(() => {
     window.scrollTo({ top: 0 });
@@ -43,6 +53,30 @@ export function ResultsLayout({ title = "¡Práctica completada!", summary, deta
   }, []);
   // Dentro de «Clase de hoy» no hay resultados en medio: el cierre es uno solo.
   if (flow) return <ContinueClass />;
+  if (aside !== undefined) {
+    return (
+      <PracticeFrame>
+        <main className="fin">
+          <header className="fin-head">
+            <div>
+              {/* El título entero recibe el foco: se oye qué terminó y cómo salió. */}
+              <h1 ref={heading} tabIndex={-1}>
+                <span className="fin-over">{title}</span>{" "}
+                <span className="fin-score" data-long={summary.length > 26 || undefined}>{summary}</span>
+              </h1>
+              {detail && <p>{detail}</p>}
+            </div>
+            {calm
+              ? <div className="fin-xm" aria-hidden data-calm><Xiaomo expression="neutral" size={wide ? 208 : 128} eager /></div>
+              : <XiaomoMoment event="practice.complete" size={wide ? 208 : 128} collapse className="fin-xm" />}
+          </header>
+          <div className="fin-page">{children}</div>
+          <div className="fin-more">{aside}</div>
+        </main>
+        <PracticeActionBar className="fin-bar">{bar}</PracticeActionBar>
+      </PracticeFrame>
+    );
+  }
   return (
     <PracticeFrame>
       <main className="mx-auto flex w-full max-w-2xl flex-1 flex-col gap-6 px-4 py-6 sm:px-6 md:max-w-4xl">
@@ -97,7 +131,7 @@ export const itemsById = (lesson: Lesson): ReadonlyMap<string, LessonItem> => ne
 /**
  * El resultado de un ejercicio que corrige. Tocar una palabra abre su ficha, con la oración en
  * contexto. Tras reforzar se vuelve aquí: el resultado original no cambia, solo se dice
- * cuántas se recuperaron. Desde `md` las palabras van en dos columnas.
+ * cuántas se recuperaron, y su hanzi se llena de tinta. En escritorio, la hoja va a la derecha.
  */
 export function PracticeResults({
   rows,
@@ -144,22 +178,27 @@ export function PracticeResults({
   const sheet = [...weak, ...right].filter((r) => items.has(r.id));
   const ids = rows.map((r) => r.id);
   const cardsHref = cardsForWordsHref(ids);
-  const group = (title: string, list: readonly ResultRow[]) =>
+  // Todas las tiras miden lo mismo: las casillas de la palabra más larga, entre dos y cuatro.
+  const cols = Math.min(4, Math.max(2, ...rows.filter((r) => !r.wide).map((r) => Array.from(r.hanzi).length)));
+  const group = (title: string, list: readonly ResultRow[], hint?: string) =>
     list.length > 0 && (
-      <section className="flex flex-col">
-        <h2 className="border-b border-border pb-2 font-medium">{title} · {list.length}</h2>
-        <ul className="md:grid md:grid-cols-2 md:gap-x-10">
+      <section>
+        <h2>{title} <span>· {list.length}</span></h2>
+        {hint && <p className="fin-hint">{hint}</p>}
+        <ul>
           {list.map((r) => (
-            <li key={r.id} className="border-b border-border">
-              <Row row={r} rightLabel={rightLabel} status={pending.has(r.id) ? "pending" : missed.has(r.id) ? "recovered" : "right"} onOpen={items.has(r.id) ? () => setOpen(sheet.indexOf(r)) : undefined} />
+            <li key={r.id}>
+              <Row row={r} cols={cols} rightLabel={rightLabel} status={pending.has(r.id) ? "pending" : missed.has(r.id) ? "recovered" : "right"} onOpen={items.has(r.id) ? () => setOpen(sheet.indexOf(r)) : undefined} />
             </li>
           ))}
         </ul>
       </section>
     );
+  const hollow = weak.filter((r) => pending.has(r.id) && !r.wide).length;
   const look = { size: "lg", variant: pending.size > 0 ? "outline" : "default" } as const;
   return (
     <ResultsLayout
+      calm={pending.size > rows.length / 2}
       summary={`${right.length} de ${rows.length} ${qualifier}`}
       detail={reinforced ? `Recuperaste ${weak.length - pending.size} de ${weak.length} al reforzar.` : undefined}
       bar={
@@ -176,42 +215,52 @@ export function PracticeResults({
           )}
         </>
       }
+      aside={
+        <>
+          <Suspense fallback={null}><NextExercises words={ids} current={current} className="fin-next" exclude={cardsHref ? ["tarjeta"] : []} /></Suspense>
+          {cardsHref && <Link href={cardsHref} className={cn(buttonVariants({ variant: "ghost" }))}>{rows.length === 1 ? "Repasarla con tarjeta" : `Repasar estas ${rows.length} con tarjetas`}</Link>}
+          {more !== null && <Link href={OTHER.href} className={cn(buttonVariants({ variant: "ghost" }))}>{OTHER.label}</Link>}
+        </>
+      }
     >
       {children}
-      {group(`${nouns[1][0].toUpperCase()}${nouns[1].slice(1)} para reforzar`, weak)}
-      {group(rightTitle, right)}
-      <Suspense fallback={null}><NextExercises words={ids} current={current} className="md:text-center" exclude={cardsHref ? ["tarjeta"] : []} /></Suspense>
-      <div className="flex flex-wrap justify-center gap-x-2">
-        {cardsHref && <Link href={cardsHref} className={cn(buttonVariants({ variant: "ghost" }))}>{rows.length === 1 ? "Repasarla con tarjeta" : `Repasar estas ${rows.length} con tarjetas`}</Link>}
-        {more !== null && <Link href={OTHER.href} className={cn(buttonVariants({ variant: "ghost" }))}>{OTHER.label}</Link>}
+      <div className="fin-sheet" style={{ ["--cols" as string]: cols }}>
+        {group(`${nouns[1][0].toUpperCase()}${nouns[1].slice(1)} para reforzar`, weak, hollow === 0 ? undefined : hollow === 1 ? "La hueca te falta; al recuperarla, se llena de tinta." : "Las huecas te faltan; al recuperarlas, se llenan de tinta.")}
+        {group(rightTitle, right)}
       </div>
       <WordSheet items={sheet.flatMap((r) => items.get(r.id) ?? [])} index={open} onIndexChange={setOpen} />
     </ResultsLayout>
   );
 }
 
-function Row({ row, rightLabel, status, onOpen }: { row: ResultRow; rightLabel: string; status: "pending" | "recovered" | "right"; onOpen?: () => void }) {
-  const look = "flex h-full w-full items-center gap-3 rounded-lg py-3 text-left";
+function Row({ row, cols, rightLabel, status, onOpen }: { row: ResultRow; cols: number; rightLabel: string; status: "pending" | "recovered" | "right"; onOpen?: () => void }) {
+  const length = Array.from(row.hanzi).length;
+  // En las palabras, «Reforzar» y «Correcta» ya los dicen el título del grupo y la tinta: van para el lector de pantalla.
+  // Una frase no va hueca (a ese tamaño no se lee), así que lleva su estado escrito.
+  const shown = row.wide || status === "recovered";
   const body = (
     <>
-      {/* El recuadro crece con la palabra: dos o más hanzi van siempre en una línea. */}
-      {!row.wide && <span lang="zh-Hans" className="flex h-12 min-w-12 shrink-0 items-center justify-center rounded-lg bg-muted px-2 font-hanzi text-2xl whitespace-nowrap">{row.hanzi}</span>}
-      <span className="flex min-w-0 flex-1 flex-col wrap-break-word">
-        {row.wide && <span lang="zh-Hans" className="font-hanzi text-xl">{row.hanzi}</span>}
-        {!row.wide && row.pinyin && <ToneText pinyin={row.pinyin} colored className="text-sm font-medium" />}
-        <span className="text-sm">{displayMeaning(row.meaning)}</span>
-        {row.note && <span className="text-xs text-muted-foreground">{row.note}</span>}
-      </span>
-      {status === "pending" ? (
-        <span className="flex shrink-0 items-center gap-1 text-sm font-medium text-gold"><RotateCcw className="size-4" aria-hidden />Reforzar</span>
-      ) : (
-        <span className="flex shrink-0 items-center gap-1 text-sm text-muted-foreground"><Check className="size-4 text-rating-3" aria-hidden />{status === "recovered" ? "Recuperada" : rightLabel}</span>
+      {!row.wide && (
+        <>
+          <span lang="zh-Hans" className="sr-only">{row.hanzi}</span>
+          <span className="fin-cells" style={{ ["--n" as string]: Math.max(cols, length) }} aria-hidden><NotebookCells hanzi={row.hanzi} trail={Math.max(0, cols - length)} /></span>
+        </>
       )}
+      <span className="fin-text">
+        {row.wide && <span lang="zh-Hans" className="fin-sentence">{row.hanzi}</span>}
+        {!row.wide && row.pinyin && <ToneText pinyin={row.pinyin} colored className="fin-pinyin" />}
+        {/* El punto que separa acepciones no empieza renglón. */}
+        <span className="fin-meaning">{displayMeaning(row.meaning).replaceAll(" · ", "\u00a0· ")}</span>
+        {row.note && <span className="fin-note">{row.note}</span>}
+        <span className={shown ? "fin-state" : "sr-only"} data-status={status}>
+          {status === "pending" ? <RotateCcw aria-hidden /> : <Check aria-hidden />}
+          {status === "pending" ? "Reforzar" : status === "recovered" ? "Recuperada" : rightLabel}
+        </span>
+      </span>
       {onOpen && <ChevronRight className="size-4 shrink-0 text-muted-foreground" aria-hidden />}
     </>
   );
+  const look = cn("fin-row", status === "pending" && "fin-hollow");
   if (!onOpen) return <div className={look}>{body}</div>;
-  return (
-    <button type="button" aria-haspopup="dialog" onClick={onOpen} className={cn(look, "cursor-pointer transition-colors hover:bg-muted focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none")}>{body}</button>
-  );
+  return <button type="button" aria-haspopup="dialog" onClick={onOpen} className={look}>{body}</button>;
 }

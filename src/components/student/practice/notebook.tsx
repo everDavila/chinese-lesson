@@ -28,8 +28,8 @@ export function NotebookSheet({ done, ask, options, children }: {
   );
 }
 
-/** La palabra en casillas 米字格; con `empty`, sigue el renglón vacío a los lados. */
-export function NotebookCells({ hanzi, empty = 0 }: { hanzi: string; empty?: number }) {
+/** La palabra en casillas 米字格; con `empty`, sigue el renglón vacío a los lados, y con `trail`, solo detrás. */
+export function NotebookCells({ hanzi, empty = 0, trail = 0 }: { hanzi: string; empty?: number; trail?: number }) {
   const chars = Array.from(hanzi);
   const blank = (side: string) => Array.from({ length: empty }, (_, i) => <span key={`${side}${i}`} className="cua-cell cua-cell-empty" aria-hidden />);
   return (
@@ -37,6 +37,7 @@ export function NotebookCells({ hanzi, empty = 0 }: { hanzi: string; empty?: num
       {blank("a")}
       {chars.map((c, i) => <span key={i} className="cua-cell"><RiceLines /><span>{c}</span></span>)}
       {blank("b")}
+      {Array.from({ length: trail }, (_, i) => <span key={`t${i}`} className="cua-cell cua-cell-empty" aria-hidden><RiceLines /></span>)}
     </div>
   );
 }
