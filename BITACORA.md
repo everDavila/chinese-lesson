@@ -2978,3 +2978,10 @@ Capturas: antes `bitacora-capturas/2026-12-27/01…06-gramatica-ia-{estructura,s
 - **Decisión.** No se toca la app. Next 16.5.3 reescribe esa parte de su caché; no se probó si quita la repetición. Mirarlo cuando toque actualizar Next.
 - **Sin probar:** producción con sesión (la del alumno de prueba caducó) y celular real.
 - Script: `scripts/ver-pedidos-inicio.mjs` (`RETRASO=ms`, `DETALLE=1`). Capturas: no aplica, sin cambio visual.
+
+## 2026-12-27 — Integración de `inicio-pedidos-repetidos` a `master` (local); `mis-errores` queda fuera
+
+- **Entra** `inicio-pedidos-repetidos` (entrada anterior). Merge `273bb93`, con GO de Ever. Solo documentos y un guion: la app no cambia. Choques solo en los dos documentos. `eslint` del guion y 405 unitarias; el guion no se volvió a correr.
+- **No entra `mis-errores` (`8c33841`), por un fallo encontrado al probarla.** La palabra confundida entra siempre entre las opciones sin mirar si significa lo mismo. Con 他们 y 它们, «¿Qué significa?» muestra «ellos; los» dos veces y solo una vale; al revés, las dos palabras responden a «ellos; los». Se llega ahí desde Completar, que no filtra sus opciones por significado. Hay 16 grupos con significado idéntico en HSK 1 a 3 (哪儿/哪里, 但是/可是, 这里/这儿…). Se arregla en su rama.
+- **El resto de `mis-errores` pasó** en el ensayo: `tsc`, `eslint`, 415 unitarias, `test:db`, `next build`, su recorrido, la memoria de respuestas, la práctica sin red, «Ordenar», «Frases», «Teclear», las tandas, Xiaomo y las visuales.
+- Capturas: no aplica, la app no cambia.
