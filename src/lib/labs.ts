@@ -31,6 +31,12 @@ const REGISTRY: Lab[] = [
     history: [{ date: "2026-12-27", id: "start" }],
   },
   {
+    // Una duda sobre una palabra, respondida por DeepSeek. Brief en BRIEF-PREGUNTAR-IA.md; lógica en
+    // src/lib/word-question.ts.
+    slug: "preguntar-en-la-ficha",
+    history: [{ date: "2026-12-27", id: "start" }],
+  },
+  {
     // Separar en palabras una oración seguida. Brief en BRIEF-RECONOCE-LAS-PALABRAS.md; cortes en contenido/cortes/, lógica en src/lib/cuts.ts.
     slug: "reconoce-las-palabras",
     history: [{ date: "2026-12-27", id: "start" }, { date: "2026-12-28", id: "bloques" }],
@@ -47,9 +53,9 @@ const REGISTRY: Lab[] = [
     history: [{ date: "2026-12-27", id: "start" }],
   },
   {
-    // Oír lo que te dicen y elegir la respuesta que tiene sentido. Brief en BRIEF-RESPONDE.md; diálogos en contenido/dialogos/.
+    // Oír lo que te dicen, elegir la respuesta que tiene sentido y seguir la conversación. Brief en BRIEF-RESPONDE.md; diálogos en contenido/dialogos/.
     slug: "responde",
-    history: [{ date: "2026-12-27", id: "start" }, { date: "2026-12-27", id: "voz" }],
+    history: [{ date: "2026-12-27", id: "start" }, { date: "2026-12-27", id: "voz" }, { date: "2026-12-28", id: "conversacion" }],
   },
   {
     // Leer una historia corta y contestar tres preguntas. Brief en BRIEF-LEE-TEXTOS.md; textos en contenido/lecturas/.

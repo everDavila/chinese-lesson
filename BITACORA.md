@@ -3330,6 +3330,24 @@ Capturas: `bitacora-capturas/2026-12-28/reconoce-*.png` (antes: `2026-12-27/cort
 - **Sigue en borrador:** el chino de HSK 2 y 3 y los cortes, sin revisar por la profesora. **Sin probar:** celular real y Safari.
 - Capturas: las de las ramas; las pantallas no cambiaron al unirlas.
 
+## 2026-12-28 — «Responde» pasa a ser una conversación de dos turnos (rama `responde-conversacion`)
+
+- **Qué cambia.** Las doce preguntas sueltas de `/lab/responde` son doce conversaciones: te dicen algo, contestas, reaccionan y contestas otra vez. Se ve como un chat, y al tocar una respuesta se corrige, sin botón «Comprobar».
+- **Por qué.** Una sola frase no llegaba a ser un diálogo y varias falsas se descartaban solas. Se tomó la idea de los dos turnos de un prototipo ajeno, pero no su «Situación»: en sus 12 casos contaba la respuesta. Aquí la pista solo dice dónde y quién (HSK 1), quién (HSK 2) o nada (HSK 3).
+- **«Salir» vuelve al laboratorio.** Antes iba a Practicar y avisaba de un avance guardado que no existía.
+- **`scripts/lecturas-validar.mjs`** ahora acepta también por separado las dos lecturas de una palabra que la lista trae juntas (谁 `shéi/shuí`).
+- **Encontrado al probar.** En pantallas bajas el panel tapaba la respuesta correcta; ahora la página baja sola lo justo.
+- **Probado.** `next build`, `tsc`, `eslint`, 470 unitarias, validadores de diálogos y lecturas, y `scripts/capturas-responde.mjs` con los tres niveles enteros a 390×844, 360×740, 390×664 y 1366×768, en claro y oscuro. En 360×740 y 390×664 hay que deslizar para ver la tercera respuesta en segundos turnos de HSK 3.
+- **Sin probar:** celular real y Safari. **Sin revisar:** el chino. **Sin audio de Xiaoxiao:** los 24 textos nuevos. Sin migración, variables ni dependencias.
+- Capturas: (`bitacora-capturas/2026-12-28/`) `responde-antes-pregunta.png`, `responde-antes-corregida.png`, `responde-hsk1-390x844-{pregunta,acierto,segundo-turno,fallo,final}.png`, `responde-hsk2-390x844-pinyin.png`, `responde-hsk3-360x740-{segundo-turno,fallo}.png`, `responde-hsk3-390x664-fallo.png`, `responde-hsk2-1366x768-{segundo-turno,fallo}.png`.
+
+## 2026-12-28 — Integración de `responde-conversacion` a `master` y subida a producción
+
+- Merge `93419e8`, con GO de Ever. Choques solo en `BITACORA.md` y `TRABAJO-EN-CURSO.md`. Sin migración, variables ni dependencias.
+- **Probado sobre lo unido:** `next build`, `tsc`, `eslint`, 481 unitarias, `test:db` (297), validadores de diálogos y lecturas, Xiaomo (82; dos se comprueban en desarrollo porque el build local no tiene la analítica de Vercel), visuales (29) y los recorridos de «Responde» en los tres niveles y de «Lee un texto corto».
+- **Pendiente:** 24 textos sin audio de Xiaoxiao (otro GO) y la revisión del chino. **Sin probar:** celular real y Safari.
+- Capturas: las de la rama; las pantallas no cambiaron al unirla.
+
 ## 2026-12-27 — Piloto de «Clase de hoy» en `/lab/clase` (rama `clase-de-hoy`)
 
 - **Qué es.** El alumno dice desde qué nivel empieza y cuánto tiempo tiene (15, 30 o 60 min). Renshi arma la clase y la conduce: repaso, tanda nueva, ejercicios con esas palabras, gramática, una frase propia y, al final, lo que falló. Se puede salir y retomar el mismo día. Brief: `BRIEF-CLASE-DE-HOY.md`.
@@ -3381,7 +3399,44 @@ Capturas: `bitacora-capturas/2026-12-28/reconoce-*.png` (antes: `2026-12-27/cort
 
 - **Qué se unió.** `clase-de-hoy` ya puesta al día con `master` (gramática por temas). Choques solo en esta bitácora y en la tabla de trabajo. Debe integrarse después de `clase-de-hoy`.
 - **Probado sobre lo unido.** `tsc`; `eslint` sin errores; 501 unitarias; `next build`; `tandas-hsk3.mjs`, clase de 15 min y `mis-errores.mjs` contra `hanzi-dev`.
+
+## 2026-12-27 — Piloto de «Preguntar en la ficha» en `/lab` (rama `preguntar-ficha`)
+
+- **Qué es.** Bajo la ficha de una palabra de HSK 1 a 3, el alumno escribe su duda y DeepSeek responde en corto, con uno o dos ejemplos. El pinyin y el audio los pone la app. Solo con cuenta. La ficha real no se toca. Brief: `BRIEF-PREGUNTAR-IA.md`.
+- **Qué se guarda.** La pregunta y la respuesta, sin decir de quién son: la misma duda se responde una vez y sirve para todos. Correos, enlaces y teléfonos se rechazan antes de salir. La pantalla y `/privacidad` lo dicen. El equipo puede borrar una respuesta mala (hoy, solo en la base; no hay botón).
+- **Gasto.** Tope propio de USD 1 al día y 40 preguntas nuevas por alumno. Unos USD 0,0009 por pregunta nueva; las repetidas, nada.
+- **Sondeo** (`scripts/sondeo-preguntar.mjs`, tres pasadas; la última, 32 preguntas): todas con respuesta, las 2 trampas rechazadas, 3 s de mediana y 9,7 s de máximo. Las leyó Claude, **no un nativo**.
+- **Corregido con el sondeo:** «才 y 就» se quedaba sin respuesta porque se le acababa el espacio razonando; se inventó cómo se escribe 买; dio por mala 我离学校很近, que vale.
+- **Corregido al ver las capturas:** en oscuro no se distinguía la burbuja de la pregunta.
+- **Reportar** admite «Preguntar», con dos motivos en vez de cuatro.
+- **Migración** `20261228030000`, aplicada en `hanzi-dev` con respaldo (`supabase-dev-2026-12-28T0359.json`). Se prestaron tres archivos de otras ramas (`mazos-alumno`, `clase-de-hoy`) solo para el historial y se quitaron. **Producción, sin tocar.**
+- **Probado.** `tsc` y `eslint` sin errores; 409 unitarias; `test:db`; `next build`; recorrido con sesión, IA real y corte de red (`tests/scripts/preguntar-ficha.mjs`). El alumno temporal se borró.
+- **Sin probar:** celular real, Safari, el audio de los ejemplos (al no estar pregenerados, suenan con la voz del navegador) y la respuesta rápida de reserva, que no llegó a hacer falta.
+- Capturas: (`bitacora-capturas/2026-12-27/`, pantalla nueva: no hay «antes») `preguntar-1-caja-390.png`, `preguntar-1-caja-390-oscuro.png`, `preguntar-2-respuesta-390.png`, `preguntar-2-respuesta-390-oscuro.png`, `preguntar-3-reportar-390.png`.
+
+## 2026-12-28 — `preguntar-ficha` al día con `master`
+
+- **Qué se unió.** `master` hasta `833400f`, ya con `corregir-mi-chino`. Choques en los textos, `labs.ts`, esta bitácora y la tabla de trabajo: se conservaron los dos lados. Comparadas una por una, las claves de los tres idiomas están completas.
+- **Probado sobre lo unido.** `tsc`; `eslint` sin errores; 467 unitarias; `test:db`; `next build`; `preguntar-ficha.mjs` (IA real) y `mis-errores.mjs` contra `hanzi-dev`. Alumnos temporales borrados.
+- **Pendiente.** La migración `20261228030000` no está en producción. Sin probar: lo mismo que en la entrada del piloto.
 - Capturas: sin nuevas; la pantalla no cambia.
+
+## 2026-12-28 — `preguntar-ficha` al día con `master` `355b3a8`
+
+- **Qué se unió.** `master` ya con el resumen semanal, la gramática por temas y «Reconoce las palabras». Choques solo en los textos, `labs.ts` y esta bitácora: quedan los dos lados, comparados clave por clave en los tres idiomas.
+- **Probado sobre lo unido.** `tsc`; `eslint` sin errores; 488 unitarias; `test:db`; `next build`; `preguntar-ficha.mjs` (IA real) y `mis-errores.mjs` contra `hanzi-dev`.
+- **Pendiente.** La migración `20261228030000` no está en producción. Sin probar: lo mismo que en la entrada del piloto.
+- Capturas: sin nuevas; la pantalla no cambia.
+
+## 2026-12-28 — Integración de `clase-de-hoy`, `tandas-hsk3` y `preguntar-ficha` a `master` y subida a producción
+
+- Merges `80125ad`, `2fc530b` y `4200db2`, con GO de Ever: primero para unir en local y probar, después para subir.
+- **Choques:** los dos documentos, `labs.ts` y `messages`. El texto de privacidad sobre DeepSeek reúne lo que añadió cada rama, en los tres idiomas.
+- **Un arreglo al unir** (`bfd6c75`): las pruebas de base de Clase y Preguntar usaban los mismos ids de alumnos ficticios. Solo cambia la prueba.
+- **Migraciones en producción:** `20261228010000`, `20261228020000` y `20261228030000` las aplicó la sesión «Profesor particular», con respaldo `backups/supabase-2026-12-28T0608.json`. Comprobado leyendo: repo y producción cuadran (57). Corrige lo que dicen las entradas de esas ramas.
+- **Probado sobre las tres juntas:** `next build`, `tsc`, `eslint`, 509 unitarias, `test:db` (338), Xiaomo (82; dos se comprueban en desarrollo porque el build local no tiene la analítica de Vercel), visuales (29) y, en `hanzi-dev`, los recorridos de la clase (15 y 30 min), tandas de HSK 3, Preguntar (con DeepSeek real), «Mis errores», «Lo que te cuesta», resumen semanal, «Corregir mi chino», una sesión de «Frases» y «Teclear», y gramática.
+- **Sin probar:** clase de 60 min, celular real y Safari.
+- Capturas: las de las ramas; las pantallas no cambiaron al unirlas.
 
 ## 2026-12-28 — «Tu clase de hoy» en Inicio: prototipo (rama `clase-en-inicio`)
 

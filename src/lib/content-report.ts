@@ -13,7 +13,13 @@ export const REPORT_REASON_LABEL: Record<ReportReason, string> = {
   other: "Otro problema",
 };
 
-export const REPORT_EXERCISES = ["elegir", "completar", "oir", "pinyin", "tonos", "ordenar", "sonidos", "gramatica", "corregir"] as const;
+/** En «Preguntar» quien responde es la IA: solo hay dos cosas que reportar. */
+export const reasonOptions = (exercise: ReportExercise): { reason: ReportReason; label: string }[] =>
+  exercise === "preguntar"
+    ? [{ reason: "wrong_answer", label: "La respuesta está mal" }, { reason: "other", label: REPORT_REASON_LABEL.other }]
+    : REPORT_REASONS.map((reason) => ({ reason, label: REPORT_REASON_LABEL[reason] }));
+
+export const REPORT_EXERCISES = ["elegir", "completar", "oir", "pinyin", "tonos", "ordenar", "sonidos", "gramatica", "corregir", "preguntar"] as const;
 export type ReportExercise = (typeof REPORT_EXERCISES)[number];
 
 export const REPORT_EXERCISE_LABEL: Record<ReportExercise, string> = {
@@ -26,6 +32,7 @@ export const REPORT_EXERCISE_LABEL: Record<ReportExercise, string> = {
   sonidos: "¿Cómo se lee?",
   gramatica: "Gramática",
   corregir: "Corregir mi chino",
+  preguntar: "Preguntar en la ficha",
 };
 
 export const REPORT_LIMITS = { itemId: 80, text: 300, comment: 500 } as const;

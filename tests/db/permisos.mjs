@@ -843,3 +843,47 @@ for (const fn of [`give_example_lesson('${T2}')`, `lesson_payload('00000000-0000
   ok((await reserve(C2)) === null, "si la reserva pasaría de USD 1, nadie reserva");
   ok((await as(C2, `select grammar_ai_reserve() as r`)).rows[0].r !== undefined, "el tope de Corregir no toca el de Gramática");
 }
+
+// Preguntar en la ficha (20261228030000): caché compartido que solo escribe el servidor, techo y tope propios.
+{
+  const ok = (cond, label, extra = "") => { console.log(`${cond ? "✓" : "✗"} ${label}${extra ? " " + extra : ""}`); if (!cond) process.exitCode = 1; };
+  const Q1 = "00000000-0000-0000-0000-000000000f71";
+  const Q2 = "00000000-0000-0000-0000-000000000f72";
+  await run("alumnos de Preguntar", `insert into auth.users (id, email) values ('${Q1}', 'q1@x'), ('${Q2}', 'q2@x');`);
+  const KEY = "a".repeat(64);
+  const spend = async () => (await db.query(`select committed_usd::float8 as c, usd::float8 as u, calls from word_question_spend`)).rows[0];
+  const reserve = async (who) => (await as(who, `select word_question_reserve()::text as r`)).rows[0].r;
+  const settle = (who, token, day) => as(who, `select word_question_settle(${token}, '${day}', 800, 200, 0.0006, '${KEY}', 108, '¿了 es el pasado?', '{"text":"No.","examples":[],"sure":true}'::jsonb, 'x')`);
+  for (const fn of ["word_question_reserve()", `word_question_lookup('${KEY}')`]) {
+    try { await asAnon(`select ${fn}`); ok(false, `anon NO debía llamar a ${fn}`); } catch { ok(true, `anon NO llama a ${fn.split("(")[0]}`); }
+  }
+  let n = 0;
+  for (let i = 0; i < 41; i++) if (await reserve(Q1)) n++;
+  ok(n === 40, "Preguntar deja 40 preguntas nuevas al día por alumno", `(${n})`);
+  const day = await reserve(Q2);
+  ok(typeof day === "string" && Math.abs((await spend()).c - 41 * 0.00476) < 1e-6, "Preguntar: cada reserva aparta el peor caso, y la rechazada nada");
+  for (const [name, t] of [["falso", "'falso'"], ["vacío", "null"]]) {
+    try { await settle(Q1, t, day); ok(false, `settle de Preguntar con token ${name} debía fallar`); }
+    catch (e) { ok(/no autorizado/.test(e.message), `un alumno NO guarda respuestas con el token ${name}`); }
+  }
+  await expectFail("un alumno NO escribe en el caché", Q1, `insert into word_question_answers (key, source_order, question, answer) values ('${KEY}', 1, 'x', '{}') returning key`);
+  await run("una respuesta en el caché", `insert into word_question_answers (key, source_order, question, answer) values ('${"b".repeat(64)}', 1, 'x', '{"text":"sí"}');`);
+  ok((await as(Q2, `select word_question_lookup('${"b".repeat(64)}') as r`)).rows[0].r?.text === "sí", "un alumno recibe la respuesta guardada si sabe la huella");
+  await expectFail("un alumno NO lista las preguntas de otros", Q1, `select key from word_question_answers`);
+  await expectFail("un alumno NO borra respuestas", Q1, `delete from word_question_answers returning key`);
+  await expectFail("un alumno NO lee el gasto de Preguntar", Q1, `select day from word_question_spend`);
+  await expectFail("un alumno NO se borra la cuenta de Preguntar", Q1, `delete from word_question_usage returning day`);
+  await expectOk("la docente borra una respuesta mala", T1, `delete from word_question_answers returning key`);
+  const secret = process.env.GRAMMAR_AI_SECRET;
+  if (secret) {
+    const before = await spend();
+    await settle(Q2, `'${secret.replace(/'/g, "''")}'`, day);
+    const after = await spend();
+    ok(Math.abs(before.c - after.c - (0.00476 - 0.0006)) < 1e-6 && Math.abs(after.u - 0.0006) < 1e-6, "Preguntar: con el token, la reserva se cambia por el gasto real");
+    ok((await as(Q1, `select word_question_lookup('${KEY}') as r`)).rows[0].r?.text === "No.", "y la respuesta queda para todos");
+  } else console.log("· Sin GRAMMAR_AI_SECRET: no se prueba guardar la respuesta");
+  await db.exec(`update word_question_spend set committed_usd = 0.996`);
+  ok((await reserve(Q2)) === null, "Preguntar: si la reserva pasaría de USD 1, nadie reserva");
+  await as(Q1, `insert into content_reports (exercise, item_id, question, expected, correct, reason) values ('preguntar', '108', '了 · ¿es el pasado?', 'No.', false, 'wrong_answer')`);
+  ok((await db.query(`select 1 from content_reports where exercise = 'preguntar'`)).rows.length === 1, "Preguntar admite reportes");
+}
