@@ -79,7 +79,7 @@ async function run(level, width, height, scheme) {
     }
     await page.getByRole("button", { name: "Comprobar" }).click();
     const review = page.getByRole("group", { name: "Corrección" });
-    await review.getByText(wrong ? /^Todavía no/ : n === 1 || n === 4 ? /^Casi/ : "¡Muy bien!").waitFor();
+    await review.getByText(wrong ? /^No era así/ : n === 1 || n === 4 ? /^Casi/ : "¡Muy bien!").waitFor();
     check(JSON.stringify((await places()).map((p) => p[0])) === JSON.stringify(start.map((p) => p[0])), `${tag} ${zh}: corregir mueve los caracteres`);
     const text = await review.innerText();
     if (n === 1 || n === 4) check(text.includes("Falta separar") && (await review.locator("[data-wrong]").count()) >= 2, `${tag}: no explica el fallo`);

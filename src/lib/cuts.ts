@@ -70,6 +70,15 @@ export type CutResult = {
   accepted: string[];
 };
 
+/** El título de la corrección dice qué pasó. Con «wrong» hay dos fallos o más: si son de un solo tipo, siempre es plural. */
+export function cutTitle({ grade, missed, extra }: Pick<CutResult, "grade" | "missed" | "extra">): string {
+  if (grade === "right") return "¡Muy bien!";
+  if (grade === "partial") return "Casi: un solo fallo";
+  if (!extra.length) return `Te faltaron ${missed.length} separaciones`;
+  if (!missed.length) return `Separaste ${extra.length} de más`;
+  return "No era así";
+}
+
 /** `words`: las palabras como se muestran al corregir, sin los signos. */
 export function checkCuts(cuts: string, marked: ReadonlySet<number>, words: readonly string[] = []): CutResult {
   const { chars, gaps } = parseCuts(cuts);
