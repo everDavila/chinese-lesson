@@ -729,9 +729,9 @@ test.describe("Piloto · ejercicios objetivos", () => {
         // La correcta lleva ✓ y, en Oír, su significado; si fallaste, la tuya dice qué es.
         const correct = options(page).filter({ hasText: "(la correcta)" });
         await expect(correct).toHaveCount(1);
-        if (id === "oir") await expect(correct).toContainText("«");
+        if (id === "oir") await expect(correct.locator(".oir-main")).toHaveText(/\S/);
         const mine = options(page).filter({ hasText: "(tu respuesta, incorrecta)" });
-        if (await mine.count()) await expect(mine).toContainText("es «");
+        if (await mine.count()) await (id === "oir" ? expect(mine.locator(".oir-main")).toHaveText(/\S/) : expect(mine).toContainText("es «"));
       }
       await expect(panel(page).locator('[lang="zh-Hans"]')).toHaveCount(0);
       // Solo «Siguiente» y la bandera de «Reportar».

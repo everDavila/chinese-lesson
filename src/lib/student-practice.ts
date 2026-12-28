@@ -4,6 +4,8 @@ import type { Skill } from "@/actions/student";
 import { allPages } from "./in-chunks";
 import { resolveThemeIcon, type ThemeIconName } from "./theme-icons.ts";
 import { difficultyOf, isFrequencyCollection, isRadicalCollection, parseAmount, parseSource, pickForPractice, pickNew, pickSeen, progressOf, themeGroup, type Difficulty, type PickState, type SourceProgress, type ThemeGroup } from "./practice-pick";
+import type { Lesson } from "./lesson-types";
+import { listenCards, soundAlikes, type ListenCard } from "./listening";
 import { memo } from "./memo";
 import { inStudyOrder, isReordered } from "./study-order";
 import { createClient } from "./supabase/server";
@@ -152,6 +154,26 @@ export async function getSeenWords(): Promise<Set<string>> {
     (from, to) => supabase.from("student_word_state").select("senses(words(hanzi))").order("sense_id").order("skill").range(from, to) as unknown as PromiseLike<{ data: Row[] | null; error: unknown }>,
   );
   return new Set(rows.flatMap((r) => r.senses?.words?.hanzi ?? []));
+}
+
+/**
+ * Las palabras ya vistas que suenan como las de esta lección, para las opciones de «Escuchar». Solo
+ * viajan esas pocas, no todo lo visto. Si la consulta falla, la práctica sigue con las de la tanda.
+ */
+export async function getSoundAlikes(lesson: Lesson, rng: () => number): Promise<ListenCard[]> {
+  try {
+    const supabase = await createClient();
+    type Row = { sense_id: string; senses: { pinyin: string | null; meaning_es: string | null; words: { hanzi: string } | null } | null };
+    const rows = await allPages<Row>(
+      (from, to) => supabase.from("student_word_state").select("sense_id, senses(pinyin, meaning_es, words(hanzi))").order("sense_id").order("skill").range(from, to) as unknown as PromiseLike<{ data: Row[] | null; error: unknown }>,
+    );
+    // Una fila por destreza: cada sentido cuenta una vez.
+    const seen = new Map(rows.flatMap((r) => (r.senses?.words ? [[r.sense_id, { id: r.sense_id, hanzi: r.senses.words.hanzi, pinyin: r.senses.pinyin ?? "", meaning: r.senses.meaning_es ?? "" }] as const] : [])));
+    return soundAlikes(listenCards(lesson), [...seen.values()], rng);
+  } catch (error) {
+    console.error("Escuchar, palabras parecidas:", error instanceof Error ? error.message : "error de la base");
+    return [];
+  }
 }
 
 export type PracticePlan = { title: string; senseIds: string[]; /** La fuente no tiene palabras nuevas ni por repasar. */ done: boolean };

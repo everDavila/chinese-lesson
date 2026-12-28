@@ -37,7 +37,7 @@ import { getEntries, getSyllables } from "@/lib/practice-sentences-data";
 import { buildQuestionsFor as buildTypeQuestions } from "@/lib/type-word";
 import { DEFAULT_AMOUNT, PRACTICE_AMOUNTS, parseAmount, parseExercise, parseExerciseId, parseWordIds, skillOf, type SourceProgress, type ThemeGroup } from "@/lib/practice-pick";
 import { getBookmarkIds, getLevelProgress, getSentenceBookmarkIds } from "@/lib/student-progress";
-import { getSeenWords, getBlockProgress, listFrequencyBlocks, listRadicalBlocks, getLexicon, listThemesWithProgress, planPractice } from "@/lib/student-practice";
+import { getSeenWords, getSoundAlikes, getBlockProgress, listFrequencyBlocks, listRadicalBlocks, getLexicon, listThemesWithProgress, planPractice } from "@/lib/student-practice";
 import { getDueWords, getStudentStats } from "@/lib/student-stats";
 import { PracticeSkeleton } from "@/components/student/practice-skeleton";
 import { MistakesPractice } from "@/components/student/mistakes-practice";
@@ -212,6 +212,8 @@ async function Practice({
   // Semilla por visita: la misma práctica no pone la correcta siempre en el mismo sitio.
   // Sale del servidor para que el render y la hidratación barajen igual.
   const seed = randomInt(2 ** 30);
+  // «Escuchar» completa sus opciones con palabras ya vistas que suenan parecido.
+  const soundAlikes = exercise === "listen" ? await getSoundAlikes(lesson, seededRng(seed)) : [];
   // «Frases» y «Teclear» se arman aquí: necesitan el catálogo para partir las frases y las de otros niveles para las opciones.
   const wordSentences = exercise === "sentences" || exercise === "type" ? entriesOfLesson(lesson, await getLexicon()) : [];
   return shell(
@@ -234,7 +236,7 @@ async function Practice({
     ) : exercise === "fill" ? (
       <ClozeGame key={key} seed={seed} lesson={lesson} signedIn />
     ) : exercise === "listen" ? (
-      <ListeningGame key={key} seed={seed} lesson={lesson} signedIn />
+      <ListeningGame key={key} seed={seed} lesson={lesson} signedIn others={soundAlikes} />
     ) : exercise === "tones" ? (
       <TonePractice key={key} lesson={lesson} signedIn />
     ) : exercise === "card" ? (

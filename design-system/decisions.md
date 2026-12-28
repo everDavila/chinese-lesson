@@ -22,8 +22,9 @@ estándar. El origen de D01 a D07 es la sección 6.4 de [RENSHI-DESIGN-AUDIT.md]
 | D23 | **Paper & Ink** es la dirección artística de Renshi. Aprobada como dirección, no cada detalle | 2026-12-28 | «Elegir», en producción; las demás, una por una |
 | D28 | **La cuadrícula editorial no se exige a todo Practicar.** Se valida en reconocimiento, donde sea pedagógicamente adecuada. Diálogos, escritura, escucha y otros pueden tener composición propia, con los fundamentos de Paper & Ink | 2026-12-28 | Regla de revisión, en [quality-gate.md](quality-gate.md) |
 | D29 | **«Estructura de la frase» es un texto anotado** (Concentración): hanzi en tinta y grandes; la línea bajo cada palabra lleva el color de su clase (`--grammar-*`) y donde se corta termina el grupo; la nota señala la palabra elegida; «Recuerda» sin recuadro, con lo que cambia subrayado | 2026-12-28 | En producción. Prototipo: `design/practicar/estructura-frase/prototipo.html` |
-| D30 | **Resumen de práctica como página de cuaderno** (Acompañamiento): en tinta lo logrado, hueco lo que falta reforzar. Los significados siguen a la vista, también en las correctas. Si falta por recuperar más de la mitad, Xiaomo acompaña con su pose tranquila en vez de celebrar | 2026-12-28 | Programada y aprobada en pantalla; rama `resumen-cuaderno`. Maqueta: `design/niveles/acompanamiento.html` |
+| D30 | **Resumen de práctica como página de cuaderno** (Acompañamiento): en tinta lo logrado, hueco lo que falta reforzar. Los significados siguen a la vista, también en las correctas. Si falta por recuperar más de la mitad, Xiaomo acompaña con su pose tranquila en vez de celebrar | 2026-12-28 | En producción. Maqueta: `design/niveles/acompanamiento.html` |
 | D31 | **«La última puerta»:** al fallar, el juego espera a que el alumno toque «Siguiente»; la escena es de noche también en el tema claro | 2026-12-28 | En producción. Lo demás de `design/niveles/inmersion.html` sigue sin aprobar |
+| D32 | **«Escuchar» compara sonidos** (Concentración: el alumno decide solo con el oído). Las opciones suenan parecido a la respuesta y salen de la tanda o de palabras que ya vio. Antes de responder, un botón redondo sobre cinco cuerdas que vibran al sonar. Al fallar, «Sonó» y «Elegiste» frente a frente: en tinta lo que cambia, en gris lo que comparten, y la frase de abajo dice qué cambia | 2026-12-28 | Programada; rama `escuchar-parecidas`. Prototipo: `design/practicar/escuchar/prototipo.html` |
 
 **Dirección preferida, no aprobación de detalle:** Paper & Ink para Practicar (retícula contigua, líneas finas, serif y
 hanzi protagonista). A Ever le gusta su personalidad; qué otros ejercicios la adoptan se decide uno por uno.
@@ -46,6 +47,7 @@ hanzi protagonista). A Ever le gusta su personalidad; qué otros ejercicios la a
 | D25 | Cierre común de los ejercicios | Un solo final, que distinga evaluación objetiva de autoevaluación. Con 10 palabras y 6 aciertos, 4 para reforzar; los reintentos no suman errores |
 | D26 | «Mis errores» por habilidad y tipo de ejercicio | Ampliar lo que ya existe en Practicar. Una palabra difícil, una respuesta oral dudosa o un reporte no cuentan solos como error |
 | D27 | Controles de audio, pinyin y reporte | Un mismo lenguaje y tamaño en todos los ejercicios (con D04) |
+| D33 | Tonos en «Escuchar» | Por ahora no salen parejas que solo cambian de tono (买 / 卖), ni curvas de tono. Preguntar a la profesora desde qué nivel convienen las parejas y si las curvas están bien dibujadas. «Mis errores» sí puede enfrentar dos palabras que solo cambian de tono, si el alumno ya las confundió |
 
 ## Antes de migrar
 
