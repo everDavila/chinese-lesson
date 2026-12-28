@@ -3826,3 +3826,16 @@ Capturas: `bitacora-capturas/2026-12-28/reconoce-*.png` (antes: `2026-12-27/cort
 - **Comprobado:** son los mismos 30 puntos y 360 ejercicios; cambian 68 y ninguno cambia de estado: siguen en borrador.
 - **Probado:** GitHub en verde, validador, `next build`, `tsc`, `eslint`, 551 unitarias, `validate:content`, los tres recorridos de gramática y Xiaomo (80 de 82; las otras dos son las de la analítica de Vercel en el build local).
 - **Sin probar:** celular real y la revisión del chino por una persona.
+
+## 2026-12-28 — «Escuchar»: opciones que suenan parecido (rama `escuchar-parecidas`)
+
+- **Por qué.** Las opciones salían al azar de la tanda: en las 1000 palabras de HSK 1 a 3, solo 9, 15 y 9 de cada 100 preguntas tenían una que sonara parecido. Se acertaba sin afinar el oído.
+- **Qué cambia (D32, Concentración), con GO de Ever.** Las dos opciones falsas se sortean entre las que más se parecen a la respuesta, de la tanda y de las palabras que el alumno ya vio. Ahora 83, 93 y 95 de cada 100 preguntas tienen al menos una. En las tres primeras tandas de HSK 1 son unas 40, porque hay pocas palabras vistas.
+- **Pantalla nueva.** Botón redondo sobre cinco cuerdas que vibran al sonar y tres renglones. Al fallar, «Sonó» y «Elegiste» quedan frente a frente, se pueden oír, y va en tinta solo lo que cambia. La frase lo dice: «Cambia el comienzo: s- y sh-.»
+- **Qué queda fuera.** Dos palabras que suenan igual nunca salen juntas. Tampoco parejas que solo cambian de tono ni curvas de tono: esperan a la profesora (D33). «Mis errores» sigue enfrentando las que el alumno ya confundió.
+- **Dónde.** `src/lib/sound-likeness.ts` (parecido y frase), `src/lib/listening.ts` (opciones), `getSoundAlikes` en `student-practice.ts` (palabras vistas; si la consulta falla, se usan solo las de la tanda) y `listening-game.tsx` con su `.css`. Banco: `/lab/xiaomo/pilot?p=oir-parecidas`.
+- **Probado.** `tsc`, `eslint`, 558 unitarias, `test:db`, `next build`. `escuchar-parecidas.mjs`: 108 respuestas en Chromium y 108 en WebKit, de 320 a 1280 px, sin que las opciones se muevan al corregir. Contra `hanzi-dev`, con alumnos temporales borrados: `escuchar-con-sesion.mjs`, «Mis errores» y «Clase de hoy». Xiaomo, 80 de 82; las otras dos son las de la analítica de Vercel en el build local.
+- **Visto en la prueba.** `clase-de-hoy.mjs` falla en «el alumno no puede cambiar el plan», y no es por esta rama: `hanzi-dev` ya tiene la migración `20261228080000_comprobar.sql` de `semana-en-inicio`, que da ese permiso a propósito. Esa prueba hay que ajustarla al integrar esa migración.
+- **Catálogos del Design System.** Cargan las letras que ya nombraban.
+- **Sin probar:** celular real, lector de pantalla y oír los audios con atención a cada pareja.
+- Capturas: `bitacora-capturas/2026-12-28/escuchar-antes-{inicial,fallo}-{390,1280}-{claro,oscuro}.png` y `escuchar-despues-{inicial,fallo,fallo-corto,fallo-largo,acierto}-{360,390,1280}-{claro,oscuro}.png`.

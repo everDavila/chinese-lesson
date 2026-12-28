@@ -64,3 +64,26 @@ export function benchLongLesson(): Lesson {
   }));
   return { title: "Palabras largas", items, componentMeanings: {} };
 }
+
+/** `?p=oir-parecidas`: palabras de «Escuchar» con otras ya vistas que suenan parecido, y los casos que estiran la pantalla. */
+const BENCH_LISTEN: readonly (readonly [hanzi: string, pinyin: string, es: string, zh: string, py: string, tr: string])[] = [
+  ["词典", "cídiǎn", "diccionario", "我有词典。", "Wǒ yǒu cídiǎn.", "Tengo un diccionario."],
+  ["四", "sì", "cuatro", "今天是星期四。", "Jīntiān shì xīngqīsì.", "Hoy es jueves."],
+  ["报纸", "bàozhǐ", "periódico", "她买了报纸。", "Tā mǎi le bàozhǐ.", "Ella compró el periódico."],
+  ["信", "xìn", "carta; creer; confiar", "你有一封信。", "Nǐ yǒu yì fēng xìn.", "Tienes una carta."],
+  ["见面", "jiànmiàn", "reunirse con alguien (cara a cara); encuentro", "我们可以在二月二十八日三时左右见面吗？", "Wǒmen kěyǐ zài Èryuè èrshíbā rì sān shí zuǒyòu jiànmiàn ma?", "¿Podemos vernos el 28 de febrero alrededor de las tres?"],
+  ["不好意思", "bù hǎoyìsi", "disculpa (por algo leve); sentir vergüenza", "不好意思，我要走了。", "Bù hǎoyìsi, wǒ yào zǒu le.", "Disculpa, me tengo que ir."],
+];
+export const BENCH_ALIKES = ([
+  ["字典", "zìdiǎn", "diccionario de caracteres chinos"], ["是", "shì", "es; ser; sí"], ["岁", "suì", "año de edad"], ["包子", "bāozi", "panecillo al vapor relleno"],
+  ["姓", "xìng", "apellido; apellidarse"], ["前面", "qiánmiàn", "adelante; delante de"], ["上面", "shàngmiàn", "arriba; encima"], ["没意思", "méi yìsi", "aburrido; sin interés"], ["不客气", "bú kèqi", "de nada, no hay de qué"],
+] as const).map(([hanzi, pinyin, meaning]) => ({ id: `parecida:${hanzi}`, hanzi, pinyin, meaning }));
+
+export function benchListenLesson(): Lesson {
+  const items: LessonItem[] = BENCH_LISTEN.map(([hanzi, pinyin, es, zh, py, tr]) => ({
+    word: { hanzi, hsk: 2, senses: [{ pinyin, category: "ejemplo", meaning: { es, en: es }, sentences: [{ zh, pinyin: py, es: tr, en: tr }] }] },
+    senseIndex: 0,
+    characters: [],
+  }));
+  return { title: "Escuchar", items, componentMeanings: {} };
+}

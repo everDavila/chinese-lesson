@@ -2,6 +2,10 @@
 
 Una entrada por cada cambio aprobado por Ever: qué cambió, su ID en decisions.md y qué catálogos se tocaron.
 
+## 2026-12-28 · «Escuchar» compara sonidos
+- Aprobada D32; D33 (parejas de solo tono y curvas de tono) espera a la profesora.
+- learning-patterns suma el caso «Escuchar». Catálogos: cargan las letras de Google que ya nombraban; antes se veían con las del equipo.
+
 ## 2026-12-28 · Frase anotada, resumen y fallo en el juego
 - Aprobadas D29 («Estructura de la frase», programada), D30 (resumen con tinta y hueco) y D31 (el fallo espera y la escena es de noche en «La última puerta»).
 - Catálogos: «Practicar» menciona el texto anotado.
