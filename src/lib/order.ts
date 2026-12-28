@@ -1,3 +1,4 @@
+import type { Lesson } from "./lesson-types.ts";
 import { shuffled } from "./pairing.ts";
 import { splitPinyin } from "./pinyin.ts";
 
@@ -134,6 +135,17 @@ export const usable = (tiles: readonly OrderTile[]) => tiles.length >= MIN_TILES
 
 export type OrderCard = { id: string; hanzi: string; pinyin: string; meaning: string; sentences: readonly (OrderSentence & { master?: boolean })[] };
 export type OrderItem = OrderQuestion & { id: string; hanzi: string; pinyin: string; meaning: string };
+
+/** Las piezas de «Ordenar» para una práctica: una frase por palabra. */
+export const orderItemsOf = (lesson: Pick<Lesson, "items">, lexicon: ReadonlySet<string>, adjusts: OrderAdjusts = {}): OrderItem[] =>
+  buildQuestions(
+    lesson.items.map((it, i) => {
+      const sense = it.word.senses[it.senseIndex];
+      return { id: it.senseId ?? `n${i}`, hanzi: it.word.hanzi, pinyin: sense?.pinyin ?? "", meaning: sense?.meaning.es ?? "", sentences: sense?.sentences ?? [] };
+    }),
+    lexicon,
+    adjusts,
+  );
 
 /**
  * Una pregunta por palabra: su frase maestra si sirve, si no la primera que se deje

@@ -773,6 +773,45 @@ for (const fn of [`give_example_lesson('${T2}')`, `lesson_payload('00000000-0000
   ok(home.words_practiced === 0 && home.words_known === 0 && home.hard_count === 0, "la memoria no mueve las cifras del inicio");
 }
 
+// Clase de hoy (20261228010000): cada quien la suya, sin tocar el plan, y una abierta por día.
+{
+  const ok = (cond, label) => { console.log(`${cond ? "✓" : "✗"} ${label}`); if (!cond) process.exitCode = 1; };
+  const K1 = "00000000-0000-0000-0000-000000000d71";
+  const K2 = "00000000-0000-0000-0000-000000000d72";
+  await run("alumnos de la clase", `insert into auth.users (id, email) values ('${K1}', 'k1@x'), ('${K2}', 'k2@x');`);
+  // Arriba se dieron todos los permisos sobre todas las tablas: aquí mandan los de la migración, tal como están escritos.
+  const migration = readFileSync(new URL("../../supabase/migrations/20261228010000_clase_de_hoy.sql", import.meta.url), "utf8");
+  await db.exec(migration.match(/^(?:revoke|grant) .*on student_classes .*;$/gm).join("\n"));
+  const open = `insert into student_classes (minutes, plan) values (30, '{"version": 1}') returning id`;
+  const id = (await as(K1, open)).rows[0].id;
+  ok(Boolean(id), "el alumno empieza su clase (student_id y día los pone la base)");
+  await expectFail("NO una segunda abierta el mismo día", K1, open);
+  await expectFail("NO de 45 minutos", K2, `insert into student_classes (minutes, plan) values (45, '{}') returning id`);
+  await expectFail("NO a nombre de otro", K2, `insert into student_classes (student_id, minutes, plan) values ('${K1}', 30, '{}') returning id`);
+  await expectFail("NO elige el día", K2, `insert into student_classes (day, minutes, plan) values ('2020-01-01', 30, '{}') returning id`);
+  await expectFail("NO guarda un plan enorme", K2, `insert into student_classes (minutes, plan) values (30, jsonb_build_object('x', repeat('a', 50000))) returning id`);
+  await expectOk("avanza su clase", K1, `update student_classes set block = 1, active_ms = 5000 where id = '${id}' returning id`);
+  await expectFail("NO cambia el plan", K1, `update student_classes set plan = '{}' where id = '${id}' returning id`);
+  await expectFail("NO borra la clase", K1, `delete from student_classes where id = '${id}' returning id`);
+  await expectFail("otro alumno NO la ve", K2, `select id from student_classes`);
+  await expectFail("otro alumno NO la avanza", K2, `update student_classes set block = 2 where id = '${id}' returning id`);
+  await expectFail("la docente NO la ve", T1, `select id from student_classes`);
+  const answer = `insert into student_answers (exercise, sense_id, hit, class_id) values ('escuchar', '${S}', true, '${id}') returning id`;
+  await expectOk("la respuesta guarda en qué clase se dio", K1, answer);
+  await expectFail("NO en la clase de otro", K2, answer);
+  await expectOk("guarda su nivel de partida", K1, `insert into student_settings (student_id, start_level) values ('${K1}', 2) returning student_id`);
+  await expectFail("NO un nivel que no existe", K1, `update student_settings set start_level = 4 where student_id = '${K1}' returning student_id`);
+  await expectOk("terminada la primera, abre otra", K1, `update student_classes set finished_at = now() where id = '${id}' returning id`);
+  await expectOk("segunda clase del día", K1, open);
+  for (let i = 0; i < 8; i++) {
+    await as(K1, `update student_classes set finished_at = now() where finished_at is null`);
+    await as(K1, open);
+  }
+  await as(K1, `update student_classes set finished_at = now() where finished_at is null`);
+  await expectFail("la undécima clase del día: rechazada", K1, open);
+  await expectOk("el tope es de cada alumno", K2, open);
+}
+
 // Corregir mi chino (20261227050000): techo y tope propios; liberar gasto exige el token del servidor.
 {
   const ok = (cond, label, extra = "") => { console.log(`${cond ? "✓" : "✗"} ${label}${extra ? " " + extra : ""}`); if (!cond) process.exitCode = 1; };
@@ -803,4 +842,48 @@ for (const fn of [`give_example_lesson('${T2}')`, `lesson_payload('00000000-0000
   await db.exec(`update correction_ai_spend set committed_usd = 0.996`);
   ok((await reserve(C2)) === null, "si la reserva pasaría de USD 1, nadie reserva");
   ok((await as(C2, `select grammar_ai_reserve() as r`)).rows[0].r !== undefined, "el tope de Corregir no toca el de Gramática");
+}
+
+// Preguntar en la ficha (20261228030000): caché compartido que solo escribe el servidor, techo y tope propios.
+{
+  const ok = (cond, label, extra = "") => { console.log(`${cond ? "✓" : "✗"} ${label}${extra ? " " + extra : ""}`); if (!cond) process.exitCode = 1; };
+  const Q1 = "00000000-0000-0000-0000-000000000f71";
+  const Q2 = "00000000-0000-0000-0000-000000000f72";
+  await run("alumnos de Preguntar", `insert into auth.users (id, email) values ('${Q1}', 'q1@x'), ('${Q2}', 'q2@x');`);
+  const KEY = "a".repeat(64);
+  const spend = async () => (await db.query(`select committed_usd::float8 as c, usd::float8 as u, calls from word_question_spend`)).rows[0];
+  const reserve = async (who) => (await as(who, `select word_question_reserve()::text as r`)).rows[0].r;
+  const settle = (who, token, day) => as(who, `select word_question_settle(${token}, '${day}', 800, 200, 0.0006, '${KEY}', 108, '¿了 es el pasado?', '{"text":"No.","examples":[],"sure":true}'::jsonb, 'x')`);
+  for (const fn of ["word_question_reserve()", `word_question_lookup('${KEY}')`]) {
+    try { await asAnon(`select ${fn}`); ok(false, `anon NO debía llamar a ${fn}`); } catch { ok(true, `anon NO llama a ${fn.split("(")[0]}`); }
+  }
+  let n = 0;
+  for (let i = 0; i < 41; i++) if (await reserve(Q1)) n++;
+  ok(n === 40, "Preguntar deja 40 preguntas nuevas al día por alumno", `(${n})`);
+  const day = await reserve(Q2);
+  ok(typeof day === "string" && Math.abs((await spend()).c - 41 * 0.00476) < 1e-6, "Preguntar: cada reserva aparta el peor caso, y la rechazada nada");
+  for (const [name, t] of [["falso", "'falso'"], ["vacío", "null"]]) {
+    try { await settle(Q1, t, day); ok(false, `settle de Preguntar con token ${name} debía fallar`); }
+    catch (e) { ok(/no autorizado/.test(e.message), `un alumno NO guarda respuestas con el token ${name}`); }
+  }
+  await expectFail("un alumno NO escribe en el caché", Q1, `insert into word_question_answers (key, source_order, question, answer) values ('${KEY}', 1, 'x', '{}') returning key`);
+  await run("una respuesta en el caché", `insert into word_question_answers (key, source_order, question, answer) values ('${"b".repeat(64)}', 1, 'x', '{"text":"sí"}');`);
+  ok((await as(Q2, `select word_question_lookup('${"b".repeat(64)}') as r`)).rows[0].r?.text === "sí", "un alumno recibe la respuesta guardada si sabe la huella");
+  await expectFail("un alumno NO lista las preguntas de otros", Q1, `select key from word_question_answers`);
+  await expectFail("un alumno NO borra respuestas", Q1, `delete from word_question_answers returning key`);
+  await expectFail("un alumno NO lee el gasto de Preguntar", Q1, `select day from word_question_spend`);
+  await expectFail("un alumno NO se borra la cuenta de Preguntar", Q1, `delete from word_question_usage returning day`);
+  await expectOk("la docente borra una respuesta mala", T1, `delete from word_question_answers returning key`);
+  const secret = process.env.GRAMMAR_AI_SECRET;
+  if (secret) {
+    const before = await spend();
+    await settle(Q2, `'${secret.replace(/'/g, "''")}'`, day);
+    const after = await spend();
+    ok(Math.abs(before.c - after.c - (0.00476 - 0.0006)) < 1e-6 && Math.abs(after.u - 0.0006) < 1e-6, "Preguntar: con el token, la reserva se cambia por el gasto real");
+    ok((await as(Q1, `select word_question_lookup('${KEY}') as r`)).rows[0].r?.text === "No.", "y la respuesta queda para todos");
+  } else console.log("· Sin GRAMMAR_AI_SECRET: no se prueba guardar la respuesta");
+  await db.exec(`update word_question_spend set committed_usd = 0.996`);
+  ok((await reserve(Q2)) === null, "Preguntar: si la reserva pasaría de USD 1, nadie reserva");
+  await as(Q1, `insert into content_reports (exercise, item_id, question, expected, correct, reason) values ('preguntar', '108', '了 · ¿es el pasado?', 'No.', false, 'wrong_answer')`);
+  ok((await db.query(`select 1 from content_reports where exercise = 'preguntar'`)).rows.length === 1, "Preguntar admite reportes");
 }

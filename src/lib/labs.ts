@@ -25,6 +25,29 @@ export type Lab = {
 // Textos en messages/*.json → Lab.items.<slug>.{title,summary,history}.
 const REGISTRY: Lab[] = [
   {
+    // Las tareas y el reloj del HSK 3 nuevo, a la mitad. Brief en BRIEF-SIMULACRO.md; preguntas en contenido/simulacro/piloto.json, lógica en src/lib/mock-exam.ts.
+    slug: "simulacro",
+    history: [{ date: "2026-12-28", id: "start" }],
+  },
+  {
+    // Escalera de HSK 1 a 3 con palabras (leer y escuchar), sin IA; guarda el nivel de partida de «Clase de hoy».
+    // Brief en BRIEF-PRUEBA-DE-NIVEL.md; lógica en src/lib/placement.ts.
+    slug: "prueba-de-nivel",
+    history: [{ date: "2026-12-28", id: "start" }],
+  },
+  {
+    // La sesión del día decidida por reglas y con los ejercicios de siempre. Brief en BRIEF-CLASE-DE-HOY.md;
+    // reglas en src/lib/class-plan.ts, datos en class-data.ts.
+    slug: "clase",
+    history: [{ date: "2026-12-27", id: "start" }],
+  },
+  {
+    // Una duda sobre una palabra, respondida por DeepSeek. Brief en BRIEF-PREGUNTAR-IA.md; lógica en
+    // src/lib/word-question.ts.
+    slug: "preguntar-en-la-ficha",
+    history: [{ date: "2026-12-27", id: "start" }],
+  },
+  {
     // Separar en palabras una oración seguida. Brief en BRIEF-RECONOCE-LAS-PALABRAS.md; cortes en contenido/cortes/, lógica en src/lib/cuts.ts.
     slug: "reconoce-las-palabras",
     history: [{ date: "2026-12-27", id: "start" }, { date: "2026-12-28", id: "bloques" }],
@@ -41,9 +64,9 @@ const REGISTRY: Lab[] = [
     history: [{ date: "2026-12-27", id: "start" }],
   },
   {
-    // Oír lo que te dicen y elegir la respuesta que tiene sentido. Brief en BRIEF-RESPONDE.md; diálogos en contenido/dialogos/.
+    // Oír lo que te dicen, elegir la respuesta que tiene sentido y seguir la conversación. Brief en BRIEF-RESPONDE.md; diálogos en contenido/dialogos/.
     slug: "responde",
-    history: [{ date: "2026-12-27", id: "start" }, { date: "2026-12-27", id: "voz" }],
+    history: [{ date: "2026-12-27", id: "start" }, { date: "2026-12-27", id: "voz" }, { date: "2026-12-28", id: "conversacion" }],
   },
   {
     // Leer una historia corta y contestar tres preguntas. Brief en BRIEF-LEE-TEXTOS.md; textos en contenido/lecturas/.

@@ -1,15 +1,15 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
-import { Check, Eye, EyeOff, Square, Volume2, X } from "lucide-react";
+import { Fragment, useEffect, useRef, useState } from "react";
+import { Check, Eye, EyeOff, Play, Square, Volume2, X } from "lucide-react";
 import { Button, buttonVariants } from "@/components/ui/button";
-import { Link } from "@/i18n/navigation";
+import { Link, useRouter } from "@/i18n/navigation";
 import { earSummary, score, type Dialogue } from "@/lib/dialogue";
 import { lineText, type ReadingLine } from "@/lib/reading";
 import { speakChinese, whenAudioReady } from "@/lib/speech";
 import { cn } from "@/lib/utils";
 import { FeedbackPanel } from "./feedback-panel";
-import { AnswerMark, AnswerNote, AnswerOption, answerState } from "./practice/answer-option";
+import { AnswerOption } from "./practice/answer-option";
 import { ANSWER_TONE } from "./practice/answer-tone";
 import { AutoAudioToggle, useAutoMuted, VoiceRateButton } from "./practice/audio-controls";
 import { Mixed, Words } from "./practice/chinese-words";
@@ -17,158 +17,216 @@ import { ResultsLayout } from "./practice/practice-results";
 import { nextLabel, PracticeBody, PracticeHeader } from "./practice/practice-shell";
 import { useLineAudio } from "./practice/use-line-audio";
 
-// «Responde» (BRIEF-RESPONDE.md): alguien te dice algo y eliges la respuesta que tiene sentido. Lo que te dicen se oye y
-// no se ve hasta responder, salvo que lo pidas (cuenta como ayuda). Al corregir, cada respuesta dice por qué sí o por qué no.
+// «Responde» (BRIEF-RESPONDE.md): alguien te dice algo, eliges qué contestar, reacciona y contestas otra vez. Se ve como
+// una conversación: lo que te dicen, a la izquierda; lo tuyo, a la derecha. Lo que te dicen se oye y no se ve hasta
+// responder, salvo que lo pidas (cuenta como ayuda, igual que el pinyin). La conversación sigue siempre con la correcta.
 
 export function ReplyGame({ level, dialogues, next }: { level: number; dialogues: readonly Dialogue[]; next?: { href: string; label: string } }) {
+  const steps = dialogues.flatMap((dialogue) => dialogue.turns.map((turn, n) => ({ dialogue, turn, n })));
   const [index, setIndex] = useState(0);
   const [answers, setAnswers] = useState<readonly number[]>([]);
-  const [peeked, setPeeked] = useState<ReadonlySet<number>>(new Set());
+  const [peeked, setPeeked] = useState(false);
+  const [helped, setHelped] = useState<ReadonlySet<number>>(new Set());
   const [pinyin, setPinyin] = useState(false);
-  const [pinyinUsed, setPinyinUsed] = useState(false);
+  const router = useRouter();
   const muted = useAutoMuted();
   const frame = useRef<HTMLDivElement>(null);
-  const heading = useRef<HTMLDivElement>(null);
-  const dialogue = dialogues[index];
+  const chat = useRef<HTMLDivElement>(null);
+  const step = steps[index];
+  const ask = step?.turn.ask;
   const checked = answers.length > index;
-  const reply = dialogue?.options[dialogue.answer].line;
-  const { playing, play, stop } = useLineAudio(dialogue ? [dialogue.ask, reply] : []);
+  const reply = step?.turn.options[step.turn.answer].line;
+  const { playing, play, stop } = useLineAudio(step ? [step.turn.ask, reply] : []);
 
-  // Suena solo al llegar a cada diálogo. En la primera visita el navegador puede callarlo hasta que se toque algo.
+  // Suena solo al llegar a cada turno. En la primera visita el navegador puede callarlo hasta que se toque algo.
   useEffect(() => {
-    if (muted || !dialogue) return;
+    if (muted || !ask) return;
     let cancel = () => {};
-    const timer = setTimeout(() => { cancel = whenAudioReady(() => speakChinese(lineText(dialogue.ask))); }, 400);
+    const timer = setTimeout(() => { cancel = whenAudioReady(() => speakChinese(lineText(ask))); }, 400);
     return () => {
       clearTimeout(timer);
       cancel();
     };
-  }, [dialogue, muted]);
-  // El botón pulsado desaparece al pasar de diálogo: el foco vuelve arriba.
+  }, [ask, muted]);
+  // El botón pulsado desaparece al responder y al seguir: el foco vuelve a la conversación. Y desde la primera
+  // respuesta la página baja hasta el ejercicio, para que quepan la conversación, las respuestas y el panel.
   useEffect(() => {
-    if (index > 0) heading.current?.focus({ preventScroll: true });
-  }, [index]);
-  // Desde la primera respuesta, la página baja hasta el ejercicio: así caben lo que te dijeron, las tres respuestas y el panel.
-  useEffect(() => {
-    if (answers.length > 0) frame.current?.scrollIntoView({ block: "start" });
+    if (answers.length === 0) return;
+    chat.current?.focus({ preventScroll: true });
+    frame.current?.scrollIntoView({ block: "start" });
+    // El panel de resultado va fijo abajo: si tapa la respuesta correcta, baja lo justo para que se vea.
+    const panel = frame.current?.querySelector("[role=status]");
+    const last = chat.current?.lastElementChild;
+    if (panel && last) window.scrollBy({ top: Math.max(0, last.getBoundingClientRect().bottom + 12 - panel.getBoundingClientRect().top) });
   }, [answers.length, index]);
 
   const restart = () => {
     setIndex(0);
     setAnswers([]);
-    setPeeked(new Set());
+    setPeeked(false);
+    setHelped(new Set());
     setPinyin(false);
-    setPinyinUsed(false);
     window.scrollTo({ top: 0 });
   };
-  if (!dialogue) return <ReplyResults dialogues={dialogues} answers={answers} peeked={peeked} pinyin={pinyinUsed} next={next} onRestart={restart} />;
+  if (!step) return <ReplyResults dialogues={dialogues} answers={answers} helped={helped} next={next} onRestart={restart} />;
 
+  const { dialogue, turn, n } = step;
   const chosen = answers[index];
-  const right = chosen === dialogue.answer;
-  const shown = checked || peeked.has(index);
+  const right = chosen === turn.answer;
+  const isLast = index + 1 === steps.length;
+  const help = (at: number) => setHelped(new Set([...helped, at]));
   const pick = (i: number) => {
-    if (checked) return;
     stop();
     setAnswers([...answers, i]);
   };
   const togglePinyin = () => {
-    if (!pinyin && !checked) setPinyinUsed(true);
+    if (!pinyin && !checked) help(index);
     setPinyin(!pinyin);
   };
   const goOn = () => {
     stop();
-    // El pinyin prendido sigue ayudando en el diálogo que viene.
-    if (pinyin && index + 1 < dialogues.length) setPinyinUsed(true);
+    // El pinyin prendido sigue ayudando en el turno que viene.
+    if (pinyin && !isLast) help(index + 1);
+    setPeeked(false);
     setIndex(index + 1);
   };
 
   return (
-    <div ref={frame} className="flex min-h-0 flex-1 flex-col">
-      <PracticeHeader title={`HSK ${level} · Responde`} index={index} count={dialogues.length}>
+    <div ref={frame} className="flex min-h-0 flex-1 scroll-mt-16 flex-col">
+      <PracticeHeader title={`HSK ${level} · Responde`} index={index} count={steps.length} onExit={() => router.push("/lab")}>
         <VoiceRateButton />
         <AutoAudioToggle />
       </PracticeHeader>
-      <PracticeBody prompt="¿Qué le respondes?" className="gap-4">
-        <div ref={heading} tabIndex={-1} role="group" aria-label="Lo que te dicen" className="flex items-center gap-3 rounded-2xl rounded-bl-sm border border-border bg-card px-4 py-3 outline-none">
-          <Button size="icon-lg" className="size-14 shrink-0 rounded-full" aria-label={playing === null ? "Escuchar" : "Detener"} onClick={() => (playing === null ? play(0) : stop())}>
-            {playing === null ? <Volume2 className="size-7" aria-hidden /> : <Square className="size-5 fill-current" aria-hidden />}
-          </Button>
-          <div className="min-w-0 flex-1">
-            {shown ? (
-              <p lang="zh-Hans" className="font-hanzi text-2xl text-hanzi-ink"><Words line={dialogue.ask} pinyin={pinyin} /></p>
-            ) : (
-              <Button variant="ghost" onClick={() => setPeeked(new Set([...peeked, index]))}>Leer lo que dice</Button>
-            )}
-            {checked && <p className="text-sm">{dialogue.ask.es}</p>}
+      <PracticeBody prompt="¿Qué le respondes?" promptHidden className="gap-4">
+        <div ref={chat} tabIndex={-1} role="group" aria-label="La conversación" className="flex flex-col gap-3 outline-none">
+          {dialogue.place && <p className="text-center text-sm text-muted-foreground">{dialogue.place}</p>}
+          {dialogue.speaker && <p className="-mb-1.5 px-1 text-sm text-muted-foreground">{dialogue.speaker}</p>}
+          {dialogue.turns.slice(0, n).map((t, i) => (
+            <Fragment key={i}>
+              <Bubble line={t.ask} />
+              <Bubble line={t.options[t.answer].line} mine mark={answers[index - n + i] === t.answer ? "right" : undefined} />
+            </Fragment>
+          ))}
+          <div className={cn(BUBBLE, "flex w-[88%] flex-col gap-2 rounded-tl-sm border-border bg-card")}>
+            <button type="button" aria-label={playing === null ? "Escuchar lo que te dicen" : "Detener"} onClick={() => (playing === null ? play(0) : stop())} className="flex w-full cursor-pointer items-center gap-3.5 rounded-xl focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none">
+              <span className="flex size-15 shrink-0 items-center justify-center rounded-full bg-primary text-primary-foreground">
+                {playing === null ? <Play className="ml-1 size-6 fill-current" aria-hidden /> : <Square className="size-5 fill-current" aria-hidden />}
+              </span>
+              <Wave active={playing === 0} />
+            </button>
+            {(checked || peeked) && <Said line={turn.ask} pinyin={pinyin} translated={checked} />}
           </div>
+          {checked && !right && <Bubble line={turn.options[chosen].line} mine mark="wrong" pinyin={pinyin} translated />}
+          {checked && <Bubble line={reply} mine mark="right" pinyin={pinyin} translated />}
         </div>
-        <div className="flex flex-wrap items-center justify-end gap-2">
-          {checked && <Button variant="outline" className="min-h-9" onClick={() => play(0, 1)}><Volume2 aria-hidden /> Escuchar el diálogo</Button>}
-          <Button variant={pinyin ? "secondary" : "outline"} className="min-h-9" aria-pressed={pinyin} onClick={togglePinyin}>
+        <div className="flex flex-wrap gap-2">
+          {!checked && !peeked && <Button variant="outline" className="min-h-11" onClick={() => { setPeeked(true); help(index); }}>Ver lo que dice</Button>}
+          {checked && <Button variant="outline" className="min-h-11" onClick={() => play(0, 1)}><Volume2 aria-hidden /> Escuchar las dos</Button>}
+          <Button variant={pinyin ? "secondary" : "outline"} className="min-h-11" aria-pressed={pinyin} onClick={togglePinyin}>
             {pinyin ? <EyeOff aria-hidden /> : <Eye aria-hidden />} {pinyin ? "Ocultar pinyin" : "Mostrar pinyin"}
           </Button>
         </div>
-        <ul className="flex flex-col gap-3">
-          {dialogue.options.map((o, i) => {
-            const state = answerState({ checked, isAnswer: i === dialogue.answer, chosen: chosen === i });
-            return (
-              <li key={lineText(o.line)}>
-                {/* Corregida, la falsa no se apaga: su porqué hay que poder leerlo. */}
-                <AnswerOption state={state === "dim" ? "idle" : state} pressed={chosen === i} onClick={() => pick(i)} className={cn("px-9 text-center", checked && "pointer-events-none min-h-0 py-2")}>
-                  <span lang="zh-Hans" className="font-hanzi text-xl"><Words line={o.line} pinyin={pinyin} /></span>
-                  {checked && <AnswerNote>{o.line.es}</AnswerNote>}
-                  {checked && i !== (right ? dialogue.answer : chosen) && <span className="mt-1 text-sm"><Mixed text={o.why} /></span>}
-                  <AnswerMark state={state} />
-                </AnswerOption>
-              </li>
-            );
-          })}
-        </ul>
+        {!checked && (
+          <section className="flex flex-col gap-2.5 border-t border-border pt-3">
+            <h2 className="font-display text-xl font-semibold">¿Qué le respondes?</h2>
+            <ul className="flex flex-col gap-2.5">
+              {turn.options.map((o, i) => (
+                <li key={lineText(o.line)}>
+                  <AnswerOption state="idle" pressed={false} onClick={() => pick(i)} className="min-h-14 items-start px-4 py-2 text-left">
+                    <span lang="zh-Hans" className="font-hanzi text-[1.4rem] leading-snug"><Words line={o.line} pinyin={pinyin} /></span>
+                  </AnswerOption>
+                </li>
+              ))}
+            </ul>
+          </section>
+        )}
       </PracticeBody>
       {checked && (
-        <FeedbackPanel result={right ? "right" : "wrong"} title={right ? "¡Bien!" : "No era esa"} actionLabel={nextLabel(index + 1 === dialogues.length)} onAction={goOn}>
-          {!right && <p className="font-medium">Era: <span lang="zh-Hans" className="font-hanzi text-[1.1em]">{lineText(reply)}</span></p>}
-          {/* El porqué de lo que elegiste; los otros dos van en su respuesta. */}
-          <p className="text-[15px]">{!right && "La tuya: "}<Mixed text={dialogue.options[chosen].why} /></p>
+        <FeedbackPanel result={right ? "right" : "wrong"} title={right ? "¡Bien!" : "No era esa"} actionLabel={n + 1 < dialogue.turns.length ? "Seguir la conversación" : isLast ? nextLabel(true) : "Otra conversación"} onAction={goOn}>
+          <p className="text-[15px]"><Mixed text={turn.options[chosen].why} /></p>
         </FeedbackPanel>
       )}
     </div>
   );
 }
 
-function ReplyResults({ dialogues, answers, peeked, pinyin, next, onRestart }: { dialogues: readonly Dialogue[]; answers: readonly number[]; peeked: ReadonlySet<number>; pinyin: boolean; next?: { href: string; label: string }; onRestart: () => void }) {
-  const { right, byEar } = score(dialogues, answers, peeked);
-  const lines = dialogues.flatMap((d) => [d.ask, d.options[d.answer].line]);
-  const { playing, play, stop } = useLineAudio(lines);
+const BUBBLE = "max-w-[88%] rounded-2xl border px-3.5 py-2.5";
+
+/** Algo ya dicho: lo de la otra persona a la izquierda, lo tuyo a la derecha. La marca lleva su texto: el color nunca informa solo. */
+function Bubble({ line, mine = false, mark, pinyin = false, translated = false }: { line: ReadingLine; mine?: boolean; mark?: "right" | "wrong"; pinyin?: boolean; translated?: boolean }) {
+  const Icon = mark === "wrong" ? X : Check;
+  return (
+    <div data-bubble={mine ? (mark === "wrong" ? "wrong" : "mine") : "theirs"} className={cn(BUBBLE, "flex items-start gap-2.5", mine ? cn("self-end rounded-tr-sm", ANSWER_TONE[mark === "wrong" ? "wrong" : "right"].surface) : "self-start rounded-tl-sm border-border bg-card")}>
+      {mark && (
+        <>
+          <Icon className={cn("mt-1 size-5 shrink-0", ANSWER_TONE[mark].text)} strokeWidth={3} aria-hidden />
+          <span className="sr-only">{mark === "right" ? "La que va:" : "Tu respuesta, no era esa:"}</span>
+        </>
+      )}
+      <Said line={line} pinyin={pinyin} translated={translated} />
+    </div>
+  );
+}
+
+function Said({ line, pinyin, translated }: { line: ReadingLine; pinyin: boolean; translated: boolean }) {
+  return (
+    <div className="min-w-0">
+      <p lang="zh-Hans" className="font-hanzi text-[1.3rem] leading-snug text-hanzi-ink"><Words line={line} pinyin={pinyin} /></p>
+      {translated && <p className="text-[15px]">{line.es}</p>}
+    </div>
+  );
+}
+
+const WAVE = [9, 16, 28, 14, 22, 34, 20, 10, 26, 38, 24, 14, 30, 18, 9, 22, 34, 26, 12, 20, 30, 16, 24, 12, 18, 8];
+/** Dibujo de audio: no es la onda real. Se enciende mientras suena. */
+function Wave({ active }: { active: boolean }) {
+  return (
+    <span aria-hidden className="flex h-10 flex-1 items-center justify-between">
+      {WAVE.map((h, i) => <span key={i} style={{ height: h }} className={cn("w-0.75 rounded-full bg-primary transition-opacity", active ? "opacity-100" : "opacity-45")} />)}
+    </span>
+  );
+}
+
+function ReplyResults({ dialogues, answers, helped, next, onRestart }: { dialogues: readonly Dialogue[]; answers: readonly number[]; helped: ReadonlySet<number>; next?: { href: string; label: string }; onRestart: () => void }) {
+  const turns = dialogues.flatMap((d) => d.turns);
+  const { right, byEar } = score(turns, answers, helped);
+  const { playing, play, stop } = useLineAudio(turns.flatMap((t) => [t.ask, t.options[t.answer].line]));
   return (
     <ResultsLayout
-      summary={`${right} de ${dialogues.length} respuestas bien`}
-      detail={earSummary(byEar, pinyin)}
+      summary={`${right} de ${turns.length} respuestas bien`}
+      detail={earSummary(byEar)}
       bar={
         <>
           {next && <Link href={next.href} className={cn(buttonVariants({ size: "lg" }))}>{next.label}</Link>}
-          <Button size="lg" variant={next ? "outline" : "default"} onClick={onRestart}>Hacerlos otra vez</Button>
+          <Button size="lg" variant={next ? "outline" : "default"} onClick={onRestart}>Hacerlas otra vez</Button>
         </>
       }
     >
       <section className="flex flex-col">
-        <h2 className="border-b border-border pb-2 font-medium">Los diálogos</h2>
+        <h2 className="border-b border-border pb-2 font-medium">Las conversaciones</h2>
         <ul>
-          {dialogues.map((d, i) => {
-            const ok = answers[i] === d.answer;
-            const Icon = ok ? Check : X;
-            const sounding = playing !== null && Math.floor(playing / 2) === i;
+          {dialogues.map((d, k) => {
+            // Dos frases por turno, y todos los diálogos tienen los mismos turnos.
+            const from = k * d.turns.length;
+            const sounding = playing !== null && Math.floor(playing / 2 / d.turns.length) === k;
             return (
-              <li key={d.id} className="flex items-start gap-3 border-b border-border py-3">
-                <Icon className={cn("mt-1 size-5 shrink-0", ANSWER_TONE[ok ? "right" : "wrong"].text)} aria-hidden />
-                <div className="flex min-w-0 flex-1 flex-col gap-2">
-                  <span className="sr-only">{ok ? "Bien" : "Fallada"}</span>
-                  <Said line={d.ask} />
-                  <Said line={d.options[d.answer].line} reply />
+              <li key={d.id} className="flex flex-col gap-3 border-b border-border py-4">
+                <div className="flex items-center justify-between gap-3">
+                  <p className="text-sm text-muted-foreground">{[d.speaker, d.place?.toLowerCase()].filter(Boolean).join(", ") || `Conversación ${k + 1}`}</p>
+                  <Button variant="outline" className="min-h-11" onClick={() => (sounding ? stop() : play(from * 2, (from + d.turns.length) * 2 - 1))}>
+                    {sounding ? <Square className="fill-current" aria-hidden /> : <Volume2 aria-hidden />} {sounding ? "Detener" : "Escuchar"}
+                  </Button>
                 </div>
-                <Button variant="ghost" size="icon-lg" className={cn("shrink-0 rounded-full", sounding ? "text-primary" : "text-muted-foreground")} aria-label={sounding ? "Detener" : "Escuchar el diálogo"} onClick={() => (sounding ? stop() : play(i * 2, i * 2 + 1))}>
-                  {sounding ? <Square className="fill-current" aria-hidden /> : <Volume2 aria-hidden />}
-                </Button>
+                {d.turns.map((t, i) => {
+                  const ok = answers[from + i] === t.answer;
+                  return (
+                    <Fragment key={i}>
+                      <Bubble line={t.ask} pinyin translated />
+                      {!ok && <Bubble line={t.options[answers[from + i]].line} mine mark="wrong" />}
+                      <Bubble line={t.options[t.answer].line} mine mark="right" pinyin translated />
+                    </Fragment>
+                  );
+                })}
               </li>
             );
           })}
@@ -176,16 +234,5 @@ function ReplyResults({ dialogues, answers, peeked, pinyin, next, onRestart }: {
       </section>
       {dialogues.some((d) => d.status === "draft") && <p className="text-xs text-muted-foreground">Borrador: falta que lo revise una persona que sepa bien chino.</p>}
     </ResultsLayout>
-  );
-}
-
-/** Una intervención abierta: chino, pinyin y español. La respuesta va corrida a la derecha. */
-function Said({ line, reply = false }: { line: ReadingLine; reply?: boolean }) {
-  return (
-    <div className={cn(reply && "border-l-2 border-primary/40 pl-3")}>
-      <p lang="zh-Hans" className="font-hanzi text-xl text-hanzi-ink">{lineText(line)}</p>
-      <p lang="zh-Latn" className="text-sm text-muted-foreground">{line.pinyin.filter(Boolean).join(" ")}</p>
-      <p className="text-sm">{line.es}</p>
-    </div>
   );
 }

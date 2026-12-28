@@ -101,12 +101,13 @@ export function StudentCard({ lesson: fullLesson, signedIn = false, bookmarked =
   // sistema (gesto en Android, botón del navegador) sale de toda la pantalla. Abrir
   // la tarjeta añade una entrada al historial y «atrás» la cierra hacia la lista.
   const openCard = () => {
-    window.history.pushState({ ...window.history.state, rsCard: true }, "");
+    // Si quedó una entrada de otra tarjeta (se salió sin cerrarla), se usa esa: dos pedirían dos «atrás».
+    if (!window.history.state?.rsCard) window.history.pushState({ ...window.history.state, rsCard: true }, "");
     setView("card");
   };
   const closeCard = () => {
     if (window.history.state?.rsCard) window.history.back();
-    else closeCard();
+    else setView("list");
   };
   useEffect(() => {
     const onPop = () => {

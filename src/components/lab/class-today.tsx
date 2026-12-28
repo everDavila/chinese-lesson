@@ -1,0 +1,462 @@
+"use client";
+
+import { useEffect, useRef, useState, useTransition } from "react";
+import { Check } from "lucide-react";
+import { closeClass, openBlock, saveBlock, setStartLevel, startClass } from "@/actions/class-today";
+import { ClozeGame } from "@/components/student/cloze-game";
+import { ChooseGame } from "@/components/student/choose-game";
+import { ExitButton } from "@/components/student/exit-button";
+import { FreeCorrectionGame } from "@/components/student/free-correction-game";
+import { ListeningGame } from "@/components/student/listening-game";
+import { OrderGame } from "@/components/student/order-game";
+import { ClassFlowProvider } from "@/components/student/practice/class-flow";
+import { ResultsLayout } from "@/components/student/practice/practice-results";
+import { PracticeActionBar } from "@/components/student/practice/practice-shell";
+import { SentenceListeningGame } from "@/components/student/sentence-listening-game";
+import { StudentCard } from "@/components/student/student-card";
+import { StudyCard } from "@/components/student/study-card";
+import { StudySheet } from "@/components/student/study-sheet";
+import { ToneText } from "@/components/student/tone-text";
+import { TypeWordGame } from "@/components/student/type-word-game";
+import { usePracticeClock } from "@/components/student/use-practice-clock";
+import { Button, buttonVariants } from "@/components/ui/button";
+import { Link, useRouter } from "@/i18n/navigation";
+import { limaDay } from "@/lib/answer-memory";
+import type { ClassClosing, ClassSettings, ClosingWord, LoadedBlock, StoredClass } from "@/lib/class-data";
+import { BLOCK_TITLE, blockMinutes, planMinutes, type ClassBlock, type ClassMinutes, type ClassPlan, type StartLevel } from "@/lib/class-plan";
+import { drainOutbox } from "@/lib/outbox";
+import { displayMeaning } from "@/lib/pairing";
+import { cn } from "@/lib/utils";
+import { ClassGrammar } from "./grammar-levels-lab";
+
+// «Clase de hoy»: portada con lo que toca, una pantalla corta antes de cada bloque, el ejercicio de siempre
+// y un solo cierre. El plan viene decidido y guardado del servidor (class-plan.ts): aquí solo se recorre.
+// Lo hecho se guarda bloque a bloque; al volver, se sigue en el que tocaba.
+
+type View = "home" | "intro" | "block" | "closing";
+
+const FOCUS = "focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-ring/50";
+
+export function ClassToday({ settings, open, plans, closing: earlier }: { settings: ClassSettings; open: StoredClass | null; plans: ClassPlan[]; closing: ClassClosing | null }) {
+  const router = useRouter();
+  const [stored, setStored] = useState(open);
+  const [block, setBlock] = useState(open?.block ?? 0);
+  const [view, setView] = useState<View>(earlier ? "closing" : "home");
+  const [material, setMaterial] = useState<LoadedBlock | null>(null);
+  const [failed, setFailed] = useState(false);
+  const [closing, setClosing] = useState(earlier);
+  const [refreshing, startRefresh] = useTransition();
+  const [changingLevel, setChangingLevel] = useState(false);
+  const { touch, activeMs } = usePracticeClock(() => {});
+  // Lo ya cargado por adelantado, por bloque.
+  const ready = useRef(new Map<number, Promise<LoadedBlock | null>>());
+  // Tiempo y bloques terminados que aún no llegan a la base: se mandan en orden y se reintentan en el siguiente.
+  const unsaved = useRef<{ from: number; ms: number; done: boolean }[]>([]);
+  const saving = useRef<Promise<boolean>>(Promise.resolve(true));
+  const counted = useRef(0);
+  // La última pantalla pedida: una respuesta que llega tarde no pisa a la de ahora.
+  const wanted = useRef(-1);
+
+  useEffect(() => {
+    window.scrollTo({ top: 0 });
+  }, [view, block]);
+
+  const save = (id: string) =>
+    (saving.current = saving.current.then(async () => {
+      while (unsaved.current.length) {
+        const { from, ms, done } = unsaved.current[0];
+        if (!(await saveBlock(id, from, ms, done).catch(() => false))) return false;
+        unsaved.current.shift();
+      }
+      return true;
+    }));
+
+  /** Apunta lo trabajado desde la última vez en el bloque de ahora. */
+  const note = (done: boolean) => {
+    touch();
+    const total = activeMs();
+    if (done || total > counted.current) unsaved.current.push({ from: block, ms: total - counted.current, done });
+    counted.current = total;
+  };
+
+  // Si cambia de app o cierra a mitad de un bloque, esos minutos también cuentan.
+  const onHidden = useRef(() => {});
+  useEffect(() => {
+    onHidden.current = () => {
+      if (!stored || view !== "block") return;
+      note(false);
+      void save(stored.id);
+    };
+  });
+  useEffect(() => {
+    const listen = () => { if (document.visibilityState === "hidden") onHidden.current(); };
+    document.addEventListener("visibilitychange", listen);
+    return () => document.removeEventListener("visibilitychange", listen);
+  }, []);
+
+  const fetchBlock = (id: string, i: number) => {
+    const known = ready.current.get(i);
+    if (known) return known;
+    const asked = openBlock(id, i).catch(() => null);
+    ready.current.set(i, asked);
+    void asked.then((r) => { if (!r) ready.current.delete(i); });
+    return asked;
+  };
+
+  const prepare = async (cls: StoredClass, i: number) => {
+    wanted.current = i;
+    setBlock(i);
+    setMaterial(null);
+    setFailed(false);
+    setView("intro");
+    // «Lo que falló» sale de las respuestas de hoy: primero tienen que haber llegado todas.
+    const complete = cls.plan.blocks[i].kind !== "fallos" || (await drainOutbox());
+    const got = complete ? await fetchBlock(cls.id, i) : null;
+    if (wanted.current !== i) return;
+    setMaterial(got);
+    setFailed(!got);
+  };
+
+  const close = async (cls: StoredClass) => {
+    wanted.current = -1;
+    setClosing(null);
+    setFailed(false);
+    setView("closing");
+    const sent = await drainOutbox();
+    const summary = (await save(cls.id)) && sent ? await closeClass(cls.id).catch(() => null) : null;
+    setClosing(summary);
+    setFailed(!summary);
+  };
+
+  const begin = () => {
+    if (!stored) return;
+    setView("block");
+    // El siguiente se pide mientras se hace este, salvo el que depende de las respuestas.
+    const next = stored.plan.blocks[block + 1];
+    if (next && next.kind !== "fallos") void fetchBlock(stored.id, block + 1);
+  };
+
+  const finish = () => {
+    if (!stored) return;
+    note(true);
+    ready.current.delete(block);
+    if (block + 1 >= stored.plan.blocks.length) return void close(stored);
+    void save(stored.id);
+    void prepare(stored, block + 1);
+  };
+
+  const leave = () => {
+    wanted.current = -1;
+    if (stored && view === "block") {
+      note(false);
+      void save(stored.id);
+    }
+    // Al volver, el bloque se pide de nuevo: lo ya repasado no se repite.
+    ready.current.delete(block);
+    setMaterial(null);
+    setView("home");
+  };
+
+  const refresh = () => startRefresh(() => router.refresh());
+
+  if (!settings.startLevel || changingLevel) {
+    return <StartLevelPicker current={settings.startLevel} busy={refreshing} onPicked={() => { setChangingLevel(false); refresh(); }} onCancel={settings.startLevel ? () => setChangingLevel(false) : undefined} />;
+  }
+
+  if (view === "closing") {
+    if (closing) return <Closing closing={closing} onAgain={() => { setStored(null); setView("home"); refresh(); }} />;
+    return <Waiting failed={failed} text="Cerrando la clase…" onRetry={() => stored && void close(stored)} />;
+  }
+
+  if (view === "home" || !stored) {
+    if (stored) return <Resume stored={stored} block={block} onResume={() => {
+      // La página pudo quedarse abierta desde ayer: esa clase no se arrastra.
+      if (stored.day === limaDay(new Date().toISOString())) return void prepare(stored, block);
+      setStored(null);
+      setBlock(0);
+      refresh();
+    }} />;
+    return (
+      <Start
+        settings={settings}
+        // Tras una clase, las de antes ya no valen: se espera a las nuevas.
+        plans={refreshing ? [] : plans}
+        again={earlier !== null || closing !== null}
+        onStarted={(cls) => {
+          ready.current.clear();
+          unsaved.current = [];
+          counted.current = activeMs();
+          setStored(cls);
+          void prepare(cls, cls.block);
+        }}
+        onChangeLevel={() => setChangingLevel(true)}
+      />
+    );
+  }
+
+  const current = stored.plan.blocks[block];
+  if (view === "intro") {
+    return <Intro block={current} index={block} count={stored.plan.blocks.length} material={material} failed={failed} onBegin={begin} onSkip={finish} onRetry={() => void prepare(stored, block)} onLeave={leave} />;
+  }
+  return (
+    <ClassFlowProvider value={{ classId: stored.id, finish, leave }}>
+      <div className="flex min-h-[calc(100svh-6rem)] flex-col">
+        {/* La clave es el bloque: el mismo ejercicio en otro bloque empieza de cero. */}
+        <Exercise key={block} material={material} onFinish={finish} />
+      </div>
+    </ClassFlowProvider>
+  );
+}
+
+function Exercise({ material, onFinish }: { material: LoadedBlock | null; onFinish: () => void }) {
+  if (!material || material.kind === "empty") return null;
+  if (material.kind === "own") return <FreeCorrectionGame tasks={material.tasks} signedIn />;
+  if (material.kind === "grammar") return <ClassGrammar questions={material.questions} />;
+  const { lesson, seed, bookmarks, favorites } = material;
+  if (material.block === "repaso") return <StudyCard lesson={lesson} signedIn bookmarked={bookmarks} favoriteSentences={favorites} />;
+  if (material.block === "nuevas") return <StudySheet lesson={lesson} signedIn bookmarked={bookmarks} />;
+  if (material.block === "escuchar") return <ListeningGame lesson={lesson} signedIn seed={seed} />;
+  if (material.block === "completar") return <ClozeGame lesson={lesson} signedIn seed={seed} />;
+  if (material.block === "frases") return <SentenceListeningGame lesson={lesson} signedIn questions={material.sentences ?? []} />;
+  if (material.block === "teclear") return <TypeWordGame lesson={lesson} signedIn questions={material.typing ?? []} />;
+  if (material.block === "ordenar") return <OrderGame lesson={lesson} signedIn seed={seed} items={material.order ?? []} />;
+  if (material.block === "fallos") return <ChooseGame lesson={lesson} signedIn seed={seed} ask={material.ask} />;
+  // Escribir no tiene final propio: el botón de seguir va arriba, siempre a la vista.
+  return (
+    <>
+      <div className="flex items-center justify-between gap-2 border-b border-border px-4 py-2 sm:px-6">
+        <ExitButton answered />
+        <Button onClick={onFinish}>Seguir con la clase</Button>
+      </div>
+      <StudentCard lesson={lesson} signedIn bookmarked={bookmarks} favoriteSentences={favorites} />
+    </>
+  );
+}
+
+/** `action`: el botón principal, fijo abajo para que no quede bajo el pliegue. */
+function Page({ children, action }: { children: React.ReactNode; action?: React.ReactNode }) {
+  return (
+    <div className="flex flex-1 flex-col">
+      <main className="mx-auto flex w-full max-w-xl flex-1 flex-col gap-6 px-4 py-6 sm:px-6">{children}</main>
+      {action && <PracticeActionBar className="max-w-xl *:flex-1">{action}</PracticeActionBar>}
+    </div>
+  );
+}
+
+function Waiting({ failed, text, onRetry }: { failed: boolean; text: string; onRetry: () => void }) {
+  return (
+    <Page>
+      <div className="flex flex-1 flex-col items-center justify-center gap-4 py-16 text-center" aria-live="polite">
+        <p className="text-lg">{failed ? "No pude conectar. Deja esta pantalla abierta e inténtalo otra vez para cerrar la clase." : text}</p>
+        {failed && <Button size="lg" onClick={onRetry}>Intentar de nuevo</Button>}
+      </div>
+    </Page>
+  );
+}
+
+/** Los bloques en orden, con lo que trae cada uno. `done`: cuántos van hechos. */
+function Blocks({ blocks, done = 0 }: { blocks: readonly ClassBlock[]; done?: number }) {
+  return (
+    <ol className="flex flex-col">
+      {blocks.map((b, i) => (
+        <li key={i} aria-current={done > 0 && i === done ? "step" : undefined} className="flex items-center gap-3 border-b border-border py-3 last:border-b-0">
+          <span className={cn("flex size-6 shrink-0 items-center justify-center rounded-full text-xs tabular-nums", i < done ? "bg-rating-3 text-black" : "border border-border text-muted-foreground")}>
+            {i < done ? <Check className="size-3.5" aria-label="Hecho" /> : i + 1}
+          </span>
+          <span className={cn("flex-1", i < done && "text-muted-foreground")}>{BLOCK_TITLE[b.kind]}</span>
+          <span className="text-sm text-muted-foreground tabular-nums">{b.kind === "fallos" ? "hasta " : ""}{b.size} {unit(b, b.size)} · {blockMinutes(b)} min</span>
+        </li>
+      ))}
+    </ol>
+  );
+}
+
+function Start({ settings, plans, again, onStarted, onChangeLevel }: { settings: ClassSettings; plans: ClassPlan[]; again: boolean; onStarted: (cls: StoredClass) => void; onChangeLevel: () => void }) {
+  const [minutes, setMinutes] = useState<ClassMinutes>(settings.minutes);
+  const [starting, setStarting] = useState(false);
+  const [failed, setFailed] = useState(false);
+  const plan = plans.find((p) => p.minutes === minutes);
+  if (!plan) return <Page><p className="py-16 text-center text-muted-foreground" aria-live="polite">Preparando tu clase…</p></Page>;
+
+  const start = async () => {
+    setStarting(true);
+    setFailed(false);
+    const cls = await startClass(minutes).catch(() => null);
+    if (cls) return onStarted(cls);
+    setStarting(false);
+    setFailed(true);
+  };
+  return (
+    <Page action={plan.blocks.length > 0 && <Button size="lg" disabled={starting} onClick={() => void start()}>{starting ? "Preparando…" : "Empezar la clase"}</Button>}>
+      <header className="flex flex-col gap-2">
+        <h1 className="font-display text-3xl font-semibold">{again ? "Otra clase para hoy" : "Tu clase de hoy"}</h1>
+        <p className="text-lg text-balance">{plan.note}</p>
+      </header>
+      <fieldset>
+        <legend className="mb-2 text-sm text-muted-foreground">¿Cuánto tiempo tienes?</legend>
+        <div className="grid grid-cols-3 gap-2">
+          {plans.map((p) => (
+            <label key={p.minutes} className={cn("flex min-h-12 cursor-pointer items-center justify-center rounded-xl border-2 font-medium transition-colors has-focus-visible:ring-3 has-focus-visible:ring-ring/50", p.minutes === minutes ? "border-primary bg-primary/10" : "border-border bg-card hover:bg-muted")}>
+              <input type="radio" name="minutos" className="sr-only" checked={p.minutes === minutes} disabled={starting} onChange={() => setMinutes(p.minutes)} />
+              {p.minutes} min
+            </label>
+          ))}
+        </div>
+      </fieldset>
+      {plan.blocks.length ? (
+        <section aria-label="Lo que toca" className="flex flex-col gap-1">
+          <Blocks blocks={plan.blocks} />
+          <p className="text-sm text-muted-foreground">Unos {planMinutes(plan)} minutos en total. Puedes salir cuando quieras: hoy se queda donde la dejes.</p>
+        </section>
+      ) : (
+        <p>No hay nada que repasar ni palabras nuevas por ahora. Vuelve mañana.</p>
+      )}
+      {failed && <p role="alert" className="text-sm text-destructive">No pude empezar la clase. Revisa tu conexión e inténtalo otra vez.</p>}
+      <Link href="/estudiante" className={cn(buttonVariants({ size: "lg", variant: "outline" }))}>Elegir qué practicar</Link>
+      <p className="text-center text-sm text-muted-foreground">
+        Las palabras nuevas salen de HSK {settings.startLevel} en adelante.{" "}
+        <button type="button" onClick={onChangeLevel} className={cn("min-h-11 rounded-md px-1 underline underline-offset-4 hover:text-foreground", FOCUS)}>Cambiar</button>
+      </p>
+    </Page>
+  );
+}
+
+function Resume({ stored, block, onResume }: { stored: StoredClass; block: number; onResume: () => void }) {
+  const { plan } = stored;
+  return (
+    <Page action={<Button size="lg" onClick={onResume}>{block === 0 ? "Empezar" : "Seguir la clase"}</Button>}>
+      <header className="flex flex-col gap-2">
+        <h1 className="font-display text-3xl font-semibold">Tu clase de hoy</h1>
+        <p className="text-lg text-balance">{block === 0 ? plan.note : `Vas en ${BLOCK_TITLE[plan.blocks[block].kind]}. Te quedan unos ${planMinutes(plan, block)} minutos.`}</p>
+      </header>
+      <Blocks blocks={plan.blocks} done={block} />
+      <Link href="/estudiante" className={cn(buttonVariants({ size: "lg", variant: "outline" }))}>Elegir qué practicar</Link>
+    </Page>
+  );
+}
+
+const unit = (b: ClassBlock, n: number) => {
+  if (b.kind === "frase") return n === 1 ? "frase" : "frases";
+  if (b.kind === "gramatica") return n === 1 ? "ejercicio" : "ejercicios";
+  return n === 1 ? "palabra" : "palabras";
+};
+
+/** Cuántas cosas trae de verdad, ya con el material en la mano. */
+const amountOf = (m: LoadedBlock) => (m.kind === "own" ? m.tasks.length : m.kind === "grammar" ? m.questions.length : m.kind === "lesson" ? (m.ask ?? m.order ?? m.sentences ?? m.typing ?? m.lesson.items).length : 0);
+
+function Intro({ block, index, count, material, failed, onBegin, onSkip, onRetry, onLeave }: { block: ClassBlock; index: number; count: number; material: LoadedBlock | null; failed: boolean; onBegin: () => void; onSkip: () => void; onRetry: () => void; onLeave: () => void }) {
+  const heading = useRef<HTMLHeadingElement>(null);
+  useEffect(() => {
+    heading.current?.focus({ preventScroll: true });
+  }, [index]);
+  const n = material ? amountOf(material) : block.size;
+  const empty = material?.kind === "empty";
+  return (
+    <main className="mx-auto flex min-h-[calc(100svh-10rem)] w-full max-w-xl flex-col gap-6 px-4 py-6 sm:px-6">
+      <div className="flex items-center gap-3">
+        <Button variant="ghost" onClick={onLeave}>Salir</Button>
+        <div className="h-1.5 flex-1 overflow-hidden rounded-full bg-border" role="progressbar" aria-label="Avance de la clase" aria-valuemin={0} aria-valuemax={count} aria-valuenow={index}>
+          <div className="h-full bg-primary transition-[width]" style={{ width: `${(index / count) * 100}%` }} />
+        </div>
+        <span className="text-sm text-muted-foreground tabular-nums">{index + 1} / {count}</span>
+      </div>
+      <div className="flex flex-1 flex-col justify-center gap-3 text-center">
+        <h1 ref={heading} tabIndex={-1} className="font-display text-4xl font-semibold outline-none">{BLOCK_TITLE[block.kind]}</h1>
+        <p className="text-lg text-balance">{material?.kind === "empty" ? material.reason : (material?.kind === "lesson" && material.why) || block.why}</p>
+        {!empty && !failed && <p className="text-muted-foreground tabular-nums">{block.kind === "fallos" && !material ? "Mirando tus respuestas…" : `${n} ${unit(block, n)} · unos ${blockMinutes({ kind: block.kind, size: n })} min`}</p>}
+        {failed && <p role="alert" className="text-destructive">No pude traer este bloque. Revisa tu conexión.</p>}
+      </div>
+      {failed ? (
+        <Button size="lg" onClick={onRetry}>Intentar de nuevo</Button>
+      ) : empty ? (
+        <Button size="lg" onClick={onSkip}>{index === count - 1 ? "Terminar la clase" : "Seguir con la clase"}</Button>
+      ) : (
+        <Button size="lg" disabled={!material} onClick={onBegin}>{material ? "Empezar" : "Preparando…"}</Button>
+      )}
+    </main>
+  );
+}
+
+function WordList({ title, words }: { title: string; words: readonly ClosingWord[] }) {
+  return (
+    <section>
+      <h2 className="border-b border-border pb-2 font-medium">{title}</h2>
+      <ul className="md:grid md:grid-cols-2 md:gap-x-10">
+        {words.map((w) => (
+          <li key={w.senseId} className="flex items-center gap-3 border-b border-border py-3">
+            <span lang="zh-Hans" className="flex h-12 min-w-12 shrink-0 items-center justify-center rounded-lg bg-muted px-2 font-hanzi text-2xl whitespace-nowrap">{w.hanzi}</span>
+            <span className="flex min-w-0 flex-col">
+              <ToneText pinyin={w.pinyin} colored className="text-sm font-medium" />
+              <span className="text-sm wrap-break-word">{displayMeaning(w.meaning)}</span>
+            </span>
+          </li>
+        ))}
+      </ul>
+    </section>
+  );
+}
+
+function Closing({ closing, onAgain }: { closing: ClassClosing; onAgain: () => void }) {
+  const { minutes, learned, hits, total, missed, missedPoint, dueTomorrow } = closing;
+  return (
+    <ResultsLayout
+      title="Clase terminada"
+      summary={total > 0 ? `${hits} de ${total} a la primera, en ${minutes} min` : `${minutes} min de clase`}
+      detail={dueTomorrow > 0 ? `De aquí a mañana te ${dueTomorrow === 1 ? "toca 1 palabra" : `tocan ${dueTomorrow} palabras`} de repaso.` : "Mañana no tienes nada por repasar."}
+      bar={
+        <>
+          <Link href="/" className={cn(buttonVariants({ size: "lg" }))}>Ir al inicio</Link>
+          <Button size="lg" variant="outline" onClick={onAgain}>Hacer otra clase</Button>
+        </>
+      }
+    >
+      {learned.length > 0 && <WordList title={`Conociste · ${learned.length}`} words={learned} />}
+      {(missed.length > 0 || missedPoint) && (
+        <div className="flex flex-col gap-3">
+          {missed.length > 0 && <WordList title={`Falló a la primera · ${missed.length}`} words={missed} />}
+          {missedPoint && <p><span className="font-medium">Gramática por afirmar:</span> {missedPoint}</p>}
+        </div>
+      )}
+    </ResultsLayout>
+  );
+}
+
+const LEVELS: { level: StartLevel; sample: string; hint: string }[] = [
+  { level: 1, sample: "你好 我 叫 什么 名字", hint: "Empiezo de cero o sé muy poco" },
+  { level: 2, sample: "姓名 介绍 丈夫 妻子 自己", hint: "Ya sé las 300 de HSK 1" },
+  { level: 3, sample: "搬家 比赛 参加 成绩 办法", hint: "Ya sé las 500 de HSK 1 y 2" },
+];
+
+function StartLevelPicker({ current, busy, onPicked, onCancel }: { current: StartLevel | null; busy: boolean; onPicked: () => void; onCancel?: () => void }) {
+  const [saving, startTransition] = useTransition();
+  const [failed, setFailed] = useState(false);
+  const pick = (level: StartLevel) => {
+    if (level === current) return onCancel?.();
+    startTransition(async () => {
+      const ok = await setStartLevel(level).catch(() => false);
+      setFailed(!ok);
+      if (ok) onPicked();
+    });
+  };
+  return (
+    <Page>
+      <header className="flex flex-col gap-2">
+        <h1 className="font-display text-3xl font-semibold">¿Por dónde empezamos?</h1>
+        <p className="text-muted-foreground">De ese nivel saldrán tus palabras nuevas. Si ya viste algunas en Renshi, no se repiten. Puedes cambiarlo después.</p>
+      </header>
+      <ul className="flex flex-col gap-3">
+        {LEVELS.map(({ level, sample, hint }) => (
+          <li key={level}>
+            <button type="button" disabled={saving || busy} aria-pressed={level === current} onClick={() => pick(level)} className={cn("flex w-full flex-col gap-1 rounded-xl border-2 bg-card px-4 py-4 text-left transition-colors hover:bg-muted disabled:opacity-60", level === current ? "border-primary" : "border-border", FOCUS)}>
+              <span className="font-medium">HSK {level}</span>
+              <span lang="zh-Hans" className="font-hanzi text-2xl">{sample}</span>
+              <span className="text-sm text-muted-foreground">{hint}</span>
+            </button>
+          </li>
+        ))}
+      </ul>
+      {failed && <p role="alert" className="text-sm text-destructive">No pude guardarlo. Inténtalo otra vez.</p>}
+      {onCancel && <Button variant="ghost" size="lg" onClick={onCancel}>Volver</Button>}
+    </Page>
+  );
+}

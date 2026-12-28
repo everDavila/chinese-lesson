@@ -122,3 +122,11 @@ test("un fallo de «Corregir mi chino» se cierra acertando el punto en Gramáti
   assert.equal(planMistakes([miss, right(19)]).length, 1);
   assert.equal(planMistakes([past({ exercise: "gramatica", senseId: null, item: "zai-lugar-1", at: at(20) }), hit({ exercise: "corregir", item: "zai-lugar", at: at(21) })]).length, 1);
 });
+
+test("un fallo de gramática de la clase entra una vez por su punto y se cierra acertando ese punto en Gramática", () => {
+  const gram = (item: string, day: number) => ({ exercise: "gramatica" as const, senseId: null, item, chosenSense: null, at: at(day) });
+  const misses = [past(gram("xiang-yao-ordena-1", 20)), past(gram("xiang-yao-al-reves-2", 20))];
+  assert.deepEqual(planMistakes(misses), [{ kind: "grammar", point: "xiang-yao", reason: "grammar" }]);
+  assert.equal(planMistakes([...misses, hit(gram("xiang-yao-2", 21))]).length, 0);
+  assert.equal(planMistakes([...misses, hit(gram("dou-2", 21))]).length, 1);
+});

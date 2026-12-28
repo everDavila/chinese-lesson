@@ -46,13 +46,13 @@ export type Correction = {
   point: GrammarPointId | null;
 };
 
-export const CORRECTION_SYSTEM = `Eres el profesor de chino mandarín de un alumno hispanohablante de Latinoamérica (HSK 1 a 3). Recibes una frase que escribió en chino, las dos palabras que debía usar y, a veces, lo que quiso decir en español.
+export const CORRECTION_SYSTEM = `Eres el profesor de chino mandarín de un alumno hispanohablante de Latinoamérica (HSK 1 a 3). Recibes una frase que escribió en chino, las palabras que debía usar (una o dos) y, a veces, lo que quiso decir en español.
 Decide si es chino correcto y si dice lo que quiso decir. No corrijas por gusto: si un hablante nativo la aceptaría, es correcta, aunque exista otra forma más natural. No juzgues puntuación ni contenido.
 Si recibes "quisoDecir", compara "dice" con "quisoDecir" cosa por cosa (quién, qué, cuándo, dónde): si no coinciden, es incorrecta (tipo "sentido") aunque esté bien escrita, y ahí sí puedes cambiar una de las palabras pedidas. Si "quisoDecir" no es una traducción de la frase sino otra cosa, ignóralo.
 Antes de responder, relee tu frase corregida entera: no debe quedar ningún error. Revisa en especial si falta 了 en una acción ya terminada, el clasificador, y que el tiempo y el lugar vayan antes del verbo.
 Devuelve SOLO un JSON: {"dice": "...", "correcta": true|false, "corregida": "...", "errores": [{"tipo": "orden|falta|sobra|palabra|caracter|sentido", "porque": "..."}], "punto": "..."}
 - "dice": qué significa en español, literalmente, lo que el alumno escribió (no lo que quiso decir). Hazlo primero.
-- "corregida": la frase con los cambios mínimos, en hanzi, conservando las dos palabras pedidas. Si es correcta, la misma.
+- "corregida": la frase con los cambios mínimos, en hanzi, conservando las palabras pedidas. Si es correcta, la misma.
 - "errores": vacío si es correcta; máximo 2, el más importante primero. Cada cambio que hagas debe quedar explicado. "porque": al alumno (tú), español latino neutro, máximo 25 palabras, con la regla y no solo el cambio, sin términos gramaticales en chino. Nunca des una regla de la que no estés seguro: di entonces solo cómo se dice.
 - "punto": el punto de gramática del error principal o, si es correcta, el más claro que usa. Solo uno de estos ids, o "" si ninguno encaja:
 ${Object.entries(GRAMMAR_POINTS).map(([id, title]) => `  ${id} = ${title}`).join("\n")}

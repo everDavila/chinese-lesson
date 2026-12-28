@@ -531,6 +531,13 @@
     "tryPanda": "Pruébalo",
     "tryPandaHint": "Escribe un código inventado de seis letras: el panda sigue la casilla activa y reacciona si la clase no existe.",
     "items": {
+      "simulacro": {
+        "title": "Simulacro de HSK 3",
+        "summary": "La mitad del examen nuevo: escucha, lectura y escritura con sus tareas y su reloj, en unos 37 minutos. La corrección llega al final.",
+        "history": {
+          "start": "Primer piloto: 35 preguntas originales, en borrador, con el formato oficial de 2025. Los audios suenan dos veces, con dos voces. Dice si estás lejos, cerca o por encima del 60 %. El avance queda en tu navegador; en la base no guarda nada."
+        }
+      },
       "la-ultima-puerta": {
         "title": "La última puerta",
         "summary": "Juego de hablar: una tablilla sube hacia la cerradura y la dices en voz alta. Si encaja, gira una llave; si fallas, se raja y vuelve al final; si falla rajada, se rompe. Seis llaves abren la puerta.",
@@ -937,6 +944,20 @@
           "practicar": "Pasa a Practicar, en Comprensión auditiva, como «Frases»: con cualquier fuente y guardando el avance. Aquí queda la demo, sin cuenta."
         }
       },
+      "prueba-de-nivel": {
+        "title": "Prueba de nivel",
+        "summary": "Una escalera de HSK 1 a 3 con palabras para leer y escuchar: sube si aciertas, para si fallas y te dice desde dónde empezar.",
+        "history": {
+          "start": "Primer piloto: dos rondas de 6 palabras por nivel, con «No lo sé». Mide vocabulario, no gramática. Con cuenta, guarda el nivel de partida de «Clase de hoy»; no guarda respuestas."
+        }
+      },
+      "clase": {
+        "title": "Clase de hoy",
+        "summary": "Renshi decide qué toca hoy y te lleva de un ejercicio a otro: repaso, palabras nuevas, gramática, una frase tuya y lo que falló.",
+        "history": {
+          "start": "Primer piloto: clases de 15, 30 o 60 minutos con HSK 1, 2 y 3, con cuenta. La gramática es solo de HSK 1 y está en borrador."
+        }
+      },
       "reconoce-las-palabras": {
         "title": "Reconoce las palabras",
         "summary": "El chino se escribe sin espacios. Tocas entre los caracteres para separar la oración en palabras y ves qué significa cada una.",
@@ -954,10 +975,11 @@
       },
       "responde": {
         "title": "Responde",
-        "summary": "Alguien te dice algo en chino y eliges la respuesta que tiene sentido. Las otras repiten palabras de lo que oíste: no basta con reconocer una.",
+        "summary": "Alguien te dice algo en chino, eliges qué contestar, reacciona y contestas otra vez. Las otras respuestas también suenan naturales: hay que entender lo que te dicen.",
         "history": {
           "start": "Primer piloto: doce diálogos en borrador, cuatro por nivel. Lo que te dicen se oye y no se ve hasta responder. Suena con la voz del dispositivo. No guarda nada.",
-          "voz": "Las preguntas y sus respuestas correctas suenan con la voz de Xiaoxiao, en velocidad normal y lenta."
+          "voz": "Las preguntas y sus respuestas correctas suenan con la voz de Xiaoxiao, en velocidad normal y lenta.",
+          "conversacion": "Ahora es una conversación de dos turnos: lo que te dicen va a la izquierda y lo tuyo a la derecha. Las respuestas falsas están reescritas para que no se descarten solas. «Salir» vuelve al laboratorio. Las frases nuevas suenan con la voz del dispositivo."
         }
       },
       "lee-un-texto": {
@@ -984,6 +1006,13 @@
         "history": {
           "start": "Primer piloto: diez frases por tanda de HSK 1, 2 o 3. También acepta la palabra escrita con un teclado chino. No guarda nada.",
           "practicar": "Pasa a Practicar, en Escritura, como «Teclear»: con cualquier fuente y guardando el avance. Aquí queda la demo, sin cuenta."
+        }
+      },
+      "preguntar-en-la-ficha": {
+        "title": "Preguntar en la ficha",
+        "summary": "Escribes tu duda sobre una palabra y una IA te responde en corto, con ejemplos.",
+        "history": {
+          "start": "Primer piloto: las 1000 palabras de HSK 1 a 3, con cuenta. La misma pregunta se responde una vez y sirve para todos, sin guardar quién la hizo."
         }
       }
     },
@@ -1917,7 +1946,7 @@
     },
     "practice": {
       "title": "Lo que guarda tu práctica",
-      "text": "Tus respuestas, las palabras que estudias, cómo te fue con cada una, en qué te equivocas, el tiempo de práctica, lo que guardas y tus ajustes. Sirve para mostrarte tu progreso y decidir qué repasar. Si reportas un problema, se guardan la pregunta, tu respuesta, el motivo y tu comentario, para revisarlo. Todo va unido a tu cuenta y se guarda mientras la tengas."
+      "text": "Tus respuestas, las palabras que estudias, cómo te fue con cada una, en qué te equivocas, tus clases de «Clase de hoy», el tiempo de práctica, lo que guardas y tus ajustes. Sirve para mostrarte tu progreso y decidir qué repasar. Si reportas un problema, se guardan la pregunta, tu respuesta, el motivo y tu comentario, para revisarlo. Todo va unido a tu cuenta y se guarda mientras la tengas."
     },
     "classroom": {
       "title": "En clase",
@@ -1925,7 +1954,7 @@
     },
     "ai": {
       "title": "Inteligencia artificial en Gramática y Corregir mi chino",
-      "text": "En Gramática (en Practicar y en el laboratorio), cuando tu frase no está entre las respuestas previstas, se manda a DeepSeek para que diga si es correcta. Solo van la consigna y tu frase, desde el servidor, sin tu nombre, tu correo ni ningún identificador. DeepSeek es una empresa con sede en China y procesa los datos allí; su política dice que puede usar lo que recibe para mejorar sus modelos y no da un plazo de borrado. Por eso, no escribas datos personales en tus frases. La frase y la respuesta se guardan en Renshi, para no volver a preguntar lo mismo y para que el equipo las revise, y se cuenta cuántas consultas haces al día para poner un techo contra abusos. Las respuestas las genera una IA y pueden equivocarse. En «Corregir mi chino» (laboratorio) se mandan a DeepSeek, de la misma forma, tu frase, las dos palabras pedidas y lo que quisiste decir, si lo escribes. Ahí Renshi no guarda la frase: solo las palabras, si acertaste y el tipo de error. Si reportas una corrección, la frase sí se envía al equipo."
+      "text": "En Gramática (en Practicar y en el laboratorio), cuando tu frase no está entre las respuestas previstas, se manda a DeepSeek para que diga si es correcta. Solo van la consigna y tu frase, desde el servidor, sin tu nombre, tu correo ni ningún identificador. DeepSeek es una empresa con sede en China y procesa los datos allí; su política dice que puede usar lo que recibe para mejorar sus modelos y no da un plazo de borrado. Por eso, no escribas datos personales en tus frases. La frase y la respuesta se guardan en Renshi, para no volver a preguntar lo mismo y para que el equipo las revise, y se cuenta cuántas consultas haces al día para poner un techo contra abusos. Las respuestas las genera una IA y pueden equivocarse. En «Corregir mi chino» y en «Tu frase» de Clase de hoy (laboratorio) se mandan a DeepSeek, de la misma forma, tu frase, las dos palabras pedidas y lo que quisiste decir, si lo escribes. Ahí Renshi no guarda la frase: solo las palabras, si acertaste y el tipo de error. Si reportas una corrección, la frase sí se envía al equipo. En «Preguntar en la ficha» (laboratorio) se mandan a DeepSeek, de la misma forma, tu pregunta y los datos de la palabra. Renshi guarda la pregunta y la respuesta sin decir de quién son, para responder a otros que pregunten lo mismo, y cuenta cuántas haces al día. Si reportas una respuesta, el equipo la recibe con tu pregunta."
     },
     "voice": {
       "title": "Tu voz",

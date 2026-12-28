@@ -16,6 +16,9 @@ import { createClient } from "./supabase/server";
 
 // Datos de «Corregir mi chino»: las palabras de HSK 1–3 (JSON del repo) y, con sesión, su sentido en la base.
 
+/** Lo que se sabe de una palabra de HSK 1–3; undefined si no es de esos niveles. */
+export const levelWord = (hanzi: string): LevelWord | undefined => getWords().get(hanzi);
+
 let words: Map<string, LevelWord> | null = null;
 /** Hanzi → palabra. Una forma repetida (得 de / dé) se queda con la del nivel más bajo. */
 function getWords(): Map<string, LevelWord> {
@@ -39,6 +42,20 @@ export function getReadings(): Readings {
 let together: ReturnType<typeof wordsTogether> | null = null;
 export function buildTasks(level: LabLevel, seen: ReadonlySet<string>, n: number, rng: () => number): Task[] {
   return level === 1 ? tasksFromBatches(batches.tandas.map((b) => b.palabras), getWords(), seen, (together ??= wordsTogether(getEntries())), n, rng) : tasksFromSentences(getEntries(), level, getWords(), seen, n, rng);
+}
+
+/** «Tu frase» de la clase: parejas de las palabras de hoy y, si no alcanzan, de las de la semana. HSK 3 no tiene tandas: van las que ya salen juntas en una frase. */
+export function buildClassTasks(today: readonly string[], week: readonly string[], n: number, rng: () => number): Task[] {
+  const linked = (together ??= wordsTogether(getEntries()));
+  const mine = new Set(today);
+  const third = today.length > 0 && today.every((h) => level3.words.some((w) => w.hanzi === h));
+  const first = third
+    ? tasksFromSentences(getEntries().filter((e) => mine.has(e.hanzi)), 3, getWords(), mine, n, rng)
+    : tasksFromBatches([today], getWords(), mine, linked, n, rng);
+  if (first.length >= n) return first;
+  const used = new Set(first.flatMap((t) => t.map((w) => w.hanzi)));
+  const rest = week.filter((h) => !used.has(h)).slice(0, 30);
+  return [...first, ...tasksFromBatches([rest], getWords(), new Set(rest), linked, n - first.length, rng)];
 }
 
 /** Pone a cada palabra su sentido en la base, para que la memoria sepa de cuál se habla. Sin él, no se guarda. */

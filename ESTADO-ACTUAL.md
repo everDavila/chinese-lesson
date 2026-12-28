@@ -44,14 +44,22 @@
 - **«Lee un texto corto» (2026-12-27, en producción, solo en `/lab/lee-un-texto`):** tres textos de muestra (HSK 1 a 3)
   con preguntas (en chino desde HSK 2), pinyin a pedido y audio. Se entra por una lista
   por niveles; el avance queda solo en el navegador. Textos sin revisar. Detalle en `BRIEF-LEE-TEXTOS.md`.
+- **«Simulacro de HSK 3» (2026-12-28, en producción, solo en `/lab/simulacro`):** 35 preguntas con el formato y el reloj del examen nuevo, a la
+  mitad. El avance queda en el navegador; chino sin revisar. Detalle en `BRIEF-SIMULACRO.md`.
+- **«Prueba de nivel» (2026-12-28, en producción, solo en `/lab/prueba-de-nivel`):** escalera de palabras de HSK 1 a 3, sin IA. Con cuenta guarda
+  el nivel de partida de «Clase de hoy». Detalle en `BRIEF-PRUEBA-DE-NIVEL.md`.
+- **«Clase de hoy» (2026-12-28, en producción, solo en `/lab/clase`):** arma y conduce la sesión del día (15, 30 o 60 min) con los
+  ejercicios de siempre. HSK 3 va en 50 tandas de palabras que se usan juntas. Pide cuenta; gramática solo de HSK 1, en borrador. Detalle en `BRIEF-CLASE-DE-HOY.md`.
+- **«Preguntar en la ficha» (2026-12-28, en producción, solo en `/lab/preguntar-en-la-ficha`):** una duda sobre una palabra, respondida
+  por DeepSeek. Pide cuenta; tope de USD 1 al día y 40 preguntas por alumno. Detalle en `BRIEF-PREGUNTAR-IA.md`.
 - **«Resumen semanal» (2026-12-28, en producción, solo en `/lab/resumen-semanal`):** qué cambió en la última semana cerrada,
   sin IA y sin guardar nada. Sin cuenta se ve un ejemplo rotulado. Detalle en `BRIEF-RESUMEN-SEMANAL.md`.
 - **«Reconoce las palabras», antes «Corta la frase» (2026-12-28, en producción, solo en `/lab/reconoce-las-palabras`; la dirección vieja redirige):** se separan en palabras 72 oraciones de HSK 1 a 3.
   No guarda nada; cortes sin revisar. Detalle en `BRIEF-RECONOCE-LAS-PALABRAS.md`.
 - **«Corregir mi chino» (2026-12-27, en producción, solo en `/lab/corregir-mi-chino`):** el alumno escribe una frase y
   DeepSeek la corrige; la frase no se guarda. Pide cuenta; tope de USD 1 al día y 100 frases por alumno. Detalle en `BRIEF-CORREGIR-MI-CHINO.md`.
-- **«Responde» (2026-12-27, en producción, solo en `/lab/responde`):** se oye lo que dice otra persona y se elige la respuesta;
-  doce diálogos de HSK 1 a 3, en borrador. No guarda nada. Detalle en `BRIEF-RESPONDE.md`.
+- **«Responde» (2026-12-28, en producción, solo en `/lab/responde`):** conversación de dos turnos: se oye lo que dice otra persona y se elige la respuesta;
+  doce diálogos de HSK 1 a 3, en borrador. No guarda nada. Faltan 24 audios de Xiaoxiao; esos textos suenan con la voz del dispositivo. Detalle en `BRIEF-RESPONDE.md`.
 - **«Habla» (2026-12-27, en producción, solo en `/lab/di-la-palabra`):** se dice la palabra, Azure indica si se
   entendió y el alumno compara su voz con la de referencia. No califica el tono ni guarda nada. Detalle en `BRIEF-HABLA.md`.
 - **Gramática por temas, HSK 1 a 3 (2026-12-28, en producción, solo en `/lab/gramatica-niveles`):** 60 puntos en 8 familias, ficha por tema y

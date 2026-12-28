@@ -8,10 +8,15 @@ import { Button } from "@/components/ui/button";
 import { FeedbackPanel } from "@/components/student/feedback-panel";
 import { AnswerMark, AnswerOption, answerState } from "@/components/student/practice/answer-option";
 import { ANSWER_TONE } from "@/components/student/practice/answer-tone";
+import { ContinueClass, useClassFlow } from "@/components/student/practice/class-flow";
 import { ResultsLayout } from "@/components/student/practice/practice-results";
-import { PracticeActionBar } from "@/components/student/practice/practice-shell";
+import { PracticeActionBar, PracticeFrame, PracticeHeader } from "@/components/student/practice/practice-shell";
 import { AnswerRow, Mixed, SentenceStructure } from "@/components/student/practice/sentence-structure";
 import { ToneText } from "@/components/student/tone-text";
+import { usePracticeClock } from "@/components/student/use-practice-clock";
+import { recordSessionTime } from "@/actions/student";
+import type { ErrorKind } from "@/lib/answer-memory";
+import type { Gloss } from "@/lib/class-data";
 import {
   LADDER,
   TYPE_LABEL,
@@ -36,6 +41,8 @@ import {
   type TransformaItem,
 } from "@/lib/grammar-levels";
 import { nextTopic, parseStep, stepHash, topicCard, type FamilyId, type Step, type Topic } from "@/lib/grammar-topics";
+import { noteHomeChange } from "@/lib/home-freshness";
+import { enqueueAnswer } from "@/lib/outbox";
 import { seedFrom, seededRng, shuffled } from "@/lib/pairing";
 import { breakdownOf, keyPiece } from "@/lib/sentence-breakdown";
 import { speakChinese } from "@/lib/speech";
@@ -48,6 +55,7 @@ import { cn } from "@/lib/utils";
 // hasta responder (mantener una ficha la hace sonar). En Elige la regla sale al responder, porque su
 // título nombra la pieza; en «Todo mezclado», siempre al responder. Se entra por temas (grammar-entry.tsx)
 // y el avance por tema se guarda solo en el navegador (grammar-progress-store.ts).
+// El laboratorio no guarda nada más; dentro de «Clase de hoy» (ClassGrammar), cada respuesta va a la memoria.
 
 const SIZE = 10;
 const HOLD_MS = 450;
@@ -202,14 +210,61 @@ export function GrammarLevelsLab() {
           </div>
         </div>
         <RuleHidden value={!topic && answered === null}>
-          {(item.type === "ordena" || item.type === "transforma") && <Ordena key={key} item={item} {...props} />}
-          {item.type === "elige" && <Elige key={key} item={item} {...props} />}
-          {item.type === "al-reves" && <AlReves key={key} item={item} {...props} />}
-          {item.type === "error" && <Encuentra key={key} item={item} {...props} />}
-          {item.type === "banco" && <Banco key={key} item={item} {...props} />}
+          <Exercise key={key} {...props} />
         </RuleHidden>
       </main>
     </div>
+  );
+}
+
+/** El ejercicio en marcha, según el tipo. */
+function Exercise({ question, ...props }: Omit<ExerciseProps<PracticeItem>, "item">) {
+  const { item } = question;
+  if (item.type === "ordena" || item.type === "transforma") return <Ordena item={item} question={question} {...props} />;
+  if (item.type === "elige") return <Elige item={item} question={question} {...props} />;
+  if (item.type === "al-reves") return <AlReves item={item} question={question} {...props} />;
+  if (item.type === "error") return <Encuentra item={item} question={question} {...props} />;
+  return <Banco item={item} question={question} {...props} />;
+}
+
+const MISS_KIND = { ordena: "order", elige: "incorrect", "al-reves": "meaning", error: "incorrect", transforma: "order", banco: "incorrect" } as const satisfies Record<PracticeItem["type"], ErrorKind>;
+
+/**
+ * Un punto de gramática dentro de «Clase de hoy»: los mismos ejercicios, con la cabecera de las prácticas,
+ * la palabra que aún no vio con su significado, y guardando cada respuesta. Al terminar avisa a la clase.
+ */
+export function ClassGrammar({ questions }: { questions: readonly { question: Question; glosses: Gloss[] }[] }) {
+  const classId = useClassFlow()?.classId;
+  const [index, setIndex] = useState(0);
+  const [answered, setAnswered] = useState<boolean | null>(null);
+  const sessionId = useRef<string | null>(null);
+  const { touch, activeMs } = usePracticeClock(() => {});
+  useEffect(() => {
+    window.scrollTo({ top: 0 });
+  }, [index]);
+
+  const entry = questions[index];
+  if (!entry) return <ContinueClass />;
+  const { question, glosses } = entry;
+  const answer = (ok: boolean) => {
+    touch();
+    setAnswered(ok);
+    sessionId.current ??= crypto.randomUUID();
+    enqueueAnswer({ exercise: "gramatica", sessionId: sessionId.current, classId, item: question.item.id, hit: ok, detail: ok ? undefined : { kind: MISS_KIND[question.item.type] } });
+    noteHomeChange(recordSessionTime({ sessionId: sessionId.current, activeMs: activeMs() }).catch(() => false));
+  };
+  return (
+    <PracticeFrame>
+      <PracticeHeader title="Gramática · en borrador, sin revisar" index={index} count={questions.length} />
+      <main className="mx-auto flex w-full max-w-xl flex-1 flex-col gap-4 px-4 sm:px-6">
+        {glosses.map((g) => (
+          <p key={g.hanzi} className="text-sm text-muted-foreground">
+            Aún no la viste: <span lang="zh-Hans" className="font-hanzi text-base text-foreground">{g.hanzi}</span> <ToneText pinyin={g.pinyin} colored /> · {g.meaning}
+          </p>
+        ))}
+        <Exercise key={question.item.id} question={question} answered={answered} onAnswer={answer} isLast={index === questions.length - 1} onNext={() => { setAnswered(null); setIndex(index + 1); }} />
+      </main>
+    </PracticeFrame>
   );
 }
 

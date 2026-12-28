@@ -25,7 +25,7 @@ import { Link } from "@/i18n/navigation";
 import { hskLevelCounts } from "@/lib/content";
 import { requireProfile } from "@/lib/guard";
 import { buildSession as buildGrammarSession } from "@/lib/grammar-practice";
-import { buildQuestions as buildOrderQuestions } from "@/lib/order";
+import { orderItemsOf } from "@/lib/order";
 import { ORDER_ADJUSTS } from "@/lib/order-adjusts";
 import { getDeck } from "@/lib/student-decks";
 import { getPracticeLesson } from "@/lib/lessons";
@@ -207,17 +207,7 @@ async function Practice({
   // En todos los ejercicios sale primero la frase que junta más palabras de la tanda o ya vistas.
   const lesson = fitSentences(base, seenWords);
   // «Ordenar» parte las frases aquí, con el catálogo, y entrega al juego las piezas ya armadas.
-  const orderItems =
-    exercise === "order"
-      ? buildOrderQuestions(
-          lesson.items.map((it, i) => {
-            const sense = it.word.senses[it.senseIndex];
-            return { id: it.senseId ?? `n${i}`, hanzi: it.word.hanzi, pinyin: sense?.pinyin ?? "", meaning: sense?.meaning.es ?? "", sentences: sense?.sentences ?? [] };
-          }),
-          await getLexicon(),
-          ORDER_ADJUSTS,
-        )
-      : [];
+  const orderItems = exercise === "order" ? orderItemsOf(lesson, await getLexicon(), ORDER_ADJUSTS) : [];
   const key = `${exercise}:${title}:${senseIds.join(",")}`;
   // Semilla por visita: la misma práctica no pone la correcta siempre en el mismo sitio.
   // Sale del servidor para que el render y la hidratación barajen igual.

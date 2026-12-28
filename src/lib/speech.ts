@@ -130,7 +130,9 @@ function hablarConNavegador(text: string, rate: number, onEnd?: () => void) {
 }
 
 // `onEnd` se llama al terminar o si el audio falla o lo corta otra locución (el llamador decide si le sirve).
-export function speakChinese(text: string, rate = savedRate(), onEnd?: () => void) {
+// `spoken`: lo que dice la voz del navegador si no hay mp3, cuando `text` es solo la clave del audio (el simulacro
+// marca las voces con «女：» y «男：», que no deben leerse en voz alta).
+export function speakChinese(text: string, rate = savedRate(), onEnd?: () => void, spoken = text) {
   if (typeof window === "undefined") return;
   cargarAudios();
   cortarMp3();
@@ -151,7 +153,7 @@ export function speakChinese(text: string, rate = savedRate(), onEnd?: () => voi
     const alFallar = () => {
       if (enCurso !== e) return; // ya lo cortó otra locución: no hay nada que rescatar
       enCurso = null;
-      hablarConNavegador(text, rate, onEnd);
+      hablarConNavegador(spoken, rate, onEnd);
     };
     audio.onended = () => {
       if (enCurso !== e) return;
@@ -162,7 +164,7 @@ export function speakChinese(text: string, rate = savedRate(), onEnd?: () => voi
     audio.play().catch(alFallar);
     return;
   }
-  hablarConNavegador(text, rate, onEnd);
+  hablarConNavegador(spoken, rate, onEnd);
 }
 
 /**

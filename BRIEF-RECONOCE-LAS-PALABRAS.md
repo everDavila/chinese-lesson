@@ -16,7 +16,7 @@ corto antes de leer, no de ejercicio principal.
    Un punto debajo marca cada lugar donde se puede tocar. Hay «Reiniciar» y una pista escrita para esa oración.
 2. Al comprobar, la corrección sale justo debajo: qué palabra se partió o qué falta separar, cada palabra con pinyin y
    significado, la traducción y el audio.
-3. Tres resultados: «¡Muy bien!» (verde), «Casi» (ámbar, un solo fallo) y «Todavía no» (rojo, dos o más).
+3. Tres resultados: «¡Muy bien!» (verde), «Casi» (ámbar, un solo fallo) y rojo con dos o más, donde el título dice qué pasó: «Te faltaron 3 separaciones», «Separaste 2 de más» o, si hubo de las dos cosas, «No era así».
 4. «Volver a intentar» oculta la respuesta y conserva lo separado. En el resumen cuenta el primer intento, y sin pista.
 
 ## Reglas de la pantalla

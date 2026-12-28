@@ -8,7 +8,7 @@ import type { Dialogue } from "@/lib/dialogue";
 import { LAB_LEVELS, parseLabLevel } from "@/lib/practice-sentences-data";
 import data from "../../../../../contenido/dialogos/muestra.json";
 
-// Piloto de «Responde» (BRIEF-RESPONDE.md): cuatro diálogos por nivel, en borrador. ?nivel=1|2|3.
+// Piloto de «Responde» (BRIEF-RESPONDE.md): cuatro conversaciones de dos turnos por nivel, en borrador. ?nivel=1|2|3.
 // Sin sesión ni base; no guarda nada.
 export const metadata: Metadata = {
   title: "Responde · piloto · Renshi",

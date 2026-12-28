@@ -22,7 +22,7 @@ const senses = (meaning: string) => meaning.toLowerCase().split(/[;,/]/).map((s)
 const same = (a: string, b: string) => a === b || a.startsWith(`${b} `) || b.startsWith(`${a} `);
 
 /** Dos significados con una acepción en común no sirven de distractor entre sí. */
-const overlaps = (a: string, b: string) => {
+export const overlaps = (a: string, b: string) => {
   const other = senses(b);
   return senses(a).some((s) => other.some((o) => same(s, o)));
 };

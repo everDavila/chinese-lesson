@@ -136,7 +136,7 @@ export async function getLexicon(): Promise<Set<string>> {
   return words;
 }
 
-async function skillStates(skill: Skill): Promise<Map<string, PickState>> {
+export async function skillStates(skill: Skill): Promise<Map<string, PickState>> {
   const supabase = await createClient();
   const rows = await allPages<{ sense_id: string; stage: string; due_at: string | null; updated_at: string | null }>(
     (from, to) => supabase.from("student_word_state").select("sense_id, stage, due_at, updated_at").eq("skill", skill).range(from, to) as unknown as PromiseLike<{ data: { sense_id: string; stage: string; due_at: string | null; updated_at: string | null }[] | null; error: unknown }>,
@@ -169,7 +169,7 @@ export async function planPractice(sourceParam: string | undefined, amountParam:
 
   if (source.kind === "hsk") {
     // En el orden del temario, página a página, hasta tener suficientes palabras nuevas. Un nivel con
-    // orden de estudio propio (HSK 1 y 2, study-order.ts) se trae entero para poder ordenarlo.
+    // orden de estudio propio (HSK 1 a 3, study-order.ts) se trae entero para poder ordenarlo.
     const reordered = isReordered(source.level);
     const size = reordered ? 1000 : 200;
     const seen: string[] = [];

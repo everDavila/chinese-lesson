@@ -4,6 +4,7 @@ import { Button, buttonVariants } from "@/components/ui/button";
 import { Link } from "@/i18n/navigation";
 import { cn } from "@/lib/utils";
 import { ExitButton } from "../exit-button";
+import { ClassAware } from "./class-flow";
 
 // Carcasa común de los ejercicios de Practicar: cabecera con avance, cuerpo con
 // el enunciado y pantalla de «faltan palabras» (el final, en practice-results.tsx). El ejercicio solo pone su pregunta, sus respuestas y el detalle del
@@ -128,7 +129,9 @@ export function PracticeEmpty({
       {xiaomo && <Xiaomo expression={EXPERIENCE_EVENTS["empty.student"].expression} size={96} />}
       <h1 className="text-2xl font-semibold">{title}</h1>
       {reason && <p className="text-muted-foreground">{reason}</p>}
-      <Link href="/estudiante" className={cn(buttonVariants())}>{backLabel}</Link>
+      <ClassAware>
+        <Link href="/estudiante" className={cn(buttonVariants())}>{backLabel}</Link>
+      </ClassAware>
     </main>
   );
 }

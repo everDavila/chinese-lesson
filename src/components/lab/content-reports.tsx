@@ -52,12 +52,16 @@ function Row({ row, onResolved }: { row: ContentReportRow; onResolved: () => voi
       <p className="font-medium">{REPORT_REASON_LABEL[row.reason as ReportReason] ?? row.reason}</p>
       <p className="text-lg">{row.question}</p>
       <dl className="grid grid-cols-[auto_1fr] gap-x-3 gap-y-1 text-sm">
-        <dt className="text-muted-foreground">Correcta</dt>
+        <dt className="text-muted-foreground">{row.exercise === "preguntar" ? "La IA dijo" : "Correcta"}</dt>
         <dd>{row.expected || "—"}</dd>
-        <dt className="text-muted-foreground">Respondió</dt>
-        <dd>
-          <span className={cn("rounded px-1.5 py-0.5", tone.surface)}>{row.answer || "—"}</span> <span className="text-muted-foreground">({row.correct ? "acertó" : "falló"})</span>
-        </dd>
+        {row.exercise !== "preguntar" && (
+          <>
+            <dt className="text-muted-foreground">Respondió</dt>
+            <dd>
+              <span className={cn("rounded px-1.5 py-0.5", tone.surface)}>{row.answer || "—"}</span> <span className="text-muted-foreground">({row.correct ? "acertó" : "falló"})</span>
+            </dd>
+          </>
+        )}
       </dl>
       {row.comment && <p className="rounded-lg border border-border bg-background px-3 py-2 text-sm whitespace-pre-line">{row.comment}</p>}
       <div className="flex items-center justify-end gap-2">

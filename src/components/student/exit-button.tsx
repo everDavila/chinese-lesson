@@ -6,6 +6,7 @@ import { buttonVariants } from "@/components/ui/button";
 import { useConfirm } from "@/components/ui/confirm-dialog";
 import { Link, useRouter } from "@/i18n/navigation";
 import { cn } from "@/lib/utils";
+import { useClassFlow } from "./practice/class-flow";
 
 const PICKER = "/estudiante";
 const EXIT_FLAG = "renshi:salio-de-ejercicio";
@@ -46,6 +47,7 @@ export function FreshAfterExit() {
 // si no ha respondido nada, sale directo.
 export function ExitButton({ answered, className: extra, ariaLabel, children = "Salir" }: { answered: boolean; className?: string; ariaLabel?: string; children?: React.ReactNode }) {
   const router = useRouter();
+  const flow = useClassFlow();
   const [confirm, dialog] = useConfirm();
   const className = cn(buttonVariants({ variant: "ghost" }), extra);
 
@@ -59,6 +61,7 @@ export function ExitButton({ answered, className: extra, ariaLabel, children = "
   }, []);
 
   const leave = () => {
+    if (flow) return flow.leave();
     window.dispatchEvent(new Event(NAV_START));
     if (enteredFromPicker === location.href) {
       enteredFromPicker = null;
@@ -72,7 +75,7 @@ export function ExitButton({ answered, className: extra, ariaLabel, children = "
   if (!answered) {
     return (
       <Link
-        href={PICKER}
+        href={flow ? "/lab/clase" : PICKER}
         aria-label={ariaLabel}
         className={className}
         onClick={(e) => {
@@ -94,8 +97,8 @@ export function ExitButton({ answered, className: extra, ariaLabel, children = "
         className={className}
         onClick={async () => {
           const ok = await confirm({
-            title: "¿Salir de la partida?",
-            description: "Lo que ya respondiste queda guardado. Dejarás esta sesión a medias y no verás el resumen final.",
+            title: flow ? "¿Salir de la clase?" : "¿Salir de la partida?",
+            description: flow ? "Lo que ya respondiste queda guardado. Hoy puedes volver y seguir en este mismo bloque." : "Lo que ya respondiste queda guardado. Dejarás esta sesión a medias y no verás el resumen final.",
             confirmLabel: "Salir",
             cancelLabel: "Seguir aquí",
           });

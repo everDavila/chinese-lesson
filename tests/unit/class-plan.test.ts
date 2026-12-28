@@ -1,0 +1,155 @@
+import assert from "node:assert/strict";
+import { test } from "node:test";
+import level1 from "../../contenido/hsk3-level1.json" with { type: "json" };
+import batches1 from "../../contenido/tandas-hsk1.json" with { type: "json" };
+import { grammarPoint, toAnswerRow } from "../../src/lib/answer-memory.ts";
+import { accuracyOnNew, buildPlan, CLASS_MINUTES, newWordsToday, parsePlan, pickGrammar, pickNewWords, planMinutes, sizeOf, unknownPieces, wordsToRetry, type ClassAnswer, type FreshWord, type PlanInput } from "../../src/lib/class-plan.ts";
+import type { Task } from "../../src/lib/free-correction.ts";
+import { questionsOf } from "../../src/lib/grammar-levels.ts";
+import { batchOf } from "../../src/lib/study-order.ts";
+
+const fresh = (n: number, from = 0): FreshWord[] => Array.from({ length: n }, (_, i) => ({ senseId: `w${from + i}`, level: 1, batch: { level: 1, number: Math.floor((from + i) / 10) + 1, title: `T${Math.floor((from + i) / 10) + 1}` } }));
+const ids = (n: number, p: string) => Array.from({ length: n }, (_, i) => `${p}${i}`);
+const task: Task = [{ hanzi: "读", pinyin: "dú", meaning: "leer" }, { hanzi: "书", pinyin: "shū", meaning: "libro" }];
+const input = (over: Partial<PlanInput> = {}): PlanInput => ({ minutes: 30, overdue: [], fresh: fresh(40), recent: [], last: null, grammar: (_, n) => ({ title: "x", items: ids(n, "g"), why: "x" }), tasks: (_, n) => Array.from({ length: n }, () => task), ...over });
+const kinds = (p: ReturnType<typeof buildPlan>) => p.blocks.map((b) => b.kind);
+
+test("la clase de 30 trae una tanda entera y la de 15, media", () => {
+  assert.equal(buildPlan(input()).newSenses.length, 10);
+  assert.equal(buildPlan(input({ minutes: 15 })).newSenses.length, 5);
+  assert.equal(buildPlan(input({ minutes: 60 })).newSenses.length, 10);
+});
+
+test("con todo lleno, cada clase cabe en lo que promete", () => {
+  for (const minutes of CLASS_MINUTES) {
+    const p = buildPlan(input({ minutes, overdue: ids(sizeOf(minutes, "repaso"), "o"), recent: ids(40, "r") }));
+    assert.ok(planMinutes(p) <= minutes && planMinutes(p) >= minutes * 0.85, `${minutes}: ${planMinutes(p)}`);
+  }
+});
+
+test("lo vencido manda: media tanda si no cabe, ninguna si pasa del doble", () => {
+  const at = (n: number) => buildPlan(input({ overdue: ids(n, "o") }));
+  assert.equal(at(20).newSenses.length, 10);
+  assert.equal(at(21).newSenses.length, 5);
+  assert.match(at(31).note, /media tanda.*31 por repasar/);
+  assert.equal(at(40).newSenses.length, 5);
+  assert.equal(at(41).newSenses.length, 0);
+  assert.match(at(41).note, /no van palabras nuevas: tienes 41/);
+  assert.equal(at(41).blocks[0].senses?.length, 20);
+  assert.ok(!kinds(at(41)).includes("nuevas"));
+});
+
+test("si en la última clase falló muchas nuevas, hoy va media; con pocas respuestas no se decide nada", () => {
+  const at = (hits: number, total: number) => newWordsToday({ minutes: 30, overdue: 0, fresh: fresh(20), last: { hits, total } });
+  assert.equal(at(5, 10).picked.length, 5);
+  assert.match(at(5, 10).note, /5 de 10/);
+  assert.equal(at(6, 10).picked.length, 10);
+  assert.equal(at(0, 4).picked.length, 10);
+});
+
+test("media tanda se cierra antes de abrir otra, y un resto chico no va solo", () => {
+  assert.deepEqual(pickNewWords(fresh(30, 5), 10).map((w) => w.senseId), ["w5", "w6", "w7", "w8", "w9"]);
+  assert.equal(pickNewWords(fresh(30, 8), 10).length, 10);
+  assert.equal(pickNewWords(fresh(3), 10).length, 3);
+});
+
+test("un bloque sin material no entra y no se rellena con nuevas", () => {
+  const p = buildPlan(input({ fresh: [], recent: ids(3, "r"), grammar: () => null, tasks: () => [] }));
+  assert.deepEqual(p.blocks, []);
+  const q = buildPlan(input({ grammar: () => null, tasks: () => [] }));
+  assert.deepEqual(kinds(q), ["nuevas", "escuchar", "completar", "ordenar", "fallos"]);
+  assert.equal(q.newSenses.length, 10);
+});
+
+test("los ejercicios usan primero las de hoy y completan con la semana", () => {
+  const p = buildPlan(input({ minutes: 60, recent: ids(8, "r") }));
+  const fill = p.blocks.find((b) => b.kind === "completar");
+  assert.equal(fill?.senses?.length, 15);
+  assert.deepEqual(fill?.senses?.slice(0, 10), p.newSenses);
+  assert.match(fill?.why ?? "", /Las 10 de hoy y 5 de esta semana/);
+});
+
+test("el plan guardado se vuelve a leer igual, y uno roto se rechaza", () => {
+  const p = buildPlan(input({ overdue: ids(3, "o") }));
+  assert.deepEqual(parsePlan(JSON.parse(JSON.stringify(p))), p);
+  for (const bad of [null, {}, { ...p, blocks: [] }, { ...p, version: 2 }, { ...p, blocks: [{ kind: "otro", why: "", size: 1 }] }, { ...p, blocks: [{ kind: "frase", why: "", size: 1, tasks: [["读"]] }] }]) assert.equal(parsePlan(bad), null);
+});
+
+// ── Gramática con el contenido real ─────────────────────────────────────
+const questions = questionsOf(1);
+const after = (n: number) => new Set(batches1.tandas.slice(0, n).flatMap((b) => b.palabras));
+const meanings = new Set(level1.words.map((w) => w.hanzi));
+const grammar = (known: Set<string>, over = {}) => pickGrammar({ questions, known, explained: (p) => meanings.has(p), struggles: [], practiced: new Map(), solved: new Set(), ...over }, 4);
+
+test("la gramática solo usa palabras que conoce, con una nueva como mucho y nunca la que se pregunta", () => {
+  const found = [];
+  for (let n = 1; n <= 30; n++) {
+    const known = after(n);
+    const g = grammar(known);
+    if (!g) continue;
+    found.push(n);
+    assert.ok(g.items.length >= 2);
+    for (const id of g.items) {
+      const q = questions.find((x) => x.item.id === id);
+      assert.ok(q);
+      const unknown = unknownPieces(q, known);
+      assert.ok(unknown.length <= 1, `${n} ${id} ${unknown}`);
+      if (q.item.type === "elige") assert.ok(!unknown.includes(q.item.pieces[q.item.gap]) && !unknown.includes(q.item.wrong.piece), id);
+    }
+  }
+  console.log(`   tandas con gramática posible: ${found.join(" ")}`);
+  assert.equal(grammar(new Set()), null);
+  assert.ok(found.includes(30));
+});
+
+test("manda el punto que más falla; si no, uno sin practicar; si no, el más antiguo", () => {
+  const known = after(30);
+  const all = [...new Set(questions.map((q) => q.point.id))];
+  assert.ok(grammar(known, { struggles: ["orden-tiempo", "mei"] })?.items.every((i) => i.startsWith("mei-")));
+  const practiced = new Map(all.filter((p) => p !== "dou").map((p) => [p, "2026-12-20T00:00:00Z"]));
+  assert.ok(grammar(known, { practiced })?.items.every((i) => i.startsWith("dou-")));
+  const old = new Map(all.map((p) => [p, p === "ma" ? "2026-12-01T00:00:00Z" : "2026-12-20T00:00:00Z"]));
+  assert.ok(grammar(known, { practiced: old })?.items.every((i) => i.startsWith("ma-")));
+});
+
+test("lo ya acertado va al final", () => {
+  const known = after(30);
+  const one = grammar(known, { struggles: ["mei"] })?.items ?? [];
+  const next = grammar(known, { struggles: ["mei"], solved: new Set(one) })?.items ?? [];
+  assert.ok(next.some((i) => !one.includes(i)));
+});
+
+test("los ejercicios por niveles suman al mismo punto que los de Gramática", () => {
+  for (const q of questions) assert.equal(grammarPoint(q.item.id), q.point.id);
+  assert.equal(grammarPoint("xiang-yao-3"), "xiang-yao");
+  assert.equal(grammarPoint("orden-tiempo"), "orden-tiempo");
+});
+
+test("fuera de una clase, la respuesta no nombra la columna nueva", () => {
+  const id = "00000000-0000-4000-8000-000000000001";
+  const row = (classId?: string) => toAnswerRow({ exercise: "escuchar", sessionId: id, senseId: id, hit: true, classId }, id, "2026-12-27T10:00:00Z", new Date("2026-12-27T10:00:01Z"));
+  assert.ok(row() && !("class_id" in (row() as object)));
+  assert.equal(row(id)?.class_id, id);
+});
+
+// ── Lo que falló ────────────────────────────────────────────────────────
+const a = (exercise: string, senseId: string | null, hit: boolean, minute: number, item: string | null = null): ClassAnswer => ({ exercise, senseId, item, hit, at: `2026-12-27T10:${String(minute).padStart(2, "0")}:00Z` });
+
+test("vuelve lo fallado a la primera, lo más fallado antes, y luego lo que le cuesta", () => {
+  const answers = [a("escuchar", "x", false, 1), a("completar", "y", false, 2), a("ordenar", "y", false, 3), a("escuchar", "x", true, 9), a("completar", "z", true, 4), a("completar", "z", false, 8), a("corregir", "c", false, 5), a("gramatica", null, false, 6, "mei-elige-1"), a("elegir", "e", false, 7)];
+  assert.deepEqual(wordsToRetry(answers, ["h", "x"], 5), ["y", "x", "h"]);
+  assert.deepEqual(wordsToRetry(answers, ["h"], 1), ["y"]);
+  assert.deepEqual(wordsToRetry([], [], 5), []);
+});
+
+test("el acierto sobre las nuevas cuenta solo la primera respuesta y no el último bloque", () => {
+  const answers = [a("escuchar", "n", false, 1), a("escuchar", "n", true, 2), a("completar", "n", true, 3), a("elegir", "n", true, 4), a("escuchar", "vieja", false, 5)];
+  assert.deepEqual(accuracyOnNew(answers, ["n"]), { hits: 1, total: 2 });
+});
+
+test("cada palabra de HSK 1 a 3 sabe su tanda; las de HSK 4 no tienen", () => {
+  assert.equal(level1.words.filter((w) => !batchOf(w.sourceOrder)).length, 0);
+  assert.deepEqual(batchOf(464), { level: 2, number: 1, title: "Presentar a alguien" });
+  assert.deepEqual(batchOf(509), { level: 3, number: 1, title: "Mudarse" });
+  assert.equal(batchOf(1001), undefined);
+});
