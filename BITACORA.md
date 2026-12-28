@@ -2862,3 +2862,13 @@ Capturas: antes `bitacora-capturas/2026-12-27/01…06-gramatica-ia-{estructura,s
 - **Cuota de Azure (F0).** El recorrido automático la llenó por un minuto pidiendo voces sintéticas (429). En la app, si pasa al grabar, sale «Hay muchos intentos a la vez».
 - **Sin probar:** voz humana, celular real y Safari.
 - Capturas: sin nuevas; valen las de la rama.
+
+## 2026-12-27 — El inicio sale al instante también tras una práctica larga (rama `inicio-60min`)
+
+- **Por qué.** Ever: volver al inicio al terminar un ejercicio demora. El navegador recordaba el inicio 5 minutos: tras una práctica más larga había que esperar otra vez al servidor.
+- **Cambio.** La memoria pasa de 5 a 60 minutos. Vence con el valor más corto de lo que lee la página, así que el perfil (`page.tsx`) y la foto (`student-home-data.ts`) comparten ahora `HOME_MEMORY` (`src/lib/home-memory.ts`).
+- **Medido** con el build de producción en local contra `hanzi-dev`, fallando una pregunta de verdad y adelantando el reloj del navegador, 3 veces por caso. Inicio visible: a los 8 min, de 823–920 ms a 53–96 ms; a los 59 min, 38–56 ms; a los 61 vence y vuelve a ~835 ms. Las cifras se ponen al día por detrás a los ~0,9 s, igual que antes.
+- **Costo aceptado.** Lo practicado en otro dispositivo, o lo que venza en ese rato, puede tardar hasta una hora en verse si no se practica en ese navegador ni se recarga.
+- **Probado.** `tsc`, `eslint` de lo cambiado, 389 unitarias y `next build`. Al cerrar sesión no queda el inicio del alumno en memoria. Script: `scripts/medir-vuelta-larga.mjs` (crea un alumno temporal y lo borra).
+- **Sin probar:** Vercel, celular real y Safari. Abrir la app desde cero no mejora: esa memoria muere al recargar.
+- Capturas: no aplica, sin cambio visual.
