@@ -93,7 +93,7 @@ El documento **no dice** el puntaje mínimo, cuántas veces suena cada audio ni 
    `src/components/student/mock-exam.tsx`, `tests/scripts/simulacro.mjs`). El avance se guarda en `localStorage`
    (`renshi:simulacro:piloto`) y se ofrece «Seguir donde quedé»; el reloj no se detiene.
 4. Generar los audios de Azure con dos voces: `node --env-file=.env.local scripts/generar-audios-azure.mjs --simulacro
-   contenido/simulacro/piloto.json` (15 mp3, Xiaoxiao y Yunxi). Pide GO.
+   contenido/simulacro/piloto.json` (15 mp3, Xiaoxiao y Yunxi). Hecho en producción el 2026-12-28.
 
 Comprobar al programar: reloj con la pestaña en segundo plano, bloqueo del celular, audio que no arranca, recargar a la mitad,
 tiempo agotado, 360 y 390 px en claro y oscuro, y que nada delate la respuesta antes del final.
