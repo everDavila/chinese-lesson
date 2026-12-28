@@ -7,10 +7,10 @@ puntos de nivel 3 del estándar oficial 《国际中文教育中文水平等级�
 antes de revisar los ejercicios, hay que compararla con Gushi o con el estándar. Puede faltar algún punto
 o haber alguno que el estándar pone en otro nivel. Los ejercicios de Renshi son propios.
 
-**Cotejado el 2026-12-28 con el temario oficial:** 21 de los 24 puntos son de HSK 3; bi-cantidad, meiyou-bi y
+**Cotejado el 2026-12-28 con el temario oficial:** 21 de los 24 primeros puntos son de HSK 3; bi-cantidad, meiyou-bi y
 quxiang-compuesto son de HSK 2. Detalle y puntos que faltan: [cotejo-oficial.md](cotejo-oficial.md).
 
-## Los 24 puntos con ejercicios (contenido/gramatica/hsk-3.json)
+## Los 30 puntos con ejercicios (contenido/gramatica/hsk-3.json)
 
 | # | id | Punto | Patrón | Qué hace |
 |---|---|---|---|---|
@@ -38,9 +38,18 @@ quxiang-compuesto son de HSK 2. Detalle y puntos que faltan: [cotejo-oficial.md]
 | 22 | yidianr-ye | 一点儿也不 | 一点儿＋也／都＋不／没 | nada en absoluto |
 | 23 | fanwen | 反问句1 | 不是……吗？ | «¿acaso no…?» |
 | 24 | huozhe | 选择：“或者”与“还是” | A＋或者＋B；A＋还是＋B？ | «o» al afirmar y al preguntar |
+| 25 | zhiyou-cai | 条件复句 | 只有……，才…… | solo si… |
+| 26 | weile | 目的复句 | 为了……，…… | para lograr algo |
+| 27 | dui-laishuo | 固定格式 | 对……来说; 看起来／看上去 | para mí…; parece que… |
+| 28 | bi-geng | 比较句2 | A比B＋更＋形; A不比B; A比B＋多／早／晚＋动 | todavía más; no más que |
+| 29 | zhe-accion | 连动句2 | 动词1＋着＋动词2 | hacer algo estando así: 站着吃饭 |
+| 30 | qilai-xiaqu | 趋向补语2（引申） | 动词＋起来／下去 | empezar a…; seguir… |
+
+Los puntos 25 a 30 se añadieron el 2026-12-28, tomados del temario oficial. El número no es el orden de estudio: ese es
+el del archivo.
 
 ## Otros puntos que suelen ir en nivel 3, para otra tanda (lista de memoria; la buena está en cotejo-oficial.md)
 
-介词“对”“为”“向”“离”; 副词“终于”“刚”“一直”“马上”“更”; 连词“而且”“然后”“所以”; 存现句3（处所＋有／是＋名词）;
-兼语句2（让／使）; “是……的”句2; 动词＋着＋动词（连动）; ……的时候／以前／以后; 概数“左右”“几”;
-连……也／都……; 只有……才…… (puede ser de nivel 4).
+介词“对”“为”“向”“离”; 副词“终于”“刚”“一直”“马上”; 连词“而且”“然后”“所以”; 存现句3（处所＋有／是＋名词）;
+兼语句2（让／使）; “是……的”句2; ……的时候／以前／以后; 概数“左右”“几”;
+连……也／都…… (es de nivel 4).

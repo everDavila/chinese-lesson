@@ -168,10 +168,10 @@ Un archivo por nivel, `contenido/gramatica/hsk-<n>.json`, con los puntos y sus e
 
 ## Contenido de HSK 3 (borrador, 2026-12-27)
 
-- `contenido/gramatica/hsk-3.json` (`metadata.level: 3`): 24 puntos, 12 ejercicios por punto, 288 en total,
+- `contenido/gramatica/hsk-3.json` (`metadata.level: 3`): 30 puntos (24 iniciales y 6 añadidos el 2026-12-28), 12 ejercicios por punto, 360 en total,
   todos `status: "draft"`. Lista en `contenido/gramatica/hsk-3-temario.md`.
 - **La lista no viene de Gushi:** su página de HSK 3 devolvió 403. Claude la armó de memoria según el estándar
-  oficial (GF 0025—2021, nivel 3) y **está sin cotejar**. Se compara con Gushi o con el estándar antes de revisar.
+  oficial (GF 0025—2021, nivel 3). Se cotejó con el temario oficial el 2026-12-28: `contenido/gramatica/cotejo-oficial.md`.
 - Por punto: 3 Ordena, 2 Elige, 2 Al revés, 1 Traza, 2 Encuentra el error, 1 Transforma, 1 Banco de palabras.
 - Formato nuevo:
   - Ordena (5–8 fichas) y Transforma (4–8) llevan `traps`: 2 o 3 fichas que sobran, cada una con su porqué.
