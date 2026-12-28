@@ -3347,3 +3347,12 @@ Capturas: `bitacora-capturas/2026-12-28/reconoce-*.png` (antes: `2026-12-27/cort
 - **Probado sobre lo unido:** `next build`, `tsc`, `eslint`, 481 unitarias, `test:db` (297), validadores de diálogos y lecturas, Xiaomo (82; dos se comprueban en desarrollo porque el build local no tiene la analítica de Vercel), visuales (29) y los recorridos de «Responde» en los tres niveles y de «Lee un texto corto».
 - **Pendiente:** 24 textos sin audio de Xiaoxiao (otro GO) y la revisión del chino. **Sin probar:** celular real y Safari.
 - Capturas: las de la rama; las pantallas no cambiaron al unirla.
+
+## 2026-12-28 — «Acierto al reconocer» ya no cuenta solo los fallos de Emparejar
+
+- **Origen.** Al analizar el avance de Ever, Perfil daba cerca de 54 % y sus tarjetas, 91 %.
+- **Causa.** Emparejar guarda cada fallo como intento (`student_events`) y cada acierto solo como palabra vista. El porcentaje sumaba unos sin los otros.
+- **Arreglo.** `accuracyBySkill` deja fuera esos fallos (reconocer, fallo, sin valoración). Corrige también el historial, sin migración. El repaso y «palabras difíciles» no cambian: siguen usándolos.
+- **Descartado.** Proponer un orden para HSK 1: las tandas del 2026-12-27 ya lo resuelven.
+- **Probado.** `tests/scripts/precision-emparejar.mjs` contra `hanzi-dev` (alumno temporal, borrado): 50 % antes, 88 % después, en Perfil y Diagnóstico. 3 unitarias nuevas, `tsc`, eslint y build. **Sin probar:** celular real y Safari.
+- Capturas: `bitacora-capturas/2026-12-28/precision-{perfil,diagnostico}-390-{antes,despues}.png`.
