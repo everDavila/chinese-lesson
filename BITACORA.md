@@ -3234,3 +3234,9 @@ Capturas: antes `bitacora-capturas/2026-12-27/01…06-gramatica-ia-{estructura,s
 - **Probado.** `tsc` y `eslint` limpios; unitarias; `next build`; `tests/scripts/resumen-semanal.mjs` compara cada cifra con lo sembrado en `hanzi-dev`; y los recorridos `memoria-respuestas.mjs` y `mis-errores.mjs`. Los alumnos temporales se borraron.
 - **Sin probar:** celular real, Safari, y con el historial de un alumno de verdad.
 - Capturas: (`bitacora-capturas/2026-12-27/`, pantalla nueva: no hay «antes») `semana-1-ejemplo-390-arriba.png`, `semana-1-ejemplo-390-abajo.png`, `semana-1-ejemplo-390-oscuro-arriba.png`, `semana-1-ejemplo-390-oscuro-abajo.png`, `semana-2-real-390-arriba.png`, `semana-2-real-390-abajo.png`, `semana-3-floja-390-arriba.png`, `semana-4-floja-ultima-390-arriba.png`.
+
+## 2026-12-28 — Regla: cada sesión sube su rama; solo la integradora une y despliega (rama `regla-subir-ramas`)
+
+- **Decisión de Ever**, para todas las sesiones. Antes, `AGENTS.md` pedía no subir nada. Ahora cada sesión hace commit, sube su propia rama a GitHub y avisa; unir a `master`, subirlo y desplegar es solo de la integradora.
+- **Por qué salió.** Una sesión de trabajo unió y subió `hoja-textos` por su cuenta, con la integradora trabajando a la vez. No se rompió nada.
+- Solo documentación: `AGENTS.md`. Capturas: no aplica.
