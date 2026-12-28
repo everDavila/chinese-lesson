@@ -581,7 +581,7 @@
         "summary": "Order, Choose and Reverse with the 12 HSK 1 grammar points: pick the level and the point, or all mixed.",
         "history": {
           "start": "Pilot: 129 draft HSK 1 exercises (Order with exact tiles, Choose between two pieces, Reverse among three meanings), with visible pinyin and the reason for each answer. HSK 2 and 3 coming soon. Nothing is saved.",
-          "descompon": "“Break it down” on 10 sample sentences: each piece with its meaning and role, the reason, and the pattern with other sentences. Written in advance, still a draft."
+          "descompon": "“Break it down” on every sentence: each piece with its meaning and role, the reason, and the pattern with other sentences. Written in advance, still a draft."
         }
       },
       "tinta": {
@@ -925,6 +925,22 @@
         "history": {
           "start": "First pilot: ten sentences per round from HSK 1, 2 or 3, in Xiaoxiao's voice. The Chinese stays hidden until you answer. Saves nothing.",
           "practicar": "Moves to Practice, under Listening, as “Sentences”: any source, and progress is saved. The demo stays here, no account needed."
+        }
+      },
+      "lee-un-texto": {
+        "title": "Read a short text",
+        "summary": "A story of a few lines, without pinyin or translation, and three questions. Tap a word if you do not know it; at the end you see how many you looked up.",
+        "history": {
+          "start": "First pilot: one text each for HSK 1, 2 and 3, still drafts. After you answer, the line that held the answer is highlighted. No audio. Saves nothing.",
+          "ayudas": "A button shows pinyin above every word, and each sentence has Xiaoxiao audio; at the end you can hear the whole text. Whatever you use before answering counts as help.",
+          "preguntas": "Questions are in Chinese from HSK 2 (with options in Spanish), and everything is in Chinese in HSK 3; pinyin and tapping also work on the question. After you answer, only the words that hold the answer are highlighted."
+        }
+      },
+      "di-la-palabra": {
+        "title": "Speak",
+        "summary": "You read a word aloud. The app says whether it was understood, and you compare your voice with the reference.",
+        "history": {
+          "start": "First pilot: ten words of two or more syllables from HSK 1, 2 or 3. It does not grade tones: in our earlier test, Azure accepted 43 of 58 mispronounced tones. Your voice is erased when you move to the next word. Saves nothing."
         }
       },
       "teclea-la-palabra": {
@@ -1844,7 +1860,7 @@
     },
     "voice": {
       "title": "Your voice",
-      "text": "In the lab speaking games, the audio (a few seconds) is sent to Microsoft Azure Speech to recognise what you said and assess pronunciation. Renshi does not keep the audio. In «The last door», the server log notes what Azure heard versus what was expected, as text only and without your account, to tune the game."
+      "text": "In the lab speaking games and exercises, the audio (a few seconds) is sent to Microsoft Azure Speech to recognise what you said and assess pronunciation. Renshi does not keep the audio. In «The last door», the server log notes what Azure heard versus what was expected, as text only and without your account, to tune the game."
     },
     "browser": {
       "title": "Your browser",

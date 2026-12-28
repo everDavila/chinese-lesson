@@ -16,7 +16,7 @@ export function noteHomeChange<T>(write?: Promise<T>): Promise<T> | void {
   try {
     localStorage.setItem(KEY, String(Date.now()));
   } catch {
-    // Sin almacenamiento: el inicio se pondrá al día cuando venza su foto (5 min).
+    // Sin almacenamiento: el inicio se pondrá al día cuando venza su foto (HOME_MEMORY).
   }
   if (write) {
     pending.add(write);

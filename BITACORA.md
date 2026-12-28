@@ -1114,6 +1114,7 @@ puntos no es tocable (16 px). Sin migración.
   teclado/lector, frases con piezas muy largas en pantallas pequeñas, hover y foco. Más
   eventos de práctica de laoshi en `hanzi-dev`. Con 7 juegos el último mosaico del inicio
   queda solo en su fila.
+
 ## 2026-12-07 · Portada pública al día con el producto
 
 - **Qué:** la portada (`src/components/landing/landing.tsx`) seguía en el 2026-10-19 y
@@ -1879,6 +1880,7 @@ palabra vuelve al final).
 - **Riesgos:** `getStudentStats` mira solo los últimos 2000 eventos, así que «estudiadas» y las difíciles se truncan en cuentas muy activas (ya pasaba en Inicio); la racha usa las últimas 1000 sesiones.
 - **Capturas:** `bitacora-capturas/2026-12-09/perfil/` (`v2-*` por ancho, `v4-*` escritorio final, `ritmo30-*`, `diag-*`, `en-*`, `zh-*`).
 - **Estado:** commit local en `perfil-rediseno`, **sin push, sin PR, sin despliegue**.
+
 ## 2026-12-09 — Arte de los temas: brief y maqueta de la tarjeta ancha
 
 - Decisiones de Ever: las tarjetas principales van a todo el ancho en el móvil y el catálogo completo vive en su página con búsqueda (`/aprende/colecciones`, ya en master); el arte va por capas (motivo ilustrado, fondo y contraste de la interfaz en claro y oscuro, variantes dobles solo si hace falta); WebP con transparencia, SVG solo para iconografía; sin texto ni hanzi dentro de la imagen; dirección de pintura oriental contemporánea con tinta y acuarela; 20–40 KB como objetivo de optimización, con los originales en alta resolución; antes de cerrar la especificación se validan 3 piezas piloto en los componentes reales, y no se produce la biblioteca hasta entonces. Ever hace las ilustraciones.
@@ -2261,6 +2263,7 @@ parte feo dentro de una cápsula). Pendiente en `CardBack` (`dense`); sin tocar 
 - Capturas: `bitacora-capturas/2026-12-13/10…23-practicar-*-antes.png` y `-despues.png` (Elegir y Escuchar; claro/oscuro; pregunta, bien, mal, final; 390 px). Script: `tests/scripts/capturas-practicar-componentes.mjs`.
 - Al integrar a master (2026-12-14): Sonidos ya venía rediseñado como «¿Cómo se lee?» con su propia dirección visual; se conservó esa versión y queda fuera de las piezas comunes.
 - `test:xiaomo` antes de integrar: 68 en verde. Se arreglaron tres pruebas que ya fallaban en master: el hanzi de la pregunta se lee de las casillas 米字格 (`HanziCells`, desde el 8 dic), el espía de voz también registra el mp3 de Azure (`speakChinese` lo prefiere desde el 8 dic) y el portapapeles de Windows guarda los saltos como `\r\n`.
+
 ## 2026-12-14 — Feedback de Practicar sin Xiaomo
 
 - **Por qué (Ever).** Simplificar el feedback de acierto y fallo ahora que hay componentes compartidos; primer paso: sacar a Xiaomo de él.
@@ -2803,6 +2806,245 @@ Capturas: antes `bitacora-capturas/2026-12-27/01…06-gramatica-ia-{estructura,s
 - **Sin probar:** celular real y Safari.
 - Capturas: sin nuevas; valen las de la rama.
 
+## 2026-12-27 — Migraciones de `memoria-errores` en producción
+
+- **Aplicadas** `20261227030000` y `20261227040000`, con GO de Ever y respaldo previo (`backups/supabase-2026-12-28T0017.json`). Después, con GO aparte, se subió `master` (`3b2495f`) y Vercel lo desplegó.
+- **Historial.** Producción ya tenía `20261228000000` (`mazos-alumno`), que no está en `master`, y `db push` se detuvo. Se aplicó desde una carpeta temporal con ese archivo añadido y `--include-all`, tras un ensayo que mostró solo estas dos. No se reparó el historial. Mientras `mazos-alumno` no esté en `master`, a otra migración le pasará lo mismo.
+- **Comprobado leyendo producción.** `student_answers` vacía, con RLS, sus dos políticas (leer y crear lo propio), los 11 ejercicios admitidos y `student_id` fuera de lo que puede escribir el alumno. Sin sesión responde 401. La app publicada sigue abriendo.
+- **Tras el despliegue:** nueve páginas públicas y de `/lab` a 390 px, sin errores ni desborde.
+- **Sin probar:** guardar una respuesta real en producción (pide una cuenta).
+- Capturas: no aplica, sin cambio visual.
+
+## 2026-12-27 — «Descompón» en las 129 frases del piloto
+
+- **Por qué.** Ever aprobó el formato de la muestra: «me gusta el formato, escribe las demás frases».
+- **Contenido.** 119 frases nuevas: con las 10 de la muestra, las 129 que da `/lab/gramatica-niveles` (692 piezas). Escritas por Claude, sin IA al usarlas. Cada palabra parte de un glosario común, para que se explique igual en todas; en cada frase se ajusta su papel. Las 24 de «Traza» de `hsk-1.json` quedan fuera: el piloto no las muestra (`/lab/gramatica-trazo` usa otro archivo).
+- **Etiquetas.** La lista cerrada crece con A quién, Con quién, Puede, Además, Cambio, Propuesta, Suposición, Cortesía, Énfasis y Plural. «Cambio» separa el 了 de «algo cambió» (下雨了) del de «ya pasó» (买了).
+- **Moldes.** Los ejemplos son otras frases del mismo contenido; 10 frases no tienen ninguna que siga su molde y no muestran ejemplos.
+- **Pantalla.** La coma va suelta entre las fichas. Se quita el botón «Probar «Descompón»» del inicio: ya está en todas.
+- **Probado.** `tsc` y `eslint` limpios; 364 unitarias; `next build` pasa. Recorrido automático por los 12 puntos a 390 px, claro y oscuro: en tres pasadas se abrieron las 129, tocando cada pieza, sin errores ni desborde. **Sin probar:** celular real.
+- **Pendiente.** Todo sigue en borrador: falta que lo revise una persona que sepa bien chino. No sale de `/lab`.
+- Capturas: `bitacora-capturas/2026-12-27/descompon-todas-{hen-adjetivo-al-reves-1,liangci-al-reves-2,qing-buyao-elige-4,v-bu-v-elige-4}-390-oscuro.png` y `descompon-todas-mei-ordena-3-390.png` (mismo formato que la muestra). Script: `scripts/capturas-descompon.mjs`.
+
+## 2026-12-27 — Integración de `descompon-resto` a `master` (local)
+
+- **Qué entra.** «Descompón» en las 129 frases de `/lab/gramatica-niveles` (entrada anterior). Merge `db4bb20`, con GO de Ever. Choques solo en esta bitácora y en `TRABAJO-EN-CURSO.md`: se conservan todas las entradas y filas. Sin migraciones ni variables nuevas.
+- **Probado sobre el resultado unido.** `tsc`; `eslint` de los archivos cambiados; 389 unitarias; validador; `test:db`; `next build`; 29 visuales sin sesión; Xiaomo, 82 (dos solo en desarrollo, por el 404 de la analítica de Vercel). Con sesión contra `hanzi-dev`: memoria de respuestas, práctica sin red, «Frases» y «Teclear».
+- **En el navegador.** Entre tres pasadas a 390 px, claro y oscuro, se abrieron las 129 frases tocando cada pieza, sin errores ni desborde. Los pilotos de gramática y Escribir siguen completos.
+- **Sin probar:** celular real. Las explicaciones siguen en borrador, sin revisión humana.
+- Capturas: sin nuevas; valen las de la entrada anterior.
+
+## 2026-12-27 — «Habla»: Azure no atrapa los tonos en palabras de dos sílabas
+
+- **Por qué.** GO de Ever para «Habla». Antes de las pantallas, medir si Azure aprueba una palabra con el tono mal dicho.
+- **Resultado.** De 58 audios con un tono cambiado, Azure dio por buenos 43 (74 %); los 32 bien dichos, todos aceptados. Comparar la curva de altura con la de Xiaoxiao atrapó 96 de 116, pero rechazó 26 de 64 bien dichos.
+- **Consecuencia.** No hay pantallas todavía: el ejercicio no puede calificar el tono y Ever decide el rumbo. Detalle en `BRIEF-HABLA.md`.
+- **Límite.** Voces sintéticas, no personas. Unos 133 s de audio enviados al reconocimiento, dentro de la cuota gratis.
+- Sin cambio visual. Scripts: `scripts/medir-habla-azure.mjs`, `scripts/medir-habla-curva.mjs`.
+
+## 2026-12-27 — «Habla» sin nota de tono: piloto en `/lab/di-la-palabra`
+
+- **Por qué.** Azure no sabe calificar el tono (entrada anterior). GO de Ever para que diga solo si se entendió y el alumno compare.
+- **Cambio.** Diez palabras de dos sílabas o más por tanda, de HSK 1, 2 o 3. Tocar para grabar y para terminar; «Tu voz», «Cómo suena» y «Una tras otra»; «Me salió igual», «Repetir» o «Reforzar luego». La grabación se borra al pasar de palabra y no se guarda avance.
+- **De paso.** La grabadora de «Dilo en chino» pasa a `src/lib/use-recorder.ts`, común a los dos. Si se sale mientras el navegador pide permiso, ahora el micrófono se suelta. El texto de privacidad menciona también los ejercicios.
+- **Probado.** `tsc` y `eslint` limpios; 384 unitarias; `next build`. Recorrido automático con un micrófono simulado que dice las palabras y el Azure real, a 360, 390 y 1366 px, claro y oscuro: entendida, otra palabra, silencio, sin permiso, saltar, corte a los 6 s, final y refuerzo. «Dilo en chino» sigue grabando y evaluando.
+- **Al unir `master` en la rama** (para dejarla lista): sin choque de git en el código, pero la memoria de respuestas exige ahora el nombre del ejercicio y el build fallaba. «Habla» pasa `exercise: null`: no guarda nada en «Lo que te cuesta», porque el «Me salió igual» lo marca el alumno, no lo corrige Renshi.
+- **Sin probar.** Una voz humana, un celular real y Safari.
+- Capturas: `bitacora-capturas/2026-12-27/habla-hsk1-390-{pregunta,grabando,silencio,se-entendio,otra-palabra,final}.png` y `habla-hsk{2-390-oscuro,3-360-oscuro,3-1366}-{pregunta,grabando,se-entendio,otra-palabra}.png`. Script: `scripts/capturas-habla.mjs`; muestra de palabras: `scripts/medir-habla-palabras.mjs`.
+
+## 2026-12-27 — Integración de `habla` a `master` y subida a producción
+
+- **Qué entra.** El piloto «Habla» en `/lab/di-la-palabra` (entradas anteriores). Merge `1a65e83`. Con GO de Ever se sube junto con «Descompón» en las 129 frases. Choque solo en esta bitácora. Sin migraciones ni variables nuevas.
+- **Probado sobre el resultado unido, antes de subir.** `tsc`; `eslint` de los archivos cambiados; 395 unitarias; `test:db`; `next build`; 29 visuales sin sesión; Xiaomo, 82 (dos solo en desarrollo, por el 404 de la analítica de Vercel); «Descompón» y los pilotos de gramática.
+- **«Habla»** con micrófono simulado y el Azure real: HSK 1, 2 y 3, a 360, 390 y 1366 px, claro y oscuro. Todas las palabras se entendieron; sin permiso, en silencio y con otra palabra avisa como debe.
+- **«Dilo en chino»** (`/lab/hablar`), que ahora comparte grabadora: sin permiso, silencio, corte solo al callar y tres palabras reconocidas.
+- **Practicar**, que comparte la sesión de práctica: la memoria de respuestas, los pares de tonos, la práctica sin red, «Frases» y «Teclear» siguen guardando.
+- **Cuota de Azure (F0).** El recorrido automático la llenó por un minuto pidiendo voces sintéticas (429). En la app, si pasa al grabar, sale «Hay muchos intentos a la vez».
+- **Sin probar:** voz humana, celular real y Safari.
+- Capturas: sin nuevas; valen las de la rama.
+
+## 2026-12-27 — El inicio sale al instante también tras una práctica larga (rama `inicio-60min`)
+
+- **Por qué.** Ever: volver al inicio al terminar un ejercicio demora. El navegador recordaba el inicio 5 minutos: tras una práctica más larga había que esperar otra vez al servidor.
+- **Cambio.** La memoria pasa de 5 a 60 minutos. Vence con el valor más corto de lo que lee la página, así que el perfil (`page.tsx`) y la foto (`student-home-data.ts`) comparten ahora `HOME_MEMORY` (`src/lib/home-memory.ts`).
+- **Medido** con el build de producción en local contra `hanzi-dev`, fallando una pregunta de verdad y adelantando el reloj del navegador, 3 veces por caso. Inicio visible: a los 8 min, de 823–920 ms a 53–96 ms; a los 59 min, 38–56 ms; a los 61 vence y vuelve a ~835 ms. Las cifras se ponen al día por detrás a los ~0,9 s, igual que antes.
+- **Costo aceptado.** Lo practicado en otro dispositivo, o lo que venza en ese rato, puede tardar hasta una hora en verse si no se practica en ese navegador ni se recarga.
+- **Probado.** `tsc`, `eslint` de lo cambiado, 389 unitarias y `next build`. Al cerrar sesión no queda el inicio del alumno en memoria. Script: `scripts/medir-vuelta-larga.mjs` (crea un alumno temporal y lo borra).
+- **Sin probar:** Vercel, celular real y Safari. Abrir la app desde cero no mejora: esa memoria muere al recargar.
+- Capturas: no aplica, sin cambio visual.
+
+## 2026-12-27 — Integración de `inicio-60min` a `master` (local)
+
+- **Qué entra.** El navegador recuerda el inicio 60 minutos (entrada anterior). Merge `4bd98d2`, con GO de Ever. Choque solo en esta bitácora. Sin migraciones ni variables nuevas.
+- **Probado sobre el resultado unido.** `tsc`; `eslint` de los archivos cambiados; 395 unitarias; `test:db`; `next build` contra `hanzi-dev`; 29 visuales sin sesión; Xiaomo, 82 (dos solo en desarrollo, por el 404 de la analítica de Vercel); memoria de respuestas, práctica sin red, «Frases» y «Teclear».
+- **Medido.** Inicio visible: a los 8 min, 41–132 ms (en `master`, 833–848 ms); a los 59 min, 53–74 ms; a los 61 vence y vuelve a unos 830 ms.
+- **Cambio de cuenta en la misma pestaña** (dos alumnos temporales, borrados): al entrar, al salir, con «atrás» y 40 minutos después, nunca sale el inicio del otro.
+- **Visto, ya estaba en `master`, sin arreglar:** si al volver la memoria ya venció, la página repite precargas del inicio hasta que llega (de 4 a 60 pedidos en menos de un segundo; luego para). Antes podía pasar a partir de los 5 minutos y ahora, a partir de los 60. Causa sin investigar.
+- **Sin probar:** Vercel, celular real y Safari. El paso del tiempo se simuló adelantando el reloj del navegador.
+- Capturas: no aplica, sin cambio visual.
+
+## 2026-12-27 — Correcciones de HSK 2 y 3 (cargadas en `hanzi-dev`)
+
+- **Por qué.** Al agrupar HSK 2 y 3 en tandas salieron significados y frases que no enseñaban la palabra (卡 «tarjeta» con «¿Se llama Carmen?», 包 «bolsa» con 面包). Se leyeron las 700 palabras y sus 2115 frases; Ever vio la tabla de antes y después y dio el GO para `hanzi-dev`.
+- **Qué cambia.** 170 significados, 148 frases reemplazadas, 8 quitadas sin reemplazo y 51 traducciones (55 filas, porque cuatro se repiten en otra palabra). Ninguna palabra queda con menos de tres frases. Lista: `contenido/borradores/correcciones-hsk2-3.json`.
+- **Ajustes de forma sobre lo aprobado.** «Nunca he montado a caballo» pasa a «Nunca monté a caballo» (sin perfecto compuesto) y seis pinyin pegados se separan.
+- **«Ordenar».** Diez frases nuevas admiten otro orden válido: añadidas a `contenido/ordenar-ajustes.json`, sin revisión nativa.
+- **Cómo.** `scripts/corregir-hsk2-3.mjs`: solo toca filas sin revisar que sigan con el valor viejo y, si algo no cuadra, no escribe nada. Conserva los UUID. Respaldo previo: `backups/supabase-dev-2026-12-28T0036.json`.
+- **Audios.** 148 frases nuevas con la voz Xiaoxiao en `hanzi-dev`, a velocidad normal. Esa base no tiene versión lenta; producción sí, y allí hay que generar las dos (`--lento`).
+- **Probado.** Archivos y base iguales (la sincronización no encuentra diferencias y repetir el guion no cambia nada); nivel, español y auditoría de ejemplos; `tsc`; `eslint` de los guiones; 389 unitarias. Ficha de seis palabras a 390 px, claro y oscuro, con alumno temporal borrado (`tests/scripts/correcciones-hsk2-3.mjs`).
+- **Pendiente.** Producción, con respaldo, audios y GO aparte. Revisión nativa de las frases nuevas. 请回来 sigue mal traducida en HSK 1 («Da la vuelta, por favor»), que no entraba en esta revisión. 包 se muestra como «verbo» aunque su primer significado es «bolsa».
+- **Sin probar:** celular real y Safari.
+- Capturas: `bitacora-capturas/2026-12-27/correcciones-hsk-{ka,bao}-390{,-oscuro}-despues.png`. Sin captura del antes: la base ya estaba cambiada; el antes está en la tabla de la propuesta.
+
+## 2026-12-27 — Correcciones de HSK 2 y 3 en producción
+
+- **Cargadas** con GO de Ever y respaldo previo (`backups/supabase-2026-12-28T0050.json`): lo de la entrada anterior más dos extras aprobados, 请回来 en HSK 1 («Vuelve, por favor») y 包 como sustantivo. Los extras pasaron antes por `hanzi-dev`.
+- **Audios.** 148 normales y 148 lentos, generados antes de cambiar las frases para que ninguna quedara sin voz. Todos se descargan; nadie los escuchó.
+- **Comprobado.** 383 filas aplicadas; repetir el guion no cambia nada y la sincronización de HSK 1, 2 y 3 no encuentra diferencias. Ningún alumno tenía guardada una frase cambiada. Las páginas públicas responden.
+- **Ojo.** Los archivos corregidos están solo en la rama: sincronizar producción desde `master` antes de integrarla desharía las correcciones. Los órdenes extra de «Ordenar» son código y llegan con el despliegue.
+- **Sin probar:** las fichas en producción con una cuenta. **Pendiente:** revisión nativa de las frases nuevas.
+- Capturas: valen las de la entrada anterior (misma pantalla en desarrollo; 包 aún decía «verbo»).
+
+## 2026-12-27 — HSK 2 en tandas que combinan (rama `tandas-hsk2`)
+
+- **Qué cambia.** Las palabras nuevas de HSK 2 salen en 20 tandas de 10 por situación (presentar a alguien, restaurante, viajar…) y no en orden alfabético. Lo aprendido y lo vencido no cambian. Los demás niveles, tampoco. Es el paso previo a «Clase de hoy».
+- **Dónde.** `contenido/tandas-hsk2.json`, leído por `src/lib/study-order.ts`. Agrupadas a criterio por Claude y aprobadas por Ever. Cada palabra lleva su número oficial, porque 过 y 花 están dos veces con sentidos distintos.
+- **Medido** con las frases del repo: palabras cuya frase incluye a otra de su tanda, de 12 % a 22 % (en HSK 1 llegó a 30 %). En tres tandas (En el salón, Tiempo libre, Dónde está cada cosa) no hay ninguna: faltan frases. Las que traen las tandas en `muestras` no se usan ni las ha revisado un nativo.
+- **Significados por corregir**, vistos en `contenido/significados-hsk2-sin-curar.json` y sin tocar: 点 dice «palabra de medida» y es «pedir (comida)»; 过去 dice «en el pasado» y es «ir para allá»; 不错 y 离, flojos.
+- **Sin migración ni variables.** Producción, sin tocar.
+- **Probado.** `tsc` y `eslint` limpios; 380 unitarias (2 nuevas); `next build`. Con sesión contra `hanzi-dev` (`tests/scripts/tandas-hsk2.mjs`): los números de la base coinciden, tandas 1, 4 y 18, quien ya venía por el orden alfabético no repite, lo vencido va primero y los ejercicios abren. El alumno temporal se borró. **Sin probar:** celular real, Safari.
+- Capturas: (`bitacora-capturas/2026-12-27/`) `tandas2-primera-390-despues.png`. No hay «antes»: la ficha no cambia de aspecto, solo la palabra que toca.
+
+## 2026-12-27 — «Lee un texto corto»: propuesta y tres textos de muestra (rama `lee-textos`)
+
+- **Por qué.** Practicar entrena palabras y frases sueltas; ningún ejercicio pide leer un texto seguido. GO de Ever solo para la propuesta y la muestra.
+- **Cambio.** `BRIEF-LEE-TEXTOS.md`; `contenido/lecturas/muestra.json` con un texto de HSK 1, uno de HSK 2 y uno de HSK 3, tres preguntas cada uno; `scripts/lecturas-validar.mjs` revisa nivel, pinyin y preguntas.
+- **Probado.** El validador, sin errores. **Sin revisar** por una persona que sepa bien chino.
+- Capturas: no aplica, no hay pantallas.
+
+## 2026-12-27 — «Lee un texto corto»: piloto en `/lab/lee-un-texto` (rama `lee-textos`)
+
+- **Por qué.** GO de Ever tras ver los tres textos.
+- **Cambio.** Primero el texto solo; luego tres preguntas con el texto a la vista. Tocar una palabra da su pinyin y lo que significa en esa frase, y se cuenta como ayuda. Al corregir se resalta la línea de la respuesta; al terminar se abren pinyin y traducción. Sin audio, sin guardar avance. La barra de niveles de los pilotos de frases pasa a `src/components/lab/level-nav.tsx`.
+- **Corregido al verlo en pantalla.** El 。 quedaba solo al empezar renglón; el panel de resultado tapaba la respuesta correcta; en celulares bajos la pregunta no cabía con sus opciones.
+- **Probado.** `tsc` y `eslint` limpios; 400 unitarias; `next build`; recorrido automático de los tres textos a 360, 390 y 1366 px, claro y oscuro, acertando, fallando y repitiendo. En 390 × 664, la pregunta de HSK 3 traducida se pasa 9 px. Los otros tres pilotos de frases abren y cambian de nivel.
+- **Sin probar.** Celular real y Safari. Los textos no los ha revisado una persona que sepa bien chino.
+- Capturas: `bitacora-capturas/2026-12-27/lee-{hsk1-390,hsk2-390-oscuro,hsk3-360,hsk3-390-oscuro,hsk3-1366}-{texto,palabra,pregunta,acierto,fallo,final}.png`. Script: `scripts/capturas-lee-textos.mjs`.
+
+## 2026-12-27 — Integración de `corregir-hsk2-3`, `tandas-hsk2` y `lee-textos`, y subida a producción
+
+- **Qué entra.** Las correcciones de HSK 2 y 3 (`cde231d`), HSK 2 en tandas (`8dcef0a`) y el piloto «Lee un texto corto» (`8fceb40`, desde `be94cc1`). Con GO de Ever. Choques solo en esta bitácora y en `TRABAJO-EN-CURSO.md`; ahí se quitaron dos filas repetidas y viejas. Sin migraciones ni variables nuevas.
+- **Repo y producción, iguales.** En simulación, el guion de correcciones encuentra las 383 filas ya aplicadas y la sincronización de HSK 1 a 3 no tiene nada que cambiar. No se escribió en la base.
+- **Probado sobre el resultado unido, antes de subir.** `tsc`; `eslint` de los archivos cambiados; 402 unitarias; `test:db`; validadores de contenido y de lecturas; `next build`; 29 visuales sin sesión; Xiaomo, 82 (dos solo en desarrollo, por el 404 de la analítica de Vercel); «Habla» y los pilotos de gramática.
+- **Con sesión contra `hanzi-dev`** (alumnos temporales, borrados): correcciones en la ficha, tandas de HSK 1 y de HSK 2, memoria de respuestas. Con la cuenta de alumno de esa base: práctica sin red, «Ordenar», «Frases» y «Teclear».
+- **«Lee un texto corto»:** los tres textos a 360, 390 y 1366 px, claro y oscuro, sin errores. En 390 × 664 la tercera opción de una pregunta queda cortada 9 px; bajando se ve.
+- **Sin probar:** celular real y Safari.
+- Capturas: sin nuevas; valen las de las ramas.
+
+## 2026-12-27 — «Lee un texto corto»: pinyin a pedido y audio (rama `lee-textos-audio`)
+
+- **Por qué.** Lo pidió Ever: un botón arriba para mostrar el pinyin, sin cambiar lo que pasa al tocar una palabra, y audio.
+- **Cambio.** «Mostrar pinyin» lo pone sobre cada palabra; empieza apagado en cada texto. Cada oración tiene su audio, la palabra tocada suena y al final «Escuchar todo» lee el texto marcando la oración. El resumen cuenta la ayuda: «Leíste con pinyin, miraste 2 palabras y escuchaste 1 oración.»
+- **Audios en producción, con GO de Ever.** Las 20 oraciones en voz normal y lenta: 40 generados, 0 fallos, unos 1100 caracteres de la cuota gratis.
+- **Probado.** `tsc` y `eslint` limpios; 401 unitarias; `next build`; recorrido de los tres textos a 360, 390 y 1366 px, claro y oscuro, con los audios de producción. En 390 × 664, la pregunta de HSK 3 traducida se pasa 32 px.
+- **Sin probar.** Celular real y Safari.
+- Capturas: `bitacora-capturas/2026-12-27/lee-{hsk2-390-oscuro,hsk3-360,hsk3-390-oscuro,hsk3-1366}-pinyin.png`, `lee-hsk2-390-oscuro-pregunta-pinyin.png` y `lee-*-escuchar-todo.png`; las demás `lee-*` se rehicieron con esta versión.
+
+## 2026-12-27 — «Lee un texto corto»: preguntas en chino por nivel y solo el trozo que responde (rama `lee-textos-audio`)
+
+- **Por qué.** Ever preguntó en qué idioma conviene preguntar y pidió no marcar la oración entera al corregir.
+- **Cambio.** HSK 1 pregunta en español; HSK 2, en chino con opciones en español; HSK 3, todo en chino. El pinyin y el toque valen también en la pregunta. Al corregir se marca en verde solo el trozo que responde. Una pregunta de HSK 3 cambió: usaba 话 suelto, fuera de las listas, y el validador lo dejaba pasar.
+- **Corregido al verlo en pantalla.** Con pinyin, “我” quedaba más alto que el resto de la pregunta.
+- **Probado.** `tsc` y `eslint` limpios; 403 unitarias; `next build`; recorrido de los tres textos a 360, 390 y 1366 px, claro y oscuro. En 390 × 664, la pregunta de HSK 3 traducida se pasa 36 px.
+- **Sin probar.** Celular real y Safari. Los textos y las preguntas siguen sin revisión de una persona que sepa bien chino.
+- Capturas: `bitacora-capturas/2026-12-27/lee-{hsk2-390-oscuro,hsk3-360,hsk3-390-oscuro,hsk3-1366}-pregunta-pinyin.png` y `lee-*-{acierto,fallo}.png`.
+
+## 2026-12-27 — Integración de `lee-textos-audio` a `master` y subida a producción
+
+- **Qué entra.** Pinyin a pedido, audio y preguntas en chino en `/lab/lee-un-texto` (entradas anteriores). Merge `f5e3e3e`, con GO de Ever. Choques solo en esta bitácora y en `TRABAJO-EN-CURSO.md`. Sin migraciones ni variables nuevas.
+- **Probado sobre el resultado unido, antes de subir.** `tsc`; `eslint` de los archivos cambiados; 405 unitarias; `test:db`; validador de lecturas; `next build`; 29 visuales sin sesión; Xiaomo, 82 (dos solo en desarrollo, por el 404 de la analítica de Vercel); los pilotos de gramática, «Escucha la frase» y «Teclea la palabra».
+- **«Lee un texto corto»:** los tres textos a 360, 390 y 1366 px, claro y oscuro, sin errores. Los 40 audios (20 oraciones, normal y lento) se descargan completos desde producción; nadie los escuchó en esta prueba.
+- **Visto.** En 390 × 664, al traducir la pregunta de HSK 3, la última opción queda 36 px fuera de la pantalla; bajando se ve.
+- **Practicar**, con sesión contra `hanzi-dev`: la memoria de respuestas, la práctica sin red, «Frases» y «Teclear» siguen guardando.
+- **Sin probar:** celular real y Safari. Los textos siguen sin revisión de una persona que sepa bien chino.
+- Capturas: sin nuevas; valen las de la rama.
+
+## 2026-12-27 — Los pedidos repetidos al volver al inicio: investigados, sin cambios en la app (rama `inicio-pedidos-repetidos`)
+
+- **Qué era.** Con la memoria del inicio vencida, la integradora vio de 4 a 60 pedidos en menos de un segundo. Se reprodujo: hasta 74 a `/es` en local, casi todos la misma precarga (`/$d$locale/__PAGE__`), uno tras otro cada ~10 ms, hasta que llega el inicio completo.
+- **Causa probable, leyendo el código de Next 16.4.** Los enlaces al inicio de la propia pantalla lo precargan mientras el pedido completo sigue en curso. Next pide la pieza estática, la guarda, pero al releer encuentra la entrada pendiente, y vuelve a pedirla. No se trazó paso a paso.
+- **Es cosa de `localhost`.** Con 60, 100 y 150 ms de red simulada, 12 de 12 vueltas sin ninguna repetición: quedan 4 pedidos a `/es`, los normales. Sin retraso, de 1 a 28 repeticiones en la misma tanda.
+- **Aunque pasara, cuesta poco.** En producción esa pieza sale de la caché de Vercel (`X-Vercel-Cache: HIT`) y no lee datos del alumno. Sí pasa por el proxy, que valida la firma de la sesión (ES256) sin preguntar a Supabase, salvo para traer la clave pública o renovar un token vencido.
+- **Decisión.** No se toca la app. Next 16.5.3 reescribe esa parte de su caché; no se probó si quita la repetición. Mirarlo cuando toque actualizar Next.
+- **Sin probar:** producción con sesión (la del alumno de prueba caducó) y celular real.
+- Script: `scripts/ver-pedidos-inicio.mjs` (`RETRASO=ms`, `DETALLE=1`). Capturas: no aplica, sin cambio visual.
+
+## 2026-12-27 — Integración de `inicio-pedidos-repetidos` a `master` (local); `mis-errores` queda fuera
+
+- **Entra** `inicio-pedidos-repetidos` (entrada anterior). Merge `273bb93`, con GO de Ever. Solo documentos y un guion: la app no cambia. Choques solo en los dos documentos. `eslint` del guion y 405 unitarias; el guion no se volvió a correr.
+- **No entra `mis-errores` (`8c33841`), por un fallo encontrado al probarla.** La palabra confundida entra siempre entre las opciones sin mirar si significa lo mismo. Con 他们 y 它们, «¿Qué significa?» muestra «ellos; los» dos veces y solo una vale; al revés, las dos palabras responden a «ellos; los». Se llega ahí desde Completar, que no filtra sus opciones por significado. Hay 16 grupos con significado idéntico en HSK 1 a 3 (哪儿/哪里, 但是/可是, 这里/这儿…). Se arregla en su rama.
+- **El resto de `mis-errores` pasó** en el ensayo: `tsc`, `eslint`, 415 unitarias, `test:db`, `next build`, su recorrido, la memoria de respuestas, la práctica sin red, «Ordenar», «Frases», «Teclear», las tandas, Xiaomo y las visuales.
+- Capturas: no aplica, la app no cambia.
+
+## 2026-12-27 — El inicio de 60 minutos, probado en el celular
+
+- Ever lo probó en su celular con la versión de producción: al volver de una práctica, el inicio sale al instante. Cierra el «sin probar» en Vercel y celular real de `inicio-60min`. No consta el navegador ni cuánto duró la práctica; Safari sigue sin confirmar.
+- Capturas: no aplica, sin cambio visual.
+
+## 2026-12-27 — Gramática HSK 2: 288 ejercicios en borrador y hoja de revisión
+
+- **Por qué.** Tanda 4 del brief de gramática por niveles, solo el contenido. Ever eligió «Contenido de gramática HSK 2» y dio GO a los 24 puntos propuestos.
+- **Temario.** Los 48 puntos de HSK 2 se leyeron de la página pública de Gushi con el Chrome de Ever (las descargas automáticas dan 403). La lista está en `contenido/gramatica/hsk-2-temario.md`, con la fuente y la licencia CC BY-SA 4.0.
+- **Qué hay.** `contenido/gramatica/hsk-2.json`: 24 puntos × 12 ejercicios, todos `draft`. Los redactaron cuatro agentes en paralelo con una especificación común, y luego los uní y validé.
+  - Por punto: 3 Ordena con trampa, 2 Elige, 2 Al revés, 1 Traza, 2 Encuentra el error y 2 Transforma.
+  - Usa 157 de las 198 palabras nuevas de HSK 2 (79 %).
+  - **Sin revisión humana.**
+- **Validador.** `gramatica-validar.mjs` ahora sabe de niveles (`metadata.level`).
+  - Ordena lleva 4–7 fichas en HSK 2. La trampa debe ser palabra del nivel y no estar ya en la frase.
+  - Revisa los tipos nuevos `error` y `transforma`.
+  - Acepta vocabulario de HSK 1 y 2 y mide la cobertura sobre las palabras del nivel.
+  - HSK 1 sigue en 0 errores y 272/300.
+  - Prueba nueva: `tests/unit/grammar-hsk2-content.test.ts`.
+- **Hoja de revisión.** Documento de Claude «Gramática HSK 2 · hoja de revisión», https://claude.ai/artifact/PybB12gqGuKX6Gwpsy2NYL (privado).
+  - Trae cómo revisar, la cobertura, 11 grupos de dudas y una tabla por punto.
+  - Se armó como .docx desde el JSON y se importó (`gramatica-hoja-revision.mjs` sirve ahora para los dos niveles).
+- **Dudas principales.**
+  - Algunas trampas de 了/过 forman otra frase correcta si reemplazan a una ficha (穿过 en vez de 穿着).
+  - Trampas flojas en 兼语 y 存现.
+  - 虽然/因为 sin coma en Ordena, Error y Transforma.
+  - Errores poco realistas (进去教室去了).
+  - 他走进来了 sale dos veces.
+- **Probado.** Validador sin errores en los dos niveles. Pruebas de gramática: 6 de 6. Sin cambio visual en la app: no hay capturas.
+- **Pendiente.** Revisión de Ever y de la profesora. Después, el código de las trampas, de Encuentra el error y de Transforma en `/lab/gramatica-niveles`.
+
+## 2026-12-27 — Gramática HSK 3: 288 ejercicios en borrador y Banco de palabras (rama `gramatica-hsk3`)
+
+- **Por qué.** Tanda 5 del brief de gramática por niveles, solo contenido. Ever dio GO tras comprobar que ninguna otra sesión lo había hecho (ni ramas ni archivos de gramática HSK 3). Sale de `gramatica-hsk2`, que aún no está en `master`.
+- **Temario sin cotejar.** La página de HSK 3 de Gushi devolvió 403. La descarga directa la bloqueó el permiso automático y no se intentó por otra vía. La lista de 24 puntos (`contenido/gramatica/hsk-3-temario.md`) la armó Claude de memoria, según el estándar GF 0025—2021 de nivel 3. **Hay que cotejarla** con Gushi (en HSK 2 se leyó con el Chrome de Ever) o con el estándar.
+- **Qué hay.** `contenido/gramatica/hsk-3.json`: 24 puntos × 12 ejercicios, todos `draft`. Los redactaron cuatro agentes en paralelo con una especificación común, en dos rondas: la segunda corrigió las trampas que formaban otra frase válida y sumó vocabulario de listas repartidas. Después los uní, validé y revisé una muestra.
+  - Por punto: 3 Ordena, 2 Elige, 2 Al revés, 1 Traza, 2 Encuentra el error, 1 Transforma, 1 Banco de palabras.
+  - Usa 341 de las 499 palabras nuevas de HSK 3 (68 %). **Sin revisión humana.**
+- **Formato nuevo.** Ordena y Transforma llevan `traps` con 2–3 fichas que sobran. Banco de palabras lleva 3 frases seguidas con un hueco cada una y 5 palabras, de las que sobran 2, cada una con su porqué.
+- **Validador.** Admite HSK 3: vocabulario 1–3, Ordena de 5–8 fichas, `traps` y `banco`. Arreglo de paso: 不 átono («bu») en el complemento potencial (听不懂, 回不来); antes exigía bù/bú y obligaba a evitar la forma negativa. HSK 1 y 2 siguen en 0 errores. Pruebas nuevas: `grammar-hsk3-content.test.ts` y `grammar-validate-hsk3.test.ts`.
+- **Hoja de revisión.** `reports/gramatica-hsk3-hoja/puntos-1.md` a `puntos-6.md`, cuatro puntos por hoja, con trampas y Banco.
+- **Dudas principales** (para la revisión):
+  - Pinyin de los complementos direccionales: aquí va átono (jìnlai, chūqu); HSK 2 los trae con tono pleno (jìnlái). Hay que unificar.
+  - Al dejar fichas buenas sin usar, a veces se arma otra frase válida (他很忙 con las fichas de 工作日他忙得很; quitar 把 o 被). Lo tiene que resolver el código, no el contenido.
+  - Algunas trampas forman una frase válida de sentido contrario, como 我听得懂 en keneng-ordena-1. Solo la descarta la traducción.
+  - Reglas de manual que el habla relaja: 或者 en preguntas, 的 por 得.
+  - Frases menos naturales: 这个楼比那个高五层 (falta 栋 en las listas), 大雪把草地变成了白色, 谁也不愿意见.
+  - Órdenes alternativos aceptados que conviene confirmar: zhiyao-jiu-ordena-2, keneng-ordena-2 y -3, yiyang-ordena-3 (no acepta 不跟北方一样).
+- **Probado.** Validador: 0 errores en los tres niveles. 389 pruebas unitarias. Sin cambio visual en la app: no hay capturas.
+- **Pendiente.** Cotejar el temario; revisión de Ever y de la profesora; el código de `traps`, `banco` y el pinyin oculto de HSK 3 en `/lab/gramatica-niveles`.
+
+## 2026-12-27 — Integración de `gramatica-hsk3` (trae `gramatica-hsk2`) a `master` (local)
+
+- Merge `b03a0a9`, con GO de Ever. Solo contenido, documentos, guiones y pruebas: no cambia `src`, los textos, la base ni las dependencias, y la app todavía no lee `hsk-2.json` ni `hsk-3.json`. Choques solo en los dos documentos.
+- **Probado:** `next build`, `tsc`, `eslint`, 416 unitarias, `test:db`, Xiaomo (las dos pruebas que tropiezan con el build local pasan en el servidor de desarrollo), visuales y el recorrido de los pilotos de gramática. Validador: 0 errores en HSK 1, 2 y 3.
+- **Contenido, solo con reglas automáticas:** los 576 ejercicios nuevos están en `draft`; sin voseo, sin perfecto compuesto y sin tonos dudosos en 一. Eso no reemplaza la revisión de una persona, que sigue pendiente, igual que cotejar el temario de HSK 3.
+- **Menor, para la revisión:** cada nivel repite una frase en dos ejercicios: 他走进来了 (HSK 2) y 今天我们去爬山了 (HSK 3).
+- Capturas: no aplica, la app no cambia.
+
 ## 2026-12-27 — «Mis errores»: una tanda mezclada con lo que fallas (rama `mis-errores`)
 
 - **Qué es.** La mejora 9 de «Renshi como profesor», con GO de Ever para la versión mezclada. Una práctica de hasta 10 preguntas armada con lo que «te cuesta» y, si no alcanza, con lo último que fallaste y no volviste a acertar. Cada error va con su ejercicio, sin cambiar de pantalla: un par confundido sale en Elegir (o en Escuchar, si las confundiste al oír) con la otra palabra **siempre** entre las opciones; unos tonos cruzados, en Tonos con esas palabras; un punto de gramática, con sus consignas; una palabra suelta, en Escuchar o en Elegir. Las dos preguntas de un par no salen seguidas.
@@ -2813,3 +3055,10 @@ Capturas: antes `bitacora-capturas/2026-12-27/01…06-gramatica-ia-{estructura,s
 - **Probado.** `tsc`; `eslint` de lo tocado; 399 unitarias (10 nuevas: el armado y la cola); `next build`. Contra `hanzi-dev` con alumno temporal (borrado): `tests/scripts/mis-errores.mjs` siembra un par, unos tonos, una consigna y una palabra al oír, entra por Practicar, responde la tanda (Elegir, Tonos, Gramática, Escuchar), comprueba el rival entre las opciones, el contador y que las 5 respuestas quedaron con una sola sesión, y entra también desde Diagnóstico. Pasó tres veces seguidas tras el arreglo de la cola; antes fallaba.
 - **Sin probar:** celular real, Safari, un historial largo (lee hasta 1000 respuestas de 60 días, como «Lo que te cuesta»). Una palabra que cambia de tono al hablar (con 一 o 不) no entra en Tonos: se salta.
 - Capturas: `bitacora-capturas/2026-12-27/mis-errores-entrada-practicar-390.png`, `mis-errores-par-pregunta-390.png`, `mis-errores-par-respondida-390-0.png`, `mis-errores-gramatica-390.png`, `mis-errores-final-390.png`, `mis-errores-diagnostico-390.png`, `mis-errores-pregunta-oscuro-390.png`, `mis-errores-despues-de-la-tanda-oscuro-390.png`.
+
+## 2026-12-27 — «Mis errores»: opciones que significaban lo mismo (rama `mis-errores`)
+
+- **Qué pasaba.** La integradora frenó la rama: el rival entraba como opción sin mirar el significado. Con 他们/它们 salía «ellos; los» dos veces, y si el alumno elegía la otra, contaba como error. Había 16 grupos así en HSK 1–3. Además, el relleno se comparaba solo con la respuesta, no con el rival.
+- **Arreglo.** En `rivalQuestion`, cada opción tiene que ser incorrecta frente a todas las demás: no puede compartir significado, y dos significados idénticos y cortos («yo») también cuentan como iguales. Al oír, el rival puede diferir solo en el tono (买/卖, que es el error que se practica), pero no puede sonar idéntico. Si no pasa, la pregunta sale sin él.
+- **Probado.** Dos pruebas nuevas, que fallan sin el arreglo; las demás siguen pasando. Unida con `master` local hasta `9892ce1`; los choques fueron solo en `BITACORA.md` y `TRABAJO-EN-CURSO.md`. Sobre el resultado unido: `tsc`, `eslint` de lo tocado, 428 unitarias, `next build` y `tests/scripts/mis-errores.mjs` contra `hanzi-dev`, con un alumno temporal que se borró al terminar: «Todo bien».
+- Capturas: no aplica; la pantalla es la misma, cambian las opciones que se eligen.

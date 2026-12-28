@@ -25,6 +25,16 @@ export type Lab = {
 // Textos en messages/*.json → Lab.items.<slug>.{title,summary,history}.
 const REGISTRY: Lab[] = [
   {
+    // Leer una historia corta y contestar tres preguntas. Brief en BRIEF-LEE-TEXTOS.md; textos en contenido/lecturas/.
+    slug: "lee-un-texto",
+    history: [{ date: "2026-12-27", id: "start" }, { date: "2026-12-27", id: "ayudas" }, { date: "2026-12-27", id: "preguntas" }],
+  },
+  {
+    // «Habla»: leer la palabra en voz alta y comparar la voz propia. Brief en BRIEF-HABLA.md; lógica en src/lib/speak-word.ts.
+    slug: "di-la-palabra",
+    history: [{ date: "2026-12-27", id: "start" }],
+  },
+  {
     // Entender de oído una frase entera. Brief en BRIEF-EJERCICIOS-NUEVOS.md; lógica en src/lib/listen-sentence.ts.
     slug: "escucha-la-frase",
     usedIn: "/estudiante",

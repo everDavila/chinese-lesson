@@ -581,7 +581,7 @@
         "summary": "Ordena, Elige y Al revés con los 12 puntos de gramática de HSK 1: eliges el nivel y el punto, o todos mezclados.",
         "history": {
           "start": "Piloto: 129 ejercicios de HSK 1 en borrador (Ordena con fichas exactas, Elige entre dos piezas, Al revés entre tres significados), con pinyin visible y el porqué de cada respuesta. HSK 2 y 3, muy pronto. No guarda nada.",
-          "descompon": "«Descompón» en 10 frases de muestra: cada pieza con su significado y su papel, el porqué y el molde con otras frases. Escrito de antemano, en borrador."
+          "descompon": "«Descompón» en todas las frases: cada pieza con su significado y su papel, el porqué y el molde con otras frases. Escrito de antemano, en borrador."
         }
       },
       "tinta": {
@@ -925,6 +925,22 @@
         "history": {
           "start": "Primer piloto: diez frases por tanda de HSK 1, 2 o 3, con la voz de Xiaoxiao. El chino no se ve hasta responder. No guarda nada.",
           "practicar": "Pasa a Practicar, en Comprensión auditiva, como «Frases»: con cualquier fuente y guardando el avance. Aquí queda la demo, sin cuenta."
+        }
+      },
+      "lee-un-texto": {
+        "title": "Lee un texto corto",
+        "summary": "Una historia de pocas líneas, sin pinyin ni traducción, y tres preguntas. Si no sabes una palabra, la tocas; al final ves cuántas miraste.",
+        "history": {
+          "start": "Primer piloto: un texto de HSK 1, uno de HSK 2 y uno de HSK 3, en borrador. Al corregir se resalta la línea donde estaba la respuesta. Sin audio. No guarda nada.",
+          "ayudas": "Botón para mostrar el pinyin sobre cada palabra y audio de Xiaoxiao en cada oración; al terminar, el texto entero seguido. Lo que uses antes de responder se cuenta como ayuda.",
+          "preguntas": "Las preguntas pasan a chino desde HSK 2 (con las opciones en español) y todo va en chino en HSK 3; el pinyin y el toque valen también en la pregunta. Al corregir se marca solo el trozo que responde."
+        }
+      },
+      "di-la-palabra": {
+        "title": "Habla",
+        "summary": "Lees una palabra en voz alta. La app dice si se entendió y tú comparas tu voz con la de referencia.",
+        "history": {
+          "start": "Primer piloto: diez palabras de dos sílabas o más de HSK 1, 2 o 3. No califica el tono: en la medición previa, Azure dio por buenos 43 de 58 tonos mal dichos. Tu voz se borra al pasar de palabra. No guarda nada."
         }
       },
       "teclea-la-palabra": {
@@ -1844,7 +1860,7 @@
     },
     "voice": {
       "title": "Tu voz",
-      "text": "En los juegos de hablar del laboratorio, el audio (unos segundos) se manda a Azure Speech, de Microsoft, para reconocer lo que dijiste y evaluar la pronunciación. Renshi no guarda el audio. En «La última puerta» se anota en el registro del servidor qué entendió Azure frente a lo esperado, solo como texto y sin tu cuenta, para ajustar el juego."
+      "text": "En los juegos y ejercicios de hablar del laboratorio, el audio (unos segundos) se manda a Azure Speech, de Microsoft, para reconocer lo que dijiste y evaluar la pronunciación. Renshi no guarda el audio. En «La última puerta» se anota en el registro del servidor qué entendió Azure frente a lo esperado, solo como texto y sin tu cuenta, para ajustar el juego."
     },
     "browser": {
       "title": "Tu navegador",
