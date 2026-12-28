@@ -927,6 +927,13 @@
           "practicar": "Moves to Practice, under Listening, as “Sentences”: any source, and progress is saved. The demo stays here, no account needed."
         }
       },
+      "lee-un-texto": {
+        "title": "Read a short text",
+        "summary": "A story of a few lines, without pinyin or translation, and three questions. Tap a word if you do not know it; at the end you see how many you looked up.",
+        "history": {
+          "start": "First pilot: one text each for HSK 1, 2 and 3, still drafts. After you answer, the line that held the answer is highlighted. No audio. Saves nothing."
+        }
+      },
       "di-la-palabra": {
         "title": "Speak",
         "summary": "You read a word aloud. The app says whether it was understood, and you compare your voice with the reference.",

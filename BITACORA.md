@@ -2914,3 +2914,19 @@ Capturas: antes `bitacora-capturas/2026-12-27/01…06-gramatica-ia-{estructura,s
 - **Sin migración ni variables.** Producción, sin tocar.
 - **Probado.** `tsc` y `eslint` limpios; 380 unitarias (2 nuevas); `next build`. Con sesión contra `hanzi-dev` (`tests/scripts/tandas-hsk2.mjs`): los números de la base coinciden, tandas 1, 4 y 18, quien ya venía por el orden alfabético no repite, lo vencido va primero y los ejercicios abren. El alumno temporal se borró. **Sin probar:** celular real, Safari.
 - Capturas: (`bitacora-capturas/2026-12-27/`) `tandas2-primera-390-despues.png`. No hay «antes»: la ficha no cambia de aspecto, solo la palabra que toca.
+
+## 2026-12-27 — «Lee un texto corto»: propuesta y tres textos de muestra (rama `lee-textos`)
+
+- **Por qué.** Practicar entrena palabras y frases sueltas; ningún ejercicio pide leer un texto seguido. GO de Ever solo para la propuesta y la muestra.
+- **Cambio.** `BRIEF-LEE-TEXTOS.md`; `contenido/lecturas/muestra.json` con un texto de HSK 1, uno de HSK 2 y uno de HSK 3, tres preguntas cada uno; `scripts/lecturas-validar.mjs` revisa nivel, pinyin y preguntas.
+- **Probado.** El validador, sin errores. **Sin revisar** por una persona que sepa bien chino.
+- Capturas: no aplica, no hay pantallas.
+
+## 2026-12-27 — «Lee un texto corto»: piloto en `/lab/lee-un-texto` (rama `lee-textos`)
+
+- **Por qué.** GO de Ever tras ver los tres textos.
+- **Cambio.** Primero el texto solo; luego tres preguntas con el texto a la vista. Tocar una palabra da su pinyin y lo que significa en esa frase, y se cuenta como ayuda. Al corregir se resalta la línea de la respuesta; al terminar se abren pinyin y traducción. Sin audio, sin guardar avance. La barra de niveles de los pilotos de frases pasa a `src/components/lab/level-nav.tsx`.
+- **Corregido al verlo en pantalla.** El 。 quedaba solo al empezar renglón; el panel de resultado tapaba la respuesta correcta; en celulares bajos la pregunta no cabía con sus opciones.
+- **Probado.** `tsc` y `eslint` limpios; 400 unitarias; `next build`; recorrido automático de los tres textos a 360, 390 y 1366 px, claro y oscuro, acertando, fallando y repitiendo. En 390 × 664, la pregunta de HSK 3 traducida se pasa 9 px. Los otros tres pilotos de frases abren y cambian de nivel.
+- **Sin probar.** Celular real y Safari. Los textos no los ha revisado una persona que sepa bien chino.
+- Capturas: `bitacora-capturas/2026-12-27/lee-{hsk1-390,hsk2-390-oscuro,hsk3-360,hsk3-390-oscuro,hsk3-1366}-{texto,palabra,pregunta,acierto,fallo,final}.png`. Script: `scripts/capturas-lee-textos.mjs`.
