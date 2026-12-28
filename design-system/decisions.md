@@ -14,7 +14,7 @@ estándar. El origen de D01 a D07 es la sección 6.4 de [RENSHI-DESIGN-AUDIT.md]
 | D07 | **«Elegir» será una hoja de cuaderno** y el marco 回纹 queda solo para «¿Cómo se lee?». Cada ejercicio puede tener su carácter | 2026-12-28 | En producción |
 | D04 | **Zona táctil:** 48 px para lo principal al estudiar; 44 px como mínimo en lo secundario | 2026-12-28 | «Elegir» cumple; falta revisar las demás |
 | D05 | **Xiaomo no aparece al corregir.** Sale al final de la práctica, en el saludo, en la carga y en las pantallas vacías | 2026-12-28 | En producción |
-| D08 | **«Clasificador»** en todo el contenido, no «palabra de medida» | 2026-12-28 | Contenido cambiado en la rama `clasificador`, lista para integrar. Faltan 64 significados en la base de producción (pide GO) |
+| D08 | **«Clasificador»** en todo el contenido, no «palabra de medida» | 2026-12-28 | Contenido en producción. Faltan 64 significados en la base de producción (pide GO) |
 | D10 | **Hanzi en las respuestas de «Elegir»:** las cuatro iguales y menores que la pregunta; 34 px en móvil, 44 como máximo en escritorio | 2026-12-28 | En producción |
 | D11 | **Mensaje al fallar en «Elegir»:** algo que enseñe: el matiz que compara las dos palabras, lo que comparten o qué era | 2026-12-28 | En producción |
 | D12 | **Círculo de selección en «Elegir»:** vacío en cada casilla; ahí cae ✓ o ✗ | 2026-12-28 | En producción |
@@ -43,6 +43,7 @@ hanzi protagonista). A Ever le gusta su personalidad; qué otros ejercicios la a
 | D25 | Cierre común de los ejercicios | Un solo final, que distinga evaluación objetiva de autoevaluación. Con 10 palabras y 6 aciertos, 4 para reforzar; los reintentos no suman errores |
 | D26 | «Mis errores» por habilidad y tipo de ejercicio | Ampliar lo que ya existe en Practicar. Una palabra difícil, una respuesta oral dudosa o un reporte no cuentan solos como error |
 | D27 | Controles de audio, pinyin y reporte | Un mismo lenguaje y tamaño en todos los ejercicios (con D04) |
+| D29 | «Estructura de la frase» como texto anotado | Concentración. Hanzi en tinta y grandes; la línea bajo cada palabra lleva el color de su clase (tokens `--grammar-*`) y su continuidad marca el grupo; la nota señala la palabra elegida; «Recuerda» sin recuadro. Prototipo: `design/practicar/estructura-frase/prototipo.html`. No se implementa sin el GO de Ever |
 
 ## Antes de migrar
 

@@ -3519,3 +3519,10 @@ Capturas: `bitacora-capturas/2026-12-28/reconoce-*.png` (antes: `2026-12-27/cort
 - **Probado.** Cuatro sesiones nuevas con preguntas de diseño cargaron la skill antes de responder; una quinta, sin nada visual, no la cargó. Las dos hechas con la v0.3 declararon su nivel: Acompañamiento para el cierre de una práctica e Inmersión para «La última puerta». Catálogos a 390 y 1280 sin desborde. No cambia `src/`: no se corrieron las pruebas de la app.
 - **Ojo.** Las sesiones que trabajan desde `master` no lo ven hasta que esta rama se una.
 - Capturas: `bitacora-capturas/2026-12-28/design-system-niveles-{390,1280}.png` (sección nueva, sin «antes»).
+
+## 2026-12-28 — Propuesta para «Estructura de la frase» (rama `auditoria-diseno`)
+
+- **Pedido de Ever.** Se alejaba de Paper & Ink: demasiadas tarjetas redondeadas. Rediseño en Concentración, sin cambiar lo que hace.
+- **Propuesta.** La frase es el protagonista, con anotaciones debajo; la explicación es una nota que señala la palabra elegida; «Recuerda» es un apunte. Pendiente como D29. **Solo prototipo: `src/` no cambia.**
+- **Probado en el prototipo.** Las 129 frases a 320, 360, 390 y 768: nada se sale y nada salta al tocar palabras. Contraste medido en claro y oscuro. **Sin probar:** celular real y lector de pantalla.
+- Capturas: `bitacora-capturas/2026-12-28/estructura-frase-antes-despues-{390,1280}.png`.
