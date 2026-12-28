@@ -1,7 +1,7 @@
 # Brief: preguntar antes de enseñar
 
-**Estado:** programada en la rama `palabras-ya-sabidas` (GO de Ever, 2026-12-28), con la migración solo en `hanzi-dev`.
-Aplicarla en producción pide otro GO, y va **antes** que el código: sin ella la clase se queda en este bloque.
+**Estado:** programada en la rama `palabras-ya-sabidas` (GO de Ever, 2026-12-28), con la migración aplicada en producción
+(GO de Ever, 2026-12-28). Lista para integrar.
 Prototipo: https://claude.ai/artifact/DVRW5qgzqupAvVKFMr3cG4
 Nivel de expresividad (D22): Concentración al responder; Acompañamiento al cierre.
 

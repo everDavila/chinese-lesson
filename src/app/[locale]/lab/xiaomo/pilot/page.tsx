@@ -22,7 +22,7 @@ import { buildSession as buildGrammarSession, flattenPoints, type GrammarPoint }
 import { seededRng } from "@/lib/pairing";
 import { buildQuestions as buildOrderQuestions } from "@/lib/order";
 import grammarData from "../../../../../../contenido/gramatica-hsk1-piloto.json";
-import { BENCH_LEXICON, BENCH_WORDS, benchLesson, benchLongLesson, benchPairsLesson } from "@/lib/xiaomo-bench-sample";
+import { BENCH_LEXICON, BENCH_WORDS, benchLesson, benchLongLesson, benchPairsLesson, BENCH_ALIKES, benchListenLesson } from "@/lib/xiaomo-bench-sample";
 
 // Banco de pruebas del piloto v0.9: las pantallas REALES de práctica con la lección de
 // ejemplo y sin sesión (signedIn = false: no guardan nada ni llaman a la base). Sirve para
@@ -59,6 +59,7 @@ async function Pilot({ params, searchParams }: Pick<PageProps<"/[locale]/lab/xia
     case "completar": return <ClozeGame lesson={benchLesson()} />;
     case "elegir": return <ChooseGame lesson={benchLesson()} />;
     case "elegir-largas": return <ChooseGame lesson={benchLongLesson()} />;
+    case "oir-parecidas": return <ListeningGame lesson={benchListenLesson()} others={BENCH_ALIKES} />;
     case "parejas20": return <PairingGame lesson={benchPairsLesson()} />;
     case "sonidos": return <SoundsGame lesson={benchLesson()} />;
     case "gramatica": return <GrammarGame items={buildGrammarSession(5, seededRng(1))} />;

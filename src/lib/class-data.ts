@@ -11,6 +11,7 @@ import { allPages } from "./in-chunks";
 import { getPracticeLesson } from "./lessons";
 import type { Lesson } from "./lesson-types";
 import { buildQuestionsFor as buildSentenceQuestions, type SentenceQuestion } from "./listen-sentence";
+import type { ListenCard } from "./listening";
 import { memo } from "./memo";
 import { orderItemsOf, type OrderItem } from "./order";
 import { ORDER_ADJUSTS } from "./order-adjusts";
@@ -18,7 +19,7 @@ import { seededRng, shuffled } from "./pairing";
 import { entriesOfLesson } from "./practice-sentences";
 import { getEntries, getSyllables } from "./practice-sentences-data";
 import { fitSentences } from "./sentence-fit";
-import { getLexicon, getSeenWords, skillStates } from "./student-practice";
+import { getLexicon, getSeenWords, getSoundAlikes, skillStates } from "./student-practice";
 import { getBookmarkIds, getSentenceBookmarkIds } from "./student-progress";
 import { getStruggles } from "./student-struggles";
 import { batchOf, inStudyOrder } from "./study-order";
@@ -239,7 +240,7 @@ export type LoadedBlock =
   | { kind: "check"; questions: CheckQuestion[]; /** Las que no supo en otra clase y siguen esperando. */ pending: CheckWord[]; /** Cuántas nuevas van hoy, como mucho. */ limit: number }
   /** No quedó nada que hacer: `reason` se le dice al alumno. */
   | { kind: "empty"; reason: string }
-  | { kind: "lesson"; block: ClassBlock["kind"]; lesson: Lesson; seed: number; ask?: string[]; /** Si al armarlo cambió el motivo que decía el plan. */ why?: string; bookmarks: string[]; favorites: string[]; order?: OrderItem[]; sentences?: SentenceQuestion[]; typing?: TypeQuestion[] }
+  | { kind: "lesson"; block: ClassBlock["kind"]; lesson: Lesson; seed: number; ask?: string[]; /** Si al armarlo cambió el motivo que decía el plan. */ why?: string; bookmarks: string[]; favorites: string[]; order?: OrderItem[]; sentences?: SentenceQuestion[]; typing?: TypeQuestion[]; /** Escuchar: ya vistas que suenan parecido. */ others?: ListenCard[] }
   | { kind: "grammar"; questions: { question: Question; glosses: Gloss[] }[] }
   | { kind: "own"; tasks: Task[] };
 
@@ -322,6 +323,7 @@ export async function loadBlock(stored: StoredClass, index: number): Promise<Loa
   const lesson = fitSentences(base, seen);
   const seed = randomInt(2 ** 30);
   const out = { kind: "lesson", block: block.kind, lesson, seed, ask, why, bookmarks, favorites } as const;
+  if (block.kind === "escuchar") return { ...out, others: await getSoundAlikes(lesson, seededRng(seed)) };
   if (block.kind === "ordenar") {
     const order = orderItemsOf(lesson, await getLexicon(), ORDER_ADJUSTS);
     return order.length ? { ...out, order } : none();

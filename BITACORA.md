@@ -3865,6 +3865,63 @@ Capturas: `bitacora-capturas/2026-12-28/reconoce-*.png` (antes: `2026-12-27/cort
 - **Probado:** GitHub en verde, validador, `next build`, `tsc`, `eslint`, 552 unitarias, `validate:content`, los tres recorridos de gramática, «Descompón» (solo el 404 de la analítica de Vercel en el build local), Xiaomo (80 de 82, por lo mismo) y las hojas 2, 3, 5 y 6.
 - **Sin probar:** celular real y la revisión del chino por una persona.
 
+## 2026-12-28 — Frases de ejemplo de HSK 1: español y pinyin (rama `ejemplos-hsk1`)
+
+- **Qué:** lectura completa de las 907 frases de ejemplo de HSK 1, las que salen en la ficha y en Practicar. HSK 2 y 3 ya tuvieron su revisión el 2026-12-27; HSK 1 no. Cambian 87 frases de HSK 1, 11 de HSK 2 y 22 de HSK 3. **Ningún cambio toca el chino**, así que los audios siguen sirviendo.
+- **Traducciones equivocadas:** 我妹妹上大学 decía «hermana mayor», 穿上衣服 «Arréglate», 我住在国外十年了 «Viví», 你们有什么菜 «verdura», 我不会卖的 «Yo no vendo», y otras.
+- **Español de España:** «Estudiad», «¿Cogemos un taxi?», «¿Lo veis?», «Echo de menos», «instituto», «conducir». También frases con 您 que traducían «tú».
+- **Pinyin:** partido por donde no era («huómiàn bāo» por hé miànbāo, «yǒudiàn shì» por yǒu diànshì), tonos (dìyī, hěndà, gēgē, liǎng zhǐ) y cifras sin leer (7 diǎn 30). 朋友, 名字, 喜欢, 多少, 东西, 衣服, 晚上 y 学生 quedan como en nuestra lista oficial.
+- **Base:** aplicado en `hanzi-dev` con `sync-curated-hsk-examples.mjs --apply`, sin inserciones ni borrados; al repetir la simulación, 0 cambios. **Producción pendiente del GO de Ever:** la simulación da los mismos 87, 11 y 22.
+- **Quedan para decidir, porque cambian el chino y piden audio nuevo:** 我小时候的时候还没有电脑 (redundante), 9号...我觉得 (frase rota), 你是中学学生吗 (lo normal es 中学生), 今天晚饭吃什么 con punto en vez de «？», y frases que no enseñan su palabra (分不开的 y 十分 en 分, 不会再见他 en 再见, 小看 en 小).
+- **Probado:** el pinyin de las frases sin cifras de los tres niveles, sílaba por sílaba y sin contar tonos, contra las lecturas oficiales (solo avisa de 穿不了, que está bien); `validate:content`, `validate-spanish` y 552 unitarias.
+- **Sin probar:** celular real y la revisión del chino por una persona. No se capturó: son textos dentro de pantallas que no cambian.
+
+## 2026-12-28 — «Escuchar»: opciones que suenan parecido (rama `escuchar-parecidas`)
+
+- **Por qué.** Las opciones salían al azar de la tanda: en las 1000 palabras de HSK 1 a 3, solo 9, 15 y 9 de cada 100 preguntas tenían una que sonara parecido. Se acertaba sin afinar el oído.
+- **Qué cambia (D32, Concentración), con GO de Ever.** Las dos opciones falsas se sortean entre las que más se parecen a la respuesta, de la tanda y de las palabras que el alumno ya vio. Ahora 83, 93 y 95 de cada 100 preguntas tienen al menos una. En las tres primeras tandas de HSK 1 son unas 40, porque hay pocas palabras vistas.
+- **Pantalla nueva.** Botón redondo sobre cinco cuerdas que vibran al sonar y tres renglones. Al fallar, «Sonó» y «Elegiste» quedan frente a frente, se pueden oír, y va en tinta solo lo que cambia. La frase lo dice: «Cambia el comienzo: s- y sh-.»
+- **Qué queda fuera.** Dos palabras que suenan igual nunca salen juntas. Tampoco parejas que solo cambian de tono ni curvas de tono: esperan a la profesora (D33). «Mis errores» sigue enfrentando las que el alumno ya confundió.
+- **Dónde.** `src/lib/sound-likeness.ts` (parecido y frase), `src/lib/listening.ts` (opciones), `getSoundAlikes` en `student-practice.ts` (palabras vistas; si la consulta falla, se usan solo las de la tanda) y `listening-game.tsx` con su `.css`. Banco: `/lab/xiaomo/pilot?p=oir-parecidas`.
+- **Probado.** `tsc`, `eslint`, `test:db`; sobre `master` 1ddac32, `next build`, 559 unitarias y `validate:content`. `escuchar-parecidas.mjs`: 108 respuestas en Chromium y 108 en WebKit, de 320 a 1280 px, sin que las opciones se muevan al corregir. Contra `hanzi-dev`, con alumnos temporales borrados: `escuchar-con-sesion.mjs`, «Mis errores» y «Clase de hoy». Xiaomo, 80 de 82; las otras dos son las de la analítica de Vercel en el build local.
+- **Visto en la prueba.** `clase-de-hoy.mjs` falla en «el alumno no puede cambiar el plan», y no es por esta rama: `hanzi-dev` ya tiene la migración `20261228080000_comprobar.sql` de `semana-en-inicio`, que da ese permiso a propósito. Esa prueba hay que ajustarla al integrar esa migración.
+- **Catálogos del Design System.** Cargan las letras que ya nombraban.
+- **Sin probar:** celular real, lector de pantalla y oír los audios con atención a cada pareja.
+- Capturas: `bitacora-capturas/2026-12-28/escuchar-antes-{inicial,fallo}-{390,1280}-{claro,oscuro}.png` y `escuchar-despues-{inicial,fallo,fallo-corto,fallo-largo,acierto}-{360,390,1280}-{claro,oscuro}.png`.
+
+## 2026-12-28 — Integración de `ejemplos-hsk1` y `escuchar-parecidas` a `master`
+
+- Merges `6d3f54d` y `8c07a48`, en la revisión que ordenó Ever. Choques solo en los documentos; sin migración, variables ni dependencias.
+- **Comprobado:** en los ejemplos no cambia ningún carácter chino ni la estructura de los archivos.
+- **Probado sobre las dos juntas:** GitHub en verde en cada rama, `next build`, `tsc`, `eslint`, 559 unitarias, `validate:content`, `test:db`, `escuchar-parecidas.mjs` (108 respuestas), visuales (29 pasan, 7 saltadas) y Xiaomo (80 de 82: las dos conocidas de la analítica de Vercel en el build local).
+- **Pendiente:** cargar los ejemplos en la base de producción espera el GO de Ever.
+- **Despliegue lento:** el de `1ddac32` llevaba más de 13 minutos compilando en Vercel, sin error en el registro; lo normal es menos de uno. Mientras tanto producción sirvió la versión anterior.
+- **Sin probar:** celular real, «Escuchar» en producción con sesión y la revisión del chino por una persona.
+
+## 2026-12-28 — Segunda lectura de «Descompón», lecturas y diálogos (rama `segunda-lectura-resto`)
+
+- **Qué:** tres lecturas con IA de las 129 fichas de «Descompón», los 15 textos y los 12 diálogos, con cada hallazgo comprobado antes de aplicarlo. **Solo cambia el español:** ni el chino ni el pinyin, así que los audios siguen sirviendo.
+- **Ninguna pregunta tenía la respuesta mal marcada**, ni en lecturas ni en diálogos.
+- **«Descompón» (unas 40 fichas y 4 «Recuerda»):** reglas demasiado absolutas («吗 sobra con 什么», «想 necesita un verbo», «siempre va un clasificador», 八个小时), clases equivocadas (在 en 你在不在家 es verbo; 家 en 这家商店 es clasificador) y moldes a los que les faltaba la pieza que se enseña (都, 是不是, 吗). Tres fichas pierden su frase de ejemplo porque no seguía el molde completo, y dos pasan de dos ejemplos a uno.
+- **Lecturas y diálogos:** glosas con el sentido de otra frase (坐 «sentarse» en 坐公交车, 没 en 没钱, 在 en 在哭, 了 de cambio), «Desde ese día llevé el paraguas», «recién» por «solo entonces», y «Beijing» en todos lados.
+- **Quedan para decidir, porque cambian el chino y piden audio nuevo:** en `hsk2-te-de-la-abuela`, 在哪儿找到了红茶 → 是在哪儿找到红茶的 y 书包 → 包; en `h3-comer`, la opción 我是在家吃的 casi vale como respuesta.
+- **Sin tocar:** 一下, 一点儿 y 一些 salen como «número». Lo correcto es «expresión de cantidad», pero esa clase no existe en la lista cerrada y le toca un color. También 了 glosado «ya» cuando solo marca acción completada.
+- **Probado:** validadores de lecturas y diálogos, `validate:content`, `tsc`, `eslint`, 552 unitarias, `next build`, y los recorridos de «Lee un texto», «Responde» y `lecturas-niveles`. `capturas-descompon.mjs` abrió 104 de 129 fichas y solo marca el 404 de la analítica de Vercel, que no existe en local.
+- **Sin probar:** celular real y la revisión del chino por una persona. Sin capturas para la bitácora: son textos cortos dentro de pantallas que no cambian.
+
+## 2026-12-28 — Integración de `segunda-lectura-resto` a `master`
+
+- Merge `6d1c825`, en la revisión que ordenó Ever. Choques solo en los dos documentos. Solo contenido; sin migración, variables ni dependencias.
+- **Comprobado:** no cambian las frases en chino, el pinyin ni las respuestas. Los caracteres chinos que cambian están en explicaciones y moldes de «Descompón». Cinco fichas pierden un ejemplo, como declara la rama.
+- **Probado:** GitHub en verde, `next build`, `tsc`, `eslint`, 559 unitarias, `validate:content`, los validadores de lecturas y diálogos, «Responde», `lecturas-niveles`, «Descompón» (solo el 404 de la analítica de Vercel en el build local) y Xiaomo (80 de 82, por lo mismo).
+- **Sin probar:** celular real y la revisión del chino por una persona.
+
+## 2026-12-28 — Base de producción: 120 frases de ejemplo corregidas
+
+- **Qué:** con GO de Ever, `sync-curated-hsk-examples.mjs --apply` con los tres lotes de `ejemplos-hsk1`: 87 frases de HSK 1, 11 de HSK 2 y 22 de HSK 3. Respaldo previo: `backups/supabase-2026-12-28T1536.json`.
+- **Comprobado contra el respaldo:** de 3390 frases cambian 120, solo en pinyin (81) y español (42; tres cambian en los dos). Ni altas, ni borrados, ni cambios en el chino. Los tres lotes ya coinciden con la base.
+- **Sin probar:** verlas en la ficha y en Practicar con sesión, y la revisión del chino por una persona.
+
 ## 2026-12-28 — La clase pregunta antes de enseñar (rama `palabras-ya-sabidas`)
 
 **Por qué.** Una palabra que ya sabes entraba como nueva: 40 segundos y luego repasos. Y si aprobabas un nivel, la clase se lo
@@ -3885,7 +3942,7 @@ salir a mitad, doble toque, sin red, en y zh), `clase-en-inicio`, `clase-de-hoy`
 
 **Sin probar:** celular real y Safari. La clase de 60 minutos y la mezcla con niveles anteriores no se simularon.
 
-**Falta:** GO de Ever para la migración en producción. Va antes que el código.
+**Migración** aplicada en producción el 2026-12-28 con GO de Ever (respaldo `backups/supabase-2026-12-28T1537.json`).
 
 Capturas: `bitacora-capturas/2026-12-28/comprobar-antes-*.png` (Inicio y sus bloques, antes) y `comprobar-inicio-*`,
 `comprobar-portada-*`, `comprobar-pregunta-*`, `comprobar-resultado-*`, `comprobar-nuevas-*` (después).
