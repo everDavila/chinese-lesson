@@ -3175,3 +3175,12 @@ Capturas: antes `bitacora-capturas/2026-12-27/01…06-gramatica-ia-{estructura,s
 - **Falta:** que la profesora revise el chino, y el audio de Xiaoxiao de 87 oraciones (unos 6 400 caracteres de Azure entre normal y lento). Mientras tanto suena la voz del navegador.
 - **Probado.** Validador, `tsc`, `eslint` de lo tocado, 439 unitarias, `next build` y los dos recorridos. `lecturas-niveles.mjs` abre ahora los 15 textos a 360 px y contesta todas las preguntas. **Sin probar:** celular real, Safari.
 - Capturas: `bitacora-capturas/2026-12-27/lecturas-texto-<id>-360.png` (los 15, con pinyin) y `lecturas-niveles-*.png`, rehechas con las listas completas.
+
+## 2026-12-27 — Segunda hoja para la profesora: los 12 textos de lecturas (rama `hoja-textos`)
+
+- **Qué es.** Una página para el celular con los 12 textos enteros. Se lee cada uno y se toca solo lo que suena raro, con espacio para escribirlo mejor; un botón cierra el texto como revisado. Así «está bien» no se confunde con «no lo vio». En HSK 2 y 3 incluye las preguntas en chino, y en HSK 3 también las opciones.
+- **Cómo.** `contenido/revision/tanda-2.json` elige los textos y trae 15 dudas concretas, cerradas para no inclinar la respuesta. `scripts/hoja-profesora.mjs` usa `scripts/hoja-textos.html` cuando la tanda trae `textos`; la primera hoja sale idéntica a la de antes.
+- **Respuesta.** No envía nada: copia un texto «Revisión 2 · …» con el id de cada texto y de cada oración (L2, P1, P1-B).
+- **Creada como artefacto privado de Ever:** https://claude.ai/artifact/QY2kYEEQXUp3WhbjSyx6yR. Compartirla es decisión suya. Es una copia: si cambian los textos, hay que rehacerla.
+- **Probado.** `tests/scripts/hoja-textos.mjs` a 360, 390 oscuro y 1000 px. **Sin probar:** celular real y abrir el enlace sin cuenta de Claude.
+- Capturas: `bitacora-capturas/2026-12-27/hoja-textos-{inicio,marcada,preguntas,final}-{360,390-oscuro,1000}.png`.
