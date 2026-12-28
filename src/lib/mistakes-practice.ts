@@ -6,8 +6,13 @@
 // - Dos tonos que cruza: Tonos con las palabras en que los cruzó.
 // - Una palabra suelta: Escuchar si falló al oír o leer; Elegir en lo demás.
 // - Un punto de gramática: consignas de ese punto.
+// Los fallos de «Corregir mi chino» entran solo por su punto de gramática, y solo si Gramática lo
+// practica: de una frase entera no se sabe qué palabra costó, y aquí no se escriben frases para la IA.
+// Lo demás se ve en «Lo que te cuesta», que lleva a «Corregir mi chino».
+//
 // Si lo que «te cuesta» no llena la tanda, entra lo último que falló y aún no acertó después.
 import { findStruggles, grammarPoint, type AnswerExercise, type PastAnswer, type Struggle } from "./answer-memory.ts";
+import { PRACTICABLE_POINTS } from "./grammar-points.ts";
 import { shuffled } from "./pairing.ts";
 import { splitPinyin, toneless } from "./pinyin.ts";
 
@@ -29,7 +34,7 @@ const stepKey = (s: MistakeStep) => (s.kind === "grammar" ? `g:${s.item ?? s.poi
 
 /** Las preguntas de algo que «te cuesta», en el orden en que conviene verlas. */
 function stepsOf(s: Struggle): MistakeStep[] {
-  if (s.type === "grammar" && s.point) return [{ kind: "grammar", point: s.point, reason: "grammar" }, { kind: "grammar", point: s.point, reason: "grammar" }];
+  if (s.type === "grammar") return !s.point || !PRACTICABLE_POINTS.has(s.point) ? [] : [{ kind: "grammar", point: s.point, reason: "grammar" }, { kind: "grammar", point: s.point, reason: "grammar" }];
   if (s.type === "tones") return s.senses.slice(0, 2).map((senseId) => ({ kind: "tones", senseId, tones: s.tones, reason: "tones" }));
   if (s.type === "pair" && s.senses.length === 2) {
     const [a, b] = s.senses;
@@ -43,19 +48,23 @@ function stepsOf(s: Struggle): MistakeStep[] {
 /** La pregunta de un fallo suelto (aún no se repite lo bastante para «te cuesta»). */
 function stepOfMiss(a: PastAnswer): MistakeStep | null {
   if (a.exercise === "gramatica") return a.item ? { kind: "grammar", point: grammarPoint(a.item), item: a.item, reason: "grammar" } : null;
+  if (a.exercise === "corregir") return a.item && PRACTICABLE_POINTS.has(a.item) ? { kind: "grammar", point: a.item, reason: "grammar" } : null;
   if (!a.senseId) return null;
   if (a.exercise === "tonos") return { kind: "tones", senseId: a.senseId, reason: "tones" };
   const rival = a.chosenSense && a.chosenSense !== a.senseId ? a.chosenSense : undefined;
   return { kind: wordKind(a.exercise), senseId: a.senseId, rival, reason: rival ? "pair" : "word" };
 }
 
-/** Lo que falló y no volvió a acertar después en el mismo ejercicio, de lo más nuevo a lo más viejo. */
+/** Lo que falló y no volvió a acertar después en el mismo ejercicio, de lo más nuevo a lo más viejo. Un fallo de «Corregir mi chino» se cierra también acertando ese punto en Gramática. */
 export function openMisses(answers: readonly PastAnswer[]): PastAnswer[] {
   const newest = [...answers].sort((a, b) => b.at.localeCompare(a.at));
   const seen = new Set<string>();
   const out: PastAnswer[] = [];
   for (const a of newest) {
-    const key = `${a.exercise}:${a.senseId ?? a.item}`;
+    const point = a.item && grammarPoint(a.item);
+    if (a.exercise === "gramatica" && a.hit) seen.add(`corregir:${point}`);
+    // Sin punto no hay nada que cerrar ni que practicar.
+    const key = `${a.exercise}:${a.exercise === "corregir" ? point : (a.senseId ?? a.item)}`;
     if (seen.has(key)) continue;
     seen.add(key);
     if (!a.hit) out.push(a);

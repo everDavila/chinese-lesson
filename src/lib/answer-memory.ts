@@ -3,7 +3,7 @@
 // código, sin IA. La tabla es student_answers; la acción, src/actions/answers.ts.
 import { tonePair } from "./sounds.ts";
 
-export const ANSWER_EXERCISES = ["emparejar", "tonos", "escuchar", "completar", "elegir", "pinyin", "sonidos", "ordenar", "gramatica", "frases", "teclear"] as const;
+export const ANSWER_EXERCISES = ["emparejar", "tonos", "escuchar", "completar", "elegir", "pinyin", "sonidos", "ordenar", "gramatica", "frases", "teclear", "corregir"] as const;
 export type AnswerExercise = (typeof ANSWER_EXERCISES)[number];
 
 /**
@@ -148,10 +148,12 @@ type Group = Pick<Struggle, "type" | "key" | "exercise" | "tones" | "point"> & {
 /** De qué va un fallo: los grupos a los que suma. */
 function groupsOf(a: PastAnswer): Group[] {
   if (a.hit) return [];
-  if (a.exercise === "gramatica") {
+  // «Corregir mi chino» guarda el punto de gramática que dijo la IA: suma al mismo que Gramática.
+  // Sin punto no culpa a nadie: de una frase entera no se sabe cuál de las dos palabras costó.
+  if (a.exercise === "gramatica" || a.exercise === "corregir") {
     if (!a.item) return [];
     const point = grammarPoint(a.item);
-    const same = (x: PastAnswer) => x.exercise === "gramatica" && x.item !== null && grammarPoint(x.item) === point;
+    const same = (x: PastAnswer) => (x.exercise === "gramatica" || x.exercise === "corregir") && x.item !== null && grammarPoint(x.item) === point;
     return [{ type: "grammar", key: `g:${point}`, exercise: a.exercise, point, senses: new Set(), touches: same, blames: same }];
   }
   if (!a.senseId) return [];

@@ -2693,6 +2693,8 @@ Capturas: antes `bitacora-capturas/2026-12-27/01…06-gramatica-ia-{estructura,s
 - **`hanzi-dev`:** respaldo previo y dos migraciones aplicadas; los alumnos temporales se borraron. **Producción, sin tocar.**
 - Capturas: (`bitacora-capturas/2026-12-27/`, pantalla nueva: no hay «antes») `memoria-sin-datos-390.png`, `memoria-pocos-datos-390.png`, `memoria-con-patrones-390.png`, `memoria-con-patrones-390-oscuro.png`. En las largas, la barra inferior sale a media página por ser captura completa.
 
+
+
 ## 2026-12-27 — Piloto «Traza la pieza»: gramática escrita a mano, sin teclado pinyin
 
 - **Por qué.** Ever probó «Arma la frase» y escribir con el teclado pinyin del celular es mala experiencia (hay que instalarlo, y construir uno propio es mucho trabajo). Eligió escribir a mano, como en Escribir. Forma parte de la propuesta de gramática por niveles (`BRIEF-GRAMATICA-NIVELES.md`, rama `gramatica-niveles`).
@@ -2778,6 +2780,19 @@ Capturas: antes `bitacora-capturas/2026-12-27/01…06-gramatica-ia-{estructura,s
 - **Costo:** una consulta más al abrir una práctica (las palabras ya vistas), en paralelo con las otras.
 - **Probado.** `tsc` y `eslint` limpios; 358 unitarias (10 nuevas); `next build`. Con sesión contra `hanzi-dev` (`tests/scripts/tandas-hsk1.mjs`): primera tanda, octava con siete ya vistas, vencidas primero y los ejercicios abren. El alumno temporal se borró. **Sin probar:** celular real, Safari, y cuánto tarda la consulta nueva con un historial largo.
 - Capturas: (`bitacora-capturas/2026-12-27/`) `tandas-primera-390-antes.png`, `tandas-primera-390-despues.png`, `tandas-ordenar-390-despues.png`.
+
+## 2026-12-27 — Piloto de «Corregir mi chino» en `/lab` (rama `corregir-mi-chino`)
+
+- **Qué es.** El alumno escribe su propia frase con dos palabras de su tanda; DeepSeek dice si está bien, qué falló y por qué; él la escribe de nuevo con la corrección tapada. Cinco frases por tanda, HSK 1 a 3, con cuenta. Brief: `BRIEF-CORREGIR-MI-CHINO.md`.
+- **Qué se guarda.** Las palabras, si acertó, el tipo de error y el punto de gramática, que suma en «Lo que te cuesta» con los de Gramática. **La frase no se guarda**; solo llega al equipo si el alumno la reporta. A DeepSeek no van nombre, correo ni id. `/privacidad` lo dice en los tres idiomas.
+- **Gasto.** Tope propio de USD 1 al día y 100 frases por alumno; se reserva el peor caso antes de llamar y se ajusta después con el token del servidor. Usa las variables que ya existen.
+- **Sondeo** (`scripts/sondeo-corregir.mjs`, 42 frases inventadas, dos pasadas): 40 y 41 aciertos, ninguna falsa alarma. Falla sobre todo cuando la frase está bien escrita pero no dice lo que quiso decir. Las explicaciones las leyó Claude, **no un nativo**.
+- **Corregido al ver las capturas:** el panel tapaba el motivo; el motivo regalaba la respuesta al reescribir; la marca partía 大学 por la mitad.
+- **Pinyin de la corregida:** lo pone el código con las lecturas del temario, no la IA. Un carácter con varias lecturas puede salir mal.
+- **Migración** `20261227050000`, aplicada en `hanzi-dev` con respaldo previo. Allí ya estaba `20261228000000` de `mazos-alumno` (otra sesión): se copió su archivo solo para que la herramienta aceptara el historial y se borró; no se reparó nada. **Producción, sin tocar.**
+- **Probado.** `tsc` y `eslint` limpios; 381 unitarias; `test:db`; `next build`; recorrido con sesión, IA real y corte de red (`tests/scripts/corregir-mi-chino.mjs`). El alumno temporal se borró.
+- **Sin probar:** celular real, teclado chino real, Safari, el envío de un reporte desde aquí y qué tan útil es con frases de un alumno de verdad.
+- Capturas: (`bitacora-capturas/2026-12-27/`, pantalla nueva: no hay «antes») `corregir-1-escribir-390.png`, `corregir-2-correccion-390.png`, `corregir-2-correccion-390-oscuro.png`, `corregir-3-reescribir-390.png`, `corregir-4-bien-390.png`, `corregir-5-final-390.png`.
 
 ## 2026-12-27 — Integración de `ordenar-ordenes` y `tandas-que-combinan` a `master` (local)
 
@@ -3183,3 +3198,12 @@ Capturas: antes `bitacora-capturas/2026-12-27/01…06-gramatica-ia-{estructura,s
 - **Recorridos:** la entrada por niveles (84 comprobaciones), «Lee un texto corto», «Corta la frase» y «Responde», que ya suena con Xiaoxiao. Por el cambio en la cabecera compartida: «Mis errores», memoria de respuestas, tandas de HSK 1, «Frases» y «Teclear».
 - **Sin probar:** celular real y Safari. Los cortes y los textos no los revisó nadie que sepa bien chino.
 - Capturas: las de cada rama; las pantallas no cambiaron al unirlas.
+
+## 2026-12-27 — `corregir-mi-chino` al día con `master`, y su cruce con «Mis errores»
+
+- **Unión** con `master` `163f750`. Choques en textos, `labs.ts`, `student-struggles.ts` y `TRABAJO-EN-CURSO.md`: se conservan los dos lados.
+- **El cruce**, avisado por la integradora: un fallo de «Corregir mi chino» guarda una palabra de la tanda, y «Mis errores» habría preguntado por ella aunque no tuviera la culpa.
+- **Ahora** ese fallo entra solo por su punto de gramática, si Gramática lo practica, y se cierra acertando el punto allí. Los demás (比, 把, 过…) y los que no traen punto se saltan: siguen en «Lo que te cuesta», que lleva a «Corregir mi chino». Así «Mis errores» no pide frases a la IA.
+- **Probado sobre lo unido.** `tsc`, `eslint`, 452 unitarias (3 nuevas), `test:db`, `next build`, `corregir-mi-chino.mjs` y `mis-errores.mjs`, que ahora siembra también fallos de «Corregir». Los alumnos temporales se borraron.
+- **Producción, sin tocar:** la migración `20261227050000` sigue pendiente de GO.
+- Capturas: sin nuevas; las pantallas no cambian de aspecto.

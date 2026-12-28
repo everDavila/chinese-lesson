@@ -30,6 +30,12 @@ const REGISTRY: Lab[] = [
     history: [{ date: "2026-12-27", id: "start" }],
   },
   {
+    // Una frase propia con dos palabras de la tanda, corregida por DeepSeek. Brief en
+    // BRIEF-CORREGIR-MI-CHINO.md; lógica en src/lib/free-correction.ts y correction-tasks.ts.
+    slug: "corregir-mi-chino",
+    history: [{ date: "2026-12-27", id: "start" }],
+  },
+  {
     // Oír lo que te dicen y elegir la respuesta que tiene sentido. Brief en BRIEF-RESPONDE.md; diálogos en contenido/dialogos/.
     slug: "responde",
     history: [{ date: "2026-12-27", id: "start" }, { date: "2026-12-27", id: "voz" }],
