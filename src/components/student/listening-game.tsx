@@ -34,12 +34,14 @@ const sizeOf = (text: string) => (text.length > 34 ? "long" : text.length > 12 ?
 /** Las demás acepciones, si caben en dos líneas; las otras están en la ficha. */
 const restOf = (rest: string) => (rest.length > 44 ? rest.split("; ")[0] : rest);
 
-export function ListeningGame({ lesson, signedIn = false, seed = 0, others, questions, step }: {
+export function ListeningGame({ lesson, signedIn = false, seed = 0, others, tones, questions, step }: {
   lesson: Lesson;
   signedIn?: boolean;
   seed?: number;
   /** Palabras ya vistas que suenan como las de la práctica: solo salen de opción. */
   others?: readonly ListenCard[];
+  /** Pueden salir parejas que solo cambian de tono (desde HSK 2). */
+  tones?: boolean;
   /** Preguntas ya armadas («Mis errores»: la palabra con la que la confundes siempre está entre las opciones). */
   questions?: ListenQuestion[];
   step?: MixedStep;
@@ -47,8 +49,8 @@ export function ListeningGame({ lesson, signedIn = false, seed = 0, others, ques
   const initial = useMemo<ListenQuestion[]>(() => {
     if (questions) return questions;
     const cards = listenCards(lesson);
-    return buildQuestions(cards, seededRng(seedFrom(cards.map((c) => c.id).join(",")) + seed), undefined, others);
-  }, [lesson, seed, questions, others]);
+    return buildQuestions(cards, seededRng(seedFrom(cards.map((c) => c.id).join(",")) + seed), undefined, others, tones);
+  }, [lesson, seed, questions, others, tones]);
   // La oración de cada palabra, para mostrarla al responder (regla: siempre en contexto).
   const examples = useMemo(() => new Map(lesson.items.map((it, i) => [it.senseId ?? `n${i}`, pickExample(it.word.senses[it.senseIndex]?.sentences)])), [lesson]);
   const session = usePracticeSession({ initial, card: (q: ListenQuestion) => q.card, signedIn, exercise: "escuchar", step, reorder: (q) => ({ ...q, options: moveAnswer(q.options) }) });

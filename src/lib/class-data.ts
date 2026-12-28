@@ -204,7 +204,7 @@ export type Gloss = { hanzi: string; pinyin: string; meaning: string };
 export type LoadedBlock =
   /** No quedó nada que hacer: `reason` se le dice al alumno. */
   | { kind: "empty"; reason: string }
-  | { kind: "lesson"; block: ClassBlock["kind"]; lesson: Lesson; seed: number; ask?: string[]; /** Si al armarlo cambió el motivo que decía el plan. */ why?: string; bookmarks: string[]; favorites: string[]; order?: OrderItem[]; sentences?: SentenceQuestion[]; typing?: TypeQuestion[]; /** Escuchar: ya vistas que suenan parecido. */ others?: ListenCard[] }
+  | { kind: "lesson"; block: ClassBlock["kind"]; lesson: Lesson; seed: number; ask?: string[]; /** Si al armarlo cambió el motivo que decía el plan. */ why?: string; bookmarks: string[]; favorites: string[]; order?: OrderItem[]; sentences?: SentenceQuestion[]; typing?: TypeQuestion[]; /** Escuchar: ya vistas que suenan parecido. */ others?: ListenCard[]; /** Escuchar: ya va por HSK 2, pueden salir parejas de solo tono. */ tones?: boolean }
   | { kind: "grammar"; questions: { question: Question; glosses: Gloss[] }[] }
   | { kind: "own"; tasks: Task[] };
 
@@ -259,7 +259,7 @@ export async function loadBlock(stored: StoredClass, index: number): Promise<Loa
   const lesson = fitSentences(base, seen);
   const seed = randomInt(2 ** 30);
   const out = { kind: "lesson", block: block.kind, lesson, seed, ask, why, bookmarks, favorites } as const;
-  if (block.kind === "escuchar") return { ...out, others: await getSoundAlikes(lesson, seededRng(seed)) };
+  if (block.kind === "escuchar") return { ...out, ...(await getSoundAlikes(lesson, seededRng(seed))) };
   if (block.kind === "ordenar") {
     const order = orderItemsOf(lesson, await getLexicon(), ORDER_ADJUSTS);
     return order.length ? { ...out, order } : none();
