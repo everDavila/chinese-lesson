@@ -2872,3 +2872,13 @@ Capturas: antes `bitacora-capturas/2026-12-27/01…06-gramatica-ia-{estructura,s
 - **Probado.** `tsc`, `eslint` de lo cambiado, 389 unitarias y `next build`. Al cerrar sesión no queda el inicio del alumno en memoria. Script: `scripts/medir-vuelta-larga.mjs` (crea un alumno temporal y lo borra).
 - **Sin probar:** Vercel, celular real y Safari. Abrir la app desde cero no mejora: esa memoria muere al recargar.
 - Capturas: no aplica, sin cambio visual.
+
+## 2026-12-27 — Integración de `inicio-60min` a `master` (local)
+
+- **Qué entra.** El navegador recuerda el inicio 60 minutos (entrada anterior). Merge `4bd98d2`, con GO de Ever. Choque solo en esta bitácora. Sin migraciones ni variables nuevas.
+- **Probado sobre el resultado unido.** `tsc`; `eslint` de los archivos cambiados; 395 unitarias; `test:db`; `next build` contra `hanzi-dev`; 29 visuales sin sesión; Xiaomo, 82 (dos solo en desarrollo, por el 404 de la analítica de Vercel); memoria de respuestas, práctica sin red, «Frases» y «Teclear».
+- **Medido.** Inicio visible: a los 8 min, 41–132 ms (en `master`, 833–848 ms); a los 59 min, 53–74 ms; a los 61 vence y vuelve a unos 830 ms.
+- **Cambio de cuenta en la misma pestaña** (dos alumnos temporales, borrados): al entrar, al salir, con «atrás» y 40 minutos después, nunca sale el inicio del otro.
+- **Visto, ya estaba en `master`, sin arreglar:** si al volver la memoria ya venció, la página repite precargas del inicio hasta que llega (de 4 a 60 pedidos en menos de un segundo; luego para). Antes podía pasar a partir de los 5 minutos y ahora, a partir de los 60. Causa sin investigar.
+- **Sin probar:** Vercel, celular real y Safari. El paso del tiempo se simuló adelantando el reloj del navegador.
+- Capturas: no aplica, sin cambio visual.
