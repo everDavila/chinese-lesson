@@ -10,7 +10,7 @@ La integradora revisa GitHub cada 30 minutos, por orden de Ever, y pone al día 
 
 - **Subido a producción:** `precision-emparejar`, `regla-proactividad`, `clase-en-inicio`, `cotejo-temario`, `preguntar-real`,
   `nivel-en-inicio`, `gramatica-hsk3-seis`, `elegir-cuaderno`, `clasificador`, `auditoria-diseno`,
-  `semana-en-inicio`, `hoja-gramatica-seis` y `estructura-frase`.
+  `semana-en-inicio`, `hoja-gramatica-seis`, `estructura-frase` y `puerta-espera`.
 - **Falló:** nada.
 - **Espera a Ever:** `conversa` (`b327657`). Trae la migración `20261228070000_conversa.sql`, sin aplicar en producción, y usa DeepSeek y Azure.
   Otra sesión avisó que Ever dio GO; su orden a la integradora fue dejar para él las que traen migración. Falta que lo confirme ahí.
@@ -198,8 +198,7 @@ carpeta sí permite pisarse archivos, dependencias y cambios de rama.
 | Claude Code | `clasificador` | `claude-code-chinese-lesson-clasificador` | 3092 | «Clasificador» en vez de «palabra de medida» en contenido y gramática | **Integrada y en producción** (2026-12-28, `06a6f93`). Sin migración, variables ni dependencias. `next build` pasa. Los 64 significados de la base de producción ya se cambiaron (2026-12-28, con GO de Ever) |
 | Claude Code | `auditoria-diseno` | `claude-code-chinese-lesson-auditoria-diseno` | — | Design System vivo: `design-system/`, agente `renshi-design-director`, skill `renshi-ui`, auditoría y prototipo de «Elegir» | **Integrada y en producción** (2026-12-28, `9608add`). Solo documentos, catálogos, maquetas y configuración de agentes; no toca `src/`. Sin migración, variables ni dependencias. Las maquetas de `design/` son propuestas: no autorizan cambiar pantallas |
 | Claude Code | `estructura-frase` | `claude-code-chinese-lesson-estructura-frase` | 3093 | «Estructura de la frase» como texto anotado (D29), en `/lab/gramatica-niveles` y en «Clase de hoy» | **Integrada y en producción** (2026-12-28, `c025d99`). Sin migración, variables ni dependencias. **Tras unir:** `node scripts/capturas-descompon.mjs [puerto] [carpeta] 360` |
-| Claude Code | `estructura-frase` | `claude-code-chinese-lesson-estructura-frase` | 3093 | «Estructura de la frase» como texto anotado (D29), en `/lab/gramatica-niveles` y en «Clase de hoy» | **LISTA PARA INTEGRAR** (2026-12-28, diseño aprobado por Ever). Sin migración, variables ni dependencias. **Tras unir:** `node scripts/capturas-descompon.mjs [puerto] [carpeta] 360` |
-| Claude Code | `puerta-espera` | `claude-code-chinese-lesson-puerta-espera` | 3095 | «La última puerta»: tras un fallo espera el toque (D31) | **LISTA PARA INTEGRAR** (2026-12-28, aprobado por Ever). Sale de `estructura-frase`: unir esa antes. Sin migración, variables ni dependencias. **Tras unir:** `node tests/scripts/puerta-espera.mjs [url]` |
+| Claude Code | `puerta-espera` | `claude-code-chinese-lesson-puerta-espera` | 3095 | «La última puerta»: tras un fallo espera el toque (D31) | **Integrada y en producción** (2026-12-28, `999534d`). Sale de `estructura-frase`: unir esa antes. Sin migración, variables ni dependencias. **Tras unir:** `node tests/scripts/puerta-espera.mjs [url]` |
 
 ### Pendientes de tareas ya integradas
 

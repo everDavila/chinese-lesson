@@ -3716,3 +3716,11 @@ Capturas: `bitacora-capturas/2026-12-28/reconoce-*.png` (antes: `2026-12-27/cort
 - **Probado.** `tests/scripts/puerta-espera.mjs`: en producción la partida se iba antes de 11 s; en la rama espera. También `tsc`, `eslint` de lo tocado, 538 unitarias y `next build`.
 - **Sin probar:** micrófono y audio reales, y celular.
 - Capturas: `bitacora-capturas/2026-12-28/puerta-fallo-390-{claro,oscuro}-{antes,despues}.png`.
+
+## 2026-12-28 — Integración de `puerta-espera` a `master`
+
+- Merge `999534d`, en la revisión que ordenó Ever. Choques solo en los dos documentos. Sin migración, variables ni dependencias.
+- **Qué cambia:** en «La última puerta» (`/lab`), tras un fallo la partida espera el toque; tras un acierto sigue sola.
+- **Probado:** `next build`, `tsc`, `eslint`, 540 unitarias, Xiaomo (80 de 82; las otras dos son las de la analítica de Vercel, que pasaron en desarrollo en la tanda anterior) y `puerta-espera.mjs` en claro y oscuro, hasta perder.
+- **Sin probar:** micrófono y audio reales, y celular.
+- Capturas: las de la rama; la pantalla no cambió al unirla.
