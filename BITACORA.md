@@ -3321,3 +3321,11 @@ entre renglones; zona de toque de 36 px en vez de 26; nada se mueve al separar; 
 1366 px, claro y oscuro. **Sin probar:** celular real, Safari, y el chino sin revisión de una persona.
 
 Capturas: `bitacora-capturas/2026-12-28/reconoce-*.png` (antes: `2026-12-27/corta-*.png`).
+
+## 2026-12-28 — Integración de `gramatica-entrada` y `reconoce-las-palabras` a `master` y subida a producción
+
+- Merges `e9bdbe0` (trae `gramatica-lab-hsk23`) y `3c55e65`, con GO de Ever. Choques solo en `BITACORA.md` y `TRABAJO-EN-CURSO.md`; el de Ordena lo resolvió antes la rama de gramática. Sin migración, variables ni dependencias.
+- **Probado sobre las dos juntas:** `next build`, `tsc`, `eslint`, 480 unitarias, `test:db` (297), Xiaomo (82; dos se comprueban en desarrollo porque el build local no tiene la analítica de Vercel), visuales (29), los recorridos de temas, niveles y estructura de gramática, el de «Reconoce las palabras», la redirección de la dirección vieja y una sesión real de «Frases» y «Teclear» en `hanzi-dev`, por el cambio en `PracticeHeader`.
+- **Visto y no corregido:** en HSK 3, al fallar Ordena, el panel de resultado tapa la frase correcta en la primera vista.
+- **Sigue en borrador:** el chino de HSK 2 y 3 y los cortes, sin revisar por la profesora. **Sin probar:** celular real y Safari.
+- Capturas: las de las ramas; las pantallas no cambiaron al unirlas.
