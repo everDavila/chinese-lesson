@@ -112,7 +112,7 @@ export function SentenceStructure({ item, breakdown, selected, onSelect }: { ite
         <div aria-live="polite" className="min-w-0 flex-1">
           <p className="text-[13px] text-muted-foreground">
             <b lang="zh-Hans" className="mr-1.5 font-hanzi text-[22px] font-semibold text-(--c)">{piece.zh}</b>
-            {piece.significa.replace(/^\((.*)\)$/, "$1")} · {piece.clase}
+            {piece.significa.replace(/^\((.*)\)$/, "$1")}{!piece.significa.startsWith(`(${piece.clase}`) && ` · ${piece.clase}`}
           </p>
           <p className="text-[15px] leading-relaxed"><Mixed text={piece.aqui} /></p>
         </div>

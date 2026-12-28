@@ -16,7 +16,7 @@ Leído el 2026-12-27. Aquí va solo la lista (punto, patrón, qué hace); los ej
 | 8 | 指示代词（这么、那么、这样、那样、每） | | «tan / así de» |
 | 9 | 形容词重叠 | AA／AABB | 好好, 高高兴兴: intensifica |
 | 10 | 数词（万、好多、多） | | 万, cantidades grandes |
-| 11 | 名量词（条、位、间、名；包） | | más palabras de medida |
+| 11 | 名量词（条、位、间、名；包） | | más clasificadores |
 | 12 | 动量词“次” | 动词＋数词＋次 | cuántas veces |
 | 13 | 程度副词（多、好、最） | | 最: superlativo |
 | 14 | 范围副词“一起” | | hacer algo juntos |

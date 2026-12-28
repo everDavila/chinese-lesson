@@ -48,7 +48,7 @@
       "sourceOrder": 506,
       "hanzi": "把",
       "pinyin": "bǎ",
-      "meaningEs": "partícula que adelanta el objeto; palabra de medida para objetos con mango",
+      "meaningEs": "partícula que adelanta el objeto; clasificador para objetos con mango",
       "sourceMeaningEs": "asir; marcador de objeto; palabra de medida para objetos con mango"
     },
     {
@@ -755,7 +755,7 @@
       "sourceOrder": 607,
       "hanzi": "段",
       "pinyin": "duàn",
-      "meaningEs": "párrafo; tramo; palabra de medida para textos y periodos",
+      "meaningEs": "párrafo; tramo; clasificador para textos y periodos",
       "sourceMeaningEs": "pieza; sección"
     },
     {
@@ -916,7 +916,7 @@
       "sourceOrder": 630,
       "hanzi": "封",
       "pinyin": "fēng",
-      "meaningEs": "palabra de medida para cartas; sellar",
+      "meaningEs": "clasificador para cartas; sellar",
       "sourceMeaningEs": "sobre; palabra de medida para cartas; sellar"
     },
     {
@@ -1462,7 +1462,7 @@
       "sourceOrder": 708,
       "hanzi": "节",
       "pinyin": "jié",
-      "meaningEs": "palabra de medida para clases; festividad",
+      "meaningEs": "clasificador para clases; festividad",
       "sourceMeaningEs": "sección; festival; palabra de medida para horas de clase"
     },
     {
@@ -1560,7 +1560,7 @@
       "sourceOrder": 722,
       "hanzi": "句",
       "pinyin": "jù",
-      "meaningEs": "frase; palabra de medida para frases",
+      "meaningEs": "frase; clasificador para frases",
       "sourceMeaningEs": "palabra de medida para oraciones y versos; oración"
     },
     {
@@ -1784,7 +1784,7 @@
       "sourceOrder": 754,
       "hanzi": "辆",
       "pinyin": "liàng",
-      "meaningEs": "palabra de medida para vehículos",
+      "meaningEs": "clasificador para vehículos",
       "sourceMeaningEs": "palabra de medida para vehículos"
     },
     {
@@ -2302,7 +2302,7 @@
       "sourceOrder": 828,
       "hanzi": "声",
       "pinyin": "shēng",
-      "meaningEs": "sonido; voz; palabra de medida para sonidos",
+      "meaningEs": "sonido; voz; clasificador para sonidos",
       "sourceMeaningEs": "voz; sonido; reputación; palabra de medida para sonidos"
     },
     {
@@ -2421,7 +2421,7 @@
       "sourceOrder": 845,
       "hanzi": "双",
       "pinyin": "shuāng",
-      "meaningEs": "par; palabra de medida para pares",
+      "meaningEs": "par; clasificador para pares",
       "sourceMeaningEs": "palabra de medida para pares; doble; ambos"
     },
     {
@@ -2589,7 +2589,7 @@
       "sourceOrder": 869,
       "hanzi": "碗",
       "pinyin": "wǎn",
-      "meaningEs": "tazón; palabra de medida para tazones de comida",
+      "meaningEs": "tazón; clasificador para tazones de comida",
       "sourceMeaningEs": "tazón; palabra de medida para tazones de comida"
     },
     {
@@ -2953,7 +2953,7 @@
       "sourceOrder": 921,
       "hanzi": "页",
       "pinyin": "yè",
-      "meaningEs": "página; palabra de medida para páginas",
+      "meaningEs": "página; clasificador para páginas",
       "sourceMeaningEs": "página; palabra de medida para páginas"
     },
     {
@@ -3275,7 +3275,7 @@
       "sourceOrder": 967,
       "hanzi": "张",
       "pinyin": "zhāng",
-      "meaningEs": "palabra de medida para cosas planas: hojas, mesas, boletos",
+      "meaningEs": "clasificador para cosas planas: hojas, mesas, boletos",
       "sourceMeaningEs": "palabra de medida para cosas planas: hojas, mesas, boletos"
     },
     {
@@ -3394,7 +3394,7 @@
       "sourceOrder": 984,
       "hanzi": "种",
       "pinyin": "zhǒng",
-      "meaningEs": "tipo; palabra de medida para clases",
+      "meaningEs": "tipo; clasificador para clases",
       "sourceMeaningEs": "tipo; palabra de medida para clases"
     },
     {

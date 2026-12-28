@@ -3603,3 +3603,13 @@ Capturas: `bitacora-capturas/2026-12-28/reconoce-*.png` (antes: `2026-12-27/cort
 - **Probado sobre las tres juntas:** `next build`, `tsc`, `eslint`, 537 unitarias, `test:db` (338), validador de gramática, Xiaomo (82; dos se comprueban en desarrollo porque el build local no tiene la analítica de Vercel), visuales (29), «Elegir» (154 respuestas, de 320 a 1600 px), gramática por temas y niveles y, en `hanzi-dev`, nivel y clase en Inicio, prueba de nivel, clase de 15 min y «Mis errores».
 - **Sigue en borrador:** el chino de los 72 ejercicios nuevos. **Sin probar:** celular real, Safari y lector de pantalla.
 - Capturas: las de las ramas; las pantallas no cambiaron al unirlas.
+
+## 2026-12-28 — «Clasificador» en vez de «palabra de medida» (rama `clasificador`)
+
+- **Decisión de Ever** (D08 del Design System): un solo término en todo el contenido. Cambian los archivos de `contenido/`, los temas de gramática y las etiquetas de «Descompón».
+- **Cómo.** `scripts/clasificador.mjs`; repetirlo no cambia nada. No toca lo que decía la fuente (`sourceMeaningEs`), los borradores ni las migraciones. Las concordancias se corrigieron a mano.
+- **Corregido al verlo.** La explicación repetía «clasificador de familia · clasificador»: ahora no repite la clase.
+- **Base.** Desarrollo: 64 significados cambiados, con respaldo previo. **Producción: los mismos 64 siguen igual, a la espera del GO de Ever.** Hasta entonces, algunas fichas dirán todavía «palabra de medida».
+- **Probado.** `tsc`, `eslint` de lo tocado, `next build`, 531 unitarias, validador de gramática (153 ejercicios) y «Descompón» a 360 px: 104 de 129 frases, sin desborde. `capturas-descompon.mjs` estaba desfasado con la nueva entrada de Gramática; quedó al día.
+- **Sin probar:** celular real y las 25 frases que no salieron en la tanda al azar.
+- Capturas: `bitacora-capturas/2026-12-28/clasificador-descompon-{antes,despues}-390-{claro,oscuro}.png`.
