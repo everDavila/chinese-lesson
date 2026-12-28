@@ -27,6 +27,7 @@ export function FeedbackPanel({
   backLabel,
   note,
   report,
+  secondary,
   children,
 }: {
   result: keyof typeof STYLE;
@@ -37,9 +38,11 @@ export function FeedbackPanel({
   onBack?: () => void;
   backLabel?: string;
   /** Línea corta bajo el título, p. ej. «Esta vuelve al final.». */
-  note?: string;
+  note?: React.ReactNode;
   /** La pregunta en pantalla, para «Reportar» (y si hay sesión para enviarlo). */
   report?: { target: ReportTarget; signedIn: boolean };
+  /** Botón junto al principal que abre o cierra algo de la pantalla, p. ej. «Descompón». */
+  secondary?: { label: string; expanded: boolean; onClick: () => void };
   children?: React.ReactNode;
 }) {
   const s = STYLE[result];
@@ -63,6 +66,7 @@ export function FeedbackPanel({
               <ArrowLeft />
             </Button>
           )}
+          {secondary && <Button variant="outline" size="lg" className="flex-1" aria-expanded={secondary.expanded} onClick={secondary.onClick}>{secondary.label}</Button>}
           <Button size="lg" className="flex-1" onClick={onAction}>{actionLabel}</Button>
         </div>
       </div>

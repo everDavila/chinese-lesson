@@ -581,7 +581,8 @@
         "summary": "Order, Choose and Reverse with the 12 HSK 1 grammar points: pick the level and the point, or all mixed.",
         "history": {
           "start": "Pilot: 129 draft HSK 1 exercises (Order with exact tiles, Choose between two pieces, Reverse among three meanings), with visible pinyin and the reason for each answer. HSK 2 and 3 coming soon. Nothing is saved.",
-          "descompon": "“Break it down” on 10 sample sentences: each piece with its meaning and role, the reason, and the pattern with other sentences. Written in advance, still a draft."
+          "descompon": "“Break it down” on every sentence: each piece with its meaning and role, the reason, and the pattern with other sentences. Written in advance, still a draft.",
+          "estructura": "“Sentence structure” on all 129 sentences: words grouped by what they do, a reminder with the typical mistake, and more sentences with the same structure. Still a draft."
         }
       },
       "tinta": {
@@ -932,6 +933,13 @@
         "summary": "Renshi decides what's next and takes you from one exercise to another: review, new words, grammar, a sentence of your own and what you missed.",
         "history": {
           "start": "First pilot: 15, 30 or 60-minute classes for HSK 1, 2 and 3, with an account. Grammar covers HSK 1 only and is still a draft."
+          }
+        },
+      "corta-la-frase": {
+        "title": "Cut the sentence",
+        "summary": "Chinese is written without spaces. Tap between characters where each word ends, and see which words you split or left joined.",
+        "history": {
+          "start": "First pilot: 24 sentences per level, in rounds of eight, with draft cuts. Where there is more than one right way to cut, all of them count. Saves nothing."
         }
       },
       "corregir-mi-chino": {
@@ -939,6 +947,31 @@
         "summary": "You write your own sentence with two words you are learning, and an AI tells you what went wrong and why.",
         "history": {
           "start": "First pilot: five sentences per round from HSK 1, 2 or 3, with an account. The sentence is not stored; the words and the type of mistake feed “What you find hard”."
+        }
+      },
+      "responde": {
+        "title": "Reply",
+        "summary": "Someone says something in Chinese and you pick the reply that makes sense. The others repeat words you heard, so recognizing one is not enough.",
+        "history": {
+          "start": "First pilot: twelve draft dialogues, four per level. You hear the line but do not see it until you answer. Plays with the device voice. Saves nothing.",
+          "voz": "The questions and their correct replies now play in Xiaoxiao's voice, at normal and slow speed."
+        }
+      },
+      "lee-un-texto": {
+        "title": "Read a short text",
+        "summary": "A story of a few lines, without pinyin or translation, and three questions. Tap a word if you do not know it; at the end you see how many you looked up.",
+        "history": {
+          "start": "First pilot: one text each for HSK 1, 2 and 3, still drafts. After you answer, the line that held the answer is highlighted. No audio. Saves nothing.",
+          "ayudas": "A button shows pinyin above every word, and each sentence has Xiaoxiao audio; at the end you can hear the whole text. Whatever you use before answering counts as help.",
+          "preguntas": "Questions are in Chinese from HSK 2 (with options in Spanish), and everything is in Chinese in HSK 3; pinyin and tapping also work on the question. After you answer, only the words that hold the answer are highlighted.",
+          "niveles": "Choose a level and a text from a list, with a “Sigue con…” suggestion and the texts still to be written. Each text has its own link. Your result is saved only in this browser."
+        }
+      },
+      "di-la-palabra": {
+        "title": "Speak",
+        "summary": "You read a word aloud. The app says whether it was understood, and you compare your voice with the reference.",
+        "history": {
+          "start": "First pilot: ten words of two or more syllables from HSK 1, 2 or 3. It does not grade tones: in our earlier test, Azure accepted 43 of 58 mispronounced tones. Your voice is erased when you move to the next word. Saves nothing."
         }
       },
       "teclea-la-palabra": {
@@ -1176,12 +1209,32 @@
     "searchPlaceholder": "Hanzi, pinyin or meaning",
     "searchClear": "Clear search",
     "selectStart": "Select words",
-    "selectHint": "Tap the words you want to practice.",
+    "selectHint": "Tap the words you want to practice or save as a deck.",
     "selectVisible": "Pick {n} more",
     "selectMax": "You have {max}: that is what fits in one practice.",
     "selectedCount": "{n, plural, =0 {None picked} one {# picked} other {# picked}}",
     "selectCancel": "Cancel",
     "practiceNow": "Practice now",
+    "practiceShort": "Practice",
+    "deckSave": "Save",
+    "deckSaveTitle": "Save {n, plural, one {# word} other {# words}}",
+    "deckSavedTitle": "Saved to “{name}”",
+    "deckSavedText": "{n, plural, one {Added # word.} other {Added # words.}}",
+    "deckSavedNone": "They were all in the deck already.",
+    "deckPractice": "Practice this deck",
+    "deckKeepPicking": "Keep picking",
+    "deckNewLabel": "New deck",
+    "deckNewPlaceholder": "For example: Food",
+    "deckCreate": "Create",
+    "deckAddLabel": "Or add them to a deck",
+    "deckFull": "Full",
+    "deckWords": "{n, plural, one {# word} other {# words}}",
+    "deckErrorFull": "They don't fit: a deck holds up to 60 words.",
+    "deckErrorDecks": "You have 30 decks, the maximum. Delete one in Learn to make another.",
+    "deckErrorName": "Give it a name of up to 40 characters.",
+    "deckErrorFailed": "Couldn't save. Try again.",
+    "deckMissingTitle": "That deck is gone",
+    "deckMissingText": "It was deleted or is empty. Your decks are in Learn.",
     "trackerEyebrow": "HSK tracker",
     "trackerProgressOf": "of {total} words",
     "trackerMapTitle": "Word map",
@@ -1367,7 +1420,14 @@
     "exerciseSentencesHint": "Hear a whole sentence and pick what it means",
     "exerciseType": "Type",
     "exerciseCorrect": "Correct my Chinese",
-    "exerciseTypeHint": "Recall the word and type it in pinyin, as on your phone"
+    "exerciseTypeHint": "Recall the word and type it in pinyin, as on your phone",
+    "mistakesTitle": "My mistakes",
+    "mistakesCta": "Practice my mistakes ({n})",
+    "mistakesAll": "Practice it all together",
+    "mistakesEmptyTitle": "No mistakes to practice",
+    "mistakesEmptyText": "When you miss something in Practice, it will show up here with the exercise that trains it.",
+    "mistakesErrorTitle": "Your answers could not be read",
+    "mistakesErrorText": "Try again in a moment."
   },
   "Learn": {
     "exploreCollections": "Explore collections",
@@ -1425,6 +1485,19 @@
     "favTitle": "My favorites",
     "favCount": "{n, plural, one {# saved word} other {# saved words}}",
     "favEmptyCta": "Browse collections",
+    "decksTitle": "My decks",
+    "decksEmpty": "Pick words in the HSK tracker and save them as a deck.",
+    "deckCount": "{n, plural, one {# word} other {# words}}",
+    "deckEdit": "Edit {name}",
+    "deckEditTitle": "Edit deck",
+    "deckNameLabel": "Name",
+    "deckRename": "Save name",
+    "deckRenameFailed": "Couldn't rename it.",
+    "deckDelete": "Delete deck",
+    "deckDeleteTitle": "Delete “{name}”?",
+    "deckDeleteText": "The list goes away; your progress with those words stays.",
+    "deckDeleteFailed": "Couldn't delete it. Try again.",
+    "deckCancel": "Cancel",
     "favEmpty": "Save words with the heart while you study.",
     "savedSentencesTitle": "My saved sentences",
     "savedSentencesCount": "{n, plural, one {# saved sentence} other {# saved sentences}}",
@@ -1852,7 +1925,7 @@
     },
     "voice": {
       "title": "Your voice",
-      "text": "In the lab speaking games, the audio (a few seconds) is sent to Microsoft Azure Speech to recognise what you said and assess pronunciation. Renshi does not keep the audio. In «The last door», the server log notes what Azure heard versus what was expected, as text only and without your account, to tune the game."
+      "text": "In the lab speaking games and exercises, the audio (a few seconds) is sent to Microsoft Azure Speech to recognise what you said and assess pronunciation. Renshi does not keep the audio. In «The last door», the server log notes what Azure heard versus what was expected, as text only and without your account, to tune the game."
     },
     "browser": {
       "title": "Your browser",

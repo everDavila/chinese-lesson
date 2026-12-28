@@ -32,7 +32,12 @@ export async function Struggles() {
 
   return (
     <section aria-labelledby="diag-struggles" className="space-y-3">
-      <h2 id="diag-struggles" className="font-display text-2xl font-semibold">{t("strugTitle")}</h2>
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <h2 id="diag-struggles" className="font-display text-2xl font-semibold">{t("strugTitle")}</h2>
+        {(view.struggles.length > 0 || view.recent.length > 0) && (
+          <Link href="/estudiante?repaso=errores" className={cn(buttonVariants(), "h-11")}>{t("mistakesAll")}</Link>
+        )}
+      </div>
       {view.struggles.length > 0 ? (
         <>
           <ul className="space-y-3">

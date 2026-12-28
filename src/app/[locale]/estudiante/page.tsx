@@ -27,6 +27,7 @@ import { requireProfile } from "@/lib/guard";
 import { buildSession as buildGrammarSession } from "@/lib/grammar-practice";
 import { orderItemsOf } from "@/lib/order";
 import { ORDER_ADJUSTS } from "@/lib/order-adjusts";
+import { getDeck } from "@/lib/student-decks";
 import { getPracticeLesson } from "@/lib/lessons";
 import { fitSentences } from "@/lib/sentence-fit";
 import { buildQuestionsFor as buildSentenceQuestions } from "@/lib/listen-sentence";
@@ -39,6 +40,8 @@ import { getBookmarkIds, getLevelProgress, getSentenceBookmarkIds } from "@/lib/
 import { getSeenWords, getBlockProgress, listFrequencyBlocks, listRadicalBlocks, getLexicon, listThemesWithProgress, planPractice } from "@/lib/student-practice";
 import { getDueWords, getStudentStats } from "@/lib/student-stats";
 import { PracticeSkeleton } from "@/components/student/practice-skeleton";
+import { MistakesPractice } from "@/components/student/mistakes-practice";
+import { countMistakes, getMistakesPlan } from "@/lib/student-mistakes";
 
 // Práctica del alumno. Sin parámetros: elige ejercicio, cantidad y fuente
 // (nivel HSK o tema del sistema). Con ?fuente=hsk-1&n=20&ejercicio=tarjeta
@@ -46,7 +49,7 @@ import { PracticeSkeleton } from "@/components/student/practice-skeleton";
 // «tarjeta» (repasar: ve cómo se dibuja, recuerda y se valora), «escribir» (trazos) o «emparejar» (unir palabra y significado) «tonos» (oír y elegir el tono de cada sílaba) o «escuchar» (oír y elegir el hanzi) o «completar» (elegir la palabra que falta en una frase). ?repaso=1 (vencidas), ?repaso=dificiles o
 // ?repaso=favoritas practican esas palabras, vengan del nivel o tema que
 // vengan; ?repaso=estas&palabras=<ids> repasa justo esas (las de la práctica que se acaba de
-// terminar) y ?fuente=…&vistas=si, lo ya visto y sin dominar de una fuente. Pide sesión: sin ella, al login.
+// terminar), ?repaso=errores arma «Mis errores» (lo que falla, cada error con su ejercicio) y ?fuente=…&vistas=si, lo ya visto y sin dominar de una fuente. Pide sesión: sin ella, al login.
 export const metadata: Metadata = {
   title: "Aprender · Renshi",
   robots: { index: false },
@@ -73,8 +76,8 @@ async function KeyedPractice({ params, searchParams }: PageProps<"/[locale]/estu
 
 // La franja de «lo que toca repasar»: lee el historial del alumno (lo más pesado de la página), así que llega por su cuenta y no retrasa el selector.
 async function MemoryStrip() {
-  const [stats, dueCards, dueWrite] = await Promise.all([getStudentStats(), getDueWords("recognize"), getDueWords("write")]);
-  return <PracticeMemory stats={stats} dueCards={dueCards} dueWrite={dueWrite} />;
+  const [stats, dueCards, dueWrite, mistakes] = await Promise.all([getStudentStats(), getDueWords("recognize"), getDueWords("write"), countMistakes().catch(() => 0)]);
+  return <PracticeMemory stats={stats} dueCards={dueCards} dueWrite={dueWrite} mistakes={mistakes} />;
 }
 
 const GROUP_ORDER: ThemeGroup[] = ["situations", "topics", "wordTypes", "functions", "other"];
@@ -107,6 +110,16 @@ async function Practice({
     return shell(<GrammarGame key={grammarItems.map((i) => i.prompt.es).join("|")} items={grammarItems} signedIn />);
   }
 
+  // «Mis errores»: una tanda mezclada con lo que falla (src/lib/mistakes-practice.ts), cada error con su ejercicio.
+  if (one(sp.repaso) === "errores") {
+    const plan = await getMistakesPlan();
+    if (!plan) return empty(t("mistakesErrorTitle"), t("mistakesErrorText"));
+    if (!plan.steps.length) return empty(t("mistakesEmptyTitle"), t("mistakesEmptyText"));
+    const lesson = await getPracticeLesson(t("mistakesTitle"), plan.senseIds);
+    const round = Number.parseInt(one(sp.ronda) ?? "0", 10) || 0;
+    return shell(<MistakesPractice key={round} lesson={lesson ?? { title: t("mistakesTitle"), items: [], componentMeanings: {} }} steps={plan.steps} grammar={plan.grammar} seed={randomInt(2 ** 30)} round={round} />);
+  }
+
   // Los favoritos solo hacen falta dentro de un ejercicio (o en el repaso de favoritas): el selector no los usa.
   let bookmarksNow: Promise<string[]> | null = null;
   const bookmarkIds = () => (bookmarksNow ??= getBookmarkIds());
@@ -123,6 +136,11 @@ async function Practice({
       senseIds = await bookmarkIds();
       title = t("favTitle");
       if (!senseIds.length) return empty(t("favEmptyTitle"), t("favNone"));
+    } else if (repaso === "mazo") {
+      const deck = await getDeck(one(sp.mazo) ?? "");
+      if (!deck?.senseIds.length) return empty(t("deckMissingTitle"), t("deckMissingText"));
+      senseIds = deck.senseIds;
+      title = deck.name;
     } else if (repaso === "estas") {
       senseIds = parseWordIds(one(sp.palabras));
       title = t("modeThese");

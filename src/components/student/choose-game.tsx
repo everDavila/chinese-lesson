@@ -12,6 +12,7 @@ import { AnswerMark, AnswerNote, AnswerOption, answerState } from "./practice/an
 import { itemsById, PracticeResults, REINFORCE_TITLE } from "./practice/practice-results";
 import { AnswerList, PracticeBody, PracticeEmpty, PracticeFrame, PracticeHeader, nextLabel } from "./practice/practice-shell";
 import { usePracticeSession } from "./practice/use-practice-session";
+import type { MixedStep } from "./practice/mixed-step";
 import { PinyinToggle, ReplayButton } from "./practice/word-result";
 import { moveAnswer } from "@/lib/reorder";
 import { cn } from "@/lib/utils";
@@ -24,18 +25,28 @@ import { ExampleSentence, pickExample } from "./practice/example-sentence";
 // Feedback: la respuesta se ve en el contenido (la correcta en verde, la tuya en rojo con
 // lo que de verdad es) y el audio en la tarjeta; el panel solo dice el resultado.
 
-export function ChooseGame({ lesson, signedIn = false, seed = 0, ask }: { lesson: Lesson; signedIn?: boolean; seed?: number; /** Solo se pregunta por estas; las demás dan las opciones falsas. */ ask?: readonly string[] }) {
+export function ChooseGame({ lesson, signedIn = false, seed = 0, questions, step, ask }: {
+  lesson: Lesson;
+  signedIn?: boolean;
+  seed?: number;
+  /** Preguntas ya armadas («Mis errores»: la palabra con la que la confundes siempre está entre las opciones). */
+  questions?: ChooseQuestion[];
+  step?: MixedStep;
+  /** Solo se pregunta por estas; las demás dan las opciones falsas. */
+  ask?: readonly string[];
+}) {
   const initial = useMemo<ChooseQuestion[]>(() => {
+    if (questions) return questions;
     const cards: ChooseCard[] = lesson.items.map((it, i) => {
       const sense = it.word.senses[it.senseIndex];
       return { id: it.senseId ?? `n${i}`, hanzi: it.word.hanzi, pinyin: sense?.pinyin ?? "", meaning: sense?.meaning.es ?? "" };
     });
     const all = buildQuestions(cards, seededRng(seedFrom(cards.map((c) => c.id).join(",")) + seed));
     return ask ? all.filter((q) => ask.includes(q.card.id)) : all;
-  }, [lesson, seed, ask]);
+  }, [lesson, seed, questions, ask]);
   // La oración de cada palabra, para mostrarla al responder (regla: siempre en contexto).
   const examples = useMemo(() => new Map(lesson.items.map((it, i) => [it.senseId ?? `n${i}`, pickExample(it.word.senses[it.senseIndex]?.sentences)])), [lesson]);
-  const session = usePracticeSession({ initial, card: (q: ChooseQuestion) => q.card, signedIn, exercise: "elegir", reorder: (q) => ({ ...q, options: moveAnswer(q.options) }) });
+  const session = usePracticeSession({ initial, card: (q: ChooseQuestion) => q.card, signedIn, exercise: "elegir", step, reorder: (q) => ({ ...q, options: moveAnswer(q.options) }) });
   const [chosen, setChosen] = useState<string | null>(null);
   const [showPinyin, setShowPinyin] = useState(false);
 
@@ -61,7 +72,7 @@ export function ChooseGame({ lesson, signedIn = false, seed = 0, ask }: { lesson
 
   return (
     <PracticeFrame>
-      <PracticeHeader title={session.reinforcing ? REINFORCE_TITLE : lesson.title} index={session.index} count={session.count}>
+      <PracticeHeader title={session.reinforcing ? REINFORCE_TITLE : lesson.title} index={session.shown.index} count={session.shown.count}>
         <PinyinToggle on={showPinyin} onChange={setShowPinyin} />
       </PracticeHeader>
       <PracticeBody prompt={toMeaning ? "¿Qué significa?" : "¿Cuál es la palabra?"}>

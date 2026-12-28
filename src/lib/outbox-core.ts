@@ -41,28 +41,35 @@ export function createOutbox(
     return job;
   }
 
+  // Lo que llega mientras se envía también sale en esta vuelta: quien lo añadió pidió vaciar la cola,
+  // pero esa llamada comparte esta vuelta (o el candado entre pestañas la saltó). Cada envío se intenta
+  // una vez por vuelta, así un rechazo no se repite en bucle.
   async function run(): Promise<FlushResult> {
-    const jobs = (await store.all()).sort((a, b) => a.createdAt.localeCompare(b.createdAt) || a.id.localeCompare(b.id));
+    const tried = new Set<string>();
     let sent = 0;
     let dropped = 0;
-    for (const job of jobs) {
-      let ok: boolean;
-      try {
-        ok = await send(job);
-      } catch {
-        return { sent, dropped, stopped: true };
-      }
-      if (ok) {
-        await store.remove(job.id);
-        sent++;
-      } else if (job.tries + 1 >= MAX_TRIES) {
-        await store.remove(job.id);
-        dropped++;
-      } else {
-        await store.put({ ...job, tries: job.tries + 1 });
+    for (;;) {
+      const jobs = (await store.all()).filter((j) => !tried.has(j.id)).sort((a, b) => a.createdAt.localeCompare(b.createdAt) || a.id.localeCompare(b.id));
+      if (!jobs.length) return { sent, dropped, stopped: false };
+      for (const job of jobs) {
+        tried.add(job.id);
+        let ok: boolean;
+        try {
+          ok = await send(job);
+        } catch {
+          return { sent, dropped, stopped: true };
+        }
+        if (ok) {
+          await store.remove(job.id);
+          sent++;
+        } else if (job.tries + 1 >= MAX_TRIES) {
+          await store.remove(job.id);
+          dropped++;
+        } else {
+          await store.put({ ...job, tries: job.tries + 1 });
+        }
       }
     }
-    return { sent, dropped, stopped: false };
   }
 
   /** Una sola vuelta a la vez: dos llamadas seguidas comparten la misma. */

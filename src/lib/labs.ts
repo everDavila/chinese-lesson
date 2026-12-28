@@ -31,9 +31,29 @@ const REGISTRY: Lab[] = [
     history: [{ date: "2026-12-27", id: "start" }],
   },
   {
+    // Separar en palabras una oración seguida. Brief en BRIEF-CORTA-LA-FRASE.md; cortes en contenido/cortes/, lógica en src/lib/cuts.ts.
+    slug: "corta-la-frase",
+    history: [{ date: "2026-12-27", id: "start" }],
+  },
+  {
     // Una frase propia con dos palabras de la tanda, corregida por DeepSeek. Brief en
     // BRIEF-CORREGIR-MI-CHINO.md; lógica en src/lib/free-correction.ts y correction-tasks.ts.
     slug: "corregir-mi-chino",
+    history: [{ date: "2026-12-27", id: "start" }],
+  },
+  {
+    // Oír lo que te dicen y elegir la respuesta que tiene sentido. Brief en BRIEF-RESPONDE.md; diálogos en contenido/dialogos/.
+    slug: "responde",
+    history: [{ date: "2026-12-27", id: "start" }, { date: "2026-12-27", id: "voz" }],
+  },
+  {
+    // Leer una historia corta y contestar tres preguntas. Brief en BRIEF-LEE-TEXTOS.md; textos en contenido/lecturas/.
+    slug: "lee-un-texto",
+    history: [{ date: "2026-12-27", id: "start" }, { date: "2026-12-27", id: "ayudas" }, { date: "2026-12-27", id: "preguntas" }, { date: "2026-12-27", id: "niveles" }],
+  },
+  {
+    // «Habla»: leer la palabra en voz alta y comparar la voz propia. Brief en BRIEF-HABLA.md; lógica en src/lib/speak-word.ts.
+    slug: "di-la-palabra",
     history: [{ date: "2026-12-27", id: "start" }],
   },
   {
@@ -186,7 +206,7 @@ const REGISTRY: Lab[] = [
   {
     // Ordena, Elige y Al revés de HSK 1 sobre contenido/gramatica/hsk-1.json (en borrador).
     slug: "gramatica-niveles",
-    history: [{ date: "2026-12-27", id: "start" }, { date: "2026-12-27", id: "descompon" }],
+    history: [{ date: "2026-12-27", id: "start" }, { date: "2026-12-27", id: "descompon" }, { date: "2026-12-27", id: "estructura" }],
   },
   {
     slug: "frases",

@@ -1,6 +1,6 @@
 import { Xiaomo } from "@/components/mascot";
 import { EXPERIENCE_EVENTS } from "@/components/mascot/experience";
-import { buttonVariants } from "@/components/ui/button";
+import { Button, buttonVariants } from "@/components/ui/button";
 import { Link } from "@/i18n/navigation";
 import { cn } from "@/lib/utils";
 import { ExitButton } from "../exit-button";
@@ -22,6 +22,7 @@ export function PracticeHeader({
   progress,
   headerRef,
   label,
+  onExit,
   children,
 }: {
   title: string;
@@ -33,6 +34,8 @@ export function PracticeHeader({
   /** Para llevar el foco a la cabecera al cambiar de ronda. */
   headerRef?: React.Ref<HTMLElement>;
   label?: string;
+  /** Salida propia, si el ejercicio no se abrió desde Practicar. */
+  onExit?: () => void;
   /** Botones propios del ejercicio (Pinyin, velocidad, audio…). */
   children?: React.ReactNode;
 }) {
@@ -44,7 +47,7 @@ export function PracticeHeader({
       aria-label={label}
       className="flex scroll-mt-16 items-center gap-2 px-4 py-3 sm:px-6"
     >
-      <ExitButton answered={index > 0} />
+      {onExit ? <Button variant="ghost" onClick={onExit}>Salir</Button> : <ExitButton answered={index > 0} />}
       <div className="flex min-w-0 flex-1 flex-col gap-1">
         <p className="line-clamp-2 text-center text-sm leading-tight text-muted-foreground">{title}</p>
         <div className="h-1.5 overflow-hidden rounded-full bg-border" role="progressbar" aria-label={bar.label} aria-valuemin={0} aria-valuemax={bar.max} aria-valuenow={bar.value}>

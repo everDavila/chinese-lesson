@@ -119,6 +119,13 @@
   --tone-2: var(--dim-ctx);
   --tone-3: var(--dim-aud);
   --tone-4: var(--dim-fon);
+  /* Gramática («Estructura de la frase»): el color dice qué hace cada palabra. Azul, personas y cosas; jade,
+     acción y cómo es; dorado, lo que matiza; ciruela, lo que arma la frase (medidas, partículas, 在, 里).
+     Son los mismos pigmentos, así que cambian solos en oscuro. Nunca junto a los colores de los tonos. */
+  --grammar-thing: var(--dim-aud);
+  --grammar-action: var(--dim-ctx);
+  --grammar-nuance: var(--gold);
+  --grammar-link: var(--dim-fon);
   --sidebar: oklch(0.94 0.014 86);
   --sidebar-foreground: oklch(0.254 0.009 75);
   --sidebar-primary: oklch(0.496 0.151 29);
