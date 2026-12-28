@@ -5,6 +5,7 @@ import type { Sentence } from "@/lib/lesson-types";
 import { findHanzi, findMeaning, findPinyin, type Span } from "@/lib/sentence-highlight";
 import { speakChinese } from "@/lib/speech";
 import { cn } from "@/lib/utils";
+import { NotebookSay } from "./notebook";
 
 /** La oración que se enseña con la palabra: la maestra si la hay, si no la primera. */
 export type Example = { zh: string; pinyin: string; es: string };
@@ -26,6 +27,7 @@ export function ExampleSentence({
   markClassName = "text-primary",
   audioClassName,
   className,
+  notebook = false,
 }: {
   word: { hanzi: string; pinyin: string; meaning: string };
   sentence: Example;
@@ -33,7 +35,22 @@ export function ExampleSentence({
   markClassName?: string;
   audioClassName?: string;
   className?: string;
+  /** En la hoja de cuaderno: a la izquierda, con el audio en su columna y la palabra en tinta. */
+  notebook?: boolean;
 }) {
+  if (notebook) {
+    const mark = "text-foreground";
+    return (
+      <section aria-label="En contexto" className={cn("cua-line text-sm leading-normal text-muted-foreground lg:text-[17px]", className)}>
+        <div>
+          <p lang="zh-Hans" className="font-hanzi text-[22px] leading-[1.3] lg:text-[28px]"><Marked text={sentence.zh} span={findHanzi(sentence.zh, word.hanzi)} className={mark} /></p>
+          {sentence.pinyin && <p lang="zh-Latn"><Marked text={sentence.pinyin} span={findPinyin(sentence.pinyin, word.pinyin)} className={mark} /></p>}
+          {sentence.es && <p lang="es"><Marked text={sentence.es} span={findMeaning(sentence.es, word.meaning)} className={mark} /></p>}
+        </div>
+        <NotebookSay text={sentence.zh} label="Oír la frase" />
+      </section>
+    );
+  }
   return (
     <section aria-label="En contexto" className={cn("flex w-full flex-col items-center gap-0.5 text-center", className)}>
       <div className="flex items-center gap-2">

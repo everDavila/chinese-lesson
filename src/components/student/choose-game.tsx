@@ -5,25 +5,31 @@ import { wrongOption } from "@/lib/answer-memory";
 import type { Lesson } from "@/lib/lesson-types";
 import { buildQuestions, type ChooseCard, type ChooseQuestion } from "@/lib/choose";
 import { seedFrom, seededRng } from "@/lib/pairing";
+import { missHelp, splitMeaning } from "@/lib/choose-text";
 import { FeedbackPanel } from "./feedback-panel";
 import { ToneText } from "./tone-text";
-import { HanziCells } from "@/components/hanzi/hanzi-cells";
-import { AnswerMark, AnswerNote, AnswerOption, answerState } from "./practice/answer-option";
+import { answerState } from "./practice/answer-option";
+import { MixedText, NotebookCells, NotebookOption, NotebookSay, NotebookSheet } from "./practice/notebook";
 import { itemsById, PracticeResults, REINFORCE_TITLE } from "./practice/practice-results";
-import { AnswerList, PracticeBody, PracticeEmpty, PracticeFrame, PracticeHeader, nextLabel } from "./practice/practice-shell";
+import { PracticeEmpty, PracticeFrame, PracticeHeader, nextLabel } from "./practice/practice-shell";
 import { usePracticeSession } from "./practice/use-practice-session";
 import type { MixedStep } from "./practice/mixed-step";
-import { PinyinToggle, ReplayButton } from "./practice/word-result";
+import { PinyinToggle } from "./practice/word-result";
 import { moveAnswer } from "@/lib/reorder";
-import { cn } from "@/lib/utils";
 import { ExampleSentence, pickExample } from "./practice/example-sentence";
 
 // Ejercicio «Elegir» (multi opción): se ve la palabra y se elige su significado, o
 // se lee el significado y se elige su hanzi (se alternan). Como Escuchar y Completar,
 // es reconocimiento con apoyo (opciones); el recorrido, el registro y los colores
 // vienen de practice/. Aquí solo va la pregunta y cómo se ve cada opción.
-// Feedback: la respuesta se ve en el contenido (la correcta en verde, la tuya en rojo con
-// lo que de verdad es) y el audio en la tarjeta; el panel solo dice el resultado.
+// Es una hoja de cuaderno (practice/notebook.tsx; aprobada el 2026-12-28): la palabra en su casilla
+// y las respuestas en una cuadrícula. Al corregir no se mueve nada: la correcta en verde, la tuya en
+// rojo con lo que de verdad es, y el panel dice algo que ayuda a no confundirlas.
+
+/** Tamaño de un significado en su casilla, según lo largo que es. */
+const sizeOf = (text: string) => (text.length > 38 ? "xlong" : text.length > 26 ? "long" : text.length > 14 ? "mid" : undefined);
+/** Tope del significado cuando es la pregunta, en px. */
+const capOf = (text: string) => (text.length > 26 ? 30 : text.length > 14 ? 40 : 76);
 
 export function ChooseGame({ lesson, signedIn = false, seed = 0, questions, step, ask }: {
   lesson: Lesson;
@@ -46,6 +52,7 @@ export function ChooseGame({ lesson, signedIn = false, seed = 0, questions, step
   }, [lesson, seed, questions, ask]);
   // La oración de cada palabra, para mostrarla al responder (regla: siempre en contexto).
   const examples = useMemo(() => new Map(lesson.items.map((it, i) => [it.senseId ?? `n${i}`, pickExample(it.word.senses[it.senseIndex]?.sentences)])), [lesson]);
+  const nuances = useMemo(() => new Map(lesson.items.map((it, i) => [it.senseId ?? `n${i}`, it.word.senses[it.senseIndex]?.nuance?.es])), [lesson]);
   const session = usePracticeSession({ initial, card: (q: ChooseQuestion) => q.card, signedIn, exercise: "elegir", step, reorder: (q) => ({ ...q, options: moveAnswer(q.options) }) });
   const [chosen, setChosen] = useState<string | null>(null);
   const [showPinyin, setShowPinyin] = useState(false);
@@ -58,7 +65,10 @@ export function ChooseGame({ lesson, signedIn = false, seed = 0, questions, step
   const toMeaning = direction === "hanzi-meaning";
   const checked = chosen !== null;
   const right = chosen === card.id;
+  const prompt = toMeaning ? "¿Qué significa?" : "¿Cuál es la palabra?";
   const example = examples.get(card.id);
+  const picked = options.find((o) => o.id === chosen);
+  const { main, rest } = splitMeaning(card.meaning);
 
   const pick = (option: ChooseCard) => {
     if (checked) return;
@@ -72,63 +82,85 @@ export function ChooseGame({ lesson, signedIn = false, seed = 0, questions, step
 
   return (
     <PracticeFrame>
-      <PracticeHeader title={session.reinforcing ? REINFORCE_TITLE : lesson.title} index={session.shown.index} count={session.shown.count}>
+      <PracticeHeader title={session.reinforcing ? REINFORCE_TITLE : lesson.title} index={session.shown.index} count={session.shown.count} notebook>
         <PinyinToggle on={showPinyin} onChange={setShowPinyin} />
       </PracticeHeader>
-      <PracticeBody prompt={toMeaning ? "¿Qué significa?" : "¿Cuál es la palabra?"}>
-        {/* Al responder se compacta (hanzi más chico, pinyin al lado): la oración cabe y la correcta sigue a la vista. */}
-        <div className={cn("relative rounded-xl border border-border bg-card px-4 text-center", checked ? "py-4" : "py-6")}>
-          <div className="relative">
-            {toMeaning ? (
-              <div className={cn(checked && "flex items-center justify-center gap-3")}>
-                <HanziCells hanzi={card.hanzi} max={checked ? "3.25rem" : undefined} />
-                {(showPinyin || checked) && <ToneText pinyin={card.pinyin} colored={checked} className={cn("text-lg text-muted-foreground", !checked && "mt-2 block")} />}
-              </div>
-            ) : (
-              <p className="px-12 text-2xl">{card.meaning}</p>
-            )}
-            {checked && <ReplayButton text={card.hanzi} label={`Oír ${card.pinyin} otra vez`} />}
-          </div>
-          {checked && example && <ExampleSentence word={card} sentence={example} className="mt-3 border-t border-border pt-2" />}
-        </div>
-        <AnswerList>
-          {options.map((o) => {
-            const state = answerState({ checked, isAnswer: o.id === card.id, chosen: chosen === o.id });
-            return (
-              <li key={o.id}>
-                <AnswerOption
-                  state={state}
-                  pressed={chosen === o.id}
-                  onClick={() => pick(o)}
-                  lang={toMeaning ? "es" : "zh-Hans"}
-                  className="px-7"
-                >
+      <NotebookSheet
+        done={checked}
+        options={{ count: options.length, longest: toMeaning ? undefined : Math.max(...options.map((o) => Array.from(o.hanzi).length)) }}
+        ask={
+          checked ? (
+            <>
+              <h1 className="sr-only">{prompt}</h1>
+              <div className="cua-line">
+                <div className="cua-word">
                   {toMeaning ? (
-                    <span className="text-lg">{o.meaning}</span>
-                  ) : (
                     <>
-                      {(showPinyin || checked) && <ToneText pinyin={o.pinyin} colored={checked} className="text-sm text-muted-foreground" />}
-                      <span lang="zh-Hans" className="font-hanzi text-3xl">{o.hanzi}</span>
+                      <NotebookCells hanzi={card.hanzi} />
+                      <span className="cua-pin" data-long={Array.from(card.hanzi).length > 2 || undefined}><ToneText pinyin={card.pinyin} colored /></span>
                     </>
+                  ) : (
+                    <p className="cua-was" data-long={main.length > 14 || undefined}>{main}</p>
                   )}
-                  {/* La que elegiste mal dice lo que de verdad es: ahí está lo que enseña el fallo. */}
-                  {state === "wrong" &&
-                    (toMeaning ? (
-                      <AnswerNote>es <span lang="zh-Hans">{o.hanzi}</span> <ToneText pinyin={o.pinyin} colored /></AnswerNote>
+                </div>
+                <NotebookSay text={card.hanzi} label={`Oír ${card.pinyin} otra vez`} />
+              </div>
+              {example && <ExampleSentence word={card} sentence={example} notebook />}
+            </>
+          ) : (
+            <>
+              {toMeaning ? (
+                <div className="cua-stage"><NotebookCells hanzi={card.hanzi} empty={4} /></div>
+              ) : (
+                <div className="cua-mean" style={{ ["--w" as string]: Math.max(...main.split(" ").map((w) => w.length)), ["--cap" as string]: capOf(main) }}>
+                  <p data-testid="meaning">{main}</p>
+                  {rest && <p>{rest}</p>}
+                </div>
+              )}
+              <div className="cua-q">
+                <h1>{prompt}</h1>
+                {toMeaning && showPinyin && <ToneText pinyin={card.pinyin} colored={false} className="text-lg text-muted-foreground" />}
+              </div>
+            </>
+          )
+        }
+      >
+        {options.map((o) => {
+          const state = answerState({ checked, isAnswer: o.id === card.id, chosen: chosen === o.id });
+          const meaning = splitMeaning(o.meaning);
+          const marked = state === "right" || state === "wrong";
+          return (
+            <li key={o.id}>
+              <NotebookOption state={state} pressed={chosen === o.id} onClick={() => pick(o)} hanzi={!toMeaning}>
+                {toMeaning ? (
+                  <>
+                    <span className="cua-main" data-size={sizeOf(meaning.main)}><MixedText text={meaning.main} /></span>
+                    {/* La que elegiste mal dice de quién es ese significado: ahí está lo que enseña el fallo. */}
+                    {state === "wrong" ? (
+                      <span className="cua-owner" style={{ ["--n" as string]: Array.from(o.hanzi).length }}>es <b lang="zh-Hans">{o.hanzi}</b> <ToneText pinyin={o.pinyin} colored /></span>
                     ) : (
-                      <AnswerNote lang="es">es «{o.meaning}»</AnswerNote>
-                    ))}
-                  <AnswerMark state={state} />
-                </AnswerOption>
-              </li>
-            );
-          })}
-        </AnswerList>
-      </PracticeBody>
-      {checked && (
+                      meaning.rest && meaning.main.length <= 38 && <span className="cua-rest"><MixedText text={meaning.rest} /></span>
+                    )}
+                  </>
+                ) : (
+                  <>
+                    <span className="cua-hanzi">{o.hanzi}</span>
+                    {(marked || showPinyin) && (
+                      <span className="cua-note" lang="es"><ToneText pinyin={o.pinyin} colored={marked} />{state === "wrong" && ` · es «${meaning.main}»`}</span>
+                    )}
+                  </>
+                )}
+              </NotebookOption>
+            </li>
+          );
+        })}
+      </NotebookSheet>
+      {!checked && <div className="cua-gap" aria-hidden />}
+      {checked && picked && (
         <FeedbackPanel
+          compact
           result={right ? "right" : "wrong"}
-          title={right ? "¡Bien!" : "No era esa"}
+          title={right ? "¡Bien!" : <MixedText text={missHelp(card, picked, nuances.get(card.id), nuances.get(picked.id))} />}
           actionLabel={nextLabel(session.isLast)}
           onAction={next}
           report={{

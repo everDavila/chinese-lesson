@@ -28,10 +28,11 @@ export function FeedbackPanel({
   note,
   report,
   secondary,
+  compact = false,
   children,
 }: {
   result: keyof typeof STYLE;
-  title: string;
+  title: React.ReactNode;
   actionLabel: string;
   onAction: () => void;
   /** Volver a la pregunta anterior, si la hay (con su nombre accesible). */
@@ -43,9 +44,25 @@ export function FeedbackPanel({
   report?: { target: ReportTarget; signedIn: boolean };
   /** Botón junto al principal que abre o cierra algo de la pantalla, p. ej. «Descompón». */
   secondary?: { label: string; expanded: boolean; onClick: () => void };
+  /** Una sola fila de alto fijo (hoja de cuaderno): mensaje, «Reportar» y seguir. El ✓ o ✗ ya está en la respuesta. */
+  compact?: boolean;
   children?: React.ReactNode;
 }) {
   const s = STYLE[result];
+  if (compact) {
+    return (
+      <div className={cn("sticky bottom-0 z-10 border-t backdrop-blur", s.panel)} role="status" aria-live="polite">
+        <div className="mx-auto flex h-20 w-full items-center gap-1 px-4 pl-5 sm:max-w-[600px] sm:px-0 lg:max-w-[min(900px,calc(100%-96px))]">
+          <p className={cn("min-w-0 flex-1 font-display text-foreground", result === "wrong" ? "text-[15px] leading-[1.25] font-medium lg:text-xl" : "text-xl font-semibold")}>
+            {result === "wrong" && <span className="sr-only">Incorrecto. </span>}
+            {title}
+          </p>
+          {report && <ReportButton target={report.target} signedIn={report.signedIn} className="size-12" />}
+          <Button className="h-13 shrink-0 px-5 text-base font-semibold lg:min-w-50" onClick={onAction}>{actionLabel}</Button>
+        </div>
+      </div>
+    );
+  }
   return (
     <div className={cn("sticky bottom-0 z-10 border-t-4 backdrop-blur", s.panel)} role="status" aria-live="polite">
       <div className="mx-auto flex max-w-3xl flex-col gap-3 px-4 py-4 sm:px-6">
