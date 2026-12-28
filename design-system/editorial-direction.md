@@ -15,7 +15,7 @@ Es el estilo que Ever eligió («me gusta, se ve limpio»). Lo que hay que conse
 - **Color callado:** papel y tinta; un único botón rojo en claro, dorado en oscuro.
 - **Serif para el contenido, Inter para los controles.**
 
-Es una guía, no una plantilla: escuchar, escribir o dialogar piden su propia idea con este mismo carácter. Círculo de selección, medidas y mensajes siguen pendientes (D10 a D12).
+Es una guía, no una plantilla: escuchar, escribir o dialogar piden su propia idea con este mismo carácter. El círculo, las medidas y el mensaje al fallar están aprobados para «Elegir» (D10 a D12); en otro ejercicio son una propuesta.
 
 ## Evidencia y alcance
 Ever compartió tres capturas de una nueva propuesta de Practicar y expresó que le gusta la personalidad, aunque necesita ajustes. La dirección se convierte en referencia visual preferida para diseñar Practicar. No se consideran aprobadas todas las medidas, copy, interacciones ni el código. No es una plantilla universal.

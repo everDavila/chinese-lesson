@@ -108,7 +108,8 @@ del proyecto, explica la decisión y sus consecuencias** a Ever.
 **Alumno: mobile first.** Se diseña y se prueba primero a **360×640**; en
 escritorio el ancho depende de la tarea (abajo).
 - Margen lateral 16 px; espaciado en múltiplos de 4; padding de tarjeta 16 px.
-- Botones y zonas táctiles de **48 px** como mínimo; la acción principal al
+- Zonas táctiles: **48 px** en lo principal y **44 px** como mínimo en lo
+  secundario (Ever, 2026-12-28); la acción principal al
   alcance del pulgar.
 - Cabecera de unos 56 px; barra inferior de unos 64 px **más** el área segura
   (`env(safe-area-inset-bottom)`).

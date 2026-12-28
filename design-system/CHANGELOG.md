@@ -2,6 +2,11 @@
 
 Una entrada por cada cambio aprobado por Ever: qué cambió, su ID en decisions.md y qué catálogos se tocaron.
 
+## 2026-12-28 · Seis decisiones aprobadas
+- D04 (48 y 44 px), D05 (sin Xiaomo al corregir) y D08 («clasificador»).
+- D10, D11 y D12, para «Elegir»: tamaño de los hanzi, mensaje al fallar y círculo. En otros ejercicios siguen siendo propuesta.
+- Catálogos: sin cambios; el prototipo de «Elegir» ya mostraba D10 a D12.
+
 ## 2026-12-28 · Integración en el repositorio
 - Reconciliado con las decisiones del repositorio: D01, D02, D03, D06 y D07 pasan a aprobadas; el paquete las daba por pendientes.
 - Las propuestas del paquete y las del prototipo de «Elegir» quedan como pendientes D04, D05 y D08 a D21. El D08 del paquete, sobre las capturas, pasó a la nota de estado de editorial-direction.md.

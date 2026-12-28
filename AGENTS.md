@@ -109,8 +109,7 @@ sello 墨.
     `/lab/xiaomo/pilot?p=tarjeta|ficha|parejas|oir|tonos`. No hay más comportamientos en pantallas.
   - **Piloto, segunda tanda:** `word.culture` dentro de la nota cultural de `CardBack` (prop
     `mascot`, solo pantallas del alumno; nunca en la presentación): `discovering` 64 px, `appear`,
-    una vez por tarjeta. `practice.correct/incorrect` en `FeedbackPanel` (prop `xiaomo`, solo Escuchar,
-    Emparejar, Tonos, Pinyin, Ordenar, Completar y Elegir; «Casi: el tono» es `incorrect`): `happy`/`encouraging` 64 px, cooldown de 15 s; nunca con las autoevaluaciones.
+    una vez por tarjeta. **Al corregir no aparece** (Ever, 2026-12-28; se quitó de `FeedbackPanel` en `128feb0`).
     Estados vacíos: un solo `EmptyState` (`src/components/empty-state.tsx`; `role` alumno → `neutral`,
     docente → `explaining`, quietos, sin mensaje propio) y `Empty mascot` en el panel docente. Banco
     de pruebas: `?p=cultura|vacio-alumno|vacio-docente` y los `FeedbackPanel` de `parejas|oir|tonos|pinyin|ordenar|completar|elegir|sonidos|gramatica` (`gramatica`: 5 consignas con semilla fija; los de ejemplo, con

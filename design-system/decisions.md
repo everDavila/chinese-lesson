@@ -11,7 +11,13 @@ estándar. El origen de D01 a D07 es la sección 6.4 de [RENSHI-DESIGN-AUDIT.md]
 | D02 | **Regla del rojo.** Sello: la acción principal, una por pantalla, y la identidad. Rojo suave (`keyword`): la palabra clave en una frase. `rating-1`: fallaste. `tone-1`: solo el pinyin. Audio, enlaces, barras de avance y pestaña activa, sin rojo | 2026-12-28 | Falta; módulo por módulo |
 | D03 | **Ancho del alumno en escritorio según la tarea:** explorar, hasta 1024 px; ejercicios, hasta unos 900 px lado a lado o una columna de unos 600; lectura, renglones de unos 70 caracteres | 2026-12-28 | Falta comprobar pantalla por pantalla |
 | D06 | **10 son 10:** en Practicar lo fallado no vuelve a la tanda; reforzar es otra tanda aparte | 2026-12-27 | En producción |
-| D07 | **«Elegir» será una hoja de cuaderno** y el marco 回纹 queda solo para «¿Cómo se lee?». Cada ejercicio puede tener su carácter | 2026-12-28 | Falta GO para programar |
+| D07 | **«Elegir» será una hoja de cuaderno** y el marco 回纹 queda solo para «¿Cómo se lee?». Cada ejercicio puede tener su carácter | 2026-12-28 | Programado en la rama `elegir-cuaderno` |
+| D04 | **Zona táctil:** 48 px para lo principal al estudiar; 44 px como mínimo en lo secundario | 2026-12-28 | «Elegir» cumple; falta revisar las demás |
+| D05 | **Xiaomo no aparece al corregir.** Sale al final de la práctica, en el saludo, en la carga y en las pantallas vacías | 2026-12-28 | En producción |
+| D08 | **«Clasificador»** en todo el contenido, no «palabra de medida» | 2026-12-28 | Falta cambiar el contenido |
+| D10 | **Hanzi en las respuestas de «Elegir»:** las cuatro iguales y menores que la pregunta; 34 px en móvil, 44 como máximo en escritorio | 2026-12-28 | Rama `elegir-cuaderno` |
+| D11 | **Mensaje al fallar en «Elegir»:** algo que enseñe: el matiz que compara las dos palabras, lo que comparten o qué era | 2026-12-28 | Rama `elegir-cuaderno` |
+| D12 | **Círculo de selección en «Elegir»:** vacío en cada casilla; ahí cae ✓ o ✗ | 2026-12-28 | Rama `elegir-cuaderno` |
 
 **Dirección preferida, no aprobación de detalle:** Paper & Ink para Practicar (retícula contigua, líneas finas, serif y
 hanzi protagonista). A Ever le gusta su personalidad; qué otros ejercicios la adoptan se decide uno por uno.
@@ -20,13 +26,7 @@ hanzi protagonista). A Ever le gusta su personalidad; qué otros ejercicios la a
 
 | ID | Tema | Propuesta |
 |---|---|---|
-| D04 | Zona táctil | 48 px para lo que se toca al estudiar; 44 px como mínimo en lo secundario |
-| D05 | Xiaomo al corregir | Sin mascota en cada respuesta, como hoy y como dice DIRECCION-VISUAL. Falta corregir AGENTS.md, que aún lo pone en `FeedbackPanel` |
-| D08 | «Clasificador» o «palabra de medida» | Una sola palabra en todo el contenido: «clasificador» |
 | D09 | Nombre corto de 次 | «Clasificador de veces» (prototipo) o «de frecuencia» (catálogo). Que lo vea la profesora |
-| D10 | Tamaño de los hanzi en las respuestas | Las cuatro iguales y menores que la pregunta: 34 px en móvil, 44 como máximo en escritorio. Responde a que Ever los vio muy grandes; falta que apruebe las medidas |
-| D11 | Mensaje al fallar | Algo que enseñe en vez de «No era esa»: el matiz ya escrito, lo que comparten las dos palabras o qué era. El catálogo muestra otra opción: «Revisa esta palabra» |
-| D12 | Círculo de selección | Un círculo vacío en la esquina de cada casilla, donde luego cae ✓ o ✗ |
 | D13 | Tipografía de los títulos | Source Serif 4 en títulos de página; Inter en la interfaz; Noto Serif SC solo para hanzi |
 | D14 | Barra de avance | Una sola pieza, de 4 px |
 | D15 | Radios por función | Control 12; retícula editorial 0; otras superficies, 8 a 16 |
