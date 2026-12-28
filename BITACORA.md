@@ -2958,3 +2958,13 @@ Capturas: antes `bitacora-capturas/2026-12-27/01…06-gramatica-ia-{estructura,s
 - **Probado.** `tsc` y `eslint` limpios; 403 unitarias; `next build`; recorrido de los tres textos a 360, 390 y 1366 px, claro y oscuro. En 390 × 664, la pregunta de HSK 3 traducida se pasa 36 px.
 - **Sin probar.** Celular real y Safari. Los textos y las preguntas siguen sin revisión de una persona que sepa bien chino.
 - Capturas: `bitacora-capturas/2026-12-27/lee-{hsk2-390-oscuro,hsk3-360,hsk3-390-oscuro,hsk3-1366}-pregunta-pinyin.png` y `lee-*-{acierto,fallo}.png`.
+
+## 2026-12-27 — Integración de `lee-textos-audio` a `master` y subida a producción
+
+- **Qué entra.** Pinyin a pedido, audio y preguntas en chino en `/lab/lee-un-texto` (entradas anteriores). Merge `f5e3e3e`, con GO de Ever. Choques solo en esta bitácora y en `TRABAJO-EN-CURSO.md`. Sin migraciones ni variables nuevas.
+- **Probado sobre el resultado unido, antes de subir.** `tsc`; `eslint` de los archivos cambiados; 405 unitarias; `test:db`; validador de lecturas; `next build`; 29 visuales sin sesión; Xiaomo, 82 (dos solo en desarrollo, por el 404 de la analítica de Vercel); los pilotos de gramática, «Escucha la frase» y «Teclea la palabra».
+- **«Lee un texto corto»:** los tres textos a 360, 390 y 1366 px, claro y oscuro, sin errores. Los 40 audios (20 oraciones, normal y lento) se descargan completos desde producción; nadie los escuchó en esta prueba.
+- **Visto.** En 390 × 664, al traducir la pregunta de HSK 3, la última opción queda 36 px fuera de la pantalla; bajando se ve.
+- **Practicar**, con sesión contra `hanzi-dev`: la memoria de respuestas, la práctica sin red, «Frases» y «Teclear» siguen guardando.
+- **Sin probar:** celular real y Safari. Los textos siguen sin revisión de una persona que sepa bien chino.
+- Capturas: sin nuevas; valen las de la rama.
