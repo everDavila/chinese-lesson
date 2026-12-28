@@ -3,7 +3,7 @@
 import { useMemo, useState } from "react";
 import { Button } from "@/components/ui/button";
 import type { Lesson } from "@/lib/lesson-types";
-import { buildQuestions, judgePinyin, type PinyinCard, type PinyinVerdict } from "@/lib/pinyin-answer";
+import { buildQuestions, judgePinyin, normalizeTyped, type PinyinCard, type PinyinVerdict } from "@/lib/pinyin-answer";
 import { cn } from "@/lib/utils";
 import { FeedbackPanel } from "./feedback-panel";
 import { HanziCells } from "@/components/hanzi/hanzi-cells";
@@ -38,7 +38,7 @@ export function PinyinGame({ lesson, signedIn = false }: { lesson: Lesson; signe
   );
   // La oración de cada palabra, para mostrarla al responder (regla: siempre en contexto).
   const examples = useMemo(() => new Map(lesson.items.map((it, i) => [it.senseId ?? `n${i}`, pickExample(it.word.senses[it.senseIndex]?.sentences)])), [lesson]);
-  const session = usePracticeSession({ initial, card: identity, signedIn });
+  const session = usePracticeSession({ initial, card: identity, signedIn, exercise: "pinyin" });
   const [typed, setTyped] = useState("");
   const [verdict, setVerdict] = useState<PinyinVerdict | null>(null);
 
@@ -54,7 +54,7 @@ export function PinyinGame({ lesson, signedIn = false }: { lesson: Lesson; signe
     if (checked || !typed.trim()) return;
     const result = judgePinyin(typed, card.pinyin);
     setVerdict(result);
-    session.answer(result === "right");
+    session.answer(result === "right", { kind: result === "tones" ? "tone" : "syllable", chosen: normalizeTyped(typed), expected: card.pinyin });
   };
   const next = () => {
     session.next();

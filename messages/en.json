@@ -1051,6 +1051,21 @@
     "pfDiagIntro": "Which words are hard for you and how you do in each skill. Based on your latest attempts.",
     "pfDiagWords": "Difficult words",
     "pfDiagMistakes": "{n, plural, one {# mistake in total} other {# mistakes in total}}",
+    "strugTitle": "What you struggle with",
+    "strugPair": "<a></a> and <b></b>",
+    "strugTones": "Tone {a} and tone {b}",
+    "strugPairWhy": "You mix them up.",
+    "strugPairToneWhy": "You mix them up: only the tone changes.",
+    "strugTonesWhy": "You swap them when marking tones.",
+    "strugGrammarWhy": "This grammar point keeps tripping you up.",
+    "strugWordWhy": "It keeps tripping you up in “{exercise}”.",
+    "strugPractice": "Practise this",
+    "strugPracticeGrammar": "Practise grammar",
+    "strugExit": "Something shows up here when you miss it 3 times on different days, and leaves when you get it right 3 times in a row.",
+    "strugLearningTitle": "I’m still getting to know you",
+    "strugLearningText": "When you miss the same thing 3 times on different days, it will show up here. One bad day doesn’t count.",
+    "strugRecent": "Your latest misses",
+    "strugAnswered": "you answered {answer}",
     "pfDiagEmpty": "No practice recorded yet. Practise a word and your diagnosis will appear here.",
     "home": "Home",
     "profile": "Profile",
@@ -1817,7 +1832,7 @@
     },
     "practice": {
       "title": "What your practice saves",
-      "text": "Your answers, the words you study, how each one went, practice time, what you save and your settings. It is used to show your progress and decide what to review. If you report a problem, the question, your answer, the reason and your comment are saved so it can be reviewed. All of it is linked to your account and kept while you have it."
+      "text": "Your answers, the words you study, how each one went, the mistakes you make, practice time, what you save and your settings. It is used to show your progress and decide what to review. If you report a problem, the question, your answer, the reason and your comment are saved so it can be reviewed. All of it is linked to your account and kept while you have it."
     },
     "classroom": {
       "title": "In class",

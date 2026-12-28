@@ -29,7 +29,7 @@ type Phase =
   | { at: "heard"; heard: Exclude<Heard, { status: "silence" }>; voice: string };
 
 export function SpeakWordGame({ lesson, words, signedIn = false, more }: { lesson: Lesson; words: readonly SentenceEntry[]; signedIn?: boolean; more?: React.ReactNode }) {
-  const session = usePracticeSession({ initial: words, card: (w: SentenceEntry) => w, signedIn });
+  const session = usePracticeSession({ initial: words, card: (w: SentenceEntry) => w, signedIn, exercise: null });
   const [phase, setPhase] = useState<Phase>({ at: "ready" });
   const [showPinyin, setShowPinyin] = useState(false);
   const [skipped, setSkipped] = useState<ReadonlySet<string>>(new Set());

@@ -102,7 +102,11 @@ try {
   check("el resultado cuenta los aciertos a la primera", (await page.getByText(`${expected.clean} de ${WORDS} a la primera`).count()) === 1, expected);
 
   await page.waitForTimeout(500);
-  const jobs = await queue();
+  // La memoria de respuestas va en la misma cola, una por palabra salvo las resueltas con pista.
+  const all = await queue();
+  const jobs = all.filter((j) => j.kind !== "answer");
+  const answers = all.filter((j) => j.kind === "answer").map((j) => j.payload);
+  check("la memoria guarda lo fallado y lo acertado, sin las pistas", answers.filter((a) => a.hit).length === expected.clean && answers.filter((a) => !a.hit).length === expected.wrong, { respuestas: answers.length, jugado: expected });
   const kinds = {
     wrong: jobs.filter((j) => j.kind === "event" && j.payload.outcome === "wrong").length,
     hinted: jobs.filter((j) => j.kind === "studied" && j.payload.recognized === false).length,
@@ -119,7 +123,7 @@ try {
   await page.locator("main button[lang='es'].border-dashed").click();
   await solved.first().waitFor();
   await page.waitForTimeout(400);
-  check("practicar errores no añade nada a la cola", (await queue()).length === jobs.length);
+  check("practicar errores no añade nada a la cola", (await queue()).length === all.length);
   if (db) check("sin red, la base no cambia", (await db.events()) === before);
 
   const blockedOffline = blocked;
@@ -128,7 +132,7 @@ try {
   if (dry) {
     for (let i = 0; i < 20 && blocked === blockedOffline; i++) await page.waitForTimeout(250);
     check("al volver la red intenta mandar la cola", blocked > blockedOffline);
-    check("si el envío falla, la cola no pierde nada", (await queue()).length === jobs.length);
+    check("si el envío falla, la cola no pierde nada", (await queue()).length === all.length);
   } else {
     for (let i = 0; i < 60 && (await queue()).length > 0; i++) await page.waitForTimeout(500);
     check("al volver la red la cola se vacía", (await queue()).length === 0);

@@ -2,7 +2,9 @@
 
 import { useRef, useState } from "react";
 import { markStudied, recordPracticeEvent, recordSessionTime } from "@/actions/student";
+import type { AnswerDetail, AnswerExercise } from "@/lib/answer-memory";
 import { noteHomeChange } from "@/lib/home-freshness";
+import { enqueueAnswer } from "@/lib/outbox";
 import { clock, usePracticeClock } from "../use-practice-clock";
 
 // Recorrido común de los ejercicios de Practicar con una respuesta por pregunta:
@@ -16,6 +18,9 @@ import { clock, usePracticeClock } from "../use-practice-clock";
 // el tono no es reconocer la palabra) solo suma tiempo a la sesión, en cada respuesta.
 // Reforzar no guarda nada de las palabras: cuenta la primera respuesta.
 //
+// Aparte, cada primera respuesta (también los aciertos) va a la memoria de respuestas con el tipo de
+// error (`detail`): de ahí sale «Lo que te cuesta» (src/lib/answer-memory.ts).
+//
 // El ejercicio solo dice qué pregunta es de qué palabra (`card`) y, al corregir,
 // si acertó (`answer(hit)`). Con `reorder`, la pregunta que se refuerza trae sus
 // opciones en otro sitio (src/lib/reorder.ts): no se responde por la posición.
@@ -24,12 +29,15 @@ export function usePracticeSession<Q, C extends { id: string }>({
   initial,
   card,
   signedIn,
+  exercise,
   record = "word",
   reorder,
 }: {
   initial: readonly Q[];
   card: (question: Q) => C;
   signedIn: boolean;
+  /** Con qué nombre se guarda en la memoria de respuestas; null = no se guarda (la respuesta la marca el alumno). */
+  exercise: AnswerExercise | null;
   record?: "word" | "time";
   /** La misma pregunta con las opciones cambiadas de sitio, para cuando se refuerza. */
   reorder?: (question: Q) => Q;
@@ -44,6 +52,8 @@ export function usePracticeSession<Q, C extends { id: string }>({
   const [finished, setFinished] = useState(false);
   const sessionId = useRef<string | null>(null);
   const startedAt = useRef(clock());
+  // Cuándo apareció la pregunta en curso: la memoria guarda lo que tardó cada una.
+  const shownAt = useRef(clock());
   const saves = useRef<Promise<unknown>>(Promise.resolve());
   const { touch, activeMs } = usePracticeClock(() => {});
 
@@ -51,7 +61,7 @@ export function usePracticeSession<Q, C extends { id: string }>({
   const current = question === undefined ? undefined : card(question);
   const count = queue.length;
 
-  const answer = (hit: boolean) => {
+  const answer = (hit: boolean, detail?: AnswerDetail) => {
     if (question === undefined || current === undefined) return;
     touch();
     // En la práctica se apunta lo fallado; en el refuerzo, lo que ya salió bien deja de estar pendiente.
@@ -63,6 +73,9 @@ export function usePracticeSession<Q, C extends { id: string }>({
     }
     if (!signedIn) return;
     sessionId.current ??= crypto.randomUUID();
+    if (exercise && !reinforcing && !current.id.startsWith("n")) {
+      enqueueAnswer({ exercise, sessionId: sessionId.current, senseId: current.id, hit, detail, msTotal: Math.round(clock() - shownAt.current) });
+    }
     if (record === "time") {
       const input = { sessionId: sessionId.current, activeMs: activeMs() };
       saves.current = saves.current.then(() => recordSessionTime(input)).catch(() => false);
@@ -98,6 +111,7 @@ export function usePracticeSession<Q, C extends { id: string }>({
       return false;
     }
     setIndex(index + 1);
+    shownAt.current = clock();
     return true;
   };
 

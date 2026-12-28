@@ -3,6 +3,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { Volume2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { wrongOption } from "@/lib/answer-memory";
 import type { Lesson } from "@/lib/lesson-types";
 import { buildQuestions, type ListenCard, type ListenQuestion } from "@/lib/listening";
 import { seedFrom, seededRng } from "@/lib/pairing";
@@ -38,7 +39,7 @@ export function ListeningGame({ lesson, signedIn = false, seed = 0 }: { lesson: 
   }, [lesson, seed]);
   // La oración de cada palabra, para mostrarla al responder (regla: siempre en contexto).
   const examples = useMemo(() => new Map(lesson.items.map((it, i) => [it.senseId ?? `n${i}`, pickExample(it.word.senses[it.senseIndex]?.sentences)])), [lesson]);
-  const session = usePracticeSession({ initial, card: (q: ListenQuestion) => q.card, signedIn, reorder: (q) => ({ ...q, options: moveAnswer(q.options) }) });
+  const session = usePracticeSession({ initial, card: (q: ListenQuestion) => q.card, signedIn, exercise: "escuchar", reorder: (q) => ({ ...q, options: moveAnswer(q.options) }) });
   const [chosen, setChosen] = useState<string | null>(null);
   const [showPinyin, setShowPinyin] = useState(false);
   const muted = useAutoMuted();
@@ -63,7 +64,7 @@ export function ListeningGame({ lesson, signedIn = false, seed = 0 }: { lesson: 
   const pick = (option: ListenCard) => {
     if (checked) return;
     setChosen(option.id);
-    session.answer(option.id === card.id);
+    session.answer(option.id === card.id, wrongOption(card, option, true));
   };
   const next = () => {
     session.next();

@@ -4,6 +4,8 @@ import { useRef, useState } from "react";
 import { recordSessionTime } from "@/actions/student";
 import { noteHomeChange } from "@/lib/home-freshness";
 import { Button } from "@/components/ui/button";
+import type { ErrorKind } from "@/lib/answer-memory";
+import { enqueueAnswer } from "@/lib/outbox";
 import type { GrammarAiResult } from "@/actions/grammar-ai";
 import { aiVerdictTitle, needsAi } from "@/lib/grammar-ai";
 import { checkSentence, type CheckResult } from "@/lib/grammar-check";
@@ -78,12 +80,24 @@ export function GrammarGame({ items, signedIn = false, ai: aiCalls }: { items: G
       noteHomeChange(saves.current);
   };
 
+  // La memoria guarda la consigna y el tipo de error, nunca la frase. «Usa la estructura» sin veredicto
+  // de la IA no se guarda: no se sabe si estaba bien.
+  const remember = (v: Verdict | "gave", byAi: AiVerdictResult | null) => {
+    if (!signedIn || !prompt.id || (v === "pattern" && !byAi)) return;
+    const kind: ErrorKind | null = byAi
+      ? byAi.verdict === "meaning" ? "meaning" : byAi.verdict === "wrong" ? "incorrect" : null
+      : v === "match" ? null : v === "avoid" ? "typical" : v === "gave" ? "gave_up" : "missing_piece";
+    sessionId.current ??= crypto.randomUUID();
+    enqueueAnswer({ exercise: "gramatica", sessionId: sessionId.current, item: prompt.id, hit: kind === null, detail: kind ? { kind } : undefined });
+  };
+
   const settle = (v: Verdict | "gave", why = "", byAi: AiVerdictResult | null = null) => {
     setVerdict(v);
     setDetail(why);
     setAiVerdict(byAi);
     const bucket = byAi ? (byAi.verdict === "right" || byAi.verdict === "pattern" ? "good" : "wrong") : v === "match" ? "good" : v === "pattern" ? "pattern" : "wrong";
     setTally((t) => ({ ...t, [bucket]: t[bucket] + 1 }));
+    remember(v, byAi);
     saveTime();
   };
 
