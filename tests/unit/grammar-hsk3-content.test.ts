@@ -10,8 +10,8 @@ test("gramática HSK 3: el contenido pasa el validador", () => {
   assert.deepEqual(validate(data).errors, []);
 });
 
-test("gramática HSK 3: 24 puntos de 12 ejercicios, con Banco de palabras y 2–3 trampas", () => {
-  assert.equal(data.points.length, 24);
+test("gramática HSK 3: 30 puntos de 12 ejercicios, con Banco de palabras y 2–3 trampas", () => {
+  assert.equal(data.points.length, 30);
   for (const p of data.points) {
     assert.equal(p.items.length, 12, `${p.id} con ${p.items.length} ejercicios`);
     assert.ok(p.items.some((it: { type: string }) => it.type === "banco"), `${p.id} sin Banco`);

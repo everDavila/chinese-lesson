@@ -6,7 +6,7 @@
     "origin": "ai",
     "generatedBy": "Claude, 2026-12-27",
     "reviewed": false,
-    "note": "Borrador. 24 puntos de nivel 3 elegidos de memoria según el estándar GF 0025—2021, SIN COTEJAR con Gushi (su página de HSK 3 devolvió 403; ver hsk-3-temario.md). Ejercicios propios. Vocabulario HSK 1 a 3. Pinyin con cambio de tono de 一/不 y 不 átono en el complemento potencial. Al alumno solo llega status reviewed."
+    "note": "Borrador. 24 puntos elegidos de memoria según el estándar GF 0025—2021 y 6 añadidos el 2026-12-28 (zhiyou-cai, weile, dui-laishuo, bi-geng, zhe-accion, qilai-xiaqu) desde el temario oficial; cotejo en cotejo-oficial.md. Ejercicios propios. Vocabulario HSK 1 a 3. Pinyin con cambio de tono de 一/不 y 不 átono en el complemento potencial. Al alumno solo llega status reviewed."
   },
   "points": [
     {
@@ -2896,6 +2896,596 @@
       ]
     },
     {
+      "id": "bi-geng",
+      "point": "比较句2（A比B＋更／还；A不比B；A比B＋多／早／晚＋动词＋数量）",
+      "title": "比…更 y 不比: todavía más, o no más que",
+      "explanation": "更 va antes del adjetivo y dice «todavía más»: 今天比昨天更冷. 不比 dice que A no gana: 他不比我高, «no es más alto que yo» (quizá son iguales). Con 多, 早 o 晚 antes del verbo, la cantidad va después: 我比他早到十分钟.",
+      "items": [
+        {
+          "id": "bi-geng-ordena-1",
+          "type": "ordena",
+          "status": "draft",
+          "pieces": [
+            "今天",
+            "比",
+            "昨天",
+            "更",
+            "冷"
+          ],
+          "pinyin": [
+            "jīntiān",
+            "bǐ",
+            "zuótiān",
+            "gèng",
+            "lěng"
+          ],
+          "end": "。",
+          "es": "Hoy hace todavía más frío que ayer.",
+          "why": "更 va antes del adjetivo: ayer ya hacía frío y hoy más.",
+          "answers": [
+            [
+              "今天",
+              "比",
+              "昨天",
+              "更",
+              "冷"
+            ]
+          ],
+          "traps": [
+            {
+              "piece": "很",
+              "pinyin": "hěn",
+              "why": "Con 比 no va 很; para «todavía más» se usa 更."
+            },
+            {
+              "piece": "最",
+              "pinyin": "zuì",
+              "why": "最 es «el más» de todos; entre dos cosas con 比 va 更."
+            }
+          ]
+        },
+        {
+          "id": "bi-geng-ordena-2",
+          "type": "ordena",
+          "status": "draft",
+          "pieces": [
+            "这",
+            "个",
+            "方法",
+            "不",
+            "比",
+            "那",
+            "个",
+            "简单"
+          ],
+          "pinyin": [
+            "zhè",
+            "gè",
+            "fāngfǎ",
+            "bù",
+            "bǐ",
+            "nà",
+            "gè",
+            "jiǎndān"
+          ],
+          "end": "。",
+          "es": "Este método no es más sencillo que ese.",
+          "why": "不 va antes de 比 y niega que este gane.",
+          "answers": [
+            [
+              "这",
+              "个",
+              "方法",
+              "不",
+              "比",
+              "那",
+              "个",
+              "简单"
+            ]
+          ],
+          "traps": [
+            {
+              "piece": "很",
+              "pinyin": "hěn",
+              "why": "Con 比 no va 很 antes del adjetivo."
+            },
+            {
+              "piece": "跟",
+              "pinyin": "gēn",
+              "why": "跟 va con 一样; aquí se compara con 比."
+            }
+          ]
+        },
+        {
+          "id": "bi-geng-ordena-3",
+          "type": "ordena",
+          "status": "draft",
+          "pieces": [
+            "我",
+            "比",
+            "他",
+            "早",
+            "到",
+            "了",
+            "十",
+            "分钟"
+          ],
+          "pinyin": [
+            "wǒ",
+            "bǐ",
+            "tā",
+            "zǎo",
+            "dào",
+            "le",
+            "shí",
+            "fēnzhōng"
+          ],
+          "end": "。",
+          "es": "Llegué diez minutos antes que él.",
+          "why": "早 va antes del verbo y la cantidad, después.",
+          "answers": [
+            [
+              "我",
+              "比",
+              "他",
+              "早",
+              "到",
+              "了",
+              "十",
+              "分钟"
+            ],
+            [
+              "我",
+              "比",
+              "他",
+              "早",
+              "十",
+              "分钟",
+              "到",
+              "了"
+            ]
+          ],
+          "traps": [
+            {
+              "piece": "更",
+              "pinyin": "gèng",
+              "why": "Con una cantidad exacta no va 更."
+            },
+            {
+              "piece": "一点儿",
+              "pinyin": "yìdiǎnr",
+              "why": "一点儿 es «un poco»; aquí la cantidad es exacta: 十分钟."
+            }
+          ]
+        },
+        {
+          "id": "bi-geng-elige-1",
+          "type": "elige",
+          "status": "draft",
+          "pieces": [
+            "哥哥",
+            "很",
+            "高",
+            "，",
+            "弟弟",
+            "比",
+            "他",
+            "更",
+            "高"
+          ],
+          "pinyin": [
+            "gēge",
+            "hěn",
+            "gāo",
+            ",",
+            "dìdi",
+            "bǐ",
+            "tā",
+            "gèng",
+            "gāo"
+          ],
+          "end": "。",
+          "es": "Mi hermano mayor es alto, y el menor es todavía más alto.",
+          "why": "El mayor ya es alto; 更 dice que el menor lo supera.",
+          "gap": 7,
+          "wrong": {
+            "piece": "非常",
+            "pinyin": "fēicháng",
+            "why": "Con 比 no van 非常 ni 很; para «todavía más» va 更."
+          }
+        },
+        {
+          "id": "bi-geng-elige-2",
+          "type": "elige",
+          "status": "draft",
+          "pieces": [
+            "姐姐",
+            "比",
+            "我",
+            "多",
+            "买",
+            "了",
+            "两",
+            "条",
+            "裙子"
+          ],
+          "pinyin": [
+            "jiějie",
+            "bǐ",
+            "wǒ",
+            "duō",
+            "mǎi",
+            "le",
+            "liǎng",
+            "tiáo",
+            "qúnzi"
+          ],
+          "end": "。",
+          "es": "Mi hermana mayor compró dos faldas más que yo.",
+          "why": "多 antes del verbo y la cantidad después: dos más.",
+          "gap": 3,
+          "wrong": {
+            "piece": "更",
+            "pinyin": "gèng",
+            "why": "更 no va con una cantidad; para «dos más» va 多 antes del verbo."
+          }
+        },
+        {
+          "id": "bi-geng-al-reves-1",
+          "type": "al-reves",
+          "status": "draft",
+          "pieces": [
+            "坐",
+            "地铁",
+            "不",
+            "比",
+            "骑",
+            "自行车",
+            "快"
+          ],
+          "pinyin": [
+            "zuò",
+            "dìtiě",
+            "bù",
+            "bǐ",
+            "qí",
+            "zìxíngchē",
+            "kuài"
+          ],
+          "end": "。",
+          "es": "Ir en metro no es más rápido que ir en bicicleta.",
+          "why": "不比 niega que el metro gane; pueden tardar lo mismo.",
+          "options": [
+            {
+              "es": "Ir en metro no es más rápido que ir en bicicleta.",
+              "ok": true
+            },
+            {
+              "es": "Ir en metro es mucho más rápido que ir en bicicleta.",
+              "why": "Eso sería 比…快得多, sin 不."
+            },
+            {
+              "es": "Ir en bicicleta es más lento que ir en metro.",
+              "why": "Eso diría que el metro gana, y 不比 lo niega."
+            }
+          ]
+        },
+        {
+          "id": "bi-geng-al-reves-2",
+          "type": "al-reves",
+          "status": "draft",
+          "pieces": [
+            "他",
+            "今天",
+            "比",
+            "昨天",
+            "来",
+            "得",
+            "更",
+            "晚"
+          ],
+          "pinyin": [
+            "tā",
+            "jīntiān",
+            "bǐ",
+            "zuótiān",
+            "lái",
+            "de",
+            "gèng",
+            "wǎn"
+          ],
+          "end": "。",
+          "es": "Hoy llegó todavía más tarde que ayer.",
+          "why": "更晚: ayer ya fue tarde y hoy más.",
+          "options": [
+            {
+              "es": "Hoy llegó todavía más tarde que ayer.",
+              "ok": true
+            },
+            {
+              "es": "Hoy llegó tan tarde como ayer.",
+              "why": "Eso sería 跟昨天一样晚. 更 dice que hoy fue más tarde."
+            },
+            {
+              "es": "Hoy llegó más temprano que ayer.",
+              "why": "晚 es «tarde»; «temprano» es 早."
+            }
+          ]
+        },
+        {
+          "id": "bi-geng-traza-1",
+          "type": "traza",
+          "status": "draft",
+          "pieces": [
+            "这",
+            "双",
+            "鞋",
+            "比",
+            "那",
+            "双",
+            "更",
+            "舒服"
+          ],
+          "pinyin": [
+            "zhè",
+            "shuāng",
+            "xié",
+            "bǐ",
+            "nà",
+            "shuāng",
+            "gèng",
+            "shūfu"
+          ],
+          "end": "。",
+          "es": "Estos zapatos son todavía más cómodos que esos.",
+          "why": "更 va entre lo comparado y el adjetivo.",
+          "gap": 6,
+          "hint": "«todavía más»: va antes del adjetivo"
+        },
+        {
+          "id": "bi-geng-error-1",
+          "type": "error",
+          "status": "draft",
+          "pieces": [
+            "北方",
+            "的",
+            "冬天",
+            "比",
+            "这里",
+            "更",
+            "冷"
+          ],
+          "pinyin": [
+            "běifāng",
+            "de",
+            "dōngtiān",
+            "bǐ",
+            "zhèlǐ",
+            "gèng",
+            "lěng"
+          ],
+          "end": "。",
+          "es": "El invierno del norte es todavía más frío que el de aquí.",
+          "why": "Con 比, lo que refuerza el adjetivo es 更.",
+          "error": {
+            "kind": "swap",
+            "index": 5,
+            "piece": "非常",
+            "pinyin": "fēicháng",
+            "why": "Con 比 no van 非常 ni 很; para «todavía más» va 更."
+          }
+        },
+        {
+          "id": "bi-geng-error-2",
+          "type": "error",
+          "status": "draft",
+          "pieces": [
+            "他",
+            "比",
+            "我",
+            "多",
+            "写",
+            "了",
+            "三",
+            "个",
+            "句子"
+          ],
+          "pinyin": [
+            "tā",
+            "bǐ",
+            "wǒ",
+            "duō",
+            "xiě",
+            "le",
+            "sān",
+            "gè",
+            "jùzi"
+          ],
+          "end": "。",
+          "es": "Escribió tres oraciones más que yo.",
+          "why": "比 + 我 + 多 + verbo + cantidad.",
+          "error": {
+            "kind": "swap",
+            "index": 1,
+            "piece": "跟",
+            "pinyin": "gēn",
+            "why": "跟 va con 一样; para «más que yo» va 比."
+          }
+        },
+        {
+          "id": "bi-geng-transforma-1",
+          "type": "transforma",
+          "status": "draft",
+          "pieces": [
+            "我",
+            "的",
+            "成绩",
+            "不",
+            "比",
+            "他",
+            "的",
+            "好"
+          ],
+          "pinyin": [
+            "wǒ",
+            "de",
+            "chéngjì",
+            "bù",
+            "bǐ",
+            "tā",
+            "de",
+            "hǎo"
+          ],
+          "end": "。",
+          "es": "Mis notas no son mejores que las de él.",
+          "why": "不 va antes de 比 y niega que las mías ganen.",
+          "from": {
+            "pieces": [
+              "我",
+              "的",
+              "成绩",
+              "比",
+              "他",
+              "的",
+              "好"
+            ],
+            "pinyin": [
+              "wǒ",
+              "de",
+              "chéngjì",
+              "bǐ",
+              "tā",
+              "de",
+              "hǎo"
+            ],
+            "end": "。",
+            "es": "Mis notas son mejores que las de él."
+          },
+          "task": "Niégala con 不比",
+          "answers": [
+            [
+              "我",
+              "的",
+              "成绩",
+              "不",
+              "比",
+              "他",
+              "的",
+              "好"
+            ]
+          ],
+          "traps": [
+            {
+              "piece": "没",
+              "pinyin": "méi",
+              "why": "比 se niega con 不, no con 没."
+            },
+            {
+              "piece": "很",
+              "pinyin": "hěn",
+              "why": "Con 比 no va 很 antes del adjetivo."
+            }
+          ]
+        },
+        {
+          "id": "bi-geng-banco-1",
+          "type": "banco",
+          "status": "draft",
+          "es": "Últimamente hace mucho calor. Hoy hace todavía más calor que ayer. Tomé dos vasos de agua más que de costumbre.",
+          "why": "更 va antes del adjetivo; 多, antes del verbo, con la cantidad después: 多喝了两杯.",
+          "sentences": [
+            {
+              "pieces": [
+                "最近",
+                "天气",
+                "很",
+                "热"
+              ],
+              "pinyin": [
+                "zuìjìn",
+                "tiānqì",
+                "hěn",
+                "rè"
+              ],
+              "end": "。",
+              "es": "Últimamente hace mucho calor.",
+              "gap": 1
+            },
+            {
+              "pieces": [
+                "今天",
+                "比",
+                "昨天",
+                "更",
+                "热"
+              ],
+              "pinyin": [
+                "jīntiān",
+                "bǐ",
+                "zuótiān",
+                "gèng",
+                "rè"
+              ],
+              "end": "。",
+              "es": "Hoy hace todavía más calor que ayer.",
+              "gap": 3
+            },
+            {
+              "pieces": [
+                "我",
+                "比",
+                "平时",
+                "多",
+                "喝",
+                "了",
+                "两",
+                "杯",
+                "水"
+              ],
+              "pinyin": [
+                "wǒ",
+                "bǐ",
+                "píngshí",
+                "duō",
+                "hē",
+                "le",
+                "liǎng",
+                "bēi",
+                "shuǐ"
+              ],
+              "end": "。",
+              "es": "Tomé dos vasos de agua más que de costumbre.",
+              "gap": 3
+            }
+          ],
+          "bank": [
+            {
+              "piece": "天气",
+              "pinyin": "tiānqì"
+            },
+            {
+              "piece": "更",
+              "pinyin": "gèng"
+            },
+            {
+              "piece": "多",
+              "pinyin": "duō"
+            },
+            {
+              "piece": "非常",
+              "pinyin": "fēicháng",
+              "why": "Con 比 no va 非常; para «todavía más» va 更."
+            },
+            {
+              "piece": "最",
+              "pinyin": "zuì",
+              "why": "最 es «el más» de todos; entre dos días con 比 va 更."
+            }
+          ]
+        }
+      ]
+    },
+    {
       "id": "keneng",
       "point": "可能补语（动词＋得／不＋结果／趋向补语）",
       "title": "听得懂 / 听不懂: si se puede o no",
@@ -4656,6 +5246,592 @@
               "piece": "在",
               "pinyin": "zài",
               "why": "在 necesita un lugar después; después de 找, que se logró se dice con 到."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "qilai-xiaqu",
+      "point": "趋向补语2（引申用法：动词＋起来／下去）",
+      "title": "Verbo + 起来, 下去: empezar a, y seguir",
+      "explanation": "起来 y 下去 no siempre hablan de dirección. 起来 dice que algo empieza: 天气热起来了, «empieza a hacer calor». 下去 dice que algo sigue: 说下去, «sigue hablando». Van después del verbo o del adjetivo. Con 起来, si hay objeto, va en medio: 唱起歌来.",
+      "items": [
+        {
+          "id": "qilai-xiaqu-ordena-1",
+          "type": "ordena",
+          "status": "draft",
+          "pieces": [
+            "天气",
+            "突然",
+            "冷",
+            "起来",
+            "了"
+          ],
+          "pinyin": [
+            "tiānqì",
+            "tūrán",
+            "lěng",
+            "qǐlái",
+            "le"
+          ],
+          "end": "。",
+          "es": "De repente empezó a hacer frío.",
+          "why": "起来 después de 冷: el frío empieza.",
+          "answers": [
+            [
+              "天气",
+              "突然",
+              "冷",
+              "起来",
+              "了"
+            ],
+            [
+              "突然",
+              "天气",
+              "冷",
+              "起来",
+              "了"
+            ]
+          ],
+          "traps": [
+            {
+              "piece": "下去",
+              "pinyin": "xiàqù",
+              "why": "下去 dice que algo sigue; aquí algo empieza: 起来."
+            },
+            {
+              "piece": "很",
+              "pinyin": "hěn",
+              "why": "很冷 describe; para decir que el frío empieza va 冷起来, sin 很."
+            }
+          ]
+        },
+        {
+          "id": "qilai-xiaqu-ordena-2",
+          "type": "ordena",
+          "status": "draft",
+          "pieces": [
+            "我们",
+            "都",
+            "想",
+            "听",
+            "你",
+            "说",
+            "下去"
+          ],
+          "pinyin": [
+            "wǒmen",
+            "dōu",
+            "xiǎng",
+            "tīng",
+            "nǐ",
+            "shuō",
+            "xiàqù"
+          ],
+          "end": "。",
+          "es": "Todos queremos oírte seguir hablando.",
+          "why": "说下去: seguir hablando.",
+          "answers": [
+            [
+              "我们",
+              "都",
+              "想",
+              "听",
+              "你",
+              "说",
+              "下去"
+            ]
+          ],
+          "traps": [
+            {
+              "piece": "起来",
+              "pinyin": "qǐlái",
+              "why": "起来 dice que algo empieza; aquí algo sigue: 下去."
+            },
+            {
+              "piece": "过去",
+              "pinyin": "guòqù",
+              "why": "过去 es «pasar hacia allá»; para «seguir» va 下去."
+            }
+          ]
+        },
+        {
+          "id": "qilai-xiaqu-ordena-3",
+          "type": "ordena",
+          "status": "draft",
+          "pieces": [
+            "这个",
+            "工作",
+            "我",
+            "想",
+            "做",
+            "下去"
+          ],
+          "pinyin": [
+            "zhège",
+            "gōngzuò",
+            "wǒ",
+            "xiǎng",
+            "zuò",
+            "xiàqù"
+          ],
+          "end": "。",
+          "es": "Este trabajo lo quiero seguir haciendo.",
+          "why": "做下去: seguir haciéndolo. Lo que se hace va antes.",
+          "answers": [
+            [
+              "这个",
+              "工作",
+              "我",
+              "想",
+              "做",
+              "下去"
+            ],
+            [
+              "我",
+              "这个",
+              "工作",
+              "想",
+              "做",
+              "下去"
+            ]
+          ],
+          "traps": [
+            {
+              "piece": "起来",
+              "pinyin": "qǐlái",
+              "why": "起来 dice que algo empieza; aquí algo sigue: 下去."
+            },
+            {
+              "piece": "出来",
+              "pinyin": "chūlái",
+              "why": "出来 dice que algo sale o se descubre; para «seguir» va 下去."
+            }
+          ]
+        },
+        {
+          "id": "qilai-xiaqu-elige-1",
+          "type": "elige",
+          "status": "draft",
+          "pieces": [
+            "吃",
+            "完",
+            "药",
+            "，",
+            "他",
+            "的",
+            "身体",
+            "好",
+            "起来",
+            "了"
+          ],
+          "pinyin": [
+            "chī",
+            "wán",
+            "yào",
+            ",",
+            "tā",
+            "de",
+            "shēntǐ",
+            "hǎo",
+            "qǐlái",
+            "le"
+          ],
+          "end": "。",
+          "es": "Después de tomar la medicina, empezó a sentirse mejor.",
+          "why": "好起来: empieza a mejorar.",
+          "gap": 8,
+          "wrong": {
+            "piece": "下去",
+            "pinyin": "xiàqù",
+            "why": "下去 dice que algo sigue; aquí algo empieza: 起来."
+          }
+        },
+        {
+          "id": "qilai-xiaqu-elige-2",
+          "type": "elige",
+          "status": "draft",
+          "pieces": [
+            "这",
+            "本",
+            "书",
+            "没意思",
+            "，",
+            "我",
+            "不",
+            "想",
+            "看",
+            "下去",
+            "了"
+          ],
+          "pinyin": [
+            "zhè",
+            "běn",
+            "shū",
+            "méi yìsi",
+            ",",
+            "wǒ",
+            "bù",
+            "xiǎng",
+            "kàn",
+            "xiàqù",
+            "le"
+          ],
+          "end": "。",
+          "es": "Este libro es aburrido; ya no quiero seguir leyéndolo.",
+          "why": "看下去: seguir leyendo.",
+          "gap": 9,
+          "wrong": {
+            "piece": "起来",
+            "pinyin": "qǐlái",
+            "why": "看起来 es «parece»; para «seguir leyendo» va 看下去."
+          }
+        },
+        {
+          "id": "qilai-xiaqu-al-reves-1",
+          "type": "al-reves",
+          "status": "draft",
+          "pieces": [
+            "他",
+            "说",
+            "完",
+            "，",
+            "大家",
+            "都",
+            "笑",
+            "起来",
+            "了"
+          ],
+          "pinyin": [
+            "tā",
+            "shuō",
+            "wán",
+            ",",
+            "dàjiā",
+            "dōu",
+            "xiào",
+            "qǐlái",
+            "le"
+          ],
+          "end": "。",
+          "es": "Cuando terminó de hablar, todos se echaron a reír.",
+          "why": "笑起来: empezaron a reír.",
+          "options": [
+            {
+              "es": "Cuando terminó de hablar, todos se echaron a reír.",
+              "ok": true
+            },
+            {
+              "es": "Cuando terminó de hablar, todos dejaron de reír.",
+              "why": "起来 es empezar, no dejar de hacerlo."
+            },
+            {
+              "es": "Todos se reían mientras él hablaba.",
+              "why": "说完 dice que ya había terminado de hablar."
+            }
+          ]
+        },
+        {
+          "id": "qilai-xiaqu-al-reves-2",
+          "type": "al-reves",
+          "status": "draft",
+          "pieces": [
+            "你",
+            "别",
+            "说",
+            "下去",
+            "了"
+          ],
+          "pinyin": [
+            "nǐ",
+            "bié",
+            "shuō",
+            "xiàqù",
+            "le"
+          ],
+          "end": "。",
+          "es": "Ya no sigas hablando.",
+          "why": "说下去 es seguir hablando; 别…了 pide parar.",
+          "options": [
+            {
+              "es": "Ya no sigas hablando.",
+              "ok": true
+            },
+            {
+              "es": "Baja a hablar.",
+              "why": "下去 después de 说 no es «bajar»: dice «seguir», y 别 lo prohíbe."
+            },
+            {
+              "es": "Todavía no empieces a hablar.",
+              "why": "«Empezar» sería 起来; 下去 dice que ya está hablando."
+            }
+          ]
+        },
+        {
+          "id": "qilai-xiaqu-traza-1",
+          "type": "traza",
+          "status": "draft",
+          "pieces": [
+            "再",
+            "这么",
+            "忙",
+            "下去",
+            "，",
+            "你",
+            "会",
+            "生病"
+          ],
+          "pinyin": [
+            "zài",
+            "zhème",
+            "máng",
+            "xiàqù",
+            ",",
+            "nǐ",
+            "huì",
+            "shēngbìng"
+          ],
+          "end": "。",
+          "es": "Si sigues con tanto trabajo, te vas a enfermar.",
+          "why": "忙下去: que siga igual de ocupado.",
+          "gap": 3,
+          "hint": "«seguir así»: lo que ya pasa continúa"
+        },
+        {
+          "id": "qilai-xiaqu-error-1",
+          "type": "error",
+          "status": "draft",
+          "pieces": [
+            "孩子",
+            "一",
+            "看见",
+            "狗",
+            "就",
+            "哭",
+            "起来",
+            "了"
+          ],
+          "pinyin": [
+            "háizi",
+            "yí",
+            "kànjiàn",
+            "gǒu",
+            "jiù",
+            "kū",
+            "qǐlái",
+            "le"
+          ],
+          "end": "。",
+          "es": "En cuanto vio al perro, el niño se echó a llorar.",
+          "why": "哭起来: empezó a llorar.",
+          "error": {
+            "kind": "swap",
+            "index": 6,
+            "piece": "下去",
+            "pinyin": "xiàqù",
+            "why": "下去 dice que algo sigue; aquí algo empieza: 起来."
+          }
+        },
+        {
+          "id": "qilai-xiaqu-error-2",
+          "type": "error",
+          "status": "draft",
+          "pieces": [
+            "我",
+            "想",
+            "在",
+            "这儿",
+            "住",
+            "下去"
+          ],
+          "pinyin": [
+            "wǒ",
+            "xiǎng",
+            "zài",
+            "zhèr",
+            "zhù",
+            "xiàqù"
+          ],
+          "end": "。",
+          "es": "Quiero seguir viviendo aquí.",
+          "why": "住下去: seguir viviendo.",
+          "error": {
+            "kind": "swap",
+            "index": 5,
+            "piece": "起来",
+            "pinyin": "qǐlái",
+            "why": "起来 dice que algo empieza; aquí algo sigue: 下去."
+          }
+        },
+        {
+          "id": "qilai-xiaqu-transforma-1",
+          "type": "transforma",
+          "status": "draft",
+          "pieces": [
+            "她",
+            "唱",
+            "起",
+            "歌",
+            "来",
+            "了"
+          ],
+          "pinyin": [
+            "tā",
+            "chàng",
+            "qǐ",
+            "gē",
+            "lái",
+            "le"
+          ],
+          "end": "。",
+          "es": "Ella se puso a cantar.",
+          "why": "El objeto (歌) va en medio de 起 y 来.",
+          "from": {
+            "pieces": [
+              "她",
+              "开始",
+              "唱",
+              "歌",
+              "了"
+            ],
+            "pinyin": [
+              "tā",
+              "kāishǐ",
+              "chàng",
+              "gē",
+              "le"
+            ],
+            "end": "。",
+            "es": "Ella empezó a cantar."
+          },
+          "task": "Dila con 起…来",
+          "answers": [
+            [
+              "她",
+              "唱",
+              "起",
+              "歌",
+              "来",
+              "了"
+            ]
+          ],
+          "traps": [
+            {
+              "piece": "下去",
+              "pinyin": "xiàqù",
+              "why": "下去 dice que algo sigue; aquí empieza: 起…来."
+            },
+            {
+              "piece": "开始",
+              "pinyin": "kāishǐ",
+              "why": "起…来 ya dice que empieza; 开始 sobra."
+            }
+          ]
+        },
+        {
+          "id": "qilai-xiaqu-banco-1",
+          "type": "banco",
+          "status": "draft",
+          "es": "En invierno hacía demasiado frío y no quería correr. Ahora empezó a hacer calor y corro todos los días. Voy a seguir sin rendirme.",
+          "why": "热起来: empieza a hacer calor. 坚持下去: seguir sin rendirse.",
+          "sentences": [
+            {
+              "pieces": [
+                "冬天",
+                "太",
+                "冷",
+                "，",
+                "我",
+                "不",
+                "想",
+                "跑步"
+              ],
+              "pinyin": [
+                "dōngtiān",
+                "tài",
+                "lěng",
+                ",",
+                "wǒ",
+                "bù",
+                "xiǎng",
+                "pǎobù"
+              ],
+              "end": "。",
+              "es": "En invierno hacía demasiado frío y no quería correr.",
+              "gap": 0
+            },
+            {
+              "pieces": [
+                "现在",
+                "天气",
+                "热",
+                "起来",
+                "了",
+                "，",
+                "我",
+                "每",
+                "天",
+                "都",
+                "跑"
+              ],
+              "pinyin": [
+                "xiànzài",
+                "tiānqì",
+                "rè",
+                "qǐlái",
+                "le",
+                ",",
+                "wǒ",
+                "měi",
+                "tiān",
+                "dōu",
+                "pǎo"
+              ],
+              "end": "。",
+              "es": "Ahora empezó a hacer calor y corro todos los días.",
+              "gap": 3
+            },
+            {
+              "pieces": [
+                "我",
+                "要",
+                "坚持",
+                "下去"
+              ],
+              "pinyin": [
+                "wǒ",
+                "yào",
+                "jiānchí",
+                "xiàqù"
+              ],
+              "end": "。",
+              "es": "Voy a seguir sin rendirme.",
+              "gap": 3
+            }
+          ],
+          "bank": [
+            {
+              "piece": "冬天",
+              "pinyin": "dōngtiān"
+            },
+            {
+              "piece": "起来",
+              "pinyin": "qǐlái"
+            },
+            {
+              "piece": "下去",
+              "pinyin": "xiàqù"
+            },
+            {
+              "piece": "上去",
+              "pinyin": "shàngqù",
+              "why": "上去 es «subir»; no dice que algo empiece ni que siga."
+            },
+            {
+              "piece": "出来",
+              "pinyin": "chūlái",
+              "why": "出来 es «salir» o «descubrirse»; no dice que algo empiece ni que siga."
             }
           ]
         }
@@ -8389,6 +9565,1333 @@
       ]
     },
     {
+      "id": "zhiyou-cai",
+      "point": "条件复句“只有……，才……”",
+      "title": "只有…才: solo si pasa esto",
+      "explanation": "只有 pone la única condición que sirve: «solo si…». La segunda parte lleva 才, después del sujeto y antes del verbo. No lo confundas con 只要…就, que dice «con eso basta».",
+      "items": [
+        {
+          "id": "zhiyou-cai-ordena-1",
+          "type": "ordena",
+          "status": "draft",
+          "pieces": [
+            "只有",
+            "多",
+            "练习",
+            "才",
+            "能",
+            "说",
+            "好",
+            "汉语"
+          ],
+          "pinyin": [
+            "zhǐyǒu",
+            "duō",
+            "liànxí",
+            "cái",
+            "néng",
+            "shuō",
+            "hǎo",
+            "Hànyǔ"
+          ],
+          "end": "。",
+          "es": "Solo si practicas mucho puedes hablar bien chino.",
+          "why": "只有 pone la única condición (多练习) y 才 va antes de 能.",
+          "answers": [
+            [
+              "只有",
+              "多",
+              "练习",
+              "才",
+              "能",
+              "说",
+              "好",
+              "汉语"
+            ],
+            [
+              "只有",
+              "多",
+              "练习",
+              "汉语",
+              "才",
+              "能",
+              "说",
+              "好"
+            ],
+            [
+              "汉语",
+              "只有",
+              "多",
+              "练习",
+              "才",
+              "能",
+              "说",
+              "好"
+            ]
+          ],
+          "traps": [
+            {
+              "piece": "就",
+              "pinyin": "jiù",
+              "why": "就 va con 只要 (basta con eso); 只有 pide 才."
+            },
+            {
+              "piece": "所以",
+              "pinyin": "suǒyǐ",
+              "why": "所以 va con 因为 y da un resultado; 只有 va con 才."
+            }
+          ]
+        },
+        {
+          "id": "zhiyou-cai-ordena-2",
+          "type": "ordena",
+          "status": "draft",
+          "pieces": [
+            "只有",
+            "周末",
+            "他",
+            "才",
+            "有",
+            "时间",
+            "休息"
+          ],
+          "pinyin": [
+            "zhǐyǒu",
+            "zhōumò",
+            "tā",
+            "cái",
+            "yǒu",
+            "shíjiān",
+            "xiūxi"
+          ],
+          "end": "。",
+          "es": "Solo los fines de semana tiene tiempo de descansar.",
+          "why": "只有 + 周末: ningún otro día. 才 va después de 他.",
+          "answers": [
+            [
+              "只有",
+              "周末",
+              "他",
+              "才",
+              "有",
+              "时间",
+              "休息"
+            ],
+            [
+              "他",
+              "只有",
+              "周末",
+              "才",
+              "有",
+              "时间",
+              "休息"
+            ]
+          ],
+          "traps": [
+            {
+              "piece": "就",
+              "pinyin": "jiù",
+              "why": "就 va con 只要 (basta con eso); 只有 pide 才."
+            },
+            {
+              "piece": "都",
+              "pinyin": "dōu",
+              "why": "都 es «todos»; tras 只有, la segunda parte lleva 才."
+            }
+          ]
+        },
+        {
+          "id": "zhiyou-cai-ordena-3",
+          "type": "ordena",
+          "status": "draft",
+          "pieces": [
+            "只有",
+            "经理",
+            "同意",
+            "你",
+            "才",
+            "能",
+            "请假"
+          ],
+          "pinyin": [
+            "zhǐyǒu",
+            "jīnglǐ",
+            "tóngyì",
+            "nǐ",
+            "cái",
+            "néng",
+            "qǐngjià"
+          ],
+          "end": "。",
+          "es": "Solo si el gerente está de acuerdo puedes pedir permiso.",
+          "why": "只有 + 经理同意 es la única condición; 才 va después de 你.",
+          "answers": [
+            [
+              "只有",
+              "经理",
+              "同意",
+              "你",
+              "才",
+              "能",
+              "请假"
+            ],
+            [
+              "你",
+              "只有",
+              "经理",
+              "同意",
+              "才",
+              "能",
+              "请假"
+            ],
+            [
+              "只有",
+              "你",
+              "经理",
+              "同意",
+              "才",
+              "能",
+              "请假"
+            ]
+          ],
+          "traps": [
+            {
+              "piece": "只要",
+              "pinyin": "zhǐyào",
+              "why": "只要 dice que con eso basta y va con 就; con 才 va 只有."
+            },
+            {
+              "piece": "但是",
+              "pinyin": "dànshì",
+              "why": "但是 opone dos ideas; aquí una es condición de la otra."
+            }
+          ]
+        },
+        {
+          "id": "zhiyou-cai-elige-1",
+          "type": "elige",
+          "status": "draft",
+          "pieces": [
+            "只有",
+            "努力",
+            "学习",
+            "，",
+            "成绩",
+            "才",
+            "会",
+            "变",
+            "好"
+          ],
+          "pinyin": [
+            "zhǐyǒu",
+            "nǔlì",
+            "xuéxí",
+            ",",
+            "chéngjì",
+            "cái",
+            "huì",
+            "biàn",
+            "hǎo"
+          ],
+          "end": "。",
+          "es": "Solo si estudias con esfuerzo van a mejorar tus notas.",
+          "why": "只有 pide 才 en la segunda parte.",
+          "gap": 5,
+          "wrong": {
+            "piece": "就",
+            "pinyin": "jiù",
+            "why": "就 va con 只要 (basta con eso); 只有 pide 才."
+          }
+        },
+        {
+          "id": "zhiyou-cai-elige-2",
+          "type": "elige",
+          "status": "draft",
+          "pieces": [
+            "只有",
+            "坐",
+            "高铁",
+            "，",
+            "我们",
+            "今天",
+            "才",
+            "能",
+            "到",
+            "那儿"
+          ],
+          "pinyin": [
+            "zhǐyǒu",
+            "zuò",
+            "gāotiě",
+            ",",
+            "wǒmen",
+            "jīntiān",
+            "cái",
+            "néng",
+            "dào",
+            "nàr"
+          ],
+          "end": "。",
+          "es": "Solo en tren de alta velocidad podemos llegar hoy.",
+          "why": "才 anuncia que hay una sola manera: 只有.",
+          "gap": 0,
+          "wrong": {
+            "piece": "只要",
+            "pinyin": "zhǐyào",
+            "why": "只要 dice que con eso basta y va con 就; con 才 va 只有."
+          }
+        },
+        {
+          "id": "zhiyou-cai-al-reves-1",
+          "type": "al-reves",
+          "status": "draft",
+          "pieces": [
+            "只有",
+            "妈妈",
+            "在",
+            "，",
+            "孩子",
+            "才",
+            "不",
+            "哭"
+          ],
+          "pinyin": [
+            "zhǐyǒu",
+            "māma",
+            "zài",
+            ",",
+            "háizi",
+            "cái",
+            "bù",
+            "kū"
+          ],
+          "end": "。",
+          "es": "Solo si está su mamá, el niño no llora.",
+          "why": "只有…才: es lo único que funciona.",
+          "options": [
+            {
+              "es": "Solo si está su mamá, el niño no llora.",
+              "ok": true
+            },
+            {
+              "es": "Basta con que esté su mamá para que el niño no llore.",
+              "why": "Eso sería 只要…就. 只有…才 dice que no hay otra forma."
+            },
+            {
+              "es": "Aunque está su mamá, el niño llora.",
+              "why": "«Aunque» sería 虽然; además, 不哭 dice que no llora."
+            }
+          ]
+        },
+        {
+          "id": "zhiyou-cai-al-reves-2",
+          "type": "al-reves",
+          "status": "draft",
+          "pieces": [
+            "只有",
+            "爷爷",
+            "才",
+            "知道",
+            "这个",
+            "故事"
+          ],
+          "pinyin": [
+            "zhǐyǒu",
+            "yéye",
+            "cái",
+            "zhīdào",
+            "zhège",
+            "gùshi"
+          ],
+          "end": "。",
+          "es": "Solo el abuelo conoce esta historia.",
+          "why": "只有 va antes de 爷爷: nadie más la conoce.",
+          "options": [
+            {
+              "es": "Solo el abuelo conoce esta historia.",
+              "ok": true
+            },
+            {
+              "es": "El abuelo solo conoce esta historia.",
+              "why": "Ahí «solo» limita la historia. 只有 va antes de 爷爷 y limita a la persona."
+            },
+            {
+              "es": "El abuelo también conoce esta historia.",
+              "why": "«También» sería 也. 只有…才 dice que nadie más la conoce."
+            }
+          ]
+        },
+        {
+          "id": "zhiyou-cai-traza-1",
+          "type": "traza",
+          "status": "draft",
+          "pieces": [
+            "只有",
+            "天气",
+            "好",
+            "，",
+            "我们",
+            "才",
+            "去",
+            "爬",
+            "山"
+          ],
+          "pinyin": [
+            "zhǐyǒu",
+            "tiānqì",
+            "hǎo",
+            ",",
+            "wǒmen",
+            "cái",
+            "qù",
+            "pá",
+            "shān"
+          ],
+          "end": "。",
+          "es": "Solo si hace buen tiempo vamos a subir la montaña.",
+          "why": "只有 + condición, 才 + lo que pasa.",
+          "gap": 5,
+          "hint": "«solo entonces»: abre la segunda parte"
+        },
+        {
+          "id": "zhiyou-cai-error-1",
+          "type": "error",
+          "status": "draft",
+          "pieces": [
+            "只有",
+            "多",
+            "休息",
+            "病",
+            "才",
+            "能",
+            "好"
+          ],
+          "pinyin": [
+            "zhǐyǒu",
+            "duō",
+            "xiūxi",
+            "bìng",
+            "cái",
+            "néng",
+            "hǎo"
+          ],
+          "end": "。",
+          "es": "Solo si descansas mucho te vas a curar.",
+          "why": "只有 + la única condición, 才 + lo que pasa.",
+          "error": {
+            "kind": "swap",
+            "index": 4,
+            "piece": "就",
+            "pinyin": "jiù",
+            "why": "就 va con 只要 (basta con eso); 只有 pide 才."
+          }
+        },
+        {
+          "id": "zhiyou-cai-error-2",
+          "type": "error",
+          "status": "draft",
+          "pieces": [
+            "只有",
+            "你",
+            "去",
+            "他",
+            "才",
+            "会",
+            "去"
+          ],
+          "pinyin": [
+            "zhǐyǒu",
+            "nǐ",
+            "qù",
+            "tā",
+            "cái",
+            "huì",
+            "qù"
+          ],
+          "end": "。",
+          "es": "Solo si vas tú, va él.",
+          "why": "只有 + la única condición; después, el sujeto y 才. No hace falta otro conector.",
+          "error": {
+            "kind": "extra",
+            "index": 3,
+            "piece": "所以",
+            "pinyin": "suǒyǐ",
+            "why": "所以 va con 因为. Con 只有 basta 才."
+          }
+        },
+        {
+          "id": "zhiyou-cai-transforma-1",
+          "type": "transforma",
+          "status": "draft",
+          "pieces": [
+            "只有",
+            "努力",
+            "才",
+            "能",
+            "学",
+            "好",
+            "外语"
+          ],
+          "pinyin": [
+            "zhǐyǒu",
+            "nǔlì",
+            "cái",
+            "néng",
+            "xué",
+            "hǎo",
+            "wàiyǔ"
+          ],
+          "end": "。",
+          "es": "Solo si te esfuerzas puedes aprender bien un idioma.",
+          "why": "只要…就 dice que con eso basta; 只有…才 pone la única condición.",
+          "from": {
+            "pieces": [
+              "只要",
+              "努力",
+              "就",
+              "能",
+              "学",
+              "好",
+              "外语"
+            ],
+            "pinyin": [
+              "zhǐyào",
+              "nǔlì",
+              "jiù",
+              "néng",
+              "xué",
+              "hǎo",
+              "wàiyǔ"
+            ],
+            "end": "。",
+            "es": "Basta con esforzarse para aprender bien un idioma."
+          },
+          "task": "Cámbiala a «solo si» (只有…才)",
+          "answers": [
+            [
+              "只有",
+              "努力",
+              "才",
+              "能",
+              "学",
+              "好",
+              "外语"
+            ],
+            [
+              "外语",
+              "只有",
+              "努力",
+              "才",
+              "能",
+              "学",
+              "好"
+            ],
+            [
+              "只有",
+              "努力",
+              "外语",
+              "才",
+              "能",
+              "学",
+              "好"
+            ]
+          ],
+          "traps": [
+            {
+              "piece": "就",
+              "pinyin": "jiù",
+              "why": "就 va con 只要; con 只有 la segunda parte lleva 才."
+            },
+            {
+              "piece": "只要",
+              "pinyin": "zhǐyào",
+              "why": "只要 dice «basta con que»; la tarea pide «solo si»: 只有."
+            }
+          ]
+        },
+        {
+          "id": "zhiyou-cai-banco-1",
+          "type": "banco",
+          "status": "draft",
+          "es": "Últimamente mi colega tiene algo de sobrepeso. El médico dice que solo con ejercicio frecuente va a mejorar su salud. Ahora va todos los días al parque a hacer ejercicio.",
+          "why": "只有 pone la única condición y 才 abre lo que pasa después. 有点儿 va antes del adjetivo: 有点儿胖.",
+          "sentences": [
+            {
+              "pieces": [
+                "我",
+                "的",
+                "同事",
+                "最近",
+                "有点儿",
+                "胖"
+              ],
+              "pinyin": [
+                "wǒ",
+                "de",
+                "tóngshì",
+                "zuìjìn",
+                "yǒudiǎnr",
+                "pàng"
+              ],
+              "end": "。",
+              "es": "Últimamente mi colega tiene algo de sobrepeso.",
+              "gap": 5
+            },
+            {
+              "pieces": [
+                "医生",
+                "说",
+                "，",
+                "只有",
+                "经常",
+                "运动",
+                "，",
+                "身体",
+                "才",
+                "会",
+                "好"
+              ],
+              "pinyin": [
+                "yīshēng",
+                "shuō",
+                ",",
+                "zhǐyǒu",
+                "jīngcháng",
+                "yùndòng",
+                ",",
+                "shēntǐ",
+                "cái",
+                "huì",
+                "hǎo"
+              ],
+              "end": "。",
+              "es": "El médico dice que solo con ejercicio frecuente va a mejorar su salud.",
+              "gap": 3
+            },
+            {
+              "pieces": [
+                "现在",
+                "他",
+                "每",
+                "天",
+                "都",
+                "去",
+                "公园",
+                "锻炼"
+              ],
+              "pinyin": [
+                "xiànzài",
+                "tā",
+                "měi",
+                "tiān",
+                "dōu",
+                "qù",
+                "gōngyuán",
+                "duànliàn"
+              ],
+              "end": "。",
+              "es": "Ahora va todos los días al parque a hacer ejercicio.",
+              "gap": 7
+            }
+          ],
+          "bank": [
+            {
+              "piece": "胖",
+              "pinyin": "pàng"
+            },
+            {
+              "piece": "只有",
+              "pinyin": "zhǐyǒu"
+            },
+            {
+              "piece": "锻炼",
+              "pinyin": "duànliàn"
+            },
+            {
+              "piece": "只要",
+              "pinyin": "zhǐyào",
+              "why": "只要 va con 就 y dice «basta con que»; aquí la segunda parte lleva 才."
+            },
+            {
+              "piece": "虽然",
+              "pinyin": "suīrán",
+              "why": "虽然 es «aunque» y va con 但是; aquí hay una condición con 才."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "weile",
+      "point": "目的复句“为了……，……”",
+      "title": "为了: para lograr algo",
+      "explanation": "为了 dice para qué se hace algo. Lo más común es poner primero la meta y después lo que se hace: 为了学汉语，他来中国了. No da la causa: para eso está 因为. Si la meta va al final, se dice 是为了. La segunda parte no lleva 所以.",
+      "items": [
+        {
+          "id": "weile-ordena-1",
+          "type": "ordena",
+          "status": "draft",
+          "pieces": [
+            "为了",
+            "买",
+            "房子",
+            "他们",
+            "一直",
+            "努力",
+            "工作"
+          ],
+          "pinyin": [
+            "wèile",
+            "mǎi",
+            "fángzi",
+            "tāmen",
+            "yìzhí",
+            "nǔlì",
+            "gōngzuò"
+          ],
+          "end": "。",
+          "es": "Para comprar una casa, siempre han trabajado duro.",
+          "why": "为了 + la meta (买房子); después, lo que hacen.",
+          "answers": [
+            [
+              "为了",
+              "买",
+              "房子",
+              "他们",
+              "一直",
+              "努力",
+              "工作"
+            ],
+            [
+              "他们",
+              "为了",
+              "买",
+              "房子",
+              "一直",
+              "努力",
+              "工作"
+            ],
+            [
+              "他们",
+              "一直",
+              "为了",
+              "买",
+              "房子",
+              "努力",
+              "工作"
+            ]
+          ],
+          "traps": [
+            {
+              "piece": "因为",
+              "pinyin": "yīnwèi",
+              "why": "因为 da la causa; aquí se dice la meta: 为了."
+            },
+            {
+              "piece": "但是",
+              "pinyin": "dànshì",
+              "why": "但是 opone dos ideas; aquí una es la meta de la otra."
+            }
+          ]
+        },
+        {
+          "id": "weile-ordena-2",
+          "type": "ordena",
+          "status": "draft",
+          "pieces": [
+            "为了",
+            "学习",
+            "汉语",
+            "她",
+            "来",
+            "中国",
+            "留学"
+          ],
+          "pinyin": [
+            "wèile",
+            "xuéxí",
+            "Hànyǔ",
+            "tā",
+            "lái",
+            "Zhōngguó",
+            "liúxué"
+          ],
+          "end": "。",
+          "es": "Para aprender chino, ella vino a estudiar a China.",
+          "why": "La meta va con 为了; lo que hizo va después.",
+          "answers": [
+            [
+              "为了",
+              "学习",
+              "汉语",
+              "她",
+              "来",
+              "中国",
+              "留学"
+            ],
+            [
+              "她",
+              "为了",
+              "学习",
+              "汉语",
+              "来",
+              "中国",
+              "留学"
+            ]
+          ],
+          "traps": [
+            {
+              "piece": "关于",
+              "pinyin": "guānyú",
+              "why": "关于 es «sobre»: presenta un tema, no una meta."
+            },
+            {
+              "piece": "如果",
+              "pinyin": "rúguǒ",
+              "why": "如果 pone una condición y va con 就; aquí hay una meta."
+            }
+          ]
+        },
+        {
+          "id": "weile-ordena-3",
+          "type": "ordena",
+          "status": "draft",
+          "pieces": [
+            "为了",
+            "照顾",
+            "孩子",
+            "爸爸",
+            "离开",
+            "了",
+            "公司"
+          ],
+          "pinyin": [
+            "wèile",
+            "zhàogù",
+            "háizi",
+            "bàba",
+            "líkāi",
+            "le",
+            "gōngsī"
+          ],
+          "end": "。",
+          "es": "Para cuidar a los niños, papá dejó la empresa.",
+          "why": "为了 + 照顾孩子 es la meta; 离开了公司, lo que hizo.",
+          "answers": [
+            [
+              "为了",
+              "照顾",
+              "孩子",
+              "爸爸",
+              "离开",
+              "了",
+              "公司"
+            ],
+            [
+              "爸爸",
+              "为了",
+              "照顾",
+              "孩子",
+              "离开",
+              "了",
+              "公司"
+            ]
+          ],
+          "traps": [
+            {
+              "piece": "除了",
+              "pinyin": "chúle",
+              "why": "除了 deja algo aparte («además de», «excepto»); aquí hay una meta."
+            },
+            {
+              "piece": "被",
+              "pinyin": "bèi",
+              "why": "被 presenta a quien hace la acción que otro recibe; aquí papá decide irse."
+            }
+          ]
+        },
+        {
+          "id": "weile-elige-1",
+          "type": "elige",
+          "status": "draft",
+          "pieces": [
+            "为了",
+            "不",
+            "迟到",
+            "，",
+            "他",
+            "六",
+            "点",
+            "就",
+            "出门",
+            "了"
+          ],
+          "pinyin": [
+            "wèile",
+            "bù",
+            "chídào",
+            ",",
+            "tā",
+            "liù",
+            "diǎn",
+            "jiù",
+            "chūmén",
+            "le"
+          ],
+          "end": "。",
+          "es": "Para no llegar tarde, salió a las seis.",
+          "why": "No llegar tarde es la meta: va con 为了.",
+          "gap": 0,
+          "wrong": {
+            "piece": "因为",
+            "pinyin": "yīnwèi",
+            "why": "因为 da una causa que ya existe; no llegar tarde es lo que busca: 为了."
+          }
+        },
+        {
+          "id": "weile-elige-2",
+          "type": "elige",
+          "status": "draft",
+          "pieces": [
+            "他",
+            "这么",
+            "努力",
+            "，",
+            "都",
+            "是",
+            "为了",
+            "家人"
+          ],
+          "pinyin": [
+            "tā",
+            "zhème",
+            "nǔlì",
+            ",",
+            "dōu",
+            "shì",
+            "wèile",
+            "jiārén"
+          ],
+          "end": "。",
+          "es": "Se esfuerza tanto, y todo es por su familia.",
+          "why": "是为了 + por quién o para qué se hace.",
+          "gap": 6,
+          "wrong": {
+            "piece": "为什么",
+            "pinyin": "wèi shénme",
+            "why": "为什么 pregunta la causa; aquí se afirma por quién lo hace: 为了."
+          }
+        },
+        {
+          "id": "weile-al-reves-1",
+          "type": "al-reves",
+          "status": "draft",
+          "pieces": [
+            "为了",
+            "身体",
+            "健康",
+            "，",
+            "他",
+            "不",
+            "喝",
+            "酒",
+            "了"
+          ],
+          "pinyin": [
+            "wèile",
+            "shēntǐ",
+            "jiànkāng",
+            ",",
+            "tā",
+            "bù",
+            "hē",
+            "jiǔ",
+            "le"
+          ],
+          "end": "。",
+          "es": "Para cuidar su salud, dejó de tomar alcohol.",
+          "why": "为了 + la meta (身体健康); 不…了: dejó de hacerlo.",
+          "options": [
+            {
+              "es": "Para cuidar su salud, dejó de tomar alcohol.",
+              "ok": true
+            },
+            {
+              "es": "Como está enfermo, ya no puede tomar alcohol.",
+              "why": "Eso es una causa (因为). 为了 dice la meta: estar sano."
+            },
+            {
+              "es": "Para cuidar su salud, toma un poco de alcohol.",
+              "why": "不喝酒了 dice que ya no toma."
+            }
+          ]
+        },
+        {
+          "id": "weile-al-reves-2",
+          "type": "al-reves",
+          "status": "draft",
+          "pieces": [
+            "为了",
+            "帮",
+            "我",
+            "，",
+            "姐姐",
+            "没",
+            "去",
+            "吃",
+            "午饭"
+          ],
+          "pinyin": [
+            "wèile",
+            "bāng",
+            "wǒ",
+            ",",
+            "jiějie",
+            "méi",
+            "qù",
+            "chī",
+            "wǔfàn"
+          ],
+          "end": "。",
+          "es": "Para ayudarme, mi hermana mayor no fue a almorzar.",
+          "why": "La meta es 帮我; por eso no fue a almorzar.",
+          "options": [
+            {
+              "es": "Para ayudarme, mi hermana mayor no fue a almorzar.",
+              "ok": true
+            },
+            {
+              "es": "Para ir a almorzar, mi hermana mayor no me ayudó.",
+              "why": "Es al revés: lo que va con 为了 es la meta, y aquí es 帮我."
+            },
+            {
+              "es": "Mi hermana mayor me ayudó a preparar el almuerzo.",
+              "why": "没去吃午饭 dice que no fue a almorzar; no habla de prepararlo."
+            }
+          ]
+        },
+        {
+          "id": "weile-traza-1",
+          "type": "traza",
+          "status": "draft",
+          "pieces": [
+            "为了",
+            "爬",
+            "山",
+            "，",
+            "我们",
+            "五",
+            "点",
+            "就",
+            "起床",
+            "了"
+          ],
+          "pinyin": [
+            "wèile",
+            "pá",
+            "shān",
+            ",",
+            "wǒmen",
+            "wǔ",
+            "diǎn",
+            "jiù",
+            "qǐchuáng",
+            "le"
+          ],
+          "end": "。",
+          "es": "Para subir la montaña, nos levantamos a las cinco.",
+          "why": "为了 abre la meta; después va lo que hicieron.",
+          "gap": 0,
+          "hint": "«para»: presenta la meta"
+        },
+        {
+          "id": "weile-error-1",
+          "type": "error",
+          "status": "draft",
+          "pieces": [
+            "为了",
+            "准备",
+            "考试",
+            "她",
+            "没",
+            "去",
+            "晚会"
+          ],
+          "pinyin": [
+            "wèile",
+            "zhǔnbèi",
+            "kǎoshì",
+            "tā",
+            "méi",
+            "qù",
+            "wǎnhuì"
+          ],
+          "end": "。",
+          "es": "Para preparar el examen, no fue a la fiesta.",
+          "why": "Después de la meta va directo lo que se hace.",
+          "error": {
+            "kind": "extra",
+            "index": 3,
+            "piece": "所以",
+            "pinyin": "suǒyǐ",
+            "why": "所以 va con 因为 y da un resultado; con 为了 sobra."
+          }
+        },
+        {
+          "id": "weile-error-2",
+          "type": "error",
+          "status": "draft",
+          "pieces": [
+            "为了",
+            "安全",
+            "请",
+            "大家",
+            "不要",
+            "在",
+            "路口",
+            "玩"
+          ],
+          "pinyin": [
+            "wèile",
+            "ānquán",
+            "qǐng",
+            "dàjiā",
+            "bú yào",
+            "zài",
+            "lùkǒu",
+            "wán"
+          ],
+          "end": "。",
+          "es": "Por seguridad, por favor no jueguen en el cruce.",
+          "why": "为了 + la meta: la seguridad.",
+          "error": {
+            "kind": "swap",
+            "index": 0,
+            "piece": "除了",
+            "pinyin": "chúle",
+            "why": "除了 es «además de» o «excepto»; la seguridad es la meta: 为了."
+          }
+        },
+        {
+          "id": "weile-transforma-1",
+          "type": "transforma",
+          "status": "draft",
+          "pieces": [
+            "为了",
+            "学",
+            "汉语",
+            "我",
+            "常常",
+            "看",
+            "中国",
+            "电影"
+          ],
+          "pinyin": [
+            "wèile",
+            "xué",
+            "Hànyǔ",
+            "wǒ",
+            "chángcháng",
+            "kàn",
+            "Zhōngguó",
+            "diànyǐng"
+          ],
+          "end": "。",
+          "es": "Para aprender chino, veo seguido películas chinas.",
+          "why": "为了 convierte lo que quieres en la meta; ya no hacen falta 想 ni 所以.",
+          "from": {
+            "pieces": [
+              "我",
+              "想",
+              "学",
+              "汉语",
+              "，",
+              "所以",
+              "我",
+              "常常",
+              "看",
+              "中国",
+              "电影"
+            ],
+            "pinyin": [
+              "wǒ",
+              "xiǎng",
+              "xué",
+              "Hànyǔ",
+              ",",
+              "suǒyǐ",
+              "wǒ",
+              "chángcháng",
+              "kàn",
+              "Zhōngguó",
+              "diànyǐng"
+            ],
+            "end": "。",
+            "es": "Quiero aprender chino, así que veo seguido películas chinas."
+          },
+          "task": "Dila con 为了",
+          "answers": [
+            [
+              "为了",
+              "学",
+              "汉语",
+              "我",
+              "常常",
+              "看",
+              "中国",
+              "电影"
+            ],
+            [
+              "我",
+              "为了",
+              "学",
+              "汉语",
+              "常常",
+              "看",
+              "中国",
+              "电影"
+            ],
+            [
+              "我",
+              "常常",
+              "为了",
+              "学",
+              "汉语",
+              "看",
+              "中国",
+              "电影"
+            ]
+          ],
+          "traps": [
+            {
+              "piece": "想",
+              "pinyin": "xiǎng",
+              "why": "Con 为了 la meta va directa: 为了学汉语, sin 想."
+            },
+            {
+              "piece": "所以",
+              "pinyin": "suǒyǐ",
+              "why": "所以 va con 因为; con 为了 sobra."
+            }
+          ]
+        },
+        {
+          "id": "weile-banco-1",
+          "type": "banco",
+          "status": "draft",
+          "es": "Mi hermano menor va a participar en una competencia el mes que viene. Para correr más rápido, practica todas las mañanas. Todos creemos que puede quedar en primer lugar.",
+          "why": "为了 pone la meta (跑得更快); después va lo que hace para lograrla.",
+          "sentences": [
+            {
+              "pieces": [
+                "弟弟",
+                "下",
+                "个",
+                "月",
+                "要",
+                "参加",
+                "比赛"
+              ],
+              "pinyin": [
+                "dìdi",
+                "xià",
+                "gè",
+                "yuè",
+                "yào",
+                "cānjiā",
+                "bǐsài"
+              ],
+              "end": "。",
+              "es": "Mi hermano menor va a participar en una competencia el mes que viene.",
+              "gap": 6
+            },
+            {
+              "pieces": [
+                "为了",
+                "跑",
+                "得",
+                "更",
+                "快",
+                "，",
+                "他",
+                "每",
+                "天",
+                "早上",
+                "都",
+                "练习"
+              ],
+              "pinyin": [
+                "wèile",
+                "pǎo",
+                "de",
+                "gèng",
+                "kuài",
+                ",",
+                "tā",
+                "měi",
+                "tiān",
+                "zǎoshang",
+                "dōu",
+                "liànxí"
+              ],
+              "end": "。",
+              "es": "Para correr más rápido, practica todas las mañanas.",
+              "gap": 0
+            },
+            {
+              "pieces": [
+                "我们",
+                "都",
+                "相信",
+                "他",
+                "能",
+                "得",
+                "第",
+                "一"
+              ],
+              "pinyin": [
+                "wǒmen",
+                "dōu",
+                "xiāngxìn",
+                "tā",
+                "néng",
+                "dé",
+                "dì",
+                "yī"
+              ],
+              "end": "。",
+              "es": "Todos creemos que puede quedar en primer lugar.",
+              "gap": 2
+            }
+          ],
+          "bank": [
+            {
+              "piece": "比赛",
+              "pinyin": "bǐsài"
+            },
+            {
+              "piece": "为了",
+              "pinyin": "wèile"
+            },
+            {
+              "piece": "相信",
+              "pinyin": "xiāngxìn"
+            },
+            {
+              "piece": "因为",
+              "pinyin": "yīnwèi",
+              "why": "因为 da la causa; correr más rápido es la meta: 为了."
+            },
+            {
+              "piece": "关于",
+              "pinyin": "guānyú",
+              "why": "关于 es «sobre»: presenta un tema, no una meta."
+            }
+          ]
+        }
+      ]
+    },
+    {
       "id": "yibian",
       "point": "并列复句“一边……一边……”",
       "title": "一边…一边: dos cosas a la vez",
@@ -8978,6 +11481,562 @@
               "piece": "又",
               "pinyin": "yòu",
               "why": "又 se repite con cualidades (又…又…); no cabe en ningún hueco."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "zhe-accion",
+      "point": "连动句2（动词1＋着＋动词2）",
+      "title": "Verbo + 着 + verbo: hacer algo estando así",
+      "explanation": "El primer verbo con 着 dice cómo está la persona, y el segundo, qué hace: 他站着吃饭, «come de pie». 着 va pegado al primer verbo, no al segundo. Si son dos acciones de igual peso, se usa 一边…一边.",
+      "items": [
+        {
+          "id": "zhe-accion-ordena-1",
+          "type": "ordena",
+          "status": "draft",
+          "pieces": [
+            "爷爷",
+            "常常",
+            "坐",
+            "着",
+            "看",
+            "报纸"
+          ],
+          "pinyin": [
+            "yéye",
+            "chángcháng",
+            "zuò",
+            "zhe",
+            "kàn",
+            "bàozhǐ"
+          ],
+          "end": "。",
+          "es": "El abuelo suele leer el periódico sentado.",
+          "why": "坐着 dice cómo está; 看报纸, qué hace.",
+          "answers": [
+            [
+              "爷爷",
+              "常常",
+              "坐",
+              "着",
+              "看",
+              "报纸"
+            ]
+          ],
+          "traps": [
+            {
+              "piece": "了",
+              "pinyin": "le",
+              "why": "了 da la acción por hecha; aquí el estado sigue mientras hace lo otro: 着."
+            },
+            {
+              "piece": "在",
+              "pinyin": "zài",
+              "why": "坐在 pide un lugar (坐在沙发上); antes de otro verbo va 坐着."
+            }
+          ]
+        },
+        {
+          "id": "zhe-accion-ordena-2",
+          "type": "ordena",
+          "status": "draft",
+          "pieces": [
+            "她",
+            "拿",
+            "着",
+            "礼物",
+            "走",
+            "进",
+            "教室"
+          ],
+          "pinyin": [
+            "tā",
+            "ná",
+            "zhe",
+            "lǐwù",
+            "zǒu",
+            "jìn",
+            "jiàoshì"
+          ],
+          "end": "。",
+          "es": "Entró al salón con un regalo en la mano.",
+          "why": "拿着礼物 dice cómo iba; 走进教室, qué hizo.",
+          "answers": [
+            [
+              "她",
+              "拿",
+              "着",
+              "礼物",
+              "走",
+              "进",
+              "教室"
+            ]
+          ],
+          "traps": [
+            {
+              "piece": "往",
+              "pinyin": "wǎng",
+              "why": "往 va antes del lugar (往教室走); con 走进 el lugar va detrás y 往 sobra."
+            },
+            {
+              "piece": "得",
+              "pinyin": "de",
+              "why": "得 abre cómo sale una acción (跑得快); aquí va 着, que dice en qué estado está."
+            }
+          ]
+        },
+        {
+          "id": "zhe-accion-ordena-3",
+          "type": "ordena",
+          "status": "draft",
+          "pieces": [
+            "孩子",
+            "哭",
+            "着",
+            "说",
+            "他",
+            "不",
+            "想",
+            "上学"
+          ],
+          "pinyin": [
+            "háizi",
+            "kū",
+            "zhe",
+            "shuō",
+            "tā",
+            "bù",
+            "xiǎng",
+            "shàngxué"
+          ],
+          "end": "。",
+          "es": "El niño dijo llorando que no quería ir a la escuela.",
+          "why": "哭着 acompaña a 说: lo dijo llorando.",
+          "answers": [
+            [
+              "孩子",
+              "哭",
+              "着",
+              "说",
+              "他",
+              "不",
+              "想",
+              "上学"
+            ]
+          ],
+          "traps": [
+            {
+              "piece": "得",
+              "pinyin": "de",
+              "why": "得 abre cómo sale una acción (跑得快); aquí va 着, que dice en qué estado está."
+            },
+            {
+              "piece": "过",
+              "pinyin": "guo",
+              "why": "过 cuenta una experiencia ya pasada; aquí el estado sigue: 着."
+            }
+          ]
+        },
+        {
+          "id": "zhe-accion-elige-1",
+          "type": "elige",
+          "status": "draft",
+          "pieces": [
+            "天气",
+            "很",
+            "热",
+            "，",
+            "他",
+            "开",
+            "着",
+            "空调",
+            "睡觉"
+          ],
+          "pinyin": [
+            "tiānqì",
+            "hěn",
+            "rè",
+            ",",
+            "tā",
+            "kāi",
+            "zhe",
+            "kōngtiáo",
+            "shuìjiào"
+          ],
+          "end": "。",
+          "es": "Hace mucho calor; duerme con el aire acondicionado encendido.",
+          "why": "开着: el aire sigue encendido mientras duerme.",
+          "gap": 6,
+          "wrong": {
+            "piece": "过",
+            "pinyin": "guo",
+            "why": "过 cuenta una experiencia ya pasada; aquí el estado sigue: 着."
+          }
+        },
+        {
+          "id": "zhe-accion-elige-2",
+          "type": "elige",
+          "status": "draft",
+          "pieces": [
+            "别",
+            "站",
+            "着",
+            "喝",
+            "水",
+            "，",
+            "坐",
+            "下",
+            "吧"
+          ],
+          "pinyin": [
+            "bié",
+            "zhàn",
+            "zhe",
+            "hē",
+            "shuǐ",
+            ",",
+            "zuò",
+            "xià",
+            "ba"
+          ],
+          "end": "。",
+          "es": "No tomes agua de pie; siéntate.",
+          "why": "站着 dice en qué postura se toma el agua.",
+          "gap": 2,
+          "wrong": {
+            "piece": "了",
+            "pinyin": "le",
+            "why": "了 da la acción por hecha; aquí el estado sigue mientras hace lo otro: 着."
+          }
+        },
+        {
+          "id": "zhe-accion-al-reves-1",
+          "type": "al-reves",
+          "status": "draft",
+          "pieces": [
+            "她",
+            "笑",
+            "着",
+            "回答",
+            "了",
+            "我",
+            "的",
+            "问题"
+          ],
+          "pinyin": [
+            "tā",
+            "xiào",
+            "zhe",
+            "huídá",
+            "le",
+            "wǒ",
+            "de",
+            "wèntí"
+          ],
+          "end": "。",
+          "es": "Respondió mi pregunta sonriendo.",
+          "why": "笑着 acompaña a 回答: lo hizo sonriendo.",
+          "options": [
+            {
+              "es": "Respondió mi pregunta sonriendo.",
+              "ok": true
+            },
+            {
+              "es": "Se rio de mi pregunta.",
+              "why": "笑着 solo dice cómo; lo que hace es 回答, responder."
+            },
+            {
+              "es": "Respondió mi pregunta y después se rio.",
+              "why": "着 dice que sonríe mientras responde, no después."
+            }
+          ]
+        },
+        {
+          "id": "zhe-accion-al-reves-2",
+          "type": "al-reves",
+          "status": "draft",
+          "pieces": [
+            "我们",
+            "听",
+            "着",
+            "音乐",
+            "做",
+            "作业"
+          ],
+          "pinyin": [
+            "wǒmen",
+            "tīng",
+            "zhe",
+            "yīnyuè",
+            "zuò",
+            "zuòyè"
+          ],
+          "end": "。",
+          "es": "Hacemos la tarea escuchando música.",
+          "why": "听着音乐 acompaña a 做作业.",
+          "options": [
+            {
+              "es": "Hacemos la tarea escuchando música.",
+              "ok": true
+            },
+            {
+              "es": "Escuchamos música después de hacer la tarea.",
+              "why": "着 dice que pasa al mismo tiempo, no después."
+            },
+            {
+              "es": "Hacemos la tarea de música.",
+              "why": "音乐 va con 听着: la escuchan mientras hacen la tarea."
+            }
+          ]
+        },
+        {
+          "id": "zhe-accion-traza-1",
+          "type": "traza",
+          "status": "draft",
+          "pieces": [
+            "他",
+            "带",
+            "着",
+            "孩子",
+            "去",
+            "医院",
+            "了"
+          ],
+          "pinyin": [
+            "tā",
+            "dài",
+            "zhe",
+            "háizi",
+            "qù",
+            "yīyuàn",
+            "le"
+          ],
+          "end": "。",
+          "es": "Se fue al hospital con su hijo.",
+          "why": "带着孩子 dice con quién iba; 去医院, qué hizo.",
+          "gap": 2,
+          "hint": "va pegado al primer verbo: dice cómo está mientras hace lo otro"
+        },
+        {
+          "id": "zhe-accion-error-1",
+          "type": "error",
+          "status": "draft",
+          "pieces": [
+            "那",
+            "个",
+            "老师",
+            "总是",
+            "站",
+            "着",
+            "上课"
+          ],
+          "pinyin": [
+            "nà",
+            "gè",
+            "lǎoshī",
+            "zǒngshì",
+            "zhàn",
+            "zhe",
+            "shàngkè"
+          ],
+          "end": "。",
+          "es": "Ese maestro siempre da clase de pie.",
+          "why": "站着 dice la postura; 上课, qué hace.",
+          "error": {
+            "kind": "swap",
+            "index": 5,
+            "piece": "了",
+            "pinyin": "le",
+            "why": "了 da la acción por hecha; aquí el estado sigue mientras hace lo otro: 着."
+          }
+        },
+        {
+          "id": "zhe-accion-error-2",
+          "type": "error",
+          "status": "draft",
+          "pieces": [
+            "妹妹",
+            "看",
+            "着",
+            "手机",
+            "走路"
+          ],
+          "pinyin": [
+            "mèimei",
+            "kàn",
+            "zhe",
+            "shǒujī",
+            "zǒulù"
+          ],
+          "end": "。",
+          "es": "Mi hermana menor camina mirando el celular.",
+          "why": "看着手机 acompaña a 走路.",
+          "error": {
+            "kind": "swap",
+            "index": 2,
+            "piece": "得",
+            "pinyin": "de",
+            "why": "得 abre cómo sale una acción (跑得快); aquí va 着, que dice en qué estado está."
+          }
+        },
+        {
+          "id": "zhe-accion-transforma-1",
+          "type": "transforma",
+          "status": "draft",
+          "pieces": [
+            "奶奶",
+            "笑",
+            "着",
+            "说话"
+          ],
+          "pinyin": [
+            "nǎinai",
+            "xiào",
+            "zhe",
+            "shuōhuà"
+          ],
+          "end": "。",
+          "es": "La abuela habla sonriendo.",
+          "why": "笑着 pasa a ser la manera, y 说话, lo principal.",
+          "from": {
+            "pieces": [
+              "奶奶",
+              "一边",
+              "笑",
+              "一边",
+              "说话"
+            ],
+            "pinyin": [
+              "nǎinai",
+              "yìbiān",
+              "xiào",
+              "yìbiān",
+              "shuōhuà"
+            ],
+            "end": "。",
+            "es": "La abuela sonríe y habla a la vez."
+          },
+          "task": "Dila con 着: habla sonriendo",
+          "answers": [
+            [
+              "奶奶",
+              "笑",
+              "着",
+              "说话"
+            ]
+          ],
+          "traps": [
+            {
+              "piece": "一边",
+              "pinyin": "yìbiān",
+              "why": "Con 着 ya no hace falta 一边."
+            },
+            {
+              "piece": "得",
+              "pinyin": "de",
+              "why": "得 abre cómo sale una acción (跑得快); aquí va 着, que dice en qué estado está."
+            }
+          ]
+        },
+        {
+          "id": "zhe-accion-banco-1",
+          "type": "banco",
+          "status": "draft",
+          "es": "La abuela espera el autobús en la parada. Conversa de pie con una vecina. Llega el autobús y ella se despide sonriendo.",
+          "why": "站着 y 笑着 dicen cómo está ella mientras hace lo otro.",
+          "sentences": [
+            {
+              "pieces": [
+                "奶奶",
+                "在",
+                "车站",
+                "等",
+                "车"
+              ],
+              "pinyin": [
+                "nǎinai",
+                "zài",
+                "chēzhàn",
+                "děng",
+                "chē"
+              ],
+              "end": "。",
+              "es": "La abuela espera el autobús en la parada.",
+              "gap": 3
+            },
+            {
+              "pieces": [
+                "她",
+                "站",
+                "着",
+                "跟",
+                "邻居",
+                "聊天儿"
+              ],
+              "pinyin": [
+                "tā",
+                "zhàn",
+                "zhe",
+                "gēn",
+                "línjū",
+                "liáotiānr"
+              ],
+              "end": "。",
+              "es": "Conversa de pie con una vecina.",
+              "gap": 2
+            },
+            {
+              "pieces": [
+                "车",
+                "来",
+                "了",
+                "，",
+                "她",
+                "笑",
+                "着",
+                "说",
+                "再见"
+              ],
+              "pinyin": [
+                "chē",
+                "lái",
+                "le",
+                ",",
+                "tā",
+                "xiào",
+                "zhe",
+                "shuō",
+                "zàijiàn"
+              ],
+              "end": "。",
+              "es": "Llega el autobús y ella se despide sonriendo.",
+              "gap": 8
+            }
+          ],
+          "bank": [
+            {
+              "piece": "等",
+              "pinyin": "děng"
+            },
+            {
+              "piece": "着",
+              "pinyin": "zhe"
+            },
+            {
+              "piece": "再见",
+              "pinyin": "zàijiàn"
+            },
+            {
+              "piece": "过",
+              "pinyin": "guo",
+              "why": "过 cuenta una experiencia ya pasada; aquí el estado sigue: 着."
+            },
+            {
+              "piece": "得",
+              "pinyin": "de",
+              "why": "得 abre cómo sale una acción (跑得快); aquí va 着, que dice en qué estado está."
             }
           ]
         }
@@ -14321,6 +17380,641 @@
               "piece": "但是",
               "pinyin": "dànshì",
               "why": "但是 es «pero»; no une dos opciones."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dui-laishuo",
+      "point": "固定格式“对……来说”“看起来”“看上去”",
+      "title": "对…来说 y 看起来: para quién, y qué parece",
+      "explanation": "对 + persona + 来说 dice para quién vale lo que sigue: 对我来说，汉语不难. 看起来 (o 看上去) dice cómo se ve algo o qué parece: 他看起来很累. Para «creo que…» se usa 我觉得.",
+      "items": [
+        {
+          "id": "dui-laishuo-ordena-1",
+          "type": "ordena",
+          "status": "draft",
+          "pieces": [
+            "对",
+            "我",
+            "来",
+            "说",
+            "汉字",
+            "太",
+            "难",
+            "了"
+          ],
+          "pinyin": [
+            "duì",
+            "wǒ",
+            "lái",
+            "shuō",
+            "Hànzì",
+            "tài",
+            "nán",
+            "le"
+          ],
+          "end": "。",
+          "es": "Para mí, los caracteres son demasiado difíciles.",
+          "why": "对 + 我 + 来说 dice para quién vale.",
+          "answers": [
+            [
+              "对",
+              "我",
+              "来",
+              "说",
+              "汉字",
+              "太",
+              "难",
+              "了"
+            ],
+            [
+              "汉字",
+              "对",
+              "我",
+              "来",
+              "说",
+              "太",
+              "难",
+              "了"
+            ]
+          ],
+          "traps": [
+            {
+              "piece": "给",
+              "pinyin": "gěi",
+              "why": "给 va con quien recibe algo; para «según quién» se dice 对…来说."
+            },
+            {
+              "piece": "跟",
+              "pinyin": "gēn",
+              "why": "跟 es «con»; «para mí» se dice 对我来说."
+            }
+          ]
+        },
+        {
+          "id": "dui-laishuo-ordena-2",
+          "type": "ordena",
+          "status": "draft",
+          "pieces": [
+            "你",
+            "的",
+            "新",
+            "房间",
+            "看",
+            "起来",
+            "很",
+            "舒服"
+          ],
+          "pinyin": [
+            "nǐ",
+            "de",
+            "xīn",
+            "fángjiān",
+            "kàn",
+            "qǐlái",
+            "hěn",
+            "shūfu"
+          ],
+          "end": "。",
+          "es": "Tu cuarto nuevo se ve muy cómodo.",
+          "why": "看起来 va antes de cómo se ve: 很舒服.",
+          "answers": [
+            [
+              "你",
+              "的",
+              "新",
+              "房间",
+              "看",
+              "起来",
+              "很",
+              "舒服"
+            ],
+            [
+              "看",
+              "起来",
+              "你",
+              "的",
+              "新",
+              "房间",
+              "很",
+              "舒服"
+            ]
+          ],
+          "traps": [
+            {
+              "piece": "看见",
+              "pinyin": "kànjiàn",
+              "why": "看见 es «ver» algo; cómo se ve se dice con 看起来."
+            },
+            {
+              "piece": "下去",
+              "pinyin": "xiàqù",
+              "why": "看下去 es «seguir mirando»; para «se ve» va 看起来."
+            }
+          ]
+        },
+        {
+          "id": "dui-laishuo-ordena-3",
+          "type": "ordena",
+          "status": "draft",
+          "pieces": [
+            "那",
+            "个",
+            "女生",
+            "看",
+            "上去",
+            "不",
+            "太",
+            "高兴"
+          ],
+          "pinyin": [
+            "nà",
+            "gè",
+            "nǚshēng",
+            "kàn",
+            "shàngqù",
+            "bú",
+            "tài",
+            "gāoxìng"
+          ],
+          "end": "。",
+          "es": "Esa chica no se ve muy contenta.",
+          "why": "看上去 dice lo mismo que 看起来: lo que parece a la vista.",
+          "answers": [
+            [
+              "那",
+              "个",
+              "女生",
+              "看",
+              "上去",
+              "不",
+              "太",
+              "高兴"
+            ],
+            [
+              "看",
+              "上去",
+              "那",
+              "个",
+              "女生",
+              "不",
+              "太",
+              "高兴"
+            ]
+          ],
+          "traps": [
+            {
+              "piece": "听",
+              "pinyin": "tīng",
+              "why": "听上去 es «suena»; aquí se dice cómo se ve: 看上去."
+            },
+            {
+              "piece": "对",
+              "pinyin": "duì",
+              "why": "对 va con 来说, y aquí no se dice para quién."
+            }
+          ]
+        },
+        {
+          "id": "dui-laishuo-elige-1",
+          "type": "elige",
+          "status": "draft",
+          "pieces": [
+            "对",
+            "老人",
+            "来",
+            "说",
+            "，",
+            "这",
+            "条",
+            "路",
+            "不",
+            "太",
+            "安全"
+          ],
+          "pinyin": [
+            "duì",
+            "lǎorén",
+            "lái",
+            "shuō",
+            ",",
+            "zhè",
+            "tiáo",
+            "lù",
+            "bú",
+            "tài",
+            "ānquán"
+          ],
+          "end": "。",
+          "es": "Para las personas mayores, este camino no es muy seguro.",
+          "why": "来说 cierra lo que abre 对.",
+          "gap": 0,
+          "wrong": {
+            "piece": "给",
+            "pinyin": "gěi",
+            "why": "给 va con quien recibe algo; para «según quién» se dice 对…来说."
+          }
+        },
+        {
+          "id": "dui-laishuo-elige-2",
+          "type": "elige",
+          "status": "draft",
+          "pieces": [
+            "这",
+            "个",
+            "蛋糕",
+            "看",
+            "起来",
+            "很",
+            "好吃"
+          ],
+          "pinyin": [
+            "zhè",
+            "gè",
+            "dàngāo",
+            "kàn",
+            "qǐlái",
+            "hěn",
+            "hǎochī"
+          ],
+          "end": "。",
+          "es": "Este pastel se ve muy rico.",
+          "why": "看起来 dice cómo se ve, sin haberlo probado.",
+          "gap": 4,
+          "wrong": {
+            "piece": "下去",
+            "pinyin": "xiàqù",
+            "why": "看下去 es «seguir mirando»; para decir cómo se ve va 看起来."
+          }
+        },
+        {
+          "id": "dui-laishuo-al-reves-1",
+          "type": "al-reves",
+          "status": "draft",
+          "pieces": [
+            "对",
+            "他",
+            "来",
+            "说",
+            "，",
+            "工作",
+            "比",
+            "休息",
+            "重要"
+          ],
+          "pinyin": [
+            "duì",
+            "tā",
+            "lái",
+            "shuō",
+            ",",
+            "gōngzuò",
+            "bǐ",
+            "xiūxi",
+            "zhòngyào"
+          ],
+          "end": "。",
+          "es": "Para él, el trabajo es más importante que el descanso.",
+          "why": "对他来说: para él, según lo que él vive.",
+          "options": [
+            {
+              "es": "Para él, el trabajo es más importante que el descanso.",
+              "ok": true
+            },
+            {
+              "es": "Él dice que el descanso no es importante.",
+              "why": "来说 aquí no es «decir», y 比 solo compara: no niega que descansar importe."
+            },
+            {
+              "es": "Para él, el descanso es más importante que el trabajo.",
+              "why": "Es al revés: antes de 比 va lo que gana, 工作."
+            }
+          ]
+        },
+        {
+          "id": "dui-laishuo-al-reves-2",
+          "type": "al-reves",
+          "status": "draft",
+          "pieces": [
+            "看",
+            "起来",
+            "要",
+            "下雨",
+            "了"
+          ],
+          "pinyin": [
+            "kàn",
+            "qǐlái",
+            "yào",
+            "xià yǔ",
+            "le"
+          ],
+          "end": "。",
+          "es": "Parece que va a llover.",
+          "why": "看起来 da una impresión; 要…了 dice que está por pasar.",
+          "options": [
+            {
+              "es": "Parece que va a llover.",
+              "ok": true
+            },
+            {
+              "es": "Ya empezó a llover.",
+              "why": "要…了 dice que está por pasar; todavía no llueve."
+            },
+            {
+              "es": "Me levanté para ver la lluvia.",
+              "why": "看 y 起来 juntos no son «mirar» y «levantarse»: dicen «parece»."
+            }
+          ]
+        },
+        {
+          "id": "dui-laishuo-traza-1",
+          "type": "traza",
+          "status": "draft",
+          "pieces": [
+            "对",
+            "学生",
+            "来",
+            "说",
+            "，",
+            "这",
+            "本",
+            "词典",
+            "很",
+            "有用"
+          ],
+          "pinyin": [
+            "duì",
+            "xuésheng",
+            "lái",
+            "shuō",
+            ",",
+            "zhè",
+            "běn",
+            "cídiǎn",
+            "hěn",
+            "yǒuyòng"
+          ],
+          "end": "。",
+          "es": "Para los estudiantes, este diccionario es muy útil.",
+          "why": "对 abre y 来说 cierra: para quién vale.",
+          "gap": 0,
+          "hint": "abre «para alguien», junto con 来说"
+        },
+        {
+          "id": "dui-laishuo-error-1",
+          "type": "error",
+          "status": "draft",
+          "pieces": [
+            "对",
+            "孩子",
+            "来",
+            "说",
+            "睡觉",
+            "非常",
+            "重要"
+          ],
+          "pinyin": [
+            "duì",
+            "háizi",
+            "lái",
+            "shuō",
+            "shuìjiào",
+            "fēicháng",
+            "zhòngyào"
+          ],
+          "end": "。",
+          "es": "Para los niños, dormir es muy importante.",
+          "why": "对 + 孩子 + 来说: para quién vale.",
+          "error": {
+            "kind": "swap",
+            "index": 0,
+            "piece": "给",
+            "pinyin": "gěi",
+            "why": "给 va con quien recibe algo; para «según quién» se dice 对…来说."
+          }
+        },
+        {
+          "id": "dui-laishuo-error-2",
+          "type": "error",
+          "status": "draft",
+          "pieces": [
+            "他",
+            "今天",
+            "看",
+            "起来",
+            "有点儿",
+            "累"
+          ],
+          "pinyin": [
+            "tā",
+            "jīntiān",
+            "kàn",
+            "qǐlái",
+            "yǒudiǎnr",
+            "lèi"
+          ],
+          "end": "。",
+          "es": "Hoy él se ve un poco cansado.",
+          "why": "看起来 + cómo se ve.",
+          "error": {
+            "kind": "swap",
+            "index": 3,
+            "piece": "出来",
+            "pinyin": "chūlái",
+            "why": "看出来 es «darse cuenta»; para «se ve…» va 看起来."
+          }
+        },
+        {
+          "id": "dui-laishuo-transforma-1",
+          "type": "transforma",
+          "status": "draft",
+          "pieces": [
+            "对",
+            "我",
+            "来",
+            "说",
+            "这个",
+            "题",
+            "很",
+            "简单"
+          ],
+          "pinyin": [
+            "duì",
+            "wǒ",
+            "lái",
+            "shuō",
+            "zhège",
+            "tí",
+            "hěn",
+            "jiǎndān"
+          ],
+          "end": "。",
+          "es": "Para mí, esta pregunta es muy sencilla.",
+          "why": "对我来说 ocupa el lugar de 我觉得 y dice para quién es sencilla.",
+          "from": {
+            "pieces": [
+              "我",
+              "觉得",
+              "这个",
+              "题",
+              "很",
+              "简单"
+            ],
+            "pinyin": [
+              "wǒ",
+              "juéde",
+              "zhège",
+              "tí",
+              "hěn",
+              "jiǎndān"
+            ],
+            "end": "。",
+            "es": "Creo que esta pregunta es muy sencilla."
+          },
+          "task": "Dila con 对…来说",
+          "answers": [
+            [
+              "对",
+              "我",
+              "来",
+              "说",
+              "这个",
+              "题",
+              "很",
+              "简单"
+            ],
+            [
+              "这个",
+              "题",
+              "对",
+              "我",
+              "来",
+              "说",
+              "很",
+              "简单"
+            ]
+          ],
+          "traps": [
+            {
+              "piece": "觉得",
+              "pinyin": "juéde",
+              "why": "对我来说 ya dice para quién vale; 觉得 sobra."
+            },
+            {
+              "piece": "给",
+              "pinyin": "gěi",
+              "why": "给 va con quien recibe algo; para «según quién» se dice 对…来说."
+            }
+          ]
+        },
+        {
+          "id": "dui-laishuo-banco-1",
+          "type": "banco",
+          "status": "draft",
+          "es": "Este restaurante tiene muchos clientes. Todos los platos se ven muy frescos. Además, para nosotros la comida de aquí no es cara.",
+          "why": "看起来 dice cómo se ve algo; 对 + persona + 来说, para quién vale.",
+          "sentences": [
+            {
+              "pieces": [
+                "这",
+                "家",
+                "饭馆",
+                "的",
+                "客人",
+                "很",
+                "多"
+              ],
+              "pinyin": [
+                "zhè",
+                "jiā",
+                "fànguǎn",
+                "de",
+                "kèrén",
+                "hěn",
+                "duō"
+              ],
+              "end": "。",
+              "es": "Este restaurante tiene muchos clientes.",
+              "gap": 4
+            },
+            {
+              "pieces": [
+                "菜",
+                "看",
+                "起来",
+                "都",
+                "很",
+                "新鲜"
+              ],
+              "pinyin": [
+                "cài",
+                "kàn",
+                "qǐlái",
+                "dōu",
+                "hěn",
+                "xīnxiān"
+              ],
+              "end": "。",
+              "es": "Todos los platos se ven muy frescos.",
+              "gap": 2
+            },
+            {
+              "pieces": [
+                "对",
+                "我们",
+                "来",
+                "说",
+                "，",
+                "这里",
+                "的",
+                "菜",
+                "也",
+                "不",
+                "贵"
+              ],
+              "pinyin": [
+                "duì",
+                "wǒmen",
+                "lái",
+                "shuō",
+                ",",
+                "zhèlǐ",
+                "de",
+                "cài",
+                "yě",
+                "bú",
+                "guì"
+              ],
+              "end": "。",
+              "es": "Además, para nosotros la comida de aquí no es cara.",
+              "gap": 0
+            }
+          ],
+          "bank": [
+            {
+              "piece": "客人",
+              "pinyin": "kèrén"
+            },
+            {
+              "piece": "起来",
+              "pinyin": "qǐlái"
+            },
+            {
+              "piece": "对",
+              "pinyin": "duì"
+            },
+            {
+              "piece": "给",
+              "pinyin": "gěi",
+              "why": "给 va con quien recibe algo; para «según quién» se dice 对…来说."
+            },
+            {
+              "piece": "下去",
+              "pinyin": "xiàqù",
+              "why": "看下去 es «seguir mirando»; para «se ven» va 看起来."
             }
           ]
         }

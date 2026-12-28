@@ -27,6 +27,7 @@ export function PracticeHeader({
   headerRef,
   label,
   onExit,
+  notebook = false,
   children,
 }: {
   title: string;
@@ -42,6 +43,8 @@ export function PracticeHeader({
   label?: string;
   /** Salida propia, si el ejercicio no se abrió desde Practicar. */
   onExit?: () => void;
+  /** Sobre la hoja de cuaderno: mismo ancho que ella, barra ocre y botones de 48 px. */
+  notebook?: boolean;
   /** Botones propios del ejercicio (Pinyin, velocidad, audio…). */
   children?: React.ReactNode;
 }) {
@@ -51,13 +54,13 @@ export function PracticeHeader({
       ref={headerRef}
       tabIndex={headerRef ? -1 : undefined}
       aria-label={label}
-      className="flex scroll-mt-16 items-center gap-2 px-4 py-3 sm:px-6"
+      className={cn("flex scroll-mt-16 items-center gap-2 px-4 py-3 sm:px-6", notebook && "mx-auto w-full py-1.5 sm:max-w-[600px] sm:px-0 lg:max-w-[min(900px,calc(100%-96px))] lg:py-3.5 [&_a]:min-h-12 [&_button]:min-h-12 [&_button]:px-3")}
     >
       {onExit ? <Button variant="ghost" onClick={onExit}>Salir</Button> : <ExitButton answered={index > 0} />}
       <div className="flex min-w-0 flex-1 flex-col gap-1">
         <p className="line-clamp-2 text-center text-sm leading-tight text-muted-foreground">{title}</p>
         <div className={cn("h-1.5 overflow-hidden rounded-full", steps ? "flex gap-1" : "bg-border")} role="progressbar" aria-label={bar.label} aria-valuemin={0} aria-valuemax={bar.max} aria-valuenow={bar.value}>
-          {steps ? steps.map((s, i) => <span key={i} data-step={s} className={cn("h-full flex-1 rounded-full", STEP[s])} />) : <div className="h-full bg-primary transition-[width]" style={{ width: `${(bar.value / bar.max) * 100}%` }} />}
+          {steps ? steps.map((s, i) => <span key={i} data-step={s} className={cn("h-full flex-1 rounded-full", STEP[s])} />) : <div className={cn("h-full transition-[width]", notebook ? "bg-[var(--dim-voc)]" : "bg-primary")} style={{ width: `${(bar.value / bar.max) * 100}%` }} />}
         </div>
       </div>
       <span className="text-sm tabular-nums text-muted-foreground">{index + 1} / {count}</span>

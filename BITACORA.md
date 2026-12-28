@@ -3575,12 +3575,41 @@ Capturas: `bitacora-capturas/2026-12-28/reconoce-*.png` (antes: `2026-12-27/cort
 - **Sin probar.** Celular real y Safari (el audio que arranca solo es lo delicado).
 - Capturas: antes, `bitacora-capturas/2026-12-28/inicio-clase-nivel-{390,390-oscuro,1280}.png`; después, `nivel-inicio-{entrada,portada,pregunta,resultado,clase}-{390,390-oscuro,1280}.png`.
 
+## 2026-12-28 — Seis puntos más de gramática HSK 3 (rama `gramatica-hsk3-seis`)
+
+- **Qué es.** Los seis puntos más útiles que faltaban según el temario oficial: 只有…才, 为了, 对…来说 y 看起来, 比…更 y 不比, verbo + 着 + verbo, y 起来 / 下去. 12 ejercicios por punto, 72 en total, con trampas explicadas. HSK 3 pasa de 24 a 30 puntos y de 288 a 360 ejercicios.
+- **Dónde.** Solo en `/lab/gramatica-niveles` y en borrador. 66 se practican ahí; los 6 de trazo no salen en esa pantalla. «Verbo + 着» de HSK 2 continúa en el punto nuevo.
+- **Revisión.** Una segunda lectura con IA encontró cinco fallos (dos explicaciones falsas, una regla demasiado amplia, un orden válido sin aceptar y una traducción) y varios dudosos. Los cinco se corrigieron. **Falta** que los revise una persona que sepa bien chino.
+- **Probado.** Validador sin errores, `tsc`, `eslint`, 527 unitarias, `next build`. `tests/scripts/gramatica-seis-puntos.mjs` responde los 54 que preguntan los temas y la app da por buenos todos; los otros 12 son el ejemplo y el error que enseña cada ficha. `gramatica-temas.mjs` y `gramatica-niveles.mjs` siguen bien.
+- **Sin probar:** celular real y Safari.
+- **Sin mover:** `bi-cantidad`, `meiyou-bi` y `quxiang-compuesto`, que son de HSK 2, siguen en HSK 3.
+- Capturas: `bitacora-capturas/2026-12-28/gramatica-seis-{zhiyou-cai,weile,dui-laishuo,bi-geng,zhe-accion,qilai-xiaqu}-tema.png`, `gramatica-seis-bi-geng-tema-oscuro.png` y `gramatica-seis-zhiyou-cai-{ordena,elige,al-reves,error,transforma,banco}.png` (temas nuevos: no hay «antes»).
+
+## 2026-12-28 — «Elegir» como hoja de cuaderno (rama `elegir-cuaderno`)
+
+- **Qué cambia.** La palabra llena su casilla 米字格 y las cuatro respuestas van en una sola cuadrícula 田, sin tarjetas. Un círculo vacío dice que se tocan; al corregir, ahí cae ✓ o ✗. Todas las respuestas en hanzi tienen el mismo tamaño (34 px en celular, 44 como máximo en escritorio), menor que la pregunta. Nada se mueve al corregir. Aprobado por Ever a partir de `design/practicar/elegir/prototipo.html` (rama `auditoria-diseno`).
+- **Al fallar se enseña algo.** En vez de «No era esa»: la frase del matiz que compara las dos palabras, el hanzi que comparten o, si no hay nada mejor, qué era. Sale de contenido ya escrito (`src/lib/choose-text.ts`); sin IA.
+- **Piezas.** Nuevas: `practice/notebook.tsx` y `notebook.css` (prefijo `cua-`). Con una opción nueva, sin cambiar para los demás ejercicios: `PracticeHeader` y `ExampleSentence` (`notebook`) y `FeedbackPanel` (`compact`). La lógica de la sesión y lo que se guarda no cambian.
+- **Se rompió y se arregló.** En celular la palabra de la pregunta desapareció: Chromium resuelve como 0 el alto (`cqh`) de un contenedor cuyo alto sale de repartir el espacio. Ahora mide una capa absoluta. La primera medición no lo vio; el script ya comprueba que la pregunta esté y su tamaño.
+- **Probado.** `tsc`, `eslint`, `next build`, 533 unitarias (6 nuevas), 38 pruebas de Practicar en `test:xiaomo` y `tests/scripts/elegir-cuaderno.mjs` en Chromium y en WebKit: 154 respuestas por motor, 7 tamaños de 320 a 1600 px, claro y oscuro, sin movimiento, cortes ni zonas de menos de 48 px. También dentro de Practicar, contra `hanzi-dev`, a 360, 390 y 1280.
+- **Sin probar:** celular real y lector de pantalla.
+- **Ojo al integrar.** `unslop-practicar` tiene cambios sin confirmar en `choose-game.tsx`, `feedback-panel.tsx` y `practice-shell.tsx`: chocarán si algún día se retoman.
+- Capturas: `bitacora-capturas/2026-12-28/elegir-{antes,despues}-{1-pregunta,2-respondida}-{390-claro,1280-oscuro}.png`.
+
+## 2026-12-28 — Integración de `nivel-en-inicio`, `gramatica-hsk3-seis` y `elegir-cuaderno` a `master` y subida a producción
+
+- Merges `4d6f701`, `1ca34b8` y `36789f2`, en la revisión automática que ordenó Ever. Choques solo en los dos documentos. Sin migración, variables ni dependencias.
+- **Cambia lo que ve el alumno:** «Elegir» en Practicar es ahora una hoja de cuaderno, y Inicio ofrece la prueba de nivel a quien no ha elegido por dónde empezar.
+- **Probado sobre las tres juntas:** `next build`, `tsc`, `eslint`, 537 unitarias, `test:db` (338), validador de gramática, Xiaomo (82; dos se comprueban en desarrollo porque el build local no tiene la analítica de Vercel), visuales (29), «Elegir» (154 respuestas, de 320 a 1600 px), gramática por temas y niveles y, en `hanzi-dev`, nivel y clase en Inicio, prueba de nivel, clase de 15 min y «Mis errores».
+- **Sigue en borrador:** el chino de los 72 ejercicios nuevos. **Sin probar:** celular real, Safari y lector de pantalla.
+- Capturas: las de las ramas; las pantallas no cambiaron al unirlas.
+
 ## 2026-12-28 — El resumen semanal, desde Inicio (rama `semana-en-inicio`)
 
 - **Qué cambia.** «Tu ritmo» tiene una fila más: «Tu semana pasada · 4 días · 1 h 5 min». Abre el resumen completo en `/estudiante/semana`, con sesión y sin franja. Si la semana pasada no hubo práctica, la fila no sale. El piloto de `/lab` se queda.
 - **Corregido.** Las palabras conocidas en «Tu clase de hoy» no contaban como nuevas, porque esa ficha no guarda un intento. Ahora se leen de las clases guardadas, si se pasó de ese bloque.
 - **Sin migración ni variables.** Inicio hace una lectura más, en paralelo con las otras; si falla, solo falta la fila. No se midió cuánto suma.
 - **Idiomas.** La fila está en los tres; la página del resumen sigue en español.
-- **Probado.** `tsc`; `eslint` en `src`; 533 unitarias; `next build`; sobre ese build y `hanzi-dev`: `resumen-semanal.mjs` y `clase-en-inicio.mjs`. Alumnos temporales borrados.
+- **Probado.** `tsc`; `eslint` en `src`; 539 unitarias; `next build`; sobre ese build y `hanzi-dev`: `resumen-semanal.mjs`, `clase-en-inicio.mjs` y `nivel-en-inicio.mjs`, ya con `master` `b7ea92b`. Alumnos temporales borrados.
 - **Sin probar.** Celular real y Safari.
 - Capturas: antes, `bitacora-capturas/2026-12-28/semana-inicio-antes-390.png`; después, `semana-inicio-aviso-{390,390-oscuro,1280}.png` y `semana-inicio-pagina-{390,390-oscuro}-{arriba,abajo}.png`.
