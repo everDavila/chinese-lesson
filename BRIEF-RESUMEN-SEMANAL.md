@@ -14,7 +14,7 @@ mejor, con riesgo de interpretarlas mal.
 | Bloque | Regla |
 |---|---|
 | Días y minutos | Tiempo activo por día de Lima, de lunes a domingo. Se compara con la semana anterior solo si hubo práctica |
-| Palabras nuevas | Primer intento con tarjetas o trazos en esa semana |
+| Palabras nuevas | Primer intento con tarjetas o trazos en esa semana, o palabra que conoció en una clase |
 | Ahora sí recuerdas | Sus dos últimos intentos, bien; el domingo anterior no lo eran (la regla del inicio) |
 | Ya no te cuesta | Estaba en «Lo que te cuesta» el domingo anterior y salió con 3 aciertos seguidos |
 | Te sigue costando | Las 3 primeras de «Lo que te cuesta», como estaban ese domingo |
@@ -34,6 +34,8 @@ mejor, con riesgo de interpretarlas mal.
 
 Correos y avisos al celular, comparar con otros alumnos, predecir cuándo se llega a HSK 3, enseñárselo a la docente.
 
-## Después, con otro GO
+## En Inicio (rama `semana-en-inicio`, GO de Ever el 2026-12-28)
 
-Aviso en el inicio cada lunes y mudar la página a `/estudiante`.
+- Una fila en «Tu ritmo»: «Tu semana pasada», con días y minutos. Abre `/estudiante/semana`.
+- Está toda la semana, no solo el lunes. Si la semana pasada no hubo práctica, no sale.
+- `/lab/resumen-semanal` se queda, con su ejemplo inventado.

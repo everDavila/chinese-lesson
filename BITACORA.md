@@ -3669,3 +3669,14 @@ Capturas: `bitacora-capturas/2026-12-28/reconoce-*.png` (antes: `2026-12-27/cort
 - **Probado:** `next build`, `tsc`, `eslint`, 537 unitarias y el render de cuatro maquetas con el script de la skill.
 - **Copias sueltas del checkout principal:** apartadas, sin borrar, en `backups/copias-sueltas-design-system-2026-12-28/` (fuera de Git).
 - **Sin comprobar:** que una sesión nueva cargue sola la skill y el agente.
+
+## 2026-12-28 — El resumen semanal, desde Inicio (rama `semana-en-inicio`)
+
+- **Qué cambia.** «Tu ritmo» tiene una fila más: «Tu semana pasada · 4 días · 1 h 5 min». Abre el resumen completo en `/estudiante/semana`, con sesión y sin franja. Si la semana pasada no hubo práctica, la fila no sale. El piloto de `/lab` se queda.
+- **Corregido.** Las palabras conocidas en «Tu clase de hoy» no contaban como nuevas, porque esa ficha no guarda un intento. Ahora se leen de las clases guardadas, si se pasó de ese bloque.
+- **Sin migración ni variables.** Inicio hace una lectura más, en paralelo con las otras; si falla, solo falta la fila. No se midió cuánto suma.
+- **Nivel de expresividad (D22).** Acompañamiento: orienta y muestra avance. Usa piezas que ya existían; nada visual nuevo en el estándar.
+- **Idiomas.** La fila está en los tres; la página del resumen sigue en español.
+- **Probado.** `tsc`; `eslint` en `src`; 539 unitarias; `next build`; sobre ese build y `hanzi-dev`: `resumen-semanal.mjs`, `clase-en-inicio.mjs` y `nivel-en-inicio.mjs`, ya con `master` `1d14978`. Alumnos temporales borrados.
+- **Sin probar.** Celular real y Safari.
+- Capturas: antes, `bitacora-capturas/2026-12-28/semana-inicio-antes-390.png`; después, `semana-inicio-aviso-{390,390-oscuro,1280}.png` y `semana-inicio-pagina-{390,390-oscuro}-{arriba,abajo}.png`.

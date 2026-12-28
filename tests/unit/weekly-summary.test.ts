@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import type { PastAnswer } from "../../src/lib/answer-memory.ts";
-import { buildWeek, durationText, lastClosedWeek, mondayOf, parseWeek, totalText } from "../../src/lib/weekly-summary.ts";
+import { buildWeek, durationText, lastClosedWeek, mondayOf, parseWeek, totalText, weekGlance } from "../../src/lib/weekly-summary.ts";
 
 const START = "2027-01-04";
 /** Mediodía en Lima, con el formato de Postgres. */
@@ -77,4 +77,18 @@ test("la frase del total compara solo si hubo semana anterior", () => {
   assert.equal(totalText({ minutes: 9, previousMinutes: 70 }), "9 min en total, 1 h 1 min menos que la semana anterior.");
   assert.equal(totalText({ minutes: 9, previousMinutes: 9 }), "9 min en total, igual que la semana anterior.");
   assert.equal(totalText({ minutes: 9, previousMinutes: null }), "9 min en total.");
+});
+
+test("las palabras conocidas en una clase cuentan como nuevas, una sola vez", () => {
+  const met = (sense_id: string, day: string) => ({ sense_id, at: at(day) });
+  const event = { sense_id: "a", outcome: "correct", at: at("2027-01-06") };
+  const w = buildWeek(START, { ...none, events: [event], met: [met("a", "2027-01-05"), met("b", "2027-01-05"), met("c", "2026-12-30"), met("d", "2027-01-12")] });
+  assert.equal(w.newWords, 2);
+  // Conocida la semana anterior y repasada en esta: ya no es nueva.
+  assert.equal(buildWeek(START, { ...none, events: [event], met: [met("a", "2026-12-30")] }).newWords, 0);
+});
+
+test("el aviso de Inicio resume la última semana cerrada y calla si no hubo práctica", () => {
+  assert.deepEqual(weekGlance("2027-01-13", [min("2027-01-05", 20), min("2027-01-06", 15), min("2027-01-12", 30)]), { days: 2, minutes: 35 });
+  assert.equal(weekGlance("2027-01-13", [min("2027-01-12", 30)]), null);
 });
