@@ -70,3 +70,19 @@ test("dos vaciados a la vez comparten una sola vuelta (no se envía dos veces)",
   assert.equal(calls, 1);
   assert.equal(a, b);
 });
+
+test("lo que llega mientras se envía sale en la misma vuelta", async () => {
+  const store = memory();
+  const sent: string[] = [];
+  const box: ReturnType<typeof createOutbox> = createOutbox(store, async (j) => {
+    sent.push(j.id);
+    // Mientras se envía la primera, el alumno responde otra y pide vaciar: comparte esta vuelta.
+    if (j.id === "a") { await box.add("answer", {}, "b"); void box.flush(); }
+    return true;
+  }, clock);
+  await box.add("answer", {}, "a");
+  const r = await box.flush();
+  assert.deepEqual(sent, ["a", "b"]);
+  assert.equal(r.sent, 2);
+  assert.equal(await box.pending(), 0);
+});

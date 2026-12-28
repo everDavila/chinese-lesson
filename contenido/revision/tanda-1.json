@@ -1,0 +1,26 @@
+{
+  "titulo": "20 frases por revisar",
+  "nota": "Frases en borrador con una duda concreta, elegidas a mano el 2026-12-27. `de`: gramatica (contenido/gramatica/hsk-1.json), tandas (contenido/borradores/frases-tandas-hsk1.json) o lectura (contenido/lecturas/muestra.json, id del texto + L línea o P pregunta).",
+  "frases": [
+    { "de": "gramatica", "id": "v-bu-v-ordena-3", "duda": "¿Se dice así, o es mejor 你星期天上不上班？" },
+    { "de": "gramatica", "id": "v-bu-v-elige-3", "duda": "¿Es mejor 他唱歌好不好听？" },
+    { "de": "gramatica", "id": "zai-lugar-ordena-4", "duda": "¿Es más natural 我们能坐这儿吗？" },
+    { "de": "gramatica", "id": "mei-ordena-1", "duda": "¿Se entiende «no escuchó lo que dijo», o parece 没听老师的话 («no le hizo caso»)?" },
+    { "de": "gramatica", "id": "le-completado-ordena-4", "duda": "¿Es más natural 我找你找了十分钟？" },
+    { "de": "gramatica", "id": "ba-sugerencia-ordena-1", "duda": "¿Suena forzado juntar 你觉得 con 吧?" },
+    { "de": "gramatica", "id": "qing-buyao-al-reves-2", "duda": "¿Alguien lo diría así, sin decir qué hay que escribir?" },
+    { "de": "gramatica", "id": "qing-buyao-al-reves-1", "duda": "¿Está bien 那个水, o tiene que ser 那杯水?" },
+    { "de": "gramatica", "id": "zai-lugar-elige-5", "duda": "¿Es más natural 小学门口?" },
+    { "de": "gramatica", "id": "liandong-elige-3", "duda": "¿Se dice 去大学上课, o más bien 去学校上课?" },
+    { "de": "gramatica", "id": "zai-lugar-elige-4", "duda": "¿Está bien 在课上 en una frase tan simple?" },
+    { "de": "gramatica", "id": "ma-elige-2", "duda": "¿Se pregunta así, o solo 你家有几口人？" },
+    { "de": "gramatica", "id": "le-completado-traza-2", "duda": "¿Vale 一个电影, o hay que enseñar 一部电影 desde el principio?" },
+    { "de": "gramatica", "id": "liangci-elige-1", "duda": "¿Vale 一个电脑, o hay que enseñar 一台电脑?" },
+    { "de": "gramatica", "id": "dou-elige-3", "duda": "¿Suena raro sin decir de qué grupo se habla?" },
+    { "de": "tandas", "zh": "你们去年去了哪些商店？", "duda": "¿Es una pregunta que alguien haría?" },
+    { "de": "lectura", "id": "hsk2-te-de-la-abuela", "linea": 7, "duda": "¿Una abuela lo diría así, en broma?" },
+    { "de": "lectura", "id": "hsk2-te-de-la-abuela", "pregunta": 1, "duda": "¿Es mejor “我”是在哪儿找到红茶的？" },
+    { "de": "lectura", "id": "hsk3-gato-de-la-vecina", "linea": 1, "duda": "¿Es natural presentar así a una vecina mayor?" },
+    { "de": "lectura", "id": "hsk3-gato-de-la-vecina", "linea": 8, "duda": "Habla de un gato: ¿suena bien 不习惯太安静的房子?" }
+  ]
+}

@@ -6,6 +6,7 @@ import type { AnswerDetail, AnswerExercise } from "@/lib/answer-memory";
 import { noteHomeChange } from "@/lib/home-freshness";
 import { enqueueAnswer } from "@/lib/outbox";
 import { clock, usePracticeClock } from "../use-practice-clock";
+import { stepPosition, type MixedStep } from "./mixed-step";
 
 // Recorrido común de los ejercicios de Practicar con una respuesta por pregunta:
 // la tanda, las falladas a la primera para el resultado, terminar, reforzar y el registro.
@@ -24,6 +25,9 @@ import { clock, usePracticeClock } from "../use-practice-clock";
 // El ejercicio solo dice qué pregunta es de qué palabra (`card`) y, al corregir,
 // si acertó (`answer(hit)`). Con `reorder`, la pregunta que se refuerza trae sus
 // opciones en otro sitio (src/lib/reorder.ts): no se responde por la posición.
+//
+// Con `step` es un tramo de una práctica mezclada (practice/mixed-step.ts): la cabecera cuenta sobre la
+// sesión entera y, al terminar el tramo, avisa en vez de mostrar el final propio.
 
 export function usePracticeSession<Q, C extends { id: string }>({
   initial,
@@ -32,15 +36,17 @@ export function usePracticeSession<Q, C extends { id: string }>({
   exercise,
   record = "word",
   reorder,
+  step,
 }: {
   initial: readonly Q[];
   card: (question: Q) => C;
   signedIn: boolean;
-  /** Con qué nombre se guarda en la memoria de respuestas. */
-  exercise: AnswerExercise;
+  /** Con qué nombre se guarda en la memoria de respuestas; null = no se guarda (la respuesta la marca el alumno). */
+  exercise: AnswerExercise | null;
   record?: "word" | "time";
   /** La misma pregunta con las opciones cambiadas de sitio, para cuando se refuerza. */
   reorder?: (question: Q) => Q;
+  step?: MixedStep;
 }) {
   const [queue, setQueue] = useState<readonly Q[]>(initial);
   // Los refuerzos que van; en curso si `reinforcing`.
@@ -50,7 +56,7 @@ export function usePracticeSession<Q, C extends { id: string }>({
   const [index, setIndex] = useState(0);
   const [firstMisses, setFirstMisses] = useState<C[]>([]);
   const [finished, setFinished] = useState(false);
-  const sessionId = useRef<string | null>(null);
+  const sessionId = useRef<string | null>(step?.sessionId ?? null);
   const startedAt = useRef(clock());
   // Cuándo apareció la pregunta en curso: la memoria guarda lo que tardó cada una.
   const shownAt = useRef(clock());
@@ -73,7 +79,7 @@ export function usePracticeSession<Q, C extends { id: string }>({
     }
     if (!signedIn) return;
     sessionId.current ??= crypto.randomUUID();
-    if (!reinforcing && !current.id.startsWith("n")) {
+    if (exercise && !reinforcing && !current.id.startsWith("n")) {
       enqueueAnswer({ exercise, sessionId: sessionId.current, senseId: current.id, hit, detail, msTotal: Math.round(clock() - shownAt.current) });
     }
     if (record === "time") {
@@ -107,6 +113,11 @@ export function usePracticeSession<Q, C extends { id: string }>({
   const next = () => {
     touch();
     if (index === count - 1) {
+      if (step) {
+        const missed = new Set(firstMisses.map((c) => c.id));
+        step.onFinish(initial.map((q) => card(q).id).map((id) => ({ id, hit: !missed.has(id) })));
+        return false;
+      }
       setFinished(true);
       return false;
     }
@@ -131,11 +142,14 @@ export function usePracticeSession<Q, C extends { id: string }>({
     if (index > 0) setIndex(index - 1);
   };
 
+  const shown = stepPosition(step, index, count);
   return {
     question,
     index,
     count,
-    isLast: index === count - 1,
+    /** Lo que muestra la cabecera: en un tramo, la posición en la sesión entera. */
+    shown,
+    isLast: shown.isLast,
     finished,
     /** Si lo que hay en pantalla es la tanda de refuerzo. */
     reinforcing,
