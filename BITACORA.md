@@ -3775,3 +3775,11 @@ Capturas: `bitacora-capturas/2026-12-28/reconoce-*.png` (antes: `2026-12-27/cort
 - Capturas: `bitacora-capturas/2026-12-28/resumen-{antes,despues}-{reforzar,reforzada,perfecta,una,diez,frases,sonidos,tonos}-{360,390,1280}-{claro,oscuro}.png` y `resumen-despues-sesion-{390,1280}-claro.png`.
 - **Revisión posterior.** En móvil la cola de Xiaomo pisaba la hoja: ahora se apoya en la línea. Repetido todo: `next build`, 48 pantallas medidas y la batería completa de Xiaomo, 80 de 82; las otras dos fallan solo en el build local, por la analítica de Vercel.
 - **Aprobado por Ever, con dos ajustes.** La línea que explica el hueco dice «Las huecas te faltan; al recuperarlas, se llenan de tinta» (en singular si es una). Y si falta por recuperar más de la mitad, Xiaomo acompaña con su pose tranquila en vez de celebrar. Repetido sobre `master` 8db2947: `tsc`, `eslint`, `next build`, 540 unitarias y 54 pantallas en Chromium. La batería completa de Xiaomo da 80 de 82 (las dos de la analítica de Vercel); tras el último cambio de pose se repitieron los finales y las pruebas de resultados. Capturas: `bitacora-capturas/2026-12-28/resumen-despues-floja-{360,390,1280}-{claro,oscuro}.png`; las demás `resumen-despues-*` se rehicieron.
+
+## 2026-12-28 — Integración de `repaso-por-dia` y `resumen-cuaderno` a `master`
+
+- Merges `d5572cc` y `632e62d`, en la revisión que ordenó Ever. Choques solo en este documento. Sin migración, variables ni dependencias.
+- **Cambia lo que ve el alumno:** el resumen de los ejercicios que corrigen es una página de cuaderno, y la clase repasa más cuando trae menos palabras nuevas. Ever aún no ha visto esa regla de la clase.
+- **Probado sobre las dos juntas:** `next build`, `tsc`, `eslint` del repo completo, 541 unitarias, `validate:content`, Xiaomo (82; dos se comprueban en desarrollo porque el build local no tiene la analítica de Vercel), visuales (29), 54 pantallas del resumen y, en `hanzi-dev`, clase en Inicio y clase de 15 min.
+- **Sin probar:** celular real, lector de pantalla, el final de «Habla» y, en pantalla, una clase con mucho repaso atrasado.
+- Capturas: las de las ramas; las pantallas no cambiaron al unirlas.
