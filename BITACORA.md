@@ -3724,3 +3724,11 @@ Capturas: `bitacora-capturas/2026-12-28/reconoce-*.png` (antes: `2026-12-27/cort
 - **Probado:** `next build`, `tsc`, `eslint`, 540 unitarias, Xiaomo (80 de 82; las otras dos son las de la analítica de Vercel, que pasaron en desarrollo en la tanda anterior) y `puerta-espera.mjs` en claro y oscuro, hasta perder.
 - **Sin probar:** micrófono y audio reales, y celular.
 - Capturas: las de la rama; la pantalla no cambió al unirla.
+
+## 2026-12-28 — El recorrido de «Frases» y «Teclear» vuelve a pasar (rama `recorrido-frases`)
+
+- **Qué fallaba:** `scripts/probar-ejercicios-frases-sesion.mjs`, en «Frases», porque el alumno de prueba ya terminó HSK 2. La app estaba bien.
+- **Arreglo:** si el nivel no da 10 preguntas, el recorrido usa `&vistas=si` (lo visto sin dominar), que estos ejercicios no agotan.
+- **También exigía de más:** un acierto en una palabra que aún no vence no cambia su fecha, a propósito (`markStudied`). Ahora comprueba que lo nuevo, lo vencido y el fallo se guardan, y que lo demás queda igual.
+- **Límite:** si se corre dos veces el mismo día, «Frases» casi solo comprueba el fallo; los aciertos guardados los cubre «Teclear» con HSK 3.
+- **Probado:** `eslint` y el recorrido contra `hanzi-dev`: todo bien. No cambia la app, así que no hubo `build`, unitarias ni capturas.

@@ -1,6 +1,6 @@
 // «Frases» y «Teclear» en Practicar con sesión de alumno, SOLO contra la base de desarrollo (hanzi-dev):
-// juega una tanda de 10 fallando la segunda y comprueba en la base que los 9 aciertos y el fallo quedaron
-// guardados, que el refuerzo no guarda nada más y que «Ver ficha» abre. Escribe avance de prueba en esa cuenta.
+// juega una tanda de 10 fallando la segunda y comprueba en la base que el fallo y los aciertos de palabras nuevas
+// o vencidas quedaron guardados, que lo que aún no vence no cambia, que el refuerzo no guarda nada más y que «Ver ficha» abre. Escribe avance de prueba en esa cuenta.
 // Uso: node --env-file=.env.dev.local scripts/probar-ejercicios-frases-sesion.mjs <puerto> [capturas] [sesión.json]
 import { readFileSync, writeFileSync } from "node:fs";
 import { chromium } from "@playwright/test";
@@ -41,7 +41,9 @@ const eventsOf = async (ids, since) => {
   return data;
 };
 
-async function run(exercise, source, dark) {
+// El alumno de prueba va terminando niveles: si el suyo ya no da 10 preguntas, repasa lo visto sin dominar (&vistas=si), que no se agota.
+// Cada ejercicio tiene su nivel, porque los dos ejercicios corren a la vez y se pisarían las palabras.
+async function run(exercise, sources, dark) {
   const own = dark ? await newContext("dark") : context;
   const page = await own.newPage();
   await page.addInitScript((t) => localStorage.setItem("theme", t), dark ? "dark" : "light");
@@ -53,15 +55,20 @@ async function run(exercise, source, dark) {
     await page.addStyleTag({ content: "nextjs-portal{display:none!important}" });
     await page.screenshot({ path: `${out}/practicar-${exercise}-390${dark ? "-oscuro" : ""}-${name}.png` });
   };
-  await page.goto(`http://localhost:${port}/es/estudiante?fuente=${source}&n=10&ejercicio=${exercise}`, { timeout: 60_000 });
-  await page.waitForFunction(() => { const h = document.querySelector("main h1"); return h && Object.keys(h).some((k) => k.startsWith("__reactFiber$")); });
-  const questions = await page.evaluate(() => {
-    const h = document.querySelector("main h1");
-    let fiber = h[Object.keys(h).find((k) => k.startsWith("__reactFiber$"))];
-    while (fiber && !fiber.memoizedProps?.questions) fiber = fiber.return;
-    return fiber?.memoizedProps.questions;
-  });
-  check(questions?.length === 10, `${exercise}: ${questions?.length} preguntas`);
+  let source, questions;
+  for (source of sources) {
+    await page.goto(`http://localhost:${port}/es/estudiante?fuente=${source}&n=10&ejercicio=${exercise}`, { timeout: 60_000 });
+    await page.waitForFunction(() => { const h = document.querySelector("main h1"); return h && Object.keys(h).some((k) => k.startsWith("__reactFiber$")); });
+    questions = await page.evaluate(() => {
+      const h = document.querySelector("main h1");
+      let fiber = h[Object.keys(h).find((k) => k.startsWith("__reactFiber$"))];
+      while (fiber && !fiber.memoizedProps?.questions) fiber = fiber.return;
+      return fiber?.memoizedProps.questions;
+    });
+    if (questions?.length === 10) break;
+    console.log(`${exercise}: ${source} da ${questions?.length ?? 0} preguntas; pruebo la siguiente fuente`);
+  }
+  if (questions?.length !== 10) throw new Error(`ninguna fuente de ${sources.join(", ")} da 10 preguntas`);
   const ids = questions.map((q) => q.card.id);
   const before = await stateOf(ids);
   const since = new Date().toISOString();
@@ -85,15 +92,22 @@ async function run(exercise, source, dark) {
   await shot("final");
   // Las acciones van en cola, una tras otra, y el robot contesta más rápido de lo que se guardan.
   const finished = Date.now();
+  // Regla de markStudied: un acierto guarda lo nuevo y lo vencido; lo que aún no vence queda igual. El fallo se guarda siempre.
+  const dueBy = (id, time) => !before.has(id) || Date.parse(before.get(id).due_at) <= time;
+  const toSave = ids.filter((id, i) => i === 1 || dueBy(id, Date.parse(since)));
+  const untouched = ids.filter((id, i) => i !== 1 && !dueBy(id, finished));
   let after = await stateOf(ids);
-  while (!ids.every((id) => after.get(id)?.updated_at > since) && Date.now() - finished < 25_000) {
+  while (!toSave.every((id) => after.get(id)?.updated_at > since) && Date.now() - finished < 25_000) {
     await page.waitForTimeout(300);
     after = await stateOf(ids);
   }
   const waited = Date.now() - finished;
+  // La cola tarda unos 4 s en vaciarse: sin esta espera, «no cambió» se leería antes de que lleguen los últimos envíos.
+  if (untouched.length) { await page.waitForTimeout(6000); after = await stateOf(ids); }
   const events = await eventsOf(ids, since);
   const wrong = after.get(ids[1]);
-  check(ids.every((id) => after.get(id)?.updated_at > since), `${exercise}: ${ids.filter((id) => !(after.get(id)?.updated_at > since)).length} palabras sin guardar`);
+  check(toSave.every((id) => after.get(id)?.updated_at > since), `${exercise}: ${toSave.filter((id) => !(after.get(id)?.updated_at > since)).length} palabras sin guardar`);
+  check(untouched.every((id) => after.get(id)?.updated_at === before.get(id).updated_at), `${exercise}: cambió una palabra que aún no vencía`);
   check(wrong?.stage === "fragile" && wrong.last_outcome === "wrong", `${exercise}: el fallo quedó ${wrong?.stage}/${wrong?.last_outcome}`);
   check(events.filter((e) => e.outcome === "wrong").length === 1, `${exercise}: ${events.length} eventos`);
   check(ids.every((id) => after.get(id)?.stage !== "mastered" || before.get(id)?.stage === "mastered"), `${exercise}: dominó una palabra sin tarjeta`);
@@ -105,14 +119,14 @@ async function run(exercise, source, dark) {
   const reinforced = await stateOf([ids[1]]);
   check(reinforced.get(ids[1]).updated_at === wrong?.updated_at, `${exercise}: el refuerzo cambió el avance`);
   const links = await page.locator("main a[href*='estudiante']").evaluateAll((as) => as.map((a) => a.getAttribute("href")));
-  console.log(`${exercise} ${source}: guardadas ${[...after.values()].filter((r) => r.updated_at > since).length}/10 (${ids.filter((id) => !before.has(id)).length} nuevas), ${waited} ms después del final · eventos ${JSON.stringify(events.map((e) => e.outcome))} · errores ${errors.length} ${errors[0] ?? ""}`);
+  console.log(`${exercise} ${source}: guardadas ${[...after.values()].filter((r) => r.updated_at > since).length} de ${toSave.length} por guardar (${ids.filter((id) => !before.has(id)).length} nuevas), ${untouched.length} sin vencer intactas, ${waited} ms después del final · eventos ${JSON.stringify(events.map((e) => e.outcome))} · errores ${errors.length} ${errors[0] ?? ""}`);
   console.log("  siguientes:", links.map((l) => l.match(/ejercicio=(\w+)/)?.[1]).filter(Boolean).join(" "));
   check(errors.length === 0, `${exercise}: errores de consola`);
   await page.close();
 }
 
 const crash = (name) => (e) => check(false, `${name}: ${e.message.slice(0, 400)}`);
-await Promise.all([run("frases", "hsk-2", false).catch(crash("frases")), run("teclear", "hsk-3", true).catch(crash("teclear"))]);
+await Promise.all([run("frases", ["hsk-2", "hsk-2&vistas=si"], false).catch(crash("frases")), run("teclear", ["hsk-3", "hsk-3&vistas=si"], true).catch(crash("teclear"))]);
 // Si Supabase rotó el token, el archivo de sesión se actualiza para no quedar vencido.
 const state = await context.storageState();
 if (state.cookies.some((c) => /auth-token/.test(c.name))) writeFileSync(auth, JSON.stringify(state, null, 2));
