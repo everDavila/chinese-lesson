@@ -3622,3 +3622,9 @@ Capturas: `bitacora-capturas/2026-12-28/reconoce-*.png` (antes: `2026-12-27/cort
 - **«Lee un texto» falla en local al oír audio, con la rama y sin ella;** en producción, antes de subir, el mismo recorrido pasó. Es del entorno local, no de esta rama.
 - **No se tocó la base de producción:** 64 significados siguen con «palabra de medida» hasta el GO de Ever. **Sin probar:** celular real.
 - Capturas: las de la rama; las pantallas no cambiaron al unirla.
+
+## 2026-12-28 — 64 significados pasan a «clasificador» en la base de producción
+
+- Con GO de Ever. Respaldo previo: `backups/supabase-2026-12-28T0744.json` (44 tablas). Después, `scripts/clasificador.mjs --base --aplicar`.
+- **Comprobado contra el respaldo:** de 11 132 sentidos cambiaron 64, solo en `meaning_es`; ninguno conserva «palabra de medida». Los 64 estaban sin revisar por la profesora.
+- **Pendiente de estilo:** un significado quedó «clasificador para personas (usada para…)»; debe decir «usado». No se tocó.
