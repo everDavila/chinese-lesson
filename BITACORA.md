@@ -3915,3 +3915,9 @@ Capturas: `bitacora-capturas/2026-12-28/reconoce-*.png` (antes: `2026-12-27/cort
 - **Comprobado:** no cambian las frases en chino, el pinyin ni las respuestas. Los caracteres chinos que cambian están en explicaciones y moldes de «Descompón». Cinco fichas pierden un ejemplo, como declara la rama.
 - **Probado:** GitHub en verde, `next build`, `tsc`, `eslint`, 559 unitarias, `validate:content`, los validadores de lecturas y diálogos, «Responde», `lecturas-niveles`, «Descompón» (solo el 404 de la analítica de Vercel en el build local) y Xiaomo (80 de 82, por lo mismo).
 - **Sin probar:** celular real y la revisión del chino por una persona.
+
+## 2026-12-28 — Base de producción: 120 frases de ejemplo corregidas
+
+- **Qué:** con GO de Ever, `sync-curated-hsk-examples.mjs --apply` con los tres lotes de `ejemplos-hsk1`: 87 frases de HSK 1, 11 de HSK 2 y 22 de HSK 3. Respaldo previo: `backups/supabase-2026-12-28T1536.json`.
+- **Comprobado contra el respaldo:** de 3390 frases cambian 120, solo en pinyin (81) y español (42; tres cambian en los dos). Ni altas, ni borrados, ni cambios en el chino. Los tres lotes ya coinciden con la base.
+- **Sin probar:** verlas en la ficha y en Practicar con sesión, y la revisión del chino por una persona.
