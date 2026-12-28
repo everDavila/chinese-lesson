@@ -3259,3 +3259,13 @@ Capturas: antes `bitacora-capturas/2026-12-27/01…06-gramatica-ia-{estructura,s
 - **Probado.** `next build`, `tsc`, `eslint`, 470 unitarias, validadores de diálogos y lecturas, y `scripts/capturas-responde.mjs` con los tres niveles enteros a 390×844, 360×740, 390×664 y 1366×768, en claro y oscuro. En 360×740 y 390×664 hay que deslizar para ver la tercera respuesta en segundos turnos de HSK 3.
 - **Sin probar:** celular real y Safari. **Sin revisar:** el chino. **Sin audio de Xiaoxiao:** los 24 textos nuevos. Sin migración, variables ni dependencias.
 - Capturas: (`bitacora-capturas/2026-12-28/`) `responde-antes-pregunta.png`, `responde-antes-corregida.png`, `responde-hsk1-390x844-{pregunta,acierto,segundo-turno,fallo,final}.png`, `responde-hsk2-390x844-pinyin.png`, `responde-hsk3-360x740-{segundo-turno,fallo}.png`, `responde-hsk3-390x664-fallo.png`, `responde-hsk2-1366x768-{segundo-turno,fallo}.png`.
+
+## 2026-12-28 — Hoja de revisión de «Responde» para la profesora (rama `hoja-responde`)
+
+- **Qué es.** Una página para el celular con las 12 conversaciones: cada turno con su respuesta buena y las dos falsas. Se toca solo lo que falla y un botón cierra la conversación como revisada.
+- **Lo nuevo frente a las otras hojas.** Una respuesta falsa se marca por dos motivos que se corrigen distinto: suena raro, o también podría responder. Si no elige motivo, el mensaje lo dice.
+- **Cómo.** `contenido/revision/tanda-4.json` trae 17 dudas concretas; `scripts/hoja-dialogos.mjs` y su plantilla arman la página. Van aparte de `scripts/hoja-profesora.mjs` porque la rama `simulacro` lo está cambiando para la hoja 3; unirlos después es posible.
+- **Respuesta.** No envía nada: copia un texto «Revisión 4 · …» con el id de cada conversación y renglón.
+- **Creada como artefacto privado de Ever:** https://claude.ai/artifact/4CxhZcMHrXpMdjRVjLUEx9. Compartirla es decisión suya. Es una copia: si cambian los diálogos, hay que rehacerla.
+- **Probado.** `tests/scripts/hoja-dialogos.mjs` a 360, 390 oscuro y 1000 px. **Sin probar:** celular real y abrir el enlace sin cuenta de Claude.
+- Capturas: `bitacora-capturas/2026-12-28/hoja-responde-{inicio,marcada,dudas,final}-{360,390-oscuro,1000}.png` y `hoja-responde-conversacion-390.png`.

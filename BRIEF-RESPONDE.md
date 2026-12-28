@@ -32,9 +32,8 @@ confirme el formato de 2026, así que el ejercicio se justifica por lo que entre
 - Una falsa que alguien podría decir de verdad en esa situación no sirve. El validador no lo detecta: lo decide una persona.
 - `node scripts/dialogos-validar.mjs` comprueba nivel, pinyin, turnos, pista, porqués y reparto. No comprueba que suene natural.
 
-## Para la segunda hoja de la profesora
+## Revisión de la profesora
 
-- `h1-te`: ¿谢谢，我想喝水。 suena a rechazo amable, o hace falta 不用了?
-- `h2-rebaja`: ¿quien vende diría 对不起，已经很便宜了。?
-- `h2-tarde`: ¿es natural 没关系，电影还没开始。?
-- En los 24 turnos: ¿alguna de las falsas también podría valer? ¿Suena natural la reacción de la otra persona?
+Hoja 4 (`contenido/revision/tanda-4.json`, armada con `node scripts/hoja-dialogos.mjs <salida.html>`): las 12 conversaciones con
+17 dudas concretas. Su respuesta llega como «Revisión 4 · …»: T1 y T2 son lo que te dicen, y T1-A, una respuesta con la
+letra de su posición en el JSON. En una falsa distingue «suena raro» de «también podría responder».

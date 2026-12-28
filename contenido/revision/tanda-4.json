@@ -1,0 +1,18 @@
+{
+  "titulo": "12 conversaciones por revisar",
+  "nota": "Las 12 conversaciones de contenido/dialogos/muestra.json («Responde»). `dudas`: por conversación, lo que quien las escribió no tiene claro. T1 y T2 son lo que te dicen en cada turno; T1-A, una respuesta, con la letra de su posición en el JSON. La tanda 3 es la del simulacro.",
+  "dialogos": [
+    { "id": "h1-domingo", "dudas": [["T2-C", "¿Suena natural 我看中文书, o dirías 我看一本中文书?"]] },
+    { "id": "h1-te", "dudas": [["T1-A", "¿Se entiende como un «no, gracias» amable, o hace falta 不用了?"], ["T2", "¿Pasa bien del agua a la fruta, o suena cortado?"]] },
+    { "id": "h1-familia", "dudas": [["T2-C", "¿Alguien podría contestar esto a 你有哥哥吗?"]] },
+    { "id": "h1-profesora", "dudas": [["T1-A", "¿Podría valer para contestar 老师在哪儿?"], ["T2-C", "¿Podría entenderse como que termina ahora?"]] },
+    { "id": "h2-faltar", "dudas": [["T2", "¿Preguntarías así por alguien que estuvo enfermo ayer?"]] },
+    { "id": "h2-tarde", "dudas": [["T1-A", "¿Es natural para tranquilizar a quien llegó tarde?"], ["T2-C", "¿我们坐前面吧, o hace falta decir algo más?"]] },
+    { "id": "h2-rebaja", "dudas": [["T1-C", "¿Quien vende empezaría con 对不起?"], ["T2-C", "Tú eres quien vende. ¿Queda claro que esto no lo dirías tú?"]] },
+    { "id": "h2-pekin", "dudas": [["T1-A", "¿Podría valer como respuesta a 你去过北京吗?"]] },
+    { "id": "h3-celular", "dudas": [["T2", "Quiere que llames a su celular para que suene. ¿Se entiende así?"]] },
+    { "id": "h3-paraguas", "dudas": [["T1-C", "¿Suena bien contestar 没带 y proponer esperar en la misma frase?"], ["T2-A", "¿Podría valer como respuesta a 我们在哪儿等?"]] },
+    { "id": "h3-comer", "dudas": [["T2", "¿Es natural seguir con 那你想喝什么 después de 吃饱了?"]] },
+    { "id": "h3-montana", "dudas": [["T2", "¿能起床吗 está bien, o tiene que ser 起得来吗?"], ["T1-A", "¿太好了 se dice para aceptar una invitación?"]] }
+  ]
+}
