@@ -46,7 +46,7 @@ const words = new Map();
 for (const level of [1, 2, 3]) {
   for (const w of read(join(root, `contenido/hsk3-level${level}.json`)).words) {
     const old = words.get(w.hanzi);
-    words.set(w.hanzi, { level: old?.level ?? level, pinyin: [...(old?.pinyin ?? []), w.pinyin] });
+    words.set(w.hanzi, { level: old?.level ?? level, pinyin: [...(old?.pinyin ?? []), w.pinyin, ...w.pinyin.split("/")] });
   }
 }
 

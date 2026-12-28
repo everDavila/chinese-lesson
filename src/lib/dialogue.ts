@@ -8,22 +8,29 @@ export type Reply = {
   why: string;
 };
 
-export type Dialogue = {
-  id: string;
-  level: number;
-  status: string;
-  /** Lo que te dicen. */
+export type Turn = {
+  /** Lo que te dicen. Desde el segundo turno, reaccionan a la respuesta correcta del anterior. */
   ask: ReadingLine;
   options: Reply[];
   /** Posición de la que responde. */
   answer: number;
 };
 
-/** Cuántas se acertaron y cuántas de esas sin leer lo que te decían (`peeked`: posiciones que se leyeron antes de responder). */
-export function score(dialogues: readonly Dialogue[], answers: readonly number[], peeked: ReadonlySet<number>) {
-  const right = dialogues.flatMap((d, i) => (answers[i] === d.answer ? [i] : []));
-  return { right: right.length, byEar: right.filter((i) => !peeked.has(i)).length };
+export type Dialogue = {
+  id: string;
+  level: number;
+  status: string;
+  /** Dónde estás y quién te habla, nunca lo que quieres decir: eso regalaría la respuesta. HSK 2 solo dice quién; HSK 3, nada. */
+  place?: string;
+  speaker?: string;
+  turns: Turn[];
+};
+
+/** Cuántas se acertaron y cuántas de esas solo de oído (`helped`: posiciones en que se leyó lo que decían o se usó el pinyin). */
+export function score(turns: readonly Turn[], answers: readonly number[], helped: ReadonlySet<number>) {
+  const right = turns.flatMap((t, i) => (answers[i] === t.answer ? [i] : []));
+  return { right: right.length, byEar: right.filter((i) => !helped.has(i)).length };
 }
 
-/** «Entendiste 3 solo de oído. Usaste el pinyin.» */
-export const earSummary = (byEar: number, pinyin: boolean) => `${byEar === 0 ? "Ninguna fue solo de oído" : `Entendiste ${byEar} solo de oído`}.${pinyin ? " Usaste el pinyin." : ""}`;
+/** «Entendiste 3 solo de oído.» */
+export const earSummary = (byEar: number) => (byEar === 0 ? "Ninguna fue solo de oído." : `Entendiste ${byEar} solo de oído.`);

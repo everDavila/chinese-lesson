@@ -954,10 +954,11 @@
       },
       "responde": {
         "title": "Responde",
-        "summary": "Alguien te dice algo en chino y eliges la respuesta que tiene sentido. Las otras repiten palabras de lo que oíste: no basta con reconocer una.",
+        "summary": "Alguien te dice algo en chino, eliges qué contestar, reacciona y contestas otra vez. Las otras respuestas también suenan naturales: hay que entender lo que te dicen.",
         "history": {
           "start": "Primer piloto: doce diálogos en borrador, cuatro por nivel. Lo que te dicen se oye y no se ve hasta responder. Suena con la voz del dispositivo. No guarda nada.",
-          "voz": "Las preguntas y sus respuestas correctas suenan con la voz de Xiaoxiao, en velocidad normal y lenta."
+          "voz": "Las preguntas y sus respuestas correctas suenan con la voz de Xiaoxiao, en velocidad normal y lenta.",
+          "conversacion": "Ahora es una conversación de dos turnos: lo que te dicen va a la izquierda y lo tuyo a la derecha. Las respuestas falsas están reescritas para que no se descarten solas. «Salir» vuelve al laboratorio. Las frases nuevas suenan con la voz del dispositivo."
         }
       },
       "lee-un-texto": {
