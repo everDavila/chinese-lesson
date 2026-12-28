@@ -3382,3 +3382,11 @@ Capturas: `bitacora-capturas/2026-12-28/reconoce-*.png` (antes: `2026-12-27/cort
 - **Qué se unió.** `clase-de-hoy` ya puesta al día con `master` (gramática por temas). Choques solo en esta bitácora y en la tabla de trabajo. Debe integrarse después de `clase-de-hoy`.
 - **Probado sobre lo unido.** `tsc`; `eslint` sin errores; 501 unitarias; `next build`; `tandas-hsk3.mjs`, clase de 15 min y `mis-errores.mjs` contra `hanzi-dev`.
 - Capturas: sin nuevas; la pantalla no cambia.
+
+## 2026-12-28 — «Tu clase de hoy» en Inicio: prototipo (rama `clase-en-inicio`)
+
+- **Por qué.** La tabla de «profesor particular» está completa, pero la clase vive en el laboratorio. GO de Ever solo para el prototipo: no hay código de la app.
+- **Qué hay.** Cuatro estados, comparación con la tarjeta actual, celular y escritorio, claro y oscuro. Los bloques y minutos salen de `buildPlan`; las cifras del alumno son de ejemplo.
+- **Encontrado.** Sin gramática, la clase «de 60» dura 46 minutos según las reglas, y la primera «de 15», 9.
+- **Probado.** Recorrido entero a 390 claro, 360 oscuro y 1280 px, sin errores. **Sin probar:** celular real y Safari.
+- Capturas: `bitacora-capturas/2026-12-28/inicio-clase-proto-{empezar,bloques,medias,hecha,nuevo,hoy}-390.png`, `inicio-clase-proto-empezar-{360-oscuro,1280}.png` (del prototipo; `hoy` dibuja la tarjeta actual).
