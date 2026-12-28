@@ -3857,3 +3857,10 @@ Capturas: `bitacora-capturas/2026-12-28/reconoce-*.png` (antes: `2026-12-27/cort
 - **Probado:** validador (153 ejercicios, 0 errores), `validate:content`, `tsc`, `eslint`, 552 unitarias, `next build`, `gramatica-temas`, `hoja-dudas.mjs` (360, 390 oscuro y 1000) y `hoja-gramatica.mjs`. `capturas-descompon.mjs` abre las frases y solo marca el 404 de la analítica de Vercel, que no existe en local.
 - **Sin probar:** celular real; y el chino sigue sin revisión de una persona.
 - Capturas: `bitacora-capturas/2026-12-28/hoja-dudas-{inicio,marcada}-{360,390-oscuro,1000}.png`.
+
+## 2026-12-28 — Integración de `hoja-dudas-hsk1` a `master`
+
+- Merge `3a6b238`, en la revisión que ordenó Ever. Choques solo en los dos documentos. Cambia contenido y la hoja de la profesora; sin migración, variables ni dependencias.
+- **Comprobado:** los mismos 153 ejercicios de HSK 1; cambian 16, ninguna frase modelo ni estado.
+- **Probado:** GitHub en verde, validador, `next build`, `tsc`, `eslint`, 552 unitarias, `validate:content`, los tres recorridos de gramática, «Descompón» (solo el 404 de la analítica de Vercel en el build local), Xiaomo (80 de 82, por lo mismo) y las hojas 2, 3, 5 y 6.
+- **Sin probar:** celular real y la revisión del chino por una persona.
