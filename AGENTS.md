@@ -174,6 +174,10 @@ terminar, con las pruebas hechas:
    Subirla sí puedes.
 4. Avisa a la integradora (o a Ever, si no puedes escribirle) con la rama, el
    commit, los choques y qué comprobar: la marca no se ve desde `master`.
+5. Cada push corre `.github/workflows/pruebas.yml` en GitHub (tipos, eslint,
+   unitarias, contenido y compilación, unos 3 min). Antes de unir, la integradora
+   mira que el último check de la rama esté en verde: `gh run list --branch <rama> -L 1`.
+   En rojo no se une.
    Avisar es parte de cerrar, siempre: no esperes a que Ever lo pida.
 
 ### Proactividad: no esperar a que Ever pregunte (Ever, 2026-12-28)

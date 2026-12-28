@@ -3669,3 +3669,11 @@ Capturas: `bitacora-capturas/2026-12-28/reconoce-*.png` (antes: `2026-12-27/cort
 - **Probado:** `next build`, `tsc`, `eslint`, 537 unitarias y el render de cuatro maquetas con el script de la skill.
 - **Copias sueltas del checkout principal:** apartadas, sin borrar, en `backups/copias-sueltas-design-system-2026-12-28/` (fuera de Git).
 - **Sin comprobar:** que una sesión nueva cargue sola la skill y el agente.
+
+## 2026-12-28 — Pruebas automáticas en GitHub Actions (rama `ci-pruebas`)
+
+- **Por qué.** Que la integradora no tenga que probar cada rama a mano y que algo roto subido de madrugada quede en rojo antes de unirlo.
+- **Qué hace.** `.github/workflows/pruebas.yml`: en cada push a cualquier rama y en cada PR corre `next typegen`, `tsc`, eslint, `test:unit`, `validate:content` y `next build`. Compila contra la base de desarrollo (URL escrita, clave publicable como secreto). No despliega ni toca producción. Si se sube otra vez la misma rama, cancela la corrida anterior.
+- **Hallazgo.** La primera corrida falló en eslint: 11 errores, todos en `.claude/skills/unslop-anything/` (scripts de una skill de terceros en CommonJS). `eslint.config.mjs` ahora ignora `.claude/`. Quedan 12 avisos de variables sin usar en scripts, que no hacen fallar.
+- **Probado.** Corrida en rojo con los errores reales y luego en verde: unos 3 min de GitHub. Con 2.000 min gratis al mes alcanza para unas 600 subidas.
+- `AGENTS.md`: la integradora mira el check verde antes de unir (`gh run list --branch <rama> -L 1`).
