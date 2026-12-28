@@ -31,7 +31,9 @@ export function StudentShellClient({ name, dueCountPromise, children }: { name: 
   const pathname = usePathname();
   // Dentro de un ejercicio (con ?fuente o ?repaso) la barra inferior estorba: los ejercicios traen su propia barra de acciones abajo.
   const params = useSearchParams();
-  const inExercise = (pathname === "/estudiante" && (params.has("fuente") || params.has("repaso"))) || /^\/juegos\/radio\/\d/.test(pathname);
+  // «Clase de hoy» es un ejercicio tras otro.
+  const inClass = pathname === "/estudiante/clase";
+  const inExercise = inClass || (pathname === "/estudiante" && (params.has("fuente") || params.has("repaso"))) || /^\/juegos\/radio\/\d/.test(pathname);
   // En la tarjeta de estudio, en celular, la cabecera general sobra: la tarjeta trae la suya (salir, avance) y cada píxel cuenta.
   const inCardStudy = inExercise && params.get("ejercicio") === "tarjeta";
   // Cuatro pestañas (el máximo cómodo en móvil son cinco). «Perfil» reúne lo que
@@ -39,7 +41,7 @@ export function StudentShellClient({ name, dueCountPromise, children }: { name: 
   // punto cuando hay repaso pendiente.
   const inProfile = pathname.startsWith("/estudiante/perfil") || pathname.startsWith("/estudiante/frases");
   const nav = [
-    { href: "/" as const, label: t("home"), icon: Home, active: pathname === "/" },
+    { href: "/" as const, label: t("home"), icon: Home, active: pathname === "/" || inClass },
     { href: "/aprende" as const, label: t("learn"), icon: BookOpen, active: pathname.startsWith("/aprende") },
     { href: "/estudiante" as const, label: t("practice"), icon: PenLine, active: pathname === "/estudiante", badge: dueCount > 0 ? t("dueBadge") : undefined },
     { href: "/juegos" as const, label: t("games"), icon: Gamepad2, active: pathname.startsWith("/juegos") },

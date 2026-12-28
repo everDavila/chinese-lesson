@@ -2,6 +2,7 @@ import "server-only";
 
 import { cache } from "react";
 import { cacheLife } from "next/cache";
+import { getHomeClass } from "./class-data";
 import { HOME_MEMORY } from "./home-memory";
 import { createClient, inPrivateCache } from "./supabase/server";
 import { getStreak } from "./student-progress";
@@ -23,18 +24,23 @@ async function loadSnapshot() {
 
 async function readSnapshot() {
   const supabase = await createClient();
-  const [dueCards, dueWrite, stats, anyState, streak, themes] = await Promise.all([
+  const [dueCards, dueWrite, stats, anyState, streak, themes, todayClass] = await Promise.all([
     getDueWords("recognize"),
     getDueWords("write"),
     getHomeStats(),
     supabase.from("student_word_state").select("sense_id").limit(1),
     getStreak(),
     listThemesWithProgress(),
+    // Sin plan, Inicio sigue: muestra el repaso, como antes de tener clase.
+    getHomeClass().catch((e: unknown) => {
+      console.error("Inicio, clase de hoy:", e instanceof Error ? e.message : (e as { message?: string })?.message);
+      return null;
+    }),
   ]);
   // Alumno nuevo: sin práctica registrada, sin palabras con estado de repaso (estudiar o
   // acertar en Emparejar deja estado pero no evento) y nada que repasar.
   const isNew = stats.wordsPracticed === 0 && (anyState.data ?? []).length === 0 && dueCards.length + dueWrite.length === 0;
-  return { dueCards, dueWrite, stats, streak, themes, isNew, takenAt: Date.now() };
+  return { dueCards, dueWrite, stats, streak, themes, todayClass, isNew, takenAt: Date.now() };
 }
 
 /** La foto del inicio; cache(): los bloques la comparten en una misma visita. */

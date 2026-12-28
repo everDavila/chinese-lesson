@@ -3517,3 +3517,21 @@ Capturas: `bitacora-capturas/2026-12-28/reconoce-*.png` (antes: `2026-12-27/cort
 - **Sigue pidiendo GO:** borrar, gastar en Azure o APIs pagas, juegos o ejercicios nuevos y temas que decide Ever.
 - La misma regla está en el `CLAUDE.md` global de Ever, que leen todas sus sesiones.
 - Sin código: nada que probar.
+
+## 2026-12-28 — «Tu clase de hoy» en Inicio: prototipo (rama `clase-en-inicio`)
+
+- **Por qué.** La tabla de «profesor particular» está completa, pero la clase vive en el laboratorio. GO de Ever solo para el prototipo: no hay código de la app.
+- **Qué hay.** Cuatro estados, comparación con la tarjeta actual, celular y escritorio, claro y oscuro. Los bloques y minutos salen de `buildPlan`; las cifras del alumno son de ejemplo.
+- **Encontrado.** Sin gramática, la clase «de 60» dura 46 minutos según las reglas, y la primera «de 15», 9.
+- **Probado.** Recorrido entero a 390 claro, 360 oscuro y 1280 px, sin errores. **Sin probar:** celular real y Safari.
+- Capturas: `bitacora-capturas/2026-12-28/inicio-clase-proto-{empezar,bloques,medias,hecha,nuevo,hoy}-390.png`, `inicio-clase-proto-empezar-{360-oscuro,1280}.png` (del prototipo; `hoy` dibuja la tarjeta actual).
+
+## 2026-12-28 — «Tu clase de hoy» programada en Inicio (rama `clase-en-inicio`)
+
+- **Qué cambia.** La tarjeta «Hoy te toca» pasa a ser «Tu clase de hoy»: elegir nivel la primera vez, empezar, seguir donde quedó o ver lo hecho. La clase vive en `/estudiante/clase`, sin gramática (sus ejercicios siguen en borrador). `/lab/clase` no cambia. Repasar y escribir sueltos quedan como enlaces.
+- **Privacidad.** El aviso ya no dice que «Tu frase» es solo del laboratorio, en los tres idiomas. No se guarda ni se envía nada nuevo.
+- **Costo.** Calcular la clase suma entre 100 y 210 ms a la lectura de Inicio, solo cuando pide datos nuevos.
+- **Ojo en desarrollo.** Con `next dev`, Inicio puede mostrar la clase vieja al terminarla: Next guarda ahí la foto privada en el servidor. En el build no pasa; por eso el recorrido va contra `next start`.
+- **Probado.** `tsc`; 509 unitarias; `next build`; `clase-en-inicio.mjs` sobre el build (390 claro y oscuro, 1280), `clase-de-hoy.mjs` de 15 min, `tandas-hsk3.mjs` y `mis-errores.mjs`, contra `hanzi-dev`. Alumnos temporales borrados. `eslint`: el código de la rama, limpio; en todo el repo da 11 errores que ya vienen de `master`, en `.claude/skills/unslop-anything`.
+- **Sin probar.** Celular real, Safari, clases de 30 y 60 minutos desde Inicio, una corrección real de «Tu frase» desde ahí y una clase hecha por una persona. `test:db` no se corrió: la base no cambia.
+- Capturas: `bitacora-capturas/2026-12-28/inicio-clase-antes-{390,390-oscuro,1280}.png` (antes) y `inicio-clase-{nivel,empezar,bloques,bloque,medias,medias-bloques,terminada,otra}-{390,390-oscuro,1280}.png` (después).

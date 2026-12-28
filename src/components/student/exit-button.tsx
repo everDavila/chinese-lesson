@@ -75,7 +75,7 @@ export function ExitButton({ answered, className: extra, ariaLabel, children = "
   if (!answered) {
     return (
       <Link
-        href={flow ? "/lab/clase" : PICKER}
+        href={flow ? flow.href : PICKER}
         aria-label={ariaLabel}
         className={className}
         onClick={(e) => {

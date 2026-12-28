@@ -11,6 +11,7 @@ import { StudentGreeting } from "./student-greeting";
 import { DailyGoal } from "./daily-goal";
 import { StudentShell } from "./student-shell";
 import { THEME_GLYPH } from "./theme-icon";
+import { TodayClass } from "./today-class";
 import { WeekStreak } from "./week-streak";
 
 // Inicio del alumno: su jornada personal, en el orden en que la vive. ¿Qué me toca hoy?
@@ -23,6 +24,7 @@ import { WeekStreak } from "./week-streak";
 // student-home-data).
 const eyebrow = "text-xs tracking-widest text-muted-foreground uppercase";
 const sectionTitle = "font-display text-xl font-semibold";
+const todayPanel = "rounded-2xl border border-gold/30 bg-[color-mix(in_srgb,var(--gold)_8%,var(--card))] p-5 lg:col-start-1 lg:row-start-1";
 const bone = "rounded-2xl bg-muted motion-safe:animate-pulse";
 // Mientras HomeRefresher trae la foto nueva, las cifras que pueden haber cambiado no se
 // muestran (ni la vieja ni un salto a la nueva): quedan como un hueso que late en su sitio.
@@ -102,16 +104,23 @@ async function HomeIntro() {
 }
 
 async function TodaySection() {
-  const [t, format, { dueCards, dueWrite, isNew }] = await Promise.all([getTranslations("StudentWorkspace"), getFormatter(), homeSnapshot()]);
+  const [t, format, { dueCards, dueWrite, isNew, todayClass }] = await Promise.all([getTranslations("StudentWorkspace"), getFormatter(), homeSnapshot()]);
   const due = dueCards.length + dueWrite.length;
   const hanzi = [...new Map([...dueCards, ...dueWrite].map((w) => [w.senseId, w.hanzi])).values()].slice(0, 6);
   const dueParts = [
     dueCards.length > 0 ? t("homeDueCards", { n: dueCards.length }) : null,
     dueWrite.length > 0 ? t("homeDueWrite", { n: dueWrite.length }) : null,
   ].filter((p): p is string => p !== null);
-  // Hoy te toca: la acción principal.
+  // La acción principal: la clase de hoy. Si no se pudo armar, el repaso pendiente.
+  if (todayClass) {
+    return (
+      <section aria-labelledby="today-title" className={todayPanel}>
+        <TodayClass key={todayClass.state === "start" ? (todayClass.done?.id ?? "start") : todayClass.state} today={todayClass} dueCards={dueCards.length} dueWrite={dueWrite.length} isNew={isNew} />
+      </section>
+    );
+  }
   return (
-    <section aria-labelledby="today-title" className="rounded-2xl border border-gold/30 bg-[color-mix(in_srgb,var(--gold)_8%,var(--card))] p-5 lg:col-start-1 lg:row-start-1">
+    <section aria-labelledby="today-title" className={todayPanel}>
       <p className={eyebrow}>{t("memoryToday")}</p>
       {due > 0 ? (
         <>

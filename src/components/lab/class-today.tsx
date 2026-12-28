@@ -24,6 +24,7 @@ import { Link, useRouter } from "@/i18n/navigation";
 import { limaDay } from "@/lib/answer-memory";
 import type { ClassClosing, ClassSettings, ClosingWord, LoadedBlock, StoredClass } from "@/lib/class-data";
 import { BLOCK_TITLE, blockMinutes, planMinutes, type ClassBlock, type ClassMinutes, type ClassPlan, type StartLevel } from "@/lib/class-plan";
+import { noteHomeChange } from "@/lib/home-freshness";
 import { drainOutbox } from "@/lib/outbox";
 import { displayMeaning } from "@/lib/pairing";
 import { cn } from "@/lib/utils";
@@ -32,16 +33,18 @@ import { ClassGrammar } from "./grammar-levels-lab";
 // «Clase de hoy»: portada con lo que toca, una pantalla corta antes de cada bloque, el ejercicio de siempre
 // y un solo cierre. El plan viene decidido y guardado del servidor (class-plan.ts): aquí solo se recorre.
 // Lo hecho se guarda bloque a bloque; al volver, se sigue en el que tocaba.
+// En /estudiante/clase la portada es la tarjeta de Inicio (today-class.tsx): se entra directo al bloque y
+// «Salir» vuelve a Inicio. Con `lab` (/lab/clase) trae su propia portada y la gramática en borrador.
 
 type View = "home" | "intro" | "block" | "closing";
 
 const FOCUS = "focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-ring/50";
 
-export function ClassToday({ settings, open, plans, closing: earlier }: { settings: ClassSettings; open: StoredClass | null; plans: ClassPlan[]; closing: ClassClosing | null }) {
+export function ClassToday({ lab = false, settings, open, plans, closing: earlier }: { lab?: boolean; settings: ClassSettings; open: StoredClass | null; plans: ClassPlan[]; closing: ClassClosing | null }) {
   const router = useRouter();
   const [stored, setStored] = useState(open);
   const [block, setBlock] = useState(open?.block ?? 0);
-  const [view, setView] = useState<View>(earlier ? "closing" : "home");
+  const [view, setView] = useState<View>(earlier ? "closing" : open && !lab ? "intro" : "home");
   const [material, setMaterial] = useState<LoadedBlock | null>(null);
   const [failed, setFailed] = useState(false);
   const [closing, setClosing] = useState(earlier);
@@ -123,10 +126,31 @@ export function ClassToday({ settings, open, plans, closing: earlier }: { settin
     setFailed(false);
     setView("closing");
     const sent = await drainOutbox();
-    const summary = (await save(cls.id)) && sent ? await closeClass(cls.id).catch(() => null) : null;
+    const summary = (await noteHomeChange(save(cls.id))) && sent ? await closeClass(cls.id).catch(() => null) : null;
     setClosing(summary);
     setFailed(!summary);
   };
+
+  // Desde Inicio se entra directo a la clase. Next guarda esta pantalla al salir y la vuelve a mostrar con su
+  // estado: si entretanto se empezó otra clase, manda la que llega del servidor.
+  const enter = useRef(() => {});
+  useEffect(() => {
+    enter.current = () => {
+      if (lab || !open || (stored?.id === open.id && (view === "block" || material))) return;
+      const same = stored?.id === open.id;
+      if (!same) {
+        ready.current.clear();
+        unsaved.current = [];
+        counted.current = activeMs();
+        setClosing(null);
+      }
+      setStored(open);
+      void prepare(open, same ? Math.max(block, open.block) : open.block);
+    };
+  });
+  useEffect(() => {
+    queueMicrotask(() => enter.current());
+  }, [open?.id]);
 
   const begin = () => {
     if (!stored) return;
@@ -141,7 +165,7 @@ export function ClassToday({ settings, open, plans, closing: earlier }: { settin
     note(true);
     ready.current.delete(block);
     if (block + 1 >= stored.plan.blocks.length) return void close(stored);
-    void save(stored.id);
+    void noteHomeChange(save(stored.id));
     void prepare(stored, block + 1);
   };
 
@@ -149,12 +173,13 @@ export function ClassToday({ settings, open, plans, closing: earlier }: { settin
     wanted.current = -1;
     if (stored && view === "block") {
       note(false);
-      void save(stored.id);
+      void noteHomeChange(save(stored.id));
     }
     // Al volver, el bloque se pide de nuevo: lo ya repasado no se repite.
     ready.current.delete(block);
     setMaterial(null);
-    setView("home");
+    setView(lab ? "home" : "intro");
+    if (!lab) router.push("/");
   };
 
   const refresh = () => startRefresh(() => router.refresh());
@@ -178,6 +203,7 @@ export function ClassToday({ settings, open, plans, closing: earlier }: { settin
     }} />;
     return (
       <Start
+        lab={lab}
         settings={settings}
         // Tras una clase, las de antes ya no valen: se espera a las nuevas.
         plans={refreshing ? [] : plans}
@@ -199,7 +225,7 @@ export function ClassToday({ settings, open, plans, closing: earlier }: { settin
     return <Intro block={current} index={block} count={stored.plan.blocks.length} material={material} failed={failed} onBegin={begin} onSkip={finish} onRetry={() => void prepare(stored, block)} onLeave={leave} />;
   }
   return (
-    <ClassFlowProvider value={{ classId: stored.id, finish, leave }}>
+    <ClassFlowProvider value={{ classId: stored.id, href: lab ? "/lab/clase" : "/", finish, leave }}>
       <div className="flex min-h-[calc(100svh-6rem)] flex-col">
         {/* La clave es el bloque: el mismo ejercicio en otro bloque empieza de cero. */}
         <Exercise key={block} material={material} onFinish={finish} />
@@ -271,7 +297,7 @@ function Blocks({ blocks, done = 0 }: { blocks: readonly ClassBlock[]; done?: nu
   );
 }
 
-function Start({ settings, plans, again, onStarted, onChangeLevel }: { settings: ClassSettings; plans: ClassPlan[]; again: boolean; onStarted: (cls: StoredClass) => void; onChangeLevel: () => void }) {
+function Start({ lab, settings, plans, again, onStarted, onChangeLevel }: { lab: boolean; settings: ClassSettings; plans: ClassPlan[]; again: boolean; onStarted: (cls: StoredClass) => void; onChangeLevel: () => void }) {
   const [minutes, setMinutes] = useState<ClassMinutes>(settings.minutes);
   const [starting, setStarting] = useState(false);
   const [failed, setFailed] = useState(false);
@@ -281,8 +307,11 @@ function Start({ settings, plans, again, onStarted, onChangeLevel }: { settings:
   const start = async () => {
     setStarting(true);
     setFailed(false);
-    const cls = await startClass(minutes).catch(() => null);
-    if (cls) return onStarted(cls);
+    const cls = await startClass(minutes, lab).catch(() => null);
+    if (cls) {
+      noteHomeChange();
+      return onStarted(cls);
+    }
     setStarting(false);
     setFailed(true);
   };
@@ -421,6 +450,7 @@ function Closing({ closing, onAgain }: { closing: ClassClosing; onAgain: () => v
   );
 }
 
+/** Las palabras de muestra de cada nivel. */
 const LEVELS: { level: StartLevel; sample: string; hint: string }[] = [
   { level: 1, sample: "你好 我 叫 什么 名字", hint: "Empiezo de cero o sé muy poco" },
   { level: 2, sample: "姓名 介绍 丈夫 妻子 自己", hint: "Ya sé las 300 de HSK 1" },
@@ -433,7 +463,7 @@ function StartLevelPicker({ current, busy, onPicked, onCancel }: { current: Star
   const pick = (level: StartLevel) => {
     if (level === current) return onCancel?.();
     startTransition(async () => {
-      const ok = await setStartLevel(level).catch(() => false);
+      const ok = await noteHomeChange(setStartLevel(level)).catch(() => false);
       setFailed(!ok);
       if (ok) onPicked();
     });
