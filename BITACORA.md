@@ -3669,3 +3669,13 @@ Capturas: `bitacora-capturas/2026-12-28/reconoce-*.png` (antes: `2026-12-27/cort
 - **Probado:** `next build`, `tsc`, `eslint`, 537 unitarias y el render de cuatro maquetas con el script de la skill.
 - **Copias sueltas del checkout principal:** apartadas, sin borrar, en `backups/copias-sueltas-design-system-2026-12-28/` (fuera de Git).
 - **Sin comprobar:** que una sesión nueva cargue sola la skill y el agente.
+
+## 2026-12-28 — «Estructura de la frase» como texto anotado (rama `estructura-frase`)
+
+- **Qué cambia.** La frase pasa a ser la protagonista: hanzi en tinta, de 25 a 36 px (44 en escritorio), sin tarjetas. La línea bajo cada palabra lleva el color de su clase y donde se corta termina el grupo. La explicación es una nota que señala la palabra elegida, y «Recuerda» es un apunte. Prototipo aprobado por Ever (D29).
+- **Qué no cambia.** Tocar una palabra la explica y la dice; «Más frases», el aviso de borrador y los textos son los mismos. Único añadido: «Recuerda» subraya lo que le faltaba a la frase equivocada.
+- **Dónde.** `sentence-structure.tsx` y su `.css`: se ve en `/lab/gramatica-niveles` y en la gramática de «Clase de hoy».
+- **También.** Quedan registradas D30 (resumen de práctica) y D31 («La última puerta»), aprobadas y sin programar.
+- **Probado.** `tsc`, `eslint` de lo tocado, 538 unitarias, `next build`; `capturas-descompon.mjs` a 360 y 1280 (104 frases: nada se sale, la nota señala la palabra y no cambia de alto, botones de 44 px o más); `clase-de-hoy.mjs` de 15 min contra `hanzi-dev`, con su alumno temporal borrado. Las 129 frases, en el prototipo.
+- **Sin probar:** celular real, Safari y lector de pantalla.
+- Capturas: `bitacora-capturas/2026-12-28/estructura-frase-real-{390,1280}.png` (antes y después) y `estructura-frase-en-clase-390.png`.

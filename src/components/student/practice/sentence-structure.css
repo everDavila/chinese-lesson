@@ -31,6 +31,8 @@
 .fra-note-what { font-size: 17px; line-height: 1.3; font-weight: 600; }
 .fra-why { margin-top: 18px; font-size: 17px; line-height: 1.55; text-wrap: pretty; }
 
+.fra-why [lang], .fra-rule [lang] { line-height: 1; }
+
 /* «Recuerda»: un apunte, con el título al margen cuando hay ancho. */
 .fra-reminder { margin-top: 26px; padding-top: 16px; border-top: 1px solid var(--border); }
 .fra-reminder h2 { font-size: 19px; line-height: 1.3; font-weight: 600; }

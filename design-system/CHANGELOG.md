@@ -2,6 +2,10 @@
 
 Una entrada por cada cambio aprobado por Ever: qué cambió, su ID en decisions.md y qué catálogos se tocaron.
 
+## 2026-12-28 · Frase anotada, resumen y fallo en el juego
+- Aprobadas D29 («Estructura de la frase», programada), D30 (resumen con tinta y hueco) y D31 (el fallo espera y la escena es de noche en «La última puerta»).
+- Catálogos: «Practicar» menciona el texto anotado.
+
 ## v0.3 · 2026-12-28 · Tres niveles de expresividad
 - Aprobadas D22 (Concentración, Acompañamiento e Inmersión, obligatorias en toda propuesta) y D23 (Paper & Ink como dirección artística).
 - Aprobada D28: la cuadrícula editorial se valida en reconocimiento donde ayude a aprender, no en todo Practicar.
