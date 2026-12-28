@@ -25,9 +25,14 @@ export type Lab = {
 // Textos en messages/*.json → Lab.items.<slug>.{title,summary,history}.
 const REGISTRY: Lab[] = [
   {
+    // Separar en palabras una oración seguida. Brief en BRIEF-CORTA-LA-FRASE.md; cortes en contenido/cortes/, lógica en src/lib/cuts.ts.
+    slug: "corta-la-frase",
+    history: [{ date: "2026-12-27", id: "start" }],
+  },
+  {
     // Oír lo que te dicen y elegir la respuesta que tiene sentido. Brief en BRIEF-RESPONDE.md; diálogos en contenido/dialogos/.
     slug: "responde",
-    history: [{ date: "2026-12-27", id: "start" }],
+    history: [{ date: "2026-12-27", id: "start" }, { date: "2026-12-27", id: "voz" }],
   },
   {
     // Leer una historia corta y contestar tres preguntas. Brief en BRIEF-LEE-TEXTOS.md; textos en contenido/lecturas/.
