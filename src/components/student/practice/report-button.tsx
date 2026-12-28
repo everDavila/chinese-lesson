@@ -5,7 +5,7 @@ import { Dialog } from "@base-ui/react/dialog";
 import { Flag, X } from "lucide-react";
 import { reportContent, type ReportResult } from "@/actions/report";
 import { Button } from "@/components/ui/button";
-import { REPORT_LIMITS, REPORT_REASONS, REPORT_REASON_LABEL, type ReportReason, type ReportTarget } from "@/lib/content-report";
+import { REPORT_LIMITS, reasonOptions, type ReportReason, type ReportTarget } from "@/lib/content-report";
 import { cn } from "@/lib/utils";
 
 // «Reportar» (design/practicar/DIRECCION-VISUAL.md, panel de abajo): solo el icono de bandera en
@@ -61,7 +61,7 @@ export function ReportButton({ target, signedIn, className }: { target: ReportTa
           <Button
             variant="ghost"
             size="icon-lg"
-            aria-label={sent ? "Reportado. Gracias" : "Reportar un problema con esta pregunta"}
+            aria-label={sent ? "Reportado. Gracias" : target.exercise === "preguntar" ? "Reportar esta respuesta" : "Reportar un problema con esta pregunta"}
             className={cn("size-11 shrink-0 rounded-full text-muted-foreground hover:text-foreground", className)}
           />
         }
@@ -97,13 +97,13 @@ export function ReportButton({ target, signedIn, className }: { target: ReportTa
             >
               <fieldset className="flex flex-col gap-2">
                 <legend className="sr-only">Motivo</legend>
-                {REPORT_REASONS.map((r) => (
+                {reasonOptions(target.exercise).map(({ reason: r, label }) => (
                   <label
                     key={r}
                     className="flex min-h-12 cursor-pointer items-center gap-3 rounded-xl border border-border bg-card px-4 py-2 has-checked:border-primary has-checked:bg-primary/10 has-focus-visible:ring-3 has-focus-visible:ring-ring/50"
                   >
                     <input type="radio" name="report-reason" value={r} checked={reason === r} onChange={() => setReason(r)} className="size-5 accent-primary" />
-                    <span>{REPORT_REASON_LABEL[r]}</span>
+                    <span>{label}</span>
                   </label>
                 ))}
               </fieldset>

@@ -1,6 +1,24 @@
 # Brief — «Preguntar con IA» en la ficha de la palabra
 
-Propuesta del 2026-12-27. **Sin GO para programar.** Nace de la idea de Ever del 2026-12-26
+**GO de Ever (2026-12-27) para el piloto en `/lab/preguntar-en-la-ficha`**, programado ese día en la
+rama `preguntar-ficha`. Llevarlo a la ficha real pide otro GO. Lo que cambió respecto a la propuesta:
+
+- Va como bloque al pie de una ficha sencilla, sin pestañas. La ficha real no se toca.
+- DeepSeek **razona**: sin razonar se equivocó más (2 de 22 dudas contra 1 de 22 en el primer sondeo). Si se
+  le acaba el tiempo, sale una respuesta rápida, marcada como «no está segura» y sin guardar para otros.
+- Tope de gasto **propio** de USD 1 al día y 40 preguntas nuevas por alumno; no comparte el de Gramática. Lo
+  que sale del caché no cuenta.
+- El caché va por el número de la palabra en el temario (hay hanzi repetidos), la ficha, las instrucciones y
+  la pregunta sin signos ni mayúsculas. Si cambia algo de eso, se vuelve a preguntar.
+- Máximo 60 palabras y dos ejemplos. El pinyin lo pone el código. Prohibido describir cómo se escribe un
+  carácter: en el sondeo se lo inventó para 买 y 卖.
+- Preguntas abiertas resueltas: sin historial, solo con cuenta, tres sugerencias fijas.
+- Código: `src/lib/word-question.ts`, `src/actions/word-question.ts`, `src/components/student/ask-word.tsx`,
+  migración `20261228030000`. Sondeo: `scripts/sondeo-preguntar.mjs`.
+
+Lo que sigue es la propuesta original.
+
+Nace de la idea de Ever del 2026-12-26
 (la vio en otra app: tres botones bajo la tarjeta, Ejemplos, Explicar y Preguntar).
 Prototipo de las pantallas: artefacto «Habla y Preguntar con IA · prototipo»,
 https://claude.ai/artifact/UaEsk1H6HE72LeeCvagfTj (privado de Ever), fila «Preguntar».
