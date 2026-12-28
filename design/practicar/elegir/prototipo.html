@@ -213,11 +213,11 @@ svg { display: block; }
 /* Significado como pregunta */
 .mean { flex: 1; display: flex; flex-direction: column; justify-content: center; padding: 8px 20px; }
 .mean strong { font: 600 40px/1.05 var(--display); letter-spacing: -.01em; text-wrap: balance; }
-.mean em { font: 400 18px/1.35 var(--display); color: var(--muted-foreground); margin-top: 8px; }
+.mean em { text-wrap: balance; font: 400 18px/1.35 var(--display); color: var(--muted-foreground); margin-top: 8px; }
 
 /* 田: cuatro casillas, una sola cruz. La línea es suave; lo tocable lo dice el círculo. */
 .opts { flex: none; height: calc(var(--row) * 2); list-style: none; margin: 0; padding: 0; display: grid; grid-template: repeat(2, minmax(0, 1fr)) / repeat(2, minmax(0, 1fr)); border-block: 1px solid var(--rule); background: var(--card); }
-.opts li { display: flex; }
+.opts li { display: flex; container-type: inline-size; }
 .opts li:nth-child(even) { border-left: 1px solid var(--rule); }
 .opts li:nth-child(n+3) { border-top: 1px solid var(--rule); }
 .opt { position: relative; width: 100%; padding: 12px 36px 12px 20px; display: flex; flex-direction: column; justify-content: center; overflow: hidden; transition: background .15s; }
@@ -227,7 +227,8 @@ svg { display: block; }
 .opt strong.mid { font-size: 19px; } .opt strong.long { font-size: 16px; line-height: 1.2; }
 .opt em { font: 400 14px/1.35 var(--sans); color: var(--muted-foreground); margin-top: 4px; }
 .opt.zh { align-items: center; padding: 12px 20px; }
-.opt.zh > span { font: 400 min(52px, calc(128px / var(--n)))/1.1 var(--hanzi); color: var(--hanzi-ink); }
+/* Las cuatro al mismo tamaño (--max: la más larga) y menores que la pregunta, que es la que manda. */
+.opt.zh > span { font: 400 min(34px, calc(68cqi / var(--max)))/1.2 var(--hanzi); color: var(--hanzi-ink); white-space: nowrap; }
 
 /* El círculo: vacío invita a marcar; al responder, ahí mismo cae ✓ o ✗. */
 .mark { position: absolute; top: 12px; right: 12px; width: 22px; height: 22px; border-radius: 50%; border: 1.5px solid var(--input); display: grid; place-items: center; color: black; transition: box-shadow .12s, border-color .12s; }
@@ -275,27 +276,36 @@ svg { display: block; }
 .top .exit { min-width: 48px; } .top .py { min-height: 48px; }
 .top .bar i { background: var(--dim-voc); }
 
-@media (min-width: 900px) {
+/* Tableta: una columna de 600 px */
+@media (min-width: 640px) and (max-width: 1023px) {
+  .main { --gut: calc((100% - 600px) / 2); }
+  .top { padding: 0 var(--gut); }
+  .sheet { margin-inline: var(--gut); border-inline: 1px solid var(--rule); }
+  .panel { padding: 0 calc((100% - 600px) / 2); }
+}
+@media (min-width: 1024px) {
   #app { flex-direction: row; }
   .appbar { display: none; }
   .side { display: block; width: 256px; flex: none; background: var(--sidebar); border-right: 1px solid var(--border); padding: 24px 28px; }
   .side b { font: 600 24px var(--hanzi); } .side p { font-size: 14px; margin: 24px 0 0; } .side .on { font-weight: 600; }
-  /* 900 px: la regla de ancho para ejercicios con pregunta y respuestas lado a lado. */
-  .main { --gut: max(48px, calc((100% - 900px) / 2)); }
+  /* 900 px: la regla de ancho para ejercicios con pregunta y respuestas lado a lado.
+     Los tamaños salen del ancho de la casilla (cqi): a 1024 px mide 168, no 225. */
+  .main { --gut: max(48px, calc((100% - 900px) / 2)); padding-bottom: 80px; }
   .top { padding: 0 var(--gut); height: 76px; }
-  .sheet { flex: 0 1 580px; margin: 12px var(--gut) 100px; flex-direction: row; border: 1px solid var(--rule); overflow: hidden; }
+  .sheet { flex: 0 1 600px; margin: auto var(--gut); flex-direction: row; border: 1px solid var(--rule); overflow: hidden; }
   .ask { flex: 1 1 50%; } .opts { flex: 1 1 50%; height: auto; border: 0; border-left: 1px solid var(--rule); }
   .q { padding: 0 32px 28px; font-size: 26px; }
-  .opt { padding: 24px 28px; } .opt strong { font-size: 30px; } .opt strong.mid { font-size: 25px; } .opt strong.long { font-size: 20px; } .opt em { font-size: 16px; margin-top: 8px; }
-  .opt.zh > span { font-size: min(84px, calc(176px / var(--n))); }
-  .mark { top: 16px; right: 16px; width: 26px; height: 26px; }
-  .owner { margin-top: 14px; font-size: 20px; flex-wrap: wrap; } .owner b { font-size: min(64px, calc(132px / var(--n))); } .note { font-size: 18px; margin-top: 8px; }
-  .mean { padding: 32px; } .mean em { font-size: 22px; }
+  .opt { padding: 24px 11cqi; }
+  .opt strong { font-size: min(30px, 14cqi); } .opt strong.mid { font-size: min(25px, 12cqi); } .opt strong.long { font-size: min(20px, 10cqi); } .opt em { font-size: min(16px, 8.4cqi); margin-top: 8px; }
+  .opt.zh > span { font-size: min(44px, calc(68cqi / var(--max))); }
+  .mark { top: 14px; right: 14px; width: 26px; height: 26px; }
+  .owner { margin: 14px 0 0; font-size: 20px; flex-wrap: wrap; } .owner b { font-size: min(64px, calc(58cqi / var(--n))); } .note { font-size: min(17px, 8.4cqi); margin-top: 8px; }
+  .mean { padding: 32px; } .mean em { font-size: 20px; }
   .done .ask { padding: 32px; gap: 40px; }
-  .head > div { gap: 18px; } .pin { font-size: 48px; } .pin.small { font-size: 24px; white-space: nowrap; } .was { font-size: 60px; } .was.mid { font-size: 40px; }
-  .ex p { font-size: 18px; } .ex p.z { font-size: 28px; }
+  .head > div { gap: 10px 18px; flex-wrap: wrap; } .pin { font-size: 48px; } .pin.small { font-size: 24px; white-space: nowrap; } .was { font-size: 48px; } .was.mid { font-size: 34px; }
+  .ex p { font-size: 17px; } .ex p.z { font-size: 28px; }
   .panel { left: 256px; padding: 0 max(48px, calc((100vw - 256px - 900px) / 2)); }
-  .panel.ko p { font-size: 20px; } .panel .go { min-width: 220px; text-align: center; }
+  .panel.ko p { font-size: 20px; } .panel .go { min-width: 200px; text-align: center; }
 }
 </style>
 <script>
@@ -368,16 +378,17 @@ const size = (t) => (t.length > 26 ? "long" : t.length > 14 ? "mid" : "");
 const keep = (t) => t.replace(/[\u4e00-\u9fff]+/g, (z) => `<span class="zhs" lang="zh-Hans">${z}</span>`);
 function draw() {
   const [k, pick] = STATES[root.dataset.estado] || STATES.inicial;
-  const { w, o, ex } = Q[k], inv = "cde".includes(k), done = !!pick, ok = pick === w, wide = innerWidth >= 900;
+  const { w, o, ex } = Q[k], inv = "cde".includes(k), done = !!pick, ok = pick === w, wide = innerWidth >= 1024;
+  const half = Math.min(900, innerWidth - 352) / 2; // ancho de la mitad de la pregunta en escritorio
   const n = [...w].length, [m1, m2] = split(W[w][1]);
   const row = Math.min(140, Math.max(104, innerHeight * 0.17));
-  const big = wide ? Math.min(330, 400 / n) : Math.min(270, (innerWidth - 48) / n, innerHeight - 262 - 2 * row);
-  const small = wide ? Math.min(170, 190 / n) : Math.min(innerHeight > 760 ? 120 : 80, 148 / n);
+  const big = wide ? Math.min(half * 0.73, (half - 48) / n) : Math.min(270, (Math.min(innerWidth, 600) - 48) / n, innerHeight - 262 - 2 * row);
+  const small = wide ? Math.min(half * 0.38, 190 / n) : Math.min(innerHeight > 760 ? 120 : 80, 148 / n);
   const ask = done
     ? `<div class="head"><div>${inv ? `<strong class="was ${m1.length > 14 ? "mid" : ""}">${m1}</strong>` : `${cells(w, small + "px", 0)}<span class="pin ${n > 2 ? "small" : ""}" lang="zh-Latn">${tone(W[w][0])}</span>`}</div><button class="say" aria-label="Oír la palabra">${VOL}</button></div>
        <div class="ex"><div><p class="z" lang="zh-Hans">${mk(ex[0])}</p><p lang="zh-Latn">${mk(ex[1])}</p><p>${mk(ex[2])}</p></div><button class="say" aria-label="Oír la frase">${VOL}</button></div>`
     : inv
-      ? `<div class="mean"><strong style="font-size:${meanSize(m1, wide)}px">${m1}</strong>${m2 ? `<em>${m2}</em>` : ""}</div><h1 class="q">¿Cuál es la palabra?</h1>`
+      ? `<div class="mean"><strong style="font-size:${meanSize(m1, wide) * (wide ? half / 450 : 1)}px">${m1}</strong>${m2 ? `<em>${m2}</em>` : ""}</div><h1 class="q">¿Cuál es la palabra?</h1>`
       : `<div class="line">${cells(w, big + "px", 4)}</div><h1 class="q">¿Qué significa?</h1>`;
   const opts = o.map((x) => {
     const st = !done ? "" : x === w ? "right" : x === pick ? "wrong" : "dim", [a, b] = split(W[x][1]), more = st === "wrong" ? "" : st === "right" && W[x][2] ? W[x][2] : b;
@@ -390,7 +401,7 @@ function draw() {
     <div class="appbar"><b>认识</b><span>Español</span></div>
     <aside class="side"><b>认识</b><p>Inicio</p><p>Aprende</p><p class="on">Practicar</p><p>Juegos</p><p>Perfil</p></aside>
     <div class="main"><header class="top"><button class="exit">Salir</button><div class="bar"><i></i></div><span class="n">1 / 10</span><button class="py">Pinyin</button></header>
-    <main class="sheet ${done ? "done" : ""}"><section class="ask">${ask}</section><ul class="opts">${opts}</ul></main></div>
+    <main class="sheet ${done ? "done" : ""}"><section class="ask">${ask}</section><ul class="opts" style="--max:${Math.max(...o.map((x) => [...x].length), 2)}">${opts}</ul></main></div>
     ${done ? `<div class="panel ${ok ? "ok" : "ko"}" role="status"><p>${ok ? "¡Bien!" : `<span class="sr">Incorrecto. </span>${keep(help(w, pick, m1))}`}</p><button class="flag" aria-label="Reportar">${FLAG}</button><button class="go">Siguiente</button></div>` : ""}`;
   document.querySelectorAll(".opt:enabled").forEach((b) => (b.onclick = () => { STATES.tocado = [k, b.dataset.w]; location.hash = "tocado"; if (root.dataset.estado === "tocado") draw(); }));
   document.querySelector(".go")?.addEventListener("click", () => { location.hash = { a: "inverso", c: "largo", b: "inicial", d: "inicial", e: "inicial" }[k]; });

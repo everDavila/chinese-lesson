@@ -141,9 +141,10 @@ async function capture(source, folder, options) {
   const { chromium } = loadPlaywright();
   const browser = await chromium.launch();
   try {
-    for (const [size, viewport] of [["movil", { width: 360, height: 640 }], ["movil-alto", { width: 390, height: 844 }], ["escritorio", { width: 1280, height: 800 }]]) {
-      const mobile = size !== "escritorio";
-      for (const [theme, colorScheme] of [["claro", "light"], ["oscuro", "dark"]]) {
+    for (const [size, viewport] of [["movil", { width: 360, height: 640 }], ["movil-alto", { width: 390, height: 844 }], ["escritorio-chico", { width: 1024, height: 768 }], ["escritorio", { width: 1280, height: 800 }]]) {
+      const mobile = size.startsWith("movil");
+      // Los dos temas a la vez: es la mitad de espera sin cargar mucho el equipo.
+      await Promise.all([["claro", "light"], ["oscuro", "dark"]].map(async ([theme, colorScheme]) => {
         const context = await browser.newContext({
           viewport, colorScheme, storageState,
           deviceScaleFactor: mobile ? 2 : 1,
@@ -172,7 +173,7 @@ async function capture(source, folder, options) {
           console.log(sheet);
         }
         await context.close();
-      }
+      }));
     }
   } finally {
     await browser.close();

@@ -125,7 +125,7 @@ node $P ver <carpeta>/elegir.html <carpeta>/capturas --estados inicial,acierto,f
 node $P ver http://localhost:3000/lab <carpeta>/capturas     # una pantalla de la app
 ```
 
-- `ver` saca 360×640, 390×844 y 1280×800, en claro y oscuro, por cada estado, más una hoja de contacto por
+- `ver` saca 360×640, 390×844, 1024×768 y 1280×800, en claro y oscuro, por cada estado, más una hoja de contacto por
   tamaño y tema (`_hoja-….png`). Opciones: `--sesion <estado de Playwright>`, `--completa` (página entera).
 - Avisa de desborde horizontal, contenido recortado, botones de menos de 48 px (solo en móvil) y fuentes que no
   cargaron. Es una ayuda: el contraste no lo mide, y un aviso puede ser intencional.
