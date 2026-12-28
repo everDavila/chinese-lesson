@@ -928,11 +928,12 @@
           "practicar": "Moves to Practice, under Listening, as “Sentences”: any source, and progress is saved. The demo stays here, no account needed."
         }
       },
-      "corta-la-frase": {
-        "title": "Cut the sentence",
-        "summary": "Chinese is written without spaces. Tap between characters where each word ends, and see which words you split or left joined.",
+      "reconoce-las-palabras": {
+        "title": "Recognize the words",
+        "summary": "Chinese is written without spaces. Tap between characters to split the sentence into words, and see what each one means.",
         "history": {
-          "start": "First pilot: 24 sentences per level, in rounds of eight, with draft cuts. Where there is more than one right way to cut, all of them count. Saves nothing."
+          "start": "First pilot: 24 sentences per level, in rounds of eight, with draft cuts. Where there is more than one right way to cut, all of them count. Saves nothing.",
+          "bloques": "Second version, based on Ever's design, with a new name: it used to be “Cut the sentence”. The sentence is a block that splits without moving, each sentence has a hint, and the correction appears right below, word by word. You can try again."
         }
       },
       "corregir-mi-chino": {

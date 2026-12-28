@@ -25,9 +25,9 @@ export type Lab = {
 // Textos en messages/*.json → Lab.items.<slug>.{title,summary,history}.
 const REGISTRY: Lab[] = [
   {
-    // Separar en palabras una oración seguida. Brief en BRIEF-CORTA-LA-FRASE.md; cortes en contenido/cortes/, lógica en src/lib/cuts.ts.
-    slug: "corta-la-frase",
-    history: [{ date: "2026-12-27", id: "start" }],
+    // Separar en palabras una oración seguida. Brief en BRIEF-RECONOCE-LAS-PALABRAS.md; cortes en contenido/cortes/, lógica en src/lib/cuts.ts.
+    slug: "reconoce-las-palabras",
+    history: [{ date: "2026-12-27", id: "start" }, { date: "2026-12-28", id: "bloques" }],
   },
   {
     // Una frase propia con dos palabras de la tanda, corregida por DeepSeek. Brief en
