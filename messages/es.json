@@ -581,7 +581,8 @@
         "summary": "Ordena, Elige y Al revés con los 12 puntos de gramática de HSK 1: eliges el nivel y el punto, o todos mezclados.",
         "history": {
           "start": "Piloto: 129 ejercicios de HSK 1 en borrador (Ordena con fichas exactas, Elige entre dos piezas, Al revés entre tres significados), con pinyin visible y el porqué de cada respuesta. HSK 2 y 3, muy pronto. No guarda nada.",
-          "descompon": "«Descompón» en todas las frases: cada pieza con su significado y su papel, el porqué y el molde con otras frases. Escrito de antemano, en borrador."
+          "descompon": "«Descompón» en todas las frases: cada pieza con su significado y su papel, el porqué y la estructura, con otras frases. Escrito de antemano, en borrador.",
+          "estructura": "«Estructura de la frase» en las 129 frases: las palabras agrupadas por lo que hacen, «Recuerda» con el error típico y más frases con la misma estructura. En borrador."
         }
       },
       "tinta": {

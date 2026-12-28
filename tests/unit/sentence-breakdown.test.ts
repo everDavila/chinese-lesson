@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { questionsOf } from "../../src/lib/grammar-levels.ts";
-import { BREAKDOWNS, CONTENT_LABELS, examplesOf, GRAMMAR_LABELS } from "../../src/lib/sentence-breakdown.ts";
+import { BLOCK_ROLES, BREAKDOWNS, CONTENT_LABELS, examplesOf, familyOf, GRAMMAR_LABELS, reminderOf, REMINDERS, shortMeaning } from "../../src/lib/sentence-breakdown.ts";
 
 const items = new Map(questionsOf(1).map((q) => [q.item.id, q.item]));
 const labels = new Set<string>([...CONTENT_LABELS, ...GRAMMAR_LABELS]);
@@ -35,4 +35,42 @@ test("«Descompón»: los ejemplos existen, no son la propia frase y llevan las 
       for (const options of needed) assert.ok(options.some((zh) => e.pieces.includes(zh)), `${b.id}: ${e.pieces.join("")} no lleva ${options.join("/")}`);
     }
   }
+});
+
+test("«Estructura»: los bloques cubren todas las piezas de cada frase, con papeles de la lista cerrada", () => {
+  for (const b of BREAKDOWNS) {
+    assert.equal(b.bloques.reduce((n, x) => n + x.piezas, 0), b.piezas.length, b.id);
+    assert.ok(b.bloques.length >= 2, `${b.id}: un solo bloque no enseña nada`);
+    for (const x of b.bloques) assert.ok((BLOCK_ROLES as readonly string[]).includes(x.papel) && x.piezas > 0, `${b.id}: «${x.papel}»`);
+  }
+  const used = new Set(BREAKDOWNS.flatMap((b) => b.bloques.map((x) => x.papel)));
+  assert.deepEqual(BLOCK_ROLES.filter((r) => !used.has(r)), [], "papeles sin usar");
+});
+
+test("«Estructura»: toda clase de palabra del contenido tiene su color", () => {
+  for (const b of BREAKDOWNS) for (const p of b.piezas) if (p.etiqueta) assert.ok(familyOf(p.clase), `${b.id}: «${p.clase}»`);
+});
+
+test("«Recuerda»: uno por punto, en los 12, con un par ✗ / ✓ que cambia una sola cosa", () => {
+  const points = new Set(questionsOf(1).map((q) => q.point.id));
+  assert.deepEqual(REMINDERS.map((r) => r.punto).sort(), [...points].sort());
+  for (const b of BREAKDOWNS) {
+    const r = reminderOf(b.id);
+    assert.ok(r, b.id);
+    assert.notEqual(r.wrong, r.right);
+    assert.ok((r.note ?? "").length <= 70, b.id);
+  }
+  assert.deepEqual([reminderOf("hen-adjetivo-ordena-3")?.wrong, reminderOf("hen-adjetivo-ordena-3")?.right], ["那个超市是便宜。", "那个超市很便宜。"]);
+  // El par escrito a mano parte de la frase buena: sobra, falta o cambia una pieza como mucho, o solo el orden.
+  for (const r of REMINDERS) {
+    if (!r.mal) continue;
+    const right = items.get(r.frase)?.pieces ?? [];
+    const count = (list: readonly string[], zh: string) => list.filter((x) => x === zh).length;
+    const extra = (a: readonly string[], b: readonly string[]) => [...new Set(a)].reduce((n, zh) => n + Math.max(0, count(a, zh) - count(b, zh)), 0);
+    assert.ok(extra(r.mal, right) <= 1 && extra(right, r.mal) <= 1, `${r.punto}: ${r.mal.join("")} / ${right.join("")}`);
+  }
+});
+
+test("El significado de la ficha es corto", () => {
+  assert.deepEqual(["bueno, entretenido", "(medida de libros)", "baozi (pan relleno)", "(varias personas)"].map(shortMeaning), ["bueno", "medida", "baozi", "varias personas"]);
 });

@@ -3080,3 +3080,37 @@ Capturas: antes `bitacora-capturas/2026-12-27/01…06-gramatica-ia-{estructura,s
 - **Probado.** 420 unitarias, `tsc`, eslint, build, recorrido de los doce diálogos a 360, 390 y 1366 px, y el de «Lee un texto corto» otra vez, porque se movieron piezas suyas. **Sin probar:** celular real, Safari y cómo suena la voz del dispositivo.
 - **Pendiente.** Los diálogos no los revisó nadie que sepa bien chino.
 - Capturas: `bitacora-capturas/2026-12-27/responde-*.png`. Script: `scripts/capturas-responde.mjs`.
+
+## 2026-12-27 — Gramática por niveles: «Estructura de la frase» en tres frases (rama `arreglos-interfaz`)
+
+- **Por qué.** A Ever la pantalla le parecía terrible: fichas sueltas, la frase repetida y, como único color fuerte, el de los tonos, que en Ordenar no se practican. Partió de una propuesta que trajo él; se validó con un prototipo antes de programar.
+- **Al responder.** Primero el resultado: tus fichas en verde con «Respuesta correcta», o en rojo con «No era ese orden» y debajo el orden correcto. El porqué corto pasa al panel, junto a «Descompón» y «Siguiente».
+- **«Descompón».** Palabras agrupadas por su papel (那本书 + 非常 + 好看), una explicación a la vez, el porqué, «Recuerda» y «Más frases con esta estructura», que empieza cerrado.
+- **Color por función, no por tono.** Cuatro familias que salen de `clase`, ya escrita en cada pieza: personas y cosas, acción y cómo es, lo que matiza, lo que arma la frase. Tokens `--grammar-*`, alias de los pigmentos que ya había. Ahí el pinyin va en gris.
+- **«Recuerda» es uno por punto, no por frase,** para que no crezca: la regla es el título del punto y el par ✗ / ✓ sale de un ejercicio de Elige. Hay 3 de 12. En unos 6 puntos la pieza equivocada es relleno y habrá que escribir el par, como se hizo con 了.
+- **Alcance.** Solo tres frases (`STRUCTURE_IDS`); las otras 126 siguen igual. Lo único que crece por frase son los `bloques`. «El molde» pasa a «Estructura» en todas: Ever dice que «molde» no suena natural.
+- **Acceso.** Botón «Probar la pantalla nueva» en el inicio del piloto, porque las tandas son al azar.
+- **Probado.** `tsc`, `eslint`, 393 unitarias y `next build`. Recorrido de las tres frases, acierto y fallo, a 360, 390 y 1366 px, claro y oscuro. La pantalla anterior, en 117 de las otras 126 en una pasada al azar. **Sin probar:** celular real y el sonido de oído.
+- **Pendiente.** Los bloques, los papeles y el ✗ de 了 los escribió Claude: falta que los revise alguien que sepa bien chino.
+- Capturas: `bitacora-capturas/2026-12-27/37-estructura-*-{antes,despues}.png`. Script: `scripts/capturas-estructura.mjs`.
+
+## 2026-12-27 — «Estructura de la frase» en las 129 frases del piloto (rama `arreglos-interfaz`)
+
+- **Por qué.** Ever probó las tres frases y dio GO para escribir los bloques de las demás.
+- **Contenido.** 120 frases nuevas con `bloques` (las otras 9 ya los tenían). Los papeles son una lista cerrada (`BLOCK_ROLES`), para que lo mismo se llame igual en todas: «Quién», «Dónde», «Acción + 了», «没 + acción», «¿Sí o no?», «Adónde», «Para qué»… Una prueba comprueba que cada frase cuadre con sus piezas y que no sobren papeles.
+- **Se retira la pantalla anterior.** `sentence-breakdown.tsx`, el botón «Probar la pantalla nueva» y el resultado viejo de Ordena. En Elige y Al revés cambia lo que abre «Descompón»; su panel sigue igual. `molde` queda en el JSON (lo usan las pruebas de los ejemplos), pero ya no se muestra.
+- **Se abre en la palabra que arma la frase** (本, 了, 吗, 在) si la hay, no siempre en la primera.
+- **Arreglos al verla con frases largas.** Una partícula sola en la segunda fila se estiraba a todo el ancho, y «Cómo es» se partía en dos líneas. Los significados largos («ir a la escuela») pasan a otra línea.
+- **Probado.** `tsc`, `eslint`, 393 unitarias y `next build`. Recorridos al azar por los 12 puntos a 390 y 360 px, claro y oscuro, tocando cada palabra: entre todos se abrieron las 129, sin errores ni textos fuera de su sitio. Tras el último ajuste de anchos, 126 de 129. **Sin probar:** celular real y el sonido de oído.
+- **Pendiente.** Todo en borrador, sin revisar por alguien que sepa bien chino. «Recuerda» existe en 3 de los 12 puntos; en los otros 9 no sale.
+- Capturas: `bitacora-capturas/2026-12-27/38-bloques-*-despues.png`; el antes es el de la entrada anterior (`37-estructura-*-antes.png`) y `descompon-todas-*.png`. Script: `scripts/capturas-descompon.mjs`.
+
+## 2026-12-27 — «Recuerda» en los 12 puntos de gramática (rama `arreglos-interfaz`)
+
+- **Qué entra.** Los 9 que faltaban. Tres reutilizan un par de Elige (想 / 要, 都, 没). Seis llevan el ✗ escrito a mano, buscando el error de quien piensa en español: 一狗 sin medida, 几…吗, 对不对吗, 吧 al principio, el lugar al final (去吃晚饭外边) y 请 al final, como «por favor».
+- **Medidas.** Se iba a reutilizar 那块书, pero ese par enseña a elegir la medida y el fallo típico es no ponerla.
+- **Nota corta** en esos 9: la regla sola («… 吗？: pregunta de sí o no») no explica qué falla en el ✗.
+- **Sin tachar.** La línea roja caía justo sobre 一 y lo borraba, también en el de 了. Quedan la ✗ y el gris.
+- **Probado.** `tsc`, `eslint`, 393 unitarias (una exige los 12 puntos y que cada par cambie una sola cosa) y `next build`. Recorrido a 390 y 360 px, claro y oscuro: «Recuerda» sale en todas las frases abiertas. **Sin probar:** celular real.
+- **Pendiente.** Los seis ✗ nuevos y el de 了, en borrador: que los revise alguien que sepa bien chino.
+- Capturas: `bitacora-capturas/2026-12-27/39-recuerda-<punto>-390*-despues.png`, una por punto. Script: `scripts/capturas-descompon.mjs`.
