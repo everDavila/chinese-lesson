@@ -3679,3 +3679,12 @@ Capturas: `bitacora-capturas/2026-12-28/reconoce-*.png` (antes: `2026-12-27/cort
 - **Probado.** `tsc`, `eslint` de lo tocado, 538 unitarias, `next build`; `capturas-descompon.mjs` a 360 y 1280 (104 frases: nada se sale, la nota señala la palabra y no cambia de alto, botones de 44 px o más); `clase-de-hoy.mjs` de 15 min contra `hanzi-dev`, con su alumno temporal borrado. Las 129 frases, en el prototipo.
 - **Sin probar:** celular real, Safari y lector de pantalla.
 - Capturas: `bitacora-capturas/2026-12-28/estructura-frase-real-{390,1280}.png` (antes y después) y `estructura-frase-en-clase-390.png`.
+
+## 2026-12-28 — «La última puerta»: el fallo espera el toque (rama `puerta-espera`)
+
+- **Qué cambia.** Tras un fallo, la partida ya no sigue sola: la respuesta suena una vez y espera a que el alumno toque «Siguiente tablilla». Tocar la puerta la repite, como antes. Tras un acierto sigue sola, como antes. Decisión de Ever (D31); el brief ya lo pedía y el código no lo cumplía.
+- **De paso.** Al perder, el botón decía «Siguiente tablilla» y no había más: ahora dice «Siguiente».
+- **La noche.** La escena ya era de noche en los dos temas; no cambia.
+- **Probado.** `tests/scripts/puerta-espera.mjs`: en producción la partida se iba antes de 11 s; en la rama espera. También `tsc`, `eslint` de lo tocado, 538 unitarias y `next build`.
+- **Sin probar:** micrófono y audio reales, y celular.
+- Capturas: `bitacora-capturas/2026-12-28/puerta-fallo-390-{claro,oscuro}-{antes,despues}.png`.

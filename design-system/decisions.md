@@ -23,7 +23,7 @@ estándar. El origen de D01 a D07 es la sección 6.4 de [RENSHI-DESIGN-AUDIT.md]
 | D28 | **La cuadrícula editorial no se exige a todo Practicar.** Se valida en reconocimiento, donde sea pedagógicamente adecuada. Diálogos, escritura, escucha y otros pueden tener composición propia, con los fundamentos de Paper & Ink | 2026-12-28 | Regla de revisión, en [quality-gate.md](quality-gate.md) |
 | D29 | **«Estructura de la frase» es un texto anotado** (Concentración): hanzi en tinta y grandes; la línea bajo cada palabra lleva el color de su clase (`--grammar-*`) y donde se corta termina el grupo; la nota señala la palabra elegida; «Recuerda» sin recuadro, con lo que cambia subrayado | 2026-12-28 | Rama `estructura-frase`. Prototipo: `design/practicar/estructura-frase/prototipo.html` |
 | D30 | **Resumen de práctica como página de cuaderno** (Acompañamiento): en tinta lo logrado, hueco lo que falta reforzar. Los significados siguen a la vista, también en las correctas | 2026-12-28 | Falta programarlo. Maqueta: `design/niveles/acompanamiento.html` |
-| D31 | **«La última puerta»:** al fallar, el juego espera a que el alumno toque «Siguiente»; la escena es de noche también en el tema claro | 2026-12-28 | Falta programarlo. Lo demás de `design/niveles/inmersion.html` sigue sin aprobar |
+| D31 | **«La última puerta»:** al fallar, el juego espera a que el alumno toque «Siguiente»; la escena es de noche también en el tema claro | 2026-12-28 | Rama `puerta-espera`. Lo demás de `design/niveles/inmersion.html` sigue sin aprobar |
 
 **Dirección preferida, no aprobación de detalle:** Paper & Ink para Practicar (retícula contigua, líneas finas, serif y
 hanzi protagonista). A Ever le gusta su personalidad; qué otros ejercicios la adoptan se decide uno por uno.
