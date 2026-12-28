@@ -76,8 +76,10 @@ Nota de tono, palabras de una sílaba, frases, HSK 4 en adelante, «Reportar» y
 4. GO para la migración en producción, integrar y subir.
 5. Tras una semana: cuántas tandas se terminan, cuántos segundos gasta cada intento y cuántas veces se llegó al tope.
 
-## Decisiones de Ever
+## Decisiones de Ever (2026-12-27)
 
-1. ¿60 al día por alumno y 180 entre todos? Recomendado: sí, para la alfa.
-2. ¿Grabar en `/lab` pasa a pedir cuenta? Recomendado: sí.
-3. ¿Lo que marcas en «Habla» queda fuera del repaso? Recomendado: sí.
+1. Tope: 60 grabaciones al día por alumno y 180 entre todos.
+2. Grabar en `/lab/di-la-palabra` pasa a pedir cuenta; la página se sigue viendo.
+3. Lo que se marca en «Habla» queda fuera del repaso de la palabra.
+
+Falta el resultado de su prueba de voz y el GO para programar.
