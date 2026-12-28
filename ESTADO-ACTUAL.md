@@ -42,7 +42,10 @@
 - **Correcciones de HSK 2 y 3 (2026-12-27, en producción):** 170 significados, 156 frases y 51 traducciones,
   en la base y en el repo. Sin revisión de un nativo. Detalle en `BITACORA.md`.
 - **«Lee un texto corto» (2026-12-27, en producción, solo en `/lab/lee-un-texto`):** tres textos de muestra (HSK 1 a 3)
-  con preguntas (en chino desde HSK 2), pinyin a pedido y audio. No guarda nada; textos sin revisar. Detalle en `BRIEF-LEE-TEXTOS.md`.
+  con preguntas (en chino desde HSK 2), pinyin a pedido y audio. Se entra por una lista
+  por niveles; el avance queda solo en el navegador. Textos sin revisar. Detalle en `BRIEF-LEE-TEXTOS.md`.
+- **«Corta la frase» (2026-12-27, en producción, solo en `/lab/corta-la-frase`):** se separan en palabras 72 oraciones de HSK 1 a 3.
+  No guarda nada; cortes sin revisar. Detalle en `BRIEF-CORTA-LA-FRASE.md`.
 - **«Responde» (2026-12-27, en producción, solo en `/lab/responde`):** se oye lo que dice otra persona y se elige la respuesta;
   doce diálogos de HSK 1 a 3, en borrador. No guarda nada. Detalle en `BRIEF-RESPONDE.md`.
 - **«Habla» (2026-12-27, en producción, solo en `/lab/di-la-palabra`):** se dice la palabra, Azure indica si se

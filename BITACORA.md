@@ -3175,3 +3175,11 @@ Capturas: antes `bitacora-capturas/2026-12-27/01…06-gramatica-ia-{estructura,s
 - **Probado.** 441 unitarias, `tsc`, eslint, build y una tanda de ocho por nivel a 360, 390 y 1366 px. **Sin probar:** celular real y Safari.
 - **Pendiente.** Los cortes no los revisó nadie que sepa bien chino.
 - Capturas: `bitacora-capturas/2026-12-27/corta-*.png`. Script: `scripts/capturas-corta-la-frase.mjs`.
+
+## 2026-12-27 — Integración de `lecturas-entrada` y `corta-la-frase` a `master` y subida a producción
+
+- Merges `2290b39` y `39e30e4`, con GO de Ever para unir, probar y subir. Choque solo en `BITACORA.md`. Sin migración, variables ni dependencias.
+- **Probado con las dos juntas:** `next build`, `tsc`, `eslint`, 444 unitarias, `test:db` (285), validadores de lecturas y diálogos, Xiaomo (las dos que tropiezan con el build local pasan en desarrollo) y visuales.
+- **Recorridos:** la entrada por niveles (84 comprobaciones), «Lee un texto corto», «Corta la frase» y «Responde», que ya suena con Xiaoxiao. Por el cambio en la cabecera compartida: «Mis errores», memoria de respuestas, tandas de HSK 1, «Frases» y «Teclear».
+- **Sin probar:** celular real y Safari. Los cortes y los textos no los revisó nadie que sepa bien chino.
+- Capturas: las de cada rama; las pantallas no cambiaron al unirlas.
