@@ -1,6 +1,7 @@
 import "server-only";
 
-import { MIN_DAYS, buildWeek, lastClosedWeek, parseWeek, startOfDay, type Week, type WeekEvent } from "./weekly-summary";
+import { parsePlan } from "./class-plan";
+import { MIN_DAYS, buildWeek, lastClosedWeek, parseWeek, startOfDay, weekGlance, type MetWord, type Week, type WeekEvent } from "./weekly-summary";
 import { describeStruggles, loadAnswers, type StruggleView } from "./student-struggles";
 import { addDays, dayKey } from "./student-time";
 import { createClient } from "./supabase/server";
@@ -33,16 +34,37 @@ async function readAll<T>(what: string, page: (from: number, to: number) => Page
   }
 }
 
+type ClassRow = { created_at: string; block: number; plan: unknown };
+/** Las palabras nuevas de las clases en las que llegó a pasar ese bloque. */
+const metIn = (rows: readonly ClassRow[]): MetWord[] =>
+  rows.flatMap(({ created_at, block, plan: raw }) => {
+    const plan = parsePlan(raw);
+    const index = plan ? plan.blocks.findIndex((b) => b.kind === "nuevas") : -1;
+    return plan && index >= 0 && block > index ? (plan.blocks[index].senses ?? plan.newSenses).map((sense_id) => ({ sense_id, at: created_at })) : [];
+  });
+
+/** Lo justo para el aviso de Inicio: una sola lectura. */
+export async function getLastWeekGlance(): Promise<{ days: number; minutes: number } | null> {
+  const supabase = await createClient();
+  const today = dayKey(Date.now());
+  const start = lastClosedWeek(today);
+  const sessions = await readAll<{ started_at: string; active_ms: number }>("aviso", (from, to) =>
+    supabase.from("student_sessions").select("started_at, active_ms").gt("active_ms", 0).gte("started_at", startOfDay(start)).lt("started_at", startOfDay(addDays(start, 7))).order("started_at").order("id").range(from, to));
+  return weekGlance(today, sessions);
+}
+
 export async function getWeek(start: string): Promise<WeekView> {
   const supabase = await createClient();
   const today = dayKey(Date.now());
   const isLast = start === lastClosedWeek(today);
   const until = startOfDay(addDays(start, 7));
-  const [sessions, events, answers, first, due] = await Promise.all([
+  const [sessions, events, classes, answers, first, due] = await Promise.all([
     readAll<{ started_at: string; active_ms: number }>("sesiones", (from, to) =>
       supabase.from("student_sessions").select("started_at, active_ms").gt("active_ms", 0).gte("started_at", startOfDay(addDays(start, -7))).lt("started_at", until).order("started_at").order("id").range(from, to)),
     readAll<WeekEvent>("intentos", (from, to) =>
       supabase.from("student_events").select("sense_id, outcome, at").lt("at", until).order("at").order("id").range(from, to)),
+    readAll<ClassRow>("clases", (from, to) =>
+      supabase.from("student_classes").select("created_at, block, plan").lt("created_at", until).order("created_at").order("id").range(from, to)),
     loadAnswers(until),
     supabase.from("student_sessions").select("started_at").gt("active_ms", 0).order("started_at").limit(1),
     isLast
@@ -50,7 +72,7 @@ export async function getWeek(start: string): Promise<WeekView> {
       : null,
   ]);
   if (!answers || first.error || due?.error) throw new Error("Resumen semanal: no se pudo leer");
-  const week = buildWeek(start, { sessions, events, answers });
+  const week = buildWeek(start, { sessions, events, answers, met: metIn(classes) });
   const enough = week.activeDays >= MIN_DAYS;
   const [beaten, still] = enough ? await Promise.all([describeStruggles(week.beaten), describeStruggles(week.still)]) : [[], []];
   const firstAt = (first.data?.[0] as { started_at: string } | undefined)?.started_at;

@@ -10,6 +10,7 @@ import { HomeRefresher } from "./home-refresher";
 import { StudentGreeting } from "./student-greeting";
 import { DailyGoal } from "./daily-goal";
 import { StudentShell } from "./student-shell";
+import { durationText } from "@/lib/weekly-summary";
 import { THEME_GLYPH } from "./theme-icon";
 import { TodayClass } from "./today-class";
 import { WeekStreak } from "./week-streak";
@@ -207,13 +208,22 @@ async function ContinueSection() {
 }
 
 async function RhythmSection() {
-  const [t, { streak }] = await Promise.all([getTranslations("StudentWorkspace"), homeSnapshot()]);
+  const [t, { streak, lastWeek }] = await Promise.all([getTranslations("StudentWorkspace"), homeSnapshot()]);
   return (
     <section aria-labelledby="rhythm-title" className="space-y-3 lg:col-start-2 lg:row-start-1">
       <h2 id="rhythm-title" className={sectionTitle}>{t("homeActivityTitle")}</h2>
       <div className="divide-y divide-border rounded-2xl border border-border bg-card">
         <div className={cn("p-4", recalcSoft)}><WeekStreak streak={streak} bare /></div>
         <div className={cn("px-4 py-3", recalcSoft)}><DailyGoal todayMs={streak.todayMs} goalMinutes={streak.goalMinutes ?? DEFAULT_GOAL_MINUTES} options={GOAL_OPTIONS} bare /></div>
+        {lastWeek && (
+          <Link href="/estudiante/semana" className="flex min-h-14 items-center gap-3 rounded-b-2xl px-4 py-3 transition-colors hover:bg-muted focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-ring/50">
+            <span className="min-w-0 flex-1">
+              <span className="block font-medium">{t("homeLastWeek")}</span>
+              <span className="block text-sm text-muted-foreground tabular-nums">{t("homeLastWeekDetail", { days: lastWeek.days, time: durationText(lastWeek.minutes) })}</span>
+            </span>
+            <ArrowRight className="size-5 shrink-0 text-muted-foreground" aria-hidden />
+          </Link>
+        )}
       </div>
     </section>
   );

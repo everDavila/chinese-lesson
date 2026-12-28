@@ -41,7 +41,7 @@ export function StudentShellClient({ name, dueCountPromise, children }: { name: 
   // punto cuando hay repaso pendiente.
   const inProfile = pathname.startsWith("/estudiante/perfil") || pathname.startsWith("/estudiante/frases");
   const nav = [
-    { href: "/" as const, label: t("home"), icon: Home, active: pathname === "/" || inClass },
+    { href: "/" as const, label: t("home"), icon: Home, active: pathname === "/" || inClass || pathname === "/estudiante/semana" },
     { href: "/aprende" as const, label: t("learn"), icon: BookOpen, active: pathname.startsWith("/aprende") },
     { href: "/estudiante" as const, label: t("practice"), icon: PenLine, active: pathname === "/estudiante", badge: dueCount > 0 ? t("dueBadge") : undefined },
     { href: "/juegos" as const, label: t("games"), icon: Gamepad2, active: pathname.startsWith("/juegos") },

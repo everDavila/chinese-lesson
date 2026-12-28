@@ -28,7 +28,7 @@ summary em{font-style:normal;font-size:14px;font-weight:600;grid-column:2;grid-r
 h3{font-size:15px;font-weight:600;color:var(--soft);padding-top:18px!important}
 .row{display:block;width:100%;min-height:48px;text-align:left;background:none;color:inherit;font:inherit;border:2px solid transparent;border-radius:12px;padding:8px;font-weight:400;cursor:pointer}
 .row span{display:block}.row .zh{font-size:23px;line-height:1.5}.row .py,.row .es{font-size:15px;line-height:1.4;color:var(--soft)}
-.opcion{padding-left:26px}.opcion .zh{font-size:19px}.row .nota{font-size:14px;font-weight:600;color:var(--ok)}
+.opcion{padding-left:26px}.opcion .zh{font-size:19px}.mal{padding-left:26px}.mal .zh{font-size:19px}.row.mal[aria-pressed=true]::after{content:"En realidad es correcta · toca para quitar"}.row .nota{font-size:14px;font-weight:600;color:var(--ok)}
 @media(hover:hover){.row:hover{background:color-mix(in srgb,var(--ink) 6%,transparent)}}
 .row[aria-pressed=true]{border-color:var(--mid);background:color-mix(in srgb,var(--mid) 14%,transparent)}
 .row[aria-pressed=true]::after{content:"Suena raro · toca para quitar";display:block;margin-top:4px;font-size:14px;font-weight:600;color:var(--mid)}
@@ -80,7 +80,7 @@ const row = (t, i, r) => `<button type="button" class="row ${r.kind}" id="r${i}-
   <div class="more" id="m${i}-${r.at}" hidden><label for="t${i}-${r.at}">¿Cómo lo dirías tú? <span lang="zh-Hans">您会怎么说？</span></label><textarea id="t${i}-${r.at}" rows="1"></textarea></div>`;
 $("list").innerHTML = texts.map((t, i) => {
   const story = t.rows.filter((r) => r.kind === "titulo" || r.kind === "linea");
-  const asks = t.rows.filter((r) => r.kind === "pregunta" || r.kind === "opcion");
+  const asks = t.rows.filter((r) => r.kind === "pregunta" || r.kind === "opcion" || r.kind === "mal");
   return `<details id="d${i}"><summary><b lang="${PAGE.tituloEnChino ? "zh-Hans" : "es"}">${esc(t.title)}</b><i>${i + 1} de ${texts.length} · HSK ${t.level} · ${esc(t.es)}</i><em id="s${i}"></em></summary><div class="body">
   ${story.map((r) => row(t, i, r)).join("")}
   ${asks.length ? `<h3>${PAGE.preguntas}</h3>${asks.map((r) => row(t, i, r)).join("")}` : ""}
@@ -95,7 +95,7 @@ const report = () => {
     const head = `${texts.indexOf(t) + 1}. ${t.title} · ${!bad.length ? "TODO BIEN" : `${bad.length} POR CORREGIR${of(t).done ? ", el resto bien" : " (sin terminar)"}`}\n   [${t.id}]`;
     return [head, ...bad.map((r) => {
       const text = of(t).rows[r.at].text?.trim().replace(/\s*\n\s*/g, " / ");
-      return `   ${r.at}: ${r.zh}${text ? `\n   → ${text}` : ""}`;
+      return `   ${r.at}: ${r.zh}${r.kind === "mal" ? " · EN REALIDAD ES CORRECTA" : ""}${text ? `\n   → ${text}` : ""}`;
     })].join("\n");
   });
   const done = texts.filter((t) => of(t).done).length;

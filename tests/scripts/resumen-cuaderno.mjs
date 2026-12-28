@@ -50,6 +50,7 @@ const STATES = {
     for (let i = 0; i < 3; i++) await choose(page, (h) => h === "位");
   }],
   perfecta: ["elegir-largas", chooseAll([])],
+  floja: ["elegir-largas", chooseAll(WORDS.slice(1).map((w) => w.hanzi))],
   una: ["elegir-largas", chooseAll(["不好意思"])],
   diez: ["oir", option],
   frases: ["ordenar", order],
@@ -74,6 +75,8 @@ const measure = (page) => page.evaluate(() => {
     const text = row.querySelector(".fin-text");
     if (text.scrollWidth > text.clientWidth + 1) bad.push(`texto cortado: ${name}`);
   }
+  const missing = document.querySelectorAll(".fin-row.fin-hollow").length > document.querySelectorAll(".fin-row").length / 2;
+  if (missing !== !!document.querySelector(".fin-xm[data-calm] img")) bad.push(`Xiaomo ${missing ? "celebra" : "no celebra"} y ${missing ? "falta" : "no falta"} más de la mitad`);
   const bar = [...document.querySelectorAll(".fin-bar > *")].map((b) => b.getBoundingClientRect());
   if (!bar.length || bar[0].height < 48 || bar.some((b) => b.height < 44)) bad.push(`botones: ${bar.map((b) => b.height)}`);
   for (const a of document.querySelectorAll(".fin-more a")) if (a.getBoundingClientRect().height < 44) bad.push(`enlace bajo: ${a.textContent}`);

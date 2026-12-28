@@ -3670,6 +3670,25 @@ Capturas: `bitacora-capturas/2026-12-28/reconoce-*.png` (antes: `2026-12-27/cort
 - **Copias sueltas del checkout principal:** apartadas, sin borrar, en `backups/copias-sueltas-design-system-2026-12-28/` (fuera de Git).
 - **Sin comprobar:** que una sesión nueva cargue sola la skill y el agente.
 
+## 2026-12-28 — El resumen semanal, desde Inicio (rama `semana-en-inicio`)
+
+- **Qué cambia.** «Tu ritmo» tiene una fila más: «Tu semana pasada · 4 días · 1 h 5 min». Abre el resumen completo en `/estudiante/semana`, con sesión y sin franja. Si la semana pasada no hubo práctica, la fila no sale. El piloto de `/lab` se queda.
+- **Corregido.** Las palabras conocidas en «Tu clase de hoy» no contaban como nuevas, porque esa ficha no guarda un intento. Ahora se leen de las clases guardadas, si se pasó de ese bloque.
+- **Sin migración ni variables.** Inicio hace una lectura más, en paralelo con las otras; si falla, solo falta la fila. No se midió cuánto suma.
+- **Nivel de expresividad (D22).** Acompañamiento: orienta y muestra avance. Usa piezas que ya existían; nada visual nuevo en el estándar.
+- **Idiomas.** La fila está en los tres; la página del resumen sigue en español.
+- **Probado.** `tsc`; `eslint` en `src`; 539 unitarias; `next build`; sobre ese build y `hanzi-dev`: `resumen-semanal.mjs`, `clase-en-inicio.mjs` y `nivel-en-inicio.mjs`, ya con `master` `1d14978`. Alumnos temporales borrados.
+- **Sin probar.** Celular real y Safari.
+- Capturas: antes, `bitacora-capturas/2026-12-28/semana-inicio-antes-390.png`; después, `semana-inicio-aviso-{390,390-oscuro,1280}.png` y `semana-inicio-pagina-{390,390-oscuro}-{arriba,abajo}.png`.
+
+## 2026-12-28 — Hoja 5 para la profesora: 72 ejercicios de gramática HSK 3 (rama `hoja-gramatica-seis`)
+
+- **Qué es.** Una página privada para el celular con los seis puntos nuevos: sus frases, los otros órdenes que la app acepta y, aparte, las 24 frases que damos por malas, por si alguna en realidad es correcta. Cada tema trae dos dudas concretas. No envía nada: arma un mensaje para copiar.
+- **Cómo.** `scripts/hoja-profesora.mjs` con `contenido/revision/tanda-5.json`; usa la misma plantilla que las hojas 2 y 3.
+- **Probado.** `eslint` y `tests/scripts/hoja-gramatica.mjs` a 360, 390 oscuro y 1000: marcar, corregir, copiar y seguir al recargar. `hoja-textos.mjs` y `hoja-simulacro.mjs` siguen bien. **Sin probar:** celular real y Safari.
+- **Al recibir** «Revisión 5 · N de 6 temas»: el id entre corchetes es el punto y cada renglón, el ejercicio (`error-1-mal` es la frase mala). Corregir en `contenido/gramatica/hsk-3.json`.
+- Capturas: `bitacora-capturas/2026-12-28/hoja-gramatica-{inicio,malas,dudas}-{360,390-oscuro,1000}.png` (pantalla nueva, sin «antes»).
+
 ## 2026-12-28 — «Estructura de la frase» como texto anotado (rama `estructura-frase`)
 
 - **Qué cambia.** La frase pasa a ser la protagonista: hanzi en tinta, de 25 a 36 px (44 en escritorio), sin tarjetas. La línea bajo cada palabra lleva el color de su clase y donde se corta termina el grupo. La explicación es una nota que señala la palabra elegida, y «Recuerda» es un apunte. Prototipo aprobado por Ever (D29).
@@ -3679,6 +3698,32 @@ Capturas: `bitacora-capturas/2026-12-28/reconoce-*.png` (antes: `2026-12-27/cort
 - **Probado.** `tsc`, `eslint` de lo tocado, 538 unitarias, `next build`; `capturas-descompon.mjs` a 360 y 1280 (104 frases: nada se sale, la nota señala la palabra y no cambia de alto, botones de 44 px o más); `clase-de-hoy.mjs` de 15 min contra `hanzi-dev`, con su alumno temporal borrado. Las 129 frases, en el prototipo.
 - **Sin probar:** celular real, Safari y lector de pantalla.
 - Capturas: `bitacora-capturas/2026-12-28/estructura-frase-real-{390,1280}.png` (antes y después) y `estructura-frase-en-clase-390.png`.
+
+## 2026-12-28 — Integración de `semana-en-inicio`, `hoja-gramatica-seis` y `estructura-frase` a `master`
+
+- Merges `e523d2f`, `3fdb95d`, `c025d99`, en la revisión que ordenó Ever. Choques solo en este documento. Sin migración, variables ni dependencias.
+- **Cambia lo que ve el alumno:** «Tu semana pasada» en «Tu ritmo» de Inicio, con su página, y «Estructura de la frase» como texto anotado en «Clase de hoy» y en `/lab/gramatica-niveles`.
+- **Probado sobre las tres juntas:** `next build`, `tsc`, `eslint`, 540 unitarias, Xiaomo (82; dos se comprueban en desarrollo porque el build local no tiene la analítica de Vercel), visuales (29), «Descompón» a 360 y 1280 px (104 de 129 frases) y, en `hanzi-dev`, resumen semanal y clase de 15 min.
+- **Probado antes de sumar `estructura-frase`:** `test:db`, clase y nivel en Inicio y las hojas 2 a 5 de la profesora.
+- **Sin probar:** celular real, Safari, lector de pantalla y cuánto suma la lectura extra en Inicio.
+- Capturas: las de las ramas; las pantallas no cambiaron al unirlas.
+
+## 2026-12-28 — «La última puerta»: el fallo espera el toque (rama `puerta-espera`)
+
+- **Qué cambia.** Tras un fallo, la partida ya no sigue sola: la respuesta suena una vez y espera a que el alumno toque «Siguiente tablilla». Tocar la puerta la repite, como antes. Tras un acierto sigue sola, como antes. Decisión de Ever (D31); el brief ya lo pedía y el código no lo cumplía.
+- **De paso.** Al perder, el botón decía «Siguiente tablilla» y no había más: ahora dice «Siguiente».
+- **La noche.** La escena ya era de noche en los dos temas; no cambia.
+- **Probado.** `tests/scripts/puerta-espera.mjs`: en producción la partida se iba antes de 11 s; en la rama espera. También `tsc`, `eslint` de lo tocado, 538 unitarias y `next build`.
+- **Sin probar:** micrófono y audio reales, y celular.
+- Capturas: `bitacora-capturas/2026-12-28/puerta-fallo-390-{claro,oscuro}-{antes,despues}.png`.
+
+## 2026-12-28 — Integración de `puerta-espera` a `master`
+
+- Merge `999534d`, en la revisión que ordenó Ever. Choques solo en los dos documentos. Sin migración, variables ni dependencias.
+- **Qué cambia:** en «La última puerta» (`/lab`), tras un fallo la partida espera el toque; tras un acierto sigue sola.
+- **Probado:** `next build`, `tsc`, `eslint`, 540 unitarias, Xiaomo (80 de 82; las otras dos son las de la analítica de Vercel, que pasaron en desarrollo en la tanda anterior) y `puerta-espera.mjs` en claro y oscuro, hasta perder.
+- **Sin probar:** micrófono y audio reales, y celular.
+- Capturas: las de la rama; la pantalla no cambió al unirla.
 
 ## 2026-12-28 — El resumen de práctica como página de cuaderno (rama `resumen-cuaderno`)
 
@@ -3691,3 +3736,4 @@ Capturas: `bitacora-capturas/2026-12-28/reconoce-*.png` (antes: `2026-12-27/cort
 - **Sin probar:** celular real, lector de pantalla y el final de «Habla» (pide micrófono).
 - Capturas: `bitacora-capturas/2026-12-28/resumen-{antes,despues}-{reforzar,reforzada,perfecta,una,diez,frases,sonidos,tonos}-{360,390,1280}-{claro,oscuro}.png` y `resumen-despues-sesion-{390,1280}-claro.png`.
 - **Revisión posterior.** En móvil la cola de Xiaomo pisaba la hoja: ahora se apoya en la línea. Repetido todo: `next build`, 48 pantallas medidas y la batería completa de Xiaomo, 80 de 82; las otras dos fallan solo en el build local, por la analítica de Vercel.
+- **Aprobado por Ever, con dos ajustes.** La línea que explica el hueco dice «Las huecas te faltan; al recuperarlas, se llenan de tinta» (en singular si es una). Y si falta por recuperar más de la mitad, Xiaomo acompaña con su pose tranquila en vez de celebrar. Repetido sobre `master` 8db2947: `tsc`, `eslint`, `next build`, 540 unitarias y 54 pantallas en Chromium. La batería completa de Xiaomo da 80 de 82 (las dos de la analítica de Vercel); tras el último cambio de pose se repitieron los finales y las pruebas de resultados. Capturas: `bitacora-capturas/2026-12-28/resumen-despues-floja-{360,390,1280}-{claro,oscuro}.png`; las demás `resumen-despues-*` se rehicieron.

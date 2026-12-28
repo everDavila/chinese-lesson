@@ -3,6 +3,7 @@
 import "./practice-results.css";
 import { Suspense, useEffect, useRef, useState } from "react";
 import { Check, ChevronRight, RotateCcw } from "lucide-react";
+import { Xiaomo } from "@/components/mascot/Xiaomo";
 import { XiaomoMoment } from "@/components/mascot/XiaomoMoment";
 import { Button, buttonVariants } from "@/components/ui/button";
 import { Link } from "@/i18n/navigation";
@@ -28,7 +29,7 @@ import { WordSheet } from "./word-sheet";
 /** Título de la tanda de refuerzo, en la cabecera del ejercicio. */
 export const REINFORCE_TITLE = "Palabras para reforzar";
 
-export function ResultsLayout({ title = "¡Práctica completada!", summary, detail, bar, aside, children }: {
+export function ResultsLayout({ title = "¡Práctica completada!", summary, detail, bar, aside, calm = false, children }: {
   title?: string;
   summary: string;
   /** Línea menor bajo el resumen (cuántas se recuperaron). */
@@ -37,6 +38,8 @@ export function ResultsLayout({ title = "¡Práctica completada!", summary, deta
   bar: React.ReactNode;
   /** Página de cuaderno: el resumen pasa a ser el titular y esto va debajo de la hoja (en escritorio, a su izquierda). */
   aside?: React.ReactNode;
+  /** Falta más de la mitad: en la página de cuaderno, Xiaomo acompaña tranquilo en vez de celebrar. */
+  calm?: boolean;
   children?: React.ReactNode;
 }) {
   const flow = useClassFlow();
@@ -63,7 +66,9 @@ export function ResultsLayout({ title = "¡Práctica completada!", summary, deta
               </h1>
               {detail && <p>{detail}</p>}
             </div>
-            <XiaomoMoment event="practice.complete" size={wide ? 208 : 128} collapse className="fin-xm" />
+            {calm
+              ? <div className="fin-xm" aria-hidden data-calm><Xiaomo expression="neutral" size={wide ? 208 : 128} eager /></div>
+              : <XiaomoMoment event="practice.complete" size={wide ? 208 : 128} collapse className="fin-xm" />}
           </header>
           <div className="fin-page">{children}</div>
           <div className="fin-more">{aside}</div>
@@ -189,10 +194,11 @@ export function PracticeResults({
         </ul>
       </section>
     );
-  const hollow = weak.some((r) => pending.has(r.id) && !r.wide);
+  const hollow = weak.filter((r) => pending.has(r.id) && !r.wide).length;
   const look = { size: "lg", variant: pending.size > 0 ? "outline" : "default" } as const;
   return (
     <ResultsLayout
+      calm={pending.size > rows.length / 2}
       summary={`${right.length} de ${rows.length} ${qualifier}`}
       detail={reinforced ? `Recuperaste ${weak.length - pending.size} de ${weak.length} al reforzar.` : undefined}
       bar={
@@ -219,7 +225,7 @@ export function PracticeResults({
     >
       {children}
       <div className="fin-sheet" style={{ ["--cols" as string]: cols }}>
-        {group(`${nouns[1][0].toUpperCase()}${nouns[1].slice(1)} para reforzar`, weak, hollow ? "En hueco, lo que falta; en tinta, lo recuperado." : undefined)}
+        {group(`${nouns[1][0].toUpperCase()}${nouns[1].slice(1)} para reforzar`, weak, hollow === 0 ? undefined : hollow === 1 ? "La hueca te falta; al recuperarla, se llena de tinta." : "Las huecas te faltan; al recuperarlas, se llenan de tinta.")}
         {group(rightTitle, right)}
       </div>
       <WordSheet items={sheet.flatMap((r) => items.get(r.id) ?? [])} index={open} onIndexChange={setOpen} />
