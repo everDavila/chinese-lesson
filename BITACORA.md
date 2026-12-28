@@ -3070,3 +3070,13 @@ Capturas: antes `bitacora-capturas/2026-12-27/01…06-gramatica-ia-{estructura,s
 - **Probado:** `next build`, `tsc`, `eslint`, 428 unitarias, `test:db` (284), Xiaomo (las dos que tropiezan con el build local pasan en desarrollo) y visuales. Contra `hanzi-dev`: la tanda de errores, la memoria de respuestas, la práctica sin red (la rama toca la cola de envío), «Frases», «Teclear», las tandas, las correcciones de HSK 2 y 3, los pilotos de gramática y el cambio de cuenta.
 - **Sin probar:** celular real, Safari y una tanda con una cuenta real en producción.
 - Capturas: las de la rama; la pantalla no cambió al unirla.
+
+## 2026-12-27 — Piloto «Responde»: oír y contestar (rama `responde`)
+
+- **Por qué.** Ningún ejercicio pedía seguir una conversación. GO de Ever para el piloto, sin audios nuevos de Azure. Brief: `BRIEF-RESPONDE.md`.
+- **Cambio.** `/lab/responde`, cuatro diálogos por nivel. Lo que te dicen suena y no se ve hasta responder; las respuestas falsas repiten palabras de lo oído. Al corregir, cada una dice por qué sí o por qué no. Validador propio, que comparte con la lectura la revisión de palabras.
+- **Audio.** Suena con Xiaoxiao lo que ya existía en el catálogo y el resto con la voz del dispositivo.
+- **Visto en captura y corregido.** Al fallar, el panel tapaba el porqué de la opción elegida: ahora va dentro del panel y la página baja al ejercicio. En HSK 3 a 360 y 390×664 hay que bajar para ver la última respuesta.
+- **Probado.** 420 unitarias, `tsc`, eslint, build, recorrido de los doce diálogos a 360, 390 y 1366 px, y el de «Lee un texto corto» otra vez, porque se movieron piezas suyas. **Sin probar:** celular real, Safari y cómo suena la voz del dispositivo.
+- **Pendiente.** Los diálogos no los revisó nadie que sepa bien chino.
+- Capturas: `bitacora-capturas/2026-12-27/responde-*.png`. Script: `scripts/capturas-responde.mjs`.
