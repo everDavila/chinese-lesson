@@ -10,7 +10,7 @@ import { cn } from "@/lib/utils";
 
 const EXERCISE_NAME = {
   emparejar: "exercisePair", tonos: "exerciseTones", escuchar: "exerciseListen", completar: "exerciseFill", elegir: "exerciseChoose",
-  pinyin: "exercisePinyin", sonidos: "exerciseSounds", ordenar: "exerciseOrder", gramatica: "exerciseGrammar", frases: "exerciseSentences", teclear: "exerciseType", corregir: "exerciseCorrect",
+  pinyin: "exercisePinyin", sonidos: "exerciseSounds", ordenar: "exerciseOrder", gramatica: "exerciseGrammar", frases: "exerciseSentences", teclear: "exerciseType", corregir: "exerciseCorrect", conversa: "exerciseConversa",
 } as const satisfies Record<AnswerExercise, string>;
 
 export async function Struggles() {

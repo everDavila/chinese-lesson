@@ -1,0 +1,290 @@
+{
+  "nota": "«Conversa» (BRIEF-CONVERSA.md). Escenas en borrador, escritas por Claude el 2026-12-27, sin revisión de la profesora. Cada meta se cumple cuando la IA lo dice Y el alumno escribió algo de cada grupo de «cues» (dentro de un grupo, basta una). «sabe»: lo que la otra persona sabe, en español; va a las instrucciones de la IA.",
+  "escenas": [
+    {
+      "id": "h1-companero",
+      "nivel": 1,
+      "zh": "认识新同学",
+      "es": "Un compañero nuevo",
+      "resumen": "Preséntate y averigua de dónde es.",
+      "tu": "Eres un alumno nuevo en la clase de chino. Inventa un nombre: no uses el tuyo.",
+      "ella": "Wang Li, tu compañera de clase",
+      "ellaZh": "王丽",
+      "sabe": "Eres Wang Li (王丽), estudiante china de 20 años, de Beijing. Estudias en la universidad. Te gusta el té y el cine.",
+      "abre": { "zh": "你好！我叫王丽。你叫什么名字？", "es": "¡Hola! Me llamo Wang Li. ¿Cómo te llamas?" },
+      "metas": [
+        { "id": "nombre", "es": "Di cómo te llamas.", "cues": [["叫", "是"]] },
+        { "id": "pais", "es": "Pregúntale de dónde es.", "cues": [["哪国人", "哪里人", "哪儿人", "哪儿来", "哪里来"]] },
+        { "id": "chino", "es": "Cuéntale que estudias chino.", "cues": [["汉语", "中文"]] }
+      ],
+      "palabras": [
+        { "zh": "叫", "py": "jiào", "es": "llamarse" },
+        { "zh": "名字", "py": "míngzi", "es": "nombre" },
+        { "zh": "哪国人", "py": "nǎ guó rén", "es": "¿de qué país?" },
+        { "zh": "学习", "py": "xuéxí", "es": "estudiar" },
+        { "zh": "汉语", "py": "Hànyǔ", "es": "chino (idioma)" }
+      ]
+    },
+    {
+      "id": "h1-fruta",
+      "nivel": 1,
+      "zh": "买水果",
+      "es": "Comprar fruta",
+      "resumen": "Compra manzanas y paga.",
+      "tu": "Estás en un puesto de fruta del mercado.",
+      "ella": "la vendedora",
+      "ellaZh": "卖水果的",
+      "sabe": "Vendes fruta en el mercado. Manzanas (苹果): 3 yuanes cada una. Sandía (西瓜): 10 yuanes. Hoy no tienes otra fruta.",
+      "abre": { "zh": "你好！你想买什么？", "es": "¡Hola! ¿Qué quieres comprar?" },
+      "metas": [
+        { "id": "pedir", "es": "Pide manzanas.", "cues": [["苹果"]] },
+        { "id": "precio", "es": "Pregunta cuánto cuestan.", "cues": [["多少钱", "几块"]] },
+        { "id": "cuantas", "es": "Di cuántas quieres.", "cues": [["个"]] }
+      ],
+      "palabras": [
+        { "zh": "苹果", "py": "píngguǒ", "es": "manzana" },
+        { "zh": "多少", "py": "duōshao", "es": "cuánto" },
+        { "zh": "钱", "py": "qián", "es": "dinero" },
+        { "zh": "块", "py": "kuài", "es": "yuan (en la calle)" },
+        { "zh": "个", "py": "ge", "es": "clasificador general" }
+      ]
+    },
+    {
+      "id": "h1-restaurante",
+      "nivel": 1,
+      "zh": "在饭馆",
+      "es": "En un restaurante",
+      "resumen": "Pide de comer y de tomar.",
+      "tu": "Entras a un restaurante pequeño con hambre.",
+      "ella": "la mesera",
+      "ellaZh": "服务员",
+      "sabe": "Eres mesera en un restaurante pequeño. Hay arroz (米饭), fideos (面条), pollo, té y agua. El té es gratis.",
+      "abre": { "zh": "你好！请坐。你想吃什么？", "es": "¡Hola! Siéntate, por favor. ¿Qué quieres comer?" },
+      "metas": [
+        { "id": "comer", "es": "Pide algo de comer.", "cues": [["米饭", "面条", "菜", "鸡"]] },
+        { "id": "tomar", "es": "Pide algo de tomar.", "cues": [["茶", "水"]] }
+      ],
+      "palabras": [
+        { "zh": "吃", "py": "chī", "es": "comer" },
+        { "zh": "米饭", "py": "mǐfàn", "es": "arroz" },
+        { "zh": "喝", "py": "hē", "es": "beber" },
+        { "zh": "茶", "py": "chá", "es": "té" },
+        { "zh": "想", "py": "xiǎng", "es": "querer (hacer algo)" }
+      ]
+    },
+    {
+      "id": "h1-cine",
+      "nivel": 1,
+      "zh": "看电影",
+      "es": "Quedar para el cine",
+      "resumen": "Acepta la invitación y queda a una hora.",
+      "tu": "Tu amiga te llama por teléfono.",
+      "ella": "Li Yue, tu amiga",
+      "ellaZh": "李月",
+      "sabe": "Eres Li Yue (李月), amiga del alumno. Quieres ir al cine mañana. La película es a las 7 de la noche. Propones verse a las 6 y media en la puerta del cine.",
+      "abre": { "zh": "喂，明天你想去看电影吗？", "es": "¿Aló? ¿Quieres ir al cine mañana?" },
+      "metas": [
+        { "id": "hora", "es": "Pregunta a qué hora.", "cues": [["几点", "什么时候"]] },
+        { "id": "donde", "es": "Pregunta dónde se ven.", "cues": [["哪儿", "哪里"]] }
+      ],
+      "palabras": [
+        { "zh": "明天", "py": "míngtiān", "es": "mañana" },
+        { "zh": "几点", "py": "jǐ diǎn", "es": "¿a qué hora?" },
+        { "zh": "哪儿", "py": "nǎr", "es": "¿dónde?" },
+        { "zh": "见", "py": "jiàn", "es": "ver(se)" },
+        { "zh": "电影", "py": "diànyǐng", "es": "película" }
+      ]
+    },
+    {
+      "id": "h2-cafe",
+      "nivel": 2,
+      "zh": "在咖啡店",
+      "es": "En un café",
+      "resumen": "Pide una bebida a tu gusto y paga.",
+      "tu": "Eres el cliente de un café.",
+      "ella": "la mesera",
+      "ellaZh": "服务员",
+      "sabe": "Eres mesera en un café. Café: 25 yuanes; con leche, 28. Té: 15. Hay pastel de chocolate a 20. Se puede pagar con el celular.",
+      "abre": { "zh": "你好！你想喝什么？", "es": "¡Hola! ¿Qué quieres tomar?" },
+      "metas": [
+        { "id": "cafe", "es": "Pide un café caliente con leche.", "cues": [["咖啡"], ["牛奶"]] },
+        { "id": "azucar", "es": "Que no le pongan azúcar.", "cues": [["糖"]] },
+        { "id": "total", "es": "Pregunta cuánto es en total.", "cues": [["多少钱", "几块"]] }
+      ],
+      "palabras": [
+        { "zh": "杯", "py": "bēi", "es": "vaso de (clasificador)" },
+        { "zh": "热", "py": "rè", "es": "caliente" },
+        { "zh": "加", "py": "jiā", "es": "añadir" },
+        { "zh": "糖", "py": "táng", "es": "azúcar" },
+        { "zh": "一共", "py": "yígòng", "es": "en total" }
+      ]
+    },
+    {
+      "id": "h2-taxi",
+      "nivel": 2,
+      "zh": "打车",
+      "es": "En el taxi",
+      "resumen": "Di adónde vas y pregunta cuánto tarda.",
+      "tu": "Subes a un taxi en Beijing con poco tiempo.",
+      "ella": "la taxista",
+      "ellaZh": "司机",
+      "sabe": "Eres taxista en Beijing. Al aeropuerto (机场) son 40 minutos sin tráfico, pero hoy hay muchos carros: unos 50 minutos. Cuesta unos 100 yuanes.",
+      "abre": { "zh": "你好，去哪儿？", "es": "Hola, ¿adónde vas?" },
+      "metas": [
+        { "id": "destino", "es": "Di que vas al aeropuerto.", "cues": [["机场"]] },
+        { "id": "tiempo", "es": "Pregunta cuánto tarda.", "cues": [["多长时间", "多久", "几分钟", "多少分钟"]] },
+        { "id": "prisa", "es": "Pídele que vaya rápido.", "cues": [["快"]] }
+      ],
+      "palabras": [
+        { "zh": "机场", "py": "jīchǎng", "es": "aeropuerto" },
+        { "zh": "多长时间", "py": "duō cháng shíjiān", "es": "¿cuánto tiempo?" },
+        { "zh": "分钟", "py": "fēnzhōng", "es": "minuto" },
+        { "zh": "快", "py": "kuài", "es": "rápido" },
+        { "zh": "到", "py": "dào", "es": "llegar" }
+      ]
+    },
+    {
+      "id": "h2-ropa",
+      "nivel": 2,
+      "zh": "买衣服",
+      "es": "Comprar ropa",
+      "resumen": "Pide otro color y una talla más grande.",
+      "tu": "Estás en una tienda de ropa. Te gusta una camisa, pero no el color.",
+      "ella": "la vendedora",
+      "ellaZh": "服务员",
+      "sabe": "Vendes ropa. La camisa que mira el cliente es azul; también la tienes en rojo, blanco y negro, en tallas pequeña, mediana y grande. Cuesta 200 yuanes; si el cliente dice que es cara, puedes dejarla en 180.",
+      "abre": { "zh": "欢迎！你想买什么衣服？", "es": "¡Bienvenido! ¿Qué ropa quieres comprar?" },
+      "metas": [
+        { "id": "color", "es": "Pide otro color.", "cues": [["颜色", "红", "白", "黑"]] },
+        { "id": "talla", "es": "Pide una talla más grande.", "cues": [["大"]] },
+        { "id": "precio", "es": "Pregunta el precio.", "cues": [["多少钱", "贵"]] }
+      ],
+      "palabras": [
+        { "zh": "颜色", "py": "yánsè", "es": "color" },
+        { "zh": "红色", "py": "hóngsè", "es": "rojo" },
+        { "zh": "大", "py": "dà", "es": "grande" },
+        { "zh": "一点儿", "py": "yìdiǎnr", "es": "un poco" },
+        { "zh": "贵", "py": "guì", "es": "caro" }
+      ]
+    },
+    {
+      "id": "h2-camino",
+      "nivel": 2,
+      "zh": "问路",
+      "es": "Preguntar el camino",
+      "resumen": "Llega al metro sin abrir el mapa.",
+      "tu": "Estás perdido en la calle y buscas el metro.",
+      "ella": "una vecina",
+      "ellaZh": "路人",
+      "sabe": "Eres una vecina amable. La estación de metro (地铁站) está a 10 minutos a pie: sigues recto y en la esquina giras a la izquierda; está al lado de un banco.",
+      "abre": { "zh": "你好！有什么事吗？", "es": "¡Hola! ¿Necesitas algo?" },
+      "metas": [
+        { "id": "metro", "es": "Pregunta dónde está el metro.", "cues": [["地铁"]] },
+        { "id": "lejos", "es": "Pregunta si está lejos.", "cues": [["远", "几分钟", "多长时间"]] }
+      ],
+      "palabras": [
+        { "zh": "地铁站", "py": "dìtiězhàn", "es": "estación de metro" },
+        { "zh": "怎么走", "py": "zěnme zǒu", "es": "¿cómo se va?" },
+        { "zh": "远", "py": "yuǎn", "es": "lejos" },
+        { "zh": "往前", "py": "wǎng qián", "es": "hacia adelante" },
+        { "zh": "左边", "py": "zuǒbian", "es": "izquierda" }
+      ]
+    },
+    {
+      "id": "h3-hotel",
+      "nivel": 3,
+      "zh": "在宾馆",
+      "es": "En el hotel",
+      "resumen": "Pide una habitación y pregunta por el desayuno.",
+      "tu": "Llegas a un hotel sin reserva.",
+      "ella": "la recepcionista",
+      "ellaZh": "服务员",
+      "sabe": "Eres recepcionista. Hay habitaciones libres a 300 yuanes la noche, con desayuno de 7 a 9 en el primer piso. Necesitas ver el pasaporte (护照). La salida es antes de las 12.",
+      "abre": { "zh": "您好！请问有什么需要帮助的？", "es": "¡Buenas! ¿En qué le puedo ayudar?" },
+      "metas": [
+        { "id": "cuarto", "es": "Pide una habitación para dos noches.", "cues": [["房间"], ["两", "二"]] },
+        { "id": "precio", "es": "Pregunta el precio.", "cues": [["多少钱", "一共", "几块"]] },
+        { "id": "desayuno", "es": "Pregunta si hay desayuno.", "cues": [["早饭", "早餐"]] }
+      ],
+      "palabras": [
+        { "zh": "房间", "py": "fángjiān", "es": "habitación" },
+        { "zh": "晚上", "py": "wǎnshang", "es": "noche" },
+        { "zh": "早饭", "py": "zǎofàn", "es": "desayuno" },
+        { "zh": "一共", "py": "yígòng", "es": "en total" },
+        { "zh": "护照", "py": "hùzhào", "es": "pasaporte" }
+      ]
+    },
+    {
+      "id": "h3-medico",
+      "nivel": 3,
+      "zh": "看病",
+      "es": "En el médico",
+      "resumen": "Explica qué te pasa y pregunta qué hacer.",
+      "tu": "Te sientes mal y vas al médico.",
+      "ella": "la doctora",
+      "ellaZh": "医生",
+      "sabe": "Eres médica. El paciente tiene un resfriado (感冒). Le recomiendas descansar, beber mucha agua y tomar esta medicina tres veces al día, después de comer. Si en tres días no mejora, que vuelva.",
+      "abre": { "zh": "你好，你哪里不舒服？", "es": "Hola, ¿qué te molesta?" },
+      "metas": [
+        { "id": "dolor", "es": "Di qué te duele.", "cues": [["疼", "痛", "发烧"]] },
+        { "id": "desde", "es": "Di desde cuándo.", "cues": [["天", "昨天", "从"]] },
+        { "id": "medicina", "es": "Pregunta si tienes que tomar medicina.", "cues": [["药"]] }
+      ],
+      "palabras": [
+        { "zh": "疼", "py": "téng", "es": "doler" },
+        { "zh": "发烧", "py": "fāshāo", "es": "tener fiebre" },
+        { "zh": "感冒", "py": "gǎnmào", "es": "resfriado" },
+        { "zh": "药", "py": "yào", "es": "medicina" },
+        { "zh": "休息", "py": "xiūxi", "es": "descansar" }
+      ]
+    },
+    {
+      "id": "h3-cambiar",
+      "nivel": 3,
+      "zh": "换东西",
+      "es": "Cambiar algo en la tienda",
+      "resumen": "Explica qué pasó y pide que te lo cambien.",
+      "tu": "Ayer compraste unos audífonos en esta tienda y hoy ya no funcionan.",
+      "ella": "la vendedora",
+      "ellaZh": "服务员",
+      "sabe": "Trabajas en una tienda de electrónica. Si el cliente trae la boleta y la compra fue hace menos de 7 días, se cambia por uno nuevo. Si no tiene la boleta, solo se puede reparar.",
+      "abre": { "zh": "你好，有什么问题吗？", "es": "Hola, ¿hay algún problema?" },
+      "metas": [
+        { "id": "cuando", "es": "Di que lo compraste ayer.", "cues": [["昨天"]] },
+        { "id": "roto", "es": "Explica que no funciona.", "cues": [["坏", "不能用", "不好用", "没有声音"]] },
+        { "id": "cambiar", "es": "Pide que te lo cambien.", "cues": [["换"]] }
+      ],
+      "palabras": [
+        { "zh": "昨天", "py": "zuótiān", "es": "ayer" },
+        { "zh": "坏", "py": "huài", "es": "malogrado" },
+        { "zh": "换", "py": "huàn", "es": "cambiar" },
+        { "zh": "新", "py": "xīn", "es": "nuevo" },
+        { "zh": "可以", "py": "kěyǐ", "es": "poder (permiso)" }
+      ]
+    },
+    {
+      "id": "h3-viaje",
+      "nivel": 3,
+      "zh": "放假去哪儿",
+      "es": "Planear un viaje",
+      "resumen": "Pónganse de acuerdo en adónde, cómo y cuántos días.",
+      "tu": "Empiezan las vacaciones y quieres viajar con tu amiga.",
+      "ella": "Li Yue, tu amiga",
+      "ellaZh": "李月",
+      "sabe": "Eres Li Yue (李月), amiga del alumno. Tienes una semana libre. Prefieres ir en tren porque es más barato que el avión. Te gusta la comida picante y nunca has ido a Chengdu.",
+      "abre": { "zh": "放假了！你打算去哪儿玩？", "es": "¡Empezaron las vacaciones! ¿Adónde piensas ir?" },
+      "metas": [
+        { "id": "porque", "es": "Di adónde quieres ir y por qué.", "cues": [["因为", "所以"]] },
+        { "id": "como", "es": "Propón cómo ir.", "cues": [["火车", "飞机", "高铁", "坐车"]] },
+        { "id": "dias", "es": "Pregunta cuántos días.", "cues": [["几天", "多少天", "多长时间", "多久"]] }
+      ],
+      "palabras": [
+        { "zh": "放假", "py": "fàngjià", "es": "estar de vacaciones" },
+        { "zh": "打算", "py": "dǎsuan", "es": "pensar hacer" },
+        { "zh": "因为", "py": "yīnwèi", "es": "porque" },
+        { "zh": "火车", "py": "huǒchē", "es": "tren" },
+        { "zh": "飞机", "py": "fēijī", "es": "avión" }
+      ]
+    }
+  ]
+}

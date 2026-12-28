@@ -13,7 +13,7 @@ export async function generateMetadata({ params }: PageProps<"/[locale]/privacid
 
 // Qué datos toca Renshi, para qué y con quién (2026-12-27). Cada apartado sale del código:
 // cuenta (Supabase Auth), progreso (tablas student_*), clase (apodo y escritura), IA de
-// Gramática (src/actions/grammar-ai.ts → DeepSeek), voz (src/actions/pronunciation.ts →
+// Gramática, «Corregir mi chino» y «Conversa» (src/actions/grammar-ai.ts, free-correction.ts y conversa.ts → DeepSeek), voz (src/actions/pronunciation.ts →
 // Azure), navegador (localStorage y cookie de sesión) y estadísticas (Vercel Web Analytics).
 // Si cambia alguno de esos flujos, cambia esta página y su fecha. Enlazada desde el pie.
 const SECTIONS = ["account", "practice", "classroom", "ai", "voice", "browser", "analytics", "providers", "minors", "rights"] as const;
