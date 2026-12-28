@@ -3574,3 +3574,13 @@ Capturas: `bitacora-capturas/2026-12-28/reconoce-*.png` (antes: `2026-12-27/cort
 - **Probado.** `tsc`; `eslint` en `src`; 528 unitarias; `next build`; sobre ese build y `hanzi-dev`: `nivel-en-inicio.mjs` (390 claro y oscuro, 1280), `clase-en-inicio.mjs` y `clase-de-hoy.mjs` de 15 min. Antes del último arreglo, que no los toca, también `prueba-de-nivel.mjs` y `preguntar-real.mjs`. Alumnos temporales borrados.
 - **Sin probar.** Celular real y Safari (el audio que arranca solo es lo delicado).
 - Capturas: antes, `bitacora-capturas/2026-12-28/inicio-clase-nivel-{390,390-oscuro,1280}.png`; después, `nivel-inicio-{entrada,portada,pregunta,resultado,clase}-{390,390-oscuro,1280}.png`.
+
+## 2026-12-28 — El resumen semanal, desde Inicio (rama `semana-en-inicio`)
+
+- **Qué cambia.** «Tu ritmo» tiene una fila más: «Tu semana pasada · 4 días · 1 h 5 min». Abre el resumen completo en `/estudiante/semana`, con sesión y sin franja. Si la semana pasada no hubo práctica, la fila no sale. El piloto de `/lab` se queda.
+- **Corregido.** Las palabras conocidas en «Tu clase de hoy» no contaban como nuevas, porque esa ficha no guarda un intento. Ahora se leen de las clases guardadas, si se pasó de ese bloque.
+- **Sin migración ni variables.** Inicio hace una lectura más, en paralelo con las otras; si falla, solo falta la fila. No se midió cuánto suma.
+- **Idiomas.** La fila está en los tres; la página del resumen sigue en español.
+- **Probado.** `tsc`; `eslint` en `src`; 533 unitarias; `next build`; sobre ese build y `hanzi-dev`: `resumen-semanal.mjs` y `clase-en-inicio.mjs`. Alumnos temporales borrados.
+- **Sin probar.** Celular real y Safari.
+- Capturas: antes, `bitacora-capturas/2026-12-28/semana-inicio-antes-390.png`; después, `semana-inicio-aviso-{390,390-oscuro,1280}.png` y `semana-inicio-pagina-{390,390-oscuro}-{arriba,abajo}.png`.

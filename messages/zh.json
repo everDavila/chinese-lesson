@@ -1491,6 +1491,8 @@
     "homeContinueEmptyTitle": "选择第一个主题",
     "homeContinueEmptyText": "开始一个合集，之后可以从这里接着学。",
     "homeActivityTitle": "你的节奏",
+    "homeLastWeek": "上周回顾",
+    "homeLastWeekDetail": "练习 {days} 天 · {time}",
     "homeProgressTitle": "你的进度",
     "homeKnown": "已掌握的词",
     "homeStudyTime": "学习时间 · 7 天",

@@ -32,6 +32,9 @@ type Session = { started_at: string; active_ms: number };
 /** Un intento con tarjetas o trazos, de lo más viejo a lo más nuevo. */
 export type WeekEvent = { sense_id: string; outcome: string; at: string };
 
+/** Una palabra que conoció en una clase: esa ficha no guarda intento, así que se cuenta aparte. */
+export type MetWord = { sense_id: string; at: string };
+
 export type Week = {
   /** Lunes y domingo. */
   start: string;
@@ -60,7 +63,7 @@ function knownWords(events: readonly WeekEvent[]): Set<string> {
 }
 
 /** `events` y `sessions` desde siempre o al menos desde la semana anterior; `answers`, con historia suficiente para «Lo que te cuesta». */
-export function buildWeek(start: string, { sessions, events, answers }: { sessions: readonly Session[]; events: readonly WeekEvent[]; answers: readonly PastAnswer[] }): Week {
+export function buildWeek(start: string, { sessions, events, answers, met = [] }: { sessions: readonly Session[]; events: readonly WeekEvent[]; answers: readonly PastAnswer[]; met?: readonly MetWord[] }): Week {
   const days = Array.from({ length: 7 }, (_, i) => addDays(start, i));
   const msByDay = new Map<string, number>();
   for (const s of sessions) if (s.active_ms > 0) msByDay.set(dayKey(s.started_at), (msByDay.get(dayKey(s.started_at)) ?? 0) + s.active_ms);
@@ -74,7 +77,8 @@ export function buildWeek(start: string, { sessions, events, answers }: { sessio
 
   const past = events.filter((e) => time(e) < to).sort((a, b) => time(a) - time(b));
   const before = past.filter((e) => time(e) < from);
-  const seenBefore = new Set(before.map((e) => e.sense_id));
+  const seen = [...past, ...met.filter((m) => time(m) < to)];
+  const seenBefore = new Set(seen.filter((e) => time(e) < from).map((e) => e.sense_id));
   const knownBefore = knownWords(before);
 
   const known = answers.filter((a) => time(a) < to);
@@ -90,11 +94,17 @@ export function buildWeek(start: string, { sessions, events, answers }: { sessio
     activeDays: days.filter((d) => minutesOn(d) > 0).length,
     minutes: total(days),
     previousMinutes: previousMinutes || null,
-    newWords: new Set(past.filter((e) => !seenBefore.has(e.sense_id)).map((e) => e.sense_id)).size,
+    newWords: new Set(seen.filter((e) => !seenBefore.has(e.sense_id)).map((e) => e.sense_id)).size,
     nowKnown: [...knownWords(past)].filter((id) => !knownBefore.has(id)).length,
     beaten: hardBefore.filter((s) => !stillKeys.has(s.key)),
     still: hard.slice(0, MAX_STILL),
   };
+}
+
+/** Días y minutos de la última semana cerrada, para el aviso de Inicio; null si no practicó. */
+export function weekGlance(today: string, sessions: readonly Session[]): { days: number; minutes: number } | null {
+  const { activeDays, minutes } = buildWeek(lastClosedWeek(today), { sessions, events: [], answers: [] });
+  return activeDays ? { days: activeDays, minutes } : null;
 }
 
 /** «2 h 5 min», «48 min». */

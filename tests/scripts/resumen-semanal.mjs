@@ -1,6 +1,8 @@
 // «Resumen semanal» en /lab contra la base de DESARROLLO. Crea un alumno temporal con tres semanas de
 // práctica inventada, comprueba cada cifra de la pantalla contra lo sembrado, toma las capturas y lo borra.
-// Uso: node --env-file=.env.dev.local tests/scripts/resumen-semanal.mjs [puerto=3069]
+// Comprueba también el aviso de Inicio y /estudiante/semana, con las palabras conocidas en una clase.
+// Uso: node --env-file=.env.dev.local tests/scripts/resumen-semanal.mjs [puerto=3069] [antes]
+// «antes»: solo la captura de Inicio, contra un build sin el aviso.
 import { execFileSync } from "node:child_process";
 import { mkdirSync, readFileSync } from "node:fs";
 import path from "node:path";
@@ -84,18 +86,57 @@ try {
     }
   };
 
+  const before = process.argv[3] === "antes";
+  if (!before) {
   await page.goto(lab);
   await page.getByText("Ejemplo con datos inventados").waitFor();
   await has("sin sesión se ve el ejemplo, dicho", "Entra con tu cuenta para ver la tuya", "Practicaste 5 días", "2 h 5 min en total, 30 min más que la semana anterior.");
   await noOverflow("ejemplo");
   await shot("1-ejemplo-390");
   await shot("1-ejemplo-390-oscuro", "dark");
+  }
 
   await page.goto(`${base}/login`);
   await page.locator("input[type=email]").fill(email);
   await page.locator("input[type=password]").fill(password);
   await page.locator("input[type=password]").press("Enter");
   await page.waitForURL((u) => !u.pathname.endsWith("/login"));
+
+  // Inicio: el aviso en «Tu ritmo» y la página fuera del laboratorio. Una clase del martes con dos palabras nuevas.
+  const plan = { version: 1, minutes: 15, note: "Hoy toca algo.", newSenses: others.slice(20, 22), blocks: [{ kind: "nuevas", size: 2, why: "Palabras nuevas.", senses: others.slice(20, 22) }, { kind: "escuchar", size: 2, why: "Escuchar.", senses: others.slice(20, 22) }] };
+  const cls = must(await db.from("student_classes").insert({ student_id: student, minutes: 15, plan, day: day(1), created_at: at(1), block: 1 }).select("id").single());
+  await page.goto(base);
+  if (before) {
+    const rhythm = page.locator("#rhythm-title");
+    await rhythm.waitFor();
+    await rhythm.evaluate((e) => e.parentElement.scrollIntoView({ block: "center" }));
+    await page.waitForTimeout(300);
+    await page.screenshot({ path: path.join(dir, "semana-inicio-antes-390.png") });
+  } else {
+  const notice = page.getByRole("link", { name: /^Tu semana pasada/ });
+  await notice.waitFor();
+  check("Inicio avisa de la semana pasada", (await notice.innerText()).includes("4 días · 1 h 5 min"), await notice.innerText());
+  for (const [scheme, tail] of [["light", ""], ["dark", "-oscuro"]]) {
+    await page.emulateMedia({ colorScheme: scheme });
+    await page.addStyleTag({ content: "nextjs-portal{display:none!important}" });
+    await notice.evaluate((e) => e.scrollIntoView({ block: "center" }));
+    await page.waitForTimeout(300);
+    await page.screenshot({ path: path.join(dir, `semana-inicio-aviso-390${tail}.png`) });
+    if (scheme === "light") { await page.setViewportSize({ width: 1280, height: 900 }); await page.evaluate(() => scrollTo(0, 0)); await page.waitForTimeout(300); await page.screenshot({ path: path.join(dir, "semana-inicio-aviso-1280.png") }); await page.setViewportSize({ width: 390, height: 844 }); }
+  }
+  await page.emulateMedia({ colorScheme: "light" });
+  await notice.click();
+  await page.waitForURL(/\/estudiante\/semana$/);
+  await page.getByRole("heading", { level: 1, name: "Practicaste 4 días" }).waitFor();
+  const real = (await page.locator("main").filter({ visible: true }).innerText()).replace(/\s+/g, " ");
+  check("las 2 palabras de la clase cuentan como nuevas", real.includes("palabras nuevas 7"), real);
+  check("sin franja ni ejemplo", !/piloto|Ver un ejemplo/i.test(real));
+  await shot("inicio-pagina-390");
+  await shot("inicio-pagina-390-oscuro", "dark");
+  await page.getByRole("link", { name: "Semana anterior" }).click();
+  await page.waitForURL(/\/estudiante\/semana\?semana=/);
+  check("las otras semanas siguen en la misma ruta", await page.getByRole("heading", { level: 1, name: "Practicaste 2 días" }).waitFor().then(() => true, () => false));
+  must(await db.from("student_classes").delete().eq("id", cls.id).select("id"));
 
   await page.goto(lab);
   await page.getByRole("heading", { level: 1, name: "Practicaste 4 días" }).waitFor();
@@ -137,6 +178,7 @@ try {
   await page.goto(new URL(href, base).href);
   await page.getByRole("heading", { name: /tono/i }).or(page.getByText(/tono/i)).first().waitFor();
   check("«Practicar tonos» abre Tonos", new URL(page.url()).searchParams.get("ejercicio") === "tonos");
+  }
 } finally {
   await browser.close();
   const { error: gone } = await db.auth.admin.deleteUser(student);

@@ -1491,6 +1491,8 @@
     "homeContinueEmptyTitle": "Pick your first topic",
     "homeContinueEmptyText": "Start a collection and you can pick it back up here.",
     "homeActivityTitle": "Your rhythm",
+    "homeLastWeek": "Your last week",
+    "homeLastWeekDetail": "{days, plural, one {# day} other {# days}} · {time}",
     "homeProgressTitle": "Your progress",
     "homeKnown": "Words mastered",
     "homeStudyTime": "Study time · 7 days",
