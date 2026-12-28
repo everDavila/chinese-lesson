@@ -10,6 +10,8 @@ import { Button } from "@/components/ui/button";
 export type ClassFlow = {
   /** La clase a la que pertenecen las respuestas. */
   classId: string;
+  /** Dirección de la clase, para abrir «Salir» en otra pestaña. */
+  href: string;
   /** El bloque terminó: pasa al siguiente. */
   finish: () => void;
   /** Volver a la portada de la clase, sin perder el sitio. */

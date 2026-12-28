@@ -10,7 +10,8 @@ import { closingOf, getClassSettings, getTodayClass, planToday } from "@/lib/cla
 import { createClient } from "@/lib/supabase/server";
 
 // Piloto de «Clase de hoy» (BRIEF-CLASE-DE-HOY.md): la sesión del día, decidida con reglas y hecha con los
-// ejercicios de Practicar. Pide sesión: parte de lo que el alumno ya sabe y guarda por dónde va.
+// ejercicios de Practicar. Aquí lleva además la gramática en borrador; la que usa el alumno está en
+// /estudiante/clase y se empieza desde Inicio. Pide sesión: parte de lo que el alumno ya sabe y guarda por dónde va.
 export const metadata: Metadata = {
   title: "Clase de hoy · piloto · Renshi",
   robots: { index: false },
@@ -45,8 +46,8 @@ async function Today() {
   const [settings, stored] = await Promise.all([getClassSettings(), getTodayClass()]);
   const open = stored && !stored.finished ? stored : null;
   const [plans, closing] = await Promise.all([
-    settings.startLevel && !open ? planToday(settings.startLevel) : [],
+    settings.startLevel && !open ? planToday(settings.startLevel, undefined, true) : [],
     stored?.finished ? closingOf(stored) : null,
   ]);
-  return <ClassToday settings={settings} open={open} plans={plans} closing={closing} />;
+  return <ClassToday lab settings={settings} open={open} plans={plans} closing={closing} />;
 }
