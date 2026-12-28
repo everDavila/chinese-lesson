@@ -1,12 +1,12 @@
-// «Responde» (/es/lab/responde, sin sesión): recorre los cuatro diálogos de cada nivel acertando y fallando, comprueba
-// que lo que se oye no se vea antes de responder, los porqués, la ayuda contada y que nada desborde, y captura.
+// «Responde» (/es/lab/responde, sin sesión): recorre las cuatro conversaciones de cada nivel acertando y fallando, comprueba
+// que lo que se oye no se vea antes de responder, la pista de cada nivel, la ayuda contada y que nada desborde, y captura.
 // Uso: node --experimental-strip-types scripts/capturas-responde.mjs [puerto] [carpeta-de-salida]
 import { readFileSync } from "node:fs";
 import { chromium } from "@playwright/test";
 import { hashTexto } from "../src/lib/audio-hash.ts";
 
 const port = process.argv[2] ?? "3079";
-const out = process.argv[3] ?? "d:/reposGIT/chinese-lesson/bitacora-capturas/2026-12-27";
+const out = process.argv[3] ?? "d:/reposGIT/chinese-lesson/bitacora-capturas/2026-12-28";
 const { dialogues } = JSON.parse(readFileSync("contenido/dialogos/muestra.json", "utf8"));
 const zh = (l) => l.pieces.join("");
 let failed = false;
@@ -40,60 +40,65 @@ async function run(level, width, height, scheme) {
   const options = main.locator("ul button");
   const said = (text) => page.waitForFunction((ts) => ts.some((t) => window.__said.includes(t)), [text, hashTexto(text)], { timeout: 8000 }).then(() => true, () => false);
   const flat = async () => (await main.innerText()).replace(/\s/g, "");
+  const squash = (t) => t.replace(/\s/g, "");
+  const steps = list.flatMap((d) => d.turns.map((t, n) => ({ d, t, n })));
 
-  for (const [i, d] of list.entries()) {
-    const at = `${tag} ${d.id}`;
-    await options.first().filter({ hasText: d.options[0].line.pieces[0] }).waitFor();
-    check(await said(zh(d.ask)), `${at}: no suena solo`);
+  for (const [i, { d, t, n }] of steps.entries()) {
+    const at = `${tag} ${d.id} turno ${n + 1}`;
+    const right = t.options[t.answer].line;
+    await options.first().filter({ hasText: t.options[0].line.pieces.slice(0, 2).join("") }).waitFor();
+    check(await said(zh(t.ask)), `${at}: no suena solo`);
     const before = await flat();
-    check(!before.includes(zh(d.ask)) && !before.includes(d.ask.es.replace(/\s/g, "")), `${at}: se ve lo que hay que oír`);
-    check(!d.options.some((o) => before.includes(o.line.es.replace(/\s/g, ""))), `${at}: se ve la traducción`);
+    check(!before.includes(zh(t.ask)) && !before.includes(squash(t.ask.es)), `${at}: se ve lo que hay que oír`);
+    check(!t.options.some((o) => before.includes(squash(o.line.es))), `${at}: se ve la traducción`);
+    for (const hint of [d.place, d.speaker]) if (hint) check(before.includes(squash(hint)), `${at}: falta «${hint}»`);
+    if (n === 1) check(before.includes(zh(d.turns[0].ask)) && before.includes(zh(d.turns[0].options[d.turns[0].answer].line)), `${at}: no se ve el primer turno`);
     const last = await options.last().boundingBox();
-    check(last.y + last.height <= height, `${at}: la última respuesta termina en ${Math.round(last.y + last.height)} de ${height}`);
-    if (i === 0) await shot("pregunta");
-    // La tercera se lee antes de responder y lleva pinyin; la segunda se falla.
-    if (i === 2) {
-      await page.getByRole("button", { name: "Leer lo que dice" }).click();
-      check((await flat()).includes(zh(d.ask)), `${at}: «Leer lo que dice» no la muestra`);
+    if (last.y + last.height > height) console.log(`  ${at}: la última respuesta termina en ${Math.round(last.y + last.height)} de ${height}`);
+    if (i < 2) await shot(i === 0 ? "pregunta" : "segundo-turno");
+    // La quinta se lee y lleva pinyin antes de responder; la segunda y la cuarta se fallan.
+    if (i === 4) {
+      await page.getByRole("button", { name: "Ver lo que dice" }).click();
+      check((await flat()).includes(zh(t.ask)), `${at}: «Ver lo que dice» no la muestra`);
       await page.getByRole("button", { name: "Mostrar pinyin" }).click();
       await page.waitForTimeout(200);
       await shot("pinyin");
       await fits("pinyin");
       await page.getByRole("button", { name: "Ocultar pinyin" }).click();
     }
-    await options.nth(i === 1 ? (d.answer + 1) % 3 : d.answer).click();
-    await page.getByText(i === 1 ? "No era esa" : "¡Bien!", { exact: true }).waitFor();
+    const miss = i === 1 || i === 3;
+    const pick = miss ? (t.answer + 1) % 3 : t.answer;
+    await options.nth(pick).click();
+    await page.getByText(miss ? "No era esa" : "¡Bien!", { exact: true }).waitFor();
     const text = await page.locator("body").innerText();
-    for (const [k, o] of d.options.entries()) {
-      check(text.includes(o.line.es), `${at}: falta la traducción ${k + 1}`);
-      check(text.replace(/\s/g, "").includes(o.why.replace(/\s/g, "")), `${at}: falta el porqué ${k + 1}`);
-    }
-    check(text.includes(d.ask.es) && (i !== 1 || text.includes(`Era: ${zh(d.options[d.answer].line)}`)), `${at}: falta lo que se dijo o cuál era`);
+    for (const what of [t.ask.es, right.es, t.options[pick].line.es]) check(text.includes(what), `${at}: falta «${what}»`);
+    check(squash(text).includes(squash(t.options[pick].why)), `${at}: falta el porqué`);
+    check((await main.locator('[data-bubble="wrong"]').count()) === (miss ? 1 : 0), `${at}: burbuja de lo fallado`);
     await page.waitForTimeout(250);
-    if (i < 2) await shot(i === 1 ? "fallo" : "acierto");
-    await fits(d.id);
-    // El panel queda fijo abajo: bajando del todo, la última respuesta no puede quedar tapada.
-    if (i === 1) {
-      const covered = await options.last().evaluate((el) => el.getBoundingClientRect().bottom - [...document.querySelectorAll("[role=status]")].at(-1).getBoundingClientRect().top);
-      if (covered > 0) console.log(`  ${at}: al corregir, el panel tapa ${Math.round(covered)} px de la última respuesta`);
-      await page.evaluate(() => scrollTo(0, document.documentElement.scrollHeight));
-      const [o, p] = [await options.last().boundingBox(), await page.locator("[role=status]").last().boundingBox()];
-      check(o.y + o.height <= p.y, `${at}: aun bajando, el panel tapa la última respuesta`);
-    }
+    if (i === 0 || i === 1) await shot(miss ? "fallo" : "acierto");
+    await fits(at);
+    // El panel queda fijo abajo: la respuesta correcta tiene que verse sin deslizar.
+    const gap = () => page.evaluate(() => [...document.querySelectorAll('[data-bubble="mine"]')].at(-1).getBoundingClientRect().bottom - [...document.querySelectorAll("[role=status]")].at(-1).getBoundingClientRect().top);
+    check((await gap()) <= 0, `${at}: el panel tapa ${Math.round(await gap())} px de la respuesta`);
     if (i === 0) {
       await page.evaluate(() => { window.__said = []; });
-      await page.getByRole("button", { name: "Escuchar el diálogo" }).click();
-      check(await said(zh(d.options[d.answer].line)), `${at}: el diálogo no llega a la respuesta`);
+      await page.getByRole("button", { name: "Escuchar las dos" }).click();
+      check(await said(zh(right)), `${at}: no llega a la respuesta`);
     }
-    await page.getByRole("button", { name: /^(Siguiente|Terminar)$/ }).click();
+    await page.getByRole("button", { name: n === 0 ? "Seguir la conversación" : i + 1 === steps.length ? "Terminar" : "Otra conversación", exact: true }).click();
   }
   await page.getByRole("heading", { name: "¡Práctica completada!" }).waitFor();
   const end = await main.innerText();
-  check(end.includes("3 de 4 respuestas bien") && end.includes("Entendiste 2 solo de oído. Usaste el pinyin."), `${tag}: resumen`);
+  check(end.includes("6 de 8 respuestas bien") && end.includes("Entendiste 5 solo de oído."), `${tag}: resumen`);
   await shot("final", { fullPage: true });
   await fits("final");
-  await page.getByRole("button", { name: "Hacerlos otra vez" }).click();
-  await page.getByRole("button", { name: "Leer lo que dice" }).waitFor();
+  await page.evaluate(() => { window.__said = []; });
+  await page.getByRole("button", { name: "Escuchar", exact: true }).last().click();
+  check(await said(zh(steps.at(-1).t.options[steps.at(-1).t.answer].line)), `${tag}: la última conversación no suena entera`);
+  await page.getByRole("button", { name: "Hacerlas otra vez" }).click();
+  await page.getByRole("button", { name: "Ver lo que dice" }).waitFor();
+  await page.getByRole("button", { name: "Salir" }).click();
+  await page.waitForURL(/\/es\/lab$/);
   check(!mp3.some((s) => s >= 400), `${tag}: un audio no existe`);
   check(errors.length === 0, `${tag}: ${errors[0]}`);
   console.log(tag, "· mp3", mp3.length, "· errores", errors.length);

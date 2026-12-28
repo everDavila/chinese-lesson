@@ -951,10 +951,11 @@
       },
       "responde": {
         "title": "Reply",
-        "summary": "Someone says something in Chinese and you pick the reply that makes sense. The others repeat words you heard, so recognizing one is not enough.",
+        "summary": "Someone says something in Chinese, you pick a reply, they react and you reply again. The other options sound natural too, so you need to understand what you hear.",
         "history": {
           "start": "First pilot: twelve draft dialogues, four per level. You hear the line but do not see it until you answer. Plays with the device voice. Saves nothing.",
-          "voz": "The questions and their correct replies now play in Xiaoxiao's voice, at normal and slow speed."
+          "voz": "The questions and their correct replies now play in Xiaoxiao's voice, at normal and slow speed.",
+          "conversacion": "Now it is a two-turn conversation: their lines on the left, yours on the right. The wrong replies were rewritten so they are harder to rule out. “Exit” goes back to the lab. The new lines play with the device voice."
         }
       },
       "lee-un-texto": {

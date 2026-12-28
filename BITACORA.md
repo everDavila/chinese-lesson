@@ -3248,3 +3248,14 @@ Capturas: antes `bitacora-capturas/2026-12-27/01…06-gramatica-ia-{estructura,s
 - **Probado sobre lo unido:** `next build`, `tsc`, `eslint`, 469 unitarias, `test:db` (297), lecturas, Xiaomo (82; dos se comprueban en desarrollo porque el build local no tiene la analítica de Vercel), visuales (29) y los recorridos de resumen semanal, «Mis errores», «Lo que te cuesta» y lecturas.
 - **Sin probar:** celular real, Safari y el resumen con el historial de un alumno de verdad.
 - Capturas: las de la rama; la pantalla no cambió al unirla.
+
+## 2026-12-28 — «Responde» pasa a ser una conversación de dos turnos (rama `responde-conversacion`)
+
+- **Qué cambia.** Las doce preguntas sueltas de `/lab/responde` son doce conversaciones: te dicen algo, contestas, reaccionan y contestas otra vez. Se ve como un chat, y al tocar una respuesta se corrige, sin botón «Comprobar».
+- **Por qué.** Una sola frase no llegaba a ser un diálogo y varias falsas se descartaban solas. Se tomó la idea de los dos turnos de un prototipo ajeno, pero no su «Situación»: en sus 12 casos contaba la respuesta. Aquí la pista solo dice dónde y quién (HSK 1), quién (HSK 2) o nada (HSK 3).
+- **«Salir» vuelve al laboratorio.** Antes iba a Practicar y avisaba de un avance guardado que no existía.
+- **`scripts/lecturas-validar.mjs`** ahora acepta también por separado las dos lecturas de una palabra que la lista trae juntas (谁 `shéi/shuí`).
+- **Encontrado al probar.** En pantallas bajas el panel tapaba la respuesta correcta; ahora la página baja sola lo justo.
+- **Probado.** `next build`, `tsc`, `eslint`, 470 unitarias, validadores de diálogos y lecturas, y `scripts/capturas-responde.mjs` con los tres niveles enteros a 390×844, 360×740, 390×664 y 1366×768, en claro y oscuro. En 360×740 y 390×664 hay que deslizar para ver la tercera respuesta en segundos turnos de HSK 3.
+- **Sin probar:** celular real y Safari. **Sin revisar:** el chino. **Sin audio de Xiaoxiao:** los 24 textos nuevos. Sin migración, variables ni dependencias.
+- Capturas: (`bitacora-capturas/2026-12-28/`) `responde-antes-pregunta.png`, `responde-antes-corregida.png`, `responde-hsk1-390x844-{pregunta,acierto,segundo-turno,fallo,final}.png`, `responde-hsk2-390x844-pinyin.png`, `responde-hsk3-360x740-{segundo-turno,fallo}.png`, `responde-hsk3-390x664-fallo.png`, `responde-hsk2-1366x768-{segundo-turno,fallo}.png`.
