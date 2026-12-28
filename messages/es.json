@@ -927,6 +927,13 @@
           "practicar": "Pasa a Practicar, en Comprensión auditiva, como «Frases»: con cualquier fuente y guardando el avance. Aquí queda la demo, sin cuenta."
         }
       },
+      "lee-un-texto": {
+        "title": "Lee un texto corto",
+        "summary": "Una historia de pocas líneas, sin pinyin ni traducción, y tres preguntas. Si no sabes una palabra, la tocas; al final ves cuántas miraste.",
+        "history": {
+          "start": "Primer piloto: un texto de HSK 1, uno de HSK 2 y uno de HSK 3, en borrador. Al corregir se resalta la línea donde estaba la respuesta. Sin audio. No guarda nada."
+        }
+      },
       "di-la-palabra": {
         "title": "Habla",
         "summary": "Lees una palabra en voz alta. La app dice si se entendió y tú comparas tu voz con la de referencia.",

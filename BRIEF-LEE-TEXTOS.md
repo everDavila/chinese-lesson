@@ -1,6 +1,7 @@
 # Brief — «Lee un texto corto»
 
-Propuesta del 2026-12-27, con GO de Ever solo para esto y tres textos de muestra. **Sin GO para programar.**
+Propuesta del 2026-12-27. **GO de Ever el mismo día para el piloto**, en `/lab/lee-un-texto`: un texto por nivel, sin
+audio y sin guardar avance. Pasarlo a Practicar sigue sin GO.
 Textos: [contenido/lecturas/muestra.json](contenido/lecturas/muestra.json), en borrador, sin revisión de una
 persona que sepa bien chino.
 
@@ -12,13 +13,14 @@ varias líneas y contestar algo que no siempre está dicho con las mismas palabr
 ## Cómo funciona
 
 1. Se ve el texto en caracteres, una oración por línea, sin pinyin, traducción ni audio.
-2. Tocar una palabra muestra su pinyin y significado. Cuenta como ayuda: al final sale «Miraste 3 palabras» y esas
-   palabras se pueden reforzar.
+2. Tocar una palabra muestra su pinyin y significado. Cuenta como ayuda: al final sale «Miraste 3 palabras» con
+   la lista. En el piloto todavía no se pueden reforzar.
 3. Tres preguntas de tres opciones, con el texto siempre a la vista. Se comprueban una por una.
 4. Al corregir se resalta la línea donde está la respuesta y se explica por qué.
-5. Al terminar se abre todo: pinyin, traducción y audio del texto.
+5. Al terminar se abre todo: pinyin y traducción. El audio queda para después.
 
-Las preguntas van en español en HSK 1 y 2, y en chino en HSK 3, con la traducción al corregir.
+Las preguntas van en español en HSK 1 y 2, y en chino en HSK 3, con la traducción al corregir o al pedirla
+(también cuenta como ayuda).
 
 ## Reglas de los textos
 
@@ -36,14 +38,13 @@ Las preguntas van en español en HSK 1 y 2, y en chino en HSK 3, con la traducci
 | 奶奶的红茶 | 2 | 88 | 7 |
 | 邻居的猫 | 3 | 129 | 8 |
 
-## Si hay GO
+## Lo que falta
 
-Piloto en `/lab`, sin guardar avance ni migración. Faltarían los audios de las 20 líneas (Xiaoxiao, escribe en
+Faltan los audios de las 20 líneas (Xiaoxiao, escribe en
 producción: GO aparte). Para Practicar harían falta más textos por nivel, ya revisados.
 
 ## Preguntas abiertas
 
-1. ¿Se puede tocar una palabra antes de contestar? Recomendado: sí, contando la ayuda. Sin eso, una palabra
-   desconocida bloquea el texto entero.
-2. ¿Preguntas en chino desde HSK 3? Recomendado: sí.
-3. ¿Quién revisa el chino?
+1. ¿Quién revisa el chino?
+2. `/lab` tiene descartada desde el 2026-11-14 la idea «Lectura con historias», porque escribir y mantener historias es
+   producir contenido sin fin. El piloto son tres textos; antes de Practicar hay que decidir cuántos y quién los mantiene.
