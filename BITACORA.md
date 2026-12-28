@@ -3509,3 +3509,11 @@ Capturas: `bitacora-capturas/2026-12-28/reconoce-*.png` (antes: `2026-12-27/cort
 - **Descartado.** Proponer un orden para HSK 1: las tandas del 2026-12-27 ya lo resuelven.
 - **Probado.** `tests/scripts/precision-emparejar.mjs` contra `hanzi-dev` (alumno temporal, borrado): 50 % antes, 88 % después, en Perfil y Diagnóstico. 3 unitarias nuevas, `tsc`, eslint y build. **Sin probar:** celular real y Safari.
 - Capturas: `bitacora-capturas/2026-12-28/precision-{perfil,diagnostico}-390-{antes,despues}.png`.
+
+## 2026-12-28 — Regla: proactividad de las sesiones y de la integradora (rama `regla-proactividad`)
+
+- **Por qué.** Ever: «¿por qué tengo que preguntarte siempre qué hay pendiente?». No puede estar despierto para decirle a cada sesión que avise ni a la integradora que integre.
+- **Qué cambia en `AGENTS.md`.** Sección «Proactividad»: al cerrar, seguir solo con lo siguiente; si algo pide una decisión de Ever, apartarlo, seguir y listar las decisiones juntas al final. La sesión marca su rama «LISTA PARA INTEGRAR» si pasa las pruebas, sin esperar el visto bueno de Ever, y avisa siempre a la integradora. La integradora une, prueba y sube sola lo listo sin migración; lo que trae migración espera a Ever.
+- **Sigue pidiendo GO:** borrar, gastar en Azure o APIs pagas, juegos o ejercicios nuevos y temas que decide Ever.
+- La misma regla está en el `CLAUDE.md` global de Ever, que leen todas sus sesiones.
+- Sin código: nada que probar.
