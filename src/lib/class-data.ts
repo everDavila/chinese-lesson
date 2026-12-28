@@ -2,7 +2,8 @@ import "server-only";
 
 import { randomInt } from "node:crypto";
 import { limaDay } from "./answer-memory";
-import { accuracyOnNew, BLOCK_TITLE, buildPlan, CLASS_MINUTES, firstAnswers, HALF_BATCH, RETRY_EXERCISE, isClassMinutes, isStartLevel, parsePlan, pickGrammar, planMinutes, unknownPieces, wordsToRetry, type ClassAnswer, type ClassBlock, type ClassMinutes, type ClassPlan, type FreshWord, type StartLevel } from "./class-plan";
+import { accuracyOnNew, BLOCK_TITLE, buildPlan, isUnsettled, mixToAsk, settlePlan, CLASS_MINUTES, firstAnswers, HALF_BATCH, RETRY_EXERCISE, isClassMinutes, isStartLevel, parsePlan, pickGrammar, planMinutes, unknownPieces, wordsToRetry, type ClassAnswer, type ClassBlock, type ClassMinutes, type ClassPlan, type FreshWord, type PlanInput, type StartLevel } from "./class-plan";
+import { buildQuestions } from "./choose";
 import { buildClassTasks, levelWord, withSenses } from "./correction-data";
 import type { Task } from "./free-correction";
 import { questionsOf, type Question } from "./grammar-levels";
@@ -13,7 +14,7 @@ import { buildQuestionsFor as buildSentenceQuestions, type SentenceQuestion } fr
 import { memo } from "./memo";
 import { orderItemsOf, type OrderItem } from "./order";
 import { ORDER_ADJUSTS } from "./order-adjusts";
-import { seededRng } from "./pairing";
+import { seededRng, shuffled } from "./pairing";
 import { entriesOfLesson } from "./practice-sentences";
 import { getEntries, getSyllables } from "./practice-sentences-data";
 import { fitSentences } from "./sentence-fit";
@@ -47,9 +48,12 @@ const loadCatalog = () => memo("class-catalog", 10 * 60_000, async (): Promise<C
 type AnswerRow = { exercise: string; sense_id: string | null; item: string | null; hit: boolean; at: string };
 const toAnswer = (r: AnswerRow): ClassAnswer => ({ exercise: r.exercise, senseId: r.sense_id, item: r.item, hit: r.hit, at: r.at });
 
+/** «¿Ya las sabes?» no es una prueba: no cuenta en el acierto de la clase ni en «Lo que falló». */
+export const CHECK_EXERCISE = "comprobar";
+
 async function answersOf(classId: string): Promise<ClassAnswer[]> {
   const supabase = await createClient();
-  const { data, error } = await supabase.from("student_answers").select("exercise, sense_id, item, hit, at").eq("class_id", classId).order("at").limit(1000);
+  const { data, error } = await supabase.from("student_answers").select("exercise, sense_id, item, hit, at").eq("class_id", classId).neq("exercise", CHECK_EXERCISE).order("at").limit(1000);
   if (error) throw error;
   return (data as AnswerRow[]).map(toAnswer);
 }
@@ -92,19 +96,17 @@ export async function getClass(id: string): Promise<StoredClass | null> {
 
 // ── El plan ─────────────────────────────────────────────────────────────
 
-/**
- * El plan de hoy para cada duración pedida, con los datos del alumno en este momento. `drafts`: con ejercicios
- * de gramática en borrador; solo el laboratorio los pide.
- */
-export async function planToday(startLevel: StartLevel, minutes: readonly ClassMinutes[] = CLASS_MINUTES, drafts = false): Promise<ClassPlan[]> {
+/** Todo lo que las reglas miran del alumno en este momento, menos la duración. */
+async function planInput(startLevel: StartLevel, drafts: boolean): Promise<Omit<PlanInput, "minutes">> {
   const supabase = await createClient();
-  const [catalog, states, seenHanzi, struggles, grammarRows, lastRow] = await Promise.all([
+  const [catalog, states, seenHanzi, struggles, grammarRows, lastRow, asked] = await Promise.all([
     loadCatalog(),
     skillStates("recognize"),
     getSeenWords(),
     getStruggles(),
     supabase.from("student_answers").select("exercise, sense_id, item, hit, at").eq("exercise", "gramatica").order("at", { ascending: false }).limit(1000),
     supabase.from("student_classes").select(CLASS_COLUMNS).order("created_at", { ascending: false }).limit(1).maybeSingle(),
+    allPages<{ sense_id: string }>((from, to) => supabase.from("student_answers").select("sense_id").eq("exercise", CHECK_EXERCISE).eq("hit", false).order("at").order("id").range(from, to)),
   ]);
   if (grammarRows.error) throw grammarRows.error;
   if (lastRow.error) throw lastRow.error;
@@ -113,12 +115,23 @@ export async function planToday(startLevel: StartLevel, minutes: readonly ClassM
   const live = [...states].filter(([, s]) => s.stage !== "dismissed");
   const at = (iso: string | null | undefined) => (iso ? Date.parse(iso) : 0);
   const overdue = live.filter(([, s]) => s.dueAt && at(s.dueAt) <= now).sort((a, b) => at(a[1].dueAt) - at(b[1].dueAt)).map(([id]) => id);
-  // Lo de la semana: primero lo frágil, luego lo más reciente.
+  // Lo de la semana: primero lo frágil, al final lo que ya domina o dijo saber, y dentro de eso lo más reciente.
+  const rank = (stage: string) => (stage === "fragile" ? 0 : stage === "mastered" ? 2 : 1);
   const recent = live
     .filter(([, s]) => at(s.updatedAt) > now - WEEK)
-    .sort((a, b) => Number(b[1].stage === "fragile") - Number(a[1].stage === "fragile") || at(b[1].updatedAt) - at(a[1].updatedAt))
+    .sort((a, b) => rank(a[1].stage) - rank(b[1].stage) || at(b[1].updatedAt) - at(a[1].updatedAt))
     .map(([id]) => id);
-  const fresh: FreshWord[] = catalog.filter((w) => w.level >= startLevel && !states.has(w.senseId)).map((w) => ({ senseId: w.senseId, level: w.level, batch: batchOf(w.official) }));
+  const missed = new Set(asked.map((r) => r.sense_id));
+  const toFresh = (w: CatalogWord): FreshWord => ({ senseId: w.senseId, level: w.level, batch: batchOf(w.official) });
+  const unseen = catalog.filter((w) => !states.has(w.senseId));
+  // Lo que no supo se le enseña aunque sea de un nivel que se salta.
+  const fresh = unseen.filter((w) => w.level >= startLevel || missed.has(w.senseId)).map(toFresh);
+  const askable = unseen.filter((w) => !missed.has(w.senseId));
+  const check = {
+    pending: unseen.filter((w) => missed.has(w.senseId)).map(toFresh),
+    // De lo que se salta, primero lo último que se estudia: es donde es más fácil que falte algo.
+    ask: mixToAsk(askable.filter((w) => w.level >= startLevel), askable.filter((w) => w.level < startLevel).reverse()).map((w) => w.senseId),
+  };
 
   const lastClass = toClass(lastRow.data as ClassRow | null);
   const last = lastClass?.plan.newSenses.length ? accuracyOnNew(await answersOf(lastClass.id), lastClass.plan.newSenses) : null;
@@ -140,18 +153,20 @@ export async function planToday(startLevel: StartLevel, minutes: readonly ClassM
   const hard = (struggles?.struggles ?? []).flatMap((s) => (s.type === "grammar" && s.point ? [s.point] : []));
 
   const seed = randomInt(2 ** 30);
-  const plans = minutes.map((m) =>
-    buildPlan({
-      minutes: m,
-      overdue,
-      fresh,
-      recent,
-      last,
-      grammar: (newSenses, n) => !drafts ? null : pickGrammar({ questions, known: new Set([...base, ...names(newSenses)]), explained: (piece) => Boolean(levelWord(piece)?.meaning), struggles: hard, practiced, solved }, n),
-      tasks: (newSenses, n) => buildClassTasks(names(newSenses), names(recent), n, seededRng(seed)),
-    }),
-  );
-  // Los sentidos de «Tu frase», con una sola consulta para todas las duraciones.
+  return {
+    overdue,
+    fresh,
+    recent,
+    last,
+    // Con gramática no queda rato para preguntar: la clase del laboratorio sigue como antes.
+    ...(drafts ? {} : { check }),
+    grammar: (newSenses, n) => !drafts ? null : pickGrammar({ questions, known: new Set([...base, ...names(newSenses)]), explained: (piece) => Boolean(levelWord(piece)?.meaning), struggles: hard, practiced, solved }, n),
+    tasks: (newSenses, n) => buildClassTasks(names(newSenses), names(recent), n, seededRng(seed)),
+  };
+}
+
+/** Pone los sentidos de «Tu frase», con una sola consulta para todos los planes. */
+async function withTaskSenses(plans: ClassPlan[]): Promise<ClassPlan[]> {
   const tasks = plans.flatMap((p) => p.blocks.flatMap((b) => b.tasks ?? []));
   if (tasks.length) {
     const resolved = await withSenses(tasks);
@@ -159,6 +174,22 @@ export async function planToday(startLevel: StartLevel, minutes: readonly ClassM
     for (const p of plans) for (const b of p.blocks) if (b.tasks) b.tasks = b.tasks.map(() => resolved[i++]);
   }
   return plans;
+}
+
+/**
+ * El plan de hoy para cada duración pedida, con los datos del alumno en este momento. `drafts`: con ejercicios
+ * de gramática en borrador; solo el laboratorio los pide.
+ */
+export async function planToday(startLevel: StartLevel, minutes: readonly ClassMinutes[] = CLASS_MINUTES, drafts = false): Promise<ClassPlan[]> {
+  const input = await planInput(startLevel, drafts);
+  return withTaskSenses(minutes.map((m) => buildPlan({ ...input, minutes: m })));
+}
+
+/** El plan de una clase abierta, ya con sus palabras nuevas: las que no supo en «¿Ya las sabes?». */
+export async function settledPlan(plan: ClassPlan, startLevel: StartLevel): Promise<ClassPlan> {
+  const input = await planInput(startLevel, false);
+  const [settled] = await withTaskSenses([settlePlan(plan, { ...input, missed: input.check?.pending ?? [] })]);
+  return settled;
 }
 
 // ── La tarjeta de Inicio ────────────────────────────────────────────────
@@ -200,12 +231,40 @@ export const hasDrafts = (plan: ClassPlan) => plan.blocks.some((b) => b.kind ===
 /** Una palabra de Gramática que aún no vio, con su significado a la vista. */
 export type Gloss = { hanzi: string; pinyin: string; meaning: string };
 
+/** Una pregunta de «¿Ya las sabes?». `rank`: su puesto en el orden de estudio, con el que se eligen las de hoy. */
+export type CheckWord = { id: string; hanzi: string; pinyin: string; meaning: string; rank: number };
+export type CheckQuestion = CheckWord & { options: { id: string; meaning: string }[] };
+
 export type LoadedBlock =
+  | { kind: "check"; questions: CheckQuestion[]; /** Las que no supo en otra clase y siguen esperando. */ pending: CheckWord[]; /** Cuántas nuevas van hoy, como mucho. */ limit: number }
   /** No quedó nada que hacer: `reason` se le dice al alumno. */
   | { kind: "empty"; reason: string }
   | { kind: "lesson"; block: ClassBlock["kind"]; lesson: Lesson; seed: number; ask?: string[]; /** Si al armarlo cambió el motivo que decía el plan. */ why?: string; bookmarks: string[]; favorites: string[]; order?: OrderItem[]; sentences?: SentenceQuestion[]; typing?: TypeQuestion[] }
   | { kind: "grammar"; questions: { question: Question; glosses: Gloss[] }[] }
   | { kind: "own"; tasks: Task[] };
+
+/** Las preguntas de «¿Ya las sabes?»: ver la palabra, sin pinyin ni audio, y elegir qué significa. */
+async function loadCheck(stored: StoredClass, block: ClassBlock): Promise<LoadedBlock> {
+  const supabase = await createClient();
+  const [catalog, { startLevel }] = await Promise.all([loadCatalog(), getClassSettings()]);
+  const { check } = await planInput(startLevel ?? 1, false);
+  const rankOf = new Map(catalog.map((w, i) => [w.senseId, i]));
+  const levelOf = new Map(catalog.map((w) => [w.senseId, w.level]));
+  const ask = block.senses ?? [];
+  const pending = (check?.pending ?? []).map((w) => w.senseId).filter((id) => !ask.includes(id)).slice(0, HALF_BATCH * 2);
+  const rng = seededRng(randomInt(2 ** 30));
+  // Opciones falsas de los mismos niveles, además de las otras preguntadas: si no, se responde por descarte.
+  const levels = new Set(ask.map((id) => levelOf.get(id)));
+  const others = shuffled(catalog.filter((w) => levels.has(w.level) && !ask.includes(w.senseId)), rng).slice(0, 60).map((w) => w.senseId);
+  const { data, error } = await supabase.from("senses").select("id, pinyin, meaning_es, words(hanzi)").in("id", [...ask, ...pending, ...others]);
+  if (error) throw error;
+  const cards = new Map((data as unknown as { id: string; pinyin: string; meaning_es: string | null; words: { hanzi: string } }[]).map((s) => [s.id, { id: s.id, hanzi: s.words.hanzi, pinyin: s.pinyin, meaning: s.meaning_es ?? "", rank: rankOf.get(s.id) ?? 0 }]));
+  const pick = (ids: readonly string[]) => ids.flatMap((id) => cards.get(id) ?? []);
+  const questions = buildQuestions(pick([...ask, ...others]), rng)
+    .filter((q) => ask.includes(q.card.id) && q.options.length >= 4)
+    .flatMap((q) => { const card = cards.get(q.card.id); return card ? [{ ...card, options: q.options.map(({ id, meaning }) => ({ id, meaning })) }] : []; });
+  return { kind: "check", questions, pending: pick(pending), limit: stored.plan.blocks.find((b) => b.kind === "nuevas")?.size ?? 0 };
+}
 
 /** Qué palabras lleva el bloque en este momento: al retomar, sin las que ya se repasaron o conocieron. */
 async function sensesOf(stored: StoredClass, block: ClassBlock): Promise<{ senses: string[]; ask?: string[]; why?: string; reason: string }> {
@@ -225,7 +284,7 @@ async function sensesOf(stored: StoredClass, block: ClassBlock): Promise<{ sense
     const today = wordsToRetry(answers, [], block.size).length;
     const why = today === 0 ? "Hoy no falló ninguna palabra: van las que más se te repiten." : today < ask.length ? "Lo que falló hoy, preguntado de otra forma, y lo que más se te repite." : undefined;
     // Las demás palabras de la clase solo dan las opciones falsas.
-    const others = stored.plan.blocks.flatMap((b) => b.senses ?? []).filter((id) => !ask.includes(id));
+    const others = stored.plan.blocks.flatMap((b) => (b.kind === "comprobar" ? [] : b.senses ?? [])).filter((id) => !ask.includes(id));
     return { senses: ask.length ? [...new Set([...ask, ...others])].slice(0, ask.length + 2 * HALF_BATCH) : [], ask, why, reason: "Hoy no falló ninguna palabra en los ejercicios: no hay nada que volver a preguntar." };
   }
   return { senses: block.senses ?? [], reason: "" };
@@ -235,6 +294,11 @@ export async function loadBlock(stored: StoredClass, index: number): Promise<Loa
   const block = stored.plan.blocks[index];
   const none = (reason = "Este bloque se quedó sin material.") => ({ kind: "empty", reason }) as const;
   if (!block) return none();
+  if (block.kind === "comprobar") {
+    if (!isUnsettled(stored.plan)) return none("Ya me dijiste cuáles sabes.");
+    const check = await loadCheck(stored, block);
+    return check.kind === "check" && !check.questions.length ? none("Hoy no pude preguntarte: seguimos con las palabras nuevas.") : check;
+  }
   if (block.kind === "frase") return block.tasks?.length ? { kind: "own", tasks: block.tasks } : none();
   if (block.kind === "gramatica") {
     const byId = new Map(questionsOf(1).map((q) => [q.item.id, q]));

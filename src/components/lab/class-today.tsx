@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState, useTransition } from "react";
 import { Check } from "lucide-react";
-import { closeClass, openBlock, saveBlock, setStartLevel, startClass } from "@/actions/class-today";
+import { closeClass, openBlock, saveBlock, setStartLevel, settleCheck, startClass, type CheckAnswer } from "@/actions/class-today";
 import { ClozeGame } from "@/components/student/cloze-game";
 import { ChooseGame } from "@/components/student/choose-game";
 import { ExitButton } from "@/components/student/exit-button";
@@ -23,11 +23,12 @@ import { Button, buttonVariants } from "@/components/ui/button";
 import { Link, useRouter } from "@/i18n/navigation";
 import { limaDay } from "@/lib/answer-memory";
 import type { ClassClosing, ClassSettings, ClosingWord, LoadedBlock, StoredClass } from "@/lib/class-data";
-import { BLOCK_TITLE, blockMinutes, planMinutes, type ClassBlock, type ClassMinutes, type ClassPlan, type StartLevel } from "@/lib/class-plan";
+import { BLOCK_TITLE, blockMinutes, isUnsettled, planMinutes, type ClassBlock, type ClassMinutes, type ClassPlan, type StartLevel } from "@/lib/class-plan";
 import { noteHomeChange } from "@/lib/home-freshness";
 import { drainOutbox } from "@/lib/outbox";
 import { displayMeaning } from "@/lib/pairing";
 import { cn } from "@/lib/utils";
+import { CheckGame } from "./check-game";
 import { ClassGrammar } from "./grammar-levels-lab";
 
 // «Clase de hoy»: portada con lo que toca, una pantalla corta antes de cada bloque, el ejercicio de siempre
@@ -140,14 +141,16 @@ export function ClassToday({ lab = false, settings, open, plans, closing: earlie
     enter.current = () => {
       if (lab || !open || (stored?.id === open.id && (view === "block" || material))) return;
       const same = stored?.id === open.id;
+      // La copia que guardó Next puede ser de antes de «¿Ya las sabes?»: manda la que ya tiene sus palabras.
+      const cls = same && !isUnsettled(stored.plan) ? stored : open;
       if (!same) {
         ready.current.clear();
         unsaved.current = [];
         counted.current = activeMs();
         setClosing(null);
       }
-      setStored(open);
-      void prepare(open, same ? Math.max(block, open.block) : open.block);
+      setStored(cls);
+      void prepare(cls, same ? Math.max(block, open.block) : open.block);
     };
   });
   useEffect(() => {
@@ -157,18 +160,34 @@ export function ClassToday({ lab = false, settings, open, plans, closing: earlie
   const begin = () => {
     if (!stored) return;
     setView("block");
-    // El siguiente se pide mientras se hace este, salvo el que depende de las respuestas.
+    // El siguiente se pide mientras se hace este, salvo los que dependen de las respuestas.
     const next = stored.plan.blocks[block + 1];
-    if (next && next.kind !== "fallos") void fetchBlock(stored.id, block + 1);
+    if (next && next.kind !== "fallos" && !isUnsettled(stored.plan)) void fetchBlock(stored.id, block + 1);
   };
 
-  const finish = () => {
-    if (!stored) return;
+  const finish = (cls = stored) => {
+    if (!cls) return;
     note(true);
     ready.current.delete(block);
-    if (block + 1 >= stored.plan.blocks.length) return void close(stored);
-    void noteHomeChange(save(stored.id));
-    void prepare(stored, block + 1);
+    if (block + 1 >= cls.plan.blocks.length) return void close(cls);
+    void noteHomeChange(save(cls.id));
+    void prepare(cls, block + 1);
+  };
+
+  /** Termina «¿Ya las sabes?»: el servidor pone las palabras nuevas y la clase sigue con ellas. */
+  const settle = async (answers: CheckAnswer[]) => {
+    if (!stored) return false;
+    const cls = await settleCheck(stored.id, answers).catch(() => null);
+    if (!cls) return false;
+    ready.current.clear();
+    setStored(cls);
+    finish(cls);
+    return true;
+  };
+
+  const skip = async () => {
+    if (stored?.plan.blocks[block].kind !== "comprobar" || !isUnsettled(stored.plan)) return finish();
+    if (!(await settle([]))) setFailed(true);
   };
 
   const leave = () => {
@@ -224,20 +243,20 @@ export function ClassToday({ lab = false, settings, open, plans, closing: earlie
 
   const current = stored.plan.blocks[block];
   if (view === "intro") {
-    return <Intro block={current} index={block} count={stored.plan.blocks.length} material={material} failed={failed} onBegin={begin} onSkip={finish} onRetry={() => void prepare(stored, block)} onLeave={leave} />;
+    return <Intro block={current} index={block} count={stored.plan.blocks.length} material={material} failed={failed} onBegin={begin} onSkip={() => void skip()} onRetry={() => void prepare(stored, block)} onLeave={leave} />;
   }
   return (
-    <ClassFlowProvider value={{ classId: stored.id, href: lab ? "/lab/clase" : "/", finish, leave }}>
+    <ClassFlowProvider value={{ classId: stored.id, href: lab ? "/lab/clase" : "/", finish: () => finish(), leave }}>
       <div className="flex min-h-[calc(100svh-6rem)] flex-col">
         {/* La clave es el bloque: el mismo ejercicio en otro bloque empieza de cero. */}
-        <Exercise key={block} material={material} onFinish={finish} />
+        {material?.kind === "check" ? <CheckGame key={block} classId={stored.id} material={material} onDone={settle} onLeave={leave} /> : <Exercise key={block} material={material} onFinish={() => finish()} />}
       </div>
     </ClassFlowProvider>
   );
 }
 
 function Exercise({ material, onFinish }: { material: LoadedBlock | null; onFinish: () => void }) {
-  if (!material || material.kind === "empty") return null;
+  if (!material || material.kind === "empty" || material.kind === "check") return null;
   if (material.kind === "own") return <FreeCorrectionGame tasks={material.tasks} signedIn />;
   if (material.kind === "grammar") return <ClassGrammar questions={material.questions} />;
   const { lesson, seed, bookmarks, favorites } = material;
@@ -373,7 +392,7 @@ const unit = (b: ClassBlock, n: number) => {
 };
 
 /** Cuántas cosas trae de verdad, ya con el material en la mano. */
-const amountOf = (m: LoadedBlock) => (m.kind === "own" ? m.tasks.length : m.kind === "grammar" ? m.questions.length : m.kind === "lesson" ? (m.ask ?? m.order ?? m.sentences ?? m.typing ?? m.lesson.items).length : 0);
+const amountOf = (m: LoadedBlock) => (m.kind === "check" ? m.questions.length : m.kind === "own" ? m.tasks.length : m.kind === "grammar" ? m.questions.length : m.kind === "lesson" ? (m.ask ?? m.order ?? m.sentences ?? m.typing ?? m.lesson.items).length : 0);
 
 function Intro({ block, index, count, material, failed, onBegin, onSkip, onRetry, onLeave }: { block: ClassBlock; index: number; count: number; material: LoadedBlock | null; failed: boolean; onBegin: () => void; onSkip: () => void; onRetry: () => void; onLeave: () => void }) {
   const heading = useRef<HTMLHeadingElement>(null);

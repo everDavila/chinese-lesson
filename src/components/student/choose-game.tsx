@@ -5,7 +5,7 @@ import { wrongOption } from "@/lib/answer-memory";
 import type { Lesson } from "@/lib/lesson-types";
 import { buildQuestions, type ChooseCard, type ChooseQuestion } from "@/lib/choose";
 import { seedFrom, seededRng } from "@/lib/pairing";
-import { missHelp, splitMeaning } from "@/lib/choose-text";
+import { meaningSize, missHelp, splitMeaning } from "@/lib/choose-text";
 import { FeedbackPanel } from "./feedback-panel";
 import { ToneText } from "./tone-text";
 import { answerState } from "./practice/answer-option";
@@ -26,8 +26,6 @@ import { ExampleSentence, pickExample } from "./practice/example-sentence";
 // y las respuestas en una cuadrícula. Al corregir no se mueve nada: la correcta en verde, la tuya en
 // rojo con lo que de verdad es, y el panel dice algo que ayuda a no confundirlas.
 
-/** Tamaño de un significado en su casilla, según lo largo que es. */
-const sizeOf = (text: string) => (text.length > 38 ? "xlong" : text.length > 26 ? "long" : text.length > 14 ? "mid" : undefined);
 /** Tope del significado cuando es la pregunta, en px. */
 const capOf = (text: string) => (text.length > 26 ? 30 : text.length > 14 ? 40 : 76);
 
@@ -134,7 +132,7 @@ export function ChooseGame({ lesson, signedIn = false, seed = 0, questions, step
               <NotebookOption state={state} pressed={chosen === o.id} onClick={() => pick(o)} hanzi={!toMeaning}>
                 {toMeaning ? (
                   <>
-                    <span className="cua-main" data-size={sizeOf(meaning.main)}><MixedText text={meaning.main} /></span>
+                    <span className="cua-main" data-size={meaningSize(meaning.main)}><MixedText text={meaning.main} /></span>
                     {/* La que elegiste mal dice de quién es ese significado: ahí está lo que enseña el fallo. */}
                     {state === "wrong" ? (
                       <span className="cua-owner" style={{ ["--n" as string]: Array.from(o.hanzi).length }}>es <b lang="zh-Hans">{o.hanzi}</b> <ToneText pinyin={o.pinyin} colored /></span>

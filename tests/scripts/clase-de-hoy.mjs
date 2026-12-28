@@ -208,8 +208,8 @@ try {
   // Los permisos de verdad, con la sesión del alumno y la clave pública.
   const own = createClient(url, process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY ?? process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY, { auth: { persistSession: false } });
   await own.auth.signInWithPassword({ email, password });
-  const hack = await own.from("student_classes").update({ plan: {} }).eq("id", done.id);
-  check("el alumno no puede cambiar el plan", hack.error?.code === "42501", hack.error);
+  const hack = await own.from("student_classes").update({ minutes: 60 }).eq("id", done.id);
+  check("el alumno no puede cambiar la duración", hack.error?.code === "42501", hack.error);
   const past = await own.from("student_classes").insert({ day: "2020-01-01", minutes: 30, plan: {} });
   check("ni elegir el día", past.error?.code === "42501", past.error);
 } catch (e) {

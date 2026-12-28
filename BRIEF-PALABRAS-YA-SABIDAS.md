@@ -1,6 +1,7 @@
 # Brief: preguntar antes de enseñar
 
-**Estado:** propuesta (2026-12-28). GO de Ever solo para la propuesta; programar pide otro GO.
+**Estado:** programada en la rama `palabras-ya-sabidas` (GO de Ever, 2026-12-28), con la migración solo en `hanzi-dev`.
+Aplicarla en producción pide otro GO, y va **antes** que el código: sin ella la clase se queda en este bloque.
 Prototipo: https://claude.ai/artifact/DVRW5qgzqupAvVKFMr3cG4
 Nivel de expresividad (D22): Concentración al responder; Acompañamiento al cierre.
 
@@ -41,21 +42,25 @@ Nivel de expresividad (D22): Concentración al responder; Acompañamiento al cie
 - Con las sabidas volviendo a los 60 días en vez de 30 casi no cambia, y tarda más en descubrir las acertadas de suerte.
 - Es un modelo con acierto fijo. No se simuló la clase de 60 minutos ni la mezcla con niveles anteriores.
 
-## Decisiones para Ever
+## Decisiones de Ever (2026-12-28)
 
-1. **¿Preguntar también las de niveles aprobados?** Recomiendo que sí, 3 de cada 12.
-2. **¿Corregir al momento o al final?** Recomiendo al final, como en la prueba de nivel.
-3. **¿Solo leer o también escuchar?** Recomiendo empezar solo con leer. «Ya la sé» valdría solo para reconocer.
+1. **¿Preguntar también las de niveles aprobados?** Sí, 3 de cada 12.
+2. **¿Corregir al momento o al final?** Al final, como en la prueba de nivel.
+3. **¿Solo leer o también escuchar?** Solo leer, para empezar. «Ya la sé» vale solo para reconocer.
 
-## Cómo se haría
+## Cómo quedó hecho
 
-- Bloque nuevo `comprobar` en `class-plan.ts`, antes de `nuevas`. Las nuevas se deciden al terminarlo: hoy van fijadas en el
-  plan, y es lo más delicado del cambio (también las usan los demás ejercicios y «Tu frase»).
-- Pregunta: `src/lib/choose.ts` y la hoja de cuaderno de «Elegir», sin piezas visuales nuevas.
-- Migración: añadir `comprobar` a los ejercicios de `student_answers`, para saber qué se preguntó y qué falló. Hay que
-  excluirlo de «Mis errores», «Lo que te cuesta», el resumen semanal y el acierto de la clase.
-- Sin IA, sin audios y sin costo.
-- Probar: unitarias de las reglas y un recorrido con todas acertadas, ninguna, retomar a medias y mucho repaso atrasado.
+- Reglas (`src/lib/class-plan.ts`): `buildPlan` pone el bloque `comprobar` y deja las nuevas sin decidir (`isUnsettled`);
+  `settlePlan` las pone al terminar y rehace los bloques que siguen. Unitarias en `tests/unit/class-plan.test.ts`.
+- `settleCheck` (`src/actions/class-today.ts`): marca las sabidas, guarda las respuestas y completa el plan, todo de una vez
+  al tocar «Seguir con la clase». Se puede repetir si se corta. Las sabidas vuelven repartidas entre 24 y 36 días.
+- Pantalla: `src/components/lab/check-game.tsx`, con la hoja de cuaderno. Lo respondido se guarda en el navegador hasta
+  terminar: salir y volver sigue en la misma palabra.
+- Las respuestas llevan `exercise = 'comprobar'` y quedan fuera de «Mis errores», «Lo que te cuesta», el resumen semanal
+  y el acierto de la clase. Tampoco cuentan como palabras aprendidas.
+- Migración `20261228080000_comprobar.sql`: el ejercicio nuevo y permiso para que el alumno complete el plan de su clase.
+- Con menos de 4 por preguntar, se enseñan sin más. La clase de `/lab/clase` sigue como antes, con gramática.
+- Recorrido: `tests/scripts/ya-las-sabes.mjs` (mitad, todas, ninguna, atraso).
 
 ## Fuera de alcance
 
