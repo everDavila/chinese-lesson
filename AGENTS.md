@@ -185,7 +185,7 @@ privacidad en paralelo), se corrige, se prueba y queda el commit en la rama.
 | Modelo | Cuándo (Ever lo autoriza de forma permanente) |
 |---|---|
 | **Fable** | Lo más fuerte: diseño difícil, migraciones, permisos y RLS, sesión, seguridad de cambios sensibles, bugs que nadie entiende. Rol `arquitecto`; `seguridad` cuando el cambio toca sesión, base o `src/actions/`. |
-| **Opus** | Programar, revisar y diseñar pantallas: `programador`, `revisor`, `disenador`, `seguridad` en lo normal. Es el modelo por defecto de la sesión. |
+| **Opus** | Programar, revisar y diseñar pantallas: `programador`, `revisor`, `renshi-design-director`, `seguridad` en lo normal. Es el modelo por defecto de la sesión. |
 | **Sonnet** | Lo mecánico con criterio: `privacidad` (lista fija), `pruebas` (comandos y capturas), `integrador` (bitácora y commit). |
 | **Haiku** | Búsquedas baratas: `buscador`. |
 
@@ -241,8 +241,11 @@ privacidad en paralelo), se corrige, se prueba y queda el commit en la rama.
 - Si cambia una decisión de arquitectura, actualiza [DECISIONES.md](DECISIONES.md)
   y la bitácora. Si termina algo relevante, actualiza
   [ESTADO-ACTUAL.md](ESTADO-ACTUAL.md).
-- Pantallas, flujos y estados de Renshi: agente `disenador` con la skill `diseno-ux-renshi`. Propone con un
-  prototipo renderizado y no toca `src/`; con el GO de Ever implementa `programador` y el diseñador revisa el resultado.
+- **Interfaz: el Design System es un sistema vivo** (Ever, 2026-12-28). Antes de crear o cambiar una pantalla lee
+  [design-system/README.md](design-system/README.md) y [decisions.md](design-system/decisions.md), reutiliza lo que hay y
+  anota mejoras. Ninguna decisión visual nueva entra sin la aprobación de Ever; al aprobarse, documentación y catálogos se
+  actualizan en el mismo cambio. En Claude Code: skill `renshi-ui` y agente `renshi-design-director`, que propone y no toca
+  `src/`; con el GO de Ever implementa `programador`.
 - Diseño visual: la skill `frontend-design` (Anthropic, en `.claude/skills/`)
   se usa para piezas **sin dirección fijada** (portadas, juegos, carátulas).
   Donde ya hay dirección mandan los tokens de `src/app/globals.css` y

@@ -20,3 +20,8 @@
   --ds-subtle:#242C2F; --ds-success:#AFD5A8; --ds-success-bg:#263C31;
   --ds-error:#EAA7A0; --ds-error-bg:#3C2B2B; --ds-partial:#E7C081; --ds-partial-bg:#3B3225;
 }
+
+/* D01 y D02 (Ever, 2026-12-28): valores reales de rating-1 y rating-3, y el rojo solo en la acción principal. */
+:root{--ds-rating-1:oklch(0.62 0.16 20);--ds-rating-3:oklch(0.68 0.13 135);--ds-accent:oklch(0.5 0.088 76)}
+.dark{--ds-rating-1:oklch(0.68 0.14 25);--ds-rating-3:oklch(0.76 0.12 135);--ds-accent:#D6AC69}
+:root,.dark{--ds-success-bg:color-mix(in oklab,var(--ds-rating-3) 18%,var(--ds-card));--ds-error-bg:color-mix(in oklab,var(--ds-rating-1) 13%,var(--ds-card))}

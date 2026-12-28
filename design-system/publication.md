@@ -1,5 +1,7 @@
 # Renshi Design System · publicación pública
 
+> **Pendiente (D21).** Nada de esto está publicado.
+
 Ever quiere que el sistema de diseño forme parte de la identidad pública de Renshi, como una página consultable de branding y metodología. Se proponen dos capas a partir de un mismo sistema:
 - **Interna:** showcase.html, referencias visuales, decisiones, auditoría, contratos y agente. Solo repositorio/entorno de trabajo.
 - **Pública:** public-showcase.html, una presentación editorial con el manifiesto visual, tokens de marca, tipografía, ejemplos de componentes, patrones y demostración interactiva. Sin capturas de trabajo internas ni reglas, rutas de repositorio, auditorías o conflictos.

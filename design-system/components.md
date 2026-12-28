@@ -1,4 +1,6 @@
-# Componentes · contratos propuestos
+# Componentes
+> Las piezas de la primera línea existen en el código. Los contratos de la tabla y los nombres nuevos son propuestas. Cuando Ever apruebe uno, se marca aquí **Aprobado** con fecha y ruta.
+
 Reutilizar piezas confirmadas por auditoría: ui/button, practice-shell, answer-option, answer-tone, feedback-panel, practice-results, audio-controls, word-result, tone-text, calligraphy-grid, confirm-dialog, mascot. Los nombres nuevos son propuestas; verificar el repositorio antes de crearlos.
 
 | Componente | Estados y contenido | Criterio de diseño |

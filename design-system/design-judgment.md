@@ -26,3 +26,19 @@ Antes: segmentación de frase con cortadores de colores y corrección alejada. M
 
 ## Referencia preferida actual
 Tres capturas de Practicar en references/practicar-editorial-*.webp. Ever expresó que le gusta la personalidad, con ajustes. El criterio prioritario es preservar esa dirección, no copiar exactamente sus deficiencias. Para respuestas breves, cuadrícula contigua; para textos largos, lista o tamaño adaptativo. Evidencia de feedback dentro de la misma celda y color moderado, sin repetir explicación. Ver editorial-direction.md.
+
+## Crítica de una captura
+Responder con lo que se ve, no con lo que se quería hacer:
+1. **Dos segundos:** ¿qué se ve primero?, ¿es lo que importa?
+2. **Prueba del logo:** tapando 认识, ¿podría ser de otra app?
+3. **Quitar un elemento:** si no se pierde nada, sobra.
+4. **Cajas:** ¿cuáles se sustituyen por espacio, escala o alineación?
+5. **Texto:** ¿se repite un dato o se explica lo que el diseño debería mostrar?
+6. **Fallo y final:** ¿están a la altura de la pantalla inicial?
+7. **Lo memorable:** una sola cosa. Si no hay ninguna, falta; si hay tres, compiten.
+8. **Oscuro:** ¿diseñado o solo invertido?
+
+Escribir al menos dos problemas reales de la propia propuesta y qué se hizo con cada uno.
+
+## Señales de alarma
+Pila de tarjetas iguales; rótulo, título y subtítulo en cada bloque; cuadrícula de cifras del mismo peso; hanzi pequeño en una caja grande; mascota, degradado o marca de agua tapando un hueco; pocos elementos sin jerarquía; todo aparece deslizándose.

@@ -5,6 +5,8 @@
 > `src/components/student/sounds-game.tsx` (piloto en `/lab/sonidos`).
 > Prototipo de vistas: lienzo privado «Sonidos: rediseño de la práctica» en claude.ai.
 
+Forma parte del [Design System](../../design-system/README.md).
+
 **Alcance (Ever, 2026-12-28).** «Color», «Feedback», «Cierre» y «Lo que no va» valen para
 toda práctica con pregunta y opciones. «Estructura» y «La tarjeta» (marco 回纹, rótulo, título)
 son de «¿Cómo se lee?»: cada ejercicio puede tener su carácter. «Elegir» será una hoja de

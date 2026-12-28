@@ -3500,3 +3500,13 @@ Capturas: `bitacora-capturas/2026-12-28/reconoce-*.png` (antes: `2026-12-27/cort
 - **Probado sobre las cuatro juntas:** `next build`, `tsc`, `eslint`, 527 unitarias, `test:db` (338), validadores de simulacro, diálogos y lecturas, Xiaomo (82; dos se comprueban en desarrollo porque el build local no tiene la analítica de Vercel), visuales (29), los recorridos de las cuatro ramas y, por las piezas que comparten, «Corregir mi chino» y la clase de 15 min. Las cuatro hojas de la profesora se generan; la primera sale idéntica a la de antes.
 - **Sin probar:** celular real y Safari. El chino del simulacro sigue sin revisar.
 - Capturas: las de las ramas; las pantallas no cambiaron al unirlas.
+
+## 2026-12-28 — Design System vivo: auditoría, decisiones y paquete v0.2 (rama `auditoria-diseno`)
+
+- **Qué es.** `design-system/` con la documentación, dos catálogos HTML, el agente `renshi-design-director` y la skill `renshi-ui`, a partir del paquete v0.2 de Ever. Antes, en la misma rama, la auditoría `RENSHI-DESIGN-AUDIT.md` y el prototipo de «Elegir» (`design/practicar/elegir/prototipo.html`).
+- **Regla de Ever.** Se consulta en cada trabajo de interfaz; ninguna decisión visual nueva entra sin su aprobación, y al aprobarse se actualizan documentación y catálogos en el mismo cambio. Está en `CLAUDE.md`, `AGENTS.md` y `design-system/README.md`.
+- **Reconciliación.** El paquete daba por pendientes cosas ya decididas: rojo de «fallaste», regla del rojo, ancho en escritorio, «10 son 10» y el alcance del marco. Quedan como aprobadas; lo demás, como pendiente (D04, D05, D08 a D21). Se retiró su copia de la auditoría, anterior a esas decisiones.
+- **Un solo agente y una sola skill.** `disenador` y `diseno-ux-renshi`, hechos ese mismo día, se retiran; su script de prototipos y su crítica pasan a `renshi-ui`.
+- **Probado.** Los catálogos, en claro y oscuro, sin errores de consola, con sus colores iguales a los de `globals.css`; enlaces de la documentación, sin rotos. No cambia `src/`, así que no se corrieron `tsc` ni las pruebas de la app.
+- **Sin probar:** el prototipo de «Elegir» en un celular real. **Falta GO** para programarlo.
+- Capturas: `bitacora-capturas/2026-12-28/design-system-catalogo-{claro,oscuro}.png`, `elegir-prototipo-movil-oscuro.png` y `elegir-prototipo-escritorio-claro.png` (nuevos, sin «antes»).

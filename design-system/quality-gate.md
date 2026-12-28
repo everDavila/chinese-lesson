@@ -1,6 +1,6 @@
 # Control de calidad (antes de dar por terminado un diseño)
 
-Cada tarea UX/UI pequeña requiere revisión acotada. Para una propuesta de pantalla completa: estado inicial, estado más exigente y resultado. Para implementación, renderizar en 390×844 y 1440×900 como mínimo, claro y oscuro; revisar widths extremas relevantes y textos largos ES/EN/ZH. No capturar todo el sitio. Si navegador no disponible, indicar no verificado.
+Cada tarea UX/UI pequeña requiere revisión acotada. Para una propuesta de pantalla completa: estado inicial, estado más exigente y resultado. Para implementación, renderizar en 360×640 (medida base del alumno en REGLAS-DESARROLLO.md), 390×844, 1024×768 y un escritorio de 1280 o más, claro y oscuro; revisar widths extremas relevantes y textos largos ES/EN/ZH. No capturar todo el sitio. Si navegador no disponible, indicar no verificado.
 
 ## Lista de control
 - [ ] Un objetivo visible, consigna clara, lectura fluida y énfasis en chino/voz/trazo.
@@ -12,7 +12,7 @@ Cada tarea UX/UI pequeña requiere revisión acotada. Para una propuesta de pant
 - [ ] Contraste de texto WCAG AA como meta: normal 4.5:1, grande 3:1; comprobar contraste real, no afirmar cumplimiento sin prueba.
 - [ ] Responsive, sin desbordamientos ni acciones que tapen contenido; movimiento reducido; audio controlable.
 - [ ] Componentes reales reutilizados; contenido i18n; no cambios de lógica o tokens no autorizados.
-- [ ] Estado de decisiones nuevas registrado; no tocar cambios ajenos, ramas o recursos aprobados.
+- [ ] Oportunidades de mejora del sistema anotadas; decisiones nuevas registradas como pendientes en decisions.md, y documentación y catálogos al día con lo que Ever aprobó; no tocar cambios ajenos, ramas o recursos aprobados.
 
 ## Evidencia
 Entregar captura/ruta/estado verificable y 1–3 notas específicas. Comprobar flujos e interacciones, no solo screenshot. Si no se renderizó, declarar “revisión de código únicamente”. No decir “listo” cuando hay errores visuales obvios; corregirlos dentro del alcance. Si el diseño aprobado y el resultado difieren, corregir o explicar la diferencia. Si el usuario pidió prototipo, entregar HTML y guardar versión nueva.

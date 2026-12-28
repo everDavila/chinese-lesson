@@ -1,5 +1,14 @@
-# Renshi Design System — v0.2 · 2026-12-28
+# Cambios del Design System
 
+Una entrada por cada cambio aprobado por Ever: qué cambió, su ID en decisions.md y qué catálogos se tocaron.
+
+## 2026-12-28 · Integración en el repositorio
+- Reconciliado con las decisiones del repositorio: D01, D02, D03, D06 y D07 pasan a aprobadas; el paquete las daba por pendientes.
+- Las propuestas del paquete y las del prototipo de «Elegir» quedan como pendientes D04, D05 y D08 a D21. El D08 del paquete, sobre las capturas, pasó a la nota de estado de editorial-direction.md.
+- Catálogos: aplican D01 y D02 (audio, avance, navegación y pinyin sin rojo; aciertos y fallos con los valores reales de `rating-3` y `rating-1`).
+- El agente `renshi-design-director` y la skill `renshi-ui` absorben a `disenador` y `diseno-ux-renshi`, que se retiran.
+
+## v0.2 · 2026-12-28
 Actualización de dirección visual a partir de las tres capturas de Practicar compartidas por Ever, que expresó que le gusta la personalidad de la propuesta, aunque necesita ajustes. La estética editorial de papel, tinta y retículas pasa a ser referencia preferida de Practicar, con ajustes pendientes; no es aprobación de cada detalle ni de una implementación.
 
 - Se añade editorial-direction.md como documento normativo de referencia para diseñar propuestas, no como autorización para modificar código.
