@@ -3329,3 +3329,10 @@ Capturas: `bitacora-capturas/2026-12-28/reconoce-*.png` (antes: `2026-12-27/cort
 - **Visto y no corregido:** en HSK 3, al fallar Ordena, el panel de resultado tapa la frase correcta en la primera vista.
 - **Sigue en borrador:** el chino de HSK 2 y 3 y los cortes, sin revisar por la profesora. **Sin probar:** celular real y Safari.
 - Capturas: las de las ramas; las pantallas no cambiaron al unirlas.
+
+## 2026-12-28 — «Reconoce las palabras»: el título dice qué falló
+
+- **Origen.** Ever, con una captura: «¿todavía no?». El título no decía si faltaba algo o estaba mal, y salía en rojo con una X.
+- **Qué cambió.** Con dos fallos o más: «Te faltaron 3 separaciones», «Separaste 2 de más» o, si hubo de las dos cosas, «No era así» (como en pinyin). «¡Muy bien!» y «Casi: un solo fallo» siguen igual. Colores y explicación, sin cambios. Lógica en `cutTitle` (`src/lib/cuts.ts`).
+- **Probado.** 481 unitarias (1 nueva), `tsc`, eslint, build, el recorrido completo del ejercicio y `scripts/capturas-reconoce-titulos.mjs` con los tres casos en HSK 1, 2 y 3. **Sin probar:** celular real y Safari.
+- Capturas: `bitacora-capturas/2026-12-28/reconoce-titulo-*-antes.png` y `-despues.png` (faltan, sobran y ambas; a 390, 360 y 1366).

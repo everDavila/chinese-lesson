@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { Check, Info, Lightbulb, RotateCcw, Volume2, X } from "lucide-react";
 import { Button, buttonVariants } from "@/components/ui/button";
 import { Link } from "@/i18n/navigation";
-import { checkCuts, parseCuts, plainText, type CutQuestion, type CutResult } from "@/lib/cuts";
+import { checkCuts, cutTitle, parseCuts, plainText, type CutQuestion, type CutResult } from "@/lib/cuts";
 import { speakChinese, stopChinese } from "@/lib/speech";
 import { cn } from "@/lib/utils";
 import { ANSWER_TONE } from "./practice/answer-tone";
@@ -192,8 +192,6 @@ function Gap({ before, after, cut, state, onToggle }: { before: string; after: s
   );
 }
 
-const TITLE = { right: "¡Muy bien!", partial: "Casi: un solo fallo", wrong: "Todavía no" } as const;
-
 /** La corrección, justo debajo de la oración: qué falló con sus palabras, cada palabra explicada y la traducción. */
 function Review({ ref, question, result }: { ref: React.Ref<HTMLDivElement>; question: CutQuestion; result: CutResult }) {
   const tone = ANSWER_TONE[result.grade];
@@ -203,7 +201,7 @@ function Review({ ref, question, result }: { ref: React.Ref<HTMLDivElement>; que
       <div role="status" className={cn("flex items-start gap-3 px-4 py-3", tone.surface)}>
         <span className={cn("flex size-8 shrink-0 items-center justify-center rounded-full", tone.solid)} aria-hidden><Icon className="size-5" /></span>
         <div className="flex min-w-0 flex-col gap-1 text-[15px]">
-          <p className="text-lg leading-8 font-semibold">{TITLE[result.grade]}</p>
+          <p className="text-lg leading-8 font-semibold">{cutTitle(result)}</p>
           {result.split.map((w) => <p key={w}><Zh>{w}</Zh> es una sola palabra.</p>)}
           {result.glued.map(([a, b], i) => <p key={i}>Falta separar <Zh>{a}</Zh> de <Zh>{b}</Zh>.</p>)}
           {result.accepted.length > 0 && <p>También vale como lo pusiste: {result.accepted.map((w, i) => <span key={i}>{i > 0 && ", "}<Zh>{w}</Zh></span>)}.</p>}

@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import test from "node:test";
-import { buildCutQuestions, checkCuts, parseCuts, plainText, type CutSentence } from "../../src/lib/cuts.ts";
+import { buildCutQuestions, checkCuts, cutTitle, parseCuts, plainText, type CutSentence } from "../../src/lib/cuts.ts";
 
 const read = (p: string) => JSON.parse(readFileSync(p, "utf8"));
 const { sentences } = read("contenido/cortes/muestra.json") as { sentences: CutSentence[] };
@@ -51,6 +51,15 @@ test("un corte opcional vale puesto o no; pegar y partir se explican con sus pal
   assert.deepEqual(checkCuts(cuts, wrong, ["大", "雪", "把", "草地", "变成", "了", "白色"]), {
     ok: false, grade: "wrong", missed: [2], extra: [3], glued: [["把", "草地"]], split: ["草地"], wrongWords: [2, 3], accepted: ["大雪", "变成了"],
   });
+});
+
+test("el título dice qué pasó: faltaron, sobraron o las dos cosas", () => {
+  const title = (...marked: number[]) => cutTitle(checkCuts("我|想|给|妈妈|打~电话", new Set(marked)));
+  assert.equal(title(0, 1, 2, 4), "¡Muy bien!");
+  assert.equal(title(0, 1, 2), "Casi: un solo fallo");
+  assert.equal(title(0), "Te faltaron 3 separaciones");
+  assert.equal(title(0, 1, 2, 3, 4, 6), "Separaste 2 de más");
+  assert.equal(title(0, 1, 2, 3), "No era así");
 });
 
 test("junto a un signo no se corta ni se exige", () => {
