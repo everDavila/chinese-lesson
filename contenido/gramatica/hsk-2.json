@@ -79,6 +79,20 @@
               "过",
               "足球",
               "吗"
+            ],
+            [
+              "足球",
+              "你",
+              "踢",
+              "过",
+              "吗"
+            ],
+            [
+              "你",
+              "足球",
+              "踢",
+              "过",
+              "吗"
             ]
           ],
           "trap": {
@@ -455,6 +469,15 @@
               "个",
               "商场",
               "没有"
+            ],
+            [
+              "那",
+              "个",
+              "商场",
+              "他",
+              "去",
+              "过",
+              "没有"
             ]
           ],
           "trap": {
@@ -544,9 +567,9 @@
             ]
           ],
           "trap": {
-            "piece": "了",
-            "pinyin": "le",
-            "why": "了 diría que lo tomó; 着 dice que lo sigue teniendo."
+            "piece": "过",
+            "pinyin": "guo",
+            "why": "过 es algo vivido alguna vez; ahora lo tiene en la mano: 拿着."
           }
         },
         {
@@ -638,7 +661,7 @@
           "wrong": {
             "piece": "过",
             "pinyin": "guo",
-            "why": "过 es algo vivido antes y no va con 呢; ahora la trae puesta: 穿着."
+            "why": "过 es algo vivido antes; ahora la trae puesta: 穿着."
           }
         },
         {
@@ -1056,11 +1079,11 @@
           "end": "。",
           "es": "La abuela ya está bien de salud.",
           "why": "已经…了: el 了 del final dice que ya cambió la situación.",
-          "gap": 4,
+          "gap": 5,
           "wrong": {
             "piece": "过",
             "pinyin": "guo",
-            "why": "过 va pegado al verbo y habla de experiencia; 已经 pide el 了 final."
+            "why": "过 habla de una experiencia; aquí algo cambió y va 了: 已经好了."
           }
         },
         {
@@ -1181,9 +1204,9 @@
           "error": {
             "kind": "swap",
             "index": 3,
-            "piece": "过",
-            "pinyin": "guo",
-            "why": "已经 pide 了 al final; 过 es para experiencias."
+            "piece": "着",
+            "pinyin": "zhe",
+            "why": "着 es para algo que sigue; él ya salió: 已经出门了."
           }
         },
         {
@@ -1233,7 +1256,7 @@
           ],
           "end": "。",
           "es": "Ya almorcé.",
-          "why": "已经 va antes del verbo y 了 al final.",
+          "why": "已经 va antes del verbo y 了 dice que ya pasó.",
           "from": {
             "pieces": [
               "我",
@@ -1259,6 +1282,27 @@
               "已经",
               "吃",
               "午饭",
+              "了"
+            ],
+            [
+              "我",
+              "已经",
+              "吃",
+              "了",
+              "午饭"
+            ],
+            [
+              "午饭",
+              "我",
+              "已经",
+              "吃",
+              "了"
+            ],
+            [
+              "我",
+              "午饭",
+              "已经",
+              "吃",
               "了"
             ]
           ],
@@ -1312,6 +1356,14 @@
               "头",
               "已经",
               "不",
+              "疼",
+              "了"
+            ],
+            [
+              "我",
+              "已经",
+              "不",
+              "头",
               "疼",
               "了"
             ]
@@ -1441,12 +1493,20 @@
               "快要",
               "到",
               "了"
+            ],
+            [
+              "快要",
+              "到",
+              "奶奶",
+              "的",
+              "生日",
+              "了"
             ]
           ],
           "trap": {
-            "piece": "过",
-            "pinyin": "guo",
-            "why": "过 cuenta lo ya vivido; el cumpleaños todavía no llega."
+            "piece": "着",
+            "pinyin": "zhe",
+            "why": "着 es para algo que sigue; el cumpleaños todavía no llega."
           }
         },
         {
@@ -1755,7 +1815,7 @@
       "id": "shiliang",
       "point": "数量补语（时量）（动词＋了＋时段）",
       "title": "Verbo + 了 + tiempo: cuánto duró",
-      "explanation": "Para decir cuánto duró algo, el tiempo va después del verbo: 我睡了八个小时. No va antes del verbo como en español.",
+      "explanation": "Para decir cuánto duró algo, el tiempo va después del verbo: 我睡了八个小时. Es como en español: «dormí ocho horas».",
       "items": [
         {
           "id": "shiliang-ordena-1",
@@ -1827,6 +1887,22 @@
               "两",
               "年",
               "汉语"
+            ],
+            [
+              "他",
+              "汉语",
+              "学",
+              "了",
+              "两",
+              "年"
+            ],
+            [
+              "汉语",
+              "他",
+              "学",
+              "了",
+              "两",
+              "年"
             ]
           ],
           "trap": {
@@ -1899,7 +1975,7 @@
           "end": "。",
           "es": "Estuvimos veinte minutos en el camino.",
           "why": "Verbo + 了 + 二十分钟 dice cuánto duró.",
-          "gap": 5,
+          "gap": 6,
           "wrong": {
             "piece": "点",
             "pinyin": "diǎn",
@@ -2075,7 +2151,7 @@
           "why": "Media hora se dice 半个小时, después de verbo + 了.",
           "error": {
             "kind": "swap",
-            "index": 5,
+            "index": 6,
             "piece": "一半",
             "pinyin": "yíbàn",
             "why": "Media hora es 半个小时; 一半 es «la mitad» de algo."
@@ -2216,6 +2292,15 @@
               "一",
               "个",
               "小时"
+            ],
+            [
+              "每",
+              "天",
+              "爷爷",
+              "运动",
+              "一",
+              "个",
+              "小时"
             ]
           ],
           "trap": {
@@ -2269,6 +2354,14 @@
               "去",
               "过",
               "中国",
+              "三",
+              "次"
+            ],
+            [
+              "中国",
+              "我",
+              "去",
+              "过",
               "三",
               "次"
             ]
@@ -2562,7 +2655,7 @@
           "why": "Para contar veces va número + 次 después del verbo.",
           "error": {
             "kind": "swap",
-            "index": 5,
+            "index": 6,
             "piece": "个",
             "pinyin": "gè",
             "why": "Las veces se cuentan con 次; 个 cuenta cosas o personas."
@@ -2652,9 +2745,9 @@
             ]
           ],
           "trap": {
-            "piece": "个",
-            "pinyin": "gè",
-            "why": "三个电话 cuenta llamadas como cosas; para las veces va 次."
+            "piece": "着",
+            "pinyin": "zhe",
+            "why": "着 es para algo que sigue; aquí cuentas veces: 打过三次."
           }
         },
         {
@@ -2782,7 +2875,7 @@
           ],
           "end": "。",
           "es": "Mi abuelo nada muy bien.",
-          "why": "Si el verbo lleva objeto (游泳), se repite el verbo antes de 得: 游泳游得很好.",
+          "why": "Con 游泳 aquí se repite el verbo antes de 得: 游泳游得很好.",
           "answers": [
             [
               "爷爷",
@@ -2823,7 +2916,7 @@
           ],
           "end": "。",
           "es": "Ella habla chino muy bien.",
-          "why": "Con objeto se repite el verbo: 说汉语 + 说得非常好.",
+          "why": "Aquí se repite el verbo: 说汉语 + 说得非常好. Sin repetirlo también se dice 她汉语说得非常好.",
           "answers": [
             [
               "她",
@@ -2838,7 +2931,7 @@
           "trap": {
             "piece": "了",
             "pinyin": "le",
-            "why": "Con 得 no se pone 了: la frase dice cómo habla, no que algo ya pasó."
+            "why": "了 no va entre el verbo y 得: la frase dice cómo habla."
           }
         },
         {
@@ -3026,11 +3119,11 @@
             "hǎo"
           ],
           "end": "。",
-          "es": "Él juega muy bien al futbol.",
+          "es": "Él juega muy bien al fútbol.",
           "why": "踢足球踢得很好: se repite el verbo y luego 得 + cómo.",
           "error": {
             "kind": "swap",
-            "index": 3,
+            "index": 4,
             "piece": "的",
             "pinyin": "de",
             "why": "Entre el verbo y cómo se hace va 得, no 的."
@@ -3223,12 +3316,30 @@
               "看",
               "完",
               "了"
+            ],
+            [
+              "我",
+              "看",
+              "完",
+              "了",
+              "这",
+              "本",
+              "书"
+            ],
+            [
+              "我",
+              "这",
+              "本",
+              "书",
+              "看",
+              "完",
+              "了"
             ]
           ],
           "trap": {
             "piece": "得",
             "pinyin": "de",
-            "why": "完 va justo después del verbo; no lleva 得 en medio."
+            "why": "完 va justo después del verbo; aquí no lleva 得."
           }
         },
         {
@@ -3274,6 +3385,24 @@
               "这",
               "个",
               "词"
+            ],
+            [
+              "我",
+              "写",
+              "错",
+              "这",
+              "个",
+              "词",
+              "了"
+            ],
+            [
+              "我",
+              "这",
+              "个",
+              "词",
+              "写",
+              "错",
+              "了"
             ]
           ],
           "trap": {
@@ -3313,12 +3442,28 @@
               "会",
               "游泳",
               "了"
+            ],
+            [
+              "我",
+              "已经",
+              "学",
+              "会",
+              "了",
+              "游泳"
+            ],
+            [
+              "游泳",
+              "我",
+              "已经",
+              "学",
+              "会",
+              "了"
             ]
           ],
           "trap": {
             "piece": "得",
             "pinyin": "de",
-            "why": "会 va justo después de 学; no lleva 得 en medio."
+            "why": "会 va justo después de 学; aquí no lleva 得."
           }
         },
         {
@@ -3344,7 +3489,7 @@
           "end": "。",
           "es": "Ya me gasté todo el dinero.",
           "why": "花完: 完 dice que el dinero se acabó.",
-          "gap": 3,
+          "gap": 4,
           "wrong": {
             "piece": "会",
             "pinyin": "huì",
@@ -3474,8 +3619,8 @@
             "le"
           ],
           "end": "。",
-          "es": "La película ya casi termina.",
-          "why": "看完: 完 dice que se acaba de ver.",
+          "es": "Ya casi terminamos de ver la película.",
+          "why": "看完: 完 dice que se termina de ver.",
           "gap": 3,
           "hint": "terminar, acabar"
         },
@@ -3599,12 +3744,20 @@
               "没",
               "洗",
               "完"
+            ],
+            [
+              "我",
+              "衣服",
+              "还",
+              "没",
+              "洗",
+              "完"
             ]
           ],
           "trap": {
             "piece": "了",
             "pinyin": "le",
-            "why": "Con 没 no se pone 了: 还没洗完."
+            "why": "Con 还没 no se pone 了: 还没洗完."
           }
         },
         {
@@ -4208,6 +4361,13 @@
               "就",
               "喜欢",
               "游泳"
+            ],
+            [
+              "从小",
+              "我",
+              "就",
+              "喜欢",
+              "游泳"
             ]
           ],
           "trap": {
@@ -4394,7 +4554,7 @@
           ],
           "end": "。",
           "es": "Regresó del aeropuerto.",
-          "why": "回来 necesita de dónde: 从机场.",
+          "why": "De dónde regresa se dice con 从 + lugar + 回来.",
           "error": {
             "kind": "swap",
             "index": 1,
@@ -4578,9 +4738,9 @@
             ]
           ],
           "trap": {
-            "piece": "从",
-            "pinyin": "cóng",
-            "why": "从 es desde; para decir hacia qué lado se usa 往."
+            "piece": "给",
+            "pinyin": "gěi",
+            "why": "给 es «a» o «para» alguien; hacia qué lado se dice con 往."
           }
         },
         {
@@ -5005,7 +5165,7 @@
       "id": "gei",
       "point": "介词“给”（给＋对象＋动词）",
       "title": "Para alguien: 给",
-      "explanation": "给 + persona va antes del verbo y dice a quién o para quién se hace algo: 给妈妈打电话 es «llamar a mamá».",
+      "explanation": "给 + persona normalmente va antes del verbo y dice a quién o para quién se hace algo: 给妈妈打电话 es «llamar a mamá».",
       "items": [
         {
           "id": "gei-ordena-1",
@@ -5026,8 +5186,8 @@
             "dǎ diànhuà"
           ],
           "end": "。",
-          "es": "Llamo seguido a mi abuelo.",
-          "why": "给 + persona va antes del verbo: 给爷爷打电话.",
+          "es": "Llamo a menudo a mi abuelo.",
+          "why": "给 + persona suele ir antes del verbo: 给爷爷打电话. Con 打电话 también se dice 打电话给爷爷.",
           "answers": [
             [
               "我",
@@ -5035,6 +5195,13 @@
               "给",
               "爷爷",
               "打电话"
+            ],
+            [
+              "我",
+              "经常",
+              "打电话",
+              "给",
+              "爷爷"
             ]
           ],
           "trap": {
@@ -5435,7 +5602,7 @@
           ],
           "end": "。",
           "es": "No me llamó.",
-          "why": "没 va antes de 给: 没给我打电话.",
+          "why": "没 va antes de 给: 没给我打电话. También se dice 没打电话给我.",
           "answers": [
             [
               "他",
@@ -5443,12 +5610,19 @@
               "给",
               "我",
               "打电话"
+            ],
+            [
+              "他",
+              "没",
+              "打电话",
+              "给",
+              "我"
             ]
           ],
           "trap": {
             "piece": "了",
             "pinyin": "le",
-            "why": "Con 没 no se pone 了."
+            "why": "Al negar con 没 que algo pasó, se quita el 了."
           }
         }
       ]
@@ -5517,7 +5691,7 @@
           ],
           "end": "。",
           "es": "Él sale a correr con un amigo todos los días.",
-          "why": "跟朋友 va justo antes de 跑步; 每天 puede ir al inicio o antes de 跟.",
+          "why": "跟朋友 va antes de 跑步; 每天 suele ir al inicio o antes de 跟, y también puede ir después de 跟朋友.",
           "answers": [
             [
               "他",
@@ -5812,7 +5986,7 @@
             "index": 6,
             "piece": "一起",
             "pinyin": "yìqǐ",
-            "why": "一起 va antes del verbo (跟丈夫一起去), nunca al final de la frase."
+            "why": "一起 va antes del verbo (跟丈夫一起去)."
           }
         },
         {
@@ -5857,6 +6031,13 @@
               "跟",
               "哥哥",
               "去",
+              "跑步"
+            ],
+            [
+              "我",
+              "去",
+              "跟",
+              "哥哥",
               "跑步"
             ]
           ],
@@ -6429,9 +6610,9 @@
             ]
           ],
           "trap": {
-            "piece": "了",
-            "pinyin": "le",
-            "why": "是…的 ya habla del pasado; no se añade 了."
+            "piece": "在",
+            "pinyin": "zài",
+            "why": "在 dice dónde; aquí se resalta cómo viniste, con 是…的."
           }
         },
         {
@@ -6733,7 +6914,7 @@
             "index": 6,
             "piece": "吗",
             "pinyin": "ma",
-            "why": "Ya hay 谁 para preguntar; con 吗 sobra."
+            "why": "Ya hay 谁 para preguntar: 吗 sobra."
           }
         },
         {
@@ -6894,9 +7075,9 @@
             ]
           ],
           "trap": {
-            "piece": "是",
-            "pinyin": "shì",
-            "why": "是 no sirve para mandar a alguien; eso lo hace 让."
+            "piece": "对",
+            "pinyin": "duì",
+            "why": "对 no sirve para mandar a alguien; eso lo hace 让."
           }
         },
         {
@@ -6918,7 +7099,7 @@
             "kǎoshì"
           ],
           "end": "。",
-          "es": "El maestro nos dice que preparemos el examen.",
+          "es": "El maestro nos dice que nos preparemos para el examen.",
           "why": "叫 + 我们 + 准备考试: primero a quién, luego qué debe hacer.",
           "answers": [
             [
@@ -7340,9 +7521,9 @@
             ]
           ],
           "trap": {
-            "piece": "有",
-            "pinyin": "yǒu",
-            "why": "Esta frase ya dice qué hay; no se pone 有 antes de 坐着."
+            "piece": "是",
+            "pinyin": "shì",
+            "why": "是 dice qué es algo; quién está sentado ahí se dice con 坐着."
           }
         },
         {
@@ -7551,7 +7732,7 @@
             "zhe",
             "sān",
             "gè",
-            "xuésheng"
+            "xuéshēng"
           ],
           "end": "。",
           "es": "En el salón hay tres estudiantes sentados.",
@@ -7776,9 +7957,9 @@
             ]
           ],
           "trap": {
-            "piece": "有",
-            "pinyin": "yǒu",
-            "why": "Con 站着 ya no hace falta 有; los dos juntos sobran."
+            "piece": "是",
+            "pinyin": "shì",
+            "why": "是 dice qué es algo; quién está parado ahí se dice con 站着."
           }
         }
       ]
@@ -7848,7 +8029,7 @@
             "shì",
             "lǎoshī",
             "háishi",
-            "xuésheng"
+            "xuéshēng"
           ],
           "end": "？",
           "es": "¿Eres maestro o estudiante?",
@@ -8363,7 +8544,7 @@
           "trap": {
             "piece": "很",
             "pinyin": "hěn",
-            "why": "很 va con adjetivos, no ante 去; para «mejor…» basta 还是…吧."
+            "why": "很 no va ante una acción como 去; para «mejor…» basta 还是…吧."
           }
         },
         {
@@ -8613,7 +8794,7 @@
           ],
           "end": "。",
           "es": "Mejor vamos caminando.",
-          "why": "Una propuesta con 还是 termina solo en 吧.",
+          "why": "Esta propuesta con 还是 ya se cierra con 吧.",
           "error": {
             "kind": "extra",
             "index": 5,
@@ -8775,7 +8956,7 @@
       "id": "bie",
       "point": "否定副词“别”（别＋动词（＋了））",
       "title": "别: «no…» para pedir",
-      "explanation": "别 va antes del verbo para pedirle a alguien que no haga algo: 别走 «no te vayas». Con 了 al final suena a «ya no…» o «deja de…».",
+      "explanation": "别 va antes del verbo para pedirle a alguien que no haga algo: 别走 «no te vayas». Con 了 al final suele sonar a «ya no…» o «deja de…».",
       "items": [
         {
           "id": "bie-ordena-1",
@@ -8808,6 +8989,22 @@
               "太",
               "多",
               "咖啡"
+            ],
+            [
+              "咖啡",
+              "你",
+              "别",
+              "喝",
+              "太",
+              "多"
+            ],
+            [
+              "你",
+              "咖啡",
+              "别",
+              "喝",
+              "太",
+              "多"
             ]
           ],
           "trap": {
@@ -8885,6 +9082,14 @@
               "在",
               "教室",
               "里",
+              "跑"
+            ],
+            [
+              "你们",
+              "在",
+              "教室",
+              "里",
+              "别",
               "跑"
             ]
           ],
@@ -9086,7 +9291,7 @@
           ],
           "end": "。",
           "es": "Por favor, no olvides tu cuaderno.",
-          "why": "Para pedir que no lo haga va 别.",
+          "why": "别忘了 es «no olvides»: para pedir que no lo haga va 别.",
           "error": {
             "kind": "swap",
             "index": 1,
@@ -9232,6 +9437,15 @@
               "上",
               "吃",
               "东西"
+            ],
+            [
+              "你",
+              "在",
+              "床",
+              "上",
+              "别",
+              "吃",
+              "东西"
             ]
           ],
           "trap": {
@@ -9329,9 +9543,9 @@
             ]
           ],
           "trap": {
-            "piece": "很",
-            "pinyin": "hěn",
-            "why": "很 va con adjetivos; ante 可能会下雨 sobra."
+            "piece": "可以",
+            "pinyin": "kěyǐ",
+            "why": "可以 es permiso o posibilidad de hacer algo; para «quizá» va 可能."
           }
         },
         {
@@ -10237,9 +10451,9 @@
             ]
           ],
           "trap": {
-            "piece": "都",
-            "pinyin": "dōu",
-            "why": "都 es «todos»; la segunda acción enseguida la marca 就."
+            "piece": "也",
+            "pinyin": "yě",
+            "why": "也 es «también»; la segunda acción, enseguida, la marca 就."
           }
         }
       ]
@@ -10248,7 +10462,7 @@
       "id": "suiran-danshi",
       "point": "转折复句“虽然……，但是……”",
       "title": "虽然…，但是…: «aunque…»",
-      "explanation": "虽然 va en la primera parte y 但是 abre la segunda: «aunque pasa esto, pasa lo otro». En chino se usan los dos juntos, no uno solo como en español.",
+      "explanation": "虽然 va en la primera parte y 但是 abre la segunda: «aunque pasa esto, pasa lo otro». En chino es normal usar los dos juntos; en español basta con «aunque».",
       "items": [
         {
           "id": "suiran-danshi-ordena-1",
@@ -10291,6 +10505,15 @@
               "菜",
               "贵",
               "但是",
+              "很",
+              "好吃"
+            ],
+            [
+              "虽然",
+              "贵",
+              "但是",
+              "这个",
+              "菜",
               "很",
               "好吃"
             ]
@@ -10340,6 +10563,14 @@
               "但是",
               "很",
               "便宜"
+            ],
+            [
+              "虽然",
+              "慢",
+              "但是",
+              "公交车",
+              "很",
+              "便宜"
             ]
           ],
           "trap": {
@@ -10385,6 +10616,14 @@
               "房间",
               "小",
               "但是",
+              "很",
+              "舒服"
+            ],
+            [
+              "虽然",
+              "小",
+              "但是",
+              "房间",
               "很",
               "舒服"
             ]
@@ -10659,8 +10898,8 @@
             "yùndòng"
           ],
           "end": "。",
-          "es": "Aunque está muy ocupado, hace ejercicio seguido.",
-          "why": "虽然 va con 但是 y nada más.",
+          "es": "Aunque está muy ocupado, hace ejercicio a menudo.",
+          "why": "虽然 va con 但是; no se añade 所以.",
           "error": {
             "kind": "extra",
             "index": 5,
@@ -10735,6 +10974,15 @@
               "但是",
               "没",
               "钱"
+            ],
+            [
+              "虽然",
+              "想",
+              "出国",
+              "但是",
+              "我",
+              "没",
+              "钱"
             ]
           ],
           "trap": {
@@ -10807,6 +11055,15 @@
               "很",
               "累",
               "但是",
+              "很",
+              "高兴"
+            ],
+            [
+              "虽然",
+              "很",
+              "累",
+              "但是",
+              "他",
               "很",
               "高兴"
             ]
