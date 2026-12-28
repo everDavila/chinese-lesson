@@ -3218,3 +3218,12 @@ Capturas: antes `bitacora-capturas/2026-12-27/01…06-gramatica-ia-{estructura,s
 - **Probado sobre lo unido.** `tsc`; `eslint` sin errores; 480 unitarias; `test:db`; `next build`. Contra `hanzi-dev`: clases de 15 min (claro y oscuro) y 30 min enteras, y `mis-errores.mjs`. El recorrido abre ahora «Descompón» dentro de la clase. Alumnos temporales borrados.
 - **Pendiente.** Las migraciones `20261228010000` y `20261228020000` no están en producción. Sin probar: celular real, Safari y «Tu frase» con la IA real dentro de la clase.
 - Capturas: `bitacora-capturas/2026-12-28/clase-estructura-15-390{,-oscuro}.png`.
+
+## 2026-12-28 — Piloto de «Prueba de nivel» en `/lab/prueba-de-nivel` (rama `prueba-de-nivel`)
+
+- **Qué es.** Mejora 13 de «Renshi como profesor». Una escalera de HSK 1 a 3, con dos rondas de 6 palabras por nivel: 4 para leer (hanzi sin pinyin → significado) y 2 para escuchar (Xiaoxiao → hanzi), y «No lo sé» siempre visible. Primera ronda: 5 aciertos sube, 0–2 para, y en el medio decide la segunda (9 de 12). Corta en cuanto el resultado ya no cambia. Sin IA ni voz al vuelo.
+- **Qué guarda.** Solo `student_settings.start_level`, y solo si el alumno toca «Empezar en HSK n» (o uno menos). No guarda respuestas ni marca palabras. Sale de `clase-de-hoy`, que trae esa columna y `setStartLevel`: **sin migración propia**.
+- **Material.** Las 1000 palabras de HSK 3.0 niveles 1–3, con los significados sin curar de Practicar; el banco se baraja en cada carga. La gramática, los diálogos y las lecturas siguen en borrador, así que la prueba mide vocabulario y lo dice.
+- **Probado.** `tsc` y `eslint` limpios; 488 unitarias (8 nuevas de la escalera y el banco con varias semillas); `next build`. Contra `hanzi-dev` (`tests/scripts/prueba-de-nivel.mjs`, alumno temporal borrado): saltar la prueba, todo «No lo sé» (5 preguntas), y una prueba que aprueba HSK 1 y se queda en HSK 2 tras jugar la segunda ronda. Cada pregunta de escuchar suena sola al aparecer; nada se sale a lo ancho a 390 px; guarda `start_level = 2` sin tocar `student_answers` ni `student_known_flags`.
+- **Sin probar:** celular real, Safari (el audio arranca dentro del toque, como pide Safari) y si las rondas alcanzan para HSK 3, que tiene 500 palabras.
+- Capturas: (`bitacora-capturas/2026-12-28/`, pantalla nueva: no hay «antes») `nivel-1-entrada-390{,-oscuro}.png`, `nivel-2-leer-390{,-oscuro}.png`, `nivel-3-escuchar-390{,-oscuro}.png`, `nivel-4-resultado-390{,-oscuro}.png`, `nivel-5-guardado-390.png`.

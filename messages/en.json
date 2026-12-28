@@ -928,6 +928,13 @@
           "practicar": "Moves to Practice, under Listening, as “Sentences”: any source, and progress is saved. The demo stays here, no account needed."
         }
       },
+      "prueba-de-nivel": {
+        "title": "Placement test",
+        "summary": "A ladder from HSK 1 to 3 with words to read and hear: it goes up when you get them right, stops when you don't, and tells you where to start.",
+        "history": {
+          "start": "First pilot: two rounds of 6 words per level, with “I don't know”. It measures vocabulary, not grammar. Signed in, it saves the starting level for “Today's class”; answers aren't stored."
+        }
+      },
       "clase": {
         "title": "Today's class",
         "summary": "Renshi decides what's next and takes you from one exercise to another: review, new words, grammar, a sentence of your own and what you missed.",

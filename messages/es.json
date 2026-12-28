@@ -928,6 +928,13 @@
           "practicar": "Pasa a Practicar, en Comprensión auditiva, como «Frases»: con cualquier fuente y guardando el avance. Aquí queda la demo, sin cuenta."
         }
       },
+      "prueba-de-nivel": {
+        "title": "Prueba de nivel",
+        "summary": "Una escalera de HSK 1 a 3 con palabras para leer y escuchar: sube si aciertas, para si fallas y te dice desde dónde empezar.",
+        "history": {
+          "start": "Primer piloto: dos rondas de 6 palabras por nivel, con «No lo sé». Mide vocabulario, no gramática. Con cuenta, guarda el nivel de partida de «Clase de hoy»; no guarda respuestas."
+        }
+      },
       "clase": {
         "title": "Clase de hoy",
         "summary": "Renshi decide qué toca hoy y te lleva de un ejercicio a otro: repaso, palabras nuevas, gramática, una frase tuya y lo que falló.",
