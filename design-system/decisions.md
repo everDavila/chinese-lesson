@@ -20,6 +20,7 @@ estándar. El origen de D01 a D07 es la sección 6.4 de [RENSHI-DESIGN-AUDIT.md]
 | D12 | **Círculo de selección en «Elegir»:** vacío en cada casilla; ahí cae ✓ o ✗ | 2026-12-28 | En producción |
 | D22 | **Tres niveles de expresividad en un solo sistema:** Concentración, Acompañamiento e Inmersión. Obligatorio: toda propuesta de interfaz dice qué nivel usa y por qué. Cambia la expresividad, no las reglas. Ver [foundations.md](foundations.md) | 2026-12-28 | Regla de diseño. No autoriza una migración ni a rediseñar pantallas |
 | D23 | **Paper & Ink** es la dirección artística de Renshi. Aprobada como dirección, no cada detalle | 2026-12-28 | «Elegir», en producción; las demás, una por una |
+| D28 | **La cuadrícula editorial no se exige a todo Practicar.** Se valida en reconocimiento, donde sea pedagógicamente adecuada. Diálogos, escritura, escucha y otros pueden tener composición propia, con los fundamentos de Paper & Ink | 2026-12-28 | Regla de revisión, en [quality-gate.md](quality-gate.md) |
 
 **Dirección preferida, no aprobación de detalle:** Paper & Ink para Practicar (retícula contigua, líneas finas, serif y
 hanzi protagonista). A Ever le gusta su personalidad; qué otros ejercicios la adoptan se decide uno por uno.

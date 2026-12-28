@@ -4,6 +4,7 @@ Una entrada por cada cambio aprobado por Ever: qué cambió, su ID en decisions.
 
 ## v0.3 · 2026-12-28 · Tres niveles de expresividad
 - Aprobadas D22 (Concentración, Acompañamiento e Inmersión, obligatorias en toda propuesta) y D23 (Paper & Ink como dirección artística).
+- Aprobada D28: la cuadrícula editorial se valida en reconocimiento donde ayude a aprender, no en todo Practicar.
 - Pendientes nuevas: D24 a D27. Medidas, variantes, componentes y pantallas siguen sin aprobar; no hay migración general.
 - Cambian foundations, editorial-direction, learning-patterns, components, quality-gate, el agente y la skill. La skill se carga antes de responder, también si solo se pide una opinión.
 - Catálogos: sección nueva «Un sistema, tres niveles».

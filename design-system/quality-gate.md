@@ -7,7 +7,9 @@ Cada tarea UX/UI pequeña requiere revisión acotada. Para una propuesta de pant
 - [ ] Un objetivo visible, consigna clara, lectura fluida y énfasis en chino/voz/trazo.
 - [ ] Jerarquía: CTA principal inequívoca; opciones y feedback se distinguen de pregunta sin competir.
 - [ ] Alineación, espacios, densidad, tipografía y radios coherentes; sin texto cortado o huecos sin función.
-- [ ] Identidad Renshi y tokens del tema; para Practicar validar retícula editorial, líneas finas, serif, hanzi protagonista y ausencia de tarjetas separadas genéricas; sin colores arbitrarios, logos nuevos ni adorno que distraiga.
+- [ ] Identidad Renshi y tokens del tema; sin colores arbitrarios, logos nuevos ni adorno que distraiga.
+- [ ] En Practicar, fundamentos comunes de Paper & Ink: papel y tinta, líneas finas, serif, el chino como protagonista y sin tarjetas genéricas sueltas.
+- [ ] Cuadrícula editorial (D28): se valida solo en ejercicios de reconocimiento donde ayude a aprender. Diálogos, escritura, escucha y otros pueden tener composición propia; no usar la cuadrícula ahí no es un defecto.
 - [ ] Estados relevantes funcionales; no anticipar respuestas, no duplicar solución, no falsas acciones.
 - [ ] Corrección accesible integrada a la celda si aplica; orden estable de opciones, texto sin cortes, texto/ícono además de color; foco visible, navegación por teclado, lectura semántica; objetivos táctiles acordados.
 - [ ] Contraste de texto WCAG AA como meta: normal 4.5:1, grande 3:1; comprobar contraste real, no afirmar cumplimiento sin prueba.
@@ -18,4 +20,4 @@ Cada tarea UX/UI pequeña requiere revisión acotada. Para una propuesta de pant
 ## Evidencia
 Entregar captura/ruta/estado verificable y 1–3 notas específicas. Comprobar flujos e interacciones, no solo screenshot. Si no se renderizó, declarar “revisión de código únicamente”. No decir “listo” cuando hay errores visuales obvios; corregirlos dentro del alcance. Si el diseño aprobado y el resultado difieren, corregir o explicar la diferencia. Si el usuario pidió prototipo, entregar HTML y guardar versión nueva.
 
-Para Practicar, probar explícitamente carácter aislado, palabra de cuatro caracteres, significado corto y definición larga; estados inicial, correcto y error en claro y oscuro. En escritorio comparar columna de estímulo y cuadrícula sin huecos grandes.
+En reconocimiento, probar explícitamente carácter aislado, palabra de cuatro caracteres, significado corto y definición larga; estados inicial, correcto y error en claro y oscuro. Si usa la cuadrícula, comparar en escritorio la columna de estímulo y las opciones, sin huecos grandes. En los demás ejercicios, probar sus propios casos extremos: turnos largos, trazos, audio que falla.
