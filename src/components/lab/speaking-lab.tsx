@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useState } from "react";
 import { Check, HelpCircle, Mic, RotateCcw, Square, Volume2, X } from "lucide-react";
 import { assessPronunciation } from "@/actions/pronunciation";
 import { Button } from "@/components/ui/button";
@@ -26,6 +26,7 @@ import {
   type Session,
   type SpeakItem,
 } from "@/lib/speaking-check";
+import { useRecorder, VOICE_RMS } from "@/lib/use-recorder";
 import { cn } from "@/lib/utils";
 
 // Piloto «Dilo en chino» (lógica en src/lib/speaking-check.ts). Se graba en el navegador como
@@ -52,7 +53,6 @@ type Last = {
 };
 
 const SILENCE_STOP_MS = 1000;
-const VOICE_RMS = 0.02;
 
 function shuffle<T>(items: T[]): T[] {
   const a = [...items];
@@ -61,79 +61,6 @@ function shuffle<T>(items: T[]): T[] {
     [a[i], a[j]] = [a[j], a[i]];
   }
   return a;
-}
-
-// Micrófono → muestras Float32. ScriptProcessor está obsoleto pero funciona en todos los
-// navegadores sin cargar un módulo aparte; para un piloto sobra.
-function useRecorder(onDone: (samples: Float32Array | null, rate: number) => void) {
-  const stopRef = useRef<(() => void) | null>(null);
-  const doneRef = useRef(onDone);
-  useEffect(() => {
-    doneRef.current = onDone;
-  });
-  useEffect(() => () => stopRef.current?.(), []);
-
-  async function start(): Promise<string | null> {
-    let stream: MediaStream;
-    try {
-      stream = await navigator.mediaDevices.getUserMedia({ audio: { channelCount: 1, echoCancellation: true, noiseSuppression: true } });
-    } catch (e) {
-      return e instanceof DOMException && e.name === "NotAllowedError"
-        ? "El navegador no dio permiso para el micrófono."
-        : "No se pudo abrir el micrófono.";
-    }
-    const ctx = new AudioContext();
-    const source = ctx.createMediaStreamSource(stream);
-    const proc = ctx.createScriptProcessor(4096, 1, 1);
-    const mute = ctx.createGain();
-    mute.gain.value = 0;
-    const chunks: Float32Array[] = [];
-    const startedAt = performance.now();
-    let voiceAt = 0;
-    let finished = false;
-    const finish = () => {
-      if (finished) return;
-      finished = true;
-      clearTimeout(cap);
-      stopRef.current = null;
-      proc.disconnect();
-      source.disconnect();
-      stream.getTracks().forEach((t) => t.stop());
-      const total = chunks.reduce((n, c) => n + c.length, 0);
-      const all = new Float32Array(total);
-      let o = 0;
-      for (const c of chunks) {
-        all.set(c, o);
-        o += c.length;
-      }
-      const rate = ctx.sampleRate;
-      void ctx.close();
-      doneRef.current(total ? all : null, rate);
-    };
-    proc.onaudioprocess = (ev) => {
-      const data = new Float32Array(ev.inputBuffer.getChannelData(0));
-      chunks.push(data);
-      let sum = 0;
-      for (const x of data) sum += x * x;
-      const now = performance.now();
-      if (Math.sqrt(sum / data.length) >= VOICE_RMS) voiceAt = now;
-      if (now - startedAt >= MAX_RECORD_MS || (voiceAt && now - voiceAt >= SILENCE_STOP_MS)) finish();
-    };
-    source.connect(proc);
-    proc.connect(mute);
-    mute.connect(ctx.destination);
-    // Un AudioContext puede nacer suspendido (p. ej. si el permiso del micrófono llegó tras un diálogo):
-    // sin resume no procesa nada. Y el tope no depende de que lleguen muestras.
-    void ctx.resume();
-    const cap = setTimeout(finish, MAX_RECORD_MS + 500);
-    stopRef.current = () => {
-      clearTimeout(cap);
-      finish();
-    };
-    return null;
-  }
-
-  return { start, stop: () => stopRef.current?.() };
 }
 
 export function SpeakingLab() {
@@ -151,7 +78,7 @@ export function SpeakingLab() {
 
   const item = session ? current(session) : undefined;
 
-  const recorder = useRecorder(async (samples, rate) => {
+  const recorder = useRecorder({ maxMs: MAX_RECORD_MS, silenceStopMs: SILENCE_STOP_MS, onDone: async (samples, rate) => {
     if (!session || !item) return;
     const full = samples ? downsample(samples, rate) : null;
     if (!full || !hasVoice(full, undefined, VOICE_RMS)) {
@@ -187,7 +114,7 @@ export function SpeakingLab() {
     setSession(r.session);
     setPhase(r.outcome);
     if (r.outcome !== "retry") speakChinese(item.hanzi);
-  });
+  } });
 
   async function record() {
     setError(null);

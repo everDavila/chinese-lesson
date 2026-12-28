@@ -2834,6 +2834,35 @@ Capturas: antes `bitacora-capturas/2026-12-27/01…06-gramatica-ia-{estructura,s
 - **Sin probar:** celular real. Las explicaciones siguen en borrador, sin revisión humana.
 - Capturas: sin nuevas; valen las de la entrada anterior.
 
+## 2026-12-27 — «Habla»: Azure no atrapa los tonos en palabras de dos sílabas
+
+- **Por qué.** GO de Ever para «Habla». Antes de las pantallas, medir si Azure aprueba una palabra con el tono mal dicho.
+- **Resultado.** De 58 audios con un tono cambiado, Azure dio por buenos 43 (74 %); los 32 bien dichos, todos aceptados. Comparar la curva de altura con la de Xiaoxiao atrapó 96 de 116, pero rechazó 26 de 64 bien dichos.
+- **Consecuencia.** No hay pantallas todavía: el ejercicio no puede calificar el tono y Ever decide el rumbo. Detalle en `BRIEF-HABLA.md`.
+- **Límite.** Voces sintéticas, no personas. Unos 133 s de audio enviados al reconocimiento, dentro de la cuota gratis.
+- Sin cambio visual. Scripts: `scripts/medir-habla-azure.mjs`, `scripts/medir-habla-curva.mjs`.
+
+## 2026-12-27 — «Habla» sin nota de tono: piloto en `/lab/di-la-palabra`
+
+- **Por qué.** Azure no sabe calificar el tono (entrada anterior). GO de Ever para que diga solo si se entendió y el alumno compare.
+- **Cambio.** Diez palabras de dos sílabas o más por tanda, de HSK 1, 2 o 3. Tocar para grabar y para terminar; «Tu voz», «Cómo suena» y «Una tras otra»; «Me salió igual», «Repetir» o «Reforzar luego». La grabación se borra al pasar de palabra y no se guarda avance.
+- **De paso.** La grabadora de «Dilo en chino» pasa a `src/lib/use-recorder.ts`, común a los dos. Si se sale mientras el navegador pide permiso, ahora el micrófono se suelta. El texto de privacidad menciona también los ejercicios.
+- **Probado.** `tsc` y `eslint` limpios; 384 unitarias; `next build`. Recorrido automático con un micrófono simulado que dice las palabras y el Azure real, a 360, 390 y 1366 px, claro y oscuro: entendida, otra palabra, silencio, sin permiso, saltar, corte a los 6 s, final y refuerzo. «Dilo en chino» sigue grabando y evaluando.
+- **Al unir `master` en la rama** (para dejarla lista): sin choque de git en el código, pero la memoria de respuestas exige ahora el nombre del ejercicio y el build fallaba. «Habla» pasa `exercise: null`: no guarda nada en «Lo que te cuesta», porque el «Me salió igual» lo marca el alumno, no lo corrige Renshi.
+- **Sin probar.** Una voz humana, un celular real y Safari.
+- Capturas: `bitacora-capturas/2026-12-27/habla-hsk1-390-{pregunta,grabando,silencio,se-entendio,otra-palabra,final}.png` y `habla-hsk{2-390-oscuro,3-360-oscuro,3-1366}-{pregunta,grabando,se-entendio,otra-palabra}.png`. Script: `scripts/capturas-habla.mjs`; muestra de palabras: `scripts/medir-habla-palabras.mjs`.
+
+## 2026-12-27 — Integración de `habla` a `master` y subida a producción
+
+- **Qué entra.** El piloto «Habla» en `/lab/di-la-palabra` (entradas anteriores). Merge `1a65e83`. Con GO de Ever se sube junto con «Descompón» en las 129 frases. Choque solo en esta bitácora. Sin migraciones ni variables nuevas.
+- **Probado sobre el resultado unido, antes de subir.** `tsc`; `eslint` de los archivos cambiados; 395 unitarias; `test:db`; `next build`; 29 visuales sin sesión; Xiaomo, 82 (dos solo en desarrollo, por el 404 de la analítica de Vercel); «Descompón» y los pilotos de gramática.
+- **«Habla»** con micrófono simulado y el Azure real: HSK 1, 2 y 3, a 360, 390 y 1366 px, claro y oscuro. Todas las palabras se entendieron; sin permiso, en silencio y con otra palabra avisa como debe.
+- **«Dilo en chino»** (`/lab/hablar`), que ahora comparte grabadora: sin permiso, silencio, corte solo al callar y tres palabras reconocidas.
+- **Practicar**, que comparte la sesión de práctica: la memoria de respuestas, los pares de tonos, la práctica sin red, «Frases» y «Teclear» siguen guardando.
+- **Cuota de Azure (F0).** El recorrido automático la llenó por un minuto pidiendo voces sintéticas (429). En la app, si pasa al grabar, sale «Hay muchos intentos a la vez».
+- **Sin probar:** voz humana, celular real y Safari.
+- Capturas: sin nuevas; valen las de la rama.
+
 ## 2026-12-27 — «Lee un texto corto»: propuesta y tres textos de muestra (rama `lee-textos`)
 
 - **Por qué.** Practicar entrena palabras y frases sueltas; ningún ejercicio pide leer un texto seguido. GO de Ever solo para la propuesta y la muestra.

@@ -36,8 +36,8 @@ export function usePracticeSession<Q, C extends { id: string }>({
   initial: readonly Q[];
   card: (question: Q) => C;
   signedIn: boolean;
-  /** Con qué nombre se guarda en la memoria de respuestas. */
-  exercise: AnswerExercise;
+  /** Con qué nombre se guarda en la memoria de respuestas; null = no se guarda (la respuesta la marca el alumno). */
+  exercise: AnswerExercise | null;
   record?: "word" | "time";
   /** La misma pregunta con las opciones cambiadas de sitio, para cuando se refuerza. */
   reorder?: (question: Q) => Q;
@@ -73,7 +73,7 @@ export function usePracticeSession<Q, C extends { id: string }>({
     }
     if (!signedIn) return;
     sessionId.current ??= crypto.randomUUID();
-    if (!reinforcing && !current.id.startsWith("n")) {
+    if (exercise && !reinforcing && !current.id.startsWith("n")) {
       enqueueAnswer({ exercise, sessionId: sessionId.current, senseId: current.id, hit, detail, msTotal: Math.round(clock() - shownAt.current) });
     }
     if (record === "time") {

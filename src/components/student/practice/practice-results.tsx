@@ -104,6 +104,8 @@ export function PracticeResults({
   onReinforce,
   qualifier = "a la primera",
   nouns = ["palabra", "palabras"],
+  rightTitle = "Correctas",
+  rightLabel = "Correcta",
   current,
   more,
   children,
@@ -122,6 +124,9 @@ export function PracticeResults({
   qualifier?: string;
   /** Lo que se refuerza, en singular y plural. */
   nouns?: readonly [string, string];
+  /** Cómo se llama lo que salió bien, en grupo y en cada fila («Habla» no corrige: lo dice el alumno). */
+  rightTitle?: string;
+  rightLabel?: string;
   /** El ejercicio recién hecho, si no va en la URL. */
   current?: string;
   /** Lo que ofrece seguir. Por defecto, «N palabras más»; null si repetir traería las mismas (Tonos). */
@@ -142,7 +147,7 @@ export function PracticeResults({
         <ul className="md:grid md:grid-cols-2 md:gap-x-10">
           {list.map((r) => (
             <li key={r.id} className="border-b border-border">
-              <Row row={r} status={pending.has(r.id) ? "pending" : missed.has(r.id) ? "recovered" : "right"} onOpen={items.has(r.id) ? () => setOpen(sheet.indexOf(r)) : undefined} />
+              <Row row={r} rightLabel={rightLabel} status={pending.has(r.id) ? "pending" : missed.has(r.id) ? "recovered" : "right"} onOpen={items.has(r.id) ? () => setOpen(sheet.indexOf(r)) : undefined} />
             </li>
           ))}
         </ul>
@@ -170,7 +175,7 @@ export function PracticeResults({
     >
       {children}
       {group(`${nouns[1][0].toUpperCase()}${nouns[1].slice(1)} para reforzar`, weak)}
-      {group("Correctas", right)}
+      {group(rightTitle, right)}
       <Suspense fallback={null}><NextExercises words={ids} current={current} className="md:text-center" exclude={cardsHref ? ["tarjeta"] : []} /></Suspense>
       <div className="flex flex-wrap justify-center gap-x-2">
         {cardsHref && <Link href={cardsHref} className={cn(buttonVariants({ variant: "ghost" }))}>{rows.length === 1 ? "Repasarla con tarjeta" : `Repasar estas ${rows.length} con tarjetas`}</Link>}
@@ -181,7 +186,7 @@ export function PracticeResults({
   );
 }
 
-function Row({ row, status, onOpen }: { row: ResultRow; status: "pending" | "recovered" | "right"; onOpen?: () => void }) {
+function Row({ row, rightLabel, status, onOpen }: { row: ResultRow; rightLabel: string; status: "pending" | "recovered" | "right"; onOpen?: () => void }) {
   const look = "flex h-full w-full items-center gap-3 rounded-lg py-3 text-left";
   const body = (
     <>
@@ -196,7 +201,7 @@ function Row({ row, status, onOpen }: { row: ResultRow; status: "pending" | "rec
       {status === "pending" ? (
         <span className="flex shrink-0 items-center gap-1 text-sm font-medium text-gold"><RotateCcw className="size-4" aria-hidden />Reforzar</span>
       ) : (
-        <span className="flex shrink-0 items-center gap-1 text-sm text-muted-foreground"><Check className="size-4 text-rating-3" aria-hidden />{status === "recovered" ? "Recuperada" : "Correcta"}</span>
+        <span className="flex shrink-0 items-center gap-1 text-sm text-muted-foreground"><Check className="size-4 text-rating-3" aria-hidden />{status === "recovered" ? "Recuperada" : rightLabel}</span>
       )}
       {onOpen && <ChevronRight className="size-4 shrink-0 text-muted-foreground" aria-hidden />}
     </>

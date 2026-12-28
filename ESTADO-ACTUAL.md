@@ -39,8 +39,10 @@
 - **Memoria de respuestas (2026-12-27, en producción):** Practicar guarda cada respuesta en
   `student_answers` y Perfil → Diagnóstico muestra «Lo que te cuesta». Sus migraciones (`20261227030000` y
   `20261227040000`) también. Sin probar allí con una cuenta real. Detalle en `BITACORA.md`.
+- **«Habla» (2026-12-27, en producción, solo en `/lab/di-la-palabra`):** se dice la palabra, Azure indica si se
+  entendió y el alumno compara su voz con la de referencia. No califica el tono ni guarda nada. Detalle en `BRIEF-HABLA.md`.
 - **Pilotos de gramática de HSK 1 (2026-12-27, en producción):** `/lab/gramatica-niveles`
-  (Ordena, Elige y Al revés, con «Descompón» en 10 frases; en las 129, en `master` local sin subir) y `/lab/gramatica-trazo` («Traza la pieza»). No guardan nada; contenido
+  (Ordena, Elige y Al revés, con «Descompón» en las 129 frases) y `/lab/gramatica-trazo` («Traza la pieza»). No guardan nada; contenido
   en borrador, sin revisión de la profesora. Detalle en `BITACORA.md`.
 - **Escritura en clase (en `master` desde 2026-11-18):** en la clase en vivo cada
   alumno escribe en su dispositivo y la profesora ve el resultado; el alumno entra con
