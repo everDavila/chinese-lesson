@@ -3526,3 +3526,10 @@ Capturas: `bitacora-capturas/2026-12-28/reconoce-*.png` (antes: `2026-12-27/cort
 - **Propuesta.** La frase es el protagonista, con anotaciones debajo; la explicación es una nota que señala la palabra elegida; «Recuerda» es un apunte. Pendiente como D29. **Solo prototipo: `src/` no cambia.**
 - **Probado en el prototipo.** Las 129 frases a 320, 360, 390 y 768: nada se sale y nada salta al tocar palabras. Contraste medido en claro y oscuro. **Sin probar:** celular real y lector de pantalla.
 - Capturas: `bitacora-capturas/2026-12-28/estructura-frase-antes-despues-{390,1280}.png`.
+
+## 2026-12-28 — Tres propuestas para validar los niveles de expresividad (rama `auditoria-diseno`)
+
+- **Qué son.** Concentración: «Elegir», tal como está en producción. Acompañamiento: el resumen de una práctica, como página de cuaderno; hueco lo que falta reforzar, en tinta lo logrado. Inmersión: responder y fallar en «La última puerta».
+- **Estado.** Solo maquetas en `design/niveles/`, pendientes de Ever (D24). No cambia `src/`.
+- **Probado.** 390 y 1280, claro y oscuro, sin desbordes. **Sin probar:** teclado, celular real, lector de pantalla y micrófono. Las curvas de tono debe verlas la profesora.
+- Capturas: `bitacora-capturas/2026-12-28/niveles-*.png`.
