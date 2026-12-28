@@ -25,6 +25,8 @@ export type AnswerInput = {
   /** Obligatorio si falló; si acertó se ignora, salvo `expected` en Tonos. */
   detail?: AnswerDetail;
   msTotal?: number;
+  /** La «Clase de hoy» en la que se dio, si fue en una. */
+  classId?: string;
 };
 
 type Option = { id: string; hanzi: string; pinyin: string };
@@ -49,6 +51,8 @@ export type AnswerRow = {
   chosen: string | null;
   expected: string | null;
   ms_total: number | null;
+  /** Solo va si fue en una clase. */
+  class_id?: string;
   at: string;
 };
 
@@ -69,6 +73,7 @@ export function toAnswerRow(a: AnswerInput, id: string, at: string, now: Date): 
   const d = a.hit ? null : a.detail;
   if (!a.hit && (!d || !ERROR_KINDS.includes(d.kind))) return null;
   const ms = a.msTotal;
+  const classId = uuid(a.classId);
   return {
     id,
     session_id: a.sessionId,
@@ -82,6 +87,7 @@ export function toAnswerRow(a: AnswerInput, id: string, at: string, now: Date): 
     // En Tonos también al acertar: sin los tonos de la palabra no se sabe qué par se superó.
     expected: text((a.exercise === "tonos" ? a.detail : d)?.expected, 80),
     ms_total: Number.isInteger(ms) && (ms as number) >= 0 && (ms as number) <= 86_400_000 ? (ms as number) : null,
+    ...(classId ? { class_id: classId } : {}),
     at: new Date(when > now.getTime() + MAX_SKEW_MS ? now : when).toISOString(),
   };
 }
@@ -121,11 +127,11 @@ export type Struggle = {
   lastAt: string;
 };
 
-/** «xiang-yao-1» → «xiang-yao»: las consignas de un punto comparten prefijo. */
-export const grammarPoint = (item: string) => item.replace(/-\d+$/, "");
+/** «xiang-yao-1» y «xiang-yao-ordena-1» → «xiang-yao»: los ejercicios de un punto comparten prefijo. */
+export const grammarPoint = (item: string) => item.replace(/(-(ordena|elige|al-reves|traza))?-\d+$/, "");
 
 /** El día en Lima (UTC-5, sin horario de verano), como el resto de los límites diarios. */
-const limaDay = (at: string) => new Date(Date.parse(at) - 5 * 3600_000).toISOString().slice(0, 10);
+export const limaDay = (at: string) => new Date(Date.parse(at) - 5 * 3600_000).toISOString().slice(0, 10);
 
 const toneList = (s: string | null) => (s && /^[1-5](-[1-5])*$/.test(s) ? s.split("-").map(Number) : []);
 

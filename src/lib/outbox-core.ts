@@ -84,3 +84,29 @@ export function createOutbox(
 
   return { add, flush, pending };
 }
+
+/**
+ * Espera a que la cola quede vacía. Con internet lento cada envío tarda, así que no hay un plazo fijo: se
+ * rinde tras dos esperas seguidas sin que salga nada (unos 6 s), o a los 45 s. Tampoco insiste más: cada
+ * rechazo del servidor gasta uno de los intentos del envío, y agotarlos lo borra.
+ */
+export async function drain(
+  flush: () => Promise<void>,
+  pending: () => Promise<number>,
+  wait: () => Promise<void> = () => new Promise((r) => setTimeout(r, 200)),
+): Promise<boolean> {
+  let left = await pending();
+  let waits = 0;
+  for (let stuck = 0; left > 0 && stuck < 2 && waits < 225; ) {
+    const before = left;
+    // Si ya hay otra vuelta en marcha, vuelve enseguida: el avance se ve en la cola.
+    await flush();
+    left = await pending();
+    for (let i = 0; i < 15 && left >= before; i++, waits++) {
+      await wait();
+      left = await pending();
+    }
+    stuck = left < before ? 0 : stuck + 1;
+  }
+  return left === 0;
+}

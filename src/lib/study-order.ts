@@ -19,6 +19,14 @@ const ORDER: ReadonlyMap<number, readonly number[]> = new Map([
 /** El número oficial no se repite entre niveles (HSK 1: 1–300; HSK 2: 301–500), así que basta un índice. */
 const position = new Map([...ORDER.values()].flat().map((official, i) => [official, i]));
 
+export type Batch = { level: number; /** Desde 1. */ number: number; title: string };
+const batchByOfficial = new Map<number, Batch>([
+  ...batches1.tandas.flatMap((b, i) => b.palabras.flatMap((hanzi) => official1.get(hanzi) ?? []).map((o) => [o, { level: 1, number: i + 1, title: b.titulo }] as const)),
+  ...batches2.tandas.flatMap((b, i) => b.palabras.map((p) => [p.orden, { level: 2, number: i + 1, title: b.titulo }] as const)),
+]);
+/** La tanda de una palabra, por su número oficial; undefined si su nivel no tiene tandas. */
+export const batchOf = (official: number): Batch | undefined => batchByOfficial.get(official);
+
 export const isReordered = (level: number) => ORDER.has(level);
 
 /** Ordena filas de un nivel con tandas; una palabra sin tanda va al final, en su orden oficial. */

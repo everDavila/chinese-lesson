@@ -9,6 +9,8 @@
 // Los fallos de «Corregir mi chino» entran solo por su punto de gramática, y solo si Gramática lo
 // practica: de una frase entera no se sabe qué palabra costó, y aquí no se escriben frases para la IA.
 // Lo demás se ve en «Lo que te cuesta», que lleva a «Corregir mi chino».
+// La gramática de «Clase de hoy» usa otros ejercicios (xiang-yao-ordena-1) que aquí no se practican:
+// sus fallos también entran por el punto, y se cierran acertando ese punto.
 //
 // Si lo que «te cuesta» no llena la tanda, entra lo último que falló y aún no acertó después.
 import { findStruggles, grammarPoint, type AnswerExercise, type PastAnswer, type Struggle } from "./answer-memory.ts";
@@ -30,6 +32,9 @@ export type MistakeStep =
 const BY_EAR: readonly AnswerExercise[] = ["escuchar", "sonidos", "pinyin"];
 const wordKind = (exercise: AnswerExercise) => (BY_EAR.includes(exercise) ? "listen" : "choose");
 
+/** Ejercicio de gramática de «Clase de hoy» (contenido/gramatica/), que Gramática no tiene. */
+const isClassItem = (item: string | null) => item !== null && /-(ordena|elige|al-reves|traza)-\d+$/.test(item);
+
 const stepKey = (s: MistakeStep) => (s.kind === "grammar" ? `g:${s.item ?? s.point}` : `${s.kind}:${s.senseId}`);
 
 /** Las preguntas de algo que «te cuesta», en el orden en que conviene verlas. */
@@ -47,6 +52,7 @@ function stepsOf(s: Struggle): MistakeStep[] {
 
 /** La pregunta de un fallo suelto (aún no se repite lo bastante para «te cuesta»). */
 function stepOfMiss(a: PastAnswer): MistakeStep | null {
+  if (a.exercise === "gramatica" && a.item && isClassItem(a.item)) return PRACTICABLE_POINTS.has(grammarPoint(a.item)) ? { kind: "grammar", point: grammarPoint(a.item), reason: "grammar" } : null;
   if (a.exercise === "gramatica") return a.item ? { kind: "grammar", point: grammarPoint(a.item), item: a.item, reason: "grammar" } : null;
   if (a.exercise === "corregir") return a.item && PRACTICABLE_POINTS.has(a.item) ? { kind: "grammar", point: a.item, reason: "grammar" } : null;
   if (!a.senseId) return null;
@@ -55,16 +61,16 @@ function stepOfMiss(a: PastAnswer): MistakeStep | null {
   return { kind: wordKind(a.exercise), senseId: a.senseId, rival, reason: rival ? "pair" : "word" };
 }
 
-/** Lo que falló y no volvió a acertar después en el mismo ejercicio, de lo más nuevo a lo más viejo. Un fallo de «Corregir mi chino» se cierra también acertando ese punto en Gramática. */
+/** Lo que falló y no volvió a acertar después en el mismo ejercicio, de lo más nuevo a lo más viejo. Un fallo de «Corregir mi chino» o de la gramática de la clase se cierra también acertando ese punto en Gramática. */
 export function openMisses(answers: readonly PastAnswer[]): PastAnswer[] {
   const newest = [...answers].sort((a, b) => b.at.localeCompare(a.at));
   const seen = new Set<string>();
   const out: PastAnswer[] = [];
   for (const a of newest) {
     const point = a.item && grammarPoint(a.item);
-    if (a.exercise === "gramatica" && a.hit) seen.add(`corregir:${point}`);
+    if (a.exercise === "gramatica" && a.hit) seen.add(`punto:${point}`);
     // Sin punto no hay nada que cerrar ni que practicar.
-    const key = `${a.exercise}:${a.exercise === "corregir" ? point : (a.senseId ?? a.item)}`;
+    const key = a.exercise === "corregir" || isClassItem(a.item) ? `punto:${point}` : `${a.exercise}:${a.senseId ?? a.item}`;
     if (seen.has(key)) continue;
     seen.add(key);
     if (!a.hit) out.push(a);

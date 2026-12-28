@@ -1,6 +1,6 @@
 import { recordAnswer } from "@/actions/answers";
 import { markStudied, recordPracticeEvent, type PracticeEventInput } from "@/actions/student";
-import { createOutbox, type Job, type JobStore } from "./outbox-core";
+import { createOutbox, drain, type Job, type JobStore } from "./outbox-core";
 import { noteHomeChange } from "./home-freshness";
 import type { AnswerInput } from "./answer-memory";
 
@@ -65,6 +65,11 @@ export async function flushOutbox(): Promise<void> {
   } catch {
     // Sin red o sin almacenamiento: queda guardado y se reintenta en el próximo aviso.
   }
+}
+
+/** Espera a que salga lo pendiente mientras vaya avanzando. Devuelve si quedó vacía. */
+export function drainOutbox(): Promise<boolean> {
+  return drain(flushOutbox, () => outbox().pending().catch(() => 0));
 }
 
 /** Guarda un intento y lo manda en cuanto se pueda; el llamador no espera. */

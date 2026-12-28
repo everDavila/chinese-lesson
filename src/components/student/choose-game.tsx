@@ -25,13 +25,15 @@ import { ExampleSentence, pickExample } from "./practice/example-sentence";
 // Feedback: la respuesta se ve en el contenido (la correcta en verde, la tuya en rojo con
 // lo que de verdad es) y el audio en la tarjeta; el panel solo dice el resultado.
 
-export function ChooseGame({ lesson, signedIn = false, seed = 0, questions, step }: {
+export function ChooseGame({ lesson, signedIn = false, seed = 0, questions, step, ask }: {
   lesson: Lesson;
   signedIn?: boolean;
   seed?: number;
   /** Preguntas ya armadas («Mis errores»: la palabra con la que la confundes siempre está entre las opciones). */
   questions?: ChooseQuestion[];
   step?: MixedStep;
+  /** Solo se pregunta por estas; las demás dan las opciones falsas. */
+  ask?: readonly string[];
 }) {
   const initial = useMemo<ChooseQuestion[]>(() => {
     if (questions) return questions;
@@ -39,8 +41,9 @@ export function ChooseGame({ lesson, signedIn = false, seed = 0, questions, step
       const sense = it.word.senses[it.senseIndex];
       return { id: it.senseId ?? `n${i}`, hanzi: it.word.hanzi, pinyin: sense?.pinyin ?? "", meaning: sense?.meaning.es ?? "" };
     });
-    return buildQuestions(cards, seededRng(seedFrom(cards.map((c) => c.id).join(",")) + seed));
-  }, [lesson, seed, questions]);
+    const all = buildQuestions(cards, seededRng(seedFrom(cards.map((c) => c.id).join(",")) + seed));
+    return ask ? all.filter((q) => ask.includes(q.card.id)) : all;
+  }, [lesson, seed, questions, ask]);
   // La oración de cada palabra, para mostrarla al responder (regla: siempre en contexto).
   const examples = useMemo(() => new Map(lesson.items.map((it, i) => [it.senseId ?? `n${i}`, pickExample(it.word.senses[it.senseIndex]?.sentences)])), [lesson]);
   const session = usePracticeSession({ initial, card: (q: ChooseQuestion) => q.card, signedIn, exercise: "elegir", step, reorder: (q) => ({ ...q, options: moveAnswer(q.options) }) });

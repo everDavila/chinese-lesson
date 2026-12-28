@@ -3347,3 +3347,33 @@ Capturas: `bitacora-capturas/2026-12-28/reconoce-*.png` (antes: `2026-12-27/cort
 - **Probado sobre lo unido:** `next build`, `tsc`, `eslint`, 481 unitarias, `test:db` (297), validadores de diálogos y lecturas, Xiaomo (82; dos se comprueban en desarrollo porque el build local no tiene la analítica de Vercel), visuales (29) y los recorridos de «Responde» en los tres niveles y de «Lee un texto corto».
 - **Pendiente:** 24 textos sin audio de Xiaoxiao (otro GO) y la revisión del chino. **Sin probar:** celular real y Safari.
 - Capturas: las de la rama; las pantallas no cambiaron al unirla.
+
+## 2026-12-27 — Piloto de «Clase de hoy» en `/lab/clase` (rama `clase-de-hoy`)
+
+- **Qué es.** El alumno dice desde qué nivel empieza y cuánto tiempo tiene (15, 30 o 60 min). Renshi arma la clase y la conduce: repaso, tanda nueva, ejercicios con esas palabras, gramática, una frase propia y, al final, lo que falló. Se puede salir y retomar el mismo día. Brief: `BRIEF-CLASE-DE-HOY.md`.
+- **Cómo decide.** Reglas en `src/lib/class-plan.ts`, sin IA. Con mucho repaso vencido, o menos de 60 % en las palabras nuevas de la clase anterior, trae media tanda; con el doble de repaso, ninguna.
+- **Ejercicios.** Son los de Practicar. `ClassFlow` hace que, dentro de una clase, avisen al terminar en vez de mostrar su resultado.
+- **Qué se guarda.** `student_classes`: día, minutos, plan, bloque y tiempo activo. `student_settings`: nivel y minutos. `student_answers.class_id`, solo si fue en una clase. El alumno no puede cambiar el plan ni el día por la API, y hay un tope de 10 clases al día. Entran en «Exportar»; `/privacidad` lo dice en los tres idiomas.
+- **Fallo encontrado en el recorrido.** Al terminar una clase larga podía salir «No pude conectar» sin motivo: se esperaban unos 5 s a que salieran las respuestas, y la cola tardaba más. Ahora espera mientras avance; se rinde tras unos 6 s sin que salga nada, o a los 45 s. Pruebas en `outbox.test.ts`.
+- **Fallo anterior, corregido de paso** (`student-card.tsx`): en Escribir con una sola palabra, «Lista» se llamaba a sí misma sin fin. Sigue en producción hasta que se integre esta rama.
+- **Límites.** Gramática solo en HSK 1, con contenido en borrador. HSK 3 aún sale en orden alfabético: no tiene tandas.
+- **Migraciones** `20261228010000` y `20261228020000`, aplicadas en `hanzi-dev` con respaldo previo. **Producción, sin tocar.**
+- **Probado.** `tsc` y `eslint` limpios; 423 unitarias; permisos de la base; `next build`. Con sesión contra `hanzi-dev` (`tests/scripts/clase-de-hoy.mjs`), clases enteras de 15, 30 y 60 min, estas últimas en oscuro: retomar tras recargar, segunda clase, cambio de nivel, plan ilegible y clase de ayer. Los alumnos temporales se borraron.
+- **Sin probar:** celular real, Safari, corte de red a mitad de una clase y «Tu frase» con la IA real dentro de la clase (el recorrido la salta). Tampoco si los minutos anunciados son realistas: eso lo dirá una clase de verdad.
+- Capturas: (`bitacora-capturas/2026-12-27/`, pantalla nueva: no hay «antes») `clase-nivel-390.png`, `clase-portada-390.png`, `clase-retomar-390.png`, `clase-bloque-gramatica-390.png`, `clase-bloque-frase-390.png`, `clase-intro-fallos-390.png`, `clase-cierre-390.png`, `clase-portada-60-390-oscuro.png`, `clase-bloque-escribir-60-390-oscuro.png`, `clase-cierre-60-390-oscuro.png`, `clase-cierre-15-390.png`.
+
+## 2026-12-28 — `clase-de-hoy` al día con `master`, y su cruce con «Mis errores»
+
+- **Qué se unió.** `master` hasta `833400f`. En la gramática quedan los dos lados: la clase usa los ejercicios nuevos, con «Estructura de la frase» y «Recuerda». Sigue en `/lab/clase`: nada en borrador sale del laboratorio. Los textos de los tres idiomas se compararon clave por clave.
+- **Cruce que git no marca, corregido.** Un fallo de gramática en la clase entraba en «Mis errores» y no salía al acertarlo ahí, porque los ejercicios de la clase tienen otros nombres. Ahora entra por su punto y se cierra acertando ese punto, con prueba.
+- **Probado sobre lo unido.** `tsc`; `eslint` sin errores; 480 unitarias; `test:db`; `next build`. Contra `hanzi-dev`: clases de 15 min (claro y oscuro) y 30 min enteras, y `mis-errores.mjs`. El recorrido abre ahora «Descompón» dentro de la clase. Alumnos temporales borrados.
+- **Pendiente.** Las migraciones `20261228010000` y `20261228020000` no están en producción. Sin probar: celular real, Safari y «Tu frase» con la IA real dentro de la clase.
+- Capturas: `bitacora-capturas/2026-12-28/clase-estructura-15-390{,-oscuro}.png`.
+
+## 2026-12-28 — `clase-de-hoy` al día con `master` `4a53fec` (gramática por temas)
+
+- **Choque de código.** `grammar-levels-lab.tsx`: `master` sumó temas, fichas que sobran y tres tipos de ejercicio. El laboratorio y la clase usan ahora un solo `Exercise` con los seis tipos. La clase sigue pidiendo solo HSK 1, así que no cambia lo que muestra.
+- **Revisado aunque git no lo marcaba.** `loadAnswers(until)` y `describeStruggles`: la clase llama a `getStruggles()` sin fecha y recibe lo mismo que antes. `unknownPieces` acepta ahora el Banco de palabras. Los textos de los tres idiomas se compararon clave por clave: no se perdió ninguno.
+- **Probado sobre lo unido.** `tsc`; `eslint` sin errores; 500 unitarias; `test:db`; `next build`. Contra `hanzi-dev`: clase de 15 min (claro) y de 30 (oscuro) enteras, `mis-errores.mjs`, `gramatica-temas.mjs` y `gramatica-niveles.mjs`.
+- **Pendiente.** Las migraciones `20261228010000` y `20261228020000` no están en producción. Sin probar: celular real, Safari y «Tu frase» con la IA real dentro de la clase.
+- Capturas: `bitacora-capturas/2026-12-28/clase-{bloque-gramatica,estructura}-{15-390,390-oscuro}.png` (la pantalla no cambia).

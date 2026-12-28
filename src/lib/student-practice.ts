@@ -136,7 +136,7 @@ export async function getLexicon(): Promise<Set<string>> {
   return words;
 }
 
-async function skillStates(skill: Skill): Promise<Map<string, PickState>> {
+export async function skillStates(skill: Skill): Promise<Map<string, PickState>> {
   const supabase = await createClient();
   const rows = await allPages<{ sense_id: string; stage: string; due_at: string | null; updated_at: string | null }>(
     (from, to) => supabase.from("student_word_state").select("sense_id, stage, due_at, updated_at").eq("skill", skill).range(from, to) as unknown as PromiseLike<{ data: { sense_id: string; stage: string; due_at: string | null; updated_at: string | null }[] | null; error: unknown }>,

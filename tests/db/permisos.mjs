@@ -773,6 +773,45 @@ for (const fn of [`give_example_lesson('${T2}')`, `lesson_payload('00000000-0000
   ok(home.words_practiced === 0 && home.words_known === 0 && home.hard_count === 0, "la memoria no mueve las cifras del inicio");
 }
 
+// Clase de hoy (20261228010000): cada quien la suya, sin tocar el plan, y una abierta por día.
+{
+  const ok = (cond, label) => { console.log(`${cond ? "✓" : "✗"} ${label}`); if (!cond) process.exitCode = 1; };
+  const K1 = "00000000-0000-0000-0000-000000000d71";
+  const K2 = "00000000-0000-0000-0000-000000000d72";
+  await run("alumnos de la clase", `insert into auth.users (id, email) values ('${K1}', 'k1@x'), ('${K2}', 'k2@x');`);
+  // Arriba se dieron todos los permisos sobre todas las tablas: aquí mandan los de la migración, tal como están escritos.
+  const migration = readFileSync(new URL("../../supabase/migrations/20261228010000_clase_de_hoy.sql", import.meta.url), "utf8");
+  await db.exec(migration.match(/^(?:revoke|grant) .*on student_classes .*;$/gm).join("\n"));
+  const open = `insert into student_classes (minutes, plan) values (30, '{"version": 1}') returning id`;
+  const id = (await as(K1, open)).rows[0].id;
+  ok(Boolean(id), "el alumno empieza su clase (student_id y día los pone la base)");
+  await expectFail("NO una segunda abierta el mismo día", K1, open);
+  await expectFail("NO de 45 minutos", K2, `insert into student_classes (minutes, plan) values (45, '{}') returning id`);
+  await expectFail("NO a nombre de otro", K2, `insert into student_classes (student_id, minutes, plan) values ('${K1}', 30, '{}') returning id`);
+  await expectFail("NO elige el día", K2, `insert into student_classes (day, minutes, plan) values ('2020-01-01', 30, '{}') returning id`);
+  await expectFail("NO guarda un plan enorme", K2, `insert into student_classes (minutes, plan) values (30, jsonb_build_object('x', repeat('a', 50000))) returning id`);
+  await expectOk("avanza su clase", K1, `update student_classes set block = 1, active_ms = 5000 where id = '${id}' returning id`);
+  await expectFail("NO cambia el plan", K1, `update student_classes set plan = '{}' where id = '${id}' returning id`);
+  await expectFail("NO borra la clase", K1, `delete from student_classes where id = '${id}' returning id`);
+  await expectFail("otro alumno NO la ve", K2, `select id from student_classes`);
+  await expectFail("otro alumno NO la avanza", K2, `update student_classes set block = 2 where id = '${id}' returning id`);
+  await expectFail("la docente NO la ve", T1, `select id from student_classes`);
+  const answer = `insert into student_answers (exercise, sense_id, hit, class_id) values ('escuchar', '${S}', true, '${id}') returning id`;
+  await expectOk("la respuesta guarda en qué clase se dio", K1, answer);
+  await expectFail("NO en la clase de otro", K2, answer);
+  await expectOk("guarda su nivel de partida", K1, `insert into student_settings (student_id, start_level) values ('${K1}', 2) returning student_id`);
+  await expectFail("NO un nivel que no existe", K1, `update student_settings set start_level = 4 where student_id = '${K1}' returning student_id`);
+  await expectOk("terminada la primera, abre otra", K1, `update student_classes set finished_at = now() where id = '${id}' returning id`);
+  await expectOk("segunda clase del día", K1, open);
+  for (let i = 0; i < 8; i++) {
+    await as(K1, `update student_classes set finished_at = now() where finished_at is null`);
+    await as(K1, open);
+  }
+  await as(K1, `update student_classes set finished_at = now() where finished_at is null`);
+  await expectFail("la undécima clase del día: rechazada", K1, open);
+  await expectOk("el tope es de cada alumno", K2, open);
+}
+
 // Corregir mi chino (20261227050000): techo y tope propios; liberar gasto exige el token del servidor.
 {
   const ok = (cond, label, extra = "") => { console.log(`${cond ? "✓" : "✗"} ${label}${extra ? " " + extra : ""}`); if (!cond) process.exitCode = 1; };
