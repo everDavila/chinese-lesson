@@ -3827,6 +3827,44 @@ Capturas: `bitacora-capturas/2026-12-28/reconoce-*.png` (antes: `2026-12-27/cort
 - **Probado:** GitHub en verde, validador, `next build`, `tsc`, `eslint`, 551 unitarias, `validate:content`, los tres recorridos de gramática y Xiaomo (80 de 82; las otras dos son las de la analítica de Vercel en el build local).
 - **Sin probar:** celular real y la revisión del chino por una persona.
 
+## 2026-12-28 — Segunda lectura de los 288 ejercicios de gramática HSK 2 (rama `segunda-lectura-hsk2`)
+
+- **Qué:** igual que en HSK 3: tres lecturas con IA y cada hallazgo comprobado. Cambian 55 ejercicios y 4 explicaciones de `contenido/gramatica/hsk-2.json`.
+- **Seis ejercicios rotos:** el hueco o el error caía una pieza antes, y el porqué hablaba de otra palabra. En `de-estado-error-1` salía 踢足球的得很好 en vez de 踢足球踢的很好. Los otros: `yijing-le-elige-2`, `shiliang-elige-1`, `shiliang-error-1`, `resultado-elige-1` y `ci-error-1`. Una prueba unitaria los fija. Se revisó el hueco de todos los elige, traza y error de HSK 1, 2 y 3: no hay más.
+- **Órdenes buenos que se marcaban mal:** 24 ejercicios aceptan ahora más órdenes (我看完了这本书, 中国我去过三次…).
+- **Trampas que daban una frase correcta o casi igual:** cambiadas en 10 ejercicios (con 很 salía 这周很可能会下雨).
+- **Reglas falsas:** «la duración no va como en español», «en chino no se usa 但是 solo», «con 得 no se pone 了» y otras.
+- **Pinyin:** 学生 queda como `xuéshēng` en los tres niveles, como en nuestra lista oficial y en la ficha de la palabra. La rama `segunda-lectura-hsk3` había puesto `xuésheng` en un ejercicio: aquí se deshace.
+- **Dudosos, sin tocar, para una persona que sepa bien chino:** 爷爷买了手表给我 (`gei-ordena-2`), 从九点到十点上课 sin 我们 (`cong-transforma-2`), 我从车站走路来 (`cong-transforma-1`), 他出来了 (`direccion-elige-2`), 鱼我没吃过 (`guo-transforma-1`) y 药你每天吃两次 (`ci-ordena-2`).
+- **Probado:** validador (288 ejercicios, 0 errores, cobertura 157/198, igual que antes), `tsc`, `eslint`, 552 unitarias, `next build` y los recorridos `gramatica-temas` y `gramatica-niveles`.
+- **Sin probar:** celular real y revisión de una persona. HSK 1 no tuvo segunda lectura completa.
+- Captura pendiente: antes y después de `de-estado-error-1` en `/lab/gramatica-niveles`; el recorrido no elige ese ejercicio.
+
+## 2026-12-28 — Integración de `segunda-lectura-hsk2` a `master`
+
+- Merge `ee2284c`, en la revisión que ordenó Ever. Sin choques. Cambia contenido y una prueba unitaria; sin migración, variables ni dependencias.
+- **Comprobado:** los mismos ejercicios en los tres niveles (153, 288 y 360); cambian 2, 55 y 3, y ninguno cambia de estado.
+- **Probado:** GitHub en verde, validador de los tres niveles, `next build`, `tsc`, `eslint`, 552 unitarias, `validate:content`, los tres recorridos de gramática y Xiaomo (80 de 82; las otras dos son las de la analítica de Vercel en el build local).
+- **Sin probar:** celular real y la revisión del chino por una persona.
+
+## 2026-12-28 — Segunda lectura de gramática HSK 1 y hoja 6 para la profesora (rama `hoja-dudas-hsk1`)
+
+- **HSK 1:** una lectura con IA de los 153 ejercicios, con cada hallazgo comprobado. Cambian 16 ejercicios y 2 explicaciones de `contenido/gramatica/hsk-1.json`. Ninguna frase modelo estaba mal.
+- **Órdenes buenos que se marcaban mal:** 9 ejercicios aceptan otra forma (大家请不要说话, 您请喝茶, 哪儿我都没去…).
+- **Explicaciones:** «吗 no va si hay 什么 o 谁» era falso (你知道他是谁吗？); 很 y 太 no van solo con adjetivos. Una opción falsa de 不要喝那个水 podía ser cierta («no quiero tomarla») y se cambió.
+- **Hoja 6:** 14 frases dudosas de los tres niveles, en `contenido/revision/tanda-6.json`. Usa la plantilla de la hoja 1, que ahora lleva su número de revisión. Si la profesora da por natural una forma, se añade a `answers` del ejercicio.
+- **Plantilla:** la ✓ pisaba «Suena raro» en el celular; ahora va abajo.
+- **Probado:** validador (153 ejercicios, 0 errores), `validate:content`, `tsc`, `eslint`, 552 unitarias, `next build`, `gramatica-temas`, `hoja-dudas.mjs` (360, 390 oscuro y 1000) y `hoja-gramatica.mjs`. `capturas-descompon.mjs` abre las frases y solo marca el 404 de la analítica de Vercel, que no existe en local.
+- **Sin probar:** celular real; y el chino sigue sin revisión de una persona.
+- Capturas: `bitacora-capturas/2026-12-28/hoja-dudas-{inicio,marcada}-{360,390-oscuro,1000}.png`.
+
+## 2026-12-28 — Integración de `hoja-dudas-hsk1` a `master`
+
+- Merge `3a6b238`, en la revisión que ordenó Ever. Choques solo en los dos documentos. Cambia contenido y la hoja de la profesora; sin migración, variables ni dependencias.
+- **Comprobado:** los mismos 153 ejercicios de HSK 1; cambian 16, ninguna frase modelo ni estado.
+- **Probado:** GitHub en verde, validador, `next build`, `tsc`, `eslint`, 552 unitarias, `validate:content`, los tres recorridos de gramática, «Descompón» (solo el 404 de la analítica de Vercel en el build local), Xiaomo (80 de 82, por lo mismo) y las hojas 2, 3, 5 y 6.
+- **Sin probar:** celular real y la revisión del chino por una persona.
+
 ## 2026-12-28 — «Escuchar»: opciones que suenan parecido (rama `escuchar-parecidas`)
 
 - **Por qué.** Las opciones salían al azar de la tanda: en las 1000 palabras de HSK 1 a 3, solo 9, 15 y 9 de cada 100 preguntas tenían una que sonara parecido. Se acertaba sin afinar el oído.
@@ -3834,7 +3872,7 @@ Capturas: `bitacora-capturas/2026-12-28/reconoce-*.png` (antes: `2026-12-27/cort
 - **Pantalla nueva.** Botón redondo sobre cinco cuerdas que vibran al sonar y tres renglones. Al fallar, «Sonó» y «Elegiste» quedan frente a frente, se pueden oír, y va en tinta solo lo que cambia. La frase lo dice: «Cambia el comienzo: s- y sh-.»
 - **Qué queda fuera.** Dos palabras que suenan igual nunca salen juntas. Tampoco parejas que solo cambian de tono ni curvas de tono: esperan a la profesora (D33). «Mis errores» sigue enfrentando las que el alumno ya confundió.
 - **Dónde.** `src/lib/sound-likeness.ts` (parecido y frase), `src/lib/listening.ts` (opciones), `getSoundAlikes` en `student-practice.ts` (palabras vistas; si la consulta falla, se usan solo las de la tanda) y `listening-game.tsx` con su `.css`. Banco: `/lab/xiaomo/pilot?p=oir-parecidas`.
-- **Probado.** `tsc`, `eslint`, 558 unitarias, `test:db`, `next build`. `escuchar-parecidas.mjs`: 108 respuestas en Chromium y 108 en WebKit, de 320 a 1280 px, sin que las opciones se muevan al corregir. Contra `hanzi-dev`, con alumnos temporales borrados: `escuchar-con-sesion.mjs`, «Mis errores» y «Clase de hoy». Xiaomo, 80 de 82; las otras dos son las de la analítica de Vercel en el build local.
+- **Probado.** `tsc`, `eslint`, `test:db`; sobre `master` 1ddac32, `next build`, 559 unitarias y `validate:content`. `escuchar-parecidas.mjs`: 108 respuestas en Chromium y 108 en WebKit, de 320 a 1280 px, sin que las opciones se muevan al corregir. Contra `hanzi-dev`, con alumnos temporales borrados: `escuchar-con-sesion.mjs`, «Mis errores» y «Clase de hoy». Xiaomo, 80 de 82; las otras dos son las de la analítica de Vercel en el build local.
 - **Visto en la prueba.** `clase-de-hoy.mjs` falla en «el alumno no puede cambiar el plan», y no es por esta rama: `hanzi-dev` ya tiene la migración `20261228080000_comprobar.sql` de `semana-en-inicio`, que da ese permiso a propósito. Esa prueba hay que ajustarla al integrar esa migración.
 - **Catálogos del Design System.** Cargan las letras que ya nombraban.
 - **Sin probar:** celular real, lector de pantalla y oír los audios con atención a cada pareja.
