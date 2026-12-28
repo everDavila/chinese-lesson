@@ -2803,6 +2803,14 @@ Capturas: antes `bitacora-capturas/2026-12-27/01…06-gramatica-ia-{estructura,s
 - **Sin probar:** celular real y Safari.
 - Capturas: sin nuevas; valen las de la rama.
 
+## 2026-12-27 — Migraciones de `memoria-errores` en producción
+
+- **Aplicadas** `20261227030000` y `20261227040000`, con GO de Ever y respaldo previo (`backups/supabase-2026-12-28T0017.json`). Con esto `master` ya se puede subir; el código sigue sin subir.
+- **Historial.** Producción ya tenía `20261228000000` (`mazos-alumno`), que no está en `master`, y `db push` se detuvo. Se aplicó desde una carpeta temporal con ese archivo añadido y `--include-all`, tras un ensayo que mostró solo estas dos. No se reparó el historial. Mientras `mazos-alumno` no esté en `master`, a otra migración le pasará lo mismo.
+- **Comprobado leyendo producción.** `student_answers` vacía, con RLS, sus dos políticas (leer y crear lo propio), los 11 ejercicios admitidos y `student_id` fuera de lo que puede escribir el alumno. Sin sesión responde 401. La app publicada sigue abriendo.
+- **Sin probar:** guardar una respuesta real en producción; se puede cuando el código esté arriba.
+- Capturas: no aplica, sin cambio visual.
+
 ## 2026-12-27 — «Habla»: Azure no atrapa los tonos en palabras de dos sílabas
 
 - **Por qué.** GO de Ever para «Habla». Antes de las pantallas, medir si Azure aprueba una palabra con el tono mal dicho.
