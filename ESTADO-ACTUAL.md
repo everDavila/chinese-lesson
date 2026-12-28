@@ -50,8 +50,8 @@
   No guarda nada; cortes sin revisar. Detalle en `BRIEF-RECONOCE-LAS-PALABRAS.md`.
 - **«Corregir mi chino» (2026-12-27, en producción, solo en `/lab/corregir-mi-chino`):** el alumno escribe una frase y
   DeepSeek la corrige; la frase no se guarda. Pide cuenta; tope de USD 1 al día y 100 frases por alumno. Detalle en `BRIEF-CORREGIR-MI-CHINO.md`.
-- **«Responde» (2026-12-27, en producción, solo en `/lab/responde`):** se oye lo que dice otra persona y se elige la respuesta;
-  doce diálogos de HSK 1 a 3, en borrador. No guarda nada. La versión de dos turnos está en la rama `responde-conversacion`, sin integrar. Detalle en `BRIEF-RESPONDE.md`.
+- **«Responde» (2026-12-28, en producción, solo en `/lab/responde`):** conversación de dos turnos: se oye lo que dice otra persona y se elige la respuesta;
+  doce diálogos de HSK 1 a 3, en borrador. No guarda nada. Faltan 24 audios de Xiaoxiao; esos textos suenan con la voz del dispositivo. Detalle en `BRIEF-RESPONDE.md`.
 - **«Habla» (2026-12-27, en producción, solo en `/lab/di-la-palabra`):** se dice la palabra, Azure indica si se
   entendió y el alumno compara su voz con la de referencia. No califica el tono ni guarda nada. Detalle en `BRIEF-HABLA.md`.
 - **Gramática por temas, HSK 1 a 3 (2026-12-28, en producción, solo en `/lab/gramatica-niveles`):** 60 puntos en 8 familias, ficha por tema y

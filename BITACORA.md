@@ -3340,3 +3340,10 @@ Capturas: `bitacora-capturas/2026-12-28/reconoce-*.png` (antes: `2026-12-27/cort
 - **Probado.** `next build`, `tsc`, `eslint`, 470 unitarias, validadores de diálogos y lecturas, y `scripts/capturas-responde.mjs` con los tres niveles enteros a 390×844, 360×740, 390×664 y 1366×768, en claro y oscuro. En 360×740 y 390×664 hay que deslizar para ver la tercera respuesta en segundos turnos de HSK 3.
 - **Sin probar:** celular real y Safari. **Sin revisar:** el chino. **Sin audio de Xiaoxiao:** los 24 textos nuevos. Sin migración, variables ni dependencias.
 - Capturas: (`bitacora-capturas/2026-12-28/`) `responde-antes-pregunta.png`, `responde-antes-corregida.png`, `responde-hsk1-390x844-{pregunta,acierto,segundo-turno,fallo,final}.png`, `responde-hsk2-390x844-pinyin.png`, `responde-hsk3-360x740-{segundo-turno,fallo}.png`, `responde-hsk3-390x664-fallo.png`, `responde-hsk2-1366x768-{segundo-turno,fallo}.png`.
+
+## 2026-12-28 — Integración de `responde-conversacion` a `master` y subida a producción
+
+- Merge `93419e8`, con GO de Ever. Choques solo en `BITACORA.md` y `TRABAJO-EN-CURSO.md`. Sin migración, variables ni dependencias.
+- **Probado sobre lo unido:** `next build`, `tsc`, `eslint`, 481 unitarias, `test:db` (297), validadores de diálogos y lecturas, Xiaomo (82; dos se comprueban en desarrollo porque el build local no tiene la analítica de Vercel), visuales (29) y los recorridos de «Responde» en los tres niveles y de «Lee un texto corto».
+- **Pendiente:** 24 textos sin audio de Xiaoxiao (otro GO) y la revisión del chino. **Sin probar:** celular real y Safari.
+- Capturas: las de la rama; las pantallas no cambiaron al unirla.
