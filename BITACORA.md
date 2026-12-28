@@ -3707,3 +3707,12 @@ Capturas: `bitacora-capturas/2026-12-28/reconoce-*.png` (antes: `2026-12-27/cort
 - **Probado antes de sumar `estructura-frase`:** `test:db`, clase y nivel en Inicio y las hojas 2 a 5 de la profesora.
 - **Sin probar:** celular real, Safari, lector de pantalla y cuánto suma la lectura extra en Inicio.
 - Capturas: las de las ramas; las pantallas no cambiaron al unirlas.
+
+## 2026-12-28 — «La última puerta»: el fallo espera el toque (rama `puerta-espera`)
+
+- **Qué cambia.** Tras un fallo, la partida ya no sigue sola: la respuesta suena una vez y espera a que el alumno toque «Siguiente tablilla». Tocar la puerta la repite, como antes. Tras un acierto sigue sola, como antes. Decisión de Ever (D31); el brief ya lo pedía y el código no lo cumplía.
+- **De paso.** Al perder, el botón decía «Siguiente tablilla» y no había más: ahora dice «Siguiente».
+- **La noche.** La escena ya era de noche en los dos temas; no cambia.
+- **Probado.** `tests/scripts/puerta-espera.mjs`: en producción la partida se iba antes de 11 s; en la rama espera. También `tsc`, `eslint` de lo tocado, 538 unitarias y `next build`.
+- **Sin probar:** micrófono y audio reales, y celular.
+- Capturas: `bitacora-capturas/2026-12-28/puerta-fallo-390-{claro,oscuro}-{antes,despues}.png`.

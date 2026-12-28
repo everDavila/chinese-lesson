@@ -63,13 +63,11 @@ const BREATH_MS = 700;
 // (la «ch» de 茶, la «m» de 买 son mucho más suaves que la vocal; con 0,05 s llegaban «啊», «哎»).
 const TRIM_LEAD_S = 0.25;
 const TRIM_TAIL_S = 0.3;
-// Fallo: la grieta tiembla, luego la tablilla se va (o revienta), se graba la respuesta y suena sola.
+// Fallo: la grieta tiembla, luego la tablilla se va (o revienta), se graba la respuesta y suena sola
+// una vez. No sigue hasta que el alumno toca: es el momento de aprender (Ever, 2026-12-28).
 const CRACK_MS = 320;
 const ENGRAVE_MS = 1050;
 const SPEAK_MS = 1250;
-const AFTER_AUDIO_MS = 800;
-// Si el audio no avisa que terminó (bloqueado, sin red), la partida sigue igual.
-const FAIL_FALLBACK_MS = 5500;
 
 const audioUrl = (hanzi: string) =>
   `${process.env.NEXT_PUBLIC_SUPABASE_URL}/storage/v1/object/public/audio/azure/${VOZ_AUDIO}/${hashTexto(hanzi)}.mp3`;
@@ -322,18 +320,11 @@ export function LastDoorLab() {
       later(() => setTabGone(true), CRACK_MS + 800);
     }
     later(() => setFused(true), ENGRAVE_MS);
-    // Fallo en la ronda perfecta: la partida termina aquí y se queda con su botón.
+    // Fallo en la ronda perfecta: la partida termina aquí.
     if (r.game.doorOpen) return;
-    const advance = () => {
-      const n = live.current;
-      if (turn.current === token && !n.hold && n.phase === "result" && n.screen === "turn") void goNext();
-    };
     later(() => {
-      if (turn.current !== token || !w) return;
-      const done = () => later(advance, AFTER_AUDIO_MS);
-      playAnswerAudio(audioUrl(w.hanzi)).then(done, () => speakChinese(w.hanzi, undefined, done));
+      if (turn.current === token && w) playAnswerAudio(audioUrl(w.hanzi)).catch(() => speakChinese(w.hanzi));
     }, SPEAK_MS);
-    later(advance, SPEAK_MS + FAIL_FALLBACK_MS);
   }
 
   function beginTablet() {
@@ -485,7 +476,7 @@ export function LastDoorLab() {
   const crackedNow = isCracked(game, word) || (isResult && failV);
   const pile = isResult ? game.deck : game.deck.slice(1);
   const opening = game.doorOpen && !winShown;
-  const autoOn = isResult && !hold && !opening && !(failV && game.doorOpen);
+  const autoOn = isResult && !hold && !opening && !failV;
   const expression: XiaomoExpression =
     screen === "intro" ? "neutral"
     : screen === "win" ? "celebrating"
@@ -679,7 +670,7 @@ export function LastDoorLab() {
                 {verdictNote && <p className="text-[13.5px] text-[#D9CDB8]">{verdictNote}</p>}
                 {autoOn ? (
                   <>
-                    <p className="text-xs text-[#8E9AA3]">{failV ? "Escucha cómo se dice. Sigue sola al terminar." : "Sigue sola en un momento."}</p>
+                    <p className="text-xs text-[#8E9AA3]">Sigue sola en un momento.</p>
                     <div className="grid grid-cols-2 gap-2">
                       <button className="ld-secondary" onClick={() => setHold(true)}>
                         Quedarme aquí
@@ -691,7 +682,7 @@ export function LastDoorLab() {
                   </>
                 ) : (
                   <button className="ld-primary" onClick={() => void goNext()} disabled={opening && !doorVisual}>
-                    {opening ? "Cruzar la puerta" : failV && game.doorOpen ? "Ver resumen" : "Siguiente tablilla"}
+                    {opening ? "Cruzar la puerta" : failV && game.doorOpen ? "Ver resumen" : nextStep(game, winShown) === "tablet" ? "Siguiente tablilla" : "Siguiente"}
                   </button>
                 )}
               </div>
