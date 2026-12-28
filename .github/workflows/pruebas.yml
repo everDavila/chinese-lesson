@@ -1,0 +1,50 @@
+# Pruebas automáticas en cada rama que se sube (Ever, 2026-12-28): tipos, eslint, pruebas unitarias y compilación.
+# La integradora mira el check de la rama antes de unirla: verde se puede integrar; rojo, no.
+#
+# No despliega (Vercel ya despliega master) ni toca producción. Compila contra la base de DESARROLLO: su URL es
+# pública y va escrita aquí, como en keep-alive.yml, para que un secreto mal copiado no apunte a otra base; solo la
+# clave publicable es secreto. Sin claves de DeepSeek ni Azure: la compilación no las necesita.
+name: pruebas
+
+on:
+  push:
+    branches: ["**"]
+  pull_request:
+  workflow_dispatch:
+
+# Si se sube otra vez la misma rama, la corrida anterior se cancela: solo importa la última.
+concurrency:
+  group: pruebas-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  pruebas:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      NEXT_PUBLIC_SUPABASE_URL: https://pkroviobjnpripiomlxs.supabase.co
+      NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY: ${{ secrets.SUPABASE_DEV_PUBLISHABLE_KEY }}
+      NEXT_TELEMETRY_DISABLED: "1"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - name: Instalar dependencias
+        run: npm ci
+      - name: Tipos de las rutas
+        run: npx next typegen
+      - name: Tipos
+        run: npx tsc --noEmit
+      - name: eslint
+        run: npm run lint
+      - name: Pruebas unitarias
+        run: npm run test:unit
+      - name: Contenido
+        run: npm run validate:content
+      - name: Compilación
+        run: npm run build
