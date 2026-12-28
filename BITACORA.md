@@ -2851,3 +2851,14 @@ Capturas: antes `bitacora-capturas/2026-12-27/01…06-gramatica-ia-{estructura,s
 - **Al unir `master` en la rama** (para dejarla lista): sin choque de git en el código, pero la memoria de respuestas exige ahora el nombre del ejercicio y el build fallaba. «Habla» pasa `exercise: null`: no guarda nada en «Lo que te cuesta», porque el «Me salió igual» lo marca el alumno, no lo corrige Renshi.
 - **Sin probar.** Una voz humana, un celular real y Safari.
 - Capturas: `bitacora-capturas/2026-12-27/habla-hsk1-390-{pregunta,grabando,silencio,se-entendio,otra-palabra,final}.png` y `habla-hsk{2-390-oscuro,3-360-oscuro,3-1366}-{pregunta,grabando,se-entendio,otra-palabra}.png`. Script: `scripts/capturas-habla.mjs`; muestra de palabras: `scripts/medir-habla-palabras.mjs`.
+
+## 2026-12-27 — Integración de `habla` a `master` y subida a producción
+
+- **Qué entra.** El piloto «Habla» en `/lab/di-la-palabra` (entradas anteriores). Merge `1a65e83`. Con GO de Ever se sube junto con «Descompón» en las 129 frases. Choque solo en esta bitácora. Sin migraciones ni variables nuevas.
+- **Probado sobre el resultado unido, antes de subir.** `tsc`; `eslint` de los archivos cambiados; 395 unitarias; `test:db`; `next build`; 29 visuales sin sesión; Xiaomo, 82 (dos solo en desarrollo, por el 404 de la analítica de Vercel); «Descompón» y los pilotos de gramática.
+- **«Habla»** con micrófono simulado y el Azure real: HSK 1, 2 y 3, a 360, 390 y 1366 px, claro y oscuro. Todas las palabras se entendieron; sin permiso, en silencio y con otra palabra avisa como debe.
+- **«Dilo en chino»** (`/lab/hablar`), que ahora comparte grabadora: sin permiso, silencio, corte solo al callar y tres palabras reconocidas.
+- **Practicar**, que comparte la sesión de práctica: la memoria de respuestas, los pares de tonos, la práctica sin red, «Frases» y «Teclear» siguen guardando.
+- **Cuota de Azure (F0).** El recorrido automático la llenó por un minuto pidiendo voces sintéticas (429). En la app, si pasa al grabar, sale «Hay muchos intentos a la vez».
+- **Sin probar:** voz humana, celular real y Safari.
+- Capturas: sin nuevas; valen las de la rama.
