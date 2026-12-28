@@ -3518,3 +3518,14 @@ Capturas: `bitacora-capturas/2026-12-28/reconoce-*.png` (antes: `2026-12-27/cort
 - **Probado.** `tsc`; 509 unitarias; `next build`; `clase-en-inicio.mjs` sobre el build (390 claro y oscuro, 1280), `clase-de-hoy.mjs` de 15 min, `tandas-hsk3.mjs` y `mis-errores.mjs`, contra `hanzi-dev`. Alumnos temporales borrados. `eslint`: el código de la rama, limpio; en todo el repo da 11 errores que ya vienen de `master`, en `.claude/skills/unslop-anything`.
 - **Sin probar.** Celular real, Safari, clases de 30 y 60 minutos desde Inicio, una corrección real de «Tu frase» desde ahí y una clase hecha por una persona. `test:db` no se corrió: la base no cambia.
 - Capturas: `bitacora-capturas/2026-12-28/inicio-clase-antes-{390,390-oscuro,1280}.png` (antes) y `inicio-clase-{nivel,empezar,bloques,bloque,medias,medias-bloques,terminada,otra}-{390,390-oscuro,1280}.png` (después).
+
+## 2026-12-28 — «Preguntar» en las fichas reales (rama `preguntar-real`)
+
+- **Qué cambia.** Al pie de la ficha hay un plegable, «¿Tienes una duda sobre …?». La IA responde ahí mismo, sin salir de la práctica ni de la clase. Sale al estudiar palabras nuevas y al abrir una palabra en los resultados, solo en HSK 1 a 3. En el repaso no, porque daría la respuesta antes de recordar. GO de Ever.
+- **Cómo.** `getPracticeLesson` añade a cada palabra su número del temario, en paralelo. Si esa lectura falla, solo falta «Preguntar». Mismos topes, caché y reporte que el piloto; sin migración ni variables.
+- **Corregido.** El pinyin de los ejemplos dejaba caracteres sin leer en los nombres («ān 娜»): hay una lista corta de lecturas para nombres y países. También alcanza a «Corregir mi chino».
+- **Privacidad.** El aviso ya no dice que es solo del laboratorio, en los tres idiomas. No se guarda ni se envía nada nuevo.
+- **Probado.** `tsc`; `eslint` en `src`; 528 unitarias; `next build`; `preguntar-real.mjs` (390 claro y oscuro, 1280, IA real), `preguntar-ficha.mjs`, `clase-de-hoy.mjs` de 15 min y `mis-errores.mjs` contra `hanzi-dev`. Alumnos temporales borrados.
+- **Ojo con la calidad.** En la prueba, la IA dijo que 你好 sirve también con «un saludo de despedida», y no es así. Sus respuestas siguen sin revisión nativa; el aviso y el botón de reportar están a la vista.
+- **Sin probar.** Celular real con su teclado y Safari.
+- Capturas: `bitacora-capturas/2026-12-28/preguntar-real-{antes,plegada,caja,respuesta}-{390,390-oscuro,1280}.png` y `preguntar-real-resultados-{390,390-oscuro,1280}.png`.

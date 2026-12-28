@@ -68,6 +68,12 @@ test("no parte una palabra por la mitad al marcarla", () => {
   assert.deepEqual(diffSentences("好好", "好好好").to.filter((p) => p.changed).map((p) => p.text), ["好"]);
 });
 
+test("un nombre fuera del temario también se lee", () => {
+  const readings = { words: new Map([["我", "wǒ"], ["叫", "jiào"], ["是", "shì"], ["人", "rén"]]), chars: new Map([["安", "ān"]]) };
+  assert.equal(sentencePinyin("我叫安娜。", readings), "Wǒ jiào ān nà.");
+  assert.equal(sentencePinyin("我是秘鲁人。", readings), "Wǒ shì Bìlǔ rén.");
+});
+
 test("pinyin por palabra más larga, con los cambios de 不 y 一", () => {
   const readings = { words: new Map(Object.entries({ 我: "wǒ", 不: "bù", 是: "shì", 吃: "chī", 大学: "dàxué", 一: "yī", 个: "gè", 人: "rén", 起: "qǐ", 十: "shí", 天: "tiān" })), chars: new Map([["大", "dà"], ["杯", "bēi"]]) };
   const p = (s: string) => sentencePinyin(s, readings);

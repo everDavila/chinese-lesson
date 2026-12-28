@@ -40,7 +40,7 @@ try {
     await page.emulateMedia({ colorScheme: scheme });
     await page.addStyleTag({ content: "nextjs-portal{display:none!important}" });
     // Con la franja del laboratorio arriba (sticky) y el bloque «Preguntar» justo debajo.
-    await page.evaluate(() => scrollTo(0, document.getElementById("ask-title").getBoundingClientRect().top + scrollY - 110));
+    await page.evaluate(() => scrollTo(0, document.querySelector("[data-testid=ask] h2").getBoundingClientRect().top + scrollY - 110));
     await page.waitForTimeout(250);
     await page.screenshot({ path: path.join(dir, `preguntar-${name}.png`) });
     await page.emulateMedia({ colorScheme: "light" });
@@ -54,7 +54,7 @@ try {
 
   await page.goto(`${lab}?n=389`);
   await page.getByText("Entra con tu cuenta para preguntar").waitFor();
-  check("sin sesión muestra la ficha pero no la caja", (await page.locator("#ask-question").count()) === 0 && (await page.locator("article header").innerText()).includes("离"));
+  check("sin sesión muestra la ficha pero no la caja", (await page.locator("[data-testid=ask] textarea").count()) === 0 && (await page.locator("article header").innerText()).includes("离"));
   await noOverflow("sin sesión");
 
   await page.goto(`${base}/login`);
@@ -64,13 +64,13 @@ try {
   await page.waitForURL((u) => !u.pathname.endsWith("/login"));
 
   await page.goto(`${lab}?palabra=${encodeURIComponent("得")}`);
-  await page.locator("#ask-question").waitFor();
+  await page.locator("[data-testid=ask] textarea").waitFor();
   check("得 ofrece sus tres fichas", (await page.getByRole("navigation", { name: "Otras palabras que se escriben igual" }).getByRole("link").count()) === 3);
   await page.goto(`${lab}?palabra=xyz`);
   check("una palabra que no está lo dice", /no está entre las 1000/.test(await page.locator("main [role=alert]").innerText()));
 
   await page.goto(`${lab}?n=389`);
-  const field = page.locator("#ask-question");
+  const field = page.locator("[data-testid=ask] textarea");
   const send = page.locator("main form button[type=submit]").last();
   const alert = page.locator("main [role=alert]");
   await field.waitFor();

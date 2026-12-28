@@ -66,6 +66,8 @@ export type CharacterCard = {
 export type LessonItem = {
   /** Id del sentido en Supabase; ausente en la lección de demo local. */
   senseId?: string;
+  /** Número en el temario HSK 1 a 3: solo de esas palabras se puede preguntar a la IA. Solo en Practicar. */
+  order?: number;
   word: Word;
   senseIndex: number;
   characters: CharacterCard[];

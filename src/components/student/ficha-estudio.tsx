@@ -8,6 +8,7 @@ import type { Lesson } from "@/lib/lesson-types";
 import { categoryLabel, studentLabels } from "@/lib/student-labels";
 import { speakChinese } from "@/lib/speech";
 import { cn } from "@/lib/utils";
+import { AskWord } from "./ask-word";
 import { ToneText } from "./tone-text";
 
 // Ficha de estudio del alumno: conocer una palabra nueva, con todo a la vista y
@@ -102,6 +103,13 @@ export function FichaEstudio({ item }: { item: Lesson["items"][number] }) {
         <details className="rounded-xl border border-border px-4 py-3">
           <summary className="cursor-pointer font-medium">{labels.culturalNote}</summary>
           <p className="mt-3 text-sm leading-relaxed"><Highlighted text={word.culturalNote.es} keyword={word.hanzi} small /></p>
+        </details>
+      )}
+      {/* Va al final y se abre hacia abajo: se sube a la vista para que la caja no quede bajo el pliegue. */}
+      {item.order !== undefined && (
+        <details className="scroll-mt-4 rounded-xl border border-border px-4 py-3" onToggle={(e) => e.currentTarget.open && e.currentTarget.scrollIntoView({ block: "start" })}>
+          <summary className="cursor-pointer font-medium">¿Tienes una duda sobre <span lang="zh-Hans" className="font-hanzi text-lg">{word.hanzi}</span>?</summary>
+          <div className="mt-3"><AskWord order={item.order} hanzi={word.hanzi} signedIn titled={false} /></div>
         </details>
       )}
     </div>
