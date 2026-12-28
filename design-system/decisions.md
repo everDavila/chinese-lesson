@@ -39,7 +39,7 @@ hanzi protagonista). A Ever le gusta su personalidad; qué otros ejercicios la a
 | D19 | Botón principal en oscuro | Dorado (`primary`) en todas; hoy Inicio usa el rojo sello |
 | D20 | Rojo de la dimensión Escritura | En claro es idéntico al sello. ¿Cambia o es una excepción de D02? |
 | D21 | Catálogo público en la web | Ver [publication.md](publication.md) |
-| D24 | Composición, medidas y variantes de cada nivel | Validarlas con tres pruebas: reconocimiento («Elegir»), resumen de práctica o diálogo, y una escena de juego. Deben reconocerse como Renshi sin el logotipo Propuestas del 2026-12-28, sin aprobar: `design/niveles/acompanamiento.html` y `design/niveles/inmersion.html`; Concentración es «Elegir», en producción |
+| D24 | Composición, medidas y variantes de cada nivel | Validarlas con tres pruebas: reconocimiento («Elegir»), resumen de práctica o diálogo, y una escena de juego. Deben reconocerse como Renshi sin el logotipo Ever validó los tres niveles con las tres pruebas (2026-12-28). Las composiciones concretas del resumen y del juego siguen sin aprobar: `design/niveles/acompanamiento.html` y `design/niveles/inmersion.html`; Concentración es «Elegir», en producción |
 | D25 | Cierre común de los ejercicios | Un solo final, que distinga evaluación objetiva de autoevaluación. Con 10 palabras y 6 aciertos, 4 para reforzar; los reintentos no suman errores |
 | D26 | «Mis errores» por habilidad y tipo de ejercicio | Ampliar lo que ya existe en Practicar. Una palabra difícil, una respuesta oral dudosa o un reporte no cuentan solos como error |
 | D27 | Controles de audio, pinyin y reporte | Un mismo lenguaje y tamaño en todos los ejercicios (con D04) |
