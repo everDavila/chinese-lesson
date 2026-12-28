@@ -7,6 +7,7 @@ import { StudentShell } from "@/components/student/student-shell";
 import { BackButton } from "@/components/back-button";
 import { TrackerSearch } from "@/components/student/tracker-search";
 import { TrackerWords } from "@/components/student/tracker-words";
+import { getDecks } from "@/lib/student-decks";
 import { buttonVariants } from "@/components/ui/button";
 import { Link } from "@/i18n/navigation";
 import { percent } from "@/lib/aprende-view";
@@ -59,7 +60,7 @@ async function Tracker({
   const level = LEVELS.find((l) => String(l) === nivel);
   if (!level) notFound();
   const skill = sp.habilidad === "escribir" ? "write" : "recognize";
-  const all = await getLevelWords(level, skill);
+  const [all, decks] = await Promise.all([getLevelWords(level, skill), getDecks().catch(() => [])]);
   // Niveles grandes (7–9: ~5 600 palabras) abren en puntos; el mapa y la lista se paginan.
   // «palabras» es el nombre viejo del mapa (enlaces guardados).
   const view = sp.vista === "lista" ? "list" : sp.vista === "puntos" ? "dots" : sp.vista === "mapa" || sp.vista === "palabras" ? "map" : all.length > BIG_LEVEL ? "dots" : "map";
@@ -223,6 +224,7 @@ async function Tracker({
                 <TrackerWords
                   view={view}
                   exercise={exercise}
+                  decks={decks.map((d) => ({ id: d.id, name: d.name, count: d.senseIds.length }))}
                   backHref={href({ pagina: base.pagina })}
                   words={shown.map((w) => ({ senseId: w.senseId, hanzi: w.hanzi, pinyin: w.pinyin, meaning: (locale === "en" ? w.meaningEn || w.meaningEs : w.meaningEs || w.meaningEn), status: w.status }))}
                 />

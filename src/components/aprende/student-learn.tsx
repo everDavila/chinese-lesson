@@ -2,6 +2,7 @@ import { ArrowRight, AudioLines, Check, ChevronRight, Heart, MessageSquareQuote,
 import { getTranslations } from "next-intl/server";
 import { Suspense, type CSSProperties } from "react";
 import { Xiaomo } from "@/components/mascot";
+import { DeckList, type DeckRow } from "@/components/aprende/deck-list";
 import { ThemeWideCard } from "@/components/aprende/theme-card";
 import { Link } from "@/i18n/navigation";
 import { COLLECTIONS_SHOWN, LEVELS_SHOWN, collectionState, percent, selectFeatured, studiedOf } from "@/lib/aprende-view";
@@ -272,10 +273,12 @@ function LibraryRow({ icon, title, text, href, emptyLabel }: { icon: typeof Hear
 }
 
 /** F. Mi biblioteca: lo que el alumno guardó. Las mismas favoritas y frases de Perfil, sin duplicar datos. */
-async function Library({ saved }: { saved: Promise<Loaded<{ words: number; sentences: number }>> }) {
+export type Saved = { words: number; sentences: number; decks: DeckRow[] };
+
+async function Library({ saved }: { saved: Promise<Loaded<Saved>> }) {
   const [t, res] = await Promise.all([getTranslations("Learn"), saved]);
   return (
-    <section aria-labelledby="learn-library" style={accent(NEUTRAL)} className="learn-panel space-y-4 rounded-3xl p-5">
+    <section id="mazos" aria-labelledby="learn-library" style={accent(NEUTRAL)} className="learn-panel scroll-mt-20 space-y-4 rounded-3xl p-5">
       <div>
         <h2 id="learn-library" className={sectionTitle}>{t("libraryTitle")}</h2>
         <p className="mt-1 text-muted-foreground">{t("libraryHint")}</p>
@@ -284,6 +287,7 @@ async function Library({ saved }: { saved: Promise<Loaded<{ words: number; sente
         <div className="flex flex-col gap-3">
           <LibraryRow icon={Heart} title={t("favTitle")} text={res.data.words ? t("favCount", { n: res.data.words }) : t("favEmpty")} href={res.data.words ? "/estudiante?repaso=favoritas" : null} emptyLabel={t("favEmptyCta")} />
           <LibraryRow icon={MessageSquareQuote} title={t("savedSentencesTitle")} text={res.data.sentences ? t("savedSentencesCount", { n: res.data.sentences }) : t("savedSentencesEmpty")} href={res.data.sentences ? "/estudiante/frases" : null} emptyLabel={t("favEmptyCta")} />
+          <DeckList decks={res.data.decks} />
         </div>
       ) : (
         <BlockError message={t("blockError")} retry={t("blockRetry")} />
@@ -292,7 +296,7 @@ async function Library({ saved }: { saved: Promise<Loaded<{ words: number; sente
   );
 }
 
-export function StudentLearn({ themes, levels, saved, chapters }: { themes: Promise<Loaded<ThemeProgress[]>>; levels: Promise<Loaded<LevelProgress[]>>; saved: Promise<Loaded<{ words: number; sentences: number }>>; chapters: ChapterLink[] }) {
+export function StudentLearn({ themes, levels, saved, chapters }: { themes: Promise<Loaded<ThemeProgress[]>>; levels: Promise<Loaded<LevelProgress[]>>; saved: Promise<Loaded<Saved>>; chapters: ChapterLink[] }) {
   return (
     <div className="flex flex-col gap-10">
       <LearnHeader />
