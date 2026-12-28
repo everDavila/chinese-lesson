@@ -3142,3 +3142,14 @@ Capturas: antes `bitacora-capturas/2026-12-27/01…06-gramatica-ia-{estructura,s
 - **Arreglado al verlo.** A 390 px «5 elegidas» y «Cancelar» se montaban: en el celular «Cancelar» es una ✕ y el botón dice «Practicar». Borrar con un diálogo de confirmación encima del de edición no llegaba a borrar: la confirmación va ahora dentro del mismo diálogo.
 - **Probado.** `tsc`, `eslint` y `next build` limpios; 364 unitarias. Recorrido en hanzi-dev con el alumno de pruebas, a 390 px claro y oscuro y a 1366: crear el mazo con 5 palabras, sumar 2, verlo en la biblioteca, practicarlo, renombrar y borrar. **Sin probar:** celular real.
 - Capturas (`bitacora-capturas/2026-12-27/`): `30-mazos-seleccion-{390,390-oscuro,1366}-{antes,despues}.png`, `33-mazos-biblioteca-{390,390-oscuro,1366}-{antes,despues}.png`, `31-mazos-guardar-{390,390-oscuro,1366}-despues.png`, `32-mazos-guardado-390-despues.png`, `34-mazos-practica-390-despues.png`, `35-mazos-editar-390-despues.png`, `36-mazos-borrar-390-despues.png`. Script: `scripts/capturas-mazos.mjs`.
+
+## 2026-12-27 — Integración de `mazos-alumno` a `master` y subida a producción
+
+- Merge `588852d`, con GO de Ever para unir, probar y subir. Su sesión ya no estaba abierta; la rama iba 82 commits por detrás.
+- **Choques de código, dos líneas:** en `exportar/route.ts` quedan `student_answers`, `student_decks` y `student_deck_words`; en `estudiante/page.tsx`, los dos `import`. Además, los dos documentos de siempre.
+- **Migración:** `20261228000000` ya estaba en producción (respaldo `backups/supabase-2026-12-27T2241.json`). `migration list`: repo y producción iguales, sin pendientes. No se aplicó nada en esta subida.
+- **Probado:** `next build`, `tsc`, `eslint`, 436 unitarias, `test:db` (285), Xiaomo (las dos que tropiezan con el build local pasan en desarrollo) y visuales.
+- **Mazos, contra `hanzi-dev` con alumnos temporales (borrados):** crear, sumar sin repetir, verlo en Aprende sin recargar, abrir los once ejercicios con el mazo, guardar una respuesta y exportar las tres tablas. Otro alumno no lo abre, no lo ve, no lo cambia ni lo borra; se rechazan la palabra 61 y el mazo 31. El guion de la rama también pasa (renombrar no se repitió).
+- **Lo demás:** «Mis errores», memoria de respuestas, tandas de HSK 1 y 2, «Frases», «Teclear» y cambio de cuenta.
+- **Sin probar:** celular real, Safari y guardar un mazo con una cuenta real en producción.
+- Capturas: las de la rama; la pantalla no cambió al unirla.

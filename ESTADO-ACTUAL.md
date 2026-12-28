@@ -50,6 +50,8 @@
 - **Pilotos de gramática de HSK 1 (2026-12-27, en producción):** `/lab/gramatica-niveles`
   (Ordena, Elige y Al revés, con «Estructura de la frase» y «Recuerda» en las 129 frases) y `/lab/gramatica-trazo` («Traza la pieza»). No guardan nada; contenido
   en borrador, sin revisión de la profesora. Detalle en `BITACORA.md`.
+- **Mazos del alumno (2026-12-27, en producción):** en el rastreador HSK se guardan palabras en mazos con nombre (hasta 30 mazos de
+  60 palabras) y se practican desde Aprende → «Mis mazos». Sin probar en celular real ni Safari. Detalle en `BITACORA.md`.
 - **«Mis errores» (2026-12-27, en producción):** «Practicar mis errores» en Practicar arma una tanda de hasta 10 preguntas con lo que
   el alumno falla, con el par confundido entre las opciones. Sin probar en celular real ni Safari. Detalle en `BITACORA.md`.
 - **Contenido de gramática de HSK 2 y 3 (2026-12-27, en `master`):** 288 ejercicios por nivel en
