@@ -3746,3 +3746,8 @@ Capturas: `bitacora-capturas/2026-12-28/reconoce-*.png` (antes: `2026-12-27/cort
 - **También exigía de más:** un acierto en una palabra que aún no vence no cambia su fecha, a propósito (`markStudied`). Ahora comprueba que lo nuevo, lo vencido y el fallo se guardan, y que lo demás queda igual.
 - **Límite:** si se corre dos veces el mismo día, «Frases» casi solo comprueba el fallo; los aciertos guardados los cubre «Teclear» con HSK 3.
 - **Probado:** `eslint` y el recorrido contra `hanzi-dev`: todo bien. No cambia la app, así que no hubo `build`, unitarias ni capturas.
+
+## 2026-12-28 — Integración de `recorrido-frases` a `master`
+
+- Merge `b93edd0`, en la revisión que ordenó Ever. Choque solo en este documento. Solo cambia un script de prueba; no toca la app.
+- **Probado:** `next build`, `tsc`, `eslint` del repo completo, 540 unitarias y el recorrido de «Frases» y «Teclear» contra `hanzi-dev`, todo bien.
