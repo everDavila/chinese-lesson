@@ -13,7 +13,7 @@
       "sourceOrder": 501,
       "hanzi": "阿姨",
       "pinyin": "āyí",
-      "meaningEs": "tía; madrastra; hermana menor de la madre",
+      "meaningEs": "tía; señora (trato cariñoso)",
       "sourceMeaningEs": "tía; madrastra; hermana menor de la madre"
     },
     {
@@ -27,14 +27,14 @@
       "sourceOrder": 503,
       "hanzi": "爱人",
       "pinyin": "àiren",
-      "meaningEs": "cónyuge (China continental); amante (fuera de la RPC)",
+      "meaningEs": "esposo; esposa",
       "sourceMeaningEs": "cónyuge (China continental); amante (fuera de la RPC)"
     },
     {
       "sourceOrder": 504,
       "hanzi": "安静",
       "pinyin": "ānjìng",
-      "meaningEs": "quieto; apacible; calmo",
+      "meaningEs": "tranquilo; silencioso",
       "sourceMeaningEs": "quieto; apacible; calmo"
     },
     {
@@ -48,7 +48,7 @@
       "sourceOrder": 506,
       "hanzi": "把",
       "pinyin": "bǎ",
-      "meaningEs": "asir; marcador de objeto; palabra de medida para objetos con mango",
+      "meaningEs": "partícula que adelanta el objeto; palabra de medida para objetos con mango",
       "sourceMeaningEs": "asir; marcador de objeto; palabra de medida para objetos con mango"
     },
     {
@@ -69,14 +69,14 @@
       "sourceOrder": 509,
       "hanzi": "搬家",
       "pinyin": "bānjiā",
-      "meaningEs": "mudarse de casa; trasladarse; quitar (algo)",
+      "meaningEs": "mudarse (de casa)",
       "sourceMeaningEs": "mudarse de casa; trasladarse; quitar (algo)"
     },
     {
       "sourceOrder": 510,
       "hanzi": "办",
       "pinyin": "bàn",
-      "meaningEs": "administrar; tramitar; encargarse de",
+      "meaningEs": "hacer; encargarse de; tramitar",
       "sourceMeaningEs": "administrar; tramitar; encargarse de"
     },
     {
@@ -97,14 +97,14 @@
       "sourceOrder": 513,
       "hanzi": "半天",
       "pinyin": "bàntiān",
-      "meaningEs": "medio día; mucho tiempo; un buen rato; en el aire",
+      "meaningEs": "un buen rato; medio día",
       "sourceMeaningEs": "medio día; mucho tiempo; un buen rato; en el aire"
     },
     {
       "sourceOrder": 514,
       "hanzi": "帮助",
       "pinyin": "bāngzhù",
-      "meaningEs": "ayuda; asistir; auxiliar",
+      "meaningEs": "ayudar; ayuda",
       "sourceMeaningEs": "ayuda; asistir; auxiliar"
     },
     {
@@ -153,7 +153,7 @@
       "sourceOrder": 521,
       "hanzi": "比较",
       "pinyin": "bǐjiào",
-      "meaningEs": "comparar; contrastar; relativamente",
+      "meaningEs": "bastante; comparar",
       "sourceMeaningEs": "comparar; contrastar; relativamente"
     },
     {
@@ -188,14 +188,14 @@
       "sourceOrder": 526,
       "hanzi": "变",
       "pinyin": "biàn",
-      "meaningEs": "cambiar; transformar; hacer magia",
+      "meaningEs": "cambiar; volverse",
       "sourceMeaningEs": "cambiar; transformar; hacer magia"
     },
     {
       "sourceOrder": 527,
       "hanzi": "遍",
       "pinyin": "biàn",
-      "meaningEs": "una vez (de principio a fin); por todas partes",
+      "meaningEs": "vez (de principio a fin)",
       "sourceMeaningEs": "una vez (de principio a fin); por todas partes"
     },
     {
@@ -237,7 +237,7 @@
       "sourceOrder": 533,
       "hanzi": "宾馆",
       "pinyin": "bīnguǎn",
-      "meaningEs": "casa de huéspedes; hotel",
+      "meaningEs": "hotel",
       "sourceMeaningEs": "casa de huéspedes; hotel"
     },
     {
@@ -265,7 +265,7 @@
       "sourceOrder": 537,
       "hanzi": "病人",
       "pinyin": "bìngrén",
-      "meaningEs": "enfermo; paciente; inválido",
+      "meaningEs": "paciente; enfermo",
       "sourceMeaningEs": "enfermo; paciente; inválido"
     },
     {
@@ -314,7 +314,7 @@
       "sourceOrder": 544,
       "hanzi": "才",
       "pinyin": "cái",
-      "meaningEs": "solo entonces; no hasta; apenas; talento",
+      "meaningEs": "recién; apenas (más tarde de lo esperado); solo entonces",
       "sourceMeaningEs": "solo entonces; no hasta; apenas; talento"
     },
     {
@@ -335,7 +335,7 @@
       "sourceOrder": 547,
       "hanzi": "草",
       "pinyin": "cǎo",
-      "meaningEs": "hierba; borrador; tosco",
+      "meaningEs": "hierba; pasto",
       "sourceMeaningEs": "hierba; borrador; tosco"
     },
     {
@@ -349,7 +349,7 @@
       "sourceOrder": 549,
       "hanzi": "层",
       "pinyin": "céng",
-      "meaningEs": "capa; palabra de medida para pisos; nivel",
+      "meaningEs": "piso; nivel; capa",
       "sourceMeaningEs": "capa; palabra de medida para pisos; nivel"
     },
     {
@@ -363,7 +363,7 @@
       "sourceOrder": 551,
       "hanzi": "差",
       "pinyin": "chà",
-      "meaningEs": "diferir de; pobre; quedarse corto",
+      "meaningEs": "malo; faltar",
       "sourceMeaningEs": "diferir de; pobre; quedarse corto"
     },
     {
@@ -377,14 +377,14 @@
       "sourceOrder": 553,
       "hanzi": "尝",
       "pinyin": "cháng",
-      "meaningEs": "probar; intentar",
+      "meaningEs": "probar (comida)",
       "sourceMeaningEs": "probar; intentar"
     },
     {
       "sourceOrder": 554,
       "hanzi": "常",
       "pinyin": "cháng",
-      "meaningEs": "a menudo; ordinario; constante",
+      "meaningEs": "a menudo",
       "sourceMeaningEs": "a menudo; ordinario; constante"
     },
     {
@@ -552,7 +552,7 @@
       "sourceOrder": 578,
       "hanzi": "带",
       "pinyin": "dài",
-      "meaningEs": "cinturón; traer; zona; cuidar",
+      "meaningEs": "llevar; traer",
       "sourceMeaningEs": "cinturón; traer; zona; cuidar"
     },
     {
@@ -587,7 +587,7 @@
       "sourceOrder": 583,
       "hanzi": "得",
       "pinyin": "dé",
-      "meaningEs": "obtener; conseguir",
+      "meaningEs": "obtener; sacar (una nota)",
       "sourceMeaningEs": "obtener; conseguir; ganar; lucrar"
     },
     {
@@ -643,7 +643,7 @@
       "sourceOrder": 591,
       "hanzi": "地方",
       "pinyin": "dìfang",
-      "meaningEs": "lugar; espacio; sitio; parte, (fāng: local; regional)",
+      "meaningEs": "lugar; sitio; parte",
       "sourceMeaningEs": "lugar; espacio; sitio; parte, (fāng: local; regional)"
     },
     {
@@ -657,7 +657,7 @@
       "sourceOrder": 593,
       "hanzi": "电",
       "pinyin": "diàn",
-      "meaningEs": "electricidad; relámpago",
+      "meaningEs": "electricidad; batería (carga)",
       "sourceMeaningEs": "electricidad; relámpago"
     },
     {
@@ -741,7 +741,7 @@
       "sourceOrder": 605,
       "hanzi": "短",
       "pinyin": "duǎn",
-      "meaningEs": "corto",
+      "meaningEs": "corto (de largo)",
       "sourceMeaningEs": "corto"
     },
     {
@@ -755,14 +755,14 @@
       "sourceOrder": 607,
       "hanzi": "段",
       "pinyin": "duàn",
-      "meaningEs": "pieza; sección",
+      "meaningEs": "párrafo; tramo; palabra de medida para textos y periodos",
       "sourceMeaningEs": "pieza; sección"
     },
     {
       "sourceOrder": 608,
       "hanzi": "锻炼",
       "pinyin": "duànliàn",
-      "meaningEs": "ejercitar; entrenar; endurecer; templar",
+      "meaningEs": "hacer ejercicio; entrenar",
       "sourceMeaningEs": "ejercitar; entrenar; endurecer; templar"
     },
     {
@@ -776,7 +776,7 @@
       "sourceOrder": 610,
       "hanzi": "饿",
       "pinyin": "è",
-      "meaningEs": "hambriento; hacer pasar hambre",
+      "meaningEs": "tener hambre; hambriento",
       "sourceMeaningEs": "hambriento; hacer pasar hambre"
     },
     {
@@ -804,7 +804,7 @@
       "sourceOrder": 614,
       "hanzi": "发",
       "pinyin": "fā",
-      "meaningEs": "enviar; emitir; ocurrir; desprender",
+      "meaningEs": "enviar; mandar",
       "sourceMeaningEs": "enviar; emitir; ocurrir; desprender"
     },
     {
@@ -825,7 +825,7 @@
       "sourceOrder": 617,
       "hanzi": "发现",
       "pinyin": "fāxiàn",
-      "meaningEs": "descubrir; encontrar",
+      "meaningEs": "descubrir; darse cuenta",
       "sourceMeaningEs": "descubrir; encontrar"
     },
     {
@@ -895,7 +895,7 @@
       "sourceOrder": 627,
       "hanzi": "放学",
       "pinyin": "fàngxué",
-      "meaningEs": "dar salida a los estudiantes al final de la jornada escolar",
+      "meaningEs": "salir de clases",
       "sourceMeaningEs": "dar salida a los estudiantes al final de la jornada escolar"
     },
     {
@@ -909,14 +909,14 @@
       "sourceOrder": 629,
       "hanzi": "风",
       "pinyin": "fēng",
-      "meaningEs": "viento; estilo; costumbre; modo",
+      "meaningEs": "viento",
       "sourceMeaningEs": "viento; estilo; costumbre; modo"
     },
     {
       "sourceOrder": 630,
       "hanzi": "封",
       "pinyin": "fēng",
-      "meaningEs": "sobre; palabra de medida para cartas; sellar",
+      "meaningEs": "palabra de medida para cartas; sellar",
       "sourceMeaningEs": "sobre; palabra de medida para cartas; sellar"
     },
     {
@@ -937,7 +937,7 @@
       "sourceOrder": 633,
       "hanzi": "附近",
       "pinyin": "fùjìn",
-      "meaningEs": "(en las) cercanías; cerca; vecino",
+      "meaningEs": "cerca; alrededores",
       "sourceMeaningEs": "(en las) cercanías; cerca; vecino"
     },
     {
@@ -951,7 +951,7 @@
       "sourceOrder": 635,
       "hanzi": "该",
       "pinyin": "gāi",
-      "meaningEs": "deber; tocarle a uno; el antes mencionado",
+      "meaningEs": "deber; ya es hora de; tocarle a uno",
       "sourceMeaningEs": "deber; tocarle a uno; el antes mencionado"
     },
     {
@@ -993,7 +993,7 @@
       "sourceOrder": 641,
       "hanzi": "刚",
       "pinyin": "gāng",
-      "meaningEs": "recién; apenas; firme",
+      "meaningEs": "recién; acabar de",
       "sourceMeaningEs": "recién; apenas; firme"
     },
     {
@@ -1063,21 +1063,21 @@
       "sourceOrder": 651,
       "hanzi": "刮",
       "pinyin": "guā",
-      "meaningEs": "sopla; raspar; afeitar",
+      "meaningEs": "soplar (el viento); afeitar",
       "sourceMeaningEs": "sopla; raspar; afeitar"
     },
     {
       "sourceOrder": 652,
       "hanzi": "关",
       "pinyin": "guān",
-      "meaningEs": "cerrar; apagar; concernir; relación",
+      "meaningEs": "cerrar; apagar",
       "sourceMeaningEs": "cerrar; apagar; concernir; relación"
     },
     {
       "sourceOrder": 653,
       "hanzi": "关机",
       "pinyin": "guānjī",
-      "meaningEs": "apagar (una máquina o un aparato); terminar el rodaje de una película",
+      "meaningEs": "apagar (un aparato)",
       "sourceMeaningEs": "apagar (una máquina o un aparato); terminar el rodaje de una película"
     },
     {
@@ -1126,7 +1126,7 @@
       "sourceOrder": 660,
       "hanzi": "过去",
       "pinyin": "guòqù",
-      "meaningEs": "(en el) pasado; anterior; previo",
+      "meaningEs": "el pasado; antes",
       "sourceMeaningEs": "(en el) pasado; anterior; previo"
     },
     {
@@ -1140,21 +1140,21 @@
       "sourceOrder": 662,
       "hanzi": "害怕",
       "pinyin": "hàipà",
-      "meaningEs": "con miedo de; temer",
+      "meaningEs": "tener miedo; temer",
       "sourceMeaningEs": "con miedo de; temer"
     },
     {
       "sourceOrder": 663,
       "hanzi": "好多",
       "pinyin": "hǎoduō",
-      "meaningEs": "muchos; bastantes; mucho mejor",
+      "meaningEs": "muchos; bastantes",
       "sourceMeaningEs": "muchos; bastantes; mucho mejor"
     },
     {
       "sourceOrder": 664,
       "hanzi": "好久",
       "pinyin": "hǎojiǔ",
-      "meaningEs": "bastante rato",
+      "meaningEs": "mucho tiempo",
       "sourceMeaningEs": "bastante rato"
     },
     {
@@ -1210,7 +1210,7 @@
       "sourceOrder": 672,
       "hanzi": "后年",
       "pinyin": "hòunián",
-      "meaningEs": "el año siguiente al próximo",
+      "meaningEs": "dentro de dos años",
       "sourceMeaningEs": "el año siguiente al próximo"
     },
     {
@@ -1252,7 +1252,7 @@
       "sourceOrder": 678,
       "hanzi": "还",
       "pinyin": "huán",
-      "meaningEs": "regresar",
+      "meaningEs": "devolver",
       "sourceMeaningEs": "regresar"
     },
     {
@@ -1336,28 +1336,28 @@
       "sourceOrder": 690,
       "hanzi": "极",
       "pinyin": "jí",
-      "meaningEs": "extremadamente; polo; extremo",
+      "meaningEs": "extremadamente; sumamente",
       "sourceMeaningEs": "extremadamente; polo; extremo"
     },
     {
       "sourceOrder": 691,
       "hanzi": "急",
       "pinyin": "jí",
-      "meaningEs": "urgente; ansioso; con prisa; rápido",
+      "meaningEs": "con prisa; urgente; impaciente",
       "sourceMeaningEs": "urgente; ansioso; con prisa; rápido"
     },
     {
       "sourceOrder": 692,
       "hanzi": "记",
       "pinyin": "jì",
-      "meaningEs": "recordar; registrar; memorizar",
+      "meaningEs": "anotar; memorizar; recordar",
       "sourceMeaningEs": "recordar; registrar; memorizar"
     },
     {
       "sourceOrder": 693,
       "hanzi": "季",
       "pinyin": "jì",
-      "meaningEs": "estación; trimestre; el menor",
+      "meaningEs": "estación (del año)",
       "sourceMeaningEs": "estación; trimestre; el menor"
     },
     {
@@ -1371,7 +1371,7 @@
       "sourceOrder": 695,
       "hanzi": "加",
       "pinyin": "jiā",
-      "meaningEs": "añadir; aumentar",
+      "meaningEs": "añadir; sumar",
       "sourceMeaningEs": "añadir; aumentar"
     },
     {
@@ -1406,7 +1406,7 @@
       "sourceOrder": 700,
       "hanzi": "检票",
       "pinyin": "jiǎnpiào",
-      "meaningEs": "revisar un boleto; examinar una papeleta",
+      "meaningEs": "revisar los boletos",
       "sourceMeaningEs": "revisar un boleto; examinar una papeleta"
     },
     {
@@ -1434,7 +1434,7 @@
       "sourceOrder": 704,
       "hanzi": "角",
       "pinyin": "jiǎo",
-      "meaningEs": "cuerno; esquina; décimo de yuan; ángulo",
+      "meaningEs": "jiao (diez centavos de yuan); esquina; cuerno",
       "sourceMeaningEs": "cuerno; esquina; décimo de yuan; ángulo"
     },
     {
@@ -1448,7 +1448,7 @@
       "sourceOrder": 706,
       "hanzi": "接",
       "pinyin": "jiē",
-      "meaningEs": "recibir; recoger; conectar; atrapar",
+      "meaningEs": "recoger (a alguien); contestar (el teléfono); recibir",
       "sourceMeaningEs": "recibir; recoger; conectar; atrapar"
     },
     {
@@ -1462,7 +1462,7 @@
       "sourceOrder": 708,
       "hanzi": "节",
       "pinyin": "jié",
-      "meaningEs": "sección; festival; palabra de medida para horas de clase",
+      "meaningEs": "palabra de medida para clases; festividad",
       "sourceMeaningEs": "sección; festival; palabra de medida para horas de clase"
     },
     {
@@ -1497,28 +1497,28 @@
       "sourceOrder": 713,
       "hanzi": "解决",
       "pinyin": "jiějué",
-      "meaningEs": "zanjar (una disputa); resolver; solucionar",
+      "meaningEs": "resolver; solucionar",
       "sourceMeaningEs": "zanjar (una disputa); resolver; solucionar"
     },
     {
       "sourceOrder": 714,
       "hanzi": "姐妹",
       "pinyin": "jiěmèi",
-      "meaningEs": "hermanas; hermanos; hermana (escuela, ciudad, etc.)",
+      "meaningEs": "hermanas",
       "sourceMeaningEs": "hermanas; hermanos; hermana (escuela, ciudad, etc.)"
     },
     {
       "sourceOrder": 715,
       "hanzi": "借",
       "pinyin": "jiè",
-      "meaningEs": "pedir prestado; prestar; aprovechar",
+      "meaningEs": "pedir prestado; prestar",
       "sourceMeaningEs": "pedir prestado; prestar; aprovechar"
     },
     {
       "sourceOrder": 716,
       "hanzi": "斤",
       "pinyin": "jīn",
-      "meaningEs": "un catty (unos 500 gramos)",
+      "meaningEs": "medio kilo (500 gramos)",
       "sourceMeaningEs": "un catty (unos 500 gramos)"
     },
     {
@@ -1539,7 +1539,7 @@
       "sourceOrder": 719,
       "hanzi": "久",
       "pinyin": "jiǔ",
-      "meaningEs": "largo (tiempo)",
+      "meaningEs": "mucho tiempo",
       "sourceMeaningEs": "largo (tiempo)"
     },
     {
@@ -1560,7 +1560,7 @@
       "sourceOrder": 722,
       "hanzi": "句",
       "pinyin": "jù",
-      "meaningEs": "palabra de medida para oraciones y versos; oración",
+      "meaningEs": "frase; palabra de medida para frases",
       "sourceMeaningEs": "palabra de medida para oraciones y versos; oración"
     },
     {
@@ -1581,7 +1581,7 @@
       "sourceOrder": 725,
       "hanzi": "卡",
       "pinyin": "kǎ",
-      "meaningEs": "tarjeta; caloría",
+      "meaningEs": "tarjeta",
       "sourceMeaningEs": "tarjeta; caloría"
     },
     {
@@ -1609,7 +1609,7 @@
       "sourceOrder": 729,
       "hanzi": "开心",
       "pinyin": "kāixīn",
-      "meaningEs": "pasarlo bien; divertirse mucho; burlarse de alguien",
+      "meaningEs": "contento; feliz",
       "sourceMeaningEs": "pasarlo bien; divertirse mucho; burlarse de alguien"
     },
     {
@@ -1623,14 +1623,14 @@
       "sourceOrder": 731,
       "hanzi": "可",
       "pinyin": "kě",
-      "meaningEs": "puede; -ble",
+      "meaningEs": "pero; muy (da énfasis)",
       "sourceMeaningEs": "puede; -ble"
     },
     {
       "sourceOrder": 732,
       "hanzi": "渴",
       "pinyin": "kě",
-      "meaningEs": "sediento; anhelar",
+      "meaningEs": "tener sed; sediento",
       "sourceMeaningEs": "sediento; anhelar"
     },
     {
@@ -1651,7 +1651,7 @@
       "sourceOrder": 735,
       "hanzi": "刻",
       "pinyin": "kè",
-      "meaningEs": "cuarto (de hora); tallar",
+      "meaningEs": "cuarto (de hora)",
       "sourceMeaningEs": "cuarto (de hora); tallar"
     },
     {
@@ -1840,7 +1840,7 @@
       "sourceOrder": 762,
       "hanzi": "路边",
       "pinyin": "lùbiān",
-      "meaningEs": "bordillo; borde del camino; vera",
+      "meaningEs": "borde de la calle; orilla del camino",
       "sourceMeaningEs": "bordillo; borde del camino; vera"
     },
     {
@@ -1882,14 +1882,14 @@
       "sourceOrder": 768,
       "hanzi": "毛",
       "pinyin": "máo",
-      "meaningEs": "pelo; piel; pluma; diez centavos",
+      "meaningEs": "diez centavos (de yuan); pelo",
       "sourceMeaningEs": "pelo; piel; pluma; diez centavos"
     },
     {
       "sourceOrder": 769,
       "hanzi": "米",
       "pinyin": "mǐ",
-      "meaningEs": "arroz; metro",
+      "meaningEs": "metro",
       "sourceMeaningEs": "arroz; metro"
     },
     {
@@ -1903,7 +1903,7 @@
       "sourceOrder": 771,
       "hanzi": "明白",
       "pinyin": "míngbai",
-      "meaningEs": "claro; obvio; entender; explícito",
+      "meaningEs": "entender; claro",
       "sourceMeaningEs": "claro; obvio; entender; explícito"
     },
     {
@@ -2036,7 +2036,7 @@
       "sourceOrder": 790,
       "hanzi": "怕",
       "pinyin": "pà",
-      "meaningEs": "miedo",
+      "meaningEs": "tener miedo; temer",
       "sourceMeaningEs": "miedo"
     },
     {
@@ -2071,7 +2071,7 @@
       "sourceOrder": 795,
       "hanzi": "平时",
       "pinyin": "píngshí",
-      "meaningEs": "de ordinario; en tiempos normales; en tiempos de paz",
+      "meaningEs": "normalmente; de costumbre",
       "sourceMeaningEs": "de ordinario; en tiempos normales; en tiempos de paz"
     },
     {
@@ -2113,14 +2113,14 @@
       "sourceOrder": 801,
       "hanzi": "起",
       "pinyin": "qǐ",
-      "meaningEs": "alzarse; empezar",
+      "meaningEs": "levantarse; empezar",
       "sourceMeaningEs": "alzarse; empezar"
     },
     {
       "sourceOrder": 802,
       "hanzi": "起飞",
       "pinyin": "qǐfēi",
-      "meaningEs": "despegue (de un avión); decolaje",
+      "meaningEs": "despegar (un avión)",
       "sourceMeaningEs": "despegue (de un avión); decolaje"
     },
     {
@@ -2169,7 +2169,7 @@
       "sourceOrder": 809,
       "hanzi": "请客",
       "pinyin": "qǐngkè",
-      "meaningEs": "dar una cena; agasajar a los invitados; invitar a cenar",
+      "meaningEs": "invitar (pagar la cuenta)",
       "sourceMeaningEs": "dar una cena; agasajar a los invitados; invitar a cenar"
     },
     {
@@ -2204,7 +2204,7 @@
       "sourceOrder": 814,
       "hanzi": "热情",
       "pinyin": "rèqíng",
-      "meaningEs": "entusiasta; apasionado",
+      "meaningEs": "amable; cálido; entusiasta",
       "sourceMeaningEs": "entusiasta; apasionado"
     },
     {
@@ -2274,7 +2274,7 @@
       "sourceOrder": 824,
       "hanzi": "上衣",
       "pinyin": "shàngyī",
-      "meaningEs": "chaqueta; prenda exterior superior",
+      "meaningEs": "prenda de arriba; camisa; chaqueta",
       "sourceMeaningEs": "chaqueta; prenda exterior superior"
     },
     {
@@ -2302,7 +2302,7 @@
       "sourceOrder": 828,
       "hanzi": "声",
       "pinyin": "shēng",
-      "meaningEs": "voz; sonido; reputación; palabra de medida para sonidos",
+      "meaningEs": "sonido; voz; palabra de medida para sonidos",
       "sourceMeaningEs": "voz; sonido; reputación; palabra de medida para sonidos"
     },
     {
@@ -2330,7 +2330,7 @@
       "sourceOrder": 832,
       "hanzi": "市",
       "pinyin": "shì",
-      "meaningEs": "mercado; ciudad",
+      "meaningEs": "ciudad; mercado",
       "sourceMeaningEs": "mercado; ciudad"
     },
     {
@@ -2344,7 +2344,7 @@
       "sourceOrder": 834,
       "hanzi": "室",
       "pinyin": "shì",
-      "meaningEs": "una habitación",
+      "meaningEs": "sala; cuarto (como en 教室 y 办公室)",
       "sourceMeaningEs": "una habitación"
     },
     {
@@ -2400,7 +2400,7 @@
       "sourceOrder": 842,
       "hanzi": "树",
       "pinyin": "shù",
-      "meaningEs": "árbol; establecer",
+      "meaningEs": "árbol",
       "sourceMeaningEs": "árbol; establecer"
     },
     {
@@ -2414,14 +2414,14 @@
       "sourceOrder": 844,
       "hanzi": "刷",
       "pinyin": "shuā",
-      "meaningEs": "pincel; fregar; pasar; desplazarse",
+      "meaningEs": "cepillar; pasar (una tarjeta)",
       "sourceMeaningEs": "pincel; fregar; pasar; desplazarse"
     },
     {
       "sourceOrder": 845,
       "hanzi": "双",
       "pinyin": "shuāng",
-      "meaningEs": "palabra de medida para pares; doble; ambos",
+      "meaningEs": "par; palabra de medida para pares",
       "sourceMeaningEs": "palabra de medida para pares; doble; ambos"
     },
     {
@@ -2463,7 +2463,7 @@
       "sourceOrder": 851,
       "hanzi": "特别",
       "pinyin": "tèbié",
-      "meaningEs": "especial; particular",
+      "meaningEs": "especialmente; muy; especial",
       "sourceMeaningEs": "especial; particular"
     },
     {
@@ -2505,14 +2505,14 @@
       "sourceOrder": 857,
       "hanzi": "听说",
       "pinyin": "tīngshuō",
-      "meaningEs": "oír (algo dicho); se oye (que); rumores; escuchar y hablar",
+      "meaningEs": "oír decir; se dice que",
       "sourceMeaningEs": "oír (algo dicho); se oye (que); rumores; escuchar y hablar"
     },
     {
       "sourceOrder": 858,
       "hanzi": "挺",
       "pinyin": "tǐng",
-      "meaningEs": "bastante; enderezarse",
+      "meaningEs": "bastante",
       "sourceMeaningEs": "bastante; enderezarse"
     },
     {
@@ -2561,7 +2561,7 @@
       "sourceOrder": 865,
       "hanzi": "外地",
       "pinyin": "wàidì",
-      "meaningEs": "partes del país distintas de la propia",
+      "meaningEs": "otra ciudad; otra región",
       "sourceMeaningEs": "partes del país distintas de la propia"
     },
     {
@@ -2596,7 +2596,7 @@
       "sourceOrder": 870,
       "hanzi": "晚点",
       "pinyin": "wǎndiǎn",
-      "meaningEs": "(de trenes, etc.) con retraso; demorado; fuera de horario; cena ligera",
+      "meaningEs": "con retraso (tren, avión); más tarde",
       "sourceMeaningEs": "(de trenes, etc.) con retraso; demorado; fuera de horario; cena ligera"
     },
     {
@@ -2638,14 +2638,14 @@
       "sourceOrder": 876,
       "hanzi": "为了",
       "pinyin": "wèile",
-      "meaningEs": "con el fin de; por el bien de; con el propósito de",
+      "meaningEs": "para; con el fin de",
       "sourceMeaningEs": "con el fin de; por el bien de; con el propósito de"
     },
     {
       "sourceOrder": 877,
       "hanzi": "卫生间",
       "pinyin": "wèishēngjiān",
-      "meaningEs": "baño; servicio; retrete (WC)",
+      "meaningEs": "baño",
       "sourceMeaningEs": "baño; servicio; retrete (WC)"
     },
     {
@@ -2659,7 +2659,7 @@
       "sourceOrder": 879,
       "hanzi": "屋子",
       "pinyin": "wūzi",
-      "meaningEs": "casa; habitación",
+      "meaningEs": "habitación; cuarto",
       "sourceMeaningEs": "casa; habitación"
     },
     {
@@ -2701,7 +2701,7 @@
       "sourceOrder": 885,
       "hanzi": "习惯",
       "pinyin": "xíguàn",
-      "meaningEs": "hábito; estar acostumbrado a; práctica habitual",
+      "meaningEs": "costumbre; acostumbrarse",
       "sourceMeaningEs": "hábito; estar acostumbrado a; práctica habitual"
     },
     {
@@ -2757,7 +2757,7 @@
       "sourceOrder": 893,
       "hanzi": "箱子",
       "pinyin": "xiāngzi",
-      "meaningEs": "maleta; baúl; caja; estuche; arcón",
+      "meaningEs": "caja; maleta",
       "sourceMeaningEs": "maleta; baúl; caja; estuche; arcón"
     },
     {
@@ -2771,7 +2771,7 @@
       "sourceOrder": 895,
       "hanzi": "像",
       "pinyin": "xiàng",
-      "meaningEs": "igual; parecerse; como; imagen",
+      "meaningEs": "parecerse a; como",
       "sourceMeaningEs": "igual; parecerse; como; imagen"
     },
     {
@@ -2785,7 +2785,7 @@
       "sourceOrder": 897,
       "hanzi": "小区",
       "pinyin": "xiǎoqū",
-      "meaningEs": "conjunto residencial; comunidad; barrio; (telecomunicaciones) celda",
+      "meaningEs": "conjunto residencial; barrio",
       "sourceMeaningEs": "conjunto residencial; comunidad; barrio; (telecomunicaciones) celda"
     },
     {
@@ -2820,7 +2820,7 @@
       "sourceOrder": 902,
       "hanzi": "心里",
       "pinyin": "xīnlǐ",
-      "meaningEs": "pecho; corazón; mente",
+      "meaningEs": "en el corazón; por dentro",
       "sourceMeaningEs": "pecho; corazón; mente"
     },
     {
@@ -2862,7 +2862,7 @@
       "sourceOrder": 908,
       "hanzi": "行",
       "pinyin": "xíng",
-      "meaningEs": "ir; de acuerdo; capaz",
+      "meaningEs": "está bien; de acuerdo; capaz",
       "sourceMeaningEs": "ir; de acuerdo; capaz"
     },
     {
@@ -2876,7 +2876,7 @@
       "sourceOrder": 910,
       "hanzi": "兴趣",
       "pinyin": "xìngqù",
-      "meaningEs": "interés; afición",
+      "meaningEs": "interés; pasatiempo",
       "sourceMeaningEs": "interés (deseo de saber sobre algo); interés (aquello en lo que uno se interesa); pasatiempo"
     },
     {
@@ -2939,14 +2939,14 @@
       "sourceOrder": 919,
       "hanzi": "养",
       "pinyin": "yǎng",
-      "meaningEs": "criar; tener; cultivar; recuperarse",
+      "meaningEs": "criar; tener (mascotas); cultivar",
       "sourceMeaningEs": "criar; tener; cultivar; recuperarse"
     },
     {
       "sourceOrder": 920,
       "hanzi": "要求",
       "pinyin": "yāoqiú",
-      "meaningEs": "exigencia; petición",
+      "meaningEs": "pedir; exigir; exigencia",
       "sourceMeaningEs": "exigencia; petición"
     },
     {
@@ -3002,7 +3002,7 @@
       "sourceOrder": 928,
       "hanzi": "以上",
       "pinyin": "yǐshàng",
-      "meaningEs": "esa cantidad o nivel y superiores; lo anterior",
+      "meaningEs": "o más; por encima de; lo anterior",
       "sourceMeaningEs": "ese nivel o superior; esa cantidad o más; lo antes mencionado; (usado para indicar que uno ha terminado sus…"
     },
     {
@@ -3016,35 +3016,35 @@
       "sourceOrder": 930,
       "hanzi": "以为",
       "pinyin": "yǐwéi",
-      "meaningEs": "creer (equivocadamente); considerar (que); creer",
+      "meaningEs": "creer (por error); pensar que",
       "sourceMeaningEs": "creer (equivocadamente); considerar (que); creer"
     },
     {
       "sourceOrder": 931,
       "hanzi": "以下",
       "pinyin": "yǐxià",
-      "meaningEs": "ese nivel o inferior; esa cantidad o menos; lo siguiente",
+      "meaningEs": "o menos; por debajo de; lo siguiente",
       "sourceMeaningEs": "ese nivel o inferior; esa cantidad o menos; lo siguiente"
     },
     {
       "sourceOrder": 932,
       "hanzi": "一般",
       "pinyin": "yìbān",
-      "meaningEs": "general; ordinario; común; igual",
+      "meaningEs": "normalmente; común; regular",
       "sourceMeaningEs": "general; ordinario; común; igual"
     },
     {
       "sourceOrder": 933,
       "hanzi": "一边",
       "pinyin": "yìbiān",
-      "meaningEs": "un lado; por una parte; a la vez",
+      "meaningEs": "mientras (一边…一边…); un lado",
       "sourceMeaningEs": "un lado; por una parte; a la vez"
     },
     {
       "sourceOrder": 934,
       "hanzi": "一直",
       "pinyin": "yìzhí",
-      "meaningEs": "siempre; desde siempre; recto (en línea recta)",
+      "meaningEs": "todo el tiempo; sin parar; derecho (en línea recta)",
       "sourceMeaningEs": "siempre; desde siempre; recto (en línea recta)"
     },
     {
@@ -3100,14 +3100,14 @@
       "sourceOrder": 942,
       "hanzi": "邮件",
       "pinyin": "yóujiàn",
-      "meaningEs": "correo; correo postal; correo electrónico",
+      "meaningEs": "correo electrónico; correo",
       "sourceMeaningEs": "correo; correo postal; correo electrónico"
     },
     {
       "sourceOrder": 943,
       "hanzi": "游客",
       "pinyin": "yóukè",
-      "meaningEs": "viajero; turista; (videojuegos en línea) jugador invitado",
+      "meaningEs": "turista",
       "sourceMeaningEs": "viajero; turista; (videojuegos en línea) jugador invitado"
     },
     {
@@ -3121,7 +3121,7 @@
       "sourceOrder": 945,
       "hanzi": "邮箱",
       "pinyin": "yóuxiāng",
-      "meaningEs": "buzón; apartado postal; correo electrónico; bandeja de entrada",
+      "meaningEs": "correo electrónico (la dirección); buzón",
       "sourceMeaningEs": "buzón; apartado postal; correo electrónico; bandeja de entrada"
     },
     {
@@ -3149,7 +3149,7 @@
       "sourceOrder": 949,
       "hanzi": "又",
       "pinyin": "yòu",
-      "meaningEs": "otra vez; tanto... como...; y sin embargo",
+      "meaningEs": "otra vez; además (又…又…)",
       "sourceMeaningEs": "otra vez; tanto... como...; y sin embargo"
     },
     {
@@ -3163,7 +3163,7 @@
       "sourceOrder": 951,
       "hanzi": "语言",
       "pinyin": "yǔyán",
-      "meaningEs": "lengua",
+      "meaningEs": "idioma; lengua",
       "sourceMeaningEs": "lengua"
     },
     {
@@ -3177,7 +3177,7 @@
       "sourceOrder": 953,
       "hanzi": "遇到",
       "pinyin": "yùdào",
-      "meaningEs": "topar con; darse de frente con; encontrarse con; toparse",
+      "meaningEs": "encontrarse con; toparse con",
       "sourceMeaningEs": "topar con; darse de frente con; encontrarse con; toparse"
     },
     {
@@ -3205,7 +3205,7 @@
       "sourceOrder": 957,
       "hanzi": "愿意",
       "pinyin": "yuànyì",
-      "meaningEs": "estar dispuesto; querer; estar listo",
+      "meaningEs": "estar dispuesto a; querer",
       "sourceMeaningEs": "estar dispuesto; querer; estar listo"
     },
     {
@@ -3254,7 +3254,7 @@
       "sourceOrder": 964,
       "hanzi": "怎么办",
       "pinyin": "zěnme bàn",
-      "meaningEs": "qué se puede hacer",
+      "meaningEs": "¿qué hacer?; ¿y ahora qué?",
       "sourceMeaningEs": "qué se puede hacer"
     },
     {
@@ -3268,7 +3268,7 @@
       "sourceOrder": 966,
       "hanzi": "站",
       "pinyin": "zhàn",
-      "meaningEs": "estar de pie; detenerse; parar",
+      "meaningEs": "estar de pie; pararse",
       "sourceMeaningEs": "estar de pie; detenerse; parar"
     },
     {
@@ -3296,7 +3296,7 @@
       "sourceOrder": 970,
       "hanzi": "照",
       "pinyin": "zhào",
-      "meaningEs": "brillar; según; foto",
+      "meaningEs": "tomar (una foto); alumbrar",
       "sourceMeaningEs": "brillar; según; foto"
     },
     {
@@ -3373,7 +3373,7 @@
       "sourceOrder": 981,
       "hanzi": "中",
       "pinyin": "zhōng",
-      "meaningEs": "central; medio; China; en medio de",
+      "meaningEs": "entre; en medio de; dentro de",
       "sourceMeaningEs": "central; medio; China; en medio de"
     },
     {
@@ -3450,14 +3450,14 @@
       "sourceOrder": 992,
       "hanzi": "子",
       "pinyin": "zi",
-      "meaningEs": "niño; sufijo nominal; semilla; cosa pequeña",
+      "meaningEs": "sufijo de sustantivos (桌子, 鞋子)",
       "sourceMeaningEs": "niño; sufijo nominal; semilla; cosa pequeña"
     },
     {
       "sourceOrder": 993,
       "hanzi": "总",
       "pinyin": "zǒng",
-      "meaningEs": "siempre; global",
+      "meaningEs": "siempre",
       "sourceMeaningEs": "siempre; global"
     },
     {
@@ -3478,7 +3478,7 @@
       "sourceOrder": 996,
       "hanzi": "最好",
       "pinyin": "zuìhǎo",
-      "meaningEs": "lo mejor; más vale...; lo mejor sería",
+      "meaningEs": "lo mejor es; más vale",
       "sourceMeaningEs": "lo mejor; más vale...; lo mejor sería"
     },
     {
@@ -3492,7 +3492,7 @@
       "sourceOrder": 998,
       "hanzi": "最近",
       "pinyin": "zuìjìn",
-      "meaningEs": "recientemente; últimamente; pronto; en el futuro próximo",
+      "meaningEs": "últimamente; hace poco",
       "sourceMeaningEs": "recientemente; últimamente; pronto; en el futuro próximo"
     },
     {

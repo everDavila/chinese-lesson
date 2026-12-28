@@ -2882,3 +2882,25 @@ Capturas: antes `bitacora-capturas/2026-12-27/01…06-gramatica-ia-{estructura,s
 - **Visto, ya estaba en `master`, sin arreglar:** si al volver la memoria ya venció, la página repite precargas del inicio hasta que llega (de 4 a 60 pedidos en menos de un segundo; luego para). Antes podía pasar a partir de los 5 minutos y ahora, a partir de los 60. Causa sin investigar.
 - **Sin probar:** Vercel, celular real y Safari. El paso del tiempo se simuló adelantando el reloj del navegador.
 - Capturas: no aplica, sin cambio visual.
+
+## 2026-12-27 — Correcciones de HSK 2 y 3 (cargadas en `hanzi-dev`)
+
+- **Por qué.** Al agrupar HSK 2 y 3 en tandas salieron significados y frases que no enseñaban la palabra (卡 «tarjeta» con «¿Se llama Carmen?», 包 «bolsa» con 面包). Se leyeron las 700 palabras y sus 2115 frases; Ever vio la tabla de antes y después y dio el GO para `hanzi-dev`.
+- **Qué cambia.** 170 significados, 148 frases reemplazadas, 8 quitadas sin reemplazo y 51 traducciones (55 filas, porque cuatro se repiten en otra palabra). Ninguna palabra queda con menos de tres frases. Lista: `contenido/borradores/correcciones-hsk2-3.json`.
+- **Ajustes de forma sobre lo aprobado.** «Nunca he montado a caballo» pasa a «Nunca monté a caballo» (sin perfecto compuesto) y seis pinyin pegados se separan.
+- **«Ordenar».** Diez frases nuevas admiten otro orden válido: añadidas a `contenido/ordenar-ajustes.json`, sin revisión nativa.
+- **Cómo.** `scripts/corregir-hsk2-3.mjs`: solo toca filas sin revisar que sigan con el valor viejo y, si algo no cuadra, no escribe nada. Conserva los UUID. Respaldo previo: `backups/supabase-dev-2026-12-28T0036.json`.
+- **Audios.** 148 frases nuevas con la voz Xiaoxiao en `hanzi-dev`, a velocidad normal. Esa base no tiene versión lenta; producción sí, y allí hay que generar las dos (`--lento`).
+- **Probado.** Archivos y base iguales (la sincronización no encuentra diferencias y repetir el guion no cambia nada); nivel, español y auditoría de ejemplos; `tsc`; `eslint` de los guiones; 389 unitarias. Ficha de seis palabras a 390 px, claro y oscuro, con alumno temporal borrado (`tests/scripts/correcciones-hsk2-3.mjs`).
+- **Pendiente.** Producción, con respaldo, audios y GO aparte. Revisión nativa de las frases nuevas. 请回来 sigue mal traducida en HSK 1 («Da la vuelta, por favor»), que no entraba en esta revisión. 包 se muestra como «verbo» aunque su primer significado es «bolsa».
+- **Sin probar:** celular real y Safari.
+- Capturas: `bitacora-capturas/2026-12-27/correcciones-hsk-{ka,bao}-390{,-oscuro}-despues.png`. Sin captura del antes: la base ya estaba cambiada; el antes está en la tabla de la propuesta.
+
+## 2026-12-27 — Correcciones de HSK 2 y 3 en producción
+
+- **Cargadas** con GO de Ever y respaldo previo (`backups/supabase-2026-12-28T0050.json`): lo de la entrada anterior más dos extras aprobados, 请回来 en HSK 1 («Vuelve, por favor») y 包 como sustantivo. Los extras pasaron antes por `hanzi-dev`.
+- **Audios.** 148 normales y 148 lentos, generados antes de cambiar las frases para que ninguna quedara sin voz. Todos se descargan; nadie los escuchó.
+- **Comprobado.** 383 filas aplicadas; repetir el guion no cambia nada y la sincronización de HSK 1, 2 y 3 no encuentra diferencias. Ningún alumno tenía guardada una frase cambiada. Las páginas públicas responden.
+- **Ojo.** Los archivos corregidos están solo en la rama: sincronizar producción desde `master` antes de integrarla desharía las correcciones. Los órdenes extra de «Ordenar» son código y llegan con el despliegue.
+- **Sin probar:** las fichas en producción con una cuenta. **Pendiente:** revisión nativa de las frases nuevas.
+- Capturas: valen las de la entrada anterior (misma pantalla en desarrollo; 包 aún decía «verbo»).
