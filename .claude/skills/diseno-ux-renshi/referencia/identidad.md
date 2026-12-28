@@ -27,12 +27,14 @@ concreta, sin eslóganes.
   acordada con Ever.
 - **Capítulo de lectura:** hanzi enorme junto al título y las curvas de tono como ilustración. La tipografía hace de imagen.
 - **La radio de Xiaomo:** arte propio, con luz y escena.
+- **«Elegir» como hoja de cuaderno** (prototipo aprobado, `design/practicar/elegir/prototipo.html`): la palabra en su
+  casilla, las respuestas en una sola cuadrícula, y el fallo enseña la palabra que elegiste.
 
 Se parecen poco entre sí y todas son Renshi. Eso es consistencia sin uniformidad.
 
 ## Pantallas flojas: qué evitar
 
-- **Elegir:** un hanzi de unos 60 px dentro de una caja ancha, opciones del mismo peso y media pantalla vacía. Cumple las
+- **Elegir (versión en producción):** un hanzi de unos 60 px dentro de una caja ancha, opciones del mismo peso y media pantalla vacía. Cumple las
   reglas y no tiene idea.
 - **Inicio:** la cifra de pendientes sale tres veces en la misma tarjeta (número, «5 tarjetas.», botón).
 - **Perfil:** cuatro cifras iguales en una cuadrícula, dentro de otra tarjeta, con dos notas al pie que las explican.
@@ -46,13 +48,15 @@ Son diagnósticos para calibrar el ojo, no encargos: no se rediseñan sin que Ev
   crema con serif es «sello de IA», aquí es decisión.
 - Colores y tipografías, solo de los tokens. Hanzi en Noto Serif SC; la letra de pincel se probó y se descartó.
 - Un color, un significado. El color nunca informa solo. «Fallaste» es siempre `rating-1`; `destructive`, solo borrar.
+- **Regla del rojo:** sello solo en la acción principal, una por pantalla, y en la identidad; rojo suave en la palabra
+  clave dentro de una frase. Audio, enlaces, barras de avance y pestaña activa, sin rojo.
 - La respuesta va en el contenido; el panel solo da el resultado y nunca avanza solo. Al responder, la palabra
   aparece en una oración.
 - Si se mide lectura, nada suena antes de responder.
 - Practicar no tiene puntos, vidas ni cronómetro. 10 son 10: lo fallado no vuelve a la tanda.
 - Todo el texto visible en español neutro.
 - De `design/practicar/DIRECCION-VISUAL.md` obligan el color, el feedback, el audio y el cierre. El marco 回纹, el
-  rótulo y el título son la solución de «¿Cómo se lee?»; si aplican a otras prácticas está abierto (abajo).
+  rótulo y el título son solo de «¿Cómo se lee?»: cada ejercicio puede tener su carácter.
 - La mecánica de los juegos sigue `diseno-juegos-renshi`; Xiaomo, `design/xiaomo/`.
 
 ## Abierto: no lo resuelvas por tu cuenta
@@ -62,12 +66,10 @@ derecha y nombra el conflicto en la entrega si tu diseño depende de él:
 
 | Tema | Mientras tanto |
 |---|---|
-| Rojo en la interfaz | Sello: solo la acción principal y la identidad |
 | Ancho del alumno en escritorio | Lo que pida la tarea; justifícalo |
 | Zona táctil | 48 px |
 | Xiaomo al corregir | No aparece |
 | Lo fallado | 10 son 10 |
-| Alcance de la tarjeta de papel | Donde haya un hanzi o pinyin protagonista |
 
 También están sin decidir: la tipografía de los títulos (hoy hay tres) y el color del botón principal en oscuro
 (rojo en Inicio, dorado en el resto). Por defecto, `font-display` y `primary`.
