@@ -72,7 +72,7 @@
 - **«Mis errores» (2026-12-27, en producción):** «Practicar mis errores» en Practicar arma una tanda de hasta 10 preguntas con lo que
   el alumno falla, con el par confundido entre las opciones. Sin probar en celular real ni Safari. Detalle en `BITACORA.md`.
 - **Contenido de gramática de HSK 2 y 3 (2026-12-27, en `master`):** 288 ejercicios por nivel en
-  `contenido/gramatica/`, todos en borrador. La app todavía no los usa. Sin revisión humana, y el temario de HSK 3 está sin cotejar.
+  `contenido/gramatica/`, todos en borrador. La app todavía no los usa. Sin revisión humana, y el temario de HSK 3 se cotejó con el oficial el 2026-12-28 (`contenido/gramatica/cotejo-oficial.md`).
 - **Escritura en clase (en `master` desde 2026-11-18):** en la clase en vivo cada
   alumno escribe en su dispositivo y la profesora ve el resultado; el alumno entra con
   su cuenta o con un apodo. La migración `20261118000000` **figura aplicada en

@@ -3500,3 +3500,11 @@ Capturas: `bitacora-capturas/2026-12-28/reconoce-*.png` (antes: `2026-12-27/cort
 - **Probado sobre las cuatro juntas:** `next build`, `tsc`, `eslint`, 527 unitarias, `test:db` (338), validadores de simulacro, diálogos y lecturas, Xiaomo (82; dos se comprueban en desarrollo porque el build local no tiene la analítica de Vercel), visuales (29), los recorridos de las cuatro ramas y, por las piezas que comparten, «Corregir mi chino» y la clase de 15 min. Las cuatro hojas de la profesora se generan; la primera sale idéntica a la de antes.
 - **Sin probar:** celular real y Safari. El chino del simulacro sigue sin revisar.
 - Capturas: las de las ramas; las pantallas no cambiaron al unirlas.
+
+## 2026-12-28 — Cotejo del vocabulario y la gramática con el temario oficial
+
+- **Por qué.** El PDF oficial cambió el 30 de octubre, después de tomar nuestras palabras, y la gramática de HSK 3 estaba armada de memoria.
+- **Vocabulario.** Las 1000 palabras de HSK 1 a 3 no cambiaron, ni en el repo ni en producción. Solo cambió el orden de las filas y su número oficial: no reimportar ni cruzar por número.
+- **Gramática HSK 3.** 21 de 24 puntos están en su nivel; 3 son de HSK 2. Faltan puntos frecuentes, como 只有…才 y 为了. Lista completa en `contenido/gramatica/cotejo-oficial.md`.
+- **Sin tocar:** ejercicios, app y base. Corregir niveles o añadir puntos espera a Ever.
+- **Queda** `scripts/cotejar-vocabulario-oficial.py` para repetirlo si el PDF vuelve a cambiar. Sin capturas: no hay cambio visual.
