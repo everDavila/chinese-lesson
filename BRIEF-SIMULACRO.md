@@ -52,19 +52,20 @@ El documento **no dice** el puntaje mínimo, cuántas veces suena cada audio ni 
 ## Diferencias con el examen, dichas en pantalla
 
 - **Fotos:** no hay. En su lugar, una escena descrita en español. Se pierde práctica de mirar la foto, no de entender el diálogo.
-- **Carácter a mano:** con el trazo de Renshi, que da por bueno el orden de trazos. En el examen por computadora se teclea.
+- **Carácter tecleado** (cambio al programar, 2026-12-28): como en el examen por computadora. El trazo de Renshi daba por bueno el orden de
+  trazos y pedía otra pantalla; queda como idea si Ever prefiere practicar la escritura a mano.
 - **Mitad de preguntas**, en las mismas proporciones.
 
 ## Qué se reutiliza y qué falta
 
 | Pieza | Estado |
 |---|---|
-| Escribir a mano un carácter | Existe |
-| Corregir una frase propia | Existe con **dos** palabras; aquí hay una y una escena: pide otra instrucción y sondeo |
-| Elegir entre opciones y marco de prácticas | Existe, pero corrige al momento: aquí no debe |
-| Reloj por parte, ida y vuelta, cierre | Nuevo |
+| Escribir un carácter | Tecleado, comparado con `answerText` |
+| Corregir una frase propia | Hecho: `correctSentence` acepta una o dos palabras (la instrucción ya lo dice) |
+| Elegir entre opciones y marco de prácticas | Reutilizado, sin corregir al momento |
+| Reloj por parte, ida y vuelta, cierre | Hecho, tomado del mini simulacro (rama `simulacro-hsk3`, `59bee52`); el reloj guarda la hora de cierre |
 | Audio de dos voces | Falta la de hombre (Yunxi, ya probada). Generar pide GO |
-| 35 preguntas | Falta escribirlas. Las 15 de la muestra no se reutilizan: Ever ya las habrá visto |
+| 35 preguntas | Escritas, en borrador. Las 15 de la muestra no se reutilizan: Ever ya las habrá visto |
 
 ## Reglas de las preguntas
 
@@ -88,8 +89,11 @@ El documento **no dice** el puntaje mínimo, cuántas veces suena cada audio ni 
 1. Brief y muestra (hecho).
 2. Escribir las 35 preguntas y una hoja para que las revise quien sepa chino (hecho; falta la revisión): `contenido/simulacro/piloto.json`,
    `scripts/simulacro-validar.mjs` y `contenido/revision/tanda-3.json`.
-3. Programar el piloto en `/lab/simulacro`, con la voz del navegador.
-4. Generar los audios de Azure con dos voces.
+3. Programar el piloto en `/lab/simulacro`, con la voz del navegador (hecho: `src/lib/mock-exam.ts`,
+   `src/components/student/mock-exam.tsx`, `tests/scripts/simulacro.mjs`). El avance se guarda en `localStorage`
+   (`renshi:simulacro:piloto`) y se ofrece «Seguir donde quedé»; el reloj no se detiene.
+4. Generar los audios de Azure con dos voces: `node --env-file=.env.local scripts/generar-audios-azure.mjs --simulacro
+   contenido/simulacro/piloto.json` (15 mp3, Xiaoxiao y Yunxi). Pide GO.
 
 Comprobar al programar: reloj con la pestaña en segundo plano, bloqueo del celular, audio que no arranca, recargar a la mitad,
 tiempo agotado, 360 y 390 px en claro y oscuro, y que nada delate la respuesta antes del final.

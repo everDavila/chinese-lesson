@@ -3266,3 +3266,14 @@ Capturas: antes `bitacora-capturas/2026-12-27/01…06-gramatica-ia-{estructura,s
 - **Probado.** Validador, tipos, eslint sin errores, 472 unitarias y `tests/scripts/hoja-simulacro.mjs` a 360, 390 oscuro y 1000 px. La hoja 1 sale idéntica y la 2 pasa su recorrido.
 - **Sin probar:** celular real y Safari. **Sin revisar** por una persona que sepa bien chino.
 - Capturas: `bitacora-capturas/2026-12-28/hoja-simulacro-{inicio,opciones,replicas,banco,caracteres}-{360,390-oscuro,1000}.png` (hoja nueva, sin «antes»).
+
+### El piloto programado en /lab/simulacro
+
+- **Por qué.** GO de Ever: «35 preguntas, prográmalo tú sobre la rama simulacro» y «júntalas». Se juntaron las 35 preguntas de esta rama con el código ya probado del mini simulacro de 24 (rama `simulacro-hsk3`, `59bee52`, que no se integra).
+- **Lógica.** `src/lib/mock-exam.ts` lee la forma de `piloto.json`: numera cada pregunta por `from`, arma el texto de cada audio («女：…男：…问：…») y puntúa 33 (15 + 15 + 3 caracteres); las dos frases no suman y las revisa DeepSeek. Lejos, cerca o por encima del 60 % con márgenes de 45 y 75 %: con 33 preguntas no se afirma más.
+- **Pantalla.** `mock-exam.tsx` del mini, adaptada: escenas en español en vez de fotos, bancos y réplicas con letras, caracteres tecleados (el brief decía a mano; queda anotado), retomar desde el navegador con el reloj corriendo y resultado con pinyin, traducción y porqué.
+- **Piezas compartidas.** `speakChinese` recibe aparte lo que lee la voz del navegador, para que no diga «女：». `correctSentence` acepta una o dos palabras.
+- **Audio.** `generar-audios-azure.mjs --simulacro` lee `piloto.json`, con el mismo texto y el mismo hash que la app. Sin generar: falta el GO.
+- **Probado.** tsc, eslint, 478 unitarias (6 nuevas), `next build` y `tests/scripts/simulacro.mjs` contra la base de desarrollo: todo bien a 390, reloj agotado en todas las partes a 360 oscuro, fallos mezclados con cierre y regreso a mitad de la lectura a 1366, y el primer audio de verdad (voz del navegador). Sin errores de consola.
+- **Sin probar:** los mp3 de Azure, DeepSeek de verdad (`--ia`), un celular real con la pantalla bloqueada y Safari. **Sin revisar** por una persona que sepa bien chino.
+- Capturas: `bitacora-capturas/2026-12-28/simulacro-{390,1366}-{inicio,escucha-escena,escucha-dialogo,lectura-replicas,lectura-banco,lectura-texto,escritura-caracter,escritura-frase,final,final-entera}.png`, `simulacro-1366-seguir.png` y `simulacro-360-oscuro-{inicio,escucha-escena,escucha-dialogo,lectura-replicas,poco-tiempo,final,final-entera}.png` (pantalla nueva, sin «antes»).
