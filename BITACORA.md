@@ -2907,3 +2907,12 @@ Capturas: antes `bitacora-capturas/2026-12-27/01…06-gramatica-ia-{estructura,s
 - **Probado.** `tsc` y `eslint` limpios; 401 unitarias; `next build`; recorrido de los tres textos a 360, 390 y 1366 px, claro y oscuro, con los audios de producción. En 390 × 664, la pregunta de HSK 3 traducida se pasa 32 px.
 - **Sin probar.** Celular real y Safari.
 - Capturas: `bitacora-capturas/2026-12-27/lee-{hsk2-390-oscuro,hsk3-360,hsk3-390-oscuro,hsk3-1366}-pinyin.png`, `lee-hsk2-390-oscuro-pregunta-pinyin.png` y `lee-*-escuchar-todo.png`; las demás `lee-*` se rehicieron con esta versión.
+
+## 2026-12-27 — «Lee un texto corto»: preguntas en chino por nivel y solo el trozo que responde (rama `lee-textos-audio`)
+
+- **Por qué.** Ever preguntó en qué idioma conviene preguntar y pidió no marcar la oración entera al corregir.
+- **Cambio.** HSK 1 pregunta en español; HSK 2, en chino con opciones en español; HSK 3, todo en chino. El pinyin y el toque valen también en la pregunta. Al corregir se marca en verde solo el trozo que responde. Una pregunta de HSK 3 cambió: usaba 话 suelto, fuera de las listas, y el validador lo dejaba pasar.
+- **Corregido al verlo en pantalla.** Con pinyin, “我” quedaba más alto que el resto de la pregunta.
+- **Probado.** `tsc` y `eslint` limpios; 403 unitarias; `next build`; recorrido de los tres textos a 360, 390 y 1366 px, claro y oscuro. En 390 × 664, la pregunta de HSK 3 traducida se pasa 36 px.
+- **Sin probar.** Celular real y Safari. Los textos y las preguntas siguen sin revisión de una persona que sepa bien chino.
+- Capturas: `bitacora-capturas/2026-12-27/lee-{hsk2-390-oscuro,hsk3-360,hsk3-390-oscuro,hsk3-1366}-pregunta-pinyin.png` y `lee-*-{acierto,fallo}.png`.

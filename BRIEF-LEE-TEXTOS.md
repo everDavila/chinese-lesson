@@ -18,18 +18,20 @@ varias líneas y contestar algo que no siempre está dicho con las mismas palabr
 2. Tocar una palabra muestra su pinyin y significado. Cuenta como ayuda: al final sale «Miraste 3 palabras» con
    la lista. En el piloto todavía no se pueden reforzar.
 3. Tres preguntas de tres opciones, con el texto siempre a la vista. Se comprueban una por una.
-4. Al corregir se resalta la línea donde está la respuesta y se explica por qué.
+4. Al corregir se resalta en verde el trozo que responde, no la oración entera, y se explica por qué.
 5. Al terminar se abre todo: pinyin, traducción y «Escuchar todo», que resalta la oración que suena.
 
-Las preguntas van en español en HSK 1 y 2, y en chino en HSK 3, con la traducción al corregir o al pedirla
-(también cuenta como ayuda).
+Idioma de las preguntas (decidido con Ever el 2026-12-27; es criterio, no un estudio): HSK 1, todo en español; HSK 2, la
+pregunta en chino y las opciones en español, como puente; HSK 3 y 4, todo en chino; HSK 5 y 6, igual, y el pinyin solo
+después de responder. El pinyin y el toque valen también en la pregunta. La traducción sale al corregir o al pedirla, y
+pedirla cuenta como ayuda. En las opciones, tocar es elegir: ahí solo hay pinyin.
 
 ## Reglas de los textos
 
 - Historia mínima con un giro o una consecuencia; nada de listas de datos.
 - 60 a 130 caracteres según el nivel. Solo palabras del nivel o menores.
 - Al menos una pregunta que no se responda buscando la misma palabra en el texto, y opciones falsas que salgan de él.
-- Una sola respuesta posible, señalada con su línea.
+- Una sola respuesta posible, con el trozo exacto que la responde.
 - `node scripts/lecturas-validar.mjs` comprueba nivel, pinyin y preguntas. No comprueba que suene natural.
 
 ## Muestra

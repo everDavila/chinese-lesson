@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import test from "node:test";
 import { validate } from "../../scripts/lecturas-validar.mjs";
-import { addLookup, countRight, helpSummary, lineText, soundsAlone, unbreakable, wordAt, type Reading } from "../../src/lib/reading.ts";
+import { addLookup, countRight, evidenceIn, helpSummary, lineText, soundsAlone, unbreakable, wordAt, type Reading } from "../../src/lib/reading.ts";
 
 const load = () => JSON.parse(readFileSync("contenido/lecturas/muestra.json", "utf8")) as { texts: Reading[] };
 
@@ -50,6 +50,17 @@ test("la oración suena entera y un carácter que suelto se lee distinto no suen
   assert.equal(soundsAlone("猫"), true);
 });
 
+test("se marca solo el trozo que responde, y uno que corta una palabra no pasa el validador", () => {
+  const data = load();
+  const { lines, questions } = data.texts[0];
+  const marked = (i: number) => [...evidenceIn(questions[2], lines, i)].map((k) => lines[i].pieces[k]).join("");
+  assert.equal(marked(4), "女儿很高兴");
+  assert.equal(marked(0), "");
+  for (const t of data.texts) for (const q of t.questions) for (const e of q.evidence) assert.ok(evidenceIn(q, t.lines, e.line - 1).size, e.text);
+  questions[2].evidence[0].text = "儿很高兴";
+  assert.match(validate(data).errors.join("\n"), /corta una palabra/);
+});
+
 test("el resumen cuenta aciertos y dice la ayuda usada", () => {
   const { questions } = load().texts[0];
   assert.equal(countRight(questions, questions.map((q) => q.answer)), 3);
@@ -59,4 +70,15 @@ test("el resumen cuenta aciertos y dice la ayuda usada", () => {
   assert.equal(helpSummary({ ...none, words: 1 }), "Miraste 1 palabra.");
   assert.equal(helpSummary({ ...none, pinyin: true, heard: 1 }), "Leíste con pinyin y escuchaste 1 oración.");
   assert.equal(helpSummary({ words: 3, translated: 2, pinyin: true, heard: 4 }), "Leíste con pinyin, miraste 3 palabras, escuchaste 4 oraciones y tradujiste 2 preguntas.");
+});
+
+test("cada nivel pregunta en su idioma y una pregunta en español en HSK 2 no pasa", () => {
+  const data = load();
+  assert.deepEqual(data.texts.map((t) => t.questions.map((q) => [typeof q.question, typeof q.options[0]].join())), [
+    Array(3).fill("string,string"),
+    Array(3).fill("object,string"),
+    Array(3).fill("object,object"),
+  ]);
+  data.texts[1].questions[0].question = "¿Dónde está?";
+  assert.match(validate(data).errors.join("\n"), /idioma de su nivel/);
 });

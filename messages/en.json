@@ -932,7 +932,8 @@
         "summary": "A story of a few lines, without pinyin or translation, and three questions. Tap a word if you do not know it; at the end you see how many you looked up.",
         "history": {
           "start": "First pilot: one text each for HSK 1, 2 and 3, still drafts. After you answer, the line that held the answer is highlighted. No audio. Saves nothing.",
-          "ayudas": "A button shows pinyin above every word, and each sentence has Xiaoxiao audio; at the end you can hear the whole text. Whatever you use before answering counts as help."
+          "ayudas": "A button shows pinyin above every word, and each sentence has Xiaoxiao audio; at the end you can hear the whole text. Whatever you use before answering counts as help.",
+          "preguntas": "Questions are in Chinese from HSK 2 (with options in Spanish), and everything is in Chinese in HSK 3; pinyin and tapping also work on the question. After you answer, only the words that hold the answer are highlighted."
         }
       },
       "di-la-palabra": {

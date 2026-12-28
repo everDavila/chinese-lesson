@@ -8,6 +8,7 @@ import { chromium } from "@playwright/test";
 const port = process.argv[2] ?? "3079";
 const out = process.argv[3] ?? "d:/reposGIT/chinese-lesson/bitacora-capturas/2026-12-27";
 const { texts } = JSON.parse(readFileSync("contenido/lecturas/muestra.json", "utf8"));
+const say = (x) => (typeof x === "string" ? x : x.pieces.join(""));
 let failed = false;
 const check = (ok, text) => { if (!ok) { failed = true; console.log("FALLA:", text); } };
 const browser = await chromium.launch();
@@ -69,15 +70,30 @@ async function run(level, width, height, scheme) {
   await page.getByRole("button", { name: "Ir a las preguntas" }).click();
   if (level > 1) {
     await page.getByRole("button", { name: "Ocultar pinyin" }).waitFor();
-    if (level === 2) await shot("pregunta-pinyin");
+    await page.waitForTimeout(300);
+    await shot("pregunta-pinyin");
+    await fits("pregunta con pinyin");
+    // Con pinyin, todas las palabras de un renglón se apoyan a la misma altura, también las que van entre comillas.
+    const bottoms = await page.locator("main h2 button").evaluateAll((bs) => bs.map((b) => Math.round(b.getBoundingClientRect().bottom)));
+    check(bottoms.every((y) => Math.abs(y - bottoms[0]) <= 1 || Math.abs(y - bottoms[0]) > 20), `${tag}: la pregunta con pinyin queda despareja (${bottoms})`);
+    check((await page.locator("main h2 [lang='zh-Latn']").count()) > 0, `${tag}: la pregunta no muestra pinyin`);
     await page.getByRole("button", { name: "Ocultar pinyin" }).click();
   }
 
   for (const [i, q] of t.questions.entries()) {
-    await page.getByRole("heading", { name: q.question }).waitFor();
-    if (q.questionEs && i === 0) {
+    const zh = typeof q.question !== "string";
+    const heading = page.locator("main h2");
+    await heading.waitFor();
+    check((await heading.innerText()).replace(/\s/g, "") === say(q.question).replace(/\s/g, ""), `${tag} ${i + 1}: la pregunta no es la que toca`);
+    // La pregunta en chino se toca como el texto.
+    if (zh && i === 1) {
+      const k = q.question.glosses.findIndex(Boolean);
+      await heading.locator("button").first().click();
+      check((await page.locator("[role=status]").first().innerText()).includes(q.question.glosses[k]), `${tag}: tocar la pregunta no da el significado`);
+    }
+    if (zh && i === 0) {
       await page.getByRole("button", { name: "Traducir la pregunta" }).click();
-      await page.getByText(q.questionEs).waitFor();
+      await page.getByText(q.question.es).waitFor();
     }
     if (i === 0) await shot("pregunta");
     // Se falla la segunda; las otras se aciertan.
@@ -85,15 +101,18 @@ async function run(level, width, height, scheme) {
     const options = page.locator("main ul button");
     const last = await options.last().boundingBox();
     // Sin desplazar nada, la última opción cabe (con la pregunta traducida ocupa más).
-    if (!(q.questionEs && i === 0)) check(last.y + last.height <= height, `${tag} ${i + 1}: la última opción termina en ${Math.round(last.y + last.height)} de ${height}`);
+    if (!(zh && i === 0)) check(last.y + last.height <= height, `${tag} ${i + 1}: la última opción termina en ${Math.round(last.y + last.height)} de ${height}`);
     else console.log(`  ${tag}: traducida, termina en ${Math.round(last.y + last.height)} de ${height}`);
     await options.nth(pick).click();
     await page.getByText(i === 1 ? "No era esa" : "¡Bien!", { exact: true }).waitFor();
     const marks = page.locator("[data-answer]");
-    check((await marks.count()) === q.lines.length, `${tag} ${i + 1}: líneas resaltadas`);
+    check((await marks.count()) === q.evidence.length, `${tag} ${i + 1}: líneas con respuesta`);
+    const green = (await page.locator("[data-mark]").allInnerTexts()).join("");
+    check(green === q.evidence.map((e) => e.text).join(""), `${tag} ${i + 1}: se resalta «${green}»`);
     const seen = await marks.first().evaluate((el) => { const box = el.parentElement.getBoundingClientRect(), r = el.getBoundingClientRect(); return r.top >= box.top - 1 && r.top < box.bottom - 20; });
     check(seen, `${tag} ${i + 1}: la línea de la respuesta queda fuera del recuadro`);
-    if (i === 1) check((await page.locator("[role=status]").last().innerText()).includes(`Era: ${q.options[q.answer]}`), `${tag}: al fallar no dice cuál era`);
+    if (i === 1) check((await page.locator("[role=status]").last().innerText()).includes(`Era: ${say(q.options[q.answer])}`), `${tag}: al fallar no dice cuál era`);
+    await page.waitForTimeout(300); // la transición de las opciones
     if (i < 2) await shot(i === 1 ? "fallo" : "acierto");
     await fits(`pregunta ${i + 1}`);
     await page.getByRole("button", { name: /^(Siguiente|Terminar)$/ }).click();
@@ -101,7 +120,7 @@ async function run(level, width, height, scheme) {
   await page.getByRole("heading", { name: "¡Texto terminado!" }).waitFor();
   const end = await page.locator("main").first().innerText();
   check(end.includes("2 de 3 preguntas bien"), `${tag}: cuenta de aciertos`);
-  check(end.includes(["Miraste 2 palabras.", "Leíste con pinyin, miraste 2 palabras y escuchaste 1 oración.", "Leíste con pinyin, miraste 2 palabras, escuchaste 1 oración y tradujiste 1 pregunta."][level - 1]), `${tag}: ayuda contada`);
+  check(end.includes(["Miraste 2 palabras.", "Leíste con pinyin, miraste 3 palabras, escuchaste 1 oración y tradujiste 1 pregunta.", "Leíste con pinyin, miraste 3 palabras, escuchaste 1 oración y tradujiste 1 pregunta."][level - 1]), `${tag}: ayuda contada`);
   for (const l of t.lines) check(end.includes(l.es), `${tag}: falta la traducción al final`);
   await shot("final", { fullPage: true });
   await fits("final");

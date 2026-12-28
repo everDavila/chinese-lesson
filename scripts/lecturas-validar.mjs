@@ -15,6 +15,7 @@ const EXTRA = new Map([
   ["八百", { level: 1, pinyin: "bābǎi" }],
   ["第一", { level: 1, pinyin: "dìyī" }],
   ["找不到", { level: 1, pinyin: "zhǎobudào" }],
+  ["找到", { level: 1, pinyin: "zhǎodào" }],
   ["是不是", { level: 1, pinyin: "shìbushì" }],
   ["忘事", { level: 2, pinyin: "wàngshì" }],
   ["这时", { level: 2, pinyin: "zhèshí" }],
@@ -30,17 +31,12 @@ for (const level of [1, 2, 3]) {
   }
 }
 
-/** Nivel mínimo con que se puede partir un trozo en palabras de la lista; Infinity si no se puede. */
-function levelOf(run) {
-  const best = [0, ...Array(run.length).fill(Infinity)];
-  for (let i = 1; i <= run.length; i++) {
-    for (let j = 0; j < i; j++) {
-      const piece = run.slice(j, i);
-      const lvl = (words.get(piece) ?? EXTRA.get(piece))?.level ?? Infinity;
-      best[i] = Math.min(best[i], Math.max(best[j], lvl));
-    }
+/** Las piezas seguidas de una oración que forman `text`; vacío si no está o corta una palabra. Igual que en src/lib/reading.ts. */
+function piecesOf(line, text) {
+  for (let from = 0; from < line.pieces.length; from++) {
+    for (let to = from; to < line.pieces.length; to++) if (line.pieces.slice(from, to + 1).join("") === text) return line.pieces.slice(from, to + 1);
   }
-  return best[run.length];
+  return [];
 }
 
 /** Devuelve { errors, warnings, summary } de un archivo de textos ya leído. */
@@ -55,35 +51,43 @@ export function validate(data) {
     seen.add(t.id);
     let chars = 0;
     const own = new Set();
-    t.lines.forEach((l, i) => {
-      const at = `línea ${i + 1}`;
+    // Una oración del texto, una pregunta o una opción en chino: cada palabra con su pinyin y su significado ahí.
+    const checkLine = (l, at, inText) => {
       if (l.pieces.length !== l.pinyin.length || l.pieces.length !== l.glosses.length) err(at, "pieces, pinyin y glosses de distinto largo");
       if (!l.es) err(at, "falta la traducción");
       l.pieces.forEach((p, k) => {
         const pinyin = l.pinyin[k];
         if (!HAN.test(p)) return (pinyin || l.glosses[k]) && err(at, `signo con pinyin o significado: ${p}`);
-        chars += p.length;
         if (!l.glosses[k]) err(at, `${p} sin significado`);
         const w = words.get(p) ?? (EXTRA.has(p) && { level: EXTRA.get(p).level, pinyin: [EXTRA.get(p).pinyin] });
         if (!w) return err(at, `${p} no está en HSK 1-3`);
         if (w.level > t.level) err(at, `${p} es de HSK ${w.level}`);
-        if (w.level === t.level) own.add(p);
+        if (inText) {
+          chars += p.length;
+          if (w.level === t.level) own.add(p);
+        }
         if (!pinyin) return err(at, `${p} sin pinyin`);
         if (w.pinyin.some((x) => marks(x) === marks(pinyin))) return;
         // Mismas letras y otro tono: cambio de tono (不 bú) o tono neutro. Se avisa para mirarlo a mano.
         if (w.pinyin.some((x) => plain(x) === plain(pinyin))) warnings.push(`${t.id} ${at}: ${p} ${pinyin}, en la lista ${w.pinyin.join(" / ")}`);
         else err(at, `${p}: pinyin ${pinyin}, en la lista ${w.pinyin.join(" / ")}`);
       });
-    });
+    };
+    t.lines.forEach((l, i) => checkLine(l, `línea ${i + 1}`, true));
     t.questions.forEach((q, i) => {
       const at = `pregunta ${i + 1}`;
-      if (q.options.length !== 3 || new Set(q.options).size !== 3) err(at, "deben ser tres opciones distintas");
+      const text = (x) => (typeof x === "string" ? x : x.pieces.join(""));
+      if (q.options.length !== 3 || new Set(q.options.map(text)).size !== 3) err(at, "deben ser tres opciones distintas");
       if (!q.options[q.answer]) err(at, "respuesta fuera de las opciones");
-      if (!q.why || !q.lines.length || q.lines.some((n) => !t.lines[n - 1])) err(at, "falta el porqué o la línea");
-      const inChinese = /\p{Script=Han}/u.test(q.question);
-      if (inChinese && (!q.questionEs || q.optionsEs?.length !== q.options.length)) err(at, "pregunta en chino sin traducción");
-      for (const s of [q.question, ...q.options]) {
-        for (const run of s.match(/\p{Script=Han}+/gu) ?? []) if (levelOf(run) > t.level) err(at, `«${run}» pasa de HSK ${t.level}`);
+      if (!q.why || !q.evidence.length) err(at, "falta el porqué o el trozo que responde");
+      for (const e of q.evidence) if (!t.lines[e.line - 1] || !piecesOf(t.lines[e.line - 1], e.text).length) err(at, `«${e.text}» no está en la línea ${e.line}, o corta una palabra`);
+      // HSK 1, todo en español; HSK 2, la pregunta en chino; desde HSK 3, también las opciones.
+      const chinese = (x) => typeof x !== "string";
+      if (chinese(q.question) !== t.level >= 2) err(at, "la pregunta no va en el idioma de su nivel");
+      if (q.options.some((o) => chinese(o) !== t.level >= 3)) err(at, "las opciones no van en el idioma de su nivel");
+      for (const x of [q.question, ...q.options]) {
+        if (chinese(x)) checkLine(x, at, false);
+        else if (/\p{Script=Han}/u.test(x)) err(at, `«${x}» mezcla chino suelto`);
       }
     });
     if (new Set(t.questions.map((q) => q.answer)).size < 3) err("", "las respuestas correctas no están repartidas");
