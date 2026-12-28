@@ -1,0 +1,21 @@
+{
+  "titulo": "Frases con una duda",
+  "revision": 6,
+  "nota": "Lo que la segunda lectura con IA de la gramática (2026-12-28) dejó dudoso. `orden`: otra forma de la frase que hoy la app da por mala; si la profesora la da por natural, se añade a `answers` del ejercicio `id` de contenido/gramatica/hsk-<nivel>.json. Sin `orden`, la duda es sobre la frase del ejercicio.",
+  "frases": [
+    { "de": "duda", "nivel": 3, "id": "you-zai-ordena-1", "orden": "他 今天 又 忘记 了 带 相机", "duda": "Nosotros enseñamos 他今天又忘记带相机了. ¿Esta forma también es correcta?" },
+    { "de": "duda", "nivel": 3, "id": "meiyou-bi-ordena-3", "orden": "今年 没有 去年 夏天 那么 热", "duda": "Nosotros enseñamos 今年夏天没有去年那么热. ¿Esta dice lo mismo?" },
+    { "de": "duda", "nivel": 3, "id": "chule-ordena-2", "orden": "大家 都 认得 他 除了 我 以外", "corte": 4, "duda": "¿Se puede dejar 除了…以外 para el final, o solo se oye al hablar?" },
+    { "de": "duda", "nivel": 3, "id": "yiyang-ordena-3", "orden": "这里 的 天气 不 跟 北方 一样", "duda": "Nosotros enseñamos 跟北方不一样. ¿Con 不 delante también es natural?" },
+    { "de": "duda", "nivel": 3, "id": "quxiang-compuesto-transforma-1", "orden": "客人 走 进 了 房间 来", "duda": "Nosotros enseñamos 客人走进房间来了. ¿Con 了 después de 走进 también se dice, o suena a libro?" },
+    { "de": "duda", "nivel": 2, "id": "gei-ordena-2", "orden": "爷爷 买 了 手表 给 我", "duda": "Nosotros enseñamos 爷爷给我买了手表. ¿Esta también vale, o le falta 一块?" },
+    { "de": "duda", "nivel": 2, "id": "cong-transforma-2", "duda": "¿Suena completa sin 我们?" },
+    { "de": "duda", "nivel": 2, "id": "cong-transforma-1", "duda": "¿Es más natural 我是从车站走过来的?" },
+    { "de": "duda", "nivel": 2, "id": "direccion-elige-2", "orden": "爸爸 不 在 家 ， 他 出来 了", "duda": "La ponemos como mala, porque quien habla está en la casa y sería 出去. ¿Tú la aceptarías?" },
+    { "de": "duda", "nivel": 2, "id": "guo-transforma-1", "orden": "鱼 我 没 吃 过", "duda": "¿Es natural como respuesta suelta, o solo si ya se hablaba de pescado?" },
+    { "de": "duda", "nivel": 2, "id": "ci-ordena-2", "orden": "药 你 每 天 吃 两 次", "duda": "¿Es natural empezar por 药 en esta instrucción?" },
+    { "de": "duda", "nivel": 1, "id": "v-bu-v-ordena-1", "orden": "你 在 家 不 在", "duda": "Nosotros enseñamos 你在不在家？ ¿Esta forma se usa en todas partes, o solo en el norte?" },
+    { "de": "duda", "nivel": 1, "id": "zai-lugar-ordena-4", "orden": "我们 在 这儿 能 坐 吗", "duda": "Nosotros enseñamos 我们能在这儿坐吗？ ¿Con 能 después del lugar también es natural?" },
+    { "de": "duda", "nivel": 1, "id": "hen-adjetivo-ordena-4", "orden": "今天 很 多 课", "duda": "Nosotros enseñamos 今天课很多. ¿Esta es correcta sin 有, o solo al hablar rápido?" }
+  ]
+}
