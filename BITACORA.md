@@ -2969,6 +2969,23 @@ Capturas: antes `bitacora-capturas/2026-12-27/01…06-gramatica-ia-{estructura,s
 - **Sin probar:** celular real y Safari. Los textos siguen sin revisión de una persona que sepa bien chino.
 - Capturas: sin nuevas; valen las de la rama.
 
+## 2026-12-27 — Los pedidos repetidos al volver al inicio: investigados, sin cambios en la app (rama `inicio-pedidos-repetidos`)
+
+- **Qué era.** Con la memoria del inicio vencida, la integradora vio de 4 a 60 pedidos en menos de un segundo. Se reprodujo: hasta 74 a `/es` en local, casi todos la misma precarga (`/$d$locale/__PAGE__`), uno tras otro cada ~10 ms, hasta que llega el inicio completo.
+- **Causa probable, leyendo el código de Next 16.4.** Los enlaces al inicio de la propia pantalla lo precargan mientras el pedido completo sigue en curso. Next pide la pieza estática, la guarda, pero al releer encuentra la entrada pendiente, y vuelve a pedirla. No se trazó paso a paso.
+- **Es cosa de `localhost`.** Con 60, 100 y 150 ms de red simulada, 12 de 12 vueltas sin ninguna repetición: quedan 4 pedidos a `/es`, los normales. Sin retraso, de 1 a 28 repeticiones en la misma tanda.
+- **Aunque pasara, cuesta poco.** En producción esa pieza sale de la caché de Vercel (`X-Vercel-Cache: HIT`) y no lee datos del alumno. Sí pasa por el proxy, que valida la firma de la sesión (ES256) sin preguntar a Supabase, salvo para traer la clave pública o renovar un token vencido.
+- **Decisión.** No se toca la app. Next 16.5.3 reescribe esa parte de su caché; no se probó si quita la repetición. Mirarlo cuando toque actualizar Next.
+- **Sin probar:** producción con sesión (la del alumno de prueba caducó) y celular real.
+- Script: `scripts/ver-pedidos-inicio.mjs` (`RETRASO=ms`, `DETALLE=1`). Capturas: no aplica, sin cambio visual.
+
+## 2026-12-27 — Integración de `inicio-pedidos-repetidos` a `master` (local); `mis-errores` queda fuera
+
+- **Entra** `inicio-pedidos-repetidos` (entrada anterior). Merge `273bb93`, con GO de Ever. Solo documentos y un guion: la app no cambia. Choques solo en los dos documentos. `eslint` del guion y 405 unitarias; el guion no se volvió a correr.
+- **No entra `mis-errores` (`8c33841`), por un fallo encontrado al probarla.** La palabra confundida entra siempre entre las opciones sin mirar si significa lo mismo. Con 他们 y 它们, «¿Qué significa?» muestra «ellos; los» dos veces y solo una vale; al revés, las dos palabras responden a «ellos; los». Se llega ahí desde Completar, que no filtra sus opciones por significado. Hay 16 grupos con significado idéntico en HSK 1 a 3 (哪儿/哪里, 但是/可是, 这里/这儿…). Se arregla en su rama.
+- **El resto de `mis-errores` pasó** en el ensayo: `tsc`, `eslint`, 415 unitarias, `test:db`, `next build`, su recorrido, la memoria de respuestas, la práctica sin red, «Ordenar», «Frases», «Teclear», las tandas, Xiaomo y las visuales.
+- Capturas: no aplica, la app no cambia.
+
 ## 2026-12-27 — Hoja de revisión para la profesora: primeras 20 frases (rama `hoja-profesora`)
 
 - **Por qué.** Se acumuló contenido en borrador y nadie que sepa bien chino lo ha revisado. GO de Ever para la hoja, sin enviarle nada.
