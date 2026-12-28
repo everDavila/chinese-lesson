@@ -1,14 +1,15 @@
 // Hoja de revisión para la profesora: una página HTML suelta, para el celular, con las frases de contenido/revision/*.json.
 // Los textos salen del contenido del repo, no se copian a mano. La página no envía nada: arma un texto para copiar y pegar.
-// Una tanda trae `frases` sueltas (hoja-profesora.html), `textos` enteros, partes del `simulacro` o puntos de `gramatica` de HSK 3 (hoja-textos.html).
+// Una tanda trae `frases` sueltas (hoja-profesora.html, con su número en `revision`), `textos` enteros, partes del `simulacro` o puntos de `gramatica` de HSK 3 (hoja-textos.html).
 // Uso: node scripts/hoja-profesora.mjs <salida.html> [contenido/revision/tanda-1.json]
 import { readFileSync, writeFileSync } from "node:fs";
 
 const read = (p) => JSON.parse(readFileSync(p, "utf8"));
 const out = process.argv[2];
 if (!out) throw new Error("Falta el archivo de salida.");
-const { titulo, frases = [], textos, simulacro, gramatica } = read(process.argv[3] ?? "contenido/revision/tanda-1.json");
+const { titulo, revision = 1, frases = [], textos, simulacro, gramatica } = read(process.argv[3] ?? "contenido/revision/tanda-1.json");
 const grammar = new Map(read("contenido/gramatica/hsk-1.json").points.flatMap((p) => p.items).map((i) => [i.id, i]));
+const levels = Object.fromEntries([1, 2, 3].map((n) => [n, new Map(read(`contenido/gramatica/hsk-${n}.json`).points.flatMap((p) => p.items).map((i) => [i.id, i]))]));
 const batches = read("contenido/borradores/frases-tandas-hsk1.json").frases;
 const texts = new Map(read("contenido/lecturas/muestra.json").texts.map((t) => [t.id, t]));
 const join = (pinyin) => pinyin.filter((p) => p && p !== ",").join(" ");
@@ -17,6 +18,17 @@ function resolve(f) {
   if (f.de === "gramatica") {
     const it = grammar.get(f.id);
     return it && { id: f.id, zh: it.pieces.join("") + it.end, py: join(it.pinyin), es: it.es, uso: "Ejercicio de gramática, HSK 1" };
+  }
+  // Una duda de un ejercicio de cualquier nivel. `orden`: otra forma de la frase, con sus piezas o las de la trampa; `corte`: tras qué pieza va coma.
+  if (f.de === "duda") {
+    const it = levels[f.nivel].get(f.id);
+    if (!it) return null;
+    const extra = [...(it.traps ?? []), it.trap, it.wrong].filter(Boolean);
+    const pinyin = new Map([...extra.map((t) => [t.piece, t.pinyin]), ...it.pieces.map((z, k) => [z, it.pinyin[k]])]);
+    const pieces = f.orden?.split(" ") ?? it.pieces;
+    for (const z of pieces) if (!pinyin.has(z)) throw new Error(`${f.id}: no conozco la pieza ${z}`);
+    const zh = pieces.map((z, k) => z + (f.corte === k + 1 ? "，" : "")).join("");
+    return { id: `hsk${f.nivel}/${f.id}${f.orden ? "/otra" : ""}`, zh: zh + it.end, py: join(pieces.map((z) => pinyin.get(z))), es: it.es, uso: f.orden ? `Otra forma de un ejercicio, HSK ${f.nivel}` : `Ejercicio de gramática, HSK ${f.nivel}` };
   }
   if (f.de === "tandas") {
     const s = batches.find((x) => x.zh === f.zh);
@@ -142,6 +154,7 @@ if (simulacro && simulacro.length !== exam.size) throw new Error("Falta alguna p
 if (new Set(data.map((i) => i.id)).size !== data.length) throw new Error("Hay algo repetido.");
 const html = readFileSync(new URL(page ? "./hoja-textos.html" : "./hoja-profesora.html", import.meta.url), "utf8")
   .replaceAll("__TITULO__", titulo)
+  .replaceAll("__REVISION__", revision)
   .replace("__BUSCA__", () => page?.busca)
   .replace("__INTRO__", () => page?.intro)
   .replace("__PAGINA__", () => JSON.stringify(page?.pagina))

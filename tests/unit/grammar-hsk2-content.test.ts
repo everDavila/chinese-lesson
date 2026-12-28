@@ -24,3 +24,14 @@ test("gramática HSK 2: usa la mayoría de las palabras nuevas de HSK 2", () => 
   const covered = [...HSK2].filter((w) => r.used.has(w)).length;
   assert.ok(covered / HSK2.size >= 0.6, `cobertura ${covered}/${HSK2.size}`);
 });
+
+// Estos seis tenían el hueco una pieza antes: el porqué hablaba de otra palabra.
+test("gramática HSK 2: el hueco cae en la palabra de la que habla el porqué", () => {
+  type Item = { id: string; pieces: string[]; gap?: number; error?: { index: number } };
+  const items: Item[] = data.points.flatMap((p: { items: Item[] }) => p.items);
+  const at = (id: string) => { const i = items.find((x) => x.id === id)!; return i.pieces[i.gap ?? i.error!.index]; };
+  assert.deepEqual(
+    ["yijing-le-elige-2", "shiliang-elige-1", "shiliang-error-1", "de-estado-error-1", "resultado-elige-1", "ci-error-1"].map(at),
+    ["了", "分钟", "半", "得", "完", "次"],
+  );
+});
