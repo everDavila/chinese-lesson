@@ -76,6 +76,29 @@ test("el relleno no repite significado con la respuesta", () => {
   }
 });
 
+test("un rival que significa lo mismo no entra: la otra opción también sería correcta", () => {
+  const they = card(10, "他们", "tāmen", "ellos; los");
+  const theyIt = card(11, "它们", "tāmen", "ellos; los");
+  const me = card(12, "我", "wǒ", "yo");
+  const meToo = card(13, "俺", "ǎn", "yo");
+  for (const byEar of [false, true]) {
+    for (let i = 0; i < 20; i++) {
+      const q = rivalQuestion(they, theyIt, [...pool, theyIt], byEar, Math.random);
+      assert.ok(q && !q.options.some((o) => o.id === theyIt.id));
+    }
+    // Significados idénticos y cortos también cuentan como iguales.
+    assert.ok(!rivalQuestion(me, meToo, pool, byEar, rng)?.options.some((o) => o.id === meToo.id));
+  }
+});
+
+test("el relleno tampoco repite significado con el rival", () => {
+  const sellToo = card(6, "出售", "chūshòu", "vender");
+  for (let i = 0; i < 20; i++) {
+    const q = rivalQuestion(buy, sell, [...pool, sellToo], false, Math.random);
+    assert.ok(q && !q.options.some((o) => o.id === sellToo.id));
+  }
+});
+
 test("sin rival ni relleno posible no hay pregunta", () => {
   assert.equal(rivalQuestion(buy, undefined, [buy], false, rng), null);
 });

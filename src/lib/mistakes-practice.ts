@@ -96,7 +96,7 @@ export type MistakeQuestion = { card: MistakeCard; options: MistakeCard[] };
 const OPTIONS = 3;
 const sound = (pinyin: string) => splitPinyin(pinyin).map(toneless).join("");
 const words = (m: string) => new Set(m.toLowerCase().split(/[^\p{L}]+/u).filter((w) => w.length > 2));
-const overlaps = (a: string, b: string) => [...words(a)].some((w) => words(b).has(w));
+const overlaps = (a: string, b: string) => a.trim().toLowerCase() === b.trim().toLowerCase() || [...words(a)].some((w) => words(b).has(w));
 
 /**
  * Una pregunta de Elegir o Escuchar con el rival entre las opciones. El resto sale de `pool` sin
@@ -104,10 +104,13 @@ const overlaps = (a: string, b: string) => [...words(a)].some((w) => words(b).ha
  * null si no hay con qué armar al menos dos opciones.
  */
 export function rivalQuestion(card: MistakeCard, rival: MistakeCard | undefined, pool: readonly MistakeCard[], byEar: boolean, rng: () => number): MistakeQuestion | null {
-  const fits = (c: MistakeCard, taken: MistakeCard[]) =>
-    !taken.some((t) => t.hanzi === c.hanzi || t.id === c.id) && !overlaps(c.meaning, card.meaning) && (!byEar || sound(c.pinyin) !== sound(card.pinyin));
+  // Cada opción tiene que ser incorrecta sin discusión frente a todas las demás: si 他们 y 它们 dicen
+  // «ellos» (o, al oír, suenan idénticos), la otra también sería respuesta buena. El rival puede
+  // diferir solo en el tono (买/卖: ese es el error que se practica); el relleno, ni eso.
+  const distinct = (c: MistakeCard, t: MistakeCard) => t.hanzi !== c.hanzi && t.id !== c.id && !overlaps(c.meaning, t.meaning);
+  const fits = (c: MistakeCard, taken: MistakeCard[]) => taken.every((t) => distinct(c, t) && (!byEar || sound(c.pinyin) !== sound(t.pinyin)));
   const options: MistakeCard[] = [card];
-  if (rival && rival.hanzi !== card.hanzi) options.push(rival);
+  if (rival && distinct(rival, card) && !(byEar && rival.pinyin.normalize("NFC") === card.pinyin.normalize("NFC"))) options.push(rival);
   for (const c of shuffled(pool, rng)) {
     if (options.length >= OPTIONS) break;
     if (fits(c, options)) options.push(c);
