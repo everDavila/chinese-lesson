@@ -2985,3 +2985,8 @@ Capturas: antes `bitacora-capturas/2026-12-27/01…06-gramatica-ia-{estructura,s
 - **No entra `mis-errores` (`8c33841`), por un fallo encontrado al probarla.** La palabra confundida entra siempre entre las opciones sin mirar si significa lo mismo. Con 他们 y 它们, «¿Qué significa?» muestra «ellos; los» dos veces y solo una vale; al revés, las dos palabras responden a «ellos; los». Se llega ahí desde Completar, que no filtra sus opciones por significado. Hay 16 grupos con significado idéntico en HSK 1 a 3 (哪儿/哪里, 但是/可是, 这里/这儿…). Se arregla en su rama.
 - **El resto de `mis-errores` pasó** en el ensayo: `tsc`, `eslint`, 415 unitarias, `test:db`, `next build`, su recorrido, la memoria de respuestas, la práctica sin red, «Ordenar», «Frases», «Teclear», las tandas, Xiaomo y las visuales.
 - Capturas: no aplica, la app no cambia.
+
+## 2026-12-27 — El inicio de 60 minutos, probado en el celular
+
+- Ever lo probó en su celular con la versión de producción: al volver de una práctica, el inicio sale al instante. Cierra el «sin probar» en Vercel y celular real de `inicio-60min`. No consta el navegador ni cuánto duró la práctica; Safari sigue sin confirmar.
+- Capturas: no aplica, sin cambio visual.
