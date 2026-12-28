@@ -1,0 +1,57 @@
+/* «Estructura de la frase» (prototipo aprobado: design/practicar/estructura-frase/prototipo.html).
+   La frase es un texto anotado: la línea bajo cada palabra lleva el color de su clase (--grammar-*) y,
+   donde se corta, termina el grupo. Los tamaños salen del ancho de la columna, no del de la pantalla. */
+.fra { container-type: inline-size; padding-bottom: 24px; }
+.fra-serif { font-family: var(--font-source-serif), var(--font-noto-serif-sc), serif; }
+.fra-title { font-size: 24px; line-height: 1.2; font-weight: 600; letter-spacing: -.01em; }
+
+.fra-sentence { display: flex; flex-wrap: wrap; gap: 22px 14px; margin-top: 20px; }
+.fra-group { display: flex; flex-direction: column; min-width: 0; }
+.fra-words { display: flex; flex: 1; }
+.fra-word { flex: 1 0 auto; display: flex; flex-direction: column; align-items: center; min-width: 44px; padding: 4px 4px 9px; border-bottom: 2px solid var(--c); line-height: 1.25; text-align: center; transition: background-color .15s; }
+.fra-word:hover { background: color-mix(in oklab, var(--c) 7%, transparent); }
+.fra-word:focus-visible { outline: 3px solid var(--ring); outline-offset: 1px; }
+.fra-word[aria-pressed="true"] { background: color-mix(in oklab, var(--c) 15%, transparent); box-shadow: inset 0 -3px var(--c); }
+.fra-pinyin { font-size: 13px; color: var(--muted-foreground); white-space: nowrap; }
+.fra-hanzi { font: 600 36px/1.3 var(--font-noto-serif-sc), serif; white-space: nowrap; }
+.fra-word[aria-pressed="true"] .fra-hanzi { color: var(--c); }
+.fra-meaning { max-width: 76px; font-size: 12px; }
+.fra-word[aria-pressed="true"] .fra-meaning { font-weight: 600; }
+.fra-mark { align-self: flex-start; padding-top: 20px; font: 400 36px/1.3 var(--font-noto-serif-sc), serif; color: var(--muted-foreground); }
+.fra-role { margin-top: 5px; font-size: 15px; line-height: 1.25; text-align: center; text-wrap: balance; }
+
+/* La nota sale de la palabra elegida: la punta de su línea la señala (--x). Todas las notas ocupan el mismo
+   sitio, así que mide lo que la más larga y al tocar otra palabra lo de abajo no se mueve. */
+.fra-note { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) 48px; align-items: center; column-gap: 8px; min-height: 104px; margin-top: 26px; padding: 14px 0; border-top: 1px solid var(--c); border-bottom: 1px solid var(--border); }
+.fra-note::before { content: ""; position: absolute; top: -7px; left: calc(var(--x, 20px) - 6px); width: 12px; height: 12px; border: solid var(--c); border-width: 1px 0 0 1px; background: var(--background); transform: rotate(45deg); }
+.fra-note-text { grid-area: 1 / 1; display: flex; align-items: center; gap: 14px; }
+.fra-note-ghost { visibility: hidden; pointer-events: none; }
+.fra-note-hanzi { flex: none; font: 600 44px/1.1 var(--font-noto-serif-sc), serif; color: var(--c); white-space: nowrap; }
+.fra-note-hanzi[data-long] { font-size: 32px; }
+.fra-note-what { font-size: 17px; line-height: 1.3; font-weight: 600; }
+.fra-why { margin-top: 18px; font-size: 17px; line-height: 1.55; text-wrap: pretty; }
+
+.fra-why [lang], .fra-rule [lang] { line-height: 1; }
+
+/* «Recuerda»: un apunte, con el título al margen cuando hay ancho. */
+.fra-reminder { margin-top: 26px; padding-top: 16px; border-top: 1px solid var(--border); }
+.fra-reminder h2 { font-size: 19px; line-height: 1.3; font-weight: 600; }
+.fra-rule { font-size: 17px; line-height: 1.4; }
+.fra-pair { margin-top: 10px; font: 400 23px/1.55 var(--font-noto-serif-sc), serif; }
+.fra-pair mark { padding-bottom: 1px; border-bottom: 2px solid currentColor; background: none; color: inherit; font-weight: 600; }
+.fra-example-zh { display: flex; font: 400 25px/1.4 var(--font-noto-serif-sc), serif; }
+.fra-example-zh > span { border-bottom: 2px solid var(--c, transparent); }
+
+@container (min-width: 480px) {
+  .fra-title { font-size: 28px; }
+  .fra-sentence { gap: 26px 20px; }
+  .fra-word { padding: 4px 5px 10px; }
+  .fra-hanzi, .fra-mark { font-size: 44px; }
+  .fra-pinyin { font-size: 14px; }
+  .fra-meaning { max-width: 92px; font-size: 13px; }
+  .fra-role { font-size: 16px; }
+  .fra-note-hanzi { font-size: 56px; }
+  .fra-note-hanzi[data-long] { font-size: 44px; }
+  .fra-reminder { display: grid; grid-template-columns: 112px 1fr; }
+}
+@media (prefers-reduced-motion: reduce) { .fra-word { transition: none; } }

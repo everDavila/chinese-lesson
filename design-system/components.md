@@ -11,6 +11,7 @@ Reutilizar piezas confirmadas por auditoría: ui/button, practice-shell, answer-
 | PageHeader | título, navegación opcional, descripción útil, acción | mismo estilo de título por rol; sin eyebrow que repite la navegación |
 | Card / Surface | normal, interactive, selected, disabled | superficie para unidad significativa; en Practicar preferir panel editorial plano y bordes finos, no tarjetas redondeadas separadas |
 | EditorialAnswerGrid (propuesta) | 2×2, lista, móvil, escritorio, responsive | compartido entre opciones, borde de 1 px, 0 radio en celda; preservar orden y ampliar con contenido; usar lista si la cuadrícula no es legible |
+| SentenceStructure · **Aprobado** 2026-12-28 (D29) · `src/components/student/practice/sentence-structure.tsx` | palabra normal, elegida, foco; nota; «Recuerda»; más frases | texto anotado, sin tarjetas; el color indica la clase de palabra, nunca el grupo; la nota no cambia de alto |
 | Progress | sesión continua, segmentada opcional, dominio | un componente, grosor base propuesto 4 px; color por significado, cifra/etiqueta visible |
 | SegmentedControl | seleccionado, no seleccionado, foco, disabled | selección distinguible sin color solo, 44–48 px de hit area |
 | Field | vacío, foco, error, disabled, ayuda | etiqueta real y error asociado; placeholder no sustituye etiqueta |

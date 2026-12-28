@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { questionsOf } from "../../src/lib/grammar-levels.ts";
-import { BLOCK_ROLES, BREAKDOWNS, CONTENT_LABELS, examplesOf, familyOf, GRAMMAR_LABELS, reminderOf, REMINDERS, shortMeaning } from "../../src/lib/sentence-breakdown.ts";
+import { BLOCK_ROLES, BREAKDOWNS, changedPart, CONTENT_LABELS, examplesOf, familyOf, GRAMMAR_LABELS, reminderOf, REMINDERS, shortMeaning } from "../../src/lib/sentence-breakdown.ts";
 
 const items = new Map(questionsOf(1).map((q) => [q.item.id, q.item]));
 const labels = new Set<string>([...CONTENT_LABELS, ...GRAMMAR_LABELS]);
@@ -73,4 +73,15 @@ test("«Recuerda»: uno por punto, en los 12, con un par ✗ / ✓ que cambia un
 
 test("El significado de la ficha es corto", () => {
   assert.deepEqual(["bueno, entretenido", "(clasificador de libros)", "baozi (pan relleno)", "(varias personas)"].map(shortMeaning), ["bueno", "clasificador", "baozi", "varias personas"]);
+});
+
+test("«Recuerda» subraya solo lo que le faltaba a la frase, y nada si cambia el orden", () => {
+  assert.deepEqual(changedPart("外边有一只狗。", "外边有一狗。"), ["外边有一", "只", "狗。"]);
+  assert.deepEqual(changedPart("那个超市很便宜。", "那个超市是便宜。"), ["那个超市", "很", "便宜。"]);
+  assert.deepEqual(changedPart("我们下班去外边吃晚饭。", "我们下班去吃晚饭外边。"), ["我们下班去外边吃晚饭。", "", ""]);
+  assert.deepEqual(changedPart("这些字对不对？", "这些字对不对吗？"), ["这些字对不对？", "", ""]);
+  for (const r of REMINDERS) {
+    const { right, wrong } = reminderOf(r.frase)!;
+    assert.equal(changedPart(right, wrong).join(""), right, r.punto);
+  }
 });
