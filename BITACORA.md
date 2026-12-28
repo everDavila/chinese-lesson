@@ -3798,3 +3798,12 @@ Capturas: `bitacora-capturas/2026-12-28/reconoce-*.png` (antes: `2026-12-27/cort
 - **Sin probar:** celular real con teclado chino y dictado, Safari, las otras 11 escenas, cortes de red a mitad de la conversación. Sin reportar con la bandera (no está en el piloto). Las escenas y las correcciones no las revisó una persona nativa.
 - Capturas: `bitacora-capturas/2026-12-27/conversa-1-escenas-390.png`, `conversa-1-escenas-390-oscuro.png`, `conversa-2-antes-390.png`, `conversa-3-conversando-390.png`, `conversa-3-conversando-390-oscuro.png`, `conversa-4-ayuda-390.png`, `conversa-5-metas-390.png`, `conversa-6-resumen-390.png`, `conversa-6-resumen-390-oscuro.png`, `conversa-7-reescribir-390.png`.
 
+## 2026-12-28 — Integración de `conversa` a `master`, con su migración en producción
+
+- Merge `871a16b`, con GO de Ever. Choques en los dos documentos, `labs.ts` y `messages/*.json`: quedan ambos lados, y el texto de privacidad suma «Preguntar» y «Conversa».
+- **Base de producción:** respaldo `backups/supabase-2026-12-28T1416.json`, simulación y `20261228070000_conversa.sql` aplicada. Sin sesión, las dos tablas y las dos funciones responden «no autorizado».
+- **Gasto:** DeepSeek, con tope de USD 1 al día para todos y 300 llamadas al día por alumno. La voz usa Azure; según el código, el recurso es gratuito y se corta al llegar a su cuota.
+- **Probado:** `next build`, `tsc`, `eslint`, 551 unitarias, `test:db` (339), `validate:content`, Xiaomo (82; dos se comprueban en desarrollo porque el build local no tiene la analítica de Vercel), visuales (29) y, en `hanzi-dev`, la escena del café con la IA y la voz reales, «Mis errores», memoria de respuestas y «Corregir mi chino».
+- **Visto en la prueba:** ante «钱我多少？», la IA entendió la pregunta y siguió la escena; la corrigió en la revisión final.
+- **Sin probar:** una conversación en producción con sesión, celular real, Safari, 11 de las 12 escenas. El chino de las escenas sigue en borrador.
+- Capturas: las de la rama; las pantallas no cambiaron al unirla.
