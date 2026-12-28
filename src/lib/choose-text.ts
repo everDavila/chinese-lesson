@@ -8,6 +8,9 @@ export function splitMeaning(meaning: string): { main: string; rest: string } {
   return { main: note ? note[1] : first, rest: [note?.[2], ...others].filter(Boolean).join("; ") };
 }
 
+/** Tamaño de un significado en su casilla del cuaderno, según lo largo que es. */
+export const meaningSize = (text: string) => (text.length > 38 ? "xlong" : text.length > 26 ? "long" : text.length > 14 ? "mid" : undefined);
+
 /** Lo más largo que cabe en el panel de abajo a 360 px sin que crezca. */
 const HELP_MAX = 64;
 /** Frases del matiz que callan de quién hablan («Es más enfático que 很»): se les pone la palabra delante. */

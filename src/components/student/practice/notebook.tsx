@@ -6,7 +6,7 @@ import { cn } from "@/lib/utils";
 import type { AnswerState } from "./answer-option";
 
 // La hoja de cuaderno: pregunta arriba (en escritorio, a la izquierda) y las respuestas en una
-// cuadrícula 田 con bordes compartidos, sin tarjetas. Hoy la usa «Elegir»; el ejercicio pone la
+// cuadrícula 田 con bordes compartidos, sin tarjetas. Hoy la usan «Elegir» y «¿Ya las sabes?» (en la clase); el ejercicio pone la
 // pregunta y el contenido de cada casilla, y aquí van la forma, los estados y los tamaños.
 
 type Vars = React.CSSProperties & Record<`--${string}`, string | number>;

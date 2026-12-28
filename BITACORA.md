@@ -3937,3 +3937,28 @@ Capturas: `bitacora-capturas/2026-12-28/reconoce-*.png` (antes: `2026-12-27/cort
 - Merge `03cb3a4`, en la revisión que ordenó Ever. Sin choques, migración, variables ni dependencias.
 - **Probado:** GitHub en verde, `next build`, `tsc`, `eslint`, 561 unitarias, `validate:content`, `escuchar-parecidas.mjs` (108 respuestas), `escuchar-con-sesion.mjs` en HSK 1 y HSK 2 y «Mis errores» contra `hanzi-dev`, visuales (29 pasan, 7 saltadas) y Xiaomo (80 de 82: las dos conocidas de la analítica de Vercel en el build local).
 - **Sin probar:** celular real, producción con sesión y oír cada pareja con atención.
+
+## 2026-12-28 — La clase pregunta antes de enseñar (rama `palabras-ya-sabidas`)
+
+**Por qué.** Una palabra que ya sabes entraba como nueva: 40 segundos y luego repasos. Y si aprobabas un nivel, la clase se lo
+saltaba sin comprobar si faltaba algo. Propuesta, prototipo y simulación en `BRIEF-PALABRAS-YA-SABIDAS.md`.
+
+**Qué cambió.** Bloque nuevo «¿Ya las sabes?» antes de las palabras nuevas: 12 en la clase de 15 minutos, 24 en las de 30 y 60;
+una de cada cuatro es de niveles ya saltados. Se ve el hanzi, se elige el significado o «No la sé», sin corregir. Al final
+se ve cuáles sabía y cuáles aprende hoy; la que acertó de suerte se toca y pasa a las nuevas. Las sabidas quedan como
+«Ya la sé» y vuelven en 24 a 36 días. Las demás son las nuevas, hoy o en la próxima clase.
+Nivel (D22): Concentración al responder, Acompañamiento al cierre. Sin piezas visuales nuevas.
+
+**Lo delicado.** Las nuevas ya no se deciden al empezar la clase, sino al terminar este bloque: el servidor completa entonces el
+plan guardado. Por eso el alumno ahora puede actualizar el plan de su propia clase (antes solo podía escribirlo al crearla).
+
+**Probado** contra un build con `hanzi-dev`: `ya-las-sabes.mjs` (mitad, todas, ninguna y mucho atraso; 390 claro y oscuro, 1280;
+salir a mitad, doble toque, sin red, en y zh), `clase-en-inicio`, `clase-de-hoy`, `nivel-en-inicio`, `resumen-semanal` y
+`mis-errores`. Tipos, estilo, 556 unitarias y permisos de la base.
+
+**Sin probar:** celular real y Safari. La clase de 60 minutos y la mezcla con niveles anteriores no se simularon.
+
+**Migración** aplicada en producción el 2026-12-28 con GO de Ever (respaldo `backups/supabase-2026-12-28T1537.json`).
+
+Capturas: `bitacora-capturas/2026-12-28/comprobar-antes-*.png` (Inicio y sus bloques, antes) y `comprobar-inicio-*`,
+`comprobar-portada-*`, `comprobar-pregunta-*`, `comprobar-resultado-*`, `comprobar-nuevas-*` (después).

@@ -105,7 +105,7 @@ try {
   await page.getByRole("heading", { name: "Tu clase de hoy" }).waitFor();
   await page.locator("[data-recalc=false]").first().waitFor({ state: "attached" });
   const card = await view.locator("section[aria-labelledby=today-title]").innerText();
-  check("vuelve a Inicio con la clase de HSK 2", (await level()) === 2 && card.includes("Presentar a alguien"), card);
+  check("vuelve a Inicio con la clase de HSK 2", (await level()) === 2 && card.includes("Primero dime cuáles de estas"), card);
   await shot("clase");
 
   // Al cambiar de nivel también se ofrece; el resultado dice cuál hay guardado.

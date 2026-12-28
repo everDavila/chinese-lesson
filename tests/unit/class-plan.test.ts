@@ -3,7 +3,7 @@ import { test } from "node:test";
 import level1 from "../../contenido/hsk3-level1.json" with { type: "json" };
 import batches1 from "../../contenido/tandas-hsk1.json" with { type: "json" };
 import { grammarPoint, toAnswerRow } from "../../src/lib/answer-memory.ts";
-import { accuracyOnNew, buildPlan, CLASS_MINUTES, newWordsToday, parsePlan, pickGrammar, pickNewWords, planMinutes, sizeOf, unknownPieces, wordsToRetry, type ClassAnswer, type FreshWord, type PlanInput } from "../../src/lib/class-plan.ts";
+import { accuracyOnNew, buildPlan, CLASS_MINUTES, isUnsettled, mixToAsk, newWordsToday, parsePlan, pickGrammar, pickNewWords, planMinutes, settlePlan, sizeOf, unknownPieces, wordsToRetry, type ClassAnswer, type FreshWord, type PlanInput } from "../../src/lib/class-plan.ts";
 import type { Task } from "../../src/lib/free-correction.ts";
 import { questionsOf } from "../../src/lib/grammar-levels.ts";
 import { batchOf } from "../../src/lib/study-order.ts";
@@ -140,6 +140,57 @@ test("fuera de una clase, la respuesta no nombra la columna nueva", () => {
   const row = (classId?: string) => toAnswerRow({ exercise: "escuchar", sessionId: id, senseId: id, hit: true, classId }, id, "2026-12-27T10:00:00Z", new Date("2026-12-27T10:00:01Z"));
   assert.ok(row() && !("class_id" in (row() as object)));
   assert.equal(row(id)?.class_id, id);
+});
+
+// ── ¿Ya las sabes? ──────────────────────────────────────────────────────
+const asking = (over: Partial<PlanInput> = {}) => input({ check: { pending: [], ask: ids(40, "w") }, grammar: () => null, recent: ids(40, "r"), ...over });
+
+test("de cada cuatro que se preguntan, una es de los niveles que se salta", () => {
+  assert.deepEqual(mixToAsk([1, 2, 3, 4, 5], [9, 8]), [1, 2, 3, 9, 4, 5, 8]);
+  assert.deepEqual(mixToAsk([], [9, 8]), [9, 8]);
+});
+
+test("primero pregunta y las nuevas quedan por decidir; el plan se guarda y se lee igual", () => {
+  for (const [minutes, asked, limit] of [[15, 12, 5], [30, 24, 10], [60, 24, 10]] as const) {
+    const p = buildPlan(asking({ minutes, overdue: ids(sizeOf(minutes, "repaso"), "o") }));
+    assert.deepEqual(kinds(p).slice(0, 3), ["repaso", "comprobar", "nuevas"]);
+    assert.equal(p.blocks[1].senses?.length, asked);
+    assert.deepEqual([p.blocks[2].size, p.blocks[2].senses, p.newSenses.length], [limit, undefined, 0]);
+    assert.ok(isUnsettled(p) && isUnsettled(parsePlan(JSON.parse(JSON.stringify(p))) ?? { blocks: [] }));
+    assert.ok(planMinutes(p) <= minutes + 1, `${minutes}: ${planMinutes(p)}`);
+  }
+});
+
+test("no pregunta si hoy no van nuevas, si ya hay bastantes que no supo o si quedan muy pocas", () => {
+  const late = buildPlan(asking({ minutes: 15, overdue: ids(40, "o") }));
+  assert.ok(!kinds(late).includes("comprobar") && !kinds(late).includes("nuevas"));
+  const pending = buildPlan(asking({ minutes: 15, check: { pending: fresh(7, 20), ask: ids(40, "w") } }));
+  assert.deepEqual(pending.newSenses, ["w20", "w21", "w22", "w23", "w24"]);
+  assert.ok(!isUnsettled(pending) && !kinds(pending).includes("comprobar"));
+  const few = buildPlan(asking({ minutes: 15, fresh: fresh(3), check: { pending: [], ask: ids(3, "w") } }));
+  assert.deepEqual([few.newSenses, kinds(few).includes("comprobar")], [["w0", "w1", "w2"], false]);
+});
+
+test("al terminar, las que no supo son las nuevas, hasta el tope, y los ejercicios las usan", () => {
+  const i = asking({ minutes: 15, overdue: ids(10, "o") });
+  const p = settlePlan(buildPlan(i), { ...i, missed: fresh(7, 3) });
+  assert.deepEqual(p.newSenses, ["w3", "w4", "w5", "w6", "w7"]);
+  assert.deepEqual(kinds(p).slice(0, 4), ["repaso", "comprobar", "nuevas", "escuchar"]);
+  assert.deepEqual(p.blocks[3].senses?.slice(0, 5), p.newSenses);
+  assert.ok(!isUnsettled(p) && p.blocks.every((b) => b.kind !== "frase" || b.tasks?.length));
+  assert.equal(settlePlan(p, { ...i, missed: fresh(2) }), p);
+});
+
+test("si sabía casi todas, el rato que sobra va en más repaso, sin repetir", () => {
+  const i = asking({ minutes: 30, overdue: ids(20, "o") });
+  const later = { ...i, overdue: ids(60, "o") };
+  const p = settlePlan(buildPlan(i), { ...later, missed: fresh(4) });
+  const [first, , second] = p.blocks;
+  assert.deepEqual([second.kind, second.size], ["repaso", 12]);
+  assert.ok(second.senses?.every((id) => !first.senses?.includes(id)));
+  const none = settlePlan(buildPlan(i), { ...later, missed: [] });
+  assert.ok(!kinds(none).includes("nuevas") && none.newSenses.length === 0 && none.note.startsWith("Hoy no hay palabras nuevas"));
+  assert.ok(planMinutes(none) <= 30);
 });
 
 // ── Lo que falló ────────────────────────────────────────────────────────

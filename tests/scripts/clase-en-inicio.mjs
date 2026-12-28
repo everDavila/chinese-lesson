@@ -96,7 +96,8 @@ try {
     await page.waitForURL(/\/estudiante\/clase$/);
     const go = page.getByRole("button", { name: /^(Empezar|Seguir con la clase|Terminar la clase)$/ });
     await go.waitFor();
-    const { plan, minutes } = await stored();
+    let { plan } = await stored();
+    const { minutes } = await stored();
     console.log(`   ${minutes} min · ${plan.blocks.map((b) => `${b.kind} ${b.size}`).join(" · ")}`);
     check("empieza la de 15, sin gramática", minutes === 15 && !plan.blocks.some((b) => b.kind === "gramatica"), plan.blocks.map((b) => b.kind));
     check("sin franja de laboratorio", !/laboratorio|piloto/i.test(await page.evaluate(() => { const b = document.body.cloneNode(true); b.querySelectorAll("footer, script").forEach((e) => e.remove()); return b.textContent; })));
@@ -105,6 +106,8 @@ try {
     const visible = async (l) => (await l.count()) > 0 && (await l.first().isVisible()) && (await l.first().isEnabled());
     const step = async () => {
       for (const l of [btn("Siguiente"), btn("Terminar"), page.getByRole("button", { name: /^Siguiente palabra/ }), btn("Comprobar"), btn("Saltar"), btn("Mostrar respuesta"), page.getByRole("button", { name: /^Bien/ })]) if (await visible(l)) return l.first().click();
+      if (await visible(btn("No la sé"))) return btn("No la sé").click();
+      if (await visible(btn("Seguir con la clase"))) return btn("Seguir con la clase").click();
       if (await visible(btn("No sé"))) return btn("No sé").click();
       const option = page.locator("main ul button[aria-pressed=false]:enabled");
       if (await visible(option)) return option.first().click();
@@ -151,6 +154,8 @@ try {
         if (Date.now() - t0 > 60_000) { await shot(`atascado-${kind}`); throw new Error(`Atascado en ${kind}`); }
         await step().catch(() => {});
       }
+      // Al terminar «¿Ya las sabes?» el plan recibe sus palabras nuevas.
+      if (kind === "comprobar") ({ plan } = await stored());
     }
     await heading("Clase terminada").waitFor({ timeout: 50_000 });
     await page.getByRole("link", { name: "Ir al inicio" }).click();

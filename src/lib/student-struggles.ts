@@ -39,6 +39,8 @@ export const loadAnswers = cache(async (until?: string): Promise<PastAnswer[] | 
   const { data, error } = await supabase
     .from("student_answers")
     .select("exercise, sense_id, item, hit, error_kind, chosen_sense, chosen, expected, at")
+    // «¿Ya las sabes?» pregunta por palabras que aún no se enseñan: no saberlas no es un error.
+    .neq("exercise", "comprobar")
     .gte("at", since)
     // Sin `until` entra todo, también una respuesta con el reloj del celular algo adelantado.
     .lt("at", until ?? "9999-01-01")
