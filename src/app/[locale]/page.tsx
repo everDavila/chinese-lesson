@@ -7,6 +7,7 @@ import { TeacherDashboard } from "@/components/manage/teacher-dashboard";
 import { redirect } from "@/i18n/navigation";
 import { getDemoLesson } from "@/lib/demo-lesson";
 import { heroWords } from "@/lib/hero-words";
+import { HOME_MEMORY } from "@/lib/home-memory";
 import { getProfile, listTeacherLessons, listTeacherPins } from "@/lib/content";
 import { inPrivateCache } from "@/lib/supabase/server";
 
@@ -27,7 +28,7 @@ export default async function Home({ params }: PageProps<"/[locale]">) {
 // algo de la página se leyera sin caché, el navegador no podría reusar el inicio al volver.
 async function sessionProfile() {
   "use cache: private";
-  cacheLife({ stale: 300, revalidate: 300, expire: 300 });
+  cacheLife(HOME_MEMORY);
   return inPrivateCache(getProfile);
 }
 
