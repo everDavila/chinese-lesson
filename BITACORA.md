@@ -3062,3 +3062,11 @@ Capturas: antes `bitacora-capturas/2026-12-27/01…06-gramatica-ia-{estructura,s
 - **Arreglo.** En `rivalQuestion`, cada opción tiene que ser incorrecta frente a todas las demás: no puede compartir significado, y dos significados idénticos y cortos («yo») también cuentan como iguales. Al oír, el rival puede diferir solo en el tono (买/卖, que es el error que se practica), pero no puede sonar idéntico. Si no pasa, la pregunta sale sin él.
 - **Probado.** Dos pruebas nuevas, que fallan sin el arreglo; las demás siguen pasando. Unida con `master` local hasta `9892ce1`; los choques fueron solo en `BITACORA.md` y `TRABAJO-EN-CURSO.md`. Sobre el resultado unido: `tsc`, `eslint` de lo tocado, 428 unitarias, `next build` y `tests/scripts/mis-errores.mjs` contra `hanzi-dev`, con un alumno temporal que se borró al terminar: «Todo bien».
 - Capturas: no aplica; la pantalla es la misma, cambian las opciones que se eligen.
+
+## 2026-12-27 — Integración de `mis-errores` a `master` y subida a producción
+
+- Merge `f736dca`, con GO de Ever para unir, probar y subir. Sin choques, sin migración ni variables. En la misma subida van `inicio-pedidos-repetidos`, `gramatica-hsk2` y `gramatica-hsk3`, que no cambian la app.
+- **El fallo que la frenó está corregido.** Con 他们/它们 ya no sale «ellos; los» dos veces. Además se armaron 2320 preguntas con las palabras de HSK 1 a 3 (los 16 grupos de igual significado y pares al azar): ninguna repite significado, y 买/卖 sigue entrando al oír.
+- **Probado:** `next build`, `tsc`, `eslint`, 428 unitarias, `test:db` (284), Xiaomo (las dos que tropiezan con el build local pasan en desarrollo) y visuales. Contra `hanzi-dev`: la tanda de errores, la memoria de respuestas, la práctica sin red (la rama toca la cola de envío), «Frases», «Teclear», las tandas, las correcciones de HSK 2 y 3, los pilotos de gramática y el cambio de cuenta.
+- **Sin probar:** celular real, Safari y una tanda con una cuenta real en producción.
+- Capturas: las de la rama; la pantalla no cambió al unirla.
