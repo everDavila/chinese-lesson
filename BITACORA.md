@@ -3044,3 +3044,33 @@ Capturas: antes `bitacora-capturas/2026-12-27/01…06-gramatica-ia-{estructura,s
 - **Contenido, solo con reglas automáticas:** los 576 ejercicios nuevos están en `draft`; sin voseo, sin perfecto compuesto y sin tonos dudosos en 一. Eso no reemplaza la revisión de una persona, que sigue pendiente, igual que cotejar el temario de HSK 3.
 - **Menor, para la revisión:** cada nivel repite una frase en dos ejercicios: 他走进来了 (HSK 2) y 今天我们去爬山了 (HSK 3).
 - Capturas: no aplica, la app no cambia.
+
+## 2026-12-27 — Gramática HSK 2 y 3 en `/lab/gramatica-niveles` (rama `gramatica-lab-hsk23`)
+
+- **Qué es.** El código de las tandas 4 y 5 de `BRIEF-GRAMATICA-NIVELES.md`, con GO de Ever. El piloto ya no es solo HSK 1: el selector abre HSK 2 (264 ejercicios) y HSK 3 (264). Traza sigue en su propio piloto. Todo es borrador y solo vive en `/lab`; no guarda nada.
+- **La escalera, en código** (`LADDER` en `src/lib/grammar-levels.ts`):
+  - **HSK 2** suma Encuentra el error y Transforma. Al ordenar sobra una ficha, y se avisa: «Sobra 1 ficha».
+  - **HSK 3** suma el Banco de palabras: tres frases seguidas con un hueco cada una y cinco palabras, de las que sobran dos. Al ordenar sobran dos o tres fichas: «Algunas fichas sobran», sin decir cuántas.
+  - En HSK 3, el pinyin y la regla salen solo al responder. **Mantener presionada una ficha la hace sonar**, sin colocarla.
+- **Corrección.**
+  - Ordena y Transforma: valen los órdenes aceptados, sin las trampas. Si el alumno usó una trampa, sale el porqué de **esa** trampa; si dejó fuera una pieza buena, «Te faltó «…»».
+  - Encuentra el error: se toca la pieza; después se ve tachada, con la frase bien dicha y el porqué.
+  - Banco: corrige hueco por hueco. Una palabra que sobra trae su porqué; una buena puesta en otro hueco dice en qué frase iba.
+- **Cómo.** La lógica pura está en `grammar-levels.ts` (`trapsOf`, `checkOrdena` con trampas, `errorSentence`, `checkBanco`). La pantalla está en `grammar-levels-lab.tsx`, con una ficha común (`Tile`) que mantiene presionada suena. `GrammarItem` sigue siendo «ejercicio de una frase», así «Descompón» no cambia; el Banco va aparte (`PracticeItem`). Se actualizaron los textos del piloto en es, en y zh. Sin migración ni variables.
+- **Probado.**
+  - `tsc`, `eslint` de lo tocado, 421 unitarias y `next build`. Hay 6 pruebas nuevas que recorren todo el contenido de HSK 2 y 3:
+    - ninguna respuesta usa una trampa;
+    - toda respuesta aceptada se corrige como buena;
+    - la pieza mal de Encuentra el error está donde se marca;
+    - cada banco tiene sus 3 respuestas, distintas.
+  - Recorrido nuevo, `tests/scripts/gramatica-niveles.mjs`, contra el servidor de la rama, a 390 px:
+    - salen los 5 tipos de HSK 2 y los 6 de HSK 3;
+    - usar la trampa explica por qué sobra;
+    - mantener una ficha no la coloca, y en HSK 3 no hay pinyin;
+    - nada se sale de la pantalla y no hay errores de página, en claro y en oscuro.
+- **Sin probar:** celular real (el «mantener para oír» se probó con mouse, no con el dedo), Safari y lectores de pantalla.
+- **Para cuando pase a Practicar.**
+  - La página carga los tres JSON (unos 95 KB comprimidos más que antes); en Practicar convendría cargar solo el nivel elegido.
+  - Encuentra el error marca la pieza mal con ✓ verde y tachada, porque «era esta»; ver si se entiende.
+  - Una frase armada dejando fuera fichas buenas puede ser válida (他很忙 con las fichas de 工作日他忙得很) y hoy cuenta como error.
+- Capturas: `bitacora-capturas/2026-12-27/gramatica-niveles-selector-claro-antes.png` (HSK 2 y 3, «Muy pronto») y 36 `gramatica-niveles-*-despues.png`: el selector de HSK 2 y de HSK 3, y cada tipo antes y después de responder; HSK 3 también en oscuro.

@@ -23,5 +23,8 @@ export const breakdownOf = (id: string): Breakdown | undefined => BREAKDOWNS.fin
 /** Las frases de ejemplo, en su orden. */
 export function examplesOf(breakdown: Breakdown): GrammarItem[] {
   const all = questionsOf(1);
-  return breakdown.ejemplos.flatMap((id) => all.find((q) => q.item.id === id)?.item ?? []);
+  return breakdown.ejemplos.flatMap((id) => {
+    const item = all.find((q) => q.item.id === id)?.item;
+    return item && item.type !== "banco" ? [item] : [];
+  });
 }

@@ -164,8 +164,7 @@ Un archivo por nivel, `contenido/gramatica/hsk-<n>.json`, con los puntos y sus e
 - Vocabulario de HSK 1 y 2. Usa 157 de las 198 palabras nuevas de HSK 2 (79 %).
 - El validador toma el nivel de `metadata.level`. La hoja (`gramatica-hoja-revision.mjs <dir> 2`)
   tacha la pieza mala de Encuentra el error y muestra la trampa.
-- Falta la revisión. Falta también el código de Encuentra el error, Transforma y las trampas en
-  `/lab/gramatica-niveles` (el selector aún dice HSK 2 «Muy pronto»).
+- Falta la revisión. El código ya está en `/lab/gramatica-niveles` (ver «Código de HSK 2 y 3»).
 
 ## Contenido de HSK 3 (borrador, 2026-12-27)
 
@@ -180,7 +179,12 @@ Un archivo por nivel, `contenido/gramatica/hsk-<n>.json`, con los puntos y sus e
   - Banco de palabras: `sentences` (3 frases seguidas, cada una con `gap`) y `bank` (5 palabras: las 3
     respuestas y 2 que sobran, con `why`). `es` es el texto entero en español.
 - Vocabulario de HSK 1 a 3. El pinyin sigue en el contenido: ocultarlo en HSK 3 es cosa del código.
-- Falta la revisión, el cotejo del temario y el código de `banco`, `traps` y el pinyin oculto en `/lab/gramatica-niveles`.
+- Falta la revisión y el cotejo del temario.
+
+## Código de HSK 2 y 3 (2026-12-27)
+
+- En `/lab/gramatica-niveles`, con GO de Ever (rama `gramatica-lab-hsk23`). La escalera está en `LADDER` (`src/lib/grammar-levels.ts`); detalle en `BITACORA.md`.
+- Fuera por ahora: Traza dentro de la tanda (sigue en `/lab/gramatica-trazo`), Escribe en español y pasar a Practicar (pide contenido revisado y otro GO).
 
 ## Contenido que falta
 

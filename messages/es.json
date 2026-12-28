@@ -578,10 +578,11 @@
       },
       "gramatica-niveles": {
         "title": "Gramática por niveles",
-        "summary": "Ordena, Elige y Al revés con los 12 puntos de gramática de HSK 1: eliges el nivel y el punto, o todos mezclados.",
+        "summary": "Gramática de HSK 1 a 3: Ordena, Elige y Al revés; desde HSK 2, Encuentra el error y Transforma; en HSK 3, Banco de palabras. Eliges el nivel y el punto, o todos mezclados.",
         "history": {
           "start": "Piloto: 129 ejercicios de HSK 1 en borrador (Ordena con fichas exactas, Elige entre dos piezas, Al revés entre tres significados), con pinyin visible y el porqué de cada respuesta. HSK 2 y 3, muy pronto. No guarda nada.",
-          "descompon": "«Descompón» en todas las frases: cada pieza con su significado y su papel, el porqué y el molde con otras frases. Escrito de antemano, en borrador."
+          "descompon": "«Descompón» en todas las frases: cada pieza con su significado y su papel, el porqué y el molde con otras frases. Escrito de antemano, en borrador.",
+          "hsk-2-3": "HSK 2 y 3: 528 ejercicios en borrador. Al ordenar sobran fichas (una en HSK 2, y se avisa; dos o tres en HSK 3, sin decir cuántas), cada una con su porqué. Nuevos: Encuentra el error, Transforma y Banco de palabras. En HSK 3 el pinyin y la regla salen al responder; mantener una ficha la hace sonar."
         }
       },
       "tinta": {
