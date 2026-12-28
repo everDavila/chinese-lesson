@@ -3153,3 +3153,10 @@ Capturas: antes `bitacora-capturas/2026-12-27/01…06-gramatica-ia-{estructura,s
 - **Lo demás:** «Mis errores», memoria de respuestas, tandas de HSK 1 y 2, «Frases», «Teclear» y cambio de cuenta.
 - **Sin probar:** celular real, Safari y guardar un mazo con una cuenta real en producción.
 - Capturas: las de la rama; la pantalla no cambió al unirla.
+
+## 2026-12-27 — Plan para pasar «Habla» a Practicar (rama `habla-practicar`, sin código)
+
+- `PLAN-HABLA-PRACTICAR.md`: qué se guarda, qué palabras salen, tope diario, pantallas y orden. Pedido por Ever; programar pide otro GO.
+- **Hallado al leer el código.** Pasado tal cual, «Me salió igual» dejaría la palabra como vista hasta mañana, y sus aciertos borrarían confusiones de «Lo que te cuesta».
+- **Azure gratis atiende una petición a la vez** (documentación de Microsoft) y da 5 horas al mes: hace falta un tope por alumno.
+- Capturas: no aplica, sin cambio visual.
