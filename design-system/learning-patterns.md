@@ -1,0 +1,25 @@
+# Experiencia de aprendizaje
+
+Antes de elegir un patrón, di el [nivel de expresividad](foundations.md) (D22): responder pide Concentración; orientar, conversar o cerrar, Acompañamiento; un juego, Inmersión. El nivel no cambia cómo se evalúa.
+
+## Practicar
+No convertir práctica en un juego de puntos, vidas o cronómetro. Mantener el objetivo pedagógico de cada dimensión. La práctica puede pertenecer a vocabulario, oído, fonética, escritura o contexto; no mover categorías actuales sin aprobar. HSK 1–3, distractores ajustados al nivel y próximos semánticamente; validar con docente si se altera contenido.
+En reconocimiento y elección breves, la retícula editorial contigua y el hanzi caligráfico son la referencia preferida. Ver editorial-direction.md.
+Secuencia de referencia: progreso/Salir → consigna → estímulo → respuesta → corrección junto al estímulo → continuar → resumen. En elección simple conservar el modo de comprobar vigente, salvo rediseño aprobado; múltiples elecciones o construcción requieren comprobar explícitamente. Nunca avanzar automáticamente sin permiso. **10 son 10** (regla de Ever, 2026-12-27): lo fallado no vuelve a la tanda; reforzar es otra tanda aparte. Al responder, siempre la palabra en una oración. Si se mide lectura, nada suena antes de responder.
+
+## Feedback
+La corrección explica qué pasó y cómo reconocerlo la próxima vez. Correcta en el contenido con marca de estado; incorrecta con indicación específica y breve. Verde/error nunca solo por color. Si la explicación ya está junto a la opción, el panel solo confirma resultado y acción, no la repite. Si reconstruir un contexto enseña mejor (diálogo, frase segmentada), mostrar la solución una vez en grupos o turnos y comparar la equivocación concreta. Evitar franjas rojas enormes, huecos verticales, “No era esa” sin enseñanza. Pinyin/traducción después de comprobar o mediante ayuda explícita; nunca anticipar solución. Ayuda disponible, no usada automáticamente. La autoevaluación de tarjetas se distingue de un error objetivo. No cambiar persistencia, reglas de repetición o métrica sin aprobación.
+
+## Casos de referencia
+- Reconoce palabras: oración continua y zonas táctiles claras entre caracteres; al seleccionar se ven grupos. Después de comprobar mostrar una segmentación válida, hanzi+pinyin+significado de cada unidad y traducción. Aceptar las segmentaciones válidas previstas, no afirmar que todas las frases solo tienen un corte correcto.
+- Continúa el diálogo: contexto de intención, intervención oral o escrita, tres respuestas legibles; audio y transcripción son acciones distintas. Feedback reconstruye interlocutor y respuesta correcta, explica la selección errónea solo una vez. Si varias respuestas son posibles, aceptar múltiples o dar contexto que desambigüe. No convertir una propuesta en nueva función existente.
+- ¿Cómo se lee?: referencia visual ya acordada según el informe; estudiar su tarjeta de papel y jerarquía junto con las tres nuevas capturas que Ever eligió como dirección preferida; no copiar el marco a otros tipos de ejercicio sin revisar su contenido.
+
+## Lectura y vocabulario
+Lectura: estilo editorial, ancho cómodo, texto chino legible; pinyin y traducción graduables; herramientas secundarias cerca del texto. Ficha: palabra, pronunciación, significado y uso en contexto antes de radicales, historia y nota cultural. No todo debe mostrarse de golpe.
+
+## Juegos
+Arte y metáfora propios; diseñar reglas del juego, reto y feedback diegético. El mundo/escena representa el progreso si conviene (p. ej., cerrojos o radio), no reemplazar con un cuestionario de tarjetas. Inicio explica objetivo, acción, condición de éxito; estado de fin, tiempo agotado si aplica, resumen. Compartir navegación, accesibilidad y marca, no imponer tarjeta de papel a escena narrativa.
+
+## Xiaomo
+Respetar recursos aprobados (gota tinta negra, collar rojo y sello 墨); no rediseñar, recolorear ni usar como calificador. Una mascota por pantalla como propuesta; priorizar hanzi/audio/trazo. Preservar tamaños e implementación existentes; no aparece al corregir (D05). Acompaña en saludos y cierres, y participa en los juegos. No hacer animaciones distractoras.

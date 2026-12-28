@@ -109,8 +109,7 @@ sello 墨.
     `/lab/xiaomo/pilot?p=tarjeta|ficha|parejas|oir|tonos`. No hay más comportamientos en pantallas.
   - **Piloto, segunda tanda:** `word.culture` dentro de la nota cultural de `CardBack` (prop
     `mascot`, solo pantallas del alumno; nunca en la presentación): `discovering` 64 px, `appear`,
-    una vez por tarjeta. `practice.correct/incorrect` en `FeedbackPanel` (prop `xiaomo`, solo Escuchar,
-    Emparejar, Tonos, Pinyin, Ordenar, Completar y Elegir; «Casi: el tono» es `incorrect`): `happy`/`encouraging` 64 px, cooldown de 15 s; nunca con las autoevaluaciones.
+    una vez por tarjeta. **Al corregir no aparece** (Ever, 2026-12-28; se quitó de `FeedbackPanel` en `128feb0`).
     Estados vacíos: un solo `EmptyState` (`src/components/empty-state.tsx`; `role` alumno → `neutral`,
     docente → `explaining`, quietos, sin mensaje propio) y `Empty mascot` en el panel docente. Banco
     de pruebas: `?p=cultura|vacio-alumno|vacio-docente` y los `FeedbackPanel` de `parejas|oir|tonos|pinyin|ordenar|completar|elegir|sonidos|gramatica` (`gramatica`: 5 consignas con semilla fija; los de ejemplo, con
@@ -208,7 +207,7 @@ privacidad en paralelo), se corrige, se prueba y queda el commit en la rama.
 | Modelo | Cuándo (Ever lo autoriza de forma permanente) |
 |---|---|
 | **Fable** | Lo más fuerte: diseño difícil, migraciones, permisos y RLS, sesión, seguridad de cambios sensibles, bugs que nadie entiende. Rol `arquitecto`; `seguridad` cuando el cambio toca sesión, base o `src/actions/`. |
-| **Opus** | Programar y revisar: `programador`, `revisor`, `seguridad` en lo normal. Es el modelo por defecto de la sesión. |
+| **Opus** | Programar, revisar y diseñar pantallas: `programador`, `revisor`, `renshi-design-director`, `seguridad` en lo normal. Es el modelo por defecto de la sesión. |
 | **Sonnet** | Lo mecánico con criterio: `privacidad` (lista fija), `pruebas` (comandos y capturas), `integrador` (bitácora y commit). |
 | **Haiku** | Búsquedas baratas: `buscador`. |
 
@@ -265,6 +264,12 @@ privacidad en paralelo), se corrige, se prueba y queda el commit en la rama.
 - Si cambia una decisión de arquitectura, actualiza [DECISIONES.md](DECISIONES.md)
   y la bitácora. Si termina algo relevante, actualiza
   [ESTADO-ACTUAL.md](ESTADO-ACTUAL.md).
+- **Interfaz: el Design System es un sistema vivo** (Ever, 2026-12-28). Antes de opinar sobre una pantalla, crearla o cambiarla lee
+  [design-system/README.md](design-system/README.md) y [decisions.md](design-system/decisions.md), reutiliza lo que hay, di el nivel de
+  expresividad (Concentración, Acompañamiento o Inmersión; obligatorio, D22) y
+  anota mejoras. Ninguna decisión visual nueva entra sin la aprobación de Ever; al aprobarse, documentación y catálogos se
+  actualizan en el mismo cambio. En Claude Code: skill `renshi-ui` y agente `renshi-design-director`, que propone y no toca
+  `src/`; con el GO de Ever implementa `programador`.
 - Diseño visual: la skill `frontend-design` (Anthropic, en `.claude/skills/`)
   se usa para piezas **sin dirección fijada** (portadas, juegos, carátulas).
   Donde ya hay dirección mandan los tokens de `src/app/globals.css` y

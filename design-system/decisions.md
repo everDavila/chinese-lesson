@@ -1,0 +1,51 @@
+# Registro de decisiones de diseño
+
+Solo Ever cambia un estado a **Aprobado**. «Pendiente» es una propuesta: no autoriza a tocar el código ni el
+estándar. El origen de D01 a D07 es la sección 6.4 de [RENSHI-DESIGN-AUDIT.md](../RENSHI-DESIGN-AUDIT.md).
+
+## Aprobadas
+
+| ID | Decisión | Fecha | En el código |
+|---|---|---|---|
+| D01 | «Fallaste» se pinta solo con `rating-1`; `destructive` es solo para borrar. Excepción: texto rojo pequeño sobre fondo claro, por contraste | 2026-12-28 | Falta «¿Cómo se lee?» |
+| D02 | **Regla del rojo.** Sello: la acción principal, una por pantalla, y la identidad. Rojo suave (`keyword`): la palabra clave en una frase. `rating-1`: fallaste. `tone-1`: solo el pinyin. Audio, enlaces, barras de avance y pestaña activa, sin rojo | 2026-12-28 | Falta; módulo por módulo |
+| D03 | **Ancho del alumno en escritorio según la tarea:** explorar, hasta 1024 px; ejercicios, hasta unos 900 px lado a lado o una columna de unos 600; lectura, renglones de unos 70 caracteres | 2026-12-28 | Falta comprobar pantalla por pantalla |
+| D06 | **10 son 10:** en Practicar lo fallado no vuelve a la tanda; reforzar es otra tanda aparte | 2026-12-27 | En producción |
+| D07 | **«Elegir» será una hoja de cuaderno** y el marco 回纹 queda solo para «¿Cómo se lee?». Cada ejercicio puede tener su carácter | 2026-12-28 | En producción |
+| D04 | **Zona táctil:** 48 px para lo principal al estudiar; 44 px como mínimo en lo secundario | 2026-12-28 | «Elegir» cumple; falta revisar las demás |
+| D05 | **Xiaomo no aparece al corregir.** Sale al final de la práctica, en el saludo, en la carga y en las pantallas vacías | 2026-12-28 | En producción |
+| D08 | **«Clasificador»** en todo el contenido, no «palabra de medida» | 2026-12-28 | Contenido en producción. Faltan 64 significados en la base de producción (pide GO) |
+| D10 | **Hanzi en las respuestas de «Elegir»:** las cuatro iguales y menores que la pregunta; 34 px en móvil, 44 como máximo en escritorio | 2026-12-28 | En producción |
+| D11 | **Mensaje al fallar en «Elegir»:** algo que enseñe: el matiz que compara las dos palabras, lo que comparten o qué era | 2026-12-28 | En producción |
+| D12 | **Círculo de selección en «Elegir»:** vacío en cada casilla; ahí cae ✓ o ✗ | 2026-12-28 | En producción |
+| D22 | **Tres niveles de expresividad en un solo sistema:** Concentración, Acompañamiento e Inmersión. Obligatorio: toda propuesta de interfaz dice qué nivel usa y por qué. Cambia la expresividad, no las reglas. Ver [foundations.md](foundations.md) | 2026-12-28 | Regla de diseño. No autoriza una migración ni a rediseñar pantallas |
+| D23 | **Paper & Ink** es la dirección artística de Renshi. Aprobada como dirección, no cada detalle | 2026-12-28 | «Elegir», en producción; las demás, una por una |
+| D28 | **La cuadrícula editorial no se exige a todo Practicar.** Se valida en reconocimiento, donde sea pedagógicamente adecuada. Diálogos, escritura, escucha y otros pueden tener composición propia, con los fundamentos de Paper & Ink | 2026-12-28 | Regla de revisión, en [quality-gate.md](quality-gate.md) |
+
+**Dirección preferida, no aprobación de detalle:** Paper & Ink para Practicar (retícula contigua, líneas finas, serif y
+hanzi protagonista). A Ever le gusta su personalidad; qué otros ejercicios la adoptan se decide uno por uno.
+
+## Pendientes
+
+| ID | Tema | Propuesta |
+|---|---|---|
+| D09 | Nombre corto de 次 | «Clasificador de veces» (prototipo) o «de frecuencia» (catálogo). Que lo vea la profesora |
+| D13 | Tipografía de los títulos | Source Serif 4 en títulos de página; Inter en la interfaz; Noto Serif SC solo para hanzi |
+| D14 | Barra de avance | Una sola pieza, de 4 px |
+| D15 | Radios por función | Control 12; retícula editorial 0; otras superficies, 8 a 16 |
+| D16 | Colores de los tonos | Una sola paleta. Hoy hay dos: `--tone-*` y la de `ToneText` |
+| D17 | Más anchos por familia | Foco 480; lectura 672 a 768; exploración hasta 1152; ejercicio en dos columnas hasta 980. Va más allá de D03 |
+| D18 | Escala tipográfica y de espacio | Las tablas de [foundations.md](foundations.md) |
+| D19 | Botón principal en oscuro | Dorado (`primary`) en todas; hoy Inicio usa el rojo sello |
+| D20 | Rojo de la dimensión Escritura | En claro es idéntico al sello. ¿Cambia o es una excepción de D02? |
+| D21 | Catálogo público en la web | Ver [publication.md](publication.md) |
+| D24 | Composición, medidas y variantes de cada nivel | Validarlas con tres pruebas: reconocimiento («Elegir»), resumen de práctica o diálogo, y una escena de juego. Deben reconocerse como Renshi sin el logotipo Ever validó los tres niveles con las tres pruebas (2026-12-28). Las composiciones concretas del resumen y del juego siguen sin aprobar: `design/niveles/acompanamiento.html` y `design/niveles/inmersion.html`; Concentración es «Elegir», en producción |
+| D25 | Cierre común de los ejercicios | Un solo final, que distinga evaluación objetiva de autoevaluación. Con 10 palabras y 6 aciertos, 4 para reforzar; los reintentos no suman errores |
+| D26 | «Mis errores» por habilidad y tipo de ejercicio | Ampliar lo que ya existe en Practicar. Una palabra difícil, una respuesta oral dudosa o un reporte no cuentan solos como error |
+| D27 | Controles de audio, pinyin y reporte | Un mismo lenguaje y tamaño en todos los ejercicios (con D04) |
+| D29 | «Estructura de la frase» como texto anotado | Concentración. Hanzi en tinta y grandes; la línea bajo cada palabra lleva el color de su clase (tokens `--grammar-*`) y su continuidad marca el grupo; la nota señala la palabra elegida; «Recuerda» sin recuadro. Prototipo: `design/practicar/estructura-frase/prototipo.html`. No se implementa sin el GO de Ever |
+
+## Antes de migrar
+
+La carpeta `chinese-lesson-unslop` tenía 13 archivos sin confirmar de las piezas comunes de Practicar (2026-12-28):
+Ever decide qué se hace con ellos antes de tocarlas. No se retiran componentes ni ramas solo por conteos.
