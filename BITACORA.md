@@ -3074,3 +3074,15 @@ Capturas: antes `bitacora-capturas/2026-12-27/01…06-gramatica-ia-{estructura,s
   - Encuentra el error marca la pieza mal con ✓ verde y tachada, porque «era esta»; ver si se entiende.
   - Una frase armada dejando fuera fichas buenas puede ser válida (他很忙 con las fichas de 工作日他忙得很) y hoy cuenta como error.
 - Capturas: `bitacora-capturas/2026-12-27/gramatica-niveles-selector-claro-antes.png` (HSK 2 y 3, «Muy pronto») y 36 `gramatica-niveles-*-despues.png`: el selector de HSK 2 y de HSK 3, y cada tipo antes y después de responder; HSK 3 también en oscuro.
+
+## 2026-12-27 — Entrada por temas en `/lab/gramatica-niveles` (rama `gramatica-entrada`)
+
+- **Origen.** Ever miró mandarinbean.com y quiso poder elegir qué gramática estudiar. El piloto ya lo permitía, pero con una lista plana que con HSK 2 y 3 llegaba a 24 botones por nivel. Prototipo, GO y código el mismo día.
+- **Qué cambia.** Se elige nivel, sale «Sigue con…» y los temas van en 8 familias que se abren. Cada tema tiene su ficha (regla, ejemplo con audio, error típico y, en cinco, su continuación en HSK 3) antes de practicar. Hay «Salir» durante la práctica, y el final usa el armazón común (`ResultsLayout`) y propone el tema que sigue.
+- **«Todo mezclado»** esconde el tema hasta responder, también en HSK 1 y 2.
+- **Avance** en `localStorage` (`renshi:lab-gramatica`): último resultado por tema y último nivel. No sale del navegador. Lo que no se entienda al leerlo se ignora.
+- **Cómo.** Lógica pura en `src/lib/grammar-topics.ts`; pantallas en `grammar-entry.tsx`; guardado en `grammar-progress-store.ts`. En `grammar-levels-lab.tsx` cambian solo el arranque, la cabecera y el final: los ejercicios no se tocaron.
+- **Por qué sale de `gramatica-lab-hsk23` y no de `master`.** Esa rama choca con `master` (`arreglos-interfaz`) dentro de Ordena. Resolverlo aquí habría dejado dos versiones del mismo arreglo.
+- **Probado.** `tsc`, `eslint` de lo tocado, 425 unitarias (4 nuevas) y `next build`. Recorrido nuevo `tests/scripts/gramatica-temas.mjs` a 390 (claro y oscuro), 360 y 1366; y `tests/scripts/gramatica-niveles.mjs`, adaptado a los botones nuevos: siguen saliendo los 5 tipos de HSK 2 y los 6 de HSK 3.
+- **Sin probar:** celular real, Safari, lector de pantalla y que el audio suene. El botón Atrás del navegador sale del piloto en vez de volver a la lista.
+- Capturas: `bitacora-capturas/2026-12-27/gramatica-temas-*.png` (lista, tema, práctica, final, lista con avance, mezcla y mezcla respondida; a 390, 390 oscuro, 360 y 1366). El antes es `gramatica-niveles-hsk2-selector-claro-despues.png`.

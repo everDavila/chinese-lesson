@@ -578,11 +578,12 @@
       },
       "gramatica-niveles": {
         "title": "Grammar by level",
-        "summary": "Grammar from HSK 1 to 3: Order, Choose and Reverse; from HSK 2, Find the mistake and Transform; in HSK 3, Word bank. Pick the level and the point, or all mixed.",
+        "summary": "Grammar from HSK 1 to 3: Order, Choose and Reverse; from HSK 2, Find the mistake and Transform; in HSK 3, Word bank. Pick the level and the topic, or everything mixed.",
         "history": {
           "start": "Pilot: 129 draft HSK 1 exercises (Order with exact tiles, Choose between two pieces, Reverse among three meanings), with visible pinyin and the reason for each answer. HSK 2 and 3 coming soon. Nothing is saved.",
           "descompon": "“Break it down” on every sentence: each piece with its meaning and role, the reason, and the pattern with other sentences. Written in advance, still a draft.",
-          "hsk-2-3": "HSK 2 and 3: 528 draft exercises. When ordering, some tiles are extra (one in HSK 2, announced; two or three in HSK 3, unannounced), each with its reason. New: Find the mistake, Transform and Word bank. In HSK 3, pinyin and the rule appear after answering; holding a tile plays it."
+          "hsk-2-3": "HSK 2 and 3: 528 draft exercises. When ordering, some tiles are extra (one in HSK 2, announced; two or three in HSK 3, unannounced), each with its reason. New: Find the mistake, Transform and Word bank. In HSK 3, pinyin and the rule appear after answering; holding a tile plays it.",
+          "temas": "Browse by topic: the 60 points grouped into 8 families, “Continue with…” based on your progress, and a page per topic with the rule, an example and the typical mistake. In “All mixed”, the topic is revealed after you answer. Progress is saved only in your browser."
         }
       },
       "tinta": {

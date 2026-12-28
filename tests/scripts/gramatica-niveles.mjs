@@ -47,7 +47,7 @@ for (const scheme of mode === "antes" ? ["light"] : ["light", "dark"]) {
       await page.waitForTimeout(400); // el cambio de color del botón tiene transición
       await shot(`hsk${level}-selector`);
     }
-    await page.getByRole("button", { name: "Empezar" }).click();
+    await page.getByRole("button", { name: /^Todo mezclado/ }).click();
     const seen = new Set();
     for (let q = 0; q < 40 && seen.size < TYPES[level].length; q++) {
       const label = (await page.locator("main p").filter({ hasText: `Gramática · HSK ${level} ·` }).first().textContent()).split("·").pop().trim();
@@ -89,7 +89,7 @@ for (const scheme of mode === "antes" ? ["light"] : ["light", "dark"]) {
         await fits(`HSK ${level} ${label} respondida`);
       }
       await page.getByRole("button", { name: /^(Siguiente|Terminar)$/ }).click();
-      if (await page.getByRole("button", { name: "Otras 10 frases" }).isVisible()) await page.getByRole("button", { name: "Otras 10 frases" }).click();
+      if (await page.getByRole("button", { name: "Otras 10 mezcladas" }).isVisible()) await page.getByRole("button", { name: "Otras 10 mezcladas" }).click();
     }
     ok(seen.size === TYPES[level].length, `HSK ${level}: salieron los ${TYPES[level].length} tipos (${[...seen].join(", ")}) (${tag})`);
   }

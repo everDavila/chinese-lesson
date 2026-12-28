@@ -206,6 +206,21 @@ Un archivo por nivel, `contenido/gramatica/hsk-<n>.json`, con los puntos y sus e
 4. **HSK 2:** puntos + trampas + Encuentra el error + Transforma.
 5. **HSK 3:** puntos + Banco de palabras + sin pinyin.
 
+## Entrada por temas (2026-12-27)
+
+Prototipo aprobado por Ever el mismo día y programado en `/lab/gramatica-niveles` (rama `gramatica-entrada`).
+Prototipo: lienzo privado «Gramática y lecturas: prototipo de vistas» (https://claude.ai/artifact/PmQKEahdVwo9xPQBizGpnL).
+
+- **Nivel → tema → ficha → practicar.** Los 60 puntos van en 8 familias (`src/lib/grammar-topics.ts`); en cada nivel
+  solo salen las que tienen temas.
+- **«Sigue con…»:** el primer tema sin practicar, en el orden del contenido. Con el nivel completo, el que peor salió.
+- **Ficha del tema:** regla, un ejemplo y el error típico, sacados de los propios ejercicios. Esos dos ejercicios no
+  salen después en la práctica, salvo que queden menos de 8.
+- **«Todo mezclado»** no dice el tema hasta responder: reconocerlo es parte del ejercicio.
+- **Avance:** el último resultado de cada tema, solo en el navegador. Repasar lo fallado y «Todo mezclado» no lo cambian.
+- **Abierto:** si se entienden los nombres de las familias; guardar el avance en la cuenta (pide migración);
+  las 12 explicaciones de HSK 1 suenan a manual y convendría reescribirlas como las de HSK 2 y 3.
+
 ## Decisiones de Ever (2026-12-27)
 
 1. **Escalera:** se queda como está arriba. Se ajusta después de probarla.

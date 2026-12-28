@@ -1,18 +1,19 @@
 "use client";
 
-import { useEffect, useMemo, useRef, useState } from "react";
-import { Check, RotateCcw, Volume2, X } from "lucide-react";
+import { createContext, useContext, useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
+import { Check, ChevronLeft, RotateCcw, Volume2, X } from "lucide-react";
+import { GrammarEntry, GrammarTopic } from "@/components/lab/grammar-entry";
+import { grammarProgressStore } from "@/components/lab/grammar-progress-store";
 import { Button } from "@/components/ui/button";
 import { FeedbackPanel } from "@/components/student/feedback-panel";
 import { AnswerMark, AnswerOption, answerState } from "@/components/student/practice/answer-option";
 import { ANSWER_TONE } from "@/components/student/practice/answer-tone";
+import { ResultsLayout } from "@/components/student/practice/practice-results";
 import { PracticeActionBar } from "@/components/student/practice/practice-shell";
 import { SentenceBreakdown } from "@/components/student/practice/sentence-breakdown";
 import { ToneText } from "@/components/student/tone-text";
 import {
-  AVAILABLE_LEVELS,
   LADDER,
-  LEVELS,
   TYPE_LABEL,
   buildSession,
   checkBanco,
@@ -20,7 +21,6 @@ import {
   eligeOptions,
   errorSentence,
   pinyinOf,
-  pointsOf,
   questionsOf,
   sentenceOf,
   trapsOf,
@@ -35,6 +35,7 @@ import {
   type Question,
   type TransformaItem,
 } from "@/lib/grammar-levels";
+import { nextTopic, topicCard, type FamilyId, type Topic } from "@/lib/grammar-topics";
 import { seedFrom, seededRng, shuffled } from "@/lib/pairing";
 import { breakdownOf } from "@/lib/sentence-breakdown";
 import { speakChinese } from "@/lib/speech";
@@ -45,15 +46,24 @@ import { cn } from "@/lib/utils";
 // regla a la vista; HSK 2 suma una ficha que sobra (y se avisa), Encuentra el error y Transforma;
 // HSK 3 suma Banco de palabras, 2–3 fichas que sobran sin decir cuántas, y oculta pinyin y regla
 // hasta responder (mantener una ficha la hace sonar). En Elige la regla sale al responder, porque su
-// título nombra la pieza. No guarda nada.
+// título nombra la pieza; en «Todo mezclado», siempre al responder. Se entra por temas (grammar-entry.tsx)
+// y el avance por tema se guarda solo en el navegador (grammar-progress-store.ts).
 
 const SIZE = 10;
 const HOLD_MS = 450;
 type Result = { question: Question; ok: boolean };
+/** Qué se practica. Solo la tanda de un tema cuenta como avance: ni la mezcla ni el repaso de lo fallado. */
+type Mode = "topic" | "mixed" | "retry";
+
+/** En «Todo mezclado» el tema se dice al responder: reconocerlo es parte del ejercicio. */
+const RuleHidden = createContext(false);
 
 export function GrammarLevelsLab() {
-  const [level, setLevel] = useState<Level>(1);
-  const [point, setPoint] = useState<string>("all");
+  const { level, progress } = useSyncExternalStore(grammarProgressStore.subscribe, grammarProgressStore.getSnapshot, grammarProgressStore.getServerSnapshot);
+  const [topic, setTopic] = useState<Topic | null>(null);
+  // null: abierta solo la familia del tema que sigue.
+  const [families, setFamilies] = useState<FamilyId[] | null>(null);
+  const [mode, setMode] = useState<Mode>("topic");
   const [session, setSession] = useState<Question[] | null>(null);
   const [index, setIndex] = useState(0);
   const [results, setResults] = useState<Result[]>([]);
@@ -62,37 +72,77 @@ export function GrammarLevelsLab() {
 
   useEffect(() => {
     window.scrollTo({ top: 0 });
-  }, [index, session]);
+  }, [index, session, topic]);
 
-  const start = (items?: Question[]) => {
-    const pool = questionsOf(level, { point: point === "all" ? undefined : point });
-    setSession(items ?? buildSession(pool, SIZE, Math.random));
+  const start = (items: Question[], m: Mode) => {
+    setMode(m);
+    setSession(items);
     setIndex(0);
     setResults([]);
     setAnswered(null);
     setRound((r) => r + 1);
   };
+  const startTopic = (t: Topic) => start(buildSession(topicCard(t).questions, SIZE, Math.random), "topic");
+  const startMixed = () => {
+    setTopic(null);
+    start(buildSession(questionsOf(level), SIZE, Math.random), "mixed");
+  };
+  const openTopic = (t: Topic) => {
+    if (t.level !== level) {
+      grammarProgressStore.setLevel(t.level);
+      setFamilies(null);
+    }
+    setSession(null);
+    setTopic(t);
+  };
+  const openList = () => {
+    setSession(null);
+    setTopic(null);
+  };
 
-  if (!session)
+  if (!session && topic) return <GrammarTopic topic={topic} size={Math.min(SIZE, topicCard(topic).questions.length)} onBack={openList} onTopic={openTopic} onPractice={() => startTopic(topic)} />;
+  if (!session) {
+    const open = families ?? [nextTopic(level, progress).topic.family];
     return (
-      <Setup
+      <GrammarEntry
         level={level}
         onLevel={(l) => {
-          setLevel(l);
-          setPoint("all");
+          grammarProgressStore.setLevel(l);
+          setFamilies(null);
         }}
-        point={point}
-        onPoint={setPoint}
-        onStart={() => start()}
+        progress={progress}
+        openFamilies={open}
+        onToggle={(f) => setFamilies(open.includes(f) ? open.filter((x) => x !== f) : [...open, f])}
+        onTopic={openTopic}
+        onMixed={startMixed}
       />
     );
-  if (index >= session.length) return <Finished results={results} onAgain={() => start()} onRetry={(qs) => start(qs)} onSetup={() => setSession(null)} />;
+  }
+  if (index >= session.length)
+    return (
+      <Finished
+        key={round}
+        results={results}
+        topic={topic}
+        level={level}
+        next={nextTopic(level, progress)}
+        onRetry={(qs) => start(qs, "retry")}
+        onMixed={startMixed}
+        onTopic={openTopic}
+        onList={openList}
+      />
+    );
 
   const question = session[index];
   const { item } = question;
   const isLast = index === session.length - 1;
   const next = () => {
-    setResults((r) => [...r, { question, ok: answered === true }]);
+    const all = [...results, { question, ok: answered === true }];
+    setResults(all);
+    if (isLast && mode === "topic" && topic) {
+      grammarProgressStore.record(topic.key, all.filter((r) => r.ok).length, all.length);
+      setFamilies(null);
+    }
     setAnswered(null);
     setIndex((i) => i + 1);
   };
@@ -103,19 +153,23 @@ export function GrammarLevelsLab() {
     <div className="flex min-h-[calc(100svh-6rem)] flex-col">
       <main className="mx-auto flex w-full max-w-xl flex-1 flex-col gap-4 px-4 pt-4 sm:px-6">
         <div className="flex flex-col gap-1.5">
-          <div className="flex justify-between text-xs font-semibold tracking-[0.14em] text-gold uppercase">
-            <span>Práctica · Gramática</span>
+          <div className="flex items-center justify-between text-xs font-semibold tracking-[0.14em] text-gold uppercase">
+            <Button variant="ghost" className="-ml-2.5 text-sm tracking-normal text-muted-foreground normal-case" onClick={() => setSession(null)}>
+              <ChevronLeft aria-hidden /> Salir
+            </Button>
             <span className="tabular-nums">{String(index + 1).padStart(2, "0")} / {session.length}</span>
           </div>
           <div className="h-1 overflow-hidden rounded-full bg-muted" role="progressbar" aria-label="Avance de la práctica" aria-valuemin={0} aria-valuemax={session.length} aria-valuenow={index + 1}>
             <div className="h-full bg-(--dim-ctx) transition-[width]" style={{ width: `${((index + 1) / session.length) * 100}%` }} />
           </div>
         </div>
-        {(item.type === "ordena" || item.type === "transforma") && <Ordena key={key} item={item} {...props} />}
-        {item.type === "elige" && <Elige key={key} item={item} {...props} />}
-        {item.type === "al-reves" && <AlReves key={key} item={item} {...props} />}
-        {item.type === "error" && <Encuentra key={key} item={item} {...props} />}
-        {item.type === "banco" && <Banco key={key} item={item} {...props} />}
+        <RuleHidden value={!topic && answered === null}>
+          {(item.type === "ordena" || item.type === "transforma") && <Ordena key={key} item={item} {...props} />}
+          {item.type === "elige" && <Elige key={key} item={item} {...props} />}
+          {item.type === "al-reves" && <AlReves key={key} item={item} {...props} />}
+          {item.type === "error" && <Encuentra key={key} item={item} {...props} />}
+          {item.type === "banco" && <Banco key={key} item={item} {...props} />}
+        </RuleHidden>
       </main>
     </div>
   );
@@ -132,11 +186,12 @@ type ExerciseProps<T extends PracticeItem> = {
 
 /** Modo, enunciado y el punto de gramática, a la vista según el nivel (o ya respondido). */
 function Heading({ question, title, showRule }: { question: Question; title: string; showRule: boolean }) {
+  const hidden = useContext(RuleHidden);
   return (
     <div className="flex flex-col gap-1.5">
       <p className="text-xs font-bold tracking-[0.12em] text-(--dim-ctx) uppercase">Gramática · HSK {question.level} · {TYPE_LABEL[question.item.type]}</p>
       <h1 className="font-display text-[1.75rem] leading-tight font-semibold">{title}</h1>
-      {showRule && <span className="self-start rounded-full bg-accent px-2.5 py-1 text-xs font-semibold text-accent-foreground">{question.point.title}</span>}
+      {showRule && !hidden && <span className="self-start rounded-full bg-accent px-2.5 py-1 text-xs font-semibold text-accent-foreground">{question.point.title}</span>}
     </div>
   );
 }
@@ -597,79 +652,46 @@ function Banco({ item, question, answered, onAnswer, isLast, onNext }: ExerciseP
   );
 }
 
-// ——— Inicio: nivel y punto. ———
-const LEVEL_TEXT: Record<Level, React.ReactNode> = {
-  1: (
-    <>
-      Tres ejercicios mezclados: <b>Ordena</b> las fichas, <b>Elige</b> la pieza que falta y <b>Al revés</b>, lees el chino y eliges qué significa. Todas las fichas van
-      y el pinyin está a la vista.
-    </>
-  ),
-  2: (
-    <>
-      Se suman <b>Encuentra el error</b> y <b>Transforma</b>: pasar una frase a negativa, a pregunta… Al ordenar <b>sobra una ficha</b>, y se avisa.
-    </>
-  ),
-  3: (
-    <>
-      Se suma el <b>Banco de palabras</b>: tres frases seguidas y cinco palabras, de las que sobran dos. Al ordenar sobran algunas fichas, sin decir cuántas. El pinyin y
-      la regla salen al responder; mantén una ficha para oírla.
-    </>
-  ),
-};
-
-function Setup({ level, onLevel, point, onPoint, onStart }: { level: Level; onLevel: (l: Level) => void; point: string; onPoint: (p: string) => void; onStart: () => void }) {
-  const points = pointsOf(level);
-  const choice = (selected: boolean) =>
-    cn("rounded-xl border-2 px-3 py-2.5 text-left transition-colors focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-ring/50", selected ? "border-primary bg-primary/10" : "border-border bg-card hover:bg-muted");
-  return (
-    <main className="mx-auto flex w-full max-w-xl flex-col gap-6 px-4 py-8 sm:px-6">
-      <div className="flex flex-col gap-2">
-        <p className="text-xs font-semibold tracking-[0.14em] text-gold uppercase">Gramática · piloto</p>
-        <h1 className="font-display text-3xl font-semibold">Gramática por niveles</h1>
-        <p className="text-muted-foreground">{LEVEL_TEXT[level]}</p>
-      </div>
-      <fieldset className="flex flex-col gap-2">
-        <legend className="mb-2 text-sm font-semibold">Nivel</legend>
-        <div className="grid grid-cols-3 gap-2">
-          {LEVELS.map((l) => {
-            const ready = AVAILABLE_LEVELS.includes(l);
-            return (
-              <button key={l} type="button" disabled={!ready} aria-pressed={level === l} onClick={() => onLevel(l)} className={cn(choice(level === l), "text-center disabled:cursor-not-allowed disabled:opacity-50")}>
-                <span className="block font-semibold">HSK {l}</span>
-                <span className="block text-xs text-muted-foreground">{ready ? `${questionsOf(l).length} ejercicios` : "Muy pronto"}</span>
-              </button>
-            );
-          })}
-        </div>
-      </fieldset>
-      <fieldset className="flex flex-col gap-2">
-        <legend className="mb-2 text-sm font-semibold">Punto de gramática</legend>
-        <button type="button" aria-pressed={point === "all"} onClick={() => onPoint("all")} className={choice(point === "all")}>
-          Todos mezclados
-        </button>
-        <div className="grid gap-2 sm:grid-cols-2">
-          {points.map((p) => (
-            <button key={p.id} type="button" aria-pressed={point === p.id} onClick={() => onPoint(p.id)} className={cn(choice(point === p.id), "text-sm")}>
-              {p.title}
-            </button>
-          ))}
-        </div>
-      </fieldset>
-      <p className="text-sm text-muted-foreground">Contenido en borrador, sin revisar por la profesora. No se guarda nada.</p>
-      <Button size="lg" onClick={onStart}>Empezar</Button>
-    </main>
-  );
-}
-
-function Finished({ results, onAgain, onRetry, onSetup }: { results: Result[]; onAgain: () => void; onRetry: (qs: Question[]) => void; onSetup: () => void }) {
-  const right = results.filter((r) => r.ok).length;
+function Finished({ results, topic, level, next, onRetry, onMixed, onTopic, onList }: {
+  results: Result[];
+  /** El tema practicado; null si fue «Todo mezclado». */
+  topic: Topic | null;
+  level: Level;
+  next: { topic: Topic; review: boolean };
+  onRetry: (qs: Question[]) => void;
+  onMixed: () => void;
+  onTopic: (t: Topic) => void;
+  onList: () => void;
+}) {
   const missed = results.filter((r) => !r.ok);
   const ordered = [...missed, ...results.filter((r) => r.ok)];
+  // Con todo el nivel practicado, «lo que sigue» puede ser el tema recién hecho: ahí toca mezclar.
+  const follow = next.topic.key === topic?.key ? null : next;
   return (
-    <main className="mx-auto flex w-full max-w-xl flex-col gap-5 px-4 py-8 sm:px-6">
-      <h1 className="font-display text-3xl font-semibold">¡Práctica completada!</h1>
-      <p className="text-lg"><b>{right}</b> de {results.length} bien</p>
+    <ResultsLayout
+      summary={`${results.length - missed.length} de ${results.length} a la primera`}
+      detail={topic?.title ?? `HSK ${level}, todo mezclado`}
+      bar={
+        <>
+          {missed.length > 0 && (
+            <Button size="lg" onClick={() => onRetry(missed.map((r) => r.question))}>
+              <RotateCcw aria-hidden /> Repasar {missed.length} {missed.length === 1 ? "frase" : "frases"}
+            </Button>
+          )}
+          {topic && follow ? (
+            <Button size="lg" variant={missed.length ? "outline" : "default"} onClick={() => onTopic(follow.topic)}>{follow.review ? "Repasar otro tema" : "Siguiente tema"}</Button>
+          ) : (
+            <Button size="lg" variant={missed.length ? "outline" : "default"} onClick={onMixed}>{topic ? "Todo mezclado" : "Otras 10 mezcladas"}</Button>
+          )}
+        </>
+      }
+    >
+      {topic && follow && (
+        <p className="rounded-2xl border border-border bg-card px-4 py-3">
+          <span className="block text-sm text-muted-foreground">{follow.review ? "El que más te costó" : "Sigue con"}</span>
+          <span className="font-semibold">{follow.topic.title}</span>
+        </p>
+      )}
       <ul className="flex flex-col gap-2">
         {ordered.map(({ question: { item, point }, ok }) => (
           <li key={item.id} className={cn("flex items-start gap-3 rounded-xl border p-3", ok ? "border-border bg-card" : ANSWER_TONE.wrong.surface)}>
@@ -678,21 +700,16 @@ function Finished({ results, onAgain, onRetry, onSetup }: { results: Result[]; o
             </span>
             <div className="min-w-0">
               <p lang="zh-Hans" className="font-hanzi text-xl">{sentenceOf(item)}</p>
-              <p className="text-sm text-muted-foreground">{item.es} · {TYPE_LABEL[item.type]} · {point.title}</p>
+              <p className="text-sm text-muted-foreground">{item.es} · {TYPE_LABEL[item.type]}{!topic && ` · ${point.title}`}</p>
               <span className="sr-only">{ok ? "bien" : "fallada"}</span>
             </div>
           </li>
         ))}
       </ul>
-      <div className="flex flex-col gap-2">
-        {missed.length > 0 && (
-          <Button size="lg" onClick={() => onRetry(missed.map((r) => r.question))}>
-            <RotateCcw aria-hidden /> Repasar {missed.length} {missed.length === 1 ? "frase" : "frases"}
-          </Button>
-        )}
-        <Button size="lg" variant={missed.length > 0 ? "outline" : "default"} onClick={onAgain}>Otras 10 frases</Button>
-        <Button size="lg" variant="ghost" onClick={onSetup}>Cambiar nivel o punto</Button>
+      <div className="flex flex-wrap justify-center gap-2">
+        <Button size="lg" variant="ghost" onClick={onList}>Todos los temas</Button>
+        {topic && follow && <Button size="lg" variant="ghost" onClick={onMixed}>Todo mezclado</Button>}
       </div>
-    </main>
+    </ResultsLayout>
   );
 }
