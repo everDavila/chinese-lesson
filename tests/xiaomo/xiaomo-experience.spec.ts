@@ -840,12 +840,17 @@ test.describe("Piloto · ejercicios objetivos", () => {
         await page.getByRole("button", { name: /^(Siguiente( palabra)?|Terminar)$/ }).click();
       }
       await expect(done).toBeVisible();
-      // El mismo final en todas, y ningún hanzi se sale de su recuadro.
+      // El mismo final en todas, y ningún hanzi se sale de su casilla.
       await expect(page.getByRole("heading", { name: /^(Palabras|Frases) para reforzar · \d+$/ })).toBeVisible();
       await expect(page.getByRole("button", { name: /^Reforzar \d+ (palabra|frase)s?$/ })).toBeVisible();
-      for (const box of await page.locator("main li [lang='zh-Hans']").all()) expect(await box.evaluate((e) => e.scrollWidth <= e.clientWidth + 1 && e.scrollHeight <= e.clientHeight + 1 || getComputedStyle(e).display === "inline")).toBe(true);
+      const loose = await page.locator("main li .cua-cell > span").evaluateAll((all) => all.filter((e) => {
+        const [r, box] = [e.getBoundingClientRect(), e.parentElement!.getBoundingClientRect()];
+        return r.left < box.left - 1 || r.right > box.right + 1 || r.top < box.top - 1 || r.bottom > box.bottom + 1;
+      }).map((e) => e.textContent));
+      expect(loose).toEqual([]);
+      if (id !== "ordenar") expect(await page.locator("main li .cua-cell > span").count()).toBeGreaterThan(0);
       const word = page.locator("main li button").first();
-      const hanzi = (await word.locator("[lang='zh-Hans']").first().innerText()).trim();
+      const hanzi = (await word.locator("[lang='zh-Hans']").first().textContent())!.trim();
       await word.click();
       const sheet = page.getByRole("dialog");
       await expect(sheet.getByRole("region", { name: "Frase en contexto" })).toContainText(id === "ordenar" ? hanzi.slice(0, 2) : hanzi);

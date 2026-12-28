@@ -3679,3 +3679,14 @@ Capturas: `bitacora-capturas/2026-12-28/reconoce-*.png` (antes: `2026-12-27/cort
 - **Probado.** `tsc`, `eslint` de lo tocado, 538 unitarias, `next build`; `capturas-descompon.mjs` a 360 y 1280 (104 frases: nada se sale, la nota señala la palabra y no cambia de alto, botones de 44 px o más); `clase-de-hoy.mjs` de 15 min contra `hanzi-dev`, con su alumno temporal borrado. Las 129 frases, en el prototipo.
 - **Sin probar:** celular real, Safari y lector de pantalla.
 - Capturas: `bitacora-capturas/2026-12-28/estructura-frase-real-{390,1280}.png` (antes y después) y `estructura-frase-en-clase-390.png`.
+
+## 2026-12-28 — El resumen de práctica como página de cuaderno (rama `resumen-cuaderno`)
+
+- **Qué cambia (D30, Acompañamiento).** «N de M a la primera» es el titular, con Xiaomo al lado. Cada palabra ocupa un renglón de casillas 米字格: hueca si falta reforzarla, en tinta si salió bien o se recuperó. En escritorio, el resumen va a la izquierda y la hoja a la derecha.
+- **Cambio de Ever sobre la maqueta.** Los significados siguen a la vista en las correctas. Por eso usan el mismo renglón que las de reforzar, no la escritura de corrido de la maqueta, donde no cabían.
+- **El estado no depende solo de la tinta.** Una línea explica el hueco, «Recuperada» va escrita con ✓, y «Reforzar» y «Correcta» están para el lector de pantalla. Las frases enteras (Ordenar, Oír frases) no van huecas, porque a ese tamaño no se leen: conservan su estado escrito.
+- **Qué no cambia.** Mensaje y pose de Xiaomo, «Sigue con estas palabras», enlaces, ficha al tocar, foco en el título, refuerzo y «Clase de hoy». Los cierres sin aciertos por palabra (Gramática, Estudiar, Tarjetas) y los que arman su propia lista siguen como estaban.
+- **Dónde.** `practice/practice-results.tsx` y su `.css`; `NotebookCells` admite casillas vacías al final.
+- **Probado.** `tsc`, `eslint` de lo tocado, 538 unitarias, `next build`; las pruebas de Xiaomo que llegan a los resultados, con tres comprobaciones ajustadas al diseño nuevo; `tests/scripts/resumen-cuaderno.mjs`: 8 finales a 320, 360, 390, 768, 1024 y 1280 en Chromium, y dos de ellos en WebKit. Con sesión, una tanda de «Elegir» contra `hanzi-dev`, con su alumno temporal borrado.
+- **Sin probar:** celular real, lector de pantalla y el final de «Habla» (pide micrófono).
+- Capturas: `bitacora-capturas/2026-12-28/resumen-{antes,despues}-{reforzar,reforzada,perfecta,una,diez,frases,sonidos,tonos}-{360,390,1280}-{claro,oscuro}.png` y `resumen-despues-sesion-{390,1280}-claro.png`.

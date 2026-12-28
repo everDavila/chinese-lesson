@@ -1,0 +1,91 @@
+/* El resumen de práctica como página de cuaderno (D30; maqueta: design/niveles/acompanamiento.html).
+   Las casillas son las de notebook.css (.cua-cell); aquí van la página, los renglones y la tinta hueca. */
+.fin { --fin-rule: color-mix(in oklab, var(--input) 45%, var(--card)); flex: 1 0 auto; display: grid; grid-template-columns: minmax(0, 1fr); align-content: start; width: 100%; min-width: 0; }
+
+/* Titular a la izquierda y Xiaomo apoyado en el borde de la hoja. */
+.fin-head { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: end; padding: 12px 12px 0 20px; }
+.fin-head > div:first-child { padding-bottom: 20px; }
+.fin-head h1 { scroll-margin-top: 64px; outline: none; }
+.fin-over { display: block; font-size: 15px; line-height: 1.4; color: var(--muted-foreground); }
+.fin-score { display: block; margin-top: 6px; font: 600 34px/1.08 var(--font-source-serif), serif; letter-spacing: -.01em; text-wrap: balance; }
+.fin-score[data-long] { font-size: 24px; line-height: 1.15; }
+.fin-head p { margin-top: 8px; font-size: 15px; line-height: 1.4; }
+.fin-xm { position: relative; z-index: 1; margin-bottom: -20px; pointer-events: none; }
+
+/* Lo propio del ejercicio («Lo que más te cuesta», palabras saltadas) va antes de la hoja. */
+.fin-page { min-width: 0; }
+.fin-page > :not(.fin-sheet, [role="dialog"]) { margin: 24px 16px 20px; }
+.fin-sheet { container-type: inline-size; border-block: 1px solid var(--fin-rule); background: var(--card); }
+.fin-sheet section + section { border-top: 1px solid var(--fin-rule); }
+.fin-sheet h2 { padding: 16px 20px 10px; font: 600 18px/1.2 var(--font-source-serif), serif; }
+.fin-sheet h2 span { font-weight: 400; color: var(--muted-foreground); }
+.fin-hint { margin-top: -4px; padding: 0 20px 12px; font-size: 14px; line-height: 1.4; color: var(--muted-foreground); }
+
+/* Un renglón por palabra: la tira de casillas mide igual en todos, así pinyin y significado hacen columna. */
+.fin-row { width: 100%; min-height: 56px; display: flex; align-items: center; gap: 12px; padding-right: 12px; border-top: 1px solid var(--fin-rule); text-align: left; }
+.fin-cells { --strip: calc(var(--cols) * min(56px, 49cqw / var(--cols))); --cell: calc(var(--strip) / var(--n)); flex: none; align-self: stretch; display: flex; align-items: center; width: var(--strip); border-right: 1px solid var(--grid-line); }
+.fin-cells .cua-row { align-self: stretch; }
+/* Si el significado ocupa más renglones, las líneas de las casillas llegan de borde a borde y la retícula sigue cuadrada. */
+.fin-cells .cua-cell { height: auto; margin-left: 0; border-width: 0 0 0 1px; }
+.fin-cells .cua-cell svg { inset: calc(50% - var(--cell) / 2) 0 auto; height: var(--cell); }
+.fin-cells .cua-cell:first-child { border-left: 0; }
+.fin-text { flex: 1; min-width: 0; display: flex; flex-direction: column; padding: 8px 0; overflow-wrap: break-word; }
+.fin-row > .fin-text:first-child { padding-left: 20px; }
+.fin-pinyin { font-size: 14px; line-height: 1.3; font-weight: 500; }
+.fin-meaning { margin-top: 2px; font: 400 15px/1.2 var(--font-source-serif), serif; }
+.fin-note { margin-top: 2px; font-size: 13px; line-height: 1.35; color: var(--muted-foreground); }
+.fin-sentence { font: 400 22px/1.35 var(--font-noto-serif-sc), serif; color: var(--hanzi-ink); }
+.fin-state { display: flex; align-items: center; gap: 4px; margin-top: 4px; font-size: 13px; line-height: 1.3; color: var(--muted-foreground); }
+.fin-state svg { width: 14px; height: 14px; flex: none; color: var(--rating-3); }
+.fin-state[data-status="pending"], .fin-state[data-status="pending"] svg { color: var(--gold); }
+button.fin-row { cursor: pointer; transition: background .15s; }
+@media (hover: hover) { button.fin-row:hover { background: color-mix(in oklab, var(--accent) 45%, var(--card)); } }
+button.fin-row:focus-visible { outline: 3px solid var(--ring); outline-offset: -3px; }
+
+/* Por reforzar: el carácter hueco de los cuadernos de caligrafía. Con colores forzados, texto normal. */
+.fin-hollow .cua-cell > span { color: var(--card); -webkit-text-stroke: max(1.6px, calc(var(--cell) * .043)) var(--hanzi-ink); paint-order: stroke fill; }
+@media (forced-colors: active) { .fin-hollow .cua-cell > span { color: CanvasText; -webkit-text-stroke: 0; } }
+
+.fin-more { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 8px; padding: 20px 16px 24px; }
+.fin-more > a { min-height: 44px; }
+.fin-next { text-align: center; margin-bottom: 8px; }
+
+/* Los botones: en una fila si caben. El primero es la acción principal. */
+.fin-bar { flex-wrap: wrap; }
+.fin-bar > * { flex: 1 1 auto; height: auto; min-height: 44px; }
+.fin-bar > :first-child { min-height: 48px; }
+
+@media (min-width: 640px) and (max-width: 1023px) {
+  .fin { width: min(600px, 100%); margin-inline: auto; }
+  .fin-sheet { border-inline: 1px solid var(--fin-rule); }
+  .fin-bar { max-width: 632px; }
+}
+/* Escritorio: resumen a la izquierda y hoja a la derecha, hasta 900 px. */
+@media (min-width: 1024px) {
+  .fin { width: min(900px, calc(100% - 96px)); margin-inline: auto; padding-block: 24px 32px; grid-template-columns: 300px minmax(0, 1fr); grid-template-rows: auto 1fr; column-gap: 40px; }
+  .fin-head { grid-template-columns: minmax(0, 1fr); padding: 0; }
+  .fin-xm { order: -1; margin: 0 0 12px -14px; }
+  .fin-over { font-size: 17px; }
+  .fin-score { font-size: 46px; }
+  .fin-score[data-long] { font-size: 32px; }
+  .fin-head p { font-size: 17px; }
+  .fin-page { grid-column: 2; grid-row: 1 / 3; }
+  .fin-page > :not(.fin-sheet, [role="dialog"]) { margin: 0 0 20px; }
+  .fin-sheet { border: 1px solid var(--fin-rule); }
+  .fin-sheet h2 { padding-top: 18px; font-size: 20px; }
+  .fin-row { min-height: 64px; gap: 20px; padding-right: 20px; }
+  .fin-cells { --strip: calc(var(--cols) * min(64px, 46cqw / var(--cols))); }
+  .fin-pinyin { font-size: 15px; }
+  .fin-meaning { font-size: 18px; }
+  .fin-more { flex-direction: column; justify-content: flex-start; align-items: flex-start; padding: 8px 0 0; }
+  .fin-more > a { margin-left: -10px; }
+  .fin-next { text-align: left; }
+  .fin-next ul { justify-content: flex-start; }
+  .fin-bar { max-width: min(900px, calc(100% - 96px)); padding-inline: 0; justify-content: flex-end; }
+  .fin-bar > * { flex: 0 0 auto; min-width: 200px; }
+}
+@media (min-width: 1024px) and (max-width: 1199px) {
+  .fin { grid-template-columns: 240px minmax(0, 1fr); column-gap: 24px; }
+  .fin-score { font-size: 38px; }
+  .fin-row { gap: 12px; padding-right: 12px; }
+}
