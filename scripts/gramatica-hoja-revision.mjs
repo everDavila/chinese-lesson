@@ -10,8 +10,9 @@ const data = JSON.parse(readFileSync(join(root, `contenido/gramatica/hsk-${level
 const out = process.argv[2] ?? ".";
 mkdirSync(out, { recursive: true });
 
-const TYPE = { ordena: "Ordena", elige: "Elige", "al-reves": "Al revés", traza: "Traza", error: "Encuentra el error", transforma: "Transforma" };
-const trap = (it) => (it.trap ? ` Sobra: ${it.trap.piece} (${it.trap.pinyin}). ${it.trap.why}` : "");
+const TYPE = { ordena: "Ordena", elige: "Elige", "al-reves": "Al revés", traza: "Traza", error: "Encuentra el error", transforma: "Transforma", banco: "Banco de palabras" };
+const trap = (it) =>
+  it.traps ? ` Sobran: ${it.traps.map((t) => `${t.piece} (${t.pinyin}): ${t.why}`).join(" / ")}` : it.trap ? ` Sobra: ${it.trap.piece} (${it.trap.pinyin}). ${it.trap.why}` : "";
 /** Frase con el error a la vista: la pieza cambiada o la que sobra, tachada en la hoja. */
 function wrongSentence(it) {
   const e = it.error;
@@ -23,7 +24,17 @@ function wrongSentence(it) {
 const cell = (s) => String(s).replace(/\|/g, "\\|").replace(/\n/g, " ");
 const bold = (arr, i) => arr.map((x, k) => (k === i ? `**${x}**` : x));
 
+/** Banco: las tres frases con el hueco en negrita, y las palabras que sobran con su porqué. */
+function bankRow(it) {
+  const zh = it.sentences.map((f) => bold(f.pieces, f.gap).join("") + f.end).join(" ");
+  const py = it.sentences.map((f) => bold(f.pinyin, f.gap).join(" ").replace(/ ,/g, ",")).join(" ");
+  const answers = it.sentences.map((f) => f.pieces[f.gap]);
+  const extra = `Banco: ${it.bank.map((b) => b.piece).join(", ")}. Sobran: ${it.bank.filter((b) => !answers.includes(b.piece)).map((b) => `${b.piece} (${b.why})`).join("; ")}`;
+  return `| ${TYPE.banco} | ${cell(zh)} | ${cell(py)} | ${cell(it.es)} | ${cell(it.why)} | ${cell(extra)} |`;
+}
+
 function row(it) {
+  if (it.type === "banco") return bankRow(it);
   const gap = it.type === "elige" || it.type === "traza" ? it.gap : -1;
   const zh = bold(it.pieces, gap).join("") + it.end;
   const py = bold(it.pinyin, gap).join(" ").replace(/ ,/g, ",");

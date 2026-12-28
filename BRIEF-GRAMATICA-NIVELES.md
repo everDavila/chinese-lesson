@@ -167,10 +167,25 @@ Un archivo por nivel, `contenido/gramatica/hsk-<n>.json`, con los puntos y sus e
 - Falta la revisión. Falta también el código de Encuentra el error, Transforma y las trampas en
   `/lab/gramatica-niveles` (el selector aún dice HSK 2 «Muy pronto»).
 
+## Contenido de HSK 3 (borrador, 2026-12-27)
+
+- `contenido/gramatica/hsk-3.json` (`metadata.level: 3`): 24 puntos, 12 ejercicios por punto, 288 en total,
+  todos `status: "draft"`. Lista en `contenido/gramatica/hsk-3-temario.md`.
+- **La lista no viene de Gushi:** su página de HSK 3 devolvió 403. Claude la armó de memoria según el estándar
+  oficial (GF 0025—2021, nivel 3) y **está sin cotejar**. Se compara con Gushi o con el estándar antes de revisar.
+- Por punto: 3 Ordena, 2 Elige, 2 Al revés, 1 Traza, 2 Encuentra el error, 1 Transforma, 1 Banco de palabras.
+- Formato nuevo:
+  - Ordena (5–8 fichas) y Transforma (4–8) llevan `traps`: 2 o 3 fichas que sobran, cada una con su porqué.
+    El alumno no sabe cuántas («Algunas fichas sobran»).
+  - Banco de palabras: `sentences` (3 frases seguidas, cada una con `gap`) y `bank` (5 palabras: las 3
+    respuestas y 2 que sobran, con `why`). `es` es el texto entero en español.
+- Vocabulario de HSK 1 a 3. El pinyin sigue en el contenido: ocultarlo en HSK 3 es cosa del código.
+- Falta la revisión, el cotejo del temario y el código de `banco`, `traps` y el pinyin oculto en `/lab/gramatica-niveles`.
+
 ## Contenido que falta
 
-- **Puntos:** el temario HSK 3.0 de Gushi (CC BY-SA 4.0) ya se usó para HSK 1 y HSK 2; falta
-  traer los de HSK 3 de la misma fuente, con la misma atribución.
+- **Puntos:** el temario de HSK 3 está armado de memoria (ver arriba); falta cotejarlo con Gushi
+  (CC BY-SA 4.0), que se usó para HSK 1 y HSK 2, o con el estándar oficial.
 - **Ejercicios:** Claude los genera fuera de línea, una sola vez, con el vocabulario del nivel;
   luego se revisan. Meta inicial sugerida: 4–6 ejercicios por punto, mezclando tipos.
 - Las 24 consignas actuales de HSK 1 se revisan y se pasan al formato nuevo.

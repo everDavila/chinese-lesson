@@ -2798,3 +2798,23 @@ Capturas: antes `bitacora-capturas/2026-12-27/01…06-gramatica-ia-{estructura,s
   - 他走进来了 sale dos veces.
 - **Probado.** Validador sin errores en los dos niveles. Pruebas de gramática: 6 de 6. Sin cambio visual en la app: no hay capturas.
 - **Pendiente.** Revisión de Ever y de la profesora. Después, el código de las trampas, de Encuentra el error y de Transforma en `/lab/gramatica-niveles`.
+
+## 2026-12-27 — Gramática HSK 3: 288 ejercicios en borrador y Banco de palabras (rama `gramatica-hsk3`)
+
+- **Por qué.** Tanda 5 del brief de gramática por niveles, solo contenido. Ever dio GO tras comprobar que ninguna otra sesión lo había hecho (ni ramas ni archivos de gramática HSK 3). Sale de `gramatica-hsk2`, que aún no está en `master`.
+- **Temario sin cotejar.** La página de HSK 3 de Gushi devolvió 403. La descarga directa la bloqueó el permiso automático y no se intentó por otra vía. La lista de 24 puntos (`contenido/gramatica/hsk-3-temario.md`) la armó Claude de memoria, según el estándar GF 0025—2021 de nivel 3. **Hay que cotejarla** con Gushi (en HSK 2 se leyó con el Chrome de Ever) o con el estándar.
+- **Qué hay.** `contenido/gramatica/hsk-3.json`: 24 puntos × 12 ejercicios, todos `draft`. Los redactaron cuatro agentes en paralelo con una especificación común, en dos rondas: la segunda corrigió las trampas que formaban otra frase válida y sumó vocabulario de listas repartidas. Después los uní, validé y revisé una muestra.
+  - Por punto: 3 Ordena, 2 Elige, 2 Al revés, 1 Traza, 2 Encuentra el error, 1 Transforma, 1 Banco de palabras.
+  - Usa 341 de las 499 palabras nuevas de HSK 3 (68 %). **Sin revisión humana.**
+- **Formato nuevo.** Ordena y Transforma llevan `traps` con 2–3 fichas que sobran. Banco de palabras lleva 3 frases seguidas con un hueco cada una y 5 palabras, de las que sobran 2, cada una con su porqué.
+- **Validador.** Admite HSK 3: vocabulario 1–3, Ordena de 5–8 fichas, `traps` y `banco`. Arreglo de paso: 不 átono («bu») en el complemento potencial (听不懂, 回不来); antes exigía bù/bú y obligaba a evitar la forma negativa. HSK 1 y 2 siguen en 0 errores. Pruebas nuevas: `grammar-hsk3-content.test.ts` y `grammar-validate-hsk3.test.ts`.
+- **Hoja de revisión.** `reports/gramatica-hsk3-hoja/puntos-1.md` a `puntos-6.md`, cuatro puntos por hoja, con trampas y Banco.
+- **Dudas principales** (para la revisión):
+  - Pinyin de los complementos direccionales: aquí va átono (jìnlai, chūqu); HSK 2 los trae con tono pleno (jìnlái). Hay que unificar.
+  - Al dejar fichas buenas sin usar, a veces se arma otra frase válida (他很忙 con las fichas de 工作日他忙得很; quitar 把 o 被). Lo tiene que resolver el código, no el contenido.
+  - Algunas trampas forman una frase válida de sentido contrario, como 我听得懂 en keneng-ordena-1. Solo la descarta la traducción.
+  - Reglas de manual que el habla relaja: 或者 en preguntas, 的 por 得.
+  - Frases menos naturales: 这个楼比那个高五层 (falta 栋 en las listas), 大雪把草地变成了白色, 谁也不愿意见.
+  - Órdenes alternativos aceptados que conviene confirmar: zhiyao-jiu-ordena-2, keneng-ordena-2 y -3, yiyang-ordena-3 (no acepta 不跟北方一样).
+- **Probado.** Validador: 0 errores en los tres niveles. 389 pruebas unitarias. Sin cambio visual en la app: no hay capturas.
+- **Pendiente.** Cotejar el temario; revisión de Ever y de la profesora; el código de `traps`, `banco` y el pinyin oculto de HSK 3 en `/lab/gramatica-niveles`.
