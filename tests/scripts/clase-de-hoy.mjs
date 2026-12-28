@@ -88,6 +88,7 @@ try {
     await page.waitForTimeout(80);
   };
   const seen = [];
+  let structure = false;
   const between = page.locator("main [role=progressbar][aria-label='Avance de la clase']");
   for (let i = 0; i < plan.blocks.length; i++) {
     const { kind } = plan.blocks[i];
@@ -133,6 +134,18 @@ try {
     let steps = 0;
     while (!(await between.count()) && !(await page.getByRole("heading", { name: "Clase terminada" }).count()) && !(await page.getByText("Cerrando la clase…").count())) {
       if (Date.now() - t0 > 60_000) { await shot(`atascado-${kind}`); throw new Error(`Atascado en ${kind}: ${(await page.locator("main").innerText()).slice(0, 300)}`); }
+      // La gramática respondida: «Descompón» abre la estructura de la frase dentro de la clase.
+      const open = page.getByRole("button", { name: "Descompón", exact: true });
+      if (kind === "gramatica" && !structure && (await open.count())) {
+        structure = true;
+        await open.click();
+        const body = page.getByRole("region", { name: "Descompón" });
+        check("la gramática de la clase abre la estructura de la frase", await body.waitFor({ timeout: 4000 }).then(() => true, () => false));
+        check("la estructura no se sale de la pantalla", await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+        await page.waitForTimeout(300);
+        await shot("estructura-390");
+        await btn("Cerrar").click();
+      }
       await step().catch(() => {});
       steps++;
     }

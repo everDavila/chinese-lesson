@@ -2,6 +2,7 @@ import "server-only";
 
 import { cache } from "react";
 import { cacheLife } from "next/cache";
+import { HOME_MEMORY } from "./home-memory";
 import { createClient, inPrivateCache } from "./supabase/server";
 import { getStreak } from "./student-progress";
 import { listThemesWithProgress } from "./student-practice";
@@ -16,7 +17,7 @@ import { getDueWords, getHomeStats } from "./student-stats";
 // (con las cifras marcadas como «calculando» mientras tanto). Ver student-home.tsx.
 async function loadSnapshot() {
   "use cache: private";
-  cacheLife({ stale: 300, revalidate: 300, expire: 300 });
+  cacheLife(HOME_MEMORY);
   return inPrivateCache(readSnapshot);
 }
 
