@@ -239,6 +239,7 @@ como clasificador de miembros de la familia.
    preparación).
 2. **Rojo:** solo para la **palabra clave**, en el anverso y dentro de las
    frases, y en un **rojo suave**, no saturado. Nada más va en rojo.
+   *(Reemplazada el 2026-12-28: ver «Regla del rojo» en DECISIONES.md.)*
 3. **Radicales:** verde; con lista de radicales propia (ver ARQUITECTURA.md).
 4. **Traducciones:** se quitan los botones por frase. Queda un interruptor
    global "Traducciones" y, con él apagado, clic en una frase revela solo

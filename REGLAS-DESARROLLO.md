@@ -105,15 +105,18 @@ del proyecto, explica la decisión y sus consecuencias** a Ever.
 > Pivote del 2026-12-08 (ver [DECISIONES.md](DECISIONES.md)). Las medidas son un
 > **punto de partida**: se validan en un móvil real y se corrigen aquí.
 
-**Alumno: mobile first.** Se diseña y se prueba primero a **360×640**; el
-escritorio es la misma columna centrada, no un rediseño.
+**Alumno: mobile first.** Se diseña y se prueba primero a **360×640**; en
+escritorio el ancho depende de la tarea (abajo).
 - Margen lateral 16 px; espaciado en múltiplos de 4; padding de tarjeta 16 px.
-- Botones y zonas táctiles de **48 px** como mínimo; la acción principal al
+- Zonas táctiles: **48 px** en lo principal y **44 px** como mínimo en lo
+  secundario (Ever, 2026-12-28); la acción principal al
   alcance del pulgar.
 - Cabecera de unos 56 px; barra inferior de unos 64 px **más** el área segura
   (`env(safe-area-inset-bottom)`).
-- Columna máxima de unos 480 px en pantallas anchas. Sin retícula de 4/8/12
-  columnas: es una columna de tarjetas.
+- **Ancho en escritorio** (Ever, 2026-12-28; reemplaza la columna de 480 px):
+  explorar (Inicio, Aprender, Practicar, Juegos), hasta 1024 px; ejercicios,
+  hasta unos 900 px con pregunta y respuestas lado a lado, o una columna de
+  unos 600; lectura, renglones de unos 70 caracteres.
 - Nada esencial depende de `hover`. Escritura y arrastre con eventos de
   puntero y `touch-action` explícito.
 - Xiaomo acompaña, no compite: unos 96–120 px en móvil y más discreto en
@@ -122,10 +125,11 @@ escritorio es la misma columna centrada, no un rediseño.
 - Practicar debe dejar **empezar a repasar sin hacer scroll**, también a 360×640.
 - **Ejercicios de Practicar: piezas comunes** (`src/components/student/practice/`).
   Un ejercicio nuevo pone solo su pregunta, sus respuestas y el detalle del panel:
-  `usePracticeSession` (cola, la fallada vuelve una vez, registro), `PracticeHeader`
+  `usePracticeSession` (cola y registro; 10 son 10: la fallada no vuelve a la tanda), `PracticeHeader`
   / `PracticeBody` / `PracticeActionBar` / `PracticeFinished` / `PracticeEmpty`
-  (carcasa), `AnswerOption` (respuesta elegible), `FeedbackPanel` con `WordResult`
-  y `RetryNote` (detalle de la palabra), `PinyinToggle`, y `AutoAudioToggle` /
+  (carcasa), `AnswerOption` (respuesta elegible), `FeedbackPanel`
+  (resultado), `ExampleSentence` y `ReplayButton` (la palabra en contexto y su audio),
+  `PracticeResults` (final), `PinyinToggle`, y `AutoAudioToggle` /
   `VoiceRateButton` (voz automática y velocidad). Acierto y fallo se pintan **solo** con
   `ANSWER_TONE` (verde `rating-3`, ámbar `rating-2`, rojo `rating-1`); `destructive`
   es para borrar, no para «fallaste». Excepción: texto pequeño en rojo sobre fondo

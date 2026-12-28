@@ -9,12 +9,11 @@
 La integradora revisa GitHub cada 30 minutos, por orden de Ever, y pone al día este bloque.
 
 - **Subido a producción:** `precision-emparejar`, `regla-proactividad`, `clase-en-inicio`, `cotejo-temario`, `preguntar-real`,
-  `nivel-en-inicio`, `gramatica-hsk3-seis`, `elegir-cuaderno` y `clasificador`.
+  `nivel-en-inicio`, `gramatica-hsk3-seis`, `elegir-cuaderno`, `clasificador` y `auditoria-diseno`.
 - **Falló:** nada.
 - **Espera a Ever:** `conversa` (`b327657`). Trae la migración `20261228070000_conversa.sql`, sin aplicar en producción, y usa DeepSeek y Azure.
   Otra sesión avisó que Ever dio GO; su orden a la integradora fue dejar para él las que traen migración. Falta que lo confirme ahí.
 - **Base de producción:** 64 significados pasaron a «clasificador» el 2026-12-28, con GO de Ever y respaldo previo.
-- **Espera a Ever:** `auditoria-diseno` (`c5b0ea4`), marcada lista. Estaba en pausa y cambia reglas de los agentes (`CLAUDE.md`, `AGENTS.md`, una skill y un agente): la integradora espera su confirmación.
 
 ## Aviso de producto (2026-12-08): el foco es el alumno
 
@@ -193,6 +192,7 @@ carpeta sí permite pisarse archivos, dependencias y cambios de rama.
 | Claude Code | `responde-conversacion` | `claude-code-chinese-lesson-lecturas-entrada` | 3084 | «Responde» como conversación de dos turnos en `/lab/responde` (BRIEF-RESPONDE.md) | **Integrada y en producción** (2026-12-28, `93419e8`). Sale de `master` `f5bee88`. Sin migración, variables ni dependencias. Tras unir: `test:unit`, `node scripts/dialogos-validar.mjs`, `node scripts/lecturas-validar.mjs` y `node --experimental-strip-types scripts/capturas-responde.mjs <puerto>`. Faltan 24 audios (otro GO) y la revisión del chino |
 | Claude Code | `hoja-responde` | `claude-code-chinese-lesson-lecturas-entrada` | — | Hoja 4 para la profesora: las 12 conversaciones de «Responde» (`contenido/revision/tanda-4.json`) | **Integrada** (2026-12-28, `998e092`). Sale de `responde-conversacion` y la trae completa. No toca la app: solo datos, scripts y su recorrido. Tras unir: `node scripts/hoja-dialogos.mjs <salida.html>` y `node tests/scripts/hoja-dialogos.mjs <salida.html>` |
 | Claude Code | `clasificador` | `claude-code-chinese-lesson-clasificador` | 3092 | «Clasificador» en vez de «palabra de medida» en contenido y gramática | **Integrada y en producción** (2026-12-28, `06a6f93`). Sin migración, variables ni dependencias. `next build` pasa. Los 64 significados de la base de producción ya se cambiaron (2026-12-28, con GO de Ever) |
+| Claude Code | `auditoria-diseno` | `claude-code-chinese-lesson-auditoria-diseno` | — | Design System vivo: `design-system/`, agente `renshi-design-director`, skill `renshi-ui`, auditoría y prototipo de «Elegir» | **Integrada y en producción** (2026-12-28, `9608add`). Solo documentos, catálogos, maquetas y configuración de agentes; no toca `src/`. Sin migración, variables ni dependencias. Las maquetas de `design/` son propuestas: no autorizan cambiar pantallas |
 
 ### Pendientes de tareas ya integradas
 

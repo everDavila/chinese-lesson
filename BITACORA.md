@@ -3627,4 +3627,45 @@ Capturas: `bitacora-capturas/2026-12-28/reconoce-*.png` (antes: `2026-12-27/cort
 
 - Con GO de Ever. Respaldo previo: `backups/supabase-2026-12-28T0744.json` (44 tablas). Después, `scripts/clasificador.mjs --base --aplicar`.
 - **Comprobado contra el respaldo:** de 11 132 sentidos cambiaron 64, solo en `meaning_es`; ninguno conserva «palabra de medida». Los 64 estaban sin revisar por la profesora.
-- **Pendiente de estilo:** un significado quedó «clasificador para personas (usada para…)»; debe decir «usado». No se tocó.
+- **Errata corregida después, con GO de Ever:** «clasificador para personas (usada para…)» dice ahora «usado» (una fila).
+
+## 2026-12-28 — Design System vivo: auditoría, decisiones y paquete v0.2 (rama `auditoria-diseno`)
+
+- **Qué es.** `design-system/` con la documentación, dos catálogos HTML, el agente `renshi-design-director` y la skill `renshi-ui`, a partir del paquete v0.2 de Ever. Antes, en la misma rama, la auditoría `RENSHI-DESIGN-AUDIT.md` y el prototipo de «Elegir» (`design/practicar/elegir/prototipo.html`).
+- **Regla de Ever.** Se consulta en cada trabajo de interfaz; ninguna decisión visual nueva entra sin su aprobación, y al aprobarse se actualizan documentación y catálogos en el mismo cambio. Está en `CLAUDE.md`, `AGENTS.md` y `design-system/README.md`.
+- **Reconciliación.** El paquete daba por pendientes cosas ya decididas: rojo de «fallaste», regla del rojo, ancho en escritorio, «10 son 10» y el alcance del marco. Quedan como aprobadas; lo demás, como pendiente (D04, D05, D08 a D21). Se retiró su copia de la auditoría, anterior a esas decisiones.
+- **Un solo agente y una sola skill.** `disenador` y `diseno-ux-renshi`, hechos ese mismo día, se retiran; su script de prototipos y su crítica pasan a `renshi-ui`.
+- **Probado.** Los catálogos, en claro y oscuro, sin errores de consola, con sus colores iguales a los de `globals.css`; enlaces de la documentación, sin rotos. No cambia `src/`, así que no se corrieron `tsc` ni las pruebas de la app.
+- **Sin probar:** el prototipo de «Elegir» en un celular real. **Falta GO** para programarlo.
+- Capturas: `bitacora-capturas/2026-12-28/design-system-catalogo-{claro,oscuro}.png`, `elegir-prototipo-movil-oscuro.png` y `elegir-prototipo-escritorio-claro.png` (nuevos, sin «antes»).
+
+## 2026-12-28 — Design System v0.3: tres niveles de expresividad (rama `auditoria-diseno`)
+
+- **Decisión de Ever.** Concentración, Acompañamiento e Inmersión son obligatorios: toda propuesta de interfaz dice cuál usa y por qué, dentro de un solo sistema (D22). Paper & Ink queda como dirección artística (D23).
+- **Lo que no autoriza.** Composiciones, medidas, variantes e implementaciones siguen pendientes (D24 a D27). No hay migración ni rediseño automático.
+- **Se consulta antes de opinar.** Una sesión nueva opinó sobre «Completar» sin cargar la skill. Se reforzaron `CLAUDE.md`, `AGENTS.md` y la descripción de `renshi-ui`.
+- **Probado.** Cuatro sesiones nuevas con preguntas de diseño cargaron la skill antes de responder; una quinta, sin nada visual, no la cargó. Las dos hechas con la v0.3 declararon su nivel: Acompañamiento para el cierre de una práctica e Inmersión para «La última puerta». Catálogos a 390 y 1280 sin desborde. No cambia `src/`: no se corrieron las pruebas de la app.
+- **Ojo.** Las sesiones que trabajan desde `master` no lo ven hasta que esta rama se una.
+- Capturas: `bitacora-capturas/2026-12-28/design-system-niveles-{390,1280}.png` (sección nueva, sin «antes»).
+
+## 2026-12-28 — Propuesta para «Estructura de la frase» (rama `auditoria-diseno`)
+
+- **Pedido de Ever.** Se alejaba de Paper & Ink: demasiadas tarjetas redondeadas. Rediseño en Concentración, sin cambiar lo que hace.
+- **Propuesta.** La frase es el protagonista, con anotaciones debajo; la explicación es una nota que señala la palabra elegida; «Recuerda» es un apunte. Pendiente como D29. **Solo prototipo: `src/` no cambia.**
+- **Probado en el prototipo.** Las 129 frases a 320, 360, 390 y 768: nada se sale y nada salta al tocar palabras. Contraste medido en claro y oscuro. **Sin probar:** celular real y lector de pantalla.
+- Capturas: `bitacora-capturas/2026-12-28/estructura-frase-antes-despues-{390,1280}.png`.
+
+## 2026-12-28 — Tres propuestas para validar los niveles de expresividad (rama `auditoria-diseno`)
+
+- **Qué son.** Concentración: «Elegir», tal como está en producción. Acompañamiento: el resumen de una práctica, como página de cuaderno; hueco lo que falta reforzar, en tinta lo logrado. Inmersión: responder y fallar en «La última puerta».
+- **Estado.** Solo maquetas en `design/niveles/`, pendientes de Ever (D24). No cambia `src/`.
+- **Probado.** 390 y 1280, claro y oscuro, sin desbordes. **Sin probar:** teclado, celular real, lector de pantalla y micrófono. Las curvas de tono debe verlas la profesora.
+- Capturas: `bitacora-capturas/2026-12-28/niveles-*.png`.
+
+## 2026-12-28 — Integración de `auditoria-diseno` a `master`
+
+- Merge `9608add`, con GO de Ever a la integradora. Choques solo en los dos documentos. No toca `src/`; sin migración, variables ni dependencias.
+- **Qué cambia:** `design-system/` queda versionado y las reglas de `CLAUDE.md` y `AGENTS.md` piden cargar la skill `renshi-ui` y decir el nivel de expresividad en toda tarea de interfaz. Las maquetas de `design/` son propuestas.
+- **Probado:** `next build`, `tsc`, `eslint`, 537 unitarias y el render de cuatro maquetas con el script de la skill.
+- **Copias sueltas del checkout principal:** apartadas, sin borrar, en `backups/copias-sueltas-design-system-2026-12-28/` (fuera de Git).
+- **Sin comprobar:** que una sesión nueva cargue sola la skill y el agente.
