@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>__TITULO__</title>
-<meta name="claude:search" content="Hoja de revisión de doce textos cortos en chino para el celular. Se abre un texto, se lee completo con pinyin y español, y se toca solo la oración que suena rara para escribir una versión mejor. Al final arma un mensaje para copiar y enviar.">
+<meta name="claude:search" content="__BUSCA__">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Noto+Serif+SC:wght@500;700&display=swap">
 <style>
@@ -28,7 +28,7 @@ summary em{font-style:normal;font-size:14px;font-weight:600;grid-column:2;grid-r
 h3{font-size:15px;font-weight:600;color:var(--soft);padding-top:18px!important}
 .row{display:block;width:100%;min-height:48px;text-align:left;background:none;color:inherit;font:inherit;border:2px solid transparent;border-radius:12px;padding:8px;font-weight:400;cursor:pointer}
 .row span{display:block}.row .zh{font-size:23px;line-height:1.5}.row .py,.row .es{font-size:15px;line-height:1.4;color:var(--soft)}
-.opcion{padding-left:26px}.opcion .zh{font-size:19px}
+.opcion{padding-left:26px}.opcion .zh{font-size:19px}.row .nota{font-size:14px;font-weight:600;color:var(--ok)}
 @media(hover:hover){.row:hover{background:color-mix(in srgb,var(--ink) 6%,transparent)}}
 .row[aria-pressed=true]{border-color:var(--mid);background:color-mix(in srgb,var(--mid) 14%,transparent)}
 .row[aria-pressed=true]::after{content:"Suena raro · toca para quitar";display:block;margin-top:4px;font-size:14px;font-weight:600;color:var(--mid)}
@@ -51,10 +51,7 @@ textarea{width:100%;min-height:52px;font:18px/1.5 Inter,"Noto Serif SC",sans-ser
 <body>
 <header>
   <h1>__TITULO__</h1>
-  <p>Son lecturas para una app con la que se practica chino. Las escribió una inteligencia artificial y nadie que sepa bien chino las ha revisado.</p>
-  <p>Lee cada texto completo y toca solo lo que suene raro o esté mal. Si todo está bien, dilo con el botón verde del final. Puedes hacer los que quieras.</p>
-  <p class="soft" lang="zh-Hans">请读完每篇短文，点一下不自然或有错的句子。没有问题就点最后的绿色按钮。可以只看几篇。</p>
-  <p class="soft">Cada texto usa solo palabras de su nivel: por eso a veces no usamos la palabra más obvia.</p>
+__INTRO__
 </header>
 <main>
   <div id="list"></div>
@@ -68,7 +65,9 @@ textarea{width:100%;min-height:52px;font:18px/1.5 Inter,"Noto Serif SC",sans-ser
 <script>
 {
 const texts = __TEXTOS__;
-const KEY = "renshi-revision-2";
+// Lo que cambia de una hoja a otra: scripts/hoja-profesora.mjs, PAGES.
+const PAGE = __PAGINA__;
+const KEY = `renshi-revision-${PAGE.revision}`;
 const $ = (id) => document.getElementById(id);
 const esc = (s) => s.replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
 // { [texto]: { done, rows: { L2: { on, text } } } }
@@ -77,16 +76,15 @@ try { state = JSON.parse(localStorage.getItem(KEY)) || {}; } catch {}
 const of = (t) => state[t.id] || {};
 const flagged = (t) => t.rows.filter((r) => of(t).rows?.[r.at]?.on);
 
-const row = (t, i, r) => `<button type="button" class="row ${r.kind}" id="r${i}-${r.at}" aria-pressed="false"><span class="zh" lang="zh-Hans">${esc(r.zh)}</span>${r.py ? `<span class="py">${esc(r.py)}</span>` : ""}<span class="es">${esc(r.es)}</span></button>
+const row = (t, i, r) => `<button type="button" class="row ${r.kind}" id="r${i}-${r.at}" aria-pressed="false"><span class="zh" lang="zh-Hans">${esc(r.zh)}</span>${r.py ? `<span class="py">${esc(r.py)}</span>` : ""}<span class="es">${esc(r.es)}</span>${r.nota ? `<span class="nota">${esc(r.nota)}</span>` : ""}</button>
   <div class="more" id="m${i}-${r.at}" hidden><label for="t${i}-${r.at}">¿Cómo lo dirías tú? <span lang="zh-Hans">您会怎么说？</span></label><textarea id="t${i}-${r.at}" rows="1"></textarea></div>`;
-const NAME = { L: "Oración ", P: "Pregunta " };
 $("list").innerHTML = texts.map((t, i) => {
   const story = t.rows.filter((r) => r.kind === "titulo" || r.kind === "linea");
   const asks = t.rows.filter((r) => r.kind === "pregunta" || r.kind === "opcion");
-  return `<details id="d${i}"><summary><b lang="zh-Hans">${esc(t.title)}</b><i>${i + 1} de ${texts.length} · HSK ${t.level} · ${esc(t.es)}</i><em id="s${i}"></em></summary><div class="body">
+  return `<details id="d${i}"><summary><b lang="${PAGE.tituloEnChino ? "zh-Hans" : "es"}">${esc(t.title)}</b><i>${i + 1} de ${texts.length} · HSK ${t.level} · ${esc(t.es)}</i><em id="s${i}"></em></summary><div class="body">
   ${story.map((r) => row(t, i, r)).join("")}
-  ${asks.length ? `<h3>Preguntas sobre el texto</h3>${asks.map((r) => row(t, i, r)).join("")}` : ""}
-  <details class="doubt"><summary>Ver ${t.dudas.length > 1 ? "las dudas" : "la duda"} que tenemos</summary>${t.dudas.map(([at, d]) => `<p><span>${NAME[at[0]]}${at.slice(1)}.</span> ${esc(d)}</p>`).join("")}</details>
+  ${asks.length ? `<h3>${PAGE.preguntas}</h3>${asks.map((r) => row(t, i, r)).join("")}` : ""}
+  <details class="doubt"><summary>Ver ${t.dudas.length > 1 ? "las dudas" : "la duda"} que tenemos</summary>${t.dudas.map(([at, d]) => `<p><span>${esc(PAGE.tituloEnChino ? (at[0] === "L" ? "Oración " : "Pregunta ") + at.slice(1) + "." : t.rows.find((r) => r.at === at).zh)}</span> ${esc(d)}</p>`).join("")}</details>
   <button type="button" class="close" id="c${i}" aria-pressed="false"></button></div></details>`;
 }).join("");
 
@@ -101,7 +99,7 @@ const report = () => {
     })].join("\n");
   });
   const done = texts.filter((t) => of(t).done).length;
-  return blocks.length ? `Revisión 2 · ${done} de ${texts.length} textos terminados\n\n${blocks.join("\n\n")}` : "Todavía no has marcado nada.";
+  return blocks.length ? `Revisión ${PAGE.revision} · ${done} de ${texts.length} ${PAGE.unidad}s ${PAGE.terminados}\n\n${blocks.join("\n\n")}` : "Todavía no has marcado nada.";
 };
 const paint = () => {
   texts.forEach((t, i) => {
@@ -117,7 +115,7 @@ const paint = () => {
     $(`c${i}`).setAttribute("aria-pressed", String(done));
     $(`c${i}`).textContent = done ? "Terminado ✓ · toca para quitar" : n ? "Listo, el resto suena bien 其他都可以" : "Todo suena bien 都很自然";
   });
-  $("count").textContent = `${texts.filter((t) => of(t).done).length} de ${texts.length} textos`;
+  $("count").textContent = `${texts.filter((t) => of(t).done).length} de ${texts.length} ${PAGE.unidad}s`;
   $("result").value = report();
 };
 const save = () => {
@@ -146,7 +144,7 @@ texts.forEach((t, i) => {
   });
 });
 $("copy").addEventListener("click", async () => {
-  if (!seen().length) { $("count").textContent = "Marca al menos un texto."; return; }
+  if (!seen().length) { $("count").textContent = PAGE.falta; return; }
   try {
     await navigator.clipboard.writeText(report());
     $("count").textContent = "Copiado. Pégalo en el chat.";

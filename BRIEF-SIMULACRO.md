@@ -86,7 +86,8 @@ El documento **no dice** el puntaje mínimo, cuántas veces suena cada audio ni 
 ## Etapas, cada una con su GO
 
 1. Brief y muestra (hecho).
-2. Escribir las 35 preguntas y una hoja para que las revise quien sepa chino.
+2. Escribir las 35 preguntas y una hoja para que las revise quien sepa chino (hecho; falta la revisión): `contenido/simulacro/piloto.json`,
+   `scripts/simulacro-validar.mjs` y `contenido/revision/tanda-3.json`.
 3. Programar el piloto en `/lab/simulacro`, con la voz del navegador.
 4. Generar los audios de Azure con dos voces.
 

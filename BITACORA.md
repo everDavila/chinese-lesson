@@ -3257,3 +3257,12 @@ Capturas: antes `bitacora-capturas/2026-12-27/01…06-gramatica-ia-{estructura,s
 - **Probado.** Nivel y pinyin contra las listas HSK 1-3, sin errores. Recorrido entero a 390 px, claro y oscuro, y tiempo agotado a 1100 px.
 - **Sin probar:** la voz, un celular real y Safari. **Sin revisar** por una persona que sepa bien chino.
 - Capturas: `bitacora-capturas/2026-12-28/simulacro-muestra-{1-inicio,2-escena,3-pausa,4-replicas,5-banco,6-texto,7-caracter,8-frase,9-final}-390{,-oscuro}.png` (del prototipo; pantalla nueva, sin «antes»).
+
+### Las 35 preguntas y la hoja para la profesora
+
+- **Contenido.** `contenido/simulacro/piloto.json`: 15 de escucha, 15 de lectura y 5 de escritura, con porqué y traducción. En borrador. Ninguna oración se repite de la muestra.
+- **Validador.** `scripts/simulacro-validar.mjs`: nivel, pinyin, cuántas hay de cada tipo, opciones repetidas y reparto de respuestas (A 5, B 6, C 4). No sabe si suena natural ni si otra opción también vale.
+- **Hoja 3.** Reutiliza `hoja-textos.html`; lo que cambia de una hoja a otra está en `PAGES`, dentro de `hoja-profesora.mjs`. Señala la respuesta que damos por buena para que digan si otra también sirve. Artefacto privado: https://claude.ai/artifact/HNaq682x6WA8rbzynoeN8A
+- **Probado.** Validador, tipos, eslint sin errores, 472 unitarias y `tests/scripts/hoja-simulacro.mjs` a 360, 390 oscuro y 1000 px. La hoja 1 sale idéntica y la 2 pasa su recorrido.
+- **Sin probar:** celular real y Safari. **Sin revisar** por una persona que sepa bien chino.
+- Capturas: `bitacora-capturas/2026-12-28/hoja-simulacro-{inicio,opciones,replicas,banco,caracteres}-{360,390-oscuro,1000}.png` (hoja nueva, sin «antes»).
