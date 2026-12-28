@@ -847,8 +847,8 @@ for (const fn of [`give_example_lesson('${T2}')`, `lesson_payload('00000000-0000
 // Preguntar en la ficha (20261228030000): caché compartido que solo escribe el servidor, techo y tope propios.
 {
   const ok = (cond, label, extra = "") => { console.log(`${cond ? "✓" : "✗"} ${label}${extra ? " " + extra : ""}`); if (!cond) process.exitCode = 1; };
-  const Q1 = "00000000-0000-0000-0000-000000000d71";
-  const Q2 = "00000000-0000-0000-0000-000000000d72";
+  const Q1 = "00000000-0000-0000-0000-000000000f71";
+  const Q2 = "00000000-0000-0000-0000-000000000f72";
   await run("alumnos de Preguntar", `insert into auth.users (id, email) values ('${Q1}', 'q1@x'), ('${Q2}', 'q2@x');`);
   const KEY = "a".repeat(64);
   const spend = async () => (await db.query(`select committed_usd::float8 as c, usd::float8 as u, calls from word_question_spend`)).rows[0];
