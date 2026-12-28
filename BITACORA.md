@@ -3153,3 +3153,15 @@ Capturas: antes `bitacora-capturas/2026-12-27/01…06-gramatica-ia-{estructura,s
 - **Lo demás:** «Mis errores», memoria de respuestas, tandas de HSK 1 y 2, «Frases», «Teclear» y cambio de cuenta.
 - **Sin probar:** celular real, Safari y guardar un mazo con una cuenta real en producción.
 - Capturas: las de la rama; la pantalla no cambió al unirla.
+
+## 2026-12-27 — Entrada por niveles en `/lab/lee-un-texto` (rama `lecturas-entrada`)
+
+- **Origen.** De mandarinbean.com, a Ever le gustó elegir el nivel de las lecturas. Prototipo, GO y código el mismo día.
+- **Qué cambia.** El piloto abría directo un texto; ahora abre una lista: nivel, «Sigue con…», los textos escritos y los 12 «Por escribir», que se ven y no se abren. Sigue habiendo un solo texto por nivel. El final propone el siguiente y permite volver a la lista.
+- **Avance** en `localStorage` (`renshi:lab-lecturas`): último resultado por texto y último nivel. No sale del navegador.
+- **Cómo.** Lógica en `src/lib/reading-list.ts`; pantallas en `src/components/lab/reading-lab.tsx`. Cada texto es una dirección (`?texto=<id>`) con enlaces normales: Atrás no necesita código propio. `?nivel=` ya no hace nada: abre la lista.
+- **Arreglado de paso.** «Salir» llevaba a Practicar, que pide sesión, y avisaba «lo que ya respondiste queda guardado», falso en este piloto. Ahora vuelve a la lista (`onExit` en `PracticeHeader`; los demás ejercicios no cambian).
+- **Fallos que encontró el recorrido.** Al volver a la lista en pantalla ancha, la página quedaba 130 px más abajo: el navegador se anclaba al historial del laboratorio.
+- **Probado.** `tsc`, `eslint` de lo tocado, 439 unitarias (3 nuevas), `next build`, el recorrido nuevo `tests/scripts/lecturas-niveles.mjs` a 390 (claro y oscuro), 360 y 1366, y `scripts/capturas-lee-textos.mjs`.
+- **Sin probar:** celular real, Safari y lector de pantalla.
+- Capturas: `bitacora-capturas/2026-12-27/lecturas-niveles-{lista,texto,final,lista-avance}-{390,390-oscuro,360,1366}.png`. El antes es `lee-hsk1-390-texto.png`.

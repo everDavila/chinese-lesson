@@ -2,8 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { Check, Eye, EyeOff, Square, Volume2, X } from "lucide-react";
-import { Button, buttonVariants } from "@/components/ui/button";
-import { Link } from "@/i18n/navigation";
+import { Button } from "@/components/ui/button";
 import { addLookup, countRight, evidenceIn, helpSummary, lineText, phraseEs, phraseText, soundsAlone, wordAt, type Help, type LookedUp, type Phrase, type Reading, type ReadingLine } from "@/lib/reading";
 import { speakChinese } from "@/lib/speech";
 import { cn } from "@/lib/utils";
@@ -31,7 +30,15 @@ function Bilingual({ phrase }: { phrase: Phrase }) {
 /** La palabra tocada: en qué oración (del texto o la pregunta) y su posición en ella. */
 type Spot = { line: ReadingLine; piece: number };
 
-export function ReadingGame({ text, next }: { text: Reading; next?: { href: string; label: string } }) {
+type Around = {
+  /** Vuelve a la lista de textos. */
+  onExit: () => void;
+  /** El botón que abre el texto que sigue, y su ficha; sin ellos, no queda otro por leer. */
+  next?: React.ReactNode;
+  suggestion?: React.ReactNode;
+};
+
+export function ReadingGame({ text, onFinish, ...around }: { text: Reading; onFinish?: (right: number) => void } & Around) {
   // 0 es leer; de 1 en adelante, las preguntas.
   const [step, setStep] = useState(0);
   const [spot, setSpot] = useState<Spot | null>(null);
@@ -88,6 +95,7 @@ export function ReadingGame({ text, next }: { text: Reading; next?: { href: stri
   };
   const go = (to: number) => {
     stop();
+    if (to > count) onFinish?.(countRight(text.questions, answers));
     setStep(to);
     setSpot(null);
   };
@@ -102,7 +110,7 @@ export function ReadingGame({ text, next }: { text: Reading; next?: { href: stri
     window.scrollTo({ top: 0 });
   };
 
-  if (step > count) return <ReadingResults text={text} answers={answers} looked={looked} help={{ words: looked.length, translated: translated.size, pinyin: pinyinUsed, heard: heard.size }} next={next} onRestart={restart} />;
+  if (step > count) return <ReadingResults text={text} answers={answers} looked={looked} help={{ words: looked.length, translated: translated.size, pinyin: pinyinUsed, heard: heard.size }} onRestart={restart} {...around} />;
 
   const lines = text.lines.map((l, i) => <Line key={i} line={l} small={step > 0} pinyin={pinyin} playing={playing === i} onListen={() => listen(i)} marked={checked ? evidenceIn(question, text.lines, i) : NO_MARK} selected={spot?.line === l ? spot.piece : null} onTouch={(piece) => touch(l, piece)} />);
   const hint = (
@@ -124,7 +132,7 @@ export function ReadingGame({ text, next }: { text: Reading; next?: { href: stri
       <span className="[&>button]:min-h-9"><VoiceRateButton /></span>
     </div>
   );
-  const header = <PracticeHeader title={`HSK ${text.level} · ${step === 0 ? "Lectura" : "Preguntas"}`} index={step} count={count + 1} />;
+  const header = <PracticeHeader title={`HSK ${text.level} · ${step === 0 ? "Lectura" : "Preguntas"}`} index={step} count={count + 1} onExit={around.onExit} />;
 
   if (step === 0) {
     return (
@@ -213,7 +221,7 @@ function Line({ line, small, pinyin, playing, marked, selected, onTouch, onListe
   );
 }
 
-function ReadingResults({ text, answers, looked, help, next, onRestart }: { text: Reading; answers: readonly number[]; looked: readonly LookedUp[]; help: Help; next?: { href: string; label: string }; onRestart: () => void }) {
+function ReadingResults({ text, answers, looked, help, next, suggestion, onExit, onRestart }: { text: Reading; answers: readonly number[]; looked: readonly LookedUp[]; help: Help; onRestart: () => void } & Around) {
   const right = countRight(text.questions, answers);
   const { playing, play, stop } = useLineAudio(text.lines);
   const current = useRef<HTMLDivElement>(null);
@@ -228,11 +236,12 @@ function ReadingResults({ text, answers, looked, help, next, onRestart }: { text
       detail={helpSummary(help)}
       bar={
         <>
-          {next && <Link href={next.href} className={cn(buttonVariants({ size: "lg" }))}>{next.label}</Link>}
-          <Button size="lg" variant={next ? "outline" : "default"} onClick={onRestart}>Leerlo otra vez</Button>
+          {next}
+          <Button size="lg" variant={next ? "outline" : "default"} onClick={onExit}>Todos los textos</Button>
         </>
       }
     >
+      {suggestion}
       <section className="flex flex-col">
         <h2 className="border-b border-border pb-2 font-medium">Preguntas</h2>
         <ul>
@@ -284,6 +293,7 @@ function ReadingResults({ text, answers, looked, help, next, onRestart }: { text
             <p className="text-sm">{l.es}</p>
           </div>
         ))}
+        <Button size="lg" variant="outline" className="self-start" onClick={onRestart}>Leerlo otra vez</Button>
         {text.status === "draft" && <p className="text-xs text-muted-foreground">Borrador: falta que lo revise una persona que sepa bien chino.</p>}
       </section>
     </ResultsLayout>

@@ -31,6 +31,8 @@ export type Reading = {
   status: string;
   title: string;
   titleEs: string;
+  /** Relato, Chiste, Cultura o Perfil. */
+  kind: string;
   lines: ReadingLine[];
   questions: ReadingQuestion[];
 };
