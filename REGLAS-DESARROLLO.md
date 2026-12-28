@@ -126,8 +126,9 @@ escritorio el ancho depende de la tarea (abajo).
   Un ejercicio nuevo pone solo su pregunta, sus respuestas y el detalle del panel:
   `usePracticeSession` (cola y registro; 10 son 10: la fallada no vuelve a la tanda), `PracticeHeader`
   / `PracticeBody` / `PracticeActionBar` / `PracticeFinished` / `PracticeEmpty`
-  (carcasa), `AnswerOption` (respuesta elegible), `FeedbackPanel` con `WordResult`
-  y `RetryNote` (detalle de la palabra), `PinyinToggle`, y `AutoAudioToggle` /
+  (carcasa), `AnswerOption` (respuesta elegible), `FeedbackPanel`
+  (resultado), `ExampleSentence` y `ReplayButton` (la palabra en contexto y su audio),
+  `PracticeResults` (final), `PinyinToggle`, y `AutoAudioToggle` /
   `VoiceRateButton` (voz automática y velocidad). Acierto y fallo se pintan **solo** con
   `ANSWER_TONE` (verde `rating-3`, ámbar `rating-2`, rojo `rating-1`); `destructive`
   es para borrar, no para «fallaste». Excepción: texto pequeño en rojo sobre fondo
