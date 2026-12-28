@@ -3698,3 +3698,12 @@ Capturas: `bitacora-capturas/2026-12-28/reconoce-*.png` (antes: `2026-12-27/cort
 - **Probado.** `tsc`, `eslint` de lo tocado, 538 unitarias, `next build`; `capturas-descompon.mjs` a 360 y 1280 (104 frases: nada se sale, la nota señala la palabra y no cambia de alto, botones de 44 px o más); `clase-de-hoy.mjs` de 15 min contra `hanzi-dev`, con su alumno temporal borrado. Las 129 frases, en el prototipo.
 - **Sin probar:** celular real, Safari y lector de pantalla.
 - Capturas: `bitacora-capturas/2026-12-28/estructura-frase-real-{390,1280}.png` (antes y después) y `estructura-frase-en-clase-390.png`.
+
+## 2026-12-28 — Integración de `semana-en-inicio`, `hoja-gramatica-seis` y `estructura-frase` a `master`
+
+- Merges `e523d2f`, `3fdb95d`, `c025d99`, en la revisión que ordenó Ever. Choques solo en este documento. Sin migración, variables ni dependencias.
+- **Cambia lo que ve el alumno:** «Tu semana pasada» en «Tu ritmo» de Inicio, con su página, y «Estructura de la frase» como texto anotado en «Clase de hoy» y en `/lab/gramatica-niveles`.
+- **Probado sobre las tres juntas:** `next build`, `tsc`, `eslint`, 540 unitarias, Xiaomo (82; dos se comprueban en desarrollo porque el build local no tiene la analítica de Vercel), visuales (29), «Descompón» a 360 y 1280 px (104 de 129 frases) y, en `hanzi-dev`, resumen semanal y clase de 15 min.
+- **Probado antes de sumar `estructura-frase`:** `test:db`, clase y nivel en Inicio y las hojas 2 a 5 de la profesora.
+- **Sin probar:** celular real, Safari, lector de pantalla y cuánto suma la lectura extra en Inicio.
+- Capturas: las de las ramas; las pantallas no cambiaron al unirlas.
