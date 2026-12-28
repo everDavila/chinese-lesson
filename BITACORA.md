@@ -3922,6 +3922,22 @@ Capturas: `bitacora-capturas/2026-12-28/reconoce-*.png` (antes: `2026-12-27/cort
 - **Comprobado contra el respaldo:** de 3390 frases cambian 120, solo en pinyin (81) y español (42; tres cambian en los dos). Ni altas, ni borrados, ni cambios en el chino. Los tres lotes ya coinciden con la base.
 - **Sin probar:** verlas en la ficha y en Practicar con sesión, y la revisión del chino por una persona.
 
+## 2026-12-28 — «Escuchar»: parejas que solo cambian de tono, desde HSK 2 (rama `escuchar-tonos`)
+
+- **Decisión (D33).** Ever eligió HSK 2 y pidió contrastarlo con lo publicado. Los estudios leídos no dicen un nivel. Sí dicen que los principiantes mejoran rápido con práctica corta de tonos, y que los avanzados aciertan el tono de una sílaba suelta pero fallan al usarlo dentro de palabras (Pelzl y otros, 2019, doi 10.1017/S0272263117000444). Además, en HSK 1 solo 21 de 300 palabras tienen una pareja ya vista; en HSK 2, 27 de 200, y en HSK 3, 81 de 500.
+- **Qué cambia.** Cuando el alumno ya vio diez palabras de HSK 2 o más, una opción puede ser la misma sílaba con otro tono (离 / 里, 左 / 坐). Una por pregunta como mucho, sorteada: 6 de cada 100 preguntas de HSK 2 y 8 de HSK 3, aunque en alguna tanda llega a la mitad. Al fallar dice «Cambia el tono: lí y lǐ.»
+- **Qué no sale.** Homófonas, tono neutro (八 / 吧) ni parejas que el tercer tono iguala (3-3 suena 2-3).
+- **Dónde.** `toneRivals` y `TONES_FROM` en `src/lib/listening.ts`; `getSoundAlikes` decide si ya toca y lo pasa a Practicar y a «Clase de hoy».
+- **Probado.** `tsc`, `eslint`, 561 unitarias, `next build`, `escuchar-parecidas.mjs` y Xiaomo, 80 de 82 (las dos de la analítica de Vercel). `clase-de-hoy.mjs` solo falla en el permiso del plan, ya explicado. Contra `hanzi-dev`, con alumnos temporales borrados, `escuchar-con-sesion.mjs`: con HSK 1 no sale ninguna; con HSK 2 sí, y el fallo queda guardado.
+- **Sin probar:** celular real y oír cada pareja con atención.
+- Capturas: `bitacora-capturas/2026-12-28/escuchar-tono-fallo-390-{claro,oscuro}.png`.
+
+## 2026-12-28 — Integración de `escuchar-tonos` a `master`
+
+- Merge `03cb3a4`, en la revisión que ordenó Ever. Sin choques, migración, variables ni dependencias.
+- **Probado:** GitHub en verde, `next build`, `tsc`, `eslint`, 561 unitarias, `validate:content`, `escuchar-parecidas.mjs` (108 respuestas), `escuchar-con-sesion.mjs` en HSK 1 y HSK 2 y «Mis errores» contra `hanzi-dev`, visuales (29 pasan, 7 saltadas) y Xiaomo (80 de 82: las dos conocidas de la analítica de Vercel en el build local).
+- **Sin probar:** celular real, producción con sesión y oír cada pareja con atención.
+
 ## 2026-12-28 — La clase pregunta antes de enseñar (rama `palabras-ya-sabidas`)
 
 **Por qué.** Una palabra que ya sabes entraba como nueva: 40 segundos y luego repasos. Y si aprobabas un nivel, la clase se lo
@@ -3946,3 +3962,9 @@ salir a mitad, doble toque, sin red, en y zh), `clase-en-inicio`, `clase-de-hoy`
 
 Capturas: `bitacora-capturas/2026-12-28/comprobar-antes-*.png` (Inicio y sus bloques, antes) y `comprobar-inicio-*`,
 `comprobar-portada-*`, `comprobar-pregunta-*`, `comprobar-resultado-*`, `comprobar-nuevas-*` (después).
+
+## 2026-12-28 — Integración de `palabras-ya-sabidas` a `master`
+
+- Merge `2a2b898`, con GO de Ever. Choque solo en la bitácora. Su migración `20261228080000_comprobar.sql` ya estaba en producción, aplicada por su sesión; comprobado antes de subir: ninguna pendiente. Copia de su respaldo en `backups/supabase-2026-12-28T1537.json` de la carpeta principal.
+- **Probado sobre la unión exacta:** `next build`, `tsc`, `eslint`, 566 unitarias, `validate:content`, `test:db`, y contra `hanzi-dev` con alumnos temporales borrados: `ya-las-sabes` (mitad, todas y ninguna), `clase-de-hoy`, `clase-en-inicio`, `nivel-en-inicio`, `mis-errores` y `escuchar-con-sesion` en HSK 2. Xiaomo, 80 de 82: las dos conocidas de la analítica de Vercel en el build local.
+- **Sin probar:** celular real, Safari, la clase de 60 minutos y producción con sesión.

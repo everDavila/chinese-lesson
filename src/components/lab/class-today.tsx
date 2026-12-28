@@ -262,7 +262,7 @@ function Exercise({ material, onFinish }: { material: LoadedBlock | null; onFini
   const { lesson, seed, bookmarks, favorites } = material;
   if (material.block === "repaso") return <StudyCard lesson={lesson} signedIn bookmarked={bookmarks} favoriteSentences={favorites} />;
   if (material.block === "nuevas") return <StudySheet lesson={lesson} signedIn bookmarked={bookmarks} />;
-  if (material.block === "escuchar") return <ListeningGame lesson={lesson} signedIn seed={seed} others={material.others} />;
+  if (material.block === "escuchar") return <ListeningGame lesson={lesson} signedIn seed={seed} others={material.others} tones={material.tones} />;
   if (material.block === "completar") return <ClozeGame lesson={lesson} signedIn seed={seed} />;
   if (material.block === "frases") return <SentenceListeningGame lesson={lesson} signedIn questions={material.sentences ?? []} />;
   if (material.block === "teclear") return <TypeWordGame lesson={lesson} signedIn questions={material.typing ?? []} />;

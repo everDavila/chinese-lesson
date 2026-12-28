@@ -2,6 +2,9 @@
 
 Una entrada por cada cambio aprobado por Ever: qué cambió, su ID en decisions.md y qué catálogos se tocaron.
 
+## 2026-12-28 · Parejas de solo tono desde HSK 2
+- Aprobada D33. Las curvas de tono quedan pendientes como D34. Catálogos: sin cambios.
+
 ## 2026-12-28 · «Escuchar» compara sonidos
 - Aprobada D32; D33 (parejas de solo tono y curvas de tono) espera a la profesora.
 - learning-patterns suma el caso «Escuchar». Catálogos: cargan las letras de Google que ya nombraban; antes se veían con las del equipo.

@@ -5,7 +5,7 @@ import { allPages } from "./in-chunks";
 import { resolveThemeIcon, type ThemeIconName } from "./theme-icons.ts";
 import { difficultyOf, isFrequencyCollection, isRadicalCollection, parseAmount, parseSource, pickForPractice, pickNew, pickSeen, progressOf, themeGroup, type Difficulty, type PickState, type SourceProgress, type ThemeGroup } from "./practice-pick";
 import type { Lesson } from "./lesson-types";
-import { listenCards, soundAlikes, type ListenCard } from "./listening";
+import { listenCards, soundAlikes, TONES_FROM, type ListenCard } from "./listening";
 import { memo } from "./memo";
 import { inStudyOrder, isReordered } from "./study-order";
 import { createClient } from "./supabase/server";
@@ -158,21 +158,23 @@ export async function getSeenWords(): Promise<Set<string>> {
 
 /**
  * Las palabras ya vistas que suenan como las de esta lección, para las opciones de «Escuchar». Solo
- * viajan esas pocas, no todo lo visto. Si la consulta falla, la práctica sigue con las de la tanda.
+ * viajan esas pocas, no todo lo visto. `tones`: ya va por HSK 2 y pueden salir parejas de solo tono. Si la consulta falla, la práctica sigue con las de la tanda.
  */
-export async function getSoundAlikes(lesson: Lesson, rng: () => number): Promise<ListenCard[]> {
+export async function getSoundAlikes(lesson: Lesson, rng: () => number): Promise<{ others: ListenCard[]; tones: boolean }> {
   try {
     const supabase = await createClient();
-    type Row = { sense_id: string; senses: { pinyin: string | null; meaning_es: string | null; words: { hanzi: string } | null } | null };
+    type Row = { sense_id: string; senses: { pinyin: string | null; meaning_es: string | null; words: { hanzi: string } | null; word_levels: { level: number; standard: string }[] } | null };
     const rows = await allPages<Row>(
-      (from, to) => supabase.from("student_word_state").select("sense_id, senses(pinyin, meaning_es, words(hanzi))").order("sense_id").order("skill").range(from, to) as unknown as PromiseLike<{ data: Row[] | null; error: unknown }>,
+      (from, to) => supabase.from("student_word_state").select("sense_id, senses(pinyin, meaning_es, words(hanzi), word_levels(level, standard))").order("sense_id").order("skill").range(from, to) as unknown as PromiseLike<{ data: Row[] | null; error: unknown }>,
     );
     // Una fila por destreza: cada sentido cuenta una vez.
     const seen = new Map(rows.flatMap((r) => (r.senses?.words ? [[r.sense_id, { id: r.sense_id, hanzi: r.senses.words.hanzi, pinyin: r.senses.pinyin ?? "", meaning: r.senses.meaning_es ?? "" }] as const] : [])));
-    return soundAlikes(listenCards(lesson), [...seen.values()], rng);
+    const beyond = new Set(rows.filter((r) => r.senses?.word_levels.some((l) => l.standard === "hsk-3.0" && l.level >= 2)).map((r) => r.sense_id));
+    const tones = beyond.size >= TONES_FROM;
+    return { others: soundAlikes(listenCards(lesson), [...seen.values()], rng, tones), tones };
   } catch (error) {
     console.error("Escuchar, palabras parecidas:", error instanceof Error ? error.message : "error de la base");
-    return [];
+    return { others: [], tones: false };
   }
 }
 

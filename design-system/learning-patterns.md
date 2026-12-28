@@ -13,7 +13,7 @@ La corrección explica qué pasó y cómo reconocerlo la próxima vez. Correcta 
 ## Casos de referencia
 - Reconoce palabras: oración continua y zonas táctiles claras entre caracteres; al seleccionar se ven grupos. Después de comprobar mostrar una segmentación válida, hanzi+pinyin+significado de cada unidad y traducción. Aceptar las segmentaciones válidas previstas, no afirmar que todas las frases solo tienen un corte correcto.
 - Continúa el diálogo: contexto de intención, intervención oral o escrita, tres respuestas legibles; audio y transcripción son acciones distintas. Feedback reconstruye interlocutor y respuesta correcta, explica la selección errónea solo una vez. Si varias respuestas son posibles, aceptar múltiples o dar contexto que desambigüe. No convertir una propuesta en nueva función existente.
-- Escuchar (D32): las opciones se parecen en el sonido a la respuesta; nunca dos que suenen igual. Al fallar, comparar lo que sonó con lo elegido, resaltar solo lo que cambia y poder oír las dos. Prototipo: `design/practicar/escuchar/prototipo.html`.
+- Escuchar (D32): las opciones se parecen en el sonido a la respuesta; nunca dos que suenen igual, y desde HSK 2 una puede cambiar solo de tono (D33). Al fallar, comparar lo que sonó con lo elegido, resaltar solo lo que cambia y poder oír las dos. Prototipo: `design/practicar/escuchar/prototipo.html`.
 - ¿Cómo se lee?: referencia visual ya acordada según el informe; estudiar su tarjeta de papel y jerarquía junto con las tres nuevas capturas que Ever eligió como dirección preferida; no copiar el marco a otros tipos de ejercicio sin revisar su contenido.
 
 ## Lectura y vocabulario
