@@ -49,6 +49,7 @@ hanzi protagonista). A Ever le gusta su personalidad; qué otros ejercicios la a
 | D26 | «Mis errores» por habilidad y tipo de ejercicio | Ampliar lo que ya existe en Practicar. Una palabra difícil, una respuesta oral dudosa o un reporte no cuentan solos como error |
 | D27 | Controles de audio, pinyin y reporte | Un mismo lenguaje y tamaño en todos los ejercicios (con D04) |
 | D34 | Curvas de tono en «Escuchar» | No se dibujan hasta que la profesora diga si están bien |
+| D35 | «Completar» como hoja de cuaderno | Concentración. La frase manda y su hueco no delata cuántos caracteres faltan; al responder, la palabra correcta va a su sitio. Cuatro opciones del mismo tipo de palabra, sin las que también valdrían, sacadas de la tanda y de lo ya visto. Prototipo: `design/practicar/completar/prototipo.html` |
 
 ## Antes de migrar
 
