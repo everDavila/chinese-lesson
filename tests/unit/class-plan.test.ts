@@ -27,6 +27,13 @@ test("con todo lleno, cada clase cabe en lo que promete", () => {
   }
 });
 
+test("con mucho atraso la clase tampoco pasa de lo que promete", () => {
+  for (const minutes of CLASS_MINUTES) for (const n of [1.5, 5]) {
+    const p = buildPlan(input({ minutes, overdue: ids(sizeOf(minutes, "repaso") * n, "o"), recent: ids(40, "r") }));
+    assert.ok(planMinutes(p) <= minutes && planMinutes(p) >= minutes * 0.85, `${minutes}, ${n}: ${planMinutes(p)}`);
+  }
+});
+
 test("lo vencido manda: media tanda si no cabe, ninguna si pasa del doble", () => {
   const at = (n: number) => buildPlan(input({ overdue: ids(n, "o") }));
   assert.equal(at(20).newSenses.length, 10);
@@ -35,7 +42,10 @@ test("lo vencido manda: media tanda si no cabe, ninguna si pasa del doble", () =
   assert.equal(at(40).newSenses.length, 5);
   assert.equal(at(41).newSenses.length, 0);
   assert.match(at(41).note, /no van palabras nuevas: tienes 41/);
-  assert.equal(at(41).blocks[0].senses?.length, 20);
+  assert.equal(at(20).blocks[0].senses?.length, 20);
+  // El rato de las nuevas que no van se va en repasar.
+  assert.equal(at(35).blocks[0].senses?.length, 30);
+  assert.equal(at(41).blocks[0].senses?.length, 40);
   assert.ok(!kinds(at(41)).includes("nuevas"));
 });
 

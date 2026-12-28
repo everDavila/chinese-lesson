@@ -77,6 +77,8 @@ semanas: llega justo a fines de marzo de 2027, sin margen para clases con media 
 1. **Lo vencido va primero**, lo más atrasado antes (`pickForPractice`).
 2. **Las nuevas van por tandas enteras o medias:**
    - Si lo vencido no cabe en el bloque 1, va media tanda. Si pasa del doble, ninguna: hoy solo se repasa.
+   - El rato de las nuevas que no van se usa en más repaso (2026-12-28), sin alargar la clase: hasta 20, 40 o 50
+     palabras en las de 15, 30 y 60 minutos.
    - Si en la última clase acertó menos del 60 % de las nuevas, va media.
    - Media tanda se completa en la clase siguiente, antes de abrir otra.
 3. **De dónde salen las nuevas:** del nivel que eligió al empezar. HSK 1 en el orden de `contenido/tandas-hsk1.json`;

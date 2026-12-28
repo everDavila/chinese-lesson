@@ -170,7 +170,9 @@ export function buildPlan(input: PlanInput): ClassPlan {
   const { minutes, overdue, recent } = input;
   const { picked, note } = newWordsToday({ minutes, overdue: overdue.length, fresh: input.fresh, last: input.last });
   const newSenses = picked.map((w) => w.senseId);
-  const review = overdue.slice(0, sizeOf(minutes, "repaso"));
+  // El rato de las nuevas que hoy no van se usa en repasar: si no, la cola no baja y las nuevas no vuelven.
+  const spare = Math.floor(((sizeOf(minutes, "nuevas") - picked.length) * SECONDS.nuevas) / SECONDS.repaso);
+  const review = overdue.slice(0, sizeOf(minutes, "repaso") + spare);
   // Para usarlas: primero las de hoy, luego lo de la semana y, si no llega, lo que se acaba de repasar.
   const pool = [...new Set([...newSenses, ...recent, ...review])];
   const today = newSenses.length;
