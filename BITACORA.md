@@ -3826,3 +3826,16 @@ Capturas: `bitacora-capturas/2026-12-28/reconoce-*.png` (antes: `2026-12-27/cort
 - **Comprobado:** son los mismos 30 puntos y 360 ejercicios; cambian 68 y ninguno cambia de estado: siguen en borrador.
 - **Probado:** GitHub en verde, validador, `next build`, `tsc`, `eslint`, 551 unitarias, `validate:content`, los tres recorridos de gramática y Xiaomo (80 de 82; las otras dos son las de la analítica de Vercel en el build local).
 - **Sin probar:** celular real y la revisión del chino por una persona.
+
+## 2026-12-28 — Segunda lectura de los 288 ejercicios de gramática HSK 2 (rama `segunda-lectura-hsk2`)
+
+- **Qué:** igual que en HSK 3: tres lecturas con IA y cada hallazgo comprobado. Cambian 55 ejercicios y 4 explicaciones de `contenido/gramatica/hsk-2.json`.
+- **Seis ejercicios rotos:** el hueco o el error caía una pieza antes, y el porqué hablaba de otra palabra. En `de-estado-error-1` salía 踢足球的得很好 en vez de 踢足球踢的很好. Los otros: `yijing-le-elige-2`, `shiliang-elige-1`, `shiliang-error-1`, `resultado-elige-1` y `ci-error-1`. Una prueba unitaria los fija. Se revisó el hueco de todos los elige, traza y error de HSK 1, 2 y 3: no hay más.
+- **Órdenes buenos que se marcaban mal:** 24 ejercicios aceptan ahora más órdenes (我看完了这本书, 中国我去过三次…).
+- **Trampas que daban una frase correcta o casi igual:** cambiadas en 10 ejercicios (con 很 salía 这周很可能会下雨).
+- **Reglas falsas:** «la duración no va como en español», «en chino no se usa 但是 solo», «con 得 no se pone 了» y otras.
+- **Pinyin:** 学生 queda como `xuéshēng` en los tres niveles, como en nuestra lista oficial y en la ficha de la palabra. La rama `segunda-lectura-hsk3` había puesto `xuésheng` en un ejercicio: aquí se deshace.
+- **Dudosos, sin tocar, para una persona que sepa bien chino:** 爷爷买了手表给我 (`gei-ordena-2`), 从九点到十点上课 sin 我们 (`cong-transforma-2`), 我从车站走路来 (`cong-transforma-1`), 他出来了 (`direccion-elige-2`), 鱼我没吃过 (`guo-transforma-1`) y 药你每天吃两次 (`ci-ordena-2`).
+- **Probado:** validador (288 ejercicios, 0 errores, cobertura 157/198, igual que antes), `tsc`, `eslint`, 552 unitarias, `next build` y los recorridos `gramatica-temas` y `gramatica-niveles`.
+- **Sin probar:** celular real y revisión de una persona. HSK 1 no tuvo segunda lectura completa.
+- Captura pendiente: antes y después de `de-estado-error-1` en `/lab/gramatica-niveles`; el recorrido no elige ese ejercicio.
