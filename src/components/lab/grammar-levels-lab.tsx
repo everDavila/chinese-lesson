@@ -10,7 +10,7 @@ import { AnswerMark, AnswerOption, answerState } from "@/components/student/prac
 import { ANSWER_TONE } from "@/components/student/practice/answer-tone";
 import { ResultsLayout } from "@/components/student/practice/practice-results";
 import { PracticeActionBar } from "@/components/student/practice/practice-shell";
-import { SentenceBreakdown } from "@/components/student/practice/sentence-breakdown";
+import { AnswerRow, Mixed, SentenceStructure } from "@/components/student/practice/sentence-structure";
 import { ToneText } from "@/components/student/tone-text";
 import {
   LADDER,
@@ -37,7 +37,7 @@ import {
 } from "@/lib/grammar-levels";
 import { nextTopic, parseStep, stepHash, topicCard, type FamilyId, type Step, type Topic } from "@/lib/grammar-topics";
 import { seedFrom, seededRng, shuffled } from "@/lib/pairing";
-import { breakdownOf } from "@/lib/sentence-breakdown";
+import { breakdownOf, keyPiece } from "@/lib/sentence-breakdown";
 import { speakChinese } from "@/lib/speech";
 import { cn } from "@/lib/utils";
 
@@ -315,7 +315,7 @@ function ResultPanel({ ok, isLast, onNext, item, miss = [], open = null, onOpen 
       {/* Con «Descompón» abierto, el porqué largo ya está arriba: el panel deja sitio. */}
       {!isOpen && miss.map((m) => <p key={m} className="mb-1 text-[15px] leading-relaxed">{m}</p>)}
       {!isOpen && <p className="text-[15px] leading-relaxed"><b>Por qué:</b> {item.why}</p>}
-      {onOpen && breakdownOf(item.id) && <Button variant="outline" className={cn("w-full", !isOpen && "mt-3")} aria-expanded={isOpen} onClick={() => onOpen(isOpen ? null : 0)}>{isOpen ? "Cerrar" : "Descompón"}</Button>}
+      {onOpen && breakdownOf(item.id) && <Button variant="outline" className={cn("w-full", !isOpen && "mt-3")} aria-expanded={isOpen} onClick={() => onOpen(isOpen ? null : keyPiece(item.id))}>{isOpen ? "Cerrar" : "Descompón"}</Button>}
     </FeedbackPanel>
   );
 }
@@ -330,7 +330,46 @@ function Descompon({ item, open, onOpen }: { item: GrammarItem; open: number | n
     if (isOpen) box.current?.scrollIntoView({ block: "start", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
   }, [isOpen]);
   if (!breakdown || open === null) return null;
-  return <div ref={box} className="scroll-mt-20"><SentenceBreakdown item={item} breakdown={breakdown} selected={open} onSelect={onOpen} /></div>;
+  return <div ref={box} className="scroll-mt-20"><SentenceStructure item={item} breakdown={breakdown} selected={open} onSelect={onOpen} /></div>;
+}
+
+/**
+ * Ordena y Transforma ya corregidas: primero si estuvo bien, y la estructura solo al pedirla. Una ficha que
+ * sobra no es de la frase: no se explica al tocarla, su porqué va en el panel. Sin «Descompón» (HSK 2 y 3),
+ * el pinyin sale en una línea.
+ */
+function OrdenaResult({ item, question, placed, result, isLast, onNext }: { item: OrdenaItem | TransformaItem; question: Question; placed: { id: number; zh: string }[]; result: ReturnType<typeof checkOrdena>; isLast: boolean; onNext: () => void }) {
+  const [open, setOpen] = useState<number | null>(null);
+  const isOpen = open !== null;
+  const { ok, answer, fits, usedTraps, missing } = result;
+  const explains = !!breakdownOf(item.id);
+  const onPick = explains ? setOpen : undefined;
+  const miss = ok ? [] : usedTraps.length ? usedTraps.map((t) => `«${t.piece}» sobra: ${t.why}`) : missing.length ? [`Te faltó ${missing.map((p) => `«${p}»`).join(", ")}.`] : [];
+  return (
+    <>
+      <span className="self-start rounded-full bg-accent px-2.5 py-1 text-xs font-semibold text-accent-foreground">{question.point.title}</span>
+      {item.type === "transforma" && <p className="-mb-2 text-[15px] text-muted-foreground">{item.task}: <span lang="zh-Hans" className="font-hanzi text-[1.1em]">{sentenceOf(item.from)}</span></p>}
+      <div className="flex items-center gap-3">
+        <h1 className="flex-1 font-display text-2xl leading-tight font-semibold">{item.es}</h1>
+        <PlayButton text={sentenceOf(item)} />
+      </div>
+      <AnswerRow result={ok ? "right" : "wrong"} title={ok ? "Respuesta correcta" : usedTraps.length || missing.length ? "No era esa frase" : "No era ese orden"} pieces={placed.map((t, i) => ({ zh: t.zh, index: t.id < item.pieces.length ? t.id : null, fits: fits[i] }))} onPick={onPick} />
+      {!ok && !isOpen && <AnswerRow result="right" title={usedTraps.length || missing.length ? "La frase correcta" : "El orden correcto"} pieces={answer.map((zh) => ({ zh, index: item.pieces.indexOf(zh), fits: true }))} onPick={onPick} />}
+      {!explains && <p lang="zh-Latn" className="text-[15px] text-muted-foreground">{pinyinOf(answer.map((zh) => item.pinyin[item.pieces.indexOf(zh)]))}</p>}
+      <Descompon item={item} open={open} onOpen={setOpen} />
+      <div aria-hidden className="flex-1" />
+      <FeedbackPanel
+        result={ok ? "right" : "wrong"}
+        title={ok ? "¡Bien!" : "No era así"}
+        note={isOpen ? undefined : <Mixed text={item.why} />}
+        secondary={explains ? { label: isOpen ? "Cerrar" : "Descompón", expanded: isOpen, onClick: () => setOpen(isOpen ? null : keyPiece(item.id)) } : undefined}
+        actionLabel={isLast ? "Terminar" : "Siguiente"}
+        onAction={onNext}
+      >
+        {!isOpen && miss.length > 0 && miss.map((m) => <p key={m} className="text-[15px] leading-relaxed"><Mixed text={m} /></p>)}
+      </FeedbackPanel>
+    </>
+  );
 }
 
 /** La frase correcta en fichas, con pinyin de colores. Con «Descompón», tocar una ficha la explica. */
@@ -362,7 +401,6 @@ function Answer({ item, pieces, label = "Era así", onOpen }: { item: GrammarIte
 // ——— Ordena y Transforma: fichas para tocar en orden; las trampas se quedan fuera. ———
 function Ordena({ item, question, answered, onAnswer, isLast, onNext }: ExerciseProps<OrdenaItem | TransformaItem>) {
   const ladder = LADDER[question.level];
-  const [open, setOpen] = useState<number | null>(null);
   const traps = useMemo(() => trapsOf(item), [item]);
   const tiles = useMemo(
     () => [...item.pieces.map((zh, i) => ({ zh, pinyin: item.pinyin[i] })), ...traps.map((t) => ({ zh: t.piece, pinyin: t.pinyin }))].map((t, id) => ({ ...t, id })),
@@ -375,40 +413,23 @@ function Ordena({ item, question, answered, onAnswer, isLast, onNext }: Exercise
     return m;
   }, [item, tiles]);
   const [placed, setPlaced] = useState<typeof tiles>([]);
-  const checked = answered !== null;
   const check = () => checkOrdena(placed.map((t) => t.zh), item.answers, traps);
-  const result = checked ? check() : null;
-  // Ya corregida, tocar una ficha de la frase la explica (si tiene «Descompón»; las trampas no son de la frase).
-  const explains = checked && !!breakdownOf(item.id);
-  const explainsTile = (id: number) => explains && id < item.pieces.length;
+  if (answered !== null) return <OrdenaResult item={item} question={question} placed={placed} result={check()} isLast={isLast} onNext={onNext} />;
+
   const bank = mixed.filter((t) => !placed.some((p) => p.id === t.id));
   const ready = traps.length ? placed.length >= 2 : placed.length === tiles.length;
-  const miss =
-    result && !result.ok
-      ? [...result.usedTraps.map((t) => `«${t.piece}» sobra: ${t.why}`), ...(result.usedTraps.length || !result.missing.length ? [] : [`Te faltó ${result.missing.map((p) => `«${p}»`).join(", ")}.`])]
-      : [];
-  const tile = (t: (typeof tiles)[number], onClick: () => void, label: string, fit?: boolean) => (
-    <Tile
-      key={t.id}
-      zh={t.zh}
-      pinyin={t.pinyin}
-      showPinyin={ladder.pinyin || checked}
-      onClick={explainsTile(t.id) ? () => setOpen(t.id) : onClick}
-      disabled={checked && !explainsTile(t.id)}
-      label={fit === undefined ? label : `${t.zh}: ${fit ? "en su sitio" : "fuera de su sitio"}`}
-      fit={fit}
-    />
+  const tile = (t: (typeof tiles)[number], onClick: () => void, label: string) => (
+    <Tile key={t.id} zh={t.zh} pinyin={t.pinyin} showPinyin={ladder.pinyin} onClick={onClick} label={label} />
   );
-
   return (
     <>
-      <Heading question={question} title={item.type === "transforma" ? item.task : "Ordena la frase"} showRule={ladder.rule || checked} />
+      <Heading question={question} title={item.type === "transforma" ? item.task : "Ordena la frase"} showRule={ladder.rule} />
       {item.type === "transforma" ? (
         <Card label="Frase de partida">
           <div className="flex items-start gap-3">
             <div className="flex-1">
               <p lang="zh-Hans" className="font-hanzi text-[1.75rem] leading-snug text-hanzi-ink">{sentenceOf(item.from)}</p>
-              {(ladder.pinyin || checked) && <p className="mt-1 text-sm text-muted-foreground">{pinyinOf(item.from.pinyin)}</p>}
+              {ladder.pinyin && <p className="mt-1 text-sm text-muted-foreground">{pinyinOf(item.from.pinyin)}</p>}
               <p className="mt-1 text-[15px]">{item.from.es}</p>
             </div>
             <PlayButton text={sentenceOf(item.from)} label="Oír la frase de partida" />
@@ -419,35 +440,20 @@ function Ordena({ item, question, answered, onAnswer, isLast, onNext }: Exercise
           <p className="text-xl">{item.es}</p>
         </Card>
       )}
-      {checked && !result?.ok && <p className={cn("-mb-2 text-xs font-semibold tracking-[0.12em] uppercase", ANSWER_TONE.wrong.text)}>Tu frase</p>}
-      <div aria-label="Tu frase" className={cn("flex min-h-20 flex-wrap items-center gap-2 rounded-xl border-2 border-dashed p-3", !checked && "border-input", checked && ANSWER_TONE[result?.ok ? "right" : "wrong"].surface)}>
+      <div aria-label="Tu frase" className="flex min-h-20 flex-wrap items-center gap-2 rounded-xl border-2 border-dashed border-input p-3">
         {placed.length === 0 && <span className="w-full text-center text-sm text-muted-foreground">Toca las palabras en orden</span>}
-        {placed.map((t, i) => tile(t, () => setPlaced(placed.filter((p) => p.id !== t.id)), `Quitar ${t.zh}`, result ? result.fits[i] : undefined))}
+        {placed.map((t) => tile(t, () => setPlaced(placed.filter((p) => p.id !== t.id)), `Quitar ${t.zh}`))}
         {placed.length > 0 && <span lang="zh-Hans" className="font-hanzi text-2xl text-muted-foreground">{item.end}</span>}
-        {checked && result?.ok && <span className="ml-auto"><PlayButton text={sentenceOf(item)} /></span>}
       </div>
-      {checked && result && !result.ok ? (
-        <Answer item={item} pieces={result.answer} onOpen={explains ? setOpen : undefined} />
-      ) : (
-        !checked && (
-          <>
-            <div className="flex flex-wrap items-center justify-center gap-2" aria-label="Palabras">{bank.map((t) => tile(t, () => setPlaced([...placed, t]), `Poner ${t.zh}`))}</div>
-            <TileHints level={question.level} traps={traps.length > 0} />
-          </>
-        )
-      )}
-      {checked && item.type === "transforma" && <p className="text-[15px] text-muted-foreground">{item.es}</p>}
-      {checked && <Descompon item={item} open={open} onOpen={setOpen} />}
-      {/* Empuja la barra y el panel de resultado al pie de la pantalla, al alcance del pulgar. */}
+      <div className="flex flex-wrap items-center justify-center gap-2" aria-label="Palabras">{bank.map((t) => tile(t, () => setPlaced([...placed, t]), `Poner ${t.zh}`))}</div>
+      <TileHints level={question.level} traps={traps.length > 0} />
+      {/* Empuja la barra al pie de la pantalla, al alcance del pulgar. */}
       <div aria-hidden className="flex-1" />
-      {!checked && (
-        <PracticeActionBar className="justify-center">
-          <Button size="lg" className="w-full max-w-sm" disabled={!ready} onClick={() => onAnswer(check().ok)}>
-            Comprobar
-          </Button>
-        </PracticeActionBar>
-      )}
-      {checked && result && <ResultPanel ok={result.ok} isLast={isLast} onNext={onNext} item={item} miss={miss} open={open} onOpen={setOpen} />}
+      <PracticeActionBar className="justify-center">
+        <Button size="lg" className="w-full max-w-sm" disabled={!ready} onClick={() => onAnswer(check().ok)}>
+          Comprobar
+        </Button>
+      </PracticeActionBar>
     </>
   );
 }

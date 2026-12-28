@@ -42,13 +42,24 @@
 - **Correcciones de HSK 2 y 3 (2026-12-27, en producción):** 170 significados, 156 frases y 51 traducciones,
   en la base y en el repo. Sin revisión de un nativo. Detalle en `BITACORA.md`.
 - **«Lee un texto corto» (2026-12-27, en producción, solo en `/lab/lee-un-texto`):** tres textos de muestra (HSK 1 a 3)
-  con preguntas (en chino desde HSK 2), pinyin a pedido y audio. No guarda nada; textos sin revisar. Detalle en `BRIEF-LEE-TEXTOS.md`.
+  con preguntas (en chino desde HSK 2), pinyin a pedido y audio. Se entra por una lista
+  por niveles; el avance queda solo en el navegador. Textos sin revisar. Detalle en `BRIEF-LEE-TEXTOS.md`.
+- **«Corta la frase» (2026-12-27, en producción, solo en `/lab/corta-la-frase`):** se separan en palabras 72 oraciones de HSK 1 a 3.
+  No guarda nada; cortes sin revisar. Detalle en `BRIEF-CORTA-LA-FRASE.md`.
+- **«Corregir mi chino» (2026-12-27, en producción, solo en `/lab/corregir-mi-chino`):** el alumno escribe una frase y
+  DeepSeek la corrige; la frase no se guarda. Pide cuenta; tope de USD 1 al día y 100 frases por alumno. Detalle en `BRIEF-CORREGIR-MI-CHINO.md`.
+- **«Responde» (2026-12-27, en producción, solo en `/lab/responde`):** se oye lo que dice otra persona y se elige la respuesta;
+  doce diálogos de HSK 1 a 3, en borrador. No guarda nada. Detalle en `BRIEF-RESPONDE.md`.
 - **«Habla» (2026-12-27, en producción, solo en `/lab/di-la-palabra`):** se dice la palabra, Azure indica si se
   entendió y el alumno compara su voz con la de referencia. No califica el tono ni guarda nada. Detalle en `BRIEF-HABLA.md`.
 - **Pilotos de gramática de HSK 1 (2026-12-27, en producción):** `/lab/gramatica-niveles`
-  (Ordena, Elige y Al revés, con «Descompón» en las 129 frases) y `/lab/gramatica-trazo` («Traza la pieza»). No guardan nada; contenido
+  (Ordena, Elige y Al revés, con «Estructura de la frase» y «Recuerda» en las 129 frases) y `/lab/gramatica-trazo` («Traza la pieza»). No guardan nada; contenido
   en borrador, sin revisión de la profesora. Detalle en `BITACORA.md`.
-- **Contenido de gramática de HSK 2 y 3 (2026-12-27, en `master` local, sin subir):** 288 ejercicios por nivel en
+- **Mazos del alumno (2026-12-27, en producción):** en el rastreador HSK se guardan palabras en mazos con nombre (hasta 30 mazos de
+  60 palabras) y se practican desde Aprende → «Mis mazos». Sin probar en celular real ni Safari. Detalle en `BITACORA.md`.
+- **«Mis errores» (2026-12-27, en producción):** «Practicar mis errores» en Practicar arma una tanda de hasta 10 preguntas con lo que
+  el alumno falla, con el par confundido entre las opciones. Sin probar en celular real ni Safari. Detalle en `BITACORA.md`.
+- **Contenido de gramática de HSK 2 y 3 (2026-12-27, en `master`):** 288 ejercicios por nivel en
   `contenido/gramatica/`, todos en borrador. La app todavía no los usa. Sin revisión humana, y el temario de HSK 3 está sin cotejar.
 - **Escritura en clase (en `master` desde 2026-11-18):** en la clase en vivo cada
   alumno escribe en su dispositivo y la profesora ve el resultado; el alumno entra con

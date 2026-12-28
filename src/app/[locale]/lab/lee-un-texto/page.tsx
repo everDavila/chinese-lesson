@@ -2,20 +2,20 @@ import { Suspense } from "react";
 import type { Metadata } from "next";
 import { setRequestLocale } from "next-intl/server";
 import { LabHistory } from "@/components/lab/lab-history";
-import { LevelNav } from "@/components/lab/level-nav";
-import { ReadingGame } from "@/components/student/reading-game";
-import { LAB_LEVELS, parseLabLevel } from "@/lib/practice-sentences-data";
+import { ReadingEntry, ReadingText } from "@/components/lab/reading-lab";
 import type { Reading } from "@/lib/reading";
+import { toCard } from "@/lib/reading-list";
 import data from "../../../../../contenido/lecturas/muestra.json";
 
-// Piloto de «Lee un texto corto» (BRIEF-LEE-TEXTOS.md): un texto por nivel, en borrador. ?nivel=1|2|3.
-// Sin sesión ni base; no guarda nada.
+// Piloto de «Lee un texto corto» (BRIEF-LEE-TEXTOS.md): la lista por niveles y, con ?texto=<id>, un texto.
+// En borrador. Sin sesión ni base; el avance se queda en el navegador.
 export const metadata: Metadata = {
   title: "Lee un texto corto · piloto · Renshi",
   robots: { index: false },
 };
 
 const TEXTS: readonly Reading[] = data.texts;
+const CARDS = TEXTS.map(toCard);
 
 export default async function Page({ params, searchParams }: PageProps<"/[locale]/lab/lee-un-texto">) {
   const { locale } = await params;
@@ -23,22 +23,18 @@ export default async function Page({ params, searchParams }: PageProps<"/[locale
   return (
     <>
       <Suspense fallback={<main className="flex-1" aria-busy />}>
-        <Game searchParams={searchParams} />
+        <Content searchParams={searchParams} />
       </Suspense>
-      <LabHistory slug="lee-un-texto" />
+      {/* Sin anclaje: es lo único común a la lista y al texto, y al volver el navegador correría la página para seguirlo. */}
+      <div className="[overflow-anchor:none]">
+        <LabHistory slug="lee-un-texto" />
+      </div>
     </>
   );
 }
 
-async function Game({ searchParams }: { searchParams: PageProps<"/[locale]/lab/lee-un-texto">["searchParams"] }) {
-  const level = parseLabLevel((await searchParams).nivel);
-  const text = TEXTS.find((t) => t.level === level) ?? TEXTS[0];
-  const next = LAB_LEVELS.find((l) => l > level);
-  return (
-    <>
-      <LevelNav level={level} levels={LAB_LEVELS} />
-      {/* La clave es el texto: al cambiar de nivel se empieza de cero. */}
-      <ReadingGame key={text.id} text={text} next={next && { href: `/lab/lee-un-texto?nivel=${next}`, label: `Leer el de HSK ${next}` }} />
-    </>
-  );
+async function Content({ searchParams }: { searchParams: PageProps<"/[locale]/lab/lee-un-texto">["searchParams"] }) {
+  const { texto } = await searchParams;
+  const text = TEXTS.find((t) => t.id === texto);
+  return text ? <ReadingText key={text.id} text={text} cards={CARDS} /> : <ReadingEntry cards={CARDS} />;
 }

@@ -581,7 +581,8 @@
         "summary": "Gramática de HSK 1 a 3: Ordena, Elige y Al revés; desde HSK 2, Encuentra el error y Transforma; en HSK 3, Banco de palabras. Eliges el nivel y el tema, o todo mezclado.",
         "history": {
           "start": "Piloto: 129 ejercicios de HSK 1 en borrador (Ordena con fichas exactas, Elige entre dos piezas, Al revés entre tres significados), con pinyin visible y el porqué de cada respuesta. HSK 2 y 3, muy pronto. No guarda nada.",
-          "descompon": "«Descompón» en todas las frases: cada pieza con su significado y su papel, el porqué y el molde con otras frases. Escrito de antemano, en borrador.",
+          "descompon": "«Descompón» en todas las frases: cada pieza con su significado y su papel, el porqué y la estructura, con otras frases. Escrito de antemano, en borrador.",
+          "estructura": "«Estructura de la frase» en las 129 frases: las palabras agrupadas por lo que hacen, «Recuerda» con el error típico y más frases con la misma estructura. En borrador.",
           "hsk-2-3": "HSK 2 y 3: 528 ejercicios en borrador. Al ordenar sobran fichas (una en HSK 2, y se avisa; dos o tres en HSK 3, sin decir cuántas), cada una con su porqué. Nuevos: Encuentra el error, Transforma y Banco de palabras. En HSK 3 el pinyin y la regla salen al responder; mantener una ficha la hace sonar.",
           "temas": "Entrada por temas: los 60 puntos agrupados en 8 familias, «Sigue con…» según tu avance y una ficha por tema con la regla, un ejemplo y el error típico. En «Todo mezclado» el tema se dice al responder. El avance se guarda solo en el navegador."
         }
@@ -929,13 +930,37 @@
           "practicar": "Pasa a Practicar, en Comprensión auditiva, como «Frases»: con cualquier fuente y guardando el avance. Aquí queda la demo, sin cuenta."
         }
       },
+      "corta-la-frase": {
+        "title": "Corta la frase",
+        "summary": "El chino se escribe sin espacios. Tocas entre los caracteres donde termina cada palabra y ves cuáles partiste o dejaste pegadas.",
+        "history": {
+          "start": "Primer piloto: 24 oraciones por nivel, en tandas de ocho, con los cortes en borrador. Donde hay más de una forma correcta de cortar, valen todas. No guarda nada."
+        }
+      },
+      "corregir-mi-chino": {
+        "title": "Corregir mi chino",
+        "summary": "Escribes tu propia frase con dos palabras que estás aprendiendo y una IA te dice qué falló y por qué.",
+        "history": {
+          "start": "Primer piloto: cinco frases por tanda de HSK 1, 2 o 3, con cuenta. La frase no se guarda; las palabras y el tipo de error van a «Lo que te cuesta»."
+        }
+      },
+      "responde": {
+        "title": "Responde",
+        "summary": "Alguien te dice algo en chino y eliges la respuesta que tiene sentido. Las otras repiten palabras de lo que oíste: no basta con reconocer una.",
+        "history": {
+          "start": "Primer piloto: doce diálogos en borrador, cuatro por nivel. Lo que te dicen se oye y no se ve hasta responder. Suena con la voz del dispositivo. No guarda nada.",
+          "voz": "Las preguntas y sus respuestas correctas suenan con la voz de Xiaoxiao, en velocidad normal y lenta."
+        }
+      },
       "lee-un-texto": {
         "title": "Lee un texto corto",
         "summary": "Una historia de pocas líneas, sin pinyin ni traducción, y tres preguntas. Si no sabes una palabra, la tocas; al final ves cuántas miraste.",
         "history": {
           "start": "Primer piloto: un texto de HSK 1, uno de HSK 2 y uno de HSK 3, en borrador. Al corregir se resalta la línea donde estaba la respuesta. Sin audio. No guarda nada.",
           "ayudas": "Botón para mostrar el pinyin sobre cada palabra y audio de Xiaoxiao en cada oración; al terminar, el texto entero seguido. Lo que uses antes de responder se cuenta como ayuda.",
-          "preguntas": "Las preguntas pasan a chino desde HSK 2 (con las opciones en español) y todo va en chino en HSK 3; el pinyin y el toque valen también en la pregunta. Al corregir se marca solo el trozo que responde."
+          "preguntas": "Las preguntas pasan a chino desde HSK 2 (con las opciones en español) y todo va en chino en HSK 3; el pinyin y el toque valen también en la pregunta. Al corregir se marca solo el trozo que responde.",
+          "niveles": "Se elige nivel y texto en una lista, con «Sigue con…» y los que faltan escribir. Cada texto tiene su propio enlace. Tu resultado se guarda solo en este navegador.",
+          "textos": "Doce textos más: cinco por nivel, entre relatos, chistes, cultura y perfiles. Siguen en borrador, sin revisión de la profesora."
         }
       },
       "di-la-palabra": {
@@ -1180,12 +1205,32 @@
     "searchPlaceholder": "Hanzi, pinyin o significado",
     "searchClear": "Borrar búsqueda",
     "selectStart": "Seleccionar palabras",
-    "selectHint": "Toca las palabras que quieras practicar.",
+    "selectHint": "Toca las palabras que quieras practicar o guardar en un mazo.",
     "selectVisible": "Elegir {n} más",
     "selectMax": "Ya tienes {max}: es lo que cabe en una práctica.",
     "selectedCount": "{n, plural, =0 {Ninguna elegida} one {# elegida} other {# elegidas}}",
     "selectCancel": "Cancelar",
     "practiceNow": "Practicar ahora",
+    "practiceShort": "Practicar",
+    "deckSave": "Guardar",
+    "deckSaveTitle": "Guardar {n, plural, one {# palabra} other {# palabras}}",
+    "deckSavedTitle": "Guardado en «{name}»",
+    "deckSavedText": "{n, plural, one {Se sumó # palabra.} other {Se sumaron # palabras.}}",
+    "deckSavedNone": "Ya estaban todas en el mazo.",
+    "deckPractice": "Practicar este mazo",
+    "deckKeepPicking": "Seguir eligiendo",
+    "deckNewLabel": "Nuevo mazo",
+    "deckNewPlaceholder": "Por ejemplo: Comida",
+    "deckCreate": "Crear",
+    "deckAddLabel": "O súmalas a un mazo",
+    "deckFull": "Lleno",
+    "deckWords": "{n, plural, one {# palabra} other {# palabras}}",
+    "deckErrorFull": "No caben: un mazo tiene hasta 60 palabras.",
+    "deckErrorDecks": "Ya tienes 30 mazos, el máximo. Borra uno en Aprende para crear otro.",
+    "deckErrorName": "Ponle un nombre de hasta 40 letras.",
+    "deckErrorFailed": "No se pudo guardar. Intenta de nuevo.",
+    "deckMissingTitle": "Ese mazo ya no está",
+    "deckMissingText": "Se borró o está vacío. Tus mazos están en Aprende.",
     "trackerEyebrow": "Rastreador HSK",
     "trackerProgressOf": "de {total} palabras",
     "trackerMapTitle": "Mapa de palabras",
@@ -1370,7 +1415,15 @@
     "exerciseSentences": "Frases",
     "exerciseSentencesHint": "Oye una frase entera y elige qué significa",
     "exerciseType": "Teclear",
-    "exerciseTypeHint": "Recuerda la palabra y escríbela en pinyin, como en el teléfono"
+    "exerciseCorrect": "Corregir mi chino",
+    "exerciseTypeHint": "Recuerda la palabra y escríbela en pinyin, como en el teléfono",
+    "mistakesTitle": "Mis errores",
+    "mistakesCta": "Practicar mis errores ({n})",
+    "mistakesAll": "Practicar todo junto",
+    "mistakesEmptyTitle": "No hay errores que practicar",
+    "mistakesEmptyText": "Cuando falles algo en Practicar, aquí saldrá con el ejercicio que lo trabaja.",
+    "mistakesErrorTitle": "No se pudieron leer tus respuestas",
+    "mistakesErrorText": "Prueba de nuevo en un momento."
   },
   "Learn": {
     "exploreCollections": "Explorar colecciones",
@@ -1428,6 +1481,19 @@
     "favTitle": "Mis favoritas",
     "favCount": "{n, plural, one {# palabra guardada} other {# palabras guardadas}}",
     "favEmptyCta": "Ver colecciones",
+    "decksTitle": "Mis mazos",
+    "decksEmpty": "Elige palabras en el rastreador HSK y guárdalas como mazo.",
+    "deckCount": "{n, plural, one {# palabra} other {# palabras}}",
+    "deckEdit": "Editar {name}",
+    "deckEditTitle": "Editar mazo",
+    "deckNameLabel": "Nombre",
+    "deckRename": "Guardar nombre",
+    "deckRenameFailed": "No se pudo cambiar el nombre.",
+    "deckDelete": "Borrar mazo",
+    "deckDeleteTitle": "¿Borrar «{name}»?",
+    "deckDeleteText": "Se borra la lista; tu avance con esas palabras se queda.",
+    "deckDeleteFailed": "No se pudo borrar. Intenta de nuevo.",
+    "deckCancel": "Cancelar",
     "favEmpty": "Guarda palabras con el corazón mientras estudias.",
     "savedSentencesTitle": "Mis frases guardadas",
     "savedSentencesCount": "{n, plural, one {# frase guardada} other {# frases guardadas}}",
@@ -1850,8 +1916,8 @@
       "text": "Si entras a una clase con un apodo, se guardan el apodo y lo que escribes, para que la docente lo vea en vivo. Los votos sobre cuánto entendiste una palabra son anónimos para la docente."
     },
     "ai": {
-      "title": "Inteligencia artificial en Gramática",
-      "text": "En Gramática (en Practicar y en el laboratorio), cuando tu frase no está entre las respuestas previstas, se manda a DeepSeek para que diga si es correcta. Solo van la consigna y tu frase, desde el servidor, sin tu nombre, tu correo ni ningún identificador. DeepSeek es una empresa con sede en China y procesa los datos allí; su política dice que puede usar lo que recibe para mejorar sus modelos y no da un plazo de borrado. Por eso, no escribas datos personales en tus frases. La frase y la respuesta se guardan en Renshi, para no volver a preguntar lo mismo y para que el equipo las revise, y se cuenta cuántas consultas haces al día para poner un techo contra abusos. Las respuestas las genera una IA y pueden equivocarse."
+      "title": "Inteligencia artificial en Gramática y Corregir mi chino",
+      "text": "En Gramática (en Practicar y en el laboratorio), cuando tu frase no está entre las respuestas previstas, se manda a DeepSeek para que diga si es correcta. Solo van la consigna y tu frase, desde el servidor, sin tu nombre, tu correo ni ningún identificador. DeepSeek es una empresa con sede en China y procesa los datos allí; su política dice que puede usar lo que recibe para mejorar sus modelos y no da un plazo de borrado. Por eso, no escribas datos personales en tus frases. La frase y la respuesta se guardan en Renshi, para no volver a preguntar lo mismo y para que el equipo las revise, y se cuenta cuántas consultas haces al día para poner un techo contra abusos. Las respuestas las genera una IA y pueden equivocarse. En «Corregir mi chino» (laboratorio) se mandan a DeepSeek, de la misma forma, tu frase, las dos palabras pedidas y lo que quisiste decir, si lo escribes. Ahí Renshi no guarda la frase: solo las palabras, si acertaste y el tipo de error. Si reportas una corrección, la frase sí se envía al equipo."
     },
     "voice": {
       "title": "Tu voz",

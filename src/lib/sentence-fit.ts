@@ -5,7 +5,7 @@ import { segment } from "./order.ts";
 // aprendiendo. Antes salía siempre la primera, sin mirar el resto de la tanda. Lógica pura.
 
 /** Palabras que salen en casi cualquier frase: compartirlas no conecta nada. */
-const COMMON = new Set("的 了 吗 吧 呢 啊 也 就 才 都 很 太 真 着 过 得 地 个 这 那 我 你 您 他 她 它 我们 你们 他们 她们 在 是 会 要 想 能 可以 有 和 跟 把 被 给 一 不 没 去 来 说 看 人 好".split(" "));
+export const COMMON_WORDS = new Set("的 了 吗 吧 呢 啊 也 就 才 都 很 太 真 着 过 得 地 个 这 那 我 你 您 他 她 它 我们 你们 他们 她们 在 是 会 要 想 能 可以 有 和 跟 把 被 给 一 不 没 去 来 说 看 人 好".split(" "));
 const MAX_WORD = 4;
 const isHan = (c: string) => /\p{Script=Han}/u.test(c);
 
@@ -43,8 +43,8 @@ function wordsOf({ zh, pinyin }: Pick<Sentence, "zh" | "pinyin">, known: Readonl
  */
 export function sentenceFit(sentence: Pick<Sentence, "zh" | "pinyin">, own: string, batch: ReadonlySet<string>, seen: ReadonlySet<string>): number {
   const words = [...new Set(wordsOf(sentence, new Set([...batch, ...seen, own])))].filter((w) => w !== own);
-  const linked = words.filter((w) => batch.has(w) && !COMMON.has(w)).length;
-  const reused = words.some((w) => seen.has(w) && !batch.has(w) && !COMMON.has(w));
+  const linked = words.filter((w) => batch.has(w) && !COMMON_WORDS.has(w)).length;
+  const reused = words.some((w) => seen.has(w) && !batch.has(w) && !COMMON_WORDS.has(w));
   const unknown = words.filter((w) => !batch.has(w) && !seen.has(w)).length;
   return 2 * Math.min(linked, 2) + Number(reused) - unknown;
 }

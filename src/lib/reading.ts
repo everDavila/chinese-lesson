@@ -31,6 +31,8 @@ export type Reading = {
   status: string;
   title: string;
   titleEs: string;
+  /** Relato, Chiste, Cultura o Perfil. */
+  kind: string;
   lines: ReadingLine[];
   questions: ReadingQuestion[];
 };
@@ -90,7 +92,7 @@ export const phraseText = (p: Phrase) => (typeof p === "string" ? p : lineText(p
 export const phraseEs = (p: Phrase) => (typeof p === "string" ? undefined : p.es);
 
 /** Sueltos, estos suenan distinto que en la frase (只 zhǐ / zhī, 一 yī / yí, 着 zhe / zháo): mejor callar que contradecir el pinyin. */
-const AMBIGUOUS_ALONE = /^[一不了着的地得只还都行上]$/;
+const AMBIGUOUS_ALONE = /^[一不了着的地得只还都行上长过]$/;
 export const soundsAlone = (zh: string) => !AMBIGUOUS_ALONE.test(zh);
 
 export type Help = { words: number; translated: number; pinyin: boolean; heard: number };

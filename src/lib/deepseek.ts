@@ -1,7 +1,7 @@
 import "server-only";
 
 // Cliente mínimo de DeepSeek (API compatible con OpenAI). Solo corre en el servidor: la clave
-// DEEPSEEK_API_KEY nunca va al navegador. Respuesta en JSON, sin razonamiento y temperatura 0:
+// DEEPSEEK_API_KEY nunca va al navegador. Respuesta en JSON, temperatura 0 y sin razonamiento salvo que se pida (`thinking`):
 // para corregir importa más la constancia que la creatividad (ver BRIEF-GRAMATICA-IA.md).
 
 export const DEEPSEEK_MODEL = "deepseek-flash";
@@ -10,7 +10,7 @@ type Message = { role: "system" | "user"; content: string };
 export type DeepseekReply = { content: string; promptTokens: number; completionTokens: number };
 
 /** Una llamada con tiempo límite. Devuelve null ante cualquier fallo (red, tiempo, clave, saldo, forma). */
-export async function deepseekJson(messages: Message[], { maxTokens = 400, timeoutMs = 4000 } = {}): Promise<DeepseekReply | null> {
+export async function deepseekJson(messages: Message[], { maxTokens = 400, timeoutMs = 4000, thinking = false } = {}): Promise<DeepseekReply | null> {
   const key = process.env.DEEPSEEK_API_KEY;
   if (!key) return null;
   try {
@@ -22,7 +22,7 @@ export async function deepseekJson(messages: Message[], { maxTokens = 400, timeo
         messages,
         max_tokens: maxTokens,
         temperature: 0,
-        thinking: { type: "disabled" },
+        thinking: { type: thinking ? "enabled" : "disabled" },
         response_format: { type: "json_object" },
       }),
       signal: AbortSignal.timeout(timeoutMs),

@@ -15,6 +15,7 @@ import { ANSWER_TONE } from "./practice/answer-tone";
 import { itemsById, PracticeResults, REINFORCE_TITLE } from "./practice/practice-results";
 import { PracticeBody, PracticeEmpty, PracticeFrame, PracticeHeader, PracticeActionBar } from "./practice/practice-shell";
 import { usePracticeSession } from "./practice/use-practice-session";
+import type { MixedStep } from "./practice/mixed-step";
 import { AutoAudioToggle, VoiceRateButton, useAutoMuted } from "./practice/audio-controls";
 
 // Ejercicio «Tonos»: se oye la palabra (con su significado como pista) y se
@@ -28,7 +29,7 @@ import { AutoAudioToggle, VoiceRateButton, useAutoMuted } from "./practice/audio
 const NAME: Record<Tone, string> = { 1: "primero, plano", 2: "segundo, sube", 3: "tercero, baja y sube", 4: "cuarto, baja", 5: "neutro" };
 const identity = (item: ToneItem) => item;
 
-export function TonePractice({ lesson, signedIn = false }: { lesson: Lesson; signedIn?: boolean }) {
+export function TonePractice({ lesson, signedIn = false, step }: { lesson: Lesson; signedIn?: boolean; step?: MixedStep }) {
   const items = useMemo<ToneItem[]>(
     () =>
       lesson.items.flatMap((it, i) => {
@@ -38,7 +39,7 @@ export function TonePractice({ lesson, signedIn = false }: { lesson: Lesson; sig
       }),
     [lesson],
   );
-  const session = usePracticeSession({ initial: items, card: identity, signedIn, exercise: "tonos", record: "time" });
+  const session = usePracticeSession({ initial: items, card: identity, signedIn, exercise: "tonos", record: "time", step });
   // Lo marcado de la palabra en curso y lo ya contestado de cada posición (para volver atrás).
   const [given, setGiven] = useState<(Tone | null)[]>([]);
   const [done, setDone] = useState<Readonly<Record<number, (Tone | null)[]>>>({});
@@ -111,7 +112,7 @@ export function TonePractice({ lesson, signedIn = false }: { lesson: Lesson; sig
 
   return (
     <PracticeFrame>
-      <PracticeHeader title={session.reinforcing ? REINFORCE_TITLE : lesson.title} index={index} count={session.count}>
+      <PracticeHeader title={session.reinforcing ? REINFORCE_TITLE : lesson.title} index={session.shown.index} count={session.shown.count}>
         <Button variant="outline" size="icon" aria-label="Escuchar la palabra" onClick={() => speakChinese(item.hanzi)}>
           <Volume2 />
         </Button>

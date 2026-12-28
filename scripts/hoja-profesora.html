@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>__TITULO__</title>
+<meta name="claude:search" content="Hoja de revisión de frases en chino para el celular. Cada frase trae pinyin y español, y se marca si suena natural, rara o mal, con espacio para escribir una versión mejor. Al final arma un texto para copiar y enviar. Es como un formulario corto de corrección.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Noto+Serif+SC:wght@500;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f5f1e8,#101416);--card:light-dark(#fffcf5,#191f23);--ink:light-dark(#23201c,#ece7dc);--soft:light-dark(#6a6157,#a8a297);--line:light-dark(#ddd4c5,#313a40);--seal:light-dark(#a7352b,#d6ac69);--on:light-dark(#fffcf5,#101416);--ok:light-dark(#3f7a2c,#93c47d);--mid:light-dark(#8a5a00,#e0b45c);--bad:light-dark(#a7352b,#ef8a7d)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+[lang|=zh]{font-family:"Noto Serif SC","Songti SC","Noto Serif CJK SC",serif}
+header,main{max-width:680px;margin:auto;padding:0 16px}
+header{padding-top:28px;padding-bottom:20px}
+h1{margin:0 0 10px;font:700 34px/1.1 "Noto Serif SC",serif;text-wrap:balance}
+header p{margin:0 0 8px}.soft{color:var(--soft)}
+ol{list-style:none;margin:0;padding:0;display:grid;gap:14px}
+li{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 16px 16px;scroll-margin:16px}
+.top{display:flex;justify-content:space-between;gap:12px;font-size:14px;color:var(--soft)}
+h2{margin:8px 0 2px;font-size:27px;line-height:1.4;font-weight:500}
+li p{margin:0}.es{margin-top:4px}
+fieldset{border:0;margin:14px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+legend{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+label.pick{position:relative;display:grid;place-content:center;text-align:center;min-height:60px;padding:6px 4px;border:2px solid var(--line);border-radius:12px;font-weight:500;font-size:15px;line-height:1.25;cursor:pointer}
+.pick span{display:block;font-size:14px;color:var(--soft);font-weight:400}
+.pick input{position:absolute;inset:0;opacity:0;margin:0;width:100%;height:100%;cursor:pointer}
+.pick:has(:checked){border-color:var(--c);background:color-mix(in srgb,var(--c) 16%,transparent)}
+.pick:has(:checked)::after{content:"✓";position:absolute;top:2px;right:7px;color:var(--c);font-weight:600}
+.pick:has(:focus-visible),button:focus-visible,summary:focus-visible,textarea:focus-visible{outline:3px solid var(--seal);outline-offset:2px}
+.more{margin-top:12px;display:grid;gap:6px}.more[hidden]{display:none}
+.more label{font-size:15px;font-weight:500}
+textarea{width:100%;min-height:52px;font:18px/1.5 Inter,"Noto Serif SC",sans-serif;color:inherit;background:var(--bg);border:1px solid var(--soft);border-radius:10px;padding:10px 12px;resize:vertical}
+details{margin-top:10px;font-size:15px}summary{cursor:pointer;color:var(--soft);min-height:44px;display:flex;align-items:center;gap:6px}
+summary::before{content:"+";font-size:19px;width:12px}[open]>summary::before{content:"–"}
+details p{padding-bottom:4px}
+#end{margin:22px auto 28px}
+#end h2{font:700 24px/1.2 "Noto Serif SC",serif;margin:0 0 6px}
+#end textarea{font-size:16px;min-height:170px;margin-top:10px;background:var(--card)}
+.bar{position:sticky;bottom:0;background:var(--bg);border-top:1px solid var(--line)}
+.bar div{max-width:680px;margin:auto;padding:10px 16px calc(10px + env(safe-area-inset-bottom,0px));display:flex;align-items:center;gap:14px}
+.bar p{flex:1;margin:0;font-variant-numeric:tabular-nums;line-height:1.3}
+button{min-height:48px;padding:0 20px;border:0;border-radius:12px;background:var(--seal);color:var(--on);font:600 16px Inter,sans-serif;cursor:pointer}
+</style>
+</head>
+<body>
+<header>
+  <h1>__TITULO__</h1>
+  <p>Son para una app con la que se practica chino. Las escribió una inteligencia artificial y nadie que sepa bien chino las ha revisado.</p>
+  <p>Marca lo primero que sientas al leer cada una. Si algo no suena bien, escribe cómo lo dirías tú. Puedes saltarte las que quieras.</p>
+  <p class="soft" lang="zh-Hans">请凭第一感觉判断：这句话自然吗？可以跳过任何一句。</p>
+</header>
+<main>
+  <ol id="list"></ol>
+  <section id="end">
+    <h2>Para terminar</h2>
+    <p>La página no envía nada. Toca «Copiar respuestas» y pega el texto en el chat por donde te llegó este enlace.</p>
+    <textarea id="result" readonly aria-label="Tus respuestas"></textarea>
+  </section>
+</main>
+<div class="bar"><div><p id="count" role="status"></p><button id="copy" type="button">Copiar respuestas</button></div></div>
+<script>
+{
+const items = __FRASES__;
+const PICKS = [["ok", "Natural", "自然", "--ok"], ["raro", "Suena raro", "不太自然", "--mid"], ["mal", "Está mal", "有错", "--bad"]];
+const SAY = { ok: "NATURAL", raro: "SUENA RARO", mal: "ESTÁ MAL" };
+const KEY = "renshi-revision-1";
+const $ = (id) => document.getElementById(id);
+const esc = (s) => s.replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
+let state = {};
+try { state = JSON.parse(localStorage.getItem(KEY)) || {}; } catch {}
+
+$("list").innerHTML = items.map((x, i) => `<li>
+  <div class="top"><span>${i + 1} de ${items.length}</span><span>${esc(x.uso)}</span></div>
+  <h2 lang="zh-Hans">${esc(x.zh)}</h2>
+  <p class="soft">${esc(x.py)}</p>
+  <p class="es">${esc(x.es)}</p>
+  <fieldset><legend>¿Cómo suena la frase ${i + 1}?</legend>${PICKS.map(([v, es, zh, c]) => `<label class="pick" style="--c:var(${c})"><input type="radio" name="p${i}" id="p${i}-${v}" value="${v}">${es}<span lang="zh-Hans">${zh}</span></label>`).join("")}</fieldset>
+  <div class="more" id="m${i}" hidden><label for="t${i}">¿Cómo lo dirías tú? <span lang="zh-Hans">您会怎么说？</span></label><textarea id="t${i}" rows="1"></textarea></div>
+  <details id="d${i}"><summary>Ver la duda que tenemos</summary><p>${esc(x.duda)}</p></details>
+</li>`).join("");
+
+const answered = () => items.filter((x) => state[x.id]?.pick).length;
+const report = () => {
+  const lines = items.flatMap((x, i) => {
+    const a = state[x.id];
+    if (!a?.pick) return [];
+    const note = a.pick !== "ok" && a.text?.trim() ? `\n   → ${a.text.trim().replace(/\s*\n\s*/g, " / ")}` : "";
+    return [`${i + 1}. ${SAY[a.pick]} · ${x.zh}${note}\n   [${x.id}]`];
+  });
+  return lines.length ? `Revisión 1 · ${lines.length} de ${items.length}\n\n${lines.join("\n")}` : "Todavía no has marcado ninguna frase.";
+};
+const paint = () => {
+  items.forEach((x, i) => {
+    const a = state[x.id] || {};
+    if (a.pick) $(`p${i}-${a.pick}`).checked = true;
+    $(`m${i}`).hidden = !a.pick || a.pick === "ok";
+    if ($(`t${i}`).value !== (a.text || "")) $(`t${i}`).value = a.text || "";
+  });
+  $("count").textContent = `${answered()} de ${items.length} marcadas`;
+  $("result").value = report();
+};
+const save = () => {
+  try { localStorage.setItem(KEY, JSON.stringify(state)); } catch {}
+  window.claude?.hot?.snapshot(() => state);
+  paint();
+};
+items.forEach((x, i) => {
+  for (const [v] of PICKS) $(`p${i}-${v}`).addEventListener("change", () => { state[x.id] = { ...state[x.id], pick: v }; save(); });
+  $(`t${i}`).addEventListener("input", (e) => { state[x.id] = { ...state[x.id], text: e.target.value }; save(); });
+});
+$("copy").addEventListener("click", async () => {
+  if (!answered()) { $("count").textContent = "Marca al menos una frase."; return; }
+  try {
+    await navigator.clipboard.writeText(report());
+    $("count").textContent = "Copiado. Pégalo en el chat.";
+  } catch {
+    $("result").scrollIntoView({ block: "center" });
+    $("result").focus();
+    $("result").select();
+    $("count").textContent = "Copia el texto marcado.";
+  }
+});
+const start = (data) => { if (data && Object.keys(data).length) state = data; paint(); };
+if (window.claude?.hot?.ready) window.claude.hot.ready(start); else start(window.claude?.hot?.data);
+paint();
+}
+</script>
+</body>
+</html>

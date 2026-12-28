@@ -2,17 +2,18 @@
 
 import { useEffect, useRef, useState } from "react";
 import { Check, Eye, EyeOff, Square, Volume2, X } from "lucide-react";
-import { Button, buttonVariants } from "@/components/ui/button";
-import { Link } from "@/i18n/navigation";
-import { addLookup, countRight, evidenceIn, helpSummary, lineText, phraseEs, phraseText, soundsAlone, unbreakable, wordAt, type Help, type LookedUp, type Phrase, type Reading, type ReadingLine } from "@/lib/reading";
-import { speakChinese, stopChinese } from "@/lib/speech";
+import { Button } from "@/components/ui/button";
+import { addLookup, countRight, evidenceIn, helpSummary, lineText, phraseEs, phraseText, soundsAlone, wordAt, type Help, type LookedUp, type Phrase, type Reading, type ReadingLine } from "@/lib/reading";
+import { speakChinese } from "@/lib/speech";
 import { cn } from "@/lib/utils";
 import { FeedbackPanel } from "./feedback-panel";
 import { AnswerMark, AnswerNote, AnswerOption, answerState } from "./practice/answer-option";
 import { ANSWER_TONE } from "./practice/answer-tone";
 import { VoiceRateButton } from "./practice/audio-controls";
+import { Mixed, NO_MARK, Words } from "./practice/chinese-words";
 import { ResultsLayout } from "./practice/practice-results";
 import { nextLabel, PracticeActionBar, PracticeBody, PracticeFrame, PracticeHeader } from "./practice/practice-shell";
+import { useLineAudio } from "./practice/use-line-audio";
 import { ToneText } from "./tone-text";
 
 // «Lee un texto corto» (BRIEF-LEE-TEXTOS.md): primero el texto solo, sin pinyin ni traducción; luego las preguntas,
@@ -20,14 +21,6 @@ import { ToneText } from "./tone-text";
 // sobre todas las palabras, también en la pregunta en chino (apagado en cada texto: si queda prendido se lee el pinyin), y cada oración se puede oír.
 // Todo eso cuenta como ayuda y se dice al final. Al corregir se resalta el trozo que respondía (solo eso, no la oración), y al
 // terminar se abre todo, con el texto entero en audio.
-
-const HANZI = /(\p{Script=Han}+)/u;
-/** Español con hanzi dentro, cada parte en su letra. */
-function Mixed({ text }: { text: string }) {
-  return text.split(HANZI).map((part, i) => (i % 2 ? <span key={i} lang="zh-Hans" className="font-hanzi text-[1.1em]">{part}</span> : part));
-}
-
-const NO_MARK: ReadonlySet<number> = new Set();
 
 /** Una pregunta u opción en una línea; en chino, con su traducción detrás. */
 function Bilingual({ phrase }: { phrase: Phrase }) {
@@ -37,36 +30,15 @@ function Bilingual({ phrase }: { phrase: Phrase }) {
 /** La palabra tocada: en qué oración (del texto o la pregunta) y su posición en ella. */
 type Spot = { line: ReadingLine; piece: number };
 
-/** Lo que suena: una oración o varias seguidas. `playing` es la que se oye ahora. */
-function useLineAudio(lines: readonly ReadingLine[]) {
-  const [playing, setPlaying] = useState<number | null>(null);
-  // Cada orden nueva invalida la anterior: al cortarse un audio también llega su aviso de fin.
-  const turn = useRef(0);
-  const stop = () => {
-    turn.current += 1;
-    stopChinese();
-    setPlaying(null);
-  };
-  const play = (from: number, to = from) => {
-    const mine = ++turn.current;
-    const say = (i: number) => {
-      setPlaying(i);
-      speakChinese(lineText(lines[i]), undefined, () => {
-        if (turn.current !== mine) return;
-        if (i < to) say(i + 1);
-        else setPlaying(null);
-      });
-    };
-    say(from);
-  };
-  useEffect(() => () => {
-    turn.current += 1;
-    stopChinese();
-  }, []);
-  return { playing, play, stop };
-}
+type Around = {
+  /** Vuelve a la lista de textos. */
+  onExit: () => void;
+  /** El botón que abre el texto que sigue, y su ficha; sin ellos, no queda otro por leer. */
+  next?: React.ReactNode;
+  suggestion?: React.ReactNode;
+};
 
-export function ReadingGame({ text, next }: { text: Reading; next?: { href: string; label: string } }) {
+export function ReadingGame({ text, onFinish, ...around }: { text: Reading; onFinish?: (right: number) => void } & Around) {
   // 0 es leer; de 1 en adelante, las preguntas.
   const [step, setStep] = useState(0);
   const [spot, setSpot] = useState<Spot | null>(null);
@@ -123,6 +95,7 @@ export function ReadingGame({ text, next }: { text: Reading; next?: { href: stri
   };
   const go = (to: number) => {
     stop();
+    if (to > count) onFinish?.(countRight(text.questions, answers));
     setStep(to);
     setSpot(null);
   };
@@ -137,7 +110,7 @@ export function ReadingGame({ text, next }: { text: Reading; next?: { href: stri
     window.scrollTo({ top: 0 });
   };
 
-  if (step > count) return <ReadingResults text={text} answers={answers} looked={looked} help={{ words: looked.length, translated: translated.size, pinyin: pinyinUsed, heard: heard.size }} next={next} onRestart={restart} />;
+  if (step > count) return <ReadingResults text={text} answers={answers} looked={looked} help={{ words: looked.length, translated: translated.size, pinyin: pinyinUsed, heard: heard.size }} onRestart={restart} {...around} />;
 
   const lines = text.lines.map((l, i) => <Line key={i} line={l} small={step > 0} pinyin={pinyin} playing={playing === i} onListen={() => listen(i)} marked={checked ? evidenceIn(question, text.lines, i) : NO_MARK} selected={spot?.line === l ? spot.piece : null} onTouch={(piece) => touch(l, piece)} />);
   const hint = (
@@ -159,7 +132,7 @@ export function ReadingGame({ text, next }: { text: Reading; next?: { href: stri
       <span className="[&>button]:min-h-9"><VoiceRateButton /></span>
     </div>
   );
-  const header = <PracticeHeader title={`HSK ${text.level} · ${step === 0 ? "Lectura" : "Preguntas"}`} index={step} count={count + 1} />;
+  const header = <PracticeHeader title={`HSK ${text.level} · ${step === 0 ? "Lectura" : "Preguntas"}`} index={step} count={count + 1} onExit={around.onExit} />;
 
   if (step === 0) {
     return (
@@ -233,39 +206,6 @@ export function ReadingGame({ text, next }: { text: Reading; next?: { href: stri
   );
 }
 
-/** Las palabras de una oración, con su pinyin encima si está prendido. Sin `onTouch` (una opción) no se tocan. */
-function Words({ line, pinyin, marked = NO_MARK, selected = null, onTouch }: { line: ReadingLine; pinyin: boolean; marked?: ReadonlySet<number>; selected?: number | null; onTouch?: (piece: number) => void }) {
-  return unbreakable(line).map((group) => (
-    <span key={group[0]} className={cn("whitespace-nowrap", pinyin ? "inline-flex items-end align-bottom" : "inline-block")}>
-      {group.map((i) => {
-        // Verde, como la opción correcta: el rojizo es de la palabra tocada.
-        const mark = marked.has(i) && "rounded-none bg-rating-3/25";
-        if (!line.glosses[i]) return <span key={i} data-sign data-mark={marked.has(i) || undefined} className={cn("inline-block py-0.5", pinyin && "leading-tight", mark)}>{line.pieces[i]}</span>;
-        const word = (
-          <>
-            {pinyin && <ToneText pinyin={line.pinyin[i]} colored className="font-sans text-xs leading-tight" />}
-            <span className={cn(pinyin && "leading-tight")}>{line.pieces[i]}</span>
-          </>
-        );
-        const stack = pinyin && "flex flex-col items-center px-0.5";
-        if (!onTouch) return <span key={i} className={cn(stack)}>{word}</span>;
-        return (
-          <button
-            key={i}
-            type="button"
-            data-mark={marked.has(i) || undefined}
-            aria-pressed={selected === i}
-            onClick={() => onTouch(i)}
-            className={cn("cursor-pointer rounded-sm py-0.5 focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none", stack, mark || "transition-colors hover:bg-muted", selected === i && "bg-primary/20")}
-          >
-            {word}
-          </button>
-        );
-      })}
-    </span>
-  ));
-}
-
 /** Una oración: cada palabra se toca; los signos, no. A la derecha, su audio. `marked`: el trozo que responde. */
 function Line({ line, small, pinyin, playing, marked, selected, onTouch, onListen }: { line: ReadingLine; small: boolean; pinyin: boolean; playing: boolean; marked: ReadonlySet<number>; selected: number | null; onTouch: (piece: number) => void; onListen: () => void }) {
   return (
@@ -281,7 +221,7 @@ function Line({ line, small, pinyin, playing, marked, selected, onTouch, onListe
   );
 }
 
-function ReadingResults({ text, answers, looked, help, next, onRestart }: { text: Reading; answers: readonly number[]; looked: readonly LookedUp[]; help: Help; next?: { href: string; label: string }; onRestart: () => void }) {
+function ReadingResults({ text, answers, looked, help, next, suggestion, onExit, onRestart }: { text: Reading; answers: readonly number[]; looked: readonly LookedUp[]; help: Help; onRestart: () => void } & Around) {
   const right = countRight(text.questions, answers);
   const { playing, play, stop } = useLineAudio(text.lines);
   const current = useRef<HTMLDivElement>(null);
@@ -296,11 +236,12 @@ function ReadingResults({ text, answers, looked, help, next, onRestart }: { text
       detail={helpSummary(help)}
       bar={
         <>
-          {next && <Link href={next.href} className={cn(buttonVariants({ size: "lg" }))}>{next.label}</Link>}
-          <Button size="lg" variant={next ? "outline" : "default"} onClick={onRestart}>Leerlo otra vez</Button>
+          {next}
+          <Button size="lg" variant={next ? "outline" : "default"} onClick={onExit}>Todos los textos</Button>
         </>
       }
     >
+      {suggestion}
       <section className="flex flex-col">
         <h2 className="border-b border-border pb-2 font-medium">Preguntas</h2>
         <ul>
@@ -352,6 +293,7 @@ function ReadingResults({ text, answers, looked, help, next, onRestart }: { text
             <p className="text-sm">{l.es}</p>
           </div>
         ))}
+        <Button size="lg" variant="outline" className="self-start" onClick={onRestart}>Leerlo otra vez</Button>
         {text.status === "draft" && <p className="text-xs text-muted-foreground">Borrador: falta que lo revise una persona que sepa bien chino.</p>}
       </section>
     </ResultsLayout>

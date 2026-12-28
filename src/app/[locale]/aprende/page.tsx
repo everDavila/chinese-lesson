@@ -7,6 +7,7 @@ import { StudentLearn, settle, type ChapterLink } from "@/components/aprende/stu
 import { Link } from "@/i18n/navigation";
 import { listChapters, type Dimension } from "@/lib/aprende";
 import { getProfile } from "@/lib/content";
+import { getDecks } from "@/lib/student-decks";
 import { getBookmarkIds, getLevelProgress, getSentenceBookmarkIds } from "@/lib/student-progress";
 import { listThemesWithProgress } from "@/lib/student-practice";
 
@@ -45,7 +46,7 @@ async function Index({ params }: { params: PageProps<"/[locale]/aprende">["param
         <StudentLearn
           themes={settle(listThemesWithProgress())}
           levels={settle(getLevelProgress("recognize"))}
-          saved={settle(Promise.all([getBookmarkIds(), getSentenceBookmarkIds()]).then(([w, s]) => ({ words: w.length, sentences: s.length })))}
+          saved={settle(Promise.all([getBookmarkIds(), getSentenceBookmarkIds(), getDecks()]).then(([w, s, d]) => ({ words: w.length, sentences: s.length, decks: d.map((x) => ({ id: x.id, name: x.name, count: x.senseIds.length })) })))}
           chapters={chapterLinks}
         />
       </AprendeFrame>

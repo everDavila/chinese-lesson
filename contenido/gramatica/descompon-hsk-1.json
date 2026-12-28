@@ -1,4 +1,18 @@
 {
+  "recuerda": [
+    {"punto":"hen-adjetivo","status":"draft","frase":"hen-adjetivo-elige-1"},
+    {"punto":"le-completado","status":"draft","frase":"le-completado-elige-2","mal":["我","在","书店","了","买","一","本","书"]},
+    {"punto":"zai-lugar","status":"draft","frase":"zai-lugar-elige-4"},
+    {"punto":"xiang-yao","status":"draft","frase":"xiang-yao-elige-1","nota":"Para pedir una cosa va 要. 想 necesita un verbo detrás."},
+    {"punto":"dou","status":"draft","frase":"dou-elige-1","nota":"都 necesita a varios, y 他 es uno solo."},
+    {"punto":"mei","status":"draft","frase":"mei-elige-1","nota":"Lo que no pasó se niega con 没, no con 不."},
+    {"punto":"liangci","status":"draft","frase":"liangci-elige-4","mal":["外边","有","一","狗"],"nota":"Entre el número y la cosa siempre va una medida."},
+    {"punto":"ma","status":"draft","frase":"ma-elige-2","mal":["你","家","有","几","口","人","吗"],"nota":"几, 什么 o 谁 ya preguntan: con ellos 吗 sobra."},
+    {"punto":"v-bu-v","status":"draft","frase":"v-bu-v-elige-1","mal":["这些","字","对","不","对","吗"],"nota":"对不对 ya es la pregunta: 吗 sobra."},
+    {"punto":"ba-sugerencia","status":"draft","frase":"ba-sugerencia-elige-1","mal":["吧","我们","唱","歌"],"nota":"吧 cierra la frase, nunca la abre."},
+    {"punto":"liandong","status":"draft","frase":"liandong-elige-1","mal":["我们","下班","去","吃","晚饭","外边"],"nota":"Primero adónde vas, luego para qué."},
+    {"punto":"qing-buyao","status":"draft","frase":"qing-buyao-elige-1","mal":["对不起","，","再","说","一下","请"],"nota":"«Por favor» puede ir al final; 请 va delante de la acción."}
+  ],
   "frases": [
     {
       "id": "xiang-yao-ordena-1",
@@ -9,6 +23,7 @@
         {"zh":"谢谢","significa":"agradecer","etiqueta":"Acción","clase":"verbo","aqui":"Aquí es la acción de dar las gracias."},
         {"zh":"你","significa":"tú","etiqueta":"A quién","clase":"pronombre","aqui":"A quien le das las gracias."}
       ],
+      "bloques": [{"papel":"Quién","piezas":1},{"papel":"Quiere","piezas":1},{"papel":"Hacer qué","piezas":2}],
       "molde": "Quién + 想 + acción",
       "porque": "«Quiero darte» junta todo en una palabra. En chino va por separado: 想, luego 谢谢 («agradecer») y al final 你.",
       "ejemplos": ["xiang-yao-ordena-2","xiang-yao-al-reves-2"]
@@ -23,6 +38,7 @@
         {"zh":"看","significa":"ver, mirar","etiqueta":"Acción","clase":"verbo","aqui":"El verbo no cambia de forma."},
         {"zh":"电视","significa":"televisión","etiqueta":"Qué","clase":"sustantivo","aqui":"Lo que miran."}
       ],
+      "bloques": [{"papel":"Cuándo","piezas":1},{"papel":"Quién","piezas":1},{"papel":"Quiere","piezas":1},{"papel":"Hacer qué","piezas":2}],
       "molde": "Cuándo + quién + 想 + acción",
       "porque": "El momento va al inicio, sin «en la». Después el orden es como en español: quién, querer, acción.",
       "ejemplos": ["xiang-yao-al-reves-1"]
@@ -37,6 +53,7 @@
         {"zh":"一些","significa":"algo de, unos","etiqueta":"Cuánto","clase":"número","aqui":"Una cantidad sin precisar."},
         {"zh":"水果","significa":"fruta","etiqueta":"Qué","clase":"sustantivo","aqui":"Lo que compra."}
       ],
+      "bloques": [{"papel":"Quién","piezas":1},{"papel":"Quiere","piezas":1},{"papel":"Hacer qué","piezas":3}],
       "molde": "Quién + 要 + lo que quieres",
       "porque": "要 con una acción es «querer hacer» o «ir a hacer». Suena más decidido que 想, que es más bien «tener ganas».",
       "ejemplos": ["xiang-yao-elige-1","xiang-yao-elige-3"]
@@ -51,6 +68,7 @@
         {"zh":"吃","significa":"comer","etiqueta":"Acción","clase":"verbo","aqui":"El verbo no cambia de forma."},
         {"zh":"面条儿","significa":"fideos","etiqueta":"Qué","clase":"sustantivo","aqui":"Lo que comen. El 儿 final suena como «r»."}
       ],
+      "bloques": [{"papel":"Quién","piezas":2},{"papel":"Quiere","piezas":1},{"papel":"Hacer qué","piezas":2}],
       "molde": "Quién + 想 + acción + qué",
       "porque": "«¿Quién de ustedes?» va al revés: primero el grupo, 你们, y luego 谁. No lleva 吗 porque 谁 ya pregunta.",
       "ejemplos": ["xiang-yao-elige-2","xiang-yao-ordena-2"]
@@ -65,6 +83,7 @@
         {"zh":"杯","significa":"vaso, taza","etiqueta":"Medida","clase":"clasificador","aqui":"Aquí mide: «un vaso de»."},
         {"zh":"牛奶","significa":"leche","etiqueta":"Qué","clase":"sustantivo","aqui":"牛 (vaca) + 奶 (leche). Lo que pides."}
       ],
+      "bloques": [{"papel":"Quién","piezas":1},{"papel":"Quiere","piezas":1},{"papel":"Cuántos y qué","piezas":3}],
       "molde": "Quién + 要 + cantidad + medida + qué",
       "porque": "Es como «un vaso de leche», pero sin «de»: 一杯牛奶. Para pedir una cosa basta 要, sin otro verbo.",
       "ejemplos": ["xiang-yao-elige-3"]
@@ -78,6 +97,7 @@
         {"zh":"开","significa":"manejar","etiqueta":"Acción","clase":"verbo","aqui":"También es «abrir» o «encender»."},
         {"zh":"出租车","significa":"taxi","etiqueta":"Qué","clase":"sustantivo","aqui":"出租 (alquilar) + 车 (carro)."}
       ],
+      "bloques": [{"papel":"Quién","piezas":1},{"papel":"Quiere","piezas":1},{"papel":"Hacer qué","piezas":2}],
       "molde": "Quién + 想 + acción + qué",
       "porque": "开 es «manejar», pero también «abrir» o «encender». Lo que va detrás te dice cuál es: con 出租车, manejar.",
       "ejemplos": ["xiang-yao-ordena-4","xiang-yao-ordena-2"]
@@ -92,6 +112,7 @@
         {"zh":"本","significa":"(medida de libros)","etiqueta":"Medida","clase":"clasificador","aqui":"Para libros y cuadernos."},
         {"zh":"书","significa":"libro","etiqueta":"Qué","clase":"sustantivo","aqui":"Lo que quieres. Se cuenta con 本."}
       ],
+      "bloques": [{"papel":"Quién","piezas":1},{"papel":"Quiere","piezas":1},{"papel":"Cuántos y qué","piezas":3}],
       "molde": "Quién + 要 + cantidad + medida + qué",
       "porque": "«¿Cuántos?» no salta al inicio: 几 se queda donde iría el número. 我要三本书 → 你要几本书？ Por eso no lleva 吗.",
       "ejemplos": ["xiang-yao-elige-1"]
@@ -106,6 +127,7 @@
         {"zh":"妈妈","significa":"mamá","etiqueta":"A quién","clase":"sustantivo","aqui":"A quien llamas."},
         {"zh":"打电话","significa":"llamar por teléfono","etiqueta":"Acción","clase":"verbo","aqui":"打 (hacer) + 电话 (teléfono)."}
       ],
+      "bloques": [{"papel":"Quién","piezas":1},{"papel":"Quiere","piezas":1},{"papel":"A quién","piezas":2},{"papel":"Hacer qué","piezas":1}],
       "molde": "Quién + 想 + acción",
       "porque": "En español dices «llamar a mi mamá». En chino la persona va antes de la acción: 给妈妈 y después 打电话.",
       "ejemplos": ["xiang-yao-ordena-2","xiang-yao-elige-2"]
@@ -121,6 +143,7 @@
         {"zh":"做","significa":"hacer","etiqueta":"Acción","clase":"verbo","aqui":"La acción."},
         {"zh":"什么","significa":"qué","etiqueta":"Qué","clase":"pronombre interrogativo","aqui":"Ocupa el lugar de la respuesta, al final."}
       ],
+      "bloques": [{"papel":"Cuándo","piezas":2},{"papel":"Quién","piezas":1},{"papel":"Quiere","piezas":1},{"papel":"Hacer qué","piezas":2}],
       "molde": "Cuándo + quién + 想 + acción + qué",
       "porque": "En español «qué» salta al inicio: «¿Qué quieres hacer?». En chino 什么 se queda donde iría la respuesta: 做什么 → 做饭. Como ya pregunta, no lleva 吗.",
       "ejemplos": ["xiang-yao-ordena-2","xiang-yao-ordena-4"]
@@ -137,6 +160,7 @@
         {"zh":"个","significa":"(medida general)","etiqueta":"Medida","clase":"clasificador","aqui":"Entre el número y la cosa siempre va una medida."},
         {"zh":"问题","significa":"pregunta","etiqueta":"Qué","clase":"sustantivo","aqui":"También es «problema»."}
       ],
+      "bloques": [{"papel":"Quién","piezas":1},{"papel":"Quiere","piezas":2},{"papel":"Hacer qué","piezas":4}],
       "molde": "Quién + 想 + acción + qué",
       "porque": "«Otra pregunta» se arma con 还, «además», antes de 想. Lo demás es normal: 问一个问题, «hacer una pregunta».",
       "ejemplos": ["xiang-yao-ordena-4","xiang-yao-elige-2"]
@@ -150,6 +174,7 @@
         {"zh":"很","significa":"muy","etiqueta":"Cuánto","clase":"adverbio","aqui":"Une con cómo es. A veces pesa menos que «muy»."},
         {"zh":"好吃","significa":"rico","etiqueta":"Cómo es","clase":"adjetivo","aqui":"好 (bueno) + 吃 (comer)."}
       ],
+      "bloques": [{"papel":"De qué hablas","piezas":2},{"papel":"Cuánto","piezas":1},{"papel":"Cómo es","piezas":1}],
       "molde": "Qué + 很 + cómo es",
       "porque": "好吃 es «bueno de comer». 很 une las dos partes y muchas veces no pesa tanto como «muy». No va 是.",
       "ejemplos": ["hen-adjetivo-elige-1","hen-adjetivo-ordena-5"]
@@ -163,6 +188,7 @@
         {"zh":"有点儿","significa":"un poco","etiqueta":"Cuánto","clase":"adverbio","aqui":"Va antes de cómo es y suena a queja."},
         {"zh":"热","significa":"caliente, caluroso","etiqueta":"Cómo es","clase":"adjetivo","aqui":"Para el clima, un lugar o la comida."}
       ],
+      "bloques": [{"papel":"De qué hablas","piezas":2},{"papel":"Cuánto","piezas":1},{"papel":"Cómo es","piezas":1}],
       "molde": "Qué + 有点儿 + cómo es",
       "porque": "En español decimos «hace calor». En chino es el cuarto el que «está caluroso»: qué y cómo es, sin ningún verbo.",
       "ejemplos": ["hen-adjetivo-elige-2","hen-adjetivo-al-reves-2"]
@@ -177,6 +203,7 @@
         {"zh":"非常","significa":"muy","etiqueta":"Cuánto","clase":"adverbio","aqui":"Más fuerte que 很. Va antes de cómo es."},
         {"zh":"好看","significa":"bueno, entretenido","etiqueta":"Cómo es","clase":"adjetivo","aqui":"De un libro: que da gusto leerlo. De una persona: guapa."}
       ],
+      "bloques": [{"papel":"De qué hablas","piezas":3},{"papel":"Cuánto","piezas":1},{"papel":"Cómo es","piezas":1}],
       "molde": "Qué + 很 / 非常 + cómo es",
       "porque": "En español dices «el libro es muy bueno». En chino no va 是: 非常 se pone directo entre el libro y cómo es.",
       "ejemplos": ["hen-adjetivo-ordena-1","hen-adjetivo-elige-1"]
@@ -190,6 +217,7 @@
         {"zh":"很","significa":"muy","etiqueta":"Cuánto","clase":"adverbio","aqui":"Une con cómo es. A veces pesa menos que «muy»."},
         {"zh":"多","significa":"mucho","etiqueta":"Cómo es","clase":"adjetivo","aqui":"Va detrás de lo que cuentas."}
       ],
+      "bloques": [{"papel":"Cuándo","piezas":1},{"papel":"De qué hablas","piezas":1},{"papel":"Cuánto","piezas":1},{"papel":"Cómo es","piezas":1}],
       "molde": "Cuándo / dónde + qué + 很 + cómo es",
       "porque": "En español dices «hay muchas clases». En chino es «las clases son muchas»: 课很多. No hace falta 有.",
       "ejemplos": ["hen-adjetivo-ordena-5"]
@@ -203,6 +231,7 @@
         {"zh":"很","significa":"muy","etiqueta":"Cuánto","clase":"adverbio","aqui":"Une 人 con 少."},
         {"zh":"少","significa":"poco","etiqueta":"Cómo es","clase":"adjetivo","aqui":"Va detrás de lo que cuentas."}
       ],
+      "bloques": [{"papel":"Dónde","piezas":1},{"papel":"De qué hablas","piezas":1},{"papel":"Cuánto","piezas":1},{"papel":"Cómo es","piezas":1}],
       "molde": "Cuándo / dónde + qué + 很 + cómo es",
       "porque": "«Hay poca gente» se dice «la gente es poca»: 人很少. Lo que cuentas va primero y cuánto, después.",
       "ejemplos": ["hen-adjetivo-ordena-4"]
@@ -216,6 +245,7 @@
         {"zh":"很","significa":"muy","etiqueta":"Cuánto","clase":"adverbio","aqui":"Une con cómo es. A veces pesa menos que «muy»."},
         {"zh":"便宜","significa":"barato","etiqueta":"Cómo es","clase":"adjetivo","aqui":"Lo contrario de 贵."}
       ],
+      "bloques": [{"papel":"De qué hablas","piezas":2},{"papel":"Cuánto","piezas":1},{"papel":"Cómo es","piezas":1}],
       "molde": "Qué + 很 + cómo es",
       "porque": "那个 junta «ese» y la medida 个. Con cómo es no se usa 是: 超市很便宜.",
       "ejemplos": ["hen-adjetivo-ordena-1","hen-adjetivo-ordena-5"]
@@ -229,6 +259,7 @@
         {"zh":"有点儿","significa":"un poco","etiqueta":"Cuánto","clase":"adverbio","aqui":"Va antes de cómo es y suena a queja."},
         {"zh":"小","significa":"chico","etiqueta":"Cómo es","clase":"adjetivo","aqui":"Lo contrario de 大."}
       ],
+      "bloques": [{"papel":"De qué hablas","piezas":2},{"papel":"Cuánto","piezas":1},{"papel":"Cómo es","piezas":1}],
       "molde": "Qué + 有点儿 + cómo es",
       "porque": "有点儿 va antes de cómo es y suena a queja: esperabas una mesa más grande. En ese lugar no va 一点儿.",
       "ejemplos": ["hen-adjetivo-ordena-2","hen-adjetivo-al-reves-2"]
@@ -243,6 +274,7 @@
         {"zh":"真","significa":"de verdad, qué…","etiqueta":"Cuánto","clase":"adverbio","aqui":"Muestra sorpresa o admiración."},
         {"zh":"大","significa":"grande","etiqueta":"Cómo es","clase":"adjetivo","aqui":"Lo contrario de 小."}
       ],
+      "bloques": [{"papel":"De qué hablas","piezas":3},{"papel":"Cuánto","piezas":1},{"papel":"Cómo es","piezas":1}],
       "molde": "Qué + 真 + cómo es",
       "porque": "真 es «de verdad» y se dice con sorpresa o admiración. En español eso lo marcamos con la voz; aquí, con una palabra.",
       "ejemplos": ["liangci-ordena-3"]
@@ -256,6 +288,7 @@
         {"zh":"有点儿","significa":"un poco","etiqueta":"Cuánto","clase":"adverbio","aqui":"Va antes de cómo es y suena a queja."},
         {"zh":"忙","significa":"ocupado","etiqueta":"Cómo es","clase":"adjetivo","aqui":"Va sin 是."}
       ],
+      "bloques": [{"papel":"Quién","piezas":1},{"papel":"Cuándo","piezas":1},{"papel":"Cuánto","piezas":1},{"papel":"Cómo es","piezas":1}],
       "molde": "Quién / qué + 有点儿 + cómo es",
       "porque": "En español usas «estoy». Aquí no hay verbo: yo, ahora, un poco, ocupado.",
       "ejemplos": ["hen-adjetivo-ordena-2","hen-adjetivo-elige-2"]
@@ -271,6 +304,7 @@
         {"zh":"贵","significa":"caro","etiqueta":"Cómo es","clase":"adjetivo","aqui":"Lo contrario de 便宜."},
         {"zh":"了","significa":"(cierra la frase)","etiqueta":"Énfasis","clase":"partícula","aqui":"Hace pareja con 太: 太…了."}
       ],
+      "bloques": [{"papel":"De qué hablas","piezas":3},{"papel":"Cuánto","piezas":1},{"papel":"Cómo es","piezas":1},{"papel":"Énfasis","piezas":1}],
       "molde": "Qué + 太 + cómo es + 了",
       "porque": "太 dice «demasiado» y 了 cierra la exclamación. Aquí 了 no habla de algo que ya pasó.",
       "ejemplos": []
@@ -284,6 +318,7 @@
         {"zh":"有点儿","significa":"un poco","etiqueta":"Cuánto","clase":"adverbio","aqui":"Va antes de cómo es y suena a queja."},
         {"zh":"冷","significa":"frío","etiqueta":"Cómo es","clase":"adjetivo","aqui":"Para el clima o un lugar."}
       ],
+      "bloques": [{"papel":"Cuándo","piezas":1},{"papel":"De qué hablas","piezas":1},{"papel":"Cuánto","piezas":1},{"papel":"Cómo es","piezas":1}],
       "molde": "Qué + 有点儿 + cómo es",
       "porque": "En español «hace frío». En chino dices que el clima está frío: 天气 y 冷, sin nada que diga «hacer».",
       "ejemplos": ["hen-adjetivo-ordena-2","hen-adjetivo-elige-2"]
@@ -298,6 +333,7 @@
         {"zh":"是","significa":"ser","etiqueta":"Es","clase":"verbo","aqui":"No cambia: soy, eres, es, son."},
         {"zh":"大学生","significa":"universitario","etiqueta":"Quién","clase":"sustantivo","aqui":"大学 (universidad) + 生 (estudiante)."}
       ],
+      "bloques": [{"papel":"Quién","piezas":1},{"papel":"También todos","piezas":2},{"papel":"Qué es","piezas":2}],
       "molde": "Quién + 都 + 是 + qué",
       "porque": "Cuando van juntos, 也 («también») va antes de 都 («todas»). Los dos van antes del verbo.",
       "ejemplos": ["dou-ordena-5","dou-elige-1"]
@@ -312,6 +348,7 @@
         {"zh":"唱","significa":"cantar","etiqueta":"Acción","clase":"verbo","aqui":"Suele ir con 歌: 唱歌."},
         {"zh":"歌","significa":"canción","etiqueta":"Qué","clase":"sustantivo","aqui":"唱歌: «cantar canciones», o sea cantar."}
       ],
+      "bloques": [{"papel":"Quién","piezas":1},{"papel":"Todos","piezas":1},{"papel":"Qué hace","piezas":3}],
       "molde": "Quién + 都 + acción",
       "porque": "En español dices «a todos nos encanta». En chino la persona va primero y el verbo es directo: nosotros, todos, amar, cantar.",
       "ejemplos": ["dou-ordena-3","dou-elige-3"]
@@ -327,6 +364,7 @@
         {"zh":"来","significa":"venir","etiqueta":"Acción","clase":"verbo","aqui":"Hacia donde está quien habla."},
         {"zh":"了","significa":"ya","etiqueta":"Ya pasó","clase":"partícula","aqui":"Al final: ya vinieron."}
       ],
+      "bloques": [{"papel":"Quién","piezas":2},{"papel":"Cuándo","piezas":1},{"papel":"Todos","piezas":1},{"papel":"Acción + 了","piezas":2}],
       "molde": "Quién + 都 + acción + 了",
       "porque": "都 abarca a quienes ya nombraste; por eso va después de 同学们. Y 今天 queda en medio: quién, cuándo, todos, acción.",
       "ejemplos": ["ma-ordena-2"]
@@ -341,6 +379,7 @@
         {"zh":"不","significa":"no","etiqueta":"Negación","clase":"adverbio","aqui":"Niega la acción. Suena bú porque 上 es cuarto tono."},
         {"zh":"上课","significa":"tener clase","etiqueta":"Acción","clase":"verbo","aqui":"Ir a clase o tener clase."}
       ],
+      "bloques": [{"papel":"Cuándo","piezas":1},{"papel":"Quién","piezas":1},{"papel":"Todos","piezas":1},{"papel":"Qué no hace","piezas":2}],
       "molde": "Quién + 都 + 不 + acción",
       "porque": "Pieza por pieza dice «todos no tenemos clase», y eso es nuestro «ninguno». El orden importa: 都不 es «ninguno»; 不都 es «no todos».",
       "ejemplos": ["dou-al-reves-1"]
@@ -356,6 +395,7 @@
         {"zh":"中国","significa":"de China","etiqueta":"Cuál","clase":"sustantivo","aqui":"El país. Con 人: «chino»."},
         {"zh":"人","significa":"persona","etiqueta":"Quién","clase":"sustantivo","aqui":"País + 人: la nacionalidad."}
       ],
+      "bloques": [{"papel":"Quién","piezas":2},{"papel":"Todos","piezas":1},{"papel":"Qué es","piezas":3}],
       "molde": "Quién + 都 + 是 + qué",
       "porque": "En español «chinos» es una palabra. En chino es «persona de China»: país + 人. Sirve igual con cualquier país.",
       "ejemplos": ["dou-elige-1","dou-ordena-1"]
@@ -369,6 +409,7 @@
         {"zh":"是","significa":"ser","etiqueta":"Es","clase":"verbo","aqui":"No cambia: soy, eres, es, son."},
         {"zh":"医生","significa":"médico","etiqueta":"Quién","clase":"sustantivo","aqui":"Sirve para hombre y mujer."}
       ],
+      "bloques": [{"papel":"Quién","piezas":1},{"papel":"Todos","piezas":1},{"papel":"Qué es","piezas":2}],
       "molde": "Quién + 都 + 是 + qué",
       "porque": "是 no cambia: sirve para soy, eres, es y son. Que son varios lo dicen 他们 y 都.",
       "ejemplos": ["dou-ordena-1","dou-ordena-5"]
@@ -384,6 +425,7 @@
         {"zh":"她","significa":"ella","etiqueta":"De quién","clase":"pronombre","aqui":"La dueña."},
         {"zh":"的","significa":"de","etiqueta":"De quién","clase":"partícula","aqui":"Va detrás de la dueña: 她的, «de ella» o «suyas»."}
       ],
+      "bloques": [{"papel":"De qué hablas","piezas":2},{"papel":"Todos","piezas":1},{"papel":"De quién es","piezas":3}],
       "molde": "Qué + 是 + dueño + 的",
       "porque": "En español «de» va antes: «de ella». En chino 的 va después: 她的. No hace falta repetir 东西, porque ya se sabe de qué hablas.",
       "ejemplos": ["v-bu-v-al-reves-2"]
@@ -399,6 +441,7 @@
         {"zh":"说","significa":"decir, hablar","etiqueta":"Acción","clase":"verbo","aqui":"Se usa con idiomas y con lo que se dice."},
         {"zh":"中文","significa":"chino (idioma)","etiqueta":"Qué","clase":"sustantivo","aqui":"El idioma. También se dice 汉语."}
       ],
+      "bloques": [{"papel":"Quién","piezas":2},{"papel":"Todos","piezas":1},{"papel":"Puede","piezas":1},{"papel":"Hacer qué","piezas":2}],
       "molde": "Quién + 都 + acción",
       "porque": "En español basta «hablan chino». En chino se dice 会说, «saben hablar», porque es algo que se aprende.",
       "ejemplos": ["dou-ordena-2","dou-ordena-3"]
@@ -413,6 +456,7 @@
         {"zh":"什么","significa":"qué","etiqueta":"Qué","clase":"pronombre interrogativo","aqui":"Pregunta cuál nombre. Va donde iría la respuesta."},
         {"zh":"名字","significa":"nombre","etiqueta":"Qué","clase":"sustantivo","aqui":"El nombre de una persona."}
       ],
+      "bloques": [{"papel":"Quién","piezas":1},{"papel":"Todos","piezas":1},{"papel":"Cómo se llama","piezas":3}],
       "molde": "Quién + 叫 + 什么 + 名字",
       "porque": "叫 ya es «llamarse». 什么名字 es «qué nombre» y se queda al final, donde iría la respuesta.",
       "ejemplos": []
@@ -427,6 +471,7 @@
         {"zh":"是","significa":"ser","etiqueta":"Es","clase":"verbo","aqui":"No cambia: soy, eres, es, son."},
         {"zh":"中学生","significa":"alumno de secundaria","etiqueta":"Quién","clase":"sustantivo","aqui":"中学 (secundaria) + 生 (estudiante)."}
       ],
+      "bloques": [{"papel":"Quién","piezas":1},{"papel":"Todos","piezas":1},{"papel":"Qué no es","piezas":3}],
       "molde": "Quién + 都 + 不 + acción",
       "porque": "都不是 es «ninguno es». En español «ninguno» es una palabra; en chino son dos pasos: todos + no.",
       "ejemplos": ["dou-ordena-4"]
@@ -442,6 +487,7 @@
         {"zh":"五","significa":"cinco","etiqueta":"Cuánto","clase":"número","aqui":"La cantidad."},
         {"zh":"岁","significa":"años de edad","etiqueta":"Cuánto","clase":"clasificador","aqui":"Solo para la edad."}
       ],
+      "bloques": [{"papel":"Quién","piezas":3},{"papel":"Todos","piezas":1},{"papel":"Qué edad","piezas":2}],
       "molde": "Quién + 都 + edad",
       "porque": "Para la edad no hace falta verbo: persona, número y 岁. En español «tienen» cinco años; aquí no se usa 有.",
       "ejemplos": []
@@ -457,6 +503,7 @@
         {"zh":"买","significa":"comprar","etiqueta":"Acción","clase":"verbo","aqui":"Lo que hace en ese lugar."},
         {"zh":"东西","significa":"cosas","etiqueta":"Qué","clase":"sustantivo","aqui":"Lo que compra."}
       ],
+      "bloques": [{"papel":"Quién","piezas":1},{"papel":"Dónde","piezas":3},{"papel":"Qué hace","piezas":2}],
       "molde": "Quién + 在 + lugar + acción",
       "porque": "En español el lugar suele ir al final: «compra cosas en la tienda». En chino va antes de la acción: primero dónde, luego qué hace.",
       "ejemplos": ["zai-lugar-al-reves-1","zai-lugar-elige-2"]
@@ -471,6 +518,7 @@
         {"zh":"那里","significa":"allá","etiqueta":"Dónde","clase":"pronombre","aqui":"También se dice 那儿."},
         {"zh":"玩","significa":"jugar","etiqueta":"Acción","clase":"verbo","aqui":"También es pasar el rato o divertirse."}
       ],
+      "bloques": [{"papel":"Quién","piezas":2},{"papel":"Dónde","piezas":2},{"papel":"Qué hace","piezas":1}],
       "molde": "Quién + 在 + lugar + acción",
       "porque": "En español «allá» puede ir al final. En chino va antes de jugar: primero dónde, luego qué hacen.",
       "ejemplos": ["zai-lugar-al-reves-1","zai-lugar-elige-2"]
@@ -485,6 +533,7 @@
         {"zh":"哪里","significa":"dónde","etiqueta":"Dónde","clase":"pronombre interrogativo","aqui":"Ocupa el lugar de la respuesta. También 哪儿."},
         {"zh":"工作","significa":"trabajar","etiqueta":"Acción","clase":"verbo","aqui":"También es «trabajo»."}
       ],
+      "bloques": [{"papel":"Cortesía","piezas":1},{"papel":"Quién","piezas":1},{"papel":"Dónde","piezas":2},{"papel":"Qué hace","piezas":1}],
       "molde": "Quién + 在 + 哪里 / 哪儿 + acción",
       "porque": "«¿Dónde?» no salta al inicio: 哪里 ocupa el sitio del lugar, detrás de 在. Por eso tampoco lleva 吗.",
       "ejemplos": ["zai-lugar-elige-3"]
@@ -500,6 +549,7 @@
         {"zh":"坐","significa":"sentarse","etiqueta":"Acción","clase":"verbo","aqui":"También se usa para ir en un transporte."},
         {"zh":"吗","significa":"¿sí o no?","etiqueta":"Pregunta","clase":"partícula","aqui":"Convierte toda la frase en pregunta."}
       ],
+      "bloques": [{"papel":"Quién","piezas":1},{"papel":"Puede","piezas":1},{"papel":"Dónde","piezas":2},{"papel":"Hacer qué","piezas":1},{"papel":"Pregunta","piezas":1}],
       "molde": "Quién + 在 + lugar + acción",
       "porque": "能 va antes de todo lo demás: poder, aquí, sentarse. Y 吗 al final lo vuelve pregunta.",
       "ejemplos": ["zai-lugar-ordena-1","zai-lugar-al-reves-1"]
@@ -515,6 +565,7 @@
         {"zh":"见","significa":"verse","etiqueta":"Acción","clase":"verbo","aqui":"Encontrarse con alguien."},
         {"zh":"吧","significa":"vamos a…","etiqueta":"Propuesta","clase":"partícula","aqui":"Convierte la frase en propuesta: «veámonos»."}
       ],
+      "bloques": [{"papel":"Quién","piezas":1},{"papel":"Cuándo","piezas":1},{"papel":"Dónde","piezas":2},{"papel":"Qué hace","piezas":1},{"papel":"Propuesta","piezas":1}],
       "molde": "Quién + 在 + lugar + acción + 吧",
       "porque": "El orden habitual es quién, cuándo, dónde y al final la acción. En español puedes mover más esas piezas.",
       "ejemplos": ["zai-lugar-elige-5"]
@@ -529,6 +580,7 @@
         {"zh":"中学","significa":"escuela secundaria","etiqueta":"Dónde","clase":"sustantivo","aqui":"中 (medio) + 学 (estudio)."},
         {"zh":"读书","significa":"estudiar","etiqueta":"Acción","clase":"verbo","aqui":"Al pie de la letra: «leer libros»."}
       ],
+      "bloques": [{"papel":"Quién","piezas":2},{"papel":"Dónde","piezas":2},{"papel":"Qué hace","piezas":1}],
       "molde": "Quién + 在 + lugar + acción",
       "porque": "«Mi hermana» es 我妹妹: con la familia se suele quitar 的. Y 妹妹 ya dice que es menor.",
       "ejemplos": ["zai-lugar-al-reves-1","zai-lugar-ordena-1"]
@@ -543,6 +595,7 @@
         {"zh":"吃","significa":"comer","etiqueta":"Acción","clase":"verbo","aqui":"El verbo no cambia de forma."},
         {"zh":"早饭","significa":"desayuno","etiqueta":"Qué","clase":"sustantivo","aqui":"早 (temprano) + 饭 (comida)."}
       ],
+      "bloques": [{"papel":"Quién","piezas":1},{"papel":"Dónde","piezas":2},{"papel":"Qué hace","piezas":2}],
       "molde": "Quién + 在 + 哪里 / 哪儿 + acción",
       "porque": "«Desayunar» son dos piezas: 吃 y 早饭, «comer el desayuno». 哪儿 va donde iría el lugar, detrás de 在.",
       "ejemplos": ["zai-lugar-ordena-3"]
@@ -558,6 +611,7 @@
         {"zh":"学","significa":"aprender, estudiar","etiqueta":"Acción","clase":"verbo","aqui":"Forma corta de 学习."},
         {"zh":"汉字","significa":"caracteres chinos","etiqueta":"Qué","clase":"sustantivo","aqui":"汉 (chino) + 字 (carácter)."}
       ],
+      "bloques": [{"papel":"Quién","piezas":1},{"papel":"Dónde","piezas":3},{"papel":"Qué hace","piezas":2}],
       "molde": "Quién + 在 + lugar + acción",
       "porque": "«En clase» se arma con dos piezas que abrazan el lugar: 在课上. 在 abre y 上 cierra.",
       "ejemplos": ["zai-lugar-ordena-1","zai-lugar-al-reves-1"]
@@ -574,6 +628,7 @@
         {"zh":"见","significa":"verse","etiqueta":"Acción","clase":"verbo","aqui":"Encontrarse con alguien."},
         {"zh":"吧","significa":"vamos a…","etiqueta":"Propuesta","clase":"partícula","aqui":"Convierte la frase en propuesta: «veámonos»."}
       ],
+      "bloques": [{"papel":"Quién","piezas":1},{"papel":"Dónde","piezas":4},{"papel":"Qué hace","piezas":1},{"papel":"Propuesta","piezas":1}],
       "molde": "Quién + 在 + lugar + acción + 吧",
       "porque": "En español dices «enfrente de la primaria». En chino va al revés: la primaria y luego su lado de delante, 前边.",
       "ejemplos": ["zai-lugar-elige-1"]
@@ -588,6 +643,7 @@
         {"zh":"吃","significa":"comer","etiqueta":"Acción","clase":"verbo","aqui":"El verbo no cambia de forma."},
         {"zh":"午饭","significa":"almuerzo","etiqueta":"Qué","clase":"sustantivo","aqui":"午 (mediodía) + 饭 (comida)."}
       ],
+      "bloques": [{"papel":"Quién","piezas":1},{"papel":"Dónde","piezas":2},{"papel":"Qué hace","piezas":2}],
       "molde": "Quién + 在 + lugar + acción",
       "porque": "«Almorzar» es 吃午饭, «comer el almuerzo». El lugar va antes: 在学校.",
       "ejemplos": ["zai-lugar-elige-2","zai-lugar-ordena-2"]
@@ -602,6 +658,7 @@
         {"zh":"家","significa":"casa, familia","etiqueta":"Dónde","clase":"sustantivo","aqui":"El lugar."},
         {"zh":"休息","significa":"descansar","etiqueta":"Acción","clase":"verbo","aqui":"El verbo no cambia de forma."}
       ],
+      "bloques": [{"papel":"Quién","piezas":2},{"papel":"Dónde","piezas":2},{"papel":"Qué hace","piezas":1}],
       "molde": "Quién + 在 + lugar + acción",
       "porque": "En español «en casa» va al final. En chino va antes de descansar: 在家 y luego 休息.",
       "ejemplos": ["zai-lugar-elige-2","zai-lugar-al-reves-1"]
@@ -616,6 +673,7 @@
         {"zh":"老师","significa":"maestro, maestra","etiqueta":"A quién","clase":"sustantivo","aqui":"A quien no escuchó."},
         {"zh":"说话","significa":"hablar","etiqueta":"Acción","clase":"verbo","aqui":"Lo que hacía el maestro."}
       ],
+      "bloques": [{"papel":"Quién","piezas":1},{"papel":"没 + acción","piezas":2},{"papel":"Qué","piezas":2}],
       "molde": "Quién + 没 + acción",
       "porque": "En español necesitas «lo que dijo». En chino basta poner a la persona y su acción: escuchar, maestro, hablar.",
       "ejemplos": ["mei-al-reves-1","mei-al-reves-2"]
@@ -631,6 +689,7 @@
         {"zh":"只","significa":"(medida de animales)","etiqueta":"Medida","clase":"clasificador","aqui":"Muchos animales se cuentan con 只."},
         {"zh":"猫","significa":"gato","etiqueta":"Qué","clase":"sustantivo","aqui":"Lo que no vieron."}
       ],
+      "bloques": [{"papel":"Quién","piezas":1},{"papel":"没 + acción","piezas":2},{"papel":"Qué","piezas":3}],
       "molde": "Quién + 没 + acción",
       "porque": "En español usas «no» para todo. En chino, si algo no pasó, va 没. Y sin 了 detrás del verbo: 没 ya habla de lo que no ocurrió.",
       "ejemplos": ["mei-al-reves-1","mei-al-reves-2"]
@@ -645,6 +704,7 @@
         {"zh":"没","significa":"no","etiqueta":"Negación","clase":"adverbio","aqui":"Niega algo que no llegó a pasar."},
         {"zh":"去","significa":"ir","etiqueta":"Acción","clase":"verbo","aqui":"Lejos de donde está quien habla."}
       ],
+      "bloques": [{"papel":"Quién","piezas":1},{"papel":"Ningún lugar","piezas":2},{"papel":"没 + acción","piezas":2}],
       "molde": "Quién + 哪儿 + 都 + 没 + acción",
       "porque": "«A ningún lado» se arma con «dónde», «todos» y «no»: 哪儿都没. Y el lugar sube antes del verbo.",
       "ejemplos": []
@@ -658,6 +718,7 @@
         {"zh":"多少","significa":"cuánto","etiqueta":"Cuánto","clase":"pronombre interrogativo","aqui":"Con 没有: «no mucho»."},
         {"zh":"钱","significa":"dinero","etiqueta":"Qué","clase":"sustantivo","aqui":"Lo que no tienes."}
       ],
+      "bloques": [{"papel":"Quién","piezas":1},{"papel":"No tiene","piezas":1},{"papel":"Qué","piezas":2}],
       "molde": "Quién + 没有 + qué",
       "porque": "Solo, 多少 pregunta «cuánto». Con 没有 cambia: 没有多少 es «no mucho».",
       "ejemplos": ["mei-elige-2","mei-elige-5"]
@@ -671,6 +732,7 @@
         {"zh":"没","significa":"no","etiqueta":"Negación","clase":"adverbio","aqui":"Niega algo que no llegó a pasar."},
         {"zh":"下雨","significa":"llover","etiqueta":"Acción","clase":"verbo","aqui":"Al pie de la letra: «caer lluvia»."}
       ],
+      "bloques": [{"papel":"Cuándo","piezas":2},{"papel":"没 + acción","piezas":2}],
       "molde": "没 + acción",
       "porque": "«Llover» es 下雨, «caer lluvia». Nadie lo hace, así que la frase no lleva quién.",
       "ejemplos": ["mei-al-reves-1","mei-al-reves-2"]
@@ -685,6 +747,7 @@
         {"zh":"的","significa":"de","etiqueta":"De quién","clase":"partícula","aqui":"Va detrás del dueño."},
         {"zh":"电话","significa":"teléfono","etiqueta":"Qué","clase":"sustantivo","aqui":"Aquí, el número de teléfono."}
       ],
+      "bloques": [{"papel":"Quién","piezas":1},{"papel":"No tiene","piezas":1},{"papel":"Qué","piezas":3}],
       "molde": "Quién + 没有 + qué",
       "porque": "«Tu teléfono» es 你的电话: persona, 的 y cosa. Y «no tener» es siempre 没有, nunca 不有.",
       "ejemplos": ["mei-ordena-4","mei-elige-5"]
@@ -699,6 +762,7 @@
         {"zh":"没有","significa":"no tener, no haber","etiqueta":"Negación","clase":"verbo","aqui":"Es la negación de 有. Nunca se dice 不有."},
         {"zh":"书店","significa":"librería","etiqueta":"Qué","clase":"sustantivo","aqui":"Lo que no hay. 书 (libro) + 店 (tienda)."}
       ],
+      "bloques": [{"papel":"Dónde","piezas":3},{"papel":"No hay","piezas":1},{"papel":"Qué","piezas":1}],
       "molde": "Lugar + 没有 + qué",
       "porque": "Para decir que en un lugar no hay algo, el lugar va primero y sin 在: 医院后边没有…",
       "ejemplos": ["mei-elige-4"]
@@ -712,6 +776,7 @@
         {"zh":"没有","significa":"no tener, no haber","etiqueta":"Negación","clase":"verbo","aqui":"Es la negación de 有. Nunca se dice 不有."},
         {"zh":"人","significa":"persona","etiqueta":"Qué","clase":"sustantivo","aqui":"没有人: «no hay nadie»."}
       ],
+      "bloques": [{"papel":"Dónde","piezas":2},{"papel":"No hay","piezas":1},{"papel":"Quién","piezas":1}],
       "molde": "Lugar + 没有 + qué",
       "porque": "En español usas «nadie». Aquí basta decir que no hay persona: 没有人. El lugar va primero.",
       "ejemplos": ["mei-elige-3"]
@@ -724,6 +789,7 @@
         {"zh":"没有","significa":"no tener, no haber","etiqueta":"Negación","clase":"verbo","aqui":"Es la negación de 有. Nunca se dice 不有."},
         {"zh":"男朋友","significa":"novio","etiqueta":"Qué","clase":"sustantivo","aqui":"Lo que no tiene."}
       ],
+      "bloques": [{"papel":"Quién","piezas":1},{"papel":"No tiene","piezas":1},{"papel":"Qué","piezas":1}],
       "molde": "Quién + 没有 + qué",
       "porque": "没有 sirve para «no tener» y «no haber». Nunca se dice 不有. Y no hace falta «un».",
       "ejemplos": ["mei-elige-2","mei-ordena-4"]
@@ -737,6 +803,7 @@
         {"zh":"没","significa":"no","etiqueta":"Negación","clase":"adverbio","aqui":"Niega algo que no llegó a pasar."},
         {"zh":"来","significa":"venir","etiqueta":"Acción","clase":"verbo","aqui":"Hacia donde está quien habla."}
       ],
+      "bloques": [{"papel":"Quién","piezas":2},{"papel":"没 + acción","piezas":2}],
       "molde": "Quién + 没 + acción",
       "porque": "有些人 es «algunas personas». Como no vinieron, va 没 y luego 来, sin 了.",
       "ejemplos": ["mei-al-reves-2","mei-ordena-1"]
@@ -750,6 +817,7 @@
         {"zh":"说","significa":"decir, hablar","etiqueta":"Acción","clase":"verbo","aqui":"Se usa con idiomas y con lo que se dice."},
         {"zh":"再见","significa":"adiós","etiqueta":"Qué","clase":"sustantivo","aqui":"Lo que no dijo: «adiós»."}
       ],
+      "bloques": [{"papel":"Quién","piezas":1},{"papel":"没 + acción","piezas":2},{"papel":"Qué","piezas":1}],
       "molde": "Quién + 没 + acción",
       "porque": "«Despedirse» es «decir adiós»: 说再见. El adiós va tal cual, sin nada en medio.",
       "ejemplos": ["mei-al-reves-1","mei-ordena-1"]
@@ -765,6 +833,7 @@
         {"zh":"个","significa":"(medida general)","etiqueta":"Medida","clase":"clasificador","aqui":"小时 sí lleva medida: 八个小时."},
         {"zh":"小时","significa":"hora","etiqueta":"Cuánto","clase":"sustantivo","aqui":"Una hora de duración, no la del reloj."}
       ],
+      "bloques": [{"papel":"Quién","piezas":1},{"papel":"Acción + 了","piezas":2},{"papel":"Cuánto tiempo","piezas":3}],
       "molde": "Quién + acción + 了 + cuánto tiempo",
       "porque": "Cuánto duró va después del verbo, igual que en español: «durmió ocho horas». La diferencia es la medida 个.",
       "ejemplos": ["le-completado-elige-1","le-completado-al-reves-1"]
@@ -780,6 +849,7 @@
         {"zh":"个","significa":"(medida general)","etiqueta":"Medida","clase":"clasificador","aqui":"Entre el número y la cosa siempre va una medida."},
         {"zh":"包子","significa":"baozi (pan relleno)","etiqueta":"Qué","clase":"sustantivo","aqui":"Lo que comió. No cambia en plural."}
       ],
+      "bloques": [{"papel":"Quién","piezas":1},{"papel":"Acción + 了","piezas":2},{"papel":"Cuántos y qué","piezas":3}],
       "molde": "Quién + acción + 了 + cantidad + medida + qué",
       "porque": "El verbo chino no se conjuga: 吃 es «comer» en cualquier tiempo. 了, justo detrás, dice que la acción se completó.",
       "ejemplos": ["le-completado-ordena-3","le-completado-elige-4"]
@@ -795,6 +865,7 @@
         {"zh":"个","significa":"(medida general)","etiqueta":"Medida","clase":"clasificador","aqui":"Entre el número y la cosa siempre va una medida."},
         {"zh":"字","significa":"carácter","etiqueta":"Qué","clase":"sustantivo","aqui":"Lo que escribió."}
       ],
+      "bloques": [{"papel":"Quién","piezas":1},{"papel":"Acción + 了","piezas":2},{"papel":"Cuántos y qué","piezas":3}],
       "molde": "Quién + acción + 了 + cantidad + medida + qué",
       "porque": "En español el verbo cambia: escribe, escribió. En chino 写 no cambia; 了 hace ese trabajo.",
       "ejemplos": ["le-completado-ordena-2","le-completado-elige-4"]
@@ -810,6 +881,7 @@
         {"zh":"十","significa":"diez","etiqueta":"Cuánto","clase":"número","aqui":"La cantidad."},
         {"zh":"分钟","significa":"minuto","etiqueta":"Cuánto","clase":"clasificador","aqui":"Minutos de duración. No lleva 个."}
       ],
+      "bloques": [{"papel":"Quién","piezas":1},{"papel":"Acción + 了","piezas":2},{"papel":"A quién","piezas":1},{"papel":"Cuánto tiempo","piezas":2}],
       "molde": "Quién + acción + 了 + a quién + cuánto tiempo",
       "porque": "En español «te» va antes del verbo. En chino 你 va detrás, y el tiempo que duró, al final.",
       "ejemplos": []
@@ -826,6 +898,7 @@
         {"zh":"一","significa":"uno","etiqueta":"Cuánto","clase":"número","aqui":"La cantidad."},
         {"zh":"年","significa":"año","etiqueta":"Cuánto","clase":"clasificador","aqui":"No lleva 个: 一年."}
       ],
+      "bloques": [{"papel":"Quién","piezas":1},{"papel":"Dónde","piezas":2},{"papel":"Acción + 了","piezas":2},{"papel":"Cuánto tiempo","piezas":2}],
       "molde": "Quién + acción + 了 + cuánto tiempo",
       "porque": "El lugar va antes del verbo y el tiempo, después: en China, vivió, un año.",
       "ejemplos": ["le-completado-ordena-1","le-completado-al-reves-1"]
@@ -843,6 +916,7 @@
         {"zh":"本","significa":"(medida de libros)","etiqueta":"Medida","clase":"clasificador","aqui":"Para libros y cuadernos."},
         {"zh":"书","significa":"libro","etiqueta":"Qué","clase":"sustantivo","aqui":"Lo que compraste."}
       ],
+      "bloques": [{"papel":"Quién","piezas":1},{"papel":"Dónde","piezas":2},{"papel":"Acción + 了","piezas":2},{"papel":"Cuántos y qué","piezas":3}],
       "molde": "Quién + 在 + lugar + acción + 了",
       "porque": "Dónde va antes de la acción, y 了 justo detrás del verbo: en la librería, compré, un libro.",
       "ejemplos": ["le-completado-elige-1"]
@@ -858,6 +932,7 @@
         {"zh":"了","significa":"ya","etiqueta":"Ya pasó","clase":"partícula","aqui":"Pegado al verbo: la acción se completó."},
         {"zh":"公司","significa":"empresa","etiqueta":"Dónde","clase":"sustantivo","aqui":"Adónde va."}
       ],
+      "bloques": [{"papel":"Quién","piezas":1},{"papel":"Cuándo","piezas":1},{"papel":"Cómo va","piezas":1},{"papel":"Acción + 了","piezas":2},{"papel":"Adónde","piezas":1}],
       "molde": "Quién + cómo va + 去 + 了 + lugar",
       "porque": "«En carro» es una acción más: 开车, «manejar», va antes de 去. Primero cómo va, luego adónde.",
       "ejemplos": []
@@ -874,6 +949,7 @@
         {"zh":"新","significa":"nuevo","etiqueta":"Cómo es","clase":"adjetivo","aqui":"Va antes de la cosa, al revés que en español."},
         {"zh":"衣服","significa":"ropa","etiqueta":"Qué","clase":"sustantivo","aqui":"Una prenda se cuenta con 件."}
       ],
+      "bloques": [{"papel":"Quién","piezas":1},{"papel":"Acción + 了","piezas":2},{"papel":"Cuántos y qué","piezas":4}],
       "molde": "Quién + acción + 了 + cantidad + medida + qué",
       "porque": "En español dices «ropa nueva». En chino cómo es va antes: 新衣服. Y la prenda se cuenta con 件.",
       "ejemplos": ["le-completado-ordena-2","le-completado-ordena-3"]
@@ -890,6 +966,7 @@
         {"zh":"月","significa":"mes","etiqueta":"Cuánto","clase":"sustantivo","aqui":"Para duración lleva 个: 三个月."},
         {"zh":"中文","significa":"chino (idioma)","etiqueta":"Qué","clase":"sustantivo","aqui":"El idioma. También se dice 汉语."}
       ],
+      "bloques": [{"papel":"Quién","piezas":1},{"papel":"Acción + 了","piezas":2},{"papel":"Cuánto tiempo","piezas":3},{"papel":"Qué","piezas":1}],
       "molde": "Quién + acción + 了 + cuánto tiempo",
       "porque": "Lo que duró va entre 了 y lo que estudiaste: 学了三个月中文. En español va al final.",
       "ejemplos": ["le-completado-ordena-1","le-completado-elige-1"]
@@ -905,6 +982,7 @@
         {"zh":"多","significa":"mucho","etiqueta":"Cuánto","clase":"adjetivo","aqui":"太多: «demasiado». Va antes de la cosa."},
         {"zh":"饭","significa":"comida","etiqueta":"Qué","clase":"sustantivo","aqui":"También es «arroz cocido»."}
       ],
+      "bloques": [{"papel":"Quién","piezas":1},{"papel":"Acción + 了","piezas":2},{"papel":"Cuánto y qué","piezas":3}],
       "molde": "Quién + acción + 了 + cuánto + qué",
       "porque": "太多 va antes de la cosa, como «demasiada comida». Aquí 了 no hace pareja con 太: va con 做, «hizo».",
       "ejemplos": ["le-completado-ordena-2","le-completado-ordena-3"]
@@ -918,6 +996,7 @@
         {"zh":"了","significa":"ya","etiqueta":"Ya pasó","clase":"partícula","aqui":"Al final: ya ocurrió."},
         {"zh":"吗","significa":"¿sí o no?","etiqueta":"Pregunta","clase":"partícula","aqui":"Convierte toda la frase en pregunta."}
       ],
+      "bloques": [{"papel":"De qué hablas","piezas":1},{"papel":"Acción + 了","piezas":2},{"papel":"Pregunta","piezas":1}],
       "molde": "Quién / qué + acción + 了 + 吗？",
       "porque": "En español puedes dejar el tren al final: «¿ya llegó el tren?». En chino va primero: 火车, luego 到了, y 吗 cierra.",
       "ejemplos": ["ma-al-reves-2","ma-ordena-7"]
@@ -932,6 +1011,7 @@
         {"zh":"了","significa":"ya","etiqueta":"Ya pasó","clase":"partícula","aqui":"Dice que ya ocurrió: de ahí el «ya» de la traducción."},
         {"zh":"吗","significa":"¿sí o no?","etiqueta":"Pregunta","clase":"partícula","aqui":"Convierte toda la frase en pregunta."}
       ],
+      "bloques": [{"papel":"Quién","piezas":1},{"papel":"Todos","piezas":1},{"papel":"Acción + 了","piezas":2},{"papel":"Pregunta","piezas":1}],
       "molde": "Quién + acción + 了 + 吗？",
       "porque": "En español la pregunta se nota en la voz y en los signos. En chino dices la frase igual, 大家都来了, y le pones 吗 al final. No se mueve nada más.",
       "ejemplos": ["ma-ordena-1","ma-al-reves-2"]
@@ -946,6 +1026,7 @@
         {"zh":"中国","significa":"China","etiqueta":"Dónde","clase":"sustantivo","aqui":"中 (centro) + 国 (país)."},
         {"zh":"吗","significa":"¿sí o no?","etiqueta":"Pregunta","clase":"partícula","aqui":"Convierte toda la frase en pregunta."}
       ],
+      "bloques": [{"papel":"Cuándo","piezas":1},{"papel":"Quién","piezas":1},{"papel":"Qué hace","piezas":2},{"papel":"Pregunta","piezas":1}],
       "molde": "Cuándo + quién + acción + 吗？",
       "porque": "El verbo no cambia para hablar del futuro: 去 es «ir» siempre. Que es el próximo año lo dice 明年.",
       "ejemplos": ["ma-elige-4"]
@@ -959,6 +1040,7 @@
         {"zh":"雪","significa":"nieve","etiqueta":"Qué","clase":"sustantivo","aqui":"Lo que cae."},
         {"zh":"吗","significa":"¿sí o no?","etiqueta":"Pregunta","clase":"partícula","aqui":"Convierte toda la frase en pregunta."}
       ],
+      "bloques": [{"papel":"Cuándo","piezas":1},{"papel":"Qué pasa","piezas":2},{"papel":"Pregunta","piezas":1}],
       "molde": "Cuándo + acción + 吗？",
       "porque": "«Nevar» es «caer nieve»: 下 y 雪. Igual que 下雨, «caer lluvia». Nadie lo hace, así que no hay quién.",
       "ejemplos": ["ma-elige-4","ma-ordena-3"]
@@ -974,6 +1056,7 @@
         {"zh":"名字","significa":"nombre","etiqueta":"Qué","clase":"sustantivo","aqui":"El nombre de una persona."},
         {"zh":"吗","significa":"¿sí o no?","etiqueta":"Pregunta","clase":"partícula","aqui":"Convierte toda la frase en pregunta."}
       ],
+      "bloques": [{"papel":"Quién","piezas":1},{"papel":"Acción","piezas":1},{"papel":"Qué","piezas":3},{"papel":"Pregunta","piezas":1}],
       "molde": "Quién + acción + qué + 吗？",
       "porque": "«Su nombre» puede ser de él, de ella o de usted. En chino no hay duda: 他的名字 es el nombre de él.",
       "ejemplos": ["ma-elige-2"]
@@ -988,6 +1071,7 @@
         {"zh":"这儿","significa":"aquí","etiqueta":"Dónde","clase":"pronombre","aqui":"También se dice 这里."},
         {"zh":"吗","significa":"¿sí o no?","etiqueta":"Pregunta","clase":"partícula","aqui":"Convierte toda la frase en pregunta."}
       ],
+      "bloques": [{"papel":"Quién","piezas":1},{"papel":"Puede","piezas":1},{"papel":"Hacer qué","piezas":2},{"papel":"Pregunta","piezas":1}],
       "molde": "Quién + 可以 + acción + 吗？",
       "porque": "可以 pide permiso y va antes del verbo, como «puedo». El orden es casi el del español; solo se añade 吗.",
       "ejemplos": []
@@ -1002,6 +1086,7 @@
         {"zh":"了","significa":"ya","etiqueta":"Cambio","clase":"partícula","aqui":"Algo cambió: antes no iba, ahora sí."},
         {"zh":"吗","significa":"¿sí o no?","etiqueta":"Pregunta","clase":"partícula","aqui":"Convierte toda la frase en pregunta."}
       ],
+      "bloques": [{"papel":"Quién","piezas":2},{"papel":"Acción + 了","piezas":2},{"papel":"Pregunta","piezas":1}],
       "molde": "Quién / qué + acción + 了 + 吗？",
       "porque": "了 al final dice que algo cambió: antes no iba a la escuela y ahora sí. Detrás solo va 吗.",
       "ejemplos": ["ma-al-reves-2","ma-ordena-1"]
@@ -1016,6 +1101,7 @@
         {"zh":"漂亮","significa":"bonito","etiqueta":"Cómo es","clase":"adjetivo","aqui":"Para personas y cosas."},
         {"zh":"吗","significa":"¿sí o no?","etiqueta":"Pregunta","clase":"partícula","aqui":"Convierte toda la frase en pregunta."}
       ],
+      "bloques": [{"papel":"De qué hablas","piezas":3},{"papel":"Cómo es","piezas":1},{"papel":"Pregunta","piezas":1}],
       "molde": "Qué + cómo es + 吗？",
       "porque": "En la pregunta se puede quitar 很: 漂亮吗？ En la respuesta suele volver: 很漂亮.",
       "ejemplos": []
@@ -1032,6 +1118,7 @@
         {"zh":"人","significa":"persona, gente","etiqueta":"Qué","clase":"sustantivo","aqui":"No cambia en plural."},
         {"zh":"吗","significa":"¿sí o no?","etiqueta":"Pregunta","clase":"partícula","aqui":"Convierte toda la frase en pregunta."}
       ],
+      "bloques": [{"papel":"Quién","piezas":2},{"papel":"Tiene","piezas":1},{"papel":"Cuántos","piezas":3},{"papel":"Pregunta","piezas":1}],
       "molde": "Familia + 有 + número + 口 + 人",
       "porque": "En español dices «son tres». En chino, «tu familia tiene tres personas», y la familia se cuenta con 口, «boca».",
       "ejemplos": ["liangci-ordena-1"]
@@ -1046,6 +1133,7 @@
         {"zh":"了","significa":"ya","etiqueta":"Ya pasó","clase":"partícula","aqui":"Al final: pregunta si ya ocurrió."},
         {"zh":"吗","significa":"¿sí o no?","etiqueta":"Pregunta","clase":"partícula","aqui":"Convierte toda la frase en pregunta."}
       ],
+      "bloques": [{"papel":"Quién","piezas":1},{"papel":"Qué hace","piezas":2},{"papel":"Ya pasó","piezas":1},{"papel":"Pregunta","piezas":1}],
       "molde": "Quién / qué + acción + 了 + 吗？",
       "porque": "Aquí 了 va al final, después de la comida: pregunta si ya almorzaste, no cuánto comiste.",
       "ejemplos": ["ma-al-reves-2","ma-ordena-1"]
@@ -1059,6 +1147,7 @@
         {"zh":"上班","significa":"trabajar","etiqueta":"Acción","clase":"verbo","aqui":"Ir al trabajo o estar en él."},
         {"zh":"吗","significa":"¿sí o no?","etiqueta":"Pregunta","clase":"partícula","aqui":"Convierte toda la frase en pregunta."}
       ],
+      "bloques": [{"papel":"Cuándo","piezas":1},{"papel":"Quién","piezas":1},{"papel":"Qué hace","piezas":1},{"papel":"Pregunta","piezas":1}],
       "molde": "Cuándo + quién + acción + 吗？",
       "porque": "La frase se queda igual que al afirmar, 白天你上班, y 吗 la vuelve pregunta. No se mueve nada.",
       "ejemplos": ["ma-ordena-3"]
@@ -1075,6 +1164,7 @@
         {"zh":"姐姐","significa":"hermana mayor","etiqueta":"Quién","clase":"sustantivo","aqui":"La menor es 妹妹."},
         {"zh":"吗","significa":"¿sí o no?","etiqueta":"Pregunta","clase":"partícula","aqui":"Convierte toda la frase en pregunta."}
       ],
+      "bloques": [{"papel":"Quién","piezas":3},{"papel":"Quién es","piezas":3},{"papel":"Pregunta","piezas":1}],
       "molde": "Quién + 是 + quién + 吗？",
       "porque": "是 une a las dos: esa señora y tu hermana. 你姐姐 va sin 的 porque es familia, y 吗 cierra la pregunta.",
       "ejemplos": []
@@ -1089,6 +1179,7 @@
         {"zh":"了","significa":"ya","etiqueta":"Ya pasó","clase":"partícula","aqui":"Al final: ya ocurrió."},
         {"zh":"吗","significa":"¿sí o no?","etiqueta":"Pregunta","clase":"partícula","aqui":"Convierte toda la frase en pregunta."}
       ],
+      "bloques": [{"papel":"Quién","piezas":2},{"papel":"Acción + 了","piezas":2},{"papel":"Pregunta","piezas":1}],
       "molde": "Quién / qué + acción + 了 + 吗？",
       "porque": "En español el «ya» va al inicio: «¿ya se levantó?». En chino 了 va después de la acción y 吗 cierra.",
       "ejemplos": ["ma-ordena-1","ma-ordena-7"]
@@ -1103,6 +1194,7 @@
         {"zh":"在","significa":"estar","etiqueta":"Acción","clase":"preposición","aqui":"La segunda mitad: «…o no estás?»."},
         {"zh":"家","significa":"casa, familia","etiqueta":"Dónde","clase":"sustantivo","aqui":"El lugar."}
       ],
+      "bloques": [{"papel":"Quién","piezas":1},{"papel":"¿Sí o no?","piezas":3},{"papel":"Dónde","piezas":1}],
       "molde": "Quién + verbo + 不 + el mismo verbo",
       "porque": "Esta vez 在 no es «en», es «estar»: 在家, «estar en casa». Al repetirlo con 不 preguntas «¿estás o no?».",
       "ejemplos": ["v-bu-v-al-reves-1","v-bu-v-ordena-4"]
@@ -1118,6 +1210,7 @@
         {"zh":"不","significa":"no","etiqueta":"Negación","clase":"adverbio","aqui":"En medio de los dos 贵. Suena suave: bu."},
         {"zh":"贵","significa":"caro","etiqueta":"Cómo es","clase":"adjetivo","aqui":"La segunda mitad: «…o no caras?»."}
       ],
+      "bloques": [{"papel":"De qué hablas","piezas":3},{"papel":"¿Sí o no?","piezas":3}],
       "molde": "Quién / qué + cómo es + 不 + cómo es",
       "porque": "Con cómo es pasa igual que con los verbos: caro, no caro. No lleva 很 ni 吗.",
       "ejemplos": ["v-bu-v-elige-2","v-bu-v-elige-3"]
@@ -1132,6 +1225,7 @@
         {"zh":"不","significa":"no","etiqueta":"Negación","clase":"adverbio","aqui":"En medio de los dos 上班. Suena suave: bu."},
         {"zh":"上班","significa":"trabajar","etiqueta":"Acción","clase":"verbo","aqui":"La segunda mitad: «…o no?»."}
       ],
+      "bloques": [{"papel":"Quién","piezas":1},{"papel":"Cuándo","piezas":1},{"papel":"¿Sí o no?","piezas":3}],
       "molde": "Quién + verbo + 不 + el mismo verbo",
       "porque": "Si la acción tiene dos sílabas, puedes repetirla entera: 上班不上班. También se dice 上不上班, más corto.",
       "ejemplos": ["v-bu-v-ordena-4","v-bu-v-al-reves-1"]
@@ -1147,6 +1241,7 @@
         {"zh":"吃","significa":"comer","etiqueta":"Acción","clase":"verbo","aqui":"Lo que quieres hacer."},
         {"zh":"米饭","significa":"arroz","etiqueta":"Qué","clase":"sustantivo","aqui":"Lo que comerías."}
       ],
+      "bloques": [{"papel":"Quién","piezas":1},{"papel":"¿Sí o no?","piezas":3},{"papel":"Hacer qué","piezas":2}],
       "molde": "Quién + verbo + 不 + el mismo verbo",
       "porque": "Literalmente ofreces las dos respuestas: «quieres, no quieres». Eso ya es una pregunta, así que no lleva 吗.",
       "ejemplos": ["v-bu-v-al-reves-1","v-bu-v-ordena-1"]
@@ -1161,6 +1256,7 @@
         {"zh":"不","significa":"no","etiqueta":"Negación","clase":"adverbio","aqui":"En medio de los dos 对. Suena suave: bu."},
         {"zh":"对","significa":"correcto","etiqueta":"Cómo es","clase":"adjetivo","aqui":"La segunda mitad: «…o no?»."}
       ],
+      "bloques": [{"papel":"De qué hablas","piezas":2},{"papel":"¿Sí o no?","piezas":3}],
       "molde": "Quién / qué + cómo es + 不 + cómo es",
       "porque": "对 es «correcto». 对不对 ofrece las dos respuestas, y contestas con una: 对 o 不对.",
       "ejemplos": ["v-bu-v-ordena-2","v-bu-v-elige-2"]
@@ -1176,6 +1272,7 @@
         {"zh":"不","significa":"no","etiqueta":"Negación","clase":"adverbio","aqui":"En medio de los dos 多. Suena suave: bu."},
         {"zh":"多","significa":"mucho","etiqueta":"Cómo es","clase":"adjetivo","aqui":"La segunda mitad: «…o no?»."}
       ],
+      "bloques": [{"papel":"Quién","piezas":3},{"papel":"¿Sí o no?","piezas":3}],
       "molde": "Quién / qué + cómo es + 不 + cómo es",
       "porque": "En español preguntas «¿hay muchos?». En chino es «¿son muchos o no?»: los estudiantes van primero y 多不多, al final.",
       "ejemplos": ["v-bu-v-ordena-2","v-bu-v-elige-3"]
@@ -1191,6 +1288,7 @@
         {"zh":"不","significa":"no","etiqueta":"Negación","clase":"adverbio","aqui":"En medio de los dos 好听. Suena suave: bu."},
         {"zh":"好听","significa":"bonito de oír","etiqueta":"Cómo es","clase":"adjetivo","aqui":"La segunda mitad: «…o no?»."}
       ],
+      "bloques": [{"papel":"Quién","piezas":1},{"papel":"Qué hace","piezas":2},{"papel":"¿Sí o no?","piezas":3}],
       "molde": "Quién / qué + cómo es + 不 + cómo es",
       "porque": "好听 es «bueno de oír». Primero va la acción, 唱歌, y detrás cómo suena.",
       "ejemplos": ["v-bu-v-ordena-2","v-bu-v-elige-2"]
@@ -1208,6 +1306,7 @@
         {"zh":"不","significa":"no","etiqueta":"Negación","clase":"adverbio","aqui":"En medio de los dos 好. Suena suave: bu."},
         {"zh":"好","significa":"bien, bueno","etiqueta":"Cómo es","clase":"adjetivo","aqui":"La segunda mitad: «…o no?»."}
       ],
+      "bloques": [{"papel":"Quién","piezas":1},{"papel":"Cuándo","piezas":1},{"papel":"Qué hace","piezas":3},{"papel":"¿Sí o no?","piezas":3}],
       "molde": "Propuesta + 好 + 不 + 好？",
       "porque": "Primero dices el plan entero y al final preguntas 好不好, «¿bien o no?». En español usamos «¿te parece?».",
       "ejemplos": []
@@ -1222,6 +1321,7 @@
         {"zh":"会","significa":"saber","etiqueta":"Puede","clase":"verbo auxiliar","aqui":"La segunda mitad: «…o no sabes?»."},
         {"zh":"开车","significa":"manejar","etiqueta":"Acción","clase":"verbo","aqui":"开 (manejar) + 车 (carro)."}
       ],
+      "bloques": [{"papel":"Quién","piezas":1},{"papel":"¿Sí o no?","piezas":3},{"papel":"Hacer qué","piezas":1}],
       "molde": "Quién + verbo + 不 + el mismo verbo",
       "porque": "会 es saber hacer algo que se aprende, como manejar. 会不会 pregunta «¿sabes o no sabes?».",
       "ejemplos": ["v-bu-v-ordena-4","v-bu-v-ordena-1"]
@@ -1238,6 +1338,7 @@
         {"zh":"你","significa":"tú","etiqueta":"De quién","clase":"pronombre","aqui":"El dueño por el que preguntas."},
         {"zh":"的","significa":"de","etiqueta":"De quién","clase":"partícula","aqui":"Va detrás del dueño: 你的, «tuyo»."}
       ],
+      "bloques": [{"papel":"De qué hablas","piezas":2},{"papel":"¿Sí o no?","piezas":3},{"papel":"De quién es","piezas":2}],
       "molde": "Qué + 是 + dueño + 的",
       "porque": "Al final no repites 车: 你的 ya es «tuyo». Y 是不是 pregunta, así que no lleva 吗.",
       "ejemplos": ["dou-elige-2"]
@@ -1253,6 +1354,7 @@
         {"zh":"好玩儿","significa":"divertido","etiqueta":"Cómo es","clase":"adjetivo","aqui":"好 (bueno) + 玩儿 (jugar)."},
         {"zh":"吧","significa":"¿verdad?","etiqueta":"Suposición","clase":"partícula","aqui":"Ya lo crees y pides que te lo confirmen."}
       ],
+      "bloques": [{"papel":"Quién","piezas":1},{"papel":"Qué opina","piezas":4},{"papel":"Suposición","piezas":1}],
       "molde": "Quién / qué + lo que supones + 吧？",
       "porque": "觉得 es «opinar». En español «te parece»; en chino la persona va primero: tú opinas que es divertido.",
       "ejemplos": ["ba-sugerencia-ordena-2","ba-sugerencia-ordena-4"]
@@ -1267,6 +1369,7 @@
         {"zh":"高兴","significa":"contento","etiqueta":"Cómo es","clase":"adjetivo","aqui":"Va sin 是."},
         {"zh":"吧","significa":"¿verdad?","etiqueta":"Suposición","clase":"partícula","aqui":"Ya lo crees y pides que te lo confirmen."}
       ],
+      "bloques": [{"papel":"Quién","piezas":1},{"papel":"Cuándo","piezas":1},{"papel":"Cuánto","piezas":1},{"papel":"Cómo es","piezas":1},{"papel":"Suposición","piezas":1}],
       "molde": "Quién / qué + lo que supones + 吧？",
       "porque": "En español añades «¿verdad?». En chino basta 吧 al final: ya lo crees y solo pides que te lo confirmen.",
       "ejemplos": ["ba-sugerencia-ordena-1","ba-sugerencia-al-reves-2"]
@@ -1282,6 +1385,7 @@
         {"zh":"朋友","significa":"amigo","etiqueta":"A quién","clase":"sustantivo","aqui":"A quienes van a visitar."},
         {"zh":"吧","significa":"vamos a…","etiqueta":"Propuesta","clase":"partícula","aqui":"Convierte la frase en propuesta."}
       ],
+      "bloques": [{"papel":"Cuándo","piezas":2},{"papel":"Qué hace","piezas":3},{"papel":"Propuesta","piezas":1}],
       "molde": "Acción + 吧",
       "porque": "La frase no dice quién, porque se entiende. 看朋友 es «ver a los amigos», o sea visitarlos.",
       "ejemplos": ["ba-sugerencia-elige-1","ba-sugerencia-elige-2"]
@@ -1297,6 +1401,7 @@
         {"zh":"猫","significa":"gato","etiqueta":"Qué","clase":"sustantivo","aqui":"Se cuenta con 只."},
         {"zh":"吧","significa":"¿verdad?","etiqueta":"Suposición","clase":"partícula","aqui":"Ya lo crees y pides que te lo confirmen."}
       ],
+      "bloques": [{"papel":"De qué hablas","piezas":1},{"papel":"Qué es","piezas":4},{"papel":"Suposición","piezas":1}],
       "molde": "Quién / qué + lo que supones + 吧？",
       "porque": "它们 es «ellos» para animales y cosas; suena igual que 他们. 吧 muestra que ya supones la respuesta.",
       "ejemplos": ["ba-sugerencia-ordena-1","ba-sugerencia-al-reves-2"]
@@ -1310,6 +1415,7 @@
         {"zh":"歌","significa":"canción","etiqueta":"Qué","clase":"sustantivo","aqui":"唱歌: «cantar canciones», o sea cantar."},
         {"zh":"吧","significa":"vamos a…","etiqueta":"Propuesta","clase":"partícula","aqui":"Convierte la frase en propuesta: «cantemos»."}
       ],
+      "bloques": [{"papel":"Quién","piezas":1},{"papel":"Qué hace","piezas":2},{"papel":"Propuesta","piezas":1}],
       "molde": "Quién + acción + 吧",
       "porque": "En español el verbo cambia: «cantemos». En chino queda igual, 唱歌, y 吧 lo vuelve propuesta.",
       "ejemplos": ["ba-sugerencia-al-reves-1","ba-sugerencia-elige-4"]
@@ -1326,6 +1432,7 @@
         {"zh":"玩","significa":"pasar el rato","etiqueta":"Acción","clase":"verbo","aqui":"Con una casa: ir de visita."},
         {"zh":"吧","significa":"(suaviza)","etiqueta":"Propuesta","clase":"partícula","aqui":"Vuelve amable la invitación."}
       ],
+      "bloques": [{"papel":"Cuándo","piezas":2},{"papel":"Adónde","piezas":3},{"papel":"Para qué","piezas":1},{"papel":"Propuesta","piezas":1}],
       "molde": "Acción + 吧",
       "porque": "«Cuando tengas tiempo» es solo 有时间, «tener tiempo», al inicio. No hace falta decir «cuando».",
       "ejemplos": ["ba-sugerencia-ordena-3","ba-sugerencia-elige-1"]
@@ -1340,6 +1447,7 @@
         {"zh":"一半","significa":"la mitad","etiqueta":"Cuánto","clase":"número","aqui":"一 (uno) + 半 (medio)."},
         {"zh":"吧","significa":"vamos a…","etiqueta":"Propuesta","clase":"partícula","aqui":"Convierte la frase en propuesta."}
       ],
+      "bloques": [{"papel":"Quién","piezas":1},{"papel":"Cuánto cada uno","piezas":3},{"papel":"Propuesta","piezas":1}],
       "molde": "Quién + lo que propones + 吧",
       "porque": "No hay verbo: «una persona, una mitad». Así se reparte en chino, y 吧 lo vuelve propuesta.",
       "ejemplos": ["ba-sugerencia-elige-1","ba-sugerencia-elige-4"]
@@ -1354,6 +1462,7 @@
         {"zh":"睡觉","significa":"dormir","etiqueta":"Acción","clase":"verbo","aqui":"Irse a dormir o estar durmiendo."},
         {"zh":"吧","significa":"vamos a…","etiqueta":"Propuesta","clase":"partícula","aqui":"Convierte la frase en propuesta."}
       ],
+      "bloques": [{"papel":"Quién","piezas":1},{"papel":"Cuándo","piezas":2},{"papel":"Qué hace","piezas":1},{"papel":"Propuesta","piezas":1}],
       "molde": "Quién + acción + 吧",
       "porque": "«Un poco más temprano» es 早一点儿: primero cómo, luego «un poco». No va 有点儿, que suena a queja.",
       "ejemplos": ["ba-sugerencia-elige-1","ba-sugerencia-al-reves-1"]
@@ -1368,6 +1477,7 @@
         {"zh":"去","significa":"ir","etiqueta":"Acción","clase":"verbo","aqui":"Lejos de donde está quien habla."},
         {"zh":"吧","significa":"vamos a…","etiqueta":"Propuesta","clase":"partícula","aqui":"Convierte la frase en propuesta."}
       ],
+      "bloques": [{"papel":"Quién","piezas":1},{"papel":"Cómo va","piezas":2},{"papel":"Acción","piezas":1},{"papel":"Propuesta","piezas":1}],
       "molde": "Quién + acción + 吧",
       "porque": "«En avión» es una acción: 坐飞机. Va antes de 去: primero cómo van, luego ir.",
       "ejemplos": ["ba-sugerencia-elige-1","ba-sugerencia-elige-4"]
@@ -1382,6 +1492,7 @@
         {"zh":"女儿","significa":"hija","etiqueta":"A quién","clase":"sustantivo","aqui":"A quien conoces."},
         {"zh":"吧","significa":"¿verdad?","etiqueta":"Suposición","clase":"partícula","aqui":"Ya lo crees y pides que te lo confirmen."}
       ],
+      "bloques": [{"papel":"Quién","piezas":1},{"papel":"Acción","piezas":1},{"papel":"A quién","piezas":2},{"papel":"Suposición","piezas":1}],
       "molde": "Quién / qué + lo que supones + 吧？",
       "porque": "认识 es conocer a alguien; para saber un dato se usa 知道. La persona va directa, sin «a».",
       "ejemplos": ["ba-sugerencia-ordena-2","ba-sugerencia-ordena-4"]
@@ -1397,6 +1508,7 @@
         {"zh":"口","significa":"(medida de familia)","etiqueta":"Medida","clase":"clasificador","aqui":"Al pie de la letra: «boca»."},
         {"zh":"人","significa":"persona, gente","etiqueta":"Qué","clase":"sustantivo","aqui":"No cambia en plural."}
       ],
+      "bloques": [{"papel":"Quién","piezas":2},{"papel":"Tiene","piezas":1},{"papel":"Cuántos","piezas":3}],
       "molde": "Familia + 有 + número + 口 + 人",
       "porque": "En español «somos cuatro». En chino, «mi familia tiene cuatro personas». 口 es «boca»: se cuentan las bocas.",
       "ejemplos": ["ma-elige-2"]
@@ -1411,6 +1523,7 @@
         {"zh":"卖","significa":"vender","etiqueta":"Acción","clase":"verbo","aqui":"Suena mài. Con tercer tono, 买, es «comprar»."},
         {"zh":"手机","significa":"celular","etiqueta":"Qué","clase":"sustantivo","aqui":"Lo que vende. 手 (mano) + 机 (aparato)."}
       ],
+      "bloques": [{"papel":"Quién","piezas":3},{"papel":"Qué hace","piezas":2}],
       "molde": "这 / 那 + medida + qué",
       "porque": "Entre «esta» y «tienda» va una medida. Aquí 家 no es «casa»: es la medida de tiendas y empresas.",
       "ejemplos": ["liangci-elige-3","liangci-al-reves-2"]
@@ -1425,6 +1538,7 @@
         {"zh":"真","significa":"de verdad, qué…","etiqueta":"Cuánto","clase":"adverbio","aqui":"Muestra sorpresa o admiración."},
         {"zh":"好吃","significa":"rico","etiqueta":"Cómo es","clase":"adjetivo","aqui":"好 (bueno) + 吃 (comer)."}
       ],
+      "bloques": [{"papel":"De qué hablas","piezas":3},{"papel":"Cuánto","piezas":1},{"papel":"Cómo es","piezas":1}],
       "molde": "这 / 那 + medida + qué",
       "porque": "En español «esta» va pegado a la cosa. En chino hay una medida en medio: 这, 个, 苹果.",
       "ejemplos": ["liangci-al-reves-2","liangci-elige-3"]
@@ -1440,6 +1554,7 @@
         {"zh":"块","significa":"pedazo","etiqueta":"Medida","clase":"clasificador","aqui":"Aquí mide: «un pedazo de»."},
         {"zh":"面包","significa":"pan","etiqueta":"Qué","clase":"sustantivo","aqui":"Lo que compró."}
       ],
+      "bloques": [{"papel":"Quién","piezas":1},{"papel":"Acción + 了","piezas":2},{"papel":"Cuántos y qué","piezas":3}],
       "molde": "Número + medida + qué",
       "porque": "En español dices «pedazos de pan». En chino 块 ya es «pedazo de» y va directo antes del pan.",
       "ejemplos": ["liangci-elige-2","liangci-elige-4"]
@@ -1456,6 +1571,7 @@
         {"zh":"个","significa":"(medida general)","etiqueta":"Medida","clase":"clasificador","aqui":"Entre el número y la cosa siempre va una medida."},
         {"zh":"电脑","significa":"computadora","etiqueta":"Qué","clase":"sustantivo","aqui":"电 (eléctrico) + 脑 (cerebro)."}
       ],
+      "bloques": [{"papel":"Quién","piezas":1},{"papel":"Cuándo","piezas":1},{"papel":"Acción + 了","piezas":2},{"papel":"Cuántos y qué","piezas":3}],
       "molde": "Número + medida + qué",
       "porque": "«Una computadora» necesita tres piezas: 一, 个 y 电脑. 个 sirve casi para todo; con aparatos también se usa 台.",
       "ejemplos": ["liangci-elige-2","liangci-elige-4"]
@@ -1471,6 +1587,7 @@
         {"zh":"个","significa":"(medida general)","etiqueta":"Medida","clase":"clasificador","aqui":"Entre el número y la cosa siempre va una medida."},
         {"zh":"杯子","significa":"vaso, taza","etiqueta":"Qué","clase":"sustantivo","aqui":"Lo que hay."}
       ],
+      "bloques": [{"papel":"Dónde","piezas":2},{"papel":"Hay","piezas":1},{"papel":"Cuántos y qué","piezas":3}],
       "molde": "Lugar + 有 + número + medida + qué",
       "porque": "Para decir qué hay en un lugar, el lugar va primero y sin 在. Y «dos» con medida es 两, no 二.",
       "ejemplos": ["liangci-elige-4"]
@@ -1486,6 +1603,7 @@
         {"zh":"本","significa":"(medida de libros)","etiqueta":"Medida","clase":"clasificador","aqui":"Para libros y cuadernos."},
         {"zh":"书","significa":"libro","etiqueta":"Qué","clase":"sustantivo","aqui":"Se cuenta con 本."}
       ],
+      "bloques": [{"papel":"Quién","piezas":2},{"papel":"Acción","piezas":1},{"papel":"Qué","piezas":3}],
       "molde": "这 / 那 + medida + qué",
       "porque": "En español, «a mi hermana le gusta». En chino ella va primero y 喜欢 es directo, sin «a» ni «le».",
       "ejemplos": ["liangci-ordena-2","liangci-al-reves-2"]
@@ -1500,6 +1618,7 @@
         {"zh":"只","significa":"(medida de animales)","etiqueta":"Medida","clase":"clasificador","aqui":"Para muchos animales."},
         {"zh":"狗","significa":"perro","etiqueta":"Qué","clase":"sustantivo","aqui":"Se cuenta con 只."}
       ],
+      "bloques": [{"papel":"Dónde","piezas":1},{"papel":"Hay","piezas":1},{"papel":"Cuántos y qué","piezas":3}],
       "molde": "Lugar + 有 + número + medida + qué",
       "porque": "Para decir qué hay en un lugar, el lugar va primero: 外边有… El perro se cuenta con 只.",
       "ejemplos": ["liangci-elige-2"]
@@ -1514,6 +1633,7 @@
         {"zh":"个","significa":"(medida general)","etiqueta":"Medida","clase":"clasificador","aqui":"Entre el número y la cosa siempre va una medida."},
         {"zh":"儿子","significa":"hijo","etiqueta":"Quién","clase":"sustantivo","aqui":"Los que tienes. No cambia en plural."}
       ],
+      "bloques": [{"papel":"Quién","piezas":1},{"papel":"Tiene","piezas":1},{"papel":"Cuántos","piezas":3}],
       "molde": "Quién + 有 + número + medida + quién",
       "porque": "En español basta «dos hijos». En chino va 个 en medio, y 儿子 no cambia en plural.",
       "ejemplos": ["liangci-ordena-1"]
@@ -1529,6 +1649,7 @@
         {"zh":"百","significa":"cien","etiqueta":"Cuánto","clase":"número","aqui":"Lleva número delante: 一百."},
         {"zh":"块","significa":"yuan","etiqueta":"Medida","clase":"clasificador","aqui":"Así se dice el dinero al hablar."}
       ],
+      "bloques": [{"papel":"De qué hablas","piezas":3},{"papel":"Cuánto cuesta","piezas":3}],
       "molde": "Qué + número + 块",
       "porque": "Para el precio no hace falta verbo: la cosa y el número. «Cien» es 一百, con 一 delante.",
       "ejemplos": ["liangci-al-reves-3"]
@@ -1543,6 +1664,7 @@
         {"zh":"千","significa":"mil","etiqueta":"Cuánto","clase":"número","aqui":"Lleva número delante: 两千."},
         {"zh":"块","significa":"yuan","etiqueta":"Medida","clase":"clasificador","aqui":"Así se dice el dinero al hablar."}
       ],
+      "bloques": [{"papel":"De qué hablas","piezas":2},{"papel":"Cuánto cuesta","piezas":3}],
       "molde": "Qué + número + 块",
       "porque": "«Dos mil» es 两千: delante de mil se prefiere 两. El precio va directo, sin «cuesta».",
       "ejemplos": ["liangci-al-reves-2"]
@@ -1557,6 +1679,7 @@
         {"zh":"买","significa":"comprar","etiqueta":"Acción","clase":"verbo","aqui":"La segunda acción: para qué va."},
         {"zh":"鸡蛋","significa":"huevo","etiqueta":"Qué","clase":"sustantivo","aqui":"Lo que compra."}
       ],
+      "bloques": [{"papel":"Quién","piezas":1},{"papel":"Adónde","piezas":2},{"papel":"Para qué","piezas":2}],
       "molde": "Quién + 去 / 来 + lugar + acción",
       "porque": "En español necesitas dos veces «a»: va a la tienda a comprar. En chino pones las acciones en el orden en que pasan, sin nada en medio.",
       "ejemplos": ["liandong-ordena-2","liandong-ordena-3"]
@@ -1572,6 +1695,7 @@
         {"zh":"看","significa":"ver, mirar","etiqueta":"Acción","clase":"verbo","aqui":"El verbo no cambia de forma."},
         {"zh":"电影","significa":"película","etiqueta":"Qué","clase":"sustantivo","aqui":"Lo que van a ver."}
       ],
+      "bloques": [{"papel":"Quién","piezas":1},{"papel":"Cuándo","piezas":1},{"papel":"Adónde","piezas":2},{"papel":"Para qué","piezas":2}],
       "molde": "Quién + 去 / 来 + lugar + acción",
       "porque": "Cuándo va antes de las acciones. Y las acciones, en el orden en que pasan: ir al cine y ver la película.",
       "ejemplos": ["liandong-ordena-1","liandong-elige-1"]
@@ -1586,6 +1710,7 @@
         {"zh":"中国","significa":"China","etiqueta":"Dónde","clase":"sustantivo","aqui":"中 (centro) + 国 (país)."},
         {"zh":"工作","significa":"trabajar","etiqueta":"Acción","clase":"verbo","aqui":"También es «trabajo»."}
       ],
+      "bloques": [{"papel":"Quién","piezas":1},{"papel":"Cuándo","piezas":1},{"papel":"Adónde","piezas":2},{"papel":"Para qué","piezas":1}],
       "molde": "Quién + 去 / 来 + lugar + acción",
       "porque": "来 es «venir»: quien habla está en China o se imagina allí. Si no, sería 去.",
       "ejemplos": ["liandong-elige-2","liandong-elige-4"]
@@ -1601,6 +1726,7 @@
         {"zh":"家","significa":"casa, familia","etiqueta":"Dónde","clase":"sustantivo","aqui":"El lugar."},
         {"zh":"做饭","significa":"cocinar","etiqueta":"Acción","clase":"verbo","aqui":"做 (hacer) + 饭 (comida)."}
       ],
+      "bloques": [{"papel":"Quién","piezas":1},{"papel":"Cuándo","piezas":2},{"papel":"Adónde","piezas":2},{"papel":"Para qué","piezas":1}],
       "molde": "Quién + 回 + lugar + acción",
       "porque": "La hora va antes de la acción: 六点. Y 回家 es «volver a casa», sin nada que diga «a».",
       "ejemplos": ["liandong-al-reves-1"]
@@ -1616,6 +1742,7 @@
         {"zh":"吃","significa":"comer","etiqueta":"Acción","clase":"verbo","aqui":"El verbo no cambia de forma."},
         {"zh":"晚饭","significa":"cena","etiqueta":"Qué","clase":"sustantivo","aqui":"Lo que van a comer."}
       ],
+      "bloques": [{"papel":"Quién","piezas":1},{"papel":"Cuándo","piezas":1},{"papel":"Adónde","piezas":2},{"papel":"Para qué","piezas":2}],
       "molde": "Quién + 去 / 来 + lugar + acción",
       "porque": "En español dices «al salir del trabajo». En chino 下班 va delante tal cual, y lo que sigue pasa después.",
       "ejemplos": ["liandong-ordena-2","liandong-ordena-1"]
@@ -1630,6 +1757,7 @@
         {"zh":"学习","significa":"estudiar","etiqueta":"Acción","clase":"verbo","aqui":"El verbo no cambia de forma."},
         {"zh":"汉语","significa":"chino (idioma)","etiqueta":"Qué","clase":"sustantivo","aqui":"El idioma. También se dice 中文."}
       ],
+      "bloques": [{"papel":"Quién","piezas":1},{"papel":"Adónde","piezas":2},{"papel":"Para qué","piezas":2}],
       "molde": "Quién + 去 / 来 + lugar + acción",
       "porque": "El «a» del español no se traduce: venir, aquí, estudiar chino. El orden ya dice para qué viene.",
       "ejemplos": ["liandong-ordena-3","liandong-elige-4"]
@@ -1645,6 +1773,7 @@
         {"zh":"上课","significa":"tener clase","etiqueta":"Acción","clase":"verbo","aqui":"Ir a clase o tener clase."},
         {"zh":"了","significa":"ya","etiqueta":"Ya pasó","clase":"partícula","aqui":"Al final: todo eso ya pasó."}
       ],
+      "bloques": [{"papel":"Quién","piezas":1},{"papel":"Cuándo","piezas":1},{"papel":"Adónde","piezas":2},{"papel":"Para qué","piezas":1},{"papel":"Ya pasó","piezas":1}],
       "molde": "Quién + 去 / 来 + lugar + acción",
       "porque": "了 va al final de todo, no detrás de 去: lo que ya pasó es el plan completo, ir y tomar clases.",
       "ejemplos": ["liandong-ordena-1","liandong-ordena-2"]
@@ -1661,6 +1790,7 @@
         {"zh":"吃","significa":"comer","etiqueta":"Acción","clase":"verbo","aqui":"El verbo no cambia de forma."},
         {"zh":"饺子","significa":"jiaozi (empanaditas)","etiqueta":"Qué","clase":"sustantivo","aqui":"Lo que va a comer."}
       ],
+      "bloques": [{"papel":"Quién","piezas":1},{"papel":"Cuándo","piezas":1},{"papel":"Adónde","piezas":3},{"papel":"Para qué","piezas":2}],
       "molde": "Quién + 去 / 来 + lugar + acción",
       "porque": "«Mi casa» es 我家, sin 的. Y el momento, 中午, va antes de la acción.",
       "ejemplos": ["liandong-ordena-3","liandong-elige-2"]
@@ -1675,6 +1805,7 @@
         {"zh":"看","significa":"ver, visitar","etiqueta":"Acción","clase":"verbo","aqui":"Con personas: visitarlas."},
         {"zh":"家人","significa":"familia","etiqueta":"A quién","clase":"sustantivo","aqui":"A quienes va a ver. 家 (casa) + 人 (persona)."}
       ],
+      "bloques": [{"papel":"Quién","piezas":1},{"papel":"Adónde","piezas":2},{"papel":"Para qué","piezas":2}],
       "molde": "Quién + 回 + lugar + acción",
       "porque": "回国 es «volver al país de uno»: no hace falta decir cuál. 看家人 es «ver a la familia».",
       "ejemplos": ["liandong-ordena-4"]
@@ -1690,6 +1821,7 @@
         {"zh":"吃","significa":"comer","etiqueta":"Acción","clase":"verbo","aqui":"El verbo no cambia de forma."},
         {"zh":"饭","significa":"comida","etiqueta":"Qué","clase":"sustantivo","aqui":"También es «arroz cocido»."}
       ],
+      "bloques": [{"papel":"Quién","piezas":1},{"papel":"Adónde","piezas":3},{"papel":"Para qué","piezas":2}],
       "molde": "Quién + 去 / 来 + lugar + acción",
       "porque": "«¿A qué restaurante?» no salta al inicio: 哪个饭店 se queda donde iría el lugar. No lleva 吗.",
       "ejemplos": ["liandong-ordena-1","liandong-ordena-2"]
@@ -1705,6 +1837,7 @@
         {"zh":"中国","significa":"China","etiqueta":"Dónde","clase":"sustantivo","aqui":"中 (centro) + 国 (país)."},
         {"zh":"学习","significa":"estudiar","etiqueta":"Acción","clase":"verbo","aqui":"El verbo no cambia de forma."}
       ],
+      "bloques": [{"papel":"Quién","piezas":1},{"papel":"Cuándo","piezas":2},{"papel":"Adónde","piezas":2},{"papel":"Para qué","piezas":1}],
       "molde": "Quién + 去 / 来 + lugar + acción",
       "porque": "«Cuándo» es «qué momento»: 什么时候. Va donde iría la fecha, antes de la acción. No lleva 吗.",
       "ejemplos": ["liandong-ordena-3","liandong-elige-2"]
@@ -1720,6 +1853,7 @@
         {"zh":"这个","significa":"este, esta","etiqueta":"Cuál","clase":"demostrativo","aqui":"这 (este) + 个 (medida)."},
         {"zh":"字","significa":"carácter","etiqueta":"Qué","clase":"sustantivo","aqui":"Lo que le pides leer."}
       ],
+      "bloques": [{"papel":"Pide","piezas":1},{"papel":"Quién","piezas":1},{"papel":"Acción","piezas":2},{"papel":"Qué","piezas":2}],
       "molde": "请 + quién + acción",
       "porque": "请 ya es «por favor» y va al inicio. 一下, detrás del verbo, lo hace aún más suave.",
       "ejemplos": ["qing-buyao-ordena-3","qing-buyao-al-reves-2"]
@@ -1733,6 +1867,7 @@
         {"zh":"不要","significa":"no (prohíbe)","etiqueta":"Negación","clase":"adverbio","aqui":"Delante de la acción: «no hagas eso»."},
         {"zh":"说话","significa":"hablar","etiqueta":"Acción","clase":"verbo","aqui":"Hablar en general, sin decir qué idioma."}
       ],
+      "bloques": [{"papel":"Pide","piezas":1},{"papel":"Quién","piezas":1},{"papel":"Prohíbe","piezas":1},{"papel":"Acción","piezas":1}],
       "molde": "不要 + acción",
       "porque": "En español el verbo cambia: «no hablen». En chino queda igual: 不要说话. 请 y 大家 van antes.",
       "ejemplos": ["qing-buyao-ordena-4","qing-buyao-al-reves-1"]
@@ -1746,6 +1881,7 @@
         {"zh":"喝","significa":"beber, tomar","etiqueta":"Acción","clase":"verbo","aqui":"Solo para líquidos."},
         {"zh":"茶","significa":"té","etiqueta":"Qué","clase":"sustantivo","aqui":"Lo que le ofreces."}
       ],
+      "bloques": [{"papel":"Pide","piezas":1},{"papel":"Quién","piezas":1},{"papel":"Qué hace","piezas":2}],
       "molde": "请 + quién + acción",
       "porque": "En español no hace falta decir «usted»: «tome un té». En chino es normal nombrarlo: 请您喝茶.",
       "ejemplos": ["qing-buyao-ordena-1","qing-buyao-al-reves-2"]
@@ -1760,6 +1896,7 @@
         {"zh":"狗","significa":"perro","etiqueta":"Con quién","clase":"sustantivo","aqui":"Con quien no debes jugar."},
         {"zh":"玩","significa":"jugar","etiqueta":"Acción","clase":"verbo","aqui":"También es pasar el rato o divertirse."}
       ],
+      "bloques": [{"papel":"Prohíbe","piezas":1},{"papel":"Con quién","piezas":3},{"papel":"Acción","piezas":1}],
       "molde": "不要 + acción",
       "porque": "«Con el perrito» va antes de jugar: 和小狗 y luego 玩. En español va al final.",
       "ejemplos": ["qing-buyao-al-reves-1","qing-buyao-elige-2"]
@@ -1775,6 +1912,7 @@
         {"zh":"说","significa":"decir, hablar","etiqueta":"Acción","clase":"verbo","aqui":"Se usa con idiomas y con lo que se dice."},
         {"zh":"一下","significa":"un momentito","etiqueta":"Cortesía","clase":"número","aqui":"Detrás del verbo: suaviza el pedido."}
       ],
+      "bloques": [{"papel":"Cortesía","piezas":2},{"papel":"Pide","piezas":1},{"papel":"Acción","piezas":3}],
       "molde": "请 + acción",
       "porque": "«Repítelo» es «di otra vez»: 再说. 再 va antes del verbo.",
       "ejemplos": ["qing-buyao-elige-3"]
@@ -1791,6 +1929,7 @@
         {"zh":"去","significa":"ir","etiqueta":"Acción","clase":"verbo","aqui":"Lejos de donde está quien habla."},
         {"zh":"外边","significa":"afuera","etiqueta":"Dónde","clase":"localizador","aqui":"Adónde no debes ir."}
       ],
+      "bloques": [{"papel":"Qué pasa","piezas":4},{"papel":"Prohíbe","piezas":1},{"papel":"Adónde","piezas":2}],
       "molde": "不要 + acción",
       "porque": "了 avisa un cambio: empezó a llover. Después va el consejo, sin ninguna palabra para «así que».",
       "ejemplos": ["qing-buyao-ordena-4","qing-buyao-al-reves-1"]
@@ -1807,6 +1946,7 @@
         {"zh":"多","significa":"más, mucho","etiqueta":"Cuánto","clase":"adjetivo","aqui":"Aquí va antes del verbo."},
         {"zh":"休息","significa":"descansar","etiqueta":"Acción","clase":"verbo","aqui":"El verbo no cambia de forma."}
       ],
+      "bloques": [{"papel":"Quién","piezas":1},{"papel":"Qué pasa","piezas":3},{"papel":"Pide","piezas":1},{"papel":"Qué hace","piezas":2}],
       "molde": "请 + acción",
       "porque": "«Descansa mucho» es 多休息: 多 va antes del verbo, al revés que en español.",
       "ejemplos": ["qing-buyao-elige-1"]
@@ -1823,6 +1963,7 @@
         {"zh":"打电话","significa":"llamar por teléfono","etiqueta":"Acción","clase":"verbo","aqui":"打 (hacer) + 电话 (teléfono)."},
         {"zh":"了","significa":"ya no","etiqueta":"Cambio","clase":"partícula","aqui":"Con 不要: «ya no lo hagas»."}
       ],
+      "bloques": [{"papel":"Qué pasa","piezas":4},{"papel":"Prohíbe","piezas":1},{"papel":"Acción","piezas":1},{"papel":"Cambio","piezas":1}],
       "molde": "不要 + acción",
       "porque": "不要…了 es «ya no»: pide dejar algo que hacías o ibas a hacer. El primer 了 dice que ya se hizo tarde.",
       "ejemplos": ["qing-buyao-ordena-4","qing-buyao-elige-2"]
@@ -1836,6 +1977,7 @@
         {"zh":"那个","significa":"ese, esa","etiqueta":"Cuál","clase":"demostrativo","aqui":"那 (ese) + 个 (medida)."},
         {"zh":"水","significa":"agua","etiqueta":"Qué","clase":"sustantivo","aqui":"Lo que no debes tomar."}
       ],
+      "bloques": [{"papel":"Prohíbe","piezas":1},{"papel":"Acción","piezas":1},{"papel":"Qué","piezas":2}],
       "molde": "不要 + acción",
       "porque": "不要 junta «no» y «querer», pero delante de una acción prohíbe: «no hagas eso». El verbo queda igual.",
       "ejemplos": ["qing-buyao-ordena-4","qing-buyao-ordena-2"]
@@ -1849,6 +1991,7 @@
         {"zh":"写","significa":"escribir","etiqueta":"Acción","clase":"verbo","aqui":"El verbo no cambia de forma."},
         {"zh":"汉字","significa":"caracteres chinos","etiqueta":"Qué","clase":"sustantivo","aqui":"Lo que le pides escribir. 汉 (chino) + 字 (carácter)."}
       ],
+      "bloques": [{"papel":"Pide","piezas":1},{"papel":"Quién","piezas":1},{"papel":"Qué hace","piezas":2}],
       "molde": "请 + quién + acción",
       "porque": "请 va al inicio y vuelve amable el pedido. Con 您 es más cortés que con 你.",
       "ejemplos": ["qing-buyao-ordena-3","qing-buyao-ordena-1"]

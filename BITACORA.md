@@ -333,7 +333,6 @@ El primer build falló por el propietario del caché global de SWC en Windows; a
 usar un caché aislado dentro del worktree compiló correctamente. No se probaron
 los recorridos con sesión ni una revisión nativa completa de las 2637 frases.
 
-
 ## 2026-10-12 (madrugada) — HSK 3.0 completo, votación que sigue a la clase y Renshi
 
 De la limpieza de reglas a un catálogo de 10 896 palabras en producción y un
@@ -419,7 +418,6 @@ P0 "sin conexión" en la votación y P1 `lang="zh-Hans"` de la auditoría de
 Cline; avisar a la profesora del dominio nuevo; borrar los worktrees ya unidos
 (`-hsk`, `-votacion`, `-busqueda`, `-renshi`); matar el Next huérfano del 3001.
 
-
 ## 2026-10-13 — Una frase por sentido pendiente de las plantillas temáticas
 
 Ever redujo el alcance de esta tarea de tres a dos y finalmente a una frase
@@ -482,7 +480,6 @@ tarea de `TRABAJO-EN-CURSO.md`, como corresponde al integrarla.
 **Pendiente / no probado:** revisión humana nativa, contraste sistemático con
 BCC, prueba visual de la clase con estos ejemplos y su uso con la profesora.
 Las frases siguen siendo borradores editoriales `unreviewed`.
-
 
 ## 2026-10-16 — Inicio docente para preparar la clase
 
@@ -947,7 +944,6 @@ puntos no es tocable (16 px). Sin migración.
   esquemas SVG propios, y la rama `trazos-sobre-caracter` (sin integrar) marca el trazo
   en verde sobre el carácter del ejemplo; el número de trazo se comprobó con la línea
   central de los datos de `hanzi-writer-data`.
-
 
 ## 2026-12-06 · Identidad visual «papel y tinta / tinta y oro»
 
@@ -1928,7 +1924,6 @@ palabra vuelve al final).
 - Capturas: `bitacora-capturas/2026-12-09/30-radio-sin-voz-con-audio-360.png`, `31-aviso-salir-360.png`, `32-selector-tras-salir-360.png`, `33-hoja-niveles-360.png`. No tomé «antes» de la lentitud: no se mide bien con capturas.
 - **Límites.** Medí el tiempo en desarrollo, no en producción (Vercel gru1 ↔ Supabase). El selector completo aún tarda ~1,5 s por las consultas del servidor; no medí cuál pesa más ni cacheé el avance (cambia con el alumno). No probé la radio con audio real en el celular. Pairing cuenta «respondió» solo desde la segunda ronda. El aviso de salir está solo en español, como el resto del texto de los ejercicios.
 
-
 ## 2026-12-09 — Repaso del alumno en móvil (rama `repaso-movil`)
 
 **Origen.** Ever propuso un mockup móvil del repaso (`Renshi-Repaso-Movil-v01.html`).
@@ -1990,7 +1985,6 @@ parte feo dentro de una cápsula). Pendiente en `CardBack` (`dense`); sin tocar 
 - Sin verificar con ojos: el corazón de la frase (el banco /lab no tiene sesión ni frases
   favoritas), el caso de varias categorías largas en 360 px y palabras de dos caracteres en 360 px.
 - Nota: en claro, `text-primary` es un rojo parduzco; los títulos dorados del oscuro salen rojizos.
-
 
 ## 2026-12-10 — La radio seguía muda en el celular: catálogo de audios viejo en el navegador (rama `radio-cache-audio`)
 
@@ -2331,7 +2325,6 @@ parte feo dentro de una cápsula). Pendiente en `CardBack` (`dense`); sin tocar 
 - **Probado.** `tsc` y `eslint` limpios; 287 pruebas unitarias; `test:xiaomo` 62/62 (prueba nueva: el panel de los tres no trae hanzi ni otro botón que «Siguiente»). Visto a 390 px en claro y oscuro, sin errores de consola.
 - Capturas: bitacora-capturas/2026-12-23/01-feedback-completar-mal-antes.png, 02-feedback-oir-mal-antes.png, 03-feedback-pinyin-mal-antes.png; después, las mismas con `-despues`, y en oscuro `-mal-oscuro-despues`. Script: `scripts/capturas-feedback-migracion.mjs`.
 
-
 ## 2026-12-26 — «¿Cómo se lee?»: la palabra en una oración al responder, sin «Elegiste / Era»
 
 - **Por qué.** Ever: al acertar (y al fallar) falta cerrar el círculo de leer a entender en contexto; «siempre debemos tener la oración en contexto». Y la caja «Elegiste / Era» repetía lo que ya dicen las opciones (✓/✗): mejor ese espacio para la oración.
@@ -2343,14 +2336,12 @@ parte feo dentro de una cápsula). Pendiente en `CardBack` (`dense`); sin tocar 
 - **Probado.** `tsc` y `eslint` limpios; pruebas unitarias (5 nuevas de `sentence-highlight`); `test:xiaomo` (prueba nueva: oración solo tras responder, resaltada en las tres líneas, con audio, sin «Elegiste»). Visto a 390 px en claro y oscuro, sin errores de consola.
 - Capturas: bitacora-capturas/2026-12-26/01-sonidos-bien-antes.png, 02-sonidos-mal-antes.png (y `-completa`); con la oración, `-despues`; sin la caja, `-sin-comparacion` y `-oscuro-sin-comparacion`. Script: `scripts/capturas-oracion-sonidos.mjs`.
 
-
 ## 2026-12-26 — La pregunta fallada vuelve con las opciones en otro sitio
 
 - **Por qué.** Ever: cuando una pregunta vuelve al final, las opciones salían en el mismo orden y se responde por la posición que acabas de ver («la de arriba a la derecha»), no por la palabra.
 - **Cambio.** `src/lib/reorder.ts` (nuevo, puro): `moveAnswer` rota las opciones un puesto, así cada una (la correcta incluida) cambia de sitio seguro, sin depender del azar; `rescramble` da a las piezas de Ordenar otro desorden que no deje la frase resuelta. `usePracticeSession` acepta `reorder` y lo aplica a la pregunta que vuelve: Elegir, Completar, Oír y Ordenar; «¿Cómo se lee?» lo hace en su propia cola. Tonos no: sus botones 1-4 son un teclado fijo.
 - **Pendiente (antes de la alfa).** El orden inicial sale de una semilla con los ids de la lección: la misma práctica pone la correcta en el mismo sitio cada vez que se abre. Hacerlo con una semilla por visita, junto con el modo sin conexión.
 - **Probado.** `tsc` y `eslint` limpios; pruebas unitarias (2 nuevas de `reorder`); `test:xiaomo` (prueba nueva: en Elegir, la fallada vuelve con cada opción en otro sitio). Sin cambio visual que capturar.
-
 
 ## 2026-12-26 — La oración en contexto en Elegir, Oír y Pinyin; «¿Cómo se lee?» pasa a Practicar
 
@@ -2364,7 +2355,6 @@ parte feo dentro de una cápsula). Pendiente en `CardBack` (`dense`); sin tocar 
 - Capturas: bitacora-capturas/2026-12-26/03…08-{elegir,oir,pinyin}-{bien,mal}-antes.png y `-despues` (y `-oscuro-despues`, `-completa`); 02-sonidos-mal-despues-pieza-comun.png; 09-practicar-selector-fonetica-antes.png y `-despues`; 10-practicar-sonidos-hsk2-pregunta-despues.png, 11-practicar-sonidos-hsk2-respondida-despues.png. Scripts: `scripts/capturas-oracion-practicar.mjs`, `scripts/capturas-sonidos-practicar.mjs`.
 - **Opciones en dos columnas (Ever: «una debajo de otra ocupan mucho espacio»).** `AnswerList` pasa a cuadrícula de dos; si son impares (Oír trae 3), la última va centrada a media anchura. La ✓/✗ va en la esquina de arriba a la derecha, como en «¿Cómo se lee?». Vale para Elegir, Oír y Completar; la correcta ya no queda tapada por el panel a 390 px. `test:xiaomo` 67/67. Capturas: 03…08-{elegir,oir,pinyin}-{bien,mal}-dos-columnas.png, 12-13-completar-{bien,mal}-dos-columnas.png (y `-oscuro-`).
 
-
 ## 2026-12-26 — Emparejar suelda el par acertado; «N palabras más» al terminar
 
 - **Por qué.** Ever: al acertar en Emparejar, el hanzi y su significado quedaban en filas distintas, sin nada que los uniera. Y con 20 de 20 a la primera, la salida principal era «Repasar con tarjetas», cuando lo natural es seguir con más palabras.
@@ -2375,7 +2365,6 @@ parte feo dentro de una cápsula). Pendiente en `CardBack` (`dense`); sin tocar 
 - **Sin probar.** «N palabras más» en una práctica real de /estudiante: la sesión de prueba de hanzi-dev venció y la clave la escribe Ever (`npm run test:sesion:dev alumno`).
 - Capturas: bitacora-capturas/2026-12-26/14-emparejar-par-acertado-antes.png y `-despues` (y `-oscuro-`); 15-emparejar-final-antes.png y `-despues` (en el banco de pruebas no cambia). Script: `scripts/capturas-emparejar-union.mjs`.
 - Captura pendiente: pantalla final de una práctica de /estudiante con «20 palabras más».
-
 
 ## 2026-12-26 — Avance visible por bloque, fin de las tandas repetidas y paso a tarjetas
 
@@ -2389,7 +2378,6 @@ parte feo dentro de una cápsula). Pendiente en `CardBack` (`dense`); sin tocar 
 - **Sin probar.** El guardado real de la nueva fecha en la base: la sesión de alumno de la base dev caducó y no se escribió en producción.
 - Capturas: bitacora-capturas/2026-12-26/16-avance-alta-frecuencia, 17-avance-radicales, 18-avance-nivel-hsk (`-antes`, `-despues` y `-oscuro-`); 19-final-repasar-con-tarjetas-despues.png, 20-tarjetas-de-lo-practicado-despues.png. Scripts: `scripts/capturas-avance-bloques.mjs`, `scripts/capturas-final-tarjetas.mjs`. Captura pendiente: la pantalla final de «¿Cómo se lee?» con su botón de tarjetas.
 
-
 ## 2026-12-26 — Audio: lo que faltaba de Alta frecuencia y una versión lenta de verdad
 
 - **Por qué.** Ever: «no suena tan natural». Lo revisé en producción: todos los ejercicios pasan por `speakChinese`, pero (1) de las 1 000 palabras de Alta frecuencia solo 626 tenían mp3 de Azure (HSK 1-3 completo; 与, 经, 使用… sonaban con la voz del navegador) y (2) la velocidad por defecto, 0.8, estiraba el mp3 normal con `playbackRate`, y eso deja la voz arrastrada.
@@ -2399,7 +2387,6 @@ parte feo dentro de una cápsula). Pendiente en `CardBack` (`dense`); sin tocar 
   - Generación en producción (GO de Ever): 472 textos de frecuencia (~3 000 caracteres), luego la lenta de HSK 1-3 (3 643) y de frecuencia (2 740), ~61 000 caracteres en total, dentro del tramo gratis. Corre en segundo plano, a 18 por minuto.
 - **Probado.** `tsc` y `eslint` limpios; simulaciones del script. El reproductor con versión lenta no está probado en el navegador: los audios lentos se están generando.
 - **Sin captura:** el cambio es de sonido.
-
 
 ## 2026-12-26 — Emparejar de corrido: un solo resultado al final y «Practicar errores»
 
@@ -2415,14 +2402,12 @@ parte feo dentro de una cápsula). Pendiente en `CardBack` (`dense`); sin tocar 
 - Capturas: bitacora-capturas/2026-12-26/21-emparejar-inicio, 22-emparejar-fallo, 23-emparejar-fin-de-ronda, 24-emparejar-resultado (`-antes`, `-despues` y `-oscuro-`). Script: `scripts/capturas-emparejar-flujo.mjs`.
 - **Al integrar con el avance por bloque.** El resultado nuevo conserva el paso a tarjetas («Repasar estas N con tarjetas») y lo acertado a la primera vuelve mañana. `scripts/capturas-final-tarjetas.mjs` adaptado a las rondas seguidas. Sobre el conjunto: 303 unitarias, `test:xiaomo` 70/70, `tsc` y `eslint` limpios. Capturas: bitacora-capturas/2026-12-26/25-emparejar-resultado-con-tarjetas-despues.png, 26-tarjetas-tras-emparejar-despues.png.
 
-
 ## 2026-12-26 — `prueba-offline-parejas.mjs` al día con el Emparejar de corrido
 
 - **Por qué.** Buscaba los botones y la disposición anteriores, y no cubría lo que ahora se guarda.
 - **Cambio.** Juega dos rondas sin red y comprueba: el paso solo de una a otra, el resultado, que la cola distinga falladas, con pista y a la primera, y que «Practicar errores» no guarde nada. Con la base dev, además: la cola se vacía al volver la red, llega un evento por fallada y lo acertado a la primera vuelve mañana o después. Nuevo `--sin-guardar`: bloquea todo envío y sirve sin la base dev. Sale con error si algo falla.
 - **Probado.** `--sin-guardar`: 9 de 9 comprobaciones en 12 s; `eslint` limpio. **Sin probar:** el modo completo, porque la sesión de alumno de la base dev caducó (`npm run test:sesion:dev alumno`).
 - **Sin captura:** es un script de prueba.
-
 
 ## 2026-12-26 — El inicio del alumno se pinta por partes
 
@@ -2439,7 +2424,6 @@ parte feo dentro de una cápsula). Pendiente en `CardBack` (`dense`); sin tocar 
   - Medir en producción después del despliegue.
 - Capturas: bitacora-capturas/2026-12-26/30-inicio-volviendo-antes.png y `-despues` (a los 150 ms); 32-inicio-saludo-visible-antes.png y `-despues`; 31-inicio-cargado-antes.png y `-despues` (y `-oscuro-`). «Antes» sale de producción y «después» del servidor local. Script: `scripts/capturas-inicio-por-partes.mjs`.
 
-
 ## 2026-12-26 — Emparejar: cada palabra del resultado abre su ficha en contexto
 
 - **Por qué.** Ever: desde el resumen, cada palabra debería llevar a una tarjeta con sus oraciones.
@@ -2448,7 +2432,6 @@ parte feo dentro de una cápsula). Pendiente en `CardBack` (`dense`); sin tocar 
 - **Probado.** `tsc` y `eslint` limpios; 303 unitarias; `test:xiaomo` 71/71, con un recorrido nuevo (ficha con y sin oración, orden, cierre y foco). Visto a 390 px en claro y oscuro con datos reales y los envíos bloqueados. **Sin probar:** celular real.
 - Capturas: bitacora-capturas/2026-12-26/27-emparejar-resultado-filas (`-antes`, `-despues` y `-oscuro-`), 28-emparejar-ficha-despues.png y `-oscuro-despues`. Script: `scripts/capturas-emparejar-ficha.mjs`.
 
-
 ## 2026-12-26 — La ficha en contexto, también en Elegir, Completar, Oír y Pinyin
 
 - **Por qué.** Ever probó la ficha en Emparejar y pidió llevarla a estos cuatro.
@@ -2456,14 +2439,12 @@ parte feo dentro de una cápsula). Pendiente en `CardBack` (`dense`); sin tocar 
 - **Probado.** `tsc` y `eslint` limpios; 303 unitarias; `test:xiaomo` 75/75, con 4 recorridos nuevos (uno por ejercicio). Visto a 390 px en claro y oscuro en el banco de pruebas. **Sin probar:** celular real.
 - Capturas: bitacora-capturas/2026-12-26/29-elegir, 30-completar, 31-oir y 32-pinyin, cada una con `-final-falladas` (`-antes`, `-despues`) y `-ficha-despues`, también en `-oscuro-`. Script: `scripts/capturas-falladas-ficha.mjs`.
 
-
 ## 2026-12-26 — El inicio, en un solo bloque
 
 - **Por qué.** Medido en producción después de desplegar el inicio por partes: los bloques aparecían en saltos de ~300 ms (301, 608, 914), porque React muestra los `<Suspense>` en tandas separadas por al menos 300 ms. Con cinco bloques, el último llegaba a los 620–920 ms aunque los datos estuvieran a los ~450: peor que antes para terminar de cargar, aunque ya no hubiera pantalla en blanco.
 - **Cambio.** Un solo `<Suspense>` para la cabecera de texto y los bloques. El esqueleto trae el saludo con el nombre y un hueso por bloque, y el contenido llega todo junto. Xiaomo pasa a la esquina con posición absoluta, fuera del bloque que espera, para que no se vuelva a montar.
 - **Probado.** `tsc` y `eslint` limpios. Visto a 390 px en claro y oscuro, en local contra producción: misma vista que antes; mientras carga, saludo y esqueleto.
 - Capturas: bitacora-capturas/2026-12-26/31-inicio-cargado-un-bloque.png y 32-inicio-saludo-visible-un-bloque.png (y `-oscuro-`).
-
 
 ## 2026-12-26 — Emparejar: el tablero en pantallas anchas
 
@@ -2473,14 +2454,12 @@ parte feo dentro de una cápsula). Pendiente en `CardBack` (`dense`); sin tocar 
 - Capturas: bitacora-capturas/2026-12-26/40-emparejar-tablero, 41-emparejar-fallo, 42-emparejar-ronda-resuelta (`-390-oscuro`, `-820-oscuro`, `-1366-oscuro`, `-1440`; `-antes` y `-despues`). Script: `scripts/capturas-emparejar-ancho.mjs`.
 - **Corrección, mismo día.** Medido en producción, un solo bloque dentro de `StudentHome` seguía en ~605–625 ms: quedaban dos bloques anidados (el de `page.tsx`, que espera la sesión, y el del inicio) y sus tandas de 300 ms se sumaban. Ahora el único bloque es el de `page.tsx`, con `HomeSkeleton` como espera: es neutro (bloques grises, sin saludo ni mascota), porque también lo ve quien entra a la portada sin cuenta. Antes, esa espera era un `<main>` vacío. La cabecera del alumno vuelve a ser la original. Capturas: 30-inicio-volviendo-bloque-pagina.png, 31-inicio-cargado-bloque-pagina.png (y `-oscuro-`), 33-portada-visita-cargando-oscuro-bloque-pagina.png.
 
-
 ## 2026-12-26 — La ficha en contexto, también en Tonos
 
 - **Por qué.** Ever pidió activarla donde faltaba.
 - **Cambio.** Las palabras falladas de Tonos abren su ficha, como en los otros cuatro. `MissedWords` exige ahora `lesson` y pierde la variante sin ficha, que ya nadie usaba. Tonos sigue sin mover el repaso.
 - **Probado.** `tsc` y `eslint` limpios; 308 unitarias; las 76 de `test:xiaomo` en verde (la nueva, de Tonos, tras corregir en ella el nombre del botón «Siguiente palabra»). Visto a 390 px en claro y oscuro en el banco de pruebas. **Sin probar:** celular real.
 - Capturas: bitacora-capturas/2026-12-26/33-tonos-final-falladas (`-antes`, desde producción, y `-despues`) y 33-tonos-ficha-despues.png, también en `-oscuro-`. Script: `scripts/capturas-falladas-ficha.mjs`.
-
 
 ## 2026-12-26 — El inicio sale al instante y recalcula por detrás
 
@@ -2489,7 +2468,6 @@ parte feo dentro de una cápsula). Pendiente en `CardBack` (`dense`); sin tocar 
 - **Probado.** `tsc` y `eslint` limpios; 303 unitarias. Medido con el build de producción en local contra la base de producción (solo lectura; la práctica se simula con el aviso en `localStorage`): yendo a Aprende y volviendo, el inicio sale en 37–65 ms (antes ~450 ms); con práctica, «calculando» y cifras al día a los ~0,93 s (desde Lima a São Paulo; en Vercel debería ser menos). **Sin probar:** en Vercel y en celular real; una práctica real de punta a punta.
 - Capturas: bitacora-capturas/2026-12-26/34-inicio-calculando.png y 34-inicio-al-dia.png. Script: `scripts/medir-vuelta-inicio.mjs`.
 
-
 ## 2026-12-26 — El rastreador HSK lleva a aprender el nivel
 
 - **Por qué.** Ever: en Aprende, la fila «HSK 1 · 60 de 300» abre el rastreador, pero desde ahí no se podía empezar a aprender. Incoherente: las colecciones sí llevan a estudiar.
@@ -2497,14 +2475,12 @@ parte feo dentro de una cápsula). Pendiente en `CardBack` (`dense`); sin tocar 
 - **Probado.** `tsc` y `eslint` limpios; 303 unitarias. En local contra producción: los cuatro enlaces (Reconocer y Escribir) abren su práctica, solo cargándola. Visto a 390 px en claro y oscuro. **Sin probar:** el caso de nivel completo (el alumno de prueba no tiene ninguno) y celular real.
 - Capturas: bitacora-capturas/2026-12-26/35-rastreador-hsk1-antes.png y -despues.png (y `-oscuro-`). Script: `scripts/capturas-rastreador-botones.mjs`.
 
-
 ## 2026-12-26 — El rastreador HSK, rehecho: mapa con pinyin, lista, ficha al tocar y dos columnas
 
 - **Por qué.** Crítica de la pantalla (siete filas de controles antes de la primera palabra) y un prototipo que Ever trajo y prefirió al mío. Ever pidió que en el mapa no se repita «En progreso / Dominada» en cada ficha, sino el pinyin, con una leyenda; y que funcione en el celular. Rehecho desde sus capturas, con correcciones (tanda 1; buscador, selección y mazos quedan para las tandas 2 y 3).
 - **Cambio.** Escritorio: el mapa a la izquierda y un panel fijo a la derecha con Reconocer/Escribir, «64 de 300 palabras · 21 %» (mismo criterio que Aprende), barra de tres colores y los botones de aprender o repasar. Celular: una columna, con el panel antes del mapa. El mapa muestra hanzi y pinyin (las palabras de 3 o más caracteres bajan de tamaño para no partirse) y ✓ en las dominadas; la leyenda es el filtro, con su color y su cifra (Todas, Por aprender, En progreso, Dominadas y Descartadas si hay). Vista Mapa, Lista (hanzi, pinyin, significado y estado) o Puntos. Tocar una palabra abre su ficha corta (hoja desde abajo en el celular, ventana al centro en escritorio) con «Practicar esta palabra» y «Ver la palabra completa». El catálogo del nivel trae ahora pinyin y significado. El resumen dice «por aprender», como el filtro.
 - **Probado.** `tsc` y `eslint` limpios; 303 unitarias. En local contra producción (solo lectura), a 390 y 1366 px en claro y oscuro: mapa, lista y ficha; «Practicar esta palabra» abre la tarjeta de esa palabra; HSK 7–9 sigue abriendo en Puntos (5 600). **Sin probar:** celular real; el nivel completo.
 - Capturas: bitacora-capturas/2026-12-26/36-rastreador-arriba y 36-rastreador-mapa (`-390`, `-1366`, `-oscuro`; `-antes` desde producción y `-despues`), 36-rastreador-ficha y 36-rastreador-lista (`-despues`). Script: `scripts/capturas-rastreador-mapa.mjs`.
-
 
 ## 2026-12-26 — Rastreador HSK: buscador y selección de palabras para practicar
 
@@ -2569,7 +2545,6 @@ Capturas: `bitacora-capturas/2026-12-26/40-fin-escribir-{390,1366}[-oscuro]-{ant
 - La IA a veces explica de más (en 我去想中国 dijo «falta 去»): para eso está la revisión del equipo.
 
 Capturas: antes `bitacora-capturas/2026-12-27/01…06-gramatica-ia-{estructura,sin-patron,orden}-{claro,oscuro}-antes.png`; después `07…12-…-despues.png`, `13-gramatica-ia-revision-claro-despues.png`, `14-gramatica-ia-sin-respuesta-claro-despues.png`, `15-gramatica-ia-clase-claro-despues.png`.
-
 
 ## 2026-12-27 — En las prácticas, 10 son 10, y un mismo final para todas
 
@@ -2778,6 +2753,19 @@ Capturas: antes `bitacora-capturas/2026-12-27/01…06-gramatica-ia-{estructura,s
 - **Costo:** una consulta más al abrir una práctica (las palabras ya vistas), en paralelo con las otras.
 - **Probado.** `tsc` y `eslint` limpios; 358 unitarias (10 nuevas); `next build`. Con sesión contra `hanzi-dev` (`tests/scripts/tandas-hsk1.mjs`): primera tanda, octava con siete ya vistas, vencidas primero y los ejercicios abren. El alumno temporal se borró. **Sin probar:** celular real, Safari, y cuánto tarda la consulta nueva con un historial largo.
 - Capturas: (`bitacora-capturas/2026-12-27/`) `tandas-primera-390-antes.png`, `tandas-primera-390-despues.png`, `tandas-ordenar-390-despues.png`.
+
+## 2026-12-27 — Piloto de «Corregir mi chino» en `/lab` (rama `corregir-mi-chino`)
+
+- **Qué es.** El alumno escribe su propia frase con dos palabras de su tanda; DeepSeek dice si está bien, qué falló y por qué; él la escribe de nuevo con la corrección tapada. Cinco frases por tanda, HSK 1 a 3, con cuenta. Brief: `BRIEF-CORREGIR-MI-CHINO.md`.
+- **Qué se guarda.** Las palabras, si acertó, el tipo de error y el punto de gramática, que suma en «Lo que te cuesta» con los de Gramática. **La frase no se guarda**; solo llega al equipo si el alumno la reporta. A DeepSeek no van nombre, correo ni id. `/privacidad` lo dice en los tres idiomas.
+- **Gasto.** Tope propio de USD 1 al día y 100 frases por alumno; se reserva el peor caso antes de llamar y se ajusta después con el token del servidor. Usa las variables que ya existen.
+- **Sondeo** (`scripts/sondeo-corregir.mjs`, 42 frases inventadas, dos pasadas): 40 y 41 aciertos, ninguna falsa alarma. Falla sobre todo cuando la frase está bien escrita pero no dice lo que quiso decir. Las explicaciones las leyó Claude, **no un nativo**.
+- **Corregido al ver las capturas:** el panel tapaba el motivo; el motivo regalaba la respuesta al reescribir; la marca partía 大学 por la mitad.
+- **Pinyin de la corregida:** lo pone el código con las lecturas del temario, no la IA. Un carácter con varias lecturas puede salir mal.
+- **Migración** `20261227050000`, aplicada en `hanzi-dev` con respaldo previo. Allí ya estaba `20261228000000` de `mazos-alumno` (otra sesión): se copió su archivo solo para que la herramienta aceptara el historial y se borró; no se reparó nada. **Producción, sin tocar.**
+- **Probado.** `tsc` y `eslint` limpios; 381 unitarias; `test:db`; `next build`; recorrido con sesión, IA real y corte de red (`tests/scripts/corregir-mi-chino.mjs`). El alumno temporal se borró.
+- **Sin probar:** celular real, teclado chino real, Safari, el envío de un reporte desde aquí y qué tan útil es con frases de un alumno de verdad.
+- Capturas: (`bitacora-capturas/2026-12-27/`, pantalla nueva: no hay «antes») `corregir-1-escribir-390.png`, `corregir-2-correccion-390.png`, `corregir-2-correccion-390-oscuro.png`, `corregir-3-reescribir-390.png`, `corregir-4-bien-390.png`, `corregir-5-final-390.png`.
 
 ## 2026-12-27 — Integración de `ordenar-ordenes` y `tandas-que-combinan` a `master` (local)
 
@@ -3045,6 +3033,197 @@ Capturas: antes `bitacora-capturas/2026-12-27/01…06-gramatica-ia-{estructura,s
 - **Menor, para la revisión:** cada nivel repite una frase en dos ejercicios: 他走进来了 (HSK 2) y 今天我们去爬山了 (HSK 3).
 - Capturas: no aplica, la app no cambia.
 
+## 2026-12-27 — «Mis errores»: una tanda mezclada con lo que fallas (rama `mis-errores`)
+
+- **Qué es.** La mejora 9 de «Renshi como profesor», con GO de Ever para la versión mezclada. Una práctica de hasta 10 preguntas armada con lo que «te cuesta» y, si no alcanza, con lo último que fallaste y no volviste a acertar. Cada error va con su ejercicio, sin cambiar de pantalla: un par confundido sale en Elegir (o en Escuchar, si las confundiste al oír) con la otra palabra **siempre** entre las opciones; unos tonos cruzados, en Tonos con esas palabras; un punto de gramática, con sus consignas; una palabra suelta, en Escuchar o en Elegir. Las dos preguntas de un par no salen seguidas.
+- **Por qué.** Hasta ahora «Practicar esto» abría las palabras en un ejercicio cualquiera, con opciones al azar: las dos que confundes casi nunca salían juntas.
+- **Dónde.** `?repaso=errores`. Botón «Practicar mis errores (N)» en la franja de Practicar, solo si hay algo, y «Practicar todo junto» en Perfil → Diagnóstico → «Lo que te cuesta». Al final, cada pregunta con ✓ o ✗ y, en los pares, con qué la confundías. «Otra ronda» vuelve a armar la tanda.
+- **Cómo.** Lógica pura en `src/lib/mistakes-practice.ts`; lectura en `src/lib/student-mistakes.ts`, que comparte con «Lo que te cuesta» la lectura de la memoria (`loadAnswers`, una vez por petición). El contenedor `mistakes-practice.tsx` encadena los ejercicios de siempre como tramos (`practice/mixed-step.ts`): Elegir, Escuchar, Tonos y Gramática aceptan `step`, cuentan sobre la tanda entera y avisan al terminar. Todas las respuestas van a la memoria con una sola sesión, así que acertar aquí también saca de «te cuesta». Sin migración ni variables nuevas.
+- **Fallo de la cola, arreglado de paso.** `outbox-core` leía la cola una sola vez por vuelta: lo que se respondía mientras se enviaba esperaba a la próxima carga de página (el candado `ifAvailable` saltaba el nuevo envío). Con respuestas rápidas, la tanda dejaba 4 de 5 sin llegar y «Otra ronda» se armaba sin ellas. Ahora la vuelta en curso recoge lo que llega; cada envío se intenta una vez por vuelta. Afectaba a todos los ejercicios; nada se perdía, solo llegaba tarde.
+- **Probado.** `tsc`; `eslint` de lo tocado; 399 unitarias (10 nuevas: el armado y la cola); `next build`. Contra `hanzi-dev` con alumno temporal (borrado): `tests/scripts/mis-errores.mjs` siembra un par, unos tonos, una consigna y una palabra al oír, entra por Practicar, responde la tanda (Elegir, Tonos, Gramática, Escuchar), comprueba el rival entre las opciones, el contador y que las 5 respuestas quedaron con una sola sesión, y entra también desde Diagnóstico. Pasó tres veces seguidas tras el arreglo de la cola; antes fallaba.
+- **Sin probar:** celular real, Safari, un historial largo (lee hasta 1000 respuestas de 60 días, como «Lo que te cuesta»). Una palabra que cambia de tono al hablar (con 一 o 不) no entra en Tonos: se salta.
+- Capturas: `bitacora-capturas/2026-12-27/mis-errores-entrada-practicar-390.png`, `mis-errores-par-pregunta-390.png`, `mis-errores-par-respondida-390-0.png`, `mis-errores-gramatica-390.png`, `mis-errores-final-390.png`, `mis-errores-diagnostico-390.png`, `mis-errores-pregunta-oscuro-390.png`, `mis-errores-despues-de-la-tanda-oscuro-390.png`.
+
+## 2026-12-27 — «Mis errores»: opciones que significaban lo mismo (rama `mis-errores`)
+
+- **Qué pasaba.** La integradora frenó la rama: el rival entraba como opción sin mirar el significado. Con 他们/它们 salía «ellos; los» dos veces, y si el alumno elegía la otra, contaba como error. Había 16 grupos así en HSK 1–3. Además, el relleno se comparaba solo con la respuesta, no con el rival.
+- **Arreglo.** En `rivalQuestion`, cada opción tiene que ser incorrecta frente a todas las demás: no puede compartir significado, y dos significados idénticos y cortos («yo») también cuentan como iguales. Al oír, el rival puede diferir solo en el tono (买/卖, que es el error que se practica), pero no puede sonar idéntico. Si no pasa, la pregunta sale sin él.
+- **Probado.** Dos pruebas nuevas, que fallan sin el arreglo; las demás siguen pasando. Unida con `master` local hasta `9892ce1`; los choques fueron solo en `BITACORA.md` y `TRABAJO-EN-CURSO.md`. Sobre el resultado unido: `tsc`, `eslint` de lo tocado, 428 unitarias, `next build` y `tests/scripts/mis-errores.mjs` contra `hanzi-dev`, con un alumno temporal que se borró al terminar: «Todo bien».
+- Capturas: no aplica; la pantalla es la misma, cambian las opciones que se eligen.
+
+## 2026-12-27 — Integración de `mis-errores` a `master` y subida a producción
+
+- Merge `f736dca`, con GO de Ever para unir, probar y subir. Sin choques, sin migración ni variables. En la misma subida van `inicio-pedidos-repetidos`, `gramatica-hsk2` y `gramatica-hsk3`, que no cambian la app.
+- **El fallo que la frenó está corregido.** Con 他们/它们 ya no sale «ellos; los» dos veces. Además se armaron 2320 preguntas con las palabras de HSK 1 a 3 (los 16 grupos de igual significado y pares al azar): ninguna repite significado, y 买/卖 sigue entrando al oír.
+- **Probado:** `next build`, `tsc`, `eslint`, 428 unitarias, `test:db` (284), Xiaomo (las dos que tropiezan con el build local pasan en desarrollo) y visuales. Contra `hanzi-dev`: la tanda de errores, la memoria de respuestas, la práctica sin red (la rama toca la cola de envío), «Frases», «Teclear», las tandas, las correcciones de HSK 2 y 3, los pilotos de gramática y el cambio de cuenta.
+- **Sin probar:** celular real, Safari y una tanda con una cuenta real en producción.
+- Capturas: las de la rama; la pantalla no cambió al unirla.
+
+## 2026-12-27 — Piloto «Responde»: oír y contestar (rama `responde`)
+
+- **Por qué.** Ningún ejercicio pedía seguir una conversación. GO de Ever para el piloto, sin audios nuevos de Azure. Brief: `BRIEF-RESPONDE.md`.
+- **Cambio.** `/lab/responde`, cuatro diálogos por nivel. Lo que te dicen suena y no se ve hasta responder; las respuestas falsas repiten palabras de lo oído. Al corregir, cada una dice por qué sí o por qué no. Validador propio, que comparte con la lectura la revisión de palabras.
+- **Audio.** Suena con Xiaoxiao lo que ya existía en el catálogo y el resto con la voz del dispositivo.
+- **Visto en captura y corregido.** Al fallar, el panel tapaba el porqué de la opción elegida: ahora va dentro del panel y la página baja al ejercicio. En HSK 3 a 360 y 390×664 hay que bajar para ver la última respuesta.
+- **Probado.** 420 unitarias, `tsc`, eslint, build, recorrido de los doce diálogos a 360, 390 y 1366 px, y el de «Lee un texto corto» otra vez, porque se movieron piezas suyas. **Sin probar:** celular real, Safari y cómo suena la voz del dispositivo.
+- **Pendiente.** Los diálogos no los revisó nadie que sepa bien chino.
+- Capturas: `bitacora-capturas/2026-12-27/responde-*.png`. Script: `scripts/capturas-responde.mjs`.
+
+## 2026-12-27 — Gramática por niveles: «Estructura de la frase» en tres frases (rama `arreglos-interfaz`)
+
+- **Por qué.** A Ever la pantalla le parecía terrible: fichas sueltas, la frase repetida y, como único color fuerte, el de los tonos, que en Ordenar no se practican. Partió de una propuesta que trajo él; se validó con un prototipo antes de programar.
+- **Al responder.** Primero el resultado: tus fichas en verde con «Respuesta correcta», o en rojo con «No era ese orden» y debajo el orden correcto. El porqué corto pasa al panel, junto a «Descompón» y «Siguiente».
+- **«Descompón».** Palabras agrupadas por su papel (那本书 + 非常 + 好看), una explicación a la vez, el porqué, «Recuerda» y «Más frases con esta estructura», que empieza cerrado.
+- **Color por función, no por tono.** Cuatro familias que salen de `clase`, ya escrita en cada pieza: personas y cosas, acción y cómo es, lo que matiza, lo que arma la frase. Tokens `--grammar-*`, alias de los pigmentos que ya había. Ahí el pinyin va en gris.
+- **«Recuerda» es uno por punto, no por frase,** para que no crezca: la regla es el título del punto y el par ✗ / ✓ sale de un ejercicio de Elige. Hay 3 de 12. En unos 6 puntos la pieza equivocada es relleno y habrá que escribir el par, como se hizo con 了.
+- **Alcance.** Solo tres frases (`STRUCTURE_IDS`); las otras 126 siguen igual. Lo único que crece por frase son los `bloques`. «El molde» pasa a «Estructura» en todas: Ever dice que «molde» no suena natural.
+- **Acceso.** Botón «Probar la pantalla nueva» en el inicio del piloto, porque las tandas son al azar.
+- **Probado.** `tsc`, `eslint`, 393 unitarias y `next build`. Recorrido de las tres frases, acierto y fallo, a 360, 390 y 1366 px, claro y oscuro. La pantalla anterior, en 117 de las otras 126 en una pasada al azar. **Sin probar:** celular real y el sonido de oído.
+- **Pendiente.** Los bloques, los papeles y el ✗ de 了 los escribió Claude: falta que los revise alguien que sepa bien chino.
+- Capturas: `bitacora-capturas/2026-12-27/37-estructura-*-{antes,despues}.png`. Script: `scripts/capturas-estructura.mjs`.
+
+## 2026-12-27 — «Estructura de la frase» en las 129 frases del piloto (rama `arreglos-interfaz`)
+
+- **Por qué.** Ever probó las tres frases y dio GO para escribir los bloques de las demás.
+- **Contenido.** 120 frases nuevas con `bloques` (las otras 9 ya los tenían). Los papeles son una lista cerrada (`BLOCK_ROLES`), para que lo mismo se llame igual en todas: «Quién», «Dónde», «Acción + 了», «没 + acción», «¿Sí o no?», «Adónde», «Para qué»… Una prueba comprueba que cada frase cuadre con sus piezas y que no sobren papeles.
+- **Se retira la pantalla anterior.** `sentence-breakdown.tsx`, el botón «Probar la pantalla nueva» y el resultado viejo de Ordena. En Elige y Al revés cambia lo que abre «Descompón»; su panel sigue igual. `molde` queda en el JSON (lo usan las pruebas de los ejemplos), pero ya no se muestra.
+- **Se abre en la palabra que arma la frase** (本, 了, 吗, 在) si la hay, no siempre en la primera.
+- **Arreglos al verla con frases largas.** Una partícula sola en la segunda fila se estiraba a todo el ancho, y «Cómo es» se partía en dos líneas. Los significados largos («ir a la escuela») pasan a otra línea.
+- **Probado.** `tsc`, `eslint`, 393 unitarias y `next build`. Recorridos al azar por los 12 puntos a 390 y 360 px, claro y oscuro, tocando cada palabra: entre todos se abrieron las 129, sin errores ni textos fuera de su sitio. Tras el último ajuste de anchos, 126 de 129. **Sin probar:** celular real y el sonido de oído.
+- **Pendiente.** Todo en borrador, sin revisar por alguien que sepa bien chino. «Recuerda» existe en 3 de los 12 puntos; en los otros 9 no sale.
+- Capturas: `bitacora-capturas/2026-12-27/38-bloques-*-despues.png`; el antes es el de la entrada anterior (`37-estructura-*-antes.png`) y `descompon-todas-*.png`. Script: `scripts/capturas-descompon.mjs`.
+
+## 2026-12-27 — «Recuerda» en los 12 puntos de gramática (rama `arreglos-interfaz`)
+
+- **Qué entra.** Los 9 que faltaban. Tres reutilizan un par de Elige (想 / 要, 都, 没). Seis llevan el ✗ escrito a mano, buscando el error de quien piensa en español: 一狗 sin medida, 几…吗, 对不对吗, 吧 al principio, el lugar al final (去吃晚饭外边) y 请 al final, como «por favor».
+- **Medidas.** Se iba a reutilizar 那块书, pero ese par enseña a elegir la medida y el fallo típico es no ponerla.
+- **Nota corta** en esos 9: la regla sola («… 吗？: pregunta de sí o no») no explica qué falla en el ✗.
+- **Sin tachar.** La línea roja caía justo sobre 一 y lo borraba, también en el de 了. Quedan la ✗ y el gris.
+- **Probado.** `tsc`, `eslint`, 393 unitarias (una exige los 12 puntos y que cada par cambie una sola cosa) y `next build`. Recorrido a 390 y 360 px, claro y oscuro: «Recuerda» sale en todas las frases abiertas. **Sin probar:** celular real.
+- **Pendiente.** Los seis ✗ nuevos y el de 了, en borrador: que los revise alguien que sepa bien chino.
+- Capturas: `bitacora-capturas/2026-12-27/39-recuerda-<punto>-390*-despues.png`, una por punto. Script: `scripts/capturas-descompon.mjs`.
+
+## 2026-12-27 — Hoja de revisión para la profesora: primeras 20 frases (rama `hoja-profesora`)
+
+- **Por qué.** Se acumuló contenido en borrador y nadie que sepa bien chino lo ha revisado. GO de Ever para la hoja, sin enviarle nada.
+- **Cambio.** `contenido/revision/tanda-1.json` elige 20 frases con una duda concreta: 15 de gramática de HSK 1, una de las tandas y cuatro de las lecturas. `scripts/hoja-profesora.mjs` arma una página suelta con los textos del repo: natural, suena raro o está mal, y cómo lo diría. La duda va cerrada, para no inclinar la respuesta. No envía nada: copia un texto con el id de cada frase, para aplicar las correcciones.
+- **Publicada como artefacto privado de Ever.** Compartirla es decisión suya.
+- **Probado.** A 360, 390 y 1000 px, claro y oscuro: marcar, escribir, copiar, y seguir donde se quedó al recargar. **Sin probar:** celular real y abrir el enlace sin cuenta de Claude.
+- Capturas: `bitacora-capturas/2026-12-27/hoja-profesora-{360-inicio,390-oscuro-marcada,360-final}.png`.
+
+## 2026-12-27 — Integración de `responde`, `arreglos-interfaz` y `hoja-profesora` a `master` y subida a producción
+
+- Merges `1b36a35`, `64d1ba0` y `1e41fe5`, con GO de Ever para unir, probar y subir. Choques solo en los dos documentos. Sin migración, variables ni dependencias.
+- **Probado con las tres juntas:** `next build`, `tsc`, `eslint`, 436 unitarias, `test:db` (284), validadores de diálogos, lecturas y gramática, Xiaomo (las dos que tropiezan con el build local pasan en desarrollo) y visuales.
+- **Recorridos:** «Responde» a 360, 390 y 1366 px; «Lee un texto corto», porque comparte piezas; «Estructura de la frase» en claro y oscuro; «Descompón» en 126 de las 129 frases entre dos pasadas al azar. Por el cambio en el panel de respuesta: «Mis errores», memoria de respuestas, tandas de HSK 1, «Frases», «Teclear» y los pilotos de gramática.
+- **Visto, sin arreglar:** en «Responde», al corregir, el panel tapa parte de la última respuesta (hasta 274 px en una pantalla de 390×664); se ve bajando.
+- **Sin probar:** celular real, Safari y cómo suena la voz del dispositivo. Todo el contenido sigue en borrador, sin revisión de alguien que sepa bien chino.
+- **Al unir `clase-de-hoy`:** lleva los ejercicios de gramática fuera de `/lab`, y con ellos este borrador. Lo decide Ever.
+- Capturas: las de cada rama; las pantallas no cambiaron al unirlas.
+
+## 2026-12-27 — Mazos del alumno: guardar palabras del rastreador y practicarlas desde Aprende
+
+- **Por qué.** Tanda 3 del rastreador rehecho (prototipo de Ever). En el plan solo decía «Mazos guardados, necesita migración»; Ever eligió «varias listas con nombre» frente a reutilizar las favoritas.
+- **Base.** Migración `20261228000000_mazos_alumno.sql`: `student_decks` (nombre de 1 a 40 letras) y `student_deck_words`. RLS: cada alumno solo ve, cambia y borra lo suyo. Topes en la base con triggers, porque la API deja insertar directo: 30 mazos por alumno y 60 palabras por mazo, lo que cabe en una práctica. **Aplicada solo en hanzi-dev**, con respaldo `backups/supabase-dev-2026-12-27T2154.json`. Versión registrada igual que el archivo. **En producción también** (mismo día, con GO de Ever): respaldo `backups/supabase-2026-12-27T2241.json` → `db push`; era la única pendiente y `migration list` quedó sin pendientes. Sin sesión, las dos tablas responden 401.
+- **Probado en la base** (transacción que se deshace, dos alumnos): se rechazan la palabra 61, el mazo 31, el nombre vacío y el mazo a nombre de otro; un alumno no ve, no renombra, no borra ni mete palabras en el mazo de otro; borrar un mazo borra sus palabras.
+- **Pantallas.** Rastreador: en la selección, la barra suma «Guardar», que lleva a un mazo nuevo o a uno existente (si no caben, avisa; las repetidas no cuentan). Al guardar: «Practicar este mazo» o «Seguir eligiendo». Aprende, en Mi biblioteca: «Mis mazos», cada uno lleva a practicar (`/estudiante?repaso=mazo&mazo=<id>`, con el nombre del mazo como título) y el lápiz abre renombrar y borrar. Sin mazos, una fila explica cómo hacerlos. «Exportar mi avance» incluye las dos tablas.
+- **Arreglado al verlo.** A 390 px «5 elegidas» y «Cancelar» se montaban: en el celular «Cancelar» es una ✕ y el botón dice «Practicar». Borrar con un diálogo de confirmación encima del de edición no llegaba a borrar: la confirmación va ahora dentro del mismo diálogo.
+- **Probado.** `tsc`, `eslint` y `next build` limpios; 364 unitarias. Recorrido en hanzi-dev con el alumno de pruebas, a 390 px claro y oscuro y a 1366: crear el mazo con 5 palabras, sumar 2, verlo en la biblioteca, practicarlo, renombrar y borrar. **Sin probar:** celular real.
+- Capturas (`bitacora-capturas/2026-12-27/`): `30-mazos-seleccion-{390,390-oscuro,1366}-{antes,despues}.png`, `33-mazos-biblioteca-{390,390-oscuro,1366}-{antes,despues}.png`, `31-mazos-guardar-{390,390-oscuro,1366}-despues.png`, `32-mazos-guardado-390-despues.png`, `34-mazos-practica-390-despues.png`, `35-mazos-editar-390-despues.png`, `36-mazos-borrar-390-despues.png`. Script: `scripts/capturas-mazos.mjs`.
+
+## 2026-12-27 — Integración de `mazos-alumno` a `master` y subida a producción
+
+- Merge `588852d`, con GO de Ever para unir, probar y subir. Su sesión ya no estaba abierta; la rama iba 82 commits por detrás.
+- **Choques de código, dos líneas:** en `exportar/route.ts` quedan `student_answers`, `student_decks` y `student_deck_words`; en `estudiante/page.tsx`, los dos `import`. Además, los dos documentos de siempre.
+- **Migración:** `20261228000000` ya estaba en producción (respaldo `backups/supabase-2026-12-27T2241.json`). `migration list`: repo y producción iguales, sin pendientes. No se aplicó nada en esta subida.
+- **Probado:** `next build`, `tsc`, `eslint`, 436 unitarias, `test:db` (285), Xiaomo (las dos que tropiezan con el build local pasan en desarrollo) y visuales.
+- **Mazos, contra `hanzi-dev` con alumnos temporales (borrados):** crear, sumar sin repetir, verlo en Aprende sin recargar, abrir los once ejercicios con el mazo, guardar una respuesta y exportar las tres tablas. Otro alumno no lo abre, no lo ve, no lo cambia ni lo borra; se rechazan la palabra 61 y el mazo 31. El guion de la rama también pasa (renombrar no se repitió).
+- **Lo demás:** «Mis errores», memoria de respuestas, tandas de HSK 1 y 2, «Frases», «Teclear» y cambio de cuenta.
+- **Sin probar:** celular real, Safari y guardar un mazo con una cuenta real en producción.
+- Capturas: las de la rama; la pantalla no cambió al unirla.
+
+## 2026-12-27 — Entrada por niveles en `/lab/lee-un-texto` (rama `lecturas-entrada`)
+
+- **Origen.** De mandarinbean.com, a Ever le gustó elegir el nivel de las lecturas. Prototipo, GO y código el mismo día.
+- **Qué cambia.** El piloto abría directo un texto; ahora abre una lista: nivel, «Sigue con…», los textos escritos y los 12 «Por escribir», que se ven y no se abren. Sigue habiendo un solo texto por nivel. El final propone el siguiente y permite volver a la lista.
+- **Avance** en `localStorage` (`renshi:lab-lecturas`): último resultado por texto y último nivel. No sale del navegador.
+- **Cómo.** Lógica en `src/lib/reading-list.ts`; pantallas en `src/components/lab/reading-lab.tsx`. Cada texto es una dirección (`?texto=<id>`) con enlaces normales: Atrás no necesita código propio. `?nivel=` ya no hace nada: abre la lista.
+- **Arreglado de paso.** «Salir» llevaba a Practicar, que pide sesión, y avisaba «lo que ya respondiste queda guardado», falso en este piloto. Ahora vuelve a la lista (`onExit` en `PracticeHeader`; los demás ejercicios no cambian).
+- **Fallos que encontró el recorrido.** Al volver a la lista en pantalla ancha, la página quedaba 130 px más abajo: el navegador se anclaba al historial del laboratorio.
+- **Probado.** `tsc`, `eslint` de lo tocado, 439 unitarias (3 nuevas), `next build`, el recorrido nuevo `tests/scripts/lecturas-niveles.mjs` a 390 (claro y oscuro), 360 y 1366, y `scripts/capturas-lee-textos.mjs`.
+- **Sin probar:** celular real, Safari y lector de pantalla.
+- Capturas: `bitacora-capturas/2026-12-27/lecturas-niveles-{lista,texto,final,lista-avance}-{390,390-oscuro,360,1366}.png`. El antes es `lee-hsk1-390-texto.png`.
+
+## 2026-12-27 — Audios de «Responde» y piloto «Corta la frase» (rama `corta-la-frase`)
+
+- **Audios, con GO de Ever.** 42 en producción con Xiaoxiao: 21 textos, normal y lento, 0 fallos, unos 636 caracteres facturados. El recorrido de los tres niveles en producción los usa sin errores; nadie los escuchó en esta prueba.
+- **Piloto, con GO de Ever.** `/lab/corta-la-frase`: 24 oraciones por nivel, de ocho en ocho. Se toca entre caracteres donde termina cada palabra; al comprobar se marca lo partido y lo que quedó pegado. Los cortes discutibles valen siempre. Brief: `BRIEF-CORTA-LA-FRASE.md`.
+- **Sin chino nuevo.** Las oraciones son las de gramática, por id; si allí cambia una, el build avisa. Los id se repiten entre HSK 2 y 3, así que se buscan dentro de su nivel.
+- **Visto en captura y corregido.** 了。quedaba solo y centrado en el segundo renglón, y el panel tapaba la traducción en pantallas chicas.
+- **Probado.** 441 unitarias, `tsc`, eslint, build y una tanda de ocho por nivel a 360, 390 y 1366 px. **Sin probar:** celular real y Safari.
+- **Pendiente.** Los cortes no los revisó nadie que sepa bien chino.
+- Capturas: `bitacora-capturas/2026-12-27/corta-*.png`. Script: `scripts/capturas-corta-la-frase.mjs`.
+
+## 2026-12-27 — Integración de `lecturas-entrada` y `corta-la-frase` a `master` y subida a producción
+
+- Merges `2290b39` y `39e30e4`, con GO de Ever para unir, probar y subir. Choque solo en `BITACORA.md`. Sin migración, variables ni dependencias.
+- **Probado con las dos juntas:** `next build`, `tsc`, `eslint`, 444 unitarias, `test:db` (285), validadores de lecturas y diálogos, Xiaomo (las dos que tropiezan con el build local pasan en desarrollo) y visuales.
+- **Recorridos:** la entrada por niveles (84 comprobaciones), «Lee un texto corto», «Corta la frase» y «Responde», que ya suena con Xiaoxiao. Por el cambio en la cabecera compartida: «Mis errores», memoria de respuestas, tandas de HSK 1, «Frases» y «Teclear».
+- **Sin probar:** celular real y Safari. Los cortes y los textos no los revisó nadie que sepa bien chino.
+- Capturas: las de cada rama; las pantallas no cambiaron al unirlas.
+
+## 2026-12-27 — `corregir-mi-chino` al día con `master`, y su cruce con «Mis errores»
+
+- **Unión** con `master` `163f750`. Choques en textos, `labs.ts`, `student-struggles.ts` y `TRABAJO-EN-CURSO.md`: se conservan los dos lados.
+- **El cruce**, avisado por la integradora: un fallo de «Corregir mi chino» guarda una palabra de la tanda, y «Mis errores» habría preguntado por ella aunque no tuviera la culpa.
+- **Ahora** ese fallo entra solo por su punto de gramática, si Gramática lo practica, y se cierra acertando el punto allí. Los demás (比, 把, 过…) y los que no traen punto se saltan: siguen en «Lo que te cuesta», que lleva a «Corregir mi chino». Así «Mis errores» no pide frases a la IA.
+- **Probado sobre lo unido.** `tsc`, `eslint`, 452 unitarias (3 nuevas), `test:db`, `next build`, `corregir-mi-chino.mjs` y `mis-errores.mjs`, que ahora siembra también fallos de «Corregir». Los alumnos temporales se borraron.
+- **Producción, sin tocar:** la migración `20261227050000` sigue pendiente de GO.
+- Capturas: sin nuevas; las pantallas no cambian de aspecto.
+
+## 2026-12-27 — Integración de `corregir-mi-chino` a `master` (local, sin subir)
+
+- Merge `d8018ca`, con GO de Ever para unir y probar. Choques: `BITACORA.md`, los textos en tres idiomas y `labs.ts`, donde «Corta la frase» y «Corregir mi chino» añadían su entrada en el mismo sitio. Quedan las dos; se comprobó que no se pierde ninguna clave de texto.
+- **No subir todavía.** La migración `20261227050000` va antes en producción (respaldo → `db push --include-all` → push). Sin ella, el piloto no puede reservar la corrección ni guardar la respuesta.
+- **Probado:** `next build`, `tsc`, `eslint` (un aviso por una variable sin usar en su guion), 460 unitarias, `test:db` (297), Xiaomo (las dos que tropiezan con el build local pasan en desarrollo) y visuales. Las claves de DeepSeek y de Supabase no salen en los archivos del navegador.
+- **Recorridos contra `hanzi-dev`:** `corregir-mi-chino.mjs` con DeepSeek real (respuestas en 1,9 y 3,4 s; no guarda la frase), `mis-errores.mjs` con fallos de «Corregir», memoria de respuestas, tandas de HSK 1, «Frases» y «Teclear».
+- **Sin probar:** celular real, teclado chino, Safari y enviar un reporte desde el piloto.
+- Capturas: las de la rama; la pantalla no cambió al unirla.
+
+## 2026-12-27 — `corregir-mi-chino`: migración en producción y subida
+
+- Con GO de Ever: respaldo `backups/supabase-2026-12-28T0451.json` (38 tablas, 53 446 filas, se lee bien) → simulación, que mostró solo `20261227050000` → `db push --include-all` → push.
+- **Verificado en la base:** 54 migraciones, todas cuadran con el repo. Las dos tablas de gasto y las dos funciones responden 401 sin sesión. Alumnos, palabras y sentidos, sin cambios. Las dos variables que usa el piloto ya estaban en Vercel.
+- **Sin probar en producción:** corregir una frase con una cuenta real.
+- Capturas: no aplica.
+
+## 2026-12-27 — Doce textos más en `/lab/lee-un-texto` (rama `lecturas-textos`)
+
+- **Qué hay.** Cinco textos por nivel: relatos, chistes, cultura y perfiles, con tres preguntas cada uno. Los tres de antes no cambiaron. Sale de `lecturas-entrada`; se quitan «Por escribir» y `contenido/lecturas/plan.json`, que ya no hacen falta.
+- **Cómo se escribieron.** Solo palabras del nivel o menores. El pinyin sale de las listas HSK 3.0, con el cambio de tono de 一 y 不, no escrito a mano. `lecturas-validar.mjs` acepta 18 piezas más que no están tal cual en la lista: números y compuestos (二十, 第三, 吃不完, 天黑…) y dos nombres propios (小雨, 西班牙语).
+- **Sin decir 死 en el texto:** en «四楼在哪儿？» la palabra no está en HSK 1-3, así que el texto dice «una palabra mala» y la explicación de la pregunta cuenta cuál es.
+- 长 y 过 ya no suenan al tocarlos sueltos: tienen dos lecturas.
+- **Falta:** que la profesora revise el chino, y el audio de Xiaoxiao de 87 oraciones (unos 6 400 caracteres de Azure entre normal y lento). Mientras tanto suena la voz del navegador.
+- **Probado.** Validador, `tsc`, `eslint` de lo tocado, 439 unitarias, `next build` y los dos recorridos. `lecturas-niveles.mjs` abre ahora los 15 textos a 360 px y contesta todas las preguntas. **Sin probar:** celular real, Safari.
+- Capturas: `bitacora-capturas/2026-12-27/lecturas-texto-<id>-360.png` (los 15, con pinyin) y `lecturas-niveles-*.png`, rehechas con las listas completas.
+
+## 2026-12-27 — Segunda hoja para la profesora: los 12 textos de lecturas (rama `hoja-textos`)
+
+- **Qué es.** Una página para el celular con los 12 textos enteros. Se lee cada uno y se toca solo lo que suena raro, con espacio para escribirlo mejor; un botón cierra el texto como revisado. Así «está bien» no se confunde con «no lo vio». En HSK 2 y 3 incluye las preguntas en chino, y en HSK 3 también las opciones.
+- **Cómo.** `contenido/revision/tanda-2.json` elige los textos y trae 15 dudas concretas, cerradas para no inclinar la respuesta. `scripts/hoja-profesora.mjs` usa `scripts/hoja-textos.html` cuando la tanda trae `textos`; la primera hoja sale idéntica a la de antes.
+- **Respuesta.** No envía nada: copia un texto «Revisión 2 · …» con el id de cada texto y de cada oración (L2, P1, P1-B).
+- **Creada como artefacto privado de Ever:** https://claude.ai/artifact/QY2kYEEQXUp3WhbjSyx6yR. Compartirla es decisión suya. Es una copia: si cambian los textos, hay que rehacerla.
+- **Probado.** `tests/scripts/hoja-textos.mjs` a 360, 390 oscuro y 1000 px. **Sin probar:** celular real y abrir el enlace sin cuenta de Claude.
+- Capturas: `bitacora-capturas/2026-12-27/hoja-textos-{inicio,marcada,preguntas,final}-{360,390-oscuro,1000}.png`.
+
+## 2026-12-28 — Integración de `hoja-textos` (trae `lecturas-textos`) a `master` y subida a producción
+
+- Merge `7f81939`, con GO de Ever para unir y subir. Choques solo en `BITACORA.md` y `TRABAJO-EN-CURSO.md`. Sin migración, variables ni dependencias.
+- **Probado sobre lo unido:** `next build`, `tsc`, `eslint` de lo tocado, 460 unitarias, `test:db`, Xiaomo (82 de 82, en desarrollo), validadores de lecturas y diálogos, y los recorridos de lecturas (los 15 textos), «Lee un texto corto», «Responde», «Corta la frase» y la hoja.
+- **Sigue en borrador:** el chino no lo revisó la profesora y las 87 oraciones nuevas suenan con la voz del navegador.
+- **Sin probar:** celular real y Safari.
+- Capturas: las de la rama; las pantallas no cambiaron al unirla.
+
 ## 2026-12-27 — Gramática HSK 2 y 3 en `/lab/gramatica-niveles` (rama `gramatica-lab-hsk23`)
 
 - **Qué es.** El código de las tandas 4 y 5 de `BRIEF-GRAMATICA-NIVELES.md`, con GO de Ever. El piloto ya no es solo HSK 1: el selector abre HSK 2 (264 ejercicios) y HSK 3 (264). Traza sigue en su propio piloto. Todo es borrador y solo vive en `/lab`; no guarda nada.
@@ -3090,3 +3269,12 @@ Capturas: antes `bitacora-capturas/2026-12-27/01…06-gramatica-ia-{estructura,s
 - **Explicaciones de HSK 1.** Las 12 de `contenido/gramatica/hsk-1.json`, reescritas como las de HSK 2 y 3: qué dice, dónde va y un ejemplo. Falta que la profesora las revise. `contenido/gramatica-hsk1-piloto.json` (Practicar y `/lab/gramatica`, en producción) conserva las antiguas.
 - **Probado tras esto.** `tsc`, `eslint` de lo tocado, 426 unitarias, `next build` y los dos recorridos; el de temas prueba ahora Atrás, Adelante y el enlace directo.
 - Capturas: `gramatica-temas-regla-hsk1-390.png` y `-390-oscuro.png` (ficha con la explicación nueva) y `bitacora-capturas/2026-12-27/gramatica-temas-*.png` (lista, tema, práctica, final, lista con avance, mezcla y mezcla respondida; a 390, 390 oscuro, 360 y 1366). El antes es `gramatica-niveles-hsk2-selector-claro-despues.png`.
+
+## 2026-12-28 — `gramatica-entrada` al día con `master` (`b4a5741`)
+
+- **El choque.** `master` cambió la pantalla corregida de Ordena («Estructura de la frase») y esta rama le había sumado fichas que sobran y Transforma. Quedan las dos cosas: Ordena y Transforma usan la pantalla nueva en HSK 1, 2 y 3.
+- **Lo que se ajustó.** Una ficha que sobra sale en rojo, no se puede tocar y su porqué va en el panel; si falta una, dice cuál. «Descompón» solo sale donde hay contenido (HSK 1) y abre en la pieza clave; en HSK 2 y 3 sale el pinyin de la frase. El tema se ve siempre al corregir.
+- `scripts/capturas-estructura.mjs` entra ahora por la ficha del tema. La frase de 了 cambió: la de antes es el ejemplo de la ficha y no se practica después.
+- **Probado.** `next build`, `tsc`, `eslint`, 470 unitarias, los recorridos de temas, de niveles y de Estructura, y Ordena y Transforma con acierto, mal orden, ficha que sobra y ficha que falta.
+- **A saber.** En frases largas con una ficha que sobra, el panel tapa parte de la frase correcta a 390 px; se ve al desplazarse. Sin probar: celular real y Safari.
+- Capturas: `bitacora-capturas/2026-12-28/ordena-unida-*.png` y `37-estructura-*-despues.png`. El antes de cada mitad está en `bitacora-capturas/2026-12-27/`.

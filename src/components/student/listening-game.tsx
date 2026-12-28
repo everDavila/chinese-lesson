@@ -14,6 +14,7 @@ import { AnswerMark, AnswerNote, AnswerOption, answerState } from "./practice/an
 import { itemsById, PracticeResults, REINFORCE_TITLE } from "./practice/practice-results";
 import { AnswerList, PracticeBody, PracticeEmpty, PracticeFrame, PracticeHeader, nextLabel } from "./practice/practice-shell";
 import { usePracticeSession } from "./practice/use-practice-session";
+import type { MixedStep } from "./practice/mixed-step";
 import { AutoAudioToggle, VoiceRateButton, useAutoMuted } from "./practice/audio-controls";
 import { PinyinToggle } from "./practice/word-result";
 import { moveAnswer } from "@/lib/reorder";
@@ -27,8 +28,16 @@ import { ExampleSentence, pickExample } from "./practice/example-sentence";
 // el botón grande sigue sirviendo para volver a oír. El panel solo dice el resultado.
 
 
-export function ListeningGame({ lesson, signedIn = false, seed = 0 }: { lesson: Lesson; signedIn?: boolean; seed?: number }) {
+export function ListeningGame({ lesson, signedIn = false, seed = 0, questions, step }: {
+  lesson: Lesson;
+  signedIn?: boolean;
+  seed?: number;
+  /** Preguntas ya armadas («Mis errores»: la palabra con la que la confundes siempre está entre las opciones). */
+  questions?: ListenQuestion[];
+  step?: MixedStep;
+}) {
   const initial = useMemo<ListenQuestion[]>(() => {
+    if (questions) return questions;
     const cards: ListenCard[] = lesson.items.map((it, i) => ({
       id: it.senseId ?? `n${i}`,
       hanzi: it.word.hanzi,
@@ -36,10 +45,10 @@ export function ListeningGame({ lesson, signedIn = false, seed = 0 }: { lesson: 
       meaning: it.word.senses[it.senseIndex]?.meaning.es ?? "",
     }));
     return buildQuestions(cards, seededRng(seedFrom(cards.map((c) => c.id).join(",")) + seed));
-  }, [lesson, seed]);
+  }, [lesson, seed, questions]);
   // La oración de cada palabra, para mostrarla al responder (regla: siempre en contexto).
   const examples = useMemo(() => new Map(lesson.items.map((it, i) => [it.senseId ?? `n${i}`, pickExample(it.word.senses[it.senseIndex]?.sentences)])), [lesson]);
-  const session = usePracticeSession({ initial, card: (q: ListenQuestion) => q.card, signedIn, exercise: "escuchar", reorder: (q) => ({ ...q, options: moveAnswer(q.options) }) });
+  const session = usePracticeSession({ initial, card: (q: ListenQuestion) => q.card, signedIn, exercise: "escuchar", step, reorder: (q) => ({ ...q, options: moveAnswer(q.options) }) });
   const [chosen, setChosen] = useState<string | null>(null);
   const [showPinyin, setShowPinyin] = useState(false);
   const muted = useAutoMuted();
@@ -73,7 +82,7 @@ export function ListeningGame({ lesson, signedIn = false, seed = 0 }: { lesson: 
 
   return (
     <PracticeFrame>
-      <PracticeHeader title={session.reinforcing ? REINFORCE_TITLE : lesson.title} index={session.index} count={session.count}>
+      <PracticeHeader title={session.reinforcing ? REINFORCE_TITLE : lesson.title} index={session.shown.index} count={session.shown.count}>
         <PinyinToggle on={showPinyin} onChange={setShowPinyin} />
         <VoiceRateButton />
         <AutoAudioToggle />
