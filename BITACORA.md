@@ -3215,3 +3215,11 @@ Capturas: antes `bitacora-capturas/2026-12-27/01…06-gramatica-ia-{estructura,s
 - **Creada como artefacto privado de Ever:** https://claude.ai/artifact/QY2kYEEQXUp3WhbjSyx6yR. Compartirla es decisión suya. Es una copia: si cambian los textos, hay que rehacerla.
 - **Probado.** `tests/scripts/hoja-textos.mjs` a 360, 390 oscuro y 1000 px. **Sin probar:** celular real y abrir el enlace sin cuenta de Claude.
 - Capturas: `bitacora-capturas/2026-12-27/hoja-textos-{inicio,marcada,preguntas,final}-{360,390-oscuro,1000}.png`.
+
+## 2026-12-28 — Integración de `hoja-textos` (trae `lecturas-textos`) a `master` y subida a producción
+
+- Merge `7f81939`, con GO de Ever para unir y subir. Choques solo en `BITACORA.md` y `TRABAJO-EN-CURSO.md`. Sin migración, variables ni dependencias.
+- **Probado sobre lo unido:** `next build`, `tsc`, `eslint` de lo tocado, 460 unitarias, `test:db`, Xiaomo (82 de 82, en desarrollo), validadores de lecturas y diálogos, y los recorridos de lecturas (los 15 textos), «Lee un texto corto», «Responde», «Corta la frase» y la hoja.
+- **Sigue en borrador:** el chino no lo revisó la profesora y las 87 oraciones nuevas suenan con la voz del navegador.
+- **Sin probar:** celular real y Safari.
+- Capturas: las de la rama; las pantallas no cambiaron al unirla.
