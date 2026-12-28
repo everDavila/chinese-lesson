@@ -3751,3 +3751,14 @@ Capturas: `bitacora-capturas/2026-12-28/reconoce-*.png` (antes: `2026-12-27/cort
 
 - Merge `b93edd0`, en la revisión que ordenó Ever. Choque solo en este documento. Solo cambia un script de prueba; no toca la app.
 - **Probado:** `next build`, `tsc`, `eslint` del repo completo, 540 unitarias y el recorrido de «Frases» y «Teclear» contra `hanzi-dev`, todo bien.
+
+## 2026-12-28 — La clase aprovecha el rato cuando no hay palabras nuevas (rama `repaso-por-dia`)
+
+- **Qué se encontró.** Al simular la clase 90 días seguidos con las reglas reales, el repaso se atascaba: con 85 % de acierto y 15 minutos diarios, 7 de cada 10 clases no traían palabras nuevas. Esos días la clase solo duraba menos.
+- **Qué cambia.** Ese rato se usa en repasar más, sin pasar de los minutos prometidos. Los topes para dar media tanda o ninguna no cambian.
+- **Resultado simulado, en 90 días con 85 % de acierto y sin faltar.** Palabras vistas: 127 → 195 (15 min), 248 → 365 (30 min), 371 → 453 (60 min). Es un modelo con acierto fijo: sirve para comparar reglas, no para predecir a Ever.
+- **Se probó y se descartó.** Que las palabras venzan por día y no a las 24 horas exactas: casi no cambia nada. El nombre de la rama viene de esa idea.
+- **Queda** `scripts/simular-clases.mjs` para comparar otra regla antes de tocarla.
+- **Sin migración ni variables.** Una clase ya empezada conserva su plan.
+- **Probado.** `tsc`; `eslint`; 541 unitarias (una nueva: con mucho atraso, la clase sigue cabiendo en lo que promete); `next build`; sobre ese build y `hanzi-dev`, `clase-en-inicio.mjs` y `clase-de-hoy.mjs` de 15 min. Esos recorridos no llegan a tener tanto atraso: ese caso solo lo cubren las unitarias.
+- Sin capturas: no hay cambio visual, solo cifras.
