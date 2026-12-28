@@ -46,8 +46,8 @@
   por niveles; el avance queda solo en el navegador. Textos sin revisar. Detalle en `BRIEF-LEE-TEXTOS.md`.
 - **«Corta la frase» (2026-12-27, en producción, solo en `/lab/corta-la-frase`):** se separan en palabras 72 oraciones de HSK 1 a 3.
   No guarda nada; cortes sin revisar. Detalle en `BRIEF-CORTA-LA-FRASE.md`.
-- **«Corregir mi chino» (2026-12-27, en `master` local, sin subir; solo en `/lab/corregir-mi-chino`):** el alumno escribe una frase y
-  DeepSeek la corrige; la frase no se guarda. **No subir antes de aplicar `20261227050000` en producción.** Detalle en `BRIEF-CORREGIR-MI-CHINO.md`.
+- **«Corregir mi chino» (2026-12-27, en producción, solo en `/lab/corregir-mi-chino`):** el alumno escribe una frase y
+  DeepSeek la corrige; la frase no se guarda. Pide cuenta; tope de USD 1 al día y 100 frases por alumno. Detalle en `BRIEF-CORREGIR-MI-CHINO.md`.
 - **«Responde» (2026-12-27, en producción, solo en `/lab/responde`):** se oye lo que dice otra persona y se elige la respuesta;
   doce diálogos de HSK 1 a 3, en borrador. No guarda nada. Detalle en `BRIEF-RESPONDE.md`.
 - **«Habla» (2026-12-27, en producción, solo en `/lab/di-la-palabra`):** se dice la palabra, Azure indica si se

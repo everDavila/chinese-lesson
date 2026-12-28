@@ -3189,3 +3189,10 @@ Capturas: antes `bitacora-capturas/2026-12-27/01…06-gramatica-ia-{estructura,s
 - **Recorridos contra `hanzi-dev`:** `corregir-mi-chino.mjs` con DeepSeek real (respuestas en 1,9 y 3,4 s; no guarda la frase), `mis-errores.mjs` con fallos de «Corregir», memoria de respuestas, tandas de HSK 1, «Frases» y «Teclear».
 - **Sin probar:** celular real, teclado chino, Safari y enviar un reporte desde el piloto.
 - Capturas: las de la rama; la pantalla no cambió al unirla.
+
+## 2026-12-27 — `corregir-mi-chino`: migración en producción y subida
+
+- Con GO de Ever: respaldo `backups/supabase-2026-12-28T0451.json` (38 tablas, 53 446 filas, se lee bien) → simulación, que mostró solo `20261227050000` → `db push --include-all` → push.
+- **Verificado en la base:** 54 migraciones, todas cuadran con el repo. Las dos tablas de gasto y las dos funciones responden 401 sin sesión. Alumnos, palabras y sentidos, sin cambios. Las dos variables que usa el piloto ya estaban en Vercel.
+- **Sin probar en producción:** corregir una frase con una cuenta real.
+- Capturas: no aplica.
