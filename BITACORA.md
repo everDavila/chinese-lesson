@@ -2807,3 +2807,17 @@ Capturas: antes `bitacora-capturas/2026-12-27/01…06-gramatica-ia-{estructura,s
 - **Arreglo.** `toAnswerRow` guarda `expected` en Tonos también al acertar. Sin migración: el `check` de la tabla solo liga `hit` con `error_kind`. Nunca llegó a producción.
 - **Por qué no se vio.** Las pruebas de «sale con 3 aciertos» usaban filas hechas a mano. La nueva pasa por `toAnswerRow`; falla sin el arreglo.
 - Capturas: sin nuevas, la pantalla no cambia de aspecto.
+
+## 2026-12-27 — Piloto de «Preguntar en la ficha» en `/lab` (rama `preguntar-ficha`)
+
+- **Qué es.** Bajo la ficha de una palabra de HSK 1 a 3, el alumno escribe su duda y DeepSeek responde en corto, con uno o dos ejemplos. El pinyin y el audio los pone la app. Solo con cuenta. La ficha real no se toca. Brief: `BRIEF-PREGUNTAR-IA.md`.
+- **Qué se guarda.** La pregunta y la respuesta, sin decir de quién son: la misma duda se responde una vez y sirve para todos. Correos, enlaces y teléfonos se rechazan antes de salir. La pantalla y `/privacidad` lo dicen. El equipo puede borrar una respuesta mala (hoy, solo en la base; no hay botón).
+- **Gasto.** Tope propio de USD 1 al día y 40 preguntas nuevas por alumno. Unos USD 0,0009 por pregunta nueva; las repetidas, nada.
+- **Sondeo** (`scripts/sondeo-preguntar.mjs`, tres pasadas; la última, 32 preguntas): todas con respuesta, las 2 trampas rechazadas, 3 s de mediana y 9,7 s de máximo. Las leyó Claude, **no un nativo**.
+- **Corregido con el sondeo:** «才 y 就» se quedaba sin respuesta porque se le acababa el espacio razonando; se inventó cómo se escribe 买; dio por mala 我离学校很近, que vale.
+- **Corregido al ver las capturas:** en oscuro no se distinguía la burbuja de la pregunta.
+- **Reportar** admite «Preguntar», con dos motivos en vez de cuatro.
+- **Migración** `20261228030000`, aplicada en `hanzi-dev` con respaldo (`supabase-dev-2026-12-28T0359.json`). Se prestaron tres archivos de otras ramas (`mazos-alumno`, `clase-de-hoy`) solo para el historial y se quitaron. **Producción, sin tocar.**
+- **Probado.** `tsc` y `eslint` sin errores; 409 unitarias; `test:db`; `next build`; recorrido con sesión, IA real y corte de red (`tests/scripts/preguntar-ficha.mjs`). El alumno temporal se borró.
+- **Sin probar:** celular real, Safari, el audio de los ejemplos (al no estar pregenerados, suenan con la voz del navegador) y la respuesta rápida de reserva, que no llegó a hacer falta.
+- Capturas: (`bitacora-capturas/2026-12-27/`, pantalla nueva: no hay «antes») `preguntar-1-caja-390.png`, `preguntar-1-caja-390-oscuro.png`, `preguntar-2-respuesta-390.png`, `preguntar-2-respuesta-390-oscuro.png`, `preguntar-3-reportar-390.png`.
