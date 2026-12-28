@@ -51,16 +51,24 @@ test("«Estructura»: toda clase de palabra del contenido tiene su color", () =>
   for (const b of BREAKDOWNS) for (const p of b.piezas) if (p.etiqueta) assert.ok(familyOf(p.clase), `${b.id}: «${p.clase}»`);
 });
 
-test("«Recuerda»: uno por punto, con un par ✗ / ✓ distinto y sin trampa", () => {
-  assert.equal(new Set(REMINDERS.map((r) => r.punto)).size, REMINDERS.length);
-  for (const id of ["hen-adjetivo-ordena-3", "le-completado-ordena-2", "zai-lugar-ordena-1"]) {
-    const r = reminderOf(id);
-    assert.ok(r, id);
+test("«Recuerda»: uno por punto, en los 12, con un par ✗ / ✓ que cambia una sola cosa", () => {
+  const points = new Set(questionsOf(1).map((q) => q.point.id));
+  assert.deepEqual(REMINDERS.map((r) => r.punto).sort(), [...points].sort());
+  for (const b of BREAKDOWNS) {
+    const r = reminderOf(b.id);
+    assert.ok(r, b.id);
     assert.notEqual(r.wrong, r.right);
+    assert.ok((r.note ?? "").length <= 70, b.id);
   }
   assert.deepEqual([reminderOf("hen-adjetivo-ordena-3")?.wrong, reminderOf("hen-adjetivo-ordena-3")?.right], ["那个超市是便宜。", "那个超市很便宜。"]);
-  // El par escrito a mano solo cambia el orden: las mismas piezas que la frase buena.
-  for (const r of REMINDERS) if (r.mal) assert.deepEqual([...r.mal].sort(), [...(items.get(r.frase)?.pieces ?? [])].sort(), r.punto);
+  // El par escrito a mano parte de la frase buena: sobra, falta o cambia una pieza como mucho, o solo el orden.
+  for (const r of REMINDERS) {
+    if (!r.mal) continue;
+    const right = items.get(r.frase)?.pieces ?? [];
+    const count = (list: readonly string[], zh: string) => list.filter((x) => x === zh).length;
+    const extra = (a: readonly string[], b: readonly string[]) => [...new Set(a)].reduce((n, zh) => n + Math.max(0, count(a, zh) - count(b, zh)), 0);
+    assert.ok(extra(r.mal, right) <= 1 && extra(right, r.mal) <= 1, `${r.punto}: ${r.mal.join("")} / ${right.join("")}`);
+  }
 });
 
 test("El significado de la ficha es corto", () => {

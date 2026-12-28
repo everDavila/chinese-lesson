@@ -124,11 +124,13 @@ export function SentenceStructure({ item, breakdown, selected, onSelect }: { ite
         <div className="rounded-2xl bg-gold/12 p-3.5">
           <h2 className="flex items-center gap-2 text-[15px] font-semibold"><Lightbulb aria-hidden className="size-5 text-gold" />Recuerda</h2>
           <p className="mt-1 text-[15px]"><Mixed text={reminder.rule} /></p>
+          {reminder.note && <p className="text-sm text-muted-foreground"><Mixed text={reminder.note} /></p>}
           <ul className="mt-2 flex flex-col gap-1 font-hanzi text-[21px]">
             <li className="flex items-center gap-2.5 text-muted-foreground">
               <X aria-hidden className={cn("size-5 shrink-0", ANSWER_TONE.wrong.text)} />
               <span className="sr-only">No se dice:</span>
-              <s lang="zh-Hans" className="decoration-rating-1 decoration-2">{reminder.wrong}</s>
+              {/* Sin tachar: la línea cae justo sobre 一 y lo borra. */}
+              <span lang="zh-Hans">{reminder.wrong}</span>
             </li>
             <li className="flex items-center gap-2.5">
               <Check aria-hidden className={cn("size-5 shrink-0", ANSWER_TONE.right.text)} />

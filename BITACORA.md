@@ -2857,3 +2857,13 @@ Capturas: antes `bitacora-capturas/2026-12-27/01…06-gramatica-ia-{estructura,s
 - **Probado.** `tsc`, `eslint`, 393 unitarias y `next build`. Recorridos al azar por los 12 puntos a 390 y 360 px, claro y oscuro, tocando cada palabra: entre todos se abrieron las 129, sin errores ni textos fuera de su sitio. Tras el último ajuste de anchos, 126 de 129. **Sin probar:** celular real y el sonido de oído.
 - **Pendiente.** Todo en borrador, sin revisar por alguien que sepa bien chino. «Recuerda» existe en 3 de los 12 puntos; en los otros 9 no sale.
 - Capturas: `bitacora-capturas/2026-12-27/38-bloques-*-despues.png`; el antes es el de la entrada anterior (`37-estructura-*-antes.png`) y `descompon-todas-*.png`. Script: `scripts/capturas-descompon.mjs`.
+
+## 2026-12-27 — «Recuerda» en los 12 puntos de gramática (rama `arreglos-interfaz`)
+
+- **Qué entra.** Los 9 que faltaban. Tres reutilizan un par de Elige (想 / 要, 都, 没). Seis llevan el ✗ escrito a mano, buscando el error de quien piensa en español: 一狗 sin medida, 几…吗, 对不对吗, 吧 al principio, el lugar al final (去吃晚饭外边) y 请 al final, como «por favor».
+- **Medidas.** Se iba a reutilizar 那块书, pero ese par enseña a elegir la medida y el fallo típico es no ponerla.
+- **Nota corta** en esos 9: la regla sola («… 吗？: pregunta de sí o no») no explica qué falla en el ✗.
+- **Sin tachar.** La línea roja caía justo sobre 一 y lo borraba, también en el de 了. Quedan la ✗ y el gris.
+- **Probado.** `tsc`, `eslint`, 393 unitarias (una exige los 12 puntos y que cada par cambie una sola cosa) y `next build`. Recorrido a 390 y 360 px, claro y oscuro: «Recuerda» sale en todas las frases abiertas. **Sin probar:** celular real.
+- **Pendiente.** Los seis ✗ nuevos y el de 了, en borrador: que los revise alguien que sepa bien chino.
+- Capturas: `bitacora-capturas/2026-12-27/39-recuerda-<punto>-390*-despues.png`, una por punto. Script: `scripts/capturas-descompon.mjs`.

@@ -2,7 +2,16 @@
   "recuerda": [
     {"punto":"hen-adjetivo","status":"draft","frase":"hen-adjetivo-elige-1"},
     {"punto":"le-completado","status":"draft","frase":"le-completado-elige-2","mal":["我","在","书店","了","买","一","本","书"]},
-    {"punto":"zai-lugar","status":"draft","frase":"zai-lugar-elige-4"}
+    {"punto":"zai-lugar","status":"draft","frase":"zai-lugar-elige-4"},
+    {"punto":"xiang-yao","status":"draft","frase":"xiang-yao-elige-1","nota":"Para pedir una cosa va 要. 想 necesita un verbo detrás."},
+    {"punto":"dou","status":"draft","frase":"dou-elige-1","nota":"都 necesita a varios, y 他 es uno solo."},
+    {"punto":"mei","status":"draft","frase":"mei-elige-1","nota":"Lo que no pasó se niega con 没, no con 不."},
+    {"punto":"liangci","status":"draft","frase":"liangci-elige-4","mal":["外边","有","一","狗"],"nota":"Entre el número y la cosa siempre va una medida."},
+    {"punto":"ma","status":"draft","frase":"ma-elige-2","mal":["你","家","有","几","口","人","吗"],"nota":"几, 什么 o 谁 ya preguntan: con ellos 吗 sobra."},
+    {"punto":"v-bu-v","status":"draft","frase":"v-bu-v-elige-1","mal":["这些","字","对","不","对","吗"],"nota":"对不对 ya es la pregunta: 吗 sobra."},
+    {"punto":"ba-sugerencia","status":"draft","frase":"ba-sugerencia-elige-1","mal":["吧","我们","唱","歌"],"nota":"吧 cierra la frase, nunca la abre."},
+    {"punto":"liandong","status":"draft","frase":"liandong-elige-1","mal":["我们","下班","去","吃","晚饭","外边"],"nota":"Primero adónde vas, luego para qué."},
+    {"punto":"qing-buyao","status":"draft","frase":"qing-buyao-elige-1","mal":["对不起","，","再","说","一下","请"],"nota":"«Por favor» puede ir al final; 请 va delante de la acción."}
   ],
   "frases": [
     {

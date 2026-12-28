@@ -67,8 +67,8 @@ export function blocksOf(breakdown: Breakdown): { papel: BlockRole; piezas: { pi
 
 // «Recuerda»: uno por punto de gramática, no por frase. La regla es el título del punto y el par ✗ / ✓ sale de un
 // ejercicio de Elige (la frase con su pieza equivocada); `mal` lo cambia cuando esa pieza no enseña el error de verdad.
-type ReminderData = { punto: string; status: "draft" | "reviewed"; frase: string; mal?: string[] };
-export type Reminder = { rule: string; wrong: string; right: string; es: string; status: "draft" | "reviewed" };
+type ReminderData = { punto: string; status: "draft" | "reviewed"; frase: string; mal?: string[]; /** Qué falla en el ✗, cuando la regla sola no lo dice. */ nota?: string };
+export type Reminder = { rule: string; note?: string; wrong: string; right: string; es: string; status: "draft" | "reviewed" };
 export const REMINDERS = data.recuerda as ReminderData[];
 
 export function reminderOf(itemId: string): Reminder | undefined {
@@ -78,5 +78,5 @@ export function reminderOf(itemId: string): Reminder | undefined {
   const model = all.find((q) => q.item.id === found?.frase)?.item;
   if (!point || !found || model?.type !== "elige") return undefined;
   const wrong = found.mal ?? model.pieces.map((zh, i) => (i === model.gap ? model.wrong.piece : zh));
-  return { rule: point.title, wrong: wrong.join("") + model.end, right: sentenceOf(model), es: model.es, status: found.status };
+  return { rule: point.title, note: found.nota, wrong: wrong.join("") + model.end, right: sentenceOf(model), es: model.es, status: found.status };
 }

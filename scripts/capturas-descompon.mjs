@@ -16,6 +16,7 @@ const SHOTS = new Set(["v-bu-v-elige-4", "qing-buyao-elige-4", "mei-ordena-3", "
 let failed = false;
 const check = (ok, text) => { if (!ok) { failed = true; console.log("FALLA:", text); } };
 const seen = new Set();
+const reminders = new Set();
 const browser = await chromium.launch();
 
 async function run(point, scheme) {
@@ -54,6 +55,12 @@ async function run(point, scheme) {
       check((await box.locator("[aria-live]").innerText()).includes(p.aqui), `${f.id}: no explica ${p.zh}`);
     }
     check((await box.locator("[data-papel]").allInnerTexts()).join("|") === f.bloques.map((b) => b.papel).join("|"), `${f.id}: bloques`);
+    const reminder = box.getByText("Recuerda", { exact: true }).locator("..");
+    check((await reminder.count()) === 1, `${f.id}: falta «Recuerda»`);
+    if (!reminders.has(point.id)) {
+      reminders.add(point.id);
+      await reminder.screenshot({ path: `${out}/39-recuerda-${point.id}-${WIDTH}${scheme === "dark" ? "-oscuro" : ""}-despues.png`, style: ".sticky,.fixed{display:none!important}" });
+    }
     // Ninguna palabra ni papel se sale de su sitio ni se parte: el hanzi va en una línea.
     const bad = await box.evaluate((el) => [...el.querySelectorAll("button[aria-pressed], button[aria-pressed] span, [data-papel]")].filter((x) => {
       const r = document.createRange(); r.selectNodeContents(x);
