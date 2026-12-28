@@ -8,7 +8,7 @@ import { questionsOf, sentenceOf, type GrammarItem } from "./grammar-levels.ts";
 /** Lista cerrada: la misma etiqueta para el mismo papel en todas las frases, así se ve el patrón. */
 export const CONTENT_LABELS = ["Quién", "A quién", "Con quién", "Qué", "Cuál", "Cuándo", "Dónde", "Acción", "Deseo", "Puede", "Es", "Cómo es", "Cuánto"] as const;
 /** Las piezas que en español no existen o van en otro sitio: son las que se resaltan. */
-export const GRAMMAR_LABELS = ["Refuerzo", "Además", "Negación", "Ya pasó", "Cambio", "Pregunta", "Propuesta", "Suposición", "Cortesía", "Énfasis", "Medida", "Plural", "De quién"] as const;
+export const GRAMMAR_LABELS = ["Refuerzo", "Además", "Negación", "Ya pasó", "Cambio", "Pregunta", "Propuesta", "Suposición", "Cortesía", "Énfasis", "Clasificador", "Plural", "De quién"] as const;
 export type BreakdownLabel = (typeof CONTENT_LABELS)[number] | (typeof GRAMMAR_LABELS)[number];
 
 /** Papel de cada bloque. Lista cerrada: lo mismo se llama igual en todas las frases. */
@@ -55,8 +55,8 @@ export const familyOf = (clase: string): GrammarFamily | undefined => FAMILY[cla
 /** La palabra que se explica al abrir: la primera que arma la frase (本, 了, 在), que en español no se ve. */
 export const keyPiece = (id: string): number => Math.max(0, breakdownOf(id)?.piezas.findIndex((p) => familyOf(p.clase) === "link") ?? 0);
 
-/** El significado para la ficha, en una palabra: «bueno, entretenido» → «bueno»; «(medida de libros)» → «medida». */
-export const shortMeaning = (significa: string): string => (significa.startsWith("(medida") ? "medida" : significa.replace(/^\((.*)\)$/, "$1").split(/,| \(/)[0]);
+/** El significado para la ficha, en una palabra: «bueno, entretenido» → «bueno»; «(clasificador de libros)» → «clasificador». */
+export const shortMeaning = (significa: string): string => (significa.startsWith("(clasificador") ? "clasificador" : significa.replace(/^\((.*)\)$/, "$1").split(/,| \(/)[0]);
 
 /** Las piezas de una frase repartidas en sus bloques, cada una con su posición. */
 export function blocksOf(breakdown: Breakdown): { papel: BlockRole; piezas: { piece: BreakdownPiece; index: number }[] }[] {

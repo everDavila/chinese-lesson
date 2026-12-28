@@ -158,7 +158,7 @@
        "line": {
         "pieces": ["好", "，", "我", "吃", "一", "个", "苹果", "。"],
         "pinyin": ["hǎo", "", "wǒ", "chī", "yí", "ge", "píngguǒ", ""],
-        "glosses": ["bueno", "", "yo", "comer", "un, una", "(palabra de medida)", "manzana", ""],
+        "glosses": ["bueno", "", "yo", "comer", "un, una", "(clasificador)", "manzana", ""],
         "es": "Bueno, me como una manzana."
        },
        "why": "Te ofreció fruta y aceptas: 苹果 es una fruta."
@@ -188,7 +188,7 @@
      "ask": {
       "pieces": ["你", "家", "有", "几", "口", "人", "？"],
       "pinyin": ["nǐ", "jiā", "yǒu", "jǐ", "kǒu", "rén", ""],
-      "glosses": ["tú", "familia", "tener", "cuántos", "(palabra de medida para miembros de la familia)", "persona", ""],
+      "glosses": ["tú", "familia", "tener", "cuántos", "(clasificador para miembros de la familia)", "persona", ""],
       "es": "¿Cuántos son en tu familia?"
      },
      "options": [
@@ -205,7 +205,7 @@
        "line": {
         "pieces": ["我", "家", "有", "四", "口", "人", "。"],
         "pinyin": ["wǒ", "jiā", "yǒu", "sì", "kǒu", "rén", ""],
-        "glosses": ["yo", "familia", "tener", "cuatro", "(palabra de medida para miembros de la familia)", "persona", ""],
+        "glosses": ["yo", "familia", "tener", "cuatro", "(clasificador para miembros de la familia)", "persona", ""],
         "es": "En mi familia somos cuatro."
        },
        "why": "几口人 pregunta cuántos son: 四口人."
@@ -214,7 +214,7 @@
        "line": {
         "pieces": ["我", "有", "四", "本", "书", "。"],
         "pinyin": ["wǒ", "yǒu", "sì", "běn", "shū", ""],
-        "glosses": ["yo", "tener", "cuatro", "(palabra de medida para libros)", "libro", ""],
+        "glosses": ["yo", "tener", "cuatro", "(clasificador para libros)", "libro", ""],
         "es": "Tengo cuatro libros."
        },
        "why": "Cuenta libros (本); te preguntó por personas (口人)."
@@ -234,7 +234,7 @@
        "line": {
         "pieces": ["没有", "，", "我", "有", "一", "个", "姐姐", "。"],
         "pinyin": ["méiyǒu", "", "wǒ", "yǒu", "yí", "ge", "jiějie", ""],
-        "glosses": ["no tener", "", "yo", "tener", "un, una", "(palabra de medida)", "hermana mayor", ""],
+        "glosses": ["no tener", "", "yo", "tener", "un, una", "(clasificador)", "hermana mayor", ""],
         "es": "No, tengo una hermana mayor."
        },
        "why": "有…吗 se niega con 没有, y agregas a quién tienes."
@@ -243,7 +243,7 @@
        "line": {
         "pieces": ["他", "有", "两", "个", "哥哥", "。"],
         "pinyin": ["tā", "yǒu", "liǎng", "ge", "gēge", ""],
-        "glosses": ["él", "tener", "dos", "(palabra de medida)", "hermano mayor", ""],
+        "glosses": ["él", "tener", "dos", "(clasificador)", "hermano mayor", ""],
         "es": "Él tiene dos hermanos mayores."
        },
        "why": "Te preguntó por ti (你), no por él."
@@ -496,7 +496,7 @@
        "line": {
         "pieces": ["我", "坐", "了", "两", "个", "小时", "。"],
         "pinyin": ["wǒ", "zuò", "le", "liǎng", "ge", "xiǎoshí", ""],
-        "glosses": ["yo", "estar sentado", "(acción terminada)", "dos", "(palabra de medida)", "hora", ""],
+        "glosses": ["yo", "estar sentado", "(acción terminada)", "dos", "(clasificador)", "hora", ""],
         "es": "Estuve sentado dos horas."
        },
        "why": "Dice cuánto tiempo, no dónde."
@@ -525,7 +525,7 @@
      "ask": {
       "pieces": ["这", "件", "衣服", "能", "便宜", "一点儿", "吗", "？"],
       "pinyin": ["zhè", "jiàn", "yīfu", "néng", "piányi", "yìdiǎnr", "ma", ""],
-      "glosses": ["este, esta", "(palabra de medida para ropa)", "ropa", "poder", "barato", "un poco", "(hace la pregunta)", ""],
+      "glosses": ["este, esta", "(clasificador para ropa)", "ropa", "poder", "barato", "un poco", "(hace la pregunta)", ""],
       "es": "¿Me puede dejar esta prenda un poco más barata?"
      },
      "options": [
@@ -542,7 +542,7 @@
        "line": {
         "pieces": ["这", "件", "衣服", "是", "红色", "的", "。"],
         "pinyin": ["zhè", "jiàn", "yīfu", "shì", "hóngsè", "de", ""],
-        "glosses": ["este, esta", "(palabra de medida para ropa)", "ropa", "ser, es", "rojo", "(el que es…)", ""],
+        "glosses": ["este, esta", "(clasificador para ropa)", "ropa", "ser, es", "rojo", "(el que es…)", ""],
         "es": "Esta prenda es roja."
        },
        "why": "Habla del color; te preguntó por el precio (便宜)."
@@ -563,7 +563,7 @@
      "ask": {
       "pieces": ["好", "吧", "，", "我", "买", "两", "件", "。", "多少", "钱", "？"],
       "pinyin": ["hǎo", "ba", "", "wǒ", "mǎi", "liǎng", "jiàn", "", "duōshao", "qián", ""],
-      "glosses": ["bueno", "(propone)", "", "yo", "comprar", "dos", "(palabra de medida para ropa)", "", "cuánto", "dinero", ""],
+      "glosses": ["bueno", "(propone)", "", "yo", "comprar", "dos", "(clasificador para ropa)", "", "cuánto", "dinero", ""],
       "es": "Está bien, compro dos. ¿Cuánto es?"
      },
      "options": [
@@ -580,7 +580,7 @@
        "line": {
         "pieces": ["两", "件", "衣服", "。"],
         "pinyin": ["liǎng", "jiàn", "yīfu", ""],
-        "glosses": ["dos", "(palabra de medida para ropa)", "ropa", ""],
+        "glosses": ["dos", "(clasificador para ropa)", "ropa", ""],
         "es": "Dos prendas."
        },
        "why": "Dice cuántas prendas, no cuánto cuestan."
@@ -655,7 +655,7 @@
        "line": {
         "pieces": ["我", "想", "去", "一", "个", "星期", "。"],
         "pinyin": ["wǒ", "xiǎng", "qù", "yí", "ge", "xīngqī", ""],
-        "glosses": ["yo", "querer", "ir", "un, una", "(palabra de medida)", "semana", ""],
+        "glosses": ["yo", "querer", "ir", "un, una", "(clasificador)", "semana", ""],
         "es": "Quiero ir una semana."
        },
        "why": "Dice cuánto tiempo, no con quién."
@@ -730,7 +730,7 @@
      "ask": {
       "pieces": ["谢谢", "！", "你", "能", "给", "我", "打", "个", "电话", "吗", "？"],
       "pinyin": ["xièxie", "", "nǐ", "néng", "gěi", "wǒ", "dǎ", "ge", "diànhuà", "ma", ""],
-      "glosses": ["gracias", "", "tú", "poder", "a", "yo", "hacer (una llamada)", "(palabra de medida)", "llamada", "(hace la pregunta)", ""],
+      "glosses": ["gracias", "", "tú", "poder", "a", "yo", "hacer (una llamada)", "(clasificador)", "llamada", "(hace la pregunta)", ""],
       "es": "¡Gracias! ¿Me puedes hacer una llamada?"
      },
      "options": [
@@ -922,7 +922,7 @@
        "line": {
         "pieces": ["这", "个", "菜", "很", "好吃", "。"],
         "pinyin": ["zhè", "ge", "cài", "hěn", "hǎochī", ""],
-        "glosses": ["este, esta", "(palabra de medida)", "plato", "muy", "rico", ""],
+        "glosses": ["este, esta", "(clasificador)", "plato", "muy", "rico", ""],
         "es": "Este plato está muy rico."
        },
        "why": "Habla de la comida; te preguntó por la bebida (喝)."

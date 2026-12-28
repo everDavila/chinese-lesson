@@ -3601,8 +3601,8 @@
     {
       "id": "liangci",
       "point": "名量词（本、个、家、口、块、件、只、元；杯）",
-      "title": "número + palabra de medida + sustantivo",
-      "explanation": "Entre el número y la cosa va una palabra de medida: 三个人, 两本书. También después de 这 y 那: 这本书. Cada cosa tiene la suya; 个 es la más común. Para contar dos se usa 两, no 二.",
+      "title": "número + clasificador + sustantivo",
+      "explanation": "Entre el número y la cosa va un clasificador: 三个人, 两本书. También después de 这 y 那: 这本书. Cada cosa tiene el suyo; 个 es el más común. Para contar dos se usa 两, no 二.",
       "items": [
         {
           "id": "liangci-ordena-1",
@@ -3626,7 +3626,7 @@
           ],
           "end": "。",
           "es": "En mi familia somos cuatro.",
-          "why": "口 es la palabra de medida para contar a los miembros de la familia.",
+          "why": "口 es el clasificador para contar a los miembros de la familia.",
           "answers": [
             [
               "我",
@@ -3658,7 +3658,7 @@
           ],
           "end": "。",
           "es": "Esta tienda vende celulares.",
-          "why": "家 es la palabra de medida de tiendas y restaurantes: 这家商店.",
+          "why": "家 es el clasificador de tiendas y restaurantes: 这家商店.",
           "answers": [
             [
               "这",
@@ -3689,7 +3689,7 @@
           ],
           "end": "。",
           "es": "Esta manzana está muy rica.",
-          "why": "Entre 这 y el sustantivo también va la palabra de medida: 这个苹果.",
+          "why": "Entre 这 y el sustantivo también va el clasificador: 这个苹果.",
           "answers": [
             [
               "这",
@@ -3759,7 +3759,7 @@
           "end": "。",
           "gap": 5,
           "es": "Compré una computadora el año pasado.",
-          "why": "Entre 一 y el sustantivo va la palabra de medida; 个 es la más general.",
+          "why": "Entre 一 y el sustantivo va el clasificador; 个 es el más general.",
           "wrong": {
             "piece": "本",
             "pinyin": "běn",
@@ -3789,7 +3789,7 @@
           "end": "。",
           "gap": 4,
           "es": "Hay dos vasos en la mesa.",
-          "why": "两 + 个 + 杯子: número, medida y sustantivo.",
+          "why": "两 + 个 + 杯子: número, clasificador y sustantivo.",
           "wrong": {
             "piece": "件",
             "pinyin": "jiàn",
@@ -3819,7 +3819,7 @@
           "end": "。",
           "gap": 4,
           "es": "A mi hermana menor le gusta ese libro.",
-          "why": "Entre 那 y 书 va la medida de los libros: 那本书.",
+          "why": "Entre 那 y 书 va el clasificador de los libros: 那本书.",
           "wrong": {
             "piece": "块",
             "pinyin": "kuài",
@@ -3912,7 +3912,7 @@
           ],
           "end": "。",
           "es": "Esta prenda cuesta cien yuanes.",
-          "why": "件 va con 这 y 衣服 («esta prenda»); 块 es la medida del dinero.",
+          "why": "件 va con 这 y 衣服 («esta prenda»); 块 es el clasificador del dinero.",
           "options": [
             {
               "es": "Esta prenda cuesta cien yuanes.",
@@ -3948,7 +3948,7 @@
           ],
           "end": "。",
           "es": "Este celular cuesta dos mil yuanes.",
-          "why": "块 es la palabra de medida del dinero: número + 块.",
+          "why": "块 es el clasificador del dinero: número + 块.",
           "options": [
             {
               "es": "Este celular cuesta dos mil yuanes.",
@@ -3985,8 +3985,8 @@
           "end": "。",
           "gap": 3,
           "es": "Tengo tres libros.",
-          "hint": "la medida de los libros",
-          "why": "Entre el número y el sustantivo va la palabra de medida: 三本书."
+          "hint": "el clasificador de los libros",
+          "why": "Entre el número y el sustantivo va el clasificador: 三本书."
         },
         {
           "id": "liangci-traza-2",

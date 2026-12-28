@@ -5,9 +5,13 @@
 > `src/components/student/sounds-game.tsx` (piloto en `/lab/sonidos`).
 > Prototipo de vistas: lienzo privado «Sonidos: rediseño de la práctica» en claude.ai.
 
-Vale para toda práctica de Practicar con la misma estructura: **una tarjeta protagonista
-con lo que se pregunta y opciones en cuadrícula** (Elegir, «¿Cómo se lee?» y las que
-vengan). No es para juegos (ver `.claude/skills/diseno-juegos-renshi`).
+Forma parte del [Design System](../../design-system/README.md).
+
+**Alcance (Ever, 2026-12-28).** «Color», «Feedback», «Cierre» y «Lo que no va» valen para
+toda práctica con pregunta y opciones. «Estructura» y «La tarjeta» (marco 回纹, rótulo, título)
+son de «¿Cómo se lee?»: cada ejercicio puede tener su carácter. «Elegir» será una hoja de
+cuaderno ([prototipo](elegir/prototipo.html)). No es para juegos (ver
+`.claude/skills/diseno-juegos-renshi`).
 
 ## Regla de oro
 
@@ -52,7 +56,7 @@ oscura) y se usa por su nombre.
   `--tone-1` a `--tone-4` (los pigmentos de tinta: sello, jade, índigo, ciruela). Las
   consonantes van en `hanzi-ink`. Las opciones de pinyin van en tinta hasta responder.
 - **Estados:** correcta con borde `rating-3` y fondo `rating-3/15`; la tuya, si fallaste,
-  con borde `destructive` y fondo `destructive/8`; las demás al 40 %. Cada estado lleva
+  con borde `rating-1` y fondo `rating-1/8` (Ever, 2026-12-28; `destructive` es solo para borrar); las demás al 40 %. Cada estado lleva
   además su icono (✓ / ✗): el color nunca informa solo.
 
 ## Feedback
@@ -68,7 +72,7 @@ oscura) y se usa por su nombre.
 > con `practice/example-sentence.tsx`; falta en Completar, Ordenar, Tonos y Parejas.
 
 - **Al tocar**, sin paso de confirmación: cambian los estados y aparece el audio en la
-  tarjeta (botón redondo en `primary`, «Oír … otra vez»).
+  tarjeta (botón redondo, sin rojo: regla del rojo en DECISIONES.md; «Oír … otra vez»).
 - **La respuesta va en el contenido, no en el panel.** La correcta en verde con ✓; la tuya,
   si fallaste, en rojo con ✗ y **lo que de verdad es** («es 朋友 péngyou», o «es "amigo"»).
   Nada se repite: lo que ya está en pantalla no vuelve a salir abajo.

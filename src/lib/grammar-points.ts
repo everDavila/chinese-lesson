@@ -11,7 +11,7 @@ export const GRAMMAR_POINTS = {
   ma: "… 吗？: pregunta de sí o no",
   "v-bu-v": "verbo + 不 + verbo: ¿sí o no?",
   "ba-sugerencia": "… 吧: sugerencia o suposición",
-  liangci: "número + palabra de medida + sustantivo",
+  liangci: "número + clasificador + sustantivo",
   liandong: "去 / 来 + lugar + verbo: ir a hacer algo",
   "qing-buyao": "请 / 不要: pedir y prohibir",
   "orden-tiempo": "Cuándo va antes del verbo",

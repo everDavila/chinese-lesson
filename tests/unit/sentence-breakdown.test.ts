@@ -17,7 +17,7 @@ test("«Descompón»: etiquetas de la lista cerrada y textos cortos y completos"
       if (p.zh === "，") continue;
       assert.ok(labels.has(p.etiqueta), `${b.id}: «${p.etiqueta}»`);
       assert.ok(p.significa && p.clase && p.aqui, `${b.id} ${p.zh}`);
-      assert.ok(p.significa.length <= 24 && p.aqui.length <= 80, `${b.id} ${p.zh}: muy largo`);
+      assert.ok(p.significa.length <= 26 && p.aqui.length <= 80, `${b.id} ${p.zh}: muy largo`);
     }
     assert.ok(b.molde && b.porque.length <= 200, `${b.id}: porque ${b.porque.length}`);
   }
@@ -72,5 +72,5 @@ test("«Recuerda»: uno por punto, en los 12, con un par ✗ / ✓ que cambia un
 });
 
 test("El significado de la ficha es corto", () => {
-  assert.deepEqual(["bueno, entretenido", "(medida de libros)", "baozi (pan relleno)", "(varias personas)"].map(shortMeaning), ["bueno", "medida", "baozi", "varias personas"]);
+  assert.deepEqual(["bueno, entretenido", "(clasificador de libros)", "baozi (pan relleno)", "(varias personas)"].map(shortMeaning), ["bueno", "clasificador", "baozi", "varias personas"]);
 });
