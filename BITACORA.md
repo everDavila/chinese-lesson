@@ -3846,3 +3846,14 @@ Capturas: `bitacora-capturas/2026-12-28/reconoce-*.png` (antes: `2026-12-27/cort
 - **Comprobado:** los mismos ejercicios en los tres niveles (153, 288 y 360); cambian 2, 55 y 3, y ninguno cambia de estado.
 - **Probado:** GitHub en verde, validador de los tres niveles, `next build`, `tsc`, `eslint`, 552 unitarias, `validate:content`, los tres recorridos de gramática y Xiaomo (80 de 82; las otras dos son las de la analítica de Vercel en el build local).
 - **Sin probar:** celular real y la revisión del chino por una persona.
+
+## 2026-12-28 — Segunda lectura de gramática HSK 1 y hoja 6 para la profesora (rama `hoja-dudas-hsk1`)
+
+- **HSK 1:** una lectura con IA de los 153 ejercicios, con cada hallazgo comprobado. Cambian 16 ejercicios y 2 explicaciones de `contenido/gramatica/hsk-1.json`. Ninguna frase modelo estaba mal.
+- **Órdenes buenos que se marcaban mal:** 9 ejercicios aceptan otra forma (大家请不要说话, 您请喝茶, 哪儿我都没去…).
+- **Explicaciones:** «吗 no va si hay 什么 o 谁» era falso (你知道他是谁吗？); 很 y 太 no van solo con adjetivos. Una opción falsa de 不要喝那个水 podía ser cierta («no quiero tomarla») y se cambió.
+- **Hoja 6:** 14 frases dudosas de los tres niveles, en `contenido/revision/tanda-6.json`. Usa la plantilla de la hoja 1, que ahora lleva su número de revisión. Si la profesora da por natural una forma, se añade a `answers` del ejercicio.
+- **Plantilla:** la ✓ pisaba «Suena raro» en el celular; ahora va abajo.
+- **Probado:** validador (153 ejercicios, 0 errores), `validate:content`, `tsc`, `eslint`, 552 unitarias, `next build`, `gramatica-temas`, `hoja-dudas.mjs` (360, 390 oscuro y 1000) y `hoja-gramatica.mjs`. `capturas-descompon.mjs` abre las frases y solo marca el 404 de la analítica de Vercel, que no existe en local.
+- **Sin probar:** celular real; y el chino sigue sin revisión de una persona.
+- Capturas: `bitacora-capturas/2026-12-28/hoja-dudas-{inicio,marcada}-{360,390-oscuro,1000}.png`.

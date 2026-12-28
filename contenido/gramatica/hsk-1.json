@@ -140,6 +140,13 @@
               "想",
               "吃",
               "面条儿"
+            ],
+            [
+              "面条儿",
+              "你们",
+              "谁",
+              "想",
+              "吃"
             ]
           ]
         },
@@ -194,7 +201,7 @@
           "wrong": {
             "piece": "很",
             "pinyin": "hěn",
-            "why": "很 va con adjetivos (很好); para decir que quieres hacer algo va 想 antes del verbo."
+            "why": "很 es «muy» y no va con una acción como 开; para decir que quieres hacer algo va 想."
           }
         },
         {
@@ -250,7 +257,7 @@
           "wrong": {
             "piece": "太",
             "pinyin": "tài",
-            "why": "太 va con adjetivos (太大了); antes de un verbo, para decir que quieres, va 想."
+            "why": "太 es «demasiado» y no va con una acción como 打电话; para decir que quieres va 想."
           }
         },
         {
@@ -1045,7 +1052,7 @@
           "wrong": {
             "piece": "你",
             "pinyin": "nǐ",
-            "why": "都 abarca a varios; con 你 (una sola persona) no va, con 你们 sí."
+            "why": "你 es una sola persona; aquí preguntas el nombre a varios: 你们."
           }
         },
         {
@@ -1636,7 +1643,7 @@
             "māo"
           ],
           "end": "。",
-          "es": "Ellos no vieron al gato.",
+          "es": "Ellos no vieron a ese gato.",
           "why": "No lo vieron = no pasó: 没 + verbo.",
           "answers": [
             [
@@ -1646,6 +1653,14 @@
               "那",
               "只",
               "猫"
+            ],
+            [
+              "那",
+              "只",
+              "猫",
+              "他们",
+              "没",
+              "看见"
             ]
           ]
         },
@@ -1674,6 +1689,13 @@
             [
               "我",
               "哪儿",
+              "都",
+              "没",
+              "去"
+            ],
+            [
+              "哪儿",
+              "我",
               "都",
               "没",
               "去"
@@ -2364,7 +2386,7 @@
       "id": "ma",
       "point": "语气助词“吗”",
       "title": "… 吗？: pregunta de sí o no",
-      "explanation": "Para preguntar «¿sí o no?», deja la frase igual y agrega 吗 al final: 你是学生 pasa a 你是学生吗？ No va si la frase ya tiene una palabra de pregunta, como 什么 o 谁.",
+      "explanation": "Para preguntar «¿sí o no?», deja la frase igual y agrega 吗 al final: 你是学生 pasa a 你是学生吗？ No se agrega si ya preguntas con 什么 o 谁: 你是谁？",
       "items": [
         {
           "id": "ma-ordena-1",
@@ -2522,6 +2544,14 @@
               "的",
               "名字",
               "吗"
+            ],
+            [
+              "他",
+              "的",
+              "名字",
+              "你",
+              "知道",
+              "吗"
             ]
           ]
         },
@@ -2552,6 +2582,13 @@
               "可以",
               "坐",
               "这儿",
+              "吗"
+            ],
+            [
+              "这儿",
+              "我",
+              "可以",
+              "坐",
               "吗"
             ]
           ]
@@ -2965,6 +3002,14 @@
               "想",
               "吃",
               "米饭"
+            ],
+            [
+              "米饭",
+              "你",
+              "想",
+              "不",
+              "想",
+              "吃"
             ]
           ]
         },
@@ -3021,9 +3066,9 @@
           "why": "多不多 = «¿muchos o no?».",
           "gap": 4,
           "wrong": {
-            "piece": "很",
-            "pinyin": "hěn",
-            "why": "很 no hace pregunta; entre los dos 多 va 不."
+            "piece": "吗",
+            "pinyin": "ma",
+            "why": "吗 va al final de la frase, no entre los dos 多; aquí va 不."
           }
         },
         {
@@ -4018,7 +4063,7 @@
       "id": "liandong",
       "point": "连动句1",
       "title": "去 / 来 + lugar + verbo: ir a hacer algo",
-      "explanation": "Para decir que vas a un lugar a hacer algo: 去 o 来 + lugar + verbo. 我去商店买东西 es «voy a la tienda a comprar cosas». Entre los dos verbos no se pone nada: ese «a» no se traduce.",
+      "explanation": "Para decir que vas a un lugar a hacer algo: 去 o 来 + lugar + verbo. 我去商店买东西 es «voy a la tienda a comprar cosas». Entre el lugar y el segundo verbo no se pone nada: ese «a» no se traduce.",
       "items": [
         {
           "id": "liandong-ordena-1",
@@ -4492,6 +4537,14 @@
               "一下",
               "这个",
               "字"
+            ],
+            [
+              "这个",
+              "字",
+              "请",
+              "你",
+              "读",
+              "一下"
             ]
           ]
         },
@@ -4513,11 +4566,17 @@
           ],
           "end": "。",
           "es": "Por favor, no hablen.",
-          "why": "请 pide con amabilidad y 不要 + verbo prohíbe: 请 va primero, 不要 justo antes de lo que no se debe hacer.",
+          "why": "请 pide con amabilidad y va antes de 不要; 不要 va justo antes de lo que no se debe hacer.",
           "answers": [
             [
               "请",
               "大家",
+              "不要",
+              "说话"
+            ],
+            [
+              "大家",
+              "请",
               "不要",
               "说话"
             ]
@@ -4541,11 +4600,17 @@
           ],
           "end": "。",
           "es": "Tome un té, por favor.",
-          "why": "请 va al inicio y vuelve amable el pedido; con 您 es aún más cortés.",
+          "why": "请 va antes del verbo y vuelve amable el pedido; con 您 es aún más cortés.",
           "answers": [
             [
               "请",
               "您",
+              "喝",
+              "茶"
+            ],
+            [
+              "您",
+              "请",
               "喝",
               "茶"
             ]
@@ -4700,7 +4765,7 @@
           ],
           "end": "。",
           "gap": 4,
-          "es": "Ya es muy tarde: no llames.",
+          "es": "Ya es muy tarde: ya no llames.",
           "why": "不要 + verbo prohíbe: «no llames».",
           "wrong": {
             "piece": "请",
@@ -4737,8 +4802,8 @@
               "why": "不要 prohíbe; para pedir que la tome iría 请."
             },
             {
-              "es": "No quiero tomar esa agua.",
-              "why": "Sin sujeto, 不要 + verbo es una orden: «no lo hagas»."
+              "es": "No tomé esa agua.",
+              "why": "Lo que no pasó se niega con 没: 没喝."
             }
           ]
         },
@@ -4756,7 +4821,7 @@
             "qǐng",
             "nín",
             "xiě",
-            "hànzì"
+            "Hànzì"
           ],
           "end": "。",
           "es": "Por favor, escriba en caracteres chinos.",
