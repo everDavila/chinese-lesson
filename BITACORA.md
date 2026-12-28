@@ -3248,3 +3248,12 @@ Capturas: antes `bitacora-capturas/2026-12-27/01…06-gramatica-ia-{estructura,s
 - **Probado sobre lo unido:** `next build`, `tsc`, `eslint`, 469 unitarias, `test:db` (297), lecturas, Xiaomo (82; dos se comprueban en desarrollo porque el build local no tiene la analítica de Vercel), visuales (29) y los recorridos de resumen semanal, «Mis errores», «Lo que te cuesta» y lecturas.
 - **Sin probar:** celular real, Safari y el resumen con el historial de un alumno de verdad.
 - Capturas: las de la rama; la pantalla no cambió al unirla.
+
+## 2026-12-28 — Simulacro HSK 3: brief y muestra (rama `simulacro`)
+
+- **Por qué.** Última mejora de «profesor particular». GO de Ever solo para el brief y la muestra: no hay código de la app.
+- **Formato.** Se leyó el documento oficial del examen nuevo (70 preguntas, unos 83 min). El piloto sería la mitad: 35 preguntas en 37 min, con las mismas proporciones.
+- **Muestra.** `contenido/simulacro/muestra.json`: 10 pantallas y 15 preguntas, una pantalla de cada tipo. El prototipo se responde con reloj por parte y corrige al final.
+- **Probado.** Nivel y pinyin contra las listas HSK 1-3, sin errores. Recorrido entero a 390 px, claro y oscuro, y tiempo agotado a 1100 px.
+- **Sin probar:** la voz, un celular real y Safari. **Sin revisar** por una persona que sepa bien chino.
+- Capturas: `bitacora-capturas/2026-12-28/simulacro-muestra-{1-inicio,2-escena,3-pausa,4-replicas,5-banco,6-texto,7-caracter,8-frase,9-final}-390{,-oscuro}.png` (del prototipo; pantalla nueva, sin «antes»).
