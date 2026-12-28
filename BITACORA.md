@@ -2882,3 +2882,13 @@ Capturas: antes `bitacora-capturas/2026-12-27/01…06-gramatica-ia-{estructura,s
 - **Visto, ya estaba en `master`, sin arreglar:** si al volver la memoria ya venció, la página repite precargas del inicio hasta que llega (de 4 a 60 pedidos en menos de un segundo; luego para). Antes podía pasar a partir de los 5 minutos y ahora, a partir de los 60. Causa sin investigar.
 - **Sin probar:** Vercel, celular real y Safari. El paso del tiempo se simuló adelantando el reloj del navegador.
 - Capturas: no aplica, sin cambio visual.
+
+## 2026-12-27 — Los pedidos repetidos al volver al inicio: investigados, sin cambios en la app (rama `inicio-pedidos-repetidos`)
+
+- **Qué era.** Con la memoria del inicio vencida, la integradora vio de 4 a 60 pedidos en menos de un segundo. Se reprodujo: hasta 74 a `/es` en local, casi todos la misma precarga (`/$d$locale/__PAGE__`), uno tras otro cada ~10 ms, hasta que llega el inicio completo.
+- **Causa probable, leyendo el código de Next 16.4.** Los enlaces al inicio de la propia pantalla lo precargan mientras el pedido completo sigue en curso. Next pide la pieza estática, la guarda, pero al releer encuentra la entrada pendiente, y vuelve a pedirla. No se trazó paso a paso.
+- **Es cosa de `localhost`.** Con 60, 100 y 150 ms de red simulada, 12 de 12 vueltas sin ninguna repetición: quedan 4 pedidos a `/es`, los normales. Sin retraso, de 1 a 28 repeticiones en la misma tanda.
+- **Aunque pasara, cuesta poco.** En producción esa pieza sale de la caché de Vercel (`X-Vercel-Cache: HIT`) y no lee datos del alumno. Sí pasa por el proxy, que valida la firma de la sesión (ES256) sin preguntar a Supabase, salvo para traer la clave pública o renovar un token vencido.
+- **Decisión.** No se toca la app. Next 16.5.3 reescribe esa parte de su caché; no se probó si quita la repetición. Mirarlo cuando toque actualizar Next.
+- **Sin probar:** producción con sesión (la del alumno de prueba caducó) y celular real.
+- Script: `scripts/ver-pedidos-inicio.mjs` (`RETRASO=ms`, `DETALLE=1`). Capturas: no aplica, sin cambio visual.
