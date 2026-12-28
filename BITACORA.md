@@ -3036,3 +3036,11 @@ Capturas: antes `bitacora-capturas/2026-12-27/01…06-gramatica-ia-{estructura,s
   - Órdenes alternativos aceptados que conviene confirmar: zhiyao-jiu-ordena-2, keneng-ordena-2 y -3, yiyang-ordena-3 (no acepta 不跟北方一样).
 - **Probado.** Validador: 0 errores en los tres niveles. 389 pruebas unitarias. Sin cambio visual en la app: no hay capturas.
 - **Pendiente.** Cotejar el temario; revisión de Ever y de la profesora; el código de `traps`, `banco` y el pinyin oculto de HSK 3 en `/lab/gramatica-niveles`.
+
+## 2026-12-27 — Integración de `gramatica-hsk3` (trae `gramatica-hsk2`) a `master` (local)
+
+- Merge `b03a0a9`, con GO de Ever. Solo contenido, documentos, guiones y pruebas: no cambia `src`, los textos, la base ni las dependencias, y la app todavía no lee `hsk-2.json` ni `hsk-3.json`. Choques solo en los dos documentos.
+- **Probado:** `next build`, `tsc`, `eslint`, 416 unitarias, `test:db`, Xiaomo (las dos pruebas que tropiezan con el build local pasan en el servidor de desarrollo), visuales y el recorrido de los pilotos de gramática. Validador: 0 errores en HSK 1, 2 y 3.
+- **Contenido, solo con reglas automáticas:** los 576 ejercicios nuevos están en `draft`; sin voseo, sin perfecto compuesto y sin tonos dudosos en 一. Eso no reemplaza la revisión de una persona, que sigue pendiente, igual que cotejar el temario de HSK 3.
+- **Menor, para la revisión:** cada nivel repite una frase en dos ejercicios: 他走进来了 (HSK 2) y 今天我们去爬山了 (HSK 3).
+- Capturas: no aplica, la app no cambia.
