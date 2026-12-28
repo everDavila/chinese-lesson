@@ -4,15 +4,17 @@ import { useEffect, useRef, useState } from "react";
 import { Check, Eye, EyeOff, Square, Volume2, X } from "lucide-react";
 import { Button, buttonVariants } from "@/components/ui/button";
 import { Link } from "@/i18n/navigation";
-import { addLookup, countRight, evidenceIn, helpSummary, lineText, phraseEs, phraseText, soundsAlone, unbreakable, wordAt, type Help, type LookedUp, type Phrase, type Reading, type ReadingLine } from "@/lib/reading";
-import { speakChinese, stopChinese } from "@/lib/speech";
+import { addLookup, countRight, evidenceIn, helpSummary, lineText, phraseEs, phraseText, soundsAlone, wordAt, type Help, type LookedUp, type Phrase, type Reading, type ReadingLine } from "@/lib/reading";
+import { speakChinese } from "@/lib/speech";
 import { cn } from "@/lib/utils";
 import { FeedbackPanel } from "./feedback-panel";
 import { AnswerMark, AnswerNote, AnswerOption, answerState } from "./practice/answer-option";
 import { ANSWER_TONE } from "./practice/answer-tone";
 import { VoiceRateButton } from "./practice/audio-controls";
+import { Mixed, NO_MARK, Words } from "./practice/chinese-words";
 import { ResultsLayout } from "./practice/practice-results";
 import { nextLabel, PracticeActionBar, PracticeBody, PracticeFrame, PracticeHeader } from "./practice/practice-shell";
+import { useLineAudio } from "./practice/use-line-audio";
 import { ToneText } from "./tone-text";
 
 // «Lee un texto corto» (BRIEF-LEE-TEXTOS.md): primero el texto solo, sin pinyin ni traducción; luego las preguntas,
@@ -21,14 +23,6 @@ import { ToneText } from "./tone-text";
 // Todo eso cuenta como ayuda y se dice al final. Al corregir se resalta el trozo que respondía (solo eso, no la oración), y al
 // terminar se abre todo, con el texto entero en audio.
 
-const HANZI = /(\p{Script=Han}+)/u;
-/** Español con hanzi dentro, cada parte en su letra. */
-function Mixed({ text }: { text: string }) {
-  return text.split(HANZI).map((part, i) => (i % 2 ? <span key={i} lang="zh-Hans" className="font-hanzi text-[1.1em]">{part}</span> : part));
-}
-
-const NO_MARK: ReadonlySet<number> = new Set();
-
 /** Una pregunta u opción en una línea; en chino, con su traducción detrás. */
 function Bilingual({ phrase }: { phrase: Phrase }) {
   return typeof phrase === "string" ? phrase : <><span lang="zh-Hans" className="font-hanzi text-[1.1em]">{lineText(phrase)}</span> · {phrase.es}</>;
@@ -36,35 +30,6 @@ function Bilingual({ phrase }: { phrase: Phrase }) {
 
 /** La palabra tocada: en qué oración (del texto o la pregunta) y su posición en ella. */
 type Spot = { line: ReadingLine; piece: number };
-
-/** Lo que suena: una oración o varias seguidas. `playing` es la que se oye ahora. */
-function useLineAudio(lines: readonly ReadingLine[]) {
-  const [playing, setPlaying] = useState<number | null>(null);
-  // Cada orden nueva invalida la anterior: al cortarse un audio también llega su aviso de fin.
-  const turn = useRef(0);
-  const stop = () => {
-    turn.current += 1;
-    stopChinese();
-    setPlaying(null);
-  };
-  const play = (from: number, to = from) => {
-    const mine = ++turn.current;
-    const say = (i: number) => {
-      setPlaying(i);
-      speakChinese(lineText(lines[i]), undefined, () => {
-        if (turn.current !== mine) return;
-        if (i < to) say(i + 1);
-        else setPlaying(null);
-      });
-    };
-    say(from);
-  };
-  useEffect(() => () => {
-    turn.current += 1;
-    stopChinese();
-  }, []);
-  return { playing, play, stop };
-}
 
 export function ReadingGame({ text, next }: { text: Reading; next?: { href: string; label: string } }) {
   // 0 es leer; de 1 en adelante, las preguntas.
@@ -231,39 +196,6 @@ export function ReadingGame({ text, next }: { text: Reading; next?: { href: stri
       )}
     </div>
   );
-}
-
-/** Las palabras de una oración, con su pinyin encima si está prendido. Sin `onTouch` (una opción) no se tocan. */
-function Words({ line, pinyin, marked = NO_MARK, selected = null, onTouch }: { line: ReadingLine; pinyin: boolean; marked?: ReadonlySet<number>; selected?: number | null; onTouch?: (piece: number) => void }) {
-  return unbreakable(line).map((group) => (
-    <span key={group[0]} className={cn("whitespace-nowrap", pinyin ? "inline-flex items-end align-bottom" : "inline-block")}>
-      {group.map((i) => {
-        // Verde, como la opción correcta: el rojizo es de la palabra tocada.
-        const mark = marked.has(i) && "rounded-none bg-rating-3/25";
-        if (!line.glosses[i]) return <span key={i} data-sign data-mark={marked.has(i) || undefined} className={cn("inline-block py-0.5", pinyin && "leading-tight", mark)}>{line.pieces[i]}</span>;
-        const word = (
-          <>
-            {pinyin && <ToneText pinyin={line.pinyin[i]} colored className="font-sans text-xs leading-tight" />}
-            <span className={cn(pinyin && "leading-tight")}>{line.pieces[i]}</span>
-          </>
-        );
-        const stack = pinyin && "flex flex-col items-center px-0.5";
-        if (!onTouch) return <span key={i} className={cn(stack)}>{word}</span>;
-        return (
-          <button
-            key={i}
-            type="button"
-            data-mark={marked.has(i) || undefined}
-            aria-pressed={selected === i}
-            onClick={() => onTouch(i)}
-            className={cn("cursor-pointer rounded-sm py-0.5 focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none", stack, mark || "transition-colors hover:bg-muted", selected === i && "bg-primary/20")}
-          >
-            {word}
-          </button>
-        );
-      })}
-    </span>
-  ));
 }
 
 /** Una oración: cada palabra se toca; los signos, no. A la derecha, su audio. `marked`: el trozo que responde. */

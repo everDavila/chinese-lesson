@@ -3044,3 +3044,13 @@ Capturas: antes `bitacora-capturas/2026-12-27/01…06-gramatica-ia-{estructura,s
 - **Contenido, solo con reglas automáticas:** los 576 ejercicios nuevos están en `draft`; sin voseo, sin perfecto compuesto y sin tonos dudosos en 一. Eso no reemplaza la revisión de una persona, que sigue pendiente, igual que cotejar el temario de HSK 3.
 - **Menor, para la revisión:** cada nivel repite una frase en dos ejercicios: 他走进来了 (HSK 2) y 今天我们去爬山了 (HSK 3).
 - Capturas: no aplica, la app no cambia.
+
+## 2026-12-27 — Piloto «Responde»: oír y contestar (rama `responde`)
+
+- **Por qué.** Ningún ejercicio pedía seguir una conversación. GO de Ever para el piloto, sin audios nuevos de Azure. Brief: `BRIEF-RESPONDE.md`.
+- **Cambio.** `/lab/responde`, cuatro diálogos por nivel. Lo que te dicen suena y no se ve hasta responder; las respuestas falsas repiten palabras de lo oído. Al corregir, cada una dice por qué sí o por qué no. Validador propio, que comparte con la lectura la revisión de palabras.
+- **Audio.** Suena con Xiaoxiao lo que ya existía en el catálogo y el resto con la voz del dispositivo.
+- **Visto en captura y corregido.** Al fallar, el panel tapaba el porqué de la opción elegida: ahora va dentro del panel y la página baja al ejercicio. En HSK 3 a 360 y 390×664 hay que bajar para ver la última respuesta.
+- **Probado.** 420 unitarias, `tsc`, eslint, build, recorrido de los doce diálogos a 360, 390 y 1366 px, y el de «Lee un texto corto» otra vez, porque se movieron piezas suyas. **Sin probar:** celular real, Safari y cómo suena la voz del dispositivo.
+- **Pendiente.** Los diálogos no los revisó nadie que sepa bien chino.
+- Capturas: `bitacora-capturas/2026-12-27/responde-*.png`. Script: `scripts/capturas-responde.mjs`.

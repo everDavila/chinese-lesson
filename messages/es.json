@@ -927,6 +927,13 @@
           "practicar": "Pasa a Practicar, en Comprensión auditiva, como «Frases»: con cualquier fuente y guardando el avance. Aquí queda la demo, sin cuenta."
         }
       },
+      "responde": {
+        "title": "Responde",
+        "summary": "Alguien te dice algo en chino y eliges la respuesta que tiene sentido. Las otras repiten palabras de lo que oíste: no basta con reconocer una.",
+        "history": {
+          "start": "Primer piloto: doce diálogos en borrador, cuatro por nivel. Lo que te dicen se oye y no se ve hasta responder. Suena con la voz del dispositivo. No guarda nada."
+        }
+      },
       "lee-un-texto": {
         "title": "Lee un texto corto",
         "summary": "Una historia de pocas líneas, sin pinyin ni traducción, y tres preguntas. Si no sabes una palabra, la tocas; al final ves cuántas miraste.",

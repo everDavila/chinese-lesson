@@ -25,6 +25,11 @@ export type Lab = {
 // Textos en messages/*.json → Lab.items.<slug>.{title,summary,history}.
 const REGISTRY: Lab[] = [
   {
+    // Oír lo que te dicen y elegir la respuesta que tiene sentido. Brief en BRIEF-RESPONDE.md; diálogos en contenido/dialogos/.
+    slug: "responde",
+    history: [{ date: "2026-12-27", id: "start" }],
+  },
+  {
     // Leer una historia corta y contestar tres preguntas. Brief en BRIEF-LEE-TEXTOS.md; textos en contenido/lecturas/.
     slug: "lee-un-texto",
     history: [{ date: "2026-12-27", id: "start" }, { date: "2026-12-27", id: "ayudas" }, { date: "2026-12-27", id: "preguntas" }],

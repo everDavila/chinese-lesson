@@ -927,6 +927,13 @@
           "practicar": "Moves to Practice, under Listening, as “Sentences”: any source, and progress is saved. The demo stays here, no account needed."
         }
       },
+      "responde": {
+        "title": "Reply",
+        "summary": "Someone says something in Chinese and you pick the reply that makes sense. The others repeat words you heard, so recognizing one is not enough.",
+        "history": {
+          "start": "First pilot: twelve draft dialogues, four per level. You hear the line but do not see it until you answer. Plays with the device voice. Saves nothing."
+        }
+      },
       "lee-un-texto": {
         "title": "Read a short text",
         "summary": "A story of a few lines, without pinyin or translation, and three questions. Tap a word if you do not know it; at the end you see how many you looked up.",
