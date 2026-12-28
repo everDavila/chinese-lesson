@@ -1,18 +1,19 @@
 "use client";
 
-import { useState } from "react";
-import { Check, Lightbulb, Volume2, X } from "lucide-react";
+import "./sentence-structure.css";
+import { useLayoutEffect, useRef, useState } from "react";
+import { Check, Volume2, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { pinyinOf, sentenceOf, type GrammarItem } from "@/lib/grammar-levels";
-import { blocksOf, breakdownOf, examplesOf, familyOf, reminderOf, shortMeaning, type Breakdown, type GrammarFamily } from "@/lib/sentence-breakdown";
+import { blocksOf, breakdownOf, changedPart, examplesOf, familyOf, reminderOf, shortMeaning, type Breakdown, type BreakdownPiece, type GrammarFamily } from "@/lib/sentence-breakdown";
 import { speakChinese } from "@/lib/speech";
 import { cn } from "@/lib/utils";
 import { ANSWER_TONE } from "./answer-tone";
 
 // «Estructura de la frase»: las palabras agrupadas por su papel (那本书 + 非常 + 好看), una explicación a la vez,
-// «Recuerda» con la regla del punto y otras frases con la misma estructura, en columnas. El color de cada hanzi
-// dice qué hace la palabra; por eso aquí el pinyin va en gris, sin los colores de los tonos. Nunca informa solo:
-// cada bloque lleva su papel escrito y cada palabra, su clase.
+// «Recuerda» con la regla del punto y otras frases con la misma estructura. Los hanzi van en tinta; el color de la
+// línea bajo cada palabra dice qué hace, y por eso aquí el pinyin va en gris, sin los colores de los tonos. Nunca
+// informa solo: cada bloque lleva su papel escrito y cada palabra, su clase.
 
 const HANZI = /(\p{Script=Han}+)/u;
 /** Texto en español con hanzi dentro, cada parte en su letra. */
@@ -56,117 +57,130 @@ export function AnswerRow({ result, title, pieces, onPick }: { result: "right" |
   );
 }
 
-const longestWord = (text: string) => Math.max(...text.split(" ").map((w) => w.length));
-/** Ancho que pide una ficha, en px. El significado largo («ir a la escuela») pasa a otra línea; una palabra nunca se parte. */
-const tileWidth = (zh: string, pinyin: string, meaning: string) => Math.max(44, zh.length * 27, pinyin.length * 7 + 3, longestWord(meaning) * 7 + 3);
+/** Lo que dice la nota de una palabra: qué es y qué hace en esta frase. */
+function NoteText({ piece }: { piece: BreakdownPiece }) {
+  return (
+    <>
+      <b lang="zh-Hans" className="fra-note-hanzi" data-long={piece.zh.length > 2 || undefined}>{piece.zh}</b>
+      <div className="min-w-0">
+        <p className="fra-serif fra-note-what">
+          {piece.significa.replace(/^\((.*)\)$/, "$1")}
+          {!piece.significa.startsWith(`(${piece.clase}`) && <span className="font-normal text-muted-foreground"> · {piece.clase}</span>}
+        </p>
+        <p className="mt-0.5 text-[15px] leading-normal"><Mixed text={piece.aqui} /></p>
+      </div>
+    </>
+  );
+}
 
 export function SentenceStructure({ item, breakdown, selected, onSelect }: { item: GrammarItem; breakdown: Breakdown; selected: number; onSelect: (index: number) => void }) {
   const [more, setMore] = useState(false);
+  const sentence = useRef<HTMLDivElement>(null);
+  const note = useRef<HTMLDivElement>(null);
   const piece = breakdown.piezas[selected];
   const blocks = blocksOf(breakdown);
   const reminder = reminderOf(item.id);
   const examples = examplesOf(breakdown);
+
+  // La punta de la nota, bajo el centro de la palabra elegida, también si la frase se reacomoda.
+  useLayoutEffect(() => {
+    const point = () => {
+      const word = sentence.current?.querySelector('[aria-pressed="true"]')?.getBoundingClientRect();
+      if (word && note.current) note.current.style.setProperty("--x", `${word.left + word.width / 2 - note.current.getBoundingClientRect().left}px`);
+    };
+    point();
+    const watch = new ResizeObserver(point);
+    sentence.current?.querySelectorAll("button").forEach((b) => watch.observe(b));
+    if (sentence.current) watch.observe(sentence.current);
+    return () => watch.disconnect();
+  }, [selected, breakdown]);
+
   return (
-    <section aria-label="Descompón" className="flex flex-col gap-4 pb-6">
-      <div>
-        <h2 className="text-[15px] font-semibold">Estructura de la frase</h2>
-        <p className="text-sm text-muted-foreground">Toca una palabra para ver qué hace.</p>
-        <div className="mt-2 flex flex-wrap gap-x-1.5 gap-y-3">
-          {blocks.map((block, b) => {
-            const tiles = block.piezas.map(({ piece: p, index }) => ({ p, index, meaning: shortMeaning(p.significa), width: tileWidth(p.zh, item.pinyin[index], shortMeaning(p.significa)) }));
-            // Crece para llenar la fila, con tope: una partícula sola en la segunda fila no se estira entera.
-            const width = Math.max(tiles.reduce((sum, t) => sum + t.width, 0), (block.papel.length <= 9 ? block.papel.length : longestWord(block.papel)) * 7.5 + 8);
-            return (
-              <div key={b} className="flex min-w-0 flex-col" style={{ flex: `${width} 1 ${width + 8}px`, maxWidth: width * 1.8 }}>
-                <div className="flex flex-1 rounded-xl border border-border bg-card p-0.75">
-                  {tiles.map(({ p, index, meaning, width: w }) => !p.etiqueta ? <span key={index} lang="zh-Hans" className="self-center font-hanzi text-2xl text-muted-foreground">{p.zh}</span> : (
-                    <button
-                      key={index}
-                      type="button"
-                      aria-pressed={index === selected}
-                      onClick={() => {
-                        onSelect(index);
-                        speakChinese(p.zh);
-                      }}
-                      style={{ flex: `${w} 1 0` }}
-                      className={cn(
-                        "flex min-w-0 flex-col items-center rounded-lg py-2 text-center text-xs leading-tight transition-colors focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none",
-                        colorOf(p.clase),
-                        index === selected ? "bg-(--c)/15 inset-ring-2 inset-ring-(--c)" : "hover:bg-muted",
-                      )}
-                    >
-                      <span lang="zh-Latn" className="whitespace-nowrap text-muted-foreground">{item.pinyin[index]}</span>
-                      <span lang="zh-Hans" className="font-hanzi text-[25px] leading-normal font-semibold whitespace-nowrap text-(--c)">{p.zh}</span>
-                      <span>{meaning}</span>
-                    </button>
-                  ))}
-                </div>
-                <p data-papel className="mx-1 text-balance mt-1.5 border-t-2 border-border pt-1.5 text-center text-[13px] leading-tight font-semibold">{block.papel}</p>
-              </div>
-            );
-          })}
-        </div>
+    <section aria-label="Descompón" className="fra">
+      <h2 className="fra-serif fra-title">Estructura de la frase</h2>
+      <p className="text-[15px] text-muted-foreground">Toca una palabra para ver qué hace.</p>
+      <div ref={sentence} className="fra-sentence">
+        {blocks.map((block, b) => (
+          <div key={b} className="fra-group">
+            <div className="fra-words">
+              {block.piezas.map(({ piece: p, index }) => !p.etiqueta ? <span key={index} lang="zh-Hans" className="fra-mark">{p.zh}</span> : (
+                <button
+                  key={index}
+                  type="button"
+                  aria-pressed={index === selected}
+                  onClick={() => {
+                    onSelect(index);
+                    speakChinese(p.zh);
+                  }}
+                  className={cn("fra-word", colorOf(p.clase))}
+                >
+                  <span lang="zh-Latn" className="fra-pinyin">{item.pinyin[index]}</span>
+                  <span lang="zh-Hans" className="fra-hanzi">{p.zh}</span>
+                  <span className="fra-meaning">{shortMeaning(p.significa)}</span>
+                </button>
+              ))}
+            </div>
+            <p data-papel className="fra-serif fra-role">{block.papel}</p>
+          </div>
+        ))}
       </div>
 
-      <div className={cn("flex min-h-26 items-center gap-1.5 rounded-2xl border border-border bg-card py-3 pr-1.5 pl-3.5", colorOf(piece.clase))}>
-        <div aria-live="polite" className="min-w-0 flex-1">
-          <p className="text-[13px] text-muted-foreground">
-            <b lang="zh-Hans" className="mr-1.5 font-hanzi text-[22px] font-semibold text-(--c)">{piece.zh}</b>
-            {piece.significa.replace(/^\((.*)\)$/, "$1")}{!piece.significa.startsWith(`(${piece.clase}`) && ` · ${piece.clase}`}
-          </p>
-          <p className="text-[15px] leading-relaxed"><Mixed text={piece.aqui} /></p>
-        </div>
-        <Button size="icon-lg" variant="ghost" className="shrink-0 rounded-full" aria-label={`Oír: ${piece.zh}`} onClick={() => speakChinese(piece.zh)}><Volume2 aria-hidden /></Button>
+      <div ref={note} className={cn("fra-note", colorOf(piece.clase))}>
+        {breakdown.piezas.map((p, i) => p.etiqueta && i !== selected && <div key={i} aria-hidden className="fra-note-text fra-note-ghost"><NoteText piece={p} /></div>)}
+        <div aria-live="polite" className="fra-note-text"><NoteText piece={piece} /></div>
+        <Button size="icon-lg" variant="ghost" className="col-start-2 row-start-1 size-12 rounded-full" aria-label={`Oír: ${piece.zh}`} onClick={() => speakChinese(piece.zh)}><Volume2 aria-hidden className="size-5" /></Button>
       </div>
 
-      <p className="text-[15px] leading-relaxed"><Mixed text={breakdown.porque} /></p>
+      <p className="fra-serif fra-why"><Mixed text={breakdown.porque} /></p>
 
       {reminder && (
-        <div className="rounded-2xl bg-gold/12 p-3.5">
-          <h2 className="flex items-center gap-2 text-[15px] font-semibold"><Lightbulb aria-hidden className="size-5 text-gold" />Recuerda</h2>
-          <p className="mt-1 text-[15px]"><Mixed text={reminder.rule} /></p>
-          {reminder.note && <p className="text-sm text-muted-foreground"><Mixed text={reminder.note} /></p>}
-          <ul className="mt-2 flex flex-col gap-1 font-hanzi text-[21px]">
-            <li className="flex items-center gap-2.5 text-muted-foreground">
-              <X aria-hidden className={cn("size-5 shrink-0", ANSWER_TONE.wrong.text)} />
-              <span className="sr-only">No se dice:</span>
-              {/* Sin tachar: la línea cae justo sobre 一 y lo borra. */}
-              <span lang="zh-Hans">{reminder.wrong}</span>
-            </li>
-            <li className="flex items-center gap-2.5">
-              <Check aria-hidden className={cn("size-5 shrink-0", ANSWER_TONE.right.text)} />
-              <span className="sr-only">Se dice:</span>
-              <span lang="zh-Hans">{reminder.right}</span>
-            </li>
-          </ul>
-          <p className="mt-1 text-sm text-muted-foreground">{reminder.es}</p>
+        <div className="fra-reminder">
+          <h2 className="fra-serif">Recuerda</h2>
+          <div>
+            <p className="fra-serif fra-rule"><Mixed text={reminder.rule} /></p>
+            {reminder.note && <p className="text-[15px] text-muted-foreground"><Mixed text={reminder.note} /></p>}
+            <ul className="fra-pair">
+              <li className="flex items-center gap-2.5 text-muted-foreground">
+                <X aria-hidden className={cn("size-4.5 shrink-0", ANSWER_TONE.wrong.text)} />
+                <span className="sr-only">No se dice:</span>
+                {/* Sin tachar: la línea cae justo sobre 一 y lo borra. */}
+                <span lang="zh-Hans">{reminder.wrong}</span>
+              </li>
+              <li className="flex items-center gap-2.5">
+                <Check aria-hidden className={cn("size-4.5 shrink-0", ANSWER_TONE.right.text)} />
+                <span className="sr-only">Se dice:</span>
+                <span lang="zh-Hans"><Changed right={reminder.right} wrong={reminder.wrong} /></span>
+              </li>
+            </ul>
+            <p className="text-[15px] text-muted-foreground">{reminder.es}</p>
+          </div>
         </div>
       )}
 
       {examples.length > 0 && (
-        <div>
-          <Button size="lg" variant="outline" className="w-full" aria-expanded={more} onClick={() => setMore(!more)}>Más frases con esta estructura</Button>
+        <div className="mt-6.5">
+          <Button size="lg" variant="outline" className="h-12 w-full border-input text-[15px]" aria-expanded={more} onClick={() => setMore(!more)}>Más frases con esta estructura</Button>
           {more && (
-            <ul className="mt-3 flex flex-col divide-y divide-border">
+            <ul className="mt-2 flex flex-col divide-y divide-border">
               {examples.map((e) => {
                 const parts = breakdownOf(e.id);
                 return (
-                  <li key={e.id} data-ejemplo className="flex items-center gap-2 py-3 first:pt-0 last:pb-0">
+                  <li key={e.id} data-ejemplo className="flex items-center gap-2 py-3.5">
                     <div className="min-w-0 flex-1">
-                      <div className="flex flex-wrap gap-x-4 gap-y-1">
+                      <div className="flex flex-wrap gap-x-3.5 gap-y-1">
                         {parts && blocksOf(parts).map((block, b) => (
                           <div key={b}>
-                            <p className="text-xs font-semibold text-muted-foreground">{block.papel}</p>
-                            <p lang="zh-Hans" className="font-hanzi text-xl">
-                              {block.piezas.map(({ piece: p, index }) => <span key={index} className={cn("text-(--c)", colorOf(p.clase))}>{p.zh}</span>)}
+                            <p lang="zh-Hans" className="fra-example-zh">
+                              {block.piezas.map(({ piece: p, index }) => <span key={index} className={cn(p.etiqueta && colorOf(p.clase))}>{p.zh}</span>)}
                             </p>
+                            <p className="fra-serif mt-0.5 text-center text-[13px]">{block.papel}</p>
                           </div>
                         ))}
                       </div>
-                      <p className="mt-0.5 text-sm text-muted-foreground">{pinyinOf(e.pinyin)}</p>
-                      <p className="text-sm">{e.es}</p>
+                      <p className="mt-1.5 text-[15px] text-muted-foreground">{pinyinOf(e.pinyin)}</p>
+                      <p className="text-[15px]">{e.es}</p>
                     </div>
-                    <Button size="icon-lg" variant="ghost" className="shrink-0 rounded-full" aria-label={`Oír: ${e.es}`} onClick={() => speakChinese(sentenceOf(e))}><Volume2 aria-hidden /></Button>
+                    <Button size="icon-lg" variant="ghost" className="size-12 shrink-0 rounded-full" aria-label={`Oír: ${e.es}`} onClick={() => speakChinese(sentenceOf(e))}><Volume2 aria-hidden className="size-5" /></Button>
                   </li>
                 );
               })}
@@ -174,7 +188,13 @@ export function SentenceStructure({ item, breakdown, selected, onSelect }: { ite
           )}
         </div>
       )}
-      {(breakdown.status === "draft" || reminder?.status === "draft") && <p className="text-xs text-muted-foreground">Borrador: falta que lo revise una persona que sepa bien chino.</p>}
+      {(breakdown.status === "draft" || reminder?.status === "draft") && <p className="mt-4.5 text-xs text-muted-foreground">Borrador: falta que lo revise una persona que sepa bien chino.</p>}
     </section>
   );
+}
+
+/** La frase correcta, con lo que le faltaba a la otra subrayado. */
+function Changed({ right, wrong }: { right: string; wrong: string }) {
+  const [before, changed, after] = changedPart(right, wrong);
+  return <>{before}{changed && <mark>{changed}</mark>}{after}</>;
 }

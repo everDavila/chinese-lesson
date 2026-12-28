@@ -53,10 +53,19 @@ async function run(point, scheme) {
     check(!!f, `${at}: piezas ${pieces.join(" ")}`);
     if (!f) break;
     seen.add(f.id);
+    const noteHeights = new Set();
     for (const [k, p] of f.piezas.filter((x) => x.etiqueta).entries()) {
       await tiles.nth(k).click();
       check((await box.locator("[aria-live]").innerText()).includes(p.aqui), `${f.id}: no explica ${p.zh}`);
+      const at2 = await box.evaluate((el) => {
+        const w = el.querySelector('[aria-pressed="true"]').getBoundingClientRect(), n = el.querySelector(".fra-note"), r = n.getBoundingClientRect();
+        return { height: Math.round(r.height), off: Math.abs(w.left + w.width / 2 - r.left - parseFloat(n.style.getPropertyValue("--x"))), small: [...el.querySelectorAll("button")].filter((b) => b.offsetWidth < 44 || b.offsetHeight < 44).length };
+      });
+      noteHeights.add(at2.height);
+      check(at2.off < 1.5, `${f.id}: la nota no señala ${p.zh}`);
+      check(!at2.small, `${f.id}: ${at2.small} botones de menos de 44 px`);
     }
+    check(noteHeights.size === 1, `${f.id}: la nota cambia de alto`);
     check((await box.locator("[data-papel]").allInnerTexts()).join("|") === f.bloques.map((b) => b.papel).join("|"), `${f.id}: bloques`);
     const reminder = box.getByText("Recuerda", { exact: true }).locator("..");
     check((await reminder.count()) === 1, `${f.id}: falta «Recuerda»`);
@@ -68,7 +77,7 @@ async function run(point, scheme) {
     const bad = await box.evaluate((el) => [...el.querySelectorAll("button[aria-pressed], button[aria-pressed] span, [data-papel]")].filter((x) => {
       const r = document.createRange(); r.selectNodeContents(x);
       const t = r.getBoundingClientRect(), b = (x.closest("button") ?? x).getBoundingClientRect();
-      return t.left < b.left - 1 || t.right > b.right + 1 || (x.lang === "zh-Hans" && t.height > 50);
+      return t.left < b.left - 1 || t.right > b.right + 1 || (x.lang === "zh-Hans" && t.height > parseFloat(getComputedStyle(x).fontSize) * 2);
     }).map((x) => x.textContent));
     check(!bad.length, `${f.id}: se sale ${bad.join(", ")}`);
     if (SHOTS.has(f.id)) await box.screenshot({ path: `${out}/38-bloques-${f.id}-${WIDTH}${scheme === "dark" ? "-oscuro" : ""}-despues.png`, style: ".sticky,.fixed{display:none!important}" });

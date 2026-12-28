@@ -83,3 +83,16 @@ export function reminderOf(itemId: string): Reminder | undefined {
   const wrong = found.mal ?? model.pieces.map((zh, i) => (i === model.gap ? model.wrong.piece : zh));
   return { rule: point.title, note: found.nota, wrong: wrong.join("") + model.end, right: sentenceOf(model), es: model.es, status: found.status };
 }
+
+/**
+ * Lo que la frase correcta tiene y la otra no: [antes, lo que cambia, después]. Si cambia más de una palabra corta
+ * (el orden de media frase) o solo sobra algo en la otra, no hay nada que subrayar.
+ */
+export function changedPart(right: string, wrong: string): [string, string, string] {
+  let start = 0;
+  while (start < right.length && right[start] === wrong[start]) start++;
+  let end = 0;
+  while (end < Math.min(right.length, wrong.length) - start && right.at(-1 - end) === wrong.at(-1 - end)) end++;
+  const changed = right.slice(start, right.length - end);
+  return changed && changed.length <= 3 ? [right.slice(0, start), changed, right.slice(right.length - end)] : [right, "", ""];
+}
