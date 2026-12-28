@@ -50,6 +50,8 @@ export function ClassToday({ lab = false, settings, open, plans, closing: earlie
   const [closing, setClosing] = useState(earlier);
   const [refreshing, startRefresh] = useTransition();
   const [changingLevel, setChangingLevel] = useState(false);
+  // Al volver de la prueba de nivel, Next muestra esta pantalla como quedó: se cierra la pregunta.
+  useEffect(() => () => setChangingLevel(false), []);
   const { touch, activeMs } = usePracticeClock(() => {});
   // Lo ya cargado por adelantado, por bloque.
   const ready = useRef(new Map<number, Promise<LoadedBlock | null>>());
@@ -486,6 +488,7 @@ function StartLevelPicker({ current, busy, onPicked, onCancel }: { current: Star
         ))}
       </ul>
       {failed && <p role="alert" className="text-sm text-destructive">No pude guardarlo. Inténtalo otra vez.</p>}
+      <Link href="/estudiante/prueba-de-nivel" className={cn(buttonVariants({ size: "lg", variant: "outline" }))}>No sé mi nivel: hacer la prueba</Link>
       {onCancel && <Button variant="ghost" size="lg" onClick={onCancel}>Volver</Button>}
     </Page>
   );

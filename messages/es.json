@@ -1345,6 +1345,8 @@
     "classLevel1": "Empiezo de cero o sé muy poco",
     "classLevel2": "Ya sé las 300 de HSK 1",
     "classLevel3": "Ya sé las 500 de HSK 1 y 2",
+    "classLevelTest": "No sé mi nivel: hacer la prueba",
+    "classLevelTestHint": "Menos de 10 minutos, sin escribir",
     "classLevelFailed": "No pude guardarlo. Inténtalo otra vez.",
     "classLevelChange": "Empiezas desde HSK {n} · Cambiar",
     "classLevelKeep": "Seguir en HSK {n}",

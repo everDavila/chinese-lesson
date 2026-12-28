@@ -40,5 +40,5 @@ async function Lab() {
   const { data } = await supabase.auth.getClaims();
   const signedIn = Boolean(data?.claims.sub);
   const currentLevel = signedIn ? (await getClassSettings().catch(() => null))?.startLevel ?? null : null;
-  return <PlacementTest key={seed} bank={bank} signedIn={signedIn} currentLevel={currentLevel} />;
+  return <PlacementTest key={seed} lab bank={bank} signedIn={signedIn} currentLevel={currentLevel} />;
 }

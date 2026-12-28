@@ -1345,6 +1345,8 @@
     "classLevel1": "零基础或只会一点",
     "classLevel2": "已经会 HSK 1 的 300 个词",
     "classLevel3": "已经会 HSK 1 和 2 的 500 个词",
+    "classLevelTest": "不确定？做水平测试",
+    "classLevelTestHint": "不到 10 分钟，不用写字（西班牙语）",
     "classLevelFailed": "无法保存，请重试。",
     "classLevelChange": "从 HSK {n} 开始 · 更改",
     "classLevelKeep": "继续 HSK {n}",

@@ -3529,3 +3529,13 @@ Capturas: `bitacora-capturas/2026-12-28/reconoce-*.png` (antes: `2026-12-27/cort
 - **Ojo con la calidad.** En la prueba, la IA dijo que 你好 sirve también con «un saludo de despedida», y no es así. Sus respuestas siguen sin revisión nativa; el aviso y el botón de reportar están a la vista.
 - **Sin probar.** Celular real con su teclado y Safari.
 - Capturas: `bitacora-capturas/2026-12-28/preguntar-real-{antes,plegada,caja,respuesta}-{390,390-oscuro,1280}.png` y `preguntar-real-resultados-{390,390-oscuro,1280}.png`.
+
+## 2026-12-28 — La prueba de nivel, dentro de «¿Por dónde empezamos?» (rama `nivel-en-inicio`)
+
+- **Qué cambia.** Bajo HSK 1, 2 y 3 hay un botón: «No sé mi nivel: hacer la prueba». Al aceptar el resultado se vuelve a Inicio con la clase ya armada. También sale al cambiar de nivel. La prueba vive en `/estudiante/prueba-de-nivel`, pide sesión y no lleva franja; la de `/lab` no cambia. GO de Ever.
+- **Qué guarda.** Solo el nivel que aceptas, como antes. Ni respuestas ni palabras marcadas. Sin migración ni variables.
+- **Corregido al probar.** Si se repetía desde «Cambiar», Inicio seguía preguntando el nivel en vez de mostrar la clase nueva: Next conserva la pantalla con su estado. Mismo arreglo en la portada de la clase.
+- **Idiomas.** El botón está en los tres; la prueba sigue en español, y el botón lo avisa en inglés y chino.
+- **Probado.** `tsc`; `eslint` en `src`; 528 unitarias; `next build`; sobre ese build y `hanzi-dev`: `nivel-en-inicio.mjs` (390 claro y oscuro, 1280), `clase-en-inicio.mjs` y `clase-de-hoy.mjs` de 15 min. Antes del último arreglo, que no los toca, también `prueba-de-nivel.mjs` y `preguntar-real.mjs`. Alumnos temporales borrados.
+- **Sin probar.** Celular real y Safari (el audio que arranca solo es lo delicado).
+- Capturas: antes, `bitacora-capturas/2026-12-28/inicio-clase-nivel-{390,390-oscuro,1280}.png`; después, `nivel-inicio-{entrada,portada,pregunta,resultado,clase}-{390,390-oscuro,1280}.png`.
