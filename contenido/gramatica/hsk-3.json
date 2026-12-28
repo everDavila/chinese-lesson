@@ -150,7 +150,7 @@
             {
               "piece": "了",
               "pinyin": "le",
-              "why": "Con 没 no va 了: lo que no pasó no lleva 了."
+              "why": "Aquí, con 没, no va 了: cuentas algo que no pasó."
             },
             {
               "piece": "被",
@@ -361,13 +361,13 @@
           ],
           "end": "。",
           "es": "Pienso dejar el cuarto bien limpio.",
-          "why": "Con 把 el verbo lleva el resultado pegado: 打扫干净.",
+          "why": "Con 把 el verbo lleva un resultado: 打扫干净.",
           "error": {
             "kind": "extra",
             "index": 5,
             "piece": "得",
             "pinyin": "de",
-            "why": "打扫得干净 dice «se puede limpiar»; con 把 va el resultado directo: 打扫干净."
+            "why": "Con 得 haría falta algo más (打扫得很干净); sin eso, el resultado va directo: 打扫干净."
           }
         },
         {
@@ -465,9 +465,9 @@
           ],
           "traps": [
             {
-              "piece": "一",
-              "pinyin": "yí",
-              "why": "Con 把 la cosa es una que ya conocen: 那辆, no 一辆."
+              "piece": "被",
+              "pinyin": "bèi",
+              "why": "被 es la pasiva; aquí él es quien vende el auto: va 把."
             },
             {
               "piece": "着",
@@ -536,7 +536,8 @@
                 "到",
                 "新",
                 "房子",
-                "里"
+                "里",
+                "了"
               ],
               "pinyin": [
                 "gēge",
@@ -546,7 +547,8 @@
                 "dào",
                 "xīn",
                 "fángzi",
-                "lǐ"
+                "lǐ",
+                "le"
               ],
               "end": "。",
               "es": "Mi hermano llevó las cajas a la casa nueva.",
@@ -733,7 +735,7 @@
             {
               "piece": "了",
               "pinyin": "le",
-              "why": "Con 没 no va 了: lo que no pasó no lleva 了."
+              "why": "Aquí, con 没, no va 了: cuentas algo que no pasó."
             },
             {
               "piece": "不",
@@ -987,7 +989,7 @@
             "index": 8,
             "piece": "了",
             "pinyin": "le",
-            "why": "Con 没 no va 了 al final: lo que todavía no pasa no lleva 了."
+            "why": "Aquí, con 还没, no va 了 al final: todavía no pasa."
           }
         },
         {
@@ -1015,7 +1017,7 @@
             "le"
           ],
           "end": "。",
-          "es": "Se terminó mi cerveza.",
+          "es": "Él se terminó mi cerveza.",
           "why": "Con 被, la cerveza va primero; luego 被他 y el verbo con su resultado: 喝完了.",
           "from": {
             "pieces": [
@@ -1037,7 +1039,7 @@
               "píjiǔ"
             ],
             "end": "。",
-            "es": "Se terminó mi cerveza."
+            "es": "Él se terminó mi cerveza."
           },
           "task": "Pásala a 被",
           "answers": [
@@ -1181,7 +1183,7 @@
       "id": "bi-cantidad",
       "point": "比较句2（A＋比＋B＋形容词＋一点儿／多了／得多／数量）",
       "title": "比 + cuánto más",
-      "explanation": "Después del adjetivo va cuánto más: 一点儿 (un poco), 多了 o 得多 (mucho), o un número exacto (大五岁, 贵一百块). Antes del adjetivo no va 很 ni 非常: para «mucho» se usa 多了 o 得多.",
+      "explanation": "Después del adjetivo va cuánto más: 一点儿 (un poco), 多了 o 得多 (mucho), o un número exacto (大五岁, 贵一百块). Antes del adjetivo no va 很 ni 非常: para «mucho» va detrás 多了, 得多 o 很多.",
       "items": [
         {
           "id": "bi-cantidad-ordena-1",
@@ -1273,9 +1275,9 @@
           ],
           "traps": [
             {
-              "piece": "很",
-              "pinyin": "hěn",
-              "why": "Con 比 no va 很 antes del adjetivo; «mucho» ya lo dice 得多."
+              "piece": "非常",
+              "pinyin": "fēicháng",
+              "why": "Con 比 no va 非常; «mucho más» lo dice 得多, detrás del adjetivo."
             },
             {
               "piece": "太",
@@ -1326,7 +1328,7 @@
             {
               "piece": "多",
               "pinyin": "duō",
-              "why": "多 sin 了 no cierra la frase, y aquí la diferencia ya la dice 两百块."
+              "why": "两百多块 sería «doscientos y pico»; aquí son doscientos exactos."
             }
           ]
         },
@@ -1648,9 +1650,9 @@
           ],
           "traps": [
             {
-              "piece": "很",
-              "pinyin": "hěn",
-              "why": "Con 比 no va 很 antes del adjetivo; «mucho» se dice con 多了 detrás."
+              "piece": "非常",
+              "pinyin": "fēicháng",
+              "why": "Con 比 no va 非常; «mucho más» se dice con 多了, detrás del adjetivo."
             },
             {
               "piece": "有点儿",
@@ -2114,7 +2116,7 @@
           ],
           "end": "。",
           "es": "La comida que hago no es tan rica como la de mi mamá.",
-          "why": "没有 + B + adjetivo, sin nada antes del adjetivo.",
+          "why": "没有 + B + adjetivo, sin 很; antes del adjetivo solo puede ir 那么 o 这么.",
           "error": {
             "kind": "extra",
             "index": 8,
@@ -2220,7 +2222,7 @@
           "id": "meiyou-bi-banco-1",
           "type": "banco",
           "status": "draft",
-          "es": "El año pasado me mudé a una ciudad pequeña. Aquí la vida no es tan práctica como en una ciudad grande. Pero aquí es mucho más tranquilo que en la ciudad.",
+          "es": "El año pasado me mudé a una ciudad pequeña. Aquí la vida no es tan práctica como en una ciudad grande. Pero aquí es mucho más tranquilo que en una ciudad grande.",
           "why": "没有…那么 para lo que no llega, y 比…多了 para lo que sí.",
           "sentences": [
             {
@@ -2280,6 +2282,7 @@
                 "可是",
                 "这里",
                 "比",
+                "大",
                 "城市",
                 "安静",
                 "多",
@@ -2289,14 +2292,15 @@
                 "kěshì",
                 "zhèlǐ",
                 "bǐ",
+                "dà",
                 "chéngshì",
                 "ānjìng",
                 "duō",
                 "le"
               ],
               "end": "。",
-              "es": "Pero aquí es mucho más tranquilo que en la ciudad.",
-              "gap": 5
+              "es": "Pero aquí es mucho más tranquilo que en una ciudad grande.",
+              "gap": 6
             }
           ],
           "bank": [
@@ -2320,7 +2324,7 @@
             {
               "piece": "很",
               "pinyin": "hěn",
-              "why": "Detrás del adjetivo con 比 va 多了, no 很."
+              "why": "Antes de 了 va 多 (安静多了), no 很."
             }
           ]
         }
@@ -2367,6 +2371,26 @@
               "跟",
               "那",
               "个",
+              "大小",
+              "一样"
+            ],
+            [
+              "这",
+              "个",
+              "房间",
+              "大小",
+              "跟",
+              "那",
+              "个",
+              "一样"
+            ],
+            [
+              "这",
+              "个",
+              "跟",
+              "那",
+              "个",
+              "房间",
               "大小",
               "一样"
             ]
@@ -2768,7 +2792,7 @@
             "end": "。",
             "es": "Mi hermano menor es más alto que yo."
           },
-          "task": "Di que son igual de altos",
+          "task": "Di que son igual de altos, empezando por 弟弟",
           "answers": [
             [
               "弟弟",
@@ -3489,7 +3513,7 @@
       "id": "keneng",
       "point": "可能补语（动词＋得／不＋结果／趋向补语）",
       "title": "听得懂 / 听不懂: si se puede o no",
-      "explanation": "Entre el verbo y su resultado va 得 si se puede y 不 si no se puede: 听得懂 es «puedo entender» y 听不懂 «no puedo entender». Ese 不 suena átono (tīng bu dǒng). 没听懂 es otra cosa: cuenta que no entendiste. 得 y 不 nunca van juntos (听得不懂 está mal).",
+      "explanation": "Entre el verbo y su resultado va 得 si se puede y 不 si no se puede: 听得懂 es «puedo entender» y 听不懂 «no puedo entender». Ese 不 suena átono (tīng bu dǒng). 没听懂 es otra cosa: cuenta que no entendiste. Aquí va 得 o 不, nunca los dos (听得不懂 está mal).",
       "items": [
         {
           "id": "keneng-ordena-1",
@@ -3525,6 +3549,15 @@
               "这",
               "段",
               "对话"
+            ],
+            [
+              "这",
+              "段",
+              "对话",
+              "我",
+              "听",
+              "不",
+              "懂"
             ]
           ],
           "traps": [
@@ -3587,6 +3620,26 @@
               "这",
               "个",
               "故事"
+            ],
+            [
+              "当然",
+              "我",
+              "听",
+              "得",
+              "懂",
+              "这",
+              "个",
+              "故事"
+            ],
+            [
+              "当然",
+              "这",
+              "个",
+              "故事",
+              "我",
+              "听",
+              "得",
+              "懂"
             ]
           ],
           "traps": [
@@ -3596,9 +3649,9 @@
               "why": "听得很懂 no se dice: entre 得 y 懂 no va nada."
             },
             {
-              "piece": "的",
-              "pinyin": "de",
-              "why": "Suena igual, pero entre 听 y 懂 va 得, no 的."
+              "piece": "没",
+              "pinyin": "méi",
+              "why": "没 cuenta lo que no pasó; aquí dices que sí puedes: 听得懂."
             }
           ]
         },
@@ -3645,6 +3698,15 @@
               "明天",
               "的",
               "比赛"
+            ],
+            [
+              "我",
+              "明天",
+              "的",
+              "比赛",
+              "去",
+              "不",
+              "了"
             ]
           ],
           "traps": [
@@ -3898,7 +3960,7 @@
             "index": 6,
             "piece": "没",
             "pinyin": "méi",
-            "why": "Lo que no se puede va con 不 entre el verbo y el resultado: 看不清楚. 没 iría antes del verbo (没看清楚) y diría que no miró bien, no que no puede."
+            "why": "Lo que no se puede va con 不 entre el verbo y el resultado: 看不清楚. 没 iría antes del verbo (没看清楚) y contaría que no vio bien, no que no puede."
           }
         },
         {
@@ -3931,7 +3993,7 @@
             "index": 4,
             "piece": "不",
             "pinyin": "bù",
-            "why": "得 y 不 no van juntos: o 看得懂 (sí puede) o 看不懂 (no puede)."
+            "why": "Para decir si se puede, va 得 o 不, no los dos: 看得懂 (sí puede) o 看不懂 (no puede)."
           }
         },
         {
@@ -3991,6 +4053,15 @@
               "比赛",
               "的",
               "地点"
+            ],
+            [
+              "比赛",
+              "的",
+              "地点",
+              "我",
+              "找",
+              "不",
+              "到"
             ]
           ],
           "traps": [
@@ -4324,7 +4395,7 @@
             "xiàkè",
             "le",
             ",",
-            "xuéshēng",
+            "xuésheng",
             "men",
             "dōu",
             "pǎo",
@@ -4718,18 +4789,27 @@
               "我",
               "的",
               "护照"
+            ],
+            [
+              "我",
+              "的",
+              "护照",
+              "我",
+              "没",
+              "找",
+              "到"
             ]
           ],
           "traps": [
             {
               "piece": "不",
               "pinyin": "bù",
-              "why": "Lo que no se logró se niega con 没; 不 es para lo que no quieres o no haces."
+              "why": "Aquí cuentas que no lo encontraste: 没找到. 不 iría entre 找 y 到 (找不到) y diría que no puedes."
             },
             {
               "piece": "了",
               "pinyin": "le",
-              "why": "Con 没 no va 了: 没找到, no 没找到了."
+              "why": "Aquí, con 没, no va 了: 没找到, no 没找到了."
             }
           ]
         },
@@ -4767,6 +4847,15 @@
               "这",
               "个",
               "号码"
+            ],
+            [
+              "这",
+              "个",
+              "号码",
+              "请",
+              "你",
+              "记",
+              "住"
             ]
           ],
           "traps": [
@@ -5043,7 +5132,7 @@
             "index": 3,
             "piece": "了",
             "pinyin": "le",
-            "why": "Con 没 no va 了: 没收到, no 没收到了."
+            "why": "Aquí, con 没, no va 了: 没收到, no 没收到了."
           }
         },
         {
@@ -5129,6 +5218,24 @@
               "我",
               "的",
               "卡",
+              "了"
+            ],
+            [
+              "我",
+              "找",
+              "到",
+              "了",
+              "我",
+              "的",
+              "卡"
+            ],
+            [
+              "我",
+              "的",
+              "卡",
+              "我",
+              "找",
+              "到",
               "了"
             ]
           ],
@@ -5891,7 +5998,7 @@
             {
               "piece": "地",
               "pinyin": "de",
-              "why": "地 va antes de un verbo (慢慢地走); después del adjetivo no va."
+              "why": "地 une una descripción con el verbo que sigue (慢慢地走); aquí no sigue ningún verbo."
             }
           ]
         },
@@ -5941,7 +6048,7 @@
             {
               "piece": "地",
               "pinyin": "de",
-              "why": "地 va antes de un verbo (慢慢地走); después del adjetivo no va."
+              "why": "地 une una descripción con el verbo que sigue (慢慢地走); aquí no sigue ningún verbo."
             }
           ]
         },
@@ -5966,7 +6073,7 @@
             "le"
           ],
           "end": "。",
-          "es": "El invierno en el norte es fríísimo.",
+          "es": "El invierno en el norte es friísimo.",
           "why": "冷极了: el adjetivo y después 极了.",
           "answers": [
             [
@@ -5995,7 +6102,7 @@
             {
               "piece": "地",
               "pinyin": "de",
-              "why": "地 va antes de un verbo (慢慢地走); después del adjetivo no va."
+              "why": "地 une una descripción con el verbo que sigue (慢慢地走); aquí no sigue ningún verbo."
             }
           ]
         },
@@ -6032,7 +6139,7 @@
           "wrong": {
             "piece": "很",
             "pinyin": "hěn",
-            "why": "很 va antes del adjetivo (很累); después, «muchísimo» es 极了."
+            "why": "Detrás del adjetivo, 很 pide 得 (累得很); antes de 了 va 极: 累极了."
           }
         },
         {
@@ -6107,7 +6214,7 @@
             },
             {
               "es": "Su hija es un poco linda.",
-              "why": "«Un poco» sería 一点儿; 极了 dice muchísimo."
+              "why": "«Un poco» sería 有点儿; 极了 dice muchísimo."
             }
           ]
         },
@@ -6312,7 +6419,7 @@
             {
               "piece": "地",
               "pinyin": "de",
-              "why": "地 va antes de un verbo (慢慢地走); después del adjetivo no va."
+              "why": "地 une una descripción con el verbo que sigue (慢慢地走); aquí no sigue ningún verbo."
             }
           ]
         },
@@ -6407,7 +6514,7 @@
             {
               "piece": "很",
               "pinyin": "hěn",
-              "why": "很 va antes del adjetivo (很渴); después, «muchísimo» es 极了."
+              "why": "Detrás del adjetivo, 很 pide 得 (渴得很); antes de 了 va 极: 渴极了."
             },
             {
               "piece": "非常",
@@ -6507,6 +6614,16 @@
               "这",
               "个",
               "国家"
+            ],
+            [
+              "这",
+              "个",
+              "国家",
+              "我",
+              "越",
+              "来",
+              "越",
+              "喜欢"
             ]
           ],
           "traps": [
@@ -6907,6 +7024,16 @@
               "历史",
               "感兴趣",
               "了"
+            ],
+            [
+              "对",
+              "历史",
+              "我",
+              "越",
+              "来",
+              "越",
+              "感兴趣",
+              "了"
             ]
           ],
           "traps": [
@@ -7159,7 +7286,7 @@
           ],
           "end": "。",
           "es": "Este libro, cuanto más lo leo, más me gusta.",
-          "why": "越看越喜欢: el sujeto va antes del primer 越.",
+          "why": "越看越喜欢: 越 va antes de cada verbo.",
           "answers": [
             [
               "这",
@@ -7178,6 +7305,26 @@
               "这",
               "本",
               "书",
+              "越",
+              "喜欢"
+            ],
+            [
+              "这",
+              "本",
+              "书",
+              "越",
+              "看",
+              "我",
+              "越",
+              "喜欢"
+            ],
+            [
+              "我",
+              "这",
+              "本",
+              "书",
+              "越",
+              "看",
               "越",
               "喜欢"
             ]
@@ -8278,7 +8425,7 @@
       "id": "ruguo-jiu",
       "point": "假设复句“如果……（的话），就……”",
       "title": "如果…就: si pasa esto, entonces…",
-      "explanation": "如果 abre la condición y 就 va en la segunda parte, después del sujeto y antes del verbo. Al final de la condición puede ir 的话: 如果下雨的话. La segunda parte no lleva 所以 ni 才.",
+      "explanation": "如果 abre la condición y 就 va en la segunda parte, después del sujeto y antes del verbo. Al final de la condición puede ir 的话: 如果下雨的话. La segunda parte no lleva 所以.",
       "items": [
         {
           "id": "ruguo-jiu-ordena-1",
@@ -8323,6 +8470,26 @@
               "如果",
               "下雨",
               "我们",
+              "就",
+              "不",
+              "去",
+              "球场"
+            ],
+            [
+              "如果",
+              "下雨",
+              "我们",
+              "明天",
+              "就",
+              "不",
+              "去",
+              "球场"
+            ],
+            [
+              "我们",
+              "明天",
+              "如果",
+              "下雨",
               "就",
               "不",
               "去",
@@ -8389,6 +8556,16 @@
               "去",
               "医院",
               "吧"
+            ],
+            [
+              "如果",
+              "腿",
+              "疼",
+              "你",
+              "就",
+              "去",
+              "医院",
+              "吧"
             ]
           ],
           "traps": [
@@ -8451,6 +8628,16 @@
               "就",
               "参加",
               "晚会"
+            ],
+            [
+              "如果",
+              "我",
+              "有",
+              "时间",
+              "的话",
+              "就",
+              "参加",
+              "晚会"
             ]
           ],
           "traps": [
@@ -8501,7 +8688,7 @@
           "wrong": {
             "piece": "所以",
             "pinyin": "suǒyǐ",
-            "why": "所以 va con 因为 y se pone antes del sujeto, nunca después; tras 如果, después de 我们 va 就."
+            "why": "所以 va con 因为 y suele ir antes del sujeto; tras 如果, después de 我们 va 就."
           }
         },
         {
@@ -8802,6 +8989,15 @@
               "就",
               "休息",
               "吧"
+            ],
+            [
+              "如果",
+              "累",
+              "了",
+              "你",
+              "就",
+              "休息",
+              "吧"
             ]
           ],
           "traps": [
@@ -8986,6 +9182,15 @@
               "能",
               "提高",
               "水平"
+            ],
+            [
+              "只要",
+              "努力",
+              "你",
+              "就",
+              "能",
+              "提高",
+              "水平"
             ]
           ],
           "traps": [
@@ -9084,7 +9289,7 @@
             "qǐngjià"
           ],
           "end": "。",
-          "es": "Con tal de que el maestro esté de acuerdo, pido permiso.",
+          "es": "Con que el maestro esté de acuerdo, me tomo el día.",
           "why": "只要 + 老师同意 basta; 就 va después de 我.",
           "answers": [
             [
@@ -9092,6 +9297,22 @@
               "老师",
               "同意",
               "我",
+              "就",
+              "请假"
+            ],
+            [
+              "老师",
+              "只要",
+              "同意",
+              "我",
+              "就",
+              "请假"
+            ],
+            [
+              "我",
+              "只要",
+              "老师",
+              "同意",
               "就",
               "请假"
             ]
@@ -9452,7 +9673,7 @@
           "id": "zhiyao-jiu-banco-1",
           "type": "banco",
           "status": "draft",
-          "es": "A mi vecina le encanta cultivar flores. Siempre que tiene tiempo, va al jardín. Ella dice que, con tal de cuidarlas bien, las flores se ponen muy bonitas.",
+          "es": "A mi vecina le encanta cultivar flores. Siempre que tiene tiempo, va al jardín. Ella dice que basta con cuidarlas bien para que las flores se pongan muy bonitas.",
           "why": "Completa un texto con 只要 y 就.",
           "sentences": [
             {
@@ -9533,7 +9754,7 @@
                 "piàoliang"
               ],
               "end": "。",
-              "es": "Ella dice que, con tal de cuidarlas bien, las flores se ponen muy bonitas.",
+              "es": "Ella dice que basta con cuidarlas bien para que las flores se pongan muy bonitas.",
               "gap": 8
             }
           ],
@@ -10951,7 +11172,7 @@
             {
               "piece": "又",
               "pinyin": "yòu",
-              "why": "又…又… une dos cualidades (又大又好); aquí son dos acciones al mismo tiempo."
+              "why": "又 no hace pareja con 一边: para dos acciones a la vez se repite 一边."
             }
           ]
         },
@@ -11009,7 +11230,7 @@
             {
               "piece": "和",
               "pinyin": "hé",
-              "why": "和 une sustantivos; las dos acciones se unen con 一边…一边."
+              "why": "和 no une dos cosas que haces a la vez; para eso va 一边…一边."
             }
           ]
         },
@@ -11063,7 +11284,7 @@
             {
               "piece": "又",
               "pinyin": "yòu",
-              "why": "又 se repite con cualidades (又…又…); para acciones a la vez va 一边."
+              "why": "又 no hace pareja con 一边: para dos acciones a la vez se repite 一边."
             }
           ]
         },
@@ -11134,7 +11355,7 @@
           "wrong": {
             "piece": "又",
             "pinyin": "yòu",
-            "why": "又…又 une dos cualidades; para hacer dos cosas a la vez va 一边…一边."
+            "why": "又 no hace pareja con 一边: para dos acciones a la vez se repite 一边."
           }
         },
         {
@@ -11171,7 +11392,7 @@
             },
             {
               "es": "Ellos se bañan juntos y cantan.",
-              "why": "«Juntos» sería 一起; 一边…一边 habla de una persona haciendo dos cosas."
+              "why": "«Juntos» sería 一起, y aquí el sujeto es 他, uno solo que hace dos cosas a la vez."
             }
           ]
         },
@@ -11376,7 +11597,7 @@
             {
               "piece": "和",
               "pinyin": "hé",
-              "why": "和 une sustantivos; las acciones se unen con 一边…一边."
+              "why": "和 no une dos cosas que haces a la vez; para eso va 一边…一边."
             }
           ]
         },
@@ -11480,7 +11701,7 @@
             {
               "piece": "又",
               "pinyin": "yòu",
-              "why": "又 se repite con cualidades (又…又…); no cabe en ningún hueco."
+              "why": "又 no hace pareja con 一边: se repite 一边."
             }
           ]
         }
@@ -12046,7 +12267,7 @@
       "id": "xian-zai",
       "point": "承接复句“先……，再／然后……”",
       "title": "先…再: primero esto, luego aquello",
-      "explanation": "先 va antes de la primera acción y 再 antes de la segunda: 先吃饭再走. 然后 también dice «después» y va al inicio de la segunda parte. Para lo que ya pasó se usa 然后, no 再.",
+      "explanation": "先 va antes de la primera acción y 再 antes de la segunda: 先吃饭再走. 然后 también dice «después» y va al inicio de la segunda parte. Para contar lo que ya pasó, con 了, lo más seguro es 然后.",
       "items": [
         {
           "id": "xian-zai-ordena-1",
@@ -12268,9 +12489,9 @@
           "why": "Ya pasó: después de 先, la segunda acción va con 然后.",
           "gap": 9,
           "wrong": {
-            "piece": "再",
-            "pinyin": "zài",
-            "why": "Es algo que ya pasó (前天…了): para el pasado va 然后, no 再."
+            "piece": "以后",
+            "pinyin": "yǐhòu",
+            "why": "以后, solo al inicio, es «en el futuro»; para «después» de una acción pasada va 然后."
           }
         },
         {
@@ -12407,7 +12628,7 @@
             "nǐ",
             "xiān",
             "xiǎng",
-            "xiǎng",
+            "xiang",
             "zài",
             "huídá"
           ],
@@ -12520,7 +12741,7 @@
           "type": "banco",
           "status": "draft",
           "es": "Hoy es el cumpleaños de mamá. Primero fui a la tienda a comprar un pastel. Después regresé a casa y le hice un plato de fideos.",
-          "why": "Completa un texto con 然后.",
+          "why": "然后 abre lo que hiciste después de 先.",
           "sentences": [
             {
               "pieces": [
@@ -12616,7 +12837,7 @@
             {
               "piece": "再",
               "pinyin": "zài",
-              "why": "Ya pasó (了): para «después» en el pasado va 然后; 再 es para lo que viene, y va después del sujeto."
+              "why": "再 va después del sujeto, justo antes del verbo; al inicio de la frase va 然后."
             },
             {
               "piece": "一边",
@@ -12631,7 +12852,7 @@
       "id": "chule",
       "point": "“除了……以外”（除了……（以外），还／都……）",
       "title": "除了…以外: además de, o excepto",
-      "explanation": "除了…以外 deja algo aparte. Si después va 还 o 也, es «además de»: 除了汉语以外，我还学数学. Si va 都, es «excepto»: 除了我以外，大家都去了. 以外 se puede omitir.",
+      "explanation": "除了…以外 deja algo aparte. Si después va 还 o 也, es «además de»: 除了汉语以外，我还学数学. Si va 都, suele ser «excepto»: 除了我以外，大家都去了. 以外 se puede omitir.",
       "items": [
         {
           "id": "chule-ordena-1",
@@ -13135,6 +13356,24 @@
               "还",
               "喜欢",
               "足球"
+            ],
+            [
+              "除了",
+              "足球",
+              "以外",
+              "我",
+              "还",
+              "喜欢",
+              "篮球"
+            ],
+            [
+              "我",
+              "除了",
+              "足球",
+              "以外",
+              "还",
+              "喜欢",
+              "篮球"
             ]
           ],
           "traps": [
@@ -13266,7 +13505,7 @@
       "id": "you-you",
       "point": "“又……又……”（又＋A＋又＋B）",
       "title": "又…又: dos cualidades a la vez",
-      "explanation": "又 va antes de cada adjetivo (o verbo) y suma dos cosas del mismo lado: 又便宜又好吃 «barato y rico». No lleva 很 ni 和: no se dice 又很便宜.",
+      "explanation": "又 va antes de cada adjetivo (o verbo) y suma dos cosas, casi siempre del mismo lado: 又便宜又好吃 «barato y rico». No lleva 很 ni 和: no se dice 又很便宜.",
       "items": [
         {
           "id": "you-you-ordena-1",
@@ -13427,9 +13666,9 @@
           ],
           "traps": [
             {
-              "piece": "一起",
-              "pinyin": "yìqǐ",
-              "why": "一起 es «juntos»; el patrón repite 又 delante de cada verbo."
+              "piece": "和",
+              "pinyin": "hé",
+              "why": "和 no va entre 又唱 y 又跳: el segundo 又 ya las une."
             },
             {
               "piece": "很",
@@ -13944,12 +14183,21 @@
             "shǒujī"
           ],
           "end": "。",
-          "es": "Mi abuelo aprendió a usar el celular hasta el año pasado.",
+          "es": "Mi abuelo no aprendió a usar el celular hasta el año pasado.",
           "why": "Tiempo + 才 + verbo: aprendió tarde. 才 va justo antes del verbo y no lleva 了.",
           "answers": [
             [
               "爷爷",
               "去年",
+              "才",
+              "学",
+              "会",
+              "用",
+              "手机"
+            ],
+            [
+              "去年",
+              "爷爷",
               "才",
               "学",
               "会",
@@ -13996,12 +14244,52 @@
           ],
           "end": "。",
           "es": "Mi hermano menor terminó la tarea en solo diez minutos.",
-          "why": "Tiempo + 就: le tomó poco. 了 va al final.",
+          "why": "Tiempo + 就: le tomó poco. 了 dice que ya terminó.",
           "answers": [
             [
               "弟弟",
               "十",
               "分钟",
+              "就",
+              "写",
+              "完",
+              "作业",
+              "了"
+            ],
+            [
+              "弟弟",
+              "十",
+              "分钟",
+              "就",
+              "写",
+              "完",
+              "了",
+              "作业"
+            ],
+            [
+              "弟弟",
+              "作业",
+              "十",
+              "分钟",
+              "就",
+              "写",
+              "完",
+              "了"
+            ],
+            [
+              "作业",
+              "弟弟",
+              "十",
+              "分钟",
+              "就",
+              "写",
+              "完",
+              "了"
+            ],
+            [
+              "十",
+              "分钟",
+              "弟弟",
               "就",
               "写",
               "完",
@@ -14051,7 +14339,7 @@
             "lái"
           ],
           "end": "。",
-          "es": "Lo esperé hasta las diez y hasta entonces llegó.",
+          "es": "Lo esperé hasta las diez y solo entonces llegó.",
           "why": "Después de esperar hasta tarde, 才 dice que llegó tarde.",
           "gap": 8,
           "wrong": {
@@ -14445,7 +14733,7 @@
       "id": "you-zai",
       "point": "副词“又”“再”（又＋动词＋了；再＋动词）",
       "title": "又 y 再: otra vez",
-      "explanation": "Las dos dicen «otra vez». 又 cuenta una repetición que ya pasó y suele llevar 了. 再 habla de una repetición que todavía no pasa: un plan, un pedido o una invitación.",
+      "explanation": "Las dos dicen «otra vez». 又 suele contar una repetición que ya pasó, con 了. 再 habla de una repetición que todavía no pasa: un plan, un pedido o una invitación.",
       "items": [
         {
           "id": "you-zai-ordena-1",
@@ -14496,7 +14784,7 @@
             {
               "piece": "再",
               "pinyin": "zài",
-              "why": "再 es para lo que todavía no pasa; con 了 no va."
+              "why": "再 es para lo que todavía no pasa; esto ya pasó: 又."
             },
             {
               "piece": "才",
@@ -14533,18 +14821,25 @@
               "再",
               "来",
               "吧"
+            ],
+            [
+              "明天",
+              "咱们",
+              "再",
+              "来",
+              "吧"
             ]
           ],
           "traps": [
             {
               "piece": "又",
               "pinyin": "yòu",
-              "why": "又 es para lo que ya volvió a pasar; mañana aún no llega."
+              "why": "Para proponer algo va 再; 又 suele contar lo que ya volvió a pasar."
             },
             {
               "piece": "了",
               "pinyin": "le",
-              "why": "Lo que todavía no pasa no lleva 了."
+              "why": "Aquí propones algo con 再…吧: no lleva 了."
             }
           ]
         },
@@ -14595,18 +14890,38 @@
               "一",
               "次",
               "动物园"
+            ],
+            [
+              "周末",
+              "我们",
+              "一定",
+              "再",
+              "去",
+              "动物园",
+              "一",
+              "次"
+            ],
+            [
+              "我们",
+              "周末",
+              "一定",
+              "再",
+              "去",
+              "动物园",
+              "一",
+              "次"
             ]
           ],
           "traps": [
             {
               "piece": "又",
               "pinyin": "yòu",
-              "why": "又 cuenta algo que ya pasó; esto es un plan."
+              "why": "Para un plan va 再; 又 suele contar lo que ya volvió a pasar."
             },
             {
               "piece": "了",
               "pinyin": "le",
-              "why": "Un plan no lleva 了."
+              "why": "Aquí 再 + verbo cuenta un plan: no lleva 了."
             }
           ]
         },
@@ -14655,9 +14970,8 @@
           "type": "elige",
           "status": "draft",
           "pieces": [
-            "我",
-            "现在",
-            "很",
+            "你",
+            "别",
             "着急",
             "，",
             "咱们",
@@ -14668,9 +14982,8 @@
             "吧"
           ],
           "pinyin": [
-            "wǒ",
-            "xiànzài",
-            "hěn",
+            "nǐ",
+            "bié",
             "zháojí",
             ",",
             "zánmen",
@@ -14681,13 +14994,13 @@
             "ba"
           ],
           "end": "。",
-          "es": "Ahora tengo mucha prisa; platicamos la próxima vez.",
+          "es": "No te preocupes, hablamos la próxima vez.",
           "why": "下次 todavía no llega: 再 + verbo.",
-          "gap": 8,
+          "gap": 7,
           "wrong": {
             "piece": "又",
             "pinyin": "yòu",
-            "why": "又 es para algo que ya volvió a pasar; «la próxima vez» aún no llega."
+            "why": "Para proponer algo va 再; 又 suele contar lo que ya volvió a pasar."
           }
         },
         {
@@ -14725,7 +15038,7 @@
               "why": "又 … 了 dice que ya pasó; para un plan iría 再."
             },
             {
-              "es": "Mamá también compró una mesa.",
+              "es": "Papá también compró una mesa.",
               "why": "«También» sería 也; 又 es «otra vez»."
             }
           ]
@@ -14871,7 +15184,7 @@
             "index": 6,
             "piece": "了",
             "pinyin": "le",
-            "why": "Es un consejo; lo que todavía no pasa no lleva 了."
+            "why": "Es un consejo con 再 + verbo: no lleva 了."
           }
         },
         {
@@ -14932,12 +15245,12 @@
             {
               "piece": "再",
               "pinyin": "zài",
-              "why": "再 es para lo que todavía no pasa; con 了 no va."
+              "why": "再 es para lo que todavía no pasa; esto ya pasó: 又."
             },
             {
               "piece": "刚",
               "pinyin": "gāng",
-              "why": "刚 es «recién», no «otra vez», y con 刚 no va 了."
+              "why": "刚 es «recién», no «otra vez»."
             }
           ]
         },
@@ -15051,7 +15364,7 @@
       "id": "renzhi",
       "point": "疑问代词任指（什么／谁／哪儿＋都／也）",
       "title": "什么都, 谁也: todo o nada",
-      "explanation": "Una palabra de pregunta (什么, 谁, 哪儿) seguida de 都 o 也 ya no pregunta: lo abarca todo. Sin negación es «todo, todos, en todas partes»; con 不 o 没 es «nada, nadie, en ningún lado». Va antes del verbo.",
+      "explanation": "Una palabra de pregunta (什么, 谁, 哪儿) seguida de 都 o 也 ya no pregunta: lo abarca todo. Sin negación va 都 y es «todo, todos, en todas partes»; con 不 o 没 (都 o 也) es «nada, nadie, en ningún lado». Va antes del verbo.",
       "items": [
         {
           "id": "renzhi-ordena-1",
@@ -15133,6 +15446,16 @@
               "不",
               "会",
               "回答"
+            ],
+            [
+              "谁",
+              "都",
+              "不",
+              "会",
+              "回答",
+              "这",
+              "个",
+              "问题"
             ]
           ],
           "traps": [
@@ -15780,9 +16103,9 @@
           ],
           "traps": [
             {
-              "piece": "了",
-              "pinyin": "le",
-              "why": "Con 没 no va 了."
+              "piece": "很",
+              "pinyin": "hěn",
+              "why": "一点儿也没 ya dice «nada»; no lleva 很."
             },
             {
               "piece": "有点儿",
@@ -16331,6 +16654,13 @@
               "是",
               "新年",
               "吗"
+            ],
+            [
+              "新年",
+              "不",
+              "是",
+              "明天",
+              "吗"
             ]
           ],
           "traps": [
@@ -16752,7 +17082,7 @@
       "id": "huozhe",
       "point": "选择：“或者”与“还是”（A＋或者＋B；A＋还是＋B？）",
       "title": "或者 y 还是: la «o» que afirma y la que pregunta",
-      "explanation": "Las dos son «o». 或者 va en frases que afirman: cualquiera de las dos opciones sirve. 还是 va en preguntas: pide elegir una. Con 还是 no hace falta 吗.",
+      "explanation": "Las dos son «o». 或者 va en frases que afirman: cualquiera de las dos opciones sirve. 还是 va en preguntas, sin 吗, y cuando no se sabe cuál: 我不知道他来还是不来.",
       "items": [
         {
           "id": "huozhe-ordena-1",
