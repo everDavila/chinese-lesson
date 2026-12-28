@@ -27,7 +27,7 @@ const isHanzi = (w: unknown): w is string => typeof w === "string" && /^\p{Scrip
 
 export async function correctSentence(sentence: string, words: string[], intent: string): Promise<CorrectionResult> {
   if (typeof sentence !== "string" || typeof intent !== "string" || sentence.length > 100 || intent.length > 300) return { kind: "invalid" };
-  if (!Array.isArray(words) || words.length !== 2 || !words.every(isHanzi)) return { kind: "invalid" };
+  if (!Array.isArray(words) || words.length < 1 || words.length > 2 || !words.every(isHanzi)) return { kind: "invalid" };
   const asked = words.map((hanzi) => ({ hanzi }));
   const meaning = cleanIntent(intent);
   if (meaning === null || sentenceProblem(sentence, asked)) return { kind: "invalid" };

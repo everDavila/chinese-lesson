@@ -10,6 +10,8 @@
 // --ritmo 18 (peticiones por minuto; F0 admite unas 20),
 // --texto "认识|你们认识吗？" (genera solo esos textos, separados por |; para pruebas),
 // --fuente frecuencia (en vez de HSK 1-N: las palabras de la colección «Alta frecuencia» y sus frases),
+// --simulacro contenido/simulacro/piloto.json (en vez de HSK 1-N: la escucha del simulacro, con voz de mujer y de
+// hombre en un solo mp3; se guarda bajo --voz, con el hash de «女：…男：…问：…», como audioScript en src/lib/mock-exam.ts),
 // --lento (versión lenta, al 80 % con <prosody> de Azure, guardada como voz «<voz>-lento»: el reproductor
 // la usa para las velocidades 0.8 y 0.6 en vez de estirar el mp3 normal, que suena arrastrado).
 // Reanudable: lo que ya está en `audios_voz` se salta. Cada hanzi cuenta ×2 en
@@ -89,7 +91,7 @@ const niveles = opt("fuente", "") === "frecuencia"
   : await todo(`word_levels?select=sense_id,words(hanzi)&standard=eq.${ESTANDAR}&level=lte.${NIVEL_MAX}&order=id`);
 const textos = new Map(); // hash → { texto, tipo }
 for (const f of niveles) if (f.words?.hanzi) textos.set(hashTexto(f.words.hanzi), { texto: f.words.hanzi, tipo: "palabra" });
-const nPalabras = textos.size;
+let nPalabras = textos.size;
 const sentidos = [...new Set(niveles.map((f) => f.sense_id).filter(Boolean))];
 for (let i = 0; i < sentidos.length; i += 100) {
   const frases = await todo(`sentences?select=zh&sense_id=in.(${sentidos.slice(i, i + 100).join(",")})`);
@@ -102,7 +104,26 @@ for (let i = 0; i < sentidos.length; i += 100) {
 const soloTextos = opt("texto", "");
 if (soloTextos) {
   textos.clear();
+  nPalabras = 0;
   for (const t of soloTextos.split("|").map((x) => x.trim()).filter(Boolean)) textos.set(hashTexto(t), { texto: t, tipo: "prueba" });
+}
+
+const VOZ_HOMBRE = "zh-CN-YunxiNeural";
+const simulacro = opt("simulacro", "");
+if (simulacro) {
+  textos.clear();
+  nPalabras = 0;
+  // Lo mismo que listeningOf/audioScript en src/lib/mock-exam.ts: cada línea con la marca de su voz y la pregunta tras «问：».
+  const zh = (p) => p.pieces.join("");
+  const audio = (lines, question) => [...lines.map((l) => ({ quien: l.voice === "hombre" ? "男" : "女", texto: zh(l) })), ...(question ? [{ quien: "问", texto: zh(question) }] : [])];
+  for (const it of JSON.parse(readFileSync(simulacro, "utf8")).items) {
+    const audios = it.type === "escena" ? it.questions.map((q) => audio(q.lines)) : it.type === "dialogo" || it.type === "texto-oido" ? [audio(it.lines, it.question)] : [];
+    for (const a of audios) {
+      const texto = a.map((p) => `${p.quien}：${p.texto}`).join("");
+      const partes = a.map((p) => ({ voz: p.quien === "男" ? VOZ_HOMBRE : VOZ, pausa: p.quien === "问" ? 900 : 350, texto: p.texto }));
+      textos.set(hashTexto(texto), { texto, tipo: "frase", partes });
+    }
+  }
 }
 
 // 2. Qué falta (lo ya generado con esta voz se salta).
@@ -134,8 +155,8 @@ const esc = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, 
 const espera = (ms) => new Promise((r) => setTimeout(r, ms));
 const intervalo = 60_000 / RITMO;
 
-async function sintetizar(texto) {
-  const ssml = `<speak version="1.0" xml:lang="zh-CN"><voice name="${VOZ}">${LENTO ? `<prosody rate="-20%">${esc(texto)}</prosody>` : esc(texto)}</voice></speak>`;
+async function sintetizar({ texto, partes }) {
+  const ssml = partes ? `<speak version="1.0" xml:lang="zh-CN">${partes.map((p) => `<voice name="${p.voz}"><break time="${p.pausa}ms"/>${esc(p.texto)}</voice>`).join("")}</speak>` : `<speak version="1.0" xml:lang="zh-CN"><voice name="${VOZ}">${LENTO ? `<prosody rate="-20%">${esc(texto)}</prosody>` : esc(texto)}</voice></speak>`;
   for (let intento = 0; intento < 6; intento++) {
     const r = await fetch(`https://${AZ_REGION}.tts.speech.microsoft.com/cognitiveservices/v1`, {
       method: "POST",
@@ -163,7 +184,7 @@ let hechosAhora = 0, fallos = 0, bytesTotal = 0;
 for (const [h, v] of pendientes) {
   const t0 = Date.now();
   try {
-    const mp3 = await sintetizar(v.texto);
+    const mp3 = await sintetizar(v);
     const subir = await fetch(`${SUPA_URL}/storage/v1/object/audio/azure/${VOZ_CLAVE}/${h}.mp3`, {
       method: "POST",
       headers: { ...cab, "Content-Type": "audio/mpeg", "x-upsert": "true" },

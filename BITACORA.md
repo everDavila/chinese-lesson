@@ -3454,3 +3454,32 @@ Capturas: `bitacora-capturas/2026-12-28/reconoce-*.png` (antes: `2026-12-27/cort
 - **Creada como artefacto privado de Ever:** https://claude.ai/artifact/4CxhZcMHrXpMdjRVjLUEx9. Compartirla es decisión suya. Es una copia: si cambian los diálogos, hay que rehacerla.
 - **Probado.** `tests/scripts/hoja-dialogos.mjs` a 360, 390 oscuro y 1000 px. **Sin probar:** celular real y abrir el enlace sin cuenta de Claude.
 - Capturas: `bitacora-capturas/2026-12-28/hoja-responde-{inicio,marcada,dudas,final}-{360,390-oscuro,1000}.png` y `hoja-responde-conversacion-390.png`.
+
+## 2026-12-28 — Simulacro HSK 3: brief y muestra (rama `simulacro`)
+
+- **Por qué.** Última mejora de «profesor particular». GO de Ever solo para el brief y la muestra: no hay código de la app.
+- **Formato.** Se leyó el documento oficial del examen nuevo (70 preguntas, unos 83 min). El piloto sería la mitad: 35 preguntas en 37 min, con las mismas proporciones.
+- **Muestra.** `contenido/simulacro/muestra.json`: 10 pantallas y 15 preguntas, una pantalla de cada tipo. El prototipo se responde con reloj por parte y corrige al final.
+- **Probado.** Nivel y pinyin contra las listas HSK 1-3, sin errores. Recorrido entero a 390 px, claro y oscuro, y tiempo agotado a 1100 px.
+- **Sin probar:** la voz, un celular real y Safari. **Sin revisar** por una persona que sepa bien chino.
+- Capturas: `bitacora-capturas/2026-12-28/simulacro-muestra-{1-inicio,2-escena,3-pausa,4-replicas,5-banco,6-texto,7-caracter,8-frase,9-final}-390{,-oscuro}.png` (del prototipo; pantalla nueva, sin «antes»).
+
+### Las 35 preguntas y la hoja para la profesora
+
+- **Contenido.** `contenido/simulacro/piloto.json`: 15 de escucha, 15 de lectura y 5 de escritura, con porqué y traducción. En borrador. Ninguna oración se repite de la muestra.
+- **Validador.** `scripts/simulacro-validar.mjs`: nivel, pinyin, cuántas hay de cada tipo, opciones repetidas y reparto de respuestas (A 5, B 6, C 4). No sabe si suena natural ni si otra opción también vale.
+- **Hoja 3.** Reutiliza `hoja-textos.html`; lo que cambia de una hoja a otra está en `PAGES`, dentro de `hoja-profesora.mjs`. Señala la respuesta que damos por buena para que digan si otra también sirve. Artefacto privado: https://claude.ai/artifact/HNaq682x6WA8rbzynoeN8A
+- **Probado.** Validador, tipos, eslint sin errores, 472 unitarias y `tests/scripts/hoja-simulacro.mjs` a 360, 390 oscuro y 1000 px. La hoja 1 sale idéntica y la 2 pasa su recorrido.
+- **Sin probar:** celular real y Safari. **Sin revisar** por una persona que sepa bien chino.
+- Capturas: `bitacora-capturas/2026-12-28/hoja-simulacro-{inicio,opciones,replicas,banco,caracteres}-{360,390-oscuro,1000}.png` (hoja nueva, sin «antes»).
+
+### El piloto programado en /lab/simulacro
+
+- **Por qué.** GO de Ever: «35 preguntas, prográmalo tú sobre la rama simulacro» y «júntalas». Se juntaron las 35 preguntas de esta rama con el código ya probado del mini simulacro de 24 (rama `simulacro-hsk3`, `59bee52`, que no se integra).
+- **Lógica.** `src/lib/mock-exam.ts` lee la forma de `piloto.json`: numera cada pregunta por `from`, arma el texto de cada audio («女：…男：…问：…») y puntúa 33 (15 + 15 + 3 caracteres); las dos frases no suman y las revisa DeepSeek. Lejos, cerca o por encima del 60 % con márgenes de 45 y 75 %: con 33 preguntas no se afirma más.
+- **Pantalla.** `mock-exam.tsx` del mini, adaptada: escenas en español en vez de fotos, bancos y réplicas con letras, caracteres tecleados (el brief decía a mano; queda anotado), retomar desde el navegador con el reloj corriendo y resultado con pinyin, traducción y porqué.
+- **Piezas compartidas.** `speakChinese` recibe aparte lo que lee la voz del navegador, para que no diga «女：». `correctSentence` acepta una o dos palabras.
+- **Audio.** `generar-audios-azure.mjs --simulacro` lee `piloto.json`, con el mismo texto y el mismo hash que la app. Generados en producción con GO de Ever (2026-12-28): 15 mp3, 0 fallos, 1020 KB, unos 1.250 caracteres de Azure; comprobado que los 15 nombres que busca la app existen en Storage. En la base de desarrollo no están: ahí sigue sonando la voz del navegador.
+- **Probado.** tsc, eslint, 478 unitarias (6 nuevas), `next build` y `tests/scripts/simulacro.mjs` contra la base de desarrollo: todo bien a 390, reloj agotado en todas las partes a 360 oscuro, fallos mezclados con cierre y regreso a mitad de la lectura a 1366, y el primer audio de verdad (voz del navegador). Sin errores de consola.
+- **Sin probar:** los mp3 de Azure, DeepSeek de verdad (`--ia`), un celular real con la pantalla bloqueada y Safari. **Sin revisar** por una persona que sepa bien chino.
+- Capturas: `bitacora-capturas/2026-12-28/simulacro-{390,1366}-{inicio,escucha-escena,escucha-dialogo,lectura-replicas,lectura-banco,lectura-texto,escritura-caracter,escritura-frase,final,final-entera}.png`, `simulacro-1366-seguir.png` y `simulacro-360-oscuro-{inicio,escucha-escena,escucha-dialogo,lectura-replicas,poco-tiempo,final,final-entera}.png` (pantalla nueva, sin «antes»).

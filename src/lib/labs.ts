@@ -25,6 +25,11 @@ export type Lab = {
 // Textos en messages/*.json → Lab.items.<slug>.{title,summary,history}.
 const REGISTRY: Lab[] = [
   {
+    // Las tareas y el reloj del HSK 3 nuevo, a la mitad. Brief en BRIEF-SIMULACRO.md; preguntas en contenido/simulacro/piloto.json, lógica en src/lib/mock-exam.ts.
+    slug: "simulacro",
+    history: [{ date: "2026-12-28", id: "start" }],
+  },
+  {
     // La sesión del día decidida por reglas y con los ejercicios de siempre. Brief en BRIEF-CLASE-DE-HOY.md;
     // reglas en src/lib/class-plan.ts, datos en class-data.ts.
     slug: "clase",

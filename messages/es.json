@@ -531,6 +531,13 @@
     "tryPanda": "Pruébalo",
     "tryPandaHint": "Escribe un código inventado de seis letras: el panda sigue la casilla activa y reacciona si la clase no existe.",
     "items": {
+      "simulacro": {
+        "title": "Simulacro de HSK 3",
+        "summary": "La mitad del examen nuevo: escucha, lectura y escritura con sus tareas y su reloj, en unos 37 minutos. La corrección llega al final.",
+        "history": {
+          "start": "Primer piloto: 35 preguntas originales, en borrador, con el formato oficial de 2025. Los audios suenan dos veces, con dos voces. Dice si estás lejos, cerca o por encima del 60 %. El avance queda en tu navegador; en la base no guarda nada."
+        }
+      },
       "la-ultima-puerta": {
         "title": "La última puerta",
         "summary": "Juego de hablar: una tablilla sube hacia la cerradura y la dices en voz alta. Si encaja, gira una llave; si fallas, se raja y vuelve al final; si falla rajada, se rompe. Seis llaves abren la puerta.",

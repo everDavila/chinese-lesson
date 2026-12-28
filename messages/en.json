@@ -531,6 +531,13 @@
     "tryPanda": "Try it",
     "tryPandaHint": "Type a made-up six-letter code: the panda follows the active box and reacts if the class doesn't exist.",
     "items": {
+      "simulacro": {
+        "title": "HSK 3 mock exam",
+        "summary": "Half of the new exam: listening, reading and writing with its tasks and timing, in about 37 minutes. Answers come at the end.",
+        "history": {
+          "start": "First pilot: 35 original draft questions in the official 2025 format. Each audio plays twice, with two voices. It says whether you are far from, near or above 60%. Progress stays in your browser; nothing is saved on the server."
+        }
+      },
       "la-ultima-puerta": {
         "title": "The Last Gate",
         "summary": "Speaking game: a tablet rises toward the lock and you say it out loud. If it fits, a key turns; if you miss, it cracks and goes to the back; if it misses again, it breaks. Six keys open the gate.",
