@@ -2968,3 +2968,11 @@ Capturas: antes `bitacora-capturas/2026-12-27/01…06-gramatica-ia-{estructura,s
 - **Practicar**, con sesión contra `hanzi-dev`: la memoria de respuestas, la práctica sin red, «Frases» y «Teclear» siguen guardando.
 - **Sin probar:** celular real y Safari. Los textos siguen sin revisión de una persona que sepa bien chino.
 - Capturas: sin nuevas; valen las de la rama.
+
+## 2026-12-27 — Hoja de revisión para la profesora: primeras 20 frases (rama `hoja-profesora`)
+
+- **Por qué.** Se acumuló contenido en borrador y nadie que sepa bien chino lo ha revisado. GO de Ever para la hoja, sin enviarle nada.
+- **Cambio.** `contenido/revision/tanda-1.json` elige 20 frases con una duda concreta: 15 de gramática de HSK 1, una de las tandas y cuatro de las lecturas. `scripts/hoja-profesora.mjs` arma una página suelta con los textos del repo: natural, suena raro o está mal, y cómo lo diría. La duda va cerrada, para no inclinar la respuesta. No envía nada: copia un texto con el id de cada frase, para aplicar las correcciones.
+- **Publicada como artefacto privado de Ever.** Compartirla es decisión suya.
+- **Probado.** A 360, 390 y 1000 px, claro y oscuro: marcar, escribir, copiar, y seguir donde se quedó al recargar. **Sin probar:** celular real y abrir el enlace sin cuenta de Claude.
+- Capturas: `bitacora-capturas/2026-12-27/hoja-profesora-{360-inicio,390-oscuro-marcada,360-final}.png`.
