@@ -7,9 +7,7 @@ import { FeedbackPanel } from "@/components/student/feedback-panel";
 import { AnswerMark, AnswerOption, answerState } from "@/components/student/practice/answer-option";
 import { ANSWER_TONE } from "@/components/student/practice/answer-tone";
 import { PracticeActionBar } from "@/components/student/practice/practice-shell";
-import { Mixed, SentenceBreakdown } from "@/components/student/practice/sentence-breakdown";
-import { AnswerRow, SentenceStructure } from "@/components/student/practice/sentence-structure";
-import { ToneText } from "@/components/student/tone-text";
+import { AnswerRow, Mixed, SentenceStructure } from "@/components/student/practice/sentence-structure";
 import {
   AVAILABLE_LEVELS,
   LEVELS,
@@ -29,7 +27,7 @@ import {
   type Question,
 } from "@/lib/grammar-levels";
 import { seedFrom, seededRng, shuffled } from "@/lib/pairing";
-import { breakdownOf, familyOf, hasStructure, STRUCTURE_IDS } from "@/lib/sentence-breakdown";
+import { breakdownOf, keyPiece } from "@/lib/sentence-breakdown";
 import { speakChinese } from "@/lib/speech";
 import { cn } from "@/lib/utils";
 
@@ -63,7 +61,7 @@ export function GrammarLevelsLab() {
     setRound((r) => r + 1);
   };
 
-  if (!session) return <Setup level={level} onLevel={setLevel} point={point} onPoint={setPoint} onStart={() => start()} onStructure={() => start(questionsOf(1).filter((q) => hasStructure(q.item.id)))} />;
+  if (!session) return <Setup level={level} onLevel={setLevel} point={point} onPoint={setPoint} onStart={() => start()} />;
   if (index >= session.length) return <Finished results={results} onAgain={() => start()} onRetry={(qs) => start(qs)} onSetup={() => setSession(null)} />;
 
   const question = session[index];
@@ -136,7 +134,7 @@ function ResultPanel({ ok, isLast, onNext, item, miss, open, onOpen }: { ok: boo
       {/* Con «Descompón» abierto, el porqué largo ya está arriba: el panel deja sitio. */}
       {!isOpen && miss && <p className="mb-1 text-[15px] leading-relaxed">{miss}</p>}
       {!isOpen && <p className="text-[15px] leading-relaxed"><b>Por qué:</b> {item.why}</p>}
-      {breakdownOf(item.id) && <Button variant="outline" className={cn("w-full", !isOpen && "mt-3")} aria-expanded={isOpen} onClick={() => onOpen(isOpen ? null : 0)}>{isOpen ? "Cerrar" : "Descompón"}</Button>}
+      {breakdownOf(item.id) && <Button variant="outline" className={cn("w-full", !isOpen && "mt-3")} aria-expanded={isOpen} onClick={() => onOpen(isOpen ? null : keyPiece(item.id))}>{isOpen ? "Cerrar" : "Descompón"}</Button>}
     </FeedbackPanel>
   );
 }
@@ -151,16 +149,13 @@ function Descompon({ item, open, onOpen }: { item: GrammarItem; open: number | n
     if (isOpen) box.current?.scrollIntoView({ block: "start", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
   }, [isOpen]);
   if (!breakdown || open === null) return null;
-  const View = hasStructure(item.id) ? SentenceStructure : SentenceBreakdown;
-  return <div ref={box} className="scroll-mt-20"><View item={item} breakdown={breakdown} selected={open} onSelect={onOpen} /></div>;
+  return <div ref={box} className="scroll-mt-20"><SentenceStructure item={item} breakdown={breakdown} selected={open} onSelect={onOpen} /></div>;
 }
 
-/** Ordena ya corregida, con la pantalla nueva: primero si estuvo bien, y la estructura solo al pedirla. */
+/** Ordena ya corregida: primero si estuvo bien, y la estructura solo al pedirla. */
 function OrdenaResult({ item, placed, fits, answer, ok, isLast, onNext }: { item: OrdenaItem; placed: { id: number; zh: string }[]; fits: boolean[]; answer: string[]; ok: boolean; isLast: boolean; onNext: () => void }) {
   const [open, setOpen] = useState<number | null>(null);
   const isOpen = open !== null;
-  // Se abre en la primera palabra que arma la frase (本, 了, 在): es la que en español no se ve.
-  const first = Math.max(0, breakdownOf(item.id)?.piezas.findIndex((p) => familyOf(p.clase) === "link") ?? 0);
   return (
     <>
       <div className="flex items-center gap-3">
@@ -175,7 +170,7 @@ function OrdenaResult({ item, placed, fits, answer, ok, isLast, onNext }: { item
         result={ok ? "right" : "wrong"}
         title={ok ? "¡Bien!" : "No era así"}
         note={isOpen ? undefined : <Mixed text={item.why} />}
-        secondary={{ label: isOpen ? "Cerrar" : "Descompón", expanded: isOpen, onClick: () => setOpen(isOpen ? null : first) }}
+        secondary={{ label: isOpen ? "Cerrar" : "Descompón", expanded: isOpen, onClick: () => setOpen(isOpen ? null : keyPiece(item.id)) }}
         actionLabel={isLast ? "Terminar" : "Siguiente"}
         onAction={onNext}
       />
@@ -185,7 +180,6 @@ function OrdenaResult({ item, placed, fits, answer, ok, isLast, onNext }: { item
 
 // ——— Ordena: fichas exactas; vale cualquiera de los órdenes aceptados. ———
 function Ordena({ item, question, answered, onAnswer, isLast, onNext }: ExerciseProps<OrdenaItem>) {
-  const [open, setOpen] = useState<number | null>(null);
   const tiles = useMemo(() => item.pieces.map((zh, id) => ({ id, zh, pinyin: item.pinyin[id] })), [item]);
   const mixed = useMemo(() => {
     const rng = seededRng(seedFrom(item.id));
@@ -194,88 +188,41 @@ function Ordena({ item, question, answered, onAnswer, isLast, onNext }: Exercise
     return m;
   }, [item, tiles]);
   const [placed, setPlaced] = useState<typeof tiles>([]);
-  const checked = answered !== null;
-  const result = checked ? checkOrdena(placed.map((t) => t.zh), item.answers) : null;
-  const pinyinOfPiece = (zh: string) => item.pinyin[item.pieces.indexOf(zh)];
-  // Ya corregida, tocar una ficha la explica (si la frase tiene «Descompón»).
-  const explains = checked && !!breakdownOf(item.id);
+  const check = () => checkOrdena(placed.map((t) => t.zh), item.answers);
+  if (answered !== null) return <OrdenaResult item={item} placed={placed} {...check()} isLast={isLast} onNext={onNext} />;
+
   const bank = mixed.filter((t) => !placed.some((p) => p.id === t.id));
-
-  const tile = (t: (typeof tiles)[number], onClick: () => void, label: string, fit?: boolean) => {
-    const tone = fit === undefined ? null : ANSWER_TONE[fit ? "right" : "wrong"];
-    return (
-      <button
-        key={t.id}
-        type="button"
-        onClick={explains ? () => setOpen(t.id) : onClick}
-        disabled={checked && !explains}
-        aria-label={fit === undefined ? label : `${t.zh}: ${fit ? "en su sitio" : "fuera de su sitio"}${explains ? ". Ver qué hace" : ""}`}
-        className={cn(
-          "relative flex min-h-14 min-w-14 flex-col items-center justify-center rounded-xl border-2 border-border bg-card px-3 py-2 transition-colors hover:bg-muted focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-ring/50 disabled:opacity-100",
-          tone?.surface,
-        )}
-      >
-        {tone && (
-          <span aria-hidden className={cn("absolute -top-2 -right-2 flex size-5 items-center justify-center rounded-full", tone.solid)}>
-            {fit ? <Check className="size-3.5" /> : <X className="size-3.5" />}
-          </span>
-        )}
-        <span className="text-xs text-muted-foreground">{t.pinyin}</span>
-        <span lang="zh-Hans" className="font-hanzi text-2xl">{t.zh}</span>
-      </button>
-    );
-  };
-
-  if (result && hasStructure(item.id)) return <OrdenaResult item={item} placed={placed} {...result} isLast={isLast} onNext={onNext} />;
-
+  const tile = (t: (typeof tiles)[number], onClick: () => void, label: string) => (
+    <button
+      key={t.id}
+      type="button"
+      onClick={onClick}
+      aria-label={label}
+      className="flex min-h-14 min-w-14 flex-col items-center justify-center rounded-xl border-2 border-border bg-card px-3 py-2 transition-colors hover:bg-muted focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none"
+    >
+      <span className="text-xs text-muted-foreground">{t.pinyin}</span>
+      <span lang="zh-Hans" className="font-hanzi text-2xl">{t.zh}</span>
+    </button>
+  );
   return (
     <>
       <Heading question={question} title="Ordena la frase" showRule />
       <Card>
         <p className="text-xl">{item.es}</p>
       </Card>
-      {checked && !result?.ok && <p className={cn("-mb-2 text-xs font-semibold tracking-[0.12em] uppercase", ANSWER_TONE.wrong.text)}>Tu orden</p>}
-      <div aria-label="Tu frase" className={cn("flex min-h-20 flex-wrap items-center gap-2 rounded-xl border-2 border-dashed p-3", !checked && "border-input", checked && ANSWER_TONE[result?.ok ? "right" : "wrong"].surface)}>
+      <div aria-label="Tu frase" className="flex min-h-20 flex-wrap items-center gap-2 rounded-xl border-2 border-dashed border-input p-3">
         {placed.length === 0 && <span className="w-full text-center text-sm text-muted-foreground">Toca las palabras en orden</span>}
-        {placed.map((t, i) => tile(t, () => setPlaced(placed.filter((p) => p.id !== t.id)), `Quitar ${t.zh}`, result ? result.fits[i] : undefined))}
+        {placed.map((t) => tile(t, () => setPlaced(placed.filter((p) => p.id !== t.id)), `Quitar ${t.zh}`))}
         {placed.length > 0 && <span lang="zh-Hans" className="font-hanzi text-2xl text-muted-foreground">{item.end}</span>}
-        {checked && result?.ok && <span className="ml-auto"><PlayButton item={item} /></span>}
       </div>
-      {checked && result && !result.ok ? (
-        <section aria-label="Era así" className="flex flex-col gap-2">
-          <p className="text-xs font-semibold tracking-[0.12em] text-tone-2 uppercase">Era así</p>
-          <div className={cn("flex min-h-20 flex-wrap items-center gap-2 rounded-xl border-2 p-3", ANSWER_TONE.right.surface)}>
-            {result.answer.map((zh, i) => (
-              <button
-                key={i}
-                type="button"
-                disabled={!explains}
-                aria-label={explains ? `${zh}. Ver qué hace` : undefined}
-                onClick={() => setOpen(item.pieces.indexOf(zh))}
-                className="flex min-h-14 min-w-14 flex-col items-center justify-center rounded-xl border-2 border-border bg-card px-3 py-2 focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none enabled:hover:bg-muted"
-              >
-                <ToneText pinyin={pinyinOfPiece(zh)} colored className="text-xs" />
-                <span lang="zh-Hans" className="font-hanzi text-2xl">{zh}</span>
-              </button>
-            ))}
-            <span lang="zh-Hans" className="font-hanzi text-2xl text-muted-foreground">{item.end}</span>
-            <span className="ml-auto"><PlayButton item={item} /></span>
-          </div>
-        </section>
-      ) : (
-        !checked && <div className="flex flex-wrap items-center justify-center gap-2" aria-label="Palabras">{bank.map((t) => tile(t, () => setPlaced([...placed, t]), `Poner ${t.zh}`))}</div>
-      )}
-      {checked && <Descompon item={item} open={open} onOpen={setOpen} />}
-      {/* Empuja la barra y el panel de resultado al pie de la pantalla, al alcance del pulgar. */}
+      <div className="flex flex-wrap items-center justify-center gap-2" aria-label="Palabras">{bank.map((t) => tile(t, () => setPlaced([...placed, t]), `Poner ${t.zh}`))}</div>
+      {/* Empuja la barra al pie de la pantalla, al alcance del pulgar. */}
       <div aria-hidden className="flex-1" />
-      {!checked && (
-        <PracticeActionBar className="justify-center">
-          <Button size="lg" className="w-full max-w-sm" disabled={placed.length !== tiles.length} onClick={() => onAnswer(checkOrdena(placed.map((t) => t.zh), item.answers).ok)}>
-            Comprobar
-          </Button>
-        </PracticeActionBar>
-      )}
-      {checked && result && <ResultPanel ok={result.ok} isLast={isLast} onNext={onNext} item={item} open={open} onOpen={setOpen} />}
+      <PracticeActionBar className="justify-center">
+        <Button size="lg" className="w-full max-w-sm" disabled={placed.length !== tiles.length} onClick={() => onAnswer(check().ok)}>
+          Comprobar
+        </Button>
+      </PracticeActionBar>
     </>
   );
 }
@@ -386,7 +333,7 @@ function AlReves({ item, question, answered, onAnswer, isLast, onNext }: Exercis
 }
 
 // ——— Inicio: nivel y punto. ———
-function Setup({ level, onLevel, point, onPoint, onStart, onStructure }: { level: Level; onLevel: (l: Level) => void; point: string; onPoint: (p: string) => void; onStart: () => void; onStructure: () => void }) {
+function Setup({ level, onLevel, point, onPoint, onStart }: { level: Level; onLevel: (l: Level) => void; point: string; onPoint: (p: string) => void; onStart: () => void }) {
   const points = pointsOf(level);
   const choice = (selected: boolean) =>
     cn("rounded-xl border-2 px-3 py-2.5 text-left transition-colors focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-ring/50", selected ? "border-primary bg-primary/10" : "border-border bg-card hover:bg-muted");
@@ -428,10 +375,7 @@ function Setup({ level, onLevel, point, onPoint, onStart, onStructure }: { level
         </div>
       </fieldset>
       <p className="text-sm text-muted-foreground">Contenido en borrador, sin revisar por la profesora. No se guarda nada.</p>
-      <div className="flex flex-col gap-2">
-        <Button size="lg" onClick={onStart}>Empezar</Button>
-        <Button size="lg" variant="outline" onClick={onStructure}>Probar la pantalla nueva · {STRUCTURE_IDS.length} frases</Button>
-      </div>
+      <Button size="lg" onClick={onStart}>Empezar</Button>
     </main>
   );
 }

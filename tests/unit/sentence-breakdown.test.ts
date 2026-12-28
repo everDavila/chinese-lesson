@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { questionsOf } from "../../src/lib/grammar-levels.ts";
-import { breakdownOf, BREAKDOWNS, CONTENT_LABELS, examplesOf, familyOf, GRAMMAR_LABELS, reminderOf, REMINDERS, shortMeaning, STRUCTURE_IDS } from "../../src/lib/sentence-breakdown.ts";
+import { BLOCK_ROLES, BREAKDOWNS, CONTENT_LABELS, examplesOf, familyOf, GRAMMAR_LABELS, reminderOf, REMINDERS, shortMeaning } from "../../src/lib/sentence-breakdown.ts";
 
 const items = new Map(questionsOf(1).map((q) => [q.item.id, q.item]));
 const labels = new Set<string>([...CONTENT_LABELS, ...GRAMMAR_LABELS]);
@@ -37,13 +37,14 @@ test("«Descompón»: los ejemplos existen, no son la propia frase y llevan las 
   }
 });
 
-test("«Estructura»: los bloques cubren todas las piezas, y los ejemplos llevan los mismos papeles", () => {
-  for (const b of BREAKDOWNS.filter((x) => x.bloques)) assert.equal(b.bloques?.reduce((n, x) => n + x.piezas, 0), b.piezas.length, b.id);
-  for (const id of STRUCTURE_IDS) {
-    const b = breakdownOf(id);
-    assert.ok(b?.bloques, id);
-    for (const e of examplesOf(b)) assert.deepEqual(breakdownOf(e.id)?.bloques?.map((x) => x.papel), b.bloques.map((x) => x.papel), `${id}: ${e.id}`);
+test("«Estructura»: los bloques cubren todas las piezas de cada frase, con papeles de la lista cerrada", () => {
+  for (const b of BREAKDOWNS) {
+    assert.equal(b.bloques.reduce((n, x) => n + x.piezas, 0), b.piezas.length, b.id);
+    assert.ok(b.bloques.length >= 2, `${b.id}: un solo bloque no enseña nada`);
+    for (const x of b.bloques) assert.ok((BLOCK_ROLES as readonly string[]).includes(x.papel) && x.piezas > 0, `${b.id}: «${x.papel}»`);
   }
+  const used = new Set(BREAKDOWNS.flatMap((b) => b.bloques.map((x) => x.papel)));
+  assert.deepEqual(BLOCK_ROLES.filter((r) => !used.has(r)), [], "papeles sin usar");
 });
 
 test("«Estructura»: toda clase de palabra del contenido tiene su color", () => {
@@ -52,7 +53,7 @@ test("«Estructura»: toda clase de palabra del contenido tiene su color", () =>
 
 test("«Recuerda»: uno por punto, con un par ✗ / ✓ distinto y sin trampa", () => {
   assert.equal(new Set(REMINDERS.map((r) => r.punto)).size, REMINDERS.length);
-  for (const id of STRUCTURE_IDS) {
+  for (const id of ["hen-adjetivo-ordena-3", "le-completado-ordena-2", "zai-lugar-ordena-1"]) {
     const r = reminderOf(id);
     assert.ok(r, id);
     assert.notEqual(r.wrong, r.right);
@@ -63,5 +64,5 @@ test("«Recuerda»: uno por punto, con un par ✗ / ✓ distinto y sin trampa", 
 });
 
 test("El significado de la ficha es corto", () => {
-  assert.deepEqual(["bueno, entretenido", "(medida de libros)", "baozi (pan relleno)", "tienda"].map(shortMeaning), ["bueno", "medida", "baozi", "tienda"]);
+  assert.deepEqual(["bueno, entretenido", "(medida de libros)", "baozi (pan relleno)", "(varias personas)"].map(shortMeaning), ["bueno", "medida", "baozi", "varias personas"]);
 });

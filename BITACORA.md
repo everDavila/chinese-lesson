@@ -2846,3 +2846,14 @@ Capturas: antes `bitacora-capturas/2026-12-27/01…06-gramatica-ia-{estructura,s
 - **Probado.** `tsc`, `eslint`, 393 unitarias y `next build`. Recorrido de las tres frases, acierto y fallo, a 360, 390 y 1366 px, claro y oscuro. La pantalla anterior, en 117 de las otras 126 en una pasada al azar. **Sin probar:** celular real y el sonido de oído.
 - **Pendiente.** Los bloques, los papeles y el ✗ de 了 los escribió Claude: falta que los revise alguien que sepa bien chino.
 - Capturas: `bitacora-capturas/2026-12-27/37-estructura-*-{antes,despues}.png`. Script: `scripts/capturas-estructura.mjs`.
+
+## 2026-12-27 — «Estructura de la frase» en las 129 frases del piloto (rama `arreglos-interfaz`)
+
+- **Por qué.** Ever probó las tres frases y dio GO para escribir los bloques de las demás.
+- **Contenido.** 120 frases nuevas con `bloques` (las otras 9 ya los tenían). Los papeles son una lista cerrada (`BLOCK_ROLES`), para que lo mismo se llame igual en todas: «Quién», «Dónde», «Acción + 了», «没 + acción», «¿Sí o no?», «Adónde», «Para qué»… Una prueba comprueba que cada frase cuadre con sus piezas y que no sobren papeles.
+- **Se retira la pantalla anterior.** `sentence-breakdown.tsx`, el botón «Probar la pantalla nueva» y el resultado viejo de Ordena. En Elige y Al revés cambia lo que abre «Descompón»; su panel sigue igual. `molde` queda en el JSON (lo usan las pruebas de los ejemplos), pero ya no se muestra.
+- **Se abre en la palabra que arma la frase** (本, 了, 吗, 在) si la hay, no siempre en la primera.
+- **Arreglos al verla con frases largas.** Una partícula sola en la segunda fila se estiraba a todo el ancho, y «Cómo es» se partía en dos líneas. Los significados largos («ir a la escuela») pasan a otra línea.
+- **Probado.** `tsc`, `eslint`, 393 unitarias y `next build`. Recorridos al azar por los 12 puntos a 390 y 360 px, claro y oscuro, tocando cada palabra: entre todos se abrieron las 129, sin errores ni textos fuera de su sitio. Tras el último ajuste de anchos, 126 de 129. **Sin probar:** celular real y el sonido de oído.
+- **Pendiente.** Todo en borrador, sin revisar por alguien que sepa bien chino. «Recuerda» existe en 3 de los 12 puntos; en los otros 9 no sale.
+- Capturas: `bitacora-capturas/2026-12-27/38-bloques-*-despues.png`; el antes es el de la entrada anterior (`37-estructura-*-antes.png`) y `descompon-todas-*.png`. Script: `scripts/capturas-descompon.mjs`.

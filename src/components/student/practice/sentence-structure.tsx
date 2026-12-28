@@ -8,12 +8,17 @@ import { blocksOf, breakdownOf, examplesOf, familyOf, reminderOf, shortMeaning, 
 import { speakChinese } from "@/lib/speech";
 import { cn } from "@/lib/utils";
 import { ANSWER_TONE } from "./answer-tone";
-import { Mixed } from "./sentence-breakdown";
 
 // «Estructura de la frase»: las palabras agrupadas por su papel (那本书 + 非常 + 好看), una explicación a la vez,
 // «Recuerda» con la regla del punto y otras frases con la misma estructura, en columnas. El color de cada hanzi
 // dice qué hace la palabra; por eso aquí el pinyin va en gris, sin los colores de los tonos. Nunca informa solo:
 // cada bloque lleva su papel escrito y cada palabra, su clase.
+
+const HANZI = /(\p{Script=Han}+)/u;
+/** Texto en español con hanzi dentro, cada parte en su letra. */
+export function Mixed({ text }: { text: string }) {
+  return text.split(HANZI).map((part, i) => (i % 2 ? <span key={i} lang="zh-Hans" className="font-hanzi text-[1.1em]">{part}</span> : part));
+}
 
 const FAMILY_COLOR: Record<GrammarFamily, string> = {
   thing: "[--c:var(--grammar-thing)]",
@@ -50,8 +55,9 @@ export function AnswerRow({ result, title, pieces, onPick }: { result: "right" |
   );
 }
 
-/** Ancho que pide una ficha, en px: el de su texto más largo. Reparte la fila sin partir ninguna palabra. */
-const tileWidth = (zh: string, pinyin: string, meaning: string) => Math.max(44, zh.length * 27, pinyin.length * 7 + 3, meaning.length * 7 + 3);
+const longestWord = (text: string) => Math.max(...text.split(" ").map((w) => w.length));
+/** Ancho que pide una ficha, en px. El significado largo («ir a la escuela») pasa a otra línea; una palabra nunca se parte. */
+const tileWidth = (zh: string, pinyin: string, meaning: string) => Math.max(44, zh.length * 27, pinyin.length * 7 + 3, longestWord(meaning) * 7 + 3);
 
 export function SentenceStructure({ item, breakdown, selected, onSelect }: { item: GrammarItem; breakdown: Breakdown; selected: number; onSelect: (index: number) => void }) {
   const [more, setMore] = useState(false);
@@ -67,11 +73,12 @@ export function SentenceStructure({ item, breakdown, selected, onSelect }: { ite
         <div className="mt-2 flex flex-wrap gap-x-1.5 gap-y-3">
           {blocks.map((block, b) => {
             const tiles = block.piezas.map(({ piece: p, index }) => ({ p, index, meaning: shortMeaning(p.significa), width: tileWidth(p.zh, item.pinyin[index], shortMeaning(p.significa)) }));
-            const width = tiles.reduce((sum, t) => sum + t.width, 0);
+            // Crece para llenar la fila, con tope: una partícula sola en la segunda fila no se estira entera.
+            const width = Math.max(tiles.reduce((sum, t) => sum + t.width, 0), (block.papel.length <= 9 ? block.papel.length : longestWord(block.papel)) * 7.5 + 8);
             return (
-              <div key={b} className="flex min-w-0 flex-col" style={{ flex: `${width} 1 ${width + 8}px` }}>
+              <div key={b} className="flex min-w-0 flex-col" style={{ flex: `${width} 1 ${width + 8}px`, maxWidth: width * 1.8 }}>
                 <div className="flex flex-1 rounded-xl border border-border bg-card p-0.75">
-                  {tiles.map(({ p, index, meaning, width: w }) => (
+                  {tiles.map(({ p, index, meaning, width: w }) => !p.etiqueta ? <span key={index} lang="zh-Hans" className="self-center font-hanzi text-2xl text-muted-foreground">{p.zh}</span> : (
                     <button
                       key={index}
                       type="button"
@@ -82,18 +89,18 @@ export function SentenceStructure({ item, breakdown, selected, onSelect }: { ite
                       }}
                       style={{ flex: `${w} 1 0` }}
                       className={cn(
-                        "flex min-w-0 flex-col items-center rounded-lg py-2 text-center text-xs whitespace-nowrap transition-colors focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none",
+                        "flex min-w-0 flex-col items-center rounded-lg py-2 text-center text-xs leading-tight transition-colors focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none",
                         colorOf(p.clase),
                         index === selected ? "bg-(--c)/15 inset-ring-2 inset-ring-(--c)" : "hover:bg-muted",
                       )}
                     >
-                      <span lang="zh-Latn" className="text-muted-foreground">{item.pinyin[index]}</span>
-                      <span lang="zh-Hans" className="font-hanzi text-[25px] leading-normal font-semibold text-(--c)">{p.zh}</span>
+                      <span lang="zh-Latn" className="whitespace-nowrap text-muted-foreground">{item.pinyin[index]}</span>
+                      <span lang="zh-Hans" className="font-hanzi text-[25px] leading-normal font-semibold whitespace-nowrap text-(--c)">{p.zh}</span>
                       <span>{meaning}</span>
                     </button>
                   ))}
                 </div>
-                <p data-papel className="mx-1 mt-1.5 border-t-2 border-border pt-1.5 text-center text-[13px] leading-tight font-semibold">{block.papel}</p>
+                <p data-papel className="mx-1 text-balance mt-1.5 border-t-2 border-border pt-1.5 text-center text-[13px] leading-tight font-semibold">{block.papel}</p>
               </div>
             );
           })}

@@ -1,5 +1,5 @@
 // Pantalla de Ordena ya corregida en el piloto de Gramática por niveles (/es/lab/gramatica-niveles, sin sesión),
-// con las tres frases que estrenan «Estructura de la frase». Acierta y falla cada una, abre «Descompón», comprueba
+// con tres frases de ejemplo. Acierta y falla cada una, abre «Descompón», comprueba
 // y captura. `antes` solo captura (sirve para la pantalla anterior); `despues` además comprueba.
 // Uso: node scripts/capturas-estructura.mjs <antes|despues> [puerto] [carpeta-de-salida]
 import { mkdirSync } from "node:fs";
@@ -33,12 +33,8 @@ async function run(f, right, scheme, width) {
     await page.goto(`http://localhost:${port}/es/lab/gramatica-niveles`, { timeout: 90_000 });
     await page.addStyleTag({ content: "nextjs-portal{display:none!important}" });
     await page.waitForLoadState("networkidle").catch(() => {});
-    // La pantalla nueva tiene su propio acceso; para la anterior hay que cazar la frase en su punto.
-    if (moment === "despues") await page.getByRole("button", { name: /^Probar la pantalla nueva/ }).click();
-    else {
-      await page.getByRole("button", { name: f.point, exact: true }).click();
-      await page.getByRole("button", { name: "Empezar" }).click();
-    }
+    await page.getByRole("button", { name: f.point, exact: true }).click();
+    await page.getByRole("button", { name: "Empezar" }).click();
     for (let i = 0; i < 10; i++) {
       const order = (await page.locator("h1").first().innerText()) === "Ordena la frase";
       if (order && (await target.count())) { found = true; break; }

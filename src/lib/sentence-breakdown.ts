@@ -10,12 +10,22 @@ export const CONTENT_LABELS = ["Quién", "A quién", "Con quién", "Qué", "Cuá
 /** Las piezas que en español no existen o van en otro sitio: son las que se resaltan. */
 export const GRAMMAR_LABELS = ["Refuerzo", "Además", "Negación", "Ya pasó", "Cambio", "Pregunta", "Propuesta", "Suposición", "Cortesía", "Énfasis", "Medida", "Plural", "De quién"] as const;
 export type BreakdownLabel = (typeof CONTENT_LABELS)[number] | (typeof GRAMMAR_LABELS)[number];
-export const isGrammarLabel = (label: string): boolean => (GRAMMAR_LABELS as readonly string[]).includes(label);
+
+/** Papel de cada bloque. Lista cerrada: lo mismo se llama igual en todas las frases. */
+export const BLOCK_ROLES = [
+  "Quién", "A quién", "Con quién", "De qué hablas", "Qué", "Cuándo", "Dónde", "Adónde", "Ningún lugar", "Para qué", "Cómo va",
+  "Qué hace", "Qué no hace", "Qué pasa", "Qué opina", "Acción", "Acción + 了", "没 + acción", "Ya pasó", "Cambio",
+  "Quiere", "Puede", "Hacer qué", "Tiene", "No tiene", "Hay", "No hay",
+  "Qué es", "Qué no es", "Quién es", "De quién es", "Cómo se llama", "Qué edad", "Cómo es", "Todos", "También todos",
+  "Cuánto", "Cuántos", "Cuánto y qué", "Cuántos y qué", "Cuánto tiempo", "Cuánto cuesta", "Cuánto cada uno",
+  "Pregunta", "¿Sí o no?", "Propuesta", "Suposición", "Pide", "Prohíbe", "Cortesía", "Énfasis",
+] as const;
+export type BlockRole = (typeof BLOCK_ROLES)[number];
 
 export type BreakdownPiece = { zh: string; significa: string; etiqueta: BreakdownLabel; /** Nombre que sale en los libros. */ clase: string; aqui: string };
 /** Una coma va en `piezas` con todo vacío. `ejemplos`: ids de otras frases del contenido que siguen la estructura; puede no haber. */
-export type Breakdown = { id: string; status: "draft" | "reviewed"; piezas: BreakdownPiece[]; molde: string; porque: string; ejemplos: string[]; /** Las piezas agrupadas por su papel en la frase, en orden: 那本书 + 非常 + 好看. */ bloques?: BreakdownBlock[] };
-export type BreakdownBlock = { papel: string; /** Cuántas piezas seguidas abarca. */ piezas: number };
+export type Breakdown = { id: string; status: "draft" | "reviewed"; piezas: BreakdownPiece[]; molde: string; porque: string; ejemplos: string[]; /** Las piezas agrupadas por su papel en la frase, en orden: 那本书 + 非常 + 好看. */ bloques: BreakdownBlock[] };
+export type BreakdownBlock = { papel: BlockRole; /** Cuántas piezas seguidas abarca. */ piezas: number };
 
 export const BREAKDOWNS = data.frases as Breakdown[];
 
@@ -27,9 +37,7 @@ export function examplesOf(breakdown: Breakdown): GrammarItem[] {
   return breakdown.ejemplos.flatMap((id) => all.find((q) => q.item.id === id)?.item ?? []);
 }
 
-// ——— «Estructura de la frase»: la pantalla nueva, por ahora solo en estas tres frases. ———
-export const STRUCTURE_IDS: readonly string[] = ["hen-adjetivo-ordena-3", "le-completado-ordena-2", "zai-lugar-ordena-1"];
-export const hasStructure = (id: string): boolean => STRUCTURE_IDS.includes(id);
+// ——— «Estructura de la frase» ———
 
 /** Qué hace una palabra, para darle color. Sale de `clase`: no hay que etiquetar nada aparte. */
 export type GrammarFamily = "thing" | "action" | "nuance" | "link";
@@ -41,13 +49,16 @@ const FAMILY: Record<string, GrammarFamily> = {
 };
 export const familyOf = (clase: string): GrammarFamily | undefined => FAMILY[clase];
 
+/** La palabra que se explica al abrir: la primera que arma la frase (本, 了, 在), que en español no se ve. */
+export const keyPiece = (id: string): number => Math.max(0, breakdownOf(id)?.piezas.findIndex((p) => familyOf(p.clase) === "link") ?? 0);
+
 /** El significado para la ficha, en una palabra: «bueno, entretenido» → «bueno»; «(medida de libros)» → «medida». */
-export const shortMeaning = (significa: string): string => (significa.startsWith("(medida") ? "medida" : significa.split(/,| \(/)[0]);
+export const shortMeaning = (significa: string): string => (significa.startsWith("(medida") ? "medida" : significa.replace(/^\((.*)\)$/, "$1").split(/,| \(/)[0]);
 
 /** Las piezas de una frase repartidas en sus bloques, cada una con su posición. */
-export function blocksOf(breakdown: Breakdown): { papel: string; piezas: { piece: BreakdownPiece; index: number }[] }[] {
+export function blocksOf(breakdown: Breakdown): { papel: BlockRole; piezas: { piece: BreakdownPiece; index: number }[] }[] {
   let from = 0;
-  return (breakdown.bloques ?? []).map(({ papel, piezas }) => {
+  return breakdown.bloques.map(({ papel, piezas }) => {
     const start = from;
     from += piezas;
     return { papel, piezas: breakdown.piezas.slice(start, from).map((piece, i) => ({ piece, index: start + i })) };
