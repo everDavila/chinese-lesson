@@ -3820,6 +3820,13 @@ Capturas: `bitacora-capturas/2026-12-28/reconoce-*.png` (antes: `2026-12-27/cort
 - **Sin probar:** celular real y revisión de una persona. Todo sigue en borrador.
 - Capturas: sin capturas nuevas para publicar; no cambia el diseño.
 
+## 2026-12-28 — Integración de `segunda-lectura-hsk3` a `master`
+
+- Merge `b43386c`, en la revisión que ordenó Ever. Sin choques. Solo cambia contenido; sin migración, variables ni dependencias.
+- **Comprobado:** son los mismos 30 puntos y 360 ejercicios; cambian 68 y ninguno cambia de estado: siguen en borrador.
+- **Probado:** GitHub en verde, validador, `next build`, `tsc`, `eslint`, 551 unitarias, `validate:content`, los tres recorridos de gramática y Xiaomo (80 de 82; las otras dos son las de la analítica de Vercel en el build local).
+- **Sin probar:** celular real y la revisión del chino por una persona.
+
 ## 2026-12-28 — Segunda lectura de los 288 ejercicios de gramática HSK 2 (rama `segunda-lectura-hsk2`)
 
 - **Qué:** igual que en HSK 3: tres lecturas con IA y cada hallazgo comprobado. Cambian 55 ejercicios y 4 explicaciones de `contenido/gramatica/hsk-2.json`.
