@@ -3627,7 +3627,7 @@ Capturas: `bitacora-capturas/2026-12-28/reconoce-*.png` (antes: `2026-12-27/cort
 
 - Con GO de Ever. Respaldo previo: `backups/supabase-2026-12-28T0744.json` (44 tablas). Después, `scripts/clasificador.mjs --base --aplicar`.
 - **Comprobado contra el respaldo:** de 11 132 sentidos cambiaron 64, solo en `meaning_es`; ninguno conserva «palabra de medida». Los 64 estaban sin revisar por la profesora.
-- **Pendiente de estilo:** un significado quedó «clasificador para personas (usada para…)»; debe decir «usado». No se tocó.
+- **Errata corregida después, con GO de Ever:** «clasificador para personas (usada para…)» dice ahora «usado» (una fila).
 
 ## 2026-12-28 — Design System vivo: auditoría, decisiones y paquete v0.2 (rama `auditoria-diseno`)
 
@@ -3661,3 +3661,11 @@ Capturas: `bitacora-capturas/2026-12-28/reconoce-*.png` (antes: `2026-12-27/cort
 - **Estado.** Solo maquetas en `design/niveles/`, pendientes de Ever (D24). No cambia `src/`.
 - **Probado.** 390 y 1280, claro y oscuro, sin desbordes. **Sin probar:** teclado, celular real, lector de pantalla y micrófono. Las curvas de tono debe verlas la profesora.
 - Capturas: `bitacora-capturas/2026-12-28/niveles-*.png`.
+
+## 2026-12-28 — Integración de `auditoria-diseno` a `master`
+
+- Merge `9608add`, con GO de Ever a la integradora. Choques solo en los dos documentos. No toca `src/`; sin migración, variables ni dependencias.
+- **Qué cambia:** `design-system/` queda versionado y las reglas de `CLAUDE.md` y `AGENTS.md` piden cargar la skill `renshi-ui` y decir el nivel de expresividad en toda tarea de interfaz. Las maquetas de `design/` son propuestas.
+- **Probado:** `next build`, `tsc`, `eslint`, 537 unitarias y el render de cuatro maquetas con el script de la skill.
+- **Copias sueltas del checkout principal:** apartadas, sin borrar, en `backups/copias-sueltas-design-system-2026-12-28/` (fuera de Git).
+- **Sin comprobar:** que una sesión nueva cargue sola la skill y el agente.
