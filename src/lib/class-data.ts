@@ -2,7 +2,7 @@ import "server-only";
 
 import { randomInt } from "node:crypto";
 import { limaDay } from "./answer-memory";
-import { accuracyOnNew, BLOCK_TITLE, buildPlan, CLASS_MINUTES, firstAnswers, HALF_BATCH, RETRY_EXERCISE, isClassMinutes, isStartLevel, parsePlan, pickGrammar, unknownPieces, wordsToRetry, type ClassAnswer, type ClassBlock, type ClassMinutes, type ClassPlan, type FreshWord, type StartLevel } from "./class-plan";
+import { accuracyOnNew, BLOCK_TITLE, buildPlan, CLASS_MINUTES, firstAnswers, HALF_BATCH, RETRY_EXERCISE, isClassMinutes, isStartLevel, parsePlan, pickGrammar, planMinutes, unknownPieces, wordsToRetry, type ClassAnswer, type ClassBlock, type ClassMinutes, type ClassPlan, type FreshWord, type StartLevel } from "./class-plan";
 import { buildClassTasks, levelWord, withSenses } from "./correction-data";
 import type { Task } from "./free-correction";
 import { questionsOf, type Question } from "./grammar-levels";
@@ -92,8 +92,11 @@ export async function getClass(id: string): Promise<StoredClass | null> {
 
 // ── El plan ─────────────────────────────────────────────────────────────
 
-/** El plan de hoy para cada duración pedida, con los datos del alumno en este momento. */
-export async function planToday(startLevel: StartLevel, minutes: readonly ClassMinutes[] = CLASS_MINUTES): Promise<ClassPlan[]> {
+/**
+ * El plan de hoy para cada duración pedida, con los datos del alumno en este momento. `drafts`: con ejercicios
+ * de gramática en borrador; solo el laboratorio los pide.
+ */
+export async function planToday(startLevel: StartLevel, minutes: readonly ClassMinutes[] = CLASS_MINUTES, drafts = false): Promise<ClassPlan[]> {
   const supabase = await createClient();
   const [catalog, states, seenHanzi, struggles, grammarRows, lastRow] = await Promise.all([
     loadCatalog(),
@@ -144,7 +147,7 @@ export async function planToday(startLevel: StartLevel, minutes: readonly ClassM
       fresh,
       recent,
       last,
-      grammar: (newSenses, n) => pickGrammar({ questions, known: new Set([...base, ...names(newSenses)]), explained: (piece) => Boolean(levelWord(piece)?.meaning), struggles: hard, practiced, solved }, n),
+      grammar: (newSenses, n) => !drafts ? null : pickGrammar({ questions, known: new Set([...base, ...names(newSenses)]), explained: (piece) => Boolean(levelWord(piece)?.meaning), struggles: hard, practiced, solved }, n),
       tasks: (newSenses, n) => buildClassTasks(names(newSenses), names(recent), n, seededRng(seed)),
     }),
   );
@@ -157,6 +160,40 @@ export async function planToday(startLevel: StartLevel, minutes: readonly ClassM
   }
   return plans;
 }
+
+// ── La tarjeta de Inicio ────────────────────────────────────────────────
+
+export type HomePlan = { minutes: ClassMinutes; /** Lo que calculan las reglas, no lo que dice el botón. */ total: number; note: string; words: string[]; blocks: { kind: ClassBlock["kind"]; size: number }[] };
+export type HomeClass =
+  /** Falta saber desde qué nivel empieza. */
+  | { state: "level" }
+  | { state: "open"; /** Lleva gramática en borrador: se empezó en el laboratorio y sigue allí. */ lab: boolean; block: number; left: number; plan: HomePlan }
+  | { state: "start"; startLevel: StartLevel; minutes: ClassMinutes; plans: HomePlan[]; /** La de hoy, si ya hizo una. */ done: { id: string; words: string[]; hits: number; total: number; minutes: number; dueTomorrow: number } | null };
+
+/** Lo justo de «Clase de hoy» para la tarjeta de Inicio: sin ids ni material. */
+export async function getHomeClass(): Promise<HomeClass> {
+  const [settings, stored] = await Promise.all([getClassSettings(), getTodayClass()]);
+  const toHome = async (plans: readonly ClassPlan[]): Promise<HomePlan[]> => {
+    const hanziOf = new Map((await loadCatalog()).map((w) => [w.senseId, w.hanzi]));
+    return plans.map((p) => ({ minutes: p.minutes, total: planMinutes(p), note: p.note, words: p.newSenses.flatMap((id) => hanziOf.get(id) ?? []), blocks: p.blocks.map(({ kind, size }) => ({ kind, size })) }));
+  };
+  if (stored && !stored.finished) {
+    const [plan] = await toHome([stored.plan]);
+    return { state: "open", lab: hasDrafts(stored.plan), block: stored.block, left: planMinutes(stored.plan, stored.block), plan };
+  }
+  if (!settings.startLevel) return { state: "level" };
+  const [plans, closing] = await Promise.all([planToday(settings.startLevel).then(toHome), stored ? closingOf(stored) : null]);
+  return {
+    state: "start",
+    startLevel: settings.startLevel,
+    minutes: settings.minutes,
+    plans,
+    done: stored && closing && { id: stored.id, words: closing.learned.map((w) => w.hanzi), hits: closing.hits, total: closing.total, minutes: closing.minutes, dueTomorrow: closing.dueTomorrow },
+  };
+}
+
+/** La gramática de la clase sigue sin revisar: una clase que la lleve no sale del laboratorio. */
+export const hasDrafts = (plan: ClassPlan) => plan.blocks.some((b) => b.kind === "gramatica");
 
 // ── El material de un bloque ────────────────────────────────────────────
 

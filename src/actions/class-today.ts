@@ -5,7 +5,7 @@ import { isClassMinutes, isStartLevel, type ClassMinutes, type StartLevel } from
 import { closingOf, getClass, getClassSettings, getTodayClass, loadBlock, planToday, type ClassClosing, type LoadedBlock, type StoredClass } from "@/lib/class-data";
 import { createClient } from "@/lib/supabase/server";
 
-// Acciones de «Clase de hoy» (piloto /lab/clase). El plan se arma y se guarda aquí: el navegador solo dice
+// Acciones de «Clase de hoy» (Inicio, /estudiante/clase y el laboratorio). El plan se arma y se guarda aquí: el navegador solo dice
 // cuántos minutos quiere y qué bloque terminó. RLS limita cada fila a la del propio alumno.
 
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
@@ -26,8 +26,8 @@ export async function setStartLevel(level: StartLevel): Promise<boolean> {
   return !error;
 }
 
-/** Empieza la clase de hoy, o devuelve la que ya estaba abierta. null si no se pudo. */
-export async function startClass(minutes: ClassMinutes): Promise<StoredClass | null> {
+/** Empieza la clase de hoy, o devuelve la que ya estaba abierta. null si no se pudo. `drafts`: ver planToday. */
+export async function startClass(minutes: ClassMinutes, drafts = false): Promise<StoredClass | null> {
   if (!isClassMinutes(minutes)) return null;
   const { supabase, id } = await session();
   if (!id) return null;
@@ -35,7 +35,7 @@ export async function startClass(minutes: ClassMinutes): Promise<StoredClass | n
   if (open && !open.finished) return open;
   const { startLevel } = await getClassSettings();
   if (!startLevel) return null;
-  const [plan] = await planToday(startLevel, [minutes]);
+  const [plan] = await planToday(startLevel, [minutes], drafts === true);
   if (!plan.blocks.length) return null;
   const insert = () => supabase.from("student_classes").insert({ minutes, plan });
   let { error } = await insert();
