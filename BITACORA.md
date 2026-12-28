@@ -3807,3 +3807,22 @@ Capturas: `bitacora-capturas/2026-12-28/reconoce-*.png` (antes: `2026-12-27/cort
 - **Visto en la prueba:** ante «钱我多少？», la IA entendió la pregunta y siguió la escena; la corrigió en la revisión final.
 - **Sin probar:** una conversación en producción con sesión, celular real, Safari, 11 de las 12 escenas. El chino de las escenas sigue en borrador.
 - Capturas: las de la rama; las pantallas no cambiaron al unirla.
+
+## 2026-12-28 — Segunda lectura de los 288 ejercicios anteriores de gramática HSK 3 (rama `segunda-lectura-hsk3`)
+
+- **Qué:** tres lecturas con IA de los 24 puntos escritos el 2026-12-27, y cada hallazgo comprobado contra el texto. Cambian 68 ejercicios y las explicaciones de 9 puntos, solo en `contenido/gramatica/hsk-3.json`.
+- **Órdenes buenos que se marcaban mal:** 24 ejercicios aceptan ahora más órdenes (如果腿疼你就去医院吧, 谁都不会回答这个问题…).
+- **Trampas que daban una frase correcta:** cambiadas en 6 ejercicios (con 很 salía 便宜很多, que es correcto).
+- **Reglas demasiado absolutas:** «地 no va después del adjetivo», «又 solo une cualidades», «con 没 no va 了», «得 y 不 nunca van juntos» y otras.
+- **Chino, pinyin y español:** 学生 y 想想 con tono neutro, «friísimo», «hasta entonces» y «con tal de» mal usados, y dos frases de banco.
+- **Dudosos, sin tocar, para una persona que sepa bien chino:** 他今天又忘记了带相机 (`you-zai-ordena-1`), 今年没有去年夏天那么热 (`meiyou-bi-ordena-3`), 客人走进了房间来 (`quxiang-compuesto-transforma-1`), 大家都认得他，除了我以外 (`chule-ordena-2`) y 这里的天气不跟北方一样 (`yiyang-ordena-3`).
+- **Probado:** validador (360 ejercicios, 0 errores, cobertura 352/499, igual que antes), `tsc`, 551 unitarias, `next build` y los recorridos `gramatica-seis-puntos`, `gramatica-temas` y `gramatica-niveles`.
+- **Sin probar:** celular real y revisión de una persona. Todo sigue en borrador.
+- Capturas: sin capturas nuevas para publicar; no cambia el diseño.
+
+## 2026-12-28 — Integración de `segunda-lectura-hsk3` a `master`
+
+- Merge `b43386c`, en la revisión que ordenó Ever. Sin choques. Solo cambia contenido; sin migración, variables ni dependencias.
+- **Comprobado:** son los mismos 30 puntos y 360 ejercicios; cambian 68 y ninguno cambia de estado: siguen en borrador.
+- **Probado:** GitHub en verde, validador, `next build`, `tsc`, `eslint`, 551 unitarias, `validate:content`, los tres recorridos de gramática y Xiaomo (80 de 82; las otras dos son las de la analítica de Vercel en el build local).
+- **Sin probar:** celular real y la revisión del chino por una persona.
