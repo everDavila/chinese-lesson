@@ -3122,3 +3122,13 @@ Capturas: antes `bitacora-capturas/2026-12-27/01…06-gramatica-ia-{estructura,s
 - **Publicada como artefacto privado de Ever.** Compartirla es decisión suya.
 - **Probado.** A 360, 390 y 1000 px, claro y oscuro: marcar, escribir, copiar, y seguir donde se quedó al recargar. **Sin probar:** celular real y abrir el enlace sin cuenta de Claude.
 - Capturas: `bitacora-capturas/2026-12-27/hoja-profesora-{360-inicio,390-oscuro-marcada,360-final}.png`.
+
+## 2026-12-27 — Integración de `responde`, `arreglos-interfaz` y `hoja-profesora` a `master` y subida a producción
+
+- Merges `1b36a35`, `64d1ba0` y `1e41fe5`, con GO de Ever para unir, probar y subir. Choques solo en los dos documentos. Sin migración, variables ni dependencias.
+- **Probado con las tres juntas:** `next build`, `tsc`, `eslint`, 436 unitarias, `test:db` (284), validadores de diálogos, lecturas y gramática, Xiaomo (las dos que tropiezan con el build local pasan en desarrollo) y visuales.
+- **Recorridos:** «Responde» a 360, 390 y 1366 px; «Lee un texto corto», porque comparte piezas; «Estructura de la frase» en claro y oscuro; «Descompón» en 126 de las 129 frases entre dos pasadas al azar. Por el cambio en el panel de respuesta: «Mis errores», memoria de respuestas, tandas de HSK 1, «Frases», «Teclear» y los pilotos de gramática.
+- **Visto, sin arreglar:** en «Responde», al corregir, el panel tapa parte de la última respuesta (hasta 274 px en una pantalla de 390×664); se ve bajando.
+- **Sin probar:** celular real, Safari y cómo suena la voz del dispositivo. Todo el contenido sigue en borrador, sin revisión de alguien que sepa bien chino.
+- **Al unir `clase-de-hoy`:** lleva los ejercicios de gramática fuera de `/lab`, y con ellos este borrador. Lo decide Ever.
+- Capturas: las de cada rama; las pantallas no cambiaron al unirlas.

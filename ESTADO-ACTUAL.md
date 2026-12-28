@@ -43,10 +43,12 @@
   en la base y en el repo. Sin revisión de un nativo. Detalle en `BITACORA.md`.
 - **«Lee un texto corto» (2026-12-27, en producción, solo en `/lab/lee-un-texto`):** tres textos de muestra (HSK 1 a 3)
   con preguntas (en chino desde HSK 2), pinyin a pedido y audio. No guarda nada; textos sin revisar. Detalle en `BRIEF-LEE-TEXTOS.md`.
+- **«Responde» (2026-12-27, en producción, solo en `/lab/responde`):** se oye lo que dice otra persona y se elige la respuesta;
+  doce diálogos de HSK 1 a 3, en borrador. No guarda nada. Detalle en `BRIEF-RESPONDE.md`.
 - **«Habla» (2026-12-27, en producción, solo en `/lab/di-la-palabra`):** se dice la palabra, Azure indica si se
   entendió y el alumno compara su voz con la de referencia. No califica el tono ni guarda nada. Detalle en `BRIEF-HABLA.md`.
 - **Pilotos de gramática de HSK 1 (2026-12-27, en producción):** `/lab/gramatica-niveles`
-  (Ordena, Elige y Al revés, con «Descompón» en las 129 frases) y `/lab/gramatica-trazo` («Traza la pieza»). No guardan nada; contenido
+  (Ordena, Elige y Al revés, con «Estructura de la frase» y «Recuerda» en las 129 frases) y `/lab/gramatica-trazo` («Traza la pieza»). No guardan nada; contenido
   en borrador, sin revisión de la profesora. Detalle en `BITACORA.md`.
 - **«Mis errores» (2026-12-27, en producción):** «Practicar mis errores» en Practicar arma una tanda de hasta 10 preguntas con lo que
   el alumno falla, con el par confundido entre las opciones. Sin probar en celular real ni Safari. Detalle en `BITACORA.md`.
