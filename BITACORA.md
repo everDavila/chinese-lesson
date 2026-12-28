@@ -3427,3 +3427,13 @@ Capturas: `bitacora-capturas/2026-12-28/reconoce-*.png` (antes: `2026-12-27/cort
 - **Probado sobre lo unido.** `tsc`; `eslint` sin errores; 488 unitarias; `test:db`; `next build`; `preguntar-ficha.mjs` (IA real) y `mis-errores.mjs` contra `hanzi-dev`.
 - **Pendiente.** La migración `20261228030000` no está en producción. Sin probar: lo mismo que en la entrada del piloto.
 - Capturas: sin nuevas; la pantalla no cambia.
+
+## 2026-12-28 — Integración de `clase-de-hoy`, `tandas-hsk3` y `preguntar-ficha` a `master` local
+
+- Merges `80125ad`, `2fc530b` y `4200db2`, con GO de Ever para unir en local y probar. **Sin subir.**
+- **Choques:** los dos documentos, `labs.ts` y `messages`. El texto de privacidad sobre DeepSeek reúne lo que añadió cada rama, en los tres idiomas.
+- **Un arreglo al unir** (`bfd6c75`): las pruebas de base de Clase y Preguntar usaban los mismos ids de alumnos ficticios. Solo cambia la prueba.
+- **Migraciones en producción:** `20261228010000`, `20261228020000` y `20261228030000` las aplicó la sesión «Profesor particular», con respaldo `backups/supabase-2026-12-28T0608.json`. Comprobado leyendo: repo y producción cuadran (57). Corrige lo que dicen las entradas de esas ramas.
+- **Probado sobre las tres juntas:** `next build`, `tsc`, `eslint`, 509 unitarias, `test:db` (338), Xiaomo (82; dos se comprueban en desarrollo porque el build local no tiene la analítica de Vercel), visuales (29) y, en `hanzi-dev`, los recorridos de la clase (15 y 30 min), tandas de HSK 3, Preguntar (con DeepSeek real), «Mis errores», «Lo que te cuesta», resumen semanal, «Corregir mi chino», una sesión de «Frases» y «Teclear», y gramática.
+- **Sin probar:** clase de 60 min, celular real y Safari.
+- Capturas: las de las ramas; las pantallas no cambiaron al unirlas.
