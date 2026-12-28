@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>__TITULO__</title>
+<meta name="claude:search" content="Hoja para revisar en el celular doce conversaciones cortas en chino. Se abre cada una, se lee con pinyin y español, y se toca lo que suena raro o la respuesta falsa que también valdría. Al final arma un mensaje para copiar y enviar.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Noto+Serif+SC:wght@500;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f5f1e8,#101416);--card:light-dark(#fffcf5,#191f23);--ink:light-dark(#23201c,#ece7dc);--soft:light-dark(#6a6157,#a8a297);--line:light-dark(#ddd4c5,#313a40);--seal:light-dark(#a7352b,#d6ac69);--on:light-dark(#fffcf5,#101416);--ok:light-dark(#3f7a2c,#93c47d);--mid:light-dark(#8a5a00,#e0b45c);--bad:light-dark(#a7352b,#ef8a7d)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+[lang|=zh]{font-family:"Noto Serif SC","Songti SC","Noto Serif CJK SC",serif}
+header,main{max-width:680px;margin:auto;padding:0 16px}
+header{padding-top:28px;padding-bottom:20px}
+h1{margin:0 0 10px;font:700 34px/1.1 "Noto Serif SC",serif;text-wrap:balance}
+header p{margin:0 0 8px}.soft{color:var(--soft)}
+button{min-height:48px;padding:0 20px;border:0;border-radius:12px;background:var(--seal);color:var(--on);font:600 16px Inter,sans-serif;cursor:pointer}
+#list{display:grid;gap:12px}
+#list>details{background:var(--card);border:1px solid var(--line);border-radius:16px;scroll-margin:12px}
+#list>details>summary{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;align-items:center;padding:14px 16px;cursor:pointer;list-style:none;border-radius:16px}
+#list>details>summary::-webkit-details-marker{display:none}
+summary b{font:600 22px/1.35 "Noto Serif SC",serif}summary i{font-style:normal;font-size:15px;color:var(--soft);grid-column:1}
+summary em{font-style:normal;font-size:14px;font-weight:600;grid-column:2;grid-row:1/3;text-align:right;color:var(--soft)}
+.done em{color:var(--ok)}.flag em{color:var(--mid)}
+.body{padding:0 8px 16px}.turn h3{margin:0;padding:12px 10px 0}
+h3{font-size:15px;font-weight:600;color:var(--soft)}
+.row{display:block;width:100%;min-height:48px;text-align:left;background:none;color:inherit;font:inherit;border:2px solid transparent;border-radius:12px;padding:8px;font-weight:400;cursor:pointer}
+.row span{display:block}.row .zh{font-size:23px;line-height:1.5}.row .py,.row .es{font-size:15px;line-height:1.4;color:var(--soft)}
+.buena,.falsa{margin-left:18px;width:calc(100% - 18px)}.falsa .zh{font-size:20px}.nota{font-size:14px;font-weight:600;color:var(--ok)}
+.turn+.turn{margin-top:14px;border-top:1px solid var(--line)}.traps span,.why span{white-space:nowrap}.turn .traps{margin:6px 8px 0 26px;font-size:15px;color:var(--soft)}
+.why{display:flex;flex-wrap:wrap;gap:8px}.why button{min-height:48px;padding:6px 14px;background:none;border:1px solid var(--soft);color:inherit;font-size:15px;font-weight:500}
+.why button[aria-pressed=true]{border:2px solid var(--mid);background:color-mix(in srgb,var(--mid) 18%,transparent);font-weight:600}
+@media(hover:hover){.row:hover{background:color-mix(in srgb,var(--ink) 6%,transparent)}}
+.row[aria-pressed=true]{border-color:var(--mid);background:color-mix(in srgb,var(--mid) 14%,transparent)}
+.row[aria-pressed=true]::after{content:"Suena raro · toca para quitar";display:block;margin-top:4px;font-size:14px;font-weight:600;color:var(--mid)}
+.more{margin:8px 8px 14px;display:grid;gap:6px}.more[hidden]{display:none}.more label{font-size:15px;font-weight:500}
+textarea{width:100%;min-height:52px;font:18px/1.5 Inter,"Noto Serif SC",sans-serif;color:inherit;background:var(--bg);border:1px solid var(--soft);border-radius:10px;padding:10px 12px;resize:vertical}
+.doubt{margin:14px 8px 0;font-size:15px}.doubt summary{cursor:pointer;color:var(--soft);min-height:44px;display:flex;align-items:center;gap:6px}
+.doubt summary::before{content:"+";font-size:19px;width:12px}.doubt[open] summary::before{content:"–"}
+.doubt p{margin:0 0 10px}.doubt p span{font-weight:600}
+.close{width:calc(100% - 16px);margin:8px 8px 0;background:none;border:2px solid var(--ok);color:var(--ok)}
+.close[aria-pressed=true]{background:color-mix(in srgb,var(--ok) 16%,transparent)}
+.row:focus-visible,button:focus-visible,summary:focus-visible,textarea:focus-visible{outline:3px solid var(--seal);outline-offset:2px}
+#end{margin:22px auto 28px}
+#end h2{font:700 24px/1.2 "Noto Serif SC",serif;margin:0 0 6px}
+#end textarea{font-size:16px;min-height:170px;margin-top:10px;background:var(--card)}
+.bar{position:sticky;bottom:0;background:var(--bg);border-top:1px solid var(--line)}
+.bar div{max-width:680px;margin:auto;padding:10px 16px calc(10px + env(safe-area-inset-bottom,0px));display:flex;align-items:center;gap:14px}
+.bar p{flex:1;margin:0;font-variant-numeric:tabular-nums;line-height:1.3}
+.falsa[aria-pressed=true]::after{content:"Marcada · toca para quitar"}
+</style>
+</head>
+<body>
+<header>
+  <h1>__TITULO__</h1>
+  <p>Son conversaciones para una app con la que se practica chino. Quien estudia oye lo que le dicen y elige una de tres respuestas. Las escribió una inteligencia artificial y nadie que sepa bien chino las ha revisado.</p>
+  <p>Toca lo que suene raro o esté mal. Toca también una respuesta falsa si crees que alguien podría contestar así. Si todo está bien, dilo con el botón verde. Puedes hacer las que quieras.</p>
+  <p class="soft" lang="zh-Hans">学生听到一句话，从三个回答里选一个。请点一下不自然或有错的句子；如果“错误的回答”其实也可以用，也请点一下。没有问题就点绿色按钮。可以只看几个。</p>
+  <p class="soft">Solo usamos palabras de su nivel: por eso a veces no está la más obvia.</p>
+</header>
+<main>
+  <div id="list"></div>
+  <section id="end">
+    <h2 tabindex="-1">Para terminar</h2>
+    <p>La página no envía nada. Toca «Copiar respuestas» y pega el texto en el chat por donde te llegó este enlace.</p>
+    <textarea id="result" readonly aria-label="Tus respuestas"></textarea>
+  </section>
+</main>
+<div class="bar"><div><p id="count" role="status"></p><button id="copy" type="button">Copiar respuestas</button></div></div>
+<script>
+{
+const texts = __DIALOGOS__;
+const KEY = "renshi-revision-4";
+const $ = (id) => document.getElementById(id);
+const esc = (s) => s.replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
+// { [conversación]: { done, rows: { "T1-A": { on, why, text } } } }
+let state = {};
+try { state = JSON.parse(localStorage.getItem(KEY)) || {}; } catch {}
+const of = (t) => state[t.id] || {};
+const flagged = (t) => t.rows.filter((r) => of(t).rows?.[r.at]?.on);
+
+// Una respuesta falsa se marca por dos motivos que se corrigen distinto: suena raro, o también serviría.
+const WHY = { raro: ["Suena raro", "不自然", "SUENA RARO"], vale: ["También podría responder", "也可以这样回答", "TAMBIÉN PODRÍA RESPONDER"] };
+const row = (t, i, r) => `<button type="button" class="row ${r.kind}" id="r${i}-${r.at}" aria-pressed="false"><span class="zh" lang="zh-Hans">${esc(r.zh)}</span><span class="py">${esc(r.py)}</span><span class="es">${esc(r.es)}</span>${r.kind === "buena" ? '<span class="nota">✓ La respuesta que damos por buena</span>' : ""}</button>
+  <div class="more" id="m${i}-${r.at}" hidden>${r.kind === "falsa" ? `<div class="why" role="group" aria-label="¿Por qué la marcas?">${Object.entries(WHY).map(([k, [es, zh]]) => `<button type="button" id="w${i}-${r.at}-${k}" aria-pressed="false">${es} <span lang="zh-Hans">${zh}</span></button>`).join("")}</div>` : ""}<label for="t${i}-${r.at}">¿Cómo lo dirías tú? <span lang="zh-Hans">您会怎么说？</span></label><textarea id="t${i}-${r.at}" rows="1"></textarea></div>`;
+$("list").innerHTML = texts.map((t, i) => `<details id="d${i}"><summary><b lang="zh-Hans">${esc(t.title)}</b><i>${i + 1} de ${texts.length} · HSK ${t.level}${t.who ? ` · ${esc(t.who)}` : ""}</i><em id="s${i}"></em></summary><div class="body">
+  ${t.turns.map((x, n) => `<section class="turn"><h3>${n ? "Sigue la conversación" : "Te dicen"}</h3>${row(t, i, x.ask)}${row(t, i, x.good)}<p class="traps">Estas dos no deberían servir <span lang="zh-Hans">错误的回答</span></p>${x.bad.map((r) => row(t, i, r)).join("")}</section>`).join("")}
+  <details class="doubt"><summary>Ver ${t.dudas.length > 1 ? "las dudas" : "la duda"} que tenemos</summary>${t.dudas.map(([zh, d]) => `<p><span lang="zh-Hans">${esc(zh)}</span> ${esc(d)}</p>`).join("")}</details>
+  <button type="button" class="close" id="c${i}" aria-pressed="false"></button></div></details>`).join("");
+
+const seen = () => texts.filter((t) => of(t).done || flagged(t).length);
+const report = () => {
+  const blocks = seen().map((t) => {
+    const bad = flagged(t);
+    const head = `${texts.indexOf(t) + 1}. ${t.title} · ${!bad.length ? "TODO BIEN" : `${bad.length} POR CORREGIR${of(t).done ? ", el resto bien" : " (sin terminar)"}`}\n   [${t.id}]`;
+    return [head, ...bad.map((r) => {
+      const a = of(t).rows[r.at];
+      const text = a.text?.trim().replace(/\s*\n\s*/g, " / ");
+      const why = r.kind !== "falsa" ? "" : ` · ${WHY[a.why]?.[2] ?? "NO DIJO POR QUÉ"}`;
+      return `   ${r.at}: ${r.zh}${why}${text ? `\n   → ${text}` : ""}`;
+    })].join("\n");
+  });
+  const done = texts.filter((t) => of(t).done).length;
+  return blocks.length ? `Revisión 4 · ${done} de ${texts.length} conversaciones terminadas\n\n${blocks.join("\n\n")}` : "Todavía no has marcado nada.";
+};
+const paint = () => {
+  texts.forEach((t, i) => {
+    const n = flagged(t).length, done = !!of(t).done;
+    for (const r of t.rows) {
+      const a = of(t).rows?.[r.at] || {};
+      $(`r${i}-${r.at}`).setAttribute("aria-pressed", String(!!a.on));
+      $(`m${i}-${r.at}`).hidden = !a.on;
+      if (r.kind === "falsa") for (const k in WHY) $(`w${i}-${r.at}-${k}`).setAttribute("aria-pressed", String(a.why === k));
+      if ($(`t${i}-${r.at}`).value !== (a.text || "")) $(`t${i}-${r.at}`).value = a.text || "";
+    }
+    $(`d${i}`).className = n ? "flag" : done ? "done" : "";
+    $(`s${i}`).textContent = n ? `${n} por corregir${done ? " ✓" : ""}` : done ? "Todo bien ✓" : "";
+    $(`c${i}`).setAttribute("aria-pressed", String(done));
+    $(`c${i}`).textContent = done ? "Terminado ✓ · toca para quitar" : n ? "Listo, el resto suena bien 其他都可以" : "Todo suena bien 都很自然";
+  });
+  $("count").textContent = `${texts.filter((t) => of(t).done).length} de ${texts.length} conversaciones`;
+  $("result").value = report();
+};
+const save = () => {
+  try { localStorage.setItem(KEY, JSON.stringify(state)); } catch {}
+  window.claude?.hot?.snapshot(() => state);
+  paint();
+};
+const setRow = (t, at, change) => { const s = of(t); state[t.id] = { ...s, rows: { ...s.rows, [at]: { ...s.rows?.[at], ...change } } }; save(); };
+texts.forEach((t, i) => {
+  for (const { at, kind } of t.rows) {
+    if (kind === "falsa") for (const k in WHY) $(`w${i}-${at}-${k}`).addEventListener("click", () => setRow(t, at, { why: k }));
+    $(`r${i}-${at}`).addEventListener("click", () => setRow(t, at, { on: !of(t).rows?.[at]?.on }));
+    $(`t${i}-${at}`).addEventListener("input", (e) => setRow(t, at, { text: e.target.value }));
+  }
+  $(`c${i}`).addEventListener("click", () => {
+    const done = !of(t).done;
+    state[t.id] = { ...of(t), done };
+    save();
+    if (!done) return;
+    // Sigue el próximo sin terminar; si no queda ninguno, el final.
+    $(`d${i}`).open = false;
+    const k = [...texts.keys()].map((x) => (i + 1 + x) % texts.length).find((x) => !of(texts[x]).done);
+    const to = k === undefined ? $("end") : $(`d${k}`);
+    if (k !== undefined) to.open = true;
+    to.scrollIntoView({ block: "start" });
+    to.querySelector("summary, h2").focus({ preventScroll: true });
+  });
+});
+$("copy").addEventListener("click", async () => {
+  if (!seen().length) { $("count").textContent = "Marca al menos una conversación."; return; }
+  try {
+    await navigator.clipboard.writeText(report());
+    $("count").textContent = "Copiado. Pégalo en el chat.";
+  } catch {
+    $("result").scrollIntoView({ block: "center" });
+    $("result").focus();
+    $("result").select();
+    $("count").textContent = "Copia el texto marcado.";
+  }
+});
+// Al entrar (o volver) se abre el primero sin terminar.
+const start = (data) => {
+  if (data && Object.keys(data).length) state = data;
+  paint();
+  const k = texts.findIndex((t) => !of(t).done);
+  if (k >= 0) $(`d${k}`).open = true;
+};
+if (window.claude?.hot?.ready) window.claude.hot.ready(start); else start(window.claude?.hot?.data);
+}
+</script>
+</body>
+</html>
