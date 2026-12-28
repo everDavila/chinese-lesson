@@ -3240,3 +3240,11 @@ Capturas: antes `bitacora-capturas/2026-12-27/01…06-gramatica-ia-{estructura,s
 - **Decisión de Ever**, para todas las sesiones. Antes, `AGENTS.md` pedía no subir nada. Ahora cada sesión hace commit, sube su propia rama a GitHub y avisa; unir a `master`, subirlo y desplegar es solo de la integradora.
 - **Por qué salió.** Una sesión de trabajo unió y subió `hoja-textos` por su cuenta, con la integradora trabajando a la vez. No se rompió nada.
 - Solo documentación: `AGENTS.md`. Capturas: no aplica.
+
+## 2026-12-28 — Integración de `resumen-semanal` y `regla-subir-ramas` a `master` y subida a producción
+
+- Merges `c7d6108` y `27d12d1`, con GO de Ever. Choques solo en los dos documentos y en `labs.ts` (van las entradas de los dos lados). Sin migración, variables ni dependencias.
+- **Se probó dos veces:** `hoja-textos` entró a `master` en medio, así que la unión se rehízo y las pruebas se repitieron.
+- **Probado sobre lo unido:** `next build`, `tsc`, `eslint`, 469 unitarias, `test:db` (297), lecturas, Xiaomo (82; dos se comprueban en desarrollo porque el build local no tiene la analítica de Vercel), visuales (29) y los recorridos de resumen semanal, «Mis errores», «Lo que te cuesta» y lecturas.
+- **Sin probar:** celular real, Safari y el resumen con el historial de un alumno de verdad.
+- Capturas: las de la rama; la pantalla no cambió al unirla.

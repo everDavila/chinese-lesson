@@ -44,6 +44,8 @@
 - **«Lee un texto corto» (2026-12-27, en producción, solo en `/lab/lee-un-texto`):** tres textos de muestra (HSK 1 a 3)
   con preguntas (en chino desde HSK 2), pinyin a pedido y audio. Se entra por una lista
   por niveles; el avance queda solo en el navegador. Textos sin revisar. Detalle en `BRIEF-LEE-TEXTOS.md`.
+- **«Resumen semanal» (2026-12-28, en producción, solo en `/lab/resumen-semanal`):** qué cambió en la última semana cerrada,
+  sin IA y sin guardar nada. Sin cuenta se ve un ejemplo rotulado. Detalle en `BRIEF-RESUMEN-SEMANAL.md`.
 - **«Corta la frase» (2026-12-27, en producción, solo en `/lab/corta-la-frase`):** se separan en palabras 72 oraciones de HSK 1 a 3.
   No guarda nada; cortes sin revisar. Detalle en `BRIEF-CORTA-LA-FRASE.md`.
 - **«Corregir mi chino» (2026-12-27, en producción, solo en `/lab/corregir-mi-chino`):** el alumno escribe una frase y
