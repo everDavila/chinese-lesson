@@ -159,7 +159,7 @@ trabajo, y sube tu rama a GitHub.
 
 Cada sesión trabaja en su rama y worktree, y **sube su propia rama a GitHub**
 (Ever, 2026-12-28). Unir a `master`, subir `master` y desplegar es solo de la
-sesión integradora, con GO de Ever. Si Ever le dice «GO, integra» a otra sesión,
+sesión integradora, que lo hace sola con lo marcado y probado (ver «Proactividad»). Si Ever le dice «GO, integra» a otra sesión,
 esa sesión no integra: le pasa el GO a la integradora. Única excepción:
 `construir` con `integrar: master`, que Ever autoriza de forma explícita. Al
 terminar, con las pruebas hechas:
@@ -170,10 +170,33 @@ terminar, con las pruebas hechas:
    sin probar. Commit con rutas explícitas.
 2. Revisa que no lleve secretos y súbela: `git push -u origin <rama>`. Sin GO
    aparte. Nunca `master`: subirlo despliega.
-3. No toques más la rama. Si no está terminada o Ever no la ha aprobado, no la
-   marques: escribe qué falta. Subirla sí puedes.
+3. No toques más la rama. Si pasa las pruebas, márcala tú, sin esperar a Ever.
+   Si no está terminada o no pasa las pruebas, no la marques: escribe qué falta.
+   Subirla sí puedes.
 4. Avisa a la integradora (o a Ever, si no puedes escribirle) con la rama, el
    commit, los choques y qué comprobar: la marca no se ve desde `master`.
+   Avisar es parte de cerrar, siempre: no esperes a que Ever lo pida.
+
+### Proactividad: no esperar a que Ever pregunte (Ever, 2026-12-28)
+
+Ever no quiere tener que preguntar «¿qué hay pendiente?» ni dar cada paso. Vale para
+toda sesión y todo agente (copia de la regla de su `CLAUDE.md` global):
+
+- **Al cerrar una tarea, pasa sola a la siguiente** que puedas hacer. No termines con
+  «¿pasamos a otra?»: termina diciendo qué hiciste y qué sigues haciendo.
+- **Si algo necesita una decisión de Ever, no te quedes esperando.** Déjalo aparte, sigue
+  con lo que no la necesita y, al final, lista juntas las decisiones pendientes con tu
+  recomendación para cada una.
+- **Sin preguntar:** programar lo ya aprobado en su rama y worktree, probar, capturas,
+  bitácora, commit, subir la rama propia, marcarla «LISTA PARA INTEGRAR» si pasa las
+  pruebas y avisar a la integradora.
+- **Sigue pidiendo GO:** borrar cosas o datos, escrituras en producción que gastan dinero
+  (audios de Azure, APIs pagas), juegos o ejercicios nuevos (propuesta y prototipo
+  primero) y cambios que Ever no ha visto en temas que él decide (diseño de marca, textos
+  públicos). Un mensaje ambiguo o cortado por el dictado sigue sin ser un GO.
+- **Integradora:** une, prueba y sube a producción sola lo que esté marcado como listo y
+  pase las pruebas. Si una rama trae migración, la deja para que Ever la vea a la mañana
+  y sigue con las demás. Si algo falla, no sube y deja escrito qué falló.
 
 ## Equipo de agentes y modelos
 
@@ -192,7 +215,7 @@ privacidad en paralelo), se corrige, se prueba y queda el commit en la rama.
 - Siguen valiendo las reglas de siempre: nada nuevo sin propuesta y GO. Correr `construir` con una tarea es el GO
   para el commit en la rama. Integrar a `master` y subirlo, solo con `integrar: master`; si no,
   la rama se sube y se cierra como «LISTA PARA INTEGRAR» (ver «Antes de editar»).
-  Producción, nunca sin GO.
+  Producción: la integradora sube sola lo listo y probado sin migración; lo demás, con GO (ver «Proactividad»).
 - Para un cambio chico (un texto, un color) no hace falta el equipo: lo hace la sesión directo.
 - El flujo se detiene sin integrar si las pruebas fallan, si queda un hallazgo bloqueante tras dos rondas o si
   un revisor no respondió, y lo dice.
@@ -203,8 +226,9 @@ privacidad en paralelo), se corrige, se prueba y queda el commit en la rama.
   `tests/.auth*`. Usa placeholders en `.env.example`.
 - Ever escribe claves y contraseñas; un agente nunca las pide ni las pega en
   el chat.
-- Pide confirmación antes de una operación destructiva y antes de push o
-  despliegue a `master`, salvo petición explícita de Ever.
+- Pide confirmación antes de una operación destructiva. El push y despliegue a
+  `master` es de la integradora: lo hace sola con lo marcado y probado que no
+  trae migración (ver «Proactividad»); con migración, espera a Ever.
 - Toda migración se prueba primero en `hanzi-dev`, con respaldo previo mediante
   `npm run db:backup`. Vercel no lleva la clave secreta de Supabase.
 - El respaldo (`db:backup`, `db:dev:backup`) toma todas las tablas que crean las

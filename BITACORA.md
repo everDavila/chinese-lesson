@@ -3500,3 +3500,11 @@ Capturas: `bitacora-capturas/2026-12-28/reconoce-*.png` (antes: `2026-12-27/cort
 - **Probado sobre las cuatro juntas:** `next build`, `tsc`, `eslint`, 527 unitarias, `test:db` (338), validadores de simulacro, diálogos y lecturas, Xiaomo (82; dos se comprueban en desarrollo porque el build local no tiene la analítica de Vercel), visuales (29), los recorridos de las cuatro ramas y, por las piezas que comparten, «Corregir mi chino» y la clase de 15 min. Las cuatro hojas de la profesora se generan; la primera sale idéntica a la de antes.
 - **Sin probar:** celular real y Safari. El chino del simulacro sigue sin revisar.
 - Capturas: las de las ramas; las pantallas no cambiaron al unirlas.
+
+## 2026-12-28 — Regla: proactividad de las sesiones y de la integradora (rama `regla-proactividad`)
+
+- **Por qué.** Ever: «¿por qué tengo que preguntarte siempre qué hay pendiente?». No puede estar despierto para decirle a cada sesión que avise ni a la integradora que integre.
+- **Qué cambia en `AGENTS.md`.** Sección «Proactividad»: al cerrar, seguir solo con lo siguiente; si algo pide una decisión de Ever, apartarlo, seguir y listar las decisiones juntas al final. La sesión marca su rama «LISTA PARA INTEGRAR» si pasa las pruebas, sin esperar el visto bueno de Ever, y avisa siempre a la integradora. La integradora une, prueba y sube sola lo listo sin migración; lo que trae migración espera a Ever.
+- **Sigue pidiendo GO:** borrar, gastar en Azure o APIs pagas, juegos o ejercicios nuevos y temas que decide Ever.
+- La misma regla está en el `CLAUDE.md` global de Ever, que leen todas sus sesiones.
+- Sin código: nada que probar.
