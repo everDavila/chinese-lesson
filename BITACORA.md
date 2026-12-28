@@ -2846,3 +2846,12 @@ Capturas: antes `bitacora-capturas/2026-12-27/01…06-gramatica-ia-{estructura,s
 - **Pendiente.** Producción, con respaldo, audios y GO aparte. Revisión nativa de las frases nuevas. 请回来 sigue mal traducida en HSK 1 («Da la vuelta, por favor»), que no entraba en esta revisión. 包 se muestra como «verbo» aunque su primer significado es «bolsa».
 - **Sin probar:** celular real y Safari.
 - Capturas: `bitacora-capturas/2026-12-27/correcciones-hsk-{ka,bao}-390{,-oscuro}-despues.png`. Sin captura del antes: la base ya estaba cambiada; el antes está en la tabla de la propuesta.
+
+## 2026-12-27 — Correcciones de HSK 2 y 3 en producción
+
+- **Cargadas** con GO de Ever y respaldo previo (`backups/supabase-2026-12-28T0050.json`): lo de la entrada anterior más dos extras aprobados, 请回来 en HSK 1 («Vuelve, por favor») y 包 como sustantivo. Los extras pasaron antes por `hanzi-dev`.
+- **Audios.** 148 normales y 148 lentos, generados antes de cambiar las frases para que ninguna quedara sin voz. Todos se descargan; nadie los escuchó.
+- **Comprobado.** 383 filas aplicadas; repetir el guion no cambia nada y la sincronización de HSK 1, 2 y 3 no encuentra diferencias. Ningún alumno tenía guardada una frase cambiada. Las páginas públicas responden.
+- **Ojo.** Los archivos corregidos están solo en la rama: sincronizar producción desde `master` antes de integrarla desharía las correcciones. Los órdenes extra de «Ordenar» son código y llegan con el despliegue.
+- **Sin probar:** las fichas en producción con una cuenta. **Pendiente:** revisión nativa de las frases nuevas.
+- Capturas: valen las de la entrada anterior (misma pantalla en desarrollo; 包 aún decía «verbo»).

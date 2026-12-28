@@ -15,7 +15,7 @@ const traducciones = C.traducciones.flatMap((t) => [t.orden, ...t.tambienEn].map
 // El archivo del repo ya no decía lo mismo que la base (la tabla aprobada muestra lo de la base).
 const DESFASADOS = { S141: 'hábito; estar acostumbrado a; práctica habitual' }
 const problemas = []
-const cuenta = { significados: 0, frases: 0, quitadas: 0, traducciones: 0, yaEstaban: 0 }
+const cuenta = { significados: 0, categorias: 0, frases: 0, quitadas: 0, traducciones: 0, yaEstaban: 0 }
 
 if (!db) {
   const archivos = new Map()
@@ -26,7 +26,7 @@ if (!db) {
     }
     return archivos.get(nombre).datos
   }
-  const nivelDe = (orden) => (orden <= 500 ? 2 : 3)
+  const nivelDe = (orden) => (orden <= 300 ? 1 : orden <= 500 ? 2 : 3)
   const entrada = (orden) => abrir(`ejemplos-hsk${nivelDe(orden)}-curados-codex.json`).examples.find((e) => e.sourceOrder === orden)
   for (const m of C.significados) {
     const s = abrir(`significados-hsk${nivelDe(m.orden)}-sin-curar.json`).meanings.find((x) => x.sourceOrder === m.orden)
@@ -69,7 +69,7 @@ if (!db) {
     if (!r.ok) throw new Error(`${method} ${ruta.slice(0, 80)}: ${r.status} ${texto}`)
     return texto ? JSON.parse(texto) : null
   }
-  const sentidos = new Map((await api('senses?select=id,status,meaning_es,catalog_source_order&catalog_source_id=eq.cti-hsk3-2026&catalog_source_order=gte.301&catalog_source_order=lte.1000')).map((s) => [s.catalog_source_order, s]))
+  const sentidos = new Map((await api('senses?select=id,status,category,meaning_es,catalog_source_order&catalog_source_id=eq.cti-hsk3-2026&catalog_source_order=gte.1&catalog_source_order=lte.1000')).map((s) => [s.catalog_source_order, s]))
   const frasesDe = new Map()
   const ids = [...sentidos.values()].map((s) => s.id)
   for (let i = 0; i < ids.length; i += 100)
@@ -82,6 +82,13 @@ if (!db) {
     if (s?.meaning_es === m.despues) cuenta.yaEstaban++
     else if (s?.status !== 'unreviewed' || s.meaning_es !== m.antes) problemas.push(`${m.id} ${m.hanzi}: ${s?.status}, «${s?.meaning_es}»`)
     else { cambios.push([`senses?id=eq.${s.id}&status=eq.unreviewed`, { meaning_es: m.despues }]); cuenta.significados++ }
+  }
+  // La categoría de las palabras del catálogo oficial vive solo en la base.
+  for (const c of C.categorias) {
+    const s = sentidos.get(c.orden)
+    if (s?.category === c.despues) cuenta.yaEstaban++
+    else if (s?.status !== 'unreviewed' || s.category !== c.antes) problemas.push(`${c.id} ${c.hanzi}: ${s?.status}, ${s?.category}`)
+    else { cambios.push([`senses?id=eq.${s.id}&status=eq.unreviewed`, { category: c.despues }]); cuenta.categorias++ }
   }
   for (const t of traducciones) {
     const f = lista(t.orden).find((x) => x.zh === t.zh)

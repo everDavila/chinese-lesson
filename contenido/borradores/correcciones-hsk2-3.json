@@ -1,5 +1,8 @@
 {
-  "nota": "Correcciones propuestas para HSK 2 y 3 (Claude, 2026-12-27), sobre el contenido de producción de ese día. Aprobadas por Ever y cargadas en hanzi-dev; producción pendiente. Las frases nuevas no las ha revisado un nativo. `despues` null: la frase se quita. `tambienEn`: otras palabras con la misma frase, que llevan la misma traducción.",
+  "nota": "Correcciones propuestas para HSK 2 y 3 (Claude, 2026-12-27), sobre el contenido de producción de ese día. Aprobadas por Ever y cargadas en hanzi-dev y en producción. Las frases nuevas no las ha revisado un nativo. `despues` null: la frase se quita. `tambienEn`: otras palabras con la misma frase, que llevan la misma traducción.",
+  "categorias": [
+    {"id": "C1", "orden": 307, "hanzi": "包", "antes": "verb", "despues": "noun"}
+  ],
   "significados": [
     {"id": "S1", "nivel": 2, "orden": 301, "hanzi": "啊", "grave": false, "antes": "ah; oh; eh", "despues": "partícula que da énfasis o suaviza; ah"},
     {"id": "S2", "nivel": 2, "orden": 307, "hanzi": "包", "grave": false, "antes": "paquete; bolsa; envolver; incluir", "despues": "bolsa; paquete; envolver"},
@@ -334,7 +337,7 @@
     {"id": "T1", "nivel": 2, "orden": 315, "hanzi": "车站", "grave": false, "zh": "你能开车去车站吗？", "antes": "¿Me llevas en auto a la estación?", "despues": "¿Puedes ir a la estación en auto?", "tambienEn": []},
     {"id": "T2", "nivel": 2, "orden": 319, "hanzi": "出门", "grave": false, "zh": "她在准备出门。", "antes": "Ella estaba preparándose para salir de casa.", "despues": "Se está preparando para salir de casa.", "tambienEn": [493]},
     {"id": "T3", "nivel": 2, "orden": 356, "hanzi": "后面", "grave": false, "zh": "我就在你后面。", "antes": "Estaba justo detrás de ti.", "despues": "Estoy justo detrás de ti.", "tambienEn": []},
-    {"id": "T4", "nivel": 2, "orden": 361, "hanzi": "回来", "grave": false, "zh": "请回来。", "antes": "Da la vuelta, por favor.", "despues": "Vuelve, por favor.", "tambienEn": []},
+    {"id": "T4", "nivel": 2, "orden": 361, "hanzi": "回来", "grave": false, "zh": "请回来。", "antes": "Da la vuelta, por favor.", "despues": "Vuelve, por favor.", "tambienEn": [106]},
     {"id": "T5", "nivel": 2, "orden": 386, "hanzi": "快要", "grave": false, "zh": "他快要睡了。", "antes": "Estaba justo a punto de dormirse.", "despues": "Está a punto de dormirse.", "tambienEn": []},
     {"id": "T6", "nivel": 2, "orden": 453, "hanzi": "位", "grave": false, "zh": "那边的两位女士是谁？", "antes": "¿Quiénes son aquellas dos chicas?", "despues": "¿Quiénes son aquellas dos señoras?", "tambienEn": []},
     {"id": "T7", "nivel": 2, "orden": 455, "hanzi": "希望", "grave": false, "zh": "我希望你去。", "antes": "Ojalá fueras.", "despues": "Espero que vayas.", "tambienEn": []},
