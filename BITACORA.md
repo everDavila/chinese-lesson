@@ -3303,3 +3303,21 @@ Capturas: antes `bitacora-capturas/2026-12-27/01…06-gramatica-ia-{estructura,s
 - **Probado.** `next build`, `tsc`, `eslint`, 470 unitarias, los recorridos de temas, de niveles y de Estructura, y Ordena y Transforma con acierto, mal orden, ficha que sobra y ficha que falta.
 - **A saber.** En frases largas con una ficha que sobra, el panel tapa parte de la frase correcta a 390 px; se ve al desplazarse. Sin probar: celular real y Safari.
 - Capturas: `bitacora-capturas/2026-12-28/ordena-unida-*.png` y `37-estructura-*-despues.png`. El antes de cada mitad está en `bitacora-capturas/2026-12-27/`.
+
+## 2026-12-28 — «Corta la frase» pasa a «Reconoce las palabras»
+
+**Origen.** Ever: buen ejercicio, mala ejecución (no se intuía dónde tocar, caracteres muy separados, corrección lejos) y un
+nombre que no convencía. Pasó un prototipo suyo en HTML; se analizó y dio GO para rediseñar sobre esa base con cinco arreglos.
+
+**Qué cambió.** La oración es un bloque que se parte; la corrección sale debajo, palabra por palabra, con pinyin y significado;
+hay pista por oración, «Volver a intentar» y avance de ocho tramos. Del prototipo se tomó el diseño, no las oraciones: siguen
+siendo las 72 de gramática. Arreglos sobre el prototipo: acepta los cortes discutibles y lo dice; ninguna palabra se parte
+entre renglones; zona de toque de 36 px en vez de 26; nada se mueve al separar; dice exactamente qué palabra falló.
+«Casi» queda para un solo fallo; con dos o más, «Todavía no» (el prototipo decía «Casi» siempre).
+
+**Contenido nuevo en borrador.** 72 pistas y los significados por palabra de 50 oraciones; los de otras 22 ya estaban en «Descompón».
+
+**Probado.** 461 unitarias, `tsc`, eslint, build y `scripts/capturas-reconoce-las-palabras.mjs` en los tres niveles, a 360, 390 y
+1366 px, claro y oscuro. **Sin probar:** celular real, Safari, y el chino sin revisión de una persona.
+
+Capturas: `bitacora-capturas/2026-12-28/reconoce-*.png` (antes: `2026-12-27/corta-*.png`).

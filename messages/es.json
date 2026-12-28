@@ -937,11 +937,12 @@
           "practicar": "Pasa a Practicar, en Comprensión auditiva, como «Frases»: con cualquier fuente y guardando el avance. Aquí queda la demo, sin cuenta."
         }
       },
-      "corta-la-frase": {
-        "title": "Corta la frase",
-        "summary": "El chino se escribe sin espacios. Tocas entre los caracteres donde termina cada palabra y ves cuáles partiste o dejaste pegadas.",
+      "reconoce-las-palabras": {
+        "title": "Reconoce las palabras",
+        "summary": "El chino se escribe sin espacios. Tocas entre los caracteres para separar la oración en palabras y ves qué significa cada una.",
         "history": {
-          "start": "Primer piloto: 24 oraciones por nivel, en tandas de ocho, con los cortes en borrador. Donde hay más de una forma correcta de cortar, valen todas. No guarda nada."
+          "start": "Primer piloto: 24 oraciones por nivel, en tandas de ocho, con los cortes en borrador. Donde hay más de una forma correcta de cortar, valen todas. No guarda nada.",
+          "bloques": "Segunda versión, sobre un diseño de Ever, y con otro nombre: antes era «Corta la frase». La oración es un bloque que se parte sin moverse, hay una pista por oración y la corrección sale justo debajo, palabra por palabra. Se puede volver a intentar."
         }
       },
       "corregir-mi-chino": {
