@@ -30,8 +30,9 @@ Los valores técnicos (color, radio, fuente) viven en `src/app/globals.css`. Aqu
 | [tokens-preview.css](tokens-preview.css) | Copia legible de los tokens de los catálogos. La app no la importa |
 | [CHANGELOG.md](CHANGELOG.md) | Qué cambió en el sistema y cuándo |
 
-El inventario del código es [RENSHI-DESIGN-AUDIT.md](../RENSHI-DESIGN-AUDIT.md). El prototipo vigente de «Elegir»
-es [prototipo.html](../design/practicar/elegir/prototipo.html).
+**Referencia visual principal de Practicar:** el [prototipo de «Elegir»](../design/practicar/elegir/prototipo.html), el estilo
+que Ever eligió. Los catálogos lo reinterpretan; si difieren, manda el prototipo. El inventario del código es
+[RENSHI-DESIGN-AUDIT.md](../RENSHI-DESIGN-AUDIT.md).
 
 ## Cómo cambia el estándar
 

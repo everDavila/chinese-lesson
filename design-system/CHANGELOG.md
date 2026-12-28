@@ -8,6 +8,8 @@ Una entrada por cada cambio aprobado por Ever: qué cambió, su ID en decisions.
 - Catálogos: aplican D01 y D02 (audio, avance, navegación y pinyin sin rojo; aciertos y fallos con los valores reales de `rating-3` y `rating-1`).
 - El agente `renshi-design-director` y la skill `renshi-ui` absorben a `disenador` y `diseno-ux-renshi`, que se retiran.
 
+- El prototipo de «Elegir» queda como referencia visual principal de Practicar, por encima de los catálogos. La skill recupera los pasos de cuestionar, explorar y componer que lo produjeron.
+
 ## v0.2 · 2026-12-28
 Actualización de dirección visual a partir de las tres capturas de Practicar compartidas por Ever, que expresó que le gusta la personalidad de la propuesta, aunque necesita ajustes. La estética editorial de papel, tinta y retículas pasa a ser referencia preferida de Practicar, con ajustes pendientes; no es aprobación de cada detalle ni de una implementación.
 

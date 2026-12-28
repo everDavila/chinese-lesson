@@ -6,10 +6,21 @@
 > [design/practicar/elegir/prototipo.html](../design/practicar/elegir/prototipo.html). Si algo choca con
 > [decisions.md](decisions.md), manda decisions.md.
 
+## Qué hace que «Elegir» funcione
+Es el estilo que Ever eligió («me gusta, se ve limpio»). Lo que hay que conservar al llevarlo a otra pantalla es esto, no sus medidas:
+- **Una idea concreta:** una hoja de cuaderno, no un conjunto de tarjetas.
+- **El hanzi que se pregunta manda** y ocupa su casilla 米字格. Cuando es respuesta, baja de tamaño y manda la pregunta.
+- **Las respuestas son una sola cuadrícula,** plana y de bordes compartidos.
+- **El fallo enseña:** la casilla que tocaste muestra a qué palabra pertenece ese significado.
+- **Color callado:** papel y tinta; un único botón rojo en claro, dorado en oscuro.
+- **Serif para el contenido, Inter para los controles.**
+
+Es una guía, no una plantilla: escuchar, escribir o dialogar piden su propia idea con este mismo carácter. Círculo de selección, medidas y mensajes siguen pendientes (D10 a D12).
+
 ## Evidencia y alcance
 Ever compartió tres capturas de una nueva propuesta de Practicar y expresó que le gusta la personalidad, aunque necesita ajustes. La dirección se convierte en referencia visual preferida para diseñar Practicar. No se consideran aprobadas todas las medidas, copy, interacciones ni el código. No es una plantilla universal.
 
-Ver el material original, no deducirlo solo por este texto:
+La referencia vigente es el prototipo. Estas capturas son su primera ronda:
 - references/practicar-editorial-light.webp — móvil, preguntas y correcciones.
 - references/practicar-editorial-dark.webp — equivalencia visual oscura.
 - references/practicar-editorial-desktop.webp — composición de dos columnas.

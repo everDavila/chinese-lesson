@@ -27,6 +27,14 @@ Antes: segmentación de frase con cortadores de colores y corrección alejada. M
 ## Referencia preferida actual
 Tres capturas de Practicar en references/practicar-editorial-*.webp. Ever expresó que le gusta la personalidad, con ajustes. El criterio prioritario es preservar esa dirección, no copiar exactamente sus deficiencias. Para respuestas breves, cuadrícula contigua; para textos largos, lista o tamaño adaptativo. Evidencia de feedback dentro de la misma celda y color moderado, sin repetir explicación. Ver editorial-direction.md.
 
+## Componer
+- **Escala:** contraste de verdad. De 18 a 20 px no hay jerarquía.
+- **Ritmo:** corto dentro de un grupo, bastante mayor entre grupos. Todo a 16 px es monotonía.
+- **Vacío:** rodea al protagonista, separa o descansa. Si solo es lo que sobró abajo, la composición está sin terminar.
+- **Audacia en un solo sitio** por pantalla; el resto, callado. Cuanto más sencilla la función, más importa el detalle.
+- **Memorable no es ruidoso:** en un ejercicio que se repite cien veces, lo que sorprende el primer día no debe estorbar el día treinta.
+- **Consistencia no es uniformidad:** el mismo gesto responde igual y un color significa lo mismo; la silueta puede cambiar.
+
 ## Crítica de una captura
 Responder con lo que se ve, no con lo que se quería hacer:
 1. **Dos segundos:** ¿qué se ve primero?, ¿es lo que importa?
