@@ -12,7 +12,7 @@ const frases = JSON.parse(readFileSync("contenido/gramatica/descompon-hsk-1.json
 const points = JSON.parse(readFileSync("contenido/gramatica/hsk-1.json", "utf8")).points;
 const textOf = (f) => f.piezas.map((p) => p.zh).join("");
 const WIDTH = Number(process.argv[4] ?? 390);
-const SHOTS = new Set(["v-bu-v-elige-4", "qing-buyao-elige-4", "mei-ordena-3", "hen-adjetivo-al-reves-1", "zai-lugar-elige-5", "ma-ordena-7"]);
+const SHOTS = new Set(["liangci-ordena-1", "liangci-elige-2", "liangci-al-reves-2", "v-bu-v-elige-4", "qing-buyao-elige-4", "mei-ordena-3", "hen-adjetivo-al-reves-1", "zai-lugar-elige-5", "ma-ordena-7"]);
 let failed = false;
 const check = (ok, text) => { if (!ok) { failed = true; console.log("FALLA:", text); } };
 const seen = new Set();
@@ -23,14 +23,17 @@ async function run(point, scheme) {
   const ctx = await browser.newContext({ viewport: { width: WIDTH, height: 844 }, colorScheme: scheme, reducedMotion: "reduce" });
   await ctx.addInitScript((t) => localStorage.setItem("theme", t), scheme);
   const page = await ctx.newPage();
-  page.setDefaultTimeout(15_000);
+  page.setDefaultTimeout(8_000);
   page.on("pageerror", (e) => check(false, `${point.id}: ${e.message}`));
   page.on("console", (m) => m.type() === "error" && check(false, `${point.id}: ${m.text().slice(0, 200)}`));
   await page.goto(`http://localhost:${port}/es/lab/gramatica-niveles`, { timeout: 60_000 });
   await page.addStyleTag({ content: "nextjs-portal{display:none!important}" });
   await page.waitForLoadState("networkidle").catch(() => {});
+  // Los temas están plegados por familias: se abren todas antes de buscar el tema.
+  const closed = page.locator('main button[aria-expanded="false"]');
+  for (let n = await closed.count(); n > 0; n--) await closed.first().click();
   await page.getByRole("button", { name: point.title, exact: true }).click();
-  await page.getByRole("button", { name: "Empezar" }).click();
+  await page.getByRole("button", { name: /^Practicar \d+ ejercicios$/ }).click();
   const total = Number((await page.getByText(/^\d\d \/ \d+$/).innerText()).split("/")[1]);
   for (let i = 0; i < total; i++) {
     const at = `${point.id} ${i + 1}`;

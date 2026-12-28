@@ -6,7 +6,7 @@
     {"punto":"xiang-yao","status":"draft","frase":"xiang-yao-elige-1","nota":"Para pedir una cosa va 要. 想 necesita un verbo detrás."},
     {"punto":"dou","status":"draft","frase":"dou-elige-1","nota":"都 necesita a varios, y 他 es uno solo."},
     {"punto":"mei","status":"draft","frase":"mei-elige-1","nota":"Lo que no pasó se niega con 没, no con 不."},
-    {"punto":"liangci","status":"draft","frase":"liangci-elige-4","mal":["外边","有","一","狗"],"nota":"Entre el número y la cosa siempre va una medida."},
+    {"punto":"liangci","status":"draft","frase":"liangci-elige-4","mal":["外边","有","一","狗"],"nota":"Entre el número y la cosa siempre va un clasificador."},
     {"punto":"ma","status":"draft","frase":"ma-elige-2","mal":["你","家","有","几","口","人","吗"],"nota":"几, 什么 o 谁 ya preguntan: con ellos 吗 sobra."},
     {"punto":"v-bu-v","status":"draft","frase":"v-bu-v-elige-1","mal":["这些","字","对","不","对","吗"],"nota":"对不对 ya es la pregunta: 吗 sobra."},
     {"punto":"ba-sugerencia","status":"draft","frase":"ba-sugerencia-elige-1","mal":["吧","我们","唱","歌"],"nota":"吧 cierra la frase, nunca la abre."},
@@ -80,11 +80,11 @@
         {"zh":"我","significa":"yo","etiqueta":"Quién","clase":"pronombre","aqui":"Quien habla."},
         {"zh":"要","significa":"querer","etiqueta":"Deseo","clase":"verbo","aqui":"Pide una cosa o dice lo que vas a hacer."},
         {"zh":"一","significa":"uno","etiqueta":"Cuánto","clase":"número","aqui":"La cantidad."},
-        {"zh":"杯","significa":"vaso, taza","etiqueta":"Medida","clase":"clasificador","aqui":"Aquí mide: «un vaso de»."},
+        {"zh":"杯","significa":"vaso, taza","etiqueta":"Clasificador","clase":"clasificador","aqui":"Aquí mide: «un vaso de»."},
         {"zh":"牛奶","significa":"leche","etiqueta":"Qué","clase":"sustantivo","aqui":"牛 (vaca) + 奶 (leche). Lo que pides."}
       ],
       "bloques": [{"papel":"Quién","piezas":1},{"papel":"Quiere","piezas":1},{"papel":"Cuántos y qué","piezas":3}],
-      "molde": "Quién + 要 + cantidad + medida + qué",
+      "molde": "Quién + 要 + cantidad + clasificador + qué",
       "porque": "Es como «un vaso de leche», pero sin «de»: 一杯牛奶. Para pedir una cosa basta 要, sin otro verbo.",
       "ejemplos": ["xiang-yao-elige-3"]
     },
@@ -109,11 +109,11 @@
         {"zh":"你","significa":"tú","etiqueta":"Quién","clase":"pronombre","aqui":"La persona con quien hablas."},
         {"zh":"要","significa":"querer","etiqueta":"Deseo","clase":"verbo","aqui":"Pide una cosa o dice lo que vas a hacer."},
         {"zh":"几","significa":"cuántos","etiqueta":"Cuánto","clase":"número","aqui":"Pregunta por un número pequeño."},
-        {"zh":"本","significa":"(medida de libros)","etiqueta":"Medida","clase":"clasificador","aqui":"Para libros y cuadernos."},
+        {"zh":"本","significa":"(clasificador de libros)","etiqueta":"Clasificador","clase":"clasificador","aqui":"Para libros y cuadernos."},
         {"zh":"书","significa":"libro","etiqueta":"Qué","clase":"sustantivo","aqui":"Lo que quieres. Se cuenta con 本."}
       ],
       "bloques": [{"papel":"Quién","piezas":1},{"papel":"Quiere","piezas":1},{"papel":"Cuántos y qué","piezas":3}],
-      "molde": "Quién + 要 + cantidad + medida + qué",
+      "molde": "Quién + 要 + cantidad + clasificador + qué",
       "porque": "«¿Cuántos?» no salta al inicio: 几 se queda donde iría el número. 我要三本书 → 你要几本书？ Por eso no lleva 吗.",
       "ejemplos": ["xiang-yao-elige-1"]
     },
@@ -157,7 +157,7 @@
         {"zh":"想","significa":"querer","etiqueta":"Deseo","clase":"verbo auxiliar","aqui":"Tener ganas. Va antes de lo que quieres hacer."},
         {"zh":"问","significa":"preguntar","etiqueta":"Acción","clase":"verbo","aqui":"Hacer una pregunta."},
         {"zh":"一","significa":"uno","etiqueta":"Cuánto","clase":"número","aqui":"La cantidad."},
-        {"zh":"个","significa":"(medida general)","etiqueta":"Medida","clase":"clasificador","aqui":"Entre el número y la cosa siempre va una medida."},
+        {"zh":"个","significa":"(clasificador general)","etiqueta":"Clasificador","clase":"clasificador","aqui":"Entre el número y la cosa siempre va un clasificador."},
         {"zh":"问题","significa":"pregunta","etiqueta":"Qué","clase":"sustantivo","aqui":"También es «problema»."}
       ],
       "bloques": [{"papel":"Quién","piezas":1},{"papel":"Quiere","piezas":2},{"papel":"Hacer qué","piezas":4}],
@@ -183,7 +183,7 @@
       "id": "hen-adjetivo-ordena-2",
       "status": "draft",
       "piezas": [
-        {"zh":"这个","significa":"este, esta","etiqueta":"Cuál","clase":"demostrativo","aqui":"这 (este) + 个 (medida)."},
+        {"zh":"这个","significa":"este, esta","etiqueta":"Cuál","clase":"demostrativo","aqui":"这 (este) + 个 (clasificador)."},
         {"zh":"房间","significa":"cuarto","etiqueta":"Qué","clase":"sustantivo","aqui":"De qué hablas."},
         {"zh":"有点儿","significa":"un poco","etiqueta":"Cuánto","clase":"adverbio","aqui":"Va antes de cómo es y suena a queja."},
         {"zh":"热","significa":"caliente, caluroso","etiqueta":"Cómo es","clase":"adjetivo","aqui":"Para el clima, un lugar o la comida."}
@@ -198,7 +198,7 @@
       "status": "draft",
       "piezas": [
         {"zh":"那","significa":"ese, esa","etiqueta":"Cuál","clase":"demostrativo","aqui":"Señala cuál de los libros."},
-        {"zh":"本","significa":"(medida de libros)","etiqueta":"Medida","clase":"clasificador","aqui":"Entre 那 y 书 va la medida; para libros es 本."},
+        {"zh":"本","significa":"(clasificador de libros)","etiqueta":"Clasificador","clase":"clasificador","aqui":"Entre 那 y 书 va el clasificador; para libros es 本."},
         {"zh":"书","significa":"libro","etiqueta":"Qué","clase":"sustantivo","aqui":"De qué hablas."},
         {"zh":"非常","significa":"muy","etiqueta":"Cuánto","clase":"adverbio","aqui":"Más fuerte que 很. Va antes de cómo es."},
         {"zh":"好看","significa":"bueno, entretenido","etiqueta":"Cómo es","clase":"adjetivo","aqui":"De un libro: que da gusto leerlo. De una persona: guapa."}
@@ -240,21 +240,21 @@
       "id": "hen-adjetivo-elige-1",
       "status": "draft",
       "piezas": [
-        {"zh":"那个","significa":"ese, esa","etiqueta":"Cuál","clase":"demostrativo","aqui":"那 (ese) + 个 (medida)."},
+        {"zh":"那个","significa":"ese, esa","etiqueta":"Cuál","clase":"demostrativo","aqui":"那 (ese) + 个 (clasificador)."},
         {"zh":"超市","significa":"súper","etiqueta":"Qué","clase":"sustantivo","aqui":"De qué hablas: el súper."},
         {"zh":"很","significa":"muy","etiqueta":"Cuánto","clase":"adverbio","aqui":"Une con cómo es. A veces pesa menos que «muy»."},
         {"zh":"便宜","significa":"barato","etiqueta":"Cómo es","clase":"adjetivo","aqui":"Lo contrario de 贵."}
       ],
       "bloques": [{"papel":"De qué hablas","piezas":2},{"papel":"Cuánto","piezas":1},{"papel":"Cómo es","piezas":1}],
       "molde": "Qué + 很 + cómo es",
-      "porque": "那个 junta «ese» y la medida 个. Con cómo es no se usa 是: 超市很便宜.",
+      "porque": "那个 junta «ese» y el clasificador 个. Con cómo es no se usa 是: 超市很便宜.",
       "ejemplos": ["hen-adjetivo-ordena-1","hen-adjetivo-ordena-5"]
     },
     {
       "id": "hen-adjetivo-elige-2",
       "status": "draft",
       "piezas": [
-        {"zh":"这个","significa":"este, esta","etiqueta":"Cuál","clase":"demostrativo","aqui":"这 (este) + 个 (medida)."},
+        {"zh":"这个","significa":"este, esta","etiqueta":"Cuál","clase":"demostrativo","aqui":"这 (este) + 个 (clasificador)."},
         {"zh":"桌子","significa":"mesa","etiqueta":"Qué","clase":"sustantivo","aqui":"De qué hablas."},
         {"zh":"有点儿","significa":"un poco","etiqueta":"Cuánto","clase":"adverbio","aqui":"Va antes de cómo es y suena a queja."},
         {"zh":"小","significa":"chico","etiqueta":"Cómo es","clase":"adjetivo","aqui":"Lo contrario de 大."}
@@ -299,7 +299,7 @@
       "piezas": [
         {"zh":"七","significa":"siete","etiqueta":"Cuánto","clase":"número","aqui":"七十: siete dieces, setenta."},
         {"zh":"十","significa":"diez","etiqueta":"Cuánto","clase":"número","aqui":"七十: siete dieces, setenta."},
-        {"zh":"元","significa":"yuan","etiqueta":"Medida","clase":"clasificador","aqui":"La moneda china. Al hablar se dice 块."},
+        {"zh":"元","significa":"yuan","etiqueta":"Clasificador","clase":"clasificador","aqui":"La moneda china. Al hablar se dice 块."},
         {"zh":"太","significa":"demasiado","etiqueta":"Cuánto","clase":"adverbio","aqui":"Va antes de cómo es."},
         {"zh":"贵","significa":"caro","etiqueta":"Cómo es","clase":"adjetivo","aqui":"Lo contrario de 便宜."},
         {"zh":"了","significa":"(cierra la frase)","etiqueta":"Énfasis","clase":"partícula","aqui":"Hace pareja con 太: 太…了."}
@@ -482,7 +482,7 @@
       "piezas": [
         {"zh":"他们","significa":"ellos","etiqueta":"Quién","clase":"pronombre","aqui":"他 + 们. También sirve para grupos mixtos."},
         {"zh":"两","significa":"dos","etiqueta":"Cuánto","clase":"número","aqui":"«Los dos» del grupo: 他们两个."},
-        {"zh":"个","significa":"(medida general)","etiqueta":"Medida","clase":"clasificador","aqui":"Con 两: «los dos»."},
+        {"zh":"个","significa":"(clasificador general)","etiqueta":"Clasificador","clase":"clasificador","aqui":"Con 两: «los dos»."},
         {"zh":"都","significa":"todos","etiqueta":"Refuerzo","clase":"adverbio","aqui":"Abarca a todos los ya nombrados. Va antes del verbo."},
         {"zh":"五","significa":"cinco","etiqueta":"Cuánto","clase":"número","aqui":"La cantidad."},
         {"zh":"岁","significa":"años de edad","etiqueta":"Cuánto","clase":"clasificador","aqui":"Solo para la edad."}
@@ -686,7 +686,7 @@
         {"zh":"没","significa":"no","etiqueta":"Negación","clase":"adverbio","aqui":"Niega algo que no llegó a pasar. Va antes del verbo."},
         {"zh":"看见","significa":"ver","etiqueta":"Acción","clase":"verbo","aqui":"看 es mirar; 看见 es llegar a ver."},
         {"zh":"那","significa":"ese, esa","etiqueta":"Cuál","clase":"demostrativo","aqui":"Señala cuál gato. En español basta con «el»."},
-        {"zh":"只","significa":"(medida de animales)","etiqueta":"Medida","clase":"clasificador","aqui":"Muchos animales se cuentan con 只."},
+        {"zh":"只","significa":"(clasificador de animales)","etiqueta":"Clasificador","clase":"clasificador","aqui":"Muchos animales se cuentan con 只."},
         {"zh":"猫","significa":"gato","etiqueta":"Qué","clase":"sustantivo","aqui":"Lo que no vieron."}
       ],
       "bloques": [{"papel":"Quién","piezas":1},{"papel":"没 + acción","piezas":2},{"papel":"Qué","piezas":3}],
@@ -830,12 +830,12 @@
         {"zh":"睡","significa":"dormir","etiqueta":"Acción","clase":"verbo","aqui":"Forma corta de 睡觉."},
         {"zh":"了","significa":"ya","etiqueta":"Ya pasó","clase":"partícula","aqui":"Pegado al verbo: la acción se completó."},
         {"zh":"八","significa":"ocho","etiqueta":"Cuánto","clase":"número","aqui":"La cantidad."},
-        {"zh":"个","significa":"(medida general)","etiqueta":"Medida","clase":"clasificador","aqui":"小时 sí lleva medida: 八个小时."},
+        {"zh":"个","significa":"(clasificador general)","etiqueta":"Clasificador","clase":"clasificador","aqui":"小时 sí lleva clasificador: 八个小时."},
         {"zh":"小时","significa":"hora","etiqueta":"Cuánto","clase":"sustantivo","aqui":"Una hora de duración, no la del reloj."}
       ],
       "bloques": [{"papel":"Quién","piezas":1},{"papel":"Acción + 了","piezas":2},{"papel":"Cuánto tiempo","piezas":3}],
       "molde": "Quién + acción + 了 + cuánto tiempo",
-      "porque": "Cuánto duró va después del verbo, igual que en español: «durmió ocho horas». La diferencia es la medida 个.",
+      "porque": "Cuánto duró va después del verbo, igual que en español: «durmió ocho horas». La diferencia es el clasificador 个.",
       "ejemplos": ["le-completado-elige-1","le-completado-al-reves-1"]
     },
     {
@@ -846,11 +846,11 @@
         {"zh":"吃","significa":"comer","etiqueta":"Acción","clase":"verbo","aqui":"El verbo no cambia de forma."},
         {"zh":"了","significa":"ya","etiqueta":"Ya pasó","clase":"partícula","aqui":"Pegado al verbo: comió, ya terminó."},
         {"zh":"六","significa":"seis","etiqueta":"Cuánto","clase":"número","aqui":"La cantidad."},
-        {"zh":"个","significa":"(medida general)","etiqueta":"Medida","clase":"clasificador","aqui":"Entre el número y la cosa siempre va una medida."},
+        {"zh":"个","significa":"(clasificador general)","etiqueta":"Clasificador","clase":"clasificador","aqui":"Entre el número y la cosa siempre va un clasificador."},
         {"zh":"包子","significa":"baozi (pan relleno)","etiqueta":"Qué","clase":"sustantivo","aqui":"Lo que comió. No cambia en plural."}
       ],
       "bloques": [{"papel":"Quién","piezas":1},{"papel":"Acción + 了","piezas":2},{"papel":"Cuántos y qué","piezas":3}],
-      "molde": "Quién + acción + 了 + cantidad + medida + qué",
+      "molde": "Quién + acción + 了 + cantidad + clasificador + qué",
       "porque": "El verbo chino no se conjuga: 吃 es «comer» en cualquier tiempo. 了, justo detrás, dice que la acción se completó.",
       "ejemplos": ["le-completado-ordena-3","le-completado-elige-4"]
     },
@@ -862,11 +862,11 @@
         {"zh":"写","significa":"escribir","etiqueta":"Acción","clase":"verbo","aqui":"El verbo no cambia de forma."},
         {"zh":"了","significa":"ya","etiqueta":"Ya pasó","clase":"partícula","aqui":"Pegado al verbo: la acción se completó."},
         {"zh":"九","significa":"nueve","etiqueta":"Cuánto","clase":"número","aqui":"La cantidad."},
-        {"zh":"个","significa":"(medida general)","etiqueta":"Medida","clase":"clasificador","aqui":"Entre el número y la cosa siempre va una medida."},
+        {"zh":"个","significa":"(clasificador general)","etiqueta":"Clasificador","clase":"clasificador","aqui":"Entre el número y la cosa siempre va un clasificador."},
         {"zh":"字","significa":"carácter","etiqueta":"Qué","clase":"sustantivo","aqui":"Lo que escribió."}
       ],
       "bloques": [{"papel":"Quién","piezas":1},{"papel":"Acción + 了","piezas":2},{"papel":"Cuántos y qué","piezas":3}],
-      "molde": "Quién + acción + 了 + cantidad + medida + qué",
+      "molde": "Quién + acción + 了 + cantidad + clasificador + qué",
       "porque": "En español el verbo cambia: escribe, escribió. En chino 写 no cambia; 了 hace ese trabajo.",
       "ejemplos": ["le-completado-ordena-2","le-completado-elige-4"]
     },
@@ -913,7 +913,7 @@
         {"zh":"买","significa":"comprar","etiqueta":"Acción","clase":"verbo","aqui":"Suena mǎi. Con cuarto tono, 卖, es «vender»."},
         {"zh":"了","significa":"ya","etiqueta":"Ya pasó","clase":"partícula","aqui":"Pegado al verbo: la acción se completó."},
         {"zh":"一","significa":"uno","etiqueta":"Cuánto","clase":"número","aqui":"La cantidad."},
-        {"zh":"本","significa":"(medida de libros)","etiqueta":"Medida","clase":"clasificador","aqui":"Para libros y cuadernos."},
+        {"zh":"本","significa":"(clasificador de libros)","etiqueta":"Clasificador","clase":"clasificador","aqui":"Para libros y cuadernos."},
         {"zh":"书","significa":"libro","etiqueta":"Qué","clase":"sustantivo","aqui":"Lo que compraste."}
       ],
       "bloques": [{"papel":"Quién","piezas":1},{"papel":"Dónde","piezas":2},{"papel":"Acción + 了","piezas":2},{"papel":"Cuántos y qué","piezas":3}],
@@ -945,12 +945,12 @@
         {"zh":"穿","significa":"ponerse, vestir","etiqueta":"Acción","clase":"verbo","aqui":"Para ropa y zapatos."},
         {"zh":"了","significa":"ya","etiqueta":"Ya pasó","clase":"partícula","aqui":"Pegado al verbo: la acción se completó."},
         {"zh":"一","significa":"uno","etiqueta":"Cuánto","clase":"número","aqui":"La cantidad."},
-        {"zh":"件","significa":"(medida de prendas)","etiqueta":"Medida","clase":"clasificador","aqui":"Para camisas, abrigos y ropa de arriba."},
+        {"zh":"件","significa":"(clasificador de prendas)","etiqueta":"Clasificador","clase":"clasificador","aqui":"Para camisas, abrigos y ropa de arriba."},
         {"zh":"新","significa":"nuevo","etiqueta":"Cómo es","clase":"adjetivo","aqui":"Va antes de la cosa, al revés que en español."},
         {"zh":"衣服","significa":"ropa","etiqueta":"Qué","clase":"sustantivo","aqui":"Una prenda se cuenta con 件."}
       ],
       "bloques": [{"papel":"Quién","piezas":1},{"papel":"Acción + 了","piezas":2},{"papel":"Cuántos y qué","piezas":4}],
-      "molde": "Quién + acción + 了 + cantidad + medida + qué",
+      "molde": "Quién + acción + 了 + cantidad + clasificador + qué",
       "porque": "En español dices «ropa nueva». En chino cómo es va antes: 新衣服. Y la prenda se cuenta con 件.",
       "ejemplos": ["le-completado-ordena-2","le-completado-ordena-3"]
     },
@@ -962,7 +962,7 @@
         {"zh":"学","significa":"aprender, estudiar","etiqueta":"Acción","clase":"verbo","aqui":"Forma corta de 学习."},
         {"zh":"了","significa":"ya","etiqueta":"Ya pasó","clase":"partícula","aqui":"Pegado al verbo: la acción se completó."},
         {"zh":"三","significa":"tres","etiqueta":"Cuánto","clase":"número","aqui":"La cantidad."},
-        {"zh":"个","significa":"(medida general)","etiqueta":"Medida","clase":"clasificador","aqui":"Con meses sí va medida: 三个月."},
+        {"zh":"个","significa":"(clasificador general)","etiqueta":"Clasificador","clase":"clasificador","aqui":"Con meses sí va clasificador: 三个月."},
         {"zh":"月","significa":"mes","etiqueta":"Cuánto","clase":"sustantivo","aqui":"Para duración lleva 个: 三个月."},
         {"zh":"中文","significa":"chino (idioma)","etiqueta":"Qué","clase":"sustantivo","aqui":"El idioma. También se dice 汉语."}
       ],
@@ -1095,8 +1095,8 @@
       "id": "ma-elige-1",
       "status": "draft",
       "piezas": [
-        {"zh":"这","significa":"este, esta","etiqueta":"Cuál","clase":"demostrativo","aqui":"Detrás lleva una medida."},
-        {"zh":"件","significa":"(medida de prendas)","etiqueta":"Medida","clase":"clasificador","aqui":"Para camisas, abrigos y ropa de arriba."},
+        {"zh":"这","significa":"este, esta","etiqueta":"Cuál","clase":"demostrativo","aqui":"Detrás lleva un clasificador."},
+        {"zh":"件","significa":"(clasificador de prendas)","etiqueta":"Clasificador","clase":"clasificador","aqui":"Para camisas, abrigos y ropa de arriba."},
         {"zh":"衣服","significa":"ropa","etiqueta":"Qué","clase":"sustantivo","aqui":"De qué hablas."},
         {"zh":"漂亮","significa":"bonito","etiqueta":"Cómo es","clase":"adjetivo","aqui":"Para personas y cosas."},
         {"zh":"吗","significa":"¿sí o no?","etiqueta":"Pregunta","clase":"partícula","aqui":"Convierte toda la frase en pregunta."}
@@ -1114,7 +1114,7 @@
         {"zh":"家","significa":"familia","etiqueta":"Quién","clase":"sustantivo","aqui":"Aquí es la familia, no la casa."},
         {"zh":"有","significa":"tener, haber","etiqueta":"Acción","clase":"verbo","aqui":"Sirve para «tener» y para «hay»."},
         {"zh":"三","significa":"tres","etiqueta":"Cuánto","clase":"número","aqui":"La cantidad."},
-        {"zh":"口","significa":"(medida de familia)","etiqueta":"Medida","clase":"clasificador","aqui":"Al pie de la letra: «boca»."},
+        {"zh":"口","significa":"(clasificador de familia)","etiqueta":"Clasificador","clase":"clasificador","aqui":"Al pie de la letra: «boca»."},
         {"zh":"人","significa":"persona, gente","etiqueta":"Qué","clase":"sustantivo","aqui":"No cambia en plural."},
         {"zh":"吗","significa":"¿sí o no?","etiqueta":"Pregunta","clase":"partícula","aqui":"Convierte toda la frase en pregunta."}
       ],
@@ -1156,8 +1156,8 @@
       "id": "ma-al-reves-1",
       "status": "draft",
       "piezas": [
-        {"zh":"那","significa":"ese, esa","etiqueta":"Cuál","clase":"demostrativo","aqui":"Detrás lleva una medida."},
-        {"zh":"个","significa":"(medida general)","etiqueta":"Medida","clase":"clasificador","aqui":"Entre el número y la cosa siempre va una medida."},
+        {"zh":"那","significa":"ese, esa","etiqueta":"Cuál","clase":"demostrativo","aqui":"Detrás lleva un clasificador."},
+        {"zh":"个","significa":"(clasificador general)","etiqueta":"Clasificador","clase":"clasificador","aqui":"Entre el número y la cosa siempre va un clasificador."},
         {"zh":"女士","significa":"señora","etiqueta":"Quién","clase":"sustantivo","aqui":"Forma respetuosa."},
         {"zh":"是","significa":"ser","etiqueta":"Es","clase":"verbo","aqui":"No cambia: soy, eres, es, son."},
         {"zh":"你","significa":"tú","etiqueta":"De quién","clase":"pronombre","aqui":"De quién es hermana. Con familia se suele quitar 的."},
@@ -1330,7 +1330,7 @@
       "id": "v-bu-v-al-reves-2",
       "status": "draft",
       "piezas": [
-        {"zh":"这个","significa":"este, esta","etiqueta":"Cuál","clase":"demostrativo","aqui":"这 (este) + 个 (medida)."},
+        {"zh":"这个","significa":"este, esta","etiqueta":"Cuál","clase":"demostrativo","aqui":"这 (este) + 个 (clasificador)."},
         {"zh":"车","significa":"carro","etiqueta":"Qué","clase":"sustantivo","aqui":"De qué hablas."},
         {"zh":"是","significa":"ser","etiqueta":"Es","clase":"verbo","aqui":"La primera mitad: «¿es…»."},
         {"zh":"不","significa":"no","etiqueta":"Negación","clase":"adverbio","aqui":"En medio de los dos 是. Suena suave: bu."},
@@ -1505,7 +1505,7 @@
         {"zh":"家","significa":"familia","etiqueta":"Quién","clase":"sustantivo","aqui":"Aquí es la familia, no la casa."},
         {"zh":"有","significa":"tener, haber","etiqueta":"Acción","clase":"verbo","aqui":"Sirve para «tener» y para «hay»."},
         {"zh":"四","significa":"cuatro","etiqueta":"Cuánto","clase":"número","aqui":"La cantidad."},
-        {"zh":"口","significa":"(medida de familia)","etiqueta":"Medida","clase":"clasificador","aqui":"Al pie de la letra: «boca»."},
+        {"zh":"口","significa":"(clasificador de familia)","etiqueta":"Clasificador","clase":"clasificador","aqui":"Al pie de la letra: «boca»."},
         {"zh":"人","significa":"persona, gente","etiqueta":"Qué","clase":"sustantivo","aqui":"No cambia en plural."}
       ],
       "bloques": [{"papel":"Quién","piezas":2},{"papel":"Tiene","piezas":1},{"papel":"Cuántos","piezas":3}],
@@ -1517,30 +1517,30 @@
       "id": "liangci-ordena-2",
       "status": "draft",
       "piezas": [
-        {"zh":"这","significa":"este, esta","etiqueta":"Cuál","clase":"demostrativo","aqui":"Detrás lleva una medida."},
-        {"zh":"家","significa":"(medida de negocios)","etiqueta":"Medida","clase":"sustantivo","aqui":"Aquí no es «casa»: cuenta tiendas y empresas."},
+        {"zh":"这","significa":"este, esta","etiqueta":"Cuál","clase":"demostrativo","aqui":"Detrás lleva un clasificador."},
+        {"zh":"家","significa":"(clasificador de negocios)","etiqueta":"Clasificador","clase":"sustantivo","aqui":"Aquí no es «casa»: cuenta tiendas y empresas."},
         {"zh":"商店","significa":"tienda","etiqueta":"Quién","clase":"sustantivo","aqui":"La que vende."},
         {"zh":"卖","significa":"vender","etiqueta":"Acción","clase":"verbo","aqui":"Suena mài. Con tercer tono, 买, es «comprar»."},
         {"zh":"手机","significa":"celular","etiqueta":"Qué","clase":"sustantivo","aqui":"Lo que vende. 手 (mano) + 机 (aparato)."}
       ],
       "bloques": [{"papel":"Quién","piezas":3},{"papel":"Qué hace","piezas":2}],
-      "molde": "这 / 那 + medida + qué",
-      "porque": "Entre «esta» y «tienda» va una medida. Aquí 家 no es «casa»: es la medida de tiendas y empresas.",
+      "molde": "这 / 那 + clasificador + qué",
+      "porque": "Entre «esta» y «tienda» va un clasificador. Aquí 家 no es «casa»: es el clasificador de tiendas y empresas.",
       "ejemplos": ["liangci-elige-3","liangci-al-reves-2"]
     },
     {
       "id": "liangci-ordena-3",
       "status": "draft",
       "piezas": [
-        {"zh":"这","significa":"este, esta","etiqueta":"Cuál","clase":"demostrativo","aqui":"Detrás lleva una medida."},
-        {"zh":"个","significa":"(medida general)","etiqueta":"Medida","clase":"clasificador","aqui":"Entre el número y la cosa siempre va una medida."},
+        {"zh":"这","significa":"este, esta","etiqueta":"Cuál","clase":"demostrativo","aqui":"Detrás lleva un clasificador."},
+        {"zh":"个","significa":"(clasificador general)","etiqueta":"Clasificador","clase":"clasificador","aqui":"Entre el número y la cosa siempre va un clasificador."},
         {"zh":"苹果","significa":"manzana","etiqueta":"Qué","clase":"sustantivo","aqui":"De qué hablas."},
         {"zh":"真","significa":"de verdad, qué…","etiqueta":"Cuánto","clase":"adverbio","aqui":"Muestra sorpresa o admiración."},
         {"zh":"好吃","significa":"rico","etiqueta":"Cómo es","clase":"adjetivo","aqui":"好 (bueno) + 吃 (comer)."}
       ],
       "bloques": [{"papel":"De qué hablas","piezas":3},{"papel":"Cuánto","piezas":1},{"papel":"Cómo es","piezas":1}],
-      "molde": "这 / 那 + medida + qué",
-      "porque": "En español «esta» va pegado a la cosa. En chino hay una medida en medio: 这, 个, 苹果.",
+      "molde": "这 / 那 + clasificador + qué",
+      "porque": "En español «esta» va pegado a la cosa. En chino hay un clasificador en medio: 这, 个, 苹果.",
       "ejemplos": ["liangci-al-reves-2","liangci-elige-3"]
     },
     {
@@ -1551,11 +1551,11 @@
         {"zh":"买","significa":"comprar","etiqueta":"Acción","clase":"verbo","aqui":"Suena mǎi. Con cuarto tono, 卖, es «vender»."},
         {"zh":"了","significa":"ya","etiqueta":"Ya pasó","clase":"partícula","aqui":"Pegado al verbo: la acción se completó."},
         {"zh":"三","significa":"tres","etiqueta":"Cuánto","clase":"número","aqui":"La cantidad."},
-        {"zh":"块","significa":"pedazo","etiqueta":"Medida","clase":"clasificador","aqui":"Aquí mide: «un pedazo de»."},
+        {"zh":"块","significa":"pedazo","etiqueta":"Clasificador","clase":"clasificador","aqui":"Aquí mide: «un pedazo de»."},
         {"zh":"面包","significa":"pan","etiqueta":"Qué","clase":"sustantivo","aqui":"Lo que compró."}
       ],
       "bloques": [{"papel":"Quién","piezas":1},{"papel":"Acción + 了","piezas":2},{"papel":"Cuántos y qué","piezas":3}],
-      "molde": "Número + medida + qué",
+      "molde": "Número + clasificador + qué",
       "porque": "En español dices «pedazos de pan». En chino 块 ya es «pedazo de» y va directo antes del pan.",
       "ejemplos": ["liangci-elige-2","liangci-elige-4"]
     },
@@ -1568,11 +1568,11 @@
         {"zh":"买","significa":"comprar","etiqueta":"Acción","clase":"verbo","aqui":"Suena mǎi. Con cuarto tono, 卖, es «vender»."},
         {"zh":"了","significa":"ya","etiqueta":"Ya pasó","clase":"partícula","aqui":"Pegado al verbo: la acción se completó."},
         {"zh":"一","significa":"uno","etiqueta":"Cuánto","clase":"número","aqui":"La cantidad."},
-        {"zh":"个","significa":"(medida general)","etiqueta":"Medida","clase":"clasificador","aqui":"Entre el número y la cosa siempre va una medida."},
+        {"zh":"个","significa":"(clasificador general)","etiqueta":"Clasificador","clase":"clasificador","aqui":"Entre el número y la cosa siempre va un clasificador."},
         {"zh":"电脑","significa":"computadora","etiqueta":"Qué","clase":"sustantivo","aqui":"电 (eléctrico) + 脑 (cerebro)."}
       ],
       "bloques": [{"papel":"Quién","piezas":1},{"papel":"Cuándo","piezas":1},{"papel":"Acción + 了","piezas":2},{"papel":"Cuántos y qué","piezas":3}],
-      "molde": "Número + medida + qué",
+      "molde": "Número + clasificador + qué",
       "porque": "«Una computadora» necesita tres piezas: 一, 个 y 电脑. 个 sirve casi para todo; con aparatos también se usa 台.",
       "ejemplos": ["liangci-elige-2","liangci-elige-4"]
     },
@@ -1583,13 +1583,13 @@
         {"zh":"桌子","significa":"mesa","etiqueta":"Dónde","clase":"sustantivo","aqui":"El lugar: la mesa."},
         {"zh":"上","significa":"encima","etiqueta":"Dónde","clase":"localizador","aqui":"Va detrás del lugar: 桌子上, «en la mesa»."},
         {"zh":"有","significa":"tener, haber","etiqueta":"Acción","clase":"verbo","aqui":"Sirve para «tener» y para «hay»."},
-        {"zh":"两","significa":"dos","etiqueta":"Cuánto","clase":"número","aqui":"«Dos» delante de una medida; al contar se dice 二."},
-        {"zh":"个","significa":"(medida general)","etiqueta":"Medida","clase":"clasificador","aqui":"Entre el número y la cosa siempre va una medida."},
+        {"zh":"两","significa":"dos","etiqueta":"Cuánto","clase":"número","aqui":"«Dos» delante de un clasificador; al contar se dice 二."},
+        {"zh":"个","significa":"(clasificador general)","etiqueta":"Clasificador","clase":"clasificador","aqui":"Entre el número y la cosa siempre va un clasificador."},
         {"zh":"杯子","significa":"vaso, taza","etiqueta":"Qué","clase":"sustantivo","aqui":"Lo que hay."}
       ],
       "bloques": [{"papel":"Dónde","piezas":2},{"papel":"Hay","piezas":1},{"papel":"Cuántos y qué","piezas":3}],
-      "molde": "Lugar + 有 + número + medida + qué",
-      "porque": "Para decir qué hay en un lugar, el lugar va primero y sin 在. Y «dos» con medida es 两, no 二.",
+      "molde": "Lugar + 有 + número + clasificador + qué",
+      "porque": "Para decir qué hay en un lugar, el lugar va primero y sin 在. Y «dos» con clasificador es 两, no 二.",
       "ejemplos": ["liangci-elige-4"]
     },
     {
@@ -1599,12 +1599,12 @@
         {"zh":"我","significa":"yo","etiqueta":"De quién","clase":"pronombre","aqui":"De quién es hermana. Con familia se suele quitar 的."},
         {"zh":"妹妹","significa":"hermana menor","etiqueta":"Quién","clase":"sustantivo","aqui":"La mayor es 姐姐."},
         {"zh":"喜欢","significa":"gustar","etiqueta":"Acción","clase":"verbo","aqui":"Lo que gusta va justo detrás."},
-        {"zh":"那","significa":"ese, esa","etiqueta":"Cuál","clase":"demostrativo","aqui":"Detrás lleva una medida."},
-        {"zh":"本","significa":"(medida de libros)","etiqueta":"Medida","clase":"clasificador","aqui":"Para libros y cuadernos."},
+        {"zh":"那","significa":"ese, esa","etiqueta":"Cuál","clase":"demostrativo","aqui":"Detrás lleva un clasificador."},
+        {"zh":"本","significa":"(clasificador de libros)","etiqueta":"Clasificador","clase":"clasificador","aqui":"Para libros y cuadernos."},
         {"zh":"书","significa":"libro","etiqueta":"Qué","clase":"sustantivo","aqui":"Se cuenta con 本."}
       ],
       "bloques": [{"papel":"Quién","piezas":2},{"papel":"Acción","piezas":1},{"papel":"Qué","piezas":3}],
-      "molde": "这 / 那 + medida + qué",
+      "molde": "这 / 那 + clasificador + qué",
       "porque": "En español, «a mi hermana le gusta». En chino ella va primero y 喜欢 es directo, sin «a» ni «le».",
       "ejemplos": ["liangci-ordena-2","liangci-al-reves-2"]
     },
@@ -1615,11 +1615,11 @@
         {"zh":"外边","significa":"afuera","etiqueta":"Dónde","clase":"localizador","aqui":"外 (fuera) + 边 (lado)."},
         {"zh":"有","significa":"tener, haber","etiqueta":"Acción","clase":"verbo","aqui":"Sirve para «tener» y para «hay»."},
         {"zh":"一","significa":"uno","etiqueta":"Cuánto","clase":"número","aqui":"La cantidad."},
-        {"zh":"只","significa":"(medida de animales)","etiqueta":"Medida","clase":"clasificador","aqui":"Para muchos animales."},
+        {"zh":"只","significa":"(clasificador de animales)","etiqueta":"Clasificador","clase":"clasificador","aqui":"Para muchos animales."},
         {"zh":"狗","significa":"perro","etiqueta":"Qué","clase":"sustantivo","aqui":"Se cuenta con 只."}
       ],
       "bloques": [{"papel":"Dónde","piezas":1},{"papel":"Hay","piezas":1},{"papel":"Cuántos y qué","piezas":3}],
-      "molde": "Lugar + 有 + número + medida + qué",
+      "molde": "Lugar + 有 + número + clasificador + qué",
       "porque": "Para decir qué hay en un lugar, el lugar va primero: 外边有… El perro se cuenta con 只.",
       "ejemplos": ["liangci-elige-2"]
     },
@@ -1629,12 +1629,12 @@
       "piezas": [
         {"zh":"我","significa":"yo","etiqueta":"Quién","clase":"pronombre","aqui":"Quien habla."},
         {"zh":"有","significa":"tener, haber","etiqueta":"Acción","clase":"verbo","aqui":"Sirve para «tener» y para «hay»."},
-        {"zh":"两","significa":"dos","etiqueta":"Cuánto","clase":"número","aqui":"«Dos» delante de una medida; al contar se dice 二."},
-        {"zh":"个","significa":"(medida general)","etiqueta":"Medida","clase":"clasificador","aqui":"Entre el número y la cosa siempre va una medida."},
+        {"zh":"两","significa":"dos","etiqueta":"Cuánto","clase":"número","aqui":"«Dos» delante de un clasificador; al contar se dice 二."},
+        {"zh":"个","significa":"(clasificador general)","etiqueta":"Clasificador","clase":"clasificador","aqui":"Entre el número y la cosa siempre va un clasificador."},
         {"zh":"儿子","significa":"hijo","etiqueta":"Quién","clase":"sustantivo","aqui":"Los que tienes. No cambia en plural."}
       ],
       "bloques": [{"papel":"Quién","piezas":1},{"papel":"Tiene","piezas":1},{"papel":"Cuántos","piezas":3}],
-      "molde": "Quién + 有 + número + medida + quién",
+      "molde": "Quién + 有 + número + clasificador + quién",
       "porque": "En español basta «dos hijos». En chino va 个 en medio, y 儿子 no cambia en plural.",
       "ejemplos": ["liangci-ordena-1"]
     },
@@ -1642,12 +1642,12 @@
       "id": "liangci-al-reves-2",
       "status": "draft",
       "piezas": [
-        {"zh":"这","significa":"este, esta","etiqueta":"Cuál","clase":"demostrativo","aqui":"Detrás lleva una medida."},
-        {"zh":"件","significa":"(medida de prendas)","etiqueta":"Medida","clase":"clasificador","aqui":"Para camisas, abrigos y ropa de arriba."},
+        {"zh":"这","significa":"este, esta","etiqueta":"Cuál","clase":"demostrativo","aqui":"Detrás lleva un clasificador."},
+        {"zh":"件","significa":"(clasificador de prendas)","etiqueta":"Clasificador","clase":"clasificador","aqui":"Para camisas, abrigos y ropa de arriba."},
         {"zh":"衣服","significa":"ropa","etiqueta":"Qué","clase":"sustantivo","aqui":"Una prenda se cuenta con 件."},
         {"zh":"一","significa":"uno","etiqueta":"Cuánto","clase":"número","aqui":"La cantidad."},
         {"zh":"百","significa":"cien","etiqueta":"Cuánto","clase":"número","aqui":"Lleva número delante: 一百."},
-        {"zh":"块","significa":"yuan","etiqueta":"Medida","clase":"clasificador","aqui":"Así se dice el dinero al hablar."}
+        {"zh":"块","significa":"yuan","etiqueta":"Clasificador","clase":"clasificador","aqui":"Así se dice el dinero al hablar."}
       ],
       "bloques": [{"papel":"De qué hablas","piezas":3},{"papel":"Cuánto cuesta","piezas":3}],
       "molde": "Qué + número + 块",
@@ -1658,11 +1658,11 @@
       "id": "liangci-al-reves-3",
       "status": "draft",
       "piezas": [
-        {"zh":"这个","significa":"este, esta","etiqueta":"Cuál","clase":"demostrativo","aqui":"这 (este) + 个 (medida)."},
+        {"zh":"这个","significa":"este, esta","etiqueta":"Cuál","clase":"demostrativo","aqui":"这 (este) + 个 (clasificador)."},
         {"zh":"手机","significa":"celular","etiqueta":"Qué","clase":"sustantivo","aqui":"De qué hablas. 手 (mano) + 机 (aparato)."},
         {"zh":"两","significa":"dos","etiqueta":"Cuánto","clase":"número","aqui":"Con 千 se prefiere 两."},
         {"zh":"千","significa":"mil","etiqueta":"Cuánto","clase":"número","aqui":"Lleva número delante: 两千."},
-        {"zh":"块","significa":"yuan","etiqueta":"Medida","clase":"clasificador","aqui":"Así se dice el dinero al hablar."}
+        {"zh":"块","significa":"yuan","etiqueta":"Clasificador","clase":"clasificador","aqui":"Así se dice el dinero al hablar."}
       ],
       "bloques": [{"papel":"De qué hablas","piezas":2},{"papel":"Cuánto cuesta","piezas":3}],
       "molde": "Qué + número + 块",
@@ -1816,7 +1816,7 @@
       "piezas": [
         {"zh":"你们","significa":"ustedes","etiqueta":"Quién","clase":"pronombre","aqui":"你 + 们, que marca varias personas."},
         {"zh":"去","significa":"ir","etiqueta":"Acción","clase":"verbo","aqui":"Lejos de donde está quien habla."},
-        {"zh":"哪个","significa":"cuál, qué","etiqueta":"Cuál","clase":"pronombre interrogativo","aqui":"哪 (cuál) + 个 (medida)."},
+        {"zh":"哪个","significa":"cuál, qué","etiqueta":"Cuál","clase":"pronombre interrogativo","aqui":"哪 (cuál) + 个 (clasificador)."},
         {"zh":"饭店","significa":"restaurante","etiqueta":"Dónde","clase":"sustantivo","aqui":"饭 (comida) + 店 (tienda)."},
         {"zh":"吃","significa":"comer","etiqueta":"Acción","clase":"verbo","aqui":"El verbo no cambia de forma."},
         {"zh":"饭","significa":"comida","etiqueta":"Qué","clase":"sustantivo","aqui":"También es «arroz cocido»."}
@@ -1850,7 +1850,7 @@
         {"zh":"你","significa":"tú","etiqueta":"Quién","clase":"pronombre","aqui":"La persona con quien hablas."},
         {"zh":"读","significa":"leer","etiqueta":"Acción","clase":"verbo","aqui":"Leer, muchas veces en voz alta."},
         {"zh":"一下","significa":"un momentito","etiqueta":"Cortesía","clase":"número","aqui":"Detrás del verbo: suaviza el pedido."},
-        {"zh":"这个","significa":"este, esta","etiqueta":"Cuál","clase":"demostrativo","aqui":"这 (este) + 个 (medida)."},
+        {"zh":"这个","significa":"este, esta","etiqueta":"Cuál","clase":"demostrativo","aqui":"这 (este) + 个 (clasificador)."},
         {"zh":"字","significa":"carácter","etiqueta":"Qué","clase":"sustantivo","aqui":"Lo que le pides leer."}
       ],
       "bloques": [{"papel":"Pide","piezas":1},{"papel":"Quién","piezas":1},{"papel":"Acción","piezas":2},{"papel":"Qué","piezas":2}],
@@ -1974,7 +1974,7 @@
       "piezas": [
         {"zh":"不要","significa":"no (prohíbe)","etiqueta":"Negación","clase":"adverbio","aqui":"Delante de la acción: «no hagas eso»."},
         {"zh":"喝","significa":"beber, tomar","etiqueta":"Acción","clase":"verbo","aqui":"Solo para líquidos."},
-        {"zh":"那个","significa":"ese, esa","etiqueta":"Cuál","clase":"demostrativo","aqui":"那 (ese) + 个 (medida)."},
+        {"zh":"那个","significa":"ese, esa","etiqueta":"Cuál","clase":"demostrativo","aqui":"那 (ese) + 个 (clasificador)."},
         {"zh":"水","significa":"agua","etiqueta":"Qué","clase":"sustantivo","aqui":"Lo que no debes tomar."}
       ],
       "bloques": [{"papel":"Prohíbe","piezas":1},{"papel":"Acción","piezas":1},{"papel":"Qué","piezas":2}],

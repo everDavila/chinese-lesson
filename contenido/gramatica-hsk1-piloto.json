@@ -168,7 +168,7 @@
           "hint": "Usa 了 después del verbo",
           "answers": ["我买了两个杯子。"],
           "uses": ["买了", "两", "杯子"],
-          "avoid": [{ "text": "二个", "why": "Delante de una palabra de medida se dice 两, no 二." }]
+          "avoid": [{ "text": "二个", "why": "Delante de un clasificador se dice 两, no 二." }]
         },
         {
           "id": "le-completado-2",
@@ -261,9 +261,9 @@
     {
       "id": "liangci",
       "point": "名量词（本、个、家、口、块、件、只、元；杯）",
-      "title": "número + palabra de medida + sustantivo",
+      "title": "número + clasificador + sustantivo",
       "pattern": "",
-      "explanation": "Una palabra de medida debe ir entre un número o un demostrativo y su sustantivo; 个 es la más general.",
+      "explanation": "Un clasificador debe ir entre un número o un demostrativo y su sustantivo; 个 es el más general.",
       "example": { "zh": "我买了三个苹果。", "es": "Compré tres manzanas." },
       "prompts": [
         {
@@ -272,7 +272,7 @@
           "hint": "Libros se cuentan con 本",
           "answers": ["我有三本书。"],
           "uses": ["有", "三本书"],
-          "avoid": [{ "text": "三书", "why": "Entre el número y el sustantivo va la palabra de medida: 三本书." }]
+          "avoid": [{ "text": "三书", "why": "Entre el número y el sustantivo va el clasificador: 三本书." }]
         },
         {
           "id": "liangci-2",

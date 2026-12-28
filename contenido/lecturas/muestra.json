@@ -30,13 +30,13 @@
     {
      "pieces": ["有", "一", "件", "衣服", "很", "漂亮", "，", "女儿", "非常", "喜欢", "。"],
      "pinyin": ["yǒu", "yí", "jiàn", "yīfu", "hěn", "piàoliang", "", "nǚ'ér", "fēicháng", "xǐhuan", ""],
-     "glosses": ["hay", "un, una", "(palabra de medida para ropa)", "ropa", "muy", "bonito", "", "hija", "muchísimo", "gustar", ""],
+     "glosses": ["hay", "un, una", "(clasificador para ropa)", "ropa", "muy", "bonito", "", "hija", "muchísimo", "gustar", ""],
      "es": "Hay una prenda muy bonita, y a mi hija le encanta."
     },
     {
      "pieces": ["这", "件", "衣服", "八百", "块", "，", "太", "贵", "了", "，", "我们", "没", "买", "。"],
      "pinyin": ["zhè", "jiàn", "yīfu", "bābǎi", "kuài", "", "tài", "guì", "le", "", "wǒmen", "méi", "mǎi", ""],
-     "glosses": ["este, esta", "(palabra de medida para ropa)", "ropa", "ochocientos", "yuanes", "", "demasiado", "caro", "(con 太: «demasiado»)", "", "nosotros", "no (en el pasado)", "comprar", ""],
+     "glosses": ["este, esta", "(clasificador para ropa)", "ropa", "ochocientos", "yuanes", "", "demasiado", "caro", "(con 太: «demasiado»)", "", "nosotros", "no (en el pasado)", "comprar", ""],
      "es": "Cuesta ochocientos yuanes. Es demasiado cara y no la compramos."
     },
     {
@@ -124,7 +124,7 @@
     {
      "pieces": ["一", "个", "同学", "说", "：", "“", "老师", "，", "是", "您", "的", "！", "”"],
      "pinyin": ["yí", "gè", "tóngxué", "shuō", "", "", "lǎoshī", "", "shì", "nín", "de", "", ""],
-     "glosses": ["un, una", "(palabra de medida)", "compañero de clase", "decir, hablar", "", "", "profesor", "", "ser", "usted", "(您的: suyo)", "", ""],
+     "glosses": ["un, una", "(clasificador)", "compañero de clase", "decir, hablar", "", "", "profesor", "", "ser", "usted", "(您的: suyo)", "", ""],
      "es": "Un compañero dijo: «¡Profesor, es el suyo!»."
     },
     {
@@ -184,7 +184,7 @@
     {
      "pieces": ["星期天", "，", "我", "一", "个", "人", "去", "书店", "买", "书", "。"],
      "pinyin": ["xīngqītiān", "", "wǒ", "yí", "gè", "rén", "qù", "shūdiàn", "mǎi", "shū", ""],
-     "glosses": ["domingo", "", "yo", "un, una", "(palabra de medida)", "(一个人: solo, sin compañía)", "ir", "librería", "comprar", "libro", ""],
+     "glosses": ["domingo", "", "yo", "un, una", "(clasificador)", "(一个人: solo, sin compañía)", "ir", "librería", "comprar", "libro", ""],
      "es": "El domingo fui sin compañía a la librería a comprar libros."
     },
     {
@@ -202,7 +202,7 @@
     {
      "pieces": ["我", "不", "能", "回", "家", "，", "去", "一", "家", "小", "饭店", "喝", "茶", "。"],
      "pinyin": ["wǒ", "bù", "néng", "huí", "jiā", "", "qù", "yì", "jiā", "xiǎo", "fàndiàn", "hē", "chá", ""],
-     "glosses": ["yo", "no", "poder", "volver", "casa", "", "ir", "un, una", "(palabra de medida para locales)", "pequeño", "restaurante", "beber", "té", ""],
+     "glosses": ["yo", "no", "poder", "volver", "casa", "", "ir", "un, una", "(clasificador para locales)", "pequeño", "restaurante", "beber", "té", ""],
      "es": "No podía volver a casa y entré a tomar té en un restaurante pequeño."
     },
     {
@@ -296,19 +296,19 @@
     {
      "pieces": ["他", "做", "了", "两", "个", "小时", "。"],
      "pinyin": ["tā", "zuò", "le", "liǎng", "gè", "xiǎoshí", ""],
-     "glosses": ["él", "hacer", "(acción ya hecha)", "dos", "(palabra de medida)", "hora", ""],
+     "glosses": ["él", "hacer", "(acción ya hecha)", "dos", "(clasificador)", "hora", ""],
      "es": "Cocina durante dos horas."
     },
     {
      "pieces": ["弟弟", "吃", "了", "一", "口", "，", "不", "说话", "。"],
      "pinyin": ["dìdi", "chī", "le", "yì", "kǒu", "", "bù", "shuōhuà", ""],
-     "glosses": ["hermano menor", "comer", "(acción ya hecha)", "un, una", "(palabra de medida para bocados)", "", "no", "hablar", ""],
+     "glosses": ["hermano menor", "comer", "(acción ya hecha)", "un, una", "(clasificador para bocados)", "", "no", "hablar", ""],
      "es": "Mi hermano menor prueba un bocado y no dice nada."
     },
     {
      "pieces": ["我", "也", "吃", "了", "一", "口", "：", "真", "不", "好吃", "！"],
      "pinyin": ["wǒ", "yě", "chī", "le", "yì", "kǒu", "", "zhēn", "bù", "hǎochī", ""],
-     "glosses": ["yo", "también", "comer", "(acción ya hecha)", "un, una", "(palabra de medida para bocados)", "", "realmente, qué", "no", "rico", ""],
+     "glosses": ["yo", "también", "comer", "(acción ya hecha)", "un, una", "(clasificador para bocados)", "", "realmente, qué", "no", "rico", ""],
      "es": "Yo también pruebo un bocado: ¡sabe muy mal!"
     },
     {
@@ -378,7 +378,7 @@
     {
      "pieces": ["我", "有", "一", "个", "中国", "朋友", "，", "她", "叫", "小雨", "。"],
      "pinyin": ["wǒ", "yǒu", "yí", "gè", "Zhōngguó", "péngyou", "", "tā", "jiào", "Xiǎoyǔ", ""],
-     "glosses": ["yo", "haber, tener", "un, una", "(palabra de medida)", "China", "amigo, amiga", "", "ella", "llamarse", "Xiaoyu (nombre)", ""],
+     "glosses": ["yo", "haber, tener", "un, una", "(clasificador)", "China", "amigo, amiga", "", "ella", "llamarse", "Xiaoyu (nombre)", ""],
      "es": "Tengo una amiga china que se llama Xiaoyu."
     },
     {
@@ -420,7 +420,7 @@
     {
      "pieces": ["饭店", "的", "人", "问", "：", "“", "你们", "两", "个", "，", "谁", "是", "中国", "人", "？", "”"],
      "pinyin": ["fàndiàn", "de", "rén", "wèn", "", "", "nǐmen", "liǎng", "gè", "", "shéi/shuí", "shì", "Zhōngguó", "rén", "", ""],
-     "glosses": ["restaurante", "de", "persona", "preguntar", "", "", "ustedes", "dos", "(palabra de medida)", "", "quién", "ser", "China", "persona", "", ""],
+     "glosses": ["restaurante", "de", "persona", "preguntar", "", "", "ustedes", "dos", "(clasificador)", "", "quién", "ser", "China", "persona", "", ""],
      "es": "La gente del restaurante pregunta: «De ustedes dos, ¿quién es de China?»."
     }
    ],
@@ -682,7 +682,7 @@
     {
      "pieces": ["姐姐", "送", "他", "一", "件", "红色", "的", "衣服", "，", "我", "送", "他", "一", "本", "书", "。"],
      "pinyin": ["jiějie", "sòng", "tā", "yí", "jiàn", "hóngsè", "de", "yīfu", "", "wǒ", "sòng", "tā", "yì", "běn", "shū", ""],
-     "glosses": ["hermana mayor", "regalar", "él", "un, una", "(palabra de medida para ropa)", "rojo", "de", "ropa", "", "yo", "regalar", "él", "un, una", "(palabra de medida para libros)", "libro", ""],
+     "glosses": ["hermana mayor", "regalar", "él", "un, una", "(clasificador para ropa)", "rojo", "de", "ropa", "", "yo", "regalar", "él", "un, una", "(clasificador para libros)", "libro", ""],
      "es": "Mi hermana mayor le regala una prenda roja y yo le regalo un libro."
     },
     {
@@ -700,7 +700,7 @@
     {
      "pieces": ["奶奶", "说", "：", "“", "因为", "面条儿", "很", "长", "，", "我们", "希望", "爷爷", "能", "过", "很多", "很多", "个", "生日", "。", "”"],
      "pinyin": ["nǎinai", "shuō", "", "", "yīnwèi", "miàntiáor", "hěn", "cháng", "", "wǒmen", "xīwàng", "yéye", "néng", "guò", "hěnduō", "hěnduō", "gè", "shēngrì", "", ""],
-     "glosses": ["abuela", "decir, hablar", "", "", "porque", "fideos", "muy", "largo", "", "nosotros", "desear, esperar", "abuelo", "poder", "celebrar", "muchos", "muchos", "(palabra de medida)", "cumpleaños", "", ""],
+     "glosses": ["abuela", "decir, hablar", "", "", "porque", "fideos", "muy", "largo", "", "nosotros", "desear, esperar", "abuelo", "poder", "celebrar", "muchos", "muchos", "(clasificador)", "cumpleaños", "", ""],
      "es": "Mi abuela dice: «Porque los fideos son largos, y queremos que tu abuelo cumpla muchos, muchos años»."
     },
     {
@@ -775,13 +775,13 @@
     {
      "pieces": ["我", "家", "旁边", "住", "着", "一", "位", "奶奶", "，", "她", "有", "一", "只", "小", "猫", "。"],
      "pinyin": ["wǒ", "jiā", "pángbiān", "zhù", "zhe", "yí", "wèi", "nǎinai", "", "tā", "yǒu", "yì", "zhī", "xiǎo", "māo", ""],
-     "glosses": ["yo", "casa", "al lado", "vivir, alojarse", "(estado que sigue)", "un, una", "(palabra de medida respetuosa para personas)", "señora mayor, abuela", "", "ella", "haber, tener", "un, una", "(palabra de medida para animales)", "pequeño", "gato", ""],
+     "glosses": ["yo", "casa", "al lado", "vivir, alojarse", "(estado que sigue)", "un, una", "(clasificador respetuoso para personas)", "señora mayor, abuela", "", "ella", "haber, tener", "un, una", "(clasificador para animales)", "pequeño", "gato", ""],
      "es": "Al lado de mi casa vive una señora mayor que tiene un gatito."
     },
     {
      "pieces": ["上", "个", "星期", "，", "她", "去", "看", "儿子", "，", "让", "我", "帮忙", "。"],
      "pinyin": ["shàng", "gè", "xīngqī", "", "tā", "qù", "kàn", "érzi", "", "ràng", "wǒ", "bāngmáng", ""],
-     "glosses": ["pasado, anterior", "(palabra de medida)", "semana", "", "ella", "ir", "visitar", "hijo", "", "pedir, dejar (que alguien haga algo)", "yo", "ayudar", ""],
+     "glosses": ["pasado, anterior", "(clasificador)", "semana", "", "ella", "ir", "visitar", "hijo", "", "pedir, dejar (que alguien haga algo)", "yo", "ayudar", ""],
      "es": "La semana pasada fue a ver a su hijo y me pidió ayuda."
     },
     {
@@ -886,7 +886,7 @@
     {
      "pieces": ["星期六", "，", "我", "请", "了", "三", "个", "朋友", "来", "我", "家", "吃", "晚饭", "。"],
      "pinyin": ["xīngqīliù", "", "wǒ", "qǐng", "le", "sān", "gè", "péngyou", "lái", "wǒ", "jiā", "chī", "wǎnfàn", ""],
-     "glosses": ["sábado", "", "yo", "invitar", "(acción ya hecha)", "tres", "(palabra de medida)", "amigo, amiga", "venir, llegar", "yo", "casa", "comer", "cena", ""],
+     "glosses": ["sábado", "", "yo", "invitar", "(acción ya hecha)", "tres", "(clasificador)", "amigo, amiga", "venir, llegar", "yo", "casa", "comer", "cena", ""],
      "es": "El sábado invité a tres amigos a cenar a mi casa."
     },
     {
@@ -904,7 +904,7 @@
     {
      "pieces": ["回", "到", "家", "，", "我", "做", "了", "两", "个", "小时", "，", "很", "累", "，", "但是", "很", "快乐", "。"],
      "pinyin": ["huí", "dào", "jiā", "", "wǒ", "zuò", "le", "liǎng", "gè", "xiǎoshí", "", "hěn", "lèi", "", "dànshì", "hěn", "kuàilè", ""],
-     "glosses": ["volver", "llegar a", "casa", "", "yo", "hacer", "(acción ya hecha)", "dos", "(palabra de medida)", "hora", "", "muy", "cansado", "", "pero", "muy", "feliz", ""],
+     "glosses": ["volver", "llegar a", "casa", "", "yo", "hacer", "(acción ya hecha)", "dos", "(clasificador)", "hora", "", "muy", "cansado", "", "pero", "muy", "feliz", ""],
      "es": "De vuelta en casa cociné dos horas. Me cansé, pero estaba feliz."
     },
     {
@@ -928,7 +928,7 @@
     {
      "pieces": ["一", "个", "朋友", "笑", "着", "说", "：", "“", "没关系", "，", "我们", "吃", "面包", "吧", "！", "”"],
      "pinyin": ["yí", "gè", "péngyou", "xiào", "zhe", "shuō", "", "", "méi guānxi", "", "wǒmen", "chī", "miànbāo", "ba", "", ""],
-     "glosses": ["un, una", "(palabra de medida)", "amigo, amiga", "reír", "(estado que sigue)", "decir, hablar", "", "", "no importa", "", "nosotros", "comer", "pan", "(propone o suaviza)", "", ""],
+     "glosses": ["un, una", "(clasificador)", "amigo, amiga", "reír", "(estado que sigue)", "decir, hablar", "", "", "no importa", "", "nosotros", "comer", "pan", "(propone o suaviza)", "", ""],
      "es": "Un amigo dijo riéndose: «No importa, ¡comamos pan!»."
     }
    ],
@@ -997,13 +997,13 @@
     {
      "pieces": ["我", "最近", "刚", "搬家", "，", "邻居", "是", "一", "位", "老人", "。"],
      "pinyin": ["wǒ", "zuìjìn", "gāng", "bānjiā", "", "línjū", "shì", "yí", "wèi", "lǎorén", ""],
-     "glosses": ["yo", "hace poco", "recién", "mudarse", "", "vecino, vecina", "ser", "un, una", "(palabra de medida respetuosa para personas)", "persona mayor", ""],
+     "glosses": ["yo", "hace poco", "recién", "mudarse", "", "vecino, vecina", "ser", "un, una", "(clasificador respetuoso para personas)", "persona mayor", ""],
      "es": "Me mudé hace poco, y mi vecina es una señora mayor."
     },
     {
      "pieces": ["她", "养", "了", "一", "只", "猫", "，", "又", "胖", "又", "可爱", "。"],
      "pinyin": ["tā", "yǎng", "le", "yì", "zhī", "māo", "", "yòu", "pàng", "yòu", "kě'ài", ""],
-     "glosses": ["ella", "criar, tener (una mascota)", "(acción ya hecha)", "un, una", "(palabra de medida para animales)", "gato", "", "(又… 又…: y además)", "gordo", "(又… 又…: y además)", "adorable", ""],
+     "glosses": ["ella", "criar, tener (una mascota)", "(acción ya hecha)", "un, una", "(clasificador para animales)", "gato", "", "(又… 又…: y además)", "gordo", "(又… 又…: y además)", "adorable", ""],
      "es": "Tiene un gato gordo y adorable."
     },
     {
@@ -1165,7 +1165,7 @@
     {
      "pieces": ["我", "刚", "到", "中国", "的", "时候", "，", "住", "在", "一", "家", "宾馆", "的", "五", "楼", "。"],
      "pinyin": ["wǒ", "gāng", "dào", "Zhōngguó", "de", "shíhou", "", "zhù", "zài", "yì", "jiā", "bīnguǎn", "de", "wǔ", "lóu", ""],
-     "glosses": ["yo", "recién", "llegar a", "China", "de", "momento", "", "vivir, alojarse", "en", "un, una", "(palabra de medida para locales)", "hotel", "de", "cinco", "piso", ""],
+     "glosses": ["yo", "recién", "llegar a", "China", "de", "momento", "", "vivir, alojarse", "en", "un, una", "(clasificador para locales)", "hotel", "de", "cinco", "piso", ""],
      "es": "Recién llegado a China, me quedé en el quinto piso de un hotel."
     },
     {
@@ -1189,7 +1189,7 @@
     {
      "pieces": ["他", "笑", "着", "说", "：", "“", "很多", "人", "不", "喜欢", "‘", "四", "’", "，", "因为", "它", "听", "起来", "像", "一", "个", "不好", "的", "字", "。", "”"],
      "pinyin": ["tā", "xiào", "zhe", "shuō", "", "", "hěnduō", "rén", "bù", "xǐhuan", "", "sì", "", "", "yīnwèi", "tā", "tīng", "qǐlái", "xiàng", "yí", "gè", "bùhǎo", "de", "zì", "", ""],
-     "glosses": ["él", "reír", "(estado que sigue)", "decir, hablar", "", "", "muchos", "persona", "no", "gustar", "", "cuatro", "", "", "porque", "él (animal o cosa)", "escuchar", "(听起来: suena)", "parecerse a", "un, una", "(palabra de medida)", "malo", "de", "palabra, carácter", "", ""],
+     "glosses": ["él", "reír", "(estado que sigue)", "decir, hablar", "", "", "muchos", "persona", "no", "gustar", "", "cuatro", "", "", "porque", "él (animal o cosa)", "escuchar", "(听起来: suena)", "parecerse a", "un, una", "(clasificador)", "malo", "de", "palabra, carácter", "", ""],
      "es": "Me dijo riéndose: «A mucha gente no le gusta el “cuatro”, porque suena como una palabra mala»."
     },
     {
@@ -1259,7 +1259,7 @@
       {
        "pieces": ["这", "个", "楼", "只有", "三", "层"],
        "pinyin": ["zhè", "gè", "lóu", "zhǐyǒu", "sān", "céng"],
-       "glosses": ["este, esta", "(palabra de medida)", "edificio", "solo haber", "tres", "(palabra de medida para pisos)"],
+       "glosses": ["este, esta", "(clasificador)", "edificio", "solo haber", "tres", "(clasificador para pisos)"],
        "es": "El edificio solo tiene tres pisos"
       }
      ],
@@ -1276,26 +1276,26 @@
      "question": {
       "pieces": ["“", "我", "”", "其实", "住", "在", "第几", "层", "？"],
       "pinyin": ["", "wǒ", "", "qíshí", "zhù", "zài", "dìjǐ", "céng", ""],
-      "glosses": ["", "yo (quien cuenta)", "", "en realidad", "vivir, alojarse", "en", "qué número (en un orden)", "(palabra de medida para pisos)", ""],
+      "glosses": ["", "yo (quien cuenta)", "", "en realidad", "vivir, alojarse", "en", "qué número (en un orden)", "(clasificador para pisos)", ""],
       "es": "¿En qué piso se quedaba en realidad?"
      },
      "options": [
       {
        "pieces": ["第三", "层"],
        "pinyin": ["dìsān", "céng"],
-       "glosses": ["tercero", "(palabra de medida para pisos)"],
+       "glosses": ["tercero", "(clasificador para pisos)"],
        "es": "En el tercero"
       },
       {
        "pieces": ["第四", "层"],
        "pinyin": ["dìsì", "céng"],
-       "glosses": ["cuarto", "(palabra de medida para pisos)"],
+       "glosses": ["cuarto", "(clasificador para pisos)"],
        "es": "En el cuarto"
       },
       {
        "pieces": ["第五", "层"],
        "pinyin": ["dìwǔ", "céng"],
-       "glosses": ["quinto", "(palabra de medida para pisos)"],
+       "glosses": ["quinto", "(clasificador para pisos)"],
        "es": "En el quinto"
       }
      ],
@@ -1321,7 +1321,7 @@
     {
      "pieces": ["上", "个", "月", "，", "有", "一", "天", "下班", "的", "时候", "，", "突然", "下", "大", "雨", "了", "。"],
      "pinyin": ["shàng", "gè", "yuè", "", "yǒu", "yì", "tiān", "xiàbān", "de", "shíhou", "", "tūrán", "xià", "dà", "yǔ", "le", ""],
-     "glosses": ["pasado, anterior", "(palabra de medida)", "mes", "", "(有一天: un día)", "un, una", "día", "salir del trabajo", "de", "momento", "", "de repente", "caer (lluvia)", "grande", "lluvia", "(acción ya hecha)", ""],
+     "glosses": ["pasado, anterior", "(clasificador)", "mes", "", "(有一天: un día)", "un, una", "día", "salir del trabajo", "de", "momento", "", "de repente", "caer (lluvia)", "grande", "lluvia", "(acción ya hecha)", ""],
      "es": "Un día del mes pasado, a la salida del trabajo, de repente se puso a llover fuerte."
     },
     {
@@ -1333,19 +1333,19 @@
     {
      "pieces": ["一", "位", "阿姨", "走", "过来", "，", "把", "伞", "给", "了", "我", "，", "说", "：", "“", "你", "用", "吧", "，", "我", "家", "就", "在", "附近", "。", "”"],
      "pinyin": ["yí", "wèi", "āyí", "zǒu", "guòlái", "", "bǎ", "sǎn", "gěi", "le", "wǒ", "", "shuō", "", "", "nǐ", "yòng", "ba", "", "wǒ", "jiā", "jiù", "zài", "fùjìn", "", ""],
-     "glosses": ["un, una", "(palabra de medida respetuosa para personas)", "señora, tía", "caminar, ir por", "venir hacia aquí", "", "(pone delante lo que se da)", "paraguas", "dar, a", "(acción ya hecha)", "yo", "", "decir, hablar", "", "", "tú", "usar", "(propone o suaviza)", "", "yo", "casa", "justo", "en", "cerca, alrededores", "", ""],
+     "glosses": ["un, una", "(clasificador respetuoso para personas)", "señora, tía", "caminar, ir por", "venir hacia aquí", "", "(pone delante lo que se da)", "paraguas", "dar, a", "(acción ya hecha)", "yo", "", "decir, hablar", "", "", "tú", "usar", "(propone o suaviza)", "", "yo", "casa", "justo", "en", "cerca, alrededores", "", ""],
      "es": "Una señora se acercó, me dio su paraguas y me dijo: «Úsalo tú, mi casa está aquí cerca»."
     },
     {
      "pieces": ["从", "那", "天", "开始", "，", "我", "每天", "都", "带", "着", "这", "把", "伞", "，", "希望", "能", "还", "给", "她", "。"],
      "pinyin": ["cóng", "nà", "tiān", "kāishǐ", "", "wǒ", "měitiān", "dōu", "dài", "zhe", "zhè", "bǎ", "sǎn", "", "xīwàng", "néng", "huán", "gěi", "tā", ""],
-     "glosses": ["desde", "ese, esa", "día", "empezar", "", "yo", "todos los días", "todos", "llevar consigo", "(estado que sigue)", "este, esta", "(palabra de medida para paraguas)", "paraguas", "", "desear, esperar", "poder", "devolver", "dar, a", "ella", ""],
+     "glosses": ["desde", "ese, esa", "día", "empezar", "", "yo", "todos los días", "todos", "llevar consigo", "(estado que sigue)", "este, esta", "(clasificador para paraguas)", "paraguas", "", "desear, esperar", "poder", "devolver", "dar, a", "ella", ""],
      "es": "Desde ese día llevo el paraguas a diario, con la esperanza de devolvérselo."
     },
     {
      "pieces": ["昨天", "又", "下雨", "了", "，", "我", "在", "地铁", "站", "遇到", "了", "那", "位", "阿姨", "。"],
      "pinyin": ["zuótiān", "yòu", "xià yǔ", "le", "", "wǒ", "zài", "dìtiě", "zhàn", "yùdào", "le", "nà", "wèi", "āyí", ""],
-     "glosses": ["ayer", "otra vez", "llover", "(acción ya hecha)", "", "yo", "en", "metro", "estación", "encontrarse con", "(acción ya hecha)", "ese, esa", "(palabra de medida respetuosa para personas)", "señora, tía", ""],
+     "glosses": ["ayer", "otra vez", "llover", "(acción ya hecha)", "", "yo", "en", "metro", "estación", "encontrarse con", "(acción ya hecha)", "ese, esa", "(clasificador respetuoso para personas)", "señora, tía", ""],
      "es": "Ayer llovió otra vez, y en la estación de metro me encontré con esa señora."
     },
     {
@@ -1499,13 +1499,13 @@
     {
      "pieces": ["我", "准备", "了", "礼物", "：", "四", "个", "大", "苹果", "。"],
      "pinyin": ["wǒ", "zhǔnbèi", "le", "lǐwù", "", "sì", "gè", "dà", "píngguǒ", ""],
-     "glosses": ["yo", "preparar", "(acción ya hecha)", "regalo", "", "cuatro", "(palabra de medida)", "grande", "manzana", ""],
+     "glosses": ["yo", "preparar", "(acción ya hecha)", "regalo", "", "cuatro", "(clasificador)", "grande", "manzana", ""],
      "es": "Preparé un regalo: cuatro manzanas grandes."
     },
     {
      "pieces": ["小雨", "看", "了", "以后", "，", "又", "放", "了", "两", "个", "，", "说", "：", "“", "六", "个", "更", "好", "！", "”"],
      "pinyin": ["Xiǎoyǔ", "kàn", "le", "yǐhòu", "", "yòu", "fàng", "le", "liǎng", "gè", "", "shuō", "", "", "liù", "gè", "gèng", "hǎo", "", ""],
-     "glosses": ["Xiaoyu (nombre)", "mirar, ver", "(acción ya hecha)", "después", "", "otra vez", "poner", "(acción ya hecha)", "dos", "(palabra de medida)", "", "decir, hablar", "", "", "seis", "(palabra de medida)", "más, aún más", "bueno", "", ""],
+     "glosses": ["Xiaoyu (nombre)", "mirar, ver", "(acción ya hecha)", "después", "", "otra vez", "poner", "(acción ya hecha)", "dos", "(clasificador)", "", "decir, hablar", "", "", "seis", "(clasificador)", "más, aún más", "bueno", "", ""],
      "es": "Xiaoyu las vio, puso dos más y dijo: «¡Mejor seis!»."
     },
     {
@@ -1517,7 +1517,7 @@
     {
      "pieces": ["她", "的", "家人", "特别", "热情", "，", "晚饭", "有", "饺子", "、", "鸡", "，", "还有", "一", "条", "大", "鱼", "。"],
      "pinyin": ["tā", "de", "jiārén", "tèbié", "rèqíng", "", "wǎnfàn", "yǒu", "jiǎozi", "", "jī", "", "háiyǒu", "yì", "tiáo", "dà", "yú", ""],
-     "glosses": ["ella", "de", "familia", "muy, especialmente", "cariñoso, acogedor", "", "cena", "haber, tener", "jiaozi", "", "pollo", "", "y además", "un, una", "(palabra de medida para cosas largas, como un pez)", "grande", "pescado", ""],
+     "glosses": ["ella", "de", "familia", "muy, especialmente", "cariñoso, acogedor", "", "cena", "haber, tener", "jiaozi", "", "pollo", "", "y además", "un, una", "(clasificador para cosas largas, como un pez)", "grande", "pescado", ""],
      "es": "Su familia fue muy cariñosa. En la cena había jiaozi, pollo y también un pescado grande."
     },
     {
@@ -1544,7 +1544,7 @@
      "question": {
       "pieces": ["小雨", "为什么", "又", "放", "了", "两", "个", "苹果", "？"],
       "pinyin": ["Xiǎoyǔ", "wèi shénme", "yòu", "fàng", "le", "liǎng", "gè", "píngguǒ", ""],
-      "glosses": ["Xiaoyu (nombre)", "por qué", "otra vez", "poner", "(acción ya hecha)", "dos", "(palabra de medida)", "manzana", ""],
+      "glosses": ["Xiaoyu (nombre)", "por qué", "otra vez", "poner", "(acción ya hecha)", "dos", "(clasificador)", "manzana", ""],
       "es": "¿Por qué Xiaoyu puso dos manzanas más?"
      },
      "options": [
@@ -1557,7 +1557,7 @@
       {
        "pieces": ["她", "觉得", "六", "个", "比", "四", "个", "好"],
        "pinyin": ["tā", "juéde", "liù", "gè", "bǐ", "sì", "gè", "hǎo"],
-       "glosses": ["ella", "parecer, sentir", "seis", "(palabra de medida)", "más que (comparación)", "cuatro", "(palabra de medida)", "bueno"],
+       "glosses": ["ella", "parecer, sentir", "seis", "(clasificador)", "más que (comparación)", "cuatro", "(clasificador)", "bueno"],
        "es": "Le parece que seis es mejor que cuatro"
       },
       {
@@ -1673,7 +1673,7 @@
     {
      "pieces": ["城市", "里", "的", "每", "条", "路", "，", "他", "都", "认识", "。"],
      "pinyin": ["chéngshì", "li", "de", "měi", "tiáo", "lù", "", "tā", "dōu", "rènshi", ""],
-     "glosses": ["ciudad", "dentro de", "de", "cada", "(palabra de medida para cosas largas, como calles)", "calle, camino", "", "él", "todos", "conocer", ""],
+     "glosses": ["ciudad", "dentro de", "de", "cada", "(clasificador para cosas largas, como calles)", "calle, camino", "", "él", "todos", "conocer", ""],
      "es": "Conoce todas las calles de la ciudad."
     },
     {
@@ -1685,7 +1685,7 @@
     {
      "pieces": ["上", "个", "月", "，", "一", "个", "年轻", "人", "上", "车", "以后", "，", "一直", "不", "说话", "。"],
      "pinyin": ["shàng", "gè", "yuè", "", "yí", "gè", "niánqīng", "rén", "shàng", "chē", "yǐhòu", "", "yìzhí", "bù", "shuōhuà", ""],
-     "glosses": ["pasado, anterior", "(palabra de medida)", "mes", "", "un, una", "(palabra de medida)", "joven", "persona", "subir a", "vehículo", "después", "", "todo el tiempo, sin parar", "no", "hablar", ""],
+     "glosses": ["pasado, anterior", "(clasificador)", "mes", "", "un, una", "(clasificador)", "joven", "persona", "subir a", "vehículo", "después", "", "todo el tiempo, sin parar", "no", "hablar", ""],
      "es": "El mes pasado, un joven subió al taxi y no decía nada."
     },
     {

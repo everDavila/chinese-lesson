@@ -15,7 +15,7 @@ export const HSK2 = new Set(readJson(join(root, "contenido/hsk3-level2.json")).w
 export const HSK3 = new Set(readJson(join(root, "contenido/hsk3-level3.json")).words.map((w) => w.hanzi));
 export const LEVEL_WORDS = { 1: HSK1, 2: HSK2, 3: HSK3 };
 const NUMERALS = /^[一二三四五六七八九十百千零两]+$/;
-// Fuera de la lista pero de HSK 1 en la práctica: 杯 como palabra de medida (la lista trae 杯子)
+// Fuera de la lista pero de HSK 1 en la práctica: 杯 como clasificador (la lista trae 杯子)
 // y 没 suelto (la lista trae 没有, 没事, 没关系; 没 + verbo es punto de HSK 1).
 const EXTRA = new Set(["杯", "没"]);
 const HAN = /^\p{Script=Han}+$/u;
