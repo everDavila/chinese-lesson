@@ -220,7 +220,7 @@
     {
      "pieces": ["六", "点", "，", "不", "下雨", "了", "，", "我们", "还", "坐", "在", "那里", "说话", "。"],
      "pinyin": ["liù", "diǎn", "", "bú", "xià yǔ", "le", "", "wǒmen", "hái", "zuò", "zài", "nàlǐ", "shuōhuà", ""],
-     "glosses": ["seis", "en punto, hora", "", "no", "llover", "(不…了: ya no)", "", "nosotros", "todavía", "sentarse", "en", "ahí", "hablar", ""],
+     "glosses": ["seis", "en punto, hora", "", "no", "llover", "(不…了: ya no)", "", "nosotros", "todavía", "estar sentado", "en", "ahí", "hablar", ""],
      "es": "A las seis ya no llovía, y nosotros seguíamos ahí sentados, conversando."
     }
    ],
@@ -579,7 +579,7 @@
     {
      "pieces": ["我", "第一", "次", "来", "北京", "，", "要", "坐", "公交车", "去", "火车", "站", "。"],
      "pinyin": ["wǒ", "dìyī", "cì", "lái", "Běijīng", "", "yào", "zuò", "gōngjiāochē", "qù", "huǒchē", "zhàn", ""],
-     "glosses": ["yo", "primero", "vez", "venir, llegar", "Beijing", "", "querer, tener que", "sentarse", "autobús", "ir", "tren", "estación", ""],
+     "glosses": ["yo", "primero", "vez", "venir, llegar", "Beijing", "", "querer, tener que", "ir en, tomar (un transporte)", "autobús", "ir", "tren", "estación", ""],
      "es": "Era mi primera vez en Beijing y tenía que ir en autobús a la estación de tren."
     },
     {
@@ -603,7 +603,7 @@
     {
      "pieces": ["他", "说", "：", "“", "是", "啊", "，", "但是", "我", "坐", "错", "车", "了", "！", "”"],
      "pinyin": ["tā", "shuō", "", "", "shì", "a", "", "dànshì", "wǒ", "zuò", "cuò", "chē", "le", "", ""],
-     "glosses": ["él", "decir, hablar", "", "", "ser", "(da énfasis)", "", "pero", "yo", "sentarse", "mal, equivocado", "vehículo", "(acción ya hecha)", "", ""],
+     "glosses": ["él", "decir, hablar", "", "", "ser", "(da énfasis)", "", "pero", "yo", "ir en, tomar (un transporte)", "mal, equivocado", "vehículo", "(acción ya hecha)", "", ""],
      "es": "Me dijo: «Sí, ¡pero me equivoqué de autobús!»."
     }
    ],
@@ -676,7 +676,7 @@
     {
      "pieces": ["今天", "是", "爷爷", "的", "生日", "，", "他", "七十", "岁", "了", "。"],
      "pinyin": ["jīntiān", "shì", "yéye", "de", "shēngrì", "", "tā", "qīshí", "suì", "le", ""],
-     "glosses": ["hoy", "ser", "abuelo", "de", "cumpleaños", "", "él", "setenta", "años (de edad)", "(acción ya hecha)", ""],
+     "glosses": ["hoy", "ser", "abuelo", "de", "cumpleaños", "", "él", "setenta", "años (de edad)", "(cambio: ya)", ""],
      "es": "Hoy es el cumpleaños de mi abuelo: cumple setenta años."
     },
     {
@@ -688,7 +688,7 @@
     {
      "pieces": ["奶奶", "准备", "了", "很多", "菜", "，", "还", "做", "了", "面条儿", "。"],
      "pinyin": ["nǎinai", "zhǔnbèi", "le", "hěnduō", "cài", "", "hái", "zuò", "le", "miàntiáor", ""],
-     "glosses": ["abuela", "preparar", "(acción ya hecha)", "muchos", "plato, comida", "", "todavía", "hacer", "(acción ya hecha)", "fideos", ""],
+     "glosses": ["abuela", "preparar", "(acción ya hecha)", "muchos", "plato, comida", "", "además, también", "hacer", "(acción ya hecha)", "fideos", ""],
      "es": "Mi abuela preparó muchos platos y también hizo fideos."
     },
     {
@@ -892,7 +892,7 @@
     {
      "pieces": ["我", "上网", "学", "做", "鱼", "，", "看", "了", "五", "次", "，", "觉得", "自己", "会", "了", "。"],
      "pinyin": ["wǒ", "shàngwǎng", "xué", "zuò", "yú", "", "kàn", "le", "wǔ", "cì", "", "juéde", "zìjǐ", "huì", "le", ""],
-     "glosses": ["yo", "entrar a internet", "aprender", "preparar", "pescado", "", "mirar, ver", "(acción ya hecha)", "cinco", "vez", "", "parecer, sentir", "uno mismo", "saber (hacer algo)", "(acción ya hecha)", ""],
+     "glosses": ["yo", "entrar a internet", "aprender", "preparar", "pescado", "", "mirar, ver", "(acción ya hecha)", "cinco", "vez", "", "parecer, sentir", "uno mismo", "saber (hacer algo)", "(cambio: ahora ya)", ""],
      "es": "Aprendí por internet a preparar pescado: lo vi cinco veces y sentí que ya sabía."
     },
     {
@@ -1039,8 +1039,8 @@
     {
      "pieces": ["这时", "我", "才", "明白", "：", "它", "没有", "生病", "，", "只是", "不", "习惯", "太", "安静", "的", "房子", "。"],
      "pinyin": ["zhèshí", "wǒ", "cái", "míngbai", "", "tā", "méiyǒu", "shēngbìng", "", "zhǐshì", "bù", "xíguàn", "tài", "ānjìng", "de", "fángzi", ""],
-     "glosses": ["en ese momento", "yo", "recién entonces", "entender", "", "él (animal o cosa)", "no", "estar enfermo", "", "solo, simplemente", "no", "estar acostumbrado a", "demasiado", "tranquilo, silencioso", "que (une con lo que sigue)", "casa", ""],
-     "es": "Recién ahí entendí: no estaba enfermo, solo no estaba acostumbrado a una casa tan silenciosa."
+     "glosses": ["en ese momento", "yo", "solo entonces", "entender", "", "él (animal o cosa)", "no", "estar enfermo", "", "solo, simplemente", "no", "estar acostumbrado a", "demasiado", "tranquilo, silencioso", "que (une con lo que sigue)", "casa", ""],
+     "es": "Solo entonces entendí: no estaba enfermo, solo no estaba acostumbrado a una casa tan silenciosa."
     }
    ],
    "questions": [
@@ -1183,7 +1183,7 @@
     {
      "pieces": ["我", "问", "经理", "：", "“", "四", "楼", "在", "哪儿", "？", "”"],
      "pinyin": ["wǒ", "wèn", "jīnglǐ", "", "", "sì", "lóu", "zài", "nǎr", "", ""],
-     "glosses": ["yo", "preguntar", "gerente", "", "", "cuatro", "piso", "en", "dónde", "", ""],
+     "glosses": ["yo", "preguntar", "gerente", "", "", "cuatro", "piso", "estar en", "dónde", "", ""],
      "es": "Le pregunté al gerente: «¿Dónde está el cuarto piso?»."
     },
     {
@@ -1195,7 +1195,7 @@
     {
      "pieces": ["我", "终于", "明白", "了", "：", "我", "住", "的", "五", "楼", "，", "其实", "就", "是", "四", "楼", "！"],
      "pinyin": ["wǒ", "zhōngyú", "míngbai", "le", "", "wǒ", "zhù", "de", "wǔ", "lóu", "", "qíshí", "jiù", "shì", "sì", "lóu", ""],
-     "glosses": ["yo", "por fin", "entender", "(acción ya hecha)", "", "yo", "vivir, alojarse", "de", "cinco", "piso", "", "en realidad", "entonces, ya", "ser", "cuatro", "piso", ""],
+     "glosses": ["yo", "por fin", "entender", "(acción ya hecha)", "", "yo", "vivir, alojarse", "de", "cinco", "piso", "", "en realidad", "justamente", "ser", "cuatro", "piso", ""],
      "es": "Por fin entendí: ¡el quinto piso donde me quedaba era en realidad el cuarto!"
     }
    ],
@@ -1327,7 +1327,7 @@
     {
      "pieces": ["我", "没", "带", "伞", "，", "只能", "站", "在", "公司", "门口", "等", "。"],
      "pinyin": ["wǒ", "méi", "dài", "sǎn", "", "zhǐ néng", "zhàn", "zài", "gōngsī", "ménkǒu", "děng", ""],
-     "glosses": ["yo", "no (en el pasado)", "llevar consigo", "paraguas", "", "no quedar otra que", "ponerse de pie", "en", "empresa", "puerta, entrada", "esperar", ""],
+     "glosses": ["yo", "no (en el pasado)", "llevar consigo", "paraguas", "", "no quedar otra que", "estar de pie", "en", "empresa", "puerta, entrada", "esperar", ""],
      "es": "No llevaba paraguas, así que tuve que esperar en la puerta de la empresa."
     },
     {
@@ -1340,7 +1340,7 @@
      "pieces": ["从", "那", "天", "开始", "，", "我", "每天", "都", "带", "着", "这", "把", "伞", "，", "希望", "能", "还", "给", "她", "。"],
      "pinyin": ["cóng", "nà", "tiān", "kāishǐ", "", "wǒ", "měitiān", "dōu", "dài", "zhe", "zhè", "bǎ", "sǎn", "", "xīwàng", "néng", "huán", "gěi", "tā", ""],
      "glosses": ["desde", "ese, esa", "día", "empezar", "", "yo", "todos los días", "todos", "llevar consigo", "(estado que sigue)", "este, esta", "(clasificador para paraguas)", "paraguas", "", "desear, esperar", "poder", "devolver", "dar, a", "ella", ""],
-     "es": "Desde ese día llevo el paraguas a diario, con la esperanza de devolvérselo."
+     "es": "Desde ese día llevé el paraguas a diario, con la esperanza de devolvérselo."
     },
     {
      "pieces": ["昨天", "又", "下雨", "了", "，", "我", "在", "地铁", "站", "遇到", "了", "那", "位", "阿姨", "。"],
@@ -1373,14 +1373,14 @@
       "pieces": ["“", "我", "”", "为什么", "每天", "都", "带", "着", "伞", "？"],
       "pinyin": ["", "wǒ", "", "wèi shénme", "měitiān", "dōu", "dài", "zhe", "sǎn", ""],
       "glosses": ["", "yo (quien cuenta)", "", "por qué", "todos los días", "todos", "llevar consigo", "(estado que sigue)", "paraguas", ""],
-      "es": "¿Por qué lleva el paraguas todos los días?"
+      "es": "¿Por qué llevaba el paraguas todos los días?"
      },
      "options": [
       {
        "pieces": ["想", "还", "给", "阿姨"],
        "pinyin": ["xiǎng", "huán", "gěi", "āyí"],
        "glosses": ["querer", "devolver", "dar, a", "señora, tía"],
-       "es": "Quiere devolvérselo a la señora"
+       "es": "Quería devolvérselo a la señora"
       },
       {
        "pieces": ["每天", "都", "下雨"],
@@ -1505,13 +1505,13 @@
     {
      "pieces": ["小雨", "看", "了", "以后", "，", "又", "放", "了", "两", "个", "，", "说", "：", "“", "六", "个", "更", "好", "！", "”"],
      "pinyin": ["Xiǎoyǔ", "kàn", "le", "yǐhòu", "", "yòu", "fàng", "le", "liǎng", "gè", "", "shuō", "", "", "liù", "gè", "gèng", "hǎo", "", ""],
-     "glosses": ["Xiaoyu (nombre)", "mirar, ver", "(acción ya hecha)", "después", "", "otra vez", "poner", "(acción ya hecha)", "dos", "(clasificador)", "", "decir, hablar", "", "", "seis", "(clasificador)", "más, aún más", "bueno", "", ""],
+     "glosses": ["Xiaoyu (nombre)", "mirar, ver", "(acción ya hecha)", "después", "", "además, más", "poner", "(acción ya hecha)", "dos", "(clasificador)", "", "decir, hablar", "", "", "seis", "(clasificador)", "más, aún más", "bueno", "", ""],
      "es": "Xiaoyu las vio, puso dos más y dijo: «¡Mejor seis!»."
     },
     {
      "pieces": ["路上", "，", "她", "告诉", "我", "：", "“", "过年", "的", "时候", "，", "别", "说", "生病", "、", "没", "钱", "这样", "的", "事", "。", "”"],
      "pinyin": ["lùshang", "", "tā", "gàosu", "wǒ", "", "", "guònián", "de", "shíhou", "", "bié", "shuō", "shēngbìng", "", "méi", "qián", "zhèyàng", "de", "shì", "", ""],
-     "glosses": ["en el camino", "", "ella", "decir, contar", "yo", "", "", "celebrar el Año Nuevo", "de", "momento", "", "no (hagas algo)", "decir, hablar", "enfermarse", "", "no (en el pasado)", "dinero", "así, como estos", "de", "asunto", "", ""],
+     "glosses": ["en el camino", "", "ella", "decir, contar", "yo", "", "", "celebrar el Año Nuevo", "de", "momento", "", "no (hagas algo)", "decir, hablar", "enfermarse", "", "no tener", "dinero", "así, como estos", "de", "asunto", "", ""],
      "es": "En el camino me dijo: «En Año Nuevo no hables de cosas como enfermarse o no tener dinero»."
     },
     {
@@ -1544,7 +1544,7 @@
      "question": {
       "pieces": ["小雨", "为什么", "又", "放", "了", "两", "个", "苹果", "？"],
       "pinyin": ["Xiǎoyǔ", "wèi shénme", "yòu", "fàng", "le", "liǎng", "gè", "píngguǒ", ""],
-      "glosses": ["Xiaoyu (nombre)", "por qué", "otra vez", "poner", "(acción ya hecha)", "dos", "(clasificador)", "manzana", ""],
+      "glosses": ["Xiaoyu (nombre)", "por qué", "además, más", "poner", "(acción ya hecha)", "dos", "(clasificador)", "manzana", ""],
       "es": "¿Por qué Xiaoyu puso dos manzanas más?"
      },
      "options": [
@@ -1563,8 +1563,8 @@
       {
        "pieces": ["苹果", "太", "小", "了"],
        "pinyin": ["píngguǒ", "tài", "xiǎo", "le"],
-       "glosses": ["manzana", "demasiado", "pequeño", "(acción ya hecha)"],
-       "es": "Las manzanas son muy pequeñas"
+       "glosses": ["manzana", "demasiado", "pequeño", "(con 太: «demasiado»)"],
+       "es": "Las manzanas son demasiado pequeñas"
       }
      ],
      "answer": 1,
@@ -1587,7 +1587,7 @@
       {
        "pieces": ["没", "钱", "的", "事"],
        "pinyin": ["méi", "qián", "de", "shì"],
-       "glosses": ["no (en el pasado)", "dinero", "de", "asunto"],
+       "glosses": ["no tener", "dinero", "de", "asunto"],
        "es": "De no tener dinero"
       },
       {
@@ -1629,7 +1629,7 @@
       {
        "pieces": ["鱼", "不", "新鲜", "了"],
        "pinyin": ["yú", "bù", "xīnxiān", "le"],
-       "glosses": ["pescado", "no", "fresco", "(acción ya hecha)"],
+       "glosses": ["pescado", "no", "fresco", "(不…了: ya no)"],
        "es": "El pescado ya no está fresco"
       },
       {
@@ -1661,13 +1661,13 @@
     {
      "pieces": ["我", "叔叔", "是", "出租车", "司机", "，", "已经", "开", "了", "二十", "年", "车", "了", "。"],
      "pinyin": ["wǒ", "shūshu", "shì", "chūzūchē", "sījī", "", "yǐjīng", "kāi", "le", "èrshí", "nián", "chē", "le", ""],
-     "glosses": ["yo", "tío, señor", "ser", "taxi", "conductor", "", "ya", "manejar", "(acción ya hecha)", "veinte", "año", "vehículo", "(acción ya hecha)", ""],
+     "glosses": ["yo", "tío, señor", "ser", "taxi", "conductor", "", "ya", "manejar", "(acción ya hecha)", "veinte", "año", "vehículo", "(sigue hasta ahora)", ""],
      "es": "Mi tío es taxista y ya lleva veinte años manejando."
     },
     {
      "pieces": ["他", "每天", "早上", "五", "点", "起床", "，", "天黑", "了", "才", "回", "家", "。"],
      "pinyin": ["tā", "měitiān", "zǎoshang", "wǔ", "diǎn", "qǐchuáng", "", "tiānhēi", "le", "cái", "huí", "jiā", ""],
-     "glosses": ["él", "todos los días", "la mañana", "cinco", "en punto, hora", "levantarse", "", "oscurecer", "(acción ya hecha)", "recién, no antes", "volver", "casa", ""],
+     "glosses": ["él", "todos los días", "la mañana", "cinco", "en punto, hora", "levantarse", "", "oscurecer", "(acción ya hecha)", "no antes, solo entonces", "volver", "casa", ""],
      "es": "Se levanta todos los días a las cinco y no vuelve a casa hasta que oscurece."
     },
     {
@@ -1679,7 +1679,7 @@
     {
      "pieces": ["他", "最", "喜欢", "跟", "客人", "聊天儿", "，", "常常", "一", "看", "就", "知道", "他们", "要", "去", "哪儿", "。"],
      "pinyin": ["tā", "zuì", "xǐhuan", "gēn", "kèrén", "liáotiānr", "", "chángcháng", "yí", "kàn", "jiù", "zhīdào", "tāmen", "yào", "qù", "nǎr", ""],
-     "glosses": ["él", "lo que más", "gustar", "con", "cliente, pasajero", "conversar", "", "a menudo", "un, una", "mirar, ver", "(一…就…: apenas… ya…)", "saber", "ellos", "querer, tener que", "ir", "dónde", ""],
+     "glosses": ["él", "lo que más", "gustar", "con", "cliente, pasajero", "conversar", "", "a menudo", "(一…就…: apenas…)", "mirar, ver", "(一…就…: apenas… ya…)", "saber", "ellos", "querer, tener que", "ir", "dónde", ""],
      "es": "Lo que más le gusta es conversar con los pasajeros, y muchas veces le basta verlos para saber adónde van."
     },
     {
@@ -1718,7 +1718,7 @@
      "question": {
       "pieces": ["叔叔", "工作", "的", "时候", "，", "最", "喜欢", "做", "什么", "？"],
       "pinyin": ["shūshu", "gōngzuò", "de", "shíhou", "", "zuì", "xǐhuan", "zuò", "shénme", ""],
-      "glosses": ["tío, señor", "trabajo", "de", "momento", "", "lo que más", "gustar", "hacer", "qué", ""],
+      "glosses": ["tío, señor", "trabajar", "de", "momento", "", "lo que más", "gustar", "hacer", "qué", ""],
       "es": "¿Qué es lo que más le gusta hacer al tío en el trabajo?"
      },
      "options": [
@@ -1767,7 +1767,7 @@
       {
        "pieces": ["他", "一直", "在", "哭"],
        "pinyin": ["tā", "yìzhí", "zài", "kū"],
-       "glosses": ["él", "todo el tiempo, sin parar", "en", "llorar"],
+       "glosses": ["él", "todo el tiempo, sin parar", "(acción en curso)", "llorar"],
        "es": "No para de llorar"
       },
       {
