@@ -3197,6 +3197,33 @@ Capturas: antes `bitacora-capturas/2026-12-27/01…06-gramatica-ia-{estructura,s
 - **Sin probar en producción:** corregir una frase con una cuenta real.
 - Capturas: no aplica.
 
+## 2026-12-27 — Doce textos más en `/lab/lee-un-texto` (rama `lecturas-textos`)
+
+- **Qué hay.** Cinco textos por nivel: relatos, chistes, cultura y perfiles, con tres preguntas cada uno. Los tres de antes no cambiaron. Sale de `lecturas-entrada`; se quitan «Por escribir» y `contenido/lecturas/plan.json`, que ya no hacen falta.
+- **Cómo se escribieron.** Solo palabras del nivel o menores. El pinyin sale de las listas HSK 3.0, con el cambio de tono de 一 y 不, no escrito a mano. `lecturas-validar.mjs` acepta 18 piezas más que no están tal cual en la lista: números y compuestos (二十, 第三, 吃不完, 天黑…) y dos nombres propios (小雨, 西班牙语).
+- **Sin decir 死 en el texto:** en «四楼在哪儿？» la palabra no está en HSK 1-3, así que el texto dice «una palabra mala» y la explicación de la pregunta cuenta cuál es.
+- 长 y 过 ya no suenan al tocarlos sueltos: tienen dos lecturas.
+- **Falta:** que la profesora revise el chino, y el audio de Xiaoxiao de 87 oraciones (unos 6 400 caracteres de Azure entre normal y lento). Mientras tanto suena la voz del navegador.
+- **Probado.** Validador, `tsc`, `eslint` de lo tocado, 439 unitarias, `next build` y los dos recorridos. `lecturas-niveles.mjs` abre ahora los 15 textos a 360 px y contesta todas las preguntas. **Sin probar:** celular real, Safari.
+- Capturas: `bitacora-capturas/2026-12-27/lecturas-texto-<id>-360.png` (los 15, con pinyin) y `lecturas-niveles-*.png`, rehechas con las listas completas.
+
+## 2026-12-27 — Segunda hoja para la profesora: los 12 textos de lecturas (rama `hoja-textos`)
+
+- **Qué es.** Una página para el celular con los 12 textos enteros. Se lee cada uno y se toca solo lo que suena raro, con espacio para escribirlo mejor; un botón cierra el texto como revisado. Así «está bien» no se confunde con «no lo vio». En HSK 2 y 3 incluye las preguntas en chino, y en HSK 3 también las opciones.
+- **Cómo.** `contenido/revision/tanda-2.json` elige los textos y trae 15 dudas concretas, cerradas para no inclinar la respuesta. `scripts/hoja-profesora.mjs` usa `scripts/hoja-textos.html` cuando la tanda trae `textos`; la primera hoja sale idéntica a la de antes.
+- **Respuesta.** No envía nada: copia un texto «Revisión 2 · …» con el id de cada texto y de cada oración (L2, P1, P1-B).
+- **Creada como artefacto privado de Ever:** https://claude.ai/artifact/QY2kYEEQXUp3WhbjSyx6yR. Compartirla es decisión suya. Es una copia: si cambian los textos, hay que rehacerla.
+- **Probado.** `tests/scripts/hoja-textos.mjs` a 360, 390 oscuro y 1000 px. **Sin probar:** celular real y abrir el enlace sin cuenta de Claude.
+- Capturas: `bitacora-capturas/2026-12-27/hoja-textos-{inicio,marcada,preguntas,final}-{360,390-oscuro,1000}.png`.
+
+## 2026-12-28 — Integración de `hoja-textos` (trae `lecturas-textos`) a `master` y subida a producción
+
+- Merge `7f81939`, con GO de Ever para unir y subir. Choques solo en `BITACORA.md` y `TRABAJO-EN-CURSO.md`. Sin migración, variables ni dependencias.
+- **Probado sobre lo unido:** `next build`, `tsc`, `eslint` de lo tocado, 460 unitarias, `test:db`, Xiaomo (82 de 82, en desarrollo), validadores de lecturas y diálogos, y los recorridos de lecturas (los 15 textos), «Lee un texto corto», «Responde», «Corta la frase» y la hoja.
+- **Sigue en borrador:** el chino no lo revisó la profesora y las 87 oraciones nuevas suenan con la voz del navegador.
+- **Sin probar:** celular real y Safari.
+- Capturas: las de la rama; las pantallas no cambiaron al unirla.
+
 ## 2026-12-28 — «Corta la frase» pasa a «Reconoce las palabras»
 
 **Origen.** Ever: buen ejercicio, mala ejecución (no se intuía dónde tocar, caracteres muy separados, corrección lejos) y un

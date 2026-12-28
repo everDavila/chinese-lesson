@@ -6,7 +6,6 @@ import { ReadingEntry, ReadingText } from "@/components/lab/reading-lab";
 import type { Reading } from "@/lib/reading";
 import { toCard } from "@/lib/reading-list";
 import data from "../../../../../contenido/lecturas/muestra.json";
-import plan from "../../../../../contenido/lecturas/plan.json";
 
 // Piloto de «Lee un texto corto» (BRIEF-LEE-TEXTOS.md): la lista por niveles y, con ?texto=<id>, un texto.
 // En borrador. Sin sesión ni base; el avance se queda en el navegador.
@@ -17,7 +16,6 @@ export const metadata: Metadata = {
 
 const TEXTS: readonly Reading[] = data.texts;
 const CARDS = TEXTS.map(toCard);
-const PLANNED = plan.texts.map(({ level, title, titleEs }) => ({ level, title, titleEs }));
 
 export default async function Page({ params, searchParams }: PageProps<"/[locale]/lab/lee-un-texto">) {
   const { locale } = await params;
@@ -38,5 +36,5 @@ export default async function Page({ params, searchParams }: PageProps<"/[locale
 async function Content({ searchParams }: { searchParams: PageProps<"/[locale]/lab/lee-un-texto">["searchParams"] }) {
   const { texto } = await searchParams;
   const text = TEXTS.find((t) => t.id === texto);
-  return text ? <ReadingText key={text.id} text={text} cards={CARDS} /> : <ReadingEntry cards={CARDS} planned={PLANNED} />;
+  return text ? <ReadingText key={text.id} text={text} cards={CARDS} /> : <ReadingEntry cards={CARDS} />;
 }

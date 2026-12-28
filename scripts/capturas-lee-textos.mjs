@@ -1,4 +1,4 @@
-// «Lee un texto corto» (/es/lab/lee-un-texto, sin sesión): lee los tres textos, toca palabras, responde acertando y
+// «Lee un texto corto» (/es/lab/lee-un-texto, sin sesión): lee el primer texto de cada nivel, toca palabras, responde acertando y
 // fallando, prende el pinyin, oye oraciones (con la voz pregenerada), comprueba la ayuda contada, la línea resaltada y
 // que nada desborde, y captura cada pantalla.
 // Uso: node scripts/capturas-lee-textos.mjs [puerto] [carpeta-de-salida]
@@ -143,7 +143,7 @@ async function run(level, width, height, scheme) {
     }
     check((await page.locator("main").first().innerText()).includes("Leíste sin ayuda."), `${tag}: al repetir no empieza de cero`);
     await page.getByRole("link", { name: "Leer el siguiente" }).click();
-    await page.getByRole("heading", { name: texts.find((x) => x.level === level + 1).title }).waitFor();
+    await page.getByRole("heading", { name: texts[texts.indexOf(t) + 1].title }).waitFor();
   }
   check(errors.length === 0, `${tag}: ${errors[0]}`);
   console.log(tag, "· audios", mp3.length, "· errores", errors.length);
