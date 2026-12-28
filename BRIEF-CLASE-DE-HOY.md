@@ -6,7 +6,7 @@ y la gramática de HSK 1. Lo nuevo está resumido en «Qué cambió». Prototipo
 
 **Decidido por Ever (2026-12-27):** sin conversación por voz (la practica con nativos o ChatGPT). Evaluar el audio del alumno («Habla») sí sigue en pie.
 
-**Estado:** la pieza 1 (memoria y «Lo que te cuesta») está hecha en la rama `memoria-errores`; el diseño final está en su código y en `BITACORA.md`. La pieza 2, la clase, está programada como piloto en `/lab/clase` (rama `clase-de-hoy`, GO de Ever del 2026-12-27) y **falta que Ever la pruebe**. Donde este brief y el código difieran, manda el código. La etapa D sigue sin GO.
+**Estado:** la pieza 1 (memoria y «Lo que te cuesta») está hecha en la rama `memoria-errores`; el diseño final está en su código y en `BITACORA.md`. La pieza 2, la clase, está programada como piloto en `/lab/clase` (rama `clase-de-hoy`, GO de Ever del 2026-12-27) y está lista para integrar. Donde este brief y el código difieran, manda el código. La etapa D sigue sin GO.
 Análisis del que sale: https://claude.ai/artifact/5RpFkG9VEnr2eAd6cUKSbn
 
 ## Qué cambió (2026-12-27)
