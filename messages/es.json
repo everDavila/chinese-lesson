@@ -920,6 +920,13 @@
           "practicar": "Pasa a Practicar, en Fonética: se juega con cualquier fuente (HSK 1 a 3, temas, frecuencia o radicales) y guarda el avance. Sin la caja «Elegiste / Era»: al responder, tu opción fallada dice lo que de verdad es y la palabra sale en una oración de ejemplo."
         }
       },
+      "resumen-semanal": {
+        "title": "Resumen semanal",
+        "summary": "Qué practicaste en la semana, qué cambió, qué te sigue costando y por dónde empezar la siguiente.",
+        "history": {
+          "start": "Primer piloto: la última semana cerrada y las anteriores, con tu cuenta. Sin cuenta se ve un ejemplo. Lo calcula el código, sin IA, y no guarda nada nuevo."
+        }
+      },
       "escucha-la-frase": {
         "title": "Escucha la frase",
         "summary": "Suena una frase entera y eliges qué significa entre tres. Las otras dos comparten palabras con ella: no basta con pescar una.",

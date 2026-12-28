@@ -920,6 +920,13 @@
           "practicar": "Moves to Practice, under Phonetics: it plays with any source (HSK 1 to 3, topics, frequency or radicals) and saves progress. No “You chose / It was” box: when you answer, your wrong option says what it really is and the word appears in an example sentence."
         }
       },
+      "resumen-semanal": {
+        "title": "Weekly summary",
+        "summary": "What you practised in the week, what changed, what you still find hard and where to start the next one.",
+        "history": {
+          "start": "First pilot: the last finished week and earlier ones, with your account. Without an account you see an example. Computed by code, no AI, and nothing new is stored."
+        }
+      },
       "escucha-la-frase": {
         "title": "Listen to the sentence",
         "summary": "You hear a whole sentence and choose what it means out of three. The other two share words with it, so catching one word is not enough.",

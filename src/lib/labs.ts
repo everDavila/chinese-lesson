@@ -36,6 +36,11 @@ const REGISTRY: Lab[] = [
     history: [{ date: "2026-12-27", id: "start" }],
   },
   {
+    // Qué cambió en la semana, sin IA. Brief en BRIEF-RESUMEN-SEMANAL.md; lógica en src/lib/weekly-summary.ts.
+    slug: "resumen-semanal",
+    history: [{ date: "2026-12-27", id: "start" }],
+  },
+  {
     // Oír lo que te dicen y elegir la respuesta que tiene sentido. Brief en BRIEF-RESPONDE.md; diálogos en contenido/dialogos/.
     slug: "responde",
     history: [{ date: "2026-12-27", id: "start" }, { date: "2026-12-27", id: "voz" }],
