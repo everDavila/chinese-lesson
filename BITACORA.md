@@ -3595,3 +3595,11 @@ Capturas: `bitacora-capturas/2026-12-28/reconoce-*.png` (antes: `2026-12-27/cort
 - **Sin probar:** celular real y lector de pantalla.
 - **Ojo al integrar.** `unslop-practicar` tiene cambios sin confirmar en `choose-game.tsx`, `feedback-panel.tsx` y `practice-shell.tsx`: chocarán si algún día se retoman.
 - Capturas: `bitacora-capturas/2026-12-28/elegir-{antes,despues}-{1-pregunta,2-respondida}-{390-claro,1280-oscuro}.png`.
+
+## 2026-12-28 — Integración de `nivel-en-inicio`, `gramatica-hsk3-seis` y `elegir-cuaderno` a `master` y subida a producción
+
+- Merges `4d6f701`, `1ca34b8` y `36789f2`, en la revisión automática que ordenó Ever. Choques solo en los dos documentos. Sin migración, variables ni dependencias.
+- **Cambia lo que ve el alumno:** «Elegir» en Practicar es ahora una hoja de cuaderno, y Inicio ofrece la prueba de nivel a quien no ha elegido por dónde empezar.
+- **Probado sobre las tres juntas:** `next build`, `tsc`, `eslint`, 537 unitarias, `test:db` (338), validador de gramática, Xiaomo (82; dos se comprueban en desarrollo porque el build local no tiene la analítica de Vercel), visuales (29), «Elegir» (154 respuestas, de 320 a 1600 px), gramática por temas y niveles y, en `hanzi-dev`, nivel y clase en Inicio, prueba de nivel, clase de 15 min y «Mis errores».
+- **Sigue en borrador:** el chino de los 72 ejercicios nuevos. **Sin probar:** celular real, Safari y lector de pantalla.
+- Capturas: las de las ramas; las pantallas no cambiaron al unirlas.
