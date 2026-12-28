@@ -194,134 +194,110 @@ svg { display: block; }
 .top .n { color: var(--muted-foreground); font-variant-numeric: tabular-nums; }
 .top .py { min-height: 44px; padding: 0 12px; border: 1px solid var(--border); border-radius: var(--radius); font-weight: 500; }
 
-/* ---------- El cuaderno ---------- */
+/* ---------- El cuaderno (segunda ronda, 2026-12-28) ----------
+   Las respuestas tienen alto fijo (--row): al corregir no se mueve ninguna. */
+:root { --row: clamp(104px, 17dvh, 140px); --rule: color-mix(in oklab, var(--input) 45%, var(--card)); }
+.main, .sheet, .ask, .opts, .opts li { min-width: 0; }
 .sheet { flex: 1; min-height: 0; display: flex; flex-direction: column; overflow-y: auto; margin-bottom: 80px; }
-.ask { flex: 1 0 auto; min-height: 0; display: flex; flex-direction: column; justify-content: space-between; }
-.q { margin: 0; padding: 12px 16px 14px; font: 500 20px/1.2 var(--display); }
+.ask { flex: 1 0 auto; display: flex; flex-direction: column; justify-content: space-between; overflow: hidden; }
+.q { margin: 0; padding: 10px 20px 14px; font: 500 20px/1.2 var(--display); }
 
-/* Renglón de casillas: la palabra en el centro, las vecinas vacías se salen de la hoja. */
+/* Renglón de casillas: la palabra en el centro y las vecinas vacías siguen fuera de la hoja. */
 .line { flex: 1; display: flex; align-items: center; justify-content: center; overflow: hidden; }
 .row { display: flex; }
-.cell { position: relative; flex: none; width: var(--cell); height: var(--cell); border: 1px solid var(--grid-line); margin-left: -1px; display: grid; place-items: center; font: 400 calc(var(--cell) * .8)/1 var(--hanzi); color: var(--hanzi-ink); transition: width .22s ease-out, height .22s ease-out, font-size .22s ease-out; }
+.cell { position: relative; flex: none; width: var(--cell); height: var(--cell); border: 1px solid var(--grid-line); margin-left: -1px; display: grid; place-items: center; font: 400 calc(var(--cell) * .78)/1 var(--hanzi); color: var(--hanzi-ink); }
 .cell svg { position: absolute; inset: 0; width: 100%; height: 100%; color: var(--grid-line); }
 .cell span { position: relative; }
-.cell.empty { opacity: .55; }
+.cell.empty { opacity: .4; }
 
 /* Significado como pregunta */
-.mean { flex: 1; display: flex; flex-direction: column; justify-content: center; padding: 8px 16px; }
-.mean strong { font: 600 clamp(34px, 12vw, 52px)/1.05 var(--display); letter-spacing: -.01em; text-wrap: balance; }
+.mean { flex: 1; display: flex; flex-direction: column; justify-content: center; padding: 8px 20px; }
+.mean strong { font: 600 40px/1.05 var(--display); letter-spacing: -.01em; text-wrap: balance; }
 .mean em { font: 400 18px/1.35 var(--display); color: var(--muted-foreground); margin-top: 8px; }
 
-/* 田: cuatro casillas, una sola cruz */
-.opts { flex: none; list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; border-block: 1px solid var(--grid-line); background: var(--card); }
+/* 田: cuatro casillas, una sola cruz. La línea es suave; lo tocable lo dice el círculo. */
+.opts { flex: none; height: calc(var(--row) * 2); list-style: none; margin: 0; padding: 0; display: grid; grid-template: repeat(2, minmax(0, 1fr)) / repeat(2, minmax(0, 1fr)); border-block: 1px solid var(--rule); background: var(--card); }
 .opts li { display: flex; }
-.opts li:nth-child(even) { border-left: 1px solid var(--grid-line); }
-.opts li:nth-child(n+3) { border-top: 1px solid var(--grid-line); }
-.opt { position: relative; width: 100%; min-height: 100px; padding: 14px 14px 14px 16px; display: flex; flex-direction: column; justify-content: center; transition: background .15s; }
-.opt:enabled:hover { background: var(--accent); }
-.opt:enabled:active { background: var(--accent); }
-.opt:focus-visible { outline-offset: -4px; z-index: 1; }
+.opts li:nth-child(even) { border-left: 1px solid var(--rule); }
+.opts li:nth-child(n+3) { border-top: 1px solid var(--rule); }
+.opt { position: relative; width: 100%; padding: 12px 36px 12px 20px; display: flex; flex-direction: column; justify-content: center; overflow: hidden; transition: background .15s; }
+.opt:focus-visible { outline-offset: -4px; }
 .opt strong { font: 600 22px/1.15 var(--display); text-wrap: balance; }
-.opt strong.long { font-size: 17px; line-height: 1.22; }
+.zhs { white-space: nowrap; } /* una palabra china no se parte entre renglones */
+.opt strong.mid { font-size: 19px; } .opt strong.long { font-size: 16px; line-height: 1.2; }
 .opt em { font: 400 14px/1.35 var(--sans); color: var(--muted-foreground); margin-top: 4px; }
-.opt.zh { align-items: center; padding: 10px; }
-.opt.zh > span { font: 400 46px/1.1 var(--hanzi); color: var(--hanzi-ink); }
+.opt.zh { align-items: center; padding: 12px 20px; }
+.opt.zh > span { font: 400 min(52px, calc(128px / var(--n)))/1.1 var(--hanzi); color: var(--hanzi-ink); }
+
+/* El círculo: vacío invita a marcar; al responder, ahí mismo cae ✓ o ✗. */
+.mark { position: absolute; top: 12px; right: 12px; width: 22px; height: 22px; border-radius: 50%; border: 1.5px solid var(--input); display: grid; place-items: center; color: black; transition: box-shadow .12s, border-color .12s; }
+@media (hover: hover) { .opt:enabled:hover { background: color-mix(in oklab, var(--accent) 45%, var(--card)); } .opt:enabled:hover .mark { border-color: var(--foreground); } }
+.opt:enabled:active { background: var(--accent); }
+.opt:enabled:active .mark { border-color: var(--foreground); box-shadow: inset 0 0 0 4px var(--accent), inset 0 0 0 12px var(--foreground); }
 .opt:disabled { cursor: default; }
-.opt.dim > * { color: var(--muted-foreground); }
-.opt.dim strong { font-weight: 400; }
+.right .mark { background: var(--rating-3); border-color: var(--rating-3); }
+.wrong .mark { background: var(--rating-1); border-color: var(--rating-1); }
+.dim .mark { visibility: hidden; }
+.opt.dim > *, .opt.zh.dim > span { color: var(--muted-foreground); } .opt.dim strong { font-weight: 400; }
 .opt.right { background: color-mix(in oklab, var(--rating-3) 18%, var(--card)); }
 .opt.wrong { background: color-mix(in oklab, var(--rating-1) 15%, var(--card)); }
-.mark { position: absolute; top: 10px; right: 10px; width: 24px; height: 24px; border-radius: 50%; display: grid; place-items: center; color: black; }
-.right .mark { background: var(--rating-3); } .wrong .mark { background: var(--rating-1); }
-.opt.right strong, .opt.wrong strong { padding-right: 26px; }
-.owner { display: flex; align-items: baseline; gap: 8px; margin-top: 8px; font-size: 16px; animation: in .24s ease-out both; }
-.owner b { font: 400 40px/1 var(--hanzi); color: var(--hanzi-ink); }
+.dark .opt.wrong { background: color-mix(in oklab, var(--rating-1) 10%, var(--card)); }
+/* La palabra dueña ocupa el sitio de las otras acepciones: la casilla no crece. */
+.opt.wrong strong { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
+.owner { display: flex; align-items: baseline; gap: 6px; margin: 4px -26px 0 0; font-size: 15px; white-space: nowrap; animation: in .24s ease-out both; }
+.owner b { font: 400 min(34px, calc(70px / var(--n)))/1 var(--hanzi); color: var(--hanzi-ink); }
 .note { font: 400 15px/1.25 var(--display); margin-top: 4px; text-align: center; animation: in .24s ease-out both; }
 @keyframes in { from { opacity: 0; } }
 
-/* Respondida: la palabra se recoge y entra la oración */
-.done .ask { justify-content: center; gap: 10px; padding: 8px 16px 12px; }
-.head { display: flex; align-items: center; gap: 12px; }
+/* Respondida: dos renglones, palabra y oración, con el mismo botón de audio en la misma columna. */
+.done .ask { justify-content: center; gap: 12px; padding: 8px 16px 8px 20px; }
+.head, .ex { display: grid; grid-template-columns: minmax(0, 1fr) 48px; align-items: center; gap: 12px; }
+.head > div { display: flex; align-items: center; gap: 14px; }
 .head .row { margin-left: 1px; }
-.head .pin { font: 500 26px/1.1 var(--display); flex: 1; }
-.head .pin.small { font-size: 20px; }
+.pin { font: 500 26px/1.1 var(--display); } .pin.small { font-size: 20px; }
+.was { font: 600 34px/1.1 var(--display); text-wrap: balance; } .was.mid { font-size: 26px; }
 .t1 { color: var(--tone-1); } .t2 { color: var(--tone-2); } .t3 { color: var(--tone-3); } .t4 { color: var(--tone-4); }
-.say { flex: none; width: 48px; height: 48px; border-radius: 50%; display: grid; place-items: center; border: 1px solid var(--border); background: var(--card); color: var(--primary); }
-.ex { display: flex; align-items: center; gap: 12px; animation: in .24s ease-out both; }
-.ex div { flex: 1; }
+.say { width: 48px; height: 48px; border-radius: 50%; display: grid; place-items: center; border: 1px solid var(--border); background: var(--card); color: var(--foreground); }
+.ex { animation: in .24s ease-out both; }
 .ex p { margin: 0; font-size: 14px; line-height: 1.45; color: var(--muted-foreground); }
-.ex p.z { font: 400 22px/1.3 var(--hanzi); color: var(--hanzi-ink); }
-.ex mark { background: none; color: var(--primary); font-weight: 600; }
+.ex p.z { font: 400 22px/1.3 var(--hanzi); }
+.ex mark { background: none; color: var(--foreground); font-weight: 600; }
 
-/* Panel en una sola fila, en el hueco que la hoja ya le guardaba */
-.panel { position: fixed; inset: auto 0 0 0; height: 80px; display: flex; align-items: center; gap: 8px; padding: 0 16px; border-top: 1px solid; }
+/* Panel: el hueco ya estaba reservado. El texto dice algo que ayuda, no solo «mal». */
+.panel { position: fixed; inset: auto 0 0 0; height: 80px; display: flex; align-items: center; gap: 4px; padding: 0 16px 0 20px; border-top: 1px solid; }
 .panel.ok { background: color-mix(in oklab, var(--rating-3) 18%, var(--background)); border-color: var(--rating-3); }
 .panel.ko { background: color-mix(in oklab, var(--rating-1) 15%, var(--background)); border-color: var(--rating-1); }
-.panel p { margin: 0; font: 600 20px/1.1 var(--display); flex: 1; }
-.panel .flag { width: 48px; height: 48px; display: grid; place-items: center; color: var(--muted-foreground); }
-.panel .go { min-height: 52px; padding: 0 28px; border-radius: var(--radius); background: var(--primary); color: var(--primary-foreground); font-weight: 600; }
+.panel p { margin: 0; font: 600 20px/1.1 var(--display); flex: 1; min-width: 0; }
+.panel.ko p { font-size: 15px; line-height: 1.3; font-weight: 500; }
+.panel .flag { flex: none; width: 48px; height: 48px; display: grid; place-items: center; color: var(--muted-foreground); }
+.panel .go { flex: none; min-height: 52px; padding: 0 22px; border-radius: var(--radius); background: var(--primary); color: var(--primary-foreground); font-weight: 600; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.top .exit { min-width: 48px; } .top .py { min-height: 48px; }
+.top .bar i { background: var(--dim-voc); }
 
 @media (min-width: 900px) {
   #app { flex-direction: row; }
   .appbar { display: none; }
   .side { display: block; width: 256px; flex: none; background: var(--sidebar); border-right: 1px solid var(--border); padding: 24px 28px; }
-  .side b { font: 600 24px var(--hanzi); } .side p { font-size: 14px; margin: 24px 0 0; } .side .on { color: var(--primary); }
-  .top { padding: 0 48px; height: 76px; }
-  .sheet { flex: 0 1 500px; margin: 28px 48px 108px; flex-direction: row; border: 1px solid var(--grid-line); overflow: hidden; }
-  .ask { flex: 1 1 50%; }
-  .q { padding: 16px 28px 24px; font-size: 26px; }
-  .opts { flex: 1 1 50%; border: 0; border-left: 1px solid var(--grid-line); grid-template-rows: 1fr 1fr; }
-  .opt { padding: 24px; } .opt strong { font-size: 28px; } .opt strong.long { font-size: 20px; } .opt em { font-size: 16px; }
-  .opt.zh > span { font-size: 80px; }
-  .mean { padding: 28px; }
-  .done .ask { padding: 28px; gap: 28px; }
-  .ex p { font-size: 16px; } .ex p.z { font-size: 28px; }
-  .panel { left: 256px; padding: 0 48px; }
-  .panel .go { min-width: 240px; text-align: center; }
+  .side b { font: 600 24px var(--hanzi); } .side p { font-size: 14px; margin: 24px 0 0; } .side .on { font-weight: 600; }
+  /* 900 px: la regla de ancho para ejercicios con pregunta y respuestas lado a lado. */
+  .main { --gut: max(48px, calc((100% - 900px) / 2)); }
+  .top { padding: 0 var(--gut); height: 76px; }
+  .sheet { flex: 0 1 580px; margin: 12px var(--gut) 100px; flex-direction: row; border: 1px solid var(--rule); overflow: hidden; }
+  .ask { flex: 1 1 50%; } .opts { flex: 1 1 50%; height: auto; border: 0; border-left: 1px solid var(--rule); }
+  .q { padding: 0 32px 28px; font-size: 26px; }
+  .opt { padding: 24px 28px; } .opt strong { font-size: 30px; } .opt strong.mid { font-size: 25px; } .opt strong.long { font-size: 20px; } .opt em { font-size: 16px; margin-top: 8px; }
+  .opt.zh > span { font-size: min(84px, calc(176px / var(--n))); }
+  .mark { top: 16px; right: 16px; width: 26px; height: 26px; }
+  .owner { margin-top: 14px; font-size: 20px; flex-wrap: wrap; } .owner b { font-size: min(64px, calc(132px / var(--n))); } .note { font-size: 18px; margin-top: 8px; }
+  .mean { padding: 32px; } .mean em { font-size: 22px; }
+  .done .ask { padding: 32px; gap: 40px; }
+  .head > div { gap: 18px; } .pin { font-size: 48px; } .pin.small { font-size: 24px; white-space: nowrap; } .was { font-size: 60px; } .was.mid { font-size: 40px; }
+  .ex p { font-size: 18px; } .ex p.z { font-size: 28px; }
+  .panel { left: 256px; padding: 0 max(48px, calc((100vw - 256px - 900px) / 2)); }
+  .panel.ko p { font-size: 20px; } .panel .go { min-width: 220px; text-align: center; }
 }
-
-.was { flex: 1; font: 600 34px/1.1 var(--display); }
-
-/* Vuelta 2 */
-.main, .sheet, .ask, .opts, .opts li { min-width: 0; }
-.ask, .line { overflow: hidden; }
-.opt.right strong, .opt.wrong strong { padding-right: 0; }
-.opt strong::before { content: ""; float: right; width: 18px; height: 18px; } /* sitio de la marca: el texto no se recoloca al corregir */
-.mean strong { font-size: clamp(40px, 17vw, 64px); }
-.was { font-size: 44px; }
-.opt.zh > span { font-size: 54px; }
-.opt.zh.right > span, .opt.zh.wrong > span { font-size: 48px; }
-.opt.zh.dim > span { color: var(--muted-foreground); }
-.ex p.z { color: var(--muted-foreground); }
-.ex mark { color: var(--hanzi-ink); }
-.dark .ex mark { color: var(--foreground); }
-.say.soft { border-color: transparent; background: none; }
-@media (min-width: 900px) {
-  .mean strong { font-size: 76px; } .mean em { font-size: 22px; }
-  .was { font-size: 60px; flex: none; }
-  .opt.zh > span, .opt.zh.right > span, .opt.zh.wrong > span { font-size: 80px; }
-  .opt .note { font-size: 18px; }
-  .head { gap: 20px; } .head .pin { flex: none; font-size: 44px; } .head .pin.small { font-size: 26px; }
-  .ex { align-items: start; } .ex div { flex: none; max-width: 340px; }
-  .ex p.z { font-size: 32px; }
-  .owner b { font-size: 56px; } .owner { font-size: 20px; }
-}
-
-/* Vuelta 3 */
-.opts, .opts li:nth-child(n) { border-color: var(--input); }
-.opt.zh > span { font-size: min(54px, calc(156px / var(--n))) !important; }
-@media (min-width: 900px) { .opt.zh > span { font-size: min(80px, calc(188px / var(--n))) !important; } }
-
-/* Ajuste final: la escala sigue al alto del teléfono */
-.opt { min-height: clamp(88px, 16dvh, 132px); }
-.dark .opt.wrong { background: color-mix(in oklab, var(--rating-1) 10%, var(--card)); }
-@media (min-width: 900px) { .opt { min-height: 0; } }
-
-/* Regla del rojo (Ever, 2026-12-28): sello solo en la acción principal */
-.say { color: var(--foreground); }
-.top .bar i { background: var(--dim-voc); }
-.side .on { color: inherit; font-weight: 600; }
-/*Z*/</style>
+</style>
 <script>
 // Estado por hash (#fallo) y tema del dispositivo.
 const root = document.documentElement;
@@ -338,14 +314,25 @@ applyTheme();
 <body>
 <div id="app"></div>
 <script>
+// El tercer dato es la explicación que solo sale en el resultado. Los nombres cortos de 次 y 位 son propuesta.
 // Contenido real: contenido/significados-hsk{1,2}-sin-curar.json y ejemplos-hsk{1,2}-curados-codex.json
 const W = {
   不: ["bù", "no; negación"], 想: ["xiǎng", "pensar en; querer; echar de menos; creer"], 茶: ["chá", "té"],
   一: ["yī", "uno; entero; en cuanto"], 不好意思: ["bù hǎoyìsi", "disculpa (por algo leve); sentir vergüenza"],
-  次: ["cì", "palabra de medida para las veces que ocurre una acción"], 没意思: ["méi yìsi", "aburrido; sin interés"],
-  位: ["wèi", "palabra de medida cortés para personas; posición; asiento"],
+  次: ["cì", "clasificador de veces", "cuenta ocasiones: 三次, «tres veces»"], 没意思: ["méi yìsi", "aburrido; sin interés"],
+  位: ["wèi", "clasificador de personas; posición; asiento", "cortés"],
   认识: ["rènshi", "conocer; reconocer; estar familiarizado con"], 知道: ["zhīdào", "saber; estar al tanto de"],
   觉得: ["juéde", "sentir; pensar"], 喜欢: ["xǐhuan", "gustar"],
+};
+// Frase del matiz ya escrito (contenido/matices-hsk*) que nombra la palabra confundida.
+const MATIZ = { 认识: "Saber un dato es 知道; conocer más a fondo, 了解." };
+/** Qué decir al fallar: 1) el matiz que nombra a la otra; 2) lo que comparten; 3) qué era. */
+const help = (w, pick, m) => {
+  const hit = (MATIZ[w] || "").split(/[;.] ?/).find((x) => x.includes(pick));
+  if (hit) return hit + ".";
+  let same = "";
+  for (let i = 0; i < w.length; i++) for (let j = i + 1; j <= w.length; j++) if (pick.includes(w.slice(i, j)) && j - i > same.length) same = w.slice(i, j);
+  return same ? `Se parecen: las dos llevan ${same}.` : `${w} es «${m}».`;
 };
 const Q = {
   a: { w: "不", o: ["茶", "想", "不", "一"], ex: ["我[不]要。", "Wǒ [bú] yào.", "[No] los quiero."] },
@@ -353,8 +340,10 @@ const Q = {
   c: { w: "认识", o: ["知道", "喜欢", "觉得", "认识"], ex: ["你[认识]我吗？", "Nǐ [rènshi] wǒ ma?", "¿Me [conoces]?"] },
 };
 Q.d = { ...Q.b };
-Q.e = { ...Q.b, w: "次" };
+Q.e = { ...Q.b, w: "次", ex: ["再一[次]。", "Zài yí [cì].", "Una [vez] más."] };
+Q.f = { ...Q.e };
 const STATES = {
+  parecidas: ["b", "没意思"], "largo-acierto": ["f", "次"],
   "inverso-largo": ["d"], "inverso-frase": ["e"],
   inicial: ["a"], acierto: ["a", "不"], fallo: ["a", "想"],
   largo: ["b"], "largo-fallo": ["b", "位"], inverso: ["c"], "inverso-fallo": ["c", "知道"],
@@ -375,31 +364,34 @@ const cells = (w, size, empty) => {
 const split = (m) => { const [a, ...r] = m.split("; "), p = a.match(/^(.+?) (\(.+\))$/); return [p ? p[1] : a, [p?.[2], ...r].filter(Boolean).join("; ")]; };
 // El significado manda, pero cabe: baja con la palabra más larga y con el largo total.
 const meanSize = (m, wide) => Math.min(wide ? 76 : 61, (wide ? 760 : 590) / Math.max(...m.split(" ").map((x) => x.length)), m.length > 26 ? 30 : m.length > 14 ? 40 : 99);
+const size = (t) => (t.length > 26 ? "long" : t.length > 14 ? "mid" : "");
+const keep = (t) => t.replace(/[\u4e00-\u9fff]+/g, (z) => `<span class="zhs" lang="zh-Hans">${z}</span>`);
 function draw() {
   const [k, pick] = STATES[root.dataset.estado] || STATES.inicial;
   const { w, o, ex } = Q[k], inv = "cde".includes(k), done = !!pick, ok = pick === w, wide = innerWidth >= 900;
   const n = [...w].length, [m1, m2] = split(W[w][1]);
-  const big = wide ? Math.min(260, 460 / n) : Math.min(270, innerWidth / n, innerHeight - 254 - 2 * Math.min(132, Math.max(88, innerHeight * 0.16)));
-  const small = wide ? Math.min(180, (n > 2 ? 212 : 300) / n) : Math.min(innerHeight > 760 ? 120 : 80, 160 / n);
+  const row = Math.min(140, Math.max(104, innerHeight * 0.17));
+  const big = wide ? Math.min(330, 400 / n) : Math.min(270, (innerWidth - 48) / n, innerHeight - 262 - 2 * row);
+  const small = wide ? Math.min(170, 190 / n) : Math.min(innerHeight > 760 ? 120 : 80, 148 / n);
   const ask = done
-    ? `<div class="head">${inv ? `<strong class="was">${m1}</strong>` : `${cells(w, small + "px", 0)}<span class="pin ${n > 2 ? "small" : ""}" lang="zh-Latn">${tone(W[w][0])}</span>`}<button class="say" aria-label="Oír la palabra">${VOL}</button></div>
-       <div class="ex"><div><p class="z" lang="zh-Hans">${mk(ex[0])}</p><p lang="zh-Latn">${mk(ex[1])}</p><p>${mk(ex[2])}</p></div><button class="say soft" aria-label="Oír la frase">${VOL}</button></div>`
+    ? `<div class="head"><div>${inv ? `<strong class="was ${m1.length > 14 ? "mid" : ""}">${m1}</strong>` : `${cells(w, small + "px", 0)}<span class="pin ${n > 2 ? "small" : ""}" lang="zh-Latn">${tone(W[w][0])}</span>`}</div><button class="say" aria-label="Oír la palabra">${VOL}</button></div>
+       <div class="ex"><div><p class="z" lang="zh-Hans">${mk(ex[0])}</p><p lang="zh-Latn">${mk(ex[1])}</p><p>${mk(ex[2])}</p></div><button class="say" aria-label="Oír la frase">${VOL}</button></div>`
     : inv
       ? `<div class="mean"><strong style="font-size:${meanSize(m1, wide)}px">${m1}</strong>${m2 ? `<em>${m2}</em>` : ""}</div><h1 class="q">¿Cuál es la palabra?</h1>`
       : `<div class="line">${cells(w, big + "px", 4)}</div><h1 class="q">¿Qué significa?</h1>`;
   const opts = o.map((x) => {
-    const st = !done ? "" : x === w ? "right" : x === pick ? "wrong" : "dim", [a, b] = split(W[x][1]);
+    const st = !done ? "" : x === w ? "right" : x === pick ? "wrong" : "dim", [a, b] = split(W[x][1]), more = st === "wrong" ? "" : st === "right" && W[x][2] ? W[x][2] : b;
     const body = inv
       ? `<span lang="zh-Hans" style="--n:${[...x].length}">${x}</span>${st === "wrong" || st === "right" ? `<div class="note"><span lang="zh-Latn">${tone(W[x][0])}</span>${st === "wrong" ? ` · es «${a}»` : ""}</div>` : ""}`
-      : `<strong class="${a.length > 26 ? "long" : ""}">${a}</strong>${b ? `<em>${b}</em>` : ""}${st === "wrong" ? `<div class="owner">es <b lang="zh-Hans">${x}</b> <span lang="zh-Latn">${tone(W[x][0])}</span></div>` : ""}`;
-    return `<li><button class="opt ${inv ? "zh" : ""} ${st}" data-w="${x}" ${done ? "disabled" : ""}>${body}${st === "right" || st === "wrong" ? `<i class="mark">${st === "right" ? CHECK : X}</i>` : ""}</button></li>`;
+      : `<strong class="${size(a)}">${a}</strong>${more ? `<em>${keep(more)}</em>` : ""}${st === "wrong" ? `<div class="owner" style="--n:${[...x].length}">es <b lang="zh-Hans">${x}</b> <span lang="zh-Latn">${tone(W[x][0])}</span></div>` : ""}`;
+    return `<li><button class="opt ${inv ? "zh" : ""} ${st}" data-w="${x}" ${done ? "disabled" : ""}>${body}<i class="mark">${st === "right" ? CHECK : st === "wrong" ? X : ""}</i></button></li>`;
   }).join("");
   document.getElementById("app").innerHTML = `
     <div class="appbar"><b>认识</b><span>Español</span></div>
     <aside class="side"><b>认识</b><p>Inicio</p><p>Aprende</p><p class="on">Practicar</p><p>Juegos</p><p>Perfil</p></aside>
     <div class="main"><header class="top"><button class="exit">Salir</button><div class="bar"><i></i></div><span class="n">1 / 10</span><button class="py">Pinyin</button></header>
     <main class="sheet ${done ? "done" : ""}"><section class="ask">${ask}</section><ul class="opts">${opts}</ul></main></div>
-    ${done ? `<div class="panel ${ok ? "ok" : "ko"}" role="status"><p>${ok ? "¡Bien!" : "No era esa"}</p><button class="flag" aria-label="Reportar">${FLAG}</button><button class="go">Siguiente</button></div>` : ""}`;
+    ${done ? `<div class="panel ${ok ? "ok" : "ko"}" role="status"><p>${ok ? "¡Bien!" : `<span class="sr">Incorrecto. </span>${keep(help(w, pick, m1))}`}</p><button class="flag" aria-label="Reportar">${FLAG}</button><button class="go">Siguiente</button></div>` : ""}`;
   document.querySelectorAll(".opt:enabled").forEach((b) => (b.onclick = () => { STATES.tocado = [k, b.dataset.w]; location.hash = "tocado"; if (root.dataset.estado === "tocado") draw(); }));
   document.querySelector(".go")?.addEventListener("click", () => { location.hash = { a: "inverso", c: "largo", b: "inicial", d: "inicial", e: "inicial" }[k]; });
 }
