@@ -3,7 +3,7 @@
 // reglas (se cambia class-plan.ts o srs.ts y se vuelve a correr), no para predecir a una persona.
 // Uso: node --experimental-strip-types --no-warnings scripts/simular-clases.mjs [días=90]
 import { readFileSync } from "node:fs";
-import { buildPlan } from "../src/lib/class-plan.ts";
+import { buildPlan, earQueue } from "../src/lib/class-plan.ts";
 import { nextState } from "../src/lib/srs.ts";
 import { batchOf, inStudyOrder } from "../src/lib/study-order.ts";
 
@@ -17,37 +17,51 @@ const words = [1, 2, 3].flatMap((level) => {
 const rng = (seed) => () => { seed = (seed + 0x6d2b79f5) | 0; let t = Math.imul(seed ^ (seed >>> 15), 1 | seed); t ^= t + Math.imul(t ^ (t >>> 7), 61 | t); return ((t ^ (t >>> 14)) >>> 0) / 2 ** 32; };
 const START = Date.parse("2027-01-04T13:00:00Z"); // 8:00 en Lima
 
-function run({ minutes, accuracy, attend, seed }) {
+function run({ minutes, accuracy, attend, backlog, seed }) {
   const random = rng(seed);
   const states = new Map();
+  const heard = [], learned = new Map(), touched = new Map();
+  // Como en class-data.ts: lo último que tocó primero, y al final lo que ya domina o dijo saber.
+  const waiting = () => [...touched].sort((a, b) => Number(states.get(a[0]).stage === "mastered") - Number(states.get(b[0]).stage === "mastered") || b[1] - a[1]).map(([id]) => id);
+  // Con `backlog`, empieza con palabras vistas hace tiempo y nunca oídas, y cada clase da por sabidas unas cuantas.
+  for (let i = 0; i < backlog; i++) { states.set(`x${i}`, { stage: "fragile", intervalDays: 1, dueAt: START - (i + 1) * 3_600_000 }); touched.set(`x${i}`, START - 20 * DAY); }
   let reviews = 0, noNew = 0, peak = 0, classes = 0, first300 = null;
   for (let d = 0; d < DAYS; d++) {
     if (random() > attend) continue;
     classes++;
     const now = START + d * DAY + (random() - 0.5) * 3_600_000; // media hora antes o después
     const due = [...states].filter(([, s]) => s.dueAt && s.dueAt <= now).sort((a, b) => a[1].dueAt - b[1].dueAt).map(([id]) => id);
+    if (backlog && d < 40) for (let i = 0; i < 9; i++) { const id = `k${d}-${i}`; states.set(id, { stage: "mastered", intervalDays: 30, dueAt: now + (24 + random() * 12) * DAY, lastOutcome: "known" }); touched.set(id, now); }
     peak = Math.max(peak, due.length);
-    const plan = buildPlan({ minutes, overdue: due, fresh: words.filter((w) => !states.has(w.senseId)), recent: [], last: null, grammar: () => null, tasks: () => [] });
+    const plan = buildPlan({ minutes, overdue: due, fresh: words.filter((w) => !states.has(w.senseId)), recent: [...touched].filter(([, at]) => at > now - 7 * DAY).sort((a, b) => b[1] - a[1]).map(([id]) => id), ear: earQueue(waiting(), heard, now), last: null, grammar: () => null, tasks: () => [] });
     const review = plan.blocks.find((b) => b.kind === "repaso")?.senses ?? [];
     let t = now;
     for (const id of review) {
       reviews++;
+      touched.set(id, t);
       t += 20_000;
       const next = nextState(states.get(id), random() < accuracy ? "correct" : "wrong", null, new Date(t));
       states.set(id, { ...next, dueAt: next.dueAt?.getTime() ?? null });
     }
     if (!plan.newSenses.length) noNew++;
-    for (const senseId of plan.newSenses) { t += 40_000; states.set(senseId, { stage: "seen", intervalDays: 0, dueAt: random() < accuracy ? t + DAY : t }); }
+    for (const senseId of plan.newSenses) { t += 40_000; learned.set(senseId, d); touched.set(senseId, t); states.set(senseId, { stage: "seen", intervalDays: 0, dueAt: random() < accuracy ? t + DAY : t }); }
+    // De oído acierta algo menos que leyendo.
+    for (const b of plan.blocks) if (b.kind === "escuchar" || b.kind === "frases") for (const senseId of b.senses) { t += 15_000; heard.push({ senseId, hit: random() < accuracy - 0.1, at: new Date(t).toISOString(), d }); }
     if (first300 === null && states.size >= 300) first300 = d + 1;
   }
-  return { vistas: states.size, dominadas: [...states.values()].filter((s) => s.stage === "mastered").length, repasosPorClase: reviews / classes, clasesSinNuevas: noNew / classes, colaMaxima: peak, dia300: first300 ?? NaN };
+  // Las que aprendió hace dos semanas o más: cuántas volvió a oír otro día, y cuántas al menos dos días.
+  const old = [...learned].filter(([, d]) => d <= DAYS - 14);
+  const later = (id, d) => new Set(heard.filter((h) => h.senseId === id && h.d > d).map((h) => h.d)).size;
+  const again = old.map(([id, d]) => later(id, d));
+  const share = (n) => (100 * again.filter((x) => x >= n).length) / old.length;
+  return { oidasOtroDia: share(1), oidasDosDias: share(2), oidasTresDias: share(3), vistas: states.size, dominadas: [...states.values()].filter((s) => s.stage === "mastered").length, repasosPorClase: reviews / classes, clasesSinNuevas: noNew / classes, colaMaxima: peak, dia300: first300 ?? NaN };
 }
 
 const rows = [];
-for (const minutes of [15, 30, 60]) for (const accuracy of [0.7, 0.85, 0.95]) for (const attend of [1, 0.7]) {
-  const all = Array.from({ length: RUNS }, (_, i) => run({ minutes, accuracy, attend, seed: i + 1 }));
+for (const minutes of [15, 30, 60]) for (const accuracy of [0.7, 0.85, 0.95]) for (const attend of [1, 0.7]) for (const backlog of [0, 96]) {
+  const all = Array.from({ length: RUNS }, (_, i) => run({ minutes, accuracy, attend, backlog, seed: i + 1 }));
   const mean = (k) => { const v = all.map((r) => r[k]).filter(Number.isFinite); return v.length ? Math.round((v.reduce((a, b) => a + b, 0) / v.length) * 100) / 100 : "—"; };
-  rows.push({ min: minutes, acierto: accuracy, asiste: attend, ...Object.fromEntries(Object.keys(all[0]).map((k) => [k, mean(k)])) });
+  rows.push({ min: minutes, acierto: accuracy, asiste: attend, atraso: backlog, ...Object.fromEntries(Object.keys(all[0]).map((k) => [k, mean(k)])) });
 }
 console.log(`${DAYS} días, ${words.length} palabras, media de ${RUNS} alumnos simulados`);
 console.table(rows);
