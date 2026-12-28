@@ -3897,3 +3897,14 @@ Capturas: `bitacora-capturas/2026-12-28/reconoce-*.png` (antes: `2026-12-27/cort
 - **Pendiente:** cargar los ejemplos en la base de producción espera el GO de Ever.
 - **Despliegue lento:** el de `1ddac32` llevaba más de 13 minutos compilando en Vercel, sin error en el registro; lo normal es menos de uno. Mientras tanto producción sirvió la versión anterior.
 - **Sin probar:** celular real, «Escuchar» en producción con sesión y la revisión del chino por una persona.
+
+## 2026-12-28 — Segunda lectura de «Descompón», lecturas y diálogos (rama `segunda-lectura-resto`)
+
+- **Qué:** tres lecturas con IA de las 129 fichas de «Descompón», los 15 textos y los 12 diálogos, con cada hallazgo comprobado antes de aplicarlo. **Solo cambia el español:** ni el chino ni el pinyin, así que los audios siguen sirviendo.
+- **Ninguna pregunta tenía la respuesta mal marcada**, ni en lecturas ni en diálogos.
+- **«Descompón» (unas 40 fichas y 4 «Recuerda»):** reglas demasiado absolutas («吗 sobra con 什么», «想 necesita un verbo», «siempre va un clasificador», 八个小时), clases equivocadas (在 en 你在不在家 es verbo; 家 en 这家商店 es clasificador) y moldes a los que les faltaba la pieza que se enseña (都, 是不是, 吗). Tres fichas pierden su frase de ejemplo porque no seguía el molde completo, y dos pasan de dos ejemplos a uno.
+- **Lecturas y diálogos:** glosas con el sentido de otra frase (坐 «sentarse» en 坐公交车, 没 en 没钱, 在 en 在哭, 了 de cambio), «Desde ese día llevé el paraguas», «recién» por «solo entonces», y «Beijing» en todos lados.
+- **Quedan para decidir, porque cambian el chino y piden audio nuevo:** en `hsk2-te-de-la-abuela`, 在哪儿找到了红茶 → 是在哪儿找到红茶的 y 书包 → 包; en `h3-comer`, la opción 我是在家吃的 casi vale como respuesta.
+- **Sin tocar:** 一下, 一点儿 y 一些 salen como «número». Lo correcto es «expresión de cantidad», pero esa clase no existe en la lista cerrada y le toca un color. También 了 glosado «ya» cuando solo marca acción completada.
+- **Probado:** validadores de lecturas y diálogos, `validate:content`, `tsc`, `eslint`, 552 unitarias, `next build`, y los recorridos de «Lee un texto», «Responde» y `lecturas-niveles`. `capturas-descompon.mjs` abrió 104 de 129 fichas y solo marca el 404 de la analítica de Vercel, que no existe en local.
+- **Sin probar:** celular real y la revisión del chino por una persona. Sin capturas para la bitácora: son textos cortos dentro de pantallas que no cambian.

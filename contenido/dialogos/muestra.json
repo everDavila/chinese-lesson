@@ -196,8 +196,8 @@
        "line": {
         "pieces": ["我", "家", "在", "北京", "。"],
         "pinyin": ["wǒ", "jiā", "zài", "Běijīng", ""],
-        "glosses": ["yo", "casa", "estar en", "Pekín", ""],
-        "es": "Mi casa está en Pekín."
+        "glosses": ["yo", "casa", "estar en", "Beijing", ""],
+        "es": "Mi casa está en Beijing."
        },
        "why": "Dice dónde está tu casa, no cuántos son."
       },
@@ -563,7 +563,7 @@
      "ask": {
       "pieces": ["好", "吧", "，", "我", "买", "两", "件", "。", "多少", "钱", "？"],
       "pinyin": ["hǎo", "ba", "", "wǒ", "mǎi", "liǎng", "jiàn", "", "duōshao", "qián", ""],
-      "glosses": ["bueno", "(propone)", "", "yo", "comprar", "dos", "(clasificador para ropa)", "", "cuánto", "dinero", ""],
+      "glosses": ["bueno", "(acepta, cediendo)", "", "yo", "comprar", "dos", "(clasificador para ropa)", "", "cuánto", "dinero", ""],
       "es": "Está bien, compro dos. ¿Cuánto es?"
      },
      "options": [
@@ -609,8 +609,8 @@
      "ask": {
       "pieces": ["你", "去", "过", "北京", "吗", "？"],
       "pinyin": ["nǐ", "qù", "guo", "Běijīng", "ma", ""],
-      "glosses": ["tú", "ir", "(haber tenido la experiencia)", "Pekín", "(hace la pregunta)", ""],
-      "es": "¿Alguna vez fuiste a Pekín?"
+      "glosses": ["tú", "ir", "(haber tenido la experiencia)", "Beijing", "(hace la pregunta)", ""],
+      "es": "¿Alguna vez fuiste a Beijing?"
      },
      "options": [
       {
@@ -801,7 +801,7 @@
        "line": {
         "pieces": ["没", "带", "，", "我们", "等", "一会儿", "再", "走", "吧", "。"],
         "pinyin": ["méi", "dài", "", "wǒmen", "děng", "yíhuìr", "zài", "zǒu", "ba", ""],
-        "glosses": ["no (en el pasado)", "llevar consigo", "", "nosotros", "esperar", "un rato", "(después, recién entonces)", "irse", "(propone)", ""],
+        "glosses": ["no (en el pasado)", "llevar consigo", "", "nosotros", "esperar", "un rato", "(después, solo entonces)", "irse", "(propone)", ""],
         "es": "No. Esperemos un rato antes de irnos."
        },
        "why": "带伞了吗 se niega con 没带, y propones qué hacer."
@@ -842,7 +842,7 @@
         "glosses": ["yo", "(acción en curso)", "esperar", "autobús", ""],
         "es": "Estoy esperando el autobús."
        },
-       "why": "Dice qué esperas, no dónde esperar la lluvia."
+       "why": "Dice qué esperas, no dónde esperar a que pare la lluvia."
       }
      ],
      "answer": 1
