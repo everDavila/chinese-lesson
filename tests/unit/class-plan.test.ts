@@ -3,7 +3,7 @@ import { test } from "node:test";
 import level1 from "../../contenido/hsk3-level1.json" with { type: "json" };
 import batches1 from "../../contenido/tandas-hsk1.json" with { type: "json" };
 import { grammarPoint, toAnswerRow } from "../../src/lib/answer-memory.ts";
-import { accuracyOnNew, buildPlan, CLASS_MINUTES, isUnsettled, mixToAsk, newWordsToday, parsePlan, pickGrammar, pickNewWords, planMinutes, settlePlan, sizeOf, unknownPieces, wordsToRetry, type ClassAnswer, type FreshWord, type PlanInput } from "../../src/lib/class-plan.ts";
+import { accuracyOnNew, buildPlan, CLASS_MINUTES, earQueue, isUnsettled, mixToAsk, newWordsToday, parsePlan, pickGrammar, pickNewWords, planMinutes, settlePlan, sizeOf, unknownPieces, wordsToRetry, type ClassAnswer, type FreshWord, type PlanInput } from "../../src/lib/class-plan.ts";
 import type { Task } from "../../src/lib/free-correction.ts";
 import { questionsOf } from "../../src/lib/grammar-levels.ts";
 import { batchOf } from "../../src/lib/study-order.ts";
@@ -191,6 +191,40 @@ test("si sabía casi todas, el rato que sobra va en más repaso, sin repetir", (
   const none = settlePlan(buildPlan(i), { ...later, missed: [] });
   assert.ok(!kinds(none).includes("nuevas") && none.newSenses.length === 0 && none.note.startsWith("Hoy no hay palabras nuevas"));
   assert.ok(planMinutes(none) <= 30);
+});
+
+// ── Volver a oír ────────────────────────────────────────────────────────
+const NOW = Date.parse("2027-01-20T13:00:00Z");
+const heard = (senseId: string, day: number, hit = true, hour = 13) => ({ senseId, hit, at: `2027-01-${String(day).padStart(2, "0")}T${hour}:00:00Z` });
+
+test("volver a oír: cada día acertado aleja la siguiente vez y un fallo la acerca", () => {
+  const due = (...list: ReturnType<typeof heard>[]) => earQueue(["x"], list, NOW).length === 1;
+  assert.ok(due() && due(heard("x", 19)) && !due(heard("x", 20)));
+  assert.ok(!due(heard("x", 17), heard("x", 18)) && due(heard("x", 16), heard("x", 17)));
+  assert.ok(!due(heard("x", 8), heard("x", 9), heard("x", 12)) && due(heard("x", 8), heard("x", 9), heard("x", 10)));
+  assert.ok(due(heard("x", 8), heard("x", 9), heard("x", 19, false)));
+  // Fallar y acertar el mismo día cuenta como fallo; acertar dos veces, como un solo día.
+  assert.ok(due(heard("x", 18), heard("x", 19, false), heard("x", 19, true, 14)));
+  assert.ok(due(heard("x", 19), heard("x", 19, true, 14)));
+  // La clase de ayer fue más tarde que la de hoy: igual toca.
+  assert.ok(due(heard("x", 19, true, 18)));
+});
+
+test("volver a oír: las vencidas y las nunca oídas se alternan, y no entra lo que no ha visto", () => {
+  const list = [heard("a", 10), heard("b", 5), heard("ajena", 5)];
+  assert.deepEqual(earQueue(["n1", "a", "n2", "b", "n3"], list, NOW), ["b", "n1", "a", "n2", "n3"]);
+});
+
+test("al escuchar va primero lo que toca volver a oír; lo de hoy llena lo que sobra", () => {
+  const listen = (over: Partial<PlanInput>, kind = "escuchar") => buildPlan(input(over)).blocks.find((b) => b.kind === kind);
+  assert.deepEqual(listen({ ear: ids(30, "e") })?.senses, ids(10, "e"));
+  const mixed = listen({ ear: ["e0", "w3", "e1"] });
+  assert.deepEqual(mixed?.senses, ["e0", "e1", ...ids(8, "w")]);
+  assert.match(mixed?.why ?? "", /^2 que ya viste.*y 8 más/);
+  assert.deepEqual(listen({})?.senses, ids(10, "w"));
+  // En la de 60, el segundo bloque sigue donde quedó el primero.
+  assert.deepEqual(listen({ minutes: 60, ear: ids(14, "e") }, "frases")?.senses, [...ids(14, "e").slice(10), ...ids(6, "w")]);
+  assert.equal(new Set(listen({ minutes: 60, fresh: fresh(5), ear: ids(3, "e") }, "frases")?.senses).size, listen({ minutes: 60, fresh: fresh(5), ear: ids(3, "e") }, "frases")?.size);
 });
 
 // ── Lo que falló ────────────────────────────────────────────────────────

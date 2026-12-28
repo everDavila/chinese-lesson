@@ -2,7 +2,7 @@ import "server-only";
 
 import { randomInt } from "node:crypto";
 import { limaDay } from "./answer-memory";
-import { accuracyOnNew, BLOCK_TITLE, buildPlan, isUnsettled, mixToAsk, settlePlan, CLASS_MINUTES, firstAnswers, HALF_BATCH, RETRY_EXERCISE, isClassMinutes, isStartLevel, parsePlan, pickGrammar, planMinutes, unknownPieces, wordsToRetry, type ClassAnswer, type ClassBlock, type ClassMinutes, type ClassPlan, type FreshWord, type PlanInput, type StartLevel } from "./class-plan";
+import { accuracyOnNew, BLOCK_TITLE, buildPlan, earQueue, isUnsettled, mixToAsk, settlePlan, CLASS_MINUTES, firstAnswers, HALF_BATCH, RETRY_EXERCISE, isClassMinutes, isStartLevel, parsePlan, pickGrammar, planMinutes, unknownPieces, wordsToRetry, type ClassAnswer, type ClassBlock, type ClassMinutes, type ClassPlan, type FreshWord, type PlanInput, type StartLevel } from "./class-plan";
 import { buildQuestions } from "./choose";
 import { buildClassTasks, levelWord, withSenses } from "./correction-data";
 import type { Task } from "./free-correction";
@@ -100,7 +100,7 @@ export async function getClass(id: string): Promise<StoredClass | null> {
 /** Todo lo que las reglas miran del alumno en este momento, menos la duración. */
 async function planInput(startLevel: StartLevel, drafts: boolean): Promise<Omit<PlanInput, "minutes">> {
   const supabase = await createClient();
-  const [catalog, states, seenHanzi, struggles, grammarRows, lastRow, asked] = await Promise.all([
+  const [catalog, states, seenHanzi, struggles, grammarRows, lastRow, asked, heard] = await Promise.all([
     loadCatalog(),
     skillStates("recognize"),
     getSeenWords(),
@@ -108,6 +108,8 @@ async function planInput(startLevel: StartLevel, drafts: boolean): Promise<Omit<
     supabase.from("student_answers").select("exercise, sense_id, item, hit, at").eq("exercise", "gramatica").order("at", { ascending: false }).limit(1000),
     supabase.from("student_classes").select(CLASS_COLUMNS).order("created_at", { ascending: false }).limit(1).maybeSingle(),
     allPages<{ sense_id: string }>((from, to) => supabase.from("student_answers").select("sense_id").eq("exercise", CHECK_EXERCISE).eq("hit", false).order("at").order("id").range(from, to)),
+    // Lo que respondió de oído, en la clase o fuera de ella.
+    allPages<AnswerRow>((from, to) => supabase.from("student_answers").select("exercise, sense_id, item, hit, at").in("exercise", ["escuchar", "frases"]).not("sense_id", "is", null).order("at").order("id").range(from, to)),
   ]);
   if (grammarRows.error) throw grammarRows.error;
   if (lastRow.error) throw lastRow.error;
@@ -118,10 +120,14 @@ async function planInput(startLevel: StartLevel, drafts: boolean): Promise<Omit<
   const overdue = live.filter(([, s]) => s.dueAt && at(s.dueAt) <= now).sort((a, b) => at(a[1].dueAt) - at(b[1].dueAt)).map(([id]) => id);
   // Lo de la semana: primero lo frágil, al final lo que ya domina o dijo saber, y dentro de eso lo más reciente.
   const rank = (stage: string) => (stage === "fragile" ? 0 : stage === "mastered" ? 2 : 1);
+  const newest = (a: (typeof live)[number], b: (typeof live)[number]) => at(b[1].updatedAt) - at(a[1].updatedAt);
   const recent = live
     .filter(([, s]) => at(s.updatedAt) > now - WEEK)
-    .sort((a, b) => rank(a[1].stage) - rank(b[1].stage) || at(b[1].updatedAt) - at(a[1].updatedAt))
+    .sort((a, b) => rank(a[1].stage) - rank(b[1].stage) || newest(a, b))
     .map(([id]) => id);
+  // Para oír: lo último que vio, y al final lo que ya domina o dijo saber.
+  const waiting = [...live].sort((a, b) => Number(a[1].stage === "mastered") - Number(b[1].stage === "mastered") || newest(a, b)).map(([id]) => id);
+  const ear = earQueue(waiting, heard.flatMap((r) => (r.sense_id ? [{ senseId: r.sense_id, hit: r.hit, at: r.at }] : [])), now);
   const missed = new Set(asked.map((r) => r.sense_id));
   const toFresh = (w: CatalogWord): FreshWord => ({ senseId: w.senseId, level: w.level, batch: batchOf(w.official) });
   const unseen = catalog.filter((w) => !states.has(w.senseId));
@@ -158,6 +164,7 @@ async function planInput(startLevel: StartLevel, drafts: boolean): Promise<Omit<
     overdue,
     fresh,
     recent,
+    ear,
     last,
     // Con gramática no queda rato para preguntar: la clase del laboratorio sigue como antes.
     ...(drafts ? {} : { check }),

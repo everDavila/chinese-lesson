@@ -1,3 +1,4 @@
+import { limaDay } from "./answer-memory.ts";
 import type { Task } from "./free-correction.ts";
 import type { Question } from "./grammar-levels.ts";
 import type { Batch } from "./study-order.ts";
@@ -175,6 +176,8 @@ export type PlanInput = {
   fresh: readonly FreshWord[];
   /** Lo visto esta semana, lo que mejor acompaña primero. */
   recent: readonly string[];
+  /** Lo que toca volver a oír, en orden (earQueue). */
+  ear?: readonly string[];
   last: LastClass | null;
   /** Para preguntar antes de enseñar. Sin esto, las nuevas salen de `fresh` sin preguntar. */
   check?: { /** Las que no supo en otra clase y aún no se le enseñan, en orden de estudio. */ pending: readonly FreshWord[]; /** Las que toca preguntar, en orden. */ ask: readonly string[] };
@@ -191,13 +194,70 @@ export function mixToAsk<T>(current: readonly T[], skipped: readonly T[]): T[] {
   return out;
 }
 
+export type HeardAnswer = { senseId: string; hit: boolean; at: string };
+/** Días hasta volver a oír una palabra, según en cuántos días seguidos la acertó de oído. */
+const EAR_GAPS = [1, 3, 10, 30, 90];
+
+/**
+ * Lo que toca volver a oír, de lo más urgente a lo menos: reconocer una palabra al leerla no dice nada de oírla.
+ * `seen`: las que ya vio, en el orden en que esperan las que nunca oyó en un ejercicio. Van alternadas con las vencidas
+ * para que ninguna de las dos colas tape a la otra.
+ */
+export function earQueue(seen: readonly string[], heard: readonly HeardAnswer[], now: number): string[] {
+  const days = new Map<string, Map<string, { hit: boolean; at: number }>>();
+  for (const a of [...heard].sort((x, y) => x.at.localeCompare(y.at))) {
+    const mine = days.get(a.senseId) ?? new Map<string, { hit: boolean; at: number }>();
+    days.set(a.senseId, mine);
+    // De cada día cuenta la primera respuesta: repetirla al rato no es recordarla.
+    const day = limaDay(a.at);
+    if (!mine.has(day)) mine.set(day, { hit: a.hit, at: Date.parse(a.at) });
+  }
+  const today = limaDay(new Date(now).toISOString());
+  const never: string[] = [];
+  const due: { id: string; at: number }[] = [];
+  for (const id of new Set(seen)) {
+    const mine = days.get(id);
+    if (!mine) { never.push(id); continue; }
+    if (mine.has(today)) continue;
+    const list = [...mine.values()];
+    const streak = list.length - 1 - list.findLastIndex((x) => !x.hit);
+    const at = list[list.length - 1].at + EAR_GAPS[Math.min(Math.max(streak - 1, 0), EAR_GAPS.length - 1)] * 86_400_000;
+    // Con medio día de margen: la clase no empieza siempre a la misma hora.
+    if (at - 43_200_000 <= now) due.push({ id, at });
+  }
+  due.sort((a, b) => a.at - b.at);
+  return Array.from({ length: Math.max(never.length, due.length) }, (_, i) => [due[i]?.id, never[i]]).flat().filter((id) => id !== undefined);
+}
+
+/**
+ * Reparte lo que se oye hoy: primero lo que toca volver a oír y, si sobra sitio, lo de siempre. Las nuevas ya suenan al
+ * enseñarlas, y de oído se preguntan en la clase siguiente. Lo que fue en un bloque no repite en el otro si hay más.
+ */
+function listeningOf(ear: readonly string[], newSenses: readonly string[], pool: readonly string[]) {
+  const used = new Set<string>();
+  const waiting = ear.filter((id) => !newSenses.includes(id));
+  return (max: number) => {
+    const again = waiting.filter((id) => !used.has(id)).slice(0, max);
+    const rest = [...pool.filter((id) => !used.has(id)), ...pool.filter((id) => used.has(id))].filter((id) => !again.includes(id)).slice(0, max - again.length);
+    const senses = [...again, ...rest];
+    senses.forEach((id) => used.add(id));
+    return { senses, again: again.length };
+  };
+}
+
 /** Los bloques en los que se usan las palabras, después de las nuevas. */
-function usingBlocks(input: Pick<PlanInput, "minutes" | "recent" | "grammar" | "tasks">, newSenses: readonly string[], review: readonly string[]): ClassBlock[] {
+function usingBlocks(input: Pick<PlanInput, "minutes" | "recent" | "ear" | "grammar" | "tasks">, newSenses: readonly string[], review: readonly string[]): ClassBlock[] {
   // Para usarlas: primero las de hoy, luego lo de la semana y, si no llega, lo que se acaba de repasar.
   const pool = [...new Set([...newSenses, ...input.recent, ...review])];
   const today = newSenses.length;
   const using = (n: number) => (today === 0 ? "Con lo que viste esta semana." : n > today ? `Las ${today} de hoy y ${n - today} de esta semana.` : "Con las palabras de hoy.");
+  const byEar = listeningOf(input.ear ?? [], newSenses, pool);
   return SHAPE[input.minutes].flatMap(([kind, max]): ClassBlock[] => {
+    if (kind === "escuchar" || kind === "frases") {
+      const { senses, again } = byEar(max);
+      const why = !again ? using(senses.length) : again < senses.length ? `${again} que ya viste y toca volver a oír, y ${senses.length - again} más.` : "Palabras que ya viste y toca volver a oír.";
+      return senses.length >= MIN_CHOICES ? [{ kind, size: senses.length, senses, why }] : [];
+    }
     if (kind === "repaso" || kind === "comprobar" || kind === "nuevas") return [];
     if (kind === "gramatica") {
       const g = input.grammar(newSenses, max);
@@ -260,7 +320,7 @@ export function buildPlan(input: PlanInput): ClassPlan {
 export const isUnsettled = (plan: Pick<ClassPlan, "blocks">) => plan.blocks.some((b) => b.kind === "nuevas" && !b.senses);
 
 /** Completa el plan tras «¿Ya las sabes?». `missed`: todas las que no supo y aún no se le enseñan, en orden de estudio. */
-export function settlePlan(plan: ClassPlan, input: Pick<PlanInput, "overdue" | "recent" | "grammar" | "tasks"> & { missed: readonly FreshWord[] }): ClassPlan {
+export function settlePlan(plan: ClassPlan, input: Pick<PlanInput, "overdue" | "recent" | "ear" | "grammar" | "tasks"> & { missed: readonly FreshWord[] }): ClassPlan {
   const at = plan.blocks.findIndex((b) => b.kind === "comprobar");
   if (at < 0 || !isUnsettled(plan)) return plan;
   const limit = plan.blocks.find((b) => b.kind === "nuevas")?.size ?? 0;
