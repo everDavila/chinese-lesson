@@ -35,7 +35,7 @@ function HanziInput({ id, label, ...props }: { id: string; label: string } & Rea
 }
 
 /** La frase con lo que cambia marcado: tachado en la suya, subrayado en la corregida. No depende solo del color. */
-function Marked({ parts, as, className }: { parts: DiffPart[]; as: "del" | "ins"; className?: string }) {
+export function Marked({ parts, as, className }: { parts: DiffPart[]; as: "del" | "ins"; className?: string }) {
   const Tag = as;
   return (
     <p lang="zh-Hans" className={cn("font-hanzi text-2xl wrap-break-word", className)}>

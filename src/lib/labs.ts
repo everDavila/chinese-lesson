@@ -25,6 +25,12 @@ export type Lab = {
 // Textos en messages/*.json → Lab.items.<slug>.{title,summary,history}.
 const REGISTRY: Lab[] = [
   {
+    // Escenas cortas con metas: la IA hace de la otra persona y corrige al final. Brief en BRIEF-CONVERSA.md;
+    // lógica en src/lib/conversa.ts, escenas en contenido/conversa/escenas.json.
+    slug: "conversa",
+    history: [{ date: "2026-12-28", id: "start" }],
+  },
+  {
     // Una frase propia con dos palabras de la tanda, corregida por DeepSeek. Brief en
     // BRIEF-CORREGIR-MI-CHINO.md; lógica en src/lib/free-correction.ts y correction-tasks.ts.
     slug: "corregir-mi-chino",

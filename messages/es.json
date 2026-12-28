@@ -941,6 +941,13 @@
           "start": "Primer piloto: diez frases por tanda de HSK 1, 2 o 3. También acepta la palabra escrita con un teclado chino. No guarda nada.",
           "practicar": "Pasa a Practicar, en Escritura, como «Teclear»: con cualquier fuente y guardando el avance. Aquí queda la demo, sin cuenta."
         }
+      },
+      "conversa": {
+        "title": "Conversa",
+        "summary": "Escenas cortas con una meta (pedir en un café, tomar un taxi): una IA hace de la otra persona y, al final, corrige tus frases.",
+        "history": {
+          "start": "Primer piloto: 12 escenas en borrador, 4 por nivel, con cuenta. Ella responde con la voz de Xiaoxiao; la conversación no se guarda y los puntos de gramática que fallas van a «Lo que te cuesta»."
+        }
       }
     },
     "frasesStep1": "Abre la clase de ejemplo y gira la tarjeta (Espacio).",
@@ -1360,6 +1367,7 @@
     "exerciseSentencesHint": "Oye una frase entera y elige qué significa",
     "exerciseType": "Teclear",
     "exerciseCorrect": "Corregir mi chino",
+    "exerciseConversa": "Conversa",
     "exerciseTypeHint": "Recuerda la palabra y escríbela en pinyin, como en el teléfono"
   },
   "Learn": {
@@ -1841,11 +1849,11 @@
     },
     "ai": {
       "title": "Inteligencia artificial en Gramática y Corregir mi chino",
-      "text": "En Gramática (en Practicar y en el laboratorio), cuando tu frase no está entre las respuestas previstas, se manda a DeepSeek para que diga si es correcta. Solo van la consigna y tu frase, desde el servidor, sin tu nombre, tu correo ni ningún identificador. DeepSeek es una empresa con sede en China y procesa los datos allí; su política dice que puede usar lo que recibe para mejorar sus modelos y no da un plazo de borrado. Por eso, no escribas datos personales en tus frases. La frase y la respuesta se guardan en Renshi, para no volver a preguntar lo mismo y para que el equipo las revise, y se cuenta cuántas consultas haces al día para poner un techo contra abusos. Las respuestas las genera una IA y pueden equivocarse. En «Corregir mi chino» (laboratorio) se mandan a DeepSeek, de la misma forma, tu frase, las dos palabras pedidas y lo que quisiste decir, si lo escribes. Ahí Renshi no guarda la frase: solo las palabras, si acertaste y el tipo de error. Si reportas una corrección, la frase sí se envía al equipo."
+      "text": "En Gramática (en Practicar y en el laboratorio), cuando tu frase no está entre las respuestas previstas, se manda a DeepSeek para que diga si es correcta. Solo van la consigna y tu frase, desde el servidor, sin tu nombre, tu correo ni ningún identificador. DeepSeek es una empresa con sede en China y procesa los datos allí; su política dice que puede usar lo que recibe para mejorar sus modelos y no da un plazo de borrado. Por eso, no escribas datos personales en tus frases. La frase y la respuesta se guardan en Renshi, para no volver a preguntar lo mismo y para que el equipo las revise, y se cuenta cuántas consultas haces al día para poner un techo contra abusos. Las respuestas las genera una IA y pueden equivocarse. En «Corregir mi chino» (laboratorio) se mandan a DeepSeek, de la misma forma, tu frase, las dos palabras pedidas y lo que quisiste decir, si lo escribes. Ahí Renshi no guarda la frase: solo las palabras, si acertaste y el tipo de error. Si reportas una corrección, la frase sí se envía al equipo. En «Conversa» (laboratorio) se manda a DeepSeek, de la misma forma, la conversación de la escena y lo que escribes en «¿Cómo lo digo?». Renshi no guarda la conversación: solo los puntos de gramática, si acertaste y el tipo de error, y cuántas consultas haces al día."
     },
     "voice": {
       "title": "Tu voz",
-      "text": "En los juegos de hablar del laboratorio, el audio (unos segundos) se manda a Azure Speech, de Microsoft, para reconocer lo que dijiste y evaluar la pronunciación. Renshi no guarda el audio. En «La última puerta» se anota en el registro del servidor qué entendió Azure frente a lo esperado, solo como texto y sin tu cuenta, para ajustar el juego."
+      "text": "En los juegos de hablar del laboratorio, el audio (unos segundos) se manda a Azure Speech, de Microsoft, para reconocer lo que dijiste y evaluar la pronunciación. Renshi no guarda el audio. En «La última puerta» se anota en el registro del servidor qué entendió Azure frente a lo esperado, solo como texto y sin tu cuenta, para ajustar el juego. En «Conversa», lo que dice la otra persona (texto de la IA, no tuyo) lo convierte en voz Azure."
     },
     "browser": {
       "title": "Tu navegador",
