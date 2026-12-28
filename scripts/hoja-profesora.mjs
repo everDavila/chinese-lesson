@@ -1,13 +1,13 @@
 // Hoja de revisión para la profesora: una página HTML suelta, para el celular, con las frases de contenido/revision/*.json.
 // Los textos salen del contenido del repo, no se copian a mano. La página no envía nada: arma un texto para copiar y pegar.
-// Una tanda trae `frases` sueltas (hoja-profesora.html), `textos` enteros o partes del `simulacro` (hoja-textos.html).
+// Una tanda trae `frases` sueltas (hoja-profesora.html), `textos` enteros, partes del `simulacro` o puntos de `gramatica` de HSK 3 (hoja-textos.html).
 // Uso: node scripts/hoja-profesora.mjs <salida.html> [contenido/revision/tanda-1.json]
 import { readFileSync, writeFileSync } from "node:fs";
 
 const read = (p) => JSON.parse(readFileSync(p, "utf8"));
 const out = process.argv[2];
 if (!out) throw new Error("Falta el archivo de salida.");
-const { titulo, frases = [], textos, simulacro } = read(process.argv[3] ?? "contenido/revision/tanda-1.json");
+const { titulo, frases = [], textos, simulacro, gramatica } = read(process.argv[3] ?? "contenido/revision/tanda-1.json");
 const grammar = new Map(read("contenido/gramatica/hsk-1.json").points.flatMap((p) => p.items).map((i) => [i.id, i]));
 const batches = read("contenido/borradores/frases-tandas-hsk1.json").frases;
 const texts = new Map(read("contenido/lecturas/muestra.json").texts.map((t) => [t.id, t]));
@@ -80,6 +80,34 @@ function resolveExam({ id, dudas }) {
   return { id, level: 3, title: last > it.from ? `Preguntas ${it.from} a ${last}` : `Pregunta ${it.from}`, es: `${part}: ${KIND[it.type]}`, rows, dudas };
 }
 
+const points = new Map(gramatica ? read("contenido/gramatica/hsk-3.json").points.map((p) => [p.id, p]) : []);
+/** Un punto de gramática: sus frases, los otros órdenes que aceptamos y, aparte, las frases que damos por malas (`mal`). */
+function resolvePoint({ id, dudas }) {
+  const p = points.get(id);
+  if (!p) throw new Error(`No encuentro el punto ${id}`);
+  const row = (at, l, extra) => ({ at, zh: l.pieces.join("") + l.end, py: join(l.pinyin), es: l.es, kind: "linea", ...extra });
+  const good = [];
+  const bad = [];
+  for (const it of p.items) {
+    const at = it.id.slice(id.length + 1);
+    if (it.sentences) {
+      good.push(...it.sentences.map((s, k) => row(`${at}-${k + 1}`, s, { nota: `Texto corto, oración ${k + 1} de ${it.sentences.length}` })));
+      continue;
+    }
+    if (it.from) good.push(row(`${at}-antes`, it.from, { nota: `Se pide: ${it.task}` }));
+    good.push(row(at, it));
+    const pinyin = new Map(it.pieces.map((z, k) => [z, it.pinyin[k]]));
+    for (const [k, order] of (it.answers ?? []).slice(1).entries()) good.push(row(`${at}-${"BCDE"[k]}`, { ...it, pieces: order, pinyin: order.map((z) => pinyin.get(z)) }, { nota: "Otro orden que aceptamos" }));
+    const wrong = it.type === "elige" ? { ...it.wrong, index: it.gap, kind: "swap" } : it.error;
+    if (!wrong) continue;
+    const swap = (list, x) => list.toSpliced(wrong.index, wrong.kind === "swap" ? 1 : 0, x);
+    bad.push(row(`${at}-mal`, { ...it, pieces: swap(it.pieces, wrong.piece), pinyin: swap(it.pinyin, wrong.pinyin) }, { kind: "mal", es: wrong.kind === "swap" ? `Lleva ${wrong.piece} y debería llevar ${it.pieces[wrong.index]}` : `Sobra ${wrong.piece}` }));
+  }
+  const rows = [...good, ...bad];
+  for (const [at] of dudas) if (!rows.some((r) => r.at === at)) throw new Error(`${id}: no hay ${at}`);
+  return { id, level: 3, title: p.title, es: `${p.items.length} ejercicios`, rows, dudas };
+}
+
 // Lo propio de cada hoja de hoja-textos.html.
 const PAGES = {
   textos: {
@@ -98,10 +126,18 @@ const PAGES = {
   <p class="soft">Solo usamos palabras de HSK 1 a 3: por eso a veces no está la más obvia.</p>`,
     pagina: { revision: 3, unidad: "parte", terminados: "terminadas", falta: "Marca al menos una parte.", preguntas: "Pregunta y opciones", tituloEnChino: false },
   },
+  gramatica: {
+    busca: "Hoja para revisar en el celular 72 ejercicios de gramática china de HSK 3, en seis temas. Se abre un tema, se leen sus frases con pinyin y español, y se toca la que suena raro o la frase mala que en realidad es correcta. Al final arma un mensaje para copiar y enviar.",
+    intro: `  <p>Son ejercicios de gramática para una app con la que se practica chino. Los escribió una inteligencia artificial y nadie que sepa bien chino los ha revisado.</p>
+  <p>Toca lo que suene raro o esté mal. Al final de cada tema hay cuatro frases que ponemos como malas: toca una solo si en realidad es correcta. Si todo está bien, dilo con el botón verde. Puedes hacer los que quieras.</p>
+  <p class="soft" lang="zh-Hans">请点一下不自然或有错的句子。每个语法点最后有四个“错误的句子”：如果其实是对的，请点一下。没有问题就点绿色按钮。可以只看几个语法点。</p>
+  <p class="soft">Solo usamos palabras de HSK 1 a 3: por eso a veces no está la más obvia.</p>`,
+    pagina: { revision: 5, unidad: "tema", terminados: "terminados", falta: "Marca al menos un tema.", preguntas: "Estas deberían estar mal 错误的句子", tituloEnChino: false },
+  },
 };
 
-const page = simulacro ? PAGES.simulacro : textos && PAGES.textos;
-const data = simulacro ? simulacro.map(resolveExam) : textos ? textos.map(resolveText) : items;
+const page = gramatica ? PAGES.gramatica : simulacro ? PAGES.simulacro : textos && PAGES.textos;
+const data = gramatica ? gramatica.map(resolvePoint) : simulacro ? simulacro.map(resolveExam) : textos ? textos.map(resolveText) : items;
 if (simulacro && simulacro.length !== exam.size) throw new Error("Falta alguna parte del simulacro.");
 if (new Set(data.map((i) => i.id)).size !== data.length) throw new Error("Hay algo repetido.");
 const html = readFileSync(new URL(page ? "./hoja-textos.html" : "./hoja-profesora.html", import.meta.url), "utf8")

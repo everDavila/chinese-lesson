@@ -3680,3 +3680,11 @@ Capturas: `bitacora-capturas/2026-12-28/reconoce-*.png` (antes: `2026-12-27/cort
 - **Probado.** `tsc`; `eslint` en `src`; 539 unitarias; `next build`; sobre ese build y `hanzi-dev`: `resumen-semanal.mjs`, `clase-en-inicio.mjs` y `nivel-en-inicio.mjs`, ya con `master` `1d14978`. Alumnos temporales borrados.
 - **Sin probar.** Celular real y Safari.
 - Capturas: antes, `bitacora-capturas/2026-12-28/semana-inicio-antes-390.png`; después, `semana-inicio-aviso-{390,390-oscuro,1280}.png` y `semana-inicio-pagina-{390,390-oscuro}-{arriba,abajo}.png`.
+
+## 2026-12-28 — Hoja 5 para la profesora: 72 ejercicios de gramática HSK 3 (rama `hoja-gramatica-seis`)
+
+- **Qué es.** Una página privada para el celular con los seis puntos nuevos: sus frases, los otros órdenes que la app acepta y, aparte, las 24 frases que damos por malas, por si alguna en realidad es correcta. Cada tema trae dos dudas concretas. No envía nada: arma un mensaje para copiar.
+- **Cómo.** `scripts/hoja-profesora.mjs` con `contenido/revision/tanda-5.json`; usa la misma plantilla que las hojas 2 y 3.
+- **Probado.** `eslint` y `tests/scripts/hoja-gramatica.mjs` a 360, 390 oscuro y 1000: marcar, corregir, copiar y seguir al recargar. `hoja-textos.mjs` y `hoja-simulacro.mjs` siguen bien. **Sin probar:** celular real y Safari.
+- **Al recibir** «Revisión 5 · N de 6 temas»: el id entre corchetes es el punto y cada renglón, el ejercicio (`error-1-mal` es la frase mala). Corregir en `contenido/gramatica/hsk-3.json`.
+- Capturas: `bitacora-capturas/2026-12-28/hoja-gramatica-{inicio,malas,dudas}-{360,390-oscuro,1000}.png` (pantalla nueva, sin «antes»).
