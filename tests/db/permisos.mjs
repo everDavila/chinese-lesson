@@ -760,6 +760,7 @@ for (const fn of [`give_example_lesson('${T2}')`, `lesson_payload('00000000-0000
   await expectOk("el alumno guarda un fallo con su tipo", M1, `${add("tone")} returning id`);
   await expectOk("Gramática guarda la consigna, sin palabra", M1, `insert into student_answers (exercise, item, hit, error_kind) values ('gramatica', 'mei-1', false, 'incorrect') returning id`);
   await expectFail("NO a nombre de otro", M1, `insert into student_answers (student_id, exercise, sense_id, hit) values ('${M2}', 'escuchar', '${S}', true) returning id`);
+  await expectOk("Corregir mi chino guarda el punto y el tipo, sin la frase", M1, `insert into student_answers (exercise, sense_id, item, hit, error_kind, expected) values ('corregir', '${S}', 'orden-tiempo', false, 'order', '今天 + 去') returning id`);
   await expectFail("un fallo sin tipo: rechazado", M1, `insert into student_answers (exercise, sense_id, hit) values ('escuchar', '${S}', false) returning id`);
   await expectFail("un tipo de error inventado: rechazado", M1, `${add("raro")} returning id`);
   await expectFail("sin palabra ni consigna: rechazado", M1, `insert into student_answers (exercise, hit) values ('escuchar', true) returning id`);
@@ -770,4 +771,36 @@ for (const fn of [`give_example_lesson('${T2}')`, `lesson_payload('00000000-0000
   await expectFail("no se borran", M1, `delete from student_answers returning id`);
   const home = (await as(M1, `select words_practiced, words_known, hard_count from student_home_stats()`)).rows[0];
   ok(home.words_practiced === 0 && home.words_known === 0 && home.hard_count === 0, "la memoria no mueve las cifras del inicio");
+}
+
+// Corregir mi chino (20261227050000): techo y tope propios; liberar gasto exige el token del servidor.
+{
+  const ok = (cond, label, extra = "") => { console.log(`${cond ? "✓" : "✗"} ${label}${extra ? " " + extra : ""}`); if (!cond) process.exitCode = 1; };
+  const C1 = "00000000-0000-0000-0000-000000000c71";
+  const C2 = "00000000-0000-0000-0000-000000000c72";
+  await run("alumnos de Corregir", `insert into auth.users (id, email) values ('${C1}', 'c1@x'), ('${C2}', 'c2@x');`);
+  const spend = async () => (await db.query(`select committed_usd::float8 as c, usd::float8 as u, calls from correction_ai_spend`)).rows[0];
+  const reserve = async (who) => (await as(who, `select correction_ai_reserve()::text as r`)).rows[0].r;
+  try { await asAnon(`select correction_ai_reserve()`); ok(false, "anon NO debía reservar"); } catch { ok(true, "anon NO llama a correction_ai_reserve"); }
+  let n = 0;
+  for (let i = 0; i < 101; i++) if (await reserve(C1)) n++;
+  ok(n === 100, "Corregir deja 100 frases al día por alumno", `(${n})`);
+  const day = await reserve(C2);
+  ok(typeof day === "string" && Math.abs((await spend()).c - 101 * 0.00502) < 1e-6, "cada reserva aparta el peor caso, y la rechazada no aparta nada");
+  await expectFail("el alumno NO lee el gasto", C1, `select day from correction_ai_spend`);
+  await expectFail("el alumno NO se borra la cuenta del día", C1, `delete from correction_ai_usage returning day`);
+  for (const [name, t] of [["falso", "'falso'"], ["vacío", "null"]]) {
+    try { await as(C1, `select correction_ai_settle(${t}, '${day}', 1, 1, 0)`); ok(false, `settle con token ${name} debía fallar`); }
+    catch (e) { ok(/no autorizado/.test(e.message), `un alumno NO libera gasto con el token ${name}`); }
+  }
+  const secret = process.env.GRAMMAR_AI_SECRET;
+  if (secret) {
+    const before = await spend();
+    await as(C2, `select correction_ai_settle('${secret.replace(/'/g, "''")}', '${day}', 800, 200, 0.0006)`);
+    const after = await spend();
+    ok(Math.abs(before.c - after.c - (0.00502 - 0.0006)) < 1e-6 && Math.abs(after.u - 0.0006) < 1e-6 && after.calls === 1, "con el token, la reserva se cambia por el gasto real");
+  } else console.log("· Sin GRAMMAR_AI_SECRET: no se prueba el ajuste del gasto");
+  await db.exec(`update correction_ai_spend set committed_usd = 0.996`);
+  ok((await reserve(C2)) === null, "si la reserva pasaría de USD 1, nadie reserva");
+  ok((await as(C2, `select grammar_ai_reserve() as r`)).rows[0].r !== undefined, "el tope de Corregir no toca el de Gramática");
 }

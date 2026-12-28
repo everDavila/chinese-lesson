@@ -102,3 +102,23 @@ test("el relleno tampoco repite significado con el rival", () => {
 test("sin rival ni relleno posible no hay pregunta", () => {
   assert.equal(rivalQuestion(buy, undefined, [buy], false, rng), null);
 });
+
+// ── «Corregir mi chino»: guarda una palabra de la tanda y el punto que dijo la IA ──
+const corrected = (over: Partial<PastAnswer>) => past({ exercise: "corregir", kind: "order", chosenSense: null, ...over });
+
+test("un fallo de «Corregir mi chino» entra por su punto de gramática, nunca como pregunta de la palabra", () => {
+  assert.deepEqual(planMistakes([corrected({ item: "zai-lugar" })]), [{ kind: "grammar", point: "zai-lugar", reason: "grammar" }]);
+});
+
+test("sin punto, o con uno que Gramática no practica, la tanda lo salta aunque se repita", () => {
+  assert.deepEqual(planMistakes([corrected({ item: null })]), []);
+  assert.deepEqual(planMistakes([20, 21, 22].map((d) => corrected({ item: "bi", at: at(d) }))), []);
+});
+
+test("un fallo de «Corregir mi chino» se cierra acertando el punto en Gramática, y no al revés", () => {
+  const miss = corrected({ item: "zai-lugar", at: at(20) });
+  const right = (day: number) => hit({ exercise: "gramatica", senseId: null, item: "zai-lugar-2", at: at(day) });
+  assert.equal(planMistakes([miss, right(21)]).length, 0);
+  assert.equal(planMistakes([miss, right(19)]).length, 1);
+  assert.equal(planMistakes([past({ exercise: "gramatica", senseId: null, item: "zai-lugar-1", at: at(20) }), hit({ exercise: "corregir", item: "zai-lugar", at: at(21) })]).length, 1);
+});

@@ -2,8 +2,8 @@ import "server-only";
 
 import { cache } from "react";
 
-import grammar from "../../contenido/gramatica-hsk1-piloto.json" with { type: "json" };
 import { findStruggles, grammarPoint, type AnswerExercise, type ErrorKind, type PastAnswer, type Struggle } from "./answer-memory";
+import { GRAMMAR_POINTS, isGrammarPoint, PRACTICABLE_POINTS } from "./grammar-points";
 import { tonePair } from "./sounds";
 import { createClient } from "./supabase/server";
 
@@ -22,11 +22,11 @@ export type StrugglesView = { answers: number; struggles: StruggleView[]; recent
 type Row = { exercise: string; sense_id: string | null; item: string | null; hit: boolean; error_kind: string | null; chosen_sense: string | null; chosen: string | null; expected: string | null; at: string };
 type SenseRow = { id: string; pinyin: string; meaning_es: string | null; words: { hanzi: string } | { hanzi: string }[] | null };
 
-const pointTitle = (point: string) => grammar.points.find((p) => p.id === point)?.title;
+const pointTitle = (point: string) => (isGrammarPoint(point) ? GRAMMAR_POINTS[point] : undefined);
 
 /** A dónde lleva «Practicar esto». Las que fallan en un ejercicio que se arma con una sola palabra van a ese; el resto, a tarjetas. */
 function practiceHref(s: Struggle): string {
-  if (s.type === "grammar") return "/estudiante?ejercicio=gramatica";
+  if (s.type === "grammar") return s.point && PRACTICABLE_POINTS.has(s.point) ? "/estudiante?ejercicio=gramatica" : "/lab/corregir-mi-chino";
   const exercise = ["tonos", "pinyin", "ordenar"].includes(s.exercise) && s.type !== "pair" ? s.exercise : "tarjeta";
   return `/estudiante?repaso=estas&palabras=${s.senses.slice(0, 20).join(",")}&ejercicio=${exercise}`;
 }
@@ -76,8 +76,9 @@ export async function getStruggles(): Promise<StrugglesView | null> {
       return { ...s, words: list, toneOnly: s.type === "pair" && list.length === 2 && tonePair(list[0].pinyin, list[1].pinyin) !== null, pointTitle: s.point && pointTitle(s.point), href: practiceHref({ senses, ...s }) };
     }).filter((s) => (s.type === "grammar" ? s.pointTitle : s.type === "pair" ? s.words.length === 2 : s.words.length > 0)),
     recent: recentRows.flatMap((a) => {
-      const word = a.senseId ? words.get(a.senseId) : undefined;
       const title = a.item ? pointTitle(grammarPoint(a.item)) : undefined;
+      // En «Corregir mi chino», si hay punto de gramática, eso es lo que falló y no la palabra.
+      const word = a.senseId && !(a.exercise === "corregir" && title) ? words.get(a.senseId) : undefined;
       // En Tonos y Ordenar lo respondido no se entiende suelto («2-4»): solo se dice el ejercicio.
       const chosen = a.exercise === "tonos" || a.exercise === "ordenar" ? undefined : (a.chosen ?? undefined);
       return word || title ? [{ key: `${a.at}${a.senseId ?? a.item}`, exercise: a.exercise, word, chosen, pointTitle: title }] : [];

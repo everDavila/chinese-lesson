@@ -42,6 +42,9 @@ try {
     ...[4, 3, 2].map((n) => ({ exercise: "tonos", sense_id: id("茶"), hit: false, error_kind: "tone", chosen: "3", expected: "2", at: ago(n) })),
     { exercise: "gramatica", item: "xiang-yao-1", hit: false, error_kind: "missing_piece", at: ago(1) },
     { exercise: "escuchar", sense_id: id("听"), hit: false, error_kind: "sound", at: ago(1) },
+    // «Corregir mi chino»: el primero entra por su punto; «bi» no lo practica Gramática, así que se salta aunque se repita.
+    { exercise: "corregir", sense_id: id("水"), item: "zai-lugar", hit: false, error_kind: "order", at: ago(1) },
+    ...[4, 3, 2].map((n) => ({ exercise: "corregir", sense_id: id("书"), item: "bi", hit: false, error_kind: "incorrect", at: ago(n) })),
     // Palabras ya respondidas bien: relleno para las opciones.
     ...["水", "书", "喝"].map((h) => ({ exercise: "elegir", sense_id: id(h), hit: true, error_kind: null, at: ago(5) })),
   ].map((r) => ({ item: null, sense_id: null, chosen_sense: null, chosen: null, expected: null, ...r, student_id: student })));
@@ -65,6 +68,7 @@ try {
   await page.waitForTimeout(500);
   await shot(page, "entrada-practicar-390");
   check("Practicar: nada se sale a 390 px", await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+  const promised = Number((await cta.innerText()).match(/\d+/)?.[0]);
   await cta.click();
   await page.waitForURL(/repaso=errores/);
 
@@ -117,6 +121,8 @@ try {
   check("final: nada se sale a 390 px", await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
   check("la tanda mezcla ejercicios", new Set(kinds).size >= 3, kinds);
   check("el par confundido sale con su rival entre las opciones", rivalSeen);
+  check("un fallo de «Corregir mi chino» trae su punto de gramática, y el que no se practica se salta", kinds.filter((k) => k === "gramatica").length === 2, kinds);
+  check("el botón promete las preguntas que hay", promised === total, { promised, total });
   check("el contador cuenta la tanda entera", kinds.length === total, { preguntas: kinds.length, total });
 
   // La cola envía en segundo plano: se espera a que lleguen.
