@@ -3990,3 +3990,9 @@ estilo y 567 unitarias; tras unir `master`, otra vez tipos, estilo, unitarias y 
 **Sin probar:** celular real, Safari, y si el audio se oye bien (los recorridos no escuchan).
 
 Capturas: `bitacora-capturas/2026-12-28/volver-a-oir-portada-390.png` y `volver-a-oir-pregunta-390.png`.
+
+## 2026-12-28 — Integración de `oido-por-dia` a `master`
+
+- Merge `2200cf7`, en la revisión que ordenó Ever. Sin choques, migración, variables ni dependencias. Según su sesión, Ever pidió seguir con la siguiente mejora, pero no ha visto este cambio en concreto.
+- **Probado:** GitHub en verde, `next build`, `tsc`, `eslint`, 569 unitarias, `validate:content`, y contra `hanzi-dev` `volver-a-oir`, `clase-en-inicio`, `clase-de-hoy`, `ya-las-sabes` y `mis-errores`. Xiaomo, 80 de 82: las dos conocidas de la analítica de Vercel en el build local.
+- **Sin probar:** celular real, Safari, cómo se oye el audio y producción con sesión.
