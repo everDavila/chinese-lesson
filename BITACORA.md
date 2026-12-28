@@ -3888,3 +3888,12 @@ Capturas: `bitacora-capturas/2026-12-28/reconoce-*.png` (antes: `2026-12-27/cort
 - **Catálogos del Design System.** Cargan las letras que ya nombraban.
 - **Sin probar:** celular real, lector de pantalla y oír los audios con atención a cada pareja.
 - Capturas: `bitacora-capturas/2026-12-28/escuchar-antes-{inicial,fallo}-{390,1280}-{claro,oscuro}.png` y `escuchar-despues-{inicial,fallo,fallo-corto,fallo-largo,acierto}-{360,390,1280}-{claro,oscuro}.png`.
+
+## 2026-12-28 — Integración de `ejemplos-hsk1` y `escuchar-parecidas` a `master`
+
+- Merges `6d3f54d` y `8c07a48`, en la revisión que ordenó Ever. Choques solo en los documentos; sin migración, variables ni dependencias.
+- **Comprobado:** en los ejemplos no cambia ningún carácter chino ni la estructura de los archivos.
+- **Probado sobre las dos juntas:** GitHub en verde en cada rama, `next build`, `tsc`, `eslint`, 559 unitarias, `validate:content`, `test:db`, `escuchar-parecidas.mjs` (108 respuestas), visuales (29 pasan, 7 saltadas) y Xiaomo (80 de 82: las dos conocidas de la analítica de Vercel en el build local).
+- **Pendiente:** cargar los ejemplos en la base de producción espera el GO de Ever.
+- **Despliegue lento:** el de `1ddac32` llevaba más de 13 minutos compilando en Vercel, sin error en el registro; lo normal es menos de uno. Mientras tanto producción sirvió la versión anterior.
+- **Sin probar:** celular real, «Escuchar» en producción con sesión y la revisión del chino por una persona.
