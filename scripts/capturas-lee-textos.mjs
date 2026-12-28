@@ -1,5 +1,6 @@
 // «Lee un texto corto» (/es/lab/lee-un-texto, sin sesión): lee los tres textos, toca palabras, responde acertando y
-// fallando, comprueba la ayuda contada, la línea resaltada y que nada desborde, y captura cada pantalla.
+// fallando, prende el pinyin, oye oraciones (con la voz pregenerada), comprueba la ayuda contada, la línea resaltada y
+// que nada desborde, y captura cada pantalla.
 // Uso: node scripts/capturas-lee-textos.mjs [puerto] [carpeta-de-salida]
 import { readFileSync } from "node:fs";
 import { chromium } from "@playwright/test";
@@ -25,6 +26,12 @@ async function run(level, width, height, scheme) {
   await page.waitForLoadState("networkidle").catch(() => {});
   const shot = (name, opts) => page.screenshot({ path: `${out}/lee-${tag}-${name}.png`, ...opts });
   const fits = async (where) => check(!(await page.evaluate(() => document.documentElement.scrollWidth > innerWidth)), `${tag} ${where}: desborda`);
+  const mp3 = [];
+  page.on("response", (res) => res.url().endsWith(".mp3") && mp3.push([res.status(), res.url()]));
+  const orphans = async (where) => {
+    const bad = await page.locator("main p[lang='zh-Hans']").evaluateAll((ps) => ps.flatMap((p) => [...p.querySelectorAll("[data-sign]")].filter((s) => s.textContent !== "“" && s.getBoundingClientRect().left <= p.getBoundingClientRect().left + 4).map(() => p.textContent)));
+    check(!bad.length, `${tag} ${where}: un signo empieza renglón en ${bad[0]}`);
+  };
   const word = (zh) => page.locator("main button[aria-pressed]", { hasText: new RegExp(`^${zh}$`) }).first();
 
   await page.getByRole("heading", { name: "Lee el texto" }).waitFor();
@@ -32,8 +39,7 @@ async function run(level, width, height, scheme) {
   check(!body.includes(t.lines[0].es), `${tag}: la traducción se ve antes de tiempo`);
   await shot("texto");
   await fits("texto");
-  const orphans = await page.locator("article p").evaluateAll((ps) => ps.flatMap((p) => [...p.querySelectorAll("[data-sign]")].filter((s) => s.textContent !== "“" && s.getBoundingClientRect().left <= p.getBoundingClientRect().left + 4).map(() => p.textContent)));
-  check(!orphans.length, `${tag}: un signo empieza renglón en ${orphans[0]}`);
+  await orphans("texto");
   // Tocar: la misma palabra dos veces cuenta una; un signo no se toca.
   const [a, b] = level === 1 ? ["商店", "饺子"] : level === 2 ? ["地铁", "找不到"] : ["邻居", "奇怪"];
   await word(a).click();
@@ -44,7 +50,28 @@ async function run(level, width, height, scheme) {
   check((await word(b).getAttribute("aria-pressed")) === "true" && (await page.locator("main button[aria-pressed=true]").count()) === 1, `${tag}: la palabra tocada no queda marcada`);
   await page.waitForTimeout(300); // la transición del color
   await shot("palabra");
+  // Pinyin arriba de cada palabra; el toque sigue igual. En HSK 1 no se prende: la ayuda contada no debe mencionarlo.
+  const words = t.lines.flatMap((l) => l.glosses).filter(Boolean).length;
+  check((await page.locator("article button [lang='zh-Latn']").count()) === 0, `${tag}: el pinyin sale sin pedirlo`);
+  if (level > 1) {
+    await page.getByRole("button", { name: "Mostrar pinyin" }).click();
+    check((await page.locator("article button [lang='zh-Latn']").count()) === words, `${tag}: falta pinyin en alguna palabra`);
+    await page.waitForTimeout(300);
+    await shot("pinyin");
+    await fits("pinyin");
+    await orphans("pinyin");
+    await page.getByRole("button", { name: "Escuchar la oración" }).first().click();
+    await page.getByRole("button", { name: "Detener" }).waitFor();
+    await page.waitForResponse((res) => res.url().endsWith(".mp3"), { timeout: 5000 }).catch(() => {});
+    check(mp3.length > 0, `${tag}: la oración no pidió su audio`);
+    await page.getByRole("button", { name: "Detener" }).waitFor({ state: "detached", timeout: 15_000 });
+  }
   await page.getByRole("button", { name: "Ir a las preguntas" }).click();
+  if (level > 1) {
+    await page.getByRole("button", { name: "Ocultar pinyin" }).waitFor();
+    if (level === 2) await shot("pregunta-pinyin");
+    await page.getByRole("button", { name: "Ocultar pinyin" }).click();
+  }
 
   for (const [i, q] of t.questions.entries()) {
     await page.getByRole("heading", { name: q.question }).waitFor();
@@ -74,10 +101,20 @@ async function run(level, width, height, scheme) {
   await page.getByRole("heading", { name: "¡Texto terminado!" }).waitFor();
   const end = await page.locator("main").first().innerText();
   check(end.includes("2 de 3 preguntas bien"), `${tag}: cuenta de aciertos`);
-  check(end.includes(level === 3 ? "Miraste 2 palabras y tradujiste 1 pregunta." : "Miraste 2 palabras."), `${tag}: ayuda contada`);
+  check(end.includes(["Miraste 2 palabras.", "Leíste con pinyin, miraste 2 palabras y escuchaste 1 oración.", "Leíste con pinyin, miraste 2 palabras, escuchaste 1 oración y tradujiste 1 pregunta."][level - 1]), `${tag}: ayuda contada`);
   for (const l of t.lines) check(end.includes(l.es), `${tag}: falta la traducción al final`);
   await shot("final", { fullPage: true });
   await fits("final");
+  // «Escuchar todo» pasa sola de una oración a la siguiente y se puede cortar.
+  await page.getByRole("button", { name: "Escuchar todo" }).click();
+  const now = page.locator("[aria-current=true] p[lang='zh-Hans']");
+  await now.filter({ hasText: t.lines[1].pieces.join("") }).waitFor({ timeout: 15_000 });
+  await shot("escuchar-todo");
+  await page.getByRole("button", { name: "Detener" }).click();
+  await page.waitForTimeout(400);
+  check((await now.count()) === 0, `${tag}: sigue sonando después de detener`);
+  const failedAudio = mp3.filter(([status]) => status >= 400);
+  check(!failedAudio.length, `${tag}: audio que no existe ${failedAudio[0]?.[1]}`);
   await page.getByRole("button", { name: "Leerlo otra vez" }).click();
   await page.getByRole("heading", { name: "Lee el texto" }).waitFor();
   if (level < 3) {
@@ -90,7 +127,7 @@ async function run(level, width, height, scheme) {
     await page.getByRole("heading", { name: texts.find((x) => x.level === level + 1).title }).waitFor();
   }
   check(errors.length === 0, `${tag}: ${errors[0]}`);
-  console.log(tag, "· errores", errors.length);
+  console.log(tag, "· audios", mp3.length, "· errores", errors.length);
   await ctx.close();
 }
 const RUNS = [[1, 390, 844, "light"], [2, 390, 844, "dark"], [3, 360, 740, "light"], [3, 390, 664, "dark"], [3, 1366, 768, "light"]];

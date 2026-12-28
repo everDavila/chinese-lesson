@@ -63,13 +63,25 @@ export const addLookup = (seen: readonly LookedUp[], word: LookedUp): readonly L
 
 export const countRight = (questions: readonly ReadingQuestion[], answers: readonly number[]) => questions.filter((q, i) => answers[i] === q.answer).length;
 
-/** «Leíste sin ayuda.», «Miraste 3 palabras.», «Miraste 1 palabra y tradujiste 2 preguntas.» */
-export function helpSummary(words: number, translated: number): string {
+/** La oración entera, tal como se generó su audio (el reproductor lo busca por el texto exacto). */
+export const lineText = (line: ReadingLine) => line.pieces.join("");
+
+/** Sueltos, estos suenan distinto que en la frase (只 zhǐ / zhī, 一 yī / yí, 着 zhe / zháo): mejor callar que contradecir el pinyin. */
+const AMBIGUOUS_ALONE = /^[一不了着的地得只还都行上]$/;
+export const soundsAlone = (zh: string) => !AMBIGUOUS_ALONE.test(zh);
+
+export type Help = { words: number; translated: number; pinyin: boolean; heard: number };
+
+/** «Leíste sin ayuda.» o «Leíste con pinyin, miraste 3 palabras y escuchaste 1 oración.» */
+export function helpSummary({ words, translated, pinyin, heard }: Help): string {
+  const count = (n: number, one: string, many: string) => `${n} ${n === 1 ? one : many}`;
   const parts = [
-    words > 0 && `miraste ${words} ${words === 1 ? "palabra" : "palabras"}`,
-    translated > 0 && `tradujiste ${translated} ${translated === 1 ? "pregunta" : "preguntas"}`,
+    pinyin && "leíste con pinyin",
+    words > 0 && `miraste ${count(words, "palabra", "palabras")}`,
+    heard > 0 && `escuchaste ${count(heard, "oración", "oraciones")}`,
+    translated > 0 && `tradujiste ${count(translated, "pregunta", "preguntas")}`,
   ].filter((p) => p !== false);
   if (!parts.length) return "Leíste sin ayuda.";
-  const text = parts.join(" y ");
+  const text = parts.length === 1 ? parts[0] : `${parts.slice(0, -1).join(", ")} y ${parts.at(-1)}`;
   return `${text[0].toUpperCase()}${text.slice(1)}.`;
 }

@@ -931,7 +931,8 @@
         "title": "Lee un texto corto",
         "summary": "Una historia de pocas líneas, sin pinyin ni traducción, y tres preguntas. Si no sabes una palabra, la tocas; al final ves cuántas miraste.",
         "history": {
-          "start": "Primer piloto: un texto de HSK 1, uno de HSK 2 y uno de HSK 3, en borrador. Al corregir se resalta la línea donde estaba la respuesta. Sin audio. No guarda nada."
+          "start": "Primer piloto: un texto de HSK 1, uno de HSK 2 y uno de HSK 3, en borrador. Al corregir se resalta la línea donde estaba la respuesta. Sin audio. No guarda nada.",
+          "ayudas": "Botón para mostrar el pinyin sobre cada palabra y audio de Xiaoxiao en cada oración; al terminar, el texto entero seguido. Lo que uses antes de responder se cuenta como ayuda."
         }
       },
       "di-la-palabra": {

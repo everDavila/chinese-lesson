@@ -2898,3 +2898,12 @@ Capturas: antes `bitacora-capturas/2026-12-27/01…06-gramatica-ia-{estructura,s
 - **Probado.** `tsc` y `eslint` limpios; 400 unitarias; `next build`; recorrido automático de los tres textos a 360, 390 y 1366 px, claro y oscuro, acertando, fallando y repitiendo. En 390 × 664, la pregunta de HSK 3 traducida se pasa 9 px. Los otros tres pilotos de frases abren y cambian de nivel.
 - **Sin probar.** Celular real y Safari. Los textos no los ha revisado una persona que sepa bien chino.
 - Capturas: `bitacora-capturas/2026-12-27/lee-{hsk1-390,hsk2-390-oscuro,hsk3-360,hsk3-390-oscuro,hsk3-1366}-{texto,palabra,pregunta,acierto,fallo,final}.png`. Script: `scripts/capturas-lee-textos.mjs`.
+
+## 2026-12-27 — «Lee un texto corto»: pinyin a pedido y audio (rama `lee-textos-audio`)
+
+- **Por qué.** Lo pidió Ever: un botón arriba para mostrar el pinyin, sin cambiar lo que pasa al tocar una palabra, y audio.
+- **Cambio.** «Mostrar pinyin» lo pone sobre cada palabra; empieza apagado en cada texto. Cada oración tiene su audio, la palabra tocada suena y al final «Escuchar todo» lee el texto marcando la oración. El resumen cuenta la ayuda: «Leíste con pinyin, miraste 2 palabras y escuchaste 1 oración.»
+- **Audios en producción, con GO de Ever.** Las 20 oraciones en voz normal y lenta: 40 generados, 0 fallos, unos 1100 caracteres de la cuota gratis.
+- **Probado.** `tsc` y `eslint` limpios; 401 unitarias; `next build`; recorrido de los tres textos a 360, 390 y 1366 px, claro y oscuro, con los audios de producción. En 390 × 664, la pregunta de HSK 3 traducida se pasa 32 px.
+- **Sin probar.** Celular real y Safari.
+- Capturas: `bitacora-capturas/2026-12-27/lee-{hsk2-390-oscuro,hsk3-360,hsk3-390-oscuro,hsk3-1366}-pinyin.png`, `lee-hsk2-390-oscuro-pregunta-pinyin.png` y `lee-*-escuchar-todo.png`; las demás `lee-*` se rehicieron con esta versión.
