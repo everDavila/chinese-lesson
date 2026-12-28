@@ -3248,3 +3248,58 @@ Capturas: antes `bitacora-capturas/2026-12-27/01…06-gramatica-ia-{estructura,s
 - **Probado sobre lo unido:** `next build`, `tsc`, `eslint`, 469 unitarias, `test:db` (297), lecturas, Xiaomo (82; dos se comprueban en desarrollo porque el build local no tiene la analítica de Vercel), visuales (29) y los recorridos de resumen semanal, «Mis errores», «Lo que te cuesta» y lecturas.
 - **Sin probar:** celular real, Safari y el resumen con el historial de un alumno de verdad.
 - Capturas: las de la rama; la pantalla no cambió al unirla.
+
+## 2026-12-27 — Gramática HSK 2 y 3 en `/lab/gramatica-niveles` (rama `gramatica-lab-hsk23`)
+
+- **Qué es.** El código de las tandas 4 y 5 de `BRIEF-GRAMATICA-NIVELES.md`, con GO de Ever. El piloto ya no es solo HSK 1: el selector abre HSK 2 (264 ejercicios) y HSK 3 (264). Traza sigue en su propio piloto. Todo es borrador y solo vive en `/lab`; no guarda nada.
+- **La escalera, en código** (`LADDER` en `src/lib/grammar-levels.ts`):
+  - **HSK 2** suma Encuentra el error y Transforma. Al ordenar sobra una ficha, y se avisa: «Sobra 1 ficha».
+  - **HSK 3** suma el Banco de palabras: tres frases seguidas con un hueco cada una y cinco palabras, de las que sobran dos. Al ordenar sobran dos o tres fichas: «Algunas fichas sobran», sin decir cuántas.
+  - En HSK 3, el pinyin y la regla salen solo al responder. **Mantener presionada una ficha la hace sonar**, sin colocarla.
+- **Corrección.**
+  - Ordena y Transforma: valen los órdenes aceptados, sin las trampas. Si el alumno usó una trampa, sale el porqué de **esa** trampa; si dejó fuera una pieza buena, «Te faltó «…»».
+  - Encuentra el error: se toca la pieza; después se ve tachada, con la frase bien dicha y el porqué.
+  - Banco: corrige hueco por hueco. Una palabra que sobra trae su porqué; una buena puesta en otro hueco dice en qué frase iba.
+- **Cómo.** La lógica pura está en `grammar-levels.ts` (`trapsOf`, `checkOrdena` con trampas, `errorSentence`, `checkBanco`). La pantalla está en `grammar-levels-lab.tsx`, con una ficha común (`Tile`) que mantiene presionada suena. `GrammarItem` sigue siendo «ejercicio de una frase», así «Descompón» no cambia; el Banco va aparte (`PracticeItem`). Se actualizaron los textos del piloto en es, en y zh. Sin migración ni variables.
+- **Probado.**
+  - `tsc`, `eslint` de lo tocado, 421 unitarias y `next build`. Hay 6 pruebas nuevas que recorren todo el contenido de HSK 2 y 3:
+    - ninguna respuesta usa una trampa;
+    - toda respuesta aceptada se corrige como buena;
+    - la pieza mal de Encuentra el error está donde se marca;
+    - cada banco tiene sus 3 respuestas, distintas.
+  - Recorrido nuevo, `tests/scripts/gramatica-niveles.mjs`, contra el servidor de la rama, a 390 px:
+    - salen los 5 tipos de HSK 2 y los 6 de HSK 3;
+    - usar la trampa explica por qué sobra;
+    - mantener una ficha no la coloca, y en HSK 3 no hay pinyin;
+    - nada se sale de la pantalla y no hay errores de página, en claro y en oscuro.
+- **Sin probar:** celular real (el «mantener para oír» se probó con mouse, no con el dedo), Safari y lectores de pantalla.
+- **Para cuando pase a Practicar.**
+  - La página carga los tres JSON (unos 95 KB comprimidos más que antes); en Practicar convendría cargar solo el nivel elegido.
+  - Encuentra el error marca la pieza mal con ✓ verde y tachada, porque «era esta»; ver si se entiende.
+  - Una frase armada dejando fuera fichas buenas puede ser válida (他很忙 con las fichas de 工作日他忙得很) y hoy cuenta como error.
+- Capturas: `bitacora-capturas/2026-12-27/gramatica-niveles-selector-claro-antes.png` (HSK 2 y 3, «Muy pronto») y 36 `gramatica-niveles-*-despues.png`: el selector de HSK 2 y de HSK 3, y cada tipo antes y después de responder; HSK 3 también en oscuro.
+
+## 2026-12-27 — Entrada por temas en `/lab/gramatica-niveles` (rama `gramatica-entrada`)
+
+- **Origen.** Ever miró mandarinbean.com y quiso poder elegir qué gramática estudiar. El piloto ya lo permitía, pero con una lista plana que con HSK 2 y 3 llegaba a 24 botones por nivel. Prototipo, GO y código el mismo día.
+- **Qué cambia.** Se elige nivel, sale «Sigue con…» y los temas van en 8 familias que se abren. Cada tema tiene su ficha (regla, ejemplo con audio, error típico y, en cinco, su continuación en HSK 3) antes de practicar. Hay «Salir» durante la práctica, y el final usa el armazón común (`ResultsLayout`) y propone el tema que sigue.
+- **«Todo mezclado»** esconde el tema hasta responder, también en HSK 1 y 2.
+- **Avance** en `localStorage` (`renshi:lab-gramatica`): último resultado por tema y último nivel. No sale del navegador. Lo que no se entienda al leerlo se ignora.
+- **Cómo.** Lógica pura en `src/lib/grammar-topics.ts`; pantallas en `grammar-entry.tsx`; guardado en `grammar-progress-store.ts`. En `grammar-levels-lab.tsx` cambian solo el arranque, la cabecera y el final: los ejercicios no se tocaron.
+- **Por qué sale de `gramatica-lab-hsk23` y no de `master`.** Esa rama choca con `master` (`arreglos-interfaz`) dentro de Ordena. Resolverlo aquí habría dejado dos versiones del mismo arreglo.
+- **Probado.** `tsc`, `eslint` de lo tocado, 425 unitarias (4 nuevas) y `next build`. Recorrido nuevo `tests/scripts/gramatica-temas.mjs` a 390 (claro y oscuro), 360 y 1366; y `tests/scripts/gramatica-niveles.mjs`, adaptado a los botones nuevos: siguen saliendo los 5 tipos de HSK 2 y los 6 de HSK 3.
+- **Sin probar:** celular real, Safari, lector de pantalla y que el audio suene. El botón Atrás salía del piloto: arreglado el mismo día (abajo).
+- **Atrás.** Lista, ficha y práctica son pasos del historial, con dirección propia (`#2-bi`, `#2-bi/practica`, `#mezcla`). Atrás va de la práctica al tema y del tema a la lista, a la altura y con las familias que estaban abiertas; «Salir» y «Todos los temas» usan el mismo historial. Una práctica a medias no se retoma con Adelante ni al recargar: queda en su tema. Un enlace directo a un tema pone la lista debajo.
+- **Fallo que encontró el recorrido:** pasar a la continuación en HSK 3 cerraba las familias abiertas, y al volver la lista salía plegada.
+- **Explicaciones de HSK 1.** Las 12 de `contenido/gramatica/hsk-1.json`, reescritas como las de HSK 2 y 3: qué dice, dónde va y un ejemplo. Falta que la profesora las revise. `contenido/gramatica-hsk1-piloto.json` (Practicar y `/lab/gramatica`, en producción) conserva las antiguas.
+- **Probado tras esto.** `tsc`, `eslint` de lo tocado, 426 unitarias, `next build` y los dos recorridos; el de temas prueba ahora Atrás, Adelante y el enlace directo.
+- Capturas: `gramatica-temas-regla-hsk1-390.png` y `-390-oscuro.png` (ficha con la explicación nueva) y `bitacora-capturas/2026-12-27/gramatica-temas-*.png` (lista, tema, práctica, final, lista con avance, mezcla y mezcla respondida; a 390, 390 oscuro, 360 y 1366). El antes es `gramatica-niveles-hsk2-selector-claro-despues.png`.
+
+## 2026-12-28 — `gramatica-entrada` al día con `master` (`b4a5741`)
+
+- **El choque.** `master` cambió la pantalla corregida de Ordena («Estructura de la frase») y esta rama le había sumado fichas que sobran y Transforma. Quedan las dos cosas: Ordena y Transforma usan la pantalla nueva en HSK 1, 2 y 3.
+- **Lo que se ajustó.** Una ficha que sobra sale en rojo, no se puede tocar y su porqué va en el panel; si falta una, dice cuál. «Descompón» solo sale donde hay contenido (HSK 1) y abre en la pieza clave; en HSK 2 y 3 sale el pinyin de la frase. El tema se ve siempre al corregir.
+- `scripts/capturas-estructura.mjs` entra ahora por la ficha del tema. La frase de 了 cambió: la de antes es el ejemplo de la ficha y no se practica después.
+- **Probado.** `next build`, `tsc`, `eslint`, 470 unitarias, los recorridos de temas, de niveles y de Estructura, y Ordena y Transforma con acierto, mal orden, ficha que sobra y ficha que falta.
+- **A saber.** En frases largas con una ficha que sobra, el panel tapa parte de la frase correcta a 390 px; se ve al desplazarse. Sin probar: celular real y Safari.
+- Capturas: `bitacora-capturas/2026-12-28/ordena-unida-*.png` y `37-estructura-*-despues.png`. El antes de cada mitad está en `bitacora-capturas/2026-12-27/`.
