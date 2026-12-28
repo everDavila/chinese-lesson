@@ -13,6 +13,7 @@
    "status": "draft",
    "title": "买衣服",
    "titleEs": "Comprar ropa",
+   "kind": "Relato",
    "lines": [
     {
      "pieces": ["今天", "是", "星期六", "，", "我", "不", "上班", "。"],
@@ -94,6 +95,7 @@
    "status": "draft",
    "title": "奶奶的红茶",
    "titleEs": "El té de la abuela",
+   "kind": "Relato",
    "lines": [
     {
      "pieces": ["昨天", "是", "奶奶", "的", "生日", "。"],
@@ -198,6 +200,7 @@
    "status": "draft",
    "title": "邻居的猫",
    "titleEs": "El gato de la vecina",
+   "kind": "Relato",
    "lines": [
     {
      "pieces": ["我", "最近", "刚", "搬家", "，", "邻居", "是", "一", "位", "老人", "。"],

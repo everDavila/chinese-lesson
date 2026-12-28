@@ -26,6 +26,18 @@ pregunta en chino y las opciones en español, como puente; HSK 3 y 4, todo en ch
 después de responder. El pinyin y el toque valen también en la pregunta. La traducción sale al corregir o al pedirla, y
 pedirla cuenta como ayuda. En las opciones, tocar es elegir: ahí solo hay pinyin.
 
+## Entrada por niveles (2026-12-27)
+
+Prototipo aprobado y programado con GO de Ever (rama `lecturas-entrada`).
+Prototipo: lienzo privado «Gramática y lecturas: prototipo de vistas» (https://claude.ai/artifact/PmQKEahdVwo9xPQBizGpnL).
+
+- **Nivel → lista → texto.** Cada texto dice tipo, largo y caracteres, y el resultado si ya se leyó (✓ solo con todo bien).
+  Tiene dirección propia (`?texto=<id>`): Atrás vuelve a la lista.
+- **«Sigue con…»:** el primero sin leer del nivel; si no queda, el de los niveles de arriba; con todo leído, releer el que peor salió.
+- **Avance:** el último resultado de cada texto, solo en el navegador. Salir a medias no cuenta.
+- **«Por escribir»:** los 12 textos propuestos, con su idea en [contenido/lecturas/plan.json](contenido/lecturas/plan.json).
+  Se ven y no se abren. Al escribir uno pasa a `muestra.json` con su `kind` y se quita del plan. Escribirlos pide otro GO.
+
 ## Reglas de los textos
 
 - Historia mínima con un giro o una consecuencia; nada de listas de datos.

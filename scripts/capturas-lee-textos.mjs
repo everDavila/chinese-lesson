@@ -23,7 +23,7 @@ async function run(level, width, height, scheme) {
   page.on("pageerror", (e) => errors.push(e.message));
   // En local no existe el script de analítica de Vercel: su 404 no cuenta.
   page.on("console", (m) => m.type() === "error" && !m.location().url.includes("/_vercel/") && errors.push(m.text().slice(0, 200)));
-  await page.goto(`http://localhost:${port}/es/lab/lee-un-texto?nivel=${level}`);
+  await page.goto(`http://localhost:${port}/es/lab/lee-un-texto?texto=${t.id}`);
   await page.waitForLoadState("networkidle").catch(() => {});
   const shot = (name, opts) => page.screenshot({ path: `${out}/lee-${tag}-${name}.png`, ...opts });
   const fits = async (where) => check(!(await page.evaluate(() => document.documentElement.scrollWidth > innerWidth)), `${tag} ${where}: desborda`);
@@ -142,7 +142,7 @@ async function run(level, width, height, scheme) {
       else { await page.locator("main ul button").nth(t.questions[i - 1].answer).click(); await page.getByRole("button", { name: /^(Siguiente|Terminar)$/ }).click(); }
     }
     check((await page.locator("main").first().innerText()).includes("Leíste sin ayuda."), `${tag}: al repetir no empieza de cero`);
-    await page.getByRole("link", { name: `Leer el de HSK ${level + 1}` }).click();
+    await page.getByRole("link", { name: "Leer el siguiente" }).click();
     await page.getByRole("heading", { name: texts.find((x) => x.level === level + 1).title }).waitFor();
   }
   check(errors.length === 0, `${tag}: ${errors[0]}`);
