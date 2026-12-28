@@ -3543,3 +3543,14 @@ Capturas: `bitacora-capturas/2026-12-28/reconoce-*.png` (antes: `2026-12-27/cort
 - **Gramática HSK 3.** 21 de 24 puntos están en su nivel; 3 son de HSK 2. Faltan puntos frecuentes, como 只有…才 y 为了. Lista completa en `contenido/gramatica/cotejo-oficial.md`.
 - **Sin tocar:** ejercicios, app y base. Corregir niveles o añadir puntos espera a Ever.
 - **Queda** `scripts/cotejar-vocabulario-oficial.py` para repetirlo si el PDF vuelve a cambiar. Sin capturas: no hay cambio visual.
+
+## 2026-12-28 — «Preguntar» en las fichas reales (rama `preguntar-real`)
+
+- **Qué cambia.** Al pie de la ficha hay un plegable, «¿Tienes una duda sobre …?». La IA responde ahí mismo, sin salir de la práctica ni de la clase. Sale al estudiar palabras nuevas y al abrir una palabra en los resultados, solo en HSK 1 a 3. En el repaso no, porque daría la respuesta antes de recordar. GO de Ever.
+- **Cómo.** `getPracticeLesson` añade a cada palabra su número del temario, en paralelo. Si esa lectura falla, solo falta «Preguntar». Mismos topes, caché y reporte que el piloto; sin migración ni variables.
+- **Corregido.** El pinyin de los ejemplos dejaba caracteres sin leer en los nombres («ān 娜»): hay una lista corta de lecturas para nombres y países. También alcanza a «Corregir mi chino».
+- **Privacidad.** El aviso ya no dice que es solo del laboratorio, en los tres idiomas. No se guarda ni se envía nada nuevo.
+- **Probado.** `tsc`; `eslint` en `src`; 528 unitarias; `next build`; `preguntar-real.mjs` (390 claro y oscuro, 1280, IA real), `preguntar-ficha.mjs`, `clase-de-hoy.mjs` de 15 min y `mis-errores.mjs` contra `hanzi-dev`. Alumnos temporales borrados.
+- **Ojo con la calidad.** En la prueba, la IA dijo que 你好 sirve también con «un saludo de despedida», y no es así. Sus respuestas siguen sin revisión nativa; el aviso y el botón de reportar están a la vista.
+- **Sin probar.** Celular real con su teclado y Safari.
+- Capturas: `bitacora-capturas/2026-12-28/preguntar-real-{antes,plegada,caja,respuesta}-{390,390-oscuro,1280}.png` y `preguntar-real-resultados-{390,390-oscuro,1280}.png`.

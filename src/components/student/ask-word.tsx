@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useId, useRef, useState } from "react";
 import { Volume2 } from "lucide-react";
 import { askAboutWord, type QuestionResult } from "@/actions/word-question";
 import { ReportButton } from "@/components/student/practice/report-button";
@@ -8,6 +8,7 @@ import { ToneText } from "@/components/student/tone-text";
 import { Button, buttonVariants } from "@/components/ui/button";
 import { Link } from "@/i18n/navigation";
 import { speakChinese } from "@/lib/speech";
+import { cn } from "@/lib/utils";
 import { questionProblem, splitHanzi, suggestionsFor, type QuestionProblem } from "@/lib/word-question";
 
 // «Preguntar» al pie de la ficha de una palabra (BRIEF-PREGUNTAR-IA.md): una duda, una respuesta corta de la IA.
@@ -27,7 +28,9 @@ function Mixed({ text }: { text: string }) {
   return splitHanzi(text).map((p, i) => (p.zh ? <span key={i} lang="zh-Hans" className="font-hanzi">{p.text}</span> : p.text));
 }
 
-export function AskWord({ order, hanzi, signedIn }: { order: number; hanzi: string; signedIn: boolean }) {
+/** `titled`: con su título y su línea. En la ficha real no hace falta: los pone el plegable que lo abre. */
+export function AskWord({ order, hanzi, signedIn, titled = true }: { order: number; hanzi: string; signedIn: boolean; titled?: boolean }) {
+  const id = useId();
   const [question, setQuestion] = useState("");
   const [busy, setBusy] = useState(false);
   const [warning, setWarning] = useState("");
@@ -58,8 +61,8 @@ export function AskWord({ order, hanzi, signedIn }: { order: number; hanzi: stri
   };
 
   return (
-    <section aria-labelledby="ask-title" className="flex flex-col gap-3 border-t border-border pt-5">
-      <h2 id="ask-title" className="text-lg font-semibold">Preguntar</h2>
+    <section aria-label="Preguntar" data-testid="ask" className={cn("flex flex-col gap-3", titled && "border-t border-border pt-5")}>
+      {titled && <h2 className="text-lg font-semibold">Preguntar</h2>}
       {!signedIn ? (
         <div className="flex flex-col items-start gap-3">
           <p>Entra con tu cuenta para preguntar sobre esta palabra.</p>
@@ -107,15 +110,15 @@ export function AskWord({ order, hanzi, signedIn }: { order: number; hanzi: stri
         </div>
       ) : (
         <form className="flex flex-col gap-3" onSubmit={(e) => { e.preventDefault(); void ask(); }}>
-          <label htmlFor="ask-question" className="text-sm text-muted-foreground">¿Qué duda tienes sobre <span lang="zh-Hans" className="font-hanzi text-base text-foreground">{hanzi}</span>?</label>
+          <label htmlFor={id} className={cn("text-sm text-muted-foreground", !titled && "sr-only")}>¿Qué duda tienes sobre <span lang="zh-Hans" className="font-hanzi text-base text-foreground">{hanzi}</span>?</label>
           <textarea
             ref={fieldRef}
-            id="ask-question"
+            id={id}
             rows={3}
             value={question}
             readOnly={busy}
             placeholder="Por ejemplo: ¿puedo decir…?"
-            aria-describedby="ask-note"
+            aria-describedby={`${id}-nota`}
             onChange={(e) => { setQuestion(e.target.value); setWarning(""); }}
             className="w-full resize-none rounded-xl border border-input bg-card px-4 py-3 text-base focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none"
           />
@@ -128,7 +131,7 @@ export function AskWord({ order, hanzi, signedIn }: { order: number; hanzi: stri
           </div>
           {warning && <p role="alert" className="text-sm text-destructive">{warning}</p>}
           <Button type="submit" size="lg" disabled={busy || !question.trim()}>{busy ? "Pensando la respuesta…" : "Preguntar"}</Button>
-          <p id="ask-note" className="text-xs text-muted-foreground">
+          <p id={`${id}-nota`} className="text-xs text-muted-foreground">
             Responde una IA externa (DeepSeek, que procesa los datos en China) y puede equivocarse. Van tu pregunta y esta palabra, sin tu nombre. Renshi guarda la pregunta y la respuesta, sin decir de quién son, para responder a otros que pregunten lo mismo. No escribas datos personales.
           </p>
         </form>
