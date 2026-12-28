@@ -3968,3 +3968,25 @@ Capturas: `bitacora-capturas/2026-12-28/comprobar-antes-*.png` (Inicio y sus blo
 - Merge `2a2b898`, con GO de Ever. Choque solo en la bitácora. Su migración `20261228080000_comprobar.sql` ya estaba en producción, aplicada por su sesión; comprobado antes de subir: ninguna pendiente. Copia de su respaldo en `backups/supabase-2026-12-28T1537.json` de la carpeta principal.
 - **Probado sobre la unión exacta:** `next build`, `tsc`, `eslint`, 566 unitarias, `validate:content`, `test:db`, y contra `hanzi-dev` con alumnos temporales borrados: `ya-las-sabes` (mitad, todas y ninguna), `clase-de-hoy`, `clase-en-inicio`, `nivel-en-inicio`, `mis-errores` y `escuchar-con-sesion` en HSK 2. Xiaomo, 80 de 82: las dos conocidas de la analítica de Vercel en el build local.
 - **Sin probar:** celular real, Safari, la clase de 60 minutos y producción con sesión.
+
+## 2026-12-28 — La clase vuelve a preguntar de oído (rama `oido-por-dia`)
+
+**Por qué.** El repaso solo mira si reconoces la palabra al leerla. «Escuchar» daba prioridad a las palabras del día, y las de
+semanas atrás volvían a sonar solo si sobraba sitio.
+
+**Qué cambió.** «Escuchar» y «Frases» traen primero lo que toca volver a oír: cada palabra lleva su cuenta de oído (1, 3, 10, 30 y
+90 días) con las respuestas que ya se guardaban, de la clase o de Practicar. Las del día llenan lo que sobre y se preguntan de oído
+en la clase siguiente. La clase dura lo mismo. Ninguna pantalla cambia, solo la línea que dice por qué toca ese bloque.
+Sin migración, variables ni dependencias.
+
+**Medido** con `scripts/simular-clases.mjs` (90 días, alumno simulado que acierta el 85 % y va a diario). Palabras oídas en
+al menos tres días distintos después de aprenderlas: clase de 15, del 12 al 41 %; de 30, del 14 al 47 %; de 60, del 59 al
+77 %. Con un atraso de 96 palabras como el de Ever, en la de 30: del 8 al 41 %. Es un modelo, no una predicción.
+Costo: el día que se aprende una palabra, casi nunca se pregunta de oído.
+
+**Probado** contra un build con `hanzi-dev`: `volver-a-oir.mjs` (nuevo), `ya-las-sabes`, `clase-en-inicio` y `clase-de-hoy`. Tipos,
+estilo y 567 unitarias; tras unir `master`, otra vez tipos, estilo, unitarias y build.
+
+**Sin probar:** celular real, Safari, y si el audio se oye bien (los recorridos no escuchan).
+
+Capturas: `bitacora-capturas/2026-12-28/volver-a-oir-portada-390.png` y `volver-a-oir-pregunta-390.png`.
