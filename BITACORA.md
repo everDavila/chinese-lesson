@@ -3362,6 +3362,16 @@ Capturas: `bitacora-capturas/2026-12-28/reconoce-*.png` (antes: `2026-12-27/cort
 - **Sin probar:** celular real, Safari, corte de red a mitad de una clase y «Tu frase» con la IA real dentro de la clase (el recorrido la salta). Tampoco si los minutos anunciados son realistas: eso lo dirá una clase de verdad.
 - Capturas: (`bitacora-capturas/2026-12-27/`, pantalla nueva: no hay «antes») `clase-nivel-390.png`, `clase-portada-390.png`, `clase-retomar-390.png`, `clase-bloque-gramatica-390.png`, `clase-bloque-frase-390.png`, `clase-intro-fallos-390.png`, `clase-cierre-390.png`, `clase-portada-60-390-oscuro.png`, `clase-bloque-escribir-60-390-oscuro.png`, `clase-cierre-60-390-oscuro.png`, `clase-cierre-15-390.png`.
 
+## 2026-12-27 — HSK 3 en tandas que combinan (rama `tandas-hsk3`)
+
+- **Qué cambia.** Las palabras nuevas de HSK 3 salen en 50 tandas de 10 por situación (mudarse, probarse ropa, tren y avión…) y no en orden alfabético. «Clase de hoy» ya nombra la tanda también en HSK 3. Lo aprendido y lo vencido no cambian. HSK 4 en adelante, tampoco.
+- **Dónde.** `contenido/tandas-hsk3.json`, leído por `src/lib/study-order.ts`. Agrupadas a criterio por Claude y aprobadas por Ever. Cada palabra lleva su número oficial, porque 得 está dos veces (dé y děi).
+- **Medido** con las frases del repo: palabras cuya frase incluye a otra de su tanda, de 5 % a 16 % (HSK 1 llegó a 30 % y HSK 2 a 22 %). En nueve tandas no hay ninguna: faltan frases. Las que traen las tandas en `muestras` no se usan ni las ha revisado un nativo.
+- **Contenido por corregir**, visto y sin tocar. Significados cuya primera acepción no es la de HSK 3: 角 «cuerno» (moneda de diez centavos), 带 «cinturón» (llevar), 米 «arroz» (metro), 行 «ir» (está bien), 把 «asir», 还 «regresar» (devolver), 刷 «pincel» (cepillar). Frases que no enseñan la palabra: 层 sale en 千层面 (lasaña) y 只要 en 只要十元, donde es «solo cuesta» y no «con tal de que».
+- **Sin migración ni variables.** Producción, sin tocar.
+- **Probado.** `tsc` y `eslint` limpios; 424 unitarias; `next build`. Con sesión contra `hanzi-dev` (`tests/scripts/tandas-hsk3.mjs`): los números de la base coinciden, tandas 1, 9 y 50, la clase trae «Mudarse» con sus diez palabras, quien ya venía por el orden alfabético no repite, lo vencido va primero y los ejercicios abren. Los alumnos temporales se borraron. **Sin probar:** celular real, Safari.
+- Capturas: (`bitacora-capturas/2026-12-27/`) `tandas3-clase-390-antes.png`, `tandas3-clase-390-despues.png`, `tandas3-primera-390-despues.png`.
+
 ## 2026-12-28 — `clase-de-hoy` al día con `master`, y su cruce con «Mis errores»
 
 - **Qué se unió.** `master` hasta `833400f`. En la gramática quedan los dos lados: la clase usa los ejercicios nuevos, con «Estructura de la frase» y «Recuerda». Sigue en `/lab/clase`: nada en borrador sale del laboratorio. Los textos de los tres idiomas se compararon clave por clave.
@@ -3377,3 +3387,16 @@ Capturas: `bitacora-capturas/2026-12-28/reconoce-*.png` (antes: `2026-12-27/cort
 - **Probado sobre lo unido.** `tsc`; `eslint` sin errores; 500 unitarias; `test:db`; `next build`. Contra `hanzi-dev`: clase de 15 min (claro) y de 30 (oscuro) enteras, `mis-errores.mjs`, `gramatica-temas.mjs` y `gramatica-niveles.mjs`.
 - **Pendiente.** Las migraciones `20261228010000` y `20261228020000` no están en producción. Sin probar: celular real, Safari y «Tu frase» con la IA real dentro de la clase.
 - Capturas: `bitacora-capturas/2026-12-28/clase-{bloque-gramatica,estructura}-{15-390,390-oscuro}.png` (la pantalla no cambia).
+
+## 2026-12-28 — `tandas-hsk3` al día con `clase-de-hoy` y `master`
+
+- **Qué se unió.** `clase-de-hoy` (`2297187`), que ya trae `master` hasta `833400f`. Choques solo en esta bitácora y en la tabla de trabajo.
+- **Probado sobre lo unido.** `tsc`; `eslint` sin errores; 481 unitarias; `test:db`; `next build`. Contra `hanzi-dev`: `tandas-hsk3.mjs`, una clase de 15 min y `mis-errores.mjs`. Alumnos temporales borrados.
+- **Sin probar:** celular real y Safari.
+- Capturas: sin nuevas; la pantalla no cambia.
+
+## 2026-12-28 — `tandas-hsk3` al día con `clase-de-hoy` `fb4a7f1`
+
+- **Qué se unió.** `clase-de-hoy` ya puesta al día con `master` (gramática por temas). Choques solo en esta bitácora y en la tabla de trabajo. Debe integrarse después de `clase-de-hoy`.
+- **Probado sobre lo unido.** `tsc`; `eslint` sin errores; 501 unitarias; `next build`; `tandas-hsk3.mjs`, clase de 15 min y `mis-errores.mjs` contra `hanzi-dev`.
+- Capturas: sin nuevas; la pantalla no cambia.

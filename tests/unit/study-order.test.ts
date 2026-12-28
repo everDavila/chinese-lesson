@@ -34,10 +34,22 @@ test("HSK 2 sale en el orden de las tandas y distingue las dos 花 y las dos 过
   assert.deepEqual([357, 358, 351, 347].map(at), [4, 18, 17, 18]);
 });
 
+const level3: { sourceOrder: number; hanzi: string }[] = json("contenido/hsk3-level3.json").words;
+const batches3: typeof batches2 = json("contenido/tandas-hsk3.json").tandas;
+
+test("las tandas de HSK 3 tienen las 500 palabras del temario, una vez cada una, y salen en ese orden", () => {
+  const all = batches3.flatMap((b) => b.palabras);
+  assert.deepEqual(all.map((p) => p.orden).sort((a, b) => a - b), level3.map((w) => w.sourceOrder));
+  const official = new Map(level3.map((w) => [w.sourceOrder, w.hanzi]));
+  assert.ok(all.every((p) => official.get(p.orden) === p.hanzi));
+  assert.ok(batches3.every((b) => b.palabras.length === 10));
+  assert.deepEqual(inStudyOrder(level3, (w) => w.sourceOrder).map((w) => w.sourceOrder), all.map((p) => p.orden));
+});
+
 test("HSK 1 sale en el orden de las tandas y no pierde palabras; los demás niveles no cambian", () => {
   const sorted = inStudyOrder(level1, (w) => w.sourceOrder);
   assert.deepEqual(sorted.map((w) => w.hanzi), batches.flatMap((b) => b.palabras));
-  assert.deepEqual([1, 2, 3, 7].map(isReordered), [true, true, false, false]);
+  assert.deepEqual([1, 2, 3, 4, 7].map(isReordered), [true, true, true, false, false]);
 });
 
 test("una palabra sin tanda va al final, en su orden oficial", () => {

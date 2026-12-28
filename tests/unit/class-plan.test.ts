@@ -147,8 +147,9 @@ test("el acierto sobre las nuevas cuenta solo la primera respuesta y no el últi
   assert.deepEqual(accuracyOnNew(answers, ["n"]), { hits: 1, total: 2 });
 });
 
-test("cada palabra de HSK 1 y 2 sabe su tanda; las de HSK 3 no tienen", () => {
+test("cada palabra de HSK 1 a 3 sabe su tanda; las de HSK 4 no tienen", () => {
   assert.equal(level1.words.filter((w) => !batchOf(w.sourceOrder)).length, 0);
   assert.deepEqual(batchOf(464), { level: 2, number: 1, title: "Presentar a alguien" });
-  assert.equal(batchOf(600), undefined);
+  assert.deepEqual(batchOf(509), { level: 3, number: 1, title: "Mudarse" });
+  assert.equal(batchOf(1001), undefined);
 });

@@ -134,8 +134,8 @@ Con uno o dos usuarios, esto orienta a Ever; no prueba nada en general.
 ## Contenido
 
 Para arrancar en HSK 1 alcanza. Los 153 ejercicios de gramática y las explicaciones están **sin revisión humana**, así que la
-clase no puede salir de `/lab` hasta que se revisen. Para HSK 2 y 3 faltan las tandas y no hay gramática: la clase
-funcionaría sin ese bloque y con palabras en orden alfabético, bastante peor que en HSK 1.
+clase no puede salir de `/lab` hasta que se revisen. HSK 2 y 3 ya tienen tandas (ramas `tandas-hsk2`
+y `tandas-hsk3`), pero no gramática propia.
 
 ## Costo
 
