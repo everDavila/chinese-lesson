@@ -10,7 +10,7 @@
 .fin-score { display: block; margin-top: 6px; font: 600 34px/1.08 var(--font-source-serif), serif; letter-spacing: -.01em; text-wrap: balance; }
 .fin-score[data-long] { font-size: 24px; line-height: 1.15; }
 .fin-head p { margin-top: 8px; font-size: 15px; line-height: 1.4; }
-.fin-xm { position: relative; z-index: 1; margin-bottom: -20px; pointer-events: none; }
+.fin-xm { position: relative; z-index: 1; margin-bottom: -7px; pointer-events: none; }
 
 /* Lo propio del ejercicio («Lo que más te cuesta», palabras saltadas) va antes de la hoja. */
 .fin-page { min-width: 0; }
