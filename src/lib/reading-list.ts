@@ -7,8 +7,6 @@ export type ReadingLevel = (typeof READING_LEVELS)[number];
 
 /** Lo que la lista necesita de un texto; el contenido solo viaja al abrirlo. */
 export type ReadingCard = { id: string; level: number; title: string; titleEs: string; kind: string; chars: number };
-/** Un texto propuesto, todavía sin escribir (contenido/lecturas/plan.json). */
-export type PlannedReading = { level: number; title: string; titleEs: string };
 
 export const toCard = ({ id, level, title, titleEs, kind, lines }: Reading): ReadingCard => ({
   id, level, title, titleEs, kind,

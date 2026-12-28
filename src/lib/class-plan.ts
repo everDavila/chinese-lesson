@@ -122,7 +122,8 @@ export function unknownPieces(q: Question, known: ReadonlySet<string>): string[]
   const chars = (piece: string) => [...piece].filter((c) => /\p{Script=Han}/u.test(c));
   // Una pieza compuesta (去学校) vale si se parte entera en palabras conocidas.
   const splits = (text: string): boolean => text === "" || Array.from({ length: Math.min(4, text.length) }, (_, i) => i + 1).some((n) => known.has(text.slice(0, n)) && splits(text.slice(n)));
-  const pieces = q.item.type === "elige" ? [...q.item.pieces, q.item.wrong.piece] : q.item.pieces;
+  const { item } = q;
+  const pieces = item.type === "banco" ? [...item.sentences.flatMap((x) => x.pieces), ...item.bank.map((b) => b.piece)] : item.type === "elige" ? [...item.pieces, item.wrong.piece] : item.pieces;
   return [...new Set(pieces.map((p) => chars(p).join("")).filter((p) => p && !splits(p)))];
 }
 

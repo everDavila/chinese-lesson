@@ -3197,6 +3197,139 @@ Capturas: antes `bitacora-capturas/2026-12-27/01…06-gramatica-ia-{estructura,s
 - **Sin probar en producción:** corregir una frase con una cuenta real.
 - Capturas: no aplica.
 
+## 2026-12-27 — Doce textos más en `/lab/lee-un-texto` (rama `lecturas-textos`)
+
+- **Qué hay.** Cinco textos por nivel: relatos, chistes, cultura y perfiles, con tres preguntas cada uno. Los tres de antes no cambiaron. Sale de `lecturas-entrada`; se quitan «Por escribir» y `contenido/lecturas/plan.json`, que ya no hacen falta.
+- **Cómo se escribieron.** Solo palabras del nivel o menores. El pinyin sale de las listas HSK 3.0, con el cambio de tono de 一 y 不, no escrito a mano. `lecturas-validar.mjs` acepta 18 piezas más que no están tal cual en la lista: números y compuestos (二十, 第三, 吃不完, 天黑…) y dos nombres propios (小雨, 西班牙语).
+- **Sin decir 死 en el texto:** en «四楼在哪儿？» la palabra no está en HSK 1-3, así que el texto dice «una palabra mala» y la explicación de la pregunta cuenta cuál es.
+- 长 y 过 ya no suenan al tocarlos sueltos: tienen dos lecturas.
+- **Falta:** que la profesora revise el chino, y el audio de Xiaoxiao de 87 oraciones (unos 6 400 caracteres de Azure entre normal y lento). Mientras tanto suena la voz del navegador.
+- **Probado.** Validador, `tsc`, `eslint` de lo tocado, 439 unitarias, `next build` y los dos recorridos. `lecturas-niveles.mjs` abre ahora los 15 textos a 360 px y contesta todas las preguntas. **Sin probar:** celular real, Safari.
+- Capturas: `bitacora-capturas/2026-12-27/lecturas-texto-<id>-360.png` (los 15, con pinyin) y `lecturas-niveles-*.png`, rehechas con las listas completas.
+
+## 2026-12-27 — Segunda hoja para la profesora: los 12 textos de lecturas (rama `hoja-textos`)
+
+- **Qué es.** Una página para el celular con los 12 textos enteros. Se lee cada uno y se toca solo lo que suena raro, con espacio para escribirlo mejor; un botón cierra el texto como revisado. Así «está bien» no se confunde con «no lo vio». En HSK 2 y 3 incluye las preguntas en chino, y en HSK 3 también las opciones.
+- **Cómo.** `contenido/revision/tanda-2.json` elige los textos y trae 15 dudas concretas, cerradas para no inclinar la respuesta. `scripts/hoja-profesora.mjs` usa `scripts/hoja-textos.html` cuando la tanda trae `textos`; la primera hoja sale idéntica a la de antes.
+- **Respuesta.** No envía nada: copia un texto «Revisión 2 · …» con el id de cada texto y de cada oración (L2, P1, P1-B).
+- **Creada como artefacto privado de Ever:** https://claude.ai/artifact/QY2kYEEQXUp3WhbjSyx6yR. Compartirla es decisión suya. Es una copia: si cambian los textos, hay que rehacerla.
+- **Probado.** `tests/scripts/hoja-textos.mjs` a 360, 390 oscuro y 1000 px. **Sin probar:** celular real y abrir el enlace sin cuenta de Claude.
+- Capturas: `bitacora-capturas/2026-12-27/hoja-textos-{inicio,marcada,preguntas,final}-{360,390-oscuro,1000}.png`.
+
+## 2026-12-28 — Integración de `hoja-textos` (trae `lecturas-textos`) a `master` y subida a producción
+
+- Merge `7f81939`, con GO de Ever para unir y subir. Choques solo en `BITACORA.md` y `TRABAJO-EN-CURSO.md`. Sin migración, variables ni dependencias.
+- **Probado sobre lo unido:** `next build`, `tsc`, `eslint` de lo tocado, 460 unitarias, `test:db`, Xiaomo (82 de 82, en desarrollo), validadores de lecturas y diálogos, y los recorridos de lecturas (los 15 textos), «Lee un texto corto», «Responde», «Corta la frase» y la hoja.
+- **Sigue en borrador:** el chino no lo revisó la profesora y las 87 oraciones nuevas suenan con la voz del navegador.
+- **Sin probar:** celular real y Safari.
+- Capturas: las de la rama; las pantallas no cambiaron al unirla.
+
+## 2026-12-27 — Piloto de «Resumen semanal» en `/lab` (rama `resumen-semanal`)
+
+- **Qué es.** La última semana cerrada (lunes a domingo, hora de Lima): días y minutos, palabras nuevas, las que ahora sí recuerda, lo que dejó de costarle, lo que le sigue costando y un solo botón para empezar la siguiente. Brief: `BRIEF-RESUMEN-SEMANAL.md`.
+- **Sin IA, sin migración y sin guardar nada.** Todo se calcula al abrir, con las reglas que ya usan el inicio y «Lo que te cuesta».
+- **Con un solo día de práctica** no diagnostica: propone 10 palabras. Las semanas anteriores se ven como estaban ese domingo.
+- **Añadido al programar:** sin cuenta, o con `?ejemplo=1`, se ve una semana inventada, rotulada. Hoy casi nadie tiene fallos guardados como para ver la pantalla completa.
+- **Toca `student-struggles.ts`:** `loadAnswers` acepta hasta cuándo leer, y ponerles nombre a los fallos es ahora una función aparte. «Lo que te cuesta» y «Mis errores» no cambian.
+- **Probado.** `tsc` y `eslint` limpios; unitarias; `next build`; `tests/scripts/resumen-semanal.mjs` compara cada cifra con lo sembrado en `hanzi-dev`; y los recorridos `memoria-respuestas.mjs` y `mis-errores.mjs`. Los alumnos temporales se borraron.
+- **Sin probar:** celular real, Safari, y con el historial de un alumno de verdad.
+- Capturas: (`bitacora-capturas/2026-12-27/`, pantalla nueva: no hay «antes») `semana-1-ejemplo-390-arriba.png`, `semana-1-ejemplo-390-abajo.png`, `semana-1-ejemplo-390-oscuro-arriba.png`, `semana-1-ejemplo-390-oscuro-abajo.png`, `semana-2-real-390-arriba.png`, `semana-2-real-390-abajo.png`, `semana-3-floja-390-arriba.png`, `semana-4-floja-ultima-390-arriba.png`.
+
+## 2026-12-28 — Regla: cada sesión sube su rama; solo la integradora une y despliega (rama `regla-subir-ramas`)
+
+- **Decisión de Ever**, para todas las sesiones. Antes, `AGENTS.md` pedía no subir nada. Ahora cada sesión hace commit, sube su propia rama a GitHub y avisa; unir a `master`, subirlo y desplegar es solo de la integradora.
+- **Por qué salió.** Una sesión de trabajo unió y subió `hoja-textos` por su cuenta, con la integradora trabajando a la vez. No se rompió nada.
+- Solo documentación: `AGENTS.md`. Capturas: no aplica.
+
+## 2026-12-28 — Integración de `resumen-semanal` y `regla-subir-ramas` a `master` y subida a producción
+
+- Merges `c7d6108` y `27d12d1`, con GO de Ever. Choques solo en los dos documentos y en `labs.ts` (van las entradas de los dos lados). Sin migración, variables ni dependencias.
+- **Se probó dos veces:** `hoja-textos` entró a `master` en medio, así que la unión se rehízo y las pruebas se repitieron.
+- **Probado sobre lo unido:** `next build`, `tsc`, `eslint`, 469 unitarias, `test:db` (297), lecturas, Xiaomo (82; dos se comprueban en desarrollo porque el build local no tiene la analítica de Vercel), visuales (29) y los recorridos de resumen semanal, «Mis errores», «Lo que te cuesta» y lecturas.
+- **Sin probar:** celular real, Safari y el resumen con el historial de un alumno de verdad.
+- Capturas: las de la rama; la pantalla no cambió al unirla.
+
+## 2026-12-27 — Gramática HSK 2 y 3 en `/lab/gramatica-niveles` (rama `gramatica-lab-hsk23`)
+
+- **Qué es.** El código de las tandas 4 y 5 de `BRIEF-GRAMATICA-NIVELES.md`, con GO de Ever. El piloto ya no es solo HSK 1: el selector abre HSK 2 (264 ejercicios) y HSK 3 (264). Traza sigue en su propio piloto. Todo es borrador y solo vive en `/lab`; no guarda nada.
+- **La escalera, en código** (`LADDER` en `src/lib/grammar-levels.ts`):
+  - **HSK 2** suma Encuentra el error y Transforma. Al ordenar sobra una ficha, y se avisa: «Sobra 1 ficha».
+  - **HSK 3** suma el Banco de palabras: tres frases seguidas con un hueco cada una y cinco palabras, de las que sobran dos. Al ordenar sobran dos o tres fichas: «Algunas fichas sobran», sin decir cuántas.
+  - En HSK 3, el pinyin y la regla salen solo al responder. **Mantener presionada una ficha la hace sonar**, sin colocarla.
+- **Corrección.**
+  - Ordena y Transforma: valen los órdenes aceptados, sin las trampas. Si el alumno usó una trampa, sale el porqué de **esa** trampa; si dejó fuera una pieza buena, «Te faltó «…»».
+  - Encuentra el error: se toca la pieza; después se ve tachada, con la frase bien dicha y el porqué.
+  - Banco: corrige hueco por hueco. Una palabra que sobra trae su porqué; una buena puesta en otro hueco dice en qué frase iba.
+- **Cómo.** La lógica pura está en `grammar-levels.ts` (`trapsOf`, `checkOrdena` con trampas, `errorSentence`, `checkBanco`). La pantalla está en `grammar-levels-lab.tsx`, con una ficha común (`Tile`) que mantiene presionada suena. `GrammarItem` sigue siendo «ejercicio de una frase», así «Descompón» no cambia; el Banco va aparte (`PracticeItem`). Se actualizaron los textos del piloto en es, en y zh. Sin migración ni variables.
+- **Probado.**
+  - `tsc`, `eslint` de lo tocado, 421 unitarias y `next build`. Hay 6 pruebas nuevas que recorren todo el contenido de HSK 2 y 3:
+    - ninguna respuesta usa una trampa;
+    - toda respuesta aceptada se corrige como buena;
+    - la pieza mal de Encuentra el error está donde se marca;
+    - cada banco tiene sus 3 respuestas, distintas.
+  - Recorrido nuevo, `tests/scripts/gramatica-niveles.mjs`, contra el servidor de la rama, a 390 px:
+    - salen los 5 tipos de HSK 2 y los 6 de HSK 3;
+    - usar la trampa explica por qué sobra;
+    - mantener una ficha no la coloca, y en HSK 3 no hay pinyin;
+    - nada se sale de la pantalla y no hay errores de página, en claro y en oscuro.
+- **Sin probar:** celular real (el «mantener para oír» se probó con mouse, no con el dedo), Safari y lectores de pantalla.
+- **Para cuando pase a Practicar.**
+  - La página carga los tres JSON (unos 95 KB comprimidos más que antes); en Practicar convendría cargar solo el nivel elegido.
+  - Encuentra el error marca la pieza mal con ✓ verde y tachada, porque «era esta»; ver si se entiende.
+  - Una frase armada dejando fuera fichas buenas puede ser válida (他很忙 con las fichas de 工作日他忙得很) y hoy cuenta como error.
+- Capturas: `bitacora-capturas/2026-12-27/gramatica-niveles-selector-claro-antes.png` (HSK 2 y 3, «Muy pronto») y 36 `gramatica-niveles-*-despues.png`: el selector de HSK 2 y de HSK 3, y cada tipo antes y después de responder; HSK 3 también en oscuro.
+
+## 2026-12-27 — Entrada por temas en `/lab/gramatica-niveles` (rama `gramatica-entrada`)
+
+- **Origen.** Ever miró mandarinbean.com y quiso poder elegir qué gramática estudiar. El piloto ya lo permitía, pero con una lista plana que con HSK 2 y 3 llegaba a 24 botones por nivel. Prototipo, GO y código el mismo día.
+- **Qué cambia.** Se elige nivel, sale «Sigue con…» y los temas van en 8 familias que se abren. Cada tema tiene su ficha (regla, ejemplo con audio, error típico y, en cinco, su continuación en HSK 3) antes de practicar. Hay «Salir» durante la práctica, y el final usa el armazón común (`ResultsLayout`) y propone el tema que sigue.
+- **«Todo mezclado»** esconde el tema hasta responder, también en HSK 1 y 2.
+- **Avance** en `localStorage` (`renshi:lab-gramatica`): último resultado por tema y último nivel. No sale del navegador. Lo que no se entienda al leerlo se ignora.
+- **Cómo.** Lógica pura en `src/lib/grammar-topics.ts`; pantallas en `grammar-entry.tsx`; guardado en `grammar-progress-store.ts`. En `grammar-levels-lab.tsx` cambian solo el arranque, la cabecera y el final: los ejercicios no se tocaron.
+- **Por qué sale de `gramatica-lab-hsk23` y no de `master`.** Esa rama choca con `master` (`arreglos-interfaz`) dentro de Ordena. Resolverlo aquí habría dejado dos versiones del mismo arreglo.
+- **Probado.** `tsc`, `eslint` de lo tocado, 425 unitarias (4 nuevas) y `next build`. Recorrido nuevo `tests/scripts/gramatica-temas.mjs` a 390 (claro y oscuro), 360 y 1366; y `tests/scripts/gramatica-niveles.mjs`, adaptado a los botones nuevos: siguen saliendo los 5 tipos de HSK 2 y los 6 de HSK 3.
+- **Sin probar:** celular real, Safari, lector de pantalla y que el audio suene. El botón Atrás salía del piloto: arreglado el mismo día (abajo).
+- **Atrás.** Lista, ficha y práctica son pasos del historial, con dirección propia (`#2-bi`, `#2-bi/practica`, `#mezcla`). Atrás va de la práctica al tema y del tema a la lista, a la altura y con las familias que estaban abiertas; «Salir» y «Todos los temas» usan el mismo historial. Una práctica a medias no se retoma con Adelante ni al recargar: queda en su tema. Un enlace directo a un tema pone la lista debajo.
+- **Fallo que encontró el recorrido:** pasar a la continuación en HSK 3 cerraba las familias abiertas, y al volver la lista salía plegada.
+- **Explicaciones de HSK 1.** Las 12 de `contenido/gramatica/hsk-1.json`, reescritas como las de HSK 2 y 3: qué dice, dónde va y un ejemplo. Falta que la profesora las revise. `contenido/gramatica-hsk1-piloto.json` (Practicar y `/lab/gramatica`, en producción) conserva las antiguas.
+- **Probado tras esto.** `tsc`, `eslint` de lo tocado, 426 unitarias, `next build` y los dos recorridos; el de temas prueba ahora Atrás, Adelante y el enlace directo.
+- Capturas: `gramatica-temas-regla-hsk1-390.png` y `-390-oscuro.png` (ficha con la explicación nueva) y `bitacora-capturas/2026-12-27/gramatica-temas-*.png` (lista, tema, práctica, final, lista con avance, mezcla y mezcla respondida; a 390, 390 oscuro, 360 y 1366). El antes es `gramatica-niveles-hsk2-selector-claro-despues.png`.
+
+## 2026-12-28 — `gramatica-entrada` al día con `master` (`b4a5741`)
+
+- **El choque.** `master` cambió la pantalla corregida de Ordena («Estructura de la frase») y esta rama le había sumado fichas que sobran y Transforma. Quedan las dos cosas: Ordena y Transforma usan la pantalla nueva en HSK 1, 2 y 3.
+- **Lo que se ajustó.** Una ficha que sobra sale en rojo, no se puede tocar y su porqué va en el panel; si falta una, dice cuál. «Descompón» solo sale donde hay contenido (HSK 1) y abre en la pieza clave; en HSK 2 y 3 sale el pinyin de la frase. El tema se ve siempre al corregir.
+- `scripts/capturas-estructura.mjs` entra ahora por la ficha del tema. La frase de 了 cambió: la de antes es el ejemplo de la ficha y no se practica después.
+- **Probado.** `next build`, `tsc`, `eslint`, 470 unitarias, los recorridos de temas, de niveles y de Estructura, y Ordena y Transforma con acierto, mal orden, ficha que sobra y ficha que falta.
+- **A saber.** En frases largas con una ficha que sobra, el panel tapa parte de la frase correcta a 390 px; se ve al desplazarse. Sin probar: celular real y Safari.
+- Capturas: `bitacora-capturas/2026-12-28/ordena-unida-*.png` y `37-estructura-*-despues.png`. El antes de cada mitad está en `bitacora-capturas/2026-12-27/`.
+
+## 2026-12-28 — «Corta la frase» pasa a «Reconoce las palabras»
+
+**Origen.** Ever: buen ejercicio, mala ejecución (no se intuía dónde tocar, caracteres muy separados, corrección lejos) y un
+nombre que no convencía. Pasó un prototipo suyo en HTML; se analizó y dio GO para rediseñar sobre esa base con cinco arreglos.
+
+**Qué cambió.** La oración es un bloque que se parte; la corrección sale debajo, palabra por palabra, con pinyin y significado;
+hay pista por oración, «Volver a intentar» y avance de ocho tramos. Del prototipo se tomó el diseño, no las oraciones: siguen
+siendo las 72 de gramática. Arreglos sobre el prototipo: acepta los cortes discutibles y lo dice; ninguna palabra se parte
+entre renglones; zona de toque de 36 px en vez de 26; nada se mueve al separar; dice exactamente qué palabra falló.
+«Casi» queda para un solo fallo; con dos o más, «Todavía no» (el prototipo decía «Casi» siempre).
+
+**Contenido nuevo en borrador.** 72 pistas y los significados por palabra de 50 oraciones; los de otras 22 ya estaban en «Descompón».
+
+**Probado.** 461 unitarias, `tsc`, eslint, build y `scripts/capturas-reconoce-las-palabras.mjs` en los tres niveles, a 360, 390 y
+1366 px, claro y oscuro. **Sin probar:** celular real, Safari, y el chino sin revisión de una persona.
+
+Capturas: `bitacora-capturas/2026-12-28/reconoce-*.png` (antes: `2026-12-27/corta-*.png`).
+
+## 2026-12-28 — Integración de `gramatica-entrada` y `reconoce-las-palabras` a `master` y subida a producción
+
+- Merges `e9bdbe0` (trae `gramatica-lab-hsk23`) y `3c55e65`, con GO de Ever. Choques solo en `BITACORA.md` y `TRABAJO-EN-CURSO.md`; el de Ordena lo resolvió antes la rama de gramática. Sin migración, variables ni dependencias.
+- **Probado sobre las dos juntas:** `next build`, `tsc`, `eslint`, 480 unitarias, `test:db` (297), Xiaomo (82; dos se comprueban en desarrollo porque el build local no tiene la analítica de Vercel), visuales (29), los recorridos de temas, niveles y estructura de gramática, el de «Reconoce las palabras», la redirección de la dirección vieja y una sesión real de «Frases» y «Teclear» en `hanzi-dev`, por el cambio en `PracticeHeader`.
+- **Visto y no corregido:** en HSK 3, al fallar Ordena, el panel de resultado tapa la frase correcta en la primera vista.
+- **Sigue en borrador:** el chino de HSK 2 y 3 y los cortes, sin revisar por la profesora. **Sin probar:** celular real y Safari.
+- Capturas: las de las ramas; las pantallas no cambiaron al unirlas.
+
 ## 2026-12-27 — Piloto de «Clase de hoy» en `/lab/clase` (rama `clase-de-hoy`)
 
 - **Qué es.** El alumno dice desde qué nivel empieza y cuánto tiempo tiene (15, 30 o 60 min). Renshi arma la clase y la conduce: repaso, tanda nueva, ejercicios con esas palabras, gramática, una frase propia y, al final, lo que falló. Se puede salir y retomar el mismo día. Brief: `BRIEF-CLASE-DE-HOY.md`.
@@ -3218,3 +3351,11 @@ Capturas: antes `bitacora-capturas/2026-12-27/01…06-gramatica-ia-{estructura,s
 - **Probado sobre lo unido.** `tsc`; `eslint` sin errores; 480 unitarias; `test:db`; `next build`. Contra `hanzi-dev`: clases de 15 min (claro y oscuro) y 30 min enteras, y `mis-errores.mjs`. El recorrido abre ahora «Descompón» dentro de la clase. Alumnos temporales borrados.
 - **Pendiente.** Las migraciones `20261228010000` y `20261228020000` no están en producción. Sin probar: celular real, Safari y «Tu frase» con la IA real dentro de la clase.
 - Capturas: `bitacora-capturas/2026-12-28/clase-estructura-15-390{,-oscuro}.png`.
+
+## 2026-12-28 — `clase-de-hoy` al día con `master` `4a53fec` (gramática por temas)
+
+- **Choque de código.** `grammar-levels-lab.tsx`: `master` sumó temas, fichas que sobran y tres tipos de ejercicio. El laboratorio y la clase usan ahora un solo `Exercise` con los seis tipos. La clase sigue pidiendo solo HSK 1, así que no cambia lo que muestra.
+- **Revisado aunque git no lo marcaba.** `loadAnswers(until)` y `describeStruggles`: la clase llama a `getStruggles()` sin fecha y recibe lo mismo que antes. `unknownPieces` acepta ahora el Banco de palabras. Los textos de los tres idiomas se compararon clave por clave: no se perdió ninguno.
+- **Probado sobre lo unido.** `tsc`; `eslint` sin errores; 500 unitarias; `test:db`; `next build`. Contra `hanzi-dev`: clase de 15 min (claro) y de 30 (oscuro) enteras, `mis-errores.mjs`, `gramatica-temas.mjs` y `gramatica-niveles.mjs`.
+- **Pendiente.** Las migraciones `20261228010000` y `20261228020000` no están en producción. Sin probar: celular real, Safari y «Tu frase» con la IA real dentro de la clase.
+- Capturas: `bitacora-capturas/2026-12-28/clase-{bloque-gramatica,estructura}-{15-390,390-oscuro}.png` (la pantalla no cambia).
