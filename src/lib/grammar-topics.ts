@@ -39,12 +39,12 @@ const POINTS: Record<Level, Partial<Record<FamilyId, readonly string[]>>> = {
   },
   3: {
     preguntar: ["fanwen", "huozhe"],
-    paso: ["keneng", "resultado-2", "cai-jiu", "you-zai"],
+    paso: ["keneng", "resultado-2", "qilai-xiaqu", "zhe-accion", "cai-jiu", "you-zai"],
     cuanto: ["renzhi", "yidianr-ye"],
     lugar: ["quxiang-compuesto"],
-    comparar: ["bi-cantidad", "meiyou-bi", "yiyang", "grado", "yuelaiyue", "yue-yue", "you-you"],
+    comparar: ["bi-cantidad", "meiyou-bi", "yiyang", "bi-geng", "grado", "yuelaiyue", "yue-yue", "you-you", "dui-laishuo"],
     personas: ["ba", "bei"],
-    unir: ["budan-erqie", "ruguo-jiu", "zhiyao-jiu", "yibian", "xian-zai", "chule"],
+    unir: ["budan-erqie", "ruguo-jiu", "zhiyao-jiu", "zhiyou-cai", "weile", "yibian", "xian-zai", "chule"],
   },
 };
 
@@ -56,6 +56,7 @@ export const topicKey = (level: Level, id: string): TopicKey => `${level}:${id}`
 const CONTINUES: Partial<Record<TopicKey, TopicKey>> = {
   "1:ma": "3:fanwen",
   "2:bi": "3:bi-cantidad",
+  "2:zhe": "3:zhe-accion",
   "2:resultado": "3:resultado-2",
   "2:direccion": "3:quxiang-compuesto",
   "2:haishi-pregunta": "3:huozhe",

@@ -63,7 +63,7 @@
 - **«Habla» (2026-12-27, en producción, solo en `/lab/di-la-palabra`):** se dice la palabra, Azure indica si se
   entendió y el alumno compara su voz con la de referencia. No califica el tono ni guarda nada. Detalle en `BRIEF-HABLA.md`.
 - **Gramática por temas, HSK 1 a 3 (2026-12-28, en producción, solo en `/lab/gramatica-niveles`):** 60 puntos en 8 familias, ficha por tema y
-  528 ejercicios nuevos de HSK 2 y 3, en borrador. El avance se guarda solo en el navegador. Detalle en `BRIEF-GRAMATICA-NIVELES.md`.
+  528 ejercicios nuevos de HSK 2 y 3, en borrador. La rama `gramatica-hsk3-seis` (lista, sin integrar) sube HSK 3 a 30 puntos. El avance se guarda solo en el navegador. Detalle en `BRIEF-GRAMATICA-NIVELES.md`.
 - **Pilotos de gramática de HSK 1 (2026-12-27, en producción):** `/lab/gramatica-niveles`
   (Ordena, Elige y Al revés, con «Estructura de la frase» y «Recuerda» en las 129 frases) y `/lab/gramatica-trazo` («Traza la pieza»). No guardan nada; contenido
   en borrador, sin revisión de la profesora. Detalle en `BITACORA.md`.

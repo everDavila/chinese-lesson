@@ -33,7 +33,9 @@ Los 12 de HSK 1 y los 24 de HSK 2 están en la lista oficial de su nivel. Cubren
 
 Los tres de HSK 2 también entran en el examen de HSK 3, que incluye lo anterior: no sobran, están mal rotulados.
 
-### Lo que falta de HSK 3, por utilidad (orden propuesto, no oficial)
+### Lo que faltaba de HSK 3, por utilidad (orden propuesto, no oficial)
+
+**Hechos el 2026-12-28, en borrador:** 1, 2, 3 (sin 从……起), 4 (还 y 少 se nombran en la teoría, sin ejercicio), 5 y 6 (solo 起来 y 下去).
 
 1. 只有……，才……
 2. 为了……，……

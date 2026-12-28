@@ -3574,3 +3574,13 @@ Capturas: `bitacora-capturas/2026-12-28/reconoce-*.png` (antes: `2026-12-27/cort
 - **Probado.** `tsc`; `eslint` en `src`; 528 unitarias; `next build`; sobre ese build y `hanzi-dev`: `nivel-en-inicio.mjs` (390 claro y oscuro, 1280), `clase-en-inicio.mjs` y `clase-de-hoy.mjs` de 15 min. Antes del último arreglo, que no los toca, también `prueba-de-nivel.mjs` y `preguntar-real.mjs`. Alumnos temporales borrados.
 - **Sin probar.** Celular real y Safari (el audio que arranca solo es lo delicado).
 - Capturas: antes, `bitacora-capturas/2026-12-28/inicio-clase-nivel-{390,390-oscuro,1280}.png`; después, `nivel-inicio-{entrada,portada,pregunta,resultado,clase}-{390,390-oscuro,1280}.png`.
+
+## 2026-12-28 — Seis puntos más de gramática HSK 3 (rama `gramatica-hsk3-seis`)
+
+- **Qué es.** Los seis puntos más útiles que faltaban según el temario oficial: 只有…才, 为了, 对…来说 y 看起来, 比…更 y 不比, verbo + 着 + verbo, y 起来 / 下去. 12 ejercicios por punto, 72 en total, con trampas explicadas. HSK 3 pasa de 24 a 30 puntos y de 288 a 360 ejercicios.
+- **Dónde.** Solo en `/lab/gramatica-niveles` y en borrador. 66 se practican ahí; los 6 de trazo no salen en esa pantalla. «Verbo + 着» de HSK 2 continúa en el punto nuevo.
+- **Revisión.** Una segunda lectura con IA encontró cinco fallos (dos explicaciones falsas, una regla demasiado amplia, un orden válido sin aceptar y una traducción) y varios dudosos. Los cinco se corrigieron. **Falta** que los revise una persona que sepa bien chino.
+- **Probado.** Validador sin errores, `tsc`, `eslint`, 527 unitarias, `next build`. `tests/scripts/gramatica-seis-puntos.mjs` responde los 54 que preguntan los temas y la app da por buenos todos; los otros 12 son el ejemplo y el error que enseña cada ficha. `gramatica-temas.mjs` y `gramatica-niveles.mjs` siguen bien.
+- **Sin probar:** celular real y Safari.
+- **Sin mover:** `bi-cantidad`, `meiyou-bi` y `quxiang-compuesto`, que son de HSK 2, siguen en HSK 3.
+- Capturas: `bitacora-capturas/2026-12-28/gramatica-seis-{zhiyou-cai,weile,dui-laishuo,bi-geng,zhe-accion,qilai-xiaqu}-tema.png`, `gramatica-seis-bi-geng-tema-oscuro.png` y `gramatica-seis-zhiyou-cai-{ordena,elige,al-reves,error,transforma,banco}.png` (temas nuevos: no hay «antes»).
