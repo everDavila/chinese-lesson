@@ -2930,3 +2930,13 @@ Capturas: antes `bitacora-capturas/2026-12-27/01…06-gramatica-ia-{estructura,s
 - **Probado.** `tsc` y `eslint` limpios; 400 unitarias; `next build`; recorrido automático de los tres textos a 360, 390 y 1366 px, claro y oscuro, acertando, fallando y repitiendo. En 390 × 664, la pregunta de HSK 3 traducida se pasa 9 px. Los otros tres pilotos de frases abren y cambian de nivel.
 - **Sin probar.** Celular real y Safari. Los textos no los ha revisado una persona que sepa bien chino.
 - Capturas: `bitacora-capturas/2026-12-27/lee-{hsk1-390,hsk2-390-oscuro,hsk3-360,hsk3-390-oscuro,hsk3-1366}-{texto,palabra,pregunta,acierto,fallo,final}.png`. Script: `scripts/capturas-lee-textos.mjs`.
+
+## 2026-12-27 — Integración de `corregir-hsk2-3`, `tandas-hsk2` y `lee-textos`, y subida a producción
+
+- **Qué entra.** Las correcciones de HSK 2 y 3 (`cde231d`), HSK 2 en tandas (`8dcef0a`) y el piloto «Lee un texto corto» (`8fceb40`, desde `be94cc1`). Con GO de Ever. Choques solo en esta bitácora y en `TRABAJO-EN-CURSO.md`; ahí se quitaron dos filas repetidas y viejas. Sin migraciones ni variables nuevas.
+- **Repo y producción, iguales.** En simulación, el guion de correcciones encuentra las 383 filas ya aplicadas y la sincronización de HSK 1 a 3 no tiene nada que cambiar. No se escribió en la base.
+- **Probado sobre el resultado unido, antes de subir.** `tsc`; `eslint` de los archivos cambiados; 402 unitarias; `test:db`; validadores de contenido y de lecturas; `next build`; 29 visuales sin sesión; Xiaomo, 82 (dos solo en desarrollo, por el 404 de la analítica de Vercel); «Habla» y los pilotos de gramática.
+- **Con sesión contra `hanzi-dev`** (alumnos temporales, borrados): correcciones en la ficha, tandas de HSK 1 y de HSK 2, memoria de respuestas. Con la cuenta de alumno de esa base: práctica sin red, «Ordenar», «Frases» y «Teclear».
+- **«Lee un texto corto»:** los tres textos a 360, 390 y 1366 px, claro y oscuro, sin errores. En 390 × 664 la tercera opción de una pregunta queda cortada 9 px; bajando se ve.
+- **Sin probar:** celular real y Safari.
+- Capturas: sin nuevas; valen las de las ramas.

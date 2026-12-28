@@ -34,11 +34,15 @@
   más en Practicar que guardan avance (`recognize`): oír una frase y elegir su significado, y
   escribir en pinyin la palabra que falta. Detalle en `BITACORA.md`.
 - **Practicar (2026-12-27, en producción):** «Ordenar» acepta otros órdenes válidos (98 frases)
-  y corrige 42 cortes; HSK 1 se estudia en tandas de 10 que forman frases, y cada ejercicio elige la frase
+  y corrige 42 cortes; HSK 1 y 2 se estudian en tandas de 10 que forman frases, y cada ejercicio elige la frase
   que más reutiliza lo que el alumno estudia. Contenido sin revisar por la profesora. Detalle en `BITACORA.md`.
 - **Memoria de respuestas (2026-12-27, en producción):** Practicar guarda cada respuesta en
   `student_answers` y Perfil → Diagnóstico muestra «Lo que te cuesta». Sus migraciones (`20261227030000` y
   `20261227040000`) también. Sin probar allí con una cuenta real. Detalle en `BITACORA.md`.
+- **Correcciones de HSK 2 y 3 (2026-12-27, en producción):** 170 significados, 156 frases y 51 traducciones,
+  en la base y en el repo. Sin revisión de un nativo. Detalle en `BITACORA.md`.
+- **«Lee un texto corto» (2026-12-27, en producción, solo en `/lab/lee-un-texto`):** tres textos de muestra (HSK 1 a 3)
+  con preguntas y ayuda por palabra. No guarda nada; textos sin revisar. Detalle en `BRIEF-LEE-TEXTOS.md`.
 - **«Habla» (2026-12-27, en producción, solo en `/lab/di-la-palabra`):** se dice la palabra, Azure indica si se
   entendió y el alumno compara su voz con la de referencia. No califica el tono ni guarda nada. Detalle en `BRIEF-HABLA.md`.
 - **Pilotos de gramática de HSK 1 (2026-12-27, en producción):** `/lab/gramatica-niveles`
