@@ -3732,3 +3732,9 @@ Capturas: `bitacora-capturas/2026-12-28/reconoce-*.png` (antes: `2026-12-27/cort
 - **Hallazgo.** La primera corrida falló en eslint: 11 errores, todos en `.claude/skills/unslop-anything/` (scripts de una skill de terceros en CommonJS). `eslint.config.mjs` ahora ignora `.claude/`. Quedan 12 avisos de variables sin usar en scripts, que no hacen fallar.
 - **Probado.** Corrida en rojo con los errores reales y luego en verde: unos 3 min de GitHub. Con 2.000 min gratis al mes alcanza para unas 600 subidas.
 - `AGENTS.md`: la integradora mira el check verde antes de unir (`gh run list --branch <rama> -L 1`).
+
+## 2026-12-28 — Integración de `ci-pruebas` a `master`
+
+- Merge `92bc7ce`, con GO de Ever. Choque solo en este documento. No toca la app; sin migración, variables ni dependencias.
+- **Qué cambia:** cada push corre las pruebas en GitHub, y `AGENTS.md` pide a la integradora mirar que la rama esté en verde antes de unirla.
+- **Probado:** la última corrida de la rama en GitHub salió bien; en local, `next build`, `tsc`, `eslint` del repo completo (0 errores), 540 unitarias y `validate:content`.
