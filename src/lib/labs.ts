@@ -30,6 +30,12 @@ const REGISTRY: Lab[] = [
     history: [{ date: "2026-12-28", id: "start" }],
   },
   {
+    // Escalera de HSK 1 a 3 con palabras (leer y escuchar), sin IA; guarda el nivel de partida de «Clase de hoy».
+    // Brief en BRIEF-PRUEBA-DE-NIVEL.md; lógica en src/lib/placement.ts.
+    slug: "prueba-de-nivel",
+    history: [{ date: "2026-12-28", id: "start" }],
+  },
+  {
     // La sesión del día decidida por reglas y con los ejercicios de siempre. Brief en BRIEF-CLASE-DE-HOY.md;
     // reglas en src/lib/class-plan.ts, datos en class-data.ts.
     slug: "clase",

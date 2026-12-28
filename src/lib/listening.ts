@@ -10,7 +10,7 @@ export type ListenQuestion = { card: ListenCard; /** Barajadas; incluyen la resp
 export const OPTION_COUNT = 3;
 
 /** El sonido sin tonos ni espacios: dos palabras con el mismo se oyen casi igual (homófonas), así que no sirven de distractor. */
-const sound = (pinyin: string) => splitPinyin(pinyin).map(toneless).join("");
+export const sound = (pinyin: string) => splitPinyin(pinyin).map(toneless).join("");
 
 /**
  * Una pregunta por palabra, con `count - 1` distractores de otras palabras de la
