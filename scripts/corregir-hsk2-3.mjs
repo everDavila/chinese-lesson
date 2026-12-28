@@ -1,0 +1,124 @@
+// Aplica contenido/borradores/correcciones-hsk2-3.json (significados, frases y traducciones de HSK 2 y 3).
+// Sin --db cambia los JSON del repo; con --db, SOLO la base de las variables de entorno.
+// Solo toca filas `unreviewed` que sigan exactamente con el valor viejo: si algo no cuadra, no escribe nada.
+// Una frase corregida conserva su UUID; una frase quitada se borra y las siguientes suben de posición.
+// Se puede repetir: lo ya aplicado se salta. Simula por defecto.
+// Uso: node [--env-file=.env.dev.local] scripts/corregir-hsk2-3.mjs [--db] [--aplicar]
+import { readFileSync, writeFileSync } from 'node:fs'
+import { dirname, join } from 'node:path'
+import { fileURLToPath } from 'node:url'
+
+const aplicar = process.argv.includes('--aplicar'), db = process.argv.includes('--db')
+const raiz = join(dirname(fileURLToPath(import.meta.url)), '..', 'contenido')
+const C = JSON.parse(readFileSync(join(raiz, 'borradores', 'correcciones-hsk2-3.json'), 'utf8'))
+const traducciones = C.traducciones.flatMap((t) => [t.orden, ...t.tambienEn].map((orden) => ({ ...t, orden })))
+// El archivo del repo ya no decía lo mismo que la base (la tabla aprobada muestra lo de la base).
+const DESFASADOS = { S141: 'hábito; estar acostumbrado a; práctica habitual' }
+const problemas = []
+const cuenta = { significados: 0, frases: 0, quitadas: 0, traducciones: 0, yaEstaban: 0 }
+
+if (!db) {
+  const archivos = new Map()
+  const abrir = (nombre) => {
+    if (!archivos.has(nombre)) {
+      const texto = readFileSync(join(raiz, nombre), 'utf8')
+      archivos.set(nombre, { datos: JSON.parse(texto), crlf: texto.includes('\r\n'), fin: /\n$/.test(texto) })
+    }
+    return archivos.get(nombre).datos
+  }
+  const nivelDe = (orden) => (orden <= 500 ? 2 : 3)
+  const entrada = (orden) => abrir(`ejemplos-hsk${nivelDe(orden)}-curados-codex.json`).examples.find((e) => e.sourceOrder === orden)
+  for (const m of C.significados) {
+    const s = abrir(`significados-hsk${nivelDe(m.orden)}-sin-curar.json`).meanings.find((x) => x.sourceOrder === m.orden)
+    if (s?.meaningEs === m.despues) { cuenta.yaEstaban++; continue }
+    if (s?.hanzi !== m.hanzi || ![m.antes, DESFASADOS[m.id]].includes(s.meaningEs)) { problemas.push(`${m.id} ${m.hanzi}: hay «${s?.meaningEs}»`); continue }
+    s.meaningEs = m.despues
+    cuenta.significados++
+  }
+  // Las traducciones van antes que las frases: así «antes» es siempre lo que se aprobó.
+  for (const t of traducciones) {
+    const f = entrada(t.orden)?.sentences.find((x) => x.zh === t.zh)
+    if (f?.es === t.despues) { cuenta.yaEstaban++; continue }
+    if (f?.es !== t.antes) { problemas.push(`${t.id} (${t.orden}) ${t.zh}: hay «${f?.es}»`); continue }
+    f.es = t.despues
+    cuenta.traducciones++
+  }
+  for (const x of C.frases) {
+    const e = entrada(x.orden)
+    const i = e?.sentences.findIndex((f) => f.zh === x.antes) ?? -1
+    if (i < 0) {
+      if (e?.hanzi === x.hanzi && (!x.despues || e.sentences.some((f) => f.zh === x.despues.zh))) cuenta.yaEstaban++
+      else problemas.push(`${x.id} ${x.hanzi}: no está «${x.antes}»`)
+      continue
+    }
+    if (x.despues) { e.sentences[i] = { ...x.despues, origin: 'ai', source: 'claude-editorial', license: null }; cuenta.frases++ }
+    else { e.sentences.splice(i, 1); cuenta.quitadas++ }
+  }
+  terminar()
+  for (const [nombre, { datos, crlf, fin }] of archivos) {
+    const texto = JSON.stringify(datos, null, 2) + (fin ? '\n' : '')
+    writeFileSync(join(raiz, nombre), crlf ? texto.replace(/\n/g, '\r\n') : texto)
+  }
+} else {
+  const url = process.env.NEXT_PUBLIC_SUPABASE_URL, key = process.env.SUPABASE_SECRET_KEY
+  if (!url || !key) throw new Error('Faltan NEXT_PUBLIC_SUPABASE_URL o SUPABASE_SECRET_KEY.')
+  console.log(`Base: ${new URL(url).hostname.slice(0, 4)}…`)
+  const api = async (ruta, method = 'GET', body) => {
+    const r = await fetch(`${url}/rest/v1/${ruta}`, { method, headers: { apikey: key, Authorization: `Bearer ${key}`, 'Content-Type': 'application/json', Prefer: 'return=representation' }, body: body && JSON.stringify(body) })
+    const texto = await r.text()
+    if (!r.ok) throw new Error(`${method} ${ruta.slice(0, 80)}: ${r.status} ${texto}`)
+    return texto ? JSON.parse(texto) : null
+  }
+  const sentidos = new Map((await api('senses?select=id,status,meaning_es,catalog_source_order&catalog_source_id=eq.cti-hsk3-2026&catalog_source_order=gte.301&catalog_source_order=lte.1000')).map((s) => [s.catalog_source_order, s]))
+  const frasesDe = new Map()
+  const ids = [...sentidos.values()].map((s) => s.id)
+  for (let i = 0; i < ids.length; i += 100)
+    for (const f of await api(`sentences?select=id,sense_id,position,zh,translation_es,status&sense_id=in.(${ids.slice(i, i + 100).join(',')})&order=position`))
+      frasesDe.set(f.sense_id, [...(frasesDe.get(f.sense_id) ?? []), f])
+  const lista = (orden) => frasesDe.get(sentidos.get(orden)?.id) ?? []
+  const cambios = [], borrados = []
+  for (const m of C.significados) {
+    const s = sentidos.get(m.orden)
+    if (s?.meaning_es === m.despues) cuenta.yaEstaban++
+    else if (s?.status !== 'unreviewed' || s.meaning_es !== m.antes) problemas.push(`${m.id} ${m.hanzi}: ${s?.status}, «${s?.meaning_es}»`)
+    else { cambios.push([`senses?id=eq.${s.id}&status=eq.unreviewed`, { meaning_es: m.despues }]); cuenta.significados++ }
+  }
+  for (const t of traducciones) {
+    const f = lista(t.orden).find((x) => x.zh === t.zh)
+    if (f?.translation_es === t.despues) cuenta.yaEstaban++
+    else if (f?.status !== 'unreviewed' || f.translation_es !== t.antes) problemas.push(`${t.id} (${t.orden}) ${t.zh}: ${f?.status}, «${f?.translation_es}»`)
+    else { cambios.push([`sentences?id=eq.${f.id}&status=eq.unreviewed`, { translation_es: t.despues }]); cuenta.traducciones++ }
+  }
+  for (const x of C.frases) {
+    const f = lista(x.orden).find((y) => y.zh === x.antes)
+    if (!f) {
+      if (lista(x.orden).length && (!x.despues || lista(x.orden).some((y) => y.zh === x.despues.zh))) cuenta.yaEstaban++
+      else problemas.push(`${x.id} ${x.hanzi}: no está «${x.antes}»`)
+    } else if (f.status !== 'unreviewed') problemas.push(`${x.id} ${x.hanzi}: ${f.status}`)
+    else if (x.despues) {
+      const { zh, pinyin, es, en } = x.despues
+      cambios.push([`sentences?id=eq.${f.id}&status=eq.unreviewed`, { zh, pinyin, translation_es: es, translation_en: en, origin: 'ai' }])
+      cuenta.frases++
+    } else { borrados.push(f); cuenta.quitadas++ }
+  }
+  terminar()
+  let i = 0
+  await Promise.all(Array.from({ length: 8 }, async () => {
+    while (i < cambios.length) {
+      const [ruta, campos] = cambios[i++]
+      const filas = await api(ruta, 'PATCH', campos)
+      if (filas.length !== 1) throw new Error(`No se escribió: ${ruta}`)
+    }
+  }))
+  for (const f of borrados) {
+    await api(`sentences?id=eq.${f.id}&status=eq.unreviewed`, 'DELETE')
+    for (const g of frasesDe.get(f.sense_id).filter((g) => g.position > f.position)) await api(`sentences?id=eq.${g.id}`, 'PATCH', { position: g.position - 1 })
+  }
+}
+console.log('Aplicado.')
+
+function terminar() {
+  console.log(`${aplicar ? '[aplicar]' : '[simulación]'} ${JSON.stringify(cuenta)}`)
+  if (problemas.length) { console.error(problemas.join('\n')); throw new Error(`${problemas.length} filas no cuadran: no se escribió nada.`) }
+  if (!aplicar) process.exit(0)
+}

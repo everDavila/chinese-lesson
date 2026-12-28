@@ -2833,3 +2833,16 @@ Capturas: antes `bitacora-capturas/2026-12-27/01…06-gramatica-ia-{estructura,s
 - **En el navegador.** Entre tres pasadas a 390 px, claro y oscuro, se abrieron las 129 frases tocando cada pieza, sin errores ni desborde. Los pilotos de gramática y Escribir siguen completos.
 - **Sin probar:** celular real. Las explicaciones siguen en borrador, sin revisión humana.
 - Capturas: sin nuevas; valen las de la entrada anterior.
+
+## 2026-12-27 — Correcciones de HSK 2 y 3 (cargadas en `hanzi-dev`)
+
+- **Por qué.** Al agrupar HSK 2 y 3 en tandas salieron significados y frases que no enseñaban la palabra (卡 «tarjeta» con «¿Se llama Carmen?», 包 «bolsa» con 面包). Se leyeron las 700 palabras y sus 2115 frases; Ever vio la tabla de antes y después y dio el GO para `hanzi-dev`.
+- **Qué cambia.** 170 significados, 148 frases reemplazadas, 8 quitadas sin reemplazo y 51 traducciones (55 filas, porque cuatro se repiten en otra palabra). Ninguna palabra queda con menos de tres frases. Lista: `contenido/borradores/correcciones-hsk2-3.json`.
+- **Ajustes de forma sobre lo aprobado.** «Nunca he montado a caballo» pasa a «Nunca monté a caballo» (sin perfecto compuesto) y seis pinyin pegados se separan.
+- **«Ordenar».** Diez frases nuevas admiten otro orden válido: añadidas a `contenido/ordenar-ajustes.json`, sin revisión nativa.
+- **Cómo.** `scripts/corregir-hsk2-3.mjs`: solo toca filas sin revisar que sigan con el valor viejo y, si algo no cuadra, no escribe nada. Conserva los UUID. Respaldo previo: `backups/supabase-dev-2026-12-28T0036.json`.
+- **Audios.** 148 frases nuevas con la voz Xiaoxiao en `hanzi-dev`, a velocidad normal. Esa base no tiene versión lenta; producción sí, y allí hay que generar las dos (`--lento`).
+- **Probado.** Archivos y base iguales (la sincronización no encuentra diferencias y repetir el guion no cambia nada); nivel, español y auditoría de ejemplos; `tsc`; `eslint` de los guiones; 389 unitarias. Ficha de seis palabras a 390 px, claro y oscuro, con alumno temporal borrado (`tests/scripts/correcciones-hsk2-3.mjs`).
+- **Pendiente.** Producción, con respaldo, audios y GO aparte. Revisión nativa de las frases nuevas. 请回来 sigue mal traducida en HSK 1 («Da la vuelta, por favor»), que no entraba en esta revisión. 包 se muestra como «verbo» aunque su primer significado es «bolsa».
+- **Sin probar:** celular real y Safari.
+- Capturas: `bitacora-capturas/2026-12-27/correcciones-hsk-{ka,bao}-390{,-oscuro}-despues.png`. Sin captura del antes: la base ya estaba cambiada; el antes está en la tabla de la propuesta.
