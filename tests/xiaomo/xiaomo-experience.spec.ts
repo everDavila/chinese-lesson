@@ -590,7 +590,7 @@ test.describe("Piloto · ejercicios objetivos", () => {
           await (ok ? options(page).filter({ hasText: exact(w.es) }) : options(page).filter({ hasNotText: exact(w.es) })).first().click();
         } else {
           // Se lee el significado; las opciones son hanzi.
-          const meaning = (await page.locator("main div.rounded-xl p.text-2xl").first().textContent())!.trim();
+          const meaning = (await page.getByTestId("meaning").textContent())!.trim();
           await pickByHanzi(page, WORDS.find((x) => x.es === meaning)!, ok);
         }
       },

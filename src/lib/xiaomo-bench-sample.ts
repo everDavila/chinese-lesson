@@ -45,3 +45,22 @@ export function benchPairsLesson(): Lesson {
   }));
   return { title: "Frecuencia 1–50", items, componentMeanings: {} };
 }
+
+/** `?p=elegir-largas`: lo que pone a prueba la hoja de «Elegir» (palabras de cuatro hanzi, significados largos, matices). */
+const BENCH_LONG: readonly (readonly [hanzi: string, pinyin: string, es: string, zh: string, py: string, tr: string, nuance?: string])[] = [
+  ["认识", "rènshi", "conocer; reconocer; estar familiarizado con", "你认识我吗？", "Nǐ rènshi wǒ ma?", "¿Me conoces?", "Saber un dato es 知道; conocer más a fondo, 了解."],
+  ["不好意思", "bù hǎoyìsi", "disculpa (por algo leve); sentir vergüenza", "不好意思，我要走了。", "Bù hǎoyìsi, wǒ yào zǒu le.", "Disculpa, me tengo que ir."],
+  ["知道", "zhīdào", "saber; estar al tanto de", "我知道他的名字。", "Wǒ zhīdào tā de míngzi.", "Sé su nombre.", "Para conocer a una persona o reconocer algo se usa 认识."],
+  ["没意思", "méi yìsi", "aburrido; sin interés", "这本书没意思。", "Zhè běn shū méi yìsi.", "Este libro es aburrido."],
+  ["了", "le", "partícula que indica cambio o acción completada", "我吃了。", "Wǒ chī le.", "Ya comí."],
+  ["位", "wèi", "clasificador de personas; posición; asiento", "那位是我的老师。", "Nà wèi shì wǒ de lǎoshī.", "Esa persona es mi profesor."],
+];
+
+export function benchLongLesson(): Lesson {
+  const items: LessonItem[] = BENCH_LONG.map(([hanzi, pinyin, es, zh, py, tr, nuance]) => ({
+    word: { hanzi, hsk: 1, senses: [{ pinyin, category: "ejemplo", meaning: { es, en: es }, nuance: nuance ? { es: nuance, en: nuance } : undefined, sentences: [{ zh, pinyin: py, es: tr, en: tr }] }] },
+    senseIndex: 0,
+    characters: [],
+  }));
+  return { title: "Palabras largas", items, componentMeanings: {} };
+}

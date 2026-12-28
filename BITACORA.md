@@ -3500,3 +3500,14 @@ Capturas: `bitacora-capturas/2026-12-28/reconoce-*.png` (antes: `2026-12-27/cort
 - **Probado sobre las cuatro juntas:** `next build`, `tsc`, `eslint`, 527 unitarias, `test:db` (338), validadores de simulacro, diálogos y lecturas, Xiaomo (82; dos se comprueban en desarrollo porque el build local no tiene la analítica de Vercel), visuales (29), los recorridos de las cuatro ramas y, por las piezas que comparten, «Corregir mi chino» y la clase de 15 min. Las cuatro hojas de la profesora se generan; la primera sale idéntica a la de antes.
 - **Sin probar:** celular real y Safari. El chino del simulacro sigue sin revisar.
 - Capturas: las de las ramas; las pantallas no cambiaron al unirlas.
+
+## 2026-12-28 — «Elegir» como hoja de cuaderno (rama `elegir-cuaderno`)
+
+- **Qué cambia.** La palabra llena su casilla 米字格 y las cuatro respuestas van en una sola cuadrícula 田, sin tarjetas. Un círculo vacío dice que se tocan; al corregir, ahí cae ✓ o ✗. Todas las respuestas en hanzi tienen el mismo tamaño (34 px en celular, 44 como máximo en escritorio), menor que la pregunta. Nada se mueve al corregir. Aprobado por Ever a partir de `design/practicar/elegir/prototipo.html` (rama `auditoria-diseno`).
+- **Al fallar se enseña algo.** En vez de «No era esa»: la frase del matiz que compara las dos palabras, el hanzi que comparten o, si no hay nada mejor, qué era. Sale de contenido ya escrito (`src/lib/choose-text.ts`); sin IA.
+- **Piezas.** Nuevas: `practice/notebook.tsx` y `notebook.css` (prefijo `cua-`). Con una opción nueva, sin cambiar para los demás ejercicios: `PracticeHeader` y `ExampleSentence` (`notebook`) y `FeedbackPanel` (`compact`). La lógica de la sesión y lo que se guarda no cambian.
+- **Se rompió y se arregló.** En celular la palabra de la pregunta desapareció: Chromium resuelve como 0 el alto (`cqh`) de un contenedor cuyo alto sale de repartir el espacio. Ahora mide una capa absoluta. La primera medición no lo vio; el script ya comprueba que la pregunta esté y su tamaño.
+- **Probado.** `tsc`, `eslint`, `next build`, 533 unitarias (6 nuevas), 38 pruebas de Practicar en `test:xiaomo` y `tests/scripts/elegir-cuaderno.mjs` en Chromium y en WebKit: 154 respuestas por motor, 7 tamaños de 320 a 1600 px, claro y oscuro, sin movimiento, cortes ni zonas de menos de 48 px. También dentro de Practicar, contra `hanzi-dev`, a 360, 390 y 1280.
+- **Sin probar:** celular real y lector de pantalla.
+- **Ojo al integrar.** `unslop-practicar` tiene cambios sin confirmar en `choose-game.tsx`, `feedback-panel.tsx` y `practice-shell.tsx`: chocarán si algún día se retoman.
+- Capturas: `bitacora-capturas/2026-12-28/elegir-{antes,despues}-{1-pregunta,2-respondida}-{390-claro,1280-oscuro}.png`.
