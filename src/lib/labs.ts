@@ -32,7 +32,7 @@ const REGISTRY: Lab[] = [
   {
     // Leer una historia corta y contestar tres preguntas. Brief en BRIEF-LEE-TEXTOS.md; textos en contenido/lecturas/.
     slug: "lee-un-texto",
-    history: [{ date: "2026-12-27", id: "start" }, { date: "2026-12-27", id: "ayudas" }, { date: "2026-12-27", id: "preguntas" }, { date: "2026-12-27", id: "niveles" }],
+    history: [{ date: "2026-12-27", id: "start" }, { date: "2026-12-27", id: "ayudas" }, { date: "2026-12-27", id: "preguntas" }, { date: "2026-12-27", id: "niveles" }, { date: "2026-12-27", id: "textos" }],
   },
   {
     // «Habla»: leer la palabra en voz alta y comparar la voz propia. Brief en BRIEF-HABLA.md; lógica en src/lib/speak-word.ts.

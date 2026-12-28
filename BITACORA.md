@@ -3165,3 +3165,13 @@ Capturas: antes `bitacora-capturas/2026-12-27/01…06-gramatica-ia-{estructura,s
 - **Probado.** `tsc`, `eslint` de lo tocado, 439 unitarias (3 nuevas), `next build`, el recorrido nuevo `tests/scripts/lecturas-niveles.mjs` a 390 (claro y oscuro), 360 y 1366, y `scripts/capturas-lee-textos.mjs`.
 - **Sin probar:** celular real, Safari y lector de pantalla.
 - Capturas: `bitacora-capturas/2026-12-27/lecturas-niveles-{lista,texto,final,lista-avance}-{390,390-oscuro,360,1366}.png`. El antes es `lee-hsk1-390-texto.png`.
+
+## 2026-12-27 — Doce textos más en `/lab/lee-un-texto` (rama `lecturas-textos`)
+
+- **Qué hay.** Cinco textos por nivel: relatos, chistes, cultura y perfiles, con tres preguntas cada uno. Los tres de antes no cambiaron. Sale de `lecturas-entrada`; se quitan «Por escribir» y `contenido/lecturas/plan.json`, que ya no hacen falta.
+- **Cómo se escribieron.** Solo palabras del nivel o menores. El pinyin sale de las listas HSK 3.0, con el cambio de tono de 一 y 不, no escrito a mano. `lecturas-validar.mjs` acepta 18 piezas más que no están tal cual en la lista: números y compuestos (二十, 第三, 吃不完, 天黑…) y dos nombres propios (小雨, 西班牙语).
+- **Sin decir 死 en el texto:** en «四楼在哪儿？» la palabra no está en HSK 1-3, así que el texto dice «una palabra mala» y la explicación de la pregunta cuenta cuál es.
+- 长 y 过 ya no suenan al tocarlos sueltos: tienen dos lecturas.
+- **Falta:** que la profesora revise el chino, y el audio de Xiaoxiao de 87 oraciones (unos 6 400 caracteres de Azure entre normal y lento). Mientras tanto suena la voz del navegador.
+- **Probado.** Validador, `tsc`, `eslint` de lo tocado, 439 unitarias, `next build` y los dos recorridos. `lecturas-niveles.mjs` abre ahora los 15 textos a 360 px y contesta todas las preguntas. **Sin probar:** celular real, Safari.
+- Capturas: `bitacora-capturas/2026-12-27/lecturas-texto-<id>-360.png` (los 15, con pinyin) y `lecturas-niveles-*.png`, rehechas con las listas completas.
