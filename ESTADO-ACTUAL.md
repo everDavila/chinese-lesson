@@ -37,8 +37,8 @@
   y corrige 42 cortes; HSK 1 se estudia en tandas de 10 que forman frases, y cada ejercicio elige la frase
   que más reutiliza lo que el alumno estudia. Contenido sin revisar por la profesora. Detalle en `BITACORA.md`.
 - **Memoria de respuestas (2026-12-27, en `master` local, sin subir):** Practicar guarda cada respuesta en
-  `student_answers` y Perfil → Diagnóstico muestra «Lo que te cuesta». Las migraciones `20261227030000` y
-  `20261227040000` faltan en producción: van antes del push. Detalle en `BITACORA.md`.
+  `student_answers` y Perfil → Diagnóstico muestra «Lo que te cuesta». Sus migraciones (`20261227030000` y
+  `20261227040000`) ya están en producción; falta subir el código. Detalle en `BITACORA.md`.
 - **Pilotos de gramática de HSK 1 (2026-12-27, en producción):** `/lab/gramatica-niveles`
   (Ordena, Elige y Al revés, con «Descompón» en 10 frases) y `/lab/gramatica-trazo` («Traza la pieza»). No guardan nada; contenido
   en borrador, sin revisión de la profesora. Detalle en `BITACORA.md`.
