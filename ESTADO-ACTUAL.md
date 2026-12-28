@@ -44,6 +44,10 @@
 - **«Lee un texto corto» (2026-12-27, en producción, solo en `/lab/lee-un-texto`):** tres textos de muestra (HSK 1 a 3)
   con preguntas (en chino desde HSK 2), pinyin a pedido y audio. Se entra por una lista
   por niveles; el avance queda solo en el navegador. Textos sin revisar. Detalle en `BRIEF-LEE-TEXTOS.md`.
+- **«Simulacro de HSK 3» (2026-12-28, en producción, solo en `/lab/simulacro`):** 35 preguntas con el formato y el reloj del examen nuevo, a la
+  mitad. El avance queda en el navegador; chino sin revisar. Detalle en `BRIEF-SIMULACRO.md`.
+- **«Prueba de nivel» (2026-12-28, en producción, solo en `/lab/prueba-de-nivel`):** escalera de palabras de HSK 1 a 3, sin IA. Con cuenta guarda
+  el nivel de partida de «Clase de hoy». Detalle en `BRIEF-PRUEBA-DE-NIVEL.md`.
 - **«Clase de hoy» (2026-12-28, en producción, solo en `/lab/clase`):** arma y conduce la sesión del día (15, 30 o 60 min) con los
   ejercicios de siempre. HSK 3 va en 50 tandas de palabras que se usan juntas. Pide cuenta; gramática solo de HSK 1, en borrador. Detalle en `BRIEF-CLASE-DE-HOY.md`.
 - **«Preguntar en la ficha» (2026-12-28, en producción, solo en `/lab/preguntar-en-la-ficha`):** una duda sobre una palabra, respondida

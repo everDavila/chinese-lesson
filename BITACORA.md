@@ -3492,3 +3492,11 @@ Capturas: `bitacora-capturas/2026-12-28/reconoce-*.png` (antes: `2026-12-27/cort
 - **Probado.** `tsc` y `eslint` limpios; 488 unitarias (8 nuevas de la escalera y el banco con varias semillas); `next build`. Contra `hanzi-dev` (`tests/scripts/prueba-de-nivel.mjs`, alumno temporal borrado): saltar la prueba, todo «No lo sé» (5 preguntas), y una prueba que aprueba HSK 1 y se queda en HSK 2 tras jugar la segunda ronda. Cada pregunta de escuchar suena sola al aparecer; nada se sale a lo ancho a 390 px; guarda `start_level = 2` sin tocar `student_answers` ni `student_known_flags`.
 - **Sin probar:** celular real, Safari (el audio arranca dentro del toque, como pide Safari) y si las rondas alcanzan para HSK 3, que tiene 500 palabras.
 - Capturas: (`bitacora-capturas/2026-12-28/`, pantalla nueva: no hay «antes») `nivel-1-entrada-390{,-oscuro}.png`, `nivel-2-leer-390{,-oscuro}.png`, `nivel-3-escuchar-390{,-oscuro}.png`, `nivel-4-resultado-390{,-oscuro}.png`, `nivel-5-guardado-390.png`.
+
+## 2026-12-28 — Integración de `reconoce-titulos`, `hoja-responde`, `simulacro` y `prueba-de-nivel` a `master` y subida a producción
+
+- Merges `d95085e`, `998e092`, `1475e13` y `cbf988a`, con GO de Ever. Sin migración, variables ni dependencias. `simulacro-hsk3` no se integra: la reemplaza `simulacro`.
+- **Choques:** los dos documentos y `labs.ts`. `simulacro` traía la entrada vieja de «Corta la frase»; se conserva «Reconoce las palabras».
+- **Probado sobre las cuatro juntas:** `next build`, `tsc`, `eslint`, 527 unitarias, `test:db` (338), validadores de simulacro, diálogos y lecturas, Xiaomo (82; dos se comprueban en desarrollo porque el build local no tiene la analítica de Vercel), visuales (29), los recorridos de las cuatro ramas y, por las piezas que comparten, «Corregir mi chino» y la clase de 15 min. Las cuatro hojas de la profesora se generan; la primera sale idéntica a la de antes.
+- **Sin probar:** celular real y Safari. El chino del simulacro sigue sin revisar.
+- Capturas: las de las ramas; las pantallas no cambiaron al unirlas.
