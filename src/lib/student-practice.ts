@@ -6,9 +6,11 @@ import { resolveThemeIcon, type ThemeIconName } from "./theme-icons.ts";
 import { difficultyOf, isFrequencyCollection, isRadicalCollection, parseAmount, parseSource, pickForPractice, pickNew, pickSeen, progressOf, themeGroup, type Difficulty, type PickState, type SourceProgress, type ThemeGroup } from "./practice-pick";
 import type { Lesson } from "./lesson-types";
 import { listenCards, soundAlikes, TONES_FROM, type ListenCard } from "./listening";
+import { clozeExtras, type ClozeCard } from "./cloze";
 import { memo } from "./memo";
 import { inStudyOrder, isReordered } from "./study-order";
 import { createClient } from "./supabase/server";
+import { classesOf } from "./word-classes-data";
 
 // Material de práctica del alumno: el del sistema (niveles HSK y temas). El
 // alumno elige la fuente y cuántas palabras; aquí se deciden cuáles.
@@ -156,22 +158,43 @@ export async function getSeenWords(): Promise<Set<string>> {
   return new Set(rows.flatMap((r) => r.senses?.words?.hanzi ?? []));
 }
 
+/** Lo ya visto con su sonido y su significado, una vez cada palabra aunque tenga varias destrezas. */
+async function getSeenCards() {
+  const supabase = await createClient();
+  type Row = { sense_id: string; senses: { pinyin: string | null; meaning_es: string | null; words: { hanzi: string } | null; word_levels: { level: number; standard: string }[] } | null };
+  const rows = await allPages<Row>(
+    (from, to) => supabase.from("student_word_state").select("sense_id, senses(pinyin, meaning_es, words(hanzi), word_levels(level, standard))").order("sense_id").order("skill").range(from, to) as unknown as PromiseLike<{ data: Row[] | null; error: unknown }>,
+  );
+  const seen = new Map<string, ListenCard>(rows.flatMap((r) => (r.senses?.words ? [[r.sense_id, { id: r.sense_id, hanzi: r.senses.words.hanzi, pinyin: r.senses.pinyin ?? "", meaning: r.senses.meaning_es ?? "" }] as const] : [])));
+  return { rows, seen: [...seen.values()] };
+}
+
+/** Lo que «Completar» necesita del servidor: el tipo de cada palabra de la tanda y otras ya vistas del mismo tipo. */
+export type ClozeMaterial = { classes: Record<string, string[]>; extras: ClozeCard[] };
+
+/** Si la consulta de lo ya visto falla, la práctica sigue con las palabras de la tanda. */
+export async function getClozeMaterial(lesson: Lesson, rng: () => number): Promise<ClozeMaterial> {
+  const cards = listenCards(lesson).map((c) => ({ ...c, sentences: [], classes: classesOf(c.hanzi, c.pinyin) }));
+  const classes = Object.fromEntries(cards.map((c) => [c.id, c.classes]));
+  try {
+    const { seen } = await getSeenCards();
+    return { classes, extras: clozeExtras(cards, seen.map((c) => ({ ...c, sentences: [], classes: classesOf(c.hanzi, c.pinyin) })), rng) };
+  } catch (error) {
+    console.error("Completar, palabras del mismo tipo:", error instanceof Error ? error.message : "error de la base");
+    return { classes, extras: [] };
+  }
+}
+
 /**
  * Las palabras ya vistas que suenan como las de esta lección, para las opciones de «Escuchar». Solo
  * viajan esas pocas, no todo lo visto. `tones`: ya va por HSK 2 y pueden salir parejas de solo tono. Si la consulta falla, la práctica sigue con las de la tanda.
  */
 export async function getSoundAlikes(lesson: Lesson, rng: () => number): Promise<{ others: ListenCard[]; tones: boolean }> {
   try {
-    const supabase = await createClient();
-    type Row = { sense_id: string; senses: { pinyin: string | null; meaning_es: string | null; words: { hanzi: string } | null; word_levels: { level: number; standard: string }[] } | null };
-    const rows = await allPages<Row>(
-      (from, to) => supabase.from("student_word_state").select("sense_id, senses(pinyin, meaning_es, words(hanzi), word_levels(level, standard))").order("sense_id").order("skill").range(from, to) as unknown as PromiseLike<{ data: Row[] | null; error: unknown }>,
-    );
-    // Una fila por destreza: cada sentido cuenta una vez.
-    const seen = new Map(rows.flatMap((r) => (r.senses?.words ? [[r.sense_id, { id: r.sense_id, hanzi: r.senses.words.hanzi, pinyin: r.senses.pinyin ?? "", meaning: r.senses.meaning_es ?? "" }] as const] : [])));
+    const { rows, seen } = await getSeenCards();
     const beyond = new Set(rows.filter((r) => r.senses?.word_levels.some((l) => l.standard === "hsk-3.0" && l.level >= 2)).map((r) => r.sense_id));
     const tones = beyond.size >= TONES_FROM;
-    return { others: soundAlikes(listenCards(lesson), [...seen.values()], rng, tones), tones };
+    return { others: soundAlikes(listenCards(lesson), seen, rng, tones), tones };
   } catch (error) {
     console.error("Escuchar, palabras parecidas:", error instanceof Error ? error.message : "error de la base");
     return { others: [], tones: false };

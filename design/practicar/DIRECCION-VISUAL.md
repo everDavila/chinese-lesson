@@ -69,7 +69,7 @@ oscura) y se usa por su nombre.
 > traducción (`src/lib/sentence-highlight.ts`). Tonos y Parejas todavía con su versión anterior.
 >
 > **Regla de Ever (2026-12-26): al responder, siempre la palabra en contexto.** Hecho en Elegir, Oír y Pinyin
-> con `practice/example-sentence.tsx`; falta en Completar, Ordenar, Tonos y Parejas.
+> con `practice/example-sentence.tsx`; en Completar la frase es la propia pregunta (D35). Falta en Ordenar, Tonos y Parejas.
 
 - **Al tocar**, sin paso de confirmación: cambian los estados y aparece el audio en la
   tarjeta (botón redondo, sin rojo: regla del rojo en DECISIONES.md; «Oír … otra vez»).

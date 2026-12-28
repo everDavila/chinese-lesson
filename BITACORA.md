@@ -4009,3 +4009,22 @@ del mismo tipo.
 al corregir no se mueve ninguna opción. **Sin probar:** celular real y lector de pantalla. **Falta:** GO de Ever.
 
 Capturas: `completar-antes-{390,1280}-{claro,oscuro}.png` y `completar-antes-respondida-{390,1280}-{claro,oscuro}.png`.
+
+## 2026-12-28 — «Completar» como hoja de cuaderno (D35, rama `completar-cuaderno`)
+
+Con GO de Ever a las cinco recomendaciones. En Practicar y en «Clase de hoy».
+
+- **Pantalla.** La frase manda, sobre la hoja de «Elegir». El hueco mide lo que la opción más larga; al responder, la palabra
+  correcta va de su casilla a su sitio. Al corregir no se mueve ninguna opción: el alto de la frase corregida se reserva antes.
+- **Opciones.** Cuatro, del mismo tipo de palabra (del temario, `word-classes-data.ts`), de la tanda o ya vistas. Fuera las que
+  también valdrían: las que comparten significado y una lista a mano (`cloze-twins.ts`). Al final de la cola, las que ya se leen en la frase.
+- **Frase.** Una que es solo el hueco no se usa si hay otra.
+- **Medido** con las tandas de HSK 1 a 3: 998 preguntas, todas con cuatro opciones; en 953 las tres falsas son del mismo tipo
+  (antes, en el 39 % no lo era ninguna); ninguna es solo un hueco. Las otras 45 son sobre todo expresiones y partículas sin compañeras de su tipo.
+- **Probado.** `tsc`, `eslint`, 576 unitarias (7 nuevas), `next build`, Xiaomo 82 de 82, `completar-cuaderno.mjs` (154 respuestas en
+  Chromium y 154 en WebKit, siete tamaños, claro y oscuro) y, contra `hanzi-dev` con alumnos temporales ya borrados,
+  `completar-con-sesion`, `escuchar-con-sesion` (comparten consulta) y `clase-de-hoy`.
+- **Sin probar:** celular real, lector de pantalla y producción con sesión. La lista a mano no la revisó la profesora.
+- WebKit se pasó antes del último cambio, que solo toca el orden de las opciones.
+
+Capturas: `completar-antes-*`, `completar-despues-*` (390 y 1280, claro y oscuro, también respondida) y `completar-sesion-390-{claro,oscuro}.png`.

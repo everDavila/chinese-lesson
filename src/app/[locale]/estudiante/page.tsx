@@ -37,7 +37,7 @@ import { getEntries, getSyllables } from "@/lib/practice-sentences-data";
 import { buildQuestionsFor as buildTypeQuestions } from "@/lib/type-word";
 import { DEFAULT_AMOUNT, PRACTICE_AMOUNTS, parseAmount, parseExercise, parseExerciseId, parseWordIds, skillOf, type SourceProgress, type ThemeGroup } from "@/lib/practice-pick";
 import { getBookmarkIds, getLevelProgress, getSentenceBookmarkIds } from "@/lib/student-progress";
-import { getSeenWords, getSoundAlikes, getBlockProgress, listFrequencyBlocks, listRadicalBlocks, getLexicon, listThemesWithProgress, planPractice } from "@/lib/student-practice";
+import { getClozeMaterial, getSeenWords, getSoundAlikes, getBlockProgress, listFrequencyBlocks, listRadicalBlocks, getLexicon, listThemesWithProgress, planPractice } from "@/lib/student-practice";
 import { getDueWords, getStudentStats } from "@/lib/student-stats";
 import { PracticeSkeleton } from "@/components/student/practice-skeleton";
 import { MistakesPractice } from "@/components/student/mistakes-practice";
@@ -214,6 +214,8 @@ async function Practice({
   const seed = randomInt(2 ** 30);
   // «Escuchar» completa sus opciones con palabras ya vistas que suenan parecido.
   const soundAlikes = exercise === "listen" ? await getSoundAlikes(lesson, seededRng(seed)) : null;
+  // «Completar», con otras ya vistas del mismo tipo de palabra.
+  const cloze = exercise === "fill" ? await getClozeMaterial(lesson, seededRng(seed)) : undefined;
   // «Frases» y «Teclear» se arman aquí: necesitan el catálogo para partir las frases y las de otros niveles para las opciones.
   const wordSentences = exercise === "sentences" || exercise === "type" ? entriesOfLesson(lesson, await getLexicon()) : [];
   return shell(
@@ -234,7 +236,7 @@ async function Practice({
     ) : exercise === "choose" ? (
       <ChooseGame key={key} seed={seed} lesson={lesson} signedIn />
     ) : exercise === "fill" ? (
-      <ClozeGame key={key} seed={seed} lesson={lesson} signedIn />
+      <ClozeGame key={key} seed={seed} lesson={lesson} signedIn material={cloze} />
     ) : exercise === "listen" ? (
       <ListeningGame key={key} seed={seed} lesson={lesson} signedIn {...soundAlikes} />
     ) : exercise === "tones" ? (

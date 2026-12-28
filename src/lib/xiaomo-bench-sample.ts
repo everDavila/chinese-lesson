@@ -65,6 +65,28 @@ export function benchLongLesson(): Lesson {
   return { title: "Palabras largas", items, componentMeanings: {} };
 }
 
+/** `?p=completar-largas`: lo que estira la hoja de «Completar»: frases largas, partículas, palabras de cuatro hanzi y pinyin que no deja cortar (儿). */
+const BENCH_CLOZE: readonly (readonly [hanzi: string, pinyin: string, es: string, type: string, zh: string, py: string, tr: string])[] = [
+  ["认得", "rènde", "reconocer; conocer", "动", "房子里面的人我一个也不认得。", "Fángzi lǐmiàn de rén wǒ yí gè yě bú rènde.", "No reconocí a nadie en la habitación."],
+  ["地", "de", "partícula que une la manera con el verbo", "助", "他慢慢地走。", "Tā mànmàn de zǒu.", "Camina despacio."],
+  ["不好意思", "bù hǎoyìsi", "disculpa (por algo leve); sentir vergüenza", "动", "真不好意思，让你等了这么长时间。", "Zhēn bù hǎoyìsi, ràng nǐ děng le zhème cháng shíjiān.", "Disculpa por hacerte esperar tanto tiempo."],
+  ["一点儿", "yìdiǎnr", "un poco", "数量", "我想喝一点儿水。", "Wǒ xiǎng hē yìdiǎnr shuǐ.", "Quiero beber un poco de agua."],
+  ["见面", "jiànmiàn", "reunirse con alguien (cara a cara); encuentro", "动", "我们可以在二月二十八日下午三点左右在学校门口见面，然后一起去看电影吗？", "Wǒmen kěyǐ zài Èryuè èrshíbā rì xiàwǔ sān diǎn zuǒyòu zài xuéxiào ménkǒu jiànmiàn, ránhòu yìqǐ qù kàn diànyǐng ma?", "¿Podemos vernos el 28 de febrero alrededor de las tres de la tarde en la puerta de la escuela y luego ir juntos al cine?"],
+  ["不但", "búdàn", "no solo", "连", "他不但会说汉语，还会写汉字。", "Tā búdàn huì shuō Hànyǔ, hái huì xiě Hànzì.", "No solo habla chino: también sabe escribir caracteres."],
+];
+export function benchCloze() {
+  const items: LessonItem[] = BENCH_CLOZE.map(([hanzi, pinyin, es, , zh, py, tr]) => ({
+    word: { hanzi, hsk: 2, senses: [{ pinyin, category: "ejemplo", meaning: { es, en: es }, sentences: [{ zh, pinyin: py, es: tr, en: tr }] }] },
+    senseIndex: 0,
+    characters: [],
+  }));
+  const extras = ([
+    ["记得", "jìde", "recordar", "动"], ["觉得", "juéde", "sentir; pensar", "动"], ["听见", "tīngjiàn", "oír", "动"], ["得", "de", "partícula que introduce el complemento de grado o resultado", "助"],
+    ["的", "de", "partícula posesiva o atributiva", "助"], ["虽然", "suīrán", "aunque; si bien", "连"], ["因为", "yīnwèi", "porque", "连"], ["但是", "dànshì", "pero; sin embargo", "连"],
+  ] as const).map(([hanzi, pinyin, meaning, type]) => ({ id: `vista:${hanzi}`, hanzi, pinyin, meaning, sentences: [], classes: [type] }));
+  return { lesson: { title: "Completar", items, componentMeanings: {} } satisfies Lesson, material: { classes: Object.fromEntries(BENCH_CLOZE.map((c, i) => [`n${i}`, [c[3]]])), extras } };
+}
+
 /** `?p=oir-parecidas`: palabras de «Escuchar» con otras ya vistas que suenan parecido, y los casos que estiran la pantalla. */
 const BENCH_LISTEN: readonly (readonly [hanzi: string, pinyin: string, es: string, zh: string, py: string, tr: string])[] = [
   ["词典", "cídiǎn", "diccionario", "我有词典。", "Wǒ yǒu cídiǎn.", "Tengo un diccionario."],

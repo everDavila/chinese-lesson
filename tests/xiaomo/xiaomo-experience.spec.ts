@@ -556,7 +556,7 @@ test.describe("Piloto · ejercicios objetivos", () => {
     return WORDS.find((w) => w.hanzi === hanzi)!;
   };
   const wordBySentence = async (page: Page): Promise<Word> => {
-    for (const w of WORDS) if (await page.getByText(w.sentence.es, { exact: true }).isVisible()) return w;
+    for (const w of WORDS) if (await page.getByText(w.sentence.es, { exact: true }).filter({ visible: true }).count()) return w;
     throw new Error("pregunta desconocida");
   };
   /** Pulsa la opción que lleva el hanzi de la palabra (acierto) o cualquiera que no (fallo). */
@@ -716,7 +716,7 @@ test.describe("Piloto · ejercicios objetivos", () => {
     }
   });
 
-  test("la respuesta va en el contenido: el panel de Completar, Oír y Pinyin solo dice el resultado", async ({ page }) => {
+  test("la respuesta va en el contenido: el panel de Oír y Pinyin solo dice el resultado, y el de Completar compara al fallar", async ({ page }) => {
     for (const id of ["completar", "oir", "pinyin"]) {
       await open(page, `${PILOT}?p=${id}`);
       if (id === "pinyin") {
@@ -733,7 +733,7 @@ test.describe("Piloto · ejercicios objetivos", () => {
         const mine = options(page).filter({ hasText: "(tu respuesta, incorrecta)" });
         if (await mine.count()) await (id === "oir" ? expect(mine.locator(".oir-main")).toHaveText(/\S/) : expect(mine).toContainText("es «"));
       }
-      await expect(panel(page).locator('[lang="zh-Hans"]')).toHaveCount(0);
+      if (id !== "completar") await expect(panel(page).locator('[lang="zh-Hans"]')).toHaveCount(0);
       // Solo «Siguiente» y la bandera de «Reportar».
       await expect(panel(page).getByRole("button")).toHaveCount(2);
       await expect(panel(page).getByRole("button", { name: /^Reportar/ })).toBeVisible();

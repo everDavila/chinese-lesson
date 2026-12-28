@@ -25,7 +25,8 @@ estándar. El origen de D01 a D07 es la sección 6.4 de [RENSHI-DESIGN-AUDIT.md]
 | D30 | **Resumen de práctica como página de cuaderno** (Acompañamiento): en tinta lo logrado, hueco lo que falta reforzar. Los significados siguen a la vista, también en las correctas. Si falta por recuperar más de la mitad, Xiaomo acompaña con su pose tranquila en vez de celebrar | 2026-12-28 | En producción. Maqueta: `design/niveles/acompanamiento.html` |
 | D31 | **«La última puerta»:** al fallar, el juego espera a que el alumno toque «Siguiente»; la escena es de noche también en el tema claro | 2026-12-28 | En producción. Lo demás de `design/niveles/inmersion.html` sigue sin aprobar |
 | D32 | **«Escuchar» compara sonidos** (Concentración: el alumno decide solo con el oído). Las opciones suenan parecido a la respuesta y salen de la tanda o de palabras que ya vio. Antes de responder, un botón redondo sobre cinco cuerdas que vibran al sonar. Al fallar, «Sonó» y «Elegiste» frente a frente: en tinta lo que cambia, en gris lo que comparten, y la frase de abajo dice qué cambia | 2026-12-28 | En producción. Prototipo: `design/practicar/escuchar/prototipo.html` |
-| D33 | **Parejas que solo cambian de tono en «Escuchar», desde HSK 2** (买 / 卖). Salen cuando el alumno ya vio diez palabras de HSK 2 o más; una por pregunta como mucho, y no siempre, para que no se adivine. Sin tono neutro ni parejas que el tercer tono iguala | 2026-12-28 | Ever eligió HSK 2; los estudios no fijan un nivel. Programada; rama `escuchar-tonos` |
+| D33 | **Parejas que solo cambian de tono en «Escuchar», desde HSK 2** (买 / 卖). Salen cuando el alumno ya vio diez palabras de HSK 2 o más; una por pregunta como mucho, y no siempre, para que no se adivine. Sin tono neutro ni parejas que el tercer tono iguala | 2026-12-28 | Ever eligió HSK 2; los estudios no fijan un nivel. En producción |
+| D35 | **«Completar» como hoja de cuaderno** (Concentración: una sola decisión, qué palabra cabe). La frase manda; el hueco mide lo que la opción más larga y, al responder, la palabra correcta va a su sitio. Cuatro opciones del mismo tipo de palabra, de la tanda o ya vistas; nunca una que también valdría. La traducción se ve siempre. Una frase que es solo el hueco no se usa si hay otra | 2026-12-28 | Programado; rama `completar-cuaderno`. Prototipo: `design/practicar/completar/prototipo.html` |
 
 **Dirección preferida, no aprobación de detalle:** Paper & Ink para Practicar (retícula contigua, líneas finas, serif y
 hanzi protagonista). A Ever le gusta su personalidad; qué otros ejercicios la adoptan se decide uno por uno.
@@ -49,7 +50,6 @@ hanzi protagonista). A Ever le gusta su personalidad; qué otros ejercicios la a
 | D26 | «Mis errores» por habilidad y tipo de ejercicio | Ampliar lo que ya existe en Practicar. Una palabra difícil, una respuesta oral dudosa o un reporte no cuentan solos como error |
 | D27 | Controles de audio, pinyin y reporte | Un mismo lenguaje y tamaño en todos los ejercicios (con D04) |
 | D34 | Curvas de tono en «Escuchar» | No se dibujan hasta que la profesora diga si están bien |
-| D35 | «Completar» como hoja de cuaderno | Concentración. La frase manda y su hueco no delata cuántos caracteres faltan; al responder, la palabra correcta va a su sitio. Cuatro opciones del mismo tipo de palabra, sin las que también valdrían, sacadas de la tanda y de lo ya visto. Prototipo: `design/practicar/completar/prototipo.html` |
 
 ## Antes de migrar
 

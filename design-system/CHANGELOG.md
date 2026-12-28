@@ -2,6 +2,9 @@
 
 Una entrada por cada cambio aprobado por Ever: qué cambió, su ID en decisions.md y qué catálogos se tocaron.
 
+## 2026-12-28 · «Completar» sobre la hoja de cuaderno
+- Aprobada D35. La cuadrícula 2×2 de «Elegir» suma un segundo ejercicio; learning-patterns suma su caso. Catálogos: sin cambios.
+
 ## 2026-12-28 · Parejas de solo tono desde HSK 2
 - Aprobada D33. Las curvas de tono quedan pendientes como D34. Catálogos: sin cambios.
 
