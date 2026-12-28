@@ -213,7 +213,7 @@ async function Practice({
   // Sale del servidor para que el render y la hidratación barajen igual.
   const seed = randomInt(2 ** 30);
   // «Escuchar» completa sus opciones con palabras ya vistas que suenan parecido.
-  const soundAlikes = exercise === "listen" ? await getSoundAlikes(lesson, seededRng(seed)) : [];
+  const soundAlikes = exercise === "listen" ? await getSoundAlikes(lesson, seededRng(seed)) : null;
   // «Frases» y «Teclear» se arman aquí: necesitan el catálogo para partir las frases y las de otros niveles para las opciones.
   const wordSentences = exercise === "sentences" || exercise === "type" ? entriesOfLesson(lesson, await getLexicon()) : [];
   return shell(
@@ -236,7 +236,7 @@ async function Practice({
     ) : exercise === "fill" ? (
       <ClozeGame key={key} seed={seed} lesson={lesson} signedIn />
     ) : exercise === "listen" ? (
-      <ListeningGame key={key} seed={seed} lesson={lesson} signedIn others={soundAlikes} />
+      <ListeningGame key={key} seed={seed} lesson={lesson} signedIn {...soundAlikes} />
     ) : exercise === "tones" ? (
       <TonePractice key={key} lesson={lesson} signedIn />
     ) : exercise === "card" ? (

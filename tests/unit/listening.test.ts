@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { buildQuestions, soundAlikes, type ListenCard } from "../../src/lib/listening.ts";
+import { buildQuestions, soundAlikes, toneRivals, type ListenCard } from "../../src/lib/listening.ts";
 import { seededRng } from "../../src/lib/pairing.ts";
 
 const c = (id: string, hanzi: string, pinyin: string): ListenCard => ({ id, hanzi, pinyin, meaning: id });
@@ -56,4 +56,26 @@ test("las ya vistas solo son opciones: no se pregunta por ellas", () => {
 test("soundAlikes deja solo lo que suena como la práctica y tiene significado", () => {
   const near = soundAlikes([c("a", "四", "sì")], [...seen, { ...c("s7", "十", "shí"), meaning: "" }], seededRng(1)).map((x) => x.hanzi);
   assert.ok(near.includes("岁") && !near.includes("飞机") && !near.includes("五") && !near.includes("丝") && !near.includes("十"));
+});
+
+test("desde HSK 2 una opción puede cambiar solo de tono, y nunca más de una", () => {
+  const bought = [c("a", "买", "mǎi"), c("b", "高", "gāo"), c("d", "白", "bái")];
+  const rivals = [c("s1", "卖", "mài"), c("s2", "埋", "mái"), c("s3", "来", "lái"), c("s4", "妹", "mèi"), c("s5", "在", "zài")];
+  let times = 0;
+  for (let seed = 0; seed < 200; seed++) {
+    const near = soundAlikes(bought, rivals, seededRng(seed), true);
+    const same = buildQuestions(bought, seededRng(seed), 3, near, true)[0].options.filter((o) => ["卖", "埋"].includes(o.hanzi));
+    assert.ok(same.length <= 1);
+    times += same.length;
+    assert.ok(!buildQuestions(bought, seededRng(seed), 3, near)[0].options.some((o) => ["卖", "埋"].includes(o.hanzi)));
+  }
+  // Sale a menudo, pero no siempre: si fuera fija, se adivinaría la respuesta.
+  assert.ok(times > 40 && times < 200, String(times));
+});
+
+test("parejas de solo tono: ni homófonas, ni tono neutro, ni las que el tercer tono iguala", () => {
+  assert.ok(toneRivals("mǎi", "mài") && toneRivals("sījī", "sìjì") && toneRivals("nǎge", "nàge"));
+  assert.ok(!toneRivals("shì", "shì") && !toneRivals("bā", "ba") && !toneRivals("mǎi", "méi"));
+  // 3-3 suena 2-3.
+  assert.ok(!toneRivals("mǎimǎ", "máimǎ"));
 });

@@ -3921,3 +3921,13 @@ Capturas: `bitacora-capturas/2026-12-28/reconoce-*.png` (antes: `2026-12-27/cort
 - **Qué:** con GO de Ever, `sync-curated-hsk-examples.mjs --apply` con los tres lotes de `ejemplos-hsk1`: 87 frases de HSK 1, 11 de HSK 2 y 22 de HSK 3. Respaldo previo: `backups/supabase-2026-12-28T1536.json`.
 - **Comprobado contra el respaldo:** de 3390 frases cambian 120, solo en pinyin (81) y español (42; tres cambian en los dos). Ni altas, ni borrados, ni cambios en el chino. Los tres lotes ya coinciden con la base.
 - **Sin probar:** verlas en la ficha y en Practicar con sesión, y la revisión del chino por una persona.
+
+## 2026-12-28 — «Escuchar»: parejas que solo cambian de tono, desde HSK 2 (rama `escuchar-tonos`)
+
+- **Decisión (D33).** Ever eligió HSK 2 y pidió contrastarlo con lo publicado. Los estudios leídos no dicen un nivel. Sí dicen que los principiantes mejoran rápido con práctica corta de tonos, y que los avanzados aciertan el tono de una sílaba suelta pero fallan al usarlo dentro de palabras (Pelzl y otros, 2019, doi 10.1017/S0272263117000444). Además, en HSK 1 solo 21 de 300 palabras tienen una pareja ya vista; en HSK 2, 27 de 200, y en HSK 3, 81 de 500.
+- **Qué cambia.** Cuando el alumno ya vio diez palabras de HSK 2 o más, una opción puede ser la misma sílaba con otro tono (离 / 里, 左 / 坐). Una por pregunta como mucho, sorteada: 6 de cada 100 preguntas de HSK 2 y 8 de HSK 3, aunque en alguna tanda llega a la mitad. Al fallar dice «Cambia el tono: lí y lǐ.»
+- **Qué no sale.** Homófonas, tono neutro (八 / 吧) ni parejas que el tercer tono iguala (3-3 suena 2-3).
+- **Dónde.** `toneRivals` y `TONES_FROM` en `src/lib/listening.ts`; `getSoundAlikes` decide si ya toca y lo pasa a Practicar y a «Clase de hoy».
+- **Probado.** `tsc`, `eslint`, 561 unitarias, `next build`, `escuchar-parecidas.mjs` y Xiaomo, 80 de 82 (las dos de la analítica de Vercel). `clase-de-hoy.mjs` solo falla en el permiso del plan, ya explicado. Contra `hanzi-dev`, con alumnos temporales borrados, `escuchar-con-sesion.mjs`: con HSK 1 no sale ninguna; con HSK 2 sí, y el fallo queda guardado.
+- **Sin probar:** celular real y oír cada pareja con atención.
+- Capturas: `bitacora-capturas/2026-12-28/escuchar-tono-fallo-390-{claro,oscuro}.png`.
