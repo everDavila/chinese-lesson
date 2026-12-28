@@ -3264,7 +3264,7 @@ Capturas: antes `bitacora-capturas/2026-12-27/01…06-gramatica-ia-{estructura,s
 
 - **Qué es.** Una página para el celular con las 12 conversaciones: cada turno con su respuesta buena y las dos falsas. Se toca solo lo que falla y un botón cierra la conversación como revisada.
 - **Lo nuevo frente a las otras hojas.** Una respuesta falsa se marca por dos motivos que se corrigen distinto: suena raro, o también podría responder. Si no elige motivo, el mensaje lo dice.
-- **Cómo.** `contenido/revision/tanda-4.json` trae 17 dudas concretas; `scripts/hoja-dialogos.mjs` y su plantilla arman la página. Van aparte de `scripts/hoja-profesora.mjs` porque la rama `simulacro` lo está cambiando para la hoja 3; unirlos después es posible.
+- **Cómo.** `contenido/revision/tanda-4.json` trae 18 dudas concretas; `scripts/hoja-dialogos.mjs` y su plantilla arman la página. Van aparte de `scripts/hoja-profesora.mjs` porque la rama `simulacro` lo está cambiando para la hoja 3; unirlos después es posible.
 - **Respuesta.** No envía nada: copia un texto «Revisión 4 · …» con el id de cada conversación y renglón.
 - **Creada como artefacto privado de Ever:** https://claude.ai/artifact/4CxhZcMHrXpMdjRVjLUEx9. Compartirla es decisión suya. Es una copia: si cambian los diálogos, hay que rehacerla.
 - **Probado.** `tests/scripts/hoja-dialogos.mjs` a 360, 390 oscuro y 1000 px. **Sin probar:** celular real y abrir el enlace sin cuenta de Claude.
