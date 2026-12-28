@@ -11,17 +11,18 @@ export type ReadingLine = {
   es: string;
 };
 
+/** Una pregunta u opción: texto en español, o chino partido en palabras como las oraciones del texto. */
+export type Phrase = string | ReadingLine;
+
+/** HSK 1, todo en español; HSK 2, la pregunta en chino; desde HSK 3, también las opciones. */
 export type ReadingQuestion = {
-  question: string;
-  options: string[];
+  question: Phrase;
+  options: Phrase[];
   /** Posición de la correcta. */
   answer: number;
-  /** Líneas del texto (desde 1) donde está la respuesta. */
-  lines: number[];
+  /** Los trozos del texto que la responden, cada uno en su línea (desde 1). */
+  evidence: { line: number; text: string }[];
   why: string;
-  /** Solo si la pregunta va en chino. */
-  questionEs?: string;
-  optionsEs?: string[];
 };
 
 export type Reading = {
@@ -58,18 +59,52 @@ export function unbreakable(line: ReadingLine): number[][] {
   return groups;
 }
 
+/** Posiciones, en una oración, de las piezas que responden la pregunta. */
+export function evidenceIn(question: ReadingQuestion, lines: readonly ReadingLine[], index: number): ReadonlySet<number> {
+  const found = new Set<number>();
+  const { pieces } = lines[index];
+  for (const e of question.evidence) {
+    if (e.line !== index + 1) continue;
+    for (let from = 0; from < pieces.length; from++) {
+      let text = "";
+      let to = from;
+      while (to < pieces.length && text.length < e.text.length) text += pieces[to++];
+      if (text !== e.text) continue;
+      for (let i = from; i < to; i++) found.add(i);
+      break;
+    }
+  }
+  return found;
+}
+
 /** Suma una palabra mirada. La misma palabra cuenta una vez, aunque se toque en dos sitios. */
 export const addLookup = (seen: readonly LookedUp[], word: LookedUp): readonly LookedUp[] => (seen.some((w) => w.zh === word.zh) ? seen : [...seen, word]);
 
 export const countRight = (questions: readonly ReadingQuestion[], answers: readonly number[]) => questions.filter((q, i) => answers[i] === q.answer).length;
 
-/** «Leíste sin ayuda.», «Miraste 3 palabras.», «Miraste 1 palabra y tradujiste 2 preguntas.» */
-export function helpSummary(words: number, translated: number): string {
+/** La oración entera, tal como se generó su audio (el reproductor lo busca por el texto exacto). */
+export const lineText = (line: ReadingLine) => line.pieces.join("");
+
+/** Lo que dice, en su idioma, y su traducción si va en chino. */
+export const phraseText = (p: Phrase) => (typeof p === "string" ? p : lineText(p));
+export const phraseEs = (p: Phrase) => (typeof p === "string" ? undefined : p.es);
+
+/** Sueltos, estos suenan distinto que en la frase (只 zhǐ / zhī, 一 yī / yí, 着 zhe / zháo): mejor callar que contradecir el pinyin. */
+const AMBIGUOUS_ALONE = /^[一不了着的地得只还都行上]$/;
+export const soundsAlone = (zh: string) => !AMBIGUOUS_ALONE.test(zh);
+
+export type Help = { words: number; translated: number; pinyin: boolean; heard: number };
+
+/** «Leíste sin ayuda.» o «Leíste con pinyin, miraste 3 palabras y escuchaste 1 oración.» */
+export function helpSummary({ words, translated, pinyin, heard }: Help): string {
+  const count = (n: number, one: string, many: string) => `${n} ${n === 1 ? one : many}`;
   const parts = [
-    words > 0 && `miraste ${words} ${words === 1 ? "palabra" : "palabras"}`,
-    translated > 0 && `tradujiste ${translated} ${translated === 1 ? "pregunta" : "preguntas"}`,
+    pinyin && "leíste con pinyin",
+    words > 0 && `miraste ${count(words, "palabra", "palabras")}`,
+    heard > 0 && `escuchaste ${count(heard, "oración", "oraciones")}`,
+    translated > 0 && `tradujiste ${count(translated, "pregunta", "preguntas")}`,
   ].filter((p) => p !== false);
   if (!parts.length) return "Leíste sin ayuda.";
-  const text = parts.join(" y ");
+  const text = parts.length === 1 ? parts[0] : `${parts.slice(0, -1).join(", ")} y ${parts.at(-1)}`;
   return `${text[0].toUpperCase()}${text.slice(1)}.`;
 }
