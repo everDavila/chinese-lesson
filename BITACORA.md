@@ -3554,3 +3554,13 @@ Capturas: `bitacora-capturas/2026-12-28/reconoce-*.png` (antes: `2026-12-27/cort
 - **Ojo con la calidad.** En la prueba, la IA dijo que 你好 sirve también con «un saludo de despedida», y no es así. Sus respuestas siguen sin revisión nativa; el aviso y el botón de reportar están a la vista.
 - **Sin probar.** Celular real con su teclado y Safari.
 - Capturas: `bitacora-capturas/2026-12-28/preguntar-real-{antes,plegada,caja,respuesta}-{390,390-oscuro,1280}.png` y `preguntar-real-resultados-{390,390-oscuro,1280}.png`.
+
+## 2026-12-28 — Integración de cinco ramas a `master` y subida a producción
+
+- `precision-emparejar` (`79b15f2`), `regla-proactividad` (`c77555c`), `clase-en-inicio` (`6a8247a`), `cotejo-temario` (`9d727cb`) y `preguntar-real` (`a8e15af`). Ever ordenó subir cada 30 minutos lo marcado como listo, probado y sin migración.
+- **Cambia lo que ve el alumno:** «Tu clase de hoy» reemplaza a «Hoy te toca» en Inicio, y «Preguntar» sale plegado en las fichas. Ever aún no los vio en pantalla.
+- **Choques:** solo los dos documentos. Sin migración, variables ni dependencias.
+- **Probado sobre las cinco juntas:** `next build`, `tsc`, `eslint`, 531 unitarias, `test:db` (338), Xiaomo (82; dos se comprueban en desarrollo porque el build local no tiene la analítica de Vercel), visuales (29) y, en `hanzi-dev`, los recorridos de la clase en Inicio, Preguntar (con DeepSeek real), clase de 15 min, «Mis errores», acierto, «Frases» y «Teclear».
+- **Ojo con `probar-ejercicios-frases-sesion.mjs`:** falla en «Frases» con HSK 2 porque el alumno de prueba ya terminó ese nivel. Con HSK 3 pasa; no es un fallo de la app.
+- **Sin probar:** celular real y Safari.
+- Capturas: las de las ramas; las pantallas no cambiaron al unirlas.
