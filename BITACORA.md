@@ -2825,3 +2825,11 @@ Capturas: antes `bitacora-capturas/2026-12-27/01…06-gramatica-ia-{estructura,s
 - **Probado.** `tsc` y `eslint` limpios; 364 unitarias; `next build` pasa. Recorrido automático por los 12 puntos a 390 px, claro y oscuro: en tres pasadas se abrieron las 129, tocando cada pieza, sin errores ni desborde. **Sin probar:** celular real.
 - **Pendiente.** Todo sigue en borrador: falta que lo revise una persona que sepa bien chino. No sale de `/lab`.
 - Capturas: `bitacora-capturas/2026-12-27/descompon-todas-{hen-adjetivo-al-reves-1,liangci-al-reves-2,qing-buyao-elige-4,v-bu-v-elige-4}-390-oscuro.png` y `descompon-todas-mei-ordena-3-390.png` (mismo formato que la muestra). Script: `scripts/capturas-descompon.mjs`.
+
+## 2026-12-27 — Integración de `descompon-resto` a `master` (local)
+
+- **Qué entra.** «Descompón» en las 129 frases de `/lab/gramatica-niveles` (entrada anterior). Merge `db4bb20`, con GO de Ever. Choques solo en esta bitácora y en `TRABAJO-EN-CURSO.md`: se conservan todas las entradas y filas. Sin migraciones ni variables nuevas.
+- **Probado sobre el resultado unido.** `tsc`; `eslint` de los archivos cambiados; 389 unitarias; validador; `test:db`; `next build`; 29 visuales sin sesión; Xiaomo, 82 (dos solo en desarrollo, por el 404 de la analítica de Vercel). Con sesión contra `hanzi-dev`: memoria de respuestas, práctica sin red, «Frases» y «Teclear».
+- **En el navegador.** Entre tres pasadas a 390 px, claro y oscuro, se abrieron las 129 frases tocando cada pieza, sin errores ni desborde. Los pilotos de gramática y Escribir siguen completos.
+- **Sin probar:** celular real. Las explicaciones siguen en borrador, sin revisión humana.
+- Capturas: sin nuevas; valen las de la entrada anterior.
