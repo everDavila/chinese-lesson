@@ -3908,3 +3908,10 @@ Capturas: `bitacora-capturas/2026-12-28/reconoce-*.png` (antes: `2026-12-27/cort
 - **Sin tocar:** 一下, 一点儿 y 一些 salen como «número». Lo correcto es «expresión de cantidad», pero esa clase no existe en la lista cerrada y le toca un color. También 了 glosado «ya» cuando solo marca acción completada.
 - **Probado:** validadores de lecturas y diálogos, `validate:content`, `tsc`, `eslint`, 552 unitarias, `next build`, y los recorridos de «Lee un texto», «Responde» y `lecturas-niveles`. `capturas-descompon.mjs` abrió 104 de 129 fichas y solo marca el 404 de la analítica de Vercel, que no existe en local.
 - **Sin probar:** celular real y la revisión del chino por una persona. Sin capturas para la bitácora: son textos cortos dentro de pantallas que no cambian.
+
+## 2026-12-28 — Integración de `segunda-lectura-resto` a `master`
+
+- Merge `6d1c825`, en la revisión que ordenó Ever. Choques solo en los dos documentos. Solo contenido; sin migración, variables ni dependencias.
+- **Comprobado:** no cambian las frases en chino, el pinyin ni las respuestas. Los caracteres chinos que cambian están en explicaciones y moldes de «Descompón». Cinco fichas pierden un ejemplo, como declara la rama.
+- **Probado:** GitHub en verde, `next build`, `tsc`, `eslint`, 559 unitarias, `validate:content`, los validadores de lecturas y diálogos, «Responde», `lecturas-niveles`, «Descompón» (solo el 404 de la analítica de Vercel en el build local) y Xiaomo (80 de 82, por lo mismo).
+- **Sin probar:** celular real y la revisión del chino por una persona.
