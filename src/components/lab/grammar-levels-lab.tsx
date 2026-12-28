@@ -1,6 +1,6 @@
 "use client";
 
-import { createContext, useContext, useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
+import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
 import { Check, ChevronLeft, RotateCcw, Volume2, X } from "lucide-react";
 import { GrammarEntry, GrammarTopic } from "@/components/lab/grammar-entry";
 import { grammarProgressStore } from "@/components/lab/grammar-progress-store";
@@ -35,7 +35,7 @@ import {
   type Question,
   type TransformaItem,
 } from "@/lib/grammar-levels";
-import { nextTopic, topicCard, type FamilyId, type Topic } from "@/lib/grammar-topics";
+import { nextTopic, parseStep, stepHash, topicCard, type FamilyId, type Step, type Topic } from "@/lib/grammar-topics";
 import { seedFrom, seededRng, shuffled } from "@/lib/pairing";
 import { breakdownOf } from "@/lib/sentence-breakdown";
 import { speakChinese } from "@/lib/speech";
@@ -55,6 +55,16 @@ type Result = { question: Question; ok: boolean };
 /** Qué se practica. Solo la tanda de un tema cuenta como avance: ni la mezcla ni el repaso de lo fallado. */
 type Mode = "topic" | "mixed" | "retry";
 
+/**
+ * Lista, tema y práctica son pasos del historial: el botón Atrás vuelve al anterior en vez de salir del
+ * piloto. `labStep` dice a cuántos pasos quedó la lista. Los botones de volver usan el mismo historial.
+ */
+const depth = (): number => (window.history.state as { labStep?: number } | null)?.labStep ?? 0;
+function writeStep(step: Step, how: "push" | "replace", at = how === "push" ? depth() + 1 : depth()) {
+  const url = window.location.pathname + window.location.search + stepHash(step);
+  window.history[how === "push" ? "pushState" : "replaceState"]({ ...window.history.state, labStep: at }, "", url);
+}
+
 /** En «Todo mezclado» el tema se dice al responder: reconocerlo es parte del ejercicio. */
 const RuleHidden = createContext(false);
 
@@ -70,9 +80,33 @@ export function GrammarLevelsLab() {
   const [round, setRound] = useState(0);
   const [answered, setAnswered] = useState<boolean | null>(null);
 
+  // Dónde estaba la lista, para volver al mismo sitio.
+  const listY = useRef(0);
+
   useEffect(() => {
-    window.scrollTo({ top: 0 });
+    window.scrollTo({ top: session || topic ? 0 : listY.current });
   }, [index, session, topic]);
+
+  /** Muestra lo que dice la dirección. Una práctica no se retoma: se cae a su tema, o a la lista. */
+  const syncStep = useCallback(() => {
+    const step = parseStep(window.location.hash);
+    if (step.practicing) writeStep({ topic: step.topic, practicing: false }, "replace");
+    if (step.topic) grammarProgressStore.setLevel(step.topic.level);
+    setSession(null);
+    setTopic(step.topic);
+  }, []);
+
+  useEffect(() => {
+    // Al entrar directo a un tema (enlace), se pone la lista debajo para que Atrás lleve a ella.
+    const { topic: linked } = parseStep(window.location.hash);
+    if (linked && depth() === 0) {
+      writeStep({ topic: null, practicing: false }, "replace");
+      writeStep({ topic: linked, practicing: false }, "push");
+    }
+    if (window.location.hash) queueMicrotask(syncStep);
+    window.addEventListener("popstate", syncStep);
+    return () => window.removeEventListener("popstate", syncStep);
+  }, [syncStep]);
 
   const start = (items: Question[], m: Mode) => {
     setMode(m);
@@ -82,23 +116,26 @@ export function GrammarLevelsLab() {
     setAnswered(null);
     setRound((r) => r + 1);
   };
-  const startTopic = (t: Topic) => start(buildSession(topicCard(t).questions, SIZE, Math.random), "topic");
+  const startTopic = (t: Topic) => {
+    writeStep({ topic: t, practicing: true }, "push");
+    start(buildSession(topicCard(t).questions, SIZE, Math.random), "topic");
+  };
   const startMixed = () => {
+    if (!session) listY.current = window.scrollY;
+    // Desde el final de otra práctica ocupa su lugar: Atrás no pasa por prácticas ya hechas.
+    writeStep({ topic: null, practicing: true }, session ? "replace" : "push");
     setTopic(null);
     start(buildSession(questionsOf(level), SIZE, Math.random), "mixed");
   };
   const openTopic = (t: Topic) => {
-    if (t.level !== level) {
-      grammarProgressStore.setLevel(t.level);
-      setFamilies(null);
-    }
+    if (!session && !topic) listY.current = window.scrollY;
+    writeStep({ topic: t, practicing: false }, session ? "replace" : "push");
+    if (t.level !== level) grammarProgressStore.setLevel(t.level); // las familias abiertas se quedan: Atrás vuelve a ellas
     setSession(null);
     setTopic(t);
   };
-  const openList = () => {
-    setSession(null);
-    setTopic(null);
-  };
+  // `popstate` hace el resto (syncStep).
+  const openList = () => window.history.go(-depth());
 
   if (!session && topic) return <GrammarTopic topic={topic} size={Math.min(SIZE, topicCard(topic).questions.length)} onBack={openList} onTopic={openTopic} onPractice={() => startTopic(topic)} />;
   if (!session) {
@@ -142,6 +179,7 @@ export function GrammarLevelsLab() {
     if (isLast && mode === "topic" && topic) {
       grammarProgressStore.record(topic.key, all.filter((r) => r.ok).length, all.length);
       setFamilies(null);
+      listY.current = 0; // la lista cambia: se vuelve arriba, a lo que sigue
     }
     setAnswered(null);
     setIndex((i) => i + 1);
@@ -154,7 +192,7 @@ export function GrammarLevelsLab() {
       <main className="mx-auto flex w-full max-w-xl flex-1 flex-col gap-4 px-4 pt-4 sm:px-6">
         <div className="flex flex-col gap-1.5">
           <div className="flex items-center justify-between text-xs font-semibold tracking-[0.14em] text-gold uppercase">
-            <Button variant="ghost" className="-ml-2.5 text-sm tracking-normal text-muted-foreground normal-case" onClick={() => setSession(null)}>
+            <Button variant="ghost" className="-ml-2.5 text-sm tracking-normal text-muted-foreground normal-case" onClick={() => window.history.back()}>
               <ChevronLeft aria-hidden /> Salir
             </Button>
             <span className="tabular-nums">{String(index + 1).padStart(2, "0")} / {session.length}</span>

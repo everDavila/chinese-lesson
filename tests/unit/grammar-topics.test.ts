@@ -1,7 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { LEVELS, pointsOf, questionsOf, sentenceOf } from "../../src/lib/grammar-levels.ts";
-import { EMPTY_SAVED, familiesOf, nextTopic, parseSaved, topicByKey, topicCard, topicsOf, type Progress } from "../../src/lib/grammar-topics.ts";
+import { EMPTY_SAVED, familiesOf, nextTopic, parseSaved, parseStep, stepHash, topicByKey, topicCard, topicsOf, type Progress } from "../../src/lib/grammar-topics.ts";
 
 test("cada punto está en una familia y solo en una", () => {
   for (const level of LEVELS) {
@@ -42,4 +42,11 @@ test("parseSaved ignora lo que no entiende", () => {
   assert.deepEqual(parseSaved(JSON.stringify({ level: 9, progress: null })), EMPTY_SAVED);
   const progress = { "2:bi": [8, 10], "2:no-existe": [1, 2], "1:ma": [11, 10], "1:dou": ["3", 4], "1:mei": 5, "1:v-bu-v": [0, 0] };
   assert.deepEqual(parseSaved(JSON.stringify({ level: 2, progress })), { level: 2, progress: { "2:bi": [8, 10] } });
+});
+
+test("stepHash y parseStep: ida y vuelta en los 60 temas; lo desconocido es la lista", () => {
+  for (const topic of [...LEVELS.flatMap((l) => topicsOf(l)), null]) {
+    for (const practicing of [true, false]) assert.deepEqual(parseStep(stepHash({ topic, practicing })), { topic, practicing });
+  }
+  for (const bad of ["", "#", "#9-bi", "#2-no-existe", "#2-no-existe/practica", "#main"]) assert.deepEqual(parseStep(bad), { topic: null, practicing: false });
 });

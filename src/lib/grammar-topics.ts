@@ -77,6 +77,16 @@ const TOPICS: Record<Level, Topic[]> = { 1: build(1), 2: build(2), 3: build(3) }
 export const topicsOf = (level: Level): readonly Topic[] => TOPICS[level];
 export const topicByKey = (key: string): Topic | undefined => ([1, 2, 3] as const).flatMap((l) => TOPICS[l]).find((t) => t.key === key);
 
+/** El paso en que está el alumno, tal como queda en la dirección: `#2-bi`, `#2-bi/practica`, `#mezcla`; la lista, sin nada. */
+export type Step = { topic: Topic | null; practicing: boolean };
+export const stepHash = ({ topic, practicing }: Step) => (topic ? `#${topic.key.replace(":", "-")}${practicing ? "/practica" : ""}` : practicing ? "#mezcla" : "");
+export function parseStep(hash: string): Step {
+  if (hash === "#mezcla") return { topic: null, practicing: true };
+  const [, level, id, practice] = /^#(\d)-([a-z0-9-]+?)(\/practica)?$/.exec(hash) ?? [];
+  const topic = (level && topicByKey(`${level}:${id}`)) || null;
+  return { topic, practicing: !!topic && !!practice };
+}
+
 /** Las familias que tienen temas en el nivel, con sus temas en el orden de la familia. */
 export function familiesOf(level: Level) {
   return FAMILIES.flatMap((f) => {

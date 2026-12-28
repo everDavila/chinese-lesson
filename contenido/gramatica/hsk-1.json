@@ -13,7 +13,7 @@
       "id": "xiang-yao",
       "point": "能愿动词“想、要”",
       "title": "想 / 要 + verbo: querer hacer algo",
-      "explanation": "Los verbos modales 想 y 要 antes de un verbo expresan querer o tener la intención de hacer algo.",
+      "explanation": "想 y 要 van justo antes del verbo. 想 es «querer, tener ganas de»: 我想喝茶. 要 suena más decidido, «quiero» o «voy a»: 我要喝茶. Para decir que no quieres hacer algo, usa 不想.",
       "items": [
         {
           "id": "xiang-yao-ordena-1",
@@ -381,7 +381,7 @@
       "id": "hen-adjetivo",
       "point": "程度副词“很、太、非常、真、有点儿”",
       "title": "很 + adjetivo: el adjetivo no lleva 是",
-      "explanation": "Los adverbios de grado van antes de los adjetivos; un predicado adjetivo a secas suele llevar 很.",
+      "explanation": "Con un adjetivo no se usa 是: «ella es bonita» es 她很漂亮. El 很 se pone casi siempre, aunque no quieras decir «muy»; sin él, la frase suena a comparación.",
       "items": [
         {
           "id": "hen-adjetivo-ordena-1",
@@ -756,7 +756,7 @@
       "id": "dou",
       "point": "范围副词“都”",
       "title": "都: todos, los dos",
-      "explanation": "El adverbio 都 antes del verbo significa \"todos / ambos\" y abarca todo lo mencionado antes.",
+      "explanation": "都 es «todos» o «los dos». Va antes del verbo y después de las personas o cosas que junta: 我们都去 es «vamos todos».",
       "items": [
         {
           "id": "dou-ordena-1",
@@ -1176,7 +1176,7 @@
       "id": "zai-lugar",
       "point": "介词“在”（引出时间、处所）",
       "title": "在 + lugar + verbo",
-      "explanation": "La preposición 在 introduce el lugar o el momento de una acción, antes del verbo.",
+      "explanation": "En chino primero dices dónde y después qué haces: 在 + lugar + verbo. «Cocino en casa» es 我在家做饭, al revés que en español.",
       "items": [
         {
           "id": "zai-lugar-ordena-1",
@@ -1582,7 +1582,7 @@
       "id": "mei",
       "point": "否定副词“没（有）”",
       "title": "没 (有): lo que no pasó",
-      "explanation": "没(有) niega la posesión y las acciones completadas: \"no tener / no hizo\".",
+      "explanation": "没 va antes del verbo y dice que algo no pasó: 我没去 es «no fui». El verbo ya no lleva 了. También niega 有: se dice 没有, nunca 不有.",
       "items": [
         {
           "id": "mei-ordena-1",
@@ -1960,7 +1960,7 @@
       "id": "le-completado",
       "point": "动态助词“了”",
       "title": "verbo + 了: acción completada",
-      "explanation": "La partícula de aspecto 了 justo tras el verbo marca una acción completada.",
+      "explanation": "了 justo después del verbo dice que la acción ya se hizo: 我买了两本书 es «compré dos libros». Si no se hizo, se usa 没 y el 了 desaparece: 我没买书.",
       "items": [
         {
           "id": "le-completado-ordena-1",
@@ -2364,7 +2364,7 @@
       "id": "ma",
       "point": "语气助词“吗”",
       "title": "… 吗？: pregunta de sí o no",
-      "explanation": "El 吗 final de oración convierte una afirmación en una pregunta de sí o no.",
+      "explanation": "Para preguntar «¿sí o no?», deja la frase igual y agrega 吗 al final: 你是学生 pasa a 你是学生吗？ No va si la frase ya tiene una palabra de pregunta, como 什么 o 谁.",
       "items": [
         {
           "id": "ma-ordena-1",
@@ -2829,7 +2829,7 @@
       "id": "v-bu-v",
       "point": "正反问句",
       "title": "verbo + 不 + verbo: ¿sí o no?",
-      "explanation": "Una pregunta de sí o no formada yuxtaponiendo las formas positiva y negativa del verbo o adjetivo.",
+      "explanation": "Es otra forma de preguntar «¿sí o no?»: repite el verbo con 不 en medio, 你去不去？ Con 有 se dice 有没有. Como ya es pregunta, no lleva 吗.",
       "items": [
         {
           "id": "v-bu-v-ordena-1",
@@ -3222,7 +3222,7 @@
       "id": "ba-sugerencia",
       "point": "语气助词“吧”",
       "title": "… 吧: sugerencia o suposición",
-      "explanation": "El 吧 final de oración hace una sugerencia o marca una suposición que el hablante espera acertada.",
+      "explanation": "吧 va al final y suaviza la frase. Sirve para proponer algo, 我们去吧 («vamos»), o para suponer algo que crees cierto, 你是老师吧？ («eres profesor, ¿no?»).",
       "items": [
         {
           "id": "ba-sugerencia-ordena-1",
@@ -3602,7 +3602,7 @@
       "id": "liangci",
       "point": "名量词（本、个、家、口、块、件、只、元；杯）",
       "title": "número + palabra de medida + sustantivo",
-      "explanation": "Una palabra de medida debe ir entre un número o un demostrativo y su sustantivo; 个 es la más general.",
+      "explanation": "Entre el número y la cosa va una palabra de medida: 三个人, 两本书. También después de 这 y 那: 这本书. Cada cosa tiene la suya; 个 es la más común. Para contar dos se usa 两, no 二.",
       "items": [
         {
           "id": "liangci-ordena-1",
@@ -4018,7 +4018,7 @@
       "id": "liandong",
       "point": "连动句1",
       "title": "去 / 来 + lugar + verbo: ir a hacer algo",
-      "explanation": "Dos verbos en sucesión comparten un sujeto; el primero es a menudo 去/来 indicando propósito o medio.",
+      "explanation": "Para decir que vas a un lugar a hacer algo: 去 o 来 + lugar + verbo. 我去商店买东西 es «voy a la tienda a comprar cosas». Entre los dos verbos no se pone nada: ese «a» no se traduce.",
       "items": [
         {
           "id": "liandong-ordena-1",
@@ -4459,7 +4459,7 @@
       "id": "qing-buyao",
       "point": "祈使句（请／不要）",
       "title": "请 / 不要: pedir y prohibir",
-      "explanation": "Los imperativos usan 请 para peticiones corteses y 不要 para decir a alguien que no haga algo.",
+      "explanation": "请 antes del verbo pide algo con cortesía: 请坐 es «siéntate, por favor». 不要 antes del verbo pide que no se haga: 不要说话 es «no hables».",
       "items": [
         {
           "id": "qing-buyao-ordena-1",

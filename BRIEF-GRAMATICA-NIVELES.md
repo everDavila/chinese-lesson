@@ -218,8 +218,9 @@ Prototipo: lienzo privado «Gramática y lecturas: prototipo de vistas» (https:
   salen después en la práctica, salvo que queden menos de 8.
 - **«Todo mezclado»** no dice el tema hasta responder: reconocerlo es parte del ejercicio.
 - **Avance:** el último resultado de cada tema, solo en el navegador. Repasar lo fallado y «Todo mezclado» no lo cambian.
+- **Atrás del navegador:** práctica → tema → lista. Cada paso tiene dirección propia (`#2-bi`).
 - **Abierto:** si se entienden los nombres de las familias; guardar el avance en la cuenta (pide migración);
-  las 12 explicaciones de HSK 1 suenan a manual y convendría reescribirlas como las de HSK 2 y 3.
+  que la profesora revise las 12 explicaciones de HSK 1, reescritas el 2026-12-27, y si pasan también a Practicar.
 
 ## Decisiones de Ever (2026-12-27)
 

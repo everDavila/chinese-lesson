@@ -62,10 +62,19 @@ async function run(browser, width, scheme) {
   await shot("tema-completo", true);
   await button(/^Sigue en HSK 3/).click();
   ok(await page.getByRole("heading", { level: 1, name: "比 + cuánto más" }).isVisible(), "la continuación lleva a HSK 3");
+  const topicTitle = (name) => page.getByRole("heading", { level: 1, name, exact: true });
+  const list = page.getByRole("heading", { level: 1, name: "Gramática", exact: true });
+  await page.goBack();
+  await topicTitle("比: comparar").waitFor();
+  await page.goBack();
+  await list.waitFor();
+  ok((await button(/^HSK 2/).getAttribute("aria-pressed")) === "true", "Atrás: de la continuación al tema y del tema a la lista de HSK 2");
+  if (width < 1000) ok((await page.evaluate(() => scrollY)) > 0, "Atrás vuelve a la altura de la lista donde estabas");
+  await page.goForward();
+  await topicTitle("比: comparar").waitFor();
   await button("Todos los temas").click();
-  ok((await button(/^HSK 3/).getAttribute("aria-pressed")) === "true", "y al volver, la lista es la de HSK 3");
-  await button(/^HSK 2/).click();
-  await button(/^Describir y comparar/).click();
+  await list.waitFor();
+  ok((await page.evaluate(() => location.hash)) === "", "«Todos los temas» vuelve por el mismo historial");
   await button("比: comparar").click();
   const total = Number((await button(/^Practicar \d+ ejercicios$/).textContent()).match(/\d+/)[0]);
   await button(/^Practicar/).click();
@@ -74,6 +83,14 @@ async function run(browser, width, scheme) {
   await button("Salir").click();
   ok(await page.getByRole("heading", { level: 1, name: "比: comparar" }).isVisible(), "Salir vuelve al tema");
   ok(!(await saved()).progress["2:bi"], "una práctica a medias no cuenta");
+  await button(/^Practicar/).click();
+  await answer();
+  await page.goBack();
+  await topicTitle("比: comparar").waitFor();
+  ok(true, "Atrás a media práctica vuelve al tema");
+  await page.goForward();
+  await page.waitForTimeout(300);
+  ok((await topicTitle("比: comparar").isVisible()) && !(await page.evaluate(() => location.hash)).includes("practica"), "Adelante no revive la práctica: queda en el tema");
   await button(/^Practicar/).click();
   for (let i = 0; i < total; i++) await answer();
   const [right, n] = (await saved()).progress["2:bi"];
@@ -85,6 +102,7 @@ async function run(browser, width, scheme) {
     ok((await saved()).progress["2:bi"][0] === right, "repasar lo fallado no cambia el resultado");
   }
   await button("Todos los temas").click();
+  await list.waitFor();
   await page.reload({ waitUntil: "networkidle" });
   ok(await page.getByText("1 de 24").first().isVisible(), "el avance y el nivel siguen al recargar");
   await button(/^Describir y comparar/).click();
@@ -104,6 +122,18 @@ async function run(browser, width, scheme) {
   }
   ok(hidden, "mezclado: el tema no se ve antes de responder");
   ok(shown, "mezclado: el tema sale al responder");
+  await page.goBack();
+  await list.waitFor();
+  ok(true, "Atrás desde «Todo mezclado» vuelve a la lista");
+
+  // Enlace directo a un tema, en una pestaña nueva: Atrás lleva a la lista, no fuera.
+  const direct = await ctx.newPage();
+  await direct.goto(`${url}#1-dou`, { waitUntil: "networkidle" });
+  ok(await direct.getByRole("heading", { level: 1, name: "都: todos, los dos" }).isVisible(), "un enlace abre su tema");
+  if (width === 390) await direct.screenshot({ path: path.join(dir, `gramatica-temas-regla-hsk1-${tag}.png`) });
+  await direct.goBack();
+  await direct.getByRole("heading", { level: 1, name: "Gramática", exact: true }).waitFor();
+  ok(true, "y Atrás desde el enlace lleva a la lista");
   ok(errors.length === 0, `sin errores de página${errors.length ? `: ${errors[0].slice(0, 300)}` : ""}`);
   await ctx.close();
 }
