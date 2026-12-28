@@ -3,9 +3,12 @@
 **Fuente y advertencia.** Para HSK 1 y 2 se usó la lista de Gushi (https://gushichinese.com/es/hsk-3.0/gramatica/2,
 CC BY-SA 4.0), basada en el 考试大纲 oficial. La página de HSK 3 (https://gushichinese.com/es/hsk-3.0/gramatica/3)
 devolvió 403 el 2026-12-27 y no se pudo leer. Esta lista la armó Claude **de memoria**, siguiendo los
-puntos de nivel 3 del estándar oficial 《国际中文教育中文水平等级标准》(GF 0025—2021). **Está sin cotejar**:
+puntos de nivel 3 del estándar oficial 《国际中文教育中文水平等级标准》(GF 0025—2021). **Estaba sin cotejar** (ver abajo):
 antes de revisar los ejercicios, hay que compararla con Gushi o con el estándar. Puede faltar algún punto
 o haber alguno que el estándar pone en otro nivel. Los ejercicios de Renshi son propios.
+
+**Cotejado el 2026-12-28 con el temario oficial:** 21 de los 24 puntos son de HSK 3; bi-cantidad, meiyou-bi y
+quxiang-compuesto son de HSK 2. Detalle y puntos que faltan: [cotejo-oficial.md](cotejo-oficial.md).
 
 ## Los 24 puntos con ejercicios (contenido/gramatica/hsk-3.json)
 
@@ -36,7 +39,7 @@ o haber alguno que el estándar pone en otro nivel. Los ejercicios de Renshi son
 | 23 | fanwen | 反问句1 | 不是……吗？ | «¿acaso no…?» |
 | 24 | huozhe | 选择：“或者”与“还是” | A＋或者＋B；A＋还是＋B？ | «o» al afirmar y al preguntar |
 
-## Otros puntos que suelen ir en nivel 3, para otra tanda (también sin cotejar)
+## Otros puntos que suelen ir en nivel 3, para otra tanda (lista de memoria; la buena está en cotejo-oficial.md)
 
 介词“对”“为”“向”“离”; 副词“终于”“刚”“一直”“马上”“更”; 连词“而且”“然后”“所以”; 存现句3（处所＋有／是＋名词）;
 兼语句2（让／使）; “是……的”句2; 动词＋着＋动词（连动）; ……的时候／以前／以后; 概数“左右”“几”;

@@ -48,9 +48,9 @@
   mitad. El avance queda en el navegador; chino sin revisar. Detalle en `BRIEF-SIMULACRO.md`.
 - **«Prueba de nivel» (2026-12-28, en producción, solo en `/lab/prueba-de-nivel`):** escalera de palabras de HSK 1 a 3, sin IA. Con cuenta guarda
   el nivel de partida de «Clase de hoy». Detalle en `BRIEF-PRUEBA-DE-NIVEL.md`.
-- **«Clase de hoy» (2026-12-28, en producción, solo en `/lab/clase`):** arma y conduce la sesión del día (15, 30 o 60 min) con los
+- **«Clase de hoy» (2026-12-28, en producción: en Inicio, en lugar de «Hoy te toca», y en `/lab/clase`):** arma y conduce la sesión del día (15, 30 o 60 min) con los
   ejercicios de siempre. HSK 3 va en 50 tandas de palabras que se usan juntas. Pide cuenta; gramática solo de HSK 1, en borrador. Detalle en `BRIEF-CLASE-DE-HOY.md`.
-- **«Preguntar en la ficha» (2026-12-28, en producción, solo en `/lab/preguntar-en-la-ficha`):** una duda sobre una palabra, respondida
+- **«Preguntar en la ficha» (2026-12-28, en producción: en las fichas de estudio y de resultados, y en `/lab/preguntar-en-la-ficha`):** una duda sobre una palabra, respondida
   por DeepSeek. Pide cuenta; tope de USD 1 al día y 40 preguntas por alumno. Detalle en `BRIEF-PREGUNTAR-IA.md`.
 - **«Resumen semanal» (2026-12-28, en producción, solo en `/lab/resumen-semanal`):** qué cambió en la última semana cerrada,
   sin IA y sin guardar nada. Sin cuenta se ve un ejemplo rotulado. Detalle en `BRIEF-RESUMEN-SEMANAL.md`.
@@ -72,7 +72,7 @@
 - **«Mis errores» (2026-12-27, en producción):** «Practicar mis errores» en Practicar arma una tanda de hasta 10 preguntas con lo que
   el alumno falla, con el par confundido entre las opciones. Sin probar en celular real ni Safari. Detalle en `BITACORA.md`.
 - **Contenido de gramática de HSK 2 y 3 (2026-12-27, en `master`):** 288 ejercicios por nivel en
-  `contenido/gramatica/`, todos en borrador. La app todavía no los usa. Sin revisión humana, y el temario de HSK 3 está sin cotejar.
+  `contenido/gramatica/`, todos en borrador. La app todavía no los usa. Sin revisión humana, y el temario de HSK 3 se cotejó con el oficial el 2026-12-28 (`contenido/gramatica/cotejo-oficial.md`).
 - **Escritura en clase (en `master` desde 2026-11-18):** en la clase en vivo cada
   alumno escribe en su dispositivo y la profesora ve el resultado; el alumno entra con
   su cuenta o con un apodo. La migración `20261118000000` **figura aplicada en

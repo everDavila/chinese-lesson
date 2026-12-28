@@ -179,7 +179,7 @@ Un archivo por nivel, `contenido/gramatica/hsk-<n>.json`, con los puntos y sus e
   - Banco de palabras: `sentences` (3 frases seguidas, cada una con `gap`) y `bank` (5 palabras: las 3
     respuestas y 2 que sobran, con `why`). `es` es el texto entero en español.
 - Vocabulario de HSK 1 a 3. El pinyin sigue en el contenido: ocultarlo en HSK 3 es cosa del código.
-- Falta la revisión y el cotejo del temario.
+- Falta la revisión. El temario se cotejó el 2026-12-28: `contenido/gramatica/cotejo-oficial.md`.
 
 ## Código de HSK 2 y 3 (2026-12-27)
 
@@ -188,8 +188,8 @@ Un archivo por nivel, `contenido/gramatica/hsk-<n>.json`, con los puntos y sus e
 
 ## Contenido que falta
 
-- **Puntos:** el temario de HSK 3 está armado de memoria (ver arriba); falta cotejarlo con Gushi
-  (CC BY-SA 4.0), que se usó para HSK 1 y HSK 2, o con el estándar oficial.
+- **Puntos:** el temario de HSK 3 está armado de memoria (ver arriba); cotejado el 2026-12-28 con el oficial (`contenido/gramatica/cotejo-oficial.md`,
+  con los puntos que faltan). Para HSK 1 y HSK 2 se usó Gushi (CC BY-SA 4.0).
 - **Ejercicios:** Claude los genera fuera de línea, una sola vez, con el vocabulario del nivel;
   luego se revisan. Meta inicial sugerida: 4–6 ejercicios por punto, mezclando tipos.
 - Las 24 consignas actuales de HSK 1 se revisan y se pasan al formato nuevo.

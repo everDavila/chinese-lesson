@@ -3501,6 +3501,23 @@ Capturas: `bitacora-capturas/2026-12-28/reconoce-*.png` (antes: `2026-12-27/cort
 - **Sin probar:** celular real y Safari. El chino del simulacro sigue sin revisar.
 - Capturas: las de las ramas; las pantallas no cambiaron al unirlas.
 
+## 2026-12-28 — «Acierto al reconocer» ya no cuenta solo los fallos de Emparejar
+
+- **Origen.** Al analizar el avance de Ever, Perfil daba cerca de 54 % y sus tarjetas, 91 %.
+- **Causa.** Emparejar guarda cada fallo como intento (`student_events`) y cada acierto solo como palabra vista. El porcentaje sumaba unos sin los otros.
+- **Arreglo.** `accuracyBySkill` deja fuera esos fallos (reconocer, fallo, sin valoración). Corrige también el historial, sin migración. El repaso y «palabras difíciles» no cambian: siguen usándolos.
+- **Descartado.** Proponer un orden para HSK 1: las tandas del 2026-12-27 ya lo resuelven.
+- **Probado.** `tests/scripts/precision-emparejar.mjs` contra `hanzi-dev` (alumno temporal, borrado): 50 % antes, 88 % después, en Perfil y Diagnóstico. 3 unitarias nuevas, `tsc`, eslint y build. **Sin probar:** celular real y Safari.
+- Capturas: `bitacora-capturas/2026-12-28/precision-{perfil,diagnostico}-390-{antes,despues}.png`.
+
+## 2026-12-28 — Regla: proactividad de las sesiones y de la integradora (rama `regla-proactividad`)
+
+- **Por qué.** Ever: «¿por qué tengo que preguntarte siempre qué hay pendiente?». No puede estar despierto para decirle a cada sesión que avise ni a la integradora que integre.
+- **Qué cambia en `AGENTS.md`.** Sección «Proactividad»: al cerrar, seguir solo con lo siguiente; si algo pide una decisión de Ever, apartarlo, seguir y listar las decisiones juntas al final. La sesión marca su rama «LISTA PARA INTEGRAR» si pasa las pruebas, sin esperar el visto bueno de Ever, y avisa siempre a la integradora. La integradora une, prueba y sube sola lo listo sin migración; lo que trae migración espera a Ever.
+- **Sigue pidiendo GO:** borrar, gastar en Azure o APIs pagas, juegos o ejercicios nuevos y temas que decide Ever.
+- La misma regla está en el `CLAUDE.md` global de Ever, que leen todas sus sesiones.
+- Sin código: nada que probar.
+
 ## 2026-12-28 — «Tu clase de hoy» en Inicio: prototipo (rama `clase-en-inicio`)
 
 - **Por qué.** La tabla de «profesor particular» está completa, pero la clase vive en el laboratorio. GO de Ever solo para el prototipo: no hay código de la app.
@@ -3519,6 +3536,14 @@ Capturas: `bitacora-capturas/2026-12-28/reconoce-*.png` (antes: `2026-12-27/cort
 - **Sin probar.** Celular real, Safari, clases de 30 y 60 minutos desde Inicio, una corrección real de «Tu frase» desde ahí y una clase hecha por una persona. `test:db` no se corrió: la base no cambia.
 - Capturas: `bitacora-capturas/2026-12-28/inicio-clase-antes-{390,390-oscuro,1280}.png` (antes) y `inicio-clase-{nivel,empezar,bloques,bloque,medias,medias-bloques,terminada,otra}-{390,390-oscuro,1280}.png` (después).
 
+## 2026-12-28 — Cotejo del vocabulario y la gramática con el temario oficial
+
+- **Por qué.** El PDF oficial cambió el 30 de octubre, después de tomar nuestras palabras, y la gramática de HSK 3 estaba armada de memoria.
+- **Vocabulario.** Las 1000 palabras de HSK 1 a 3 no cambiaron, ni en el repo ni en producción. Solo cambió el orden de las filas y su número oficial: no reimportar ni cruzar por número.
+- **Gramática HSK 3.** 21 de 24 puntos están en su nivel; 3 son de HSK 2. Faltan puntos frecuentes, como 只有…才 y 为了. Lista completa en `contenido/gramatica/cotejo-oficial.md`.
+- **Sin tocar:** ejercicios, app y base. Corregir niveles o añadir puntos espera a Ever.
+- **Queda** `scripts/cotejar-vocabulario-oficial.py` para repetirlo si el PDF vuelve a cambiar. Sin capturas: no hay cambio visual.
+
 ## 2026-12-28 — «Preguntar» en las fichas reales (rama `preguntar-real`)
 
 - **Qué cambia.** Al pie de la ficha hay un plegable, «¿Tienes una duda sobre …?». La IA responde ahí mismo, sin salir de la práctica ni de la clase. Sale al estudiar palabras nuevas y al abrir una palabra en los resultados, solo en HSK 1 a 3. En el repaso no, porque daría la respuesta antes de recordar. GO de Ever.
@@ -3529,6 +3554,16 @@ Capturas: `bitacora-capturas/2026-12-28/reconoce-*.png` (antes: `2026-12-27/cort
 - **Ojo con la calidad.** En la prueba, la IA dijo que 你好 sirve también con «un saludo de despedida», y no es así. Sus respuestas siguen sin revisión nativa; el aviso y el botón de reportar están a la vista.
 - **Sin probar.** Celular real con su teclado y Safari.
 - Capturas: `bitacora-capturas/2026-12-28/preguntar-real-{antes,plegada,caja,respuesta}-{390,390-oscuro,1280}.png` y `preguntar-real-resultados-{390,390-oscuro,1280}.png`.
+
+## 2026-12-28 — Integración de cinco ramas a `master` y subida a producción
+
+- `precision-emparejar` (`79b15f2`), `regla-proactividad` (`c77555c`), `clase-en-inicio` (`6a8247a`), `cotejo-temario` (`9d727cb`) y `preguntar-real` (`a8e15af`). Ever ordenó subir cada 30 minutos lo marcado como listo, probado y sin migración.
+- **Cambia lo que ve el alumno:** «Tu clase de hoy» reemplaza a «Hoy te toca» en Inicio, y «Preguntar» sale plegado en las fichas. Ever aún no los vio en pantalla.
+- **Choques:** solo los dos documentos. Sin migración, variables ni dependencias.
+- **Probado sobre las cinco juntas:** `next build`, `tsc`, `eslint`, 531 unitarias, `test:db` (338), Xiaomo (82; dos se comprueban en desarrollo porque el build local no tiene la analítica de Vercel), visuales (29) y, en `hanzi-dev`, los recorridos de la clase en Inicio, Preguntar (con DeepSeek real), clase de 15 min, «Mis errores», acierto, «Frases» y «Teclear».
+- **Ojo con `probar-ejercicios-frases-sesion.mjs`:** falla en «Frases» con HSK 2 porque el alumno de prueba ya terminó ese nivel. Con HSK 3 pasa; no es un fallo de la app.
+- **Sin probar:** celular real y Safari.
+- Capturas: las de las ramas; las pantallas no cambiaron al unirlas.
 
 ## 2026-12-28 — La prueba de nivel, dentro de «¿Por dónde empezamos?» (rama `nivel-en-inicio`)
 

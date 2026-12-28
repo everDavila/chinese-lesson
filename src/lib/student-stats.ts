@@ -29,6 +29,7 @@ type Row = {
   sense_id: string;
   skill: string;
   outcome: string;
+  rating: number | null;
   mistakes: number;
   at: string;
   senses: { pinyin: string; meaning_es: string | null; words: { hanzi: string } | { hanzi: string }[] | null } | { pinyin: string; meaning_es: string | null; words: unknown }[] | null;
@@ -43,7 +44,7 @@ export async function getStudentStats(hardLimit = 5): Promise<StudentStats> {
   const [events, sessions] = await Promise.all([
     supabase
       .from("student_events")
-      .select("sense_id, skill, outcome, mistakes, at, senses(pinyin, meaning_es, words(hanzi))")
+      .select("sense_id, skill, outcome, rating, mistakes, at, senses(pinyin, meaning_es, words(hanzi))")
       .order("at", { ascending: false })
       .limit(2000),
     supabase.from("student_sessions").select("active_ms").gte("started_at", since),
