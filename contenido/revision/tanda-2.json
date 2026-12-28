@@ -1,0 +1,18 @@
+{
+  "titulo": "12 textos por revisar",
+  "nota": "Los 12 textos de contenido/lecturas/muestra.json escritos el 2026-12-27. `dudas`: por texto, lo que quien los escribió no tiene claro. L + número es la línea; P + número, la pregunta.",
+  "textos": [
+    { "id": "hsk1-de-quien-es-el-celular", "dudas": [["L2", "¿Se dice 有电话来了 para una llamada que entra en plena clase?"]] },
+    { "id": "hsk1-esta-lloviendo", "dudas": [["L4", "¿Se entiende que entra al restaurante solo para esperar que pase la lluvia?"], ["L7", "¿Suena bien 还坐在那里说话, o falta otra palabra?"]] },
+    { "id": "hsk1-papa-cocina", "dudas": [["L4", "¿Está completa 他做了两个小时, o hay que decir qué hizo?"]] },
+    { "id": "hsk1-mi-amiga-china", "dudas": [["L2", "¿Suena repetido 现在在我们大学学习?"]] },
+    { "id": "hsk2-autobus-equivocado", "dudas": [["L2", "¿Está bien 这车, o tiene que ser 这辆车?"]] },
+    { "id": "hsk2-fideos-de-cumpleanos", "dudas": [["L5", "¿Alguien diría 过很多很多个生日? ¿Es así como se explica la costumbre?"]] },
+    { "id": "hsk2-el-gato-no-come", "dudas": [["L2", "¿Queda incompleto 让我帮忙 sin decir con qué?"]] },
+    { "id": "hsk2-mi-primera-comida-china", "dudas": [["L3", "¿Suena natural 觉得自己会了?"]] },
+    { "id": "hsk3-donde-esta-el-cuarto-piso", "dudas": [["L5", "Evitamos 死 porque no está en la lista del nivel. ¿Se entiende igual con 一个不好的字?"]] },
+    { "id": "hsk3-el-paraguas-prestado", "dudas": [["L4", "¿Está bien 这把伞, o aquí va 那把伞?"]] },
+    { "id": "hsk3-mi-primer-ano-nuevo-chino", "dudas": [["L3", "¿Es verdad que seis manzanas se ven mejor que cuatro como regalo?"], ["L7", "¿Se dice de verdad algo así con el pescado de Año Nuevo?"]] },
+    { "id": "hsk3-el-taxista", "dudas": [["L2", "¿Suena bien 天黑了才回家?"], ["L9", "¿Se entiende que no le cobró con 没要钱?"]] }
+  ]
+}

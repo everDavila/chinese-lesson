@@ -9,7 +9,7 @@ const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const read = (p) => JSON.parse(readFileSync(p, "utf8"));
 const HAN = /^\p{Script=Han}+$/u;
 // Piezas que no están tal cual en la lista: formadas con palabras que sí están, y se leen como una sola.
-const EXTRA = new Map([
+export const EXTRA = new Map([
   ["没", { level: 1, pinyin: "méi" }], // de 没有
   ["星期六", { level: 1, pinyin: "xīngqīliù" }],
   ["八百", { level: 1, pinyin: "bābǎi" }],
@@ -20,6 +20,24 @@ const EXTRA = new Map([
   ["忘事", { level: 2, pinyin: "wàngshì" }],
   ["北京", { level: 1, pinyin: "Běijīng" }], // nombre propio
   ["这时", { level: 2, pinyin: "zhèshí" }],
+  ["二十", { level: 1, pinyin: "èrshí" }],
+  ["七十", { level: 1, pinyin: "qīshí" }],
+  ["第二", { level: 1, pinyin: "dì'èr" }],
+  ["第三", { level: 1, pinyin: "dìsān" }],
+  ["第四", { level: 1, pinyin: "dìsì" }],
+  ["第五", { level: 1, pinyin: "dìwǔ" }],
+  ["第几", { level: 1, pinyin: "dìjǐ" }],
+  ["朋友们", { level: 1, pinyin: "péngyoumen" }],
+  ["很多", { level: 1, pinyin: "hěnduō" }],
+  ["每天", { level: 2, pinyin: "měitiān" }],
+  ["不好", { level: 1, pinyin: "bùhǎo" }],
+  ["还有", { level: 1, pinyin: "háiyǒu" }],
+  ["吃不完", { level: 2, pinyin: "chībuwán" }],
+  ["用不完", { level: 3, pinyin: "yòngbuwán" }],
+  ["天黑", { level: 3, pinyin: "tiānhēi" }],
+  ["数字", { level: 3, pinyin: "shùzì" }],
+  ["小雨", { level: 1, pinyin: "Xiǎoyǔ" }], // nombre propio
+  ["西班牙语", { level: 1, pinyin: "Xībānyáyǔ" }], // nombre propio
 ]);
 const plain = (s) => s.normalize("NFD").replace(/[\u0300\u0301\u0304\u030c]/g, "").normalize("NFC").toLowerCase().replace(/[^a-zü]/g, "");
 const marks = (s) => s.normalize("NFC").toLowerCase().replace(/[\s'’]/g, "");
@@ -28,7 +46,7 @@ const words = new Map();
 for (const level of [1, 2, 3]) {
   for (const w of read(join(root, `contenido/hsk3-level${level}.json`)).words) {
     const old = words.get(w.hanzi);
-    words.set(w.hanzi, { level: old?.level ?? level, pinyin: [...(old?.pinyin ?? []), w.pinyin] });
+    words.set(w.hanzi, { level: old?.level ?? level, pinyin: [...(old?.pinyin ?? []), w.pinyin, ...w.pinyin.split("/")] });
   }
 }
 

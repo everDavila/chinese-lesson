@@ -6,7 +6,7 @@ import { ReadingGame } from "@/components/student/reading-game";
 import { buttonVariants } from "@/components/ui/button";
 import { Link, useRouter } from "@/i18n/navigation";
 import type { Reading } from "@/lib/reading";
-import { cardMeta, nextReading, READING_LEVELS, readingHref, type PlannedReading, type ReadingCard, type ReadingLevel } from "@/lib/reading-list";
+import { cardMeta, nextReading, READING_LEVELS, readingHref, type ReadingCard, type ReadingLevel } from "@/lib/reading-list";
 import { cn } from "@/lib/utils";
 import { readingProgressStore } from "./reading-progress-store";
 
@@ -33,13 +33,12 @@ function Suggestion({ label, card, children }: { label: string; card: ReadingCar
   );
 }
 
-export function ReadingEntry({ cards, planned }: { cards: readonly ReadingCard[]; planned: readonly PlannedReading[] }) {
+export function ReadingEntry({ cards }: { cards: readonly ReadingCard[] }) {
   const { level, progress } = useReadings();
   useEffect(() => {
     listVisited = true;
   }, []);
   const next = nextReading(level, cards, progress);
-  const pending = planned.filter((p) => p.level === level);
   return (
     <main className="mx-auto flex w-full max-w-xl flex-col gap-5 px-4 py-6 sm:px-6">
       <div className="flex flex-col gap-1.5">
@@ -92,16 +91,6 @@ export function ReadingEntry({ cards, planned }: { cards: readonly ReadingCard[]
         </ul>
       </section>
 
-      {pending.length > 0 && (
-        <section aria-labelledby="lecturas-pendientes" className="flex flex-col gap-2">
-          <h2 id="lecturas-pendientes" className="font-semibold text-muted-foreground">Por escribir</h2>
-          <ul className="flex flex-col gap-2 text-muted-foreground">
-            {pending.map((p) => (
-              <li key={p.title}><span lang="zh-Hans" className="font-hanzi text-lg">{p.title}</span> · {p.titleEs}</li>
-            ))}
-          </ul>
-        </section>
-      )}
       <p className="text-sm text-muted-foreground">Textos en borrador, sin revisar por la profesora. Tu avance se guarda solo en este navegador.</p>
     </main>
   );

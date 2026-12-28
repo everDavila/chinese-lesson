@@ -17,6 +17,8 @@ const nextConfig: NextConfig = {
       { source: "/v/:code", destination: "/live/:code", permanent: false },
       { source: "/:locale(es|en|zh)/v", destination: "/:locale/live", permanent: false },
       { source: "/:locale(es|en|zh)/v/:code", destination: "/:locale/live/:code", permanent: false },
+      // El piloto «Corta la frase» pasó a llamarse «Reconoce las palabras».
+      { source: "/:locale(es|en|zh)/lab/corta-la-frase", destination: "/:locale/lab/reconoce-las-palabras", permanent: false },
       // El rastreador HSK se mudó de Perfil a Aprende: /estudiante/progreso?nivel=N → /aprende/hsk/N.
       // Next pasa el resto de la consulta (vista, estado, q…) tal cual.
       ...["", "/:locale(es|en|zh)"].flatMap((pre) => [

@@ -578,11 +578,13 @@
       },
       "gramatica-niveles": {
         "title": "Grammar by level",
-        "summary": "Order, Choose and Reverse with the 12 HSK 1 grammar points: pick the level and the point, or all mixed.",
+        "summary": "Grammar from HSK 1 to 3: Order, Choose and Reverse; from HSK 2, Find the mistake and Transform; in HSK 3, Word bank. Pick the level and the topic, or everything mixed.",
         "history": {
           "start": "Pilot: 129 draft HSK 1 exercises (Order with exact tiles, Choose between two pieces, Reverse among three meanings), with visible pinyin and the reason for each answer. HSK 2 and 3 coming soon. Nothing is saved.",
           "descompon": "“Break it down” on every sentence: each piece with its meaning and role, the reason, and the pattern with other sentences. Written in advance, still a draft.",
-          "estructura": "“Sentence structure” on all 129 sentences: words grouped by what they do, a reminder with the typical mistake, and more sentences with the same structure. Still a draft."
+          "estructura": "“Sentence structure” on all 129 sentences: words grouped by what they do, a reminder with the typical mistake, and more sentences with the same structure. Still a draft.",
+          "hsk-2-3": "HSK 2 and 3: 528 draft exercises. When ordering, some tiles are extra (one in HSK 2, announced; two or three in HSK 3, unannounced), each with its reason. New: Find the mistake, Transform and Word bank. In HSK 3, pinyin and the rule appear after answering; holding a tile plays it.",
+          "temas": "Browse by topic: the 60 points grouped into 8 families, “Continue with…” based on your progress, and a page per topic with the rule, an example and the typical mistake. In “All mixed”, the topic is revealed after you answer. Progress is saved only in your browser."
         }
       },
       "tinta": {
@@ -920,6 +922,13 @@
           "practicar": "Moves to Practice, under Phonetics: it plays with any source (HSK 1 to 3, topics, frequency or radicals) and saves progress. No “You chose / It was” box: when you answer, your wrong option says what it really is and the word appears in an example sentence."
         }
       },
+      "resumen-semanal": {
+        "title": "Weekly summary",
+        "summary": "What you practised in the week, what changed, what you still find hard and where to start the next one.",
+        "history": {
+          "start": "First pilot: the last finished week and earlier ones, with your account. Without an account you see an example. Computed by code, no AI, and nothing new is stored."
+        }
+      },
       "escucha-la-frase": {
         "title": "Listen to the sentence",
         "summary": "You hear a whole sentence and choose what it means out of three. The other two share words with it, so catching one word is not enough.",
@@ -933,13 +942,14 @@
         "summary": "You write your question about a word and an AI gives a short answer with examples.",
         "history": {
           "start": "First pilot: the 1000 words of HSK 1 to 3, with an account. The same question is answered once and reused for everyone, without storing who asked it."
-          }
-        },
-      "corta-la-frase": {
-        "title": "Cut the sentence",
-        "summary": "Chinese is written without spaces. Tap between characters where each word ends, and see which words you split or left joined.",
+        }
+      },
+      "reconoce-las-palabras": {
+        "title": "Recognize the words",
+        "summary": "Chinese is written without spaces. Tap between characters to split the sentence into words, and see what each one means.",
         "history": {
-          "start": "First pilot: 24 sentences per level, in rounds of eight, with draft cuts. Where there is more than one right way to cut, all of them count. Saves nothing."
+          "start": "First pilot: 24 sentences per level, in rounds of eight, with draft cuts. Where there is more than one right way to cut, all of them count. Saves nothing.",
+          "bloques": "Second version, based on Ever's design, with a new name: it used to be “Cut the sentence”. The sentence is a block that splits without moving, each sentence has a hint, and the correction appears right below, word by word. You can try again."
         }
       },
       "corregir-mi-chino": {
@@ -951,10 +961,11 @@
       },
       "responde": {
         "title": "Reply",
-        "summary": "Someone says something in Chinese and you pick the reply that makes sense. The others repeat words you heard, so recognizing one is not enough.",
+        "summary": "Someone says something in Chinese, you pick a reply, they react and you reply again. The other options sound natural too, so you need to understand what you hear.",
         "history": {
           "start": "First pilot: twelve draft dialogues, four per level. You hear the line but do not see it until you answer. Plays with the device voice. Saves nothing.",
-          "voz": "The questions and their correct replies now play in Xiaoxiao's voice, at normal and slow speed."
+          "voz": "The questions and their correct replies now play in Xiaoxiao's voice, at normal and slow speed.",
+          "conversacion": "Now it is a two-turn conversation: their lines on the left, yours on the right. The wrong replies were rewritten so they are harder to rule out. “Exit” goes back to the lab. The new lines play with the device voice."
         }
       },
       "lee-un-texto": {
@@ -964,7 +975,8 @@
           "start": "First pilot: one text each for HSK 1, 2 and 3, still drafts. After you answer, the line that held the answer is highlighted. No audio. Saves nothing.",
           "ayudas": "A button shows pinyin above every word, and each sentence has Xiaoxiao audio; at the end you can hear the whole text. Whatever you use before answering counts as help.",
           "preguntas": "Questions are in Chinese from HSK 2 (with options in Spanish), and everything is in Chinese in HSK 3; pinyin and tapping also work on the question. After you answer, only the words that hold the answer are highlighted.",
-          "niveles": "Choose a level and a text from a list, with a “Sigue con…” suggestion and the texts still to be written. Each text has its own link. Your result is saved only in this browser."
+          "niveles": "Choose a level and a text from a list, with a “Sigue con…” suggestion and the texts still to be written. Each text has its own link. Your result is saved only in this browser.",
+          "textos": "Twelve more texts: five per level, with stories, jokes, culture and profiles. Still drafts, not yet reviewed by the teacher."
         }
       },
       "di-la-palabra": {
