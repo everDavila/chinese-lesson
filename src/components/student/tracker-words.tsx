@@ -5,6 +5,7 @@ import { Dialog } from "@base-ui/react/dialog";
 import { useTranslations } from "next-intl";
 import { Check, CheckCircle2, Circle, X } from "lucide-react";
 import { buttonVariants } from "@/components/ui/button";
+import { DeckSave, type DeckSummary } from "@/components/student/deck-save";
 import { Link } from "@/i18n/navigation";
 import { parseWordIds } from "@/lib/practice-pick";
 import type { WordStatus } from "@/lib/student-progress";
@@ -38,7 +39,7 @@ const MAX_SELECTED = 60;
  * Con «Seleccionar palabras», tocar elige en vez de abrir, y una barra abajo lleva a practicar
  * justo esas (`exercise`: tarjeta o escribir, según la habilidad que se mira).
  */
-export function TrackerWords({ words, view, backHref, exercise }: { words: TrackerWord[]; view: "map" | "list"; backHref: string; exercise: "tarjeta" | "escribir" }) {
+export function TrackerWords({ words, view, backHref, exercise, decks }: { words: TrackerWord[]; view: "map" | "list"; backHref: string; exercise: "tarjeta" | "escribir"; decks: DeckSummary[] }) {
   const t = useTranslations("StudentWorkspace");
   const [open, setOpen] = useState<TrackerWord | null>(null);
   const [selecting, setSelecting] = useState(false);
@@ -135,13 +136,15 @@ export function TrackerWords({ words, view, backHref, exercise }: { words: Track
 
       {/* Barra de lo elegido: pegada abajo mientras se recorre la lista; en el celular, sobre el menú. */}
       {selecting && (
-        <div className="sticky bottom-[calc(4.25rem+env(safe-area-inset-bottom))] z-20 flex items-center gap-2 rounded-2xl border border-border bg-card/95 p-2 pl-4 shadow-lg backdrop-blur lg:bottom-4">
-          <p className="min-w-0 flex-1 text-sm font-medium tabular-nums" aria-live="polite">{t("selectedCount", { n: selected.length })}</p>
-          <button type="button" onClick={stop} className="inline-flex min-h-11 cursor-pointer items-center rounded-lg px-3 text-sm font-medium text-muted-foreground hover:bg-muted">{t("selectCancel")}</button>
+        <div className="sticky bottom-[calc(4.25rem+env(safe-area-inset-bottom))] z-20 flex items-center gap-2 rounded-2xl border border-border bg-card/95 p-2 shadow-lg backdrop-blur sm:pl-4 lg:bottom-4">
+          <button type="button" onClick={stop} aria-label={t("selectCancel")} className="grid size-11 shrink-0 cursor-pointer place-items-center rounded-full text-muted-foreground hover:bg-muted sm:hidden"><X aria-hidden className="size-5" /></button>
+          <p className="min-w-0 flex-1 text-sm font-medium whitespace-nowrap tabular-nums" aria-live="polite">{t("selectedCount", { n: selected.length })}</p>
+          <button type="button" onClick={stop} className="hidden min-h-11 cursor-pointer items-center rounded-lg px-3 text-sm font-medium text-muted-foreground hover:bg-muted sm:inline-flex">{t("selectCancel")}</button>
+          <DeckSave senseIds={selected} decks={decks} onSaved={stop} />
           {selected.length > 0 ? (
-            <Link href={practiceHref} className={cn(buttonVariants(), "min-h-11 px-4")}>{t("practiceNow")}</Link>
+            <Link href={practiceHref} className={cn(buttonVariants(), "min-h-11 px-3 sm:px-4")}><span className="sm:hidden">{t("practiceShort")}</span><span className="hidden sm:inline">{t("practiceNow")}</span></Link>
           ) : (
-            <span aria-disabled className={cn(buttonVariants(), "pointer-events-none min-h-11 px-4 opacity-50")}>{t("practiceNow")}</span>
+            <span aria-disabled className={cn(buttonVariants(), "pointer-events-none min-h-11 px-3 opacity-50 sm:px-4")}><span className="sm:hidden">{t("practiceShort")}</span><span className="hidden sm:inline">{t("practiceNow")}</span></span>
           )}
         </div>
       )}

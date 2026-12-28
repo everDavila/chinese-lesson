@@ -9,11 +9,14 @@ import { cn } from "@/lib/utils";
 // lo arrancan, y a Xiaomo con presencia. Es una pregunta, no un panel de cifras.
 // Si no hay nada vencido, Xiaomo celebra y la franja deja el protagonismo a las
 // tarjetas de ejercicio. «Lo que más te cuesta» queda como enlace discreto.
-export async function PracticeMemory({ stats, dueCards, dueWrite }: { stats: StudentStats; dueCards: DueWord[]; dueWrite: DueWord[] }) {
+export async function PracticeMemory({ stats, dueCards, dueWrite, mistakes = 0 }: { stats: StudentStats; dueCards: DueWord[]; dueWrite: DueWord[]; /** Preguntas de «Mis errores»; 0 lo oculta. */ mistakes?: number }) {
   const t = await getTranslations("StudentWorkspace");
   const due = dueCards.length + dueWrite.length;
   const hardLink = stats.hard.length > 0 && (
     <Link href="/estudiante?repaso=dificiles" className="inline-flex min-h-11 items-center text-sm text-muted-foreground underline underline-offset-4 hover:text-foreground">{t("weakCta")}</Link>
+  );
+  const mistakesLink = mistakes > 0 && (
+    <Link href="/estudiante?repaso=errores" className={cn(buttonVariants({ size: "lg", variant: "outline" }), "h-12 sm:h-11")}>{t("mistakesCta", { n: mistakes })}</Link>
   );
   const eyebrow = "text-sm tracking-widest text-muted-foreground uppercase";
   // Móvil (360 px): Xiaomo pequeño junto al texto (arriba a la derecha) y los botones a todo el ancho
@@ -31,7 +34,12 @@ export async function PracticeMemory({ stats, dueCards, dueWrite }: { stats: Stu
           <p className="mt-1 text-muted-foreground">{t("reviewNone")}</p>
         </div>
         {mascot("happy")}
-        {hardLink && <div className="col-span-2 sm:col-span-1">{hardLink}</div>}
+        {(mistakesLink || hardLink) && (
+          <div className="col-span-2 flex flex-col gap-2 sm:col-span-1 sm:flex-row sm:flex-wrap sm:items-center">
+            {mistakesLink}
+            {hardLink}
+          </div>
+        )}
       </section>
     );
   }
@@ -52,6 +60,7 @@ export async function PracticeMemory({ stats, dueCards, dueWrite }: { stats: Stu
           {dueWrite.length > 0 && (
             <Link href="/estudiante?repaso=1&ejercicio=escribir" className={cn(buttonVariants({ size: "lg", variant: dueCards.length > 0 ? "outline" : "default" }), "h-12 sm:h-11")}>{t("memoryWriteBtn", { n: dueWrite.length })}</Link>
           )}
+          {mistakesLink}
         </div>
         {hardLink}
       </div>

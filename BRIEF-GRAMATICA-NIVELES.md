@@ -145,10 +145,47 @@ Un archivo por nivel, `contenido/gramatica/hsk-<n>.json`, con los puntos y sus e
 - Vocabulario: las 300 palabras de HSK 1 (HSK 3.0), más 没 suelto y 杯 como medida. Cubre 272 (91 %).
 - Hoja de revisión para Ever y la profesora: `scripts/gramatica-hoja-revision.mjs` genera las tablas por punto.
 
+## Contenido de HSK 2 (borrador, 2026-12-27)
+
+- `contenido/gramatica/hsk-2.json` (`metadata.level: 2`): 24 de los 48 puntos del temario de Gushi
+  (lista completa y atribución en `contenido/gramatica/hsk-2-temario.md`), 12 ejercicios por punto,
+  288 en total, todos `status: "draft"`.
+- Elegidos los que más rinden para armar frases: 过, 着, 已经…了, 要…了, duración, 次, 得, resultado,
+  dirección, 从, 往, 给, 跟, 比, 是…的, 请/叫/让, lugar + verbo + 着, 还是 (pregunta), 还是…吧, 别, 可能,
+  一…就…, 虽然…但是…, 因为…所以…. Quedan para otra tanda los de vocabulario (面, 左右, 为什么, 自己, 万,
+  啊, 什么的, 最, 一起, 经常…) y los que casi repiten HSK 1.
+- Por punto: 3 Ordena, 2 Elige, 2 Al revés, 1 Traza, 2 Encuentra el error, 2 Transforma.
+- Formato nuevo:
+  - Ordena (4–7 fichas) y Transforma llevan `trap {piece, pinyin, why}`: la ficha que sobra.
+  - Encuentra el error: `pieces` es la frase correcta y `error {kind, index, piece, pinyin, why}`.
+    `swap` cambia la pieza en `index`; `extra` mete `piece` antes de `index`.
+  - Transforma: `from {pieces, pinyin, end, es}`, `task` (la instrucción), y la frase final con
+    `answers` y `trap`.
+- Vocabulario de HSK 1 y 2. Usa 157 de las 198 palabras nuevas de HSK 2 (79 %).
+- El validador toma el nivel de `metadata.level`. La hoja (`gramatica-hoja-revision.mjs <dir> 2`)
+  tacha la pieza mala de Encuentra el error y muestra la trampa.
+- Falta la revisión. Falta también el código de Encuentra el error, Transforma y las trampas en
+  `/lab/gramatica-niveles` (el selector aún dice HSK 2 «Muy pronto»).
+
+## Contenido de HSK 3 (borrador, 2026-12-27)
+
+- `contenido/gramatica/hsk-3.json` (`metadata.level: 3`): 24 puntos, 12 ejercicios por punto, 288 en total,
+  todos `status: "draft"`. Lista en `contenido/gramatica/hsk-3-temario.md`.
+- **La lista no viene de Gushi:** su página de HSK 3 devolvió 403. Claude la armó de memoria según el estándar
+  oficial (GF 0025—2021, nivel 3) y **está sin cotejar**. Se compara con Gushi o con el estándar antes de revisar.
+- Por punto: 3 Ordena, 2 Elige, 2 Al revés, 1 Traza, 2 Encuentra el error, 1 Transforma, 1 Banco de palabras.
+- Formato nuevo:
+  - Ordena (5–8 fichas) y Transforma (4–8) llevan `traps`: 2 o 3 fichas que sobran, cada una con su porqué.
+    El alumno no sabe cuántas («Algunas fichas sobran»).
+  - Banco de palabras: `sentences` (3 frases seguidas, cada una con `gap`) y `bank` (5 palabras: las 3
+    respuestas y 2 que sobran, con `why`). `es` es el texto entero en español.
+- Vocabulario de HSK 1 a 3. El pinyin sigue en el contenido: ocultarlo en HSK 3 es cosa del código.
+- Falta la revisión, el cotejo del temario y el código de `banco`, `traps` y el pinyin oculto en `/lab/gramatica-niveles`.
+
 ## Contenido que falta
 
-- **Puntos:** el temario HSK 3.0 de Gushi (CC BY-SA 4.0) ya se usó para HSK 1; habría que traer
-  los de HSK 2 y 3 de la misma fuente, con la misma atribución.
+- **Puntos:** el temario de HSK 3 está armado de memoria (ver arriba); falta cotejarlo con Gushi
+  (CC BY-SA 4.0), que se usó para HSK 1 y HSK 2, o con el estándar oficial.
 - **Ejercicios:** Claude los genera fuera de línea, una sola vez, con el vocabulario del nivel;
   luego se revisan. Meta inicial sugerida: 4–6 ejercicios por punto, mezclando tipos.
 - Las 24 consignas actuales de HSK 1 se revisan y se pasan al formato nuevo.

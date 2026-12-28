@@ -169,7 +169,7 @@ export async function planPractice(sourceParam: string | undefined, amountParam:
 
   if (source.kind === "hsk") {
     // En el orden del temario, página a página, hasta tener suficientes palabras nuevas. Un nivel con
-    // orden de estudio propio (HSK 1, study-order.ts) se trae entero para poder ordenarlo.
+    // orden de estudio propio (HSK 1 y 2, study-order.ts) se trae entero para poder ordenarlo.
     const reordered = isReordered(source.level);
     const size = reordered ? 1000 : 200;
     const seen: string[] = [];
