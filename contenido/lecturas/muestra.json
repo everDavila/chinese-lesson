@@ -1,0 +1,213 @@
+{
+ "metadata": {
+  "standard": "hsk-3.0",
+  "origin": "ai",
+  "generatedBy": "Claude, 2026-12-27",
+  "reviewed": false,
+  "note": "Borrador: textos originales, sin revisión de una persona que sepa bien chino. Pinyin con cambio de tono de 一/不. lines de cada pregunta: líneas (desde 1) donde está la respuesta."
+ },
+ "texts": [
+  {
+   "id": "hsk1-comprar-ropa",
+   "level": 1,
+   "status": "draft",
+   "title": "买衣服",
+   "titleEs": "Comprar ropa",
+   "lines": [
+    {
+     "pieces": ["今天", "是", "星期六", "，", "我", "不", "上班", "。"],
+     "pinyin": ["jīntiān", "shì", "xīngqīliù", "", "wǒ", "bú", "shàngbān", ""],
+     "es": "Hoy es sábado y no trabajo."
+    },
+    {
+     "pieces": ["上午", "，", "我", "和", "女儿", "去", "商店", "买", "衣服", "。"],
+     "pinyin": ["shàngwǔ", "", "wǒ", "hé", "nǚ'ér", "qù", "shāngdiàn", "mǎi", "yīfu", ""],
+     "es": "En la mañana voy con mi hija a una tienda a comprar ropa."
+    },
+    {
+     "pieces": ["有", "一", "件", "衣服", "很", "漂亮", "，", "女儿", "非常", "喜欢", "。"],
+     "pinyin": ["yǒu", "yí", "jiàn", "yīfu", "hěn", "piàoliang", "", "nǚ'ér", "fēicháng", "xǐhuan", ""],
+     "es": "Hay una prenda muy bonita, y a mi hija le encanta."
+    },
+    {
+     "pieces": ["这", "件", "衣服", "八", "百", "块", "，", "太", "贵", "了", "，", "我们", "没", "买", "。"],
+     "pinyin": ["zhè", "jiàn", "yīfu", "bā", "bǎi", "kuài", "", "tài", "guì", "le", "", "wǒmen", "méi", "mǎi", ""],
+     "es": "Cuesta ochocientos yuanes. Es demasiado cara y no la compramos."
+    },
+    {
+     "pieces": ["中午", "，", "我们", "去", "吃", "饺子", "，", "女儿", "很", "高兴", "。"],
+     "pinyin": ["zhōngwǔ", "", "wǒmen", "qù", "chī", "jiǎozi", "", "nǚ'ér", "hěn", "gāoxìng", ""],
+     "es": "Al mediodía vamos a comer jiaozi, y mi hija está muy contenta."
+    }
+   ],
+   "questions": [
+    {
+     "question": "¿Por qué no compraron la ropa?",
+     "options": ["A la hija no le gustó", "Costaba demasiado", "La tienda estaba cerrada"],
+     "answer": 1,
+     "lines": [4],
+     "why": "太贵了: «demasiado cara»."
+    },
+    {
+     "question": "¿Qué hicieron primero?",
+     "options": ["Ir a la tienda", "Comer jiaozi", "Ir al trabajo"],
+     "answer": 0,
+     "lines": [2, 5],
+     "why": "上午 (en la mañana) va antes que 中午 (al mediodía)."
+    },
+    {
+     "question": "¿Cómo termina la hija?",
+     "options": ["Triste, por la ropa", "Enferma", "Contenta"],
+     "answer": 2,
+     "lines": [5],
+     "why": "女儿很高兴. No hubo ropa, pero sí jiaozi."
+    }
+   ]
+  },
+  {
+   "id": "hsk2-te-de-la-abuela",
+   "level": 2,
+   "status": "draft",
+   "title": "奶奶的红茶",
+   "titleEs": "El té de la abuela",
+   "lines": [
+    {
+     "pieces": ["昨天", "是", "奶奶", "的", "生日", "。"],
+     "pinyin": ["zuótiān", "shì", "nǎinai", "de", "shēngrì", ""],
+     "es": "Ayer fue el cumpleaños de mi abuela."
+    },
+    {
+     "pieces": ["下班", "后", "，", "我", "去", "超市", "买", "了", "她", "爱", "喝", "的", "红茶", "。"],
+     "pinyin": ["xiàbān", "hòu", "", "wǒ", "qù", "chāoshì", "mǎi", "le", "tā", "ài", "hē", "de", "hóngchá", ""],
+     "es": "Después del trabajo fui al supermercado a comprarle el té negro que le gusta."
+    },
+    {
+     "pieces": ["因为", "路上", "车", "很", "多", "，", "所以", "我", "坐", "地铁", "去", "她", "家", "。"],
+     "pinyin": ["yīnwèi", "lùshang", "chē", "hěn", "duō", "", "suǒyǐ", "wǒ", "zuò", "dìtiě", "qù", "tā", "jiā", ""],
+     "es": "Como había mucho tráfico, fui a su casa en metro."
+    },
+    {
+     "pieces": ["到", "门口", "的", "时候", "，", "我", "找", "不", "到", "红茶", "了", "。"],
+     "pinyin": ["dào", "ménkǒu", "de", "shíhou", "", "wǒ", "zhǎo", "bu", "dào", "hóngchá", "le", ""],
+     "es": "Al llegar a la puerta, no encontraba el té."
+    },
+    {
+     "pieces": ["我", "想", "：", "是", "不", "是", "忘", "在", "地铁", "上", "了", "？"],
+     "pinyin": ["wǒ", "xiǎng", "", "shì", "bu", "shì", "wàng", "zài", "dìtiě", "shang", "le", ""],
+     "es": "Pensé: ¿lo habré olvidado en el metro?"
+    },
+    {
+     "pieces": ["我", "打开", "书包", "，", "看见", "红茶", "就", "在", "里面", "。"],
+     "pinyin": ["wǒ", "dǎkāi", "shūbāo", "", "kànjiàn", "hóngchá", "jiù", "zài", "lǐmiàn", ""],
+     "es": "Abrí la mochila y vi que el té estaba ahí adentro."
+    },
+    {
+     "pieces": ["奶奶", "笑", "着", "说", "：", "“", "你", "比", "我", "还", "爱", "忘", "事", "！", "”"],
+     "pinyin": ["nǎinai", "xiào", "zhe", "shuō", "", "", "nǐ", "bǐ", "wǒ", "hái", "ài", "wàng", "shì", "", ""],
+     "es": "Mi abuela me dijo riéndose: «¡Se te olvidan las cosas más que a mí!»."
+    }
+   ],
+   "questions": [
+    {
+     "question": "¿Dónde estaba el té?",
+     "options": ["En el metro", "En el supermercado", "En la mochila"],
+     "answer": 2,
+     "lines": [5, 6],
+     "why": "El metro solo fue lo que pensó (我想). Al abrir la mochila, 就在里面."
+    },
+    {
+     "question": "¿Por qué fue en metro?",
+     "options": ["Había mucho tráfico", "Estaba lloviendo", "Era más barato"],
+     "answer": 0,
+     "lines": [3],
+     "why": "因为路上车很多: «porque había muchos autos en el camino»."
+    },
+    {
+     "question": "¿Qué le dice la abuela?",
+     "options": ["Que no le gusta ese té", "Que se olvida de las cosas más que ella", "Que llegó tarde"],
+     "answer": 1,
+     "lines": [7],
+     "why": "A 比 B 还…: «A es aún más… que B». 爱忘事: que se olvida de todo."
+    }
+   ]
+  },
+  {
+   "id": "hsk3-gato-de-la-vecina",
+   "level": 3,
+   "status": "draft",
+   "title": "邻居的猫",
+   "titleEs": "El gato de la vecina",
+   "lines": [
+    {
+     "pieces": ["我", "最近", "刚", "搬家", "，", "邻居", "是", "一", "位", "老人", "。"],
+     "pinyin": ["wǒ", "zuìjìn", "gāng", "bānjiā", "", "línjū", "shì", "yí", "wèi", "lǎorén", ""],
+     "es": "Me mudé hace poco, y mi vecina es una señora mayor."
+    },
+    {
+     "pieces": ["她", "养", "了", "一", "只", "猫", "，", "又", "胖", "又", "可爱", "。"],
+     "pinyin": ["tā", "yǎng", "le", "yì", "zhī", "māo", "", "yòu", "pàng", "yòu", "kě'ài", ""],
+     "es": "Tiene un gato gordo y adorable."
+    },
+    {
+     "pieces": ["上", "周末", "，", "她", "去", "南方", "看", "儿子", "，", "让", "我", "帮忙", "照顾", "猫", "。"],
+     "pinyin": ["shàng", "zhōumò", "", "tā", "qù", "nánfāng", "kàn", "érzi", "", "ràng", "wǒ", "bāngmáng", "zhàogù", "māo", ""],
+     "es": "El fin de semana pasado fue al sur a ver a su hijo y me pidió que le cuidara el gato."
+    },
+    {
+     "pieces": ["第", "一", "天", "，", "猫", "什么", "都", "不", "吃", "，", "我", "特别", "着急", "，", "就", "给", "她", "打电话", "。"],
+     "pinyin": ["dì", "yī", "tiān", "", "māo", "shénme", "dōu", "bù", "chī", "", "wǒ", "tèbié", "zháojí", "", "jiù", "gěi", "tā", "dǎ diànhuà", ""],
+     "es": "El primer día el gato no comió nada. Me preocupé muchísimo y la llamé."
+    },
+    {
+     "pieces": ["她", "笑", "着", "说", "：", "“", "别", "担心", "，", "打开", "电视", "就", "行", "了", "。", "”"],
+     "pinyin": ["tā", "xiào", "zhe", "shuō", "", "", "bié", "dānxīn", "", "dǎkāi", "diànshì", "jiù", "xíng", "le", "", ""],
+     "es": "Me dijo riéndose: «No te preocupes, basta con prender la tele»."
+    },
+    {
+     "pieces": ["我", "觉得", "很", "奇怪", "，", "但", "还是", "打开", "了", "电视", "。"],
+     "pinyin": ["wǒ", "juéde", "hěn", "qíguài", "", "dàn", "háishi", "dǎkāi", "le", "diànshì", ""],
+     "es": "Me pareció muy raro, pero igual la prendí."
+    },
+    {
+     "pieces": ["猫", "马上", "跳", "到", "沙发", "上", "，", "一边", "看", "电视", "，", "一边", "吃", "东西", "。"],
+     "pinyin": ["māo", "mǎshàng", "tiào", "dào", "shāfā", "shang", "", "yìbiān", "kàn", "diànshì", "", "yìbiān", "chī", "dōngxi", ""],
+     "es": "El gato saltó enseguida al sofá y se puso a comer mientras veía la tele."
+    },
+    {
+     "pieces": ["这时", "我", "才", "明白", "：", "它", "没有", "生病", "，", "只是", "不", "习惯", "太", "安静", "的", "房子", "。"],
+     "pinyin": ["zhèshí", "wǒ", "cái", "míngbai", "", "tā", "méiyǒu", "shēngbìng", "", "zhǐshì", "bù", "xíguàn", "tài", "ānjìng", "de", "fángzi", ""],
+     "es": "Recién ahí entendí: no estaba enfermo, solo no estaba acostumbrado a una casa tan silenciosa."
+    }
+   ],
+   "questions": [
+    {
+     "question": "老人为什么让“我”帮忙？",
+     "options": ["她身体不舒服", "她要去看儿子", "她要搬家"],
+     "answer": 1,
+     "lines": [3],
+     "why": "她去南方看儿子. Quien se mudó fue «我».",
+     "questionEs": "¿Por qué la señora le pide ayuda al narrador?",
+     "optionsEs": ["No se siente bien", "Va a ver a su hijo", "Se va a mudar"]
+    },
+    {
+     "question": "猫为什么不吃东西？",
+     "options": ["房子里太安静", "它生病了", "它太胖了"],
+     "answer": 0,
+     "lines": [8],
+     "why": "没有生病，只是不习惯太安静的房子: la última línea descarta una causa y da la otra.",
+     "questionEs": "¿Por qué no come el gato?",
+     "optionsEs": ["La casa está demasiado silenciosa", "Está enfermo", "Está demasiado gordo"]
+    },
+    {
+     "question": "听了老人的话，“我”觉得怎么样？",
+     "options": ["很生气", "很累", "很奇怪"],
+     "answer": 2,
+     "lines": [6],
+     "why": "我觉得很奇怪，但还是打开了电视.",
+     "questionEs": "¿Qué le pareció al narrador lo que dijo la señora?",
+     "optionsEs": ["Le dio rabia", "Le dio cansancio", "Le pareció raro"]
+    }
+   ]
+  }
+ ]
+}

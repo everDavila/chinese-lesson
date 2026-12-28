@@ -2833,3 +2833,10 @@ Capturas: antes `bitacora-capturas/2026-12-27/01…06-gramatica-ia-{estructura,s
 - **En el navegador.** Entre tres pasadas a 390 px, claro y oscuro, se abrieron las 129 frases tocando cada pieza, sin errores ni desborde. Los pilotos de gramática y Escribir siguen completos.
 - **Sin probar:** celular real. Las explicaciones siguen en borrador, sin revisión humana.
 - Capturas: sin nuevas; valen las de la entrada anterior.
+
+## 2026-12-27 — «Lee un texto corto»: propuesta y tres textos de muestra (rama `lee-textos`)
+
+- **Por qué.** Practicar entrena palabras y frases sueltas; ningún ejercicio pide leer un texto seguido. GO de Ever solo para la propuesta y la muestra.
+- **Cambio.** `BRIEF-LEE-TEXTOS.md`; `contenido/lecturas/muestra.json` con un texto de HSK 1, uno de HSK 2 y uno de HSK 3, tres preguntas cada uno; `scripts/lecturas-validar.mjs` revisa nivel, pinyin y preguntas.
+- **Probado.** El validador, sin errores. **Sin revisar** por una persona que sepa bien chino.
+- Capturas: no aplica, no hay pantallas.
