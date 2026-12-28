@@ -10,7 +10,7 @@ estándar. El origen de D01 a D07 es la sección 6.4 de [RENSHI-DESIGN-AUDIT.md]
 | D01 | «Fallaste» se pinta solo con `rating-1`; `destructive` es solo para borrar. Excepción: texto rojo pequeño sobre fondo claro, por contraste | 2026-12-28 | Falta «¿Cómo se lee?» |
 | D02 | **Regla del rojo.** Sello: la acción principal, una por pantalla, y la identidad. Rojo suave (`keyword`): la palabra clave en una frase. `rating-1`: fallaste. `tone-1`: solo el pinyin. Audio, enlaces, barras de avance y pestaña activa, sin rojo | 2026-12-28 | Falta; módulo por módulo |
 | D03 | **Ancho del alumno en escritorio según la tarea:** explorar, hasta 1024 px; ejercicios, hasta unos 900 px lado a lado o una columna de unos 600; lectura, renglones de unos 70 caracteres | 2026-12-28 | Falta comprobar pantalla por pantalla |
-| D06 | **10 son 10:** en Practicar lo fallado no vuelve a la tanda; reforzar es otra tanda aparte | 2026-12-27 | En producción. Falta corregir REGLAS-DESARROLLO.md, que aún dice lo contrario |
+| D06 | **10 son 10:** en Practicar lo fallado no vuelve a la tanda; reforzar es otra tanda aparte | 2026-12-27 | En producción |
 | D07 | **«Elegir» será una hoja de cuaderno** y el marco 回纹 queda solo para «¿Cómo se lee?». Cada ejercicio puede tener su carácter | 2026-12-28 | Falta GO para programar |
 
 **Dirección preferida, no aprobación de detalle:** Paper & Ink para Practicar (retícula contigua, líneas finas, serif y

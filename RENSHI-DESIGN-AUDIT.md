@@ -317,7 +317,7 @@ Un agente de UX/UI leería estas reglas como verdad, así que cada una necesita 
 | Ancho del alumno · **resuelto 2026-12-28: según la tarea, en REGLAS-DESARROLLO.md** | REGLAS: columna de unos 480 px también en escritorio | Las pantallas principales llegan a 1024 px o más, varias con dos columnas |
 | Zona táctil | REGLAS: 48 px como mínimo | El botón común garantiza 44 px |
 | Xiaomo al corregir | [AGENTS.md](AGENTS.md): aparece en `FeedbackPanel` | DIRECCION-VISUAL: sin mascota en el panel. El código sigue esta |
-| Lo fallado | REGLAS: «la fallada vuelve una vez» | DIRECCION-VISUAL: «10 son 10». El código sigue esta |
+| Lo fallado · **resuelto: 10 son 10 (Ever, 2026-12-27); REGLAS corregida el 2026-12-28** | REGLAS: «la fallada vuelve una vez» | DIRECCION-VISUAL: «10 son 10». El código sigue esta |
 | Alcance de la tarjeta de papel · **resuelto 2026-12-28: solo «¿Cómo se lee?»** | DIRECCION-VISUAL: vale para toda práctica con tarjeta y opciones | Solo la tiene «¿Cómo se lee?» |
 
 ## 7. Arquitectura CSS

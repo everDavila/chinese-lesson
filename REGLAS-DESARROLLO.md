@@ -124,7 +124,7 @@ escritorio el ancho depende de la tarea (abajo).
 - Practicar debe dejar **empezar a repasar sin hacer scroll**, también a 360×640.
 - **Ejercicios de Practicar: piezas comunes** (`src/components/student/practice/`).
   Un ejercicio nuevo pone solo su pregunta, sus respuestas y el detalle del panel:
-  `usePracticeSession` (cola, la fallada vuelve una vez, registro), `PracticeHeader`
+  `usePracticeSession` (cola y registro; 10 son 10: la fallada no vuelve a la tanda), `PracticeHeader`
   / `PracticeBody` / `PracticeActionBar` / `PracticeFinished` / `PracticeEmpty`
   (carcasa), `AnswerOption` (respuesta elegible), `FeedbackPanel` con `WordResult`
   y `RetryNote` (detalle de la palabra), `PinyinToggle`, y `AutoAudioToggle` /
