@@ -9,7 +9,8 @@ import { ResultsLayout } from "@/components/student/practice/practice-results";
 import { AnswerList, PracticeActionBar, PracticeFrame } from "@/components/student/practice/practice-shell";
 import { ReportButton } from "@/components/student/practice/report-button";
 import { Button, buttonVariants } from "@/components/ui/button";
-import { Link } from "@/i18n/navigation";
+import { Link, useRouter as useLocaleRouter } from "@/i18n/navigation";
+import { noteHomeChange } from "@/lib/home-freshness";
 import {
   nextStep, ROUND_SIZE, summarize, verdictText,
   type PlacementAnswer, type PlacementBank, type PlacementLevel, type PlacementQuestion, type PlacementSummary, type Tally,
@@ -17,7 +18,8 @@ import {
 import { speakChinese } from "@/lib/speech";
 import { cn } from "@/lib/utils";
 
-// «Prueba de nivel» (BRIEF-PRUEBA-DE-NIVEL.md), piloto en /lab/prueba-de-nivel. El banco llega armado del
+// «Prueba de nivel» (BRIEF-PRUEBA-DE-NIVEL.md): en /estudiante/prueba-de-nivel, a la que se llega desde «¿Por
+// dónde empezamos?» y que al aceptar vuelve a Inicio con la clase armada, y en /lab (`lab`). El banco llega armado del
 // servidor; aquí se recorre la escalera con nextStep y, al final, se ofrece guardar el nivel de partida de
 // «Clase de hoy» (student_settings.start_level). No se guarda ninguna respuesta ni se marca ninguna palabra.
 
@@ -42,7 +44,7 @@ function Ladder({ reached, big = false }: { reached: number; big?: boolean }) {
   );
 }
 
-export function PlacementTest({ bank, signedIn, currentLevel }: { bank: PlacementBank; signedIn: boolean; currentLevel: PlacementLevel | null }) {
+export function PlacementTest({ lab = false, bank, signedIn, currentLevel }: { lab?: boolean; bank: PlacementBank; signedIn: boolean; currentLevel: PlacementLevel | null }) {
   const [phase, setPhase] = useState<Phase>({ kind: "intro" });
   const [answers, setAnswers] = useState<PlacementAnswer[]>([]);
   const heading = useRef<HTMLHeadingElement>(null);
@@ -72,8 +74,8 @@ export function PlacementTest({ bank, signedIn, currentLevel }: { bank: Placemen
     ask(bank[after.level][after.round - 1][after.index]);
   };
 
-  if (phase.kind === "intro") return <Intro onStart={start} onSkip={() => setPhase({ kind: "result", summary: null })} />;
-  if (phase.kind === "result") return <Result summary={phase.summary} signedIn={signedIn} currentLevel={currentLevel} />;
+  if (phase.kind === "intro") return <Intro lab={lab} onStart={start} onSkip={() => setPhase({ kind: "result", summary: null })} />;
+  if (phase.kind === "result") return <Result lab={lab} summary={phase.summary} signedIn={signedIn} currentLevel={currentLevel} />;
   if (!question || step.kind !== "ask") return null;
 
   return (
@@ -127,10 +129,11 @@ export function PlacementTest({ bank, signedIn, currentLevel }: { bank: Placemen
   );
 }
 
-function Intro({ onStart, onSkip }: { onStart: () => void; onSkip: () => void }) {
+function Intro({ lab, onStart, onSkip }: { lab: boolean; onStart: () => void; onSkip: () => void }) {
   return (
     <PracticeFrame>
       <main className="mx-auto flex w-full max-w-md flex-1 flex-col gap-5 px-4 py-6 sm:px-6">
+        {!lab && <Link href="/" className={cn(buttonVariants({ variant: "ghost" }), "-mt-3 self-start")}>Salir</Link>}
         <div className="rounded-2xl border border-border bg-card px-5 py-7 text-center shadow-sm">
           <p lang="zh-CN" className="font-hanzi text-4xl font-semibold">你会多少？</p>
           <h1 className="mt-1 font-display text-2xl font-semibold">¿Cuánto chino sabes ya?</h1>
@@ -168,15 +171,17 @@ function Bar({ label, tally, faint = false }: { label: string; tally: Tally; fai
 
 type Saved = { level: PlacementLevel } | "error" | null;
 
-function Result({ summary, signedIn, currentLevel }: { summary: PlacementSummary | null; signedIn: boolean; currentLevel: PlacementLevel | null }) {
+function Result({ lab, summary, signedIn, currentLevel }: { lab: boolean; summary: PlacementSummary | null; signedIn: boolean; currentLevel: PlacementLevel | null }) {
   const router = useRouter();
+  const home = useLocaleRouter();
   const [busy, setBusy] = useState(false);
   const [saved, setSaved] = useState<Saved>(null);
   const level: PlacementLevel = summary?.start ?? 1;
 
   const save = async (l: PlacementLevel) => {
     setBusy(true);
-    const ok = await setStartLevel(l).catch(() => false);
+    const ok = await noteHomeChange(setStartLevel(l)).catch(() => false);
+    if (ok && !lab) return home.push("/");
     setBusy(false);
     setSaved(ok ? { level: l } : "error");
   };
@@ -191,7 +196,7 @@ function Result({ summary, signedIn, currentLevel }: { summary: PlacementSummary
     </>
   ) : signedIn ? (
     <>
-      <Button size="lg" disabled={busy} onClick={() => save(level)}>Empezar en HSK {level}</Button>
+      <Button size="lg" disabled={busy} onClick={() => save(level)}>{busy ? "Guardando…" : `Empezar en HSK ${level}`}</Button>
       {level > 1 && <Button variant="ghost" disabled={busy} onClick={() => save((level - 1) as PlacementLevel)}>Prefiero empezar en HSK {level - 1}</Button>}
     </>
   ) : (

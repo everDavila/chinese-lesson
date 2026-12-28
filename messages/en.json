@@ -1345,6 +1345,8 @@
     "classLevel1": "I am starting from zero or know very little",
     "classLevel2": "I already know the 300 words of HSK 1",
     "classLevel3": "I already know the 500 words of HSK 1 and 2",
+    "classLevelTest": "I am not sure: take the level test",
+    "classLevelTestHint": "Under 10 minutes, no writing. In Spanish",
     "classLevelFailed": "I could not save it. Try again.",
     "classLevelChange": "You start from HSK {n} · Change",
     "classLevelKeep": "Stay on HSK {n}",

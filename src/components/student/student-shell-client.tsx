@@ -31,8 +31,8 @@ export function StudentShellClient({ name, dueCountPromise, children }: { name: 
   const pathname = usePathname();
   // Dentro de un ejercicio (con ?fuente o ?repaso) la barra inferior estorba: los ejercicios traen su propia barra de acciones abajo.
   const params = useSearchParams();
-  // «Clase de hoy» es un ejercicio tras otro.
-  const inClass = pathname === "/estudiante/clase";
+  // «Clase de hoy» y la prueba de nivel traen su barra y se abren desde Inicio.
+  const inClass = pathname === "/estudiante/clase" || pathname === "/estudiante/prueba-de-nivel";
   const inExercise = inClass || (pathname === "/estudiante" && (params.has("fuente") || params.has("repaso"))) || /^\/juegos\/radio\/\d/.test(pathname);
   // En la tarjeta de estudio, en celular, la cabecera general sobra: la tarjeta trae la suya (salir, avance) y cada píxel cuenta.
   const inCardStudy = inExercise && params.get("ejercicio") === "tarjeta";

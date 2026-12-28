@@ -100,3 +100,5 @@ La rama `prueba-de-nivel` saldría de `clase-de-hoy`, porque trae `start_level`.
 - Lógica en `src/lib/placement.ts`, palabras en `placement-data.ts`, pantalla en
   `src/components/lab/placement-test.tsx`. Pruebas: `tests/unit/placement.test.ts` y
   `tests/scripts/prueba-de-nivel.mjs`.
+- **En la app real** desde la rama `nivel-en-inicio` (GO de Ever, 2026-12-28): se ofrece en «¿Por dónde empezamos?» y vive en
+  `/estudiante/prueba-de-nivel`. Sigue la opción (a): no marca palabras de los niveles aprobados.

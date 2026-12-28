@@ -34,6 +34,8 @@ export function TodayClass({ today, dueCards, dueWrite, isNew }: Props) {
   const t = useTranslations("StudentWorkspace");
   const [again, setAgain] = useState(false);
   const [changing, setChanging] = useState(false);
+  // Next guarda Inicio al salir y lo vuelve a mostrar con su estado: al volver de la prueba toca ver la clase.
+  useEffect(() => () => setChanging(false), []);
   if (today.state === "start" && changing) return <PickLevel current={today.startLevel} isNew={false} onDone={() => setChanging(false)} />;
   return (
     <>
@@ -72,7 +74,7 @@ function PickLevel({ current, isNew, onDone }: { current?: StartLevel; isNew: bo
     <>
       <h2 id="today-title" className={cn("mt-2", heading)}>{t("classLevelTitle")}</h2>
       <p className="mt-1 text-muted-foreground">{t("classLevelText")}</p>
-      <ul className="mt-4 flex flex-col gap-2" aria-busy={picked !== null || refreshing || undefined}>
+      <ul className={cn("mt-4 flex flex-col gap-2", recalc)} aria-busy={picked !== null || refreshing || undefined}>
         {LEVELS.map(({ level, sample }) => (
           <li key={level}>
             <button type="button" disabled={picked !== null} aria-pressed={level === (picked ?? current)} onClick={() => void pick(level)} className={cn("flex min-h-15 w-full items-center gap-4 rounded-xl border-2 bg-card px-4 py-2.5 text-left transition-colors hover:bg-muted focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-ring/50", level === (picked ?? current) ? "border-primary" : "border-border", picked !== null && picked !== level && "opacity-50")}>
@@ -85,6 +87,10 @@ function PickLevel({ current, isNew, onDone }: { current?: StartLevel; isNew: bo
           </li>
         ))}
       </ul>
+      <Link href="/estudiante/prueba-de-nivel" className={cn(buttonVariants({ size: "lg", variant: "outline" }), "mt-3 h-auto min-h-12 w-full flex-col gap-0 py-2.5 text-base whitespace-normal")}>
+        {t("classLevelTest")}
+        <span className="text-sm font-normal text-muted-foreground">{t("classLevelTestHint")}</span>
+      </Link>
       <p aria-live="polite" className={cn("mt-2 text-sm", failed ? "text-destructive" : "text-muted-foreground")}>{failed ? t("classLevelFailed") : picked !== null ? t("classPreparing") : null}</p>
       {current && <button type="button" disabled={picked !== null} onClick={onDone} className={link}>{t("classLevelKeep", { n: current })}</button>}
       {isNew && <Link href="/aprende" className={link}>{t("classPickTheme")}</Link>}
