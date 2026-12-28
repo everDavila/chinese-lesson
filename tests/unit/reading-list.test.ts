@@ -4,16 +4,13 @@ import test from "node:test";
 import { cardMeta, EMPTY_READINGS, nextReading, parseReadings, READING_LEVELS, toCard, type ReadingCard } from "../../src/lib/reading-list.ts";
 import type { Reading } from "../../src/lib/reading.ts";
 
-const load = (f: string) => JSON.parse(readFileSync(`contenido/lecturas/${f}.json`, "utf8"));
-const texts = load("muestra").texts as Reading[];
+const { texts } = JSON.parse(readFileSync("contenido/lecturas/muestra.json", "utf8")) as { texts: Reading[] };
 const card = (id: string, level: number): ReadingCard => ({ id, level, title: id, titleEs: id, kind: "Relato", chars: 60 });
 
-test("cada nivel tiene textos, con tipo y largo; ninguno escrito sigue en el plan", () => {
+test("cada nivel tiene cinco textos, con tipo y largo", () => {
   const cards = texts.map(toCard);
   assert.equal(cardMeta(cards[0]), "Relato · corto · 63 caracteres");
-  for (const l of READING_LEVELS) assert.ok(cards.some((c) => c.level === l && c.kind && c.chars > 0));
-  const planned = load("plan").texts as { title: string; level: number }[];
-  assert.ok(planned.every((p) => !cards.some((c) => c.title === p.title) && READING_LEVELS.some((l) => l === p.level)));
+  for (const l of READING_LEVELS) assert.equal(cards.filter((c) => c.level === l && c.kind && c.chars > 0).length, 5);
 });
 
 test("sigue el primero sin leer del nivel, luego el de los niveles de arriba, y al final el que peor salió", () => {

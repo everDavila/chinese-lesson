@@ -957,7 +957,8 @@
           "start": "First pilot: one text each for HSK 1, 2 and 3, still drafts. After you answer, the line that held the answer is highlighted. No audio. Saves nothing.",
           "ayudas": "A button shows pinyin above every word, and each sentence has Xiaoxiao audio; at the end you can hear the whole text. Whatever you use before answering counts as help.",
           "preguntas": "Questions are in Chinese from HSK 2 (with options in Spanish), and everything is in Chinese in HSK 3; pinyin and tapping also work on the question. After you answer, only the words that hold the answer are highlighted.",
-          "niveles": "Choose a level and a text from a list, with a “Sigue con…” suggestion and the texts still to be written. Each text has its own link. Your result is saved only in this browser."
+          "niveles": "Choose a level and a text from a list, with a “Sigue con…” suggestion and the texts still to be written. Each text has its own link. Your result is saved only in this browser.",
+          "textos": "Twelve more texts: five per level, with stories, jokes, culture and profiles. Still drafts, not yet reviewed by the teacher."
         }
       },
       "di-la-palabra": {

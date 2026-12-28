@@ -957,7 +957,8 @@
           "start": "Primer piloto: un texto de HSK 1, uno de HSK 2 y uno de HSK 3, en borrador. Al corregir se resalta la línea donde estaba la respuesta. Sin audio. No guarda nada.",
           "ayudas": "Botón para mostrar el pinyin sobre cada palabra y audio de Xiaoxiao en cada oración; al terminar, el texto entero seguido. Lo que uses antes de responder se cuenta como ayuda.",
           "preguntas": "Las preguntas pasan a chino desde HSK 2 (con las opciones en español) y todo va en chino en HSK 3; el pinyin y el toque valen también en la pregunta. Al corregir se marca solo el trozo que responde.",
-          "niveles": "Se elige nivel y texto en una lista, con «Sigue con…» y los que faltan escribir. Cada texto tiene su propio enlace. Tu resultado se guarda solo en este navegador."
+          "niveles": "Se elige nivel y texto en una lista, con «Sigue con…» y los que faltan escribir. Cada texto tiene su propio enlace. Tu resultado se guarda solo en este navegador.",
+          "textos": "Doce textos más: cinco por nivel, entre relatos, chistes, cultura y perfiles. Siguen en borrador, sin revisión de la profesora."
         }
       },
       "di-la-palabra": {
