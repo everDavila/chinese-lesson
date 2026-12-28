@@ -3223,3 +3223,9 @@ Capturas: antes `bitacora-capturas/2026-12-27/01…06-gramatica-ia-{estructura,s
 - **Sigue en borrador:** el chino no lo revisó la profesora y las 87 oraciones nuevas suenan con la voz del navegador.
 - **Sin probar:** celular real y Safari.
 - Capturas: las de la rama; las pantallas no cambiaron al unirla.
+
+## 2026-12-28 — Regla: cada sesión sube su rama; solo la integradora une y despliega (rama `regla-subir-ramas`)
+
+- **Decisión de Ever**, para todas las sesiones. Antes, `AGENTS.md` pedía no subir nada. Ahora cada sesión hace commit, sube su propia rama a GitHub y avisa; unir a `master`, subirlo y desplegar es solo de la integradora.
+- **Por qué salió.** Una sesión de trabajo unió y subió `hoja-textos` por su cuenta, con la integradora trabajando a la vez. No se rompió nada.
+- Solo documentación: `AGENTS.md`. Capturas: no aplica.
