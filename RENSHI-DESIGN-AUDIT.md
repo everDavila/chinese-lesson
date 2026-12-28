@@ -314,7 +314,7 @@ Un agente de UX/UI leería estas reglas como verdad, así que cada una necesita 
 |---|---|---|
 | Rojo de «fallaste» · **resuelto 2026-12-28: `rating-1`; falta cambiarlo en «¿Cómo se lee?»** | [REGLAS-DESARROLLO.md](REGLAS-DESARROLLO.md): solo `rating-1`; `destructive` es para borrar | [DIRECCION-VISUAL.md](design/practicar/DIRECCION-VISUAL.md): borde `destructive` |
 | Rojo en la interfaz · **resuelto 2026-12-28: «Regla del rojo» en [DECISIONES.md](DECISIONES.md); falta aplicarla** | [BRIEF-DISENO.md](BRIEF-DISENO.md) (octubre): solo la palabra clave va en rojo | `globals.css`: el rojo sello es la acción principal en claro |
-| Ancho del alumno | REGLAS: columna de unos 480 px también en escritorio | Las pantallas principales llegan a 1024 px o más, varias con dos columnas |
+| Ancho del alumno · **resuelto 2026-12-28: según la tarea, en REGLAS-DESARROLLO.md** | REGLAS: columna de unos 480 px también en escritorio | Las pantallas principales llegan a 1024 px o más, varias con dos columnas |
 | Zona táctil | REGLAS: 48 px como mínimo | El botón común garantiza 44 px |
 | Xiaomo al corregir | [AGENTS.md](AGENTS.md): aparece en `FeedbackPanel` | DIRECCION-VISUAL: sin mascota en el panel. El código sigue esta |
 | Lo fallado | REGLAS: «la fallada vuelve una vez» | DIRECCION-VISUAL: «10 son 10». El código sigue esta |

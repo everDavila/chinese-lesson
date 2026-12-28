@@ -53,6 +53,8 @@ Son diagnósticos para calibrar el ojo, no encargos: no se rediseñan sin que Ev
 - La respuesta va en el contenido; el panel solo da el resultado y nunca avanza solo. Al responder, la palabra
   aparece en una oración.
 - Si se mide lectura, nada suena antes de responder.
+- Ancho del alumno en escritorio: explorar, hasta 1024 px; ejercicios, hasta unos 900 lado a lado o una columna de
+  unos 600; lectura, renglones de unos 70 caracteres.
 - Practicar no tiene puntos, vidas ni cronómetro. 10 son 10: lo fallado no vuelve a la tanda.
 - Todo el texto visible en español neutro.
 - De `design/practicar/DIRECCION-VISUAL.md` obligan el color, el feedback, el audio y el cierre. El marco 回纹, el
@@ -66,7 +68,6 @@ derecha y nombra el conflicto en la entrega si tu diseño depende de él:
 
 | Tema | Mientras tanto |
 |---|---|
-| Ancho del alumno en escritorio | Lo que pida la tarea; justifícalo |
 | Zona táctil | 48 px |
 | Xiaomo al corregir | No aparece |
 | Lo fallado | 10 son 10 |
