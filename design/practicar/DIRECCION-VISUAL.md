@@ -52,7 +52,7 @@ oscura) y se usa por su nombre.
   `--tone-1` a `--tone-4` (los pigmentos de tinta: sello, jade, índigo, ciruela). Las
   consonantes van en `hanzi-ink`. Las opciones de pinyin van en tinta hasta responder.
 - **Estados:** correcta con borde `rating-3` y fondo `rating-3/15`; la tuya, si fallaste,
-  con borde `destructive` y fondo `destructive/8`; las demás al 40 %. Cada estado lleva
+  con borde `rating-1` y fondo `rating-1/8` (Ever, 2026-12-28; `destructive` es solo para borrar); las demás al 40 %. Cada estado lleva
   además su icono (✓ / ✗): el color nunca informa solo.
 
 ## Feedback
