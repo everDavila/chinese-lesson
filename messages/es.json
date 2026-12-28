@@ -928,11 +928,19 @@
           "practicar": "Pasa a Practicar, en Comprensión auditiva, como «Frases»: con cualquier fuente y guardando el avance. Aquí queda la demo, sin cuenta."
         }
       },
+      "corta-la-frase": {
+        "title": "Corta la frase",
+        "summary": "El chino se escribe sin espacios. Tocas entre los caracteres donde termina cada palabra y ves cuáles partiste o dejaste pegadas.",
+        "history": {
+          "start": "Primer piloto: 24 oraciones por nivel, en tandas de ocho, con los cortes en borrador. Donde hay más de una forma correcta de cortar, valen todas. No guarda nada."
+        }
+      },
       "responde": {
         "title": "Responde",
         "summary": "Alguien te dice algo en chino y eliges la respuesta que tiene sentido. Las otras repiten palabras de lo que oíste: no basta con reconocer una.",
         "history": {
-          "start": "Primer piloto: doce diálogos en borrador, cuatro por nivel. Lo que te dicen se oye y no se ve hasta responder. Suena con la voz del dispositivo. No guarda nada."
+          "start": "Primer piloto: doce diálogos en borrador, cuatro por nivel. Lo que te dicen se oye y no se ve hasta responder. Suena con la voz del dispositivo. No guarda nada.",
+          "voz": "Las preguntas y sus respuestas correctas suenan con la voz de Xiaoxiao, en velocidad normal y lenta."
         }
       },
       "lee-un-texto": {

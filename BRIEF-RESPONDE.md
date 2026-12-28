@@ -1,7 +1,7 @@
 # Brief — «Responde»
 
 GO de Ever el 2026-12-27 para el piloto en `/lab/responde`: doce diálogos, cuatro por nivel, sin guardar avance, sin
-audios nuevos de Azure. Pasarlo a Practicar y generar los audios siguen sin GO. Diálogos:
+audios nuevos de Azure. Los 42 audios de Xiaoxiao (21 textos, normal y lento) se generaron el mismo día, con otro GO. Pasarlo a Practicar sigue sin GO. Diálogos:
 [contenido/dialogos/muestra.json](contenido/dialogos/muestra.json), en borrador, sin revisión de una persona que sepa bien chino.
 
 ## Para qué

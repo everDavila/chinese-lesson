@@ -3132,3 +3132,13 @@ Capturas: antes `bitacora-capturas/2026-12-27/01…06-gramatica-ia-{estructura,s
 - **Sin probar:** celular real, Safari y cómo suena la voz del dispositivo. Todo el contenido sigue en borrador, sin revisión de alguien que sepa bien chino.
 - **Al unir `clase-de-hoy`:** lleva los ejercicios de gramática fuera de `/lab`, y con ellos este borrador. Lo decide Ever.
 - Capturas: las de cada rama; las pantallas no cambiaron al unirlas.
+
+## 2026-12-27 — Audios de «Responde» y piloto «Corta la frase» (rama `corta-la-frase`)
+
+- **Audios, con GO de Ever.** 42 en producción con Xiaoxiao: 21 textos, normal y lento, 0 fallos, unos 636 caracteres facturados. El recorrido de los tres niveles en producción los usa sin errores; nadie los escuchó en esta prueba.
+- **Piloto, con GO de Ever.** `/lab/corta-la-frase`: 24 oraciones por nivel, de ocho en ocho. Se toca entre caracteres donde termina cada palabra; al comprobar se marca lo partido y lo que quedó pegado. Los cortes discutibles valen siempre. Brief: `BRIEF-CORTA-LA-FRASE.md`.
+- **Sin chino nuevo.** Las oraciones son las de gramática, por id; si allí cambia una, el build avisa. Los id se repiten entre HSK 2 y 3, así que se buscan dentro de su nivel.
+- **Visto en captura y corregido.** 了。quedaba solo y centrado en el segundo renglón, y el panel tapaba la traducción en pantallas chicas.
+- **Probado.** 441 unitarias, `tsc`, eslint, build y una tanda de ocho por nivel a 360, 390 y 1366 px. **Sin probar:** celular real y Safari.
+- **Pendiente.** Los cortes no los revisó nadie que sepa bien chino.
+- Capturas: `bitacora-capturas/2026-12-27/corta-*.png`. Script: `scripts/capturas-corta-la-frase.mjs`.

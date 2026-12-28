@@ -928,11 +928,19 @@
           "practicar": "Moves to Practice, under Listening, as “Sentences”: any source, and progress is saved. The demo stays here, no account needed."
         }
       },
+      "corta-la-frase": {
+        "title": "Cut the sentence",
+        "summary": "Chinese is written without spaces. Tap between characters where each word ends, and see which words you split or left joined.",
+        "history": {
+          "start": "First pilot: 24 sentences per level, in rounds of eight, with draft cuts. Where there is more than one right way to cut, all of them count. Saves nothing."
+        }
+      },
       "responde": {
         "title": "Reply",
         "summary": "Someone says something in Chinese and you pick the reply that makes sense. The others repeat words you heard, so recognizing one is not enough.",
         "history": {
-          "start": "First pilot: twelve draft dialogues, four per level. You hear the line but do not see it until you answer. Plays with the device voice. Saves nothing."
+          "start": "First pilot: twelve draft dialogues, four per level. You hear the line but do not see it until you answer. Plays with the device voice. Saves nothing.",
+          "voz": "The questions and their correct replies now play in Xiaoxiao's voice, at normal and slow speed."
         }
       },
       "lee-un-texto": {
