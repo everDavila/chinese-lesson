@@ -3500,3 +3500,12 @@ Capturas: `bitacora-capturas/2026-12-28/reconoce-*.png` (antes: `2026-12-27/cort
 - **Probado sobre las cuatro juntas:** `next build`, `tsc`, `eslint`, 527 unitarias, `test:db` (338), validadores de simulacro, diálogos y lecturas, Xiaomo (82; dos se comprueban en desarrollo porque el build local no tiene la analítica de Vercel), visuales (29), los recorridos de las cuatro ramas y, por las piezas que comparten, «Corregir mi chino» y la clase de 15 min. Las cuatro hojas de la profesora se generan; la primera sale idéntica a la de antes.
 - **Sin probar:** celular real y Safari. El chino del simulacro sigue sin revisar.
 - Capturas: las de las ramas; las pantallas no cambiaron al unirlas.
+
+## 2026-12-28 — «Acierto al reconocer» ya no cuenta solo los fallos de Emparejar
+
+- **Origen.** Al analizar el avance de Ever, Perfil daba cerca de 54 % y sus tarjetas, 91 %.
+- **Causa.** Emparejar guarda cada fallo como intento (`student_events`) y cada acierto solo como palabra vista. El porcentaje sumaba unos sin los otros.
+- **Arreglo.** `accuracyBySkill` deja fuera esos fallos (reconocer, fallo, sin valoración). Corrige también el historial, sin migración. El repaso y «palabras difíciles» no cambian: siguen usándolos.
+- **Descartado.** Proponer un orden para HSK 1: las tandas del 2026-12-27 ya lo resuelven.
+- **Probado.** `tests/scripts/precision-emparejar.mjs` contra `hanzi-dev` (alumno temporal, borrado): 50 % antes, 88 % después, en Perfil y Diagnóstico. 3 unitarias nuevas, `tsc`, eslint y build. **Sin probar:** celular real y Safari.
+- Capturas: `bitacora-capturas/2026-12-28/precision-{perfil,diagnostico}-390-{antes,despues}.png`.
