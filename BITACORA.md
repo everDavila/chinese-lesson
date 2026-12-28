@@ -3822,7 +3822,7 @@ Capturas: `bitacora-capturas/2026-12-28/reconoce-*.png` (antes: `2026-12-27/cort
 
 ## 2026-12-28 — Segunda lectura de los 288 ejercicios de gramática HSK 2 (rama `segunda-lectura-hsk2`)
 
-- **Qué:** igual que en HSK 3: tres lecturas con IA y cada hallazgo comprobado. Cambian 53 ejercicios y 4 explicaciones de `contenido/gramatica/hsk-2.json`.
+- **Qué:** igual que en HSK 3: tres lecturas con IA y cada hallazgo comprobado. Cambian 55 ejercicios y 4 explicaciones de `contenido/gramatica/hsk-2.json`.
 - **Seis ejercicios rotos:** el hueco o el error caía una pieza antes, y el porqué hablaba de otra palabra. En `de-estado-error-1` salía 踢足球的得很好 en vez de 踢足球踢的很好. Los otros: `yijing-le-elige-2`, `shiliang-elige-1`, `shiliang-error-1`, `resultado-elige-1` y `ci-error-1`. Una prueba unitaria los fija. Se revisó el hueco de todos los elige, traza y error de HSK 1, 2 y 3: no hay más.
 - **Órdenes buenos que se marcaban mal:** 24 ejercicios aceptan ahora más órdenes (我看完了这本书, 中国我去过三次…).
 - **Trampas que daban una frase correcta o casi igual:** cambiadas en 10 ejercicios (con 很 salía 这周很可能会下雨).
