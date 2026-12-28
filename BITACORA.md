@@ -3535,3 +3535,11 @@ Capturas: `bitacora-capturas/2026-12-28/reconoce-*.png` (antes: `2026-12-27/cort
 - **Probado.** `tsc`; 509 unitarias; `next build`; `clase-en-inicio.mjs` sobre el build (390 claro y oscuro, 1280), `clase-de-hoy.mjs` de 15 min, `tandas-hsk3.mjs` y `mis-errores.mjs`, contra `hanzi-dev`. Alumnos temporales borrados. `eslint`: el código de la rama, limpio; en todo el repo da 11 errores que ya vienen de `master`, en `.claude/skills/unslop-anything`.
 - **Sin probar.** Celular real, Safari, clases de 30 y 60 minutos desde Inicio, una corrección real de «Tu frase» desde ahí y una clase hecha por una persona. `test:db` no se corrió: la base no cambia.
 - Capturas: `bitacora-capturas/2026-12-28/inicio-clase-antes-{390,390-oscuro,1280}.png` (antes) y `inicio-clase-{nivel,empezar,bloques,bloque,medias,medias-bloques,terminada,otra}-{390,390-oscuro,1280}.png` (después).
+
+## 2026-12-28 — Cotejo del vocabulario y la gramática con el temario oficial
+
+- **Por qué.** El PDF oficial cambió el 30 de octubre, después de tomar nuestras palabras, y la gramática de HSK 3 estaba armada de memoria.
+- **Vocabulario.** Las 1000 palabras de HSK 1 a 3 no cambiaron, ni en el repo ni en producción. Solo cambió el orden de las filas y su número oficial: no reimportar ni cruzar por número.
+- **Gramática HSK 3.** 21 de 24 puntos están en su nivel; 3 son de HSK 2. Faltan puntos frecuentes, como 只有…才 y 为了. Lista completa en `contenido/gramatica/cotejo-oficial.md`.
+- **Sin tocar:** ejercicios, app y base. Corregir niveles o añadir puntos espera a Ever.
+- **Queda** `scripts/cotejar-vocabulario-oficial.py` para repetirlo si el PDF vuelve a cambiar. Sin capturas: no hay cambio visual.
