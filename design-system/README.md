@@ -1,7 +1,10 @@
 # Renshi Design System
 
 Sistema vivo: se consulta en cada trabajo de interfaz y se actualiza cuando Ever aprueba algo nuevo. Llegó
-como paquete v0.2 el 2026-12-28 y se reconcilió ese día con las decisiones del repositorio.
+como paquete v0.2 el 2026-12-28 y se reconcilió ese día con las decisiones del repositorio. Versión actual: v0.3.
+
+**Regla obligatoria (D22):** toda propuesta de interfaz dice su nivel de expresividad: Concentración, Acompañamiento o
+Inmersión. Están en [foundations.md](foundations.md).
 
 ## Qué manda, de mayor a menor
 

@@ -2,6 +2,12 @@
 
 Una entrada por cada cambio aprobado por Ever: qué cambió, su ID en decisions.md y qué catálogos se tocaron.
 
+## v0.3 · 2026-12-28 · Tres niveles de expresividad
+- Aprobadas D22 (Concentración, Acompañamiento e Inmersión, obligatorias en toda propuesta) y D23 (Paper & Ink como dirección artística).
+- Pendientes nuevas: D24 a D27. Medidas, variantes, componentes y pantallas siguen sin aprobar; no hay migración general.
+- Cambian foundations, editorial-direction, learning-patterns, components, quality-gate, el agente y la skill. La skill se carga antes de responder, también si solo se pide una opinión.
+- Catálogos: sección nueva «Un sistema, tres niveles».
+
 ## 2026-12-28 · Seis decisiones aprobadas
 - D04 (48 y 44 px), D05 (sin Xiaomo al corregir) y D08 («clasificador»).
 - D10, D11 y D12, para «Elegir»: tamaño de los hanzi, mensaje al fallar y círculo. En otros ejercicios siguen siendo propuesta.

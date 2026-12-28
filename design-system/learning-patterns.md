@@ -1,5 +1,7 @@
 # Experiencia de aprendizaje
 
+Antes de elegir un patrón, di el [nivel de expresividad](foundations.md) (D22): responder pide Concentración; orientar, conversar o cerrar, Acompañamiento; un juego, Inmersión. El nivel no cambia cómo se evalúa.
+
 ## Practicar
 No convertir práctica en un juego de puntos, vidas o cronómetro. Mantener el objetivo pedagógico de cada dimensión. La práctica puede pertenecer a vocabulario, oído, fonética, escritura o contexto; no mover categorías actuales sin aprobar. HSK 1–3, distractores ajustados al nivel y próximos semánticamente; validar con docente si se altera contenido.
 En reconocimiento y elección breves, la retícula editorial contigua y el hanzi caligráfico son la referencia preferida. Ver editorial-direction.md.
@@ -20,4 +22,4 @@ Lectura: estilo editorial, ancho cómodo, texto chino legible; pinyin y traducci
 Arte y metáfora propios; diseñar reglas del juego, reto y feedback diegético. El mundo/escena representa el progreso si conviene (p. ej., cerrojos o radio), no reemplazar con un cuestionario de tarjetas. Inicio explica objetivo, acción, condición de éxito; estado de fin, tiempo agotado si aplica, resumen. Compartir navegación, accesibilidad y marca, no imponer tarjeta de papel a escena narrativa.
 
 ## Xiaomo
-Respetar recursos aprobados (gota tinta negra, collar rojo y sello 墨); no rediseñar, recolorear ni usar como calificador. Una mascota por pantalla como propuesta; priorizar hanzi/audio/trazo. Preservar tamaños e implementación existentes; no añadir a feedback de cada respuesta por defecto, a espera de resolver contradicción. No hacer animaciones distractoras.
+Respetar recursos aprobados (gota tinta negra, collar rojo y sello 墨); no rediseñar, recolorear ni usar como calificador. Una mascota por pantalla como propuesta; priorizar hanzi/audio/trazo. Preservar tamaños e implementación existentes; no aparece al corregir (D05). Acompaña en saludos y cierres, y participa en los juegos. No hacer animaciones distractoras.

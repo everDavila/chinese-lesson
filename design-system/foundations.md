@@ -1,10 +1,26 @@
-# Foundations · v0.2
+# Foundations · v0.3
 Estado: identidad y valores de color, vigentes. Las escalas de tipografía, espacio y radio son propuestas (D13 a D18 en [decisions.md](decisions.md)). Fuente de verdad técnica actual: src/app/globals.css con Tailwind v4, @theme inline, y tema .dark. No reemplazarlo con el CSS de ejemplo.
 
 ## Identidad
 Renshi es una plataforma de chino en contexto, no un juego infantil ni una herramienta administrativa genérica. Lenguaje de papel, tinta, sello y caligrafía; discreto, contemporáneo, legible y cálido. Tema claro: papel, tinta y rojo sello; oscuro: carbón, crema y dorado. Paper & Ink es la dirección preferida de Practicar: retículas contiguas, bordes finos, serif y composición editorial. Ver editorial-direction.md. Hanzi es el protagonista. Xiaomo es compañero, no profesor ni calificador.
 
 El material sale de escribir chino, no de «lo chino»: el hanzi, que aguanta tamaños enormes; la retícula 米字格 para colocar y medir; el trazo y su orden; las curvas de los tonos; las piezas del carácter; el sello, que se pone una vez y al final. La letra de pincel se probó y Ever la descartó.
+
+## Niveles de expresividad (D22, aprobado)
+Renshi es **tranquila para estudiar, cálida para acompañar y viva cuando se juega**, y siempre el mismo producto. Toda propuesta de interfaz dice su nivel.
+
+| Nivel | Intención | Suele servir en |
+|---|---|---|
+| **Concentración** | Silencio visual, precisión, el chino como protagonista | Reconocimiento, escritura, fichas, lecturas |
+| **Acompañamiento** | Calidez, orientación, progreso, celebración puntual | Inicio, Aprender, diálogos, resumen de práctica |
+| **Inmersión** | Narrativa, emoción, descubrimiento; arte y movimiento con propósito | Juegos: La radio, La última puerta |
+
+- **Se elige por la intención de la experiencia, no por el módulo.** Practicar puede concentrar durante la pregunta y acompañar en el resumen. Si una pantalla duda entre dos, manda lo que el alumno hace en ese momento.
+- **Puede cambiar:** composición, densidad, ritmo, ilustración, movimiento y presencia de Xiaomo.
+- **No cambia nunca:** identidad, tokens y su significado, familias tipográficas, botones y navegación, accesibilidad, y lo que significan acierto, error, duda y autoevaluación. Un juego puede dar el resultado dentro de la escena, con el mismo significado y con controles accesibles.
+- **No son tres subsistemas:** sin paletas, fuentes, bibliotecas ni formas de evaluar propias de un nivel.
+
+Las composiciones, medidas y variantes de cada nivel están pendientes (D24).
 
 ## Colores
 Conserva estos valores verificados en el informe:

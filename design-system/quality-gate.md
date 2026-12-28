@@ -3,6 +3,7 @@
 Cada tarea UX/UI pequeña requiere revisión acotada. Para una propuesta de pantalla completa: estado inicial, estado más exigente y resultado. Para implementación, renderizar en 360×640 (medida base del alumno en REGLAS-DESARROLLO.md), 390×844, 1024×768 y un escritorio de 1280 o más, claro y oscuro; revisar widths extremas relevantes y textos largos ES/EN/ZH. No capturar todo el sitio. Si navegador no disponible, indicar no verificado.
 
 ## Lista de control
+- [ ] **Nivel de expresividad declarado** (D22: Concentración, Acompañamiento o Inmersión), con una razón ligada a lo que hace el alumno. La pantalla se reconoce como Renshi sin el logotipo y no inventa colores, fuentes, controles ni significados para su nivel.
 - [ ] Un objetivo visible, consigna clara, lectura fluida y énfasis en chino/voz/trazo.
 - [ ] Jerarquía: CTA principal inequívoca; opciones y feedback se distinguen de pregunta sin competir.
 - [ ] Alineación, espacios, densidad, tipografía y radios coherentes; sin texto cortado o huecos sin función.

@@ -240,8 +240,9 @@ privacidad en paralelo), se corrige, se prueba y queda el commit en la rama.
 - Si cambia una decisión de arquitectura, actualiza [DECISIONES.md](DECISIONES.md)
   y la bitácora. Si termina algo relevante, actualiza
   [ESTADO-ACTUAL.md](ESTADO-ACTUAL.md).
-- **Interfaz: el Design System es un sistema vivo** (Ever, 2026-12-28). Antes de crear o cambiar una pantalla lee
-  [design-system/README.md](design-system/README.md) y [decisions.md](design-system/decisions.md), reutiliza lo que hay y
+- **Interfaz: el Design System es un sistema vivo** (Ever, 2026-12-28). Antes de opinar sobre una pantalla, crearla o cambiarla lee
+  [design-system/README.md](design-system/README.md) y [decisions.md](design-system/decisions.md), reutiliza lo que hay, di el nivel de
+  expresividad (Concentración, Acompañamiento o Inmersión; obligatorio, D22) y
   anota mejoras. Ninguna decisión visual nueva entra sin la aprobación de Ever; al aprobarse, documentación y catálogos se
   actualizan en el mismo cambio. En Claude Code: skill `renshi-ui` y agente `renshi-design-director`, que propone y no toca
   `src/`; con el GO de Ever implementa `programador`.

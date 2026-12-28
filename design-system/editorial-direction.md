@@ -1,4 +1,4 @@
-# Paper & Ink · Dirección editorial de Renshi (v0.2)
+# Paper & Ink · Dirección editorial de Renshi (v0.3)
 
 > **Estado (2026-12-28).** Dirección preferida para Practicar. «Elegir» ya la adopta como hoja de cuaderno (D07); los demás
 > ejercicios se deciden uno por uno. Las tres capturas son de la primera ronda del prototipo: después cambiaron el rojo,
@@ -16,6 +16,11 @@ Es el estilo que Ever eligió («me gusta, se ve limpio»). Lo que hay que conse
 - **Serif para el contenido, Inter para los controles.**
 
 Es una guía, no una plantilla: escuchar, escribir o dialogar piden su propia idea con este mismo carácter. El círculo, las medidas y el mensaje al fallar están aprobados para «Elegir» (D10 a D12); en otro ejercicio son una propuesta.
+
+## Paper & Ink y los niveles
+Paper & Ink es la dirección artística de todo Renshi (D23). El [nivel de expresividad](foundations.md) (D22) dice cuánto se expresa en cada pantalla. Lo que sigue describe sobre todo **Concentración**. En Acompañamiento quedan el papel, la tinta y la serif, con más aire y calidez; en Inmersión manda la escena, y la cuadrícula de respuestas no se le impone.
+
+Las líneas finas ordenan, pero no bastan para decir que algo se toca: hace falta otra señal, como el círculo de «Elegir», y foco y selección visibles.
 
 ## Evidencia y alcance
 Ever compartió tres capturas de una nueva propuesta de Practicar y expresó que le gusta la personalidad, aunque necesita ajustes. La dirección se convierte en referencia visual preferida para diseñar Practicar. No se consideran aprobadas todas las medidas, copy, interacciones ni el código. No es una plantilla universal.

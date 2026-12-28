@@ -3510,3 +3510,12 @@ Capturas: `bitacora-capturas/2026-12-28/reconoce-*.png` (antes: `2026-12-27/cort
 - **Probado.** Los catálogos, en claro y oscuro, sin errores de consola, con sus colores iguales a los de `globals.css`; enlaces de la documentación, sin rotos. No cambia `src/`, así que no se corrieron `tsc` ni las pruebas de la app.
 - **Sin probar:** el prototipo de «Elegir» en un celular real. **Falta GO** para programarlo.
 - Capturas: `bitacora-capturas/2026-12-28/design-system-catalogo-{claro,oscuro}.png`, `elegir-prototipo-movil-oscuro.png` y `elegir-prototipo-escritorio-claro.png` (nuevos, sin «antes»).
+
+## 2026-12-28 — Design System v0.3: tres niveles de expresividad (rama `auditoria-diseno`)
+
+- **Decisión de Ever.** Concentración, Acompañamiento e Inmersión son obligatorios: toda propuesta de interfaz dice cuál usa y por qué, dentro de un solo sistema (D22). Paper & Ink queda como dirección artística (D23).
+- **Lo que no autoriza.** Composiciones, medidas, variantes e implementaciones siguen pendientes (D24 a D27). No hay migración ni rediseño automático.
+- **Se consulta antes de opinar.** Una sesión nueva opinó sobre «Completar» sin cargar la skill. Se reforzaron `CLAUDE.md`, `AGENTS.md` y la descripción de `renshi-ui`.
+- **Probado.** Cuatro sesiones nuevas con preguntas de diseño cargaron la skill antes de responder; una quinta, sin nada visual, no la cargó. Las dos hechas con la v0.3 declararon su nivel: Acompañamiento para el cierre de una práctica e Inmersión para «La última puerta». Catálogos a 390 y 1280 sin desborde. No cambia `src/`: no se corrieron las pruebas de la app.
+- **Ojo.** Las sesiones que trabajan desde `master` no lo ven hasta que esta rama se una.
+- Capturas: `bitacora-capturas/2026-12-28/design-system-niveles-{390,1280}.png` (sección nueva, sin «antes»).
