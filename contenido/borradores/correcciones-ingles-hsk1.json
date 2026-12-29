@@ -1,0 +1,1625 @@
+{
+  "nota": "Significados en inglés de HSK 1 (2026-12-29): el mismo criterio que el español, primero el uso principal. El inglés vive solo en la base (senses.meaning_en). Se aplica con scripts/corregir-hsk2-3.mjs --archivo correcciones-ingles-hsk1.json --db.",
+  "categorias": [],
+  "significados": [],
+  "traducciones": [],
+  "frases": [],
+  "ingles": [
+    {
+      "id": "E1",
+      "nivel": 1,
+      "orden": 1,
+      "hanzi": "爱",
+      "antes": "to love; to be fond of; to like; affection; to be inclined (to do sth)",
+      "despues": "to love; to be fond of"
+    },
+    {
+      "id": "E2",
+      "nivel": 1,
+      "orden": 2,
+      "hanzi": "八",
+      "antes": "eight; 8",
+      "despues": "eight"
+    },
+    {
+      "id": "E3",
+      "nivel": 1,
+      "orden": 3,
+      "hanzi": "爸爸",
+      "antes": "(coll.) father; dad",
+      "despues": "dad; father"
+    },
+    {
+      "id": "E4",
+      "nivel": 1,
+      "orden": 4,
+      "hanzi": "吧",
+      "antes": "(modal particle indicating suggestion or surmise); ...right?; ...OK?",
+      "despues": "particle for a suggestion or a guess"
+    },
+    {
+      "id": "E5",
+      "nivel": 1,
+      "orden": 6,
+      "hanzi": "百",
+      "antes": "hundred; numerous; all kinds of",
+      "despues": "hundred"
+    },
+    {
+      "id": "E6",
+      "nivel": 1,
+      "orden": 8,
+      "hanzi": "包子",
+      "antes": "bao (steamed stuffed bun)",
+      "despues": "baozi; steamed stuffed bun"
+    },
+    {
+      "id": "E7",
+      "nivel": 1,
+      "orden": 10,
+      "hanzi": "本",
+      "antes": "classifier for books, periodicals, files etc; root; stem",
+      "despues": "classifier for books and notebooks"
+    },
+    {
+      "id": "E8",
+      "nivel": 1,
+      "orden": 11,
+      "hanzi": "边",
+      "antes": "side; edge; margin",
+      "despues": "side; at the same time (as in 边…边…)"
+    },
+    {
+      "id": "E9",
+      "nivel": 1,
+      "orden": 12,
+      "hanzi": "病",
+      "antes": "illness; disease; to fall ill",
+      "despues": "illness; to get sick"
+    },
+    {
+      "id": "E10",
+      "nivel": 1,
+      "orden": 13,
+      "hanzi": "不",
+      "antes": "no; not so; (bound form) not; un-",
+      "despues": "no; not"
+    },
+    {
+      "id": "E11",
+      "nivel": 1,
+      "orden": 14,
+      "hanzi": "不客气",
+      "antes": "you're welcome; don't mention it; impolite",
+      "despues": "you're welcome; don't mention it"
+    },
+    {
+      "id": "E12",
+      "nivel": 1,
+      "orden": 15,
+      "hanzi": "不要",
+      "antes": "don't!; must not",
+      "despues": "don't (telling someone not to do something)"
+    },
+    {
+      "id": "E13",
+      "nivel": 1,
+      "orden": 16,
+      "hanzi": "菜",
+      "antes": "dish (type of food); vegetable; cuisine",
+      "despues": "dish (of food); vegetable"
+    },
+    {
+      "id": "E14",
+      "nivel": 1,
+      "orden": 17,
+      "hanzi": "茶",
+      "antes": "tea; tea plant",
+      "despues": "tea"
+    },
+    {
+      "id": "E15",
+      "nivel": 1,
+      "orden": 18,
+      "hanzi": "唱",
+      "antes": "to sing; to call loudly; to chant",
+      "despues": "to sing"
+    },
+    {
+      "id": "E16",
+      "nivel": 1,
+      "orden": 19,
+      "hanzi": "超市",
+      "antes": "supermarket (abbr. for 超级市场)",
+      "despues": "supermarket"
+    },
+    {
+      "id": "E17",
+      "nivel": 1,
+      "orden": 20,
+      "hanzi": "车",
+      "antes": "car; vehicle; machine",
+      "despues": "car; vehicle"
+    },
+    {
+      "id": "E18",
+      "nivel": 1,
+      "orden": 21,
+      "hanzi": "吃",
+      "antes": "to eat; to consume; to eat at (a cafeteria etc); to eradicate; to destroy",
+      "despues": "to eat"
+    },
+    {
+      "id": "E19",
+      "nivel": 1,
+      "orden": 22,
+      "hanzi": "出租车",
+      "antes": "taxi; (Tw) rental car",
+      "despues": "taxi"
+    },
+    {
+      "id": "E20",
+      "nivel": 1,
+      "orden": 23,
+      "hanzi": "穿",
+      "antes": "to wear; to put on; to dress",
+      "despues": "to put on; to wear"
+    },
+    {
+      "id": "E21",
+      "nivel": 1,
+      "orden": 24,
+      "hanzi": "打电话",
+      "antes": "to make a telephone call",
+      "despues": "to make a phone call"
+    },
+    {
+      "id": "E22",
+      "nivel": 1,
+      "orden": 25,
+      "hanzi": "大",
+      "antes": "big; large; great; older (than another person); eldest (as in 姐)",
+      "despues": "big; older"
+    },
+    {
+      "id": "E23",
+      "nivel": 1,
+      "orden": 26,
+      "hanzi": "大家",
+      "antes": "everyone; influential family; great expert",
+      "despues": "everyone"
+    },
+    {
+      "id": "E24",
+      "nivel": 1,
+      "orden": 29,
+      "hanzi": "到",
+      "antes": "to reach; to arrive; to leave for; to go to; to (a place); until (a time); up to (a point)",
+      "despues": "to arrive; until; to (a place)"
+    },
+    {
+      "id": "E25",
+      "nivel": 1,
+      "orden": 30,
+      "hanzi": "的",
+      "antes": "of; ~'s (possessive particle); (used after an attribute)",
+      "despues": "particle for possession or description"
+    },
+    {
+      "id": "E26",
+      "nivel": 1,
+      "orden": 31,
+      "hanzi": "第",
+      "antes": "(prefix indicating ordinal number, as in 六 \"sixth\")",
+      "despues": "prefix for ordinal numbers (as in 第六, sixth)"
+    },
+    {
+      "id": "E27",
+      "nivel": 1,
+      "orden": 33,
+      "hanzi": "点",
+      "antes": "classifier for items; point; dot",
+      "despues": "o'clock (as in 两点); a little"
+    },
+    {
+      "id": "E28",
+      "nivel": 1,
+      "orden": 34,
+      "hanzi": "店",
+      "antes": "inn; old-style hotel; (bound form) shop; store",
+      "despues": "shop; store (as in 书店 and 饭店)"
+    },
+    {
+      "id": "E29",
+      "nivel": 1,
+      "orden": 40,
+      "hanzi": "东西",
+      "antes": "thing; stuff",
+      "despues": "thing"
+    },
+    {
+      "id": "E30",
+      "nivel": 1,
+      "orden": 41,
+      "hanzi": "都",
+      "antes": "all; both; entirely; (used for emphasis) even; already",
+      "despues": "all; both"
+    },
+    {
+      "id": "E31",
+      "nivel": 1,
+      "orden": 42,
+      "hanzi": "读",
+      "antes": "to read out; to read aloud; to read; to attend (school); to study (a subject in school)",
+      "despues": "to read; to read aloud"
+    },
+    {
+      "id": "E32",
+      "nivel": 1,
+      "orden": 43,
+      "hanzi": "读书",
+      "antes": "to read a book; to study; to attend school",
+      "despues": "to read (a book); to study"
+    },
+    {
+      "id": "E33",
+      "nivel": 1,
+      "orden": 44,
+      "hanzi": "对",
+      "antes": "right; correct; towards; at; for; concerning; regarding",
+      "despues": "right; correct; to; towards"
+    },
+    {
+      "id": "E34",
+      "nivel": 1,
+      "orden": 45,
+      "hanzi": "对不起",
+      "antes": "I'm sorry; excuse me; I beg your pardon; to let (sb) down; to disappoint",
+      "despues": "sorry; excuse me"
+    },
+    {
+      "id": "E35",
+      "nivel": 1,
+      "orden": 46,
+      "hanzi": "多",
+      "antes": "many; much; too many; in excess; (after a numeral) ... odd",
+      "despues": "many; much; more; how (as in 多大)"
+    },
+    {
+      "id": "E36",
+      "nivel": 1,
+      "orden": 47,
+      "hanzi": "多少",
+      "antes": "how much?; how many?; (phone number, student ID etc) what number?",
+      "despues": "how many; how much"
+    },
+    {
+      "id": "E37",
+      "nivel": 1,
+      "orden": 49,
+      "hanzi": "二",
+      "antes": "two; 2; (Beijing dialect) stupid",
+      "despues": "two"
+    },
+    {
+      "id": "E38",
+      "nivel": 1,
+      "orden": 50,
+      "hanzi": "饭",
+      "antes": "cooked rice; meal; (loanword) fan",
+      "despues": "meal; cooked rice"
+    },
+    {
+      "id": "E39",
+      "nivel": 1,
+      "orden": 53,
+      "hanzi": "非常",
+      "antes": "very; really; unusual; extraordinary",
+      "despues": "very; extremely"
+    },
+    {
+      "id": "E40",
+      "nivel": 1,
+      "orden": 55,
+      "hanzi": "分",
+      "antes": "to divide; to separate; to distribute; to allocate; to distinguish (good and bad)",
+      "despues": "minute; cent; to divide"
+    },
+    {
+      "id": "E41",
+      "nivel": 1,
+      "orden": 57,
+      "hanzi": "高兴",
+      "antes": "happy; glad; willing (to do sth)",
+      "despues": "happy; glad"
+    },
+    {
+      "id": "E42",
+      "nivel": 1,
+      "orden": 58,
+      "hanzi": "歌",
+      "antes": "song; to sing",
+      "despues": "song"
+    },
+    {
+      "id": "E43",
+      "nivel": 1,
+      "orden": 60,
+      "hanzi": "个",
+      "antes": "(classifier used before a noun that has no specific classifier); (bound form) individual",
+      "despues": "general classifier"
+    },
+    {
+      "id": "E44",
+      "nivel": 1,
+      "orden": 61,
+      "hanzi": "给",
+      "antes": "to; for; for the benefit of",
+      "despues": "to give; for; to"
+    },
+    {
+      "id": "E45",
+      "nivel": 1,
+      "orden": 62,
+      "hanzi": "公司",
+      "antes": "company; firm; corporation",
+      "despues": "company; firm"
+    },
+    {
+      "id": "E46",
+      "nivel": 1,
+      "orden": 63,
+      "hanzi": "工作",
+      "antes": "to work; (of a machine) to operate; job",
+      "despues": "job; work; to work"
+    },
+    {
+      "id": "E47",
+      "nivel": 1,
+      "orden": 65,
+      "hanzi": "贵",
+      "antes": "expensive; noble; precious",
+      "despues": "expensive"
+    },
+    {
+      "id": "E48",
+      "nivel": 1,
+      "orden": 66,
+      "hanzi": "国",
+      "antes": "country; nation; state; (bound form) national",
+      "despues": "country"
+    },
+    {
+      "id": "E49",
+      "nivel": 1,
+      "orden": 67,
+      "hanzi": "还",
+      "antes": "still; still in progress; still more",
+      "despues": "still; also"
+    },
+    {
+      "id": "E50",
+      "nivel": 1,
+      "orden": 70,
+      "hanzi": "汉字",
+      "antes": "Chinese character; Japanese: kanji; Korean: hanja",
+      "despues": "Chinese character"
+    },
+    {
+      "id": "E51",
+      "nivel": 1,
+      "orden": 71,
+      "hanzi": "好",
+      "antes": "good; appropriate; proper; all right!",
+      "despues": "good; well"
+    },
+    {
+      "id": "E52",
+      "nivel": 1,
+      "orden": 73,
+      "hanzi": "好看",
+      "antes": "good-looking; nice-looking; good (of a movie, book, TV show etc)",
+      "despues": "good-looking; good (of a book or movie)"
+    },
+    {
+      "id": "E53",
+      "nivel": 1,
+      "orden": 75,
+      "hanzi": "好玩儿",
+      "antes": "erhua variant of 好玩; amusing; fun",
+      "despues": "fun"
+    },
+    {
+      "id": "E54",
+      "nivel": 1,
+      "orden": 76,
+      "hanzi": "号",
+      "antes": "ordinal number; day of a month; mark",
+      "despues": "date; number; size"
+    },
+    {
+      "id": "E55",
+      "nivel": 1,
+      "orden": 78,
+      "hanzi": "和",
+      "antes": "(joining two nouns) and; together with; with (Taiwan pr. [hàn]); (math.) sum",
+      "despues": "and; with"
+    },
+    {
+      "id": "E56",
+      "nivel": 1,
+      "orden": 79,
+      "hanzi": "很",
+      "antes": "(adverb of degree); quite; very",
+      "despues": "very"
+    },
+    {
+      "id": "E57",
+      "nivel": 1,
+      "orden": 80,
+      "hanzi": "后",
+      "antes": "back; behind; rear",
+      "despues": "after; behind"
+    },
+    {
+      "id": "E58",
+      "nivel": 1,
+      "orden": 81,
+      "hanzi": "回",
+      "antes": "to circle; to go back; to turn around",
+      "despues": "to go back; to return"
+    },
+    {
+      "id": "E59",
+      "nivel": 1,
+      "orden": 82,
+      "hanzi": "会",
+      "antes": "can; to have the skill; to know how to; to be likely to; to be sure to; to meet",
+      "despues": "can; to know how to; will (likely)"
+    },
+    {
+      "id": "E60",
+      "nivel": 1,
+      "orden": 84,
+      "hanzi": "鸡蛋",
+      "antes": "(chicken) egg; hen's egg",
+      "despues": "egg"
+    },
+    {
+      "id": "E61",
+      "nivel": 1,
+      "orden": 85,
+      "hanzi": "几",
+      "antes": "how much; how many; several",
+      "despues": "how many; a few"
+    },
+    {
+      "id": "E62",
+      "nivel": 1,
+      "orden": 87,
+      "hanzi": "家人",
+      "antes": "family member; (old) servant",
+      "despues": "family member"
+    },
+    {
+      "id": "E63",
+      "nivel": 1,
+      "orden": 88,
+      "hanzi": "见",
+      "antes": "to see; to meet; to appear (to be sth)",
+      "despues": "to see; to meet"
+    },
+    {
+      "id": "E64",
+      "nivel": 1,
+      "orden": 89,
+      "hanzi": "件",
+      "antes": "classifier for events, things, clothes etc; item; component",
+      "despues": "classifier for clothes and matters"
+    },
+    {
+      "id": "E65",
+      "nivel": 1,
+      "orden": 90,
+      "hanzi": "饺子",
+      "antes": "dumpling; pot-sticker",
+      "despues": "jiaozi; dumpling"
+    },
+    {
+      "id": "E66",
+      "nivel": 1,
+      "orden": 91,
+      "hanzi": "叫",
+      "antes": "to shout; to call; to order",
+      "despues": "to be called; to call; to shout"
+    },
+    {
+      "id": "E67",
+      "nivel": 1,
+      "orden": 94,
+      "hanzi": "今天",
+      "antes": "today; at the present; now",
+      "despues": "today"
+    },
+    {
+      "id": "E68",
+      "nivel": 1,
+      "orden": 95,
+      "hanzi": "九",
+      "antes": "nine; 9",
+      "despues": "nine"
+    },
+    {
+      "id": "E69",
+      "nivel": 1,
+      "orden": 97,
+      "hanzi": "开",
+      "antes": "to open (transitive or intransitive); (of ships, vehicles, troops etc) to start",
+      "despues": "to open; to turn on; to drive"
+    },
+    {
+      "id": "E70",
+      "nivel": 1,
+      "orden": 99,
+      "hanzi": "看",
+      "antes": "to see; to look at; to read; to watch",
+      "despues": "to look at; to watch; to read"
+    },
+    {
+      "id": "E71",
+      "nivel": 1,
+      "orden": 100,
+      "hanzi": "看病",
+      "antes": "to visit a doctor; to see a patient",
+      "despues": "to see a doctor; to see a patient"
+    },
+    {
+      "id": "E72",
+      "nivel": 1,
+      "orden": 101,
+      "hanzi": "看见",
+      "antes": "to see; to catch sight of",
+      "despues": "to see"
+    },
+    {
+      "id": "E73",
+      "nivel": 1,
+      "orden": 102,
+      "hanzi": "可以",
+      "antes": "can; may; possible",
+      "despues": "can; may"
+    },
+    {
+      "id": "E74",
+      "nivel": 1,
+      "orden": 103,
+      "hanzi": "课",
+      "antes": "subject; course; class",
+      "despues": "class; lesson"
+    },
+    {
+      "id": "E75",
+      "nivel": 1,
+      "orden": 104,
+      "hanzi": "口",
+      "antes": "mouth; classifier for things with mouths (people, domestic animals, cannons, wells etc)",
+      "despues": "mouth; classifier for family members"
+    },
+    {
+      "id": "E76",
+      "nivel": 1,
+      "orden": 105,
+      "hanzi": "块",
+      "antes": "classifier for pieces of cloth, cake, soap etc",
+      "despues": "yuan (in speech); piece"
+    },
+    {
+      "id": "E77",
+      "nivel": 1,
+      "orden": 106,
+      "hanzi": "来",
+      "antes": "to come; (used as a substitute for a more specific verb)",
+      "despues": "to come"
+    },
+    {
+      "id": "E78",
+      "nivel": 1,
+      "orden": 108,
+      "hanzi": "了",
+      "antes": "(completed action marker); (modal particle indicating change of state, situation now)",
+      "despues": "particle for a change or a completed action"
+    },
+    {
+      "id": "E79",
+      "nivel": 1,
+      "orden": 110,
+      "hanzi": "里",
+      "antes": "lining; interior; inside",
+      "despues": "inside; in"
+    },
+    {
+      "id": "E80",
+      "nivel": 1,
+      "orden": 111,
+      "hanzi": "两",
+      "antes": "two; both; some",
+      "despues": "two (before a classifier)"
+    },
+    {
+      "id": "E81",
+      "nivel": 1,
+      "orden": 112,
+      "hanzi": "零",
+      "antes": "zero; nought; zero sign",
+      "despues": "zero"
+    },
+    {
+      "id": "E82",
+      "nivel": 1,
+      "orden": 113,
+      "hanzi": "六",
+      "antes": "six; 6",
+      "despues": "six"
+    },
+    {
+      "id": "E83",
+      "nivel": 1,
+      "orden": 114,
+      "hanzi": "妈妈",
+      "antes": "mama; mommy; mother",
+      "despues": "mom; mother"
+    },
+    {
+      "id": "E84",
+      "nivel": 1,
+      "orden": 115,
+      "hanzi": "吗",
+      "antes": "(question particle for \"yes-no\" questions)",
+      "despues": "particle for yes-or-no questions"
+    },
+    {
+      "id": "E85",
+      "nivel": 1,
+      "orden": 117,
+      "hanzi": "卖",
+      "antes": "to sell; to betray; to spare no effort",
+      "despues": "to sell"
+    },
+    {
+      "id": "E86",
+      "nivel": 1,
+      "orden": 118,
+      "hanzi": "忙",
+      "antes": "busy; hurriedly; to hurry",
+      "despues": "busy"
+    },
+    {
+      "id": "E87",
+      "nivel": 1,
+      "orden": 119,
+      "hanzi": "猫",
+      "antes": "cat; (dialect) to hide oneself; (coll.) modem",
+      "despues": "cat"
+    },
+    {
+      "id": "E88",
+      "nivel": 1,
+      "orden": 121,
+      "hanzi": "没事",
+      "antes": null,
+      "despues": "it's nothing; it doesn't matter; to be fine"
+    },
+    {
+      "id": "E89",
+      "nivel": 1,
+      "orden": 122,
+      "hanzi": "没有",
+      "antes": "haven't; hasn't; doesn't exist",
+      "despues": "not to have; there isn't; didn't"
+    },
+    {
+      "id": "E90",
+      "nivel": 1,
+      "orden": 123,
+      "hanzi": "妹妹",
+      "antes": "younger sister; young woman",
+      "despues": "younger sister"
+    },
+    {
+      "id": "E91",
+      "nivel": 1,
+      "orden": 124,
+      "hanzi": "们",
+      "antes": "plural marker for pronouns, and nouns referring to individuals",
+      "despues": "plural suffix for people"
+    },
+    {
+      "id": "E92",
+      "nivel": 1,
+      "orden": 125,
+      "hanzi": "米饭",
+      "antes": "(cooked) rice",
+      "despues": "cooked rice"
+    },
+    {
+      "id": "E93",
+      "nivel": 1,
+      "orden": 127,
+      "hanzi": "面条儿",
+      "antes": "erhua variant of 面条; noodles",
+      "despues": "noodles"
+    },
+    {
+      "id": "E94",
+      "nivel": 1,
+      "orden": 131,
+      "hanzi": "哪",
+      "antes": "how; which",
+      "despues": "which"
+    },
+    {
+      "id": "E95",
+      "nivel": 1,
+      "orden": 132,
+      "hanzi": "哪个",
+      "antes": null,
+      "despues": "which one"
+    },
+    {
+      "id": "E96",
+      "nivel": 1,
+      "orden": 133,
+      "hanzi": "哪里",
+      "antes": "where?; somewhere; anywhere",
+      "despues": "where"
+    },
+    {
+      "id": "E97",
+      "nivel": 1,
+      "orden": 134,
+      "hanzi": "哪儿",
+      "antes": "where?; wherever; anywhere; somewhere; (used in rhetorical questions) how can ...?",
+      "despues": "where"
+    },
+    {
+      "id": "E98",
+      "nivel": 1,
+      "orden": 135,
+      "hanzi": "哪些",
+      "antes": "which ones?; who?; what?",
+      "despues": "which ones"
+    },
+    {
+      "id": "E99",
+      "nivel": 1,
+      "orden": 136,
+      "hanzi": "那",
+      "antes": "(specifier) that; the; those (colloquial pr. [nèi])",
+      "despues": "that; then; in that case"
+    },
+    {
+      "id": "E100",
+      "nivel": 1,
+      "orden": 137,
+      "hanzi": "那边",
+      "antes": "over there; yonder",
+      "despues": "over there"
+    },
+    {
+      "id": "E101",
+      "nivel": 1,
+      "orden": 138,
+      "hanzi": "那个",
+      "antes": null,
+      "despues": "that; that one"
+    },
+    {
+      "id": "E102",
+      "nivel": 1,
+      "orden": 142,
+      "hanzi": "男",
+      "antes": "male; Baron, lowest of five orders of nobility 位",
+      "despues": "male; man"
+    },
+    {
+      "id": "E103",
+      "nivel": 1,
+      "orden": 144,
+      "hanzi": "呢",
+      "antes": "particle indicating that a previously asked question is to be applied to the preceding…",
+      "despues": "particle for “and you?” questions or an ongoing situation"
+    },
+    {
+      "id": "E104",
+      "nivel": 1,
+      "orden": 145,
+      "hanzi": "能",
+      "antes": "can; to be able to; might possibly",
+      "despues": "can; to be able to"
+    },
+    {
+      "id": "E105",
+      "nivel": 1,
+      "orden": 147,
+      "hanzi": "你好",
+      "antes": null,
+      "despues": "hello"
+    },
+    {
+      "id": "E106",
+      "nivel": 1,
+      "orden": 149,
+      "hanzi": "年",
+      "antes": "grain; harvest (old)",
+      "despues": "year"
+    },
+    {
+      "id": "E107",
+      "nivel": 1,
+      "orden": 151,
+      "hanzi": "牛奶",
+      "antes": "cow's milk",
+      "despues": "milk"
+    },
+    {
+      "id": "E108",
+      "nivel": 1,
+      "orden": 152,
+      "hanzi": "女",
+      "antes": "female; woman; daughter",
+      "despues": "female; woman"
+    },
+    {
+      "id": "E109",
+      "nivel": 1,
+      "orden": 155,
+      "hanzi": "女士",
+      "antes": "lady; madam; Miss",
+      "despues": "lady; Ms."
+    },
+    {
+      "id": "E110",
+      "nivel": 1,
+      "orden": 157,
+      "hanzi": "便宜",
+      "antes": "cheap; inexpensive; small advantages",
+      "despues": "cheap"
+    },
+    {
+      "id": "E111",
+      "nivel": 1,
+      "orden": 160,
+      "hanzi": "七",
+      "antes": "seven; 7",
+      "despues": "seven"
+    },
+    {
+      "id": "E112",
+      "nivel": 1,
+      "orden": 163,
+      "hanzi": "前",
+      "antes": "front; forward; ahead",
+      "despues": "in front; before; ago"
+    },
+    {
+      "id": "E113",
+      "nivel": 1,
+      "orden": 164,
+      "hanzi": "钱",
+      "antes": "coin; money; unit of weight, one tenth of a tael 两",
+      "despues": "money"
+    },
+    {
+      "id": "E114",
+      "nivel": 1,
+      "orden": 165,
+      "hanzi": "请",
+      "antes": "to ask; to invite; please (do sth)",
+      "despues": "please; to invite; to ask"
+    },
+    {
+      "id": "E115",
+      "nivel": 1,
+      "orden": 167,
+      "hanzi": "去",
+      "antes": "to go; to go to (a place); (of a time etc) last",
+      "despues": "to go"
+    },
+    {
+      "id": "E116",
+      "nivel": 1,
+      "orden": 169,
+      "hanzi": "热",
+      "antes": "to warm up; to heat up; hot (of weather)",
+      "despues": "hot"
+    },
+    {
+      "id": "E117",
+      "nivel": 1,
+      "orden": 171,
+      "hanzi": "认识",
+      "antes": "to know (someone); to meet",
+      "despues": "to know (a person)"
+    },
+    {
+      "id": "E118",
+      "nivel": 1,
+      "orden": 172,
+      "hanzi": "日",
+      "antes": "sun; day; date, day of the month",
+      "despues": "day (in a date); sun"
+    },
+    {
+      "id": "E119",
+      "nivel": 1,
+      "orden": 173,
+      "hanzi": "三",
+      "antes": "three; 3",
+      "despues": "three"
+    },
+    {
+      "id": "E120",
+      "nivel": 1,
+      "orden": 175,
+      "hanzi": "上",
+      "antes": "(bound form) up; upper; above; previous; first (of multiple parts); to climb",
+      "despues": "up; on; to go up"
+    },
+    {
+      "id": "E121",
+      "nivel": 1,
+      "orden": 176,
+      "hanzi": "上班",
+      "antes": "to go to work; to be on duty; to start work",
+      "despues": "to go to work; to be at work"
+    },
+    {
+      "id": "E122",
+      "nivel": 1,
+      "orden": 177,
+      "hanzi": "上课",
+      "antes": "to go to class; to attend class; to go to teach a class",
+      "despues": "to have class; to go to class; to teach a class"
+    },
+    {
+      "id": "E123",
+      "nivel": 1,
+      "orden": 178,
+      "hanzi": "上午",
+      "antes": "morning",
+      "despues": "morning (before noon)"
+    },
+    {
+      "id": "E124",
+      "nivel": 1,
+      "orden": 179,
+      "hanzi": "上学",
+      "antes": "to go to school; to attend school",
+      "despues": "to go to school"
+    },
+    {
+      "id": "E125",
+      "nivel": 1,
+      "orden": 180,
+      "hanzi": "少",
+      "antes": "few; less; to lack",
+      "despues": "few; little"
+    },
+    {
+      "id": "E126",
+      "nivel": 1,
+      "orden": 181,
+      "hanzi": "谁",
+      "antes": null,
+      "despues": "who"
+    },
+    {
+      "id": "E127",
+      "nivel": 1,
+      "orden": 182,
+      "hanzi": "什么",
+      "antes": "what?; something; anything",
+      "despues": "what"
+    },
+    {
+      "id": "E128",
+      "nivel": 1,
+      "orden": 183,
+      "hanzi": "生病",
+      "antes": "to fall ill",
+      "despues": "to get sick; to be sick"
+    },
+    {
+      "id": "E129",
+      "nivel": 1,
+      "orden": 184,
+      "hanzi": "十",
+      "antes": "ten; 10",
+      "despues": "ten"
+    },
+    {
+      "id": "E130",
+      "nivel": 1,
+      "orden": 185,
+      "hanzi": "时候",
+      "antes": "time; length of time; moment",
+      "despues": "moment; when"
+    },
+    {
+      "id": "E131",
+      "nivel": 1,
+      "orden": 187,
+      "hanzi": "事",
+      "antes": "matter; thing; item",
+      "despues": "matter; thing"
+    },
+    {
+      "id": "E132",
+      "nivel": 1,
+      "orden": 188,
+      "hanzi": "是",
+      "antes": "to be (followed by substantives only); correct; right; true",
+      "despues": "to be; yes"
+    },
+    {
+      "id": "E133",
+      "nivel": 1,
+      "orden": 190,
+      "hanzi": "书",
+      "antes": "book; letter; document",
+      "despues": "book"
+    },
+    {
+      "id": "E134",
+      "nivel": 1,
+      "orden": 192,
+      "hanzi": "水",
+      "antes": "water; river; liquid",
+      "despues": "water"
+    },
+    {
+      "id": "E135",
+      "nivel": 1,
+      "orden": 194,
+      "hanzi": "睡",
+      "antes": "to sleep; to lie down",
+      "despues": "to sleep"
+    },
+    {
+      "id": "E136",
+      "nivel": 1,
+      "orden": 195,
+      "hanzi": "睡觉",
+      "antes": "to go to bed; to sleep",
+      "despues": "to sleep; to go to bed"
+    },
+    {
+      "id": "E137",
+      "nivel": 1,
+      "orden": 196,
+      "hanzi": "说",
+      "antes": "to speak; to talk; to say; to explain; to comment; to scold; to tell off",
+      "despues": "to say; to speak"
+    },
+    {
+      "id": "E138",
+      "nivel": 1,
+      "orden": 198,
+      "hanzi": "四",
+      "antes": "four; 4",
+      "despues": "four"
+    },
+    {
+      "id": "E139",
+      "nivel": 1,
+      "orden": 199,
+      "hanzi": "岁",
+      "antes": "classifier for years (of age); year; year (of crop harvests)",
+      "despues": "years old"
+    },
+    {
+      "id": "E140",
+      "nivel": 1,
+      "orden": 200,
+      "hanzi": "他",
+      "antes": "he; him (used for either sex when the sex is unknown or unimportant)",
+      "despues": "he; him"
+    },
+    {
+      "id": "E141",
+      "nivel": 1,
+      "orden": 202,
+      "hanzi": "她",
+      "antes": "she",
+      "despues": "she; her"
+    },
+    {
+      "id": "E142",
+      "nivel": 1,
+      "orden": 203,
+      "hanzi": "他们",
+      "antes": "they",
+      "despues": "they; them"
+    },
+    {
+      "id": "E143",
+      "nivel": 1,
+      "orden": 204,
+      "hanzi": "它们",
+      "antes": "they (for inanimate objects)",
+      "despues": "they; them (animals and things)"
+    },
+    {
+      "id": "E144",
+      "nivel": 1,
+      "orden": 205,
+      "hanzi": "她们",
+      "antes": "they; them (for females)",
+      "despues": "they; them (women)"
+    },
+    {
+      "id": "E145",
+      "nivel": 1,
+      "orden": 206,
+      "hanzi": "太",
+      "antes": "highest; greatest; too (much)",
+      "despues": "too; very"
+    },
+    {
+      "id": "E146",
+      "nivel": 1,
+      "orden": 207,
+      "hanzi": "天",
+      "antes": "day; sky; heaven",
+      "despues": "day; sky"
+    },
+    {
+      "id": "E147",
+      "nivel": 1,
+      "orden": 209,
+      "hanzi": "听",
+      "antes": "to listen to; to hear; to heed; to obey; a can (loanword from English \"tin\")",
+      "despues": "to listen; to hear"
+    },
+    {
+      "id": "E148",
+      "nivel": 1,
+      "orden": 211,
+      "hanzi": "同学",
+      "antes": "to study at the same school; fellow student; classmate",
+      "despues": "classmate"
+    },
+    {
+      "id": "E149",
+      "nivel": 1,
+      "orden": 212,
+      "hanzi": "外",
+      "antes": "outside; in addition; foreign",
+      "despues": "outside"
+    },
+    {
+      "id": "E150",
+      "nivel": 1,
+      "orden": 213,
+      "hanzi": "外边",
+      "antes": "outside; outer surface; abroad",
+      "despues": "outside"
+    },
+    {
+      "id": "E151",
+      "nivel": 1,
+      "orden": 214,
+      "hanzi": "玩",
+      "antes": "to play; to have fun; to trifle with",
+      "despues": "to play; to have fun"
+    },
+    {
+      "id": "E152",
+      "nivel": 1,
+      "orden": 215,
+      "hanzi": "晚",
+      "antes": "evening; night; late",
+      "despues": "late; night"
+    },
+    {
+      "id": "E153",
+      "nivel": 1,
+      "orden": 216,
+      "hanzi": "晚饭",
+      "antes": "evening meal; dinner; supper",
+      "despues": "dinner"
+    },
+    {
+      "id": "E154",
+      "nivel": 1,
+      "orden": 217,
+      "hanzi": "晚上",
+      "antes": "evening; night; in the evening",
+      "despues": "evening; night"
+    },
+    {
+      "id": "E155",
+      "nivel": 1,
+      "orden": 218,
+      "hanzi": "喂",
+      "antes": "hey; to feed (an animal, baby, invalid etc)",
+      "despues": "hello (on the phone); hey"
+    },
+    {
+      "id": "E156",
+      "nivel": 1,
+      "orden": 221,
+      "hanzi": "我",
+      "antes": "I; me; my",
+      "despues": "I; me"
+    },
+    {
+      "id": "E157",
+      "nivel": 1,
+      "orden": 222,
+      "hanzi": "我们",
+      "antes": "we; us; ourselves",
+      "despues": "we; us"
+    },
+    {
+      "id": "E158",
+      "nivel": 1,
+      "orden": 223,
+      "hanzi": "五",
+      "antes": "five; 5",
+      "despues": "five"
+    },
+    {
+      "id": "E159",
+      "nivel": 1,
+      "orden": 226,
+      "hanzi": "下",
+      "antes": "down; downwards; below",
+      "despues": "down; to go down; next"
+    },
+    {
+      "id": "E160",
+      "nivel": 1,
+      "orden": 229,
+      "hanzi": "下课",
+      "antes": "to finish class; to get out of class; (fig.) (esp. of a sports coach) to be dismissed",
+      "despues": "to finish class; to get out of class"
+    },
+    {
+      "id": "E161",
+      "nivel": 1,
+      "orden": 230,
+      "hanzi": "下午",
+      "antes": "afternoon; p.m.",
+      "despues": "afternoon"
+    },
+    {
+      "id": "E162",
+      "nivel": 1,
+      "orden": 231,
+      "hanzi": "先生",
+      "antes": "teacher; gentleman; sir; mister (Mr.); husband",
+      "despues": "Mr.; sir; husband"
+    },
+    {
+      "id": "E163",
+      "nivel": 1,
+      "orden": 232,
+      "hanzi": "现在",
+      "antes": "now; at present; at the moment",
+      "despues": "now"
+    },
+    {
+      "id": "E164",
+      "nivel": 1,
+      "orden": 233,
+      "hanzi": "想",
+      "antes": "to think (about); to think of; to devise; to think (that); to believe (that)",
+      "despues": "to want; to think; to miss"
+    },
+    {
+      "id": "E165",
+      "nivel": 1,
+      "orden": 234,
+      "hanzi": "小",
+      "antes": "small; tiny; few",
+      "despues": "small; young"
+    },
+    {
+      "id": "E166",
+      "nivel": 1,
+      "orden": 235,
+      "hanzi": "小朋友",
+      "antes": "child",
+      "despues": "child (friendly); kid"
+    },
+    {
+      "id": "E167",
+      "nivel": 1,
+      "orden": 238,
+      "hanzi": "小学生",
+      "antes": "primary school student; schoolchild; (fig.) beginner",
+      "despues": "primary school student"
+    },
+    {
+      "id": "E168",
+      "nivel": 1,
+      "orden": 239,
+      "hanzi": "些",
+      "antes": "classifier indicating a small amount or small number greater than 1: some, a few, several",
+      "despues": "some; a few"
+    },
+    {
+      "id": "E169",
+      "nivel": 1,
+      "orden": 241,
+      "hanzi": "谢谢",
+      "antes": "to thank; thanks; thank you",
+      "despues": "thank you; thanks"
+    },
+    {
+      "id": "E170",
+      "nivel": 1,
+      "orden": 242,
+      "hanzi": "新",
+      "antes": "new; newly; meso- (chemistry)",
+      "despues": "new"
+    },
+    {
+      "id": "E171",
+      "nivel": 1,
+      "orden": 243,
+      "hanzi": "星期",
+      "antes": "week; day of the week; Sunday",
+      "despues": "week"
+    },
+    {
+      "id": "E172",
+      "nivel": 1,
+      "orden": 246,
+      "hanzi": "休息",
+      "antes": "rest; to rest",
+      "despues": "to rest"
+    },
+    {
+      "id": "E173",
+      "nivel": 1,
+      "orden": 247,
+      "hanzi": "学",
+      "antes": "to learn; to study; to imitate",
+      "despues": "to learn; to study"
+    },
+    {
+      "id": "E174",
+      "nivel": 1,
+      "orden": 248,
+      "hanzi": "学生",
+      "antes": "student; schoolchild",
+      "despues": "student"
+    },
+    {
+      "id": "E175",
+      "nivel": 1,
+      "orden": 251,
+      "hanzi": "雪",
+      "antes": "snow; (literary) to wipe away (a humiliation etc)",
+      "despues": "snow"
+    },
+    {
+      "id": "E176",
+      "nivel": 1,
+      "orden": 252,
+      "hanzi": "要",
+      "antes": "to want; to need; to ask for; will; shall; about to; need to; should",
+      "despues": "to want; to be going to; to have to"
+    },
+    {
+      "id": "E177",
+      "nivel": 1,
+      "orden": 253,
+      "hanzi": "也",
+      "antes": "(adverb) also; both ... and ... (before predicates only)",
+      "despues": "also; too"
+    },
+    {
+      "id": "E178",
+      "nivel": 1,
+      "orden": 254,
+      "hanzi": "一",
+      "antes": "one; single; a (article)",
+      "despues": "one"
+    },
+    {
+      "id": "E179",
+      "nivel": 1,
+      "orden": 259,
+      "hanzi": "一下",
+      "antes": null,
+      "despues": "a moment; once (brief action)"
+    },
+    {
+      "id": "E180",
+      "nivel": 1,
+      "orden": 261,
+      "hanzi": "一点儿",
+      "antes": "erhua variant of 一点; a bit; a little bit",
+      "despues": "a little; a bit"
+    },
+    {
+      "id": "E181",
+      "nivel": 1,
+      "orden": 263,
+      "hanzi": "有",
+      "antes": "to have; there is; (bound form) having; with; -ful; -ed; -al (as in 意 intentional)",
+      "despues": "to have; there is"
+    },
+    {
+      "id": "E182",
+      "nivel": 1,
+      "orden": 264,
+      "hanzi": "有的",
+      "antes": "(there are) some (who are...); some (exist)",
+      "despues": "some"
+    },
+    {
+      "id": "E183",
+      "nivel": 1,
+      "orden": 266,
+      "hanzi": "有些",
+      "antes": "some; somewhat",
+      "despues": "some; a bit"
+    },
+    {
+      "id": "E184",
+      "nivel": 1,
+      "orden": 268,
+      "hanzi": "元",
+      "antes": "currency unit (esp. Chinese yuan); first; original",
+      "despues": "yuan"
+    },
+    {
+      "id": "E185",
+      "nivel": 1,
+      "orden": 269,
+      "hanzi": "月",
+      "antes": "moon; month; monthly",
+      "despues": "month; moon"
+    },
+    {
+      "id": "E186",
+      "nivel": 1,
+      "orden": 270,
+      "hanzi": "再",
+      "antes": "again; once more; re-; second; another; then (after sth, and not until then)",
+      "despues": "again; more; then"
+    },
+    {
+      "id": "E187",
+      "nivel": 1,
+      "orden": 271,
+      "hanzi": "在",
+      "antes": "to exist; to be alive; (of sb or sth) to be (located) at",
+      "despues": "to be at; to be in"
+    },
+    {
+      "id": "E188",
+      "nivel": 1,
+      "orden": 273,
+      "hanzi": "早",
+      "antes": "early; morning; Good morning!",
+      "despues": "early; good morning"
+    },
+    {
+      "id": "E189",
+      "nivel": 1,
+      "orden": 275,
+      "hanzi": "早上",
+      "antes": "early morning",
+      "despues": "morning (early)"
+    },
+    {
+      "id": "E190",
+      "nivel": 1,
+      "orden": 276,
+      "hanzi": "怎么",
+      "antes": "how?; what?; why?",
+      "despues": "how; why"
+    },
+    {
+      "id": "E191",
+      "nivel": 1,
+      "orden": 277,
+      "hanzi": "怎么样",
+      "antes": "how?; how about?; how was it?",
+      "despues": "how is it; how about"
+    },
+    {
+      "id": "E192",
+      "nivel": 1,
+      "orden": 278,
+      "hanzi": "找",
+      "antes": "to try to find; to look for; to call on sb",
+      "despues": "to look for; to give change"
+    },
+    {
+      "id": "E193",
+      "nivel": 1,
+      "orden": 279,
+      "hanzi": "这",
+      "antes": "(pronoun) this; these; (bound form) this; the (followed by a noun); (bound form) this",
+      "despues": "this"
+    },
+    {
+      "id": "E194",
+      "nivel": 1,
+      "orden": 281,
+      "hanzi": "这个",
+      "antes": null,
+      "despues": "this; this one"
+    },
+    {
+      "id": "E195",
+      "nivel": 1,
+      "orden": 285,
+      "hanzi": "真",
+      "antes": "really; truly; indeed",
+      "despues": "really; real"
+    },
+    {
+      "id": "E196",
+      "nivel": 1,
+      "orden": 286,
+      "hanzi": "正在",
+      "antes": "just at (that time); right in (that place); right in the middle of (doing sth)",
+      "despues": "in the middle of (doing something)"
+    },
+    {
+      "id": "E197",
+      "nivel": 1,
+      "orden": 287,
+      "hanzi": "只",
+      "antes": "classifier for birds and certain animals, one of a pair, some utensils, vessels etc",
+      "despues": "classifier for animals and for one of a pair"
+    },
+    {
+      "id": "E198",
+      "nivel": 1,
+      "orden": 294,
+      "hanzi": "住",
+      "antes": "to live; to dwell; to stay",
+      "despues": "to live (in a place)"
+    },
+    {
+      "id": "E199",
+      "nivel": 1,
+      "orden": 296,
+      "hanzi": "字",
+      "antes": "letter; symbol; character",
+      "despues": "character; written word"
+    },
+    {
+      "id": "E200",
+      "nivel": 1,
+      "orden": 298,
+      "hanzi": "坐",
+      "antes": "to sit; to take a seat; to take (a bus, airplane etc)",
+      "despues": "to sit; to go by (a vehicle)"
+    },
+    {
+      "id": "E201",
+      "nivel": 1,
+      "orden": 299,
+      "hanzi": "做",
+      "antes": "to make; to produce; to write; to compose; to do; to engage in; to hold (a party etc)",
+      "despues": "to do; to make"
+    },
+    {
+      "id": "E202",
+      "nivel": 1,
+      "orden": 300,
+      "hanzi": "做饭",
+      "antes": "to prepare a meal; to cook",
+      "despues": "to cook"
+    }
+  ]
+}
