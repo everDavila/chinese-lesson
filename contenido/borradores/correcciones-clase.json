@@ -1,0 +1,201 @@
+{
+  "nota": "La clase de palabra de la ficha, igual a la del significado que se muestra primero (2026-12-29). El temario admite varias clases en estas palabras y se había tomado siempre la primera. La clase nueva también figura en el temario.",
+  "categorias": [
+    {
+      "id": "K1",
+      "orden": 302,
+      "nivel": 2,
+      "hanzi": "爱好",
+      "antes": "verb",
+      "despues": "noun"
+    },
+    {
+      "id": "K2",
+      "orden": 309,
+      "nivel": 2,
+      "hanzi": "比",
+      "antes": "verb",
+      "despues": "preposition"
+    },
+    {
+      "id": "K3",
+      "orden": 381,
+      "nivel": 2,
+      "hanzi": "考试",
+      "antes": "verb",
+      "despues": "noun"
+    },
+    {
+      "id": "K4",
+      "orden": 404,
+      "nivel": 2,
+      "hanzi": "名",
+      "antes": "noun",
+      "despues": "measure word"
+    },
+    {
+      "id": "K5",
+      "orden": 450,
+      "nivel": 2,
+      "hanzi": "往",
+      "antes": "verb",
+      "despues": "preposition"
+    },
+    {
+      "id": "K6",
+      "orden": 476,
+      "nivel": 2,
+      "hanzi": "因为",
+      "antes": "preposition",
+      "despues": "conjunction"
+    },
+    {
+      "id": "K7",
+      "orden": 485,
+      "nivel": 2,
+      "hanzi": "运动",
+      "antes": "verb",
+      "despues": "noun"
+    },
+    {
+      "id": "K8",
+      "orden": 506,
+      "nivel": 3,
+      "hanzi": "把",
+      "antes": "measure word",
+      "despues": "preposition"
+    },
+    {
+      "id": "K9",
+      "orden": 521,
+      "nivel": 3,
+      "hanzi": "比较",
+      "antes": "verb",
+      "despues": "adverb"
+    },
+    {
+      "id": "K10",
+      "orden": 524,
+      "nivel": 3,
+      "hanzi": "比赛",
+      "antes": "verb",
+      "despues": "noun"
+    },
+    {
+      "id": "K11",
+      "orden": 529,
+      "nivel": 3,
+      "hanzi": "变化",
+      "antes": "verb",
+      "despues": "noun"
+    },
+    {
+      "id": "K12",
+      "orden": 552,
+      "nivel": 3,
+      "hanzi": "差不多",
+      "antes": "adjective",
+      "despues": "adverb"
+    },
+    {
+      "id": "K13",
+      "orden": 573,
+      "nivel": 3,
+      "hanzi": "大概",
+      "antes": "adjective",
+      "despues": "adverb"
+    },
+    {
+      "id": "K14",
+      "orden": 639,
+      "nivel": 3,
+      "hanzi": "感冒",
+      "antes": "noun",
+      "despues": "verb"
+    },
+    {
+      "id": "K15",
+      "orden": 645,
+      "nivel": 3,
+      "hanzi": "根据",
+      "antes": "verb",
+      "despues": "preposition"
+    },
+    {
+      "id": "K16",
+      "orden": 771,
+      "nivel": 3,
+      "hanzi": "明白",
+      "antes": "adjective",
+      "despues": "verb"
+    },
+    {
+      "id": "K17",
+      "orden": 851,
+      "nivel": 3,
+      "hanzi": "特别",
+      "antes": "adjective",
+      "despues": "adverb"
+    },
+    {
+      "id": "K18",
+      "orden": 866,
+      "nivel": 3,
+      "hanzi": "外卖",
+      "antes": "verb",
+      "despues": "noun"
+    },
+    {
+      "id": "K19",
+      "orden": 894,
+      "nivel": 3,
+      "hanzi": "向",
+      "antes": "verb",
+      "despues": "preposition"
+    },
+    {
+      "id": "K20",
+      "orden": 906,
+      "nivel": 3,
+      "hanzi": "信",
+      "antes": "verb",
+      "despues": "noun"
+    },
+    {
+      "id": "K21",
+      "orden": 922,
+      "nivel": 3,
+      "hanzi": "一定",
+      "antes": "adjective",
+      "despues": "adverb"
+    },
+    {
+      "id": "K22",
+      "orden": 924,
+      "nivel": 3,
+      "hanzi": "一块儿",
+      "antes": "noun",
+      "despues": "adverb"
+    },
+    {
+      "id": "K23",
+      "orden": 967,
+      "nivel": 3,
+      "hanzi": "张",
+      "antes": "verb",
+      "despues": "measure word"
+    }
+  ],
+  "significados": [
+    {
+      "id": "K24",
+      "nivel": 3,
+      "orden": 752,
+      "hanzi": "练习",
+      "antes": "práctica; ejercicio",
+      "despues": "practicar; ejercicio"
+    }
+  ],
+  "traducciones": [],
+  "frases": []
+}

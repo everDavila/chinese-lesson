@@ -5139,3 +5139,16 @@ va por la variable `CORREO` y no se imprime. Sin correo solo acepta la base de d
 **Probado** contra `hanzi-dev` durante `ensayo-clase` de 30 min en Chromium (a mitad y casi al final) y contra producción con una
 cuenta sin clases. **Sin probar:** una clase terminada, una clase real, «Tu frase» respondida y las pausas largas.
 Capturas: no aplica.
+
+## 2026-12-29 — La clase de palabra, de acuerdo con el significado (rama `clase-de-palabra`)
+
+La clase de las 1000 palabras de HSK 1 a 3 coincide con el temario, pero cuando este da varias se había tomado siempre la primera, y
+en 23 no era la del significado que mostramos primero: 张 «verbo», clasificador; 往 «verbo», hacia; 一块儿 «sustantivo», juntos. Ahora
+llevan otra de las clases que el temario acepta. 工作 se queda como verbo, porque sus tres frases lo son. En 练习 se corrigió el
+significado: «practicar; ejercicio» en vez de «práctica; ejercicio». La clase solo se ve en la ficha, la tarjeta de clase y la biblioteca.
+
+**Visto y sin tocar:** el primer ejemplo de 张 es 请张开嘴 (abrir) y el significado es el clasificador; los de 名 usan 出名 y 名字.
+**Pruebas.** `tsc`, `eslint`, 616 unitarias, `validate:content`, `validate:spanish` y `clase-de-palabra.mjs`, nueva: las 24 fichas a 390 px
+con un alumno temporal, borrado. Respaldo `backups/supabase-dev-2026-12-29T2104.json`, carga en `hanzi-dev`; producción, solo simulación.
+Sin `next build`, visuales ni Xiaomo: no cambia código de la app. Capturas: `bitacora-capturas/2026-12-29/clase-zhang-390-despues.png` y
+`clase-zhang-390-oscuro-despues.png`. Captura pendiente: el antes de 张, que ya no está en `hanzi-dev`.
