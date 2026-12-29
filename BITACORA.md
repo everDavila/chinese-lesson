@@ -4044,3 +4044,13 @@ Capturas: `completar-antes-*`, `completar-despues-*` (390 y 1280, claro y oscuro
 - **Quedan para la tanda del chino, con audio, tras la profesora:** 我起床早 (más natural 我起得早), 你听见吗 (你听见了吗), 我不要一辆车; y un espacio antes de «？» en 你愿意等吗, 谁渴了 y 这是谁的手表呢.
 - **Probado:** `validate:content`, `validate-spanish` y 576 unitarias.
 - **Sin probar:** `next build`, celular real y la revisión del chino por una persona. Sin capturas: son textos dentro de pantallas que no cambian.
+
+## 2026-12-28 — Significados de HSK 1: propuesta (rama `significados-hsk1`)
+
+- **Por qué:** HSK 2 y 3 se revisaron el 2026-12-27; HSK 1 seguía con restos de diccionario: 猫 «esconderse», 二 «tonto», 唱 «llamar a gritos», 没有 «no ser», 下雨 «lloviendo», 来 «yo lo hago», 想 «echar de menos». Y 明天, 上午 y 早上 decían «mañana» los tres.
+- **Qué cambia:** 132 de 300 significados, con el criterio de HSK 2 y 3: primero el uso principal, sin sentidos raros y en español latino neutro. Tabla: `contenido/borradores/correcciones-hsk1.md`. No toca chino, pinyin, frases ni audios.
+- **Guion:** `corregir-hsk2-3.mjs` acepta `--archivo correcciones-hsk1.json`; sin esa opción hace lo de siempre.
+- **Base:** sin aplicar en ninguna. La simulación da 132 cambios en `hanzi-dev` y en producción, sin filas que no cuadren. **Espera el GO de Ever.**
+- **Visto, sin tocar:** en 东西, 家, 觉得, 认识 y 知道 el archivo dice algo distinto de la base (la base está mejor). La columna en inglés no se revisó. Los matices de 想, 还 y 一 usan «echar de menos» y «segunda tonal». Algunas palabras conservan un sentido sin frase de ejemplo (大, 分, 开, 日, 想, 只, entre otras).
+- **Probado:** `validate:content`, `validate-spanish`, 576 unitarias y `eslint` del guion.
+- **Sin probar:** `next build`, ver los significados nuevos en Practicar y en la ficha, celular real y la revisión del chino por una persona.
