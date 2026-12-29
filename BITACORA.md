@@ -4440,3 +4440,10 @@ Capturas: `bitacora-capturas/2026-12-29/volver-con-atraso-antes-390.png` y `volv
 fichas a 390 px, claro y oscuro, antes y después. Simulado en producción: 11 cambios, sin descuadres; **no cargado**.
 Sin probar: `next build` (no cambia código de la app), celular real. Nadie que sepa bien chino ha revisado los matices.
 Capturas: `bitacora-capturas/2026-12-29/matices-dian-390{,-oscuro}-{antes,despues}.png`.
+
+## 2026-12-29 — Integración de `conversa`, `vuelta-con-nuevas` y `matices-espanol` a `master`
+
+- Merges `6510244`, `6ee80f1` y `94c22d3`, en la revisión que ordenó Ever. Choques solo en `BITACORA.md`; sin migración, variables ni dependencias. `matices-espanol` cambia dos textos de `supabase/seed.sql`, que es la semilla de pruebas.
+- **Probado con las tres juntas:** GitHub en verde en cada rama, `next build`, `tsc`, `eslint`, 591 unitarias, `validate:content`, `test:db`, y contra `hanzi-dev` `volver-con-atraso`, `ya-las-sabes`, `clase-en-inicio` y `clase-de-hoy`. Xiaomo, 80 de 82: las dos conocidas de la analítica de Vercel en el build local.
+- **Sin repetir:** `conversa.mjs`, que gasta en DeepSeek y Azure; lo corrió su sesión. **Sin probar:** celular real, Safari y producción con sesión.
+- Los 11 matices no están en la base de producción: esperan GO de Ever.
