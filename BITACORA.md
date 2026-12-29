@@ -4329,3 +4329,9 @@ Capturas: `bitacora-capturas/2026-12-29/01-pinyin-antes-nver-mal-390.png`, `02-p
 **Pruebas.** tsc, eslint y `tests/scripts/conversa.mjs` contra hanzi-dev («Todo bien»), con un paso nuevo que pone al
 alumno temporal en 300 llamadas y comprueba el aviso sin llamar a la IA.
 Capturas: `bitacora-capturas/2026-12-29/conversa-8-tope-390.png` y `conversa-8-tope-390-oscuro.png` (revisadas).
+
+## 2026-12-29 — Integración del aviso del tope diario de `conversa` a `master`
+
+- Merge `846ab1d`, en la revisión que ordenó Ever. Sin choques, migración, variables ni dependencias.
+- **Probado:** GitHub en verde, `next build`, `tsc`, `eslint`, 590 unitarias, `validate:content` y Xiaomo, 80 de 82: las dos conocidas de la analítica de Vercel en el build local. Leída la función `conversa_ai_reserve`: con sesión, solo devuelve vacío por el tope.
+- **Sin repetir:** `tests/scripts/conversa.mjs`, que gasta en DeepSeek y Azure; lo corrió su sesión contra `hanzi-dev`.
