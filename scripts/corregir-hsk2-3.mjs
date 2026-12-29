@@ -17,8 +17,9 @@ const C = JSON.parse(readFileSync(join(raiz, 'borradores', lote), 'utf8'))
 const traducciones = C.traducciones.flatMap((t) => [t.orden, ...t.tambienEn].map((orden) => ({ ...t, orden })))
 // El archivo del repo ya no decía lo mismo que la base (la tabla aprobada muestra lo de la base).
 const DESFASADOS = { S141: 'hábito; estar acostumbrado a; práctica habitual' }
+const matices = C.matices ?? []
 const problemas = []
-const cuenta = { significados: 0, categorias: 0, frases: 0, quitadas: 0, traducciones: 0, yaEstaban: 0 }
+const cuenta = { significados: 0, categorias: 0, matices: 0, frases: 0, quitadas: 0, traducciones: 0, yaEstaban: 0 }
 
 if (!db) {
   const archivos = new Map()
@@ -37,6 +38,19 @@ if (!db) {
     if (s?.hanzi !== m.hanzi || ![m.antes, DESFASADOS[m.id]].includes(s.meaningEs)) { problemas.push(`${m.id} ${m.hanzi}: hay «${s?.meaningEs}»`); continue }
     s.meaningEs = m.despues
     cuenta.significados++
+  }
+  // Los matices van uno por línea: se cambia el texto, sin reformatear el archivo.
+  const textos = new Map()
+  for (const m of matices) {
+    const nombre = `matices-hsk${nivelDe(m.orden)}-sin-curar.json`
+    const texto = textos.get(nombre) ?? readFileSync(join(raiz, nombre), 'utf8')
+    const n = JSON.parse(texto).nuances.find((x) => x.sourceOrder === m.orden)
+    if (n?.es === m.despues.es && n.en === m.despues.en) { cuenta.yaEstaban++; continue }
+    const viejo = m.enArchivo ?? m.antes
+    const par = ({ es, en }) => `"es": ${JSON.stringify(es)}, "en": ${JSON.stringify(en)}`
+    if (n?.hanzi !== m.hanzi || texto.split(par(viejo)).length !== 2) { problemas.push(`${m.id} ${m.hanzi}: hay «${n?.es}»`); continue }
+    textos.set(nombre, texto.replace(par(viejo), () => par(m.despues)))
+    cuenta.matices++
   }
   // Las traducciones van antes que las frases: así «antes» es siempre lo que se aprobó.
   for (const t of traducciones) {
@@ -58,6 +72,7 @@ if (!db) {
     else { e.sentences.splice(i, 1); cuenta.quitadas++ }
   }
   terminar()
+  for (const [nombre, texto] of textos) writeFileSync(join(raiz, nombre), texto)
   for (const [nombre, { datos, crlf, fin }] of archivos) {
     const texto = JSON.stringify(datos, null, 2) + (fin ? '\n' : '')
     writeFileSync(join(raiz, nombre), crlf ? texto.replace(/\n/g, '\r\n') : texto)
@@ -72,7 +87,7 @@ if (!db) {
     if (!r.ok) throw new Error(`${method} ${ruta.slice(0, 80)}: ${r.status} ${texto}`)
     return texto ? JSON.parse(texto) : null
   }
-  const sentidos = new Map((await api('senses?select=id,status,category,meaning_es,catalog_source_order&catalog_source_id=eq.cti-hsk3-2026&catalog_source_order=gte.1&catalog_source_order=lte.1000')).map((s) => [s.catalog_source_order, s]))
+  const sentidos = new Map((await api('senses?select=id,status,category,meaning_es,nuance_es,nuance_en,catalog_source_order&catalog_source_id=eq.cti-hsk3-2026&catalog_source_order=gte.1&catalog_source_order=lte.1000')).map((s) => [s.catalog_source_order, s]))
   const frasesDe = new Map()
   const ids = [...sentidos.values()].map((s) => s.id)
   for (let i = 0; i < ids.length; i += 100)
@@ -85,6 +100,12 @@ if (!db) {
     if (s?.meaning_es === m.despues) cuenta.yaEstaban++
     else if (s?.status !== 'unreviewed' || s.meaning_es !== m.antes) problemas.push(`${m.id} ${m.hanzi}: ${s?.status}, «${s?.meaning_es}»`)
     else { cambios.push([`senses?id=eq.${s.id}&status=eq.unreviewed`, { meaning_es: m.despues }]); cuenta.significados++ }
+  }
+  for (const m of matices) {
+    const s = sentidos.get(m.orden)
+    if (s?.nuance_es === m.despues.es && s.nuance_en === m.despues.en) cuenta.yaEstaban++
+    else if (s?.status !== 'unreviewed' || s.nuance_es !== m.antes.es || s.nuance_en !== m.antes.en) problemas.push(`${m.id} ${m.hanzi}: ${s?.status}, «${s?.nuance_es}»`)
+    else { cambios.push([`senses?id=eq.${s.id}&status=eq.unreviewed`, { nuance_es: m.despues.es, nuance_en: m.despues.en }]); cuenta.matices++ }
   }
   // La categoría de las palabras del catálogo oficial vive solo en la base.
   for (const c of C.categorias) {

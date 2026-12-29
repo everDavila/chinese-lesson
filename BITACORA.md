@@ -4422,3 +4422,21 @@ Costo: en la clase de 15 el atraso tarda más en bajar. Con 3 o 5 nuevas crecía
 **Sin probar:** celular real, Safari y producción con sesión.
 
 Capturas: `bitacora-capturas/2026-12-29/volver-con-atraso-antes-390.png` y `volver-con-atraso-despues-390.png`.
+
+## 2026-12-29 — Matices de HSK 1 a 3: español neutro y datos flojos (rama `matices-espanol`)
+
+**Origen.** Pendiente anotado al revisar los significados de HSK 1. Se leyeron los 113 matices de HSK 1 a 3.
+
+**Qué cambió** (`contenido/borradores/correcciones-matices.json`):
+- 11 matices que ve el alumno: «cuarta tonal» pasa a «cuarto tono» (不, 一, 长, 种) y «echar de menos» a «extrañar» (想).
+  点 decía que en la hora significa «en punto»; 姓 daba 姓名 como forma de preguntar el apellido, ahora 您贵姓？; 得 (děi)
+  tenía una frase circular; 还 distinguía hái de huán por el tono, que es el mismo; 知道 y 了解 hablaban de «esta
+  lección» y «el trío» en una ficha que sale en cualquier parte (también en la lección de demostración y `seed.sql`).
+- Archivos igualados a la base, que ya estaba mejor: 9 significados y 4 matices más (东西, 家, 觉得, 认识).
+- `scripts/corregir-hsk2-3.mjs` acepta `matices` en el lote, con las mismas defensas.
+
+**Pruebas.** `tsc`, `eslint`, 591 unitarias, validadores de contenido y español. Respaldo de `hanzi-dev`
+(`backups/supabase-dev-2026-12-29T1421.json`), carga y repetición con 0 cambios. `tests/scripts/matices-hsk.mjs`: las 11
+fichas a 390 px, claro y oscuro, antes y después. Simulado en producción: 11 cambios, sin descuadres; **no cargado**.
+Sin probar: `next build` (no cambia código de la app), celular real. Nadie que sepa bien chino ha revisado los matices.
+Capturas: `bitacora-capturas/2026-12-29/matices-dian-390{,-oscuro}-{antes,despues}.png`.
