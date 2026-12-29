@@ -699,7 +699,7 @@ test.describe("Piloto · ejercicios objetivos", () => {
     await page.getByRole("button", { name: "Comprobar" }).click();
     await expect(panel(page)).toContainText("Casi: el tono");
     // La evaluación no cambió: se marca en rojo y el panel solo dice el resultado.
-    await expect(page.locator("#pinyin-answer")).toHaveClass(/border-rating-1/);
+    await expect(page.locator(".pin-syl[data-state=wrong]").first()).toBeVisible();
   });
 
   test("ordenar · al fallar, tu orden se queda, solo se señala lo que hay que mover y «Era así» trae la frase con su porqué", async ({ page }) => {

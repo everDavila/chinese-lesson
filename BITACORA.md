@@ -4374,3 +4374,32 @@ Sin probar: celular real y Safari. La escalera depende de que la IA marque «no 
 - **Probado:** GitHub en verde, `next build`, `tsc`, `eslint`, 591 unitarias, `validate:content`, visuales (29 pasan, 7 saltadas) y Xiaomo, 80 de 82: las dos conocidas de la analítica de Vercel en el build local. `--lab-banner-h` solo lo usa «Conversa».
 - **Sin repetir:** `tests/scripts/conversa.mjs`, que gasta en DeepSeek y Azure; lo corrió su sesión contra `hanzi-dev`.
 - **Por mirar en un celular real:** con el teclado abierto, la cabecera con la lista de metas y la barra de escribir pueden dejar poco sitio para la conversación (a 390 px ocupan unos 280 y 170 px).
+
+## 2026-12-29 — «Pinyin» como renglón de cuaderno (D39)
+
+**Origen.** Siguiente ejercicio de Practicar que pasa a la hoja de cuaderno. Propuesta y prototipo primero; Ever: «GO con
+los cuatro cambios, programa Pinyin». Nivel: Concentración, una sola cosa: recordar cómo suena y escribirlo.
+
+**Qué cambió.**
+- `src/components/student/pinyin-game.tsx` y `pinyin-game.css`: palabra en casillas y renglón de cuatro líneas
+  (四线三格); botones ā á ǎ à junto a «Comprobar», que actúan donde está el cursor; al corregir, solo la sílaba que falló
+  en rojo, la correcta debajo y el motivo. El foco pasa a «Siguiente».
+- `src/lib/pinyin-answer.ts`: convierte «hao3» y la v mientras se escribe, reparte lo escrito entre las sílabas y las
+  corrige una por una. Vale yī o bù donde 一 y 不 cambian de tono, con nota. «nu» ya no cuenta como «casi» de «nü»: son
+  otras letras. 嗯 (ǹg) se puede acertar.
+- Frente al prototipo: se conserva el botón para oír la palabra, que el prototipo no tenía, y la barra de avance usa el
+  ocre común de la hoja de cuaderno.
+- Lo escrito antes de que React arranque, en un teléfono lento, ya no se pierde.
+- Banco: `/lab/xiaomo/pilot?p=pinyin-largas`. Design System: D39, CHANGELOG, learning-patterns y DIRECCION-VISUAL.
+
+**Pruebas.** `tsc`, `eslint` de lo tocado, 592 unitarias, `validate:content` y las 8 de Xiaomo que tocan Pinyin. Las 11 107
+lecturas del catálogo se aciertan con números y con botones. `tests/scripts/pinyin-cuaderno.mjs` en Chromium y WebKit:
+siete tamaños, claro y oscuro, 112 respuestas en cada motor, 0 avisos. `tests/scripts/pinyin-con-sesion.mjs` contra
+`hanzi-dev`: 20 respuestas guardadas con su tipo de fallo.
+
+Capturas: `bitacora-capturas/2026-12-29/05-pinyin-antes-escribiendo-390.png`, `05-pinyin-antes-fallo-390.png`,
+`06-pinyin-despues-escribiendo-390.png`, `06-pinyin-despues-fallo-390.png`, `07-pinyin-despues-oscuro-escribiendo-390.png`
+y `07-pinyin-despues-oscuro-fallo-390.png`.
+
+**Sin probar:** celular real con el teclado abierto y lector de pantalla. En 360 × 640, las oraciones largas piden deslizar
+un poco. `src/components/hanzi/hanzi-cells.tsx` queda sin uso; no se borró.

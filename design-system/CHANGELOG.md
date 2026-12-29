@@ -2,6 +2,9 @@
 
 Una entrada por cada cambio aprobado por Ever: qué cambió, su ID en decisions.md y qué catálogos se tocaron.
 
+## 2026-12-29 · «Pinyin» como renglón de cuaderno
+- Aprobada D39. learning-patterns y DIRECCION-VISUAL.md suman el caso: corregir por sílaba, con la correcta justo debajo. En la corrección el pinyin va en tinta: el color por tono chocaba con el rojo de «fallaste» (D02). Catálogos: sin cambios.
+
 ## 2026-12-29 · Metas y asistencia progresiva en «Conversa»
 - Aprobadas D37 (metas: tres tramos y lista compacta, diseño de Ever) y D38 (asistencia conversacional progresiva y Xiaomo como tutor; matiza D05). learning-patterns suma «Conversación con IA». Prototipo: artefacto privado «Conversa: metas y ayuda progresiva».
 - Catálogos: sin cambios (dicen «diálogo con patrones propios», sigue siendo cierto).
