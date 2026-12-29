@@ -5132,3 +5132,8 @@ Respaldo `backups/supabase-dev-2026-12-29T1959.json` y las cuatro en `hanzi-dev`
 - **Probado:** 20 estados en seis tamaños, claro y oscuro, en Chromium y WebKit. La IA y el teclado del celular están simulados.
 - Espera el GO de Ever.
 Capturas: `bitacora-capturas/2026-12-29/22-gramatica-antes-*.png` (4). Captura pendiente: el después, cuando se programe.
+
+## 2026-12-29 — Carga en producción: 4 significados en inglés de HSK 3
+
+- Con GO de Ever. Respaldo previo: `backups/supabase-2026-12-29T2026.json`. Lote `correcciones-ingles-hsk3.json` (冰激凌, 电子书, 红绿灯, 检票), simulado antes sin descuadres.
+- **Comparado con el respaldo:** cambiaron solo esas 4 filas de `senses`, solo en `meaning_en`.
