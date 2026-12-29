@@ -1,13 +1,14 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { Check, ChevronLeft, Lightbulb, SendHorizontal, Volume2 } from "lucide-react";
-import { conversaHint, conversaReview, conversaTurn, openingAudio, type Reviewed } from "@/actions/conversa";
+import { Check, ChevronLeft, Lightbulb, SendHorizontal, Volume2, X } from "lucide-react";
+import { conversaHint, conversaReview, conversaTurn, openingAudio, type Reviewed, type ScaffoldPinyin } from "@/actions/conversa";
 import { Button, buttonVariants } from "@/components/ui/button";
 import { Link } from "@/i18n/navigation";
 import { goalsMet, lineProblem, mine, missesInARow, MISSES_BEFORE_HELP, MAX_TURNS, repeatsLast, wordsUsed, HINT_MAX, type Line, type Scene } from "@/lib/conversa";
 import { bare, cleanIntent, diffSentences, hideAnswer } from "@/lib/free-correction";
-import type { Hint } from "@/lib/conversa";
+import type { Hint, Scaffold } from "@/lib/conversa";
+import { GAP } from "@/lib/conversa";
 import { enqueueAnswer } from "@/lib/outbox";
 import { speakChinese } from "@/lib/speech";
 import { cn } from "@/lib/utils";
@@ -19,7 +20,10 @@ import { ToneText } from "./tone-text";
 // «Conversa» (BRIEF-CONVERSA.md): una escena con metas. Ella (la IA) contesta con su voz; las correcciones
 // llegan al final, frase por frase. En la memoria quedan el punto de gramática y si acertó; la conversación no.
 
-type Said = { es: string; pinyin: string; audio: string | null; understood: boolean };
+/** Lo que ve el alumno cuando se acabó el cupo del día: reintentar no sirve. */
+const LIMIT_TEXT = "Por hoy se acabó la práctica con IA. Vuelve mañana.";
+
+type Said = { es: string; pinyin: string; audio: string | null; understood: boolean; scaffold?: { help: Scaffold; pinyin: ScaffoldPinyin } | null };
 type Phase = "intro" | "chat" | "reviewing" | "summary";
 
 const LABEL = "text-xs font-semibold tracking-[0.14em] text-gold";
@@ -41,20 +45,78 @@ function PlayButton({ zh, audio }: { zh: string; audio: string | null }) {
   );
 }
 
-function GoalChips({ scene, goals }: { scene: Scene; goals: string[] }) {
+/** Tres tramos bajo el título, uno por meta: se pintan al cumplirla (diseño de Ever, 2026-12-29). */
+function GoalTrack({ scene, goals }: { scene: Scene; goals: string[] }) {
   return (
-    <ul className="flex flex-wrap gap-1.5" aria-label="Metas">
+    <div className="flex gap-1" aria-hidden>
+      {scene.metas.map((g) => (
+        <span key={g.id} className="h-1 flex-1 overflow-hidden rounded-full bg-border">
+          <span className={cn("block h-full bg-gold transition-[width] duration-700 ease-out motion-reduce:transition-none", goals.includes(g.id) ? "w-full" : "w-0")} />
+        </span>
+      ))}
+    </div>
+  );
+}
+
+/** La lista de metas: check de acierto la cumplida, dorado y en negrita la que sigue, gris lo que falta. */
+function GoalList({ scene, goals, fresh = [], summary = false }: { scene: Scene; goals: string[]; fresh?: string[]; summary?: boolean }) {
+  const next = summary ? undefined : scene.metas.find((g) => !goals.includes(g.id))?.id;
+  return (
+    <ul className="flex flex-col">
       {scene.metas.map((g) => {
         const done = goals.includes(g.id);
         return (
-          <li key={g.id} className={cn("rounded-full border px-2.5 py-0.5 text-xs", done ? cn(ANSWER_TONE.right.surface, "font-semibold") : "border-border text-muted-foreground")}>
-            {done && <Check className="mr-1 inline size-3" aria-hidden />}
+          <li key={g.id} className={cn("flex items-center gap-2.5 py-1 text-[15px] leading-snug", g.id === next ? "font-semibold text-foreground" : "text-muted-foreground")}>
+            <span className={cn("flex size-4 shrink-0 items-center justify-center rounded-full", done ? ANSWER_TONE.right.solid : g.id === next ? "bg-gold" : "bg-muted-foreground/50", fresh.includes(g.id) && "motion-safe:animate-in motion-safe:zoom-in-50 motion-safe:duration-500")} aria-hidden>
+              {done && <Check className="size-3" strokeWidth={3} />}
+            </span>
             {g.es.replace(/\.$/, "")}
-            <span className="sr-only">{done ? ": hecha" : ": por hacer"}</span>
+            <span className="sr-only">{done ? ": cumplida" : ": pendiente"}</span>
           </li>
         );
       })}
     </ul>
+  );
+}
+
+/** La cara de Xiaomo: recorte del ícono aprobado, a la espera de un recurso propio de solo la cabeza. */
+function XiaomoFace() {
+  const img = "absolute top-[-48%] left-[-62%] h-auto w-[190%] max-w-none";
+  return (
+    <span className="relative block size-11 shrink-0 overflow-hidden rounded-full border border-gold/45 bg-card" aria-hidden>
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img src="/mascot/xiaomo/vector/xiaomo-light.svg" alt="" className={cn(img, "dark:hidden")} />
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img src="/mascot/xiaomo/vector/xiaomo-dark.svg" alt="" className={cn(img, "hidden dark:block")} />
+    </span>
+  );
+}
+
+/** Xiaomo, el tutor, habla aparte de ella: qué le preguntan, un molde con hueco y, si lo pide, un ejemplo. */
+function XiaomoHelp({ help, pinyin, onClose }: { help: Scaffold; pinyin: ScaffoldPinyin; onClose: () => void }) {
+  const [example, setExample] = useState(false);
+  const [before, after] = help.frame.split(GAP);
+  return (
+    <aside aria-label="Ayuda de Xiaomo" className="relative grid grid-cols-[2.75rem_1fr] gap-2.5 rounded-2xl border border-gold/45 bg-gold/10 py-3 pr-3 pl-2.5 motion-safe:animate-in motion-safe:fade-in motion-safe:slide-in-from-bottom-2">
+      <XiaomoFace />
+      <div className="flex min-w-0 flex-col gap-1">
+        <p className="pr-8 text-xs font-semibold text-gold">Xiaomo te ayuda</p>
+        <p>Te está preguntando <strong>{help.asks}</strong>.</p>
+        <p>Puedes responder así:</p>
+        <p lang="zh-Hans" className="font-hanzi text-2xl font-semibold">{before}<span className="mx-1 inline-block w-10 -translate-y-1.5 border-b-2 border-foreground" aria-label="hueco" />{after}</p>
+        <p className="text-sm text-muted-foreground"><ToneText pinyin={pinyin.frame} colored /> · {help.frameEs}</p>
+        {example ? (
+          <div className="mt-1 flex flex-wrap items-center gap-2.5 border-t border-dashed border-border pt-2">
+            <span lang="zh-Hans" className="font-hanzi text-xl">{help.example}</span>
+            <PlayButton zh={help.example} audio={null} />
+            <span className="text-sm text-muted-foreground">{help.exampleEs}</span>
+          </div>
+        ) : (
+          <Button type="button" variant="outline" className="mt-1 self-start" onClick={() => setExample(true)}>Ver un ejemplo</Button>
+        )}
+      </div>
+      <Button type="button" variant="ghost" size="icon" className="absolute top-1 right-1" aria-label="Cerrar la ayuda" onClick={onClose}><X aria-hidden /></Button>
+    </aside>
   );
 }
 
@@ -73,12 +135,18 @@ export function ConversaGame({ scene, openerPinyin, signedIn, onExit, onDone }: 
   const [helpWarning, setHelpWarning] = useState("");
   const [helpBusy, setHelpBusy] = useState(false);
   const [helps, setHelps] = useState(0);
-  /** Cuántas frases había cuando recibió la última ayuda: los «no te entendí» de antes ya no cuentan para el freno. */
+  /** Desde qué frase cuentan los «no te entendí» para el freno: avanza al saltar el freno y al recibir una ayuda, así salta una vez por racha. */
   const [hintAt, setHintAt] = useState(0);
   /** La ayuda se abrió por el freno de los «no te entendí»: lo dice arriba. */
   const [braked, setBraked] = useState(false);
+  /** La frase de ella cuya ayuda muestra Xiaomo, o null. */
+  const [tutor, setTutor] = useState<number | null>(null);
+  /** Escribió con letras latinas: se le ofrece decirlo en chino con «¿Cómo lo digo?». */
+  const [latin, setLatin] = useState(false);
+  /** Metas recién cumplidas, para marcarlas con una animación breve. */
+  const [fresh, setFresh] = useState<string[]>([]);
   const [review, setReview] = useState<Reviewed[] | null>(null);
-  const [reviewFailed, setReviewFailed] = useState(false);
+  const [reviewFailed, setReviewFailed] = useState<false | "unavailable" | "limit">(false);
   const bottom = useRef<HTMLDivElement>(null);
 
   const myLines = mine(lines);
@@ -87,7 +155,7 @@ export function ConversaGame({ scene, openerPinyin, signedIn, onExit, onDone }: 
 
   useEffect(() => {
     if (phase === "chat") bottom.current?.scrollIntoView({ block: "end", behavior: "smooth" });
-  }, [lines.length, busy, phase, helpOpen]);
+  }, [lines.length, busy, phase, helpOpen, tutor]);
 
   const start = async () => {
     setPhase("chat");
@@ -101,15 +169,20 @@ export function ConversaGame({ scene, openerPinyin, signedIn, onExit, onDone }: 
     if (busy || outOfTurns) return;
     const problem = lineProblem(typed);
     if (problem === "empty") return;
+    if (problem === "latin") { setWarning(""); return setLatin(true); }
     if (problem === "not-hanzi") return setWarning("Escríbela solo en caracteres chinos, sin letras ni números.");
+    if (problem === "nonsense") return setWarning("Eso no parece una frase. Escribe lo que quieres decir o pide «¿Cómo lo digo?».");
     if (problem === "long") return setWarning("Muy larga: mejor una idea por frase.");
     // Los dos frenos no llaman a la IA: repetir la misma frase o seguir a ciegas tras dos «no te entendí».
     if (repeatsLast(lines, typed)) return setWarning("Ya lo dijiste. Prueba otra forma o pide «¿Cómo lo digo?».");
     const herUnderstood = lines.flatMap((l, i) => (l.who === "ella" && i > 0 && i >= hintAt ? [said[i]?.understood ?? true] : []));
     if (missesInARow(herUnderstood) >= MISSES_BEFORE_HELP) {
       setWarning("");
-      setBraked(true);
-      setHelpOpen(true);
+      setHintAt(lines.length);
+      // Tercer escalón: Xiaomo con el molde de su última pregunta. Sin molde, «¿Cómo lo digo?» como antes.
+      const last = lines.length - 1;
+      if (said[last]?.scaffold) setTutor(last);
+      else { setBraked(true); setHelpOpen(true); }
       return;
     }
     setWarning("");
@@ -123,12 +196,15 @@ export function ConversaGame({ scene, openerPinyin, signedIn, onExit, onDone }: 
       // Se quita la frase para que pueda reenviarla tal cual.
       setLines(lines);
       setTyped(next.at(-1)!.zh);
-      setWarning(r.kind === "signin" ? "Tu sesión se cerró. Entra de nuevo para seguir." : "No me llegó su respuesta. Tu frase sigue aquí: prueba de nuevo.");
+      setWarning(r.kind === "signin" ? "Tu sesión se cerró. Entra de nuevo para seguir." : r.kind === "limit" ? LIMIT_TEXT : "No me llegó su respuesta. Tu frase sigue aquí: prueba de nuevo.");
       return;
     }
     setLines([...next, { who: "ella", zh: r.turn.zh }]);
-    setSaid((s) => ({ ...s, [next.length]: { es: r.turn.es, pinyin: r.pinyin, audio: r.audio, understood: r.turn.understood } }));
-    setGoals(goalsMet(scene, r.goals, mine(next), goals));
+    setSaid((s) => ({ ...s, [next.length]: { es: r.turn.es, pinyin: r.pinyin, audio: r.audio, understood: r.turn.understood, scaffold: r.turn.scaffold && r.scaffoldPinyin && { help: r.turn.scaffold, pinyin: r.scaffoldPinyin } } }));
+    setTutor(null);
+    const met = goalsMet(scene, r.goals, mine(next), goals);
+    setFresh(met.filter((g) => !goals.includes(g)));
+    setGoals(met);
     play(r.turn.zh, r.audio);
   };
 
@@ -139,7 +215,7 @@ export function ConversaGame({ scene, openerPinyin, signedIn, onExit, onDone }: 
     setHelpBusy(true);
     const r = await conversaHint(scene.id, lines, want).catch(() => ({ kind: "unavailable" as const }));
     setHelpBusy(false);
-    if (r.kind !== "hint") return setHelpWarning(r.kind === "signin" ? "Tu sesión se cerró." : "No pude buscarlo ahora. Prueba de nuevo.");
+    if (r.kind !== "hint") return setHelpWarning(r.kind === "signin" ? "Tu sesión se cerró." : r.kind === "limit" ? LIMIT_TEXT : "No pude buscarlo ahora. Prueba de nuevo.");
     setHint(r);
     setHelps((n) => n + 1);
     setHintAt(lines.length);
@@ -152,7 +228,7 @@ export function ConversaGame({ scene, openerPinyin, signedIn, onExit, onDone }: 
     setReviewFailed(false);
     const r = await conversaReview(scene.id, lines).catch(() => ({ kind: "unavailable" as const }));
     if (r.kind !== "review") {
-      setReviewFailed(true);
+      setReviewFailed(r.kind === "limit" ? "limit" : "unavailable");
       return;
     }
     setReview(r.lines);
@@ -225,15 +301,14 @@ export function ConversaGame({ scene, openerPinyin, signedIn, onExit, onDone }: 
         bar={
           <>
             <Button size="lg" onClick={onExit}>Otra escena</Button>
-            <Button size="lg" variant="outline" onClick={() => { setLines([{ who: "ella", zh: scene.abre.zh }]); setGoals([]); setHelps(0); setReview(null); setReviewFailed(false); setOpen(new Set()); setPhase("intro"); }}>Repetir la escena</Button>
+            <Button size="lg" variant="outline" onClick={() => { setLines([{ who: "ella", zh: scene.abre.zh }]); setGoals([]); setHelps(0); setHintAt(0); setBraked(false); setTutor(null); setFresh([]); setReview(null); setReviewFailed(false); setOpen(new Set()); setPhase("intro"); }}>Repetir la escena</Button>
           </>
         }
       >
         <section className="flex flex-col gap-2 rounded-xl border border-border bg-card p-4">
-          <h2 className={LABEL}>METAS</h2>
-          <ul className="flex flex-col gap-1">
-            {scene.metas.map((g) => <li key={g.id} className={goals.includes(g.id) ? "" : "text-muted-foreground"}>{goals.includes(g.id) ? "✓" : "○"} {g.es}</li>)}
-          </ul>
+          <h2 className="text-sm font-medium text-muted-foreground">Metas de la conversación</h2>
+          <GoalList scene={scene} goals={goals} summary />
+          {!allGoals && <p className="text-sm text-muted-foreground">Las pendientes te esperan si repites la escena.</p>}
         </section>
         <section className="flex flex-col gap-3">
           <div className="flex items-baseline justify-between"><h2 className={LABEL}>TUS FRASES</h2><span className="text-sm text-muted-foreground">{fixes ? `${fixes} para corregir` : "Todas bien"}</span></div>
@@ -272,13 +347,17 @@ export function ConversaGame({ scene, openerPinyin, signedIn, onExit, onDone }: 
 
   return (
     <div className="mx-auto flex w-full max-w-xl min-h-0 flex-1 flex-col">
-      <header className="sticky top-0 z-10 flex flex-col gap-2 border-b border-border bg-background px-4 py-2">
+      <header className="sticky top-[var(--lab-banner-h,0px)] z-10 flex flex-col gap-2 border-b border-border bg-background px-4 py-2">
         <div className="flex items-center gap-2">
           <button type="button" onClick={onExit} aria-label="Salir de la escena" className="-ml-2 flex size-11 items-center justify-center"><ChevronLeft className="size-5" aria-hidden /></button>
           <h1 lang="zh-Hans" className="font-hanzi text-lg font-semibold">{scene.zh}</h1>
-          <span className="ml-auto text-sm text-muted-foreground">Metas {goals.length} de {scene.metas.length}</span>
+          <span className="ml-auto text-sm whitespace-nowrap text-muted-foreground">{goals.length} de {scene.metas.length} metas</span>
         </div>
-        <GoalChips scene={scene} goals={goals} />
+        <GoalTrack scene={scene} goals={goals} />
+        <section aria-label="Metas de la conversación" className="rounded-xl border border-border bg-card px-3.5 pt-2.5 pb-1.5">
+          <h2 className="mb-0.5 text-[13px] font-medium text-muted-foreground">Metas de la conversación</h2>
+          <GoalList scene={scene} goals={goals} fresh={fresh} />
+        </section>
       </header>
 
       <main className="flex flex-1 flex-col gap-2.5 px-4 py-4" aria-live="polite">
@@ -308,27 +387,30 @@ export function ConversaGame({ scene, openerPinyin, signedIn, onExit, onDone }: 
                   </span>
                 )}
               </div>
-              {s && !s.understood && i === lines.length - 1 && (
-                <p className="rounded-xl bg-gold/12 px-3 py-2 text-sm">No te entendió, como pasaría de verdad. Dilo de otra forma o pide «¿Cómo lo digo?».</p>
+              {s && !s.understood && i === lines.length - 1 && tutor === null && (
+                i >= 3 && said[i - 2] && !said[i - 2].understood
+                  ? <p className="ml-1.5 text-xs text-muted-foreground">Te lo preguntó de otra forma.</p>
+                  : <p className="rounded-xl bg-gold/12 px-3 py-2 text-sm">No te entendió, como pasaría de verdad. Dilo de otra forma o pide «¿Cómo lo digo?».</p>
               )}
             </div>
           );
         })}
         {lines.length === 1 && <p className="text-center text-xs text-muted-foreground">Toca una frase suya para ver el pinyin y qué dice.</p>}
+        {tutor !== null && said[tutor]?.scaffold && <XiaomoHelp key={tutor} help={said[tutor]!.scaffold!.help} pinyin={said[tutor]!.scaffold!.pinyin} onClose={() => setTutor(null)} />}
         {busy && <p className="self-start rounded-2xl border border-border bg-card px-3 py-2 text-muted-foreground" aria-label="Está escribiendo">…</p>}
-        {allGoals && !busy && (
-          <div className={cn("flex flex-col gap-2 rounded-xl border-2 p-3", ANSWER_TONE.right.surface)}>
-            <p className="font-semibold">¡Lograste las metas!</p>
-            <p className="text-sm">Puedes seguir conversando o terminar y ver las correcciones.</p>
-          </div>
-        )}
+        {allGoals && !busy && <p className="text-center text-xs text-muted-foreground">Lograste las metas. Puedes seguir conversando o terminar.</p>}
         <div ref={bottom} />
       </main>
 
       <div className="sticky bottom-0 flex flex-col gap-2 border-t border-border bg-card px-4 pt-3 pb-[max(1rem,env(safe-area-inset-bottom))]">
         {phase === "reviewing" ? (
           <div className="flex flex-col gap-2 py-2 text-center">
-            {reviewFailed ? (
+            {reviewFailed === "limit" ? (
+              <>
+                <p>{LIMIT_TEXT} La revisión de tus frases también usa la IA.</p>
+                <Button size="lg" variant="ghost" onClick={() => setPhase("chat")}>Volver a la conversación</Button>
+              </>
+            ) : reviewFailed ? (
               <>
                 <p>No pude revisar tus frases ahora.</p>
                 <Button size="lg" onClick={() => void finish()}>Probar de nuevo</Button>
@@ -370,14 +452,21 @@ export function ConversaGame({ scene, openerPinyin, signedIn, onExit, onDone }: 
             ) : (
               <div className="flex gap-2">
                 <label htmlFor="conversa-line" className="sr-only">Tu respuesta en chino</label>
-                <input id="conversa-line" lang="zh-Hans" autoComplete="off" autoCorrect="off" autoCapitalize="none" spellCheck={false} placeholder="Escribe en chino…" value={typed} readOnly={busy} onChange={(e) => { setTyped(e.target.value); setWarning(""); }} className={cn(FIELD, "font-hanzi text-xl placeholder:font-sans placeholder:text-base")} />
+                <input id="conversa-line" lang="zh-Hans" autoComplete="off" autoCorrect="off" autoCapitalize="none" spellCheck={false} placeholder="Escribe en chino…" value={typed} readOnly={busy} onChange={(e) => { setTyped(e.target.value); setWarning(""); setLatin(false); }} className={cn(FIELD, "font-hanzi text-xl placeholder:font-sans placeholder:text-base")} />
                 <Button type="submit" size="icon-lg" className="size-12 shrink-0" aria-label="Enviar" disabled={busy || !typed.trim()}><SendHorizontal aria-hidden /></Button>
               </div>
             )}
             {warning && <p role="alert" className="text-sm text-destructive">{warning}</p>}
+            {latin && (
+              <>
+                <p role="status" className="text-sm">Aquí se escribe en caracteres chinos.</p>
+                <Button type="button" variant="outline" onClick={() => { setWant(cleanIntent(typed) ? typed.trim().slice(0, HINT_MAX) : ""); setTyped(""); setLatin(false); setHelpOpen(true); }}>Ayúdame a decirlo en chino</Button>
+              </>
+            )}
+            {myLines.length > 0 && (allGoals || outOfTurns) && <Button type="button" size="lg" onClick={() => void finish()} disabled={busy}>Terminar y ver correcciones</Button>}
             <div className="flex items-center justify-between gap-2">
               <Button type="button" variant="ghost" className="-ml-3" onClick={() => setHelpOpen(true)} disabled={busy}><Lightbulb aria-hidden />¿Cómo lo digo?</Button>
-              {myLines.length > 0 && <Button type="button" variant={allGoals || outOfTurns ? "default" : "ghost"} onClick={() => void finish()} disabled={busy}>{allGoals || outOfTurns ? "Terminar y ver correcciones" : "Terminar aquí"}</Button>}
+              {myLines.length > 0 && !(allGoals || outOfTurns) && <Button type="button" variant="ghost" onClick={() => void finish()} disabled={busy}>Terminar aquí</Button>}
             </div>
             <p className="text-xs text-muted-foreground">Responde una IA externa (DeepSeek, en China) sin tu nombre. No escribas datos personales. Renshi no guarda la conversación.</p>
           </form>

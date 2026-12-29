@@ -119,3 +119,14 @@ guardar el historial de conversaciones, HSK 4 en adelante.
 - **Migración** `20261228070000_conversa.sql` (el número `20261228030000` ya lo usaba `preguntar-ficha`).
 - **En la prueba real** (café, HSK 2): turnos de 1,5 a 2,3 s y revisión de 5 a 20 s. Repite casi la misma frase si el alumno pregunta dos veces lo mismo, aun con la regla en las instrucciones.
 
+
+## Metas y asistencia progresiva (2026-12-29, GO de Ever sobre el prototipo)
+
+- **Metas (D37):** bajo el título, tres tramos que se pintan al cumplir cada meta y «N de 3 metas»; debajo, la lista
+  «Metas de la conversación» siempre visible (check de acierto, punto dorado y negrita la que sigue, gris lo que falta).
+- **Escalera de ayuda (D38):** 1.º ella reacciona; 2.º la reformula más simple (regla en su instrucción); al 3.º intento,
+  sin llamar a la IA, Xiaomo con qué le preguntan, un molde con hueco y «Ver un ejemplo». El molde llega en el mismo
+  turno (`ayuda` en el JSON, solo cuando no entendió) y el código lo valida; si falta, se abre «¿Cómo lo digo?».
+- **Sin IA:** frase repetida, un carácter repetido (侧侧侧) y letras latinas, que ofrecen «Ayúdame a decirlo en chino»
+  con lo escrito ya puesto en la ayuda.
+- Prototipo: artefacto privado «Conversa: metas y ayuda progresiva».
