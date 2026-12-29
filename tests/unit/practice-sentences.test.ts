@@ -4,6 +4,7 @@ import { test } from "node:test";
 import { buildQuestions as buildListen, buildQuestionsFor as listenFor, distinct, MIN_TILES, OPTION_COUNT } from "../../src/lib/listen-sentence.ts";
 import { seededRng } from "../../src/lib/pairing.ts";
 import { comparePhrase, keyWord } from "../../src/lib/sentence-compare.ts";
+import { saySame, SENTENCE_TWINS } from "../../src/lib/sentence-twins.ts";
 import { buildEntries, entriesOfLesson, type SentenceEntry, type SourceLevel } from "../../src/lib/practice-sentences.ts";
 import { buildQuestions as buildType, buildQuestionsFor as typeFor, charNote, fillForced, indexSyllables, judgeTyped, MAX_OPTIONS, splitTyped, syllablesOf, typedForm, undoPick } from "../../src/lib/type-word.ts";
 
@@ -65,6 +66,27 @@ for (const level of [1, 2, 3]) {
     }
   });
 }
+
+test("«Frases»: las que dicen lo mismo no salen juntas, y las que separa una palabra sí pueden", () => {
+  const find = (zh: string) => pool.find((e) => e.zh === zh);
+  assert.equal(SENTENCE_TWINS.length, 27);
+  for (const [a, b] of SENTENCE_TWINS) {
+    const [x, y] = [find(a), find(b)];
+    // Si una frase cambia en contenido/, su pareja deja de valer aquí: hay que actualizar la lista.
+    assert.ok(x && y, `${a} | ${b}`);
+    assert.ok(!distinct(x, y) && !distinct(y, x), `${a} | ${b}`);
+  }
+  assert.ok(distinct(find("春天快来了。")!, find("春天到了。")!));
+
+  const twins = [...new Set(SENTENCE_TWINS.flat())].map((zh) => [find(zh)!]);
+  // Con un catálogo de solo dos gemelas y otras dos frases, la vía al azar tendría que juntarlas si no las mirase.
+  const small = ["天好像要下雨了。", "天快要下雨了。", "我渴了，想喝水。", "书在桌子上面。"].map((zh) => find(zh)!);
+  for (let seed = 0; seed < 40; seed++) {
+    const made = [...listenFor(twins, pool, seededRng(seed)), ...listenFor([[small[0]]], small, seededRng(seed))];
+    assert.equal(made.length, twins.length + 1);
+    for (const { options } of made) for (const a of options) for (const b of options) assert.ok(!saySame(a.zh, b.zh), `${a.zh} | ${b.zh}`);
+  }
+});
 
 test("una tanda trae justo las pedidas y cambia con la semilla", () => {
   const ids = (seed: number) => buildListen(pool, 1, 10, seededRng(seed)).map((q) => q.card.id);
