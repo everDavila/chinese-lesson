@@ -34,19 +34,23 @@ test("con mucho atraso la clase tampoco pasa de lo que promete", () => {
   }
 });
 
-test("lo vencido manda: media tanda si no cabe, ninguna si pasa del doble", () => {
+test("lo vencido manda: media tanda si no cabe, dos si pasa del doble, ninguna si ya no hay cómo alcanzarlo", () => {
   const at = (n: number) => buildPlan(input({ overdue: ids(n, "o") }));
   assert.equal(at(20).newSenses.length, 10);
   assert.equal(at(21).newSenses.length, 5);
   assert.match(at(31).note, /media tanda.*31 por repasar/);
   assert.equal(at(40).newSenses.length, 5);
-  assert.equal(at(41).newSenses.length, 0);
-  assert.match(at(41).note, /no van palabras nuevas: tienes 41/);
+  assert.equal(at(41).newSenses.length, 2);
+  assert.match(at(41).note, /van solo 2 palabras nuevas, de .*tienes 41 por repasar/);
+  assert.equal(at(300).newSenses.length, 2);
+  assert.equal(at(301).newSenses.length, 0);
+  assert.match(at(301).note, /no van palabras nuevas: tienes 301/);
   assert.equal(at(20).blocks[0].senses?.length, 20);
   // El rato de las nuevas que no van se va en repasar.
   assert.equal(at(35).blocks[0].senses?.length, 30);
-  assert.equal(at(41).blocks[0].senses?.length, 40);
-  assert.ok(!kinds(at(41)).includes("nuevas"));
+  assert.equal(at(41).blocks[0].senses?.length, 36);
+  assert.equal(at(301).blocks[0].senses?.length, 40);
+  assert.ok(!kinds(at(301)).includes("nuevas"));
 });
 
 test("si en la última clase falló muchas nuevas, hoy va media; con pocas respuestas no se decide nada", () => {
@@ -162,10 +166,13 @@ test("primero pregunta y las nuevas quedan por decidir; el plan se guarda y se l
 });
 
 test("no pregunta si hoy no van nuevas, si ya hay bastantes que no supo o si quedan muy pocas", () => {
-  const late = buildPlan(asking({ minutes: 15, overdue: ids(40, "o") }));
+  const late = buildPlan(asking({ minutes: 15, overdue: ids(151, "o") }));
   assert.ok(!kinds(late).includes("comprobar") && !kinds(late).includes("nuevas"));
   const pending = buildPlan(asking({ minutes: 15, check: { pending: fresh(7, 20), ask: ids(40, "w") } }));
   assert.deepEqual(pending.newSenses, ["w20", "w21", "w22", "w23", "w24"]);
+  const behind = buildPlan(asking({ minutes: 15, overdue: ids(101, "o"), check: { pending: fresh(7, 20), ask: ids(40, "w") } }));
+  assert.deepEqual(behind.newSenses, ["w20", "w21"]);
+  assert.match(behind.note, /van solo 2 palabras nuevas.*101 por repasar/);
   assert.ok(!isUnsettled(pending) && !kinds(pending).includes("comprobar"));
   const few = buildPlan(asking({ minutes: 15, fresh: fresh(3), check: { pending: [], ask: ids(3, "w") } }));
   assert.deepEqual([few.newSenses, kinds(few).includes("comprobar")], [["w0", "w1", "w2"], false]);

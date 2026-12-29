@@ -76,7 +76,8 @@ semanas: llega justo a fines de marzo de 2027, sin margen para clases con media 
 
 1. **Lo vencido va primero**, lo más atrasado antes (`pickForPractice`).
 2. **Las nuevas van por tandas enteras o medias:**
-   - Si lo vencido no cabe en el bloque 1, va media tanda. Si pasa del doble, ninguna: hoy solo se repasa.
+   - Si lo vencido no cabe en el bloque 1, va media tanda. Si pasa del doble, van 2 (2026-12-29; antes, ninguna) y el rato que
+     sobra es repaso. Ninguna solo con más de 15 clases de repaso por delante.
    - El rato de las nuevas que no van se usa en más repaso (2026-12-28), sin alargar la clase: hasta 20, 40 o 50
      palabras en las de 15, 30 y 60 minutos.
    - Si en la última clase acertó menos del 60 % de las nuevas, va media.
