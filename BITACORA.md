@@ -4925,6 +4925,45 @@ Capturas: `bitacora-capturas/2026-12-29/17-teclear-antes-*`, `18-teclear-despues
 - **Cargado:** 100 significados y 13 traducciones (`correcciones-hsk2-3-b.json`), 50 pinyin (`correcciones-pinyin.json`) y 11 pinyin (`correcciones-pinyin-b.json`). Los tres lotes se simularon antes, sin descuadres.
 - **Comparado con el respaldo:** cambiaron 101 filas de `senses` y 72 de `sentences`, solo en `meaning_es`, `pinyin` y `translation_es`. Todo coincide con lo aprobado. No cambió ninguna frase en chino ni el número de filas.
 
+## 2026-12-29 — Copia en GitHub de `unslop-practicar` y `habla-practicar`
+
+- Con GO de Ever. Los 15 archivos sueltos de `unslop-practicar` quedaron en el commit `65e83c2f`, y las dos ramas, que solo estaban en esta PC, se subieron a GitHub. No se unieron a `master` ni se probaron.
+- Antes de subirlas se revisó que no llevaran claves, correos ni archivos privados.
+
+## 2026-12-29 — «Frases»: 27 pares que dicen lo mismo ya no salen juntos (rama `frases-parecidas`)
+
+**Origen.** GO de Ever a separar los 27 pares de los grupos 1 y 2 de `design/practicar/frases/respuestas-parecidas.md` y dejar los
+28 que separa una sola palabra. En esos 27, una respuesta buena podía salir mal.
+
+**Qué cambió.** Lista nueva `src/lib/sentence-twins.ts`. `listen-sentence.ts` la mira al elegir las respuestas parecidas y también en
+la vía de respaldo, que las toma al azar; vale entre la correcta y una falsa, y entre las dos falsas. La pantalla no cambia.
+- **Efecto:** otras respuestas en 36 de 1878 frases. En Practicar, 你叫什么名字？, 他叫什么名字？ y 这里有药店吗？ pueden llevar
+  respuestas al azar, más fáciles.
+- **Si cambia una frase de la lista** en `contenido/`, la prueba unitaria falla y pide actualizarla.
+- **Prueba arreglada:** `frases-cuaderno.mjs` fallaba a veces en WebKit porque tocaba antes de que React estuviera listo; ahora espera.
+
+**Pruebas.** `tsc`, `eslint`, 610 unitarias (la nueva falla si se quita el cambio en cualquiera de las dos vías), `validate:content`,
+`frases-cuaderno.mjs` a 390 y 1280 en Chromium y a 360 y 390 en WebKit, y `frases-con-sesion.mjs` contra `hanzi-dev`, con el alumno
+temporal borrado. Sin probar: `next build`, Xiaomo y celular real. Sin capturas: no hay cambio visual.
+
+## 2026-12-29 — Ocho lecturas equivocadas en el pinyin (rama `pinyin-lecturas`)
+
+La comparación con el temario no ve bien los caracteres con más de una lectura. Se listaron las lecturas de cada uno en las frases y
+se leyeron las sospechosas. Ocho mal: 得 en 变得, 过得 y 想得 (dé o děi por de), 过 en 过完 y 过街 (guo por guò), 只 en 这只鸟 (zhǐ por
+zhī), 中 en 选中 (zhōng por zhòng) y 好奇怪 (hàoqí guài por hǎo qíguài). También se revisó el cambio de tono de 一: sin errores.
+Unas 93 frases con 儿 o cifras quedan fuera de esta cuenta; ya se habían leído a mano. No cambia el chino ni el audio.
+
+**Pruebas.** `tsc`, 609 unitarias, `validate:content`, `validate:spanish`. Respaldo `backups/supabase-dev-2026-12-29T1918.json` y carga
+en `hanzi-dev`. Producción: solo simulación, 8 cambios que cuadran. Sin `next build` ni visuales: solo cambian datos. Sin capturas:
+microcambios. Lo leyó un agente, no una persona que sepa bien chino.
+
+## 2026-12-29 — Integración de `frases-parecidas` y `pinyin-lecturas` a `master`
+
+- Merges `c82f4a24` y `4a26c2e2`, en la revisión que ordenó Ever. Chocó solo `BITACORA.md`, por añadir al final: se conservaron los dos lados. Sin migración, variables ni dependencias.
+- **Probadas juntas:** GitHub en verde, `next build`, `tsc`, `eslint`, 610 unitarias, `validate:content`, visuales (29, 7 saltadas) y Xiaomo, 80 de 82: las dos conocidas de la analítica de Vercel en el build local. `frases-cuaderno.mjs`, 252 respuestas en Chromium y 72 en WebKit, sin avisos; `frases-con-sesion` y `clase-de-hoy` contra `hanzi-dev`.
+- Los 8 pinyin no están en la base de producción: simulados, cuadran los 8, esperan GO de Ever.
+- **Sin probar:** celular real.
+
 ---
 
 ## 2026-12-29 — Votación del alumno: la palabra manda (D44)

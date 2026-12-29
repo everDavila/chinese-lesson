@@ -6396,7 +6396,7 @@
       "sentences": [
         {
           "zh": "你或者我会被选中。",
-          "pinyin": "Nǐ huòzhě wǒ huì bèi xuǎnzhōng.",
+          "pinyin": "Nǐ huòzhě wǒ huì bèi xuǎnzhòng.",
           "es": "Te elegirán a ti o a mí.",
           "en": "You or I will be chosen.",
           "origin": "open_data",
@@ -6746,7 +6746,7 @@
         },
         {
           "zh": "我的假期一下就过完了。",
-          "pinyin": "Wǒ de jiàqī yíxià jiù guo wánle.",
+          "pinyin": "Wǒ de jiàqī yíxià jiù guòwán le.",
           "es": "Las vacaciones se me pasaron volando.",
           "en": "My vacation went by quickly.",
           "origin": "open_data",
@@ -7132,7 +7132,7 @@
         },
         {
           "zh": "我们过街吧。",
-          "pinyin": "Wǒmen guo jiē ba.",
+          "pinyin": "Wǒmen guò jiē ba.",
           "es": "Crucemos la calle.",
           "en": "Let's cross the street.",
           "origin": "open_data",
@@ -10258,7 +10258,7 @@
         },
         {
           "zh": "好奇怪的一个人！",
-          "pinyin": "Hàoqí guài de yí gè rén!",
+          "pinyin": "Hǎo qíguài de yí gè rén!",
           "es": "¡Qué hombre tan extraño!",
           "en": "What a strange man!",
           "origin": "open_data",
@@ -14658,7 +14658,7 @@
           "zh": "我和你想得一样。",
           "es": "Pienso igual que tú.",
           "en": "I think the same as you.",
-          "pinyin": "Wǒ hé nǐ xiǎng děi yíyàng.",
+          "pinyin": "Wǒ hé nǐ xiǎng de yíyàng.",
           "origin": "ai",
           "source": "project-draft",
           "license": null
@@ -15772,7 +15772,7 @@
       "sentences": [
         {
           "zh": "白天变得越来越长。",
-          "pinyin": "Báitiān biàndé yuèláiyuè cháng.",
+          "pinyin": "Báitiān biànde yuèláiyuè cháng.",
           "es": "Los días se hacen cada vez más largos.",
           "en": "The days are getting longer and longer.",
           "origin": "open_data",
@@ -16756,7 +16756,7 @@
         },
         {
           "zh": "你周末过得怎么样？",
-          "pinyin": "Nǐ zhōumò guòdé zěnmeyàng?",
+          "pinyin": "Nǐ zhōumò guò de zěnmeyàng?",
           "es": "¿Qué tal tu fin de semana?",
           "en": "Did you have a good weekend?",
           "origin": "open_data",
