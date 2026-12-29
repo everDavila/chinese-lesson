@@ -4281,3 +4281,27 @@ en falso.
 - **Probado:** GitHub en verde, `next build`, `tsc`, `eslint`, 589 unitarias, `validate:content`, `validate-spanish`, `test:db`, y contra `hanzi-dev` `significados-hsk1`, `completar-con-sesion` y `escuchar-con-sesion`. Xiaomo, 80 de 82: las dos conocidas de la analítica de Vercel en el build local.
 - **Pendiente:** cargarlos en la base de producción. Hasta entonces, las fichas siguen con los significados viejos.
 - **Sin probar:** celular real y la revisión del chino por una persona.
+
+## 2026-12-29 — «Ordenar»: el porqué que faltaba; «Pinyin»: seis palabras imposibles
+
+**Origen.** GO de Ever a escribir las notas del porqué que faltaban (sin IA de pago, como borrador para la profesora) y
+a seguir con «Pinyin». Al medir «Pinyin» apareció un fallo que se corrige aquí mismo.
+
+**«Ordenar».**
+- `contenido/ordenar-notas.json`: 498 notas nuevas y 4 reescritas, porque nombraban algo que no es una casilla y nunca
+  salían. Las 1143 frases que elige Practicar (HSK 1 a 3 y temas, con el catálogo de `hanzi-dev`) tienen nota.
+- `contenido/ordenar-ajustes.json`: otros órdenes correctos en unas 70 frases más. Antes contaban como fallo 上午我去学校,
+  秋天是我最喜欢的季节 o 谁会做这个难题. Cinco cortes corregidos (从出租车上 + 下来, no 上下 + 来).
+- Efecto: con una sola palabra fuera de sitio, el porqué sale en el 75 % de los errores posibles (antes, 30 %). En el resto
+  se sigue diciendo entre qué palabras va.
+
+**«Pinyin».** `judgePinyin` no quitaba el apóstrofo curvo ni el guion del catálogo, y leía «shéi/shuí» como un texto
+entero. 女儿, 可爱, 喜爱, 红绿灯, 第一 y 谁 salían siempre mal, aunque se escribieran bien. Con dos lecturas vale cualquiera.
+Los errores ya guardados de esas palabras no se tocan.
+
+**Pruebas.** tsc, eslint, 590 unitarias (un caso nuevo) y `validate:content`. Las 1143 frases por la pantalla real en
+360 × 640, 390 × 844, 1036 × 768 y 1280 × 800: nada se corta, se tapa ni salta. **Sin probar:** celular real y producción
+con sesión. **Sin revisar por la profesora:** las notas, los órdenes y los cortes.
+
+Capturas: `bitacora-capturas/2026-12-29/01-pinyin-antes-nver-mal-390.png`, `02-pinyin-despues-nver-bien-390.png`,
+`03-ordenar-antes-solo-posicion-390.png`, `04-ordenar-despues-con-porque-390.png`.
