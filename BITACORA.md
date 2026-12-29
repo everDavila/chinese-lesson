@@ -4489,3 +4489,20 @@ un poco. `src/components/hanzi/hanzi-cells.tsx` queda sin uso; no se borró.
 - GO de Ever en la sesión integradora. Respaldo previo: `backups/supabase-2026-12-29T1444.json`. Simulada antes: 11 cambios, sin descuadres.
 - `corregir-hsk2-3.mjs --archivo correcciones-matices.json --db --aplicar`. **Comprobado contra el respaldo:** de 11132 sentidos cambiaron 11, solo el matiz (11 en español, 6 en inglés); ninguna frase. Los 15 matices del lote quedaron iguales a lo aprobado (4 ya lo estaban).
 - **Sin probar:** las fichas con sesión en producción.
+
+---
+
+## 2026-12-29 — Capítulo «Los trazos»: el ejemplo, marcado sobre el carácter
+
+**Qué.** Ever vio en pantalla la rama `trazos-sobre-caracter` (del 2026-11-20) y dio GO. En cada ficha del capítulo, el ejemplo sale como el carácter en gris con su trazo pintado en verde (contornos de `hanzi-writer-data`).
+
+**Ajuste pedido.** El texto al lado del dibujo repetía el carácter («三 el de arriba» junto al 三 dibujado). Ahora solo queda la aclaración, cuando la hay. El carácter sigue nombrado en la etiqueta accesible del dibujo.
+
+**Unión con master.** Dos conflictos de imports en `markdown.tsx` y `stroke-icons.tsx`, resueltos sumando ambos lados.
+
+**Pruebas.** `tsc`, eslint, `test:unit` (592) y `next build`.
+
+**Sin probar.** Celular real. Los verdes de trazos cortos (el punto de 六) se ven poco: queda anotado.
+
+Capturas: `bitacora-capturas/2026-12-29/trazos-1-antes-repetido-390.png`, `trazos-2-despues-sin-repetir-390.png`, `trazos-2-despues-sin-repetir-390-oscuro.png`.
+
