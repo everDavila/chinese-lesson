@@ -228,8 +228,8 @@ async function Practice({
   // Semilla por visita: la misma práctica no pone la correcta siempre en el mismo sitio.
   // Sale del servidor para que el render y la hidratación barajen igual.
   const seed = randomInt(2 ** 30);
-  // «Escuchar» completa sus opciones con palabras ya vistas que suenan parecido.
-  const soundAlikes = exercise === "listen" ? await getSoundAlikes(lesson, seededRng(seed)) : null;
+  // «Escuchar» y «¿Cómo se lee?» completan sus opciones con palabras ya vistas que suenan parecido.
+  const soundAlikes = exercise === "listen" || exercise === "sounds" ? await getSoundAlikes(lesson, seededRng(seed), exercise === "sounds") : null;
   // «Completar», con otras ya vistas del mismo tipo de palabra.
   const cloze = exercise === "fill" ? await getClozeMaterial(lesson, seededRng(seed)) : undefined;
   // «Frases» y «Teclear» se arman aquí: necesitan el catálogo para partir las frases y las de otros niveles para las opciones.
@@ -248,7 +248,7 @@ async function Practice({
     ) : exercise === "pinyin" ? (
       <PinyinGame key={key} lesson={lesson} signedIn />
     ) : exercise === "sounds" ? (
-      <SoundsGame key={key} seed={seed} lesson={lesson} signedIn />
+      <SoundsGame key={key} seed={seed} lesson={lesson} others={soundAlikes?.others} signedIn />
     ) : exercise === "choose" ? (
       <ChooseGame key={key} seed={seed} lesson={lesson} signedIn />
     ) : exercise === "fill" ? (

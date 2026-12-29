@@ -186,17 +186,17 @@ export async function getClozeMaterial(lesson: Lesson, rng: () => number): Promi
 }
 
 /**
- * Las palabras ya vistas que suenan como las de esta lección, para las opciones de «Escuchar». Solo
+ * Las palabras ya vistas que suenan como las de esta lección, para las opciones de «Escuchar» y, con `reading`, de «¿Cómo se lee?» (ahí el tono se ve escrito: siempre valen parejas de solo tono). Solo
  * viajan esas pocas, no todo lo visto. `tones`: ya va por HSK 2 y pueden salir parejas de solo tono. Si la consulta falla, la práctica sigue con las de la tanda.
  */
-export async function getSoundAlikes(lesson: Lesson, rng: () => number): Promise<{ others: ListenCard[]; tones: boolean }> {
+export async function getSoundAlikes(lesson: Lesson, rng: () => number, reading = false): Promise<{ others: ListenCard[]; tones: boolean }> {
   try {
     const { rows, seen } = await getSeenCards();
     const beyond = new Set(rows.filter((r) => r.senses?.word_levels.some((l) => l.standard === "hsk-3.0" && l.level >= 2)).map((r) => r.sense_id));
-    const tones = beyond.size >= TONES_FROM;
+    const tones = reading || beyond.size >= TONES_FROM;
     return { others: soundAlikes(listenCards(lesson), seen, rng, tones), tones };
   } catch (error) {
-    console.error("Escuchar, palabras parecidas:", error instanceof Error ? error.message : "error de la base");
+    console.error("Palabras que suenan parecido:", error instanceof Error ? error.message : "error de la base");
     return { others: [], tones: false };
   }
 }

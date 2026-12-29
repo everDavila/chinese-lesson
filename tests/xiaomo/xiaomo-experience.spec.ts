@@ -758,7 +758,8 @@ test.describe("Piloto · ejercicios objetivos", () => {
       // Sin caja «Elegiste / Era»: si fallaste, tu opción dice lo que de verdad es.
       await expect(page.getByText("Elegiste", { exact: true })).toHaveCount(0);
       const mine = page.locator("main ul li button").filter({ has: page.locator("svg.lucide-x") });
-      if (await mine.count()) await expect(mine).toContainText("es ");
+      // (una lectura que no es de ninguna palabra la explica el panel).
+      if (await mine.count()) await expect(page.getByRole("status")).toContainText(/Cambia|No era esa/);
       await page.getByRole("button", { name: /^(Siguiente|Terminar)$/ }).click();
     }
   });
@@ -903,7 +904,7 @@ test.describe("Piloto · ejercicios objetivos", () => {
       await expect(page.getByText(`${ok ? 1 : 2} / ${WORDS.length}`, { exact: true })).toBeVisible();
       await panel(page).getByRole("button").last().click();
     }
-    // Una sola pieza para todos: también en ¿Cómo se lee? (sin panel común) y en Gramática.
+    // Una sola pieza para todos: también en ¿Cómo se lee? y en Gramática.
     await open(page, `${PILOT}?p=sonidos`);
     await page.locator("main ul li button").first().click();
     await flag.click();

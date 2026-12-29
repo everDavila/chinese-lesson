@@ -1,13 +1,14 @@
-import { pinyinSegments, splitPinyin, toneOf, toneless } from "./pinyin.ts";
+import { alsoReads, readingKey } from "./char-readings.ts";
+import { toneRivals } from "./listening.ts";
 import { shuffled } from "./pairing.ts";
-import { toneVariants } from "./quiz.ts";
+import { pinyinSegments, splitPinyin, toneOf, toneless, withTone } from "./pinyin.ts";
+import { ALIKE, likeness } from "./sound-likeness.ts";
 
 // Práctica «¿Cómo se lee?» (antes «Sonidos»): pinyin → hanzi («bǎi», ¿cuál es?) y
 // hanzi → pinyin (¿cómo se lee 百?), mezcladas al azar. Mide lectura, no oído: el
-// audio suena solo después de elegir. Las opciones suenan parecido: primero palabras de la propia
-// práctica con el mismo sonido y otro tono (bǎi / bái), luego las que comparten
-// sílabas o letras, y en la pregunta de pinyin se completa con la misma sílaba
-// en otros tonos. Lógica pura: arma las preguntas y sus distractores.
+// audio suena solo después de elegir. Las opciones no delatan la respuesta (Ever, 2026-12-29):
+// al elegir el pinyin van dos parejas que solo cambian de tono (jiǔ, jiù, qiú, qiù), y al elegir el
+// hanzi, palabras que suenan parecido, de la práctica o ya vistas. Lógica pura.
 
 export type SoundCard = {
   id: string;
@@ -21,95 +22,119 @@ export type SoundDirection = "pinyin-hanzi" | "hanzi-pinyin";
 export type SoundQuestion = {
   card: SoundCard;
   direction: SoundDirection;
-  /** Barajadas; incluyen la respuesta. En «hanzi-pinyin» `id` es "tono:<pinyin>" si no es de una palabra de la práctica. */
+  /** Barajadas; incluyen la respuesta. En «hanzi-pinyin» `id` es "tono:<pinyin>" si esa lectura no es de una palabra conocida. */
   options: SoundCard[];
 };
 
 export const OPTION_COUNT = 4;
 /** Con menos de tres opciones la pregunta es una moneda al aire: se omite. */
 const MIN_OPTIONS = 3;
+/** Entre cuántas de las más parecidas se sortea, para que no salgan siempre las mismas. */
+const NEAREST = 5;
 
-const syllables = (pinyin: string) => splitPinyin(pinyin).map(toneless);
+const count = (pinyin: string) => splitPinyin(pinyin).length;
+const base = (pinyin: string) => splitPinyin(pinyin).map(toneless).join("").toLowerCase();
+/** Una lectura que no es de ninguna palabra conocida. */
+const invented = (pinyin: string): SoundCard => ({ id: `tono:${pinyin}`, hanzi: "", pinyin, meaning: "" });
 
-/** Cuánto se parece el sonido de `other` al de `card`: mismo sonido sin tono > sílabas iguales > inicio y final. */
-export function similarity(card: SoundCard, other: SoundCard): number {
-  const a = syllables(card.pinyin);
-  const b = syllables(other.pinyin);
-  if (a.join("") === b.join("")) return 100;
-  const sameSyllables = a.filter((s, i) => b[i] === s).length;
-  const ja = a.join("");
-  const jb = b.join("");
-  const sameStart = ja[0] === jb[0] ? 1 : 0;
-  const sameEnd = ja.slice(-2) === jb.slice(-2) ? 1 : 0;
-  const sameLength = a.length === b.length ? 1 : 0;
-  return sameSyllables * 10 + sameStart * 3 + sameEnd * 3 + sameLength;
+type Change = { at: number; tone: 1 | 2 | 3 | 4 };
+/**
+ * Los cambios de un solo tono que dejan una lectura falsa de verdad: no toca 一 ni 不, que cambian de tono al
+ * hablar, ni el tono neutro (míngbai / míngbái valen las dos), ni un tercero que sonaría igual.
+ */
+function toneChanges(card: SoundCard): Change[] {
+  const tones = splitPinyin(card.pinyin).map(toneOf);
+  const all = Array.from(card.hanzi);
+  // El 儿 del erhua no es una sílaba (一点儿, yìdiǎnr).
+  const chars = all.length === tones.length ? all : all.filter((c) => c !== "儿");
+  if (all.length > 0 && chars.length !== tones.length) return [];
+  return tones.flatMap((_, at) => ([1, 2, 3, 4] as const).flatMap((tone) => {
+    if (chars[at] === "一" || chars[at] === "不") return [];
+    const pinyin = apply(card.pinyin, [{ at, tone }]);
+    return toneRivals(card.pinyin, pinyin) && !alsoReads(card.hanzi, pinyin) ? [{ at, tone }] : [];
+  }));
 }
 
-/** Las palabras de `pool` que más suenan como `card`, de más a menos parecidas (desempate al azar). */
-function bySimilarity(card: SoundCard, pool: readonly SoundCard[], rng: () => number): SoundCard[] {
-  return shuffled(pool, rng)
-    .map((c) => ({ c, s: similarity(card, c) }))
-    .sort((x, y) => y.s - x.s)
-    .map((x) => x.c);
+function apply(pinyin: string, changes: readonly Change[]): string {
+  let at = -1;
+  return pinyinSegments(pinyin).map((s) => {
+    if (s.tone === null) return s.text;
+    at++;
+    const change = changes.find((c) => c.at === at);
+    return change ? withTone(s.text, change.tone) : s.text;
+  }).join("");
+}
+
+/** Las de `pool` de la que más se parece a `card` a la que menos: primero unas pocas cercanas, sorteadas. */
+function nearest(card: SoundCard, pool: readonly SoundCard[], rng: () => number): SoundCard[] {
+  const length = Array.from(card.hanzi).length;
+  const ranked = shuffled(pool, rng)
+    // A igual parecido, del mismo largo: si no, la buena se delata sin leer.
+    .map((c) => ({ c, near: likeness(card.pinyin, c.pinyin), fit: Array.from(c.hanzi).length === length ? 1 : 0 }))
+    .sort((a, b) => b.near + b.fit - a.near - a.fit);
+  const alike = ranked.slice(0, NEAREST).filter((r) => r.near >= ALIKE);
+  return [...shuffled(alike, rng), ...ranked.filter((r) => !alike.includes(r))].map((r) => r.c);
+}
+
+/** Pinyin → hanzi: palabras que suenan parecido. Ninguna se lee también como el pinyin que se ve. */
+function hanziOptions(card: SoundCard, pool: readonly SoundCard[], rng: () => number): SoundCard[] {
+  const usable = pool.filter((c) => !alsoReads(c.hanzi, card.pinyin) && (base(c.pinyin) !== base(card.pinyin) || toneRivals(card.pinyin, c.pinyin)));
+  const taken = new Set<string>();
+  return nearest(card, usable, rng).filter((c) => !taken.has(readingKey(c.pinyin)) && !!taken.add(readingKey(c.pinyin))).slice(0, OPTION_COUNT - 1);
+}
+
+/** Hanzi → pinyin: la buena con su hermana de tono y otra pareja que se le parece. */
+function pinyinOptions(card: SoundCard, pool: readonly SoundCard[], rng: () => number): SoundCard[] {
+  const usable = pool.filter((c) => !alsoReads(card.hanzi, c.pinyin));
+  // La hermana es una palabra de verdad si la hay (买 / 卖); si no, la misma lectura con otro tono.
+  const sister = (of: SoundCard): SoundCard | undefined => {
+    const real = shuffled(usable.filter((c) => c.hanzi !== of.hanzi && toneRivals(of.pinyin, c.pinyin) && !alsoReads(of.hanzi, c.pinyin)), rng)[0];
+    if (real) return real;
+    const changed = shuffled(toneChanges(of), rng).map((c) => apply(of.pinyin, [c])).find((p) => !alsoReads(card.hanzi, p));
+    return changed ? invented(changed) : undefined;
+  };
+  const others = nearest(card, usable.filter((c) => base(c.pinyin) !== base(card.pinyin)), rng);
+  const own = sister(card);
+  if (own) {
+    // Del mismo número de sílabas: con otro, la pareja se descarta de un vistazo.
+    for (const other of others.filter((c) => count(c.pinyin) === count(card.pinyin))) {
+      const pair = sister(other);
+      if (pair) return [own, other, pair];
+    }
+    const changes = shuffled(toneChanges(card), rng);
+    const first = changes[0];
+    const second = changes.find((c) => c.at !== first?.at);
+    // Sin otra palabra así: dos sílabas, cada una con dos tonos. Las cuatro se parecen igual entre sí.
+    if (first && second) return [[first], [second], [first, second]].map((c) => invented(apply(card.pinyin, c)));
+    if (changes.length >= MIN_OPTIONS - 1) return changes.slice(0, OPTION_COUNT - 1).map((c) => invented(apply(card.pinyin, [c])));
+  }
+  // Partículas sin tono (吗, 了): lecturas de otras palabras, también sin tono; si no, la buena sería la única sin tilde.
+  const bare = splitPinyin(card.pinyin).every((syllable) => toneOf(syllable) === 5);
+  const taken = new Set<string>();
+  return others
+    .filter((c) => !taken.has(base(c.pinyin)) && !!taken.add(base(c.pinyin)))
+    .slice(0, OPTION_COUNT - 1)
+    .map((c) => (bare && splitPinyin(c.pinyin).some((s) => toneOf(s) !== 5) ? invented(pinyinSegments(c.pinyin).map((s) => (s.tone === null ? s.text : withTone(s.text, 5))).join("")) : c));
 }
 
 /**
- * Una pregunta por palabra, con las dos direcciones mezcladas al azar (mitad y
- * mitad, sin orden fijo: el alumno no puede adivinar cuál viene). En «pinyin-hanzi» ninguna opción tiene el mismo pinyin exacto que la
- * respuesta (con solo el pinyin a la vista habría dos correctas). En
- * «hanzi-pinyin» las opciones son pinyin distintos entre sí. Una palabra sin
- * pinyin, o sin opciones suficientes, se omite.
+ * Una pregunta por palabra, con las dos direcciones mezcladas al azar (mitad y mitad, sin orden fijo: el alumno
+ * no puede adivinar cuál viene). `others`: palabras ya vistas, solo para las opciones. No hay dos opciones con la
+ * misma lectura ni otra lectura válida del carácter. Una palabra sin pinyin, o sin opciones suficientes, se omite.
  */
-export function buildQuestions(cards: readonly SoundCard[], rng: () => number, count = OPTION_COUNT, only?: ReadonlySet<string>): SoundQuestion[] {
+export function buildQuestions(cards: readonly SoundCard[], rng: () => number, others: readonly SoundCard[] = []): SoundQuestion[] {
   const seen = new Set<string>();
-  const unique = cards.filter((c) => {
-    if (!c.pinyin.trim() || splitPinyin(c.pinyin).length === 0 || seen.has(c.hanzi)) return false;
-    seen.add(c.hanzi);
-    return true;
-  });
-  // `only`: preguntar solo esas palabras (por hanzi), con distractores de toda la práctica.
-  const asked = only ? unique.filter((c) => only.has(c.hanzi)) : unique;
+  const fresh = (c: SoundCard) => count(c.pinyin) > 0 && !seen.has(c.hanzi) && !!seen.add(c.hanzi);
+  const asked = cards.filter(fresh);
+  const all = [...asked, ...others.filter(fresh)];
   const directions = shuffled(asked.map((_, i): SoundDirection => (i % 2 === 0 ? "pinyin-hanzi" : "hanzi-pinyin")), rng);
-  const out: SoundQuestion[] = [];
-  for (const [i, card] of asked.entries()) {
+  return asked.flatMap((card, i) => {
     const direction = directions[i];
-    const others = unique.filter((c) => c.hanzi !== card.hanzi && c.pinyin !== card.pinyin);
-    const ranked = bySimilarity(card, others, rng);
-    if (direction === "pinyin-hanzi") {
-      // Sin dos opciones con el mismo pinyin (百 y 摆 son bǎi): ningún par de homófonos entre las opciones.
-      const seenPinyin = new Set([card.pinyin]);
-      const picked = ranked.filter((c) => !seenPinyin.has(c.pinyin) && !!seenPinyin.add(c.pinyin)).slice(0, count - 1);
-      if (picked.length + 1 < MIN_OPTIONS) continue;
-      out.push({ card, direction, options: shuffled([card, ...picked], rng) });
-      continue;
-    }
-    // hanzi → pinyin: como mucho dos pinyin de otras palabras; el resto, la misma sílaba en otros tonos.
-    const distractors: SoundCard[] = [];
-    const taken = new Set([card.pinyin]);
-    for (const c of ranked) {
-      if (distractors.length >= 2) break;
-      if (taken.has(c.pinyin)) continue;
-      taken.add(c.pinyin);
-      distractors.push(c);
-    }
-    for (const v of toneVariants(card.pinyin, rng) ?? []) {
-      if (distractors.length >= count - 1) break;
-      if (taken.has(v)) continue;
-      taken.add(v);
-      distractors.push({ id: `tono:${v}`, hanzi: "", pinyin: v, meaning: "" });
-    }
-    for (const c of ranked) {
-      if (distractors.length >= count - 1) break;
-      if (taken.has(c.pinyin)) continue;
-      taken.add(c.pinyin);
-      distractors.push(c);
-    }
-    if (distractors.length + 1 < MIN_OPTIONS) continue;
-    out.push({ card, direction, options: shuffled([card, ...distractors], rng) });
-  }
-  return out;
+    const pool = all.filter((c) => c.hanzi !== card.hanzi && readingKey(c.pinyin) !== readingKey(card.pinyin));
+    const wrong = direction === "pinyin-hanzi" ? hanziOptions(card, pool, rng) : pinyinOptions(card, pool, rng);
+    return wrong.length + 1 < MIN_OPTIONS ? [] : [{ card, direction, options: shuffled([card, ...wrong], rng) }];
+  });
 }
-
 
 const MARKED = /[āáǎàēéěèīíǐìōóǒòūúǔùǖǘǚǜ]/;
 

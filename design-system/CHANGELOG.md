@@ -2,6 +2,10 @@
 
 Una entrada por cada cambio aprobado por Ever: qué cambió, su ID en decisions.md y qué catálogos se tocaron.
 
+## 2026-12-29 · «¿Cómo se lee?»: la tarjeta que se completa
+- Aprobada D45. D01 y D07 al día; learning-patterns y DIRECCION-VISUAL.md cambian la descripción de la tarjeta. Catálogos: sin cambios.
+- Reutiliza `NotebookCells`, `NotebookOption`, `NotebookSay` y `FeedbackPanel`; el marco vive en su propio CSS.
+
 ## 2026-12-29 · Votación del alumno: la palabra manda
 - Aprobada D44 sobre el prototipo «Votación del alumno: prototipo» (artefacto privado). Ever pidió dejar el pinyin. Catálogos: sin cambios (no muestran la votación).
 

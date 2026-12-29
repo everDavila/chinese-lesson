@@ -5074,3 +5074,27 @@ Capturas: no aplica, ninguna pantalla cambia.
 - **Probado:** GitHub en verde, `next build`, `tsc`, `eslint`, 612 unitarias, `validate:content`, visuales (29, 7 saltadas) y Xiaomo, 80 de 82: las dos conocidas de la analítica de Vercel en el build local.
 - **Contra `hanzi-dev`:** `ordenar-con-sesion`, `teclear-con-sesion`, `volver-a-oir`, `memoria-respuestas`, `clase-de-hoy`, `clase-sin-senal`, `lo-de-ayer` y `ensayo-clase` en WebKit.
 - **Sin desplegar:** Vercel sigue en su tope diario. Sale con lo demás cuando haya cupo.
+
+## 2026-12-29 — «¿Cómo se lee?»: la tarjeta se completa (rama `sonidos-cuaderno`, D45)
+
+**Origen.** GO de Ever a los cuatro cambios del prototipo.
+
+**Qué cambió.**
+- **Las opciones ya no delatan la respuesta** (`src/lib/sounds.ts`). Al elegir pinyin salen dos parejas que solo cambian de tono; al
+  elegir hanzi, palabras que suenan parecido, de la tanda o ya vistas.
+- **Ninguna lectura buena cuenta como mala:** `src/lib/char-readings.ts` es una lista a mano de caracteres con más de una lectura.
+  Conviene que la vea la profesora.
+- **La tarjeta 回纹** tiene un sitio para el pinyin y otro para el hanzi; al responder sale la palabra completa con su oración y nada
+  se mueve. Respuestas en la cuadrícula de «Elegir», al lado de la tarjeta en computadora.
+- **El fallo dice qué cambia** («Cambia el tono: hē y hě»). Colores de tono solo en la tarjeta; barra y audio sin rojo.
+
+**Medido con el temario** (HSK 1 a 3). Pinyin: preguntas en las que una sola pareja delataba la respuesta, de 99–100 % a 0. Hanzi:
+preguntas con alguna opción que suena parecido, antes 11–18 %; ahora 94 % si el alumno ya vio todo lo anterior, 58–69 % con 60 palabras
+vistas y 12–18 % si no ha visto nada más que la tanda.
+
+**Probado:** `tsc`, `eslint`, `next build`, 616 unitarias, `validate:content`, Xiaomo (82), `resumen-cuaderno` y `sonidos-cuaderno.mjs`
+(nuevo): 868 respuestas en Chromium en siete anchos y 372 en WebKit (360, 390 y 1280). Contra `hanzi-dev`, `sonidos-con-sesion.mjs`
+(nuevo, HSK 1 y 2), `escuchar-con-sesion` y `memoria-respuestas`.
+**Límite:** a 360×640, 1 de las 1000 oraciones maestras tapa 19 px de las respuestas de abajo (班).
+**Sin probar:** celular real y producción con sesión.
+Capturas: `bitacora-capturas/2026-12-29/20-como-se-lee-antes-*.png` (3; el antes solo tiene aciertos) y `21-como-se-lee-despues-*.png` (5).

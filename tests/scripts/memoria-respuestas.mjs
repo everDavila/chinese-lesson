@@ -57,7 +57,7 @@ try {
     escuchar: () => page.locator("main li button[aria-pressed]").first().click(),
     elegir: () => page.locator("main li button[aria-pressed]").first().click(),
     completar: () => page.locator("main li button[aria-pressed]").first().click(),
-    sonidos: () => page.locator("main li button[lang]").first().click(),
+    sonidos: () => page.locator("main li button[aria-pressed]").first().click(),
     pinyin: async () => { await page.locator("#pinyin-answer").fill("xo1"); await page.locator("#pinyin-answer").press("Enter"); },
     tonos: async () => {
       const count = await page.locator(".ton-work .pin-syl").count();
@@ -87,7 +87,7 @@ try {
       await page.screenshot({ path: path.join(process.env.TEMP ?? ".", `memoria-falla-${exercise}.png`) });
       continue;
     }
-    const right = /¡Bien!|Bien leído/.test(await page.locator("body").innerText());
+    const right = /¡Bien!/.test(await page.locator("body").innerText());
     let list = await rows();
     for (let i = 0; i < 20 && list.length === before; i++) { await page.waitForTimeout(300); list = await rows(); }
     const r = list.at(-1);
