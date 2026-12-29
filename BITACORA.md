@@ -5323,3 +5323,18 @@ Capturas: `bitacora-capturas/2026-12-29/26-hoja-trazos-390-oscuro.png` y `26-hoj
 - Unidas a `master`: `hoja-trazos` (hoja 8 para la profesora, no toca la app) y `opciones-ambiguas` («Elegir» y «Emparejar» ya no muestran dos respuestas válidas). Sin migración, variables ni dependencias.
 - **Pruebas:** `tsc`, `eslint`, 629 unitarias, `validate:content`, `validate:spanish`, `next build`, 29 visuales y 81 de Xiaomo, con sus dos fallos ya conocidos. `hoja-trazos.mjs`; `elegir-cuaderno` y `parejas-cuaderno` a 360 y 390 px. Contra `hanzi-dev`: `parejas-con-sesion` y `clase-de-hoy` de 15 min.
 - **Sin probar:** celular real y producción con sesión.
+
+## 2026-12-29 — La frase de «Repasar» se entiende (`frase-repasar`)
+
+En su primera clase, Ever preguntó qué quería decir «Lo más atrasado primero. Quedan 75 para otro día.». Con su GO, ahora dice:
+«Empezamos por las palabras que llevas más tiempo sin repasar. Otras 75 quedan para las próximas clases.»
+
+- La otra versión, con palabras de clases recientes, sigue el mismo texto: «Repasas lo de tus últimas clases y las palabras que llevas
+  más tiempo sin repasar.». Con una sola pendiente: «Otra queda para la próxima clase.».
+- Solo cambia el texto (`reviewNote`, `src/lib/class-plan.ts`); el orden y los tamaños siguen igual. Una clase ya empezada conserva la frase
+  anterior, porque se guarda con ella. Nivel Concentración.
+
+**Probado:** `tsc`, `eslint`, 628 unitarias, `next build` y, contra `hanzi-dev`, `lo-de-ayer.mjs` y `volver-con-atraso.mjs`; las dos frases, vistas
+a 360 y 390 px en claro. **Sin probar:** celular real, modo oscuro y escritorio.
+Capturas: `bitacora-capturas/2026-12-29/frase-repasar-despues-360.png` y `frase-repasar-despues-ultimas-clases-390.png`. Sin captura del antes: es
+un cambio de texto y la frase anterior queda citada arriba.
