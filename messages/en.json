@@ -391,7 +391,10 @@
       "Good",
       "Easy"
     ],
-    "saved": "Vote saved. You can change it while voting is open.",
+    "saved": "Vote saved",
+    "savedHint": "You can change it while voting is open.",
+    "selectOne": "Choose an option.",
+    "saving": "Saving…",
     "error": "Couldn't send it. Check your connection and try again.",
     "anonymous": "You vote without an account: nobody sees who voted what.",
     "writeTitle": "Write this word",

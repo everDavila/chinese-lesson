@@ -5,12 +5,13 @@ import { Link, usePathname } from "@/i18n/navigation";
 
 // "HSK 1" a secas es ambiguo: el HSK 2.0 tenía 6 niveles y 150 palabras en el
 // 1; el 3.0 tiene 9 y 300. Una sola nota al pie de toda la web dice cuál se
-// usa. En clase (pantalla completa) no hay pie: lo dice el "HSK n" de la
+// usa. En clase (pantalla completa, y en el celular del alumno) no hay pie: lo dice el "HSK n" de la
 // tarjeta al pasar el cursor.
 export function HskNote() {
   const t = useTranslations("Common");
   const pathname = usePathname();
-  if (pathname.startsWith("/present") || pathname.endsWith("/preview")) return null;
+  // En la clase en vivo del alumno (/live/<código>) tampoco: la votación entra entera en el celular.
+  if (pathname.startsWith("/present") || pathname.startsWith("/live/") || pathname.endsWith("/preview")) return null;
   // Enlaza la fuente oficial del temario (Chinese Test International).
   // La nota del HSK va en su línea y los enlaces en otra, con «·» solo entre ellos: así ningún punto
   // queda colgando al final ni al principio de una línea.

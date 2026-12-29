@@ -11,6 +11,7 @@ import {
   type FormEvent,
   type PointerEvent as ReactPointerEvent,
 } from "react";
+import { Check, LockKeyhole } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { castVoteAction, studentStateAction, type StudentState } from "@/actions/vote";
 import { LanguageSwitcher } from "@/components/language-switcher";
@@ -28,6 +29,15 @@ const POLL_MS = 2500;
 const CODE_LENGTH = 6;
 const SUCCESS_REACTION_MS = 950;
 const EMOJI = ["😕", "😣", "🙂", "😎"];
+// La palabra es la protagonista: crece según cuántos caracteres tenga y nunca pasa
+// del ancho (92cqi repartido entre los caracteres), para no partirse en dos líneas.
+const HANZI_SIZE = [
+  "text-[min(clamp(7.5rem,min(38vw,30vh),18rem),92cqi)]",
+  "text-[min(clamp(6rem,min(30vw,26vh),15rem),46cqi)]",
+  "text-[min(clamp(4.75rem,min(22vw,22vh),11rem),30.6cqi)]",
+  "text-[min(clamp(3.5rem,min(16vw,18vh),8rem),23cqi)]",
+];
+const hanziSize = (hanzi: string) => HANZI_SIZE[Math.min(Array.from(hanzi).length, 4) - 1] ?? HANZI_SIZE[3];
 const ACTIVE = [
   "border-rating-1 bg-rating-1/30",
   "border-rating-2 bg-rating-2/30",
@@ -81,9 +91,10 @@ export function StudentVote({ code }: { code: string }) {
   const ratings = t.raw("ratings") as string[];
   // Escritura en clase: la ronda abierta es de escribir (necesita más ancho y no es anónima).
   const writing = state?.status === "open" && state.kind === "write";
+  const voting = state?.status === "open" && !writing;
 
   return (
-    <main className={cn("mx-auto flex w-full flex-1 flex-col gap-6 px-4 py-6", writing ? "max-w-3xl" : "max-w-md")}>
+    <main className={cn("mx-auto flex w-full flex-1 flex-col px-4", voting ? "gap-3 py-3" : "gap-6 py-6", writing ? "max-w-3xl" : "max-w-md")}>
       <header className="flex items-center justify-between">
         <span lang="zh-Hans" className="font-hanzi text-2xl">认识</span>
         <div className="flex items-center gap-3">
@@ -118,13 +129,19 @@ export function StudentVote({ code }: { code: string }) {
       ) : state.kind === "write" && state.config ? (
         <ClassWrite code={code} round={{ evaluation: state.evaluation, hanzi: state.hanzi, pinyin: state.pinyin, config: state.config }} />
       ) : (
-        <section className="flex flex-col gap-5" aria-live="polite">
-          <div className="text-center">
-            <p lang="zh-Hans" className="font-hanzi text-7xl leading-tight">{state.hanzi}</p>
-            <p lang="zh-Latn" className="text-2xl text-muted-foreground">{state.pinyin}</p>
+        <section className="flex min-h-0 flex-1 flex-col gap-3" aria-live="polite">
+          <div className="flex min-h-36 flex-1 flex-col items-center justify-center gap-1 @container">
+            <p lang="zh-Hans" className={cn("font-hanzi leading-none whitespace-nowrap", hanziSize(state.hanzi))}>{state.hanzi}</p>
+            <p lang="zh-Latn" className="text-[22px] text-muted-foreground">{state.pinyin}</p>
           </div>
-          <h1 className="text-center text-lg font-medium">{t("question")}</h1>
-          <div className="grid grid-cols-2 gap-3" role="radiogroup" aria-label={t("question")}>
+          <div className="text-center">
+            <h1 className="text-lg font-semibold text-balance">{t("question")}</h1>
+            <p className="mt-1 inline-flex items-center gap-1.5 text-[13px] text-muted-foreground">
+              <LockKeyhole className="size-3.5" aria-hidden />
+              {t("anonymous")}
+            </p>
+          </div>
+          <div className="grid grid-cols-2 gap-2.5" role="radiogroup" aria-label={t("question")}>
             {ratings.map((label, i) => {
               const active = chosen[state.evaluation] === i + 1;
               return (
@@ -136,12 +153,17 @@ export function StudentVote({ code }: { code: string }) {
                   disabled={pending}
                   onClick={() => vote(state.evaluation, i + 1)}
                   className={cn(
-                    "flex min-h-24 flex-col items-center justify-center gap-1 rounded-2xl border-2 border-border bg-card text-lg transition-colors",
+                    "relative flex min-h-21 flex-col items-center justify-center gap-1 rounded-2xl border-2 border-border bg-card text-[17px] transition-colors disabled:cursor-wait",
                     active && ACTIVE[i],
                     active && "font-semibold",
                   )}
                 >
-                  <span className="text-3xl" aria-hidden>
+                  {active && (
+                    <span className="absolute top-2 right-2 flex size-[22px] items-center justify-center rounded-full bg-foreground text-card">
+                      <Check className="size-3.5" strokeWidth={3} aria-hidden />
+                    </span>
+                  )}
+                  <span className="text-[28px] leading-none" aria-hidden>
                     {EMOJI[i]}
                   </span>
                   {label}
@@ -149,17 +171,31 @@ export function StudentVote({ code }: { code: string }) {
               );
             })}
           </div>
-          {error ? (
-            <p role="alert" className="text-center text-sm text-destructive">
-              {t("error")}
-            </p>
-          ) : chosen[state.evaluation] ? (
-            <p className="text-center text-sm text-muted-foreground">{t("saved")}</p>
-          ) : null}
+          {/* La línea de estado siempre ocupa su lugar: nada salta al votar. */}
+          <div className="flex min-h-11 flex-col items-center justify-center text-center text-sm leading-snug text-muted-foreground">
+            {error ? (
+              <p role="alert" className="text-destructive">
+                {t("error")}
+              </p>
+            ) : pending ? (
+              <p>{t("saving")}</p>
+            ) : chosen[state.evaluation] ? (
+              <>
+                <p className="inline-flex items-center gap-1.5 font-semibold text-foreground">
+                  <Check className="size-4" strokeWidth={2.5} aria-hidden />
+                  {t("saved")}
+                </p>
+                <p>{t("savedHint")}</p>
+              </>
+            ) : (
+              <p>{t("selectOne")}</p>
+            )}
+          </div>
         </section>
       )}
 
-      {!writing && <p className="mt-auto text-center text-xs text-muted-foreground">{t("anonymous")}</p>}
+      {/* En la ronda de votar el aviso va bajo la pregunta; aquí, mientras espera. */}
+      {!writing && !voting && <p className="mt-auto text-center text-xs text-muted-foreground">{t("anonymous")}</p>}
     </main>
   );
 }
