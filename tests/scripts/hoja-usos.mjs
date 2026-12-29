@@ -18,7 +18,7 @@ async function run(width, scheme) {
   await page.goto(file);
   const shot = async (n) => { await page.waitForTimeout(200); await page.screenshot({ path: `${out}/hoja-usos-${n}-${tag}.png` }); };
   await shot("inicio");
-  ok((await page.locator("#list > li").count()) === 17, "diecisiete frases");
+  ok((await page.locator("#list > li").count()) === 30, "treinta frases");
   ok(!/undefined|null|__/.test(await page.locator("body").innerText()), "ningún dato suelto");
   await page.locator("label.pick", { has: page.locator("#p0-ok") }).click();
   await page.locator("label.pick", { has: page.locator("#p1-raro") }).click();
@@ -27,12 +27,12 @@ async function run(width, scheme) {
   await page.locator("#d1").scrollIntoViewIfNeeded();
   await shot("marcada");
   const text = await page.locator("#result").inputValue();
-  ok(text.startsWith("Revisión 7 · 2 de 17") && text.includes("1. NATURAL · 已经十点了，他还是没来。\n   [还是-todavía]") && text.includes("2. SUENA RARO · 外面很冷，我们还是坐车去吧。\n   → 外面很冷，我们坐车去吧。"), "el mensaje trae número, id y corrección");
+  ok(text.startsWith("Revisión 7 · 2 de 30") && text.includes("1. NATURAL · 已经十点了，他还是没来。\n   [还是-todavía]") && text.includes("2. SUENA RARO · 外面很冷，我们还是坐车去吧。\n   → 外面很冷，我们坐车去吧。"), "el mensaje trae número, id y corrección");
   await page.locator("#copy").click();
   await page.getByText("Copiado. Pégalo en el chat.").waitFor();
   ok((await page.evaluate(() => navigator.clipboard.readText())).startsWith("Revisión 7"), "copia el mensaje");
   await page.reload();
-  ok((await page.locator("#count").textContent()) === "2 de 17 marcadas", "sigue donde se quedó al recargar");
+  ok((await page.locator("#count").textContent()) === "2 de 30 marcadas", "sigue donde se quedó al recargar");
   await page.evaluate(() => document.querySelectorAll("details").forEach((d) => (d.open = true)));
   ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), "nada se sale a lo ancho");
   ok(!errors.length, `sin errores${errors[0] ? `: ${errors[0]}` : ""}`);

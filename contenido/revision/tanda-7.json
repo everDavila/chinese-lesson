@@ -1,7 +1,7 @@
 {
-  "titulo": "17 frases nuevas",
+  "titulo": "30 frases nuevas",
   "revision": 7,
-  "nota": "Usos frecuentes de HSK 2 y 3 sin ejemplo (contenido/borradores/frases-usos-hsk2-3.json). El id es el de esa lista.",
+  "nota": "Usos frecuentes sin ejemplo y palabras que solo salían dentro de otra (contenido/borradores/frases-usos-hsk2-3.json). El id es el de esa lista.",
   "frases": [
     {
       "de": "usos",
@@ -87,6 +87,71 @@
       "de": "usos",
       "id": "张-clasificador",
       "duda": "¿Le cambiaría algo para decirlo en la taquilla?"
+    },
+    {
+      "de": "usos",
+      "id": "店-suelta",
+      "duda": "¿Se dice 店 solo, o es más natural 商店?"
+    },
+    {
+      "de": "usos",
+      "id": "饭-suelta",
+      "duda": "¿Diría 饭 o 菜 aquí?"
+    },
+    {
+      "de": "usos",
+      "id": "男-suelta",
+      "duda": "¿男的 suena poco amable? ¿Es mejor 那个男人?"
+    },
+    {
+      "de": "usos",
+      "id": "女-suelta",
+      "duda": "¿Es descortés decir 女的 de una maestra?"
+    },
+    {
+      "de": "usos",
+      "id": "些-suelta",
+      "duda": "¿Suena igual de natural que 买一些水果?"
+    },
+    {
+      "de": "usos",
+      "id": "早上-suelta",
+      "duda": "¿Le cambiaría algo?"
+    },
+    {
+      "de": "usos",
+      "id": "歌-suelta",
+      "duda": "¿Le cambiaría algo?"
+    },
+    {
+      "de": "usos",
+      "id": "唱-suelta",
+      "duda": "¿Es lo que se dice, por ejemplo, en un karaoke?"
+    },
+    {
+      "de": "usos",
+      "id": "头-suelta",
+      "duda": "¿Diría 你的头还疼吗 o 你头还疼吗?"
+    },
+    {
+      "de": "usos",
+      "id": "周-suelta",
+      "duda": "¿Diría 一周 o 一个星期 al hablar?"
+    },
+    {
+      "de": "usos",
+      "id": "名-suelta",
+      "duda": "¿名 suena formal aquí? ¿Al hablar diría 二十个学生?"
+    },
+    {
+      "de": "usos",
+      "id": "久-suelta",
+      "duda": "¿Le cambiaría algo?"
+    },
+    {
+      "de": "usos",
+      "id": "长-suelta",
+      "duda": "Aquí 长 se lee zhǎng, «crecer». ¿Se entiende sin duda?"
     }
   ]
 }

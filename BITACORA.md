@@ -4734,3 +4734,13 @@ Capturas: `bitacora-capturas/2026-12-29/11-parejas-antes-*`, `12-parejas-despues
 - **Probado:** GitHub en verde, `next build`, `tsc`, `eslint`, 602 unitarias, `validate:content`, visuales (29 pasan, 7 saltadas), y contra `hanzi-dev` `parejas-con-sesion`, `clase-de-hoy` y `mis-errores`. `capturas-practicar-componentes` funciona con los selectores nuevos. Xiaomo, 80 de 82: las dos conocidas de la analítica de Vercel en el build local.
 - `parejas-cuaderno.mjs`: 518 momentos sin avisos de «Parejas». Contra un build local marca 21, uno por página: el 404 de `/_vercel/insights/script.js`; convendría que el guion lo ignore.
 - **Sin probar:** celular real, lector de pantalla y producción con sesión.
+
+## 2026-12-29 — La hoja 7 pasa de 17 a 30 frases (rama `hoja-usos-2`)
+
+13 frases en borrador para palabras de HSK 1 a 3 que en sus ejemplos solo salían dentro de otra, así que «Completar» no
+tenía frase mejor: 店, 饭, 男, 女, 些, 早上, 歌, 唱, 头, 周, 名, 久 y 长. En los datos, con id `…-suelta`. Quedan fuera 边, 国, 外,
+季, 园 y 员, que casi nunca van solas, y 喂 y 完, cuyos ejemplos ya sirven. 妈妈做的饭很好吃 ya existe como ejemplo de otra
+palabra. Siguen sin revisar, sin audio y fuera de la app.
+
+**Pruebas.** Cada palabra va suelta (`standsAlone`) y dentro de su nivel; `tests/scripts/hoja-usos.mjs` a 360, 390 oscuro y
+1000. Mismo artefacto privado, actualizado. Capturas: las de `hoja-usos-*` del mismo día, rehechas.
