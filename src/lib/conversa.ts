@@ -39,6 +39,22 @@ export function lineProblem(input: string): "empty" | "not-hanzi" | "long" | nul
   return [...text].length > SENTENCE_MAX ? "long" : null;
 }
 
+/** Freno 1: la frase es igual a la última que escribió el alumno. Otra respuesta de la IA no ayuda y se paga. */
+export function repeatsLast(lines: readonly Line[], input: string): boolean {
+  const last = lines.findLast((l) => l.who === "yo");
+  return last !== undefined && bare(last.zh) === bare(input);
+}
+
+/** Freno 2: cuántas veces seguidas, al final, ella no entendió. Recibe lo que entendió en cada respuesta suya, en orden. */
+export function missesInARow(understood: readonly boolean[]): number {
+  let n = 0;
+  for (let i = understood.length - 1; i >= 0 && !understood[i]; i--) n++;
+  return n;
+}
+
+/** Con dos «no te entendí» seguidos, el siguiente intento no va a la IA: se abre «¿Cómo lo digo?». */
+export const MISSES_BEFORE_HELP = 2;
+
 /** La conversación tal como llega del navegador: alterna, empieza ella con su frase de apertura y cada frase cabe. */
 export function validHistory(scene: Scene, lines: unknown): lines is Line[] {
   if (!Array.isArray(lines) || lines.length === 0 || lines.length > MAX_TURNS * 2 + 1) return false;

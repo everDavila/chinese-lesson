@@ -5,7 +5,7 @@ import { Check, ChevronLeft, Lightbulb, SendHorizontal, Volume2 } from "lucide-r
 import { conversaHint, conversaReview, conversaTurn, openingAudio, type Reviewed } from "@/actions/conversa";
 import { Button, buttonVariants } from "@/components/ui/button";
 import { Link } from "@/i18n/navigation";
-import { goalsMet, lineProblem, mine, MAX_TURNS, wordsUsed, HINT_MAX, type Line, type Scene } from "@/lib/conversa";
+import { goalsMet, lineProblem, mine, missesInARow, MISSES_BEFORE_HELP, MAX_TURNS, repeatsLast, wordsUsed, HINT_MAX, type Line, type Scene } from "@/lib/conversa";
 import { bare, cleanIntent, diffSentences, hideAnswer } from "@/lib/free-correction";
 import type { Hint } from "@/lib/conversa";
 import { enqueueAnswer } from "@/lib/outbox";
@@ -73,6 +73,10 @@ export function ConversaGame({ scene, openerPinyin, signedIn, onExit, onDone }: 
   const [helpWarning, setHelpWarning] = useState("");
   const [helpBusy, setHelpBusy] = useState(false);
   const [helps, setHelps] = useState(0);
+  /** Cuántas frases había cuando recibió la última ayuda: los «no te entendí» de antes ya no cuentan para el freno. */
+  const [hintAt, setHintAt] = useState(0);
+  /** La ayuda se abrió por el freno de los «no te entendí»: lo dice arriba. */
+  const [braked, setBraked] = useState(false);
   const [review, setReview] = useState<Reviewed[] | null>(null);
   const [reviewFailed, setReviewFailed] = useState(false);
   const bottom = useRef<HTMLDivElement>(null);
@@ -99,6 +103,15 @@ export function ConversaGame({ scene, openerPinyin, signedIn, onExit, onDone }: 
     if (problem === "empty") return;
     if (problem === "not-hanzi") return setWarning("Escríbela solo en caracteres chinos, sin letras ni números.");
     if (problem === "long") return setWarning("Muy larga: mejor una idea por frase.");
+    // Los dos frenos no llaman a la IA: repetir la misma frase o seguir a ciegas tras dos «no te entendí».
+    if (repeatsLast(lines, typed)) return setWarning("Ya lo dijiste. Prueba otra forma o pide «¿Cómo lo digo?».");
+    const herUnderstood = lines.flatMap((l, i) => (l.who === "ella" && i > 0 && i >= hintAt ? [said[i]?.understood ?? true] : []));
+    if (missesInARow(herUnderstood) >= MISSES_BEFORE_HELP) {
+      setWarning("");
+      setBraked(true);
+      setHelpOpen(true);
+      return;
+    }
     setWarning("");
     const next: Line[] = [...lines, { who: "yo", zh: typed.trim() }];
     setLines(next);
@@ -129,6 +142,8 @@ export function ConversaGame({ scene, openerPinyin, signedIn, onExit, onDone }: 
     if (r.kind !== "hint") return setHelpWarning(r.kind === "signin" ? "Tu sesión se cerró." : "No pude buscarlo ahora. Prueba de nuevo.");
     setHint(r);
     setHelps((n) => n + 1);
+    setHintAt(lines.length);
+    setBraked(false);
   };
 
   const finish = async () => {
@@ -327,7 +342,7 @@ export function ConversaGame({ scene, openerPinyin, signedIn, onExit, onDone }: 
           <form className="flex flex-col gap-3" onSubmit={(e) => { e.preventDefault(); void askHelp(); }}>
             <div className="flex items-center justify-between">
               <h2 className="font-display text-xl font-semibold">¿Cómo lo digo?</h2>
-              <Button type="button" variant="ghost" onClick={() => { setHelpOpen(false); setHint(null); setWant(""); setHelpWarning(""); }}>Cerrar</Button>
+              <Button type="button" variant="ghost" onClick={() => { setHelpOpen(false); setHint(null); setWant(""); setHelpWarning(""); setBraked(false); }}>Cerrar</Button>
             </div>
             {hint ? (
               <div className="flex flex-col gap-2 rounded-xl border border-border bg-background p-3">
@@ -340,6 +355,7 @@ export function ConversaGame({ scene, openerPinyin, signedIn, onExit, onDone }: 
               </div>
             ) : (
               <>
+                {braked && <p className="rounded-xl bg-gold/12 px-3 py-2 text-sm">Dos veces no te entendió. Antes de intentarlo otra vez, mira cómo se dice.</p>}
                 <label htmlFor="conversa-want" className="text-sm text-muted-foreground">Escríbelo en español</label>
                 <input id="conversa-want" lang="es" autoComplete="off" maxLength={HINT_MAX} value={want} onChange={(e) => { setWant(e.target.value); setHelpWarning(""); }} className={FIELD} />
                 {helpWarning && <p role="alert" className="text-sm text-destructive">{helpWarning}</p>}

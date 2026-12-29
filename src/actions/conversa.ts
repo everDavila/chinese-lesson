@@ -13,6 +13,7 @@ import {
   parseHint,
   parseReview,
   parseTurn,
+  repeatsLast,
   reviewMessages,
   turnMessages,
   validHistory,
@@ -89,7 +90,7 @@ export type TurnResult = { kind: "turn"; turn: Turn; pinyin: string; goals: stri
 
 export async function conversaTurn(sceneId: string, lines: Line[], before: string[]): Promise<TurnResult> {
   const scene = sceneById(sceneId);
-  if (!scene || !validHistory(scene, lines) || lines.at(-1)?.who !== "yo" || mine(lines).length > MAX_TURNS) return { kind: "invalid" };
+  if (!scene || !validHistory(scene, lines) || lines.at(-1)?.who !== "yo" || mine(lines).length > MAX_TURNS || repeatsLast(lines.slice(0, -1), lines.at(-1)!.zh)) return { kind: "invalid" };
   const done = Array.isArray(before) ? before.filter((g): g is string => typeof g === "string") : [];
   const r = await withBudget("turno", WORST.turn, async (call) => {
     let note = "";
