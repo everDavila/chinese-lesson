@@ -4727,3 +4727,10 @@ contra `hanzi-dev`: 15 palabras, alumno temporal borrado. Las cinco de Xiaomo de
 Sin probar: `next build`, Xiaomo completo, celular real, lector de pantalla y `capturas-practicar-componentes.mjs`, actualizado sin correr.
 En celulares chicos, una ronda de seis o siete parejas pide deslizar; la explicación queda siempre a la vista.
 Capturas: `bitacora-capturas/2026-12-29/11-parejas-antes-*`, `12-parejas-despues-*`, `13-parejas-despues-oscuro-*`.
+
+## 2026-12-29 — Integración de `parejas-cuaderno` a `master`
+
+- Merge `cb1a2dc`, en la revisión que ordenó Ever. Choque solo en `BITACORA.md`; sin migración, variables ni dependencias.
+- **Probado:** GitHub en verde, `next build`, `tsc`, `eslint`, 602 unitarias, `validate:content`, visuales (29 pasan, 7 saltadas), y contra `hanzi-dev` `parejas-con-sesion`, `clase-de-hoy` y `mis-errores`. `capturas-practicar-componentes` funciona con los selectores nuevos. Xiaomo, 80 de 82: las dos conocidas de la analítica de Vercel en el build local.
+- `parejas-cuaderno.mjs`: 518 momentos sin avisos de «Parejas». Contra un build local marca 21, uno por página: el 404 de `/_vercel/insights/script.js`; convendría que el guion lo ignore.
+- **Sin probar:** celular real, lector de pantalla y producción con sesión.
