@@ -4783,3 +4783,22 @@ Sin probar: que alguien que sepa bien chino lo revise.
   casi lo mismo en español («El libro está encima de la mesa» / «Hay un libro sobre la mesa»).
 - **Probado:** 144 respuestas en Chromium y WebKit, seis tamaños; tras el ajuste para celulares chicos, 72 más a 320, 360 y 390 px sin
   que se muevan los renglones. Espera el GO de Ever.
+
+## 2026-12-29 — «Frases» como hoja de cuaderno (D42, rama `frases-teclear-cuaderno`)
+
+**Origen.** GO de Ever a los tres cambios del prototipo. Antes, al fallar, la frase elegida salía en letra pequeña y el panel solo
+decía «No era esa».
+
+**Qué cambió.** `sentence-listening-game.tsx` y su CSS usan la forma de «Escuchar». `src/lib/sentence-compare.ts` (nuevo) señala lo
+que cambia entre las dos frases y elige la palabra clave. Se conserva: qué se pregunta, qué se guarda, velocidad, Auto y reforzar.
+- **La palabra clave** solo dice una acepción que se lee en la traducción de esa frase y no en la otra. Sale en 3 de cada 4 fallos
+  posibles (1434 de 1900, medido antes de exigir la tilde en palabras cortas); en el resto, «No era esa» y las dos frases.
+- **Tildes:** 什么 «qué» casaba con «A la hora que quieras»; en palabras de hasta tres letras la tilde tiene que coincidir.
+- **Sin cambiar, falta el GO de Ever:** respuestas casi iguales, como «El libro está encima de la mesa» / «Hay un libro sobre la mesa»
+  y «¿Cómo te llamas?» / «¿Me dice su nombre, por favor?».
+
+**Pruebas.** `tsc`, `eslint` de lo tocado, 604 unitarias, `validate:content`. `frases-cuaderno.mjs`: 252 respuestas en Chromium (siete
+tamaños) y 180 en WebKit (cinco), claro y oscuro, sin avisos. `frases-con-sesion.mjs` contra `hanzi-dev`: 20 frases de HSK 1 a 3,
+alumno temporal borrado. `memoria-respuestas.mjs` y `clase-de-hoy.mjs` pasan (en esa clase no tocó el bloque «Frases»).
+Sin probar: `next build`, Xiaomo, celular real y lector de pantalla.
+Capturas: `bitacora-capturas/2026-12-29/14-frases-antes-*`, `15-frases-despues-*`, `16-frases-despues-oscuro-*`.

@@ -2,6 +2,10 @@
 
 Una entrada por cada cambio aprobado por Ever: qué cambió, su ID en decisions.md y qué catálogos se tocaron.
 
+## 2026-12-29 · «Frases» como hoja de cuaderno
+- Aprobada D42. learning-patterns y DIRECCION-VISUAL.md suman el caso. Catálogos: sin cambios.
+- Reutiliza la forma de «Escuchar» (`listening-game.css`), `VoiceDrop` y `NotebookOption`.
+
 ## 2026-12-29 · «Parejas» como tabla de cuaderno
 - Aprobada D41. learning-patterns y DIRECCION-VISUAL.md suman el caso. Catálogos: sin cambios.
 - `PracticeHeader` admite un tramo por ronda con su avance (`segments`); «Parejas» deja de tener cabecera propia.
