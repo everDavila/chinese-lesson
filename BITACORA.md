@@ -5028,3 +5028,10 @@ como fichas separadas (zhè, gè). «Descompón» y «Conversa» no guardan el p
 
 Capturas: `bitacora-capturas/2026-12-29/voto-1-sin-votar-360.png`, `voto-2-guardado-360.png`, `voto-2-guardado-360-oscuro.png`, `voto-2-guardado-390.png`, `voto-2-guardado-390-oscuro.png`, `voto-3-un-caracter-360.png`, `voto-4-cuatro-caracteres-360.png`.
 
+## 2026-12-29 — Integración de `pinyin-gramatica` y `voto-alumno` a `master`
+
+- Merges `9bf25c6e` y `3b6d7fe3`, en la revisión que ordenó Ever. Chocó solo `BITACORA.md`, por añadir al final: se conservaron los dos lados. Sin migración, variables ni dependencias.
+- **Probadas juntas:** GitHub en verde, `next build`, `tsc`, `eslint`, 611 unitarias, `validate:content`, `gramatica-validar`, `simulacro-validar`, `gramatica-niveles.mjs`, visuales (29, 7 saltadas) y Xiaomo, 80 de 82: las dos conocidas de la analítica de Vercel en el build local.
+- **Votación, contra `hanzi-dev`:** `voto-alumno.mjs` pasa 2 de 2. Antes falló una vez por la propia prueba: inventó un código de clase con «L», que la base no admite (`^[A-HJ-KM-NP-Z2-9]{6}$`). Falta corregir ese generador.
+- **Sin probar:** el chequeo nuevo de `recorridos.spec.ts` (la sesión de la profesora en desarrollo venció) y celular real.
+- **Tope de Vercel:** el despliegue de `lo-de-ayer` (`23c446e7`) no salió: «Deployment rate limited — retry in 24 hours». Iban 102 despliegues en 24 horas, 64 de ellos vistas previas de ramas. No es un fallo del código; producción siguió en `2928eb2c`.
