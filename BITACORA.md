@@ -4524,3 +4524,9 @@ Capturas: `bitacora-capturas/2026-12-29/ingles-hsk1-lista-390{,-oscuro}-{antes,d
 - Merge `331da70`, en la revisión que ordenó Ever. Choques solo en los dos documentos; sin migración, variables ni dependencias. No cambia código de la app: un guion, el lote en borradores y una prueba.
 - **Probado:** GitHub en verde, `next build`, `tsc`, `eslint`, 592 unitarias, `validate:content`, visuales (29 pasan, 7 saltadas) y `ingles-hsk1.mjs` contra `hanzi-dev`.
 - Los 202 significados no están en la base de producción: simulados sin descuadres, esperan GO de Ever.
+
+## 2026-12-29 — Carga en producción: 202 significados en inglés de HSK 1
+
+- GO de Ever en la sesión integradora. Respaldo previo: `backups/supabase-2026-12-29T1523.json`. Simulada antes: 202 cambios, sin descuadres.
+- `corregir-hsk2-3.mjs --archivo correcciones-ingles-hsk1.json --db --aplicar`. **Comprobado contra el respaldo:** de 11132 sentidos cambiaron 202, solo `meaning_en`; ninguna frase. Los 202 quedaron iguales a lo aprobado.
+- **Sin probar:** la lista con sesión y la app en inglés en producción.

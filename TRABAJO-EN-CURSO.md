@@ -20,11 +20,10 @@ La integradora revisa GitHub cada 30 minutos, por orden de Ever, y pone al día 
   `arreglo-a11y-matiz` y `ingles-hsk1`.
 - **Falló:** nada pendiente. La prueba visual de contraste que falló desde `matices-espanol` ya pasa (`arreglo-a11y-matiz`).
 - **Espera a Ever (GO):**
-  - Cargar en la base de producción los 202 significados en inglés de `ingles-hsk1`, con respaldo previo. No cambia el chino ni el español. Ya está en `hanzi-dev`.
   - Guardar en GitHub una copia de `unslop-practicar` (15 archivos sin commit) y de `habla-practicar`, sin unirlas.
 - **Base de producción:** 64 significados pasaron a «clasificador» el 2026-12-28, con GO de Ever y respaldo previo.
   El mismo día se cargaron el español y el pinyin de 120 frases de ejemplo de HSK 1 a 3, también con GO y respaldo.
-  El 2026-12-29, 132 significados de HSK 1, 24 frases de ejemplo y 11 matices, igual.
+  El 2026-12-29, 132 significados de HSK 1, 24 frases de ejemplo, 11 matices y 202 significados en inglés, igual.
 
 ## Aviso de producto (2026-12-08): el foco es el alumno
 
@@ -231,7 +230,7 @@ carpeta sí permite pisarse archivos, dependencias y cambios de rama.
 | Claude Code | `significados-hsk1` | `claude-code-chinese-lesson-lee-textos` | 3081 | 132 significados de HSK 1 sin restos de diccionario; el guion `corregir-hsk2-3.mjs` acepta `--archivo` | **Integrada en `master`** (2026-12-29, `014010c`), con GO de Ever, también para cargar producción. Sin migración, variables ni dependencias. Tras unir: `npm run validate:content`, `test:unit` y `next build`. **Base de producción cargada** (2026-12-29, 132 significados), con GO de Ever y respaldo previo |
 | Claude Code | `matices-espanol` | `claude-code-chinese-lesson-lee-textos` | 3082 | 11 matices de HSK 1 a 3 corregidos y archivos igualados a la base | **Integrada en `master`** (2026-12-29, `94c22d3`). Sin migración, variables ni dependencias. **Base de producción cargada** (2026-12-29, 11 matices), con GO de Ever y respaldo previo |
 | Claude Code | `arreglo-a11y-matiz` | `claude-code-chinese-lesson-lee-textos` | — | La prueba de contraste mide 了解 en vez de 知道 | **Integrada en `master`** (2026-12-29, `7db22bf`). Solo cambia una prueba |
-| Claude Code | `ingles-hsk1` | `claude-code-chinese-lesson-lee-textos` | 3082 | 202 significados en inglés de HSK 1 | **Integrada en `master`** (2026-12-29, `331da70`), con GO de Ever. Sin migración, variables ni dependencias. **La base va aparte y pide GO de Ever:** ya está en `hanzi-dev`; en producción, `npm run db:backup` y `node --env-file=.env.local scripts/corregir-hsk2-3.mjs --archivo correcciones-ingles-hsk1.json --db --aplicar` (202 cambios) |
+| Claude Code | `ingles-hsk1` | `claude-code-chinese-lesson-lee-textos` | 3082 | 202 significados en inglés de HSK 1 | **Integrada en `master`** (2026-12-29, `331da70`), con GO de Ever. Sin migración, variables ni dependencias. **Base de producción cargada** (2026-12-29, 202 significados en inglés), con GO de Ever y respaldo previo |
 | Claude Code | `ordenar-notas` | `claude-code-chinese-lesson-escuchar` | 3096 | «Ordenar»: el porqué en todas sus frases y otros órdenes correctos; «Pinyin»: seis palabras que siempre salían mal | **Integrada en `master`** (2026-12-29, `c8a2a9b`), con GO de Ever a las notas. Sin migración, variables ni dependencias; no toca `AGENTS.md`. **Tras unir:** `npm run test:unit`, `validate:content` y `node tests/scripts/ordenar-cuaderno.mjs [puerto]` |
 | Claude Code | `pinyin-cuaderno` | `claude-code-chinese-lesson-escuchar` | 3096 | «Pinyin» como renglón de cuaderno: botones de tono, en rojo solo la sílaba que falló y valen yī y bù (D39) | **Integrada en `master`** (2026-12-29, `2736c04`), con GO de Ever. Sin migración, variables ni dependencias; no toca `AGENTS.md`. **Tras unir:** `npm run test:unit`, `node tests/scripts/pinyin-cuaderno.mjs [puerto]`, `npm run test:xiaomo` y, contra `hanzi-dev`, `pinyin-con-sesion.mjs` |
 
