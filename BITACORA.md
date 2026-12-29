@@ -4854,3 +4854,9 @@ Quedan tres frases con espacio antes de «？» (你愿意等吗, 谁渴了, 这
 **Pruebas.** `tsc`, `eslint` sin errores, 605 unitarias, `validate:content`, `validate:spanish`. Respaldo
 `backups/supabase-dev-2026-12-29T1729.json` y carga en `hanzi-dev`; al repetir la búsqueda no queda ninguno. Producción: solo
 simulación, 11 cambios que cuadran. Sin `next build` ni visuales: no cambia código de la app. Sin capturas: microcambios.
+
+## 2026-12-29 — Integración de `pinyin-escritura` a `master`
+
+- Merge `de36f32`, en la revisión que ordenó Ever. Chocó solo `BITACORA.md`, por añadir al final: se conservaron los dos lados. Sin migración, variables ni dependencias.
+- **Probado:** GitHub en verde, `next build`, `tsc`, `eslint`, 605 unitarias, `validate:content`, visuales (29, 7 saltadas) y Xiaomo, 80 de 82: las dos conocidas de la analítica de Vercel en el build local.
+- Los 11 pinyin no están en la base de producción: simulados, cuadran los 11, esperan GO de Ever.
