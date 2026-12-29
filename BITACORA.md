@@ -4483,3 +4483,15 @@ un poco. `src/components/hanzi/hanzi-cells.tsx` queda sin uso; no se borró.
 - **Probado:** GitHub en verde, `next build`, `tsc`, `eslint`, 592 unitarias, `validate:content`, `pinyin-cuaderno.mjs` (112 respuestas, 0 avisos), y contra `hanzi-dev` `pinyin-con-sesion` y `clase-de-hoy`. Xiaomo, 80 de 82: las dos conocidas de la analítica de Vercel en el build local.
 - **Visuales: 27 pasan y 2 fallan**, la misma prueba en claro y oscuro (`a11y.spec.ts:35`). No viene de esta rama: `matices-espanol` reescribió el matiz de 知道 y ya no contiene la palabra que la prueba mide. En aquella integración no se corrieron las visuales y no se vio. El contraste no cambió; falta ajustar la prueba.
 - **Sin probar:** celular real con el teclado abierto, lector de pantalla y producción con sesión.
+
+## 2026-12-29 — «Tonos»: propuesta y prototipo; se borra `hanzi-cells.tsx`
+
+- **Borrado con GO de Ever:** `src/components/hanzi/hanzi-cells.tsx`, sin uso desde D39. `tsc` limpio.
+- **Prototipo, sin programar:** `design/practicar/tonos/prototipo.html` (Concentración: decidir solo con el oído). Un solo
+  juego de cinco teclas bajo el renglón de cuatro líneas; el hanzi y el significado salen al corregir; en rojo solo la
+  sílaba que falló, con el motivo y la oración; si existe, la palabra real con el tono elegido (买 / 卖); entran las
+  palabras con 一 y 不. Las teclas usan las marcas ā á ǎ à, no curvas (D34 sigue pendiente).
+- **Medido:** hoy entran 925 de 961 palabras de HSK 1 a 3; 22 de las que faltan llevan 一 o 不. De 978 fallos posibles en
+  una sola sílaba, 222 dan otra palabra real. En producción, las 961 y las 222 ya tienen voz de Azure.
+- **Probado:** jugado en Chromium y WebKit, seis tamaños, claro y oscuro: el renglón no se mueve al corregir. En 360 × 640
+  algunas correcciones piden deslizar hasta 77 px.
