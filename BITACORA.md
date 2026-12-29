@@ -4057,7 +4057,7 @@ Capturas: `completar-antes-*`, `completar-despues-*` (390 y 1280, claro y oscuro
 
 ## 2026-12-28 — Ejemplos cuya traducción perdía la palabra (rama `ejemplos-que-ensenan`)
 
-- **Qué:** triaje de los avisos C (19), D (138) y G (536) de `auditar-ejemplos.mjs` en HSK 1 a 3. La mayoría es ruido; se corrigen 22 traducciones y un pinyin (把门开开, «Bǎmén» → «Bǎ mén»). Son 24 filas: 3 en HSK 1, 4 en HSK 2 y 17 en HSK 3. **Ningún cambio toca el chino.**
+- **Qué:** triaje de los avisos C (19), D (138) y G (536) de `auditar-ejemplos.mjs` en HSK 1 a 3. La mayoría es ruido; se corrigen 22 traducciones y un pinyin (把门开开, «Bǎmén» → «Bǎ mén»). Son 24 filas: 4 en HSK 1, 3 en HSK 2 y 17 en HSK 3. **Ningún cambio toca el chino.**
 - **El fallo típico:** la frase en español era natural, pero dejaba fuera la palabra que enseña. 那些狗都很大 sin «todos», 我现在不想吃午饭 «No quiero comer ahora», 别让狗进来 «Mantén al perro fuera», 你必须离开 «Es necesario que te vayas». También cinco frases con 您 traducidas de tú.
 - **Base:** aplicado en `hanzi-dev`; al repetir la simulación, 0 cambios. **Producción pendiente del GO de Ever:** la simulación da las mismas 24 actualizaciones, sin altas ni borrados.
 - **Quedan para la tanda del chino, con audio, tras la profesora:** 我起床早 (más natural 我起得早), 你听见吗 (你听见了吗), 我不要一辆车; y un espacio antes de «？» en 你愿意等吗, 谁渴了 y 这是谁的手表呢.
@@ -4243,6 +4243,138 @@ en vivo).
 - **Visto al leer el código, sin corregir:** tras dos «no te entendí», cada envío reabre «¿Cómo lo digo?» hasta recibir una ayuda. Si la ayuda falla, no se puede seguir la escena: solo queda «Terminar aquí».
 - **Sin probar:** el freno 2, celular real y producción con sesión.
 
+---
+
+## 2026-12-29 — «Conversa»: el freno 2 salta una vez por racha
+
+**Qué pasó.** La integradora vio, leyendo `send` y `askHelp`, que `hintAt` solo avanzaba al recibir una ayuda: tras dos
+«no te entendí», si el alumno cerraba la ayuda sin pedirla o la ayuda fallaba, cada envío la reabría y la escena
+quedaba trabada (solo quedaba «Terminar aquí»). Y «Repetir la escena» no reiniciaba `hintAt` ni `braked`.
+
+**Arreglo** (`src/components/student/conversa-game.tsx`). Al saltar el freno, `hintAt` pasa a la frase actual: los
+fallos de esa racha dejan de contar y el siguiente envío va a la IA. «Repetir la escena» pone `hintAt` en 0 y `braked`
+en falso.
+
+**Pruebas.** tsc, eslint y `test:unit` (589). Sin cambio visible.
+
+## 2026-12-29 — Integración del arreglo del freno 2 de `conversa` a `master`
+
+- Merge `a7968df`, en la revisión que ordenó Ever. Sin choques, migración, variables ni dependencias. Cierra el hueco anotado al integrar los frenos: la escena ya no se traba si la ayuda falla o se cierra.
+- **Probado:** GitHub en verde, `next build`, `tsc`, `eslint`, 589 unitarias, `validate:content` y Xiaomo (80 de 82: las dos conocidas de la analítica de Vercel en el build local).
+- **Sin probar:** el freno 2 en vivo, celular real y producción con sesión.
+
+## 2026-12-28 — Significados de HSK 1 sin restos de diccionario (rama `significados-hsk1`)
+
+- **Por qué:** HSK 2 y 3 se revisaron el 2026-12-27; HSK 1 seguía con restos de diccionario: 猫 «esconderse», 二 «tonto», 唱 «llamar a gritos», 没有 «no ser», 下雨 «lloviendo», 来 «yo lo hago», 想 «echar de menos». Y 明天, 上午 y 早上 decían «mañana» los tres.
+- **Qué cambia:** 132 de 300 significados, con el criterio de HSK 2 y 3: primero el uso principal, sin sentidos raros y en español latino neutro. Tabla: `contenido/borradores/correcciones-hsk1.md`. No toca chino, pinyin, frases ni audios.
+- **Guion:** `corregir-hsk2-3.mjs` acepta `--archivo correcciones-hsk1.json`; sin esa opción hace lo de siempre.
+- **Base (GO de Ever el 2026-12-29):** los 132 aplicados en `hanzi-dev`, con respaldo `backups/supabase-dev-2026-12-29T0503.json`; al repetir la simulación, 0 cambios. **Producción:** tiene el GO y falta cargarla, con respaldo previo; la simulación da 132, sin filas que no cuadren.
+- **Visto, sin tocar:** en 东西, 家, 觉得, 认识 y 知道 el archivo dice algo distinto de la base (la base está mejor). La columna en inglés no se revisó. Los matices de 想, 还 y 一 usan «echar de menos» y «segunda tonal». Algunas palabras conservan un sentido sin frase de ejemplo (大, 分, 开, 日, 想, 只, entre otras).
+- **Probado (2026-12-29, sobre `master` al día):** `tsc`, `eslint`, 589 unitarias, `validate:content`, `validate-spanish` y `next build`. Contra `hanzi-dev`, con alumnos temporales borrados: `significados-hsk1.mjs` (cinco fichas y la primera pregunta de «Elegir» a 360 y 390 px, claro y oscuro), `completar-con-sesion` y `escuchar-con-sesion`.
+- **Sin probar:** el resto de fichas una por una, celular real, Safari y la revisión del chino por una persona.
+- Capturas: `bitacora-capturas/2026-12-29/significados-hsk1-{mao,elegir}-390{,-oscuro}-{antes,despues}.png`.
+
+## 2026-12-29 — Integración de `significados-hsk1` a `master`
+
+- Merge `014010c`, en la revisión que ordenó Ever. Choque solo en la bitácora; sin migración, variables ni dependencias.
+- **Comprobado:** en `significados-hsk1-sin-curar.json` cambian 132 significados en español y nada más. La simulación en la base de producción da los mismos 132.
+- **Probado:** GitHub en verde, `next build`, `tsc`, `eslint`, 589 unitarias, `validate:content`, `validate-spanish`, `test:db`, y contra `hanzi-dev` `significados-hsk1`, `completar-con-sesion` y `escuchar-con-sesion`. Xiaomo, 80 de 82: las dos conocidas de la analítica de Vercel en el build local.
+- **Pendiente:** cargarlos en la base de producción. Hasta entonces, las fichas siguen con los significados viejos.
+- **Sin probar:** celular real y la revisión del chino por una persona.
+
+## 2026-12-29 — «Ordenar»: el porqué que faltaba; «Pinyin»: seis palabras imposibles
+
+**Origen.** GO de Ever a escribir las notas del porqué que faltaban (sin IA de pago, como borrador para la profesora) y
+a seguir con «Pinyin». Al medir «Pinyin» apareció un fallo que se corrige aquí mismo.
+
+**«Ordenar».**
+- `contenido/ordenar-notas.json`: 498 notas nuevas y 4 reescritas, porque nombraban algo que no es una casilla y nunca
+  salían. Las 1143 frases que elige Practicar (HSK 1 a 3 y temas, con el catálogo de `hanzi-dev`) tienen nota.
+- `contenido/ordenar-ajustes.json`: otros órdenes correctos en unas 70 frases más. Antes contaban como fallo 上午我去学校,
+  秋天是我最喜欢的季节 o 谁会做这个难题. Cinco cortes corregidos (从出租车上 + 下来, no 上下 + 来).
+- Efecto: con una sola palabra fuera de sitio, el porqué sale en el 75 % de los errores posibles (antes, 30 %). En el resto
+  se sigue diciendo entre qué palabras va.
+
+**«Pinyin».** `judgePinyin` no quitaba el apóstrofo curvo ni el guion del catálogo, y leía «shéi/shuí» como un texto
+entero. 女儿, 可爱, 喜爱, 红绿灯, 第一 y 谁 salían siempre mal, aunque se escribieran bien. Con dos lecturas vale cualquiera.
+Los errores ya guardados de esas palabras no se tocan.
+
+**Pruebas.** tsc, eslint, 590 unitarias (un caso nuevo) y `validate:content`. Las 1143 frases por la pantalla real en
+360 × 640, 390 × 844, 1036 × 768 y 1280 × 800: nada se corta, se tapa ni salta. **Sin probar:** celular real y producción
+con sesión. **Sin revisar por la profesora:** las notas, los órdenes y los cortes.
+
+Capturas: `bitacora-capturas/2026-12-29/01-pinyin-antes-nver-mal-390.png`, `02-pinyin-despues-nver-bien-390.png`,
+`03-ordenar-antes-solo-posicion-390.png`, `04-ordenar-despues-con-porque-390.png`.
+
+## 2026-12-29 — Integración de `ordenar-notas` a `master`
+
+- Merge `c8a2a9b`, en la revisión que ordenó Ever. Choques solo en los dos documentos; sin migración, variables ni dependencias.
+- **Probado:** GitHub en verde, `next build`, `tsc`, `eslint`, 590 unitarias, `validate:content`, `ordenar-cuaderno.mjs` (154 frases), y contra `hanzi-dev` `ordenar-con-sesion` y `clase-de-hoy`. Xiaomo, 80 de 82: las dos conocidas de la analítica de Vercel en el build local.
+- **Sin probar:** celular real y producción con sesión. Las notas, los órdenes y los cortes no los revisó la profesora.
+
+---
+
+## 2026-12-29 — «Conversa»: aviso propio cuando se acaba el cupo del día
+
+**Origen.** Con el tope (300 llamadas por alumno o USD 1 al día para todos) la reserva devuelve `null` y el alumno veía
+«No me llegó su respuesta… prueba de nuevo», que invita a reintentar en vano hasta el día siguiente. GO de Ever.
+
+**Qué cambió.**
+- `src/actions/conversa.ts`: un fallo nuevo, `limit`. Si la reserva no da error pero tampoco día, es el tope (la sesión
+  ya se comprobó antes); con error de base sigue siendo `unavailable`. No hace falta migración.
+- `src/components/student/conversa-game.tsx`: «Por hoy se acabó la práctica con IA. Vuelve mañana.» en el turno (la
+  frase queda en el campo) y en «¿Cómo lo digo?»; en la revisión final, además, «La revisión de tus frases también usa
+  la IA.» sin el botón «Probar de nuevo». El texto no promete que la conversación se guarde: no se guarda.
+
+**Pruebas.** tsc, eslint y `tests/scripts/conversa.mjs` contra hanzi-dev («Todo bien»), con un paso nuevo que pone al
+alumno temporal en 300 llamadas y comprueba el aviso sin llamar a la IA.
+Capturas: `bitacora-capturas/2026-12-29/conversa-8-tope-390.png` y `conversa-8-tope-390-oscuro.png` (revisadas).
+
+## 2026-12-29 — Integración del aviso del tope diario de `conversa` a `master`
+
+- Merge `846ab1d`, en la revisión que ordenó Ever. Sin choques, migración, variables ni dependencias.
+- **Probado:** GitHub en verde, `next build`, `tsc`, `eslint`, 590 unitarias, `validate:content` y Xiaomo, 80 de 82: las dos conocidas de la analítica de Vercel en el build local. Leída la función `conversa_ai_reserve`: con sesión, solo devuelve vacío por el tope.
+- **Sin repetir:** `tests/scripts/conversa.mjs`, que gasta en DeepSeek y Azure; lo corrió su sesión contra `hanzi-dev`.
+
+---
+
+## 2026-12-29 — «Conversa»: metas a la vista y Xiaomo como tutor
+
+**Origen.** Ever propuso (2026-12-29) metas como misión comunicativa, ayuda progresiva y separar a la interlocutora del
+tutor. Se armó un prototipo de diez estados (artefacto privado «Conversa: metas y ayuda progresiva»); Ever cambió el
+panel de metas por su diseño (tres tramos y lista compacta), pidió «Xiaomo te ayuda» con solo la cabeza, y dio GO:
+«programa el prototipo en conversa». Nivel: Acompañamiento.
+
+**Qué cambió.**
+- `src/components/student/conversa-game.tsx`: `GoalTrack` (tres tramos), `GoalList` (también en el resumen, con «Las
+  pendientes te esperan si repites la escena»), `XiaomoFace` (recorte del ícono aprobado, claro y oscuro) y
+  `XiaomoHelp`. El freno 2 muestra a Xiaomo con el molde de la última pregunta; sin molde, abre «¿Cómo lo digo?» como
+  antes. «Te lo preguntó de otra forma.» bajo el segundo fallo. Letras latinas: aviso suave y «Ayúdame a decirlo en
+  chino». Con las metas cumplidas, «Terminar y ver correcciones» a todo el ancho.
+- `src/lib/conversa.ts`: `lineProblem` distingue `latin` y `nonsense` (un carácter tres veces o más); la instrucción de
+  ella pide reformular más simple al segundo fallo y devuelve `ayuda` cuando no entendió; `parseScaffold` valida el
+  molde (hanzi y un solo ＿) y el ejemplo.
+- `src/actions/conversa.ts`: pinyin del molde (sin mayúscula tras el hueco) y del ejemplo; peor caso del turno a
+  2800/500 tokens.
+- `src/components/lab/lab-chrome.tsx`: la franja de laboratorio publica su alto en `--lab-banner-h`; la cabecera de
+  «Conversa» se pega debajo (antes se tapaban al bajar; ya pasaba con las etiquetas, con la lista se notaba más).
+- Design System: D37, D38, «Conversación con IA» en learning-patterns, CHANGELOG y DECISIONES.md. Catálogos sin cambios.
+
+**Pruebas.** tsc, eslint, `test:unit` (591, con casos de `latin`, `nonsense` y `parseScaffold`) y
+`tests/scripts/conversa.mjs` contra hanzi-dev con IA real («Todo bien»): metas, latinas con la ayuda prellenada,
+carácter repetido, y la escalera en la escena del compañero (al tercer intento entró Xiaomo y no hubo llamada).
+Capturas: `bitacora-capturas/2026-12-29/conversa-2b-latinas-390.png`, `conversa-9-xiaomo-390.png`,
+`conversa-9-xiaomo-ejemplo-390.png` y `conversa-9-xiaomo-ejemplo-390-oscuro.png` (revisadas).
+Sin probar: celular real y Safari. La escalera depende de que la IA marque «no entendió»: en la prueba, su segundo
+«no entendí» repitió la pregunta en vez de reformularla.
+
+## 2026-12-29 — Integración de las metas y la ayuda de Xiaomo de `conversa` a `master`
+
+- Merge `684d607`, en la revisión que ordenó Ever. Sin choques, migración, variables ni dependencias.
+- **Probado:** GitHub en verde, `next build`, `tsc`, `eslint`, 591 unitarias, `validate:content`, visuales (29 pasan, 7 saltadas) y Xiaomo, 80 de 82: las dos conocidas de la analítica de Vercel en el build local. `--lab-banner-h` solo lo usa «Conversa».
+- **Sin repetir:** `tests/scripts/conversa.mjs`, que gasta en DeepSeek y Azure; lo corrió su sesión contra `hanzi-dev`.
+- **Por mirar en un celular real:** con el teclado abierto, la cabecera con la lista de metas y la barra de escribir pueden dejar poco sitio para la conversación (a 390 px ocupan unos 280 y 170 px).
+
 ## 2026-12-29 — Volver con atraso ya no deja la clase sin palabras nuevas (rama `vuelta-con-nuevas`)
 
 **Por qué.** Con más del doble de lo que cabe por repasar, la clase no traía ninguna palabra nueva. Con 101 vencidas, como Ever hoy,
@@ -4251,7 +4383,7 @@ eso son semanas de puro repaso justo al volver.
 **Qué cambió.** En ese caso van 2 palabras nuevas y el rato que sobra sigue siendo repaso (16 palabras en la clase de 15, no 10). Con más
 de 15 clases de repaso por delante no va ninguna, para que la cola no crezca sin fin. La tarjeta de Inicio dice cuántas y por qué,
 también cuando ya había palabras pendientes de enseñar, que antes se callaba el motivo. Cambia una regla del brief que Ever había
-aprobado: **no se integra sin su GO**. Sin migración, variables ni dependencias; ningún componente cambia.
+aprobado; **GO de Ever el 2026-12-29**, lista para integrar. Sin migración, variables ni dependencias; ningún componente cambia.
 
 **Medido** con una variante de `scripts/simular-clases.mjs` (101 vencidas al empezar, 90 días, clases a diario), antes y después:
 

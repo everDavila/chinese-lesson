@@ -32,6 +32,14 @@ test("otras letras o vacío es «wrong»", () => {
   assert.equal(judgePinyin("   ", "nǐhǎo"), "wrong");
 });
 
+test("el apóstrofo curvo, el guion y las dos lecturas del catálogo se pueden acertar", () => {
+  for (const [typed, expected] of [["nv3er2", "nǚ’ér"], ["nǚ'ér", "nǚ’ér"], ["ke3ai4", "kě’ài"], ["hong2lv4deng1", "hóng-lǜdēng"], ["di4yi1", "dì-yī"], ["shei2", "shéi/shuí"], ["shui2", "shéi/shuí"]]) {
+    assert.equal(judgePinyin(typed, expected), "right", expected);
+  }
+  assert.equal(judgePinyin("shui3", "shéi/shuí"), "tones");
+  assert.equal(judgePinyin("/", "shéi/shuí"), "wrong");
+});
+
 test("las preguntas omiten repetidos y palabras sin pinyin", () => {
   const c = (id: string, hanzi: string, pinyin: string) => ({ id, hanzi, pinyin, meaning: "x" });
   assert.deepEqual(buildQuestions([c("a", "你", "nǐ"), c("b", "你", "nǐ"), c("c", "好", "")]).map((q) => q.id), ["a"]);

@@ -3,14 +3,17 @@
 // Solo toca filas `unreviewed` que sigan exactamente con el valor viejo: si algo no cuadra, no escribe nada.
 // Una frase corregida conserva su UUID; una frase quitada se borra y las siguientes suben de posición.
 // Se puede repetir: lo ya aplicado se salta. Simula por defecto.
-// Uso: node [--env-file=.env.dev.local] scripts/corregir-hsk2-3.mjs [--db] [--aplicar]
+// Con --archivo <nombre> aplica otro lote de contenido/borradores con el mismo formato (p. ej. correcciones-hsk1.json).
+// Uso: node [--env-file=.env.dev.local] scripts/corregir-hsk2-3.mjs [--archivo <nombre>] [--db] [--aplicar]
 import { readFileSync, writeFileSync } from 'node:fs'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
 const aplicar = process.argv.includes('--aplicar'), db = process.argv.includes('--db')
 const raiz = join(dirname(fileURLToPath(import.meta.url)), '..', 'contenido')
-const C = JSON.parse(readFileSync(join(raiz, 'borradores', 'correcciones-hsk2-3.json'), 'utf8'))
+const iArchivo = process.argv.indexOf('--archivo')
+const lote = iArchivo > 0 ? process.argv[iArchivo + 1] : 'correcciones-hsk2-3.json'
+const C = JSON.parse(readFileSync(join(raiz, 'borradores', lote), 'utf8'))
 const traducciones = C.traducciones.flatMap((t) => [t.orden, ...t.tambienEn].map((orden) => ({ ...t, orden })))
 // El archivo del repo ya no decía lo mismo que la base (la tabla aprobada muestra lo de la base).
 const DESFASADOS = { S141: 'hábito; estar acostumbrado a; práctica habitual' }

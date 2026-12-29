@@ -17,6 +17,7 @@ import {
   reviewMessages,
   turnMessages,
   validHistory,
+  GAP,
   type Hint,
   type Line,
   type Turn,
@@ -33,10 +34,11 @@ import { createClient } from "@/lib/supabase/server";
 // del navegador), sesión, reservar en el tope del día y recién entonces llamar. Sin respuesta útil de la IA
 // no se inventa nada: el alumno ve «prueba de nuevo».
 
-type Failure = { kind: "invalid" } | { kind: "signin" } | { kind: "unavailable" };
+/** `limit`: se acabó el cupo del día (300 llamadas del alumno o USD 1 para todos). Reintentar no sirve hasta mañana. */
+type Failure = { kind: "invalid" } | { kind: "signin" } | { kind: "unavailable" } | { kind: "limit" };
 
 /** Lo que como mucho gasta una llamada de cada tipo; la reserva de la migración 20261228070000 es la mayor. */
-const WORST = { turn: { prompt: 2500, completion: 400 }, hint: { prompt: 2000, completion: 300 }, review: { prompt: 3000, completion: 5000 } };
+const WORST = { turn: { prompt: 2800, completion: 500 }, hint: { prompt: 2000, completion: 300 }, review: { prompt: 3000, completion: 5000 } };
 
 /** Sesión, reserva, la llamada y el ajuste del gasto. `run` recibe `call` y devuelve lo leído, o null. */
 async function withBudget<T>(label: string, worst: { prompt: number; completion: number }, run: (call: (m: Parameters<typeof deepseekJson>[0], o?: Parameters<typeof deepseekJson>[1]) => Promise<DeepseekReply | null>) => Promise<T | null>): Promise<T | Failure> {
@@ -47,7 +49,8 @@ async function withBudget<T>(label: string, worst: { prompt: number; completion:
   if (!secret || !process.env.DEEPSEEK_API_KEY) return { kind: "unavailable" };
   const { data: day, error } = await supabase.rpc("conversa_ai_reserve");
   if (error) console.warn(`[conversa] reserve: ${error.code}`);
-  if (typeof day !== "string") return { kind: "unavailable" };
+  // Sin error y sin día, la reserva dijo que no: la sesión ya se comprobó, así que es el tope.
+  if (typeof day !== "string") return error ? { kind: "unavailable" } : { kind: "limit" };
 
   let promptTokens = 0;
   let completionTokens = 0;
@@ -86,7 +89,9 @@ export async function openingAudio(sceneId: string): Promise<string | null> {
   return synthesize(scene.abre.zh);
 }
 
-export type TurnResult = { kind: "turn"; turn: Turn; pinyin: string; goals: string[]; audio: string | null } | Failure;
+/** Pinyin del molde (con ___ en el hueco) y del ejemplo, para la tarjeta de Xiaomo. */
+export type ScaffoldPinyin = { frame: string; example: string };
+export type TurnResult = { kind: "turn"; turn: Turn; pinyin: string; goals: string[]; audio: string | null; scaffoldPinyin: ScaffoldPinyin | null } | Failure;
 
 export async function conversaTurn(sceneId: string, lines: Line[], before: string[]): Promise<TurnResult> {
   const scene = sceneById(sceneId);
@@ -110,7 +115,13 @@ export async function conversaTurn(sceneId: string, lines: Line[], before: strin
   if ("kind" in r) return r;
   const goals = goalsMet(scene, r.claimed, mine(lines), done);
   const audio = await synthesize(r.zh);
-  return { kind: "turn", turn: r, pinyin: sentencePinyin(r.zh, getReadings()), goals, audio };
+  const readings = getReadings();
+  const scaffoldPinyin = r.scaffold && {
+    // Cada trozo se lee como frase aparte: el de después del hueco no empieza con mayúscula.
+    frame: r.scaffold.frame.split(GAP).map((p, i) => { const py = sentencePinyin(p, readings); return i ? py.charAt(0).toLowerCase() + py.slice(1) : py; }).join(" ___ ").trim(),
+    example: sentencePinyin(r.scaffold.example, readings),
+  };
+  return { kind: "turn", turn: r, pinyin: sentencePinyin(r.zh, readings), goals, audio, scaffoldPinyin };
 }
 
 export type HintResult = { kind: "hint"; hint: Hint; pinyin: string } | Failure;

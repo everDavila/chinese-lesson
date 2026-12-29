@@ -24,5 +24,10 @@ Lectura: estilo editorial, ancho cómodo, texto chino legible; pinyin y traducci
 ## Juegos
 Arte y metáfora propios; diseñar reglas del juego, reto y feedback diegético. El mundo/escena representa el progreso si conviene (p. ej., cerrojos o radio), no reemplazar con un cuestionario de tarjetas. Inicio explica objetivo, acción, condición de éxito; estado de fin, tiempo agotado si aplica, resumen. Compartir navegación, accesibilidad y marca, no imponer tarjeta de papel a escena narrativa.
 
+## Conversación con IA
+Principio (Ever): simular una conversación real sin abandonar la responsabilidad de enseñar. La interlocutora no acepta cualquier cosa ni corrige: si entiende, sigue y repite la idea bien dicha (esa es la corrección discreta); las correcciones llegan al final. Las metas son una misión comunicativa, no puntos (D37); se cumplen por intención, no por una frase exacta.
+**Asistencia progresiva (D38):** 1.º ella reacciona como una persona; 2.º la reformula más simple; al 3.º intento entra Xiaomo con qué le preguntan, un molde con hueco y el ejemplo tras un botón. Una vez por racha. Lo que se resuelve sin IA no la llama: frase repetida, un carácter repetido, letras latinas. Los umbrales son provisionales y se validan en el piloto.
+Separar voces: ella habla en burbujas; Xiaomo, en una tarjeta a todo el ancho que nunca parece burbuja. Al llegar al tope del día, decirlo («Vuelve mañana») y no invitar a reintentar.
+
 ## Xiaomo
-Respetar recursos aprobados (gota tinta negra, collar rojo y sello 墨); no rediseñar, recolorear ni usar como calificador. Una mascota por pantalla como propuesta; priorizar hanzi/audio/trazo. Preservar tamaños e implementación existentes; no aparece al corregir (D05). Acompaña en saludos y cierres, y participa en los juegos. No hacer animaciones distractoras.
+Respetar recursos aprobados (gota tinta negra, collar rojo y sello 墨); no rediseñar, recolorear ni usar como calificador. Una mascota por pantalla como propuesta; priorizar hanzi/audio/trazo. Preservar tamaños e implementación existentes; no aparece al corregir (D05); en una conversación es el tutor que ayuda a armar la respuesta, no quien la califica (D38). Acompaña en saludos y cierres, y participa en los juegos. No hacer animaciones distractoras.
