@@ -5058,7 +5058,7 @@
         {
           "zh": "那些狗都很大。",
           "pinyin": "Nàxiē gǒu dōu hěn dà.",
-          "es": "Esos perros son grandes.",
+          "es": "Todos esos perros son grandes.",
           "en": "Those dogs are big.",
           "origin": "open_data",
           "source": "gushi",
@@ -5067,7 +5067,7 @@
         {
           "zh": "我写了那些东西。",
           "pinyin": "Wǒ xiě le nàxiē dōngxi.",
-          "es": "Yo escribí eso.",
+          "es": "Yo escribí esas cosas.",
           "en": "I wrote that.",
           "origin": "open_data",
           "source": "tatoeba",
@@ -5797,7 +5797,7 @@
         {
           "zh": "你起床了吗？",
           "pinyin": "Nǐ qǐchuáng le ma?",
-          "es": "¿Estás levantado?",
+          "es": "¿Ya te levantaste?",
           "en": "Are you awake?",
           "origin": "open_data",
           "source": "tatoeba",
@@ -8059,7 +8059,7 @@
         {
           "zh": "我现在不想吃午饭。",
           "pinyin": "Wǒ xiànzài bù xiǎng chī wǔfàn.",
-          "es": "No quiero comer ahora.",
+          "es": "Ahora no quiero almorzar.",
           "en": "I don't want to eat lunch now.",
           "origin": "open_data",
           "source": "tatoeba",
