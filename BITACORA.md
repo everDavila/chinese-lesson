@@ -4802,3 +4802,10 @@ tamaños) y 180 en WebKit (cinco), claro y oscuro, sin avisos. `frases-con-sesio
 alumno temporal borrado. `memoria-respuestas.mjs` y `clase-de-hoy.mjs` pasan (en esa clase no tocó el bloque «Frases»).
 Sin probar: `next build`, Xiaomo, celular real y lector de pantalla.
 Capturas: `bitacora-capturas/2026-12-29/14-frases-antes-*`, `15-frases-despues-*`, `16-frases-despues-oscuro-*`.
+
+## 2026-12-29 — Integración de `frases-teclear-cuaderno` a `master`
+
+- Merge `3153f60`, en la revisión que ordenó Ever. «Frases» como hoja de cuaderno (D42). Sin choques, migración, variables ni dependencias.
+- **Probado:** GitHub en verde, `next build`, `tsc`, `eslint`, 604 unitarias, `validate:content`, visuales (29, 7 saltadas) y Xiaomo, 80 de 82: las dos conocidas de la analítica de Vercel en el build local.
+- **Recorridos sobre el build:** `frases-cuaderno.mjs`, 252 respuestas en Chromium y 72 en WebKit (360 y 390 px), sin avisos; `frases-con-sesion.mjs` contra `hanzi-dev`, bien; `parejas-cuaderno.mjs`, 518 momentos y ya sin los avisos de la analítica.
+- **Sin probar:** celular real y lector de pantalla.
