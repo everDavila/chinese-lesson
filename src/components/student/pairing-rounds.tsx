@@ -131,7 +131,7 @@ export function PairingRounds({ rounds, spares, examples, seed, title, showPinyi
     const ok = matched.has(card.id);
     return (
       <button
-        key={card.id}
+        key={`${side}-${card.id}`}
         ref={side === "right" ? (el) => { if (el) rightEls.current.set(card.id, el); else rightEls.current.delete(card.id); } : undefined}
         type="button"
         className={side === "left" ? "par-zh" : "par-es"}

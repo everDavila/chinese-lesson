@@ -28,6 +28,7 @@ const measure = (page) => page.evaluate(() => {
 
 async function run(width, height, dark, p, rounds) {
   const page = await browser.newPage({ viewport: { width, height }, colorScheme: dark ? "dark" : "light", reducedMotion: "reduce" });
+  page.on("console", (m) => { if (m.type() === "error" && !m.location().url.includes("va.vercel-scripts.com")) problems.push(`${p} ${width}×${height}: error en la consola: ${m.text().slice(0, 120)}`); });
   page.setDefaultTimeout(12_000);
   const tag = `${p}-${width}-${dark ? "oscuro" : "claro"}`;
   const note = (t) => problems.push(`${tag}: ${t}`);

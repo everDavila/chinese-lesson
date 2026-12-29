@@ -18,7 +18,7 @@ La integradora revisa GitHub cada 30 minutos, por orden de Ever, y pone al día 
   `responde-practicar` (con su migración), `ejemplos-que-ensenan`, `oido-aparte`, `ordenar-cuaderno`, `significados-hsk1`,
   `ordenar-notas`, `vuelta-con-nuevas`, `matices-espanol`, `pinyin-cuaderno`,
   `arreglo-a11y-matiz`, `ingles-hsk1`, `significados-sin-frase`, `hoja-usos`,
-  `trazos-sobre-caracter` y `ensayo-clase`.
+  `trazos-sobre-caracter`, `ensayo-clase` y `tonos-cuaderno`.
 - **Falló:** nada pendiente. La prueba visual de contraste que falló desde `matices-espanol` ya pasa (`arreglo-a11y-matiz`).
 - **Espera a Ever (GO):**
   - Cargar en la base de producción los 100 significados y 13 traducciones de `significados-sin-frase` (HSK 2 y 3), con respaldo previo. No cambia las frases en chino. Ya está en `hanzi-dev`.
@@ -239,7 +239,7 @@ carpeta sí permite pisarse archivos, dependencias y cambios de rama.
 | Claude Code | `ingles-hsk1` | `claude-code-chinese-lesson-lee-textos` | 3082 | 202 significados en inglés de HSK 1 | **Integrada en `master`** (2026-12-29, `331da70`), con GO de Ever. Sin migración, variables ni dependencias. **Base de producción cargada** (2026-12-29, 202 significados en inglés), con GO de Ever y respaldo previo |
 | Claude Code | `ordenar-notas` | `claude-code-chinese-lesson-escuchar` | 3096 | «Ordenar»: el porqué en todas sus frases y otros órdenes correctos; «Pinyin»: seis palabras que siempre salían mal | **Integrada en `master`** (2026-12-29, `c8a2a9b`), con GO de Ever a las notas. Sin migración, variables ni dependencias; no toca `AGENTS.md`. **Tras unir:** `npm run test:unit`, `validate:content` y `node tests/scripts/ordenar-cuaderno.mjs [puerto]` |
 | Claude Code | `pinyin-cuaderno` | `claude-code-chinese-lesson-escuchar` | 3096 | «Pinyin» como renglón de cuaderno: botones de tono, en rojo solo la sílaba que falló y valen yī y bù (D39) | **Integrada en `master`** (2026-12-29, `2736c04`), con GO de Ever. Sin migración, variables ni dependencias; no toca `AGENTS.md`. **Tras unir:** `npm run test:unit`, `node tests/scripts/pinyin-cuaderno.mjs [puerto]`, `npm run test:xiaomo` y, contra `hanzi-dev`, `pinyin-con-sesion.mjs` |
-| Claude Code | `tonos-cuaderno` | `claude-code-chinese-lesson-escuchar` | 3096 | «Tonos» como renglón de cuaderno: un solo juego de teclas, significado al corregir, otra palabra de oído y 一 / 不 (D40). Incluye el borrado de `hanzi-cells.tsx`, con GO | **LISTA PARA INTEGRAR** (2026-12-29). Sin migración, variables ni dependencias; no toca `AGENTS.md` |
+| Claude Code | `tonos-cuaderno` | `claude-code-chinese-lesson-escuchar` | 3096 | «Tonos» como renglón de cuaderno: un solo juego de teclas, significado al corregir, otra palabra de oído y 一 / 不 (D40). Incluye el borrado de `hanzi-cells.tsx`, con GO | **Integrada en `master`** (2026-12-29, `006fbaf`). Sin migración, variables ni dependencias; no toca `AGENTS.md` |
 | Claude Code | `parejas-cuaderno` | `claude-code-chinese-lesson-escuchar` | 3096 | «Parejas» como tabla de cuaderno: sobra un significado, dice qué no es, oración al acertar y la ronda espera (D41) | **LISTA PARA INTEGRAR** (2026-12-29). Sin migración, variables ni dependencias; no toca `AGENTS.md` |
 
 ### Pendientes de tareas ya integradas
