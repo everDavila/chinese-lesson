@@ -19,7 +19,7 @@ La integradora revisa GitHub cada 30 minutos, por orden de Ever, y pone al día 
   `ordenar-notas`, `vuelta-con-nuevas`, `matices-espanol`, `pinyin-cuaderno`,
   `arreglo-a11y-matiz`, `ingles-hsk1`, `significados-sin-frase`, `hoja-usos`,
   `trazos-sobre-caracter`, `ensayo-clase`, `tonos-cuaderno`,
-  `cierre-repasadas`, `hueco-palabra-entera`, `trazos-desborde` y `parejas-cuaderno`.
+  `cierre-repasadas`, `hueco-palabra-entera`, `trazos-desborde`, `parejas-cuaderno` y `hoja-usos-2`.
 - **Falló:** nada pendiente. La prueba visual de contraste que falló desde `matices-espanol` ya pasa (`arreglo-a11y-matiz`).
 - **Espera a Ever (GO):**
   - Cargar en la base de producción los 100 significados y 13 traducciones de `significados-sin-frase` (HSK 2 y 3), con respaldo previo. No cambia las frases en chino. Ya está en `hanzi-dev`.
@@ -238,7 +238,7 @@ carpeta sí permite pisarse archivos, dependencias y cambios de rama.
 | Claude Code | `matices-espanol` | `claude-code-chinese-lesson-lee-textos` | 3082 | 11 matices de HSK 1 a 3 corregidos y archivos igualados a la base | **Integrada en `master`** (2026-12-29, `94c22d3`). Sin migración, variables ni dependencias. **Base de producción cargada** (2026-12-29, 11 matices), con GO de Ever y respaldo previo |
 | Claude Code | `significados-sin-frase` | `claude-code-chinese-lesson-lee-textos` | 3082 | 100 significados y 12 traducciones de HSK 2 y 3 | **Integrada en `master`** (2026-12-29, `c84fb18`), con GO de Ever. Sin migración, variables ni dependencias. **La base va aparte y pide GO de Ever:** ya está en `hanzi-dev`; en producción, `npm run db:backup` y `node --env-file=.env.local scripts/corregir-hsk2-3.mjs --archivo correcciones-hsk2-3-b.json --db --aplicar` (100 significados y 13 filas de traducción) |
 | Claude Code | `hoja-usos` | `claude-code-chinese-lesson-lee-textos` | — | 17 frases en borrador para usos sin ejemplo y hoja 7 de la profesora | **Integrada en `master`** (2026-12-29, `bc7dbf1`), con GO de Ever. Sale de `significados-sin-frase`: unir esa primero. Nada que cargar en la base, ni migración, variables o dependencias. Las frases esperan a la profesora |
-| Claude Code | `hoja-usos-2` | `claude-code-chinese-lesson-lee-textos` | — | 13 frases más en borrador para la hoja 7 de la profesora | **LISTA PARA INTEGRAR** (2026-12-29). Solo borradores, una prueba y documentos; nada que cargar |
+| Claude Code | `hoja-usos-2` | `claude-code-chinese-lesson-lee-textos` | — | 13 frases más en borrador para la hoja 7 de la profesora | **Integrada en `master`** (2026-12-29, `3848379`). Solo borradores, una prueba y documentos; nada que cargar |
 | Claude Code | `hueco-palabra-entera` | `claude-code-chinese-lesson-lee-textos` | 3081, 3082 | «Completar» y «Teclea la palabra» prefieren la frase donde la palabra va suelta | **Integrada en `master`** (2026-12-29, `990642b`). Cambia código de la app; sin migración, variables, dependencias ni datos que cargar |
 | Claude Code | `arreglo-a11y-matiz` | `claude-code-chinese-lesson-lee-textos` | — | La prueba de contraste mide 了解 en vez de 知道 | **Integrada en `master`** (2026-12-29, `7db22bf`). Solo cambia una prueba |
 | Claude Code | `ingles-hsk1` | `claude-code-chinese-lesson-lee-textos` | 3082 | 202 significados en inglés de HSK 1 | **Integrada en `master`** (2026-12-29, `331da70`), con GO de Ever. Sin migración, variables ni dependencias. **Base de producción cargada** (2026-12-29, 202 significados en inglés), con GO de Ever y respaldo previo |

@@ -4744,3 +4744,8 @@ palabra. Siguen sin revisar, sin audio y fuera de la app.
 
 **Pruebas.** Cada palabra va suelta (`standsAlone`) y dentro de su nivel; `tests/scripts/hoja-usos.mjs` a 360, 390 oscuro y
 1000. Mismo artefacto privado, actualizado. Capturas: las de `hoja-usos-*` del mismo día, rehechas.
+
+## 2026-12-29 — Integración de `hoja-usos-2` a `master`
+
+- Merge `3848379`, en la revisión que ordenó Ever. Sin choques; solo borradores, una prueba y documentos. Nada que cargar en la base.
+- **Probado:** GitHub en verde, `next build`, `tsc`, `eslint`, 602 unitarias, `validate:content` y `hoja-usos.mjs`. No se corrieron Xiaomo ni las visuales: no cambia la app.
