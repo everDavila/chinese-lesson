@@ -16,8 +16,8 @@ La integradora revisa GitHub cada 30 minutos, por orden de Ever, y pone al día 
   `ejemplos-hsk1`, `escuchar-parecidas`, `segunda-lectura-resto`, `escuchar-tonos`,
   `palabras-ya-sabidas` (con su migración), `oido-por-dia`, `completar-cuaderno`,
   `responde-practicar` (con su migración), `ejemplos-que-ensenan`, `oido-aparte`, `ordenar-cuaderno`, `significados-hsk1`,
-  `ordenar-notas`, `vuelta-con-nuevas` y `matices-espanol`.
-- **Falló:** nada.
+  `ordenar-notas`, `vuelta-con-nuevas`, `matices-espanol` y `pinyin-cuaderno`.
+- **Falló:** la prueba visual `tests/visual/a11y.spec.ts:35` desde `matices-espanol`: el matiz nuevo de 知道 en la lección de muestra ya no contiene la palabra que la prueba mide. El contraste no cambió; hay que ajustar la prueba.
 - **Espera a Ever (GO):**
   - Cargar en la base de producción los 11 matices de `matices-espanol`, con respaldo previo. Ya está en `hanzi-dev`.
   - Guardar en GitHub una copia de `unslop-practicar` (15 archivos sin commit) y de `habla-practicar`, sin unirlas.
@@ -230,7 +230,7 @@ carpeta sí permite pisarse archivos, dependencias y cambios de rama.
 | Claude Code | `significados-hsk1` | `claude-code-chinese-lesson-lee-textos` | 3081 | 132 significados de HSK 1 sin restos de diccionario; el guion `corregir-hsk2-3.mjs` acepta `--archivo` | **Integrada en `master`** (2026-12-29, `014010c`), con GO de Ever, también para cargar producción. Sin migración, variables ni dependencias. Tras unir: `npm run validate:content`, `test:unit` y `next build`. **Base de producción cargada** (2026-12-29, 132 significados), con GO de Ever y respaldo previo |
 | Claude Code | `matices-espanol` | `claude-code-chinese-lesson-lee-textos` | 3082 | 11 matices de HSK 1 a 3 corregidos y archivos igualados a la base | **Integrada en `master`** (2026-12-29, `94c22d3`). Sin migración, variables ni dependencias. **La base va aparte y pide GO de Ever:** ya está en `hanzi-dev`; en producción, `npm run db:backup` y `node --env-file=.env.local scripts/corregir-hsk2-3.mjs --archivo correcciones-matices.json --db --aplicar` (11 cambios) |
 | Claude Code | `ordenar-notas` | `claude-code-chinese-lesson-escuchar` | 3096 | «Ordenar»: el porqué en todas sus frases y otros órdenes correctos; «Pinyin»: seis palabras que siempre salían mal | **Integrada en `master`** (2026-12-29, `c8a2a9b`), con GO de Ever a las notas. Sin migración, variables ni dependencias; no toca `AGENTS.md`. **Tras unir:** `npm run test:unit`, `validate:content` y `node tests/scripts/ordenar-cuaderno.mjs [puerto]` |
-| Claude Code | `pinyin-cuaderno` | `claude-code-chinese-lesson-escuchar` | 3096 | «Pinyin» como renglón de cuaderno: botones de tono, en rojo solo la sílaba que falló y valen yī y bù (D39) | **LISTA PARA INTEGRAR** (2026-12-29), con GO de Ever. Sin migración, variables ni dependencias; no toca `AGENTS.md`. **Tras unir:** `npm run test:unit`, `node tests/scripts/pinyin-cuaderno.mjs [puerto]`, `npm run test:xiaomo` y, contra `hanzi-dev`, `pinyin-con-sesion.mjs` |
+| Claude Code | `pinyin-cuaderno` | `claude-code-chinese-lesson-escuchar` | 3096 | «Pinyin» como renglón de cuaderno: botones de tono, en rojo solo la sílaba que falló y valen yī y bù (D39) | **Integrada en `master`** (2026-12-29, `2736c04`), con GO de Ever. Sin migración, variables ni dependencias; no toca `AGENTS.md`. **Tras unir:** `npm run test:unit`, `node tests/scripts/pinyin-cuaderno.mjs [puerto]`, `npm run test:xiaomo` y, contra `hanzi-dev`, `pinyin-con-sesion.mjs` |
 
 ### Pendientes de tareas ya integradas
 

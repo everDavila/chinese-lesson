@@ -4476,3 +4476,10 @@ y `07-pinyin-despues-oscuro-fallo-390.png`.
 
 **Sin probar:** celular real con el teclado abierto y lector de pantalla. En 360 × 640, las oraciones largas piden deslizar
 un poco. `src/components/hanzi/hanzi-cells.tsx` queda sin uso; no se borró.
+
+## 2026-12-29 — Integración de `pinyin-cuaderno` a `master`
+
+- Merge `2736c04`, en la revisión que ordenó Ever. Sin choques, migración, variables ni dependencias.
+- **Probado:** GitHub en verde, `next build`, `tsc`, `eslint`, 592 unitarias, `validate:content`, `pinyin-cuaderno.mjs` (112 respuestas, 0 avisos), y contra `hanzi-dev` `pinyin-con-sesion` y `clase-de-hoy`. Xiaomo, 80 de 82: las dos conocidas de la analítica de Vercel en el build local.
+- **Visuales: 27 pasan y 2 fallan**, la misma prueba en claro y oscuro (`a11y.spec.ts:35`). No viene de esta rama: `matices-espanol` reescribió el matiz de 知道 y ya no contiene la palabra que la prueba mide. En aquella integración no se corrieron las visuales y no se vio. El contraste no cambió; falta ajustar la prueba.
+- **Sin probar:** celular real con el teclado abierto, lector de pantalla y producción con sesión.
