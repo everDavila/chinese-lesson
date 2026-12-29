@@ -4996,3 +4996,13 @@ Capturas: `bitacora-capturas/2026-12-29/lo-de-ayer-despues-390.png` (solo cambia
 - **Probado:** GitHub en verde, `next build`, `tsc`, `eslint`, 611 unitarias, `validate:content`, visuales (29, 7 saltadas) y Xiaomo, 80 de 82: las dos conocidas de la analítica de Vercel en el build local.
 - **Contra `hanzi-dev`:** `lo-de-ayer`, `volver-con-atraso`, `ya-las-sabes`, `clase-de-hoy`, `clase-sin-senal`, `clase-en-inicio` y `ensayo-clase` en WebKit.
 - **Sin probar:** celular real y producción con sesión.
+
+## 2026-12-29 — El mismo pinyin en Gramática y en el simulacro (rama `pinyin-gramatica`)
+
+La revisión del pinyin de las frases se repitió en lo que vive en archivos: Gramática HSK 1 a 3, lecturas, diálogos, simulacro, trazo,
+lección de muestra y colección Básico 1 (unos 2400 textos). Ninguna lectura equivocada. Se igualaron al temario 16 sitios: 进来, 上去,
+下来, 下去, 出去, 心里 y 小朋友 en Gramática, 进来 en la colección, un apóstrofo en el simulacro y 学生 en un borrador. 这 y 个 siguen
+como fichas separadas (zhè, gè). «Descompón» y «Conversa» no guardan el pinyin en ese formato y no se cotejaron.
+
+**Pruebas.** `tsc`, 610 unitarias, `gramatica-validar`, `simulacro-validar`, `validate:content`, `validate:spanish`, `next build` y
+`gramatica-niveles.mjs` en claro y oscuro. No corrieron las visuales ni Xiaomo. Nada que cargar en la base. Sin capturas: microcambios.
