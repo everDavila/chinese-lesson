@@ -4063,3 +4063,10 @@ Capturas: `completar-antes-*`, `completar-despues-*` (390 y 1280, claro y oscuro
 - **Quedan para la tanda del chino, con audio, tras la profesora:** 我起床早 (más natural 我起得早), 你听见吗 (你听见了吗), 我不要一辆车; y un espacio antes de «？» en 你愿意等吗, 谁渴了 y 这是谁的手表呢.
 - **Probado:** `validate:content`, `validate-spanish` y 576 unitarias.
 - **Sin probar:** `next build`, celular real y la revisión del chino por una persona. Sin capturas: son textos dentro de pantallas que no cambian.
+
+## 2026-12-28 — Integración de `ejemplos-que-ensenan` a `master`
+
+- Merge `12280f9`, en la revisión que ordenó Ever. Choque solo en la bitácora. Solo contenido: no cambia ningún carácter chino ni la estructura; sin migración, variables ni dependencias.
+- **Probado:** GitHub en verde, `next build`, `tsc`, `eslint`, 579 unitarias, `validate:content`, `validate-spanish` y Xiaomo (80 de 82: las dos conocidas de la analítica de Vercel en el build local).
+- **Pendiente:** cargar las 24 frases en la base de producción espera el GO de Ever. La simulación da 4 de HSK 1, 3 de HSK 2 y 17 de HSK 3, sin altas ni borrados.
+- **Sin probar:** celular real y la revisión del chino por una persona.

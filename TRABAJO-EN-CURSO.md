@@ -14,10 +14,11 @@ La integradora revisa GitHub cada 30 minutos, por orden de Ever, y pone al día 
   `repaso-por-dia`, `resumen-cuaderno`, `conversa` (con su migración),
   `segunda-lectura-hsk3`, `segunda-lectura-hsk2`, `hoja-dudas-hsk1`,
   `ejemplos-hsk1`, `escuchar-parecidas`, `segunda-lectura-resto`, `escuchar-tonos`,
-  `palabras-ya-sabidas` (con su migración), `oido-por-dia`, `completar-cuaderno`
-  y `responde-practicar` (con su migración).
+  `palabras-ya-sabidas` (con su migración), `oido-por-dia`, `completar-cuaderno`,
+  `responde-practicar` (con su migración) y `ejemplos-que-ensenan`.
 - **Falló:** nada.
-- **Espera a Ever:** nada por integrar.
+- **Espera a Ever (GO):**
+  - Cargar en la base de producción las 24 frases de `ejemplos-que-ensenan` (4 de HSK 1, 3 de HSK 2 y 17 de HSK 3), con respaldo previo. No cambia el chino. Ya está en `hanzi-dev`.
 - **Base de producción:** 64 significados pasaron a «clasificador» el 2026-12-28, con GO de Ever y respaldo previo.
   El mismo día se cargaron el español y el pinyin de 120 frases de ejemplo de HSK 1 a 3, también con GO y respaldo.
 
@@ -219,7 +220,7 @@ carpeta sí permite pisarse archivos, dependencias y cambios de rama.
 | Claude Code | `escuchar-parecidas` | `claude-code-chinese-lesson-escuchar` | 3096 | «Escuchar»: opciones que suenan parecido y comparación al fallar (D32), en Practicar, «Clase de hoy» y «Mis errores» | **Integrada en `master`** (2026-12-28, `8c07a48`), con GO de Ever. Sin migración, variables ni dependencias. **Tras unir:** `node --experimental-strip-types tests/scripts/escuchar-parecidas.mjs [puerto]` y `npm run test:xiaomo` |
 | Claude Code | `escuchar-tonos` | `claude-code-chinese-lesson-escuchar` | 3096 | «Escuchar»: desde HSK 2, una opción puede cambiar solo de tono (D33) | **Integrada en `master`** (2026-12-28, `03cb3a4`). Sin migración, variables ni dependencias. **Tras unir:** `node --experimental-strip-types tests/scripts/escuchar-parecidas.mjs [puerto]` y `npm run test:xiaomo` |
 | Claude Code | `completar-cuaderno` | `claude-code-chinese-lesson-escuchar` | 3096 | «Completar» como hoja de cuaderno, con cuatro opciones del mismo tipo de palabra (D35), en Practicar y «Clase de hoy» | **Integrada en `master`** (2026-12-28, `be1970a`), con GO de Ever. Sin migración, variables ni dependencias. **Tras unir:** `node tests/scripts/completar-cuaderno.mjs [puerto]`, `npm run test:xiaomo` y, contra `hanzi-dev`, `completar-con-sesion.mjs` y `escuchar-con-sesion.mjs` (comparten consulta) |
-| Claude Code | `ejemplos-que-ensenan` | `claude-code-chinese-lesson-lee-textos` | 3081 | 22 traducciones y un pinyin de ejemplos de HSK 1 a 3 que perdían la palabra que enseñan, sin tocar el chino | **LISTA PARA INTEGRAR** (2026-12-28). Solo contenido y documentos; sin migración, variables ni dependencias. Tras unir: `npm run validate:content` y `test:unit`. **La base va aparte:** ya está en `hanzi-dev`; producción espera GO de Ever, con respaldo previo |
+| Claude Code | `ejemplos-que-ensenan` | `claude-code-chinese-lesson-lee-textos` | 3081 | 22 traducciones y un pinyin de ejemplos de HSK 1 a 3 que perdían la palabra que enseñan, sin tocar el chino | **Integrada en `master`** (2026-12-28, `12280f9`). Solo contenido y documentos; sin migración, variables ni dependencias. Tras unir: `npm run validate:content` y `test:unit`. **La base va aparte:** ya está en `hanzi-dev`; producción espera GO de Ever, con respaldo previo |
 
 ### Pendientes de tareas ya integradas
 
