@@ -4168,3 +4168,21 @@ Sin probar con la IA real: lo prueba Ever en el servidor (puerto 3095).
 - Merge `565ce3f`, en la revisión que ordenó Ever. Choques solo en los documentos; la rama traía dos filas viejas de `TRABAJO-EN-CURSO.md`, retiradas. Sin migración, variables ni dependencias.
 - **Probado:** `next build`, `tsc`, `eslint`, 588 unitarias, `validate:content`, `test:db` y Xiaomo (80 de 82: las dos conocidas de la analítica de Vercel en el build local). La rama es anterior al flujo de GitHub y no tiene corrida propia; valen estas y la de `master`.
 - **Sin probar:** con la IA real, porque gasta en DeepSeek y Azure.
+
+---
+
+## 2026-12-28 — «Conversa»: la burbuja ya no es un botón con otro botón dentro
+
+**Qué pasó.** Al probar en el celular, Ever vio el aviso de Next «In HTML, `<button>` cannot be a descendant of
+`<button>`». Cada burbuja de ella era un `<button>` (al tocarla muestra el pinyin y qué dice) con el botón «Oír otra
+vez» dentro.
+
+**Arreglo** (`src/components/student/conversa-game.tsx`). La burbuja es un `div` con las mismas clases. Un `<button>`
+vacío la cubre entera (`absolute inset-0`, con `aria-expanded` y `aria-label` «Ver/Ocultar pinyin y traducción»), y el
+botón de audio va encima con `relative`. Se ve igual y se toca igual.
+
+**Pruebas.** tsc, eslint y `tests/scripts/conversa.mjs` contra hanzi-dev con IA y voz reales: «Todo bien». El
+recorrido ahora también falla si la consola avisa de HTML inválido o de hidratación (antes solo miraba errores de
+página, por eso no lo vio).
+Capturas: `bitacora-capturas/2026-12-28/conversa-3-conversando-390.png` y `conversa-3-conversando-390-oscuro.png`
+(revisadas: sin cambio visible). Sin captura del antes: el aviso salía en el celular de Ever.

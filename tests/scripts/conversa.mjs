@@ -41,6 +41,7 @@ try {
   const page = await ctx.newPage();
   page.setDefaultTimeout(30_000);
   page.on("pageerror", (e) => check("sin errores de página", false, e.message));
+  page.on("console", (m) => { if (m.type() === "error" && /cannot be a descendant|hydration/i.test(m.text())) check("sin errores de HTML en la consola", false, m.text().slice(0, 120)); });
   const shot = async (name, scheme = "light", full = false) => {
     await page.emulateMedia({ colorScheme: scheme });
     await page.addStyleTag({ content: "nextjs-portal{display:none!important}" });
@@ -89,7 +90,7 @@ try {
     const t = Date.now();
     await page.getByRole("button", { name: "Enviar" }).click();
     await page.waitForFunction((n) => document.querySelectorAll("main span.font-hanzi.text-xl, main p.font-hanzi.text-xl").length >= n + 2, before, { timeout: 30_000 });
-    const reply = await page.locator("main button[aria-expanded] span.font-hanzi").last().innerText();
+    const reply = await page.locator("main div:has(> button[aria-expanded]) span.font-hanzi").last().innerText();
     said.push(line);
     console.log(`   ${line} → ${reply} · ${((Date.now() - t) / 1000).toFixed(1)} s`);
     if (i === 0) {
