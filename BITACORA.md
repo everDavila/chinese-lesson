@@ -5293,3 +5293,14 @@ Capturas: `bitacora-capturas/2026-12-29/24-escribir-hoy.png` (antes) y `25-escri
 - **Fallo suelto:** `ensayo-clase.mjs` en WebKit falló 1 de 6 veces al elegir el nivel: la clase no apareció en 30 s. Repetido ese paso 41 veces, no volvió a pasar. Causa sin encontrar.
 - **Audios de Gramática HSK 2 y 3:** generados por la sesión «Ejercicios para HSK 3», con GO de Ever: 723 textos en dos velocidades, sin fallos según su aviso. Nadie los ha escuchado.
 - **Sin probar:** celular real y producción con sesión.
+
+## 2026-12-29 — Dos respuestas válidas en «Elegir» y «Emparejar»
+
+- **Fallo:** la regla que evita dos opciones con el mismo significado comparaba el texto tal cual, y el artículo la engañaba. 月 «luna» y 月亮 «la luna»
+  podían salir juntas, y elegir la otra contaba como error. Igual con 日/太阳, 晚/晚上, 半/一半, 左/左边, 男/男人, 怎么/为什么 (por los signos) y 班/班级 (paréntesis).
+- **Cambio:** `bareSense` (`src/lib/choose-text.ts`) quita el artículo y los signos antes de comparar. La usan «Elegir», «Emparejar», «Completar», la
+  comprobación de la clase y la prueba de nivel. «El más» y «un poco» conservan el suyo: no son «más» ni «poco».
+- **Medido** con las 1000 palabras de HSK 1 a 3 de producción (solo lectura): 17 pares dejan de poder salir juntos. Los otros 193 parecidos se
+  revisaron a ojo: son contrastes que enseñan (hijo/hija, 进来/进去) o coincidencias de la medición.
+- **Probado:** `tsc`, `eslint`, 629 unitarias (una nueva), `next build` y Xiaomo: 81 pasan y fallan los dos ya conocidos. Sin cambio visual, así que no hay capturas.
+- **Sin probar:** producción con sesión y celular real.

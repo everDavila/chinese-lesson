@@ -51,3 +51,10 @@ export function missHelp(word: HelpWord, picked: HelpWord, nuance?: string, pick
   const { main } = splitMeaning(word.meaning);
   return `${word.hanzi} es «${main.length > 38 ? `${main.slice(0, main.lastIndexOf(" ", 34))}…` : main}».`;
 }
+
+/**
+ * Una acepción sin su artículo ni signos, para comparar: «la luna» (月亮) y «luna» (月) dicen lo mismo.
+ * «el más» y «un poco» lo conservan: no son «más» ni «poco».
+ */
+export const bareSense = (sense: string) =>
+  sense.toLowerCase().replace(/[¿?¡!)]/g, "").trim().replace(/^(?:el|la|los|las|un|una|unos|unas) (?!más|poc)/, "");

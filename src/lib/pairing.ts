@@ -1,4 +1,4 @@
-import { splitMeaning } from "./choose-text.ts";
+import { bareSense, splitMeaning } from "./choose-text.ts";
 
 // Ejercicio «Emparejar»: unir cada palabra con su significado. Lógica pura (sin
 // React ni red) para poder probarla: arma las rondas, baraja con semilla y
@@ -38,7 +38,7 @@ export function shuffled<T>(items: readonly T[], rng: () => number): T[] {
 }
 
 const norm = (s: string) => s.trim().toLowerCase();
-const senses = (c: PairCard) => c.meaning.split(/[;；]/).map((s) => norm(s.replace(/\(.*?\)/g, ""))).filter(Boolean);
+const senses = (c: PairCard) => c.meaning.split(/[;；]/).map((s) => bareSense(s.replace(/\(.*?\)/g, ""))).filter(Boolean);
 
 /** Dos palabras que comparten una acepción (车 y 汽车, «auto»): juntas en un tablero, cualquiera de las dos valdría. */
 export function clash(a: PairCard, b: PairCard): boolean {

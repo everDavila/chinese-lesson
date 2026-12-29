@@ -86,6 +86,7 @@ const word = (hanzi: string, meaning: string): PairCard => ({ id: hanzi, hanzi, 
 
 test("dos palabras que comparten una acepción van a rondas distintas mientras haya sitio", () => {
   assert.ok(clash(word("车", "vehículo; auto"), word("汽车", "auto")));
+  assert.ok(clash(word("月", "mes; luna"), word("月亮", "la luna")));
   assert.ok(clash(word("只", "clasificador (para animales)"), word("个", "clasificador")));
   assert.ok(!clash(word("买", "comprar"), word("卖", "vender")));
   const list = [word("车", "vehículo; auto"), word("汽车", "auto"), ...cards(8)];
