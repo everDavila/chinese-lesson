@@ -20,8 +20,9 @@ const DESFASADOS = { S141: 'hábito; estar acostumbrado a; práctica habitual' }
 const matices = C.matices ?? []
 const ingles = C.ingles ?? [] // vive solo en la base: sin --db no hace nada
 const pinyin = C.pinyin ?? [] // todas las filas con ese chino y ese pinyin, de cualquier palabra
+const maestras = C.maestras ?? [] // la estrella (sentences.is_master); vive solo en la base
 const problemas = []
-const cuenta = { significados: 0, categorias: 0, matices: 0, ingles: 0, frases: 0, quitadas: 0, traducciones: 0, pinyin: 0, yaEstaban: 0 }
+const cuenta = { significados: 0, categorias: 0, matices: 0, ingles: 0, frases: 0, quitadas: 0, traducciones: 0, pinyin: 0, maestras: 0, yaEstaban: 0 }
 
 if (!db) {
   const archivos = new Map()
@@ -105,7 +106,7 @@ if (!db) {
   const frasesDe = new Map()
   const ids = [...sentidos.values()].map((s) => s.id)
   for (let i = 0; i < ids.length; i += 100)
-    for (const f of await api(`sentences?select=id,sense_id,position,zh,translation_es,status&sense_id=in.(${ids.slice(i, i + 100).join(',')})&order=position`))
+    for (const f of await api(`sentences?select=id,sense_id,position,zh,translation_es,status,is_master&sense_id=in.(${ids.slice(i, i + 100).join(',')})&order=position`))
       frasesDe.set(f.sense_id, [...(frasesDe.get(f.sense_id) ?? []), f])
   const lista = (orden) => frasesDe.get(sentidos.get(orden)?.id) ?? []
   const cambios = [], borrados = []
@@ -114,6 +115,13 @@ if (!db) {
     if (s?.meaning_es === m.despues) cuenta.yaEstaban++
     else if (s?.status !== 'unreviewed' || s.meaning_es !== m.antes) problemas.push(`${m.id} ${m.hanzi}: ${s?.status}, «${s?.meaning_es}»`)
     else { cambios.push([`senses?id=eq.${s.id}&status=eq.unreviewed`, { meaning_es: m.despues }]); cuenta.significados++ }
+  }
+  for (const m of maestras) {
+    const f = lista(m.orden).find((x) => x.zh === m.zh)
+    const otra = lista(m.orden).find((x) => x.is_master && x !== f)
+    if (f?.is_master) cuenta.yaEstaban++
+    else if (f?.status !== 'unreviewed' || otra) problemas.push(`${m.id} ${m.hanzi} ${m.zh}: ${f?.status}${otra ? `, la estrella está en «${otra.zh}»` : ''}`)
+    else { cambios.push([`sentences?id=eq.${f.id}&status=eq.unreviewed`, { is_master: true }]); cuenta.maestras++ }
   }
   for (const x of pinyin) {
     const tabla = x.palabra ? 'senses' : 'sentences'
