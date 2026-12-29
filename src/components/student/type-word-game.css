@@ -1,0 +1,81 @@
+/* «Teclear» (D43, prototipo: design/practicar/teclear/prototipo.html): la frase con su hueco en casillas, el renglón de
+   pinyin y, debajo, un solo sitio: la ayuda, los caracteres (como la barra de un teclado chino) y el porqué.
+   Lo que se usa al escribir va arriba: el teclado del teléfono tapa la mitad de abajo. Al corregir no se mueve nada. */
+.tec { --tec-rule: color-mix(in oklab, var(--input) 45%, var(--card)); --cell: 46px; --serif: var(--font-source-serif), serif; flex: 1 0 auto; display: flex; flex-direction: column; width: 100%; min-width: 0; }
+.tec-ask { flex: none; min-height: 184px; display: flex; flex-direction: column; justify-content: center; gap: 6px; padding: 8px 16px 12px 20px; }
+.tec-row { display: grid; grid-template-columns: minmax(0, 1fr) 48px; gap: 12px; align-items: center; }
+.tec-zh { font: 400 28px/54px var(--font-noto-serif-sc), serif; color: var(--hanzi-ink); text-wrap: balance; }
+.tec-ask[data-long] .tec-zh { font-size: 23px; line-height: 52px; }
+.tec-gap { display: inline-flex; vertical-align: middle; margin: 0 6px; }
+.tec-gap .cua-cell { background: var(--card); border-color: var(--input); }
+.tec-gap .cua-cell[data-now] { box-shadow: inset 0 -3px 0 var(--foreground); }
+.tec-gap .cua-cell[data-right] { background: color-mix(in oklab, var(--rating-3) 20%, var(--card)); box-shadow: inset 0 -3px 0 var(--rating-3); }
+.tec .tec-mark { position: absolute; bottom: -9px; left: calc(50% - 9px); z-index: 1; width: 18px; height: 18px; border-radius: 50%; display: grid; place-items: center; background: var(--rating-3); color: black; }
+.tec [data-state="wrong"] > .tec-mark { background: var(--rating-1); }
+.tec-mark svg { width: 11px; height: 11px; }
+.tec-es { font: 500 19px/1.3 var(--serif); text-wrap: balance; }
+.tec-ask[data-long] .tec-es { font-size: 17px; }
+/* El significado y el pinyin comparten sitio: el alto es el del más largo, se vea el que se vea. */
+.tec-under { display: grid; font-size: 14px; line-height: 20px; color: var(--muted-foreground); }
+.tec-under > * { grid-area: 1 / 1; }
+.tec-under > [data-off] { visibility: hidden; }
+.tec-under [lang="zh-Latn"] { font: 400 15px/20px var(--serif); }
+
+.tec-line { position: relative; flex: none; height: 76px; display: flex; justify-content: center; border-block: 1px solid var(--tec-rule); background: linear-gradient(var(--tec-rule), var(--tec-rule)) 0 24px/100% 1px no-repeat, linear-gradient(var(--tec-rule), var(--tec-rule)) 0 50px/100% 1px no-repeat, var(--card); }
+.tec-line input { width: 100%; padding: 0 12px; background: none; text-align: center; outline: 0; font: 400 36px/74px var(--serif); color: var(--hanzi-ink); }
+.tec-line input::placeholder { font-size: 20px; color: var(--muted-foreground); opacity: 1; }
+.tec-line:focus-within { box-shadow: inset 0 -3px 0 var(--foreground); }
+.tec-syl { position: relative; min-width: 76px; padding: 0 10px; text-align: center; white-space: nowrap; font: 400 36px/74px var(--serif); color: var(--hanzi-ink); }
+.tec-line[data-long] .tec-syl { font-size: 24px; min-width: 0; }
+.tec-syl > span:first-child { display: block; overflow: hidden; text-overflow: ellipsis; }
+.tec-syl[data-state="right"] { background: color-mix(in oklab, var(--rating-3) 18%, transparent); }
+.tec-syl[data-state="wrong"] { min-width: 44px; background: color-mix(in oklab, var(--rating-1) 17%, transparent); box-shadow: inset 0 -3px 0 var(--rating-1); }
+
+.tec-work { flex: 1 0 auto; min-height: 148px; display: flex; flex-direction: column; justify-content: flex-start; }
+.tec-work > * { animation: tec-in .2s ease-out both; }
+.tec-q { font: 500 19px/1.3 var(--serif); }
+.tec-go { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 14px 16px 0 20px; }
+.tec-help { padding: 10px 20px; font-size: 14px; line-height: 1.4; color: var(--muted-foreground); }
+.tec-pick { outline: 0; }
+.tec-pick .tec-q { padding: 18px 20px 10px; }
+.tec-chars { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); border-block: 1px solid var(--tec-rule); background: var(--card); }
+.tec-chars button { height: 76px; font: 400 36px/1 var(--font-noto-serif-sc), serif; color: var(--hanzi-ink); }
+.tec-chars button + button { border-left: 1px solid var(--tec-rule); }
+.tec-chars button:focus-visible { outline: 3px solid var(--ring); outline-offset: -4px; }
+.tec-chars button:active { background: var(--accent); }
+@media (hover: hover) { .tec-chars button:hover { background: color-mix(in oklab, var(--accent) 45%, var(--card)); } }
+.tec-why { display: flex; flex-direction: column; gap: 8px; padding: 20px 16px 12px 20px; font: 400 17px/1.35 var(--serif); }
+.tec-why strong { font-weight: 600; }
+.tec-why .cua-zh { font-family: var(--font-noto-serif-sc), serif; }
+.tec-miss { display: grid; grid-template-columns: 44px minmax(0, 1fr); gap: 12px; align-items: center; font-size: 16px; line-height: 1.25; }
+.tec-miss > span:first-child { height: 40px; display: grid; place-items: center; font: 400 28px/1 var(--font-noto-serif-sc), serif; color: var(--hanzi-ink); background: color-mix(in oklab, var(--rating-1) 17%, var(--card)); box-shadow: inset 0 -3px 0 var(--rating-1); }
+.tec-undo { position: sticky; bottom: 0; z-index: 10; display: flex; justify-content: center; align-items: center; height: 81px; padding: 0 20px; }
+@keyframes tec-in { from { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .tec * { animation: none !important; } }
+
+@media (max-width: 639px) and (min-height: 760px) { .tec-ask { min-height: 220px; } }
+@media (max-width: 350px) {
+  .tec-line input, .tec-syl { font-size: 30px; }
+  .tec-syl { min-width: 60px; padding: 0 6px; }
+}
+@media (min-width: 640px) and (max-width: 1023px) { .tec { width: min(600px, 100%); margin-inline: auto; border-inline: 1px solid var(--tec-rule); } }
+@media (min-width: 640px) { .tec-ask { min-height: 210px; } }
+@media (min-width: 1024px) {
+  .tec { --cell: 60px; flex: none; width: min(720px, calc(100% - 96px)); margin: auto; border: 1px solid var(--tec-rule); }
+  .tec-ask { padding: 16px 24px 16px 28px; }
+  .tec-zh { font-size: 38px; line-height: 70px; }
+  .tec-ask[data-long] .tec-zh { font-size: 28px; line-height: 66px; }
+  .tec-es { font-size: 23px; }
+  .tec-ask[data-long] .tec-es { font-size: 20px; }
+  .tec-under { font-size: 15px; line-height: 24px; }
+  .tec-under [lang="zh-Latn"] { font-size: 17px; line-height: 24px; }
+  /* La hoja va centrada: si creciera al corregir, se movería. Cabe la explicación de fallarlo todo. */
+  .tec-work { flex: none; min-height: max(164px, 68px + var(--n) * 48px); }
+  .tec-go { padding: 20px 24px 0 28px; }
+  .tec-q { font-size: 21px; }
+  .tec-help, .tec-pick .tec-q { padding-inline: 28px; }
+  .tec-help { font-size: 15px; }
+  .tec-chars button { height: 84px; font-size: 42px; }
+  .tec-why { padding: 24px 24px 16px 28px; font-size: 19px; }
+  .tec-miss { font-size: 18px; }
+}

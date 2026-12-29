@@ -37,7 +37,7 @@ import { fitSentences } from "@/lib/sentence-fit";
 import { buildQuestionsFor as buildSentenceQuestions } from "@/lib/listen-sentence";
 import { seededRng } from "@/lib/pairing";
 import { entriesOfLesson } from "@/lib/practice-sentences";
-import { getEntries, getSpareCards, getSyllables, getToneTwins } from "@/lib/practice-sentences-data";
+import { getEntries, getSpareCards, getSyllables, getToneTwins, withCharNotes } from "@/lib/practice-sentences-data";
 import { buildQuestionsFor as buildTypeQuestions } from "@/lib/type-word";
 import { DEFAULT_AMOUNT, PRACTICE_AMOUNTS, parseAmount, parseExercise, parseExerciseId, parseWordIds, skillOf, type SourceProgress, type ThemeGroup } from "@/lib/practice-pick";
 import { getBookmarkIds, getLevelProgress, getSentenceBookmarkIds } from "@/lib/student-progress";
@@ -244,7 +244,7 @@ async function Practice({
     ) : exercise === "sentences" ? (
       <SentenceListeningGame key={key} lesson={lesson} signedIn questions={buildSentenceQuestions(wordSentences, [...getEntries(), ...wordSentences.flat()], seededRng(seed))} />
     ) : exercise === "type" ? (
-      <TypeWordGame key={key} lesson={lesson} signedIn questions={buildTypeQuestions(wordSentences, getSyllables(), seededRng(seed))} />
+      <TypeWordGame key={key} lesson={lesson} signedIn questions={withCharNotes(buildTypeQuestions(wordSentences, getSyllables(), seededRng(seed)))} />
     ) : exercise === "pinyin" ? (
       <PinyinGame key={key} lesson={lesson} signedIn />
     ) : exercise === "sounds" ? (

@@ -2,6 +2,10 @@
 
 Una entrada por cada cambio aprobado por Ever: qué cambió, su ID en decisions.md y qué catálogos se tocaron.
 
+## 2026-12-29 · «Teclear» como hoja de cuaderno
+- Aprobada D43. learning-patterns y DIRECCION-VISUAL.md suman el caso. Catálogos: sin cambios.
+- Reutiliza las casillas (`cua-cell`), `NotebookSay` y `FeedbackPanel`; el renglón tiene la forma del de «Pinyin», en su propio CSS.
+
 ## 2026-12-29 · «Frases» como hoja de cuaderno
 - Aprobada D42. learning-patterns y DIRECCION-VISUAL.md suman el caso. Catálogos: sin cambios.
 - Reutiliza la forma de «Escuchar» (`listening-game.css`), `VoiceDrop` y `NotebookOption`.
