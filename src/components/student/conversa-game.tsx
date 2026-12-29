@@ -19,6 +19,9 @@ import { ToneText } from "./tone-text";
 // «Conversa» (BRIEF-CONVERSA.md): una escena con metas. Ella (la IA) contesta con su voz; las correcciones
 // llegan al final, frase por frase. En la memoria quedan el punto de gramática y si acertó; la conversación no.
 
+/** Lo que ve el alumno cuando se acabó el cupo del día: reintentar no sirve. */
+const LIMIT_TEXT = "Por hoy se acabó la práctica con IA. Vuelve mañana.";
+
 type Said = { es: string; pinyin: string; audio: string | null; understood: boolean };
 type Phase = "intro" | "chat" | "reviewing" | "summary";
 
@@ -78,7 +81,7 @@ export function ConversaGame({ scene, openerPinyin, signedIn, onExit, onDone }: 
   /** La ayuda se abrió por el freno de los «no te entendí»: lo dice arriba. */
   const [braked, setBraked] = useState(false);
   const [review, setReview] = useState<Reviewed[] | null>(null);
-  const [reviewFailed, setReviewFailed] = useState(false);
+  const [reviewFailed, setReviewFailed] = useState<false | "unavailable" | "limit">(false);
   const bottom = useRef<HTMLDivElement>(null);
 
   const myLines = mine(lines);
@@ -124,7 +127,7 @@ export function ConversaGame({ scene, openerPinyin, signedIn, onExit, onDone }: 
       // Se quita la frase para que pueda reenviarla tal cual.
       setLines(lines);
       setTyped(next.at(-1)!.zh);
-      setWarning(r.kind === "signin" ? "Tu sesión se cerró. Entra de nuevo para seguir." : "No me llegó su respuesta. Tu frase sigue aquí: prueba de nuevo.");
+      setWarning(r.kind === "signin" ? "Tu sesión se cerró. Entra de nuevo para seguir." : r.kind === "limit" ? LIMIT_TEXT : "No me llegó su respuesta. Tu frase sigue aquí: prueba de nuevo.");
       return;
     }
     setLines([...next, { who: "ella", zh: r.turn.zh }]);
@@ -140,7 +143,7 @@ export function ConversaGame({ scene, openerPinyin, signedIn, onExit, onDone }: 
     setHelpBusy(true);
     const r = await conversaHint(scene.id, lines, want).catch(() => ({ kind: "unavailable" as const }));
     setHelpBusy(false);
-    if (r.kind !== "hint") return setHelpWarning(r.kind === "signin" ? "Tu sesión se cerró." : "No pude buscarlo ahora. Prueba de nuevo.");
+    if (r.kind !== "hint") return setHelpWarning(r.kind === "signin" ? "Tu sesión se cerró." : r.kind === "limit" ? LIMIT_TEXT : "No pude buscarlo ahora. Prueba de nuevo.");
     setHint(r);
     setHelps((n) => n + 1);
     setHintAt(lines.length);
@@ -153,7 +156,7 @@ export function ConversaGame({ scene, openerPinyin, signedIn, onExit, onDone }: 
     setReviewFailed(false);
     const r = await conversaReview(scene.id, lines).catch(() => ({ kind: "unavailable" as const }));
     if (r.kind !== "review") {
-      setReviewFailed(true);
+      setReviewFailed(r.kind === "limit" ? "limit" : "unavailable");
       return;
     }
     setReview(r.lines);
@@ -329,7 +332,12 @@ export function ConversaGame({ scene, openerPinyin, signedIn, onExit, onDone }: 
       <div className="sticky bottom-0 flex flex-col gap-2 border-t border-border bg-card px-4 pt-3 pb-[max(1rem,env(safe-area-inset-bottom))]">
         {phase === "reviewing" ? (
           <div className="flex flex-col gap-2 py-2 text-center">
-            {reviewFailed ? (
+            {reviewFailed === "limit" ? (
+              <>
+                <p>{LIMIT_TEXT} La revisión de tus frases también usa la IA.</p>
+                <Button size="lg" variant="ghost" onClick={() => setPhase("chat")}>Volver a la conversación</Button>
+              </>
+            ) : reviewFailed ? (
               <>
                 <p>No pude revisar tus frases ahora.</p>
                 <Button size="lg" onClick={() => void finish()}>Probar de nuevo</Button>

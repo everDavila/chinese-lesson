@@ -33,7 +33,8 @@ import { createClient } from "@/lib/supabase/server";
 // del navegador), sesión, reservar en el tope del día y recién entonces llamar. Sin respuesta útil de la IA
 // no se inventa nada: el alumno ve «prueba de nuevo».
 
-type Failure = { kind: "invalid" } | { kind: "signin" } | { kind: "unavailable" };
+/** `limit`: se acabó el cupo del día (300 llamadas del alumno o USD 1 para todos). Reintentar no sirve hasta mañana. */
+type Failure = { kind: "invalid" } | { kind: "signin" } | { kind: "unavailable" } | { kind: "limit" };
 
 /** Lo que como mucho gasta una llamada de cada tipo; la reserva de la migración 20261228070000 es la mayor. */
 const WORST = { turn: { prompt: 2500, completion: 400 }, hint: { prompt: 2000, completion: 300 }, review: { prompt: 3000, completion: 5000 } };
@@ -47,7 +48,8 @@ async function withBudget<T>(label: string, worst: { prompt: number; completion:
   if (!secret || !process.env.DEEPSEEK_API_KEY) return { kind: "unavailable" };
   const { data: day, error } = await supabase.rpc("conversa_ai_reserve");
   if (error) console.warn(`[conversa] reserve: ${error.code}`);
-  if (typeof day !== "string") return { kind: "unavailable" };
+  // Sin error y sin día, la reserva dijo que no: la sesión ya se comprobó, así que es el tope.
+  if (typeof day !== "string") return error ? { kind: "unavailable" } : { kind: "limit" };
 
   let promptTokens = 0;
   let completionTokens = 0;

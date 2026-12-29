@@ -169,6 +169,18 @@ try {
     await page.locator("main ul > li > button").first().waitFor();
     check(`HSK ${l} lista 4 escenas`, (await page.locator("main ul > li > button").count()) === 4);
   }
+
+  // Tope del día: con el alumno en 300 llamadas, el aviso es propio y no invita a reintentar. No llama a la IA.
+  await db.from("conversa_ai_usage").update({ calls: 300 }).eq("student_id", student);
+  await page.goto(`${base}/lab/conversa?nivel=2`);
+  await page.getByRole("button", { name: /En un café/ }).click();
+  await page.getByRole("button", { name: "Empezar" }).click();
+  await field.fill("我要咖啡。");
+  await page.getByRole("button", { name: "Enviar" }).click();
+  await page.getByText("Por hoy se acabó la práctica con IA").waitFor();
+  check("con el tope del día lo dice, sin «prueba de nuevo»", (await page.getByText("prueba de nuevo").count()) === 0);
+  await shot("8-tope-390");
+  await shot("8-tope-390-oscuro", "dark");
 } catch (e) {
   check("el recorrido terminó", false, e.message.split("\n").slice(0, 3).join(" "));
 } finally {
