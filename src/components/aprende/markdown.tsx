@@ -117,7 +117,7 @@ export function Markdown({ source }: { source: string }) {
         blocks.push(
           <ul key={k} className="not-prose grid grid-cols-2 gap-2.5 sm:grid-cols-3 sm:gap-3">
             {bodyCells.map((r, ri) => (
-              <li key={ri} className="flex flex-col gap-1 rounded-2xl border border-border bg-card p-3.5">
+              <li key={ri} className="flex min-w-0 flex-col gap-1 rounded-2xl wrap-break-word border border-border bg-card p-3.5">
                 <span lang="zh-Hans" className="font-hanzi text-4xl leading-tight sm:text-5xl">{r[0]}</span>
                 {r.slice(1).map((c, j) => (
                   <span key={j} lang={HANZI_ONLY.test(c) ? "zh-Hans" : undefined} className={HANZI_ONLY.test(c) ? "font-hanzi text-2xl leading-tight text-muted-foreground" : j === 0 ? "font-display text-lg italic" : j === 1 ? "font-medium leading-snug" : "text-sm leading-snug text-muted-foreground"}>

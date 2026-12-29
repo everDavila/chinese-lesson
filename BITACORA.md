@@ -4681,3 +4681,15 @@ responde «Teclea la palabra». `completar-con-sesion.mjs` falló una de tres ve
 tipo» (7); en 480 tandas simuladas la proporción es la misma con y sin el cambio (93,5 %). Sin probar: celular real y Safari;
 en «Teclea la palabra» no se comprobó frase por frase.
 Capturas: `bitacora-capturas/2026-12-29/hueco-palabra-390{,-oscuro}-{antes,despues}.png`.
+---
+
+## 2026-12-29 — «Los trazos»: el pinyin largo ya no desborda a 360 px
+
+**Qué.** La integradora vio que el capítulo se desbordaba 1 px a 360 px (ya pasaba antes de `trazos-sobre-caracter`). La causa era la ficha de 横折折折钩: «héngzhézhézhégōu» no cabía en dos columnas y empujaba la ficha.
+
+**Arreglo.** Las fichas de `markdown.tsx` llevan `min-w-0` y `wrap-break-word`, como red para cualquier palabra larga. En el capítulo, ese pinyin tiene un espacio invisible (U+200B) entre «héngzhé» y «zhézhégōu», para que se parta entre las partes del nombre y no a mitad de sílaba.
+
+**Pruebas.** Sin desborde a 360 px, contra `hanzi-dev`. Pasan `tsc`, eslint y `test:unit` (597).
+
+Capturas: `bitacora-capturas/2026-12-29/trazos-3-antes-pinyin-largo-360.png`, `trazos-3-despues-pinyin-largo-360.png`.
+
