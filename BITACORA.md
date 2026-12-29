@@ -4774,6 +4774,42 @@ Sin probar: que alguien que sepa bien chino lo revise.
 - **Cotejado con el PDF oficial** (enlace en `contenido/hsk3-level1.json`): 学生 xuéshēng, 起来 qǐlái, 那里 nàlǐ, 聪明 cōngmíng y 太阳 tàiyáng van con el tono completo. El archivo publicado hoy tiene otra huella SHA-256 que la guardada el 2026-10-11: se actualizó y no se comparó entero.
 - Los 50 pinyin no están en la base de producción: simulados sin descuadres, esperan GO de Ever.
 
+## 2026-12-29 — «Frases»: propuesta y prototipo (rama `frases-teclear-cuaderno`)
+
+- **Prototipo, sin programar:** `design/practicar/frases/prototipo.html` (Concentración). La voz arriba y tres renglones fijos; al
+  fallar, la frase que sonó y la elegida frente a frente, con lo que cambia en tinta y audio en las dos; el panel dice la palabra
+  clave con su significado, sacada del catálogo.
+- **Medido con HSK 1 a 3:** 1900 opciones falsas; en 4 no habría palabra clave con significado (ahí se omite) y solo un par dice
+  casi lo mismo en español («El libro está encima de la mesa» / «Hay un libro sobre la mesa»).
+- **Probado:** 144 respuestas en Chromium y WebKit, seis tamaños; tras el ajuste para celulares chicos, 72 más a 320, 360 y 390 px sin
+  que se muevan los renglones. Espera el GO de Ever.
+
+## 2026-12-29 — «Frases» como hoja de cuaderno (D42, rama `frases-teclear-cuaderno`)
+
+**Origen.** GO de Ever a los tres cambios del prototipo. Antes, al fallar, la frase elegida salía en letra pequeña y el panel solo
+decía «No era esa».
+
+**Qué cambió.** `sentence-listening-game.tsx` y su CSS usan la forma de «Escuchar». `src/lib/sentence-compare.ts` (nuevo) señala lo
+que cambia entre las dos frases y elige la palabra clave. Se conserva: qué se pregunta, qué se guarda, velocidad, Auto y reforzar.
+- **La palabra clave** solo dice una acepción que se lee en la traducción de esa frase y no en la otra. Sale en 3 de cada 4 fallos
+  posibles (1434 de 1900, medido antes de exigir la tilde en palabras cortas); en el resto, «No era esa» y las dos frases.
+- **Tildes:** 什么 «qué» casaba con «A la hora que quieras»; en palabras de hasta tres letras la tilde tiene que coincidir.
+- **Sin cambiar, falta el GO de Ever:** respuestas casi iguales, como «El libro está encima de la mesa» / «Hay un libro sobre la mesa»
+  y «¿Cómo te llamas?» / «¿Me dice su nombre, por favor?».
+
+**Pruebas.** `tsc`, `eslint` de lo tocado, 604 unitarias, `validate:content`. `frases-cuaderno.mjs`: 252 respuestas en Chromium (siete
+tamaños) y 180 en WebKit (cinco), claro y oscuro, sin avisos. `frases-con-sesion.mjs` contra `hanzi-dev`: 20 frases de HSK 1 a 3,
+alumno temporal borrado. `memoria-respuestas.mjs` y `clase-de-hoy.mjs` pasan (en esa clase no tocó el bloque «Frases»).
+Sin probar: `next build`, Xiaomo, celular real y lector de pantalla.
+Capturas: `bitacora-capturas/2026-12-29/14-frases-antes-*`, `15-frases-despues-*`, `16-frases-despues-oscuro-*`.
+
+## 2026-12-29 — Integración de `frases-teclear-cuaderno` a `master`
+
+- Merge `3153f60`, en la revisión que ordenó Ever. «Frases» como hoja de cuaderno (D42). Sin choques, migración, variables ni dependencias.
+- **Probado:** GitHub en verde, `next build`, `tsc`, `eslint`, 604 unitarias, `validate:content`, visuales (29, 7 saltadas) y Xiaomo, 80 de 82: las dos conocidas de la analítica de Vercel en el build local.
+- **Recorridos sobre el build:** `frases-cuaderno.mjs`, 252 respuestas en Chromium y 72 en WebKit (360 y 390 px), sin avisos; `frases-con-sesion.mjs` contra `hanzi-dev`, bien; `parejas-cuaderno.mjs`, 518 momentos y ya sin los avisos de la analítica.
+- **Sin probar:** celular real y lector de pantalla.
+
 ## 2026-12-29 — Sin internet ya no se pierde lo respondido en la clase (rama `clase-sin-senal`)
 
 **Por qué.** La cola del dispositivo (`src/lib/outbox.ts`) guardaba lo pendiente solo en algunos sitios. «Repasar», «Palabras nuevas»,
@@ -4792,6 +4828,9 @@ respuesta del servidor. Además `ensayo-clase` (WebKit), `clase-en-inicio`, `ya-
 que no existe en local.
 
 **El toque perdido** en «¿Por dónde empezamos?» no se reprodujo con el procesador seis veces más lento y señal mala.
+
+**Hueco aceptado:** si la app se cierra en los milisegundos que tarda el celular en apuntar un toque, ese toque se pierde. La prueba
+cerraba justo ahí y la integradora la vio fallar; ahora espera a ver las dos respuestas en la cola.
 
 **Sin probar:** celular real y producción con sesión. **Límite que ya existía:** la cola es del dispositivo, no de la cuenta; si alguien
 sale con respuestas sin enviar y entra otra persona en el mismo celular, se guardarían en la segunda cuenta.

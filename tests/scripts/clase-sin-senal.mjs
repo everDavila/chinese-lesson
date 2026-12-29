@@ -105,6 +105,17 @@ try {
   // Se corta otra vez y se cierra la app con dos respuestas sin enviar.
   await context.setOffline(true);
   await review(2);
+  // Lo respondido ya está apuntado en el celular (IndexedDB tarda unos milisegundos).
+  let queued = 0;
+  for (let i = 0; i < 50 && queued < 2; i++) {
+    queued = await page.evaluate(() => new Promise((done) => {
+      const open = indexedDB.open("renshi");
+      open.onsuccess = () => { const all = open.result.transaction("outbox").objectStore("outbox").count(); all.onsuccess = () => { open.result.close(); done(all.result); }; };
+      open.onerror = () => done(0);
+    }));
+    if (queued < 2) await page.waitForTimeout(100);
+  }
+  check("sin internet quedan 2 en la cola del celular", queued === 2, queued);
   await page.close();
   await context.setOffline(false);
   page = await context.newPage();
