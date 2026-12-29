@@ -4911,3 +4911,10 @@ y tres en WebKit (360, 390 y 1280), siete clases de respuesta, claro y oscuro, s
 `hanzi-dev`: 20 palabras de HSK 1 a 3, alumno temporal borrado. `memoria-respuestas.mjs` pasa, con su paso de «Teclear» al flujo nuevo.
 Sin probar: `next build`, Xiaomo, celular real con el teclado abierto y lector de pantalla.
 Capturas: `bitacora-capturas/2026-12-29/17-teclear-antes-*`, `18-teclear-despues-*`, `19-teclear-despues-oscuro-*`.
+
+## 2026-12-29 — Integración de `teclear-cuaderno` a `master`
+
+- Merge `f437eaa`, en la revisión que ordenó Ever. «Teclear» como hoja de cuaderno (D43). Chocó solo `BITACORA.md`, por añadir al final: se conservaron los dos lados. Sin migración, variables ni dependencias.
+- **Probado:** GitHub en verde, `next build`, `tsc`, `eslint`, 609 unitarias, `validate:content`, visuales (29, 7 saltadas) y Xiaomo, 80 de 82: las dos conocidas de la analítica de Vercel en el build local.
+- **Recorridos sobre el build:** `teclear-cuaderno.mjs`, 504 respuestas en Chromium y 144 en WebKit (360 y 390 px), sin avisos. Contra `hanzi-dev`: `teclear-con-sesion`, `memoria-respuestas`, `clase-de-hoy`, `frases-con-sesion`, `clase-sin-senal` y `ensayo-clase` en WebKit.
+- **Sin probar:** celular real (sobre todo con el teclado abierto) y lector de pantalla.
