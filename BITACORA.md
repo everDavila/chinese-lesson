@@ -4489,3 +4489,9 @@ un poco. `src/components/hanzi/hanzi-cells.tsx` queda sin uso; no se borró.
 - GO de Ever en la sesión integradora. Respaldo previo: `backups/supabase-2026-12-29T1444.json`. Simulada antes: 11 cambios, sin descuadres.
 - `corregir-hsk2-3.mjs --archivo correcciones-matices.json --db --aplicar`. **Comprobado contra el respaldo:** de 11132 sentidos cambiaron 11, solo el matiz (11 en español, 6 en inglés); ninguna frase. Los 15 matices del lote quedaron iguales a lo aprobado (4 ya lo estaban).
 - **Sin probar:** las fichas con sesión en producción.
+
+## 2026-12-29 — La prueba de contraste vuelve a pasar (rama `arreglo-a11y-matiz`)
+
+`matices-espanol` quitó 知道 de su propio matiz y `tests/visual/a11y.spec.ts` se quedó sin rojo que medir en texto normal.
+Error de esa rama: no corrió las pruebas visuales. Ahora la prueba abre 了解, cuyo matiz sí contiene la palabra, y la busca
+por palabra y no por posición. No cambia la app. Pasan `a11y.spec.ts` (16, los ocho proyectos), `card.spec.ts`, `tsc` y `eslint`.
