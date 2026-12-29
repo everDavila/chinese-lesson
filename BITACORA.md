@@ -4186,3 +4186,9 @@ recorrido ahora también falla si la consola avisa de HTML inválido o de hidrat
 página, por eso no lo vio).
 Capturas: `bitacora-capturas/2026-12-28/conversa-3-conversando-390.png` y `conversa-3-conversando-390-oscuro.png`
 (revisadas: sin cambio visible). Sin captura del antes: el aviso salía en el celular de Ever.
+
+## 2026-12-28 — Integración del arreglo de las burbujas de `conversa` a `master`
+
+- Merge `38b45d3`, en la revisión que ordenó Ever. Sin choques, migración, variables ni dependencias. Se conserva la fila anterior de `TRABAJO-EN-CURSO.md`, que dice lo de su migración.
+- **Probado:** GitHub en verde, `next build`, `tsc`, `eslint`, 588 unitarias, `validate:content` y Xiaomo (80 de 82: las dos conocidas de la analítica de Vercel en el build local). El recorrido con IA real lo pasó su sesión; no se repitió porque gasta.
+- **Sin probar:** que el aviso ya no salga en el celular de Ever.
