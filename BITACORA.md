@@ -4919,6 +4919,17 @@ Capturas: `bitacora-capturas/2026-12-29/17-teclear-antes-*`, `18-teclear-despues
 - **Recorridos sobre el build:** `teclear-cuaderno.mjs`, 504 respuestas en Chromium y 144 en WebKit (360 y 390 px), sin avisos. Contra `hanzi-dev`: `teclear-con-sesion`, `memoria-respuestas`, `clase-de-hoy`, `frases-con-sesion`, `clase-sin-senal` y `ensayo-clase` en WebKit.
 - **Sin probar:** celular real (sobre todo con el teclado abierto) y lector de pantalla.
 
+## 2026-12-29 — Carga en producción: significados de HSK 2 y 3 y pinyin
+
+- Con GO de Ever. Respaldo previo: `backups/supabase-2026-12-29T1914.json` (46 tablas).
+- **Cargado:** 100 significados y 13 traducciones (`correcciones-hsk2-3-b.json`), 50 pinyin (`correcciones-pinyin.json`) y 11 pinyin (`correcciones-pinyin-b.json`). Los tres lotes se simularon antes, sin descuadres.
+- **Comparado con el respaldo:** cambiaron 101 filas de `senses` y 72 de `sentences`, solo en `meaning_es`, `pinyin` y `translation_es`. Todo coincide con lo aprobado. No cambió ninguna frase en chino ni el número de filas.
+
+## 2026-12-29 — Copia en GitHub de `unslop-practicar` y `habla-practicar`
+
+- Con GO de Ever. Los 15 archivos sueltos de `unslop-practicar` quedaron en el commit `65e83c2f`, y las dos ramas, que solo estaban en esta PC, se subieron a GitHub. No se unieron a `master` ni se probaron.
+- Antes de subirlas se revisó que no llevaran claves, correos ni archivos privados.
+
 ## 2026-12-29 — «Frases»: 27 pares que dicen lo mismo ya no salen juntos (rama `frases-parecidas`)
 
 **Origen.** GO de Ever a separar los 27 pares de los grupos 1 y 2 de `design/practicar/frases/respuestas-parecidas.md` y dejar los
