@@ -7,7 +7,11 @@ import { Button } from "@/components/ui/button";
 
 export function LoginForm() {
   const t = useTranslations("Login");
-  const [state, action, pending] = useActionState<LoginState, FormData>(signIn, {});
+  const [state, action, pending] = useActionState<LoginState, FormData>((prev, form) => {
+    // Se lee al enviar: así la página sigue siendo estática. Lo valida returnAfterLogin en el servidor.
+    form.set("volver", new URLSearchParams(window.location.search).get("volver") ?? "");
+    return signIn(prev, form);
+  }, {});
   return (
     <form action={action} className="flex flex-col gap-4">
       <label className="flex flex-col gap-1 text-sm">

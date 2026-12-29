@@ -2,6 +2,7 @@
 
 import { getLocale } from "next-intl/server";
 import { redirect } from "@/i18n/navigation";
+import { returnAfterLogin } from "@/lib/login-return";
 import { createClient } from "@/lib/supabase/server";
 
 // El error es una clave de traducción (Login.missing / Login.invalid).
@@ -15,7 +16,7 @@ export async function signIn(_prev: LoginState, formData: FormData): Promise<Log
   const supabase = await createClient();
   const { error } = await supabase.auth.signInWithPassword({ email, password });
   if (error) return { error: "invalid" };
-  redirect({ href: "/", locale: await getLocale() });
+  redirect({ href: returnAfterLogin(formData.get("volver")), locale: await getLocale() });
   return {};
 }
 

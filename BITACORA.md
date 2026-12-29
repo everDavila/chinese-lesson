@@ -4524,3 +4524,23 @@ Capturas: `bitacora-capturas/2026-12-29/ingles-hsk1-lista-390{,-oscuro}-{antes,d
 - Merge `331da70`, en la revisión que ordenó Ever. Choques solo en los dos documentos; sin migración, variables ni dependencias. No cambia código de la app: un guion, el lote en borradores y una prueba.
 - **Probado:** GitHub en verde, `next build`, `tsc`, `eslint`, 592 unitarias, `validate:content`, visuales (29 pasan, 7 saltadas) y `ingles-hsk1.mjs` contra `hanzi-dev`.
 - Los 202 significados no están en la base de producción: simulados sin descuadres, esperan GO de Ever.
+
+## 2026-12-29 — Ensayo general de la clase y volver a ella después de entrar (rama `ensayo-clase`)
+
+**Por qué.** Nadie había recorrido entera la clase de 30 minutos como la verá quien vuelve con 101 palabras por repasar y toca el
+enlace de su cita en el celular.
+
+**Qué se encontró y se arregló.** Sin sesión, `/estudiante/clase` pedía entrar y luego dejaba en Inicio. Ahora «Entrar» regresa a la
+clase, y también a «Tu semana». Los destinos son una lista cerrada (`src/lib/login-return.ts`): cualquier otra dirección va a Inicio.
+Ninguna pantalla cambia. Sin migración, variables ni dependencias.
+
+**Qué se vio y espera a Ever.** El cierre no cuenta las palabras repasadas, el bloque más largo: tras repasar 36 dice «6 de 25 a la
+primera» y «te tocan 103 palabras», más que las 101 del principio.
+
+**Probado** con `tests/scripts/ensayo-clase.mjs` (nuevo), en Chromium y en WebKit con medidas de iPhone 13: los ocho bloques, el cierre
+e Inicio, sin nada fuera de la pantalla ni botones de menos de 44 px. «Tu frase» se saltó: no se gastó IA. También clave equivocada,
+entrada normal, dirección ajena y chino; `volver-con-atraso`, `clase-en-inicio`, `tsc`, `eslint`, `next build` y 593 unitarias.
+
+**Sin probar:** celular real (WebKit en Windows no es Safari de iPhone), teclado, audio y producción con sesión.
+
+Capturas: `bitacora-capturas/2026-12-29/ensayo-clase-portada-safari-390.png` y `ensayo-clase-cierre-safari-390.png`.
