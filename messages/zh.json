@@ -1346,6 +1346,7 @@
     "classDoneScore": "{total} 题中一次答对 {hits} 题，用时 {n} 分钟。",
     "classDoneMinutes": "上课 {n} 分钟。",
     "classLearned": "学了新词",
+    "classReviewed": "复习了 {n} 个词。{due, plural, =0 {明天没有要复习的内容。} other {到明天为止有 # 个词要复习}}{split, select, yes {，每节课复习一部分。} no {。} other {}}",
     "classTomorrow": "{n, plural, =0 {明天没有要复习的内容。} other {到明天为止有 # 个词要复习。}}",
     "classAgain": "再上一课",
     "classLevelTitle": "从哪里开始？",

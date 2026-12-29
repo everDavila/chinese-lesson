@@ -2,7 +2,7 @@ import "server-only";
 
 import { randomInt } from "node:crypto";
 import { limaDay } from "./answer-memory";
-import { accuracyOnNew, BLOCK_TITLE, buildPlan, earQueue, isUnsettled, mixToAsk, settlePlan, CLASS_MINUTES, firstAnswers, HALF_BATCH, RETRY_EXERCISE, isClassMinutes, isStartLevel, parsePlan, pickGrammar, planMinutes, unknownPieces, wordsToRetry, type ClassAnswer, type ClassBlock, type ClassMinutes, type ClassPlan, type FreshWord, type PlanInput, type StartLevel } from "./class-plan";
+import { accuracyOnNew, BLOCK_TITLE, buildPlan, earQueue, isUnsettled, mixToAsk, settlePlan, CLASS_MINUTES, firstAnswers, HALF_BATCH, RETRY_EXERCISE, isClassMinutes, isStartLevel, parsePlan, pickGrammar, planMinutes, sizeOf, unknownPieces, wordsToRetry, type ClassAnswer, type ClassBlock, type ClassMinutes, type ClassPlan, type FreshWord, type PlanInput, type StartLevel } from "./class-plan";
 import { buildQuestions } from "./choose";
 import { buildClassTasks, levelWord, withSenses } from "./correction-data";
 import type { Task } from "./free-correction";
@@ -70,14 +70,14 @@ export async function getClassSettings(): Promise<ClassSettings> {
   return { minutes: isClassMinutes(data?.class_minutes) ? data.class_minutes : 30, startLevel: isStartLevel(data?.start_level) ? data.start_level : null };
 }
 
-export type StoredClass = { id: string; /** El día de Lima en que empezó. */ day: string; plan: ClassPlan; block: number; activeMs: number; createdAt: string; finished: boolean };
+export type StoredClass = { id: string; /** El día de Lima en que empezó. */ day: string; plan: ClassPlan; block: number; activeMs: number; createdAt: string; finished: boolean; finishedAt: string | null };
 type ClassRow = { id: string; day: string; plan: unknown; block: number; active_ms: number; created_at: string; finished_at: string | null };
 const CLASS_COLUMNS = "id, day, plan, block, active_ms, created_at, finished_at";
 
 const toClass = (r: ClassRow | null): StoredClass | null => {
   const parsed = r && parsePlan(r.plan);
   const plan = parsed && [...parsed.newSenses, ...parsed.blocks.flatMap((b) => b.senses ?? [])].every((id) => UUID.test(id)) ? parsed : null;
-  return r && plan ? { id: r.id, day: r.day, plan, block: r.block, activeMs: r.active_ms, createdAt: r.created_at, finished: r.finished_at !== null } : null;
+  return r && plan ? { id: r.id, day: r.day, plan, block: r.block, activeMs: r.active_ms, createdAt: r.created_at, finished: r.finished_at !== null, finishedAt: r.finished_at } : null;
 };
 
 /** La última clase de hoy, abierta o terminada. */
@@ -207,7 +207,7 @@ export type HomeClass =
   /** Falta saber desde qué nivel empieza. */
   | { state: "level" }
   | { state: "open"; /** Lleva gramática en borrador: se empezó en el laboratorio y sigue allí. */ lab: boolean; block: number; left: number; plan: HomePlan }
-  | { state: "start"; startLevel: StartLevel; minutes: ClassMinutes; plans: HomePlan[]; /** La de hoy, si ya hizo una. */ done: { id: string; words: string[]; hits: number; total: number; minutes: number; dueTomorrow: number } | null };
+  | { state: "start"; startLevel: StartLevel; minutes: ClassMinutes; plans: HomePlan[]; /** La de hoy, si ya hizo una. */ done: { id: string; words: string[]; hits: number; total: number; minutes: number; reviewed: number; dueTomorrow: number; split: boolean } | null };
 
 /** Lo justo de «Clase de hoy» para la tarjeta de Inicio: sin ids ni material. */
 export async function getHomeClass(): Promise<HomeClass> {
@@ -227,7 +227,7 @@ export async function getHomeClass(): Promise<HomeClass> {
     startLevel: settings.startLevel,
     minutes: settings.minutes,
     plans,
-    done: stored && closing && { id: stored.id, words: closing.learned.map((w) => w.hanzi), hits: closing.hits, total: closing.total, minutes: closing.minutes, dueTomorrow: closing.dueTomorrow },
+    done: stored && closing && { id: stored.id, words: closing.learned.map((w) => w.hanzi), hits: closing.hits, total: closing.total, minutes: closing.minutes, reviewed: closing.reviewed, dueTomorrow: closing.dueTomorrow, split: closing.split },
   };
 }
 
@@ -363,12 +363,30 @@ export type ClassClosing = {
   missedPoint: string | null;
   /** Cuántas palabras le tocan de aquí al final de mañana. */
   dueTomorrow: number;
+  /** Cuántas palabras repasó con la tarjeta en esta clase. */
+  reviewed: number;
+  /** Lo que le toca no cabe en una clase como esta: se reparte. */
+  split: boolean;
 };
+
+/** Las palabras de «Repasar» que respondió en la tarjeta durante la clase, no las que traía el plan. */
+async function reviewedIn(stored: StoredClass): Promise<number> {
+  const ids = [...new Set(stored.plan.blocks.filter((b) => b.kind === "repaso").flatMap((b) => b.senses ?? []))];
+  if (!ids.length) return 0;
+  const supabase = await createClient();
+  // Fallar en otro ejercicio también deja un evento de la tarjeta, pero sin nota (use-practice-session.ts).
+  let query = supabase.from("student_events").select("sense_id").eq("exercise", "card").in("sense_id", ids).or("rating.not.is.null,outcome.eq.known").gte("at", stored.createdAt);
+  if (stored.finishedAt) query = query.lte("at", stored.finishedAt);
+  const { data, error } = await query;
+  if (error) throw error;
+  return new Set(data.map((r) => r.sense_id)).size;
+}
 
 export async function closingOf(stored: StoredClass): Promise<ClassClosing> {
   const supabase = await createClient();
   const endOfTomorrow = new Date(Date.parse(`${limaDay(new Date().toISOString())}T05:00:00Z`) + 2 * DAY).toISOString();
-  const [answers, states] = await Promise.all([answersOf(stored.id), skillStates("recognize")]);
+  const [answers, states, reviewed] = await Promise.all([answersOf(stored.id), skillStates("recognize"), reviewedIn(stored)]);
+  const dueTomorrow = [...states.values()].filter((s) => s.stage !== "dismissed" && s.dueAt !== null && s.dueAt !== undefined && Date.parse(s.dueAt) < Date.parse(endOfTomorrow)).length;
   // «Lo que falló» es aparte: no cambia el resultado de los otros bloques.
   const first = firstAnswers(answers).filter((a) => a.exercise !== RETRY_EXERCISE);
   const learned = stored.plan.newSenses.filter((id) => states.has(id));
@@ -388,6 +406,8 @@ export async function closingOf(stored: StoredClass): Promise<ClassClosing> {
     total: first.length,
     missed: missed.flatMap((id) => words.get(id) ?? []),
     missedPoint: questionsOf(1).find((q) => q.item.id === failedItem)?.point.title ?? null,
-    dueTomorrow: [...states.values()].filter((s) => s.stage !== "dismissed" && s.dueAt !== null && s.dueAt !== undefined && Date.parse(s.dueAt) < Date.parse(endOfTomorrow)).length,
+    dueTomorrow,
+    reviewed,
+    split: dueTomorrow > sizeOf(stored.plan.minutes, "repaso"),
   };
 }
