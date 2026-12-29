@@ -4876,3 +4876,10 @@ ahora. Sale de `clase-sin-senal` y la contiene. Ninguna pantalla cambia. Sin mig
 **Probado** contra `hanzi-dev` con `tests/scripts/dos-cuentas.mjs` (nuevo; antes fallaba: llegaba 1 de 3) y doce recorridos vecinos;
 `tsc`, `eslint`, `next build` y 606 unitarias. **Sin probar:** celular real y producción con sesión.
 **Límite:** lo pendiente de quien no vuelve a entrar se queda en ese celular (ids de palabras y resultados, sin nombre ni correo).
+
+## 2026-12-29 — Integración de `cola-por-cuenta` a `master`
+
+- Merge `80bb675`, en la revisión que ordenó Ever. Chocaron solo los dos documentos: se conservaron ambos lados y se quitó la fila repetida de `clase-sin-senal`. Sin migración, variables ni dependencias.
+- **Probado:** GitHub en verde, `next build`, `tsc`, `eslint`, 607 unitarias, `validate:content`, visuales (29, 7 saltadas) y Xiaomo, 80 de 82: las dos conocidas de la analítica de Vercel en el build local.
+- **Contra `hanzi-dev`:** `dos-cuentas` (3 de 3), `clase-sin-senal` (2 de 2), `ensayo-clase` en WebKit, `clase-en-inicio`, `clase-de-hoy`, `volver-con-atraso`, `ya-las-sabes`, `memoria-respuestas`, `mis-errores` y los recorridos con sesión de «Frases», «Completar» y «Escuchar».
+- **Sin probar:** celular real y producción con sesión.
