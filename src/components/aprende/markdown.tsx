@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 import { DIMENSION_GRID_ES, DimensionGrid, darkPanel } from "./dimension-grid";
-import { StrokeIcon } from "./stroke-icons";
+import { ExampleChar, StrokeIcon } from "./stroke-icons";
 import { ToneCards } from "./tone-cards";
 
 // Renderizador mínimo del markdown de los capítulos: títulos, citas, tablas,
@@ -20,7 +20,7 @@ function cjk(text: string, key: string): ReactNode[] {
 
 function inline(text: string, key = "i"): ReactNode[] {
   const out: ReactNode[] = [];
-  const re = /\*\*(.+?)\*\*|`(.+?)`|\[(.+?)\]\((https?:\/\/.+?)\)|(?<![*\w])\*(?!\*)(.+?)\*(?![*\w])|\{\{trazo:([a-z]+)\}\}/g;
+  const re = /\*\*(.+?)\*\*|`(.+?)`|\[(.+?)\]\((https?:\/\/.+?)\)|(?<![*\w])\*(?!\*)(.+?)\*(?![*\w])|\{\{trazo:([a-z]+)\}\}|\{\{ej:(.):(\d+)\}\}/gu;
   let last = 0;
   let n = 0;
   for (const m of text.matchAll(re)) {
@@ -31,6 +31,7 @@ function inline(text: string, key = "i"): ReactNode[] {
     else if (m[2] !== undefined) out.push(<code key={k} className="rounded-md border border-border bg-card px-1.5 font-display text-[1.05em] italic">{m[2]}</code>);
     else if (m[3] !== undefined) out.push(<a key={k} href={m[4]} target="_blank" rel="noreferrer" className="text-primary underline underline-offset-2">{m[3]}</a>);
     else if (m[6] !== undefined) out.push(<StrokeIcon key={k} name={m[6]} />);
+    else if (m[7] !== undefined) out.push(<ExampleChar key={k} char={m[7]} index={Number(m[8])} />);
     else out.push(<em key={k}>{inline(m[5], k)}</em>);
     last = at + m[0].length;
   }

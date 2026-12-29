@@ -4556,3 +4556,19 @@ archivos de ejemplos, y no tienen audio. Tres reemplazarían a otra (`reemplaza`
 **Pruebas.** Las 17 respetan su nivel (`validate-content`), `eslint`, validadores y `tests/scripts/hoja-usos.mjs` a 360, 390
 oscuro y 1000. La hoja 6 se sigue armando igual (14 frases). Hoja creada como artefacto privado. Sin probar: celular real.
 Capturas: `bitacora-capturas/2026-12-29/hoja-usos-{inicio,marcada}-{360,390-oscuro,1000}.png`.
+---
+
+## 2026-12-29 — Capítulo «Los trazos»: el ejemplo, marcado sobre el carácter
+
+**Qué.** Ever vio en pantalla la rama `trazos-sobre-caracter` (del 2026-11-20) y dio GO. En cada ficha del capítulo, el ejemplo sale como el carácter en gris con su trazo pintado en verde (contornos de `hanzi-writer-data`).
+
+**Ajuste pedido.** El texto al lado del dibujo repetía el carácter («三 el de arriba» junto al 三 dibujado). Ahora solo queda la aclaración, cuando la hay. El carácter sigue nombrado en la etiqueta accesible del dibujo.
+
+**Unión con master.** Dos conflictos de imports en `markdown.tsx` y `stroke-icons.tsx`, resueltos sumando ambos lados.
+
+**Pruebas.** `tsc`, eslint, `test:unit` (592) y `next build`.
+
+**Sin probar.** Celular real. Los verdes de trazos cortos (el punto de 六) se ven poco: queda anotado.
+
+Capturas: `bitacora-capturas/2026-12-29/trazos-1-antes-repetido-390.png`, `trazos-2-despues-sin-repetir-390.png`, `trazos-2-despues-sin-repetir-390-oscuro.png`.
+
