@@ -4054,3 +4054,12 @@ Capturas: `completar-antes-*`, `completar-despues-*` (390 y 1280, claro y oscuro
 - **Probado:** GitHub en verde, `next build`, `tsc`, `eslint`, 579 unitarias, `validate:content`, `test:db`, `capturas-responde.mjs` y, contra `hanzi-dev`, `responde-con-sesion` (con todo en borrador), `mis-errores` y `clase-de-hoy`. Xiaomo, 80 de 82: las dos conocidas de la analítica de Vercel en el build local.
 - **No se ve todavía:** las 12 conversaciones siguen en borrador hasta que las revise la profesora.
 - **Sin probar:** celular real, Safari y producción con sesión.
+
+## 2026-12-28 — Ejemplos cuya traducción perdía la palabra (rama `ejemplos-que-ensenan`)
+
+- **Qué:** triaje de los avisos C (19), D (138) y G (536) de `auditar-ejemplos.mjs` en HSK 1 a 3. La mayoría es ruido; se corrigen 22 traducciones y un pinyin (把门开开, «Bǎmén» → «Bǎ mén»). Son 24 filas: 3 en HSK 1, 4 en HSK 2 y 17 en HSK 3. **Ningún cambio toca el chino.**
+- **El fallo típico:** la frase en español era natural, pero dejaba fuera la palabra que enseña. 那些狗都很大 sin «todos», 我现在不想吃午饭 «No quiero comer ahora», 别让狗进来 «Mantén al perro fuera», 你必须离开 «Es necesario que te vayas». También cinco frases con 您 traducidas de tú.
+- **Base:** aplicado en `hanzi-dev`; al repetir la simulación, 0 cambios. **Producción pendiente del GO de Ever:** la simulación da las mismas 24 actualizaciones, sin altas ni borrados.
+- **Quedan para la tanda del chino, con audio, tras la profesora:** 我起床早 (más natural 我起得早), 你听见吗 (你听见了吗), 我不要一辆车; y un espacio antes de «？» en 你愿意等吗, 谁渴了 y 这是谁的手表呢.
+- **Probado:** `validate:content`, `validate-spanish` y 576 unitarias.
+- **Sin probar:** `next build`, celular real y la revisión del chino por una persona. Sin capturas: son textos dentro de pantallas que no cambian.
