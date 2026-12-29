@@ -4693,3 +4693,9 @@ Capturas: `bitacora-capturas/2026-12-29/hueco-palabra-390{,-oscuro}-{antes,despu
 
 Capturas: `bitacora-capturas/2026-12-29/trazos-3-antes-pinyin-largo-360.png`, `trazos-3-despues-pinyin-largo-360.png`.
 
+## 2026-12-29 — Integración de `cierre-repasadas`, `hueco-palabra-entera` y `trazos-desborde` a `master`
+
+- Merges `fc88e80`, `990642b` y `05e22ee`, en la revisión que ordenó Ever. Choques solo en `BITACORA.md`; sin migración, variables ni dependencias.
+- **Probado con las tres juntas:** GitHub en verde en cada rama, `next build`, `tsc`, `eslint`, 599 unitarias, `validate:content`, visuales (29 pasan, 7 saltadas), `completar-cuaderno` (154, 0 avisos), «Los trazos» sin desborde a 320, 360, 390 y 1280 px, y contra `hanzi-dev` `hueco-palabra`, `completar-con-sesion`, `memoria-respuestas` y `ensayo-clase` en WebKit. `clase-en-inicio` y `clase-de-hoy`, solo con `cierre-repasadas`. Xiaomo, 80 de 82: las dos conocidas.
+- **Toque perdido al arrancar:** `ensayo-clase` en WebKit falló una vez: con el servidor recién encendido, tocó «HSK 1» en «¿Por dónde empezamos?» antes de que la pantalla respondiera. A solas pasó tres de tres. No viene de estas ramas; en un celular lento bastaría tocar otra vez.
+- **Sin probar:** celular real y producción con sesión.
