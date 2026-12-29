@@ -1,0 +1,919 @@
+{
+  "nota": "HSK 2 y 3 (2026-12-29): fuera los sentidos que ninguna frase enseña y que no son de este nivel, y traducciones que no decían lo que dice el chino. No cambia el chino ni el audio. GO de Ever el 2026-12-29. scripts/corregir-hsk2-3.mjs --archivo correcciones-hsk2-3-b.json.",
+  "categorias": [],
+  "significados": [
+    {
+      "id": "X1",
+      "nivel": 2,
+      "orden": 302,
+      "hanzi": "爱好",
+      "antes": "pasatiempo; aficionado a; gustar; interés",
+      "despues": "pasatiempo; afición"
+    },
+    {
+      "id": "X2",
+      "nivel": 2,
+      "orden": 304,
+      "hanzi": "班",
+      "antes": "clase; turno",
+      "despues": "clase (grupo); turno"
+    },
+    {
+      "id": "X3",
+      "nivel": 2,
+      "orden": 308,
+      "hanzi": "本子",
+      "antes": "cuaderno; libro",
+      "despues": "cuaderno"
+    },
+    {
+      "id": "X4",
+      "nivel": 2,
+      "orden": 310,
+      "hanzi": "笔",
+      "antes": "bolígrafo; instrumento de escritura",
+      "despues": "bolígrafo; lápiz o pluma"
+    },
+    {
+      "id": "X5",
+      "nivel": 2,
+      "orden": 315,
+      "hanzi": "车站",
+      "antes": "estación de ferrocarril; parada de autobús",
+      "despues": "estación (de tren o autobús); parada"
+    },
+    {
+      "id": "X6",
+      "nivel": 2,
+      "orden": 316,
+      "hanzi": "出",
+      "antes": "salir; surgir",
+      "despues": "salir; ocurrir (como en 出事)"
+    },
+    {
+      "id": "X7",
+      "nivel": 2,
+      "orden": 318,
+      "hanzi": "出来",
+      "antes": "salir (hacia quien habla); aparecer",
+      "despues": "salir (hacia quien habla)"
+    },
+    {
+      "id": "X8",
+      "nivel": 2,
+      "orden": 338,
+      "hanzi": "动",
+      "antes": "mover; movimiento; conmover",
+      "despues": "moverse; mover"
+    },
+    {
+      "id": "X9",
+      "nivel": 2,
+      "orden": 340,
+      "hanzi": "飞",
+      "antes": "volar; rápido",
+      "despues": "volar"
+    },
+    {
+      "id": "X10",
+      "nivel": 2,
+      "orden": 341,
+      "hanzi": "高",
+      "antes": "alto; elevado",
+      "despues": "alto"
+    },
+    {
+      "id": "X11",
+      "nivel": 2,
+      "orden": 344,
+      "hanzi": "个子",
+      "antes": "altura; estatura; complexión",
+      "despues": "estatura"
+    },
+    {
+      "id": "X12",
+      "nivel": 2,
+      "orden": 346,
+      "hanzi": "公交车",
+      "antes": "vehículo de transporte público; autobús urbano",
+      "despues": "autobús urbano"
+    },
+    {
+      "id": "X13",
+      "nivel": 2,
+      "orden": 360,
+      "hanzi": "坏",
+      "antes": "malo; roto; muchísimo",
+      "despues": "malo; roto; descomponerse"
+    },
+    {
+      "id": "X14",
+      "nivel": 2,
+      "orden": 363,
+      "hanzi": "机场",
+      "antes": "aeropuerto; aeródromo",
+      "despues": "aeropuerto"
+    },
+    {
+      "id": "X15",
+      "nivel": 2,
+      "orden": 364,
+      "hanzi": "机票",
+      "antes": "boleto de avión; pasaje aéreo",
+      "despues": "boleto de avión"
+    },
+    {
+      "id": "X16",
+      "nivel": 2,
+      "orden": 370,
+      "hanzi": "进",
+      "antes": "entrar; adentro; avanzar",
+      "despues": "entrar"
+    },
+    {
+      "id": "X17",
+      "nivel": 2,
+      "orden": 374,
+      "hanzi": "经常",
+      "antes": "a menudo; con frecuencia; a diario",
+      "despues": "a menudo; con frecuencia"
+    },
+    {
+      "id": "X18",
+      "nivel": 2,
+      "orden": 381,
+      "hanzi": "考试",
+      "antes": "examen; prueba; aplicar o presentar una prueba",
+      "despues": "examen; presentar un examen"
+    },
+    {
+      "id": "X19",
+      "nivel": 2,
+      "orden": 388,
+      "hanzi": "累",
+      "antes": "agotado; cansado; agotador",
+      "despues": "cansado"
+    },
+    {
+      "id": "X20",
+      "nivel": 2,
+      "orden": 392,
+      "hanzi": "路",
+      "antes": "camino; vía; línea; senda",
+      "despues": "camino; calle"
+    },
+    {
+      "id": "X21",
+      "nivel": 2,
+      "orden": 400,
+      "hanzi": "门",
+      "antes": "puerta; portón; rama; clasificador para cursos",
+      "despues": "puerta"
+    },
+    {
+      "id": "X22",
+      "nivel": 2,
+      "orden": 402,
+      "hanzi": "门票",
+      "antes": "boleto (para teatro, cine, etc.)",
+      "despues": "boleto de entrada"
+    },
+    {
+      "id": "X23",
+      "nivel": 2,
+      "orden": 404,
+      "hanzi": "名",
+      "antes": "nombre; clasificador para personas",
+      "despues": "clasificador para personas; nombre (como en 有名)"
+    },
+    {
+      "id": "X24",
+      "nivel": 2,
+      "orden": 414,
+      "hanzi": "跑",
+      "antes": "correr; huir; escapar",
+      "despues": "correr"
+    },
+    {
+      "id": "X25",
+      "nivel": 2,
+      "orden": 416,
+      "hanzi": "票",
+      "antes": "boleto; voto",
+      "despues": "boleto"
+    },
+    {
+      "id": "X26",
+      "nivel": 2,
+      "orden": 420,
+      "hanzi": "晴",
+      "antes": "buen tiempo; claro; soleado",
+      "despues": "despejado; soleado"
+    },
+    {
+      "id": "X27",
+      "nivel": 2,
+      "orden": 421,
+      "hanzi": "球",
+      "antes": "pelota; esfera; globo",
+      "despues": "pelota"
+    },
+    {
+      "id": "X28",
+      "nivel": 2,
+      "orden": 423,
+      "hanzi": "肉",
+      "antes": "carne; carne del cuerpo; pulpa; blando",
+      "despues": "carne"
+    },
+    {
+      "id": "X29",
+      "nivel": 2,
+      "orden": 426,
+      "hanzi": "上面",
+      "antes": "encima de; arriba mencionado",
+      "despues": "encima; arriba"
+    },
+    {
+      "id": "X30",
+      "nivel": 2,
+      "orden": 432,
+      "hanzi": "事情",
+      "antes": "asunto; cuestión; cosa; negocio",
+      "despues": "asunto; cosa"
+    },
+    {
+      "id": "X31",
+      "nivel": 2,
+      "orden": 433,
+      "hanzi": "手",
+      "antes": "mano; persona hábil",
+      "despues": "mano"
+    },
+    {
+      "id": "X32",
+      "nivel": 2,
+      "orden": 435,
+      "hanzi": "书包",
+      "antes": "mochila escolar; cartera; bolso de libros",
+      "despues": "mochila escolar"
+    },
+    {
+      "id": "X33",
+      "nivel": 2,
+      "orden": 440,
+      "hanzi": "疼",
+      "antes": "dolor; doler; amar con ternura",
+      "despues": "doler; dolor"
+    },
+    {
+      "id": "X34",
+      "nivel": 2,
+      "orden": 445,
+      "hanzi": "头",
+      "antes": "cabeza; parte de arriba; extremo; jefe",
+      "despues": "cabeza"
+    },
+    {
+      "id": "X35",
+      "nivel": 2,
+      "orden": 459,
+      "hanzi": "下面",
+      "antes": "debajo; bajo; siguiente; lo siguiente; hervir fideos",
+      "despues": "debajo; abajo; siguiente"
+    },
+    {
+      "id": "X36",
+      "nivel": 2,
+      "orden": 468,
+      "hanzi": "药",
+      "antes": "medicina; producto químico",
+      "despues": "medicina"
+    },
+    {
+      "id": "X37",
+      "nivel": 2,
+      "orden": 475,
+      "hanzi": "阴",
+      "antes": "nublado (tiempo); yin; sombra; negativo",
+      "despues": "nublado"
+    },
+    {
+      "id": "X38",
+      "nivel": 2,
+      "orden": 477,
+      "hanzi": "游",
+      "antes": "nadar; viajar",
+      "despues": "nadar"
+    },
+    {
+      "id": "X39",
+      "nivel": 2,
+      "orden": 479,
+      "hanzi": "有意思",
+      "antes": "interesante; significativo; ameno; divertido",
+      "despues": "interesante; divertido"
+    },
+    {
+      "id": "X40",
+      "nivel": 2,
+      "orden": 485,
+      "hanzi": "运动",
+      "antes": "ejercicio (físico); movimiento; deportes; campaña",
+      "despues": "deporte; hacer ejercicio"
+    },
+    {
+      "id": "X41",
+      "nivel": 2,
+      "orden": 492,
+      "hanzi": "周",
+      "antes": "semana; alrededor",
+      "despues": "semana"
+    },
+    {
+      "id": "X42",
+      "nivel": 3,
+      "orden": 534,
+      "hanzi": "冰",
+      "antes": "hielo; enfriar",
+      "despues": "hielo; helado (muy frío)"
+    },
+    {
+      "id": "X43",
+      "nivel": 3,
+      "orden": 536,
+      "hanzi": "冰箱",
+      "antes": "refrigerador; congelador",
+      "despues": "refrigerador"
+    },
+    {
+      "id": "X44",
+      "nivel": 3,
+      "orden": 548,
+      "hanzi": "草地",
+      "antes": "césped; pradera; tepe; pasto",
+      "despues": "césped; pasto"
+    },
+    {
+      "id": "X45",
+      "nivel": 3,
+      "orden": 559,
+      "hanzi": "成绩",
+      "antes": "notas; resultados; logro; éxito",
+      "despues": "notas; resultados"
+    },
+    {
+      "id": "X46",
+      "nivel": 3,
+      "orden": 570,
+      "hanzi": "聪明",
+      "antes": "inteligente; listo; brillante; despierto",
+      "despues": "inteligente; listo"
+    },
+    {
+      "id": "X47",
+      "nivel": 3,
+      "orden": 574,
+      "hanzi": "大人",
+      "antes": "adulto; persona mayor; título de respeto hacia los superiores",
+      "despues": "adulto"
+    },
+    {
+      "id": "X48",
+      "nivel": 3,
+      "orden": 577,
+      "hanzi": "大衣",
+      "antes": "abrigo; sobretodo; capa",
+      "despues": "abrigo"
+    },
+    {
+      "id": "X49",
+      "nivel": 3,
+      "orden": 592,
+      "hanzi": "地图",
+      "antes": "mapa; atlas",
+      "despues": "mapa"
+    },
+    {
+      "id": "X50",
+      "nivel": 3,
+      "orden": 595,
+      "hanzi": "电子书",
+      "antes": "libro electrónico; e-book; lector de libros electrónicos",
+      "despues": "libro electrónico"
+    },
+    {
+      "id": "X51",
+      "nivel": 3,
+      "orden": 598,
+      "hanzi": "东北",
+      "antes": "el Noreste de China; Manchuria; noreste",
+      "despues": "el noreste (de China)"
+    },
+    {
+      "id": "X52",
+      "nivel": 3,
+      "orden": 613,
+      "hanzi": "耳机",
+      "antes": "audífonos; auriculares; auricular del teléfono",
+      "despues": "audífonos"
+    },
+    {
+      "id": "X53",
+      "nivel": 3,
+      "orden": 623,
+      "hanzi": "房子",
+      "antes": "casa; edificio (de una o dos plantas); departamento; habitación",
+      "despues": "casa"
+    },
+    {
+      "id": "X54",
+      "nivel": 3,
+      "orden": 636,
+      "hanzi": "干净",
+      "antes": "limpio; ordenado y aseado",
+      "despues": "limpio"
+    },
+    {
+      "id": "X55",
+      "nivel": 3,
+      "orden": 648,
+      "hanzi": "公园",
+      "antes": "parque; jardín",
+      "despues": "parque"
+    },
+    {
+      "id": "X56",
+      "nivel": 3,
+      "orden": 651,
+      "hanzi": "刮",
+      "antes": "soplar (el viento); afeitar",
+      "despues": "soplar (el viento)"
+    },
+    {
+      "id": "X57",
+      "nivel": 3,
+      "orden": 658,
+      "hanzi": "国家",
+      "antes": "país; estado; nación",
+      "despues": "país"
+    },
+    {
+      "id": "X58",
+      "nivel": 3,
+      "orden": 661,
+      "hanzi": "海",
+      "antes": "mar; océano; gran cantidad",
+      "despues": "mar"
+    },
+    {
+      "id": "X59",
+      "nivel": 3,
+      "orden": 670,
+      "hanzi": "红绿灯",
+      "antes": "semáforo; señal de tráfico",
+      "despues": "semáforo"
+    },
+    {
+      "id": "X60",
+      "nivel": 3,
+      "orden": 679,
+      "hanzi": "环境",
+      "antes": "entorno; alrededores; situación",
+      "despues": "entorno; ambiente"
+    },
+    {
+      "id": "X61",
+      "nivel": 3,
+      "orden": 686,
+      "hanzi": "或者",
+      "antes": "o; posible; quizá; tal vez",
+      "despues": "o"
+    },
+    {
+      "id": "X62",
+      "nivel": 3,
+      "orden": 739,
+      "hanzi": "空调",
+      "antes": "aire acondicionado; climatización",
+      "despues": "aire acondicionado"
+    },
+    {
+      "id": "X63",
+      "nivel": 3,
+      "orden": 740,
+      "hanzi": "哭",
+      "antes": "llorar; lagrimear",
+      "despues": "llorar"
+    },
+    {
+      "id": "X64",
+      "nivel": 3,
+      "orden": 749,
+      "hanzi": "历史",
+      "antes": "historia; registros pasados",
+      "despues": "historia"
+    },
+    {
+      "id": "X65",
+      "nivel": 3,
+      "orden": 753,
+      "hanzi": "凉快",
+      "antes": "rico y fresco; agradablemente fresco",
+      "despues": "fresco (el clima, agradable)"
+    },
+    {
+      "id": "X66",
+      "nivel": 3,
+      "orden": 761,
+      "hanzi": "楼梯",
+      "antes": "escalón; escalera",
+      "despues": "escalera"
+    },
+    {
+      "id": "X67",
+      "nivel": 3,
+      "orden": 768,
+      "hanzi": "毛",
+      "antes": "diez centavos (de yuan); pelo",
+      "despues": "diez centavos (de yuan); pelo (de animal)"
+    },
+    {
+      "id": "X68",
+      "nivel": 3,
+      "orden": 775,
+      "hanzi": "难",
+      "antes": "difícil; desagradable",
+      "despues": "difícil"
+    },
+    {
+      "id": "X69",
+      "nivel": 3,
+      "orden": 777,
+      "hanzi": "难过",
+      "antes": "estar afligido; estar triste; pasarlo mal",
+      "despues": "triste"
+    },
+    {
+      "id": "X70",
+      "nivel": 3,
+      "orden": 778,
+      "hanzi": "难看",
+      "antes": "feo; antiestético",
+      "despues": "feo"
+    },
+    {
+      "id": "X71",
+      "nivel": 3,
+      "orden": 785,
+      "hanzi": "牛",
+      "antes": "buey; vaca; impresionante",
+      "despues": "vaca; toro"
+    },
+    {
+      "id": "X72",
+      "nivel": 3,
+      "orden": 792,
+      "hanzi": "盘子",
+      "antes": "plato; fuente; bandeja",
+      "despues": "plato"
+    },
+    {
+      "id": "X73",
+      "nivel": 3,
+      "orden": 793,
+      "hanzi": "胖",
+      "antes": "gordo; grasa; rollizo",
+      "despues": "gordo"
+    },
+    {
+      "id": "X74",
+      "nivel": 3,
+      "orden": 797,
+      "hanzi": "骑",
+      "antes": "montar; sentarse a horcajadas",
+      "despues": "montar (en bicicleta, a caballo)"
+    },
+    {
+      "id": "X75",
+      "nivel": 3,
+      "orden": 803,
+      "hanzi": "汽车",
+      "antes": "auto; automóvil; autobús",
+      "despues": "auto; vehículo"
+    },
+    {
+      "id": "X76",
+      "nivel": 3,
+      "orden": 811,
+      "hanzi": "球场",
+      "antes": "cancha; campo deportivo; estadio",
+      "despues": "cancha"
+    },
+    {
+      "id": "X77",
+      "nivel": 3,
+      "orden": 812,
+      "hanzi": "裙子",
+      "antes": "falda; enagua",
+      "despues": "falda"
+    },
+    {
+      "id": "X78",
+      "nivel": 3,
+      "orden": 818,
+      "hanzi": "容易",
+      "antes": "fácil; probable; propenso (a)",
+      "despues": "fácil"
+    },
+    {
+      "id": "X79",
+      "nivel": 3,
+      "orden": 820,
+      "hanzi": "伞",
+      "antes": "paraguas; parasol",
+      "despues": "paraguas"
+    },
+    {
+      "id": "X80",
+      "nivel": 3,
+      "orden": 824,
+      "hanzi": "上衣",
+      "antes": "prenda de arriba; camisa; chaqueta",
+      "despues": "prenda de arriba (camisa, chaqueta)"
+    },
+    {
+      "id": "X81",
+      "nivel": 3,
+      "orden": 825,
+      "hanzi": "勺子",
+      "antes": "cuchara; cucharón; cazo",
+      "despues": "cuchara"
+    },
+    {
+      "id": "X82",
+      "nivel": 3,
+      "orden": 829,
+      "hanzi": "生活",
+      "antes": "vida; sustento; vivir",
+      "despues": "vida; vivir"
+    },
+    {
+      "id": "X83",
+      "nivel": 3,
+      "orden": 832,
+      "hanzi": "市",
+      "antes": "ciudad; mercado",
+      "despues": "ciudad"
+    },
+    {
+      "id": "X84",
+      "nivel": 3,
+      "orden": 838,
+      "hanzi": "受",
+      "antes": "recibir; pasar por; sufrir",
+      "despues": "recibir; aguantar (como en 受不了)"
+    },
+    {
+      "id": "X85",
+      "nivel": 3,
+      "orden": 839,
+      "hanzi": "瘦",
+      "antes": "delgado; magro; apretado",
+      "despues": "delgado; adelgazar"
+    },
+    {
+      "id": "X86",
+      "nivel": 3,
+      "orden": 846,
+      "hanzi": "水平",
+      "antes": "estándar; nivel; competencia",
+      "despues": "nivel"
+    },
+    {
+      "id": "X87",
+      "nivel": 3,
+      "orden": 853,
+      "hanzi": "体育",
+      "antes": "educación física / entrenamiento; deportes",
+      "despues": "deporte; educación física"
+    },
+    {
+      "id": "X88",
+      "nivel": 3,
+      "orden": 855,
+      "hanzi": "甜",
+      "antes": "dulce; agradable",
+      "despues": "dulce"
+    },
+    {
+      "id": "X89",
+      "nivel": 3,
+      "orden": 856,
+      "hanzi": "跳",
+      "antes": "saltar; palpitar",
+      "despues": "saltar"
+    },
+    {
+      "id": "X90",
+      "nivel": 3,
+      "orden": 874,
+      "hanzi": "忘记",
+      "antes": "olvidar; pasar por alto; descuidar",
+      "despues": "olvidar"
+    },
+    {
+      "id": "X91",
+      "nivel": 3,
+      "orden": 905,
+      "hanzi": "新鲜",
+      "antes": "fresco (una experiencia, un alimento, etc.); nuevo; novedoso",
+      "despues": "fresco (un alimento)"
+    },
+    {
+      "id": "X92",
+      "nivel": 3,
+      "orden": 912,
+      "hanzi": "需要",
+      "antes": "necesitar; querer; exigir",
+      "despues": "necesitar"
+    },
+    {
+      "id": "X93",
+      "nivel": 3,
+      "orden": 940,
+      "hanzi": "影响",
+      "antes": "influencia; influir; efecto",
+      "despues": "influir; influencia"
+    },
+    {
+      "id": "X94",
+      "nivel": 3,
+      "orden": 944,
+      "hanzi": "游戏",
+      "antes": "juego; jugar; recreación",
+      "despues": "juego"
+    },
+    {
+      "id": "X95",
+      "nivel": 3,
+      "orden": 963,
+      "hanzi": "脏",
+      "antes": "sucio; inmundo",
+      "despues": "sucio"
+    },
+    {
+      "id": "X96",
+      "nivel": 3,
+      "orden": 971,
+      "hanzi": "照顾",
+      "antes": "atender; cuidar de; tomar en consideración",
+      "despues": "cuidar de; atender"
+    },
+    {
+      "id": "X97",
+      "nivel": 3,
+      "orden": 978,
+      "hanzi": "只是",
+      "antes": "meramente; solo; apenas; nada más que; simplemente; pero; sin embargo",
+      "despues": "solo; nada más que"
+    },
+    {
+      "id": "X98",
+      "nivel": 3,
+      "orden": 985,
+      "hanzi": "重要",
+      "antes": "importante; significativo; mayor",
+      "despues": "importante"
+    },
+    {
+      "id": "X99",
+      "nivel": 3,
+      "orden": 987,
+      "hanzi": "主要",
+      "antes": "principal; central; mayor",
+      "despues": "principal; principalmente"
+    },
+    {
+      "id": "X100",
+      "nivel": 3,
+      "orden": 988,
+      "hanzi": "注意",
+      "antes": "prestar atención a; tomar nota de; tener cuidado",
+      "despues": "prestar atención; tener cuidado"
+    }
+  ],
+  "traducciones": [
+    {
+      "id": "Y1",
+      "orden": 689,
+      "hanzi": "机会",
+      "zh": "我有个到国外旅游的机会。",
+      "antes": "Tuve la oportunidad de viajar al extranjero.",
+      "despues": "Tengo la oportunidad de viajar al extranjero.",
+      "tambienEn": []
+    },
+    {
+      "id": "Y2",
+      "orden": 330,
+      "hanzi": "但",
+      "zh": "我本来想走的，但后来忘了。",
+      "antes": "Tenía intención de ir, pero se me olvidó.",
+      "despues": "Pensaba irme, pero después se me olvidó.",
+      "tambienEn": [
+        671
+      ]
+    },
+    {
+      "id": "Y3",
+      "orden": 745,
+      "hanzi": "老",
+      "zh": "这是只老狗。",
+      "antes": "Es perro viejo.",
+      "despues": "Este es un perro viejo.",
+      "tambienEn": []
+    },
+    {
+      "id": "Y4",
+      "orden": 506,
+      "hanzi": "把",
+      "zh": "把门开开！",
+      "antes": "Abre la puerta un poco.",
+      "despues": "¡Abre la puerta!",
+      "tambienEn": []
+    },
+    {
+      "id": "Y5",
+      "orden": 982,
+      "hanzi": "中间",
+      "zh": "路中间有一辆卡车。",
+      "antes": "Un camión estaba parado en medio de la carretera.",
+      "despues": "Hay un camión en medio de la calle.",
+      "tambienEn": []
+    },
+    {
+      "id": "Y6",
+      "orden": 879,
+      "hanzi": "屋子",
+      "zh": "我们在找一个漂亮的屋子住。",
+      "antes": "Buscamos una casa agradable para vivir.",
+      "despues": "Buscamos un cuarto bonito para vivir.",
+      "tambienEn": []
+    },
+    {
+      "id": "Y7",
+      "orden": 815,
+      "hanzi": "认得",
+      "zh": "房子里面的人我一个也不认得。",
+      "antes": "No reconocí a nadie en la habitación.",
+      "despues": "No reconozco a nadie de los que están en la casa.",
+      "tambienEn": []
+    },
+    {
+      "id": "Y8",
+      "orden": 464,
+      "hanzi": "姓",
+      "zh": "你的姓怎么读？",
+      "antes": "¿Cómo se pronuncia su apellido?",
+      "despues": "¿Cómo se pronuncia tu apellido?",
+      "tambienEn": []
+    },
+    {
+      "id": "Y9",
+      "orden": 732,
+      "hanzi": "渴",
+      "zh": "你不渴吗？",
+      "antes": "¿No tienen sed?",
+      "despues": "¿No tienes sed?",
+      "tambienEn": []
+    },
+    {
+      "id": "Y10",
+      "orden": 342,
+      "hanzi": "高中",
+      "zh": "你要去哪个高中读书？",
+      "antes": "¿A qué instituto vas?",
+      "despues": "¿En qué bachillerato vas a estudiar?",
+      "tambienEn": []
+    },
+    {
+      "id": "Y11",
+      "orden": 342,
+      "hanzi": "高中",
+      "zh": "我哥哥在上高中。",
+      "antes": "Mi hermano mayor estudia en secundaria superior.",
+      "despues": "Mi hermano mayor está en el bachillerato.",
+      "tambienEn": []
+    },
+    {
+      "id": "Y12",
+      "orden": 618,
+      "hanzi": "发展",
+      "zh": "这家公司发展得很好。",
+      "antes": "A esta empresa le fue muy bien.",
+      "despues": "Esta empresa está creciendo muy bien.",
+      "tambienEn": []
+    }
+  ],
+  "frases": []
+}
