@@ -78,7 +78,9 @@ oscura) y se usa por su nombre.
   chino; al fallar, la sílaba en rojo y cada carácter elegido con su lectura y su significado.
 - **¿Cómo se lee?** (D45, 2026-12-29): la tarjeta se completa y el panel dice qué cambia entre lo elegido y lo correcto
   («Cambia el tono: jiǔ y jiù»). Tu opción fallada dice qué palabra es, si lo es.
-- **Panel de abajo:** teñido de verde (acierto) o rojo (fallo), con icono, título («¡Bien!»,
+- **Gramática** (D46, 2026-12-29): la corrección va en la franja del papel, sobre la frase del alumno; el panel dice qué
+  sobra, qué falta o qué cambia de sitio.
+- **Panel de abajo:** teñido de verde (acierto), rojo (fallo) o ámbar (ni lo uno ni lo otro), con icono, título («¡Bien!»,
   «No era esa», «No era así») y «Siguiente» en
   `primary`. Nunca avanza solo. Sin mascota: Xiaomo queda para el cierre.
 - **Reportar** (hecho 2026-12-27, `practice/report-button.tsx`): solo el icono de bandera en el

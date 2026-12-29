@@ -1,0 +1,247 @@
+{
+  "nota": "Frases maestras (la estrella) para 34 palabras cuyo primer ejemplo enseñaba otra palabra u otro uso. Lista aprobada por Ever el 2026-12-29. `primera` es la que salía antes. Solo en la base.",
+  "categorias": [],
+  "significados": [],
+  "traducciones": [],
+  "frases": [],
+  "maestras": [
+    {
+      "id": "M1",
+      "orden": 17,
+      "hanzi": "茶",
+      "zh": "我喜欢茶。",
+      "primera": "我们只有茶水。"
+    },
+    {
+      "id": "M2",
+      "orden": 46,
+      "hanzi": "多",
+      "zh": "学校有很多学生。",
+      "primera": "你多吃苹果。"
+    },
+    {
+      "id": "M3",
+      "orden": 55,
+      "hanzi": "分",
+      "zh": "现在7点30分了。",
+      "primera": "她十分漂亮。"
+    },
+    {
+      "id": "M4",
+      "orden": 60,
+      "hanzi": "个",
+      "zh": "汉字有多少个？",
+      "primera": "那个真好。"
+    },
+    {
+      "id": "M5",
+      "orden": 61,
+      "hanzi": "给",
+      "zh": "给我！",
+      "primera": "你给我下来！"
+    },
+    {
+      "id": "M6",
+      "orden": 76,
+      "hanzi": "号",
+      "zh": "今天是几月几号？",
+      "primera": "这里只有大号的。"
+    },
+    {
+      "id": "M7",
+      "orden": 86,
+      "hanzi": "家",
+      "zh": "我想家。",
+      "primera": "大家好！"
+    },
+    {
+      "id": "M8",
+      "orden": 97,
+      "hanzi": "开",
+      "zh": "请开一下电脑。",
+      "primera": "我们正在开会。"
+    },
+    {
+      "id": "M9",
+      "orden": 103,
+      "hanzi": "课",
+      "zh": "我明天有课。",
+      "primera": "您几点下课？"
+    },
+    {
+      "id": "M10",
+      "orden": 106,
+      "hanzi": "来",
+      "zh": "她来了！",
+      "primera": "请回来。"
+    },
+    {
+      "id": "M11",
+      "orden": 112,
+      "hanzi": "零",
+      "zh": "现在是八点零五分。",
+      "primera": "有零钱吗？"
+    },
+    {
+      "id": "M12",
+      "orden": 131,
+      "hanzi": "哪",
+      "zh": "你是哪国人？",
+      "primera": "哪里？"
+    },
+    {
+      "id": "M13",
+      "orden": 136,
+      "hanzi": "那",
+      "zh": "那是什么？",
+      "primera": "看那里。"
+    },
+    {
+      "id": "M14",
+      "orden": 190,
+      "hanzi": "书",
+      "zh": "我没有书。",
+      "primera": "我在读书。"
+    },
+    {
+      "id": "M15",
+      "orden": 198,
+      "hanzi": "四",
+      "zh": "你有四只狗。",
+      "primera": "今天是星期四。"
+    },
+    {
+      "id": "M16",
+      "orden": 215,
+      "hanzi": "晚",
+      "zh": "太晚了。",
+      "primera": "晚上好。"
+    },
+    {
+      "id": "M17",
+      "orden": 219,
+      "hanzi": "问",
+      "zh": "我明天会问他。",
+      "primera": "请问你的名字是？"
+    },
+    {
+      "id": "M18",
+      "orden": 226,
+      "hanzi": "下",
+      "zh": "桌子下有猫。",
+      "primera": "下雨吗？"
+    },
+    {
+      "id": "M19",
+      "orden": 234,
+      "hanzi": "小",
+      "zh": "太小了。",
+      "primera": "他小看女人。"
+    },
+    {
+      "id": "M20",
+      "orden": 242,
+      "hanzi": "新",
+      "zh": "这本书很新。",
+      "primera": "新年好！"
+    },
+    {
+      "id": "M21",
+      "orden": 243,
+      "hanzi": "星期",
+      "zh": "下星期见。",
+      "primera": "今天是星期四。"
+    },
+    {
+      "id": "M22",
+      "orden": 252,
+      "hanzi": "要",
+      "zh": "我不要。",
+      "primera": "只要十元！"
+    },
+    {
+      "id": "M23",
+      "orden": 271,
+      "hanzi": "在",
+      "zh": "你在哪里？",
+      "primera": "我在读书。"
+    },
+    {
+      "id": "M24",
+      "orden": 404,
+      "hanzi": "名",
+      "zh": "这名学生很有名。",
+      "primera": "我不出名。"
+    },
+    {
+      "id": "M25",
+      "orden": 419,
+      "hanzi": "前面",
+      "zh": "我在学校前面等你。",
+      "primera": "零在一前面。"
+    },
+    {
+      "id": "M26",
+      "orden": 445,
+      "hanzi": "头",
+      "zh": "我的头疼。",
+      "primera": "回头看！"
+    },
+    {
+      "id": "M27",
+      "orden": 491,
+      "hanzi": "正",
+      "zh": "我正吃饭呢。",
+      "primera": "她正在学习。"
+    },
+    {
+      "id": "M28",
+      "orden": 603,
+      "hanzi": "动物",
+      "zh": "他喜欢动物。",
+      "primera": "公园里有动物园吗？"
+    },
+    {
+      "id": "M29",
+      "orden": 704,
+      "hanzi": "角",
+      "zh": "这个只要五角钱。",
+      "primera": "牛有两只角。"
+    },
+    {
+      "id": "M30",
+      "orden": 768,
+      "hanzi": "毛",
+      "zh": "这个一块五毛。",
+      "primera": "猫有毛。"
+    },
+    {
+      "id": "M31",
+      "orden": 845,
+      "hanzi": "双",
+      "zh": "我需要买一双鞋。",
+      "primera": "她双手冰冷。"
+    },
+    {
+      "id": "M32",
+      "orden": 851,
+      "hanzi": "特别",
+      "zh": "今天特别热。",
+      "primera": "我们很特别。"
+    },
+    {
+      "id": "M33",
+      "orden": 967,
+      "hanzi": "张",
+      "zh": "你有多少张照片？",
+      "primera": "请张开嘴。"
+    },
+    {
+      "id": "M34",
+      "orden": 992,
+      "hanzi": "子",
+      "zh": "鞋子在哪儿？",
+      "primera": "我个子高。"
+    }
+  ]
+}

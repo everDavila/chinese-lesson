@@ -107,9 +107,9 @@ const STRATEGY = {
     },
   },
   gramatica: {
-    ready: (page) => page.locator("#grammar-answer").waitFor(),
+    ready: (page) => page.getByLabel("Tu frase en chino").waitFor(),
     type: async (page, text) => {
-      await page.locator("#grammar-answer").fill(text);
+      await page.getByLabel("Tu frase en chino").fill(text);
       await page.getByRole("button", { name: "Comprobar" }).click();
     },
     model: async (page) => (await panel(page).locator('ul[lang="zh-Hans"] li').first().innerText()).trim(),

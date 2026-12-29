@@ -1,5 +1,6 @@
 "use client";
 
+import "./grammar-game.css";
 import { useRef, useState } from "react";
 import { recordSessionTime } from "@/actions/student";
 import { noteHomeChange } from "@/lib/home-freshness";
@@ -8,20 +9,23 @@ import type { ErrorKind } from "@/lib/answer-memory";
 import { enqueueAnswer } from "@/lib/outbox";
 import type { GrammarAiResult } from "@/actions/grammar-ai";
 import { aiVerdictTitle, needsAi } from "@/lib/grammar-ai";
-import { checkSentence, type CheckResult } from "@/lib/grammar-check";
+import { checkSentence, normalize, type CheckResult } from "@/lib/grammar-check";
 import type { GrammarItem } from "@/lib/grammar-practice";
-import { cn } from "@/lib/utils";
+import { closestAnswer, diffTitle, isMarkable, sentenceDiff, type Change } from "@/lib/sentence-diff";
+import { speakChinese, stopChinese } from "@/lib/speech";
 import { FeedbackPanel } from "./feedback-panel";
 import { usePracticeClock } from "./use-practice-clock";
-import { ANSWER_TONE } from "./practice/answer-tone";
-import { AI_VERDICT_TONE, GrammarAiLoading, GrammarAiSource, GrammarAiSuggested } from "./practice/grammar-ai-feedback";
+import { AI_VERDICT_TONE, GrammarAiLoading, GrammarAiSource } from "./practice/grammar-ai-feedback";
+import { MixedText, NotebookSay } from "./practice/notebook";
 import { useGrammarAi, type GrammarAiCalls } from "./practice/use-grammar-ai";
 import { PracticeFinished } from "./practice/practice-results";
 import { stepPosition, type MixedStep, type StepOutcome } from "./practice/mixed-step";
-import { PracticeBody, PracticeEmpty, PracticeFrame, PracticeHeader, nextLabel } from "./practice/practice-shell";
+import { PracticeEmpty, PracticeFrame, PracticeHeader, nextLabel } from "./practice/practice-shell";
+import { WritingPaper } from "./practice/writing-paper";
 
 // Ejercicio «Gramática»: se lee una consigna en español y se escribe la frase en
-// chino con el punto de gramática pedido (teclado pinyin). La revisión es
+// chino con el punto de gramática pedido (teclado pinyin), en papel de redacción: la corrección va encima
+// de lo escrito (D46, prototipo: design/practicar/gramatica/prototipo.html). La regla sale al corregir, no antes. La revisión es
 // mínima: compara con las respuestas modelo y busca las piezas del patrón, así
 // que «usa la estructura» no es acierto ni fallo. No toca el repaso de
 // palabras; solo suma tiempo a la sesión. Sin cola ni reintentos: avanza en
@@ -34,21 +38,35 @@ import { PracticeBody, PracticeEmpty, PracticeFrame, PracticeHeader, nextLabel }
 
 type Verdict = Exclude<CheckResult["kind"], "empty" | "not-hanzi">;
 
-const PANEL = { match: "right", pattern: "neutral", avoid: "wrong", missing: "wrong", gave: "wrong" } as const;
-// Color del campo según el veredicto: igual que el panel (verde, ámbar, rojo).
-const FIELD = { match: "right", pattern: "partial", avoid: "wrong", missing: "wrong", gave: "wrong" } as const;
-const TITLE = {
-  match: "¡Bien!",
-  pattern: "Usa la estructura",
-  avoid: "Cuidado con esto",
-  missing: "Falta una pieza",
-  gave: "Esta era una respuesta",
-} as const;
-// Veredicto de la IA en el panel: «Bien dicho, pero usa 想» y «Casi» van en neutro con el campo
-// ámbar, como «Usa la estructura»; «Bien dicho, pero…» cuenta como acierto en el resumen (Ever, 2026-12-27).
-const AI_PANEL = { right: "right", pattern: "neutral", meaning: "neutral", wrong: "wrong" } as const;
+const PANEL = { match: "right", pattern: "partial", avoid: "wrong", missing: "wrong", gave: "wrong" } as const;
+
+const focusAnswer = (el: HTMLDivElement | null) => el?.focus({ preventScroll: true });
 
 type AiVerdictResult = Extract<GrammarAiResult, { kind: "verdict" }>;
+
+/** Lo que se enseña al corregir: la frase buena, las marcas sobre la del alumno, el título y el porqué. */
+type Lesson = { title: string; answer: string; pinyin?: string; others: string[]; changes: readonly Change[]; rule?: string; why: string };
+
+function lessonOf({ point, prompt }: GrammarItem, typed: string, verdict: Verdict | "gave", detail: string, ai: AiVerdictResult | null): Lesson {
+  const near = closestAnswer(typed, prompt.answers, prompt.hint);
+  const known = (answer: string) => prompt.answers.findIndex((a) => normalize(a) === normalize(answer));
+  // Una frase de la IA que no está en el material va sin pinyin: no se inventa.
+  const shown = (answer: string) => { const i = known(answer); return { answer: i < 0 ? answer : prompt.answers[i], pinyin: prompt.pinyin?.[i], others: [] as string[] }; };
+  const model = shown(near.answer);
+  if (ai) {
+    const title = aiVerdictTitle(ai.verdict, prompt.hint);
+    if (ai.verdict === "right") return { ...model, title, changes: [], why: ai.explanation };
+    if (!ai.suggested) return { ...model, title, changes: [], why: ai.explanation };
+    const d = sentenceDiff(typed, ai.suggested, prompt.hint);
+    const marked = ai.verdict === "wrong" && isMarkable(typed, d);
+    return { ...shown(ai.suggested), title: (marked && diffTitle(d.changes)) || title, changes: marked ? d.changes : [], why: ai.explanation };
+  }
+  if (verdict === "match") return { ...model, others: prompt.answers.filter((a) => a !== model.answer).slice(0, 2), title: "¡Bien!", changes: [], rule: point.title, why: "" };
+  if (verdict === "gave") return { ...shown(prompt.answers[0]), title: "Era así", changes: [], rule: point.title, why: point.explanation };
+  if (verdict === "pattern") return { ...model, title: "Puede estar bien", changes: [], why: "No coincide con las respuestas que tengo. Compárala con esta." };
+  const marked = isMarkable(typed, near);
+  return { ...model, title: (marked && diffTitle(near.changes)) || "Mira qué cambia", changes: marked ? near.changes : [], rule: detail ? undefined : point.title, why: detail || point.explanation };
+}
 
 export function GrammarGame({ items, signedIn = false, ai: aiCalls, step }: { items: GrammarItem[]; signedIn?: boolean; ai?: GrammarAiCalls; step?: MixedStep }) {
   const [index, setIndex] = useState(0);
@@ -100,6 +118,7 @@ export function GrammarGame({ items, signedIn = false, ai: aiCalls, step }: { it
     setDetail(why);
     setAiVerdict(byAi);
     const bucket = byAi ? (byAi.verdict === "right" || byAi.verdict === "pattern" ? "good" : "wrong") : v === "match" ? "good" : v === "pattern" ? "pattern" : "wrong";
+    speakChinese(lessonOf(item, typed, v, why, byAi).answer);
     setTally((t) => ({ ...t, [bucket]: t[bucket] + 1 }));
     outcomes.current[index] = { id: prompt.id ?? `${point.id}-${index}`, hit: bucket === "good" ? true : bucket === "wrong" ? false : null };
     remember(v, byAi);
@@ -124,18 +143,20 @@ export function GrammarGame({ items, signedIn = false, ai: aiCalls, step }: { it
       setWarn(true);
       return;
     }
-    const why = r.kind === "avoid" ? r.why : r.kind === "missing" ? `Falta «${r.piece}» o está en otro orden.` : "";
+    const why = r.kind === "avoid" ? r.why : "";
     if ((r.kind === "pattern" || r.kind === "missing") && aiOn && prompt.id && needsAi(typed, prompt)) return void review(r.kind, why);
     settle(r.kind, why);
   };
 
   const give = () => {
     touch();
+    setTyped("");
     settle("gave");
   };
 
   const next = () => {
     touch();
+    stopChinese();
     if (index === count - 1) {
       saveTime();
       if (step) return step.onFinish(outcomes.current.filter(Boolean));
@@ -157,70 +178,73 @@ export function GrammarGame({ items, signedIn = false, ai: aiCalls, step }: { it
     return <PracticeFinished summary={summary} primary={{ href: "/estudiante?ejercicio=gramatica&n=10", label: "Otra ronda" }} />;
   }
 
+  const lesson = verdict ? lessonOf(item, typed, verdict, detail, aiVerdict) : null;
+  const tone = verdict && (aiVerdict ? AI_VERDICT_TONE[aiVerdict.verdict] : PANEL[verdict]);
+
   return (
     <PracticeFrame>
-      <PracticeHeader title={step?.title ?? "Gramática · HSK 1"} index={shown.index} count={shown.count} />
-      <PracticeBody prompt="Arma la frase en chino" className="gap-5">
-        <div className="rounded-xl border border-border bg-card px-4 py-6">
-          <p className="text-sm text-muted-foreground">
-            {point.title}
-            {point.pattern && <span lang="zh-Hans" className="ml-2 font-hanzi">{point.pattern}</span>}
-          </p>
-          <p className="mt-2 text-2xl font-medium">{prompt.es}</p>
-          <p className="mt-1 text-sm text-muted-foreground">{prompt.hint}</p>
-        </div>
-        <form
-          className="flex flex-col gap-2"
-          onSubmit={(e) => {
-            e.preventDefault();
-            check();
-          }}
-        >
-          <label htmlFor="grammar-answer" className="sr-only">Tu frase en chino</label>
-          <input
-            id="grammar-answer"
+      <PracticeHeader title={step?.title ?? "Gramática · HSK 1"} index={shown.index} count={shown.count} notebook />
+      <main className="gra">
+        <section className="gra-ask">
+          <h1 className="gra-es"><span className="sr-only">Escribe en chino: </span>{prompt.es}</h1>
+          <p className="gra-hint"><MixedText text={prompt.hint} /></p>
+        </section>
+        <section className="gra-work">
+          <WritingPaper
+            key={index}
+            label="Tu frase en chino"
             value={typed}
-            onChange={(e) => {
-              setTyped(e.target.value);
+            onChange={(v) => {
+              setTyped(v);
               setWarn(false);
             }}
-            readOnly={checked || reviewing}
-            lang="zh-Hans"
-            autoFocus
-            autoCapitalize="none"
-            autoCorrect="off"
-            autoComplete="off"
-            spellCheck={false}
-            placeholder="我…"
-            className={cn(
-              "min-h-14 w-full rounded-xl border-2 bg-card px-4 text-center font-hanzi text-2xl focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-ring/50",
-              !checked && "border-input",
-              checked && ANSWER_TONE[aiVerdict ? AI_VERDICT_TONE[aiVerdict.verdict] : FIELD[verdict]].surface,
-            )}
+            onSubmit={check}
+            busy={reviewing}
+            checked={checked}
+            right={tone === "right"}
+            changes={lesson?.changes}
           />
-          {warn && <p role="alert" className="text-center text-sm text-destructive">Escríbela en caracteres: en el celular, con el teclado de chino pinyin.</p>}
-          {reviewing && (
-            <div aria-live="polite">
-              <GrammarAiLoading className="flex items-center justify-center gap-2 text-sm text-muted-foreground" />
-            </div>
-          )}
-          {!checked && (
-            <div className="flex gap-2">
-              <Button type="button" variant="outline" size="lg" onClick={give} disabled={reviewing}>No sé</Button>
-              <Button type="submit" size="lg" className="flex-1" disabled={!typed.trim() || reviewing}>Comprobar</Button>
-            </div>
-          )}
-          {aiOn && !checked && (
-            <p className="text-center text-xs text-muted-foreground">
-              Si tu frase no está entre las respuestas modelo, la revisa una IA externa (DeepSeek, que la procesa en China) sin tu nombre. No escribas datos personales.
-            </p>
-          )}
-        </form>
-      </PracticeBody>
-      {checked && (
+          <div className="gra-under">
+            {lesson ? (
+              <>
+                {/* El campo ya no está: el foco pasa a la respuesta, para que el teclado y el lector sigan desde aquí. */}
+                <div className="gra-good" tabIndex={-1} ref={focusAnswer}>
+                  <div>
+                    {/* Si escribiste justo esa frase, ya está en el papel: aquí solo su pinyin. */}
+                    {(verdict !== "match" || !lesson.pinyin) && <p lang="zh-Hans" className="gra-zh">{lesson.answer}</p>}
+                    {lesson.pinyin && <p lang="zh-Latn" className="gra-py">{lesson.pinyin}</p>}
+                  </div>
+                  <NotebookSay text={lesson.answer} label="Oír la frase otra vez" />
+                </div>
+                {lesson.others.length > 0 && <p className="gra-also">También: <MixedText text={lesson.others.map((a) => a.replace(/[。？]$/, "")).join(" · ")} /></p>}
+                <div className="gra-why">
+                  {lesson.rule && <strong><MixedText text={lesson.rule} /></strong>}
+                  {lesson.why && <p><MixedText text={lesson.why} /></p>}
+                  {aiDown && <p className="mt-1 text-sm text-muted-foreground">No pude revisarla con IA ahora.</p>}
+                </div>
+                {aiVerdict && <GrammarAiSource reviewed={aiVerdict.reviewed} disputed={ai.disputed} onDispute={() => ai.dispute(prompt.id ?? "", typed)} />}
+              </>
+            ) : reviewing ? (
+              <div aria-live="polite"><GrammarAiLoading className="gra-busy" /></div>
+            ) : (
+              <>
+                {warn && <p role="alert" className="gra-warn">Escríbela en caracteres, con el teclado chino de pinyin.</p>}
+                <div className="gra-acts">
+                  <Button type="button" variant="outline" className="h-13 px-5 text-base font-semibold" onClick={give}>No sé</Button>
+                  <Button type="button" className="h-13 flex-1 text-base font-semibold" disabled={!typed.trim()} onClick={check}>Comprobar</Button>
+                </div>
+                {aiOn && <p className="gra-privacy">Si no está entre mis respuestas, la revisa una IA externa (DeepSeek, en China), sin tu nombre. No escribas datos personales.</p>}
+              </>
+            )}
+          </div>
+        </section>
+      </main>
+      {!lesson && <div className="cua-gap hidden lg:block" aria-hidden />}
+      {lesson && tone && (
         <FeedbackPanel
-          result={aiVerdict ? AI_PANEL[aiVerdict.verdict] : PANEL[verdict]}
-          title={aiVerdict ? aiVerdictTitle(aiVerdict.verdict, prompt.hint) : TITLE[verdict]}
+          compact
+          result={tone}
+          title={<span className={lesson.title.length <= 20 ? "text-lg font-semibold lg:text-xl" : undefined}><MixedText text={lesson.title} /></span>}
           actionLabel={nextLabel(shown.isLast)}
           onAction={next}
           report={{
@@ -234,32 +258,7 @@ export function GrammarGame({ items, signedIn = false, ai: aiCalls, step }: { it
               correct: aiVerdict ? aiVerdict.verdict === "right" || aiVerdict.verdict === "pattern" : verdict === "match",
             },
           }}
-        >
-          {aiVerdict ? (
-            <div className="flex flex-col gap-1 text-sm">
-              <p>{aiVerdict.explanation}</p>
-              <GrammarAiSuggested verdict={aiVerdict.verdict} suggested={aiVerdict.suggested} />
-              <GrammarAiSource reviewed={aiVerdict.reviewed} disputed={ai.disputed} onDispute={() => ai.dispute(prompt.id ?? "", typed)} />
-            </div>
-          ) : (
-            <>
-              {detail && <p className="text-sm">{detail}</p>}
-              {verdict === "pattern" && <p className="text-sm">No coincide con las respuestas que tengo, pero puede estar bien. Compárala con el modelo.</p>}
-              {aiDown && <p className="text-sm text-muted-foreground">No pude revisarla con IA ahora.</p>}
-            </>
-          )}
-          <p className="mt-1 text-sm text-muted-foreground">
-            {aiVerdict && aiVerdict.verdict !== "wrong" ? "Otras formas" : prompt.answers.length > 1 ? "Respuestas modelo" : "Respuesta modelo"}
-          </p>
-          <ul lang="zh-Hans" className="font-hanzi text-2xl">
-            {prompt.answers.map((a) => <li key={a}>{a}</li>)}
-          </ul>
-          <p className="mt-2 text-sm">{point.explanation}</p>
-          <p className="mt-1 text-sm">
-            <span lang="zh-Hans" className="font-hanzi text-base">{point.example.zh}</span>{" "}
-            <span className="text-muted-foreground">{point.example.es}</span>
-          </p>
-        </FeedbackPanel>
+        />
       )}
     </PracticeFrame>
   );

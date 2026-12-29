@@ -89,6 +89,7 @@ async function Pilot({ params, searchParams }: Pick<PageProps<"/[locale]/lab/xia
     case "sonidos": return <SoundsGame lesson={benchLesson()} />;
     case "sonidos-largas": return <SoundsGame lesson={benchSoundsLesson()} others={BENCH_ALIKES} />;
     case "gramatica": return <GrammarGame items={buildGrammarSession(5, seededRng(1))} />;
+    case "gramatica-todas": return <GrammarGame items={flattenPoints(grammarData.points as GrammarPoint[])} />;
     case "gramatica-ia": return <GrammarGameAiBench items={flattenPoints(grammarData.points as GrammarPoint[]).filter((i) => /^(xiang-yao|hen-adjetivo)-/.test(i.prompt.id ?? ""))} />;
     case "ordenar": {
       const cards = BENCH_WORDS.map((w, i) => ({ id: `n${i}`, hanzi: w.hanzi, pinyin: w.pinyin, meaning: w.es, sentences: [{ zh: w.sentence.zh, pinyin: w.sentence.pinyin, es: w.sentence.es }] }));
