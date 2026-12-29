@@ -83,11 +83,11 @@ try {
     if (await done.count()) break;
     const counter = (await page.locator("header span.tabular-nums").first().innerText()).trim();
     total = Number(counter.split("/")[1]);
-    if (await page.locator("main fieldset").count()) {
+    if (await page.locator(".ton-keys").count()) {
       kinds.push("tonos");
-      const groups = page.locator("main fieldset");
-      for (let g = 0; g < (await groups.count()) && !(await status.count()); g++) await groups.nth(g).getByRole("button").first().click();
-      if (!(await status.count())) await page.getByRole("button", { name: "Comprobar" }).click();
+      const count = await page.locator(".ton-work .pin-syl").count();
+      for (let g = 0; g < count; g++) await page.locator(".ton-keys button").first().click();
+      if (count > 1) await page.getByRole("button", { name: "Comprobar" }).click();
     } else if (await page.locator('main input[placeholder="我…"]').count()) {
       kinds.push("gramatica");
       if (i === 0 || !kinds.slice(0, -1).includes("gramatica")) await shot(page, "gramatica-390");

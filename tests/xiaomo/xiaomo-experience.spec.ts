@@ -834,8 +834,8 @@ test.describe("Piloto · ejercicios objetivos", () => {
           await page.locator("#pinyin-answer").fill("x");
           await page.getByRole("button", { name: "Comprobar" }).click();
         } else if (id === "tonos") {
-          const rows = page.locator("main fieldset");
-          for (let s = 0; s < (await rows.count()); s++) await rows.nth(s).getByRole("button").first().click();
+          await page.locator(".ton-keys").waitFor();
+          for (let n = await page.locator(".ton-work .pin-syl").count(); n > 0; n--) await page.locator(".ton-keys button").first().click();
           const check = page.getByRole("button", { name: "Comprobar" });
           if (await check.count()) await check.click();
         } else if (id === "ordenar") {

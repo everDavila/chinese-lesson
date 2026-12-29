@@ -1,0 +1,10 @@
+/* La voz: el botón redondo sobre las cuerdas. La pantalla pone --drop. */
+.voz { --voz-line: color-mix(in oklab, var(--input) 70%, var(--background)); }
+.voz { position: relative; flex: 1; min-height: calc(var(--drop) + 24px); display: grid; place-items: center; }
+.voz-strings { position: absolute; inset: 0; width: 100%; height: 100%; }
+.voz-strings path { stroke: var(--voz-line); stroke-width: 1; fill: none; }
+.voz-drop { position: relative; width: var(--drop); height: var(--drop); border-radius: 50%; background: var(--foreground); color: var(--background); display: grid; place-items: center; transition: transform .12s; }
+.voz-drop svg { width: 36%; height: 36%; }
+.voz-drop:active { transform: scale(.96); }
+.voz-drop:focus-visible { outline: 3px solid var(--ring); outline-offset: 4px; }
+@media (prefers-reduced-motion: reduce) { .voz-drop { transition: none; } }

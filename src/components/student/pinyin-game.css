@@ -1,36 +1,12 @@
 /* «Pinyin» sobre la hoja de cuaderno (prototipo aprobado: design/practicar/pinyin/prototipo.html).
    Todo lo que se usa al escribir va arriba: el teclado del teléfono tapa la mitad de abajo.
-   Cada sílaba corregida queda bajo sus caracteres; por eso las casillas y los renglones usan la misma medida. */
+   La palabra, el renglón y la explicación son de practice/pinyin-sheet.css. */
 .pin { --big: 84px; --serif: var(--font-source-serif), serif; }
-.pin-word { flex: none; container-type: inline-size; display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 0 20px 8px; }
-.pin-word .cua-row { --cell: min(var(--big), calc(100cqw / var(--n))); }
-.pin-syls { --cell: min(var(--big), calc((100cqw - 40px) / var(--n))); }
-.pin-word .cua-row { padding-left: 1px; }
-.pin-es { font: 500 18px/1.25 var(--serif); text-align: center; text-wrap: balance; }
-.pin-es[data-long] { font-size: 15px; }
 .pin-work { flex: 1 0 auto; container-type: inline-size; display: flex; flex-direction: column; background: var(--card); }
 
-/* Las cuatro líneas: la «x» va entre las dos del medio; el tono, en la franja de arriba. */
-.pin-line {
-  position: relative; flex: none; height: 60px;
-  background: linear-gradient(var(--grid-line), var(--grid-line)) 0 0/100% 1px, linear-gradient(var(--cua-rule), var(--cua-rule)) 0 21px/100% 1px, linear-gradient(var(--cua-rule), var(--cua-rule)) 0 39px/100% 1px, linear-gradient(var(--grid-line), var(--grid-line)) 0 59px/100% 1px;
-  background-repeat: no-repeat;
-}
-.pin-line + .pin-line { margin-top: 18px; }
-.pin-line input, .pin-syl { font: 400 36px/60px var(--serif); color: var(--hanzi-ink); }
 .pin-line input { display: block; width: 100%; height: 60px; padding: 0 12px 1px; background: none; text-align: center; outline: 0; caret-color: var(--foreground); }
 .pin-line input::placeholder { font-size: 18px; color: var(--muted-foreground); opacity: 1; }
 .pin-line:focus-within { box-shadow: inset 0 -3px 0 var(--foreground); }
-.pin-syls { display: flex; justify-content: center; }
-/* Del tamaño que cabe en su casilla, hasta 36 px. Por debajo de 22 px no se lee: ahí se ensancha. */
-.pin-syl { position: relative; flex: none; min-width: calc(var(--cell) * var(--w) - 1px); max-width: max(calc(var(--cell) * var(--w) - 1px), 4em); padding: 0 2px 1px; font-size: clamp(22px, calc((var(--cell) - 8px) / var(--fit) * 1.65), 36px); text-align: center; white-space: nowrap; }
-.pin-syl > span:first-child { display: block; overflow: hidden; text-overflow: ellipsis; }
-.pin-syl[data-state="wrong"] { background: color-mix(in oklab, var(--rating-1) 17%, transparent); box-shadow: inset 0 -3px 0 var(--rating-1); }
-.pin-syl[data-state="right"] { background: color-mix(in oklab, var(--rating-3) 20%, transparent); box-shadow: inset 0 -3px 0 var(--rating-3); }
-.pin-mark { position: absolute; bottom: -9px; left: calc(50% - 9px); z-index: 1; width: 18px; height: 18px; border-radius: 50%; display: grid; place-items: center; background: var(--rating-3); color: black; }
-.pin-syl[data-state="wrong"] .pin-mark { background: var(--rating-1); }
-.pin-mark svg { width: 11px; height: 11px; }
-
 /* Los tonos, justo encima del teclado. */
 .pin-keys { display: grid; grid-template-columns: repeat(4, minmax(48px, 1fr)) auto; gap: 6px; padding: 8px 12px; }
 .pin-keys > button { min-height: 48px; }
@@ -42,12 +18,6 @@
 .pin-keys kbd { display: none; }
 .pin-help { padding: 10px 24px; font: 400 16px/1.45 var(--serif); color: var(--muted-foreground); text-align: center; text-wrap: balance; }
 
-.pin-why { padding: 12px 12px 10px 20px; }
-.pin-why p { font: 400 17px/1.35 var(--serif); text-wrap: pretty; }
-.pin-why .cua-zh { font-family: var(--font-noto-serif-sc), serif; }
-.pin-ex { padding: 10px 12px 12px 20px; border-top: 1px solid var(--cua-rule); }
-.pin-ex strong { font-weight: inherit; text-decoration: underline 2px var(--rating-3); text-underline-offset: 4px; }
-
 @media (max-width: 340px) {
   .pin-keys { grid-template-columns: repeat(4, minmax(44px, 1fr)) auto; gap: 4px; padding: 8px; }
   .pin-check { padding-inline: 9px; }
@@ -55,25 +25,14 @@
 @media (max-width: 1023px) and (max-height: 600px) { .pin { --big: 48px; } }
 @media (max-width: 1023px) and (min-height: 760px) {
   .pin { --big: 128px; }
-  .pin-word { gap: 10px; padding-bottom: 14px; }
-  .pin-es { font-size: 21px; }
-  .pin-es[data-long] { font-size: 18px; }
-  .pin-why { padding-block: 18px 16px; }
-  .pin-why p { font-size: 19px; }
-  .pin-ex { padding-top: 16px; }
 }
 /* Escritorio: la palabra a la izquierda, el renglón a la derecha, siempre a la misma altura. */
 @media (min-width: 1024px) {
   .pin { height: clamp(400px, calc(100dvh - 268px), 520px); }
   .pin-word { --big: 240px; flex: 1 1 50%; min-width: 0; justify-content: center; gap: 24px; padding: 0 24px; }
   .pin-work { --big: 120px; flex: 1 1 50%; min-width: 0; padding-top: 44px; border-left: 1px solid var(--cua-rule); }
-  .pin-es { font-size: 26px; }
-  .pin-es[data-long] { font-size: 20px; }
   .pin-keys { grid-template-columns: repeat(4, 1fr); gap: 8px; padding: 20px 24px 8px; }
   .pin-check { grid-column: 1 / -1; }
   .pin-keys > button:not(.pin-check) { min-height: 60px; padding-bottom: 14px; }
   .pin-keys kbd { display: block; position: absolute; inset: auto 0 5px; font: 500 12px var(--font-sans), sans-serif; opacity: .75; }
-  .pin-why { padding: 16px 16px 14px 24px; }
-  .pin-why p { font-size: 18px; }
-  .pin-ex { padding: 14px 16px 0 24px; }
 }

@@ -53,6 +53,7 @@ export function FeedbackPanel({
     return (
       <div className={cn("sticky bottom-0 z-10 border-t backdrop-blur", s.panel)} role="status" aria-live="polite">
         <div className="mx-auto flex h-20 w-full items-center gap-1 px-4 pl-5 sm:max-w-[600px] sm:px-0 lg:max-w-[min(900px,calc(100%-96px))]">
+          {onBack && <Button variant="ghost" className="-ml-3 size-12 shrink-0 text-muted-foreground" aria-label={backLabel} onClick={onBack}><ArrowLeft className="size-5" /></Button>}
           <p className={cn("min-w-0 flex-1 font-display text-foreground", result === "wrong" ? "text-[15px] leading-[1.25] font-medium lg:text-xl" : "text-xl font-semibold")}>
             {result === "wrong" && <span className="sr-only">Incorrecto. </span>}
             {title}

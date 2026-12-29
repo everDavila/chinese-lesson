@@ -55,7 +55,7 @@ export function typePinyin(input: string): string {
 /** Solo las sílabas: «xī'ān», «xī ān» y «xīān» son lo mismo, y «dì-yī» es «dìyī». */
 export const squash = (s: string) => s.replace(/['’ʼ`´\s.-]+/g, "");
 
-type Unit = { /** Los caracteres que lleva la sílaba: uno, o dos con erhua (点儿 diǎnr). Vacío si no cuadran. */ zh: string; pinyin: string };
+export type Unit = { /** Los caracteres que lleva la sílaba: uno, o dos con erhua (点儿 diǎnr). Vacío si no cuadran. */ zh: string; pinyin: string };
 
 /** La palabra en sílabas, cada una con sus caracteres. */
 export function wordUnits(hanzi: string, pinyin: string): Unit[] {
@@ -116,8 +116,19 @@ export type PinyinSyllable = Unit & {
 };
 export type PinyinResult = { verdict: PinyinVerdict; syllables: PinyinSyllable[]; /** Qué falló, o cómo suena aquí; vacío si no hay nada que decir. */ why: string };
 
-const ALONE: Readonly<Record<string, string>> = { 一: "yī", 不: "bù" };
-const TONE = ["", "1.er tono", "2.º tono", "3.er tono", "4.º tono"];
+/** 一 y 不 cambian de tono según lo que sigue: así suenan solas. */
+export const ALONE: Readonly<Record<string, string>> = { 一: "yī", 不: "bù" };
+/** «1.er tono»… por número. */
+export const TONE = ["", "1.er tono", "2.º tono", "3.er tono", "4.º tono"];
+
+/** «眼 va en 3.er tono, no en 2.º.»: las letras están bien y el tono no (`got` de 1 a 4). */
+export function whyTone({ zh, pinyin }: Unit, got: Tone): string {
+  const want = toneOf(pinyin);
+  if (want === 5) return `${zh || pinyin} no lleva tono aquí: es neutro, ${pinyin}.`;
+  return `${zh || pinyin} va en ${TONE[want]}, no en ${TONE[got].replace(" tono", "")}.`;
+}
+/** «es wǒ, 3.er tono» */
+export const isTone = (pinyin: string) => `es ${pinyin}, ${TONE[toneOf(pinyin)]}`;
 
 function judgeReading(typed: string, hanzi: string, pinyin: string): PinyinResult & { cost: number } {
   const units = wordUnits(hanzi, pinyin);
@@ -131,7 +142,7 @@ function judgeReading(typed: string, hanzi: string, pinyin: string): PinyinResul
   });
   const missed = syllables.filter((s) => s.state === "wrong");
   const verdict = !missed.length ? "right" : missed.every((s) => plain(s.typed) === toneFree(s.pinyin.toLowerCase())) ? "tones" : "wrong";
-  const why = missed.length ? missed.map(whyWrong) : syllables.flatMap((s, i) => (s.state === "alone" ? [whyAlone(s, syllables[i + 1])] : []));
+  const why = missed.length ? missed.map(whyWrong) : syllables.flatMap((s, i) => (s.state === "alone" ? [`${soundsHere(s, syllables[i + 1])} Las dos valen.`] : []));
   return { verdict, syllables, why: why.slice(0, 2).join(" "), cost };
 }
 
@@ -146,15 +157,14 @@ function whyWrong({ zh, pinyin, typed }: PinyinSyllable): string {
     const umlaut = /[üǖǘǚǜ]/.test(want) && !/[üǖǘǚǜ]/.test(typed) ? " La ü se escribe con la v." : "";
     return `${zh ? `${zh} se escribe` : "Se escribe"} ${pinyin}${not}.${umlaut}`;
   }
-  const [t, got] = [toneOf(want), toneOf(typed)];
-  if (got === 5) return `Falta el tono de ${zh || pinyin}: es ${pinyin}, ${TONE[t]}.`;
-  if (t === 5) return `${zh || pinyin} no lleva tono aquí: es neutro, ${pinyin}.`;
-  return `${zh || pinyin} va en ${TONE[t]}, no en ${TONE[got].replace(" tono", "")}.`;
+  const got = toneOf(typed);
+  return got === 5 ? `Falta el tono de ${zh || pinyin}: ${isTone(pinyin)}.` : whyTone({ zh, pinyin }, got);
 }
 
-function whyAlone({ zh, pinyin }: PinyinSyllable, next: PinyinSyllable | undefined): string {
+/** «一 sola es yī; aquí, delante de 点, suena yì.» */
+export function soundsHere({ zh, pinyin }: Unit, next: Unit | undefined): string {
   const here = toneOf(pinyin) === 5 ? `aquí suena neutro, ${pinyin}` : `aquí${next?.zh ? `, delante de ${[...next.zh][0]},` : ""} suena ${pinyin}`;
-  return `${zh} sola es ${ALONE[zh]}; ${here}. Las dos valen.`;
+  return `${zh} sola es ${ALONE[zh]}; ${here}.`;
 }
 
 /** Corrige lo escrito. Si el catálogo guarda dos lecturas («shéi/shuí»), vale cualquiera y se compara con la más cercana. */

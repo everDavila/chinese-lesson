@@ -142,11 +142,23 @@ const BENCH_PINYIN: readonly (readonly [hanzi: string, pinyin: string, es: strin
   ["双重", "shuāngchóng", "partícula de ejemplo con un significado muy largo; doble; que se da dos veces", "我们可以在二月二十八日三时左右见面吗？", "Wǒmen kěyǐ zài Èryuè èrshíbā rì sān shí zuǒyòu jiànmiàn ma?", "¿Podemos vernos el 28 de febrero alrededor de las tres?"],
 ];
 
-export function benchPinyinLesson(): Lesson {
-  const items: LessonItem[] = BENCH_PINYIN.map(([hanzi, pinyin, es, zh, py, tr]) => ({
+const lessonOfRows = (title: string, rows: typeof BENCH_PINYIN): Lesson => ({
+  title,
+  componentMeanings: {},
+  items: rows.map(([hanzi, pinyin, es, zh, py, tr]) => ({
     word: { hanzi, hsk: 2, senses: [{ pinyin, category: "ejemplo", meaning: { es, en: es }, sentences: [{ zh, pinyin: py, es: tr, en: tr }] }] },
     senseIndex: 0,
     characters: [],
-  }));
-  return { title: "Pinyin", items, componentMeanings: {} };
-}
+  })),
+});
+
+export const benchPinyinLesson = () => lessonOfRows("Pinyin", BENCH_PINYIN);
+
+/** `?p=tonos-largas`: de una a cuatro sílabas, neutro, erhua, 一 y 不, y dos con otra palabra real en otro tono (买, 水). */
+const BENCH_TONES: typeof BENCH_PINYIN = [
+  ["买", "mǎi", "comprar", "我想买一本书。", "Wǒ xiǎng mǎi yì běn shū.", "Quiero comprar un libro."],
+  ...BENCH_PINYIN,
+  ["一起", "yìqǐ", "juntos", "我们一起去吧。", "Wǒmen yìqǐ qù ba.", "Vamos juntos."],
+  ["水", "shuǐ", "agua", "我想喝水。", "Wǒ xiǎng hē shuǐ.", "Quiero beber agua."],
+];
+export const benchToneLesson = () => lessonOfRows("Tonos", BENCH_TONES);

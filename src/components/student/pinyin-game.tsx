@@ -2,13 +2,13 @@
 
 import "./pinyin-game.css";
 import { useLayoutEffect, useMemo, useRef, useState } from "react";
-import { Check, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import type { Lesson } from "@/lib/lesson-types";
-import { buildQuestions, currentTone, judgePinyin, setLastTone, squash, typePinyin, type PinyinCard, type PinyinResult, type PinyinSyllable } from "@/lib/pinyin-answer";
+import { buildQuestions, currentTone, judgePinyin, setLastTone, squash, typePinyin, type PinyinCard, type PinyinResult } from "@/lib/pinyin-answer";
 import { FeedbackPanel } from "./feedback-panel";
 import { ExampleSentence, pickExample } from "./practice/example-sentence";
-import { MixedText, NotebookCells, NotebookSay } from "./practice/notebook";
+import { MixedText, NotebookSay } from "./practice/notebook";
+import { lineFit, PinyinLine, PinyinWord, vars } from "./practice/pinyin-sheet";
 import { itemsById, PracticeResults, REINFORCE_TITLE } from "./practice/practice-results";
 import { PracticeEmpty, PracticeFrame, PracticeHeader, nextLabel } from "./practice/practice-shell";
 import { usePracticeSession } from "./practice/use-practice-session";
@@ -23,8 +23,6 @@ import { usePracticeSession } from "./practice/use-practice-session";
 const identity = (card: PinyinCard) => card;
 const TONES = [["ā", "1.er tono"], ["á", "2.º tono"], ["ǎ", "3.er tono"], ["à", "4.º tono"]] as const;
 type Tone = 1 | 2 | 3 | 4;
-type Vars = React.CSSProperties & Record<`--${string}`, string | number>;
-const vars = (v: Vars) => v;
 /** Tocar un tono no le quita el foco al campo: el teclado del teléfono sigue abierto. */
 const keepFocus = (e: React.SyntheticEvent) => e.preventDefault();
 
@@ -77,6 +75,7 @@ export function PinyinGame({ lesson, signedIn = false }: { lesson: Lesson; signe
   const example = examples.get(card.id);
   const chars = Array.from(card.hanzi).length;
   const tone = currentTone(typed.slice(0, caret));
+  const fit = result ? lineFit(result.syllables.map((s) => ({ zh: s.zh, letters: Math.max(s.pinyin.length, Math.min(s.typed.length, 7)) }))) : 1;
 
   const follow = (e: React.SyntheticEvent<HTMLInputElement>) => setCaret(e.currentTarget.selectionStart ?? typed.length);
   const write = (raw: string, at: number) => {
@@ -111,14 +110,13 @@ export function PinyinGame({ lesson, signedIn = false }: { lesson: Lesson; signe
       <PracticeHeader title={session.reinforcing ? REINFORCE_TITLE : lesson.title} index={session.index} count={session.count} notebook />
       <main className="cua pin" style={vars({ "--n": chars })}>
         <h1 className="sr-only">Escribe el pinyin</h1>
-        <section className="pin-word">
-          <NotebookCells hanzi={card.hanzi} />
-          {card.meaning && <p className="pin-es" data-long={card.meaning.length > 55 || undefined}>{card.meaning}</p>}
-        </section>
+        <PinyinWord hanzi={card.hanzi} meaning={card.meaning} />
         {result ? (
           <section className="pin-work" aria-label="Corrección">
-            <Line label="Escribiste:" result={result} mine />
-            {(!right || result.syllables.some((s) => s.state === "alone")) && <Line label="Se escribe:" result={result} />}
+            <PinyinLine label="Escribiste:" fit={fit} mine syllables={result.syllables.map((s) => ({ zh: s.zh, text: s.typed, state: right ? "right" : s.state === "wrong" ? "wrong" : undefined }))} />
+            {(!right || result.syllables.some((s) => s.state === "alone")) && (
+              <PinyinLine label="Se escribe:" fit={fit} syllables={result.syllables.map((s) => ({ zh: s.zh, text: s.pinyin, state: s.state === "right" ? undefined : "right" }))} />
+            )}
             <div className="cua-line pin-why">
               <p><MixedText text={result.why || `Así suena ${card.hanzi}.`} /></p>
               <NotebookSay text={card.hanzi} label={`Oír ${card.pinyin} otra vez`} />
@@ -182,29 +180,5 @@ export function PinyinGame({ lesson, signedIn = false }: { lesson: Lesson; signe
         )}
       </div>
     </PracticeFrame>
-  );
-}
-
-/** Un renglón ya corregido, cada sílaba bajo sus caracteres: lo que escribiste (`mine`) o cómo se escribe. */
-function Line({ label, result, mine = false }: { label: string; result: PinyinResult; mine?: boolean }) {
-  const right = result.verdict === "right";
-  const width = (s: PinyinSyllable) => Math.max(1, Array.from(s.zh).length);
-  // Letras por casilla en la sílaba más apretada: de ahí sale el tamaño, el mismo en los dos renglones.
-  const fit = Math.max(...result.syllables.map((s) => Math.max(s.pinyin.length, Math.min(s.typed.length, 7)) / width(s)));
-  return (
-    <p className="pin-line pin-syls" lang="zh-Latn" style={vars({ "--fit": fit })}>
-      <span className="sr-only" lang="es">{label} </span>
-      {result.syllables.map((s, i) => {
-        const wrong = s.state === "wrong";
-        const state = mine ? (right ? "right" : wrong ? "wrong" : undefined) : s.state === "right" ? undefined : "right";
-        return (
-          <span key={i} className="pin-syl" data-state={state} style={vars({ "--w": width(s) })}>
-            <span>{(mine ? s.typed : s.pinyin) || "·"}</span>
-            {mine && state && <span className="pin-mark" aria-hidden>{wrong ? <X strokeWidth={4} /> : <Check strokeWidth={4} />}</span>}
-            {mine && wrong && <span className="sr-only" lang="es"> (incorrecta)</span>}{" "}
-          </span>
-        );
-      })}
-    </p>
   );
 }

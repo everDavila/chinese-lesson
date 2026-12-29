@@ -4536,3 +4536,24 @@ Capturas: `bitacora-capturas/2026-12-29/ingles-hsk1-lista-390{,-oscuro}-{antes,d
   una sola sílaba, 222 dan otra palabra real. En producción, las 961 y las 222 ya tienen voz de Azure.
 - **Probado:** jugado en Chromium y WebKit, seis tamaños, claro y oscuro: el renglón no se mueve al corregir. En 360 × 640
   algunas correcciones piden deslizar hasta 77 px.
+
+## 2026-12-29 — «Tonos» como renglón de cuaderno (D40, rama `tonos-cuaderno`)
+
+**Origen.** GO de Ever a los cinco cambios del prototipo. Antes había una fila de cinco botones por sílaba, el significado se
+veía antes de responder y al fallar solo decía «el tono correcto está marcado arriba».
+
+**Qué cambió.** `tone-practice.tsx`: voz arriba, palabra sin tonos en el renglón y un solo juego de teclas, que pasa a la sílaba
+siguiente; con teclado, 1 a 5 y Enter. Al corregir salen hanzi, significado, la sílaba que falló con la correcta debajo, el
+motivo y la oración. Se conserva: volver a la anterior, refuerzo, «Mis errores», reporte y lo que se guarda.
+- **一 y 不** entran si el pinyin guardado es el que suena; quedan fuera los dudosos (一月). De 925 a 947 palabras de 961; las
+  14 que faltan llevan dos terceros tonos seguidos. «Cazador de tonos» no cambia: los excluye aparte.
+- **La otra palabra** (`toneTwins`) se calcula en el servidor con HSK 1 a 3: 220 fallos posibles dan otra palabra real. No
+  incluye caracteres con dos lecturas (和, 只), que la voz suelta puede decir de otra manera. Sin audios nuevos.
+- Piezas comunes: `practice/pinyin-sheet` (con «Pinyin») y `practice/voice-drop` (con «Escuchar»).
+
+**Pruebas.** `tsc`, `eslint`, 596 unitarias, `validate:content`. `tonos-cuaderno.mjs`: 154 respuestas en siete tamaños, claro y
+oscuro, sin avisos en Chromium y WebKit; el renglón no se mueve. `tonos-con-sesion.mjs` contra `hanzi-dev`: 19 respuestas
+guardadas con sus tonos y alumno temporal borrado. También `pinyin-cuaderno.mjs`, `escuchar-parecidas.mjs`, `mis-errores.mjs`,
+`memoria-respuestas.mjs`, `resumen-cuaderno.mjs` y 11 de Xiaomo (Oír, Pinyin, Tonos). Los guiones viejos ya usan la pantalla nueva.
+Sin probar: `next build`, Xiaomo completo, celular real y lector de pantalla. En 360 × 640 y menos, algunas correcciones piden deslizar.
+Capturas: `bitacora-capturas/2026-12-29/08-tonos-antes-*`, `09-tonos-despues-*`, `10-tonos-despues-oscuro-*`.

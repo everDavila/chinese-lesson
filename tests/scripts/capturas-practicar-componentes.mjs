@@ -52,17 +52,16 @@ const STRATEGY = {
     },
   },
   tonos: {
-    ready: (page) => page.locator("main fieldset button").first().waitFor(),
+    ready: (page) => page.locator(".ton-keys button").first().waitFor(),
     answer: async (page, tones) => {
-      const sets = page.locator("main fieldset");
-      const k = await sets.count();
-      for (let s = 0; s < k; s++) await sets.nth(s).locator("button").nth((tones[s] ?? 1) - 1).click();
+      const k = await page.locator(".ton-work .pin-syl").count();
+      for (let s = 0; s < k; s++) await page.locator(".ton-keys button").nth((tones[s] ?? 1) - 1).click();
       const check = page.getByRole("button", { name: "Comprobar" });
       if (k > 1) await check.click();
       return k;
     },
     correct: async (page) => {
-      const segs = await panel(page).locator('span[lang="zh-Latn"] > span').allInnerTexts();
+      const segs = await page.locator(".pin-syls").last().locator(".pin-syl > span:first-child").allInnerTexts();
       return segs.filter((s) => /\p{L}/u.test(s)).map(toneOf);
     },
   },

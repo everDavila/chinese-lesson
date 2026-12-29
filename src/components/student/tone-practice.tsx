@@ -1,35 +1,50 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
-import { ArrowLeft, Volume2 } from "lucide-react";
+import "./tone-practice.css";
+import { useEffect, useEffectEvent, useLayoutEffect, useMemo, useRef, useState } from "react";
+import { ArrowLeft } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import type { Lesson } from "@/lib/lesson-types";
-import { speakChinese } from "@/lib/speech";
-import { allRight, gradeTones, toneItem, TONES, type Tone, type ToneItem } from "@/lib/tone-quiz";
-import { cn } from "@/lib/utils";
+import { withTone } from "@/lib/pinyin";
+import { TONE } from "@/lib/pinyin-answer";
+import { stopChinese } from "@/lib/speech";
+import { allRight, gradeTones, toneItem, toneWhy, type Tone, type ToneItem, type ToneTwins } from "@/lib/tone-quiz";
 import { FeedbackPanel } from "./feedback-panel";
-import { ToneCurve } from "./tone-curves";
-import { TONE_COLOR, ToneText } from "./tone-text";
-import { AnswerOption, answerState } from "./practice/answer-option";
-import { ANSWER_TONE } from "./practice/answer-tone";
-import { itemsById, PracticeResults, REINFORCE_TITLE } from "./practice/practice-results";
-import { PracticeBody, PracticeEmpty, PracticeFrame, PracticeHeader, PracticeActionBar } from "./practice/practice-shell";
-import { usePracticeSession } from "./practice/use-practice-session";
-import type { MixedStep } from "./practice/mixed-step";
 import { AutoAudioToggle, VoiceRateButton, useAutoMuted } from "./practice/audio-controls";
+import { ExampleSentence, pickExample } from "./practice/example-sentence";
+import type { MixedStep } from "./practice/mixed-step";
+import { MixedText, NotebookSay } from "./practice/notebook";
+import { lineFit, PinyinLine, PinyinWord, unitWidth, vars } from "./practice/pinyin-sheet";
+import { itemsById, PracticeResults, REINFORCE_TITLE } from "./practice/practice-results";
+import { PracticeActionBar, PracticeEmpty, PracticeFrame, PracticeHeader, nextLabel } from "./practice/practice-shell";
+import { usePracticeSession } from "./practice/use-practice-session";
+import { useVoice, VoiceDrop } from "./practice/voice-drop";
 
-// Ejercicio «Tonos»: se oye la palabra (con su significado como pista) y se
-// elige el tono de cada sílaba sobre el pinyin sin marcas. Palabras de una sola
-// sílaba se corrigen al tocar; las demás con «Comprobar». Al corregir sube el
-// panel con la palabra y su pinyin coloreado, y se puede volver a las ya
-// contestadas. El recorrido y los colores vienen de practice/. No guarda avance
-// por palabra (`record: "time"`): el tono no es lo mismo que reconocer la palabra,
-// y mezclarlos movería el repaso sin motivo; solo suma tiempo a la sesión.
+// Ejercicio «Tonos»: se oye la palabra y se decide qué tono lleva cada sílaba, sobre su pinyin sin marcas.
+// En la hoja de cuaderno (D40): la voz arriba, la palabra en el renglón de cuatro líneas y un solo juego de
+// cinco teclas abajo; al poner un tono pasa sola a la sílaba siguiente. El significado y los hanzi salen al
+// corregir: antes solo ayudarían a acertar sin oír. Una sola sílaba se corrige al tocar; las demás con
+// «Comprobar», y se puede volver a las ya contestadas. Las teclas llevan la marca del pinyin y no la curva
+// del tono (D34, pendiente). No guarda avance por palabra (`record: "time"`): el tono no es lo mismo que
+// reconocer la palabra, y mezclarlos movería el repaso sin motivo; solo suma tiempo a la sesión.
 
-const NAME: Record<Tone, string> = { 1: "primero, plano", 2: "segundo, sube", 3: "tercero, baja y sube", 4: "cuarto, baja", 5: "neutro" };
+const KEYS: readonly (readonly [tone: Tone, mark: string, name: string, shape: string])[] = [
+  [1, "ā", "1.º", "plano"],
+  [2, "á", "2.º", "sube"],
+  [3, "ǎ", "3.º", "baja y sube"],
+  [4, "à", "4.º", "baja"],
+  [5, "a", "neutro", "corto"],
+];
+type Given = (Tone | null)[];
 const identity = (item: ToneItem) => item;
 
-export function TonePractice({ lesson, signedIn = false, step }: { lesson: Lesson; signedIn?: boolean; step?: MixedStep }) {
+export function TonePractice({ lesson, twins, signedIn = false, step }: {
+  lesson: Lesson;
+  /** La palabra real que sale con otro tono (买 / 卖), para compararlas de oído al fallar. */
+  twins?: ToneTwins;
+  signedIn?: boolean;
+  step?: MixedStep;
+}) {
   const items = useMemo<ToneItem[]>(
     () =>
       lesson.items.flatMap((it, i) => {
@@ -39,27 +54,76 @@ export function TonePractice({ lesson, signedIn = false, step }: { lesson: Lesso
       }),
     [lesson],
   );
+  // La oración de cada palabra, para mostrarla al responder (regla: siempre en contexto).
+  const examples = useMemo(() => new Map(lesson.items.map((it, i) => [it.senseId ?? `n${i}`, pickExample(it.word.senses[it.senseIndex]?.sentences)])), [lesson]);
   const session = usePracticeSession({ initial: items, card: identity, signedIn, exercise: "tonos", record: "time", step });
-  // Lo marcado de la palabra en curso y lo ya contestado de cada posición (para volver atrás).
-  const [given, setGiven] = useState<(Tone | null)[]>([]);
-  const [done, setDone] = useState<Readonly<Record<number, (Tone | null)[]>>>({});
+  // Lo marcado de la palabra en curso, la sílaba en turno y lo ya contestado de cada posición (para volver atrás).
+  const [given, setGiven] = useState<Given>([]);
+  const [at, setAt] = useState(0);
+  const [done, setDone] = useState<Readonly<Record<number, Given>>>({});
+  // Alto de la voz al corregir: la explicación puede ser más larga que las teclas y el renglón no debe moverse.
+  const [tall, setTall] = useState<number>();
+  const ask = useRef<HTMLElement>(null);
+  const panel = useRef<HTMLDivElement>(null);
   const muted = useAutoMuted();
+  const { say, playing } = useVoice();
 
   const { question: item, index, finished } = session;
+  const checked = index in done;
 
   // Al entrar en la palabra suena sola; la pausa evita que suene a medias si se pasa rápido.
   useEffect(() => {
     if (muted || finished || !item) return;
-    const timer = setTimeout(() => speakChinese(item.hanzi), 400);
+    const timer = setTimeout(() => say(item.hanzi), 400);
     return () => clearTimeout(timer);
-  }, [item, muted, finished]);
+  }, [item, muted, finished, say]);
+  // Las teclas desaparecen al corregir: el foco pasa a «Siguiente».
+  useLayoutEffect(() => {
+    if (checked) panel.current?.querySelector<HTMLElement>("button:last-of-type")?.focus({ preventScroll: true });
+  }, [checked, index]);
+
+  const count = item?.answer.length ?? 0;
+  const current: Given = checked ? done[index] : given.length === count ? given : Array(count).fill(null);
+  const ready = count > 0 && current.every((t) => t !== null);
+
+  const check = (answers: Given) => {
+    if (!item) return;
+    setTall(ask.current?.offsetHeight);
+    setDone({ ...done, [index]: answers });
+    session.answer(allRight(gradeTones(item.answer, answers)), { kind: "tone", chosen: answers.join("-"), expected: item.answer.join("-") });
+  };
+  const choose = (tone: Tone) => {
+    session.touch();
+    const answers = current.map((t, i) => (i === at ? tone : t));
+    setGiven(answers);
+    // Una sola sílaba: no hay nada más que decidir.
+    if (count === 1) return check(answers);
+    const free = Array.from({ length: count }, (_, k) => (at + 1 + k) % count).find((k) => answers[k] === null);
+    if (free !== undefined) setAt(free);
+  };
+
+  // Con teclado: del 1 al 5 y Enter.
+  const onKey = useEffectEvent((e: KeyboardEvent) => {
+    const from = e.target instanceof Element ? e.target : null;
+    if (!item || finished || checked || e.repeat || e.ctrlKey || e.metaKey || e.altKey || from?.closest("input, textarea, select, [role=dialog], [role=alertdialog]")) return;
+    if (/^[1-5]$/.test(e.key)) choose(Number(e.key) as Tone);
+    else if (e.key === "Enter" && ready && !from?.closest("button, a")) {
+      e.preventDefault(); // si no, el mismo Enter tocaría «Siguiente», que recibe el foco
+      check(current);
+    }
+  });
+  useEffect(() => {
+    const listen = (e: KeyboardEvent) => onKey(e);
+    window.addEventListener("keydown", listen);
+    return () => window.removeEventListener("keydown", listen);
+  }, []);
 
   if (!item) {
     return (
       <PracticeEmpty
         xiaomo
         title="No hay palabras para tonos aquí"
-        reason="Se saltan las que cambian de tono al hablar (como 你好 o 不是) y las de más de cuatro sílabas. Elige otra fuente."
+        reason="Se saltan las que no suenan como se escriben (como 你好) y las de más de cuatro sílabas. Elige otra fuente."
       />
     );
   }
@@ -81,112 +145,120 @@ export function TonePractice({ lesson, signedIn = false, step }: { lesson: Lesso
     );
   }
 
-  const checked = index in done;
-  const current = checked ? done[index] : given.length === item.answer.length ? given : item.answer.map(() => null);
-  const grade = gradeTones(item.answer, current);
-  const ready = current.every((t) => t !== null);
+  const { hanzi, units, syllables, answer } = item;
+  const grade = gradeTones(answer, current);
+  const right = allRight(grade);
+  const hits = grade.filter(Boolean).length;
+  const fit = lineFit(units.map((u) => ({ zh: u.zh, letters: u.pinyin.length })));
+  const example = examples.get(item.id);
+  const only = count === 1 ? current[0] : null;
+  const twin = checked && !right && only ? twins?.[item.id]?.[only] : undefined;
 
-
-  const check = (answers: (Tone | null)[]) => {
-    setDone({ ...done, [index]: answers });
-    session.answer(allRight(gradeTones(item.answer, answers)), { kind: "tone", chosen: answers.join("-"), expected: item.answer.join("-") });
-  };
-
-  const choose = (syllable: number, tone: Tone) => {
-    if (checked) return;
-    session.touch();
-    const answers = current.map((t, i) => (i === syllable ? tone : t));
-    setGiven(answers);
-    // Una sola sílaba: no hay nada más que decidir.
-    if (item.syllables.length === 1) check(answers);
-  };
-
-  const back = () => {
-    session.back();
+  const move = (go: () => void) => () => {
+    stopChinese();
+    go();
     setGiven([]);
+    setAt(0);
   };
-  const next = () => {
-    session.next();
-    setGiven([]);
-  };
+  const back = index > 0 ? move(session.back) : undefined;
 
   return (
     <PracticeFrame>
-      <PracticeHeader title={session.reinforcing ? REINFORCE_TITLE : lesson.title} index={session.shown.index} count={session.shown.count}>
-        <Button variant="outline" size="icon" aria-label="Escuchar la palabra" onClick={() => speakChinese(item.hanzi)}>
-          <Volume2 />
-        </Button>
-        <VoiceRateButton />
-        <AutoAudioToggle />
-      </PracticeHeader>
-      <PracticeBody prompt="Elige el tono de cada sílaba" promptHidden>
-        <div className="flex flex-col items-center gap-2 pt-4 text-center">
-          {!checked && <p className="text-sm text-muted-foreground">Escucha y elige el tono de cada sílaba.</p>}
-          <p className="text-lg">{item.meaning}</p>
-        </div>
-
-        <div className="flex flex-col gap-4">
-          {item.syllables.map((syllable, s) => (
-            <fieldset key={s} className="flex items-center gap-3">
-              <legend className="sr-only">Sílaba {s + 1}: {syllable}</legend>
-              <span lang="zh-Latn" aria-hidden className="w-16 shrink-0 text-xl font-medium">{syllable}</span>
-              <div className="grid flex-1 grid-cols-5 gap-2">
-                {TONES.map((tone) => {
-                  const state = answerState({ checked, isAnswer: item.answer[s] === tone, chosen: current[s] === tone });
+      <PracticeHeader title={session.reinforcing ? REINFORCE_TITLE : lesson.title} index={session.shown.index} count={session.shown.count} notebook />
+      <main className="cua ton" data-done={checked || undefined} style={vars({ "--n": Array.from(hanzi).length, ...(checked && tall ? { "--tall": `${tall}px` } : {}) })}>
+        <section className="ton-ask" ref={ask}>
+          {checked ? (
+            <>
+              <h1 className="sr-only">Corrección</h1>
+              <PinyinWord hanzi={hanzi} meaning={item.meaning} />
+            </>
+          ) : (
+            <>
+              <VoiceDrop playing={playing} onSay={() => say(hanzi)} />
+              <div className="ton-q">
+                <h1>{muted ? "Toca para oírla" : count > 1 ? "¿Qué tonos oyes?" : "¿Qué tono oyes?"}</h1>
+                <VoiceRateButton />
+                <AutoAudioToggle />
+              </div>
+            </>
+          )}
+        </section>
+        <section className="ton-work" aria-label={checked ? "Explicación" : "Tu respuesta"}>
+          {checked ? (
+            <>
+              <PinyinLine label="Elegiste:" fit={fit} mine syllables={units.map((u, i) => ({ zh: u.zh, text: withTone(syllables[i], current[i] ?? 5), state: right ? "right" : grade[i] ? undefined : "wrong" }))} />
+              <div className="ton-low">
+                {!right && <PinyinLine label="Es:" fit={fit} syllables={units.map((u, i) => ({ zh: u.zh, text: u.pinyin, state: grade[i] ? undefined : "right" }))} />}
+                <div className="cua-line pin-why">
+                  <p><MixedText text={right ? `Así suena ${hanzi}.` : toneWhy(item, current)} /></p>
+                  <NotebookSay text={hanzi} label={`Oír ${item.pinyin} otra vez`} />
+                </div>
+                {twin && only && (
+                  <div className="cua-line pin-why ton-twin">
+                    <p><MixedText text={`En ${TONE[only]} sería otra palabra: ${twin.hanzi}\u00a0${twin.pinyin}, ${twin.meaning}.`} /></p>
+                    <NotebookSay text={twin.hanzi} label={`Oír ${twin.pinyin}`} />
+                  </div>
+                )}
+                {example && <ExampleSentence word={item} sentence={example} notebook className="pin-ex" />}
+              </div>
+            </>
+          ) : (
+            <>
+              <div className="pin-line pin-syls" lang="zh-Latn" style={vars({ "--fit": fit })}>
+                {units.map((u, i) => {
+                  const text = withTone(syllables[i], current[i] ?? 5);
                   return (
-                    <AnswerOption
-                      key={tone}
-                      state={state}
-                      pressed={current[s] === tone}
-                      onClick={() => choose(s, tone)}
-                      label={`Tono ${NAME[tone]}`}
-                      className={cn("h-14 min-h-0 p-0", state === "right" && TONE_COLOR[tone], state === "wrong" && ANSWER_TONE.wrong.text)}
-                    >
-                      <ToneCurve tone={tone} className="h-6 w-8" />
-                    </AnswerOption>
+                    <button key={i} type="button" className="pin-syl" data-todo={current[i] === null || undefined} aria-current={i === at || undefined} aria-label={`Sílaba ${i + 1}: ${text}${current[i] === null ? ", sin tono elegido" : ""}`} style={vars({ "--w": unitWidth(u.zh) })} onClick={() => setAt(i)}>
+                      <span>{text}</span>
+                    </button>
                   );
                 })}
               </div>
-            </fieldset>
-          ))}
-        </div>
-      </PracticeBody>
-      {checked ? (
-        <FeedbackPanel
-          result={allRight(grade) ? "right" : "wrong"}
-          title={allRight(grade) ? "¡Bien!" : `${grade.filter(Boolean).length} de ${grade.length} sílabas bien`}
-          actionLabel={session.isLast ? "Terminar" : "Siguiente palabra"}
-          onAction={next}
-          onBack={index > 0 ? back : undefined}
-          backLabel="Palabra anterior"
-          report={{
-            signedIn,
-            target: {
-              exercise: "tonos",
-              itemId: item.id,
-              question: `Elige el tono de cada sílaba: ${item.hanzi} · ${item.meaning}`,
-              expected: item.pinyin,
-              answer: item.syllables.map((syllable, s) => `${syllable}${current[s] ?? "?"}`).join(" "),
-              correct: allRight(grade),
-            },
-          }}
-        >
-          <p lang="zh-Hans" className="font-hanzi text-3xl">{item.hanzi}</p>
-          <ToneText pinyin={item.pinyin} colored className="text-xl" />
-          {!allRight(grade) && <p className="mt-1 text-sm text-muted-foreground">El tono correcto de cada sílaba está marcado arriba.</p>}
-        </FeedbackPanel>
-      ) : (
-        <PracticeActionBar>
-          {index > 0 && (
-            <Button variant="outline" size="icon-lg" aria-label="Palabra anterior" onClick={back}>
-              <ArrowLeft />
-            </Button>
+              <div className="ton-low">
+                <div className="ton-keys" role="group" aria-label={`Tono de la sílaba ${at + 1}: ${syllables[at]}`}>
+                  {KEYS.map(([tone, mark, name, shape]) => (
+                    <button key={tone} type="button" aria-pressed={current[at] === tone} aria-label={`${name}, ${shape}`} onClick={() => choose(tone)}>
+                      <b lang="zh-Latn">{mark}</b>
+                      <small><span>{name}</span>{shape}</small>
+                    </button>
+                  ))}
+                </div>
+              </div>
+            </>
           )}
-          <Button size="lg" className="flex-1" onClick={() => check(current)} disabled={!ready || item.syllables.length === 1}>
-            {item.syllables.length === 1 ? "Elige un tono" : "Comprobar"}
-          </Button>
-        </PracticeActionBar>
-      )}
+        </section>
+      </main>
+      <div ref={panel} className="contents">
+        {checked ? (
+          <FeedbackPanel
+            compact
+            result={right ? "right" : "wrong"}
+            title={right ? "¡Bien!" : <span className="text-xl font-semibold">{count === 1 ? "No era ese" : hits ? `${hits} de ${count} bien` : "No eran esos"}</span>}
+            actionLabel={nextLabel(session.isLast)}
+            onAction={move(session.next)}
+            onBack={back}
+            backLabel="Palabra anterior"
+            report={{
+              signedIn,
+              target: {
+                exercise: "tonos",
+                itemId: item.id,
+                question: `Elige el tono de cada sílaba: ${hanzi} · ${item.meaning}`,
+                expected: item.pinyin,
+                answer: syllables.map((syllable, s) => `${syllable}${current[s] ?? "?"}`).join(" "),
+                correct: right,
+              },
+            }}
+          />
+        ) : back || count > 1 ? (
+          <PracticeActionBar notebook>
+            {back && <Button variant="ghost" className="-ml-3 size-12 shrink-0 text-muted-foreground" aria-label="Palabra anterior" onClick={back}><ArrowLeft className="size-5" /></Button>}
+            {count > 1 && <Button className="h-13 flex-1 text-base font-semibold lg:ml-auto lg:max-w-50" onClick={() => check(current)} disabled={!ready}>Comprobar</Button>}
+          </PracticeActionBar>
+        ) : (
+          <div className="cua-gap" aria-hidden />
+        )}
+      </div>
     </PracticeFrame>
   );
 }
