@@ -5245,3 +5245,42 @@ publicaciones, así que podía pasarle a cualquiera con Renshi abierto.
 **Límites:** las otras pantallas con acciones propias («Tu frase», «Preguntar», Practicar suelto) aún pueden pedir recargar a mano;
 sus respuestas en cola no se pierden. **Sin probar:** celular real y producción.
 Capturas: `bitacora-capturas/2026-12-29/portada-clase-antes-716-oscuro.png` y `portada-clase-despues-{716,1280,390}-oscuro.png`, `portada-clase-despues-390-claro.png`.
+
+## 2026-12-29 — Propuesta de «Escribir» (rama `escribir-cuaderno`)
+
+Solo propuesta y prototipo jugable, sin tocar la app: `design/practicar/escribir/prototipo.html`. Nivel: Concentración, porque se
+recuerda un carácter y se escribe. **Hoy** la lista enseña los hanzi antes de escribirlos, la tarjeta reúne unos 25 controles, las palabras
+de varios caracteres van en casillas pequeñas y al terminar solo dice cuántos errores hubo.
+
+**Propuesta, espera el GO de Ever:** sin lista previa y con cabecera, panel y final comunes; una casilla grande, un carácter a la vez, con
+guía solo en palabras nuevas o si se pide; el trazo fallado en rojo, dibujado en su dirección y explicado, con la oración; y la
+valoración automática según los fallos, en vez de los cuatro botones. «Ya la sé», «No me la preguntes más» y la ficha pasarían al final.
+
+**Pruebas del prototipo:** 14 estados en seis tamaños (320 a 1280), claro y oscuro, Chromium y WebKit, sin desbordes ni textos cortados;
+水 escrito trazo a trazo con un fallo a propósito, y «No me sale». **Sin probar:** un celular real. La descripción de los trazos
+sale de sus líneas centrales: se leyó en los 14 caracteres del prototipo; faltan los demás de HSK 1 a 3 y la revisión de la profesora.
+Capturas: `bitacora-capturas/2026-12-29/24-escribir-hoy.png`, `24-escribir-propuesta-claro.png`, `24-escribir-propuesta-oscuro.png` y
+`24-escribir-propuesta-escritorio.png`.
+
+## 2026-12-29 — «Escribir»: de memoria, y te dice qué trazo falló (rama `escribir-cuaderno`, D47)
+
+**Origen.** GO de Ever a los cuatro cambios del prototipo, incluida la valoración automática.
+
+**Qué cambió.**
+- **Sin lista previa** (enseñaba la respuesta) y con cabecera, panel, resultado y refuerzo comunes. `student-card.tsx` pasa a `write-game.tsx`.
+- **Una casilla grande** (`practice/write-pad.tsx`), un carácter a la vez. La guía sale sola en las palabras nunca escritas. «No me sale»
+  dibuja el orden (con 0,25 s entre trazos, antes 1 s) y se sigue sobre la guía o con «Seguir».
+- **El trazo que falló**, en rojo, se vuelve a dibujar y se explica (`src/lib/stroke-way.ts`), con la oración.
+- **La valoración sale de los fallos** (`src/lib/write-attempt.ts`), con la escala que la app ya sugería. Calcada sin fallos es «Bien», no «Fácil».
+- **Se guarda el primer intento**; repetirla o reforzarla ya no guarda nada. Antes se guardaba cada repetición.
+- «Ya la sé», «No me la preguntes más» y la favorita están en la ficha del resultado. En «Clase de hoy» no hay resultado, así que ahí no salen;
+  tampoco el botón para saltar el bloque, que los otros ejercicios no tienen.
+- Se retiran los ajustes que solo usaba esta pantalla: modo, qué hacer al terminar, qué mostrar y colores por tono.
+
+**Probado:** `tsc`, `eslint`, `next build`, 628 unitarias (siete nuevas), Xiaomo (83) y `escribir-cuaderno.mjs` (nuevo): siete anchos, claro y
+oscuro, en Chromium, y 360, 390 y 1280 en WebKit, más las palabras y oraciones más largas. Contra `hanzi-dev`: `escribir-con-sesion.mjs` (nuevo)
+y `clase-de-hoy.mjs` de 30 y 60 min; a este se le enseñó «Teclear» y a contar solo la destreza de reconocer.
+Los 5211 trazos de los 655 caracteres de HSK 1 a 3 dan 45 descripciones; se miraron todas con ejemplos dibujados.
+**Sin probar:** escribir con el dedo en un celular real, visuales y producción. Las descripciones no las ha visto la profesora. No lleva «Reportar»: la
+base no admite este ejercicio sin una migración.
+Capturas: `bitacora-capturas/2026-12-29/24-escribir-hoy.png` (antes) y `25-escribir-despues-*.png` (6).

@@ -19,7 +19,7 @@ import { seededRng, shuffled } from "./pairing";
 import { entriesOfLesson } from "./practice-sentences";
 import { getEntries, getSyllables, withCharNotes } from "./practice-sentences-data";
 import { fitSentences } from "./sentence-fit";
-import { getClozeMaterial, getLexicon, getSeenWords, getSoundAlikes, skillStates, type ClozeMaterial } from "./student-practice";
+import { getClozeMaterial, getLexicon, getSeenWords, getSoundAlikes, getWrittenIds, skillStates, type ClozeMaterial } from "./student-practice";
 import { getBookmarkIds, getSentenceBookmarkIds } from "./student-progress";
 import { getStruggles } from "./student-struggles";
 import { batchOf, inStudyOrder } from "./study-order";
@@ -252,7 +252,7 @@ export type LoadedBlock =
   | { kind: "check"; questions: CheckQuestion[]; /** Las que no supo en otra clase y siguen esperando. */ pending: CheckWord[]; /** Cuántas nuevas van hoy, como mucho. */ limit: number }
   /** No quedó nada que hacer: `reason` se le dice al alumno. */
   | { kind: "empty"; reason: string }
-  | { kind: "lesson"; block: ClassBlock["kind"]; lesson: Lesson; seed: number; ask?: string[]; /** Si al armarlo cambió el motivo que decía el plan. */ why?: string; bookmarks: string[]; favorites: string[]; order?: OrderItem[]; sentences?: SentenceQuestion[]; typing?: TypeQuestion[]; /** Escuchar: ya vistas que suenan parecido. */ others?: ListenCard[]; /** Escuchar: ya va por HSK 2, pueden salir parejas de solo tono. */ tones?: boolean; /** Completar: el tipo de cada palabra y otras ya vistas del mismo. */ cloze?: ClozeMaterial }
+  | { kind: "lesson"; block: ClassBlock["kind"]; lesson: Lesson; seed: number; ask?: string[]; /** Si al armarlo cambió el motivo que decía el plan. */ why?: string; bookmarks: string[]; favorites: string[]; order?: OrderItem[]; sentences?: SentenceQuestion[]; typing?: TypeQuestion[]; /** Escuchar: ya vistas que suenan parecido. */ others?: ListenCard[]; /** Escuchar: ya va por HSK 2, pueden salir parejas de solo tono. */ tones?: boolean; /** Escribir: las que ya escribió alguna vez. */ written?: string[]; /** Completar: el tipo de cada palabra y otras ya vistas del mismo. */ cloze?: ClozeMaterial }
   | { kind: "grammar"; questions: { question: Question; glosses: Gloss[] }[] }
   | { kind: "own"; tasks: Task[] };
 
@@ -336,6 +336,7 @@ export async function loadBlock(stored: StoredClass, index: number): Promise<Loa
   const seed = randomInt(2 ** 30);
   const out = { kind: "lesson", block: block.kind, lesson, seed, ask, why, bookmarks, favorites } as const;
   if (block.kind === "escuchar") return { ...out, ...(await getSoundAlikes(lesson, seededRng(seed))) };
+  if (block.kind === "escribir") return { ...out, written: await getWrittenIds(senses) };
   if (block.kind === "completar") return { ...out, cloze: await getClozeMaterial(lesson, seededRng(seed)) };
   if (block.kind === "ordenar") {
     const order = orderItemsOf(lesson, await getLexicon(), ORDER_ADJUSTS, ORDER_NOTES);

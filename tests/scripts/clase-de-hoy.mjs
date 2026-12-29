@@ -85,6 +85,9 @@ try {
     if (await visible(option)) return option.first().click();
     const tile = page.locator("main button[aria-label^='Poner']:enabled, main [aria-label^='Palabras'] button:enabled:not([aria-disabled]), main [aria-label^='Piezas'] button:enabled");
     if (await visible(tile)) return tile.first().click();
+    // «Teclear»: los caracteres que ofrece para una sílaba.
+    const char = page.locator("main button[lang=zh-Hans]:enabled");
+    if (await visible(char)) return char.first().click();
     await page.waitForTimeout(80);
   };
   const seen = [];
@@ -118,18 +121,16 @@ try {
       await between.waitFor({ state: "detached" });
     }
     if (kind === "escribir") {
-      // Salir con una tarjeta abierta y volver: «Lista» tiene que responder al primer toque.
-      const card = page.locator("main ul button").first();
-      await card.click();
-      await btn("Salir").click();
-      await page.getByRole("alertdialog").or(page.getByRole("dialog")).getByRole("button", { name: "Salir" }).click();
-      await btn("Seguir la clase").click();
-      await btn("Empezar").click();
-      await card.click();
-      await btn("Lista").click();
-      check("«Lista» responde al primer toque", await page.getByText("Las palabras que aprenderás en esta lección").waitFor({ timeout: 4000 }).then(() => true, () => false));
+      // Se muestran y se siguen: al terminar la última, el bloque pasa solo, sin resultado en medio.
+      const last = btn("Terminar");
+      for (let done = false; !done; ) {
+        await btn("No me sale").click();
+        await btn("Seguir").click();
+        done = (await last.or(btn("Siguiente")).innerText()) === "Terminar";
+        await last.or(btn("Siguiente")).click();
+      }
+      continue;
     }
-    if (kind === "escribir") { await btn("Seguir con la clase").click(); continue; }
     const t0 = Date.now();
     let steps = 0;
     while (!(await between.count()) && !(await page.getByRole("heading", { name: "Clase terminada" }).count()) && !(await page.getByText("Cerrando la clase…").count())) {
@@ -171,7 +172,7 @@ try {
   const missed = new Set(answers.filter((a) => !a.hit && a.sense_id && !["elegir", "corregir"].includes(a.exercise)).map((a) => a.sense_id));
   const retried = answers.filter((a) => a.exercise === "elegir").map((a) => a.sense_id);
   check("«Lo que falló» pregunta solo lo fallado hoy", retried.length > 0 && retried.every((id) => missed.has(id)), { missed: missed.size, retried: retried.length });
-  const { count } = await db.from("student_word_state").select("*", { count: "exact", head: true }).eq("student_id", student).in("sense_id", plan.newSenses);
+  const { count } = await db.from("student_word_state").select("*", { count: "exact", head: true }).eq("student_id", student).eq("skill", "recognize").in("sense_id", plan.newSenses);
   check("las nuevas quedaron en el repaso", count === plan.newSenses.length, count);
 
   await page.reload();
@@ -202,8 +203,7 @@ try {
   check("la clase de ayer no se retoma", await btn("Empezar la clase").or(page.getByText("Preparando tu clase…")).first().waitFor().then(() => true, () => false));
 
   await page.goto(`${base}/estudiante?repaso=estas&palabras=${senseOf.get("读")}&ejercicio=escribir`);
-  await btn("Lista").click();
-  check("Escribir con una sola palabra: «Lista» abre la lista", await page.getByText("Las palabras que aprenderás en esta lección").waitFor({ timeout: 4000 }).then(() => true, () => false));
+  check("Escribir con una sola palabra abre directo la casilla", await page.getByRole("application", { name: /Casilla 1/ }).waitFor({ timeout: 8000 }).then(() => true, () => false));
 
   // Los permisos de verdad, con la sesión del alumno y la clave pública.
   const own = createClient(url, process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY ?? process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY, { auth: { persistSession: false } });

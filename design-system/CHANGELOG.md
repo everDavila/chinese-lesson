@@ -2,6 +2,10 @@
 
 Una entrada por cada cambio aprobado por Ever: qué cambió, su ID en decisions.md y qué catálogos se tocaron.
 
+## 2026-12-29 · «Escribir» de memoria, en una casilla grande
+- Aprobada D47. learning-patterns y DIRECCION-VISUAL.md suman el caso. Catálogos: sin cambios.
+- Pieza nueva: `practice/write-pad` (una casilla para un carácter). `WordSheet` y `PracticeResults` aceptan una fila de acciones en la ficha.
+
 ## 2026-12-29 · «Gramática» en papel de redacción
 - Aprobada D46. learning-patterns y DIRECCION-VISUAL.md suman el caso. Catálogos: sin cambios.
 - Pieza nueva: `practice/writing-paper` (作文纸: casillas, franja y marcas de corrección). `FeedbackPanel` suma el resultado `partial`, en ámbar.

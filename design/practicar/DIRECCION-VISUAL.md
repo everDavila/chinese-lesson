@@ -80,6 +80,8 @@ oscura) y se usa por su nombre.
   («Cambia el tono: jiǔ y jiù»). Tu opción fallada dice qué palabra es, si lo es.
 - **Gramática** (D46, 2026-12-29): la corrección va en la franja del papel, sobre la frase del alumno; el panel dice qué
   sobra, qué falta o qué cambia de sitio.
+- **Escribir** (D47, 2026-12-29): en el cuadro donde se escribió, la palabra con el trazo fallado en rojo, que se vuelve a
+  dibujar, su dirección en palabras y la oración. Sin «Reportar» todavía: pide una migración.
 - **Panel de abajo:** teñido de verde (acierto), rojo (fallo) o ámbar (ni lo uno ni lo otro), con icono, título («¡Bien!»,
   «No era esa», «No era así») y «Siguiente» en
   `primary`. Nunca avanza solo. Sin mascota: Xiaomo queda para el cierre.

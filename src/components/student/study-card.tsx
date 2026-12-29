@@ -25,7 +25,7 @@ import { ExitButton } from "./exit-button";
 // Tarjeta de estudio del alumno: la palabra se dibuja trazo a trazo, la
 // reconoce y, al mostrar la respuesta, ve sus lecturas con frases y se valora.
 // Es la habilidad «recognize»; escribir con el dedo es otro ejercicio
-// (StudentCard). Texto en español mientras sea piloto, como la otra tarjeta.
+// (WriteGame). Texto en español mientras sea piloto, como la otra tarjeta.
 
 const RATINGS: { value: Rating }[] = [{ value: 1 }, { value: 2 }, { value: 3 }, { value: 4 }];
 
