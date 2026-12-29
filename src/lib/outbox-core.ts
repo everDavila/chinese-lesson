@@ -11,6 +11,8 @@ export type Job = {
   createdAt: string;
   /** Veces que el servidor lo rechazó (no cuenta la falta de red). */
   tries: number;
+  /** La cuenta que lo hizo. Falta en lo guardado antes del 2026-12-29 y si no se sabía. */
+  owner?: string;
 };
 
 export type JobStore = {
@@ -19,8 +21,10 @@ export type JobStore = {
   remove(id: string): Promise<void>;
 };
 
-/** true: guardado. false: el servidor lo rechazó. Si lanza, no hubo red: se reintenta sin contarlo. */
-export type Sender = (job: Job) => Promise<boolean>;
+/** true: guardado. false: el servidor lo rechazó. "held": no es de quien tiene la sesión; se queda sin contarlo. */
+export type SendResult = boolean | "held";
+/** Si lanza, no hubo red: se reintenta sin contarlo. */
+export type Sender = (job: Job) => Promise<SendResult>;
 
 export type FlushResult = { sent: number; dropped: number; stopped: boolean };
 
@@ -32,11 +36,18 @@ export function createOutbox(
   send: Sender,
   now: () => string = () => new Date().toISOString(),
   newId: () => string = () => crypto.randomUUID(),
+  /** La cuenta de ahora: solo se envía y se espera lo suyo. */
+  account: () => string | null = () => null,
 ) {
   let running: Promise<FlushResult> | null = null;
+  const mine = async () => {
+    const me = account();
+    return (await store.all()).filter((j) => !j.owner || j.owner === me);
+  };
 
   async function add(kind: Job["kind"], payload: unknown, id: string = newId()): Promise<Job> {
-    const job: Job = { id, kind, payload, createdAt: now(), tries: 0 };
+    const owner = account();
+    const job: Job = { id, kind, payload, createdAt: now(), tries: 0, ...(owner ? { owner } : {}) };
     await store.put(job);
     return job;
   }
@@ -49,16 +60,17 @@ export function createOutbox(
     let sent = 0;
     let dropped = 0;
     for (;;) {
-      const jobs = (await store.all()).filter((j) => !tried.has(j.id)).sort((a, b) => a.createdAt.localeCompare(b.createdAt) || a.id.localeCompare(b.id));
+      const jobs = (await mine()).filter((j) => !tried.has(j.id)).sort((a, b) => a.createdAt.localeCompare(b.createdAt) || a.id.localeCompare(b.id));
       if (!jobs.length) return { sent, dropped, stopped: false };
       for (const job of jobs) {
         tried.add(job.id);
-        let ok: boolean;
+        let ok: SendResult;
         try {
           ok = await send(job);
         } catch {
           return { sent, dropped, stopped: true };
         }
+        if (ok === "held") continue;
         if (ok) {
           await store.remove(job.id);
           sent++;
@@ -80,7 +92,7 @@ export function createOutbox(
     return running;
   }
 
-  const pending = async () => (await store.all()).length;
+  const pending = async () => (await mine()).length;
 
   return { add, flush, pending };
 }

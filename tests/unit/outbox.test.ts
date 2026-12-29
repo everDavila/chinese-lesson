@@ -113,3 +113,31 @@ test("lo que llega mientras se envía sale en la misma vuelta", async () => {
   assert.equal(r.sent, 2);
   assert.equal(await box.pending(), 0);
 });
+
+test("lo de otra cuenta espera a su dueño: ni se envía, ni se cuenta como pendiente", async () => {
+  const store = memory();
+  let me: string | null = "ana";
+  const sent: string[] = [];
+  const box = createOutbox(store, async (j) => (sent.push(j.id), true), clock, undefined, () => me);
+  await box.add("event", {}, "de-ana");
+  me = null; // alguien está entrando
+  await box.flush();
+  me = "beto";
+  await box.add("event", {}, "de-beto");
+  assert.equal(await box.pending(), 1);
+  await box.flush();
+  assert.deepEqual(sent, ["de-beto"]);
+  me = "ana";
+  await box.flush();
+  assert.deepEqual(sent, ["de-beto", "de-ana"]);
+});
+
+test("lo que el servidor retiene por falta de sesión no gasta intentos ni frena al resto", async () => {
+  const store = memory();
+  const box = createOutbox(store, async (j) => (j.id === "x" ? "held" : true), clock);
+  await box.add("answer", {}, "x");
+  await box.add("answer", {}, "y");
+  for (let i = 0; i < MAX_TRIES + 1; i++) await box.flush();
+  assert.equal(store.jobs.get("x")?.tries, 0);
+  assert.equal(await box.pending(), 1);
+});
