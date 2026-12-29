@@ -18,8 +18,9 @@ const traducciones = C.traducciones.flatMap((t) => [t.orden, ...t.tambienEn].map
 // El archivo del repo ya no decía lo mismo que la base (la tabla aprobada muestra lo de la base).
 const DESFASADOS = { S141: 'hábito; estar acostumbrado a; práctica habitual' }
 const matices = C.matices ?? []
+const ingles = C.ingles ?? [] // vive solo en la base: sin --db no hace nada
 const problemas = []
-const cuenta = { significados: 0, categorias: 0, matices: 0, frases: 0, quitadas: 0, traducciones: 0, yaEstaban: 0 }
+const cuenta = { significados: 0, categorias: 0, matices: 0, ingles: 0, frases: 0, quitadas: 0, traducciones: 0, yaEstaban: 0 }
 
 if (!db) {
   const archivos = new Map()
@@ -87,7 +88,7 @@ if (!db) {
     if (!r.ok) throw new Error(`${method} ${ruta.slice(0, 80)}: ${r.status} ${texto}`)
     return texto ? JSON.parse(texto) : null
   }
-  const sentidos = new Map((await api('senses?select=id,status,category,meaning_es,nuance_es,nuance_en,catalog_source_order&catalog_source_id=eq.cti-hsk3-2026&catalog_source_order=gte.1&catalog_source_order=lte.1000')).map((s) => [s.catalog_source_order, s]))
+  const sentidos = new Map((await api('senses?select=id,status,category,meaning_es,meaning_en,nuance_es,nuance_en,catalog_source_order&catalog_source_id=eq.cti-hsk3-2026&catalog_source_order=gte.1&catalog_source_order=lte.1000')).map((s) => [s.catalog_source_order, s]))
   const frasesDe = new Map()
   const ids = [...sentidos.values()].map((s) => s.id)
   for (let i = 0; i < ids.length; i += 100)
@@ -100,6 +101,12 @@ if (!db) {
     if (s?.meaning_es === m.despues) cuenta.yaEstaban++
     else if (s?.status !== 'unreviewed' || s.meaning_es !== m.antes) problemas.push(`${m.id} ${m.hanzi}: ${s?.status}, «${s?.meaning_es}»`)
     else { cambios.push([`senses?id=eq.${s.id}&status=eq.unreviewed`, { meaning_es: m.despues }]); cuenta.significados++ }
+  }
+  for (const m of ingles) {
+    const s = sentidos.get(m.orden)
+    if (s?.meaning_en === m.despues) cuenta.yaEstaban++
+    else if (s?.status !== 'unreviewed' || s.meaning_en !== m.antes) problemas.push(`${m.id} ${m.hanzi}: ${s?.status}, «${s?.meaning_en}»`)
+    else { cambios.push([`senses?id=eq.${s.id}&status=eq.unreviewed`, { meaning_en: m.despues }]); cuenta.ingles++ }
   }
   for (const m of matices) {
     const s = sentidos.get(m.orden)

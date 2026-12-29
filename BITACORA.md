@@ -4500,3 +4500,21 @@ por palabra y no por posición. No cambia la app. Pasan `a11y.spec.ts` (16, los 
 
 - Merge `7db22bf`, en la revisión que ordenó Ever. Solo cambia una prueba; choques en los dos documentos.
 - **Probado:** GitHub en verde, `next build`, `tsc`, `eslint`, 592 unitarias y visuales: 29 pasan y 7 saltadas, otra vez sin fallos.
+
+## 2026-12-29 — Significados en inglés de HSK 1 (rama `ingles-hsk1`)
+
+**Origen.** `senses.meaning_en` venía del diccionario sin curar: 男 decía «Baron, lowest of five orders of nobility», 听
+«a can (loanword from "tin")», 猫 «modem», y siete palabras (没事, 哪个, 那个, 你好, 谁, 一下, 这个) no tenían nada.
+
+**Qué cambió.** 202 significados, con GO de Ever y el criterio del español: primero el uso principal. Tabla en
+`contenido/borradores/correcciones-ingles-hsk1.md`. `scripts/corregir-hsk2-3.mjs` acepta `ingles` (solo con `--db`).
+
+**Dónde se ve.** En la lista de Aprende con la app en inglés, en el buscador de esa lista (en cualquier idioma), en el
+reverso de la tarjeta de clase y en la biblioteca docente. La ficha y los ejercicios muestran siempre el español.
+
+**Pruebas.** `tsc`, `eslint`, 591 unitarias, validadores. Respaldo `backups/supabase-dev-2026-12-29T1448.json`, carga en
+`hanzi-dev` y repetición con 0 cambios. `tests/scripts/ingles-hsk1.mjs`: las 202 en la lista, sin desborde a 360 y 390,
+claro y oscuro, antes y después. Simulado en producción: 202 cambios, sin descuadres; **no cargado**. Para el «antes» se
+revirtió y se volvió a cargar el lote en `hanzi-dev`. La lista guarda el catálogo diez minutos en memoria.
+Sin probar: `next build` y visuales (no cambia código de la app), tarjeta de clase, biblioteca docente, celular real.
+Capturas: `bitacora-capturas/2026-12-29/ingles-hsk1-lista-390{,-oscuro}-{antes,despues}.png`.
