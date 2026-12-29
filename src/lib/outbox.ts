@@ -2,6 +2,7 @@ import { sendJob, type KnownInput } from "@/actions/outbox";
 import type { markStudied, PracticeEventInput } from "@/actions/student";
 import { createOutbox, drain, type Job, type JobStore } from "./outbox-core";
 import { noteHomeChange } from "./home-freshness";
+import { noteOutdated } from "./new-version";
 import { currentAccount } from "./outbox-account";
 import type { AnswerInput } from "./answer-memory";
 
@@ -44,7 +45,11 @@ function memoryStore(): JobStore {
 }
 
 // La server action devuelve false si rechazó el envío y lanza si no hubo red.
-const send = ({ id, kind, payload, createdAt, owner }: Job) => sendJob({ id, kind, payload, createdAt, owner });
+const send = ({ id, kind, payload, createdAt, owner }: Job) =>
+  sendJob({ id, kind, payload, createdAt, owner }).catch((e) => {
+    noteOutdated(e);
+    throw e;
+  });
 
 let box: ReturnType<typeof createOutbox> | null = null;
 function outbox() {

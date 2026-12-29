@@ -5219,3 +5219,29 @@ Capturas: `bitacora-capturas/2026-12-29/maestra-jia-390-*` y `maestra-zhang-390-
 - Con GO de Ever, respaldo previo `backups/supabase-2026-12-29T2146.json`.
 - `correcciones-clase.json`: 23 clases de palabra y el significado de 练习. `frases-maestras.json`: 34 frases con estrella.
 - **Comprobado contra el respaldo:** cambiaron solo 24 significados y 34 frases, los previstos. Sin ver las fichas en producción con sesión.
+
+## 2026-12-29 — La clase no arrancaba y su portada no era de Renshi (rama `portada-clase`)
+
+**Origen.** Ever, en su primer intento de clase real: «No pude empezar la clase. Revisa tu conexión», y «¿qué rayos es esto?» por
+la portada: una lista de datos con «Empezar la clase» perdido al fondo de la ventana.
+
+**Causa del fallo.** Abrió la página a las 16:47 y a las 16:48 se publicó otra versión. Los registros de Vercel dicen «Failed to find
+Server Action»: el servidor nuevo no reconoce lo que pide una página vieja. El mensaje culpaba a la conexión. Ese día hubo 38
+publicaciones, así que podía pasarle a cualquiera con Renshi abierto.
+
+**Qué cambió.**
+- **Versión nueva** (`src/lib/new-version.ts`): la página se recarga sola, solo al empezar y entre bloques, nunca a mitad de una
+  pregunta. Al empezar, la clase arranca con ese mismo toque; entre bloques, sigue en el que tocaba y guarda el anterior. Lo
+  respondido espera en la cola del celular. Si recargó hace menos de 30 s, no insiste y muestra el mensaje.
+- **Portada** (Acompañamiento: invita a empezar, no pide responder): `/estudiante/clase` sin clase empezada lleva a Inicio, cuya
+  tarjeta Ever ya aprobó. La portada suelta queda solo en `/lab/clase`. «Hacer otra clase» también va a Inicio. Sin
+  decisiones visuales nuevas.
+
+**Oportunidad vista:** en la tarjeta de Inicio los minutos dejan un hueco a la derecha del título. No se tocó.
+
+**Probado** con dos compilaciones de verdad, `version-nueva.mjs` (nuevo): al empezar y a mitad de «Repasar», 5 tarjetas de 5. Además
+`ensayo-clase` en Chromium y WebKit, `clase-en-inicio`, `clase-de-hoy`, `ya-las-sabes`, `clase-sin-senal`, `volver-a-oir`,
+`volver-con-atraso`, `lo-de-ayer`, `dos-cuentas`, `tsc`, `eslint` y 621 unitarias.
+**Límites:** las otras pantallas con acciones propias («Tu frase», «Preguntar», Practicar suelto) aún pueden pedir recargar a mano;
+sus respuestas en cola no se pierden. **Sin probar:** celular real y producción.
+Capturas: `bitacora-capturas/2026-12-29/portada-clase-antes-716-oscuro.png` y `portada-clase-despues-{716,1280,390}-oscuro.png`, `portada-clase-despues-390-claro.png`.
