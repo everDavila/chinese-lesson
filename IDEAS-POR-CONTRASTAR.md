@@ -50,7 +50,7 @@ Emparejar, Tonos y Escuchar. Lo que cubren y lo que falta:
 - **Hanzi parecidos**: sigue sin existir y sin fuente de datos (ver abajo).
 - **Repaso espaciado:** Pinyin, Elegir, Escuchar, Completar y Emparejar son
   reconocimiento: acertar a la primera **no** sube el intervalo (solo marca la
-  palabra como vista y suma tiempo); fallar la deja frágil. Ya está decidido así
+  palabra como vista y suma tiempo); fallar la deja frágil (de oído, solo si apenas empieza). Ya está decidido así
   en el código; si «escribir el pinyin» debería contar como producción, como la
   tarjeta, sigue por decidir.
 - **Dónde viven:** en las cinco dimensiones de la pantalla (PR #30): Pinyin y

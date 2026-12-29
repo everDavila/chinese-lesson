@@ -16,7 +16,8 @@ import { stepPosition, type MixedStep } from "./mixed-step";
 //
 // Registro (solo con sesión, a la primera y con sentido real, no los ids `n…` de
 // ejemplo): acertar marca la palabra como vista, la deja para mañana y suma tiempo, sin subir
-// el intervalo (es reconocimiento con apoyo); fallar la deja frágil. Con `record: "time"` (Tonos:
+// el intervalo (es reconocimiento con apoyo); fallar la deja frágil, salvo de oído si la tarjeta de lectura ya
+// se ganó sus días (afterEarMiss, src/lib/srs.ts). Con `record: "time"` (Tonos:
 // el tono no es reconocer la palabra) solo suma tiempo a la sesión, en cada respuesta.
 // Reforzar no guarda nada de las palabras: cuenta la primera respuesta.
 //
@@ -97,6 +98,7 @@ export function usePracticeSession<Q, C extends { id: string }>({
     }
     noteHomeChange(recordPracticeEvent({
       skill: "recognize",
+      byEar: exercise === "escuchar" || exercise === "frases",
       sessionId: sessionId.current,
       senseId: current.id,
       outcome: "wrong",

@@ -4035,3 +4035,26 @@ Capturas: `completar-antes-*`, `completar-despues-*` (390 y 1280, claro y oscuro
 - **Probado:** GitHub en verde, `next build`, `tsc`, `eslint`, 576 unitarias, `validate:content`, `completar-cuaderno.mjs` (154 respuestas), `escuchar-parecidas.mjs`, y contra `hanzi-dev` `completar-con-sesion`, `escuchar-con-sesion` en HSK 2, `clase-de-hoy` y `mis-errores`. Visuales, 29 pasan y 7 saltadas. Xiaomo, 80 de 82: las dos conocidas de la analítica de Vercel en el build local.
 - **Visto, sin corregir:** a 360 × 640 px y con la frase más larga del banco, el panel de abajo tapa parte de la segunda fila de opciones al responder; se ve al deslizar.
 - **Sin probar:** celular real, lector de pantalla y producción con sesión. La lista de palabras equivalentes no la revisó la profesora.
+
+## 2026-12-28 — Fallar de oído ya no reinicia la lectura (rama `oido-aparte`)
+
+**Por qué.** Fallar una palabra en «Escuchar» o «Frases» también ponía a cero su tarjeta de lectura. Era un detalle mientras ahí
+salían casi solo palabras del día; desde `oido-por-dia` la clase trae palabras viejas para oírlas, y las que ya se leían bien
+volvían al repaso desde cero. La simulación de aquella rama no lo contaba.
+
+**Qué cambió.** Si la tarjeta ya se ganó algún día, un fallo de oído no la toca: solo reinicia la cuenta del oído. Si la palabra
+apenas empieza o nunca se vio, vuelve en minutos, como antes. Vale en la clase y en Practicar. El fallo se guarda igual
+(`student_events`, `student_answers`), así que «Lo que te cuesta» no cambia. Los demás ejercicios siguen igual. Ninguna pantalla
+cambia. Sin migración, variables ni dependencias. Lo ya reiniciado antes de este cambio no se repara.
+
+**Medido** con `scripts/simular-clases.mjs`, que ahora cuenta este efecto (`FALLO_REINICIA=1` da el comportamiento anterior).
+Palabras vistas en 90 días, con 85 % de acierto y a diario: 15 min, de 166 a 195; 30 min, de 315 a 364; 60 min, de 343 a 449.
+Costo: con menos palabras que vuelven a cero hay más por oír, y las oídas en tres días distintos bajan (30 min: del 62 al 49 %).
+Es un modelo, no una predicción.
+
+**Probado** contra un build con `hanzi-dev`: `volver-a-oir.mjs` (ahora responde el bloque y mira las tarjetas), `escuchar-con-sesion`
+y `clase-en-inicio`. `tsc`, `eslint` y 578 unitarias (2 nuevas).
+
+**Sin probar:** celular real, Safari y producción con sesión. «Frases» usa el mismo código, pero no tiene recorrido propio de esto.
+
+Capturas: no aplica, ninguna pantalla cambia.
