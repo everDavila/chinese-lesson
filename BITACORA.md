@@ -4524,3 +4524,18 @@ Capturas: `bitacora-capturas/2026-12-29/ingles-hsk1-lista-390{,-oscuro}-{antes,d
 - Merge `331da70`, en la revisión que ordenó Ever. Choques solo en los dos documentos; sin migración, variables ni dependencias. No cambia código de la app: un guion, el lote en borradores y una prueba.
 - **Probado:** GitHub en verde, `next build`, `tsc`, `eslint`, 592 unitarias, `validate:content`, visuales (29 pasan, 7 saltadas) y `ingles-hsk1.mjs` contra `hanzi-dev`.
 - Los 202 significados no están en la base de producción: simulados sin descuadres, esperan GO de Ever.
+
+## 2026-12-29 — HSK 2 y 3: significados que ninguna frase enseña (rama `significados-sin-frase`)
+
+**Origen.** Se compararon con sus frases las 475 palabras de HSK 2 y 3 que anuncian más de un sentido.
+
+**Qué cambió, con GO de Ever** (tabla en `contenido/borradores/correcciones-hsk2-3-b.md`): 100 significados sin sentidos de
+diccionario (头 «jefe», 肉 «blando», 下面 «hervir fideos») y 12 traducciones que no decían lo que dice el chino o sonaban raras
+(13 filas). No cambia el chino ni el audio. Los 15 usos frecuentes sin frase van aparte, a la profesora.
+
+**Pruebas.** `tsc`, `eslint`, 592 unitarias, validadores. Respaldo `backups/supabase-dev-2026-12-29T1523.json`, carga en
+`hanzi-dev` y repetición con 0 cambios. `tests/scripts/significados-hsk2-3.mjs`: cinco fichas a 390 px y «Elegir» a 360 y 390,
+claro y oscuro, antes y después. Simulado en producción: 100 y 13, sin descuadres; **no cargado**.
+Sin probar: `next build` y visuales (no cambia código de la app ni la lección de muestra), el resto de fichas una por una,
+celular real. Nadie que sepa bien chino lo ha revisado.
+Capturas: `bitacora-capturas/2026-12-29/significados-hsk2-3-{xiamian,elegir}-390{,-oscuro}-{antes,despues}.png`.

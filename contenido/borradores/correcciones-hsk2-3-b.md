@@ -1,6 +1,6 @@
 # HSK 2 y 3: significados que sobran y usos que faltan
 
-Propuesta del 2026-12-29. Nada aplicado: espera el GO de Ever.
+Propuesta del 2026-12-29. A y B: GO de Ever el 2026-12-29. C: frases en borrador, para la profesora.
 
 ## A. 100 significados que se quedan con lo que se aprende
 

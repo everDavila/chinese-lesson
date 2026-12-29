@@ -1,5 +1,5 @@
 {
-  "nota": "HSK 2 y 3 (2026-12-29): fuera los sentidos que ninguna frase enseña y que no son de este nivel, y traducciones que no decían lo que dice el chino. No cambia el chino ni el audio. Pendiente del GO de Ever. scripts/corregir-hsk2-3.mjs --archivo correcciones-hsk2-3-b.json.",
+  "nota": "HSK 2 y 3 (2026-12-29): fuera los sentidos que ninguna frase enseña y que no son de este nivel, y traducciones que no decían lo que dice el chino. No cambia el chino ni el audio. GO de Ever el 2026-12-29. scripts/corregir-hsk2-3.mjs --archivo correcciones-hsk2-3-b.json.",
   "categorias": [],
   "significados": [
     {

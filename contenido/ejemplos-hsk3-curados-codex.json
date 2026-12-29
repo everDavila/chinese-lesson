@@ -208,7 +208,7 @@
         {
           "zh": "把门开开！",
           "pinyin": "Bǎ mén kāikai!",
-          "es": "Abre la puerta un poco.",
+          "es": "¡Abre la puerta!",
           "en": "Open the door a bit!",
           "origin": "open_data",
           "source": "tatoeba",
@@ -4072,7 +4072,7 @@
         {
           "zh": "这家公司发展得很好。",
           "pinyin": "Zhè jiā gōngsī fāzhǎn de hěn hǎo.",
-          "es": "A esta empresa le fue muy bien.",
+          "es": "Esta empresa está creciendo muy bien.",
           "en": "This company has developed very well.",
           "origin": "ai",
           "source": "codex-editorial"
@@ -5884,7 +5884,7 @@
         {
           "zh": "我本来想走的，但后来忘了。",
           "pinyin": "Wǒ běnlái xiǎng zǒu de, dàn hòulái wàng le.",
-          "es": "Tenía intención de ir, pero se me olvidó.",
+          "es": "Pensaba irme, pero después se me olvidó.",
           "en": "I intended to go, but forgot to.",
           "origin": "open_data",
           "source": "gushi",
@@ -6518,7 +6518,7 @@
         {
           "zh": "我有个到国外旅游的机会。",
           "pinyin": "Wǒ yǒu gè dào guówài lǚyóu de jīhuì.",
-          "es": "Tuve la oportunidad de viajar al extranjero.",
+          "es": "Tengo la oportunidad de viajar al extranjero.",
           "en": "I had a chance to travel abroad.",
           "origin": "open_data",
           "source": "tatoeba",
@@ -8001,7 +8001,7 @@
         {
           "zh": "你不渴吗？",
           "pinyin": "Nǐ bù kě ma?",
-          "es": "¿No tienen sed?",
+          "es": "¿No tienes sed?",
           "en": "Aren't you thirsty?",
           "origin": "open_data",
           "source": "tatoeba",
@@ -8424,7 +8424,7 @@
         {
           "zh": "这是只老狗。",
           "pinyin": "Zhè shì zhī lǎo gǒu.",
-          "es": "Es perro viejo.",
+          "es": "Este es un perro viejo.",
           "en": "He's an old timer.",
           "origin": "open_data",
           "source": "tatoeba",
@@ -10838,7 +10838,7 @@
         {
           "zh": "房子里面的人我一个也不认得。",
           "pinyin": "Fángzi lǐmiàn de rén wǒ yígè yě bú rènde.",
-          "es": "No reconocí a nadie en la habitación.",
+          "es": "No reconozco a nadie de los que están en la casa.",
           "en": "I didn't recognize anyone in the room.",
           "origin": "open_data",
           "source": "gushi",
@@ -13067,7 +13067,7 @@
         {
           "zh": "我们在找一个漂亮的屋子住。",
           "pinyin": "Wǒmen zài zhǎo yígè piàoliàng de wūzi zhù.",
-          "es": "Buscamos una casa agradable para vivir.",
+          "es": "Buscamos un cuarto bonito para vivir.",
           "en": "We're looking for a nice house to live in.",
           "origin": "open_data",
           "source": "gushi",
@@ -16601,7 +16601,7 @@
         {
           "zh": "路中间有一辆卡车。",
           "pinyin": "Lù zhōngjiān yǒu yíliàng kǎchē.",
-          "es": "Un camión estaba parado en medio de la carretera.",
+          "es": "Hay un camión en medio de la calle.",
           "en": "A truck was standing in the middle of the road.",
           "origin": "open_data",
           "source": "gushi",
