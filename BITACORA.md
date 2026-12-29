@@ -4367,3 +4367,10 @@ Capturas: `bitacora-capturas/2026-12-29/conversa-2b-latinas-390.png`, `conversa-
 `conversa-9-xiaomo-ejemplo-390.png` y `conversa-9-xiaomo-ejemplo-390-oscuro.png` (revisadas).
 Sin probar: celular real y Safari. La escalera depende de que la IA marque «no entendió»: en la prueba, su segundo
 «no entendí» repitió la pregunta en vez de reformularla.
+
+## 2026-12-29 — Integración de las metas y la ayuda de Xiaomo de `conversa` a `master`
+
+- Merge `684d607`, en la revisión que ordenó Ever. Sin choques, migración, variables ni dependencias.
+- **Probado:** GitHub en verde, `next build`, `tsc`, `eslint`, 591 unitarias, `validate:content`, visuales (29 pasan, 7 saltadas) y Xiaomo, 80 de 82: las dos conocidas de la analítica de Vercel en el build local. `--lab-banner-h` solo lo usa «Conversa».
+- **Sin repetir:** `tests/scripts/conversa.mjs`, que gasta en DeepSeek y Azure; lo corrió su sesión contra `hanzi-dev`.
+- **Por mirar en un celular real:** con el teclado abierto, la cabecera con la lista de metas y la barra de escribir pueden dejar poco sitio para la conversación (a 390 px ocupan unos 280 y 170 px).
