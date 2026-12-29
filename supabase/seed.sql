@@ -156,7 +156,7 @@ with w as (
 )
 , s0 as (
   insert into senses (word_id, position, pinyin, category, meaning_es, meaning_en, nuance_es, nuance_en, origin)
-  select id, 1, 'zhīdào', 'verb', 'saber (un dato); estar enterado', 'to know (a fact); to be aware of', 'En esta lección, el "saber" del español se reparte en tres: 知道 (saber un dato), 会 (saber hacer algo) y 认识 (conocer a alguien). Hay otros, como 懂 (entender).', 'In this lesson, Spanish "saber" splits into three: 知道 (to know a fact), 会 (to know how to do something) and 认识 (to know someone). There are others, like 懂 (to understand).', 'ai' from w
+  select id, 1, 'zhīdào', 'verb', 'saber (un dato); estar enterado', 'to know (a fact); to be aware of', 'Es saber un dato. Saber hacer algo es 会; conocer a alguien, 认识; entender, 懂.', 'To know a fact. Knowing how to do something is 会; knowing someone, 认识; understanding, 懂.', 'ai' from w
   returning id
 ), t0 as (
   insert into sentences (sense_id, position, zh, pinyin, translation_es, translation_en, origin)
@@ -177,7 +177,7 @@ with w as (
 )
 , s0 as (
   insert into senses (word_id, position, pinyin, category, meaning_es, meaning_en, nuance_es, nuance_en, origin)
-  select id, 1, 'liǎojiě', 'verb', 'conocer a fondo; entender bien; informarse', 'to understand well; to know in depth; to find out', 'Cierra el trío: 认识 (conocer a alguien), 知道 (saber un dato), 了解 (conocer a fondo). Puedes conocer a alguien (认识) sin conocerlo a fondo (了解).', 'Completes the trio: 认识 (to know someone), 知道 (to know a fact), 了解 (to know in depth). You can know someone (认识) without really knowing them (了解).', 'ai' from w
+  select id, 1, 'liǎojiě', 'verb', 'conocer a fondo; entender bien; informarse', 'to understand well; to know in depth; to find out', 'Es conocer a fondo. Puedes conocer a alguien (认识) sin conocerlo a fondo (了解). Saber un dato es 知道.', 'To know in depth. You can know someone (认识) without really knowing them (了解). Knowing a fact is 知道.', 'ai' from w
   returning id
 ), t0 as (
   insert into sentences (sense_id, position, zh, pinyin, translation_es, translation_en, origin)
