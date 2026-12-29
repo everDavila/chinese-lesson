@@ -1,14 +1,15 @@
 "use client";
 
-import { useEffect, useState, useTransition } from "react";
+import { useEffect, useRef, useState, useTransition } from "react";
 import { ArrowRight, Check } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { setStartLevel, startClass } from "@/actions/class-today";
 import { Button, buttonVariants } from "@/components/ui/button";
 import { Link, useRouter } from "@/i18n/navigation";
 import type { HomeClass, HomePlan } from "@/lib/class-data";
-import { blockMinutes, type ClassMinutes, type StartLevel } from "@/lib/class-plan";
+import { blockMinutes, isClassMinutes, type ClassMinutes, type StartLevel } from "@/lib/class-plan";
 import { noteHomeChange } from "@/lib/home-freshness";
+import { AGAIN_NOTE, leaveNote, noteOutdated, reloadIfOutdated, START_NOTE, takeNote } from "@/lib/new-version";
 import { cn } from "@/lib/utils";
 
 // La tarjeta principal de Inicio: «Tu clase de hoy» por empezar, a medias o terminada, y la pregunta del nivel
@@ -36,6 +37,8 @@ export function TodayClass({ today, dueCards, dueWrite, isNew }: Props) {
   const [changing, setChanging] = useState(false);
   // Next guarda Inicio al salir y lo vuelve a mostrar con su estado: al volver de la prueba toca ver la clase.
   useEffect(() => () => setChanging(false), []);
+  // «Hacer otra clase» desde el cierre: se llega aquí con la siguiente ya a la vista.
+  useEffect(() => queueMicrotask(() => takeNote(AGAIN_NOTE) && setAgain(true)), []);
   if (today.state === "start" && changing) return <PickLevel current={today.startLevel} isNew={false} onDone={() => setChanging(false)} />;
   return (
     <>
@@ -60,13 +63,14 @@ function PickLevel({ current, isNew, onDone }: { current?: StartLevel; isNew: bo
   const pick = async (level: StartLevel) => {
     setPicked(level);
     setFailed(false);
-    const ok = await setStartLevel(level).catch(() => false);
+    const ok = await setStartLevel(level).catch((e) => (noteOutdated(e), false));
     if (ok) {
       return startTransition(() => {
         router.refresh();
         onDone?.();
       });
     }
+    if (reloadIfOutdated()) return;
     setPicked(null);
     setFailed(true);
   };
@@ -106,6 +110,32 @@ function Start({ today, onChangeLevel }: { today: Extract<HomeClass, { state: "s
   const [failed, setFailed] = useState(false);
   // Next guarda Inicio al salir y lo vuelve a mostrar con su estado: el botón no puede quedarse «Preparando».
   useEffect(() => () => setStarting(false), []);
+  const start = async (length = minutes) => {
+    setStarting(true);
+    setFailed(false);
+    const cls = await startClass(length).catch((e) => (noteOutdated(e), null));
+    if (!cls) {
+      // Salió una versión nueva con Inicio abierto: se recarga y la clase empieza sola.
+      if (reloadIfOutdated(() => leaveNote(START_NOTE, length))) return;
+      setStarting(false);
+      setFailed(true);
+      return;
+    }
+    noteHomeChange();
+    router.push("/estudiante/clase");
+  };
+  const pending = useRef(start);
+  useEffect(() => {
+    pending.current = start;
+  });
+  useEffect(() => {
+    queueMicrotask(() => {
+      const length = takeNote(START_NOTE);
+      if (!isClassMinutes(length)) return;
+      setMinutes(length);
+      void pending.current(length);
+    });
+  }, []);
   const plan = today.plans.find((p) => p.minutes === minutes) ?? today.plans[0];
   if (!plan?.blocks.length) {
     return (
@@ -116,18 +146,6 @@ function Start({ today, onChangeLevel }: { today: Extract<HomeClass, { state: "s
       </>
     );
   }
-  const start = async () => {
-    setStarting(true);
-    setFailed(false);
-    const cls = await startClass(minutes).catch(() => null);
-    if (!cls) {
-      setStarting(false);
-      setFailed(true);
-      return;
-    }
-    noteHomeChange();
-    router.push("/estudiante/clase");
-  };
   const shown = plan.words.slice(0, 5);
   return (
     <>

@@ -25,6 +25,7 @@ import { limaDay } from "@/lib/answer-memory";
 import type { ClassClosing, ClassSettings, ClosingWord, LoadedBlock, StoredClass } from "@/lib/class-data";
 import { BLOCK_TITLE, blockMinutes, isUnsettled, planMinutes, type ClassBlock, type ClassMinutes, type ClassPlan, type StartLevel } from "@/lib/class-plan";
 import { noteHomeChange } from "@/lib/home-freshness";
+import { AGAIN_NOTE, CLASS_NOTE, leaveNote, noteOutdated, reloadIfOutdated, takeNote } from "@/lib/new-version";
 import { drainOutbox } from "@/lib/outbox";
 import { displayMeaning } from "@/lib/pairing";
 import { cn } from "@/lib/utils";
@@ -38,6 +39,15 @@ import { ClassGrammar } from "./grammar-levels-lab";
 // «Salir» vuelve a Inicio. Con `lab` (/lab/clase) trae su propia portada y la gramática en borrador.
 
 type View = "home" | "intro" | "block" | "closing";
+
+type Unsaved = { from: number; ms: number; done: boolean };
+/** Lo que se deja anotado al recargar por una versión nueva. */
+type ClassNote = { id: string; block: number; unsaved: Unsaved[] };
+/** Una acción que falla: se anota si fue por eso y se sigue con `otherwise`. */
+const orElse = <T,>(otherwise: T) => (e: unknown): T => {
+  noteOutdated(e);
+  return otherwise;
+};
 
 const FOCUS = "focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-ring/50";
 
@@ -57,7 +67,7 @@ export function ClassToday({ lab = false, settings, open, plans, closing: earlie
   // Lo ya cargado por adelantado, por bloque.
   const ready = useRef(new Map<number, Promise<LoadedBlock | null>>());
   // Tiempo y bloques terminados que aún no llegan a la base: se mandan en orden y se reintentan en el siguiente.
-  const unsaved = useRef<{ from: number; ms: number; done: boolean }[]>([]);
+  const unsaved = useRef<Unsaved[]>([]);
   const saving = useRef<Promise<boolean>>(Promise.resolve(true));
   const counted = useRef(0);
   // La última pantalla pedida: una respuesta que llega tarde no pisa a la de ahora.
@@ -71,7 +81,7 @@ export function ClassToday({ lab = false, settings, open, plans, closing: earlie
     (saving.current = saving.current.then(async () => {
       while (unsaved.current.length) {
         const { from, ms, done } = unsaved.current[0];
-        if (!(await saveBlock(id, from, ms, done).catch(() => false))) return false;
+        if (!(await saveBlock(id, from, ms, done).catch(orElse(false)))) return false;
         unsaved.current.shift();
       }
       return true;
@@ -103,11 +113,14 @@ export function ClassToday({ lab = false, settings, open, plans, closing: earlie
   const fetchBlock = (id: string, i: number) => {
     const known = ready.current.get(i);
     if (known) return known;
-    const asked = openBlock(id, i).catch(() => null);
+    const asked = openBlock(id, i).catch(orElse(null));
     ready.current.set(i, asked);
     void asked.then((r) => { if (!r) ready.current.delete(i); });
     return asked;
   };
+
+  /** Entre bloques no hay nada a medias: si salió una versión nueva, se recarga y se sigue en el bloque `i`. */
+  const renew = (cls: StoredClass, i: number) => reloadIfOutdated(() => leaveNote(CLASS_NOTE, { id: cls.id, block: i, unsaved: unsaved.current } satisfies ClassNote));
 
   const prepare = async (cls: StoredClass, i: number) => {
     wanted.current = i;
@@ -117,10 +130,11 @@ export function ClassToday({ lab = false, settings, open, plans, closing: earlie
     setView("intro");
     // «Lo que falló» sale de las respuestas de hoy: primero tienen que haber llegado todas.
     // «Repasar» también las espera, sin exigirlas, para no preguntar otra vez lo que aún iba en camino.
+    if (renew(cls, i)) return;
     const { kind } = cls.plan.blocks[i];
     const complete = (kind !== "fallos" && kind !== "repaso") || (await drainOutbox()) || kind === "repaso";
     const got = complete ? await fetchBlock(cls.id, i) : null;
-    if (wanted.current !== i) return;
+    if (wanted.current !== i || (!got && renew(cls, i))) return;
     setMaterial(got);
     setFailed(!got);
   };
@@ -131,7 +145,8 @@ export function ClassToday({ lab = false, settings, open, plans, closing: earlie
     setFailed(false);
     setView("closing");
     const sent = await drainOutbox();
-    const summary = (await noteHomeChange(save(cls.id))) && sent ? await closeClass(cls.id).catch(() => null) : null;
+    const summary = (await noteHomeChange(save(cls.id))) && sent ? await closeClass(cls.id).catch(orElse(null)) : null;
+    if (!summary && renew(cls, cls.plan.blocks.length)) return;
     setClosing(summary);
     setFailed(!summary);
   };
@@ -152,7 +167,15 @@ export function ClassToday({ lab = false, settings, open, plans, closing: earlie
         setClosing(null);
       }
       setStored(cls);
-      void prepare(cls, same ? Math.max(block, open.block) : open.block);
+      // Viene de recargar por una versión nueva: sigue donde iba y guarda lo que faltaba.
+      const note = takeNote(CLASS_NOTE) as ClassNote | null;
+      const mine = note?.id === cls.id ? note : null;
+      if (mine) {
+        unsaved.current = mine.unsaved;
+        void save(cls.id);
+      }
+      const at = Math.max(same ? block : 0, open.block, mine?.block ?? 0);
+      void (at >= cls.plan.blocks.length ? close(cls) : prepare(cls, at));
     };
   });
   useEffect(() => {
@@ -179,8 +202,12 @@ export function ClassToday({ lab = false, settings, open, plans, closing: earlie
   /** Termina «¿Ya las sabes?»: el servidor pone las palabras nuevas y la clase sigue con ellas. */
   const settle = async (answers: CheckAnswer[]) => {
     if (!stored) return false;
-    const cls = await settleCheck(stored.id, answers).catch(() => null);
-    if (!cls) return false;
+    const cls = await settleCheck(stored.id, answers).catch(orElse(null));
+    if (!cls) {
+      // Lo respondido está guardado en el dispositivo (check-game.tsx): al volver, sigue ahí.
+      renew(stored, block);
+      return false;
+    }
     ready.current.clear();
     setStored(cls);
     finish(cls);
@@ -212,7 +239,16 @@ export function ClassToday({ lab = false, settings, open, plans, closing: earlie
   }
 
   if (view === "closing") {
-    if (closing) return <Closing closing={closing} onAgain={() => { setStored(null); setView("home"); refresh(); }} />;
+    if (closing) return <Closing closing={closing} onAgain={() => {
+      if (!lab) {
+        // La portada es la tarjeta de Inicio: se llega con la clase siguiente a la vista.
+        leaveNote(AGAIN_NOTE, true);
+        return router.push("/");
+      }
+      setStored(null);
+      setView("home");
+      refresh();
+    }} />;
     return <Waiting failed={failed} text="Cerrando la clase…" onRetry={() => stored && void close(stored)} />;
   }
 

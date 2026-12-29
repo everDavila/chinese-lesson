@@ -62,8 +62,10 @@ try {
   await page.locator("input[type=password]").fill(password);
   await page.locator("input[type=password]").press("Enter");
   await page.waitForURL((u) => !u.pathname.endsWith("/login"));
+  await page.getByRole("button", { name: /^(HSK 1|Empezar la clase)/ }).or(page.getByRole("button", { name: /HSK 1/ })).first().waitFor();
   const landed = new URL(page.url()).pathname;
-  check("tras entrar sigue a la clase", landed.endsWith("/estudiante/clase"), landed);
+  // Sin clase empezada, la portada es la tarjeta de Inicio.
+  check("tras entrar queda en Inicio, con su clase", /^\/(es)?$/.test(landed), landed);
   // De nuevo desde cero: Next conserva oculta la pantalla de entrar, y su <main> estorba a este recorrido.
   await page.goto(`${base}/estudiante/clase`);
   const level = page.getByRole("button", { name: /^HSK 1/ });
@@ -76,6 +78,9 @@ try {
   await look("portada");
   console.log((await page.locator("main").innerText()).split("\n").filter(Boolean).map((l) => `     | ${l}`).join("\n"));
   await btn("Empezar la clase").click();
+  await page.waitForURL(/\/estudiante\/clase$/);
+  // Otra vez desde cero, para que Inicio no quede oculto detrás.
+  await page.goto(`${base}/estudiante/clase`);
   const goName = /^(Empezar|Seguir con la clase|Terminar la clase)$/;
   await page.getByRole("button", { name: goName }).waitFor();
   const stored = async () => must(await db.from("student_classes").select("*").eq("student_id", student).single());
