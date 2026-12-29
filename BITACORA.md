@@ -4035,3 +4035,21 @@ Capturas: `completar-antes-*`, `completar-despues-*` (390 y 1280, claro y oscuro
 - **Probado:** GitHub en verde, `next build`, `tsc`, `eslint`, 576 unitarias, `validate:content`, `completar-cuaderno.mjs` (154 respuestas), `escuchar-parecidas.mjs`, y contra `hanzi-dev` `completar-con-sesion`, `escuchar-con-sesion` en HSK 2, `clase-de-hoy` y `mis-errores`. Visuales, 29 pasan y 7 saltadas. Xiaomo, 80 de 82: las dos conocidas de la analítica de Vercel en el build local.
 - **Visto, sin corregir:** a 360 × 640 px y con la frase más larga del banco, el panel de abajo tapa parte de la segunda fila de opciones al responder; se ve al deslizar.
 - **Sin probar:** celular real, lector de pantalla y producción con sesión. La lista de palabras equivalentes no la revisó la profesora.
+
+## 2026-12-28 — Propuesta para «Ordenar» (D36, sin programar)
+
+**Medido** con las tandas de HSK 1 a 3 (973 frases; 27 palabras no tienen frase que sirva):
+- Con una sola pieza fuera de sitio, hoy se marca en rojo el 61 % de la frase de media, y en el 12 % de los casos, entera.
+  Si el «cuándo» se deja al final, como en español, el 79 %. Señalando solo lo que hay que mover, el 21 %.
+- Al tocar una pieza, todas las que quedan cambian de sitio (6 de 6 en 390 y en 1280 px).
+- 26 frases llevan una coma o un signo en medio que hoy no se muestra ni al corregir.
+- 295 frases son de tres piezas. En HSK 2 y 3, 134 de las 171 palabras con frase de tres tienen otra más larga (sin contar
+  el filtro de palabras ya vistas).
+- `reports/orden/frases-etiquetadas.json` (27 dic, borrador sin revisar) tiene una nota de «por qué» por frase: 751 de las 973
+  sirven sin problema señalado, y nombran la pieza movida en el 67 % de los errores de una pieza.
+
+**Hecho:** prototipo con ocho frases reales. Recorrido completo, con y sin pinyin, en 360, 390, 430, 1036 y 1280 px, y en 320 y
+768 px antes del último ajuste, que solo toca de 1024 a 1199 px: nada tocable se mueve y nada se corta. **Sin probar:**
+celular real y lector de pantalla. **Falta:** GO de Ever.
+
+Capturas: `ordenar-antes-*`, `ordenar-antes-media-*` y `ordenar-antes-respondida-*`, `{390,1280}-{claro,oscuro}.png`.
