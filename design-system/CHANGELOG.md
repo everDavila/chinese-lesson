@@ -2,6 +2,9 @@
 
 Una entrada por cada cambio aprobado por Ever: qué cambió, su ID en decisions.md y qué catálogos se tocaron.
 
+## 2026-12-29 · «Pinyin» como renglón de cuaderno
+- Aprobada D39. learning-patterns y DIRECCION-VISUAL.md suman el caso: corregir por sílaba, con la correcta justo debajo. En la corrección el pinyin va en tinta: el color por tono chocaba con el rojo de «fallaste» (D02). Catálogos: sin cambios.
+
 ## 2026-12-29 · D37: solo el título y los tramos quedan fijos
 - Ajuste de Ever a D37: la lista de metas ya no va en la cabecera fija; se ve al empezar y sube con la conversación, para que con el teclado abierto en el celular quede conversación a la vista. Catálogos: sin cambios.
 

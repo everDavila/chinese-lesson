@@ -129,3 +129,24 @@ export function benchOrder() {
   }));
   return { lesson: { title: "Ordenar", items, componentMeanings: {} } satisfies Lesson, cards, adjusts };
 }
+
+/** `?p=pinyin-largas`: lo que estira el renglón de «Pinyin»: ü, erhua, 一 y 不, cuatro hanzi, dos lecturas y sílabas largas. */
+const BENCH_PINYIN: readonly (readonly [hanzi: string, pinyin: string, es: string, zh: string, py: string, tr: string])[] = [
+  ["眼睛", "yǎnjing", "ojo", "你的眼睛真漂亮。", "Nǐ de yǎnjing zhēn piàoliang.", "Tienes unos ojos realmente hermosos."],
+  ["女儿", "nǚ’ér", "hija", "我爱我的女儿。", "Wǒ ài wǒ de nǚ’ér.", "Quiero a mi hija."],
+  ["一点儿", "yìdiǎnr", "un poco; un poquito", "我想喝一点儿水。", "Wǒ xiǎng hē yìdiǎnr shuǐ.", "Quiero beber un poco de agua."],
+  ["出租车", "chūzūchē", "taxi", "我坐出租车去。", "Wǒ zuò chūzūchē qù.", "Iré en taxi."],
+  ["不要", "búyào", "¡no!; no debes", "不要喝冷水。", "Búyào hē lěng shuǐ.", "No bebas agua fría."],
+  ["人工智能", "réngōng zhìnéng", "inteligencia artificial (IA)", "我们讨论了人工智能在教育中的应用。", "Wǒmen tǎolùn le réngōng zhìnéng zài jiàoyù zhōng de yìngyòng.", "Hablamos de las aplicaciones de la inteligencia artificial en la educación."],
+  ["谁", "shéi/shuí", "quién", "谁在那儿？", "Shéi zài nàr?", "¿Quién está ahí?"],
+  ["双重", "shuāngchóng", "partícula de ejemplo con un significado muy largo; doble; que se da dos veces", "我们可以在二月二十八日三时左右见面吗？", "Wǒmen kěyǐ zài Èryuè èrshíbā rì sān shí zuǒyòu jiànmiàn ma?", "¿Podemos vernos el 28 de febrero alrededor de las tres?"],
+];
+
+export function benchPinyinLesson(): Lesson {
+  const items: LessonItem[] = BENCH_PINYIN.map(([hanzi, pinyin, es, zh, py, tr]) => ({
+    word: { hanzi, hsk: 2, senses: [{ pinyin, category: "ejemplo", meaning: { es, en: es }, sentences: [{ zh, pinyin: py, es: tr, en: tr }] }] },
+    senseIndex: 0,
+    characters: [],
+  }));
+  return { title: "Pinyin", items, componentMeanings: {} };
+}

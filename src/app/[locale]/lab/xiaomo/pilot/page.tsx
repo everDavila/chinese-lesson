@@ -23,13 +23,13 @@ import { seededRng } from "@/lib/pairing";
 import { buildQuestions as buildOrderQuestions } from "@/lib/order";
 import { ORDER_NOTES } from "@/lib/order-adjusts";
 import grammarData from "../../../../../../contenido/gramatica-hsk1-piloto.json";
-import { BENCH_LEXICON, BENCH_WORDS, benchLesson, benchLongLesson, benchPairsLesson, BENCH_ALIKES, benchCloze, benchListenLesson, benchOrder } from "@/lib/xiaomo-bench-sample";
+import { BENCH_LEXICON, BENCH_WORDS, benchLesson, benchLongLesson, benchPairsLesson, BENCH_ALIKES, benchCloze, benchListenLesson, benchOrder, benchPinyinLesson } from "@/lib/xiaomo-bench-sample";
 
 // Banco de pruebas del piloto v0.9: las pantallas REALES de práctica con la lección de
 // ejemplo y sin sesión (signedIn = false: no guardan nada ni llaman a la base). Sirve para
 // ver y probar la pantalla de resultados con Xiaomo sin necesitar una cuenta de alumno.
 // ?p=tarjeta | ficha | parejas | oir | tonos | cultura | vacio-alumno | vacio-docente
-//   | pinyin | ordenar | ordenar-largas | completar | completar-largas | elegir | elegir-largas | sonidos | gramatica | gramatica-ia
+//   | pinyin | pinyin-largas | ordenar | ordenar-largas | completar | completar-largas | elegir | elegir-largas | sonidos | gramatica | gramatica-ia
 // parejas20: cuatro rondas con 20 palabras fijas; con &fuente=x&n=20 el final ofrece «20 palabras más».
 // gramatica: 5 consignas HSK 1 con semilla fija (siempre las mismas), sin sesión.
 // gramatica-ia: las consignas de 想 y 很 con la revisión de la IA simulada (no llama a DeepSeek).
@@ -57,6 +57,7 @@ async function Pilot({ params, searchParams }: Pick<PageProps<"/[locale]/lab/xia
   const { p } = await searchParams;
   switch (p) {
     case "pinyin": return <PinyinGame lesson={benchLesson()} />;
+    case "pinyin-largas": return <PinyinGame lesson={benchPinyinLesson()} />;
     case "completar": return <ClozeGame lesson={benchLesson()} />;
     case "completar-largas": return <ClozeGame {...benchCloze()} />;
     case "elegir": return <ChooseGame lesson={benchLesson()} />;

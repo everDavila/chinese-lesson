@@ -79,6 +79,8 @@ oscura) y se usa por su nombre.
 - **Ordenar** (D36, 2026-12-28): tu orden se queda en el renglón y van en rojo con ✗ solo las palabras que
   hay que mover. Esas viajan a su sitio en la respuesta, que ocupa las casillas ya vacías; con movimiento
   reducido aparecen puestas. Debajo, el porqué (nota escrita antes, sin IA en vivo) o entre cuáles va.
+- **Pinyin** (D39, 2026-12-29): lo que escribiste se queda en su renglón, partido en sílabas, y va en rojo con ✗ solo la
+  que falló; debajo, la correcta en verde y el motivo. En tinta, sin color por tono.
 - **Panel de abajo:** teñido de verde (acierto) o rojo (fallo), con icono, título («¡Bien!»,
   «No era esa», «No era así») y «Siguiente» en
   `primary`. Nunca avanza solo. Sin mascota: Xiaomo queda para el cierre.
