@@ -5035,3 +5035,25 @@ Capturas: `bitacora-capturas/2026-12-29/voto-1-sin-votar-360.png`, `voto-2-guard
 - **Votación, contra `hanzi-dev`:** `voto-alumno.mjs` pasa 2 de 2. Antes falló una vez por la propia prueba: inventó un código de clase con «L», que la base no admite (`^[A-HJ-KM-NP-Z2-9]{6}$`). Falta corregir ese generador.
 - **Sin probar:** el chequeo nuevo de `recorridos.spec.ts` (la sesión de la profesora en desarrollo venció) y celular real.
 - **Tope de Vercel:** el despliegue de `lo-de-ayer` (`23c446e7`) no salió: «Deployment rate limited — retry in 24 hours». Iban 102 despliegues en 24 horas, 64 de ellos vistas previas de ramas. No es un fallo del código; producción siguió en `2928eb2c`.
+
+## 2026-12-29 — Ordenar mal una frase ya no borra lo que lees bien (rama `fallo-aparte`)
+
+**Origen.** «Sigue con la siguiente mejora del profesor particular». Fallar en «Ordenar» o «Teclear» ponía a cero la tarjeta de
+lectura de la palabra, aunque ya estuviera dominada. Reproducido en la app: 5 palabras con 16 días ganados, 5 a cero.
+
+**Qué cambió.** La regla que ya valía para el oído (`oido-aparte`) vale también para «Ordenar» y «Teclear» (`NOT_READING`, `srs.ts`):
+si la tarjeta ya se ganó algún día, no se toca; si la palabra apenas empieza, vuelve en minutos. Vale en la clase y en Practicar.
+El fallo se guarda igual, así que «Lo que te cuesta» no cambia. En la clase lo fallado puede volver en «Lo que falló», que sí
+es leerla: si ahí tampoco la reconoce, la tarjeta se reinicia. El servidor sigue aceptando `byEar`, el nombre anterior del dato, por si queda algo en la
+cola de un celular. Ninguna pantalla cambia. Lo ya reiniciado no se repara.
+
+**«Completar» sigue reiniciando**, a propósito: ahí se lee y se elige la palabra. La simulación daría mejores números quitándolo
+también, pero dejar de contar fallos siempre los mejora: eso no prueba que se aprenda más.
+
+**Medido** con la simulación (alumno que acierta el 85 %, a diario, 101 vencidas al empezar, 90 días). Tarjetas reiniciadas por
+clase con «Completar», «Ordenar» y «Teclear»: 30 min, de 2,5 a 1,8; 60 min, de 5,2 a 2,7. En 15 min no cambia: no lleva esos bloques.
+
+**Probado:** `tsc`, `eslint`, `next build`, 611 unitarias (una nueva) y, contra `hanzi-dev`, `ordenar-con-sesion` (ahora mira las
+tarjetas; con la regla anterior falla), `volver-a-oir`, `teclear-con-sesion`, `memoria-respuestas`, `clase-de-hoy`, `clase-sin-senal`,
+`dos-cuentas` y `lo-de-ayer`. **Sin probar:** producción con sesión; el recorrido de «Teclear» no mira las tarjetas (usa el mismo código).
+Capturas: no aplica, ninguna pantalla cambia.

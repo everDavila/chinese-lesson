@@ -5,6 +5,7 @@ import { recordSessionTime } from "@/actions/student";
 import type { AnswerDetail, AnswerExercise } from "@/lib/answer-memory";
 import { noteHomeChange } from "@/lib/home-freshness";
 import { enqueueAnswer, enqueueEvent, enqueueStudied } from "@/lib/outbox";
+import { NOT_READING } from "@/lib/srs";
 import { clock, usePracticeClock } from "../use-practice-clock";
 import { useClassFlow } from "./class-flow";
 import { stepPosition, type MixedStep } from "./mixed-step";
@@ -16,8 +17,8 @@ import { stepPosition, type MixedStep } from "./mixed-step";
 //
 // Registro (solo con sesión, a la primera y con sentido real, no los ids `n…` de
 // ejemplo): acertar marca la palabra como vista, la deja para mañana y suma tiempo, sin subir
-// el intervalo (es reconocimiento con apoyo); fallar la deja frágil, salvo de oído si la tarjeta de lectura ya
-// se ganó sus días (afterEarMiss, src/lib/srs.ts). Con `record: "time"` (Tonos:
+// el intervalo (es reconocimiento con apoyo); fallar la deja frágil, salvo en los que no son leerla (oír,
+// ordenar, teclear) si la tarjeta ya se ganó sus días (afterOtherMiss, src/lib/srs.ts). Con `record: "time"` (Tonos:
 // el tono no es reconocer la palabra) solo suma tiempo a la sesión, en cada respuesta.
 // Reforzar no guarda nada de las palabras: cuenta la primera respuesta.
 //
@@ -98,7 +99,7 @@ export function usePracticeSession<Q, C extends { id: string }>({
     }
     enqueueEvent({
       skill: "recognize",
-      byEar: exercise === "escuchar" || exercise === "frases",
+      notReading: exercise !== null && NOT_READING.includes(exercise),
       sessionId: sessionId.current,
       senseId: current.id,
       outcome: "wrong",
