@@ -4072,3 +4072,25 @@ Capturas: `completar-antes-*`, `completar-despues-*` (390 y 1280, claro y oscuro
 celular real y lector de pantalla. **Falta:** GO de Ever.
 
 Capturas: `ordenar-antes-*`, `ordenar-antes-media-*` y `ordenar-antes-respondida-*`, `{390,1280}-{claro,oscuro}.png`.
+
+## 2026-12-28 — «Ordenar» como renglón de cuaderno (D36, rama `ordenar-cuaderno`)
+
+GO de Ever a las cinco recomendaciones, incluidas las notas sin revisar por la profesora.
+
+- **Pantalla.** Se escribe en un renglón con cursor; cada palabra tiene su casilla fija y al usarla queda el hueco. Quitar una deja
+  el cursor ahí. «Comprobar» ocupa el sitio del panel (`PracticeActionBar notebook`): al corregir no se mueve nada.
+- **Al fallar.** En rojo solo lo que hay que mover (`checkOrder` busca el mínimo); solo eso viaja a su sitio.
+- **El porqué.** `contenido/ordenar-notas.json`: 912 notas del borrador del 27 dic, releídas una por una; fuera las que tenían un
+  problema señalado y una de corte dudoso, y cuatro con otra redacción. Sale solo si explica la palabra que falló (`orderWhy`); si no, entre cuáles va.
+- **Frase.** Desde HSK 2, si la que toca es de tres piezas, la primera de cuatro o más que no traiga más palabras sin ver. La maestra se respeta.
+- **Comas** de dentro, al corregir. Dos frases más admiten otro orden (最近她就要出国了 y 谢谢，我没事).
+- **Medido** con las tandas de HSK 1 a 3 en `hanzi-dev`, con la frase que de verdad elige Practicar (973):
+  con una pieza fuera de sitio se marca el 20 % de la frase (antes, el 60 %); frases de tres piezas en HSK 2 y 3, 52 (la regla cambia 95).
+- **Corrección a lo dicho en la propuesta:** la cobertura de las notas se midió con la primera frase de cada palabra, no con la que
+  elige Practicar. No son 751 de 973 sino **481**, y el porqué sale en el **30 %** de los errores de una pieza.
+- **Probado.** `tsc`, `eslint`, unitarias, `next build`, Xiaomo 82 de 82, `ordenar-cuaderno.mjs` (154 frases en Chromium y 154 en WebKit,
+  siete tamaños, claro y oscuro), las 973 frases reales en 360, 390, 1036 y 1280 px sin cortes ni saltos, y contra `hanzi-dev`
+  con alumnos temporales ya borrados, `ordenar-con-sesion` y `clase-de-hoy`.
+- **Sin probar:** celular real, lector de pantalla y producción con sesión.
+
+Capturas: `ordenar-despues-*`, `ordenar-despues-media-*` y `ordenar-despues-respondida-*`, `{390,1280}-{claro,oscuro}.png`, y `ordenar-sesion-390-{claro,oscuro}.png`.

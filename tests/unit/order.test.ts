@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { buildQuestions, checkOrder, isCorrect, scramble, segment } from "../../src/lib/order.ts";
+import { buildQuestions, checkOrder, isCorrect, orderWhy, scramble, segment, writeOrder } from "../../src/lib/order.ts";
 import { seededRng } from "../../src/lib/pairing.ts";
 
 const lex = new Set(["我们", "喜欢", "学生", "电影", "电影院", "每个"]);
@@ -55,31 +55,77 @@ test("al barajar nunca queda en el orden correcto, y el orden correcto se recono
 const T = (...zh: string[]) => zh.map((z, id) => ({ id, zh: z, pinyin: "" }));
 const ans = T("我", "白天", "上班");
 
+/** Las mismas piezas de `answer`, en otro orden. */
+const put = (answer: { id: number; zh: string; pinyin: string }[], ...zh: string[]) => zh.map((z) => answer.find((t) => t.zh === z)!);
+const movedOf = (r: ReturnType<typeof checkOrder>) => r.answer.filter((t) => r.moved.has(t.id)).map((t) => t.zh);
+
 test("checkOrder: el orden correcto no tiene diagnóstico", () => {
-  const r = checkOrder(T("我", "白天", "上班"), ans);
-  assert.deepEqual(r.fits, [true, true, true]);
+  const r = checkOrder(put(ans, "我", "白天", "上班"), ans);
+  assert.equal(r.moved.size, 0);
   assert.equal(r.diagnosis, null);
 });
 
-test("checkOrder: dos piezas cambiadas entre sí se dicen como intercambio", () => {
-  const r = checkOrder(T("我", "上班", "白天"), ans);
-  assert.deepEqual(r.fits, [true, false, false]);
-  assert.deepEqual(r.diagnosis, { kind: "swap", a: "上班", b: "白天" });
+test("checkOrder: señala solo lo que hay que mover, no lo que quedó corrido", () => {
+  const five = T("今天", "我", "有", "三", "课");
+  const r = checkOrder(put(five, "我", "有", "三", "课", "今天"), five);
+  assert.deepEqual(movedOf(r), ["今天"]);
+  assert.deepEqual(r.diagnosis, { kind: "moved", tile: "今天", after: null, before: "我" });
+});
+
+test("checkOrder: varias piezas que van juntas se dicen como una", () => {
+  const five = T("他们", "在", "球场", "打", "篮球");
+  const r = checkOrder(put(five, "他们", "打", "篮球", "在", "球场"), five, [], "在球场 va antes de 打篮球: el «dónde» antes de la acción.");
+  assert.deepEqual(movedOf(r), ["在", "球场"]);
+  assert.deepEqual(r.diagnosis, { kind: "moved", tile: "在球场", after: "他们", before: "打" });
+});
+
+test("checkOrder: con dos vecinas cambiadas se señala la que nombra la nota", () => {
+  for (const [note, tile] of [["白天 va antes de 上班.", "白天"], ["上班 va al final.", "上班"]]) assert.deepEqual(movedOf(checkOrder(put(ans, "我", "上班", "白天"), ans, [], note)), [tile]);
+});
+
+test("checkOrder: dos piezas lejanas cambiadas entre sí se dicen como intercambio", () => {
+  assert.deepEqual(checkOrder(put(ans, "上班", "白天", "我"), ans).diagnosis, { kind: "swap", a: "上班", b: "我" });
 });
 
 test("checkOrder: una pieza movida dice entre cuáles va", () => {
-  assert.deepEqual(checkOrder(T("白天", "上班", "我"), ans).diagnosis, { kind: "moved", tile: "我", after: null, before: "白天" });
-  assert.deepEqual(checkOrder(T("上班", "我", "白天"), ans).diagnosis, { kind: "moved", tile: "上班", after: "白天", before: null });
-  assert.deepEqual(checkOrder(T("上班", "白天", "我"), ans).diagnosis, { kind: "swap", a: "上班", b: "我" });
   const four = T("我", "每天", "早上", "学习");
-  assert.deepEqual(checkOrder(T("早上", "我", "每天", "学习"), four).diagnosis, { kind: "moved", tile: "早上", after: "每天", before: "学习" });
-  assert.deepEqual(checkOrder(T("每天", "早上", "学习", "我"), four).diagnosis, { kind: "moved", tile: "我", after: null, before: "每天" });
-  assert.deepEqual(checkOrder(T("我", "学习", "每天", "早上"), four).diagnosis, { kind: "moved", tile: "学习", after: "早上", before: null });
+  assert.deepEqual(checkOrder(put(ans, "白天", "上班", "我"), ans).diagnosis, { kind: "moved", tile: "我", after: null, before: "白天" });
+  assert.deepEqual(checkOrder(put(four, "早上", "我", "每天", "学习"), four).diagnosis, { kind: "moved", tile: "早上", after: "每天", before: "学习" });
+  assert.deepEqual(checkOrder(put(four, "我", "学习", "每天", "早上"), four).diagnosis, { kind: "moved", tile: "学习", after: "早上", before: null });
 });
 
-test("checkOrder: varios desajustes cuentan las piezas fuera de sitio y dan la primera", () => {
+test("checkOrder: varios desajustes cuentan las piezas por mover y dan la primera", () => {
   const five = T("我", "每天", "早上", "学习", "汉语");
-  const r = checkOrder(T("汉语", "学习", "我", "早上", "每天"), five);
-  assert.deepEqual(r.diagnosis, { kind: "other", wrong: 5, total: 5, first: "我" });
-  assert.deepEqual(checkOrder(T("我", "汉语", "早上", "每天", "学习"), five).diagnosis, { kind: "other", wrong: 3, total: 5, first: null });
+  assert.deepEqual(checkOrder(put(five, "汉语", "学习", "我", "早上", "每天"), five).diagnosis, { kind: "other", wrong: 3, total: 5, first: "我" });
+});
+
+test("orderWhy: la nota sale solo si explica lo que falló", () => {
+  const four = T("他", "在", "上海", "工作");
+  const note = "在上海 va antes de 工作: primero dónde, luego la acción.";
+  const why = (...zh: string[]) => { const p = put(four, ...zh); return orderWhy(note, p, checkOrder(p, four, [], note)); };
+  assert.equal(why("他", "工作", "在", "上海"), note);
+  assert.equal(why("他", "上海", "在", "工作"), note);
+  // 他 fuera de sitio: la nota no habla de eso.
+  assert.equal(why("在", "上海", "工作", "他"), null);
+  // «我» no cuenta como nombrada porque la nota diga 我们.
+  const three = T("我", "很", "好");
+  const bad = put(three, "很", "好", "我");
+  assert.equal(orderWhy("我们 va primero.", bad, checkOrder(bad, three)), null);
+  assert.equal(orderWhy(undefined, bad, checkOrder(bad, three)), null);
+});
+
+test("los signos de dentro se ven en la frase original y no en otro orden", () => {
+  const [q] = buildQuestions([{ id: "a", hanzi: "大", pinyin: "x", meaning: "m", sentences: [{ zh: "雨大，他走了。", pinyin: "Yǔ dà, tā zǒu le.", es: "e" }] }], new Set());
+  assert.equal(writeOrder(q.tiles, q.tail).join(""), "雨大，他走了。");
+  assert.equal(writeOrder(put(q.tiles, "他", "走", "了", "雨", "大"), q.tail).join(""), "他走了雨大。");
+});
+
+test("desde HSK 2 se prefiere una frase de cuatro piezas o más, sin traer más palabras nuevas", () => {
+  const short = { zh: "我们喜欢电影。", pinyin: "Wǒmen xǐhuan diànyǐng.", es: "tres", unseen: 0 };
+  const long = { zh: "我们都喜欢电影。", pinyin: "Wǒmen dōu xǐhuan diànyǐng.", es: "cuatro", unseen: 0 };
+  const pick = (hsk: number, ...sentences: (typeof short & { master?: boolean })[]) => buildQuestions([{ id: "a", hanzi: "喜欢", pinyin: "x", meaning: "m", hsk, sentences }], lex)[0].es;
+  assert.equal(pick(1, short, long), "tres");
+  assert.equal(pick(2, short, long), "cuatro");
+  assert.equal(pick(3, short, { ...long, unseen: 1 }), "tres");
+  assert.equal(pick(2, { ...short, master: true }, long), "tres");
 });

@@ -112,7 +112,7 @@ sello 墨.
     una vez por tarjeta. **Al corregir no aparece** (Ever, 2026-12-28; se quitó de `FeedbackPanel` en `128feb0`).
     Estados vacíos: un solo `EmptyState` (`src/components/empty-state.tsx`; `role` alumno → `neutral`,
     docente → `explaining`, quietos, sin mensaje propio) y `Empty mascot` en el panel docente. Banco
-    de pruebas: `?p=cultura|vacio-alumno|vacio-docente` y los `FeedbackPanel` de `parejas|oir|tonos|pinyin|ordenar|completar|elegir|sonidos|gramatica` (`gramatica`: 5 consignas con semilla fija; los de ejemplo, con
+    de pruebas: `?p=cultura|vacio-alumno|vacio-docente` y los `FeedbackPanel` de `parejas|oir|tonos|pinyin|ordenar|ordenar-largas|completar|elegir|sonidos|gramatica` (`gramatica`: 5 consignas con semilla fija; los de ejemplo, con
     datos fijos de `src/lib/xiaomo-bench-sample.ts`, sin base de datos).
   - Otros motores: `npx playwright install firefox webkit` (una vez), luego
     `npm run test:xiaomo:webkit` / `:firefox`. WebKit pasa las 38. En esta máquina

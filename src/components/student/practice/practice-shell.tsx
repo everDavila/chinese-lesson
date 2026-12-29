@@ -93,12 +93,13 @@ export function PracticeBody({
 /**
  * Barra de acciones fija abajo, al alcance del pulgar, mientras no hay panel de
  * resultado (Comprobar, Pista, Siguiente). `className` cambia solo la disposición
- * interna (por defecto, una fila).
+ * interna (por defecto, una fila). Con `notebook`, del mismo alto y ancho que el FeedbackPanel `compact`
+ * que la reemplaza: la hoja no se mueve al corregir.
  */
-export function PracticeActionBar({ className, children }: { className?: string; children: React.ReactNode }) {
+export function PracticeActionBar({ className, notebook = false, children }: { className?: string; notebook?: boolean; children: React.ReactNode }) {
   return (
     <div className="sticky bottom-0 z-10 border-t border-border bg-background/95 backdrop-blur">
-      <div className={cn("mx-auto flex max-w-3xl items-center gap-2 px-4 py-3 sm:px-6", className)}>{children}</div>
+      <div className={cn("mx-auto flex items-center gap-2 px-4", notebook ? "h-20 w-full px-5 sm:max-w-[600px] sm:px-0 lg:max-w-[min(900px,calc(100%-96px))]" : "max-w-3xl py-3 sm:px-6", className)}>{children}</div>
     </div>
   );
 }

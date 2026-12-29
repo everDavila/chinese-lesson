@@ -1,35 +1,37 @@
 "use client";
 
+import "./order-game.css";
 import { useLayoutEffect, useMemo, useRef, useState } from "react";
-import { Check, Volume2, X } from "lucide-react";
+import { X } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { splitMeaning } from "@/lib/choose-text";
 import type { Lesson } from "@/lib/lesson-types";
-import { checkOrder, isCorrect, scramble, type OrderDiagnosis, type OrderItem, type OrderTile } from "@/lib/order";
+import { checkOrder, isCorrect, orderWhy, scramble, writeOrder, type OrderDiagnosis, type OrderItem, type OrderTile } from "@/lib/order";
 import { seedFrom, seededRng } from "@/lib/pairing";
-import { speakChinese } from "@/lib/speech";
-import { cn } from "@/lib/utils";
+import { rescramble } from "@/lib/reorder";
 import { FeedbackPanel } from "./feedback-panel";
 import { ToneText } from "./tone-text";
-import { ANSWER_TONE } from "./practice/answer-tone";
+import { MixedText, NotebookSay } from "./practice/notebook";
 import { itemsById, PracticeResults } from "./practice/practice-results";
-import { PracticeBody, PracticeEmpty, PracticeFrame, PracticeHeader, nextLabel } from "./practice/practice-shell";
+import { PracticeActionBar, PracticeEmpty, PracticeFrame, PracticeHeader, nextLabel } from "./practice/practice-shell";
 import { usePracticeSession } from "./practice/use-practice-session";
 import { PinyinToggle } from "./practice/word-result";
-import { rescramble } from "@/lib/reorder";
 
-// Ejercicio «Ordenar»: se lee la frase en español y se ponen en orden las palabras
-// de la frase en chino (se tocan para colocarlas y para quitarlas). Las frases no
-// guardan segmentación: las parte el servidor con el catálogo y el pinyin (ver
-// src/lib/order.ts). Es reconocimiento; el recorrido, el registro y los colores
-// vienen de practice/. Aquí van las fichas, su corrección pieza a pieza y el
-// diagnóstico del error.
-// Feedback: al fallar, tu frase se queda (en rojo, pieza por pieza) y debajo, en «Era así»,
-// las mismas piezas bajan una a una desde tu frase hasta su sitio. El panel solo dice el
-// resultado.
+// Ejercicio «Ordenar»: se lee la frase en español y se escribe en chino tocando sus palabras. Las
+// frases no guardan segmentación: las parte el servidor con el catálogo y el pinyin (ver
+// src/lib/order.ts). Es reconocimiento; el recorrido, el registro y los colores vienen de practice/.
+// Sobre la hoja de cuaderno (D36): la frase va en un renglón con cursor y cada palabra tiene abajo su
+// casilla fija, que queda vacía al usarla: nada salta. Al fallar, en rojo solo las palabras que hay
+// que mover; esas viajan a su sitio en la respuesta, que ocupa las casillas ya vacías, con el porqué.
 
 type Entry = { item: OrderItem; mixed: OrderTile[] };
+type Vars = React.CSSProperties & Record<`--${string}`, string | number>;
+const vars = (v: Vars) => v;
 const itemOf = (entry: Entry) => entry.item;
-const sentenceOf = (item: OrderItem) => item.tiles.map((t) => t.zh).join("") + item.tail;
+const sentenceOf = (item: OrderItem) => writeOrder(item.tiles, item.tail).join("");
+
+/** De dónde sale cada palabra que va a cambiar de sitio y adónde llega (atributos data-ord-*). */
+type Flight = { ids: readonly number[]; to: "bank" | "line" | "answer"; from: Map<number, { x: number; y: number; size: number }>; ms: number; delay: number };
 
 export function OrderGame({ items, lesson, signedIn = false, seed = 0 }: { items: OrderItem[]; lesson: Lesson; signedIn?: boolean; seed?: number }) {
   const initial = useMemo<Entry[]>(() => {
@@ -44,9 +46,45 @@ export function OrderGame({ items, lesson, signedIn = false, seed = 0 }: { items
     reorder: (e) => ({ ...e, mixed: rescramble(e.mixed, (tiles) => tiles.every((t, i) => t.id === i)) }),
   });
   const [placed, setPlaced] = useState<OrderTile[]>([]);
-  const [verdict, setVerdict] = useState<"right" | "wrong" | null>(null);
+  // Dónde entra la siguiente palabra: al final, o en el hueco de la última que se quitó.
+  const [cursor, setCursor] = useState(0);
+  const [checked, setChecked] = useState(false);
   const [showPinyin, setShowPinyin] = useState(false);
-  const placedRow = useRef<HTMLDivElement>(null);
+  const sheet = useRef<HTMLElement>(null);
+  const panel = useRef<HTMLDivElement>(null);
+  const flight = useRef<Flight | null>(null);
+
+  const glyph = (where: Flight["to"], id: number) => sheet.current?.querySelector<HTMLElement>(`[data-ord-${where}="${id}"] .ord-zh`);
+  /** Antes de cambiar el estado: anota de dónde sale cada palabra. */
+  const depart = (ids: readonly number[], where: Flight["to"], to: Flight["to"], ms: number, delay = 0) => {
+    const from: Flight["from"] = new Map();
+    for (const id of ids) {
+      const e = glyph(where, id);
+      if (!e) continue;
+      const r = e.getBoundingClientRect();
+      from.set(id, { x: r.left + r.width / 2, y: r.top + r.height / 2, size: parseFloat(getComputedStyle(e).fontSize) });
+    }
+    flight.current = { ids, to, from, ms, delay };
+  };
+
+  useLayoutEffect(() => {
+    const f = flight.current;
+    flight.current = null;
+    if (!f || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    f.ids.forEach((id, k) => {
+      const e = glyph(f.to, id);
+      const a = f.from.get(id);
+      if (!e || !a) return;
+      const b = e.getBoundingClientRect();
+      const move = `translate(${a.x - b.left - b.width / 2}px, ${a.y - b.top - b.height / 2}px) scale(${a.size / parseFloat(getComputedStyle(e).fontSize)})`;
+      e.animate([{ transform: move }, { transform: "none" }], { duration: f.ms, delay: f.delay && f.delay + k * 90, fill: "backwards", easing: "cubic-bezier(.2,.7,.2,1)" });
+    });
+  }, [placed, checked]);
+
+  // «Comprobar» desaparece al usarlo: el foco pasa a «Siguiente», que ocupa su sitio.
+  useLayoutEffect(() => {
+    if (checked) panel.current?.querySelector<HTMLElement>("button:last-of-type")?.focus({ preventScroll: true });
+  }, [checked]);
 
   const entry = session.question;
   if (!entry) return <PracticeEmpty title="No hay frases para ordenar" reason="Ordenar necesita frases de ejemplo de entre 3 y 8 palabras. Elige otra fuente." />;
@@ -62,234 +100,160 @@ export function OrderGame({ items, lesson, signedIn = false, seed = 0 }: { items
   }
 
   const { item, mixed } = entry;
-  const checked = verdict !== null;
-  const right = verdict === "right";
-  // Al fallar: qué piezas estaban en su sitio y qué tipo de error fue.
-  const result = checked && !right ? checkOrder(placed, item.tiles, item.others) : null;
-  const bank = mixed.filter((t) => !placed.some((p) => p.id === t.id));
+  const right = checked && isCorrect(placed, item.tiles, item.others);
+  const result = checked && !right ? checkOrder(placed, item.tiles, item.others, item.note) : null;
   const sentence = sentenceOf(item);
   // Acertó con otro orden válido: se le enseña también el de la frase original.
-  const otherOrder = right && placed.some((t, i) => t.zh !== item.tiles[i]?.zh);
+  const otherOrder = right && placed.some((t, i) => t.zh !== item.tiles[i].zh);
+  const answer = right ? placed : (result?.answer ?? item.tiles);
+  const written = writeOrder(answer, item.tail);
+  const cols = item.tiles.length <= 4 ? 2 : item.tiles.length <= 6 ? 3 : 4;
 
   const place = (tile: OrderTile) => {
-    if (checked) return;
+    if (checked || placed.includes(tile)) return;
     session.touch();
-    setPlaced([...placed, tile]);
+    depart([tile.id], "bank", "line", 170);
+    setPlaced([...placed.slice(0, cursor), tile, ...placed.slice(cursor)]);
+    setCursor(cursor + 1);
   };
   const remove = (tile: OrderTile) => {
     if (checked) return;
     session.touch();
-    setPlaced(placed.filter((p) => p.id !== tile.id));
+    depart([tile.id], "line", "bank", 170);
+    setPlaced(placed.filter((p) => p !== tile));
+    setCursor(placed.indexOf(tile));
+    // El botón que se quitó ya no existe: el foco sigue a la palabra hasta su casilla.
+    sheet.current?.querySelector<HTMLElement>(`[data-ord-bank="${tile.id}"]`)?.focus({ preventScroll: true });
   };
   const check = () => {
     if (checked || placed.length !== item.tiles.length) return;
     const hit = isCorrect(placed, item.tiles, item.others);
-    setVerdict(hit ? "right" : "wrong");
+    if (!hit) {
+      const { moved, answer: goal } = checkOrder(placed, item.tiles, item.others, item.note);
+      depart(goal.filter((t) => moved.has(t.id)).map((t) => t.id), "line", "answer", 480, 250);
+    }
+    setChecked(true);
     session.answer(hit, { kind: "order", chosen: placed.map((p) => p.zh).join(" "), expected: item.tiles.map((p) => p.zh).join(" ") });
   };
   const next = () => {
     session.next();
     setPlaced([]);
-    setVerdict(null);
+    setCursor(0);
+    setChecked(false);
   };
 
-  // `fit`: solo tras fallar. Verde y ✓ si la pieza estaba en su sitio, rojo y ✗ si no (el color no es lo único que informa).
-  const tileButton = (tile: OrderTile, onClick: () => void, label: string, fit?: boolean) => {
-    const tone = fit === undefined ? null : ANSWER_TONE[fit ? "right" : "wrong"];
-    return (
-      <button
-        key={tile.id}
-        data-order-tile={tile.id}
-        type="button"
-        onClick={onClick}
-        disabled={checked}
-        aria-label={fit === undefined ? label : `${tile.zh}: ${fit ? "en su sitio" : "fuera de su sitio"}`}
-        className={cn(
-          "relative flex min-h-14 min-w-14 flex-col items-center justify-center rounded-xl border-2 border-border bg-card px-3 py-2 transition-colors hover:bg-muted focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-ring/50 disabled:opacity-100",
-          tone?.surface,
-        )}
-      >
-        {tone && (
-          <span aria-hidden className={cn("absolute -top-2 -right-2 flex size-5 items-center justify-center rounded-full", tone.solid)}>
-            {fit ? <Check className="size-3.5" /> : <X className="size-3.5" />}
-          </span>
-        )}
-        {showPinyin && <span className="text-xs text-muted-foreground">{tile.pinyin}</span>}
-        <span lang="zh-Hans" className="font-hanzi text-2xl">{tile.zh}</span>
-      </button>
-    );
-  };
-
+  const caret = !checked && <span className="ord-cursor" aria-hidden />;
+  const tail = item.tail && <span lang="zh-Hans" className="ord-tail">{item.tail}</span>;
+  
   return (
     <PracticeFrame>
-      <PracticeHeader title={session.reinforcing ? "Frases para reforzar" : lesson.title} index={session.index} count={session.count}>
+      <PracticeHeader title={session.reinforcing ? "Frases para reforzar" : lesson.title} index={session.index} count={session.count} notebook>
         <PinyinToggle on={showPinyin} onChange={setShowPinyin} />
       </PracticeHeader>
-      <PracticeBody prompt="Ordena la frase">
-        <div className="rounded-xl border border-border bg-card px-4 py-6 text-center">
-          <p className="text-xl">{item.es}</p>
-        </div>
-        {checked && !right && <p className={cn("-mb-4 text-xs font-semibold tracking-[0.12em] uppercase", ANSWER_TONE.wrong.text)}>Tu orden</p>}
-        <div
-          ref={placedRow}
-          aria-label="Tu frase"
-          className={cn(
-            "flex min-h-20 flex-wrap items-center gap-2 rounded-xl border-2 border-dashed p-3",
-            !checked && "border-input",
-            checked && ANSWER_TONE[right ? "right" : "wrong"].surface,
+      <main ref={sheet} className="cua ord">
+        <h1 className="sr-only">Ordena la frase</h1>
+        <section className="cua-ask ord-ask">
+          <p className="ord-es">{item.es}</p>
+          <div className="ord-lines">
+            {/* La frase completa, invisible: reserva los renglones que harán falta (con pinyin, que puede ser más ancho), y nada se mueve al escribir. */}
+            <div className="ord-line invisible" aria-hidden inert>
+              {item.tiles.map((t) => <span key={t.id} className="ord-word"><span className="ord-py">{t.pinyin}</span><span className="ord-zh">{t.zh}</span></span>)}
+            </div>
+            <div className="ord-line" role="group" aria-label="Tu frase" onClick={() => setCursor(placed.length)}>
+              {placed.length === 0 && <span className="ord-hint">Toca las palabras en orden</span>}
+              {placed.map((t, i) => {
+                const wrong = result?.moved.has(t.id) ?? false;
+                return (
+                  <span key={t.id} className="contents">
+                    {cursor === i && caret}
+                    <button
+                      type="button"
+                      className="ord-word"
+                      data-ord-line={t.id}
+                      data-move={wrong || undefined}
+                      disabled={checked}
+                      aria-label={checked ? `${t.zh}${wrong ? ": va en otro sitio" : ""}` : `Quitar ${t.zh}`}
+                      onClick={(e) => { e.stopPropagation(); remove(t); }}
+                    >
+                      {wrong && <span className="ord-x" aria-hidden><X strokeWidth={3.5} /></span>}
+                      {showPinyin && <span lang="zh-Latn" className="ord-py">{t.pinyin}</span>}
+                      <span lang="zh-Hans" className="ord-zh">{t.zh}</span>
+                    </button>
+                  </span>
+                );
+              })}
+              {cursor === placed.length && caret}
+              {placed.length === item.tiles.length && tail}
+            </div>
+          </div>
+        </section>
+        <div className="ord-low">
+          {checked ? (
+            <section className="ord-answer" aria-label={right ? "La frase" : "Era así"}>
+              <p className="ord-right">
+                {answer.map((t, i) => (
+                  <span key={t.id} data-ord-answer={t.id} data-move={result?.moved.has(t.id) || undefined}>
+                    <ToneText pinyin={t.pinyin} colored className="ord-py" />
+                    <span lang="zh-Hans" className="ord-zh">{written[i]}</span>
+                  </span>
+                ))}
+              </p>
+              <NotebookSay text={written.join("")} label="Oír la frase" />
+              <p className="ord-why">
+                {result ? (
+                  <MixedText text={orderWhy(item.note, placed, result) ?? (result.diagnosis ? describeOrder(result.diagnosis) : "")} />
+                ) : otherOrder ? (
+                  <MixedText text={`También vale. La frase original: ${sentence}`} />
+                ) : (
+                  <MixedText text={`${item.hanzi} · ${splitMeaning(item.meaning).main}`} />
+                )}
+              </p>
+            </section>
+          ) : (
+            <ul className="ord-bank" aria-label="Palabras" style={vars({ "--cols": cols, "--max": Math.max(2, ...item.tiles.map((t) => Array.from(t.zh).length)) })}>
+              {mixed.map((t) => {
+                const used = placed.includes(t);
+                return (
+                  <li key={t.id}>
+                    <button type="button" className="ord-tile" data-ord-bank={t.id} aria-disabled={used || undefined} aria-label={used ? `${t.zh}, ya puesta` : `Poner ${t.zh}`} onClick={() => place(t)}>
+                      {showPinyin && <span lang="zh-Latn" className="ord-py">{t.pinyin}</span>}
+                      <span lang="zh-Hans" className="ord-zh">{t.zh}</span>
+                    </button>
+                  </li>
+                );
+              })}
+              {Array.from({ length: cols * 2 - mixed.length }, (_, i) => <li key={`v${i}`} aria-hidden />)}
+            </ul>
           )}
-        >
-          {placed.length === 0 && <span className="w-full text-center text-sm text-muted-foreground">Toca las palabras en orden</span>}
-          {placed.map((t, i) => tileButton(t, () => remove(t), `Quitar ${t.zh}`, result ? result.fits[i] : undefined))}
-          {placed.length > 0 && item.tail && <span lang="zh-Hans" className="font-hanzi text-2xl text-muted-foreground">{item.tail}</span>}
-          {checked && right && <PlayButton sentence={sentence} />}
         </div>
-        {checked && !right ? (
-          <OrderAnswer
-            key={`${session.index}-${item.id}`}
-            tiles={result?.answer ?? item.tiles}
-            tail={item.tail}
-            sentence={result ? result.answer.map((t) => t.zh).join("") + item.tail : sentence}
-            source={placedRow}
-            explanation={result?.diagnosis ? describeOrder(result.diagnosis) : null}
+      </main>
+      <div ref={panel} className="contents">
+        {checked ? (
+          <FeedbackPanel
+            compact
+            result={right ? "right" : "wrong"}
+            title={right ? "¡Bien!" : <span className="text-xl font-semibold">No era así</span>}
+            actionLabel={nextLabel(session.isLast)}
+            onAction={next}
+            report={{
+              signedIn,
+              target: {
+                exercise: "ordenar",
+                itemId: item.id,
+                question: `Ordena la frase: ${item.es}`,
+                expected: sentence,
+                answer: placed.map((t) => t.zh).join(" ") + item.tail,
+                correct: right,
+              },
+            }}
           />
         ) : (
-          <div className="flex flex-wrap items-center justify-center gap-2" aria-label="Palabras">
-            {bank.map((t) => tileButton(t, () => place(t), `Poner ${t.zh}`))}
-          </div>
+          <PracticeActionBar notebook>
+            <Button className="h-13 flex-1 px-5 text-base font-semibold lg:ml-auto lg:min-w-50 lg:flex-none" disabled={placed.length !== item.tiles.length} onClick={check}>Comprobar</Button>
+          </PracticeActionBar>
         )}
-        {!checked && <Button size="lg" disabled={placed.length !== item.tiles.length} onClick={check}>Comprobar</Button>}
-      </PracticeBody>
-      {checked && (
-        <FeedbackPanel
-          result={right ? "right" : "wrong"}
-          title={right ? "¡Bien!" : "No era así"}
-          actionLabel={nextLabel(session.isLast)}
-          onAction={next}
-          report={{
-            signedIn,
-            target: {
-              exercise: "ordenar",
-              itemId: item.id,
-              question: `Ordena la frase: ${item.es}`,
-              expected: sentence,
-              answer: placed.map((t) => t.zh).join(" ") + item.tail,
-              correct: right,
-            },
-          }}
-        >
-          {otherOrder && (
-            <p className="text-sm">
-              Tu orden también vale. La frase original: <span lang="zh-Hans" className="inline-block font-hanzi text-base">{sentence}</span>
-            </p>
-          )}
-        </FeedbackPanel>
-      )}
-    </PracticeFrame>
-  );
-}
-
-function PlayButton({ sentence }: { sentence: string }) {
-  return (
-    <Button size="icon-lg" className="ml-auto rounded-full" aria-label="Oír la frase" onClick={() => speakChinese(sentence)}>
-      <Volume2 aria-hidden />
-    </Button>
-  );
-}
-
-// «Era así»: las piezas en su orden. Cada una sale de donde la pusiste en tu frase y baja a
-// su sitio, una tras otra (unos 1,2 s en total). Tocar la fila lo salta; con movimiento
-// reducido aparece ya armada. Al terminar la fila se pone verde y salen el audio y el porqué.
-function OrderAnswer({
-  tiles,
-  tail,
-  sentence,
-  source,
-  explanation,
-}: {
-  tiles: OrderTile[];
-  tail: string;
-  sentence: string;
-  source: React.RefObject<HTMLDivElement | null>;
-  explanation: string | null;
-}) {
-  const row = useRef<HTMLDivElement>(null);
-  const animations = useRef<Animation[]>([]);
-  const [done, setDone] = useState(false);
-
-  useLayoutEffect(() => {
-    const target = row.current;
-    const from = source.current;
-    if (!target || !from || typeof target.animate !== "function" || matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      setDone(true);
-      return;
-    }
-    const step = tiles.length > 1 ? Math.min(220, 600 / (tiles.length - 1)) : 0;
-    const list = tiles.flatMap((tile, i) => {
-      const el = target.querySelector<HTMLElement>(`[data-answer-tile="${CSS.escape(String(tile.id))}"]`);
-      const origin = from.querySelector<HTMLElement>(`[data-order-tile="${CSS.escape(String(tile.id))}"]`);
-      if (!el || !origin) return [];
-      const a = origin.getBoundingClientRect();
-      const b = el.getBoundingClientRect();
-      const dx = a.left + a.width / 2 - (b.left + b.width / 2);
-      const dy = a.top + a.height / 2 - (b.top + b.height / 2);
-      return [
-        el.animate(
-          [
-            { transform: `translate(${dx}px, ${dy}px)`, opacity: 0 },
-            { transform: `translate(${dx}px, ${dy - 6}px) scale(1.06)`, opacity: 1, offset: 0.15 },
-            { transform: "translate(0, 3px) scale(1.02)", offset: 0.85 },
-            { transform: "none", opacity: 1 },
-          ],
-          { duration: 550, delay: 150 + i * step, easing: "ease-in-out", fill: "backwards" },
-        ),
-      ];
-    });
-    animations.current = list;
-    let alive = true;
-    Promise.all(list.map((an) => an.finished))
-      .then(() => alive && setDone(true))
-      .catch(() => {});
-    return () => {
-      alive = false;
-      list.forEach((an) => an.cancel());
-    };
-  }, [tiles, source]);
-
-  const skip = () => {
-    if (!done) animations.current.forEach((an) => an.finish());
-  };
-
-  return (
-    <section aria-label="Era así" className="flex flex-col gap-3">
-      <p className="-mb-1 text-xs font-semibold tracking-[0.12em] text-tone-2 uppercase">Era así</p>
-      <div
-        ref={row}
-        onClick={skip}
-        className={cn(
-          "flex min-h-20 flex-wrap items-center gap-2 rounded-xl border-2 p-3 transition-colors duration-300",
-          done ? ANSWER_TONE.right.surface : "border-dashed border-border",
-        )}
-      >
-        {tiles.map((t) => (
-          <span
-            key={t.id}
-            data-answer-tile={t.id}
-            className="flex min-h-14 min-w-14 flex-col items-center justify-center rounded-xl border-2 border-border bg-card px-3 py-2"
-          >
-            <ToneText pinyin={t.pinyin} colored className="text-xs" />
-            <span lang="zh-Hans" className="font-hanzi text-2xl">{t.zh}</span>
-          </span>
-        ))}
-        {tail && <span lang="zh-Hans" className="font-hanzi text-2xl text-muted-foreground">{tail}</span>}
       </div>
-      {done && (
-        <div className="flex animate-in items-center gap-3 fade-in">
-          <p className="flex-1 text-[15px]">{explanation}</p>
-          <PlayButton sentence={sentence} />
-        </div>
-      )}
-    </section>
+    </PracticeFrame>
   );
 }
 
@@ -301,5 +265,5 @@ function describeOrder(d: OrderDiagnosis): string {
     if (d.before === null) return `«${d.tile}» va al final, después de «${d.after}».`;
     return `«${d.tile}» va entre «${d.after}» y «${d.before}».`;
   }
-  return `${d.wrong} de ${d.total} palabras estaban fuera de su sitio.${d.first ? ` La frase empieza por «${d.first}».` : ""}`;
+  return `${d.wrong} de ${d.total} palabras van en otro sitio.${d.first ? ` La frase empieza por «${d.first}».` : ""}`;
 }

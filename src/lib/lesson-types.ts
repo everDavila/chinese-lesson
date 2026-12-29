@@ -17,6 +17,8 @@ export type Sentence = {
   master?: boolean;
   /** Cuánto encaja con lo que el alumno está aprendiendo (src/lib/sentence-fit.ts); solo en Practicar. */
   fit?: number;
+  /** Cuántas de sus palabras no ha visto el alumno (ídem). */
+  unseen?: number;
 };
 
 export type Sense = {

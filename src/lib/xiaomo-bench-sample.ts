@@ -109,3 +109,23 @@ export function benchListenLesson(): Lesson {
   }));
   return { title: "Escuchar", items, componentMeanings: {} };
 }
+
+/** `?p=ordenar-largas`: lo que estira la hoja de «Ordenar»: de 3 a 8 piezas, dos renglones, comas y otro orden válido. */
+const BENCH_ORDER: readonly (readonly [es: string, zh: string, pinyin: string, pieces: string, hanzi: string, meaning: string])[] = [
+  ["Ellos juegan básquet en la cancha.", "他们在球场打篮球。", "Tāmen zài qiúchǎng dǎ lánqiú.", "他们 在 球场 打 篮球", "球场", "cancha"],
+  ["¿Qué estás estudiando?", "你学什么？", "Nǐ xué shénme?", "你 学 什么", "学", "estudiar"],
+  ["A ella no le gusta el color de esta falda.", "她不喜欢这条裙子的颜色。", "Tā bù xǐhuan zhè tiáo qúnzi de yánsè.", "她 不 喜欢 这 条 裙子 的 颜色", "裙子", "falda"],
+  ["Hoy tengo tres clases.", "今天我有三节课。", "Jīntiān wǒ yǒu sān jié kè.", "今天 我 有 三 节 课", "节", "clasificador para clases"],
+  ["Salió aunque llovía mucho.", "雨很大，但是他还是出门了。", "Yǔ hěn dà, dànshì tā háishi chūmén le.", "雨 很 大 但是 他 还是 出门 了", "但是", "pero; sin embargo"],
+  ["Buscamos una casa agradable para vivir.", "我们在找一个漂亮的屋子住。", "Wǒmen zài zhǎo yí gè piàoliang de wūzi zhù.", "我们 在 找 一个 漂亮 的 屋子 住", "屋子", "habitación"],
+];
+export function benchOrder() {
+  const adjusts = Object.fromEntries(BENCH_ORDER.map(([, zh, , pieces]) => [zh, { piezas: pieces.split(" "), ...(zh.startsWith("今天我") && { otrosOrdenes: [["我", "今天", "有", "三", "节", "课"]] }) }]));
+  const cards = BENCH_ORDER.map(([es, zh, pinyin, , hanzi, meaning], i) => ({ id: `n${i}`, hanzi, pinyin: "", meaning, sentences: [{ zh, pinyin, es }] }));
+  const items: LessonItem[] = cards.map((c) => ({
+    word: { hanzi: c.hanzi, hsk: 2, senses: [{ pinyin: "", category: "ejemplo", meaning: { es: c.meaning, en: c.meaning }, sentences: c.sentences.map((s) => ({ ...s, en: s.es })) }] },
+    senseIndex: 0,
+    characters: [],
+  }));
+  return { lesson: { title: "Ordenar", items, componentMeanings: {} } satisfies Lesson, cards, adjusts };
+}
