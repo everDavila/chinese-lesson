@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { blank, buildQuestions, clashes, clozeExtras, clozeHelp, pickSentence, sentenceChunks, wordClasses, type ClozeCard } from "../../src/lib/cloze.ts";
+import { blank, buildQuestions, clashes, clozeExtras, clozeHelp, pickSentence, sentenceChunks, standsAlone, wordClasses, type ClozeCard } from "../../src/lib/cloze.ts";
 import { seededRng } from "../../src/lib/pairing.ts";
 
 const card = (id: string, hanzi: string, ...zh: string[]): ClozeCard => ({
@@ -109,4 +109,22 @@ test("al fallar con una partícula de significado largo, el panel dice cuál era
 test("una palabra que ya se lee en la frase no es opción si hay otras", () => {
   const batch = [w("茶", "té", ["名"], "我的朋友喝茶。"), w("朋友", "amigo", ["名"]), w("书", "libro", ["名"]), w("水", "agua", ["名"]), w("手", "mano", ["名"])];
   for (let seed = 0; seed < 40; seed++) assert.ok(!buildQuestions(batch, seededRng(seed))[0].options.some((o) => o.hanzi === "朋友"));
+});
+
+test("standsAlone distingue la palabra suelta del trozo de otra", () => {
+  assert.equal(standsAlone("我在读书。", "Wǒ zài dúshū.", "读"), false);
+  assert.equal(standsAlone("是谁在读？", "Shì shéi zài dú?", "读"), true);
+  assert.equal(standsAlone("大家好！", "Dàjiā hǎo!", "家"), false);
+  // 了 pegado no la hace otra palabra; con el pinyin que no encaja no se sabe.
+  assert.equal(standsAlone("电视坏了。", "Diànshì huàile.", "坏"), true);
+  assert.equal(standsAlone("2014年要到来了。", "Èr líng yī sì nián yào dàolái le.", "年"), true);
+});
+
+test("pickSentence prefiere la frase donde la palabra va suelta, sin saltarse la maestra", () => {
+  const a = { zh: "大家好！", pinyin: "Dàjiā hǎo!", es: "" };
+  const b = { zh: "我家有五口人。", pinyin: "Wǒ jiā yǒu wǔ kǒu rén.", es: "" };
+  const c = { ...card("a", "家"), sentences: [a, b] };
+  assert.equal(pickSentence(c)?.zh, b.zh);
+  assert.equal(pickSentence({ ...c, sentences: [{ ...a, master: true }, b] })?.zh, a.zh);
+  assert.equal(pickSentence({ ...c, sentences: [a] })?.zh, a.zh);
 });
