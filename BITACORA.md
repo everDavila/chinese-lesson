@@ -4673,3 +4673,13 @@ contra `hanzi-dev`: 15 palabras, alumno temporal borrado. Las cinco de Xiaomo de
 Sin probar: `next build`, Xiaomo completo, celular real, lector de pantalla y `capturas-practicar-componentes.mjs`, actualizado sin correr.
 En celulares chicos, una ronda de seis o siete parejas pide deslizar; la explicación queda siempre a la vista.
 Capturas: `bitacora-capturas/2026-12-29/11-parejas-antes-*`, `12-parejas-despues-*`, `13-parejas-despues-oscuro-*`.
+
+## 2026-12-29 — «Frases»: propuesta y prototipo (rama `frases-teclear-cuaderno`)
+
+- **Prototipo, sin programar:** `design/practicar/frases/prototipo.html` (Concentración). La voz arriba y tres renglones fijos; al
+  fallar, la frase que sonó y la elegida frente a frente, con lo que cambia en tinta y audio en las dos; el panel dice la palabra
+  clave con su significado, sacada del catálogo.
+- **Medido con HSK 1 a 3:** 1900 opciones falsas; en 4 no habría palabra clave con significado (ahí se omite) y solo un par dice
+  casi lo mismo en español («El libro está encima de la mesa» / «Hay un libro sobre la mesa»).
+- **Probado:** 144 respuestas en Chromium y WebKit, seis tamaños; tras el ajuste para celulares chicos, 72 más a 320, 360 y 390 px sin
+  que se muevan los renglones. Espera el GO de Ever.
