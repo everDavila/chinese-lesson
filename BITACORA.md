@@ -4212,3 +4212,26 @@ con su transcripción habitual (Ana → 安娜, Perú → 秘鲁), diciéndolo e
 - Merge `b3d3d05`, en la revisión que ordenó Ever. Sin choques, migración, variables ni dependencias.
 - **Probado:** GitHub en verde, `next build`, `tsc`, `eslint`, 588 unitarias, `validate:content` y Xiaomo (80 de 82: las dos conocidas de la analítica de Vercel en el build local). Las llamadas con IA real las hizo su sesión; no se repitieron porque gastan.
 - **Sin probar:** celular real y producción con sesión.
+
+---
+
+## 2026-12-28 — «Conversa»: dos frenos antes de pagar otra respuesta
+
+**Origen.** Ever escribió 哦 tres veces seguidas: tres llamadas pagadas y tres respuestas iguales (没关系。你是哪国人？).
+El gasto ya tenía techo (12 turnos por escena, 300 llamadas por alumno al día, USD 1 al día para todos), pero cada
+mensaje sin sentido se pagaba igual. GO de Ever a los dos frenos propuestos.
+
+**Qué cambió.**
+- `src/lib/conversa.ts`: `repeatsLast` (la frase es igual a la última del alumno, sin contar puntuación ni espacios),
+  `missesInARow` y `MISSES_BEFORE_HELP = 2`.
+- `src/components/student/conversa-game.tsx`: freno 1, «Ya lo dijiste. Prueba otra forma o pide «¿Cómo lo digo?».» y no
+  se manda. Freno 2: con dos «no te entendí» seguidos, el siguiente envío no va a la IA; se abre «¿Cómo lo digo?» con la
+  nota «Dos veces no te entendió. Antes de intentarlo otra vez, mira cómo se dice.» (mismo estilo que el aviso de «No te
+  entendió»). Tras recibir una ayuda, los fallos anteriores dejan de contar; la frase escrita queda en el campo.
+- `src/actions/conversa.ts`: el turno rechaza una frase igual a la anterior del alumno aunque llegue sin pasar por el
+  navegador.
+
+**Pruebas.** tsc, eslint, `test:unit` (589) con un caso nuevo de los frenos, y `tests/scripts/conversa.mjs` contra
+hanzi-dev con IA real («Todo bien»), que ahora comprueba el freno 1.
+Captura pendiente: la nota del freno 2 en «¿Cómo lo digo?» (depende de que la IA no entienda dos veces; la prueba Ever
+en vivo).

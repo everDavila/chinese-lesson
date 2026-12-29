@@ -96,6 +96,13 @@ try {
     if (i === 0) {
       await page.locator("main button[aria-expanded]").first().click();
       check("al tocar su frase sale el pinyin y qué dice", /Nǐ hǎo/.test(await page.locator("main").innerText()) && /quieres tomar/.test(await page.locator("main").innerText()));
+      // Freno 1: la misma frase otra vez no llega a la IA.
+      const count = await bubbles();
+      await field.fill(line);
+      await page.getByRole("button", { name: "Enviar" }).click();
+      await page.waitForTimeout(800);
+      check("la misma frase otra vez no se manda", (await page.getByText("Ya lo dijiste").count()) === 1 && (await bubbles()) === count);
+      await field.fill("");
     }
     if (i === 1) {
       await noOverflow("conversación");
