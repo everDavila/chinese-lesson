@@ -1,0 +1,206 @@
+{
+  "nota": "Traducciones que no decían lo que dice el chino (2026-12-29). No cambia el chino, el pinyin ni el audio.",
+  "categorias": [],
+  "significados": [],
+  "frases": [],
+  "traducciones": [
+    {
+      "id": "T1",
+      "orden": 554,
+      "tambienEn": [],
+      "zh": "我女儿常来看我。",
+      "antes": "Mi hija venía a verme con frecuencia.",
+      "despues": "Mi hija viene a verme a menudo."
+    },
+    {
+      "id": "T2",
+      "orden": 807,
+      "tambienEn": [],
+      "zh": "不是特别清楚。",
+      "antes": "No sabemos exactamente.",
+      "despues": "No está muy claro."
+    }
+  ],
+  "frasesIngles": [
+    {
+      "id": "E1",
+      "zh": "她昨天病了。",
+      "antes": "I was ill yesterday.",
+      "despues": "She was ill yesterday."
+    },
+    {
+      "id": "E2",
+      "zh": "他昨天病了。",
+      "antes": "I was ill yesterday.",
+      "despues": "He was ill yesterday."
+    },
+    {
+      "id": "E3",
+      "zh": "你是大学生吗？",
+      "antes": "Are you studying?",
+      "despues": "Are you a university student?"
+    },
+    {
+      "id": "E4",
+      "zh": "我们电话里说。",
+      "antes": "We talked over the phone.",
+      "despues": "Let's talk over the phone."
+    },
+    {
+      "id": "E5",
+      "zh": "你坐飞机吧。",
+      "antes": "Sit on the plane.",
+      "despues": "You should go by plane."
+    },
+    {
+      "id": "E6",
+      "zh": "我今天看见她了。",
+      "antes": "I saw them today.",
+      "despues": "I saw her today."
+    },
+    {
+      "id": "E7",
+      "zh": "两点了。",
+      "antes": "That was 2 points.",
+      "despues": "It's two o'clock."
+    },
+    {
+      "id": "E8",
+      "zh": "没有。",
+      "antes": "Not in there.",
+      "despues": "There isn't any."
+    },
+    {
+      "id": "E9",
+      "zh": "他起床。",
+      "antes": "He stood up.",
+      "despues": "He gets up."
+    },
+    {
+      "id": "E10",
+      "zh": "她是谁？",
+      "antes": "Who are they?",
+      "despues": "Who is she?"
+    },
+    {
+      "id": "E11",
+      "zh": "昨天下午你在哪里？",
+      "antes": "Where were you yesterday evening?",
+      "despues": "Where were you yesterday afternoon?"
+    },
+    {
+      "id": "E12",
+      "zh": "我学习。",
+      "antes": "I am a student.",
+      "despues": "I study."
+    },
+    {
+      "id": "E13",
+      "zh": "再一次。",
+      "antes": "Come again?",
+      "despues": "One more time."
+    },
+    {
+      "id": "E14",
+      "zh": "他高。",
+      "antes": "He weighs 270 pounds.",
+      "despues": "He's tall."
+    },
+    {
+      "id": "E15",
+      "zh": "你有一只鸟吗？",
+      "antes": "Are you mad?",
+      "despues": "Do you have a bird?"
+    },
+    {
+      "id": "E16",
+      "zh": "从草地里出来。",
+      "antes": "Stay off the grass.",
+      "despues": "Come out of the grass."
+    },
+    {
+      "id": "E17",
+      "zh": "我女儿常来看我。",
+      "antes": "My daughter came to see me from time to time.",
+      "despues": "My daughter often comes to see me."
+    },
+    {
+      "id": "E18",
+      "zh": "每人读一段。",
+      "antes": "Read one sentence each.",
+      "despues": "Each person reads one paragraph."
+    },
+    {
+      "id": "E19",
+      "zh": "哪一个最简单？",
+      "antes": "Which one is easier?",
+      "despues": "Which one is the easiest?"
+    },
+    {
+      "id": "E20",
+      "zh": "这是只老狗。",
+      "antes": "He's an old timer.",
+      "despues": "This is an old dog."
+    },
+    {
+      "id": "E21",
+      "zh": "我对日本的了解不多。",
+      "antes": "My knowledge of Japanese is rather poor.",
+      "despues": "I don't know much about Japan."
+    },
+    {
+      "id": "E22",
+      "zh": "他在外国留学三年了。",
+      "antes": "He has been studying in England for three years.",
+      "despues": "He has been studying abroad for three years."
+    },
+    {
+      "id": "E23",
+      "zh": "你的狗非常胖。",
+      "antes": "Your dog is very big.",
+      "despues": "Your dog is very fat."
+    },
+    {
+      "id": "E24",
+      "zh": "不是特别清楚。",
+      "antes": "We don't know exactly.",
+      "despues": "It's not very clear."
+    },
+    {
+      "id": "E25",
+      "zh": "我突然想到你。",
+      "antes": "I'm thinking about you.",
+      "despues": "I suddenly thought of you."
+    },
+    {
+      "id": "E26",
+      "zh": "行。",
+      "antes": "Never mind.",
+      "despues": "All right."
+    },
+    {
+      "id": "E27",
+      "zh": "我很着急。",
+      "antes": "I am in a stew.",
+      "despues": "I'm very worried."
+    },
+    {
+      "id": "E28",
+      "zh": "咱们去那里见他吧。",
+      "antes": "We are going there to see him.",
+      "despues": "Let's go there to see him."
+    },
+    {
+      "id": "E29",
+      "zh": "这是什么地方？",
+      "antes": "Where am I?",
+      "despues": "What place is this?"
+    },
+    {
+      "id": "E30",
+      "zh": "他努力工作。",
+      "antes": "He worked hard.",
+      "despues": "He works hard."
+    }
+  ]
+}

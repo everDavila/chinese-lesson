@@ -5364,3 +5364,12 @@ un cambio de texto y la frase anterior queda citada arriba.
 - Unida a `master`: en la ficha, la traducción lleva pintado lo que equivale a la palabra. Lo pidió Ever. Sin migración, variables ni dependencias.
 - **Pruebas:** `tsc`, `eslint`, 634 unitarias, `validate:content`, `validate:spanish`, `next build`, 29 visuales y 81 de Xiaomo, con sus dos fallos ya conocidos. `completar-cuaderno` a 360 y 390 px. Contra `hanzi-dev`: `traduccion-pintada`, `completar-con-sesion` y `clase-de-hoy` de 15 min.
 - **Sin probar:** celular real, producción con sesión y clase en vivo, que usa la misma ficha.
+
+## 2026-12-29 — Traducciones que no decían lo que dice el chino
+
+- 34 filas: 32 en inglés (30 frases) y dos en español. 他高 decía «He weighs 270 pounds»; 你有一只鸟吗, «Are you mad?»; 她昨天病了, «I was ill»; 我女儿常来看我,
+  «venía a verme» en vez de «viene a verme a menudo». Salieron al marcar los equivalentes: no es una revisión completa del inglés.
+- Lote `contenido/borradores/correcciones-ingles-frases.json`; `corregir-hsk2-3.mjs` tiene una sección nueva, `frasesIngles`. No cambia chino, pinyin ni audio.
+- Aplicado en los archivos y en `hanzi-dev` (respaldo `backups/supabase-dev-2026-12-29T2334.json`; repetirlo no cambia nada). En producción solo se simuló: cuadran las 34. **La carga espera el GO de Ever.**
+- 14 marcas de `equivalencias.json` al día. Hasta que se cargue la base, las que no encajen caen en la regla.
+- **Probado:** `tsc`, 634 unitarias y `validate:spanish`. Sin cambio de interfaz: no hay capturas. **Sin probar:** en pantalla.

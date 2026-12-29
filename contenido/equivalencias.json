@@ -274,7 +274,7 @@
   "没有": {
     "没有水。": ["No hay","no"],
     "我没有书。": ["No tengo","don't have"],
-    "没有。": ["No hay",null]
+    "没有。": ["No hay","There isn't"]
   },
   "妹妹": {
     "你的妹妹呢？": ["hermana","sister"],
@@ -345,7 +345,7 @@
   },
   "起床": {
     "我起床早。": ["Me levanto","got up"],
-    "他起床。": ["se levanta","stood up"],
+    "他起床。": ["se levanta","gets up"],
     "你起床了吗？": ["levantaste",null]
   },
   "请问": {
@@ -704,7 +704,7 @@
   },
   "次": {
     "我记得第一次。": ["vez","time"],
-    "再一次。": ["vez",null],
+    "再一次。": ["vez","time"],
     "这是第一次。": ["vez","time"]
   },
   "从": {
@@ -1418,7 +1418,7 @@
   },
   "常": {
     "你常见到她吗？": ["con frecuencia",null],
-    "我女儿常来看我。": ["con frecuencia","from time to time"]
+    "我女儿常来看我。": ["a menudo","often"]
   },
   "常见": {
     "这个字很常见。": ["se ve mucho",null],
@@ -1526,7 +1526,7 @@
   "地方": {
     "这个城市是我出生的地方。": ["donde","where"],
     "在别的地方等。": [null,"somewhere"],
-    "这是什么地方？": [null,""]
+    "这是什么地方？": [null,"place"]
   },
   "电": {
     "手机没电了。": [null,"power"]
@@ -1851,7 +1851,7 @@
   },
   "简单": {
     "考试很简单。": ["fácil","easy"],
-    "哪一个最简单？": ["fácil","easier"]
+    "哪一个最简单？": ["fácil","easiest"]
   },
   "检票": {
     "上车前要先检票。": ["Los boletos se revisan","Tickets are checked"],
@@ -2020,13 +2020,13 @@
   },
   "了解": {
     "我了解你。": ["entiendo","get"],
-    "我对日本的了解不多。": [null,"knowledge"],
+    "我对日本的了解不多。": [null,"know"],
     "如果你不了解，就问问题。": ["entiendes","understand"]
   },
   "留学": {
     "他出国留学了。": ["Estudió en el extranjero","studied abroad"],
     "她想去中国留学。": ["estudiar","study"],
-    "他在外国留学三年了。": ["estudia en el extranjero","studying"]
+    "他在外国留学三年了。": ["estudia en el extranjero","studying abroad"]
   },
   "留学生": {
     "我是留学生。": ["estudiante extranjero","international student"],
@@ -2136,7 +2136,7 @@
   "胖": {
     "我比你胖。": [null,"fatter"],
     "他胖起来了。": ["engordó",null],
-    "你的狗非常胖。": [null,"big"]
+    "你的狗非常胖。": [null,"fat"]
   },
   "平时": {
     "今天比平时还忙。": [null,"normal"],
@@ -2172,7 +2172,7 @@
     "你前天晚上在哪儿？": ["",""]
   },
   "清楚": {
-    "不是特别清楚。": ["exactamente","exactly"],
+    "不是特别清楚。": ["claro","clear"],
     "你很清楚我想要什么。": ["bien","exactly"],
     "我听得不太清楚。": [null,"clearly"]
   },
@@ -2316,7 +2316,8 @@
     "她的头发很短。": ["pelo",null]
   },
   "突然": {
-    "突然开始下雨。": [null,"Suddenly"]
+    "突然开始下雨。": [null,"Suddenly"],
+    "我突然想到你。": [null,"suddenly"]
   },
   "外地": {
     "我在外地生活了很久。": ["fuera de mi ciudad","away from home"],
@@ -2432,7 +2433,8 @@
   },
   "行": {
     "六点您行吗？": ["Le viene bien","suit"],
-    "这样做行不行？": [null,"OK"]
+    "这样做行不行？": [null,"OK"],
+    "行。": [null,"All right"]
   },
   "行李": {
     "我有三个行李。": ["maletas","baggage"]
@@ -2590,8 +2592,7 @@
   },
   "咱们": {
     "咱们去吃饭吧。": [null,"Let's"],
-    "咱们一起学汉语吧。": [null,"Let's"],
-    "咱们去那里见他吧。": [null,"We"]
+    "咱们一起学汉语吧。": [null,"Let's"]
   },
   "怎么办": {
     "该怎么办呢？": ["qué hacemos","what do we do"],
@@ -2608,7 +2609,7 @@
   },
   "着急": {
     "你不要着急。": ["te preocupes",null],
-    "我很着急。": ["preocupado","in a stew"],
+    "我很着急。": ["preocupado","worried"],
     "别那么着急。": ["te preocupes",null]
   },
   "照": {
