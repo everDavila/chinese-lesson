@@ -35,7 +35,8 @@ try {
   await page.waitForURL((u) => !u.pathname.endsWith("/login"));
   for (const c of casos) {
     await page.goto(`http://localhost:${port}/es/estudiante/palabra/${senses.find((s) => s.catalog_source_order === c.orden).id}`);
-    const texto = await page.locator("main").innerText();
+    await page.waitForLoadState("networkidle");
+    const texto = await page.locator("main").first().innerText();
     check(`${c.hanzi}: ${c.texto}`, texto.toLowerCase().includes(c.texto), texto.slice(0, 160));
     if (c.hanzi !== "张") continue;
     await page.addStyleTag({ content: "nextjs-portal{display:none!important}" });

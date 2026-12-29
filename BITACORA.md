@@ -5195,3 +5195,15 @@ Capturas: `bitacora-capturas/2026-12-29/22-gramatica-antes-*.png` (4) y `23-gram
 - Unida a `master`: «Gramática» en papel de redacción (D46). Sin migración, variables ni dependencias.
 - **Pruebas:** `tsc`, `eslint`, 621 unitarias, `validate:content`, `validate:spanish`, `next build`, 29 visuales y 81 de Xiaomo, con sus dos fallos ya conocidos. `gramatica-cuaderno.mjs`: 840 respuestas en Chromium (siete anchos) y 120 en WebKit a 390 px, sin avisos. Contra `hanzi-dev`: `memoria-respuestas.mjs` y `clase-de-hoy.mjs`.
 - **Sin probar:** la IA real, un celular real y producción con sesión.
+
+## 2026-12-29 — 34 frases maestras en HSK 1 a 3 (rama `frases-maestras`)
+
+**Origen.** El primer ejemplo de 34 palabras enseñaba otra palabra u otro uso: 家 abría con 大家好, 分 con 十分漂亮, 张 con 张开嘴. La
+estrella de frase maestra existía desde el 2026-10-20 y ninguna de las 1000 la tenía. Ever aprobó la lista.
+**Qué cambió.** Se marca con la estrella otra frase que ya existía; ninguna es nueva. Sale primera en la ficha y en clase, con su rótulo,
+y los ejercicios la prefieren. `corregir-hsk2-3.mjs` acepta la sección `maestras` y se niega si la palabra ya tiene otra estrella.
+
+**Pruebas.** `tsc`, `eslint`, 616 unitarias; `frases-maestras.mjs`, nueva, con las 34 fichas antes y después; `hueco-palabra.mjs`. Alumnos
+temporales borrados. Respaldo `backups/supabase-dev-2026-12-29T2117.json`, carga en `hanzi-dev`; producción, solo simulación. Sin
+`next build`, visuales ni Xiaomo: no cambia código de la app. Sin probar: modo clase, «Ordenar» y celular real.
+Capturas: `bitacora-capturas/2026-12-29/maestra-jia-390-*` y `maestra-zhang-390-*`, antes y después, claro y oscuro.
