@@ -392,7 +392,7 @@ mark { background: none; color: var(--foreground); font-weight: 600; }
   .lee-card { padding: 30px 32px; } .before { gap: 24px; } .before .cua-row { --cell: min(var(--han), calc((var(--half) - 120px) / var(--n))); } .lee-py { font-size: min(var(--pin), calc((var(--half) - 120px) / var(--len) * 1.7)); }
   .lee-word { flex-wrap: wrap; } .lee-word .cua-row, .lee-word.many .cua-row { --cell: min(var(--small), calc((var(--half) - 190px) / var(--n))); } .lee-word .pin { font-size: 38px; } .lee-word .pin.long { font-size: 28px; } .lee-word .es { font-size: 18px; }
   .lee-ex { margin-top: 20px; padding-top: 20px; } .lee-ex .zh { font-size: 24px; } .lee-ex .py, .lee-ex .tr { font-size: 16px; }
-  .lee .cua-opt { padding: 20px; } .lee-o { font-size: min(36px, calc(130cqi / var(--maxp))); } .lee .cua-note { font-size: 17px; } .lee .cua-note [lang=zh-Hans] { font-size: 26px; }
+  .lee .cua-opt { padding: 20px; } .lee-o { font-size: min(36px, calc(130cqi / var(--maxp))); } .lee .cua-note { font-size: 17px; -webkit-line-clamp: 4; } .lee .cua-note [lang=zh-Hans] { font-size: 26px; }
   .foot { left: 256px; padding: 0 max(48px, calc((100vw - 256px - 900px) / 2)); } .foot.ko p { font-size: 20px; } .go { min-width: 200px; }
 }
 </style>
