@@ -1,5 +1,6 @@
 import "server-only";
 
+import { markOf } from "./equivalents";
 import { componentMeanings, readStrokes } from "./hanzi-data";
 import type { CharacterInfo, Lesson, NoteTerm, Sense, Word } from "./lesson-types";
 import { noteTermCandidates, sentenceTermCandidates } from "./note-terms";
@@ -101,6 +102,7 @@ function toWord(row: WordRow): Word {
               pinyin: t.pinyin,
               es: t.translation_es ?? "",
               en: t.translation_en ?? "",
+              mark: markOf(row.hanzi, t.zh),
               status: t.status,
               master: Boolean(t.is_master),
             })),

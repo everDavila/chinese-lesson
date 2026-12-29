@@ -7,7 +7,7 @@ import { splitMeaning } from "@/lib/choose-text";
 import type { Lesson } from "@/lib/lesson-types";
 import { buildQuestions, clozeHelp, NOTE_MAX, OPTION_COUNT, sentenceChunks, type ClozeCard, type ClozeQuestion } from "@/lib/cloze";
 import { seedFrom, seededRng } from "@/lib/pairing";
-import { findMeaning, findPinyin } from "@/lib/sentence-highlight";
+import { findPinyin, findTranslation } from "@/lib/sentence-highlight";
 import type { ClozeMaterial } from "@/lib/student-practice";
 import { cn } from "@/lib/utils";
 import { FeedbackPanel } from "./feedback-panel";
@@ -164,7 +164,7 @@ function ClozeText({ question, longest, done }: { question: ClozeQuestion; longe
       <div className="com-foot">
         <div className={cn(done && "text-pretty")}>
           {done && sentence.pinyin && <p lang="zh-Latn" className="com-py"><Marked text={sentence.pinyin} span={findPinyin(sentence.pinyin, card.pinyin)} className="text-foreground" /></p>}
-          {sentence.es && <p lang="es" className="com-es"><Marked text={sentence.es} span={done ? findMeaning(sentence.es, card.meaning) : null} className="com-mark" /></p>}
+          {sentence.es && <p lang="es" className="com-es"><Marked text={sentence.es} span={done ? findTranslation(sentence, card.meaning) : null} className="com-mark" /></p>}
         </div>
         {done && <NotebookSay text={sentence.zh} label="Oír la frase otra vez" />}
       </div>

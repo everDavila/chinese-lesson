@@ -5344,3 +5344,17 @@ un cambio de texto y la frase anterior queda citada arriba.
 - Unida a `master`: el texto que explica el bloque «Repasar», aprobado por Ever. Sin migración, variables ni dependencias. Sale en la misma subida que `hoja-trazos` y `opciones-ambiguas`.
 - **Pruebas, con las tres juntas:** `tsc`, `eslint`, 629 unitarias, `validate:content`, `next build`, 29 visuales y 81 de Xiaomo, con sus dos fallos ya conocidos. Contra `hanzi-dev`: `lo-de-ayer`, `volver-con-atraso` y `clase-de-hoy` de 15 min.
 - **Sin probar:** celular real y producción con sesión.
+
+## 2026-12-29 — La traducción lleva pintado lo que equivale a la palabra
+
+- **Pedido de Ever,** mirando 为: «entendería mejor si el equivalente también está pintado». En 我为你高兴 ahora van del mismo color 为, «por» y «for».
+- Elegir, Escuchar y Pinyin ya lo hacían en español; la ficha no. Ahora también, en español e inglés, en la ficha del alumno y en la de la clase
+  (`card-back.tsx`). Nivel Acompañamiento; color `keyword`, sin nada nuevo en el sistema.
+- **La regla** (`sentence-highlight.ts`) ya no confunde «está» con «esta» y tiene versión para el inglés.
+- **Lo que la regla no encuentra** («voy» por 去, «por» por 为) está en `contenido/equivalencias.json`: 1417 frases, marcadas por agentes y revisadas
+  por otros, que cambiaron 157 de las 3014. Se pintan 2698 en español y 2687 en inglés; el resto no tiene equivalente claro. También lo usan los ejercicios.
+- Si una frase cambia y su marca ya no aparece, decide la regla. `equivalents.test.ts` avisa cuando pasa con el español.
+- **Probado:** `tsc`, `eslint`, 634 unitarias (cinco nuevas), `next build`, Xiaomo (81 y los dos fallos conocidos) y `traduccion-pintada.mjs` (nuevo) contra
+  `hanzi-dev`, a 390 y 1280 px, claro y oscuro. **Sin probar:** producción con sesión, celular real y la clase en vivo. Nadie que sepa bien chino ha revisado las marcas.
+- **Hallazgo, sin corregir:** unas 25 traducciones al inglés no dicen lo del chino (他高 «He weighs 270 pounds»; 你有一只鸟吗 «Are you mad?»; 她昨天病了 «I was ill yesterday»).
+- Capturas: `bitacora-capturas/2026-12-29/pintada-wei-{390,1280}{,-oscuro}-{antes,despues}.png` (8).

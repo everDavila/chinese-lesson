@@ -26,7 +26,7 @@ La corrección explica qué pasó y cómo reconocerlo la próxima vez. Correcta 
 - Escribir (D47): la palabra no se ve antes de escribirla; se calca solo la primera vez. El fallo dice qué trazo y hacia dónde va, no cuántos errores hubo. La valoración sale de los fallos. Prototipo: `design/practicar/escribir/prototipo.html`.
 
 ## Lectura y vocabulario
-Lectura: estilo editorial, ancho cómodo, texto chino legible; pinyin y traducción graduables; herramientas secundarias cerca del texto. Ficha: palabra, pronunciación, significado y uso en contexto antes de radicales, historia y nota cultural. No todo debe mostrarse de golpe.
+Lectura: estilo editorial, ancho cómodo, texto chino legible; pinyin y traducción graduables; herramientas secundarias cerca del texto. Ficha: palabra, pronunciación, significado y uso en contexto antes de radicales, historia y nota cultural. No todo debe mostrarse de golpe. En sus frases, la palabra y lo que le equivale en la traducción llevan el mismo color (`keyword`; Ever, 2026-12-29); si no hay un equivalente claro, no se pinta nada.
 
 ## Juegos
 Arte y metáfora propios; diseñar reglas del juego, reto y feedback diegético. El mundo/escena representa el progreso si conviene (p. ej., cerrojos o radio), no reemplazar con un cuestionario de tarjetas. Inicio explica objetivo, acción, condición de éxito; estado de fin, tiempo agotado si aplica, resumen. Compartir navegación, accesibilidad y marca, no imponer tarjeta de papel a escena narrativa.
