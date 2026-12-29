@@ -3,11 +3,10 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { setRequestLocale } from "next-intl/server";
 import { LabHistory } from "@/components/lab/lab-history";
-import { StudentCard } from "@/components/student/student-card";
+import { WriteGame } from "@/components/student/write-game";
 import { getDemoLesson } from "@/lib/demo-lesson";
 
-// Tarjeta del alumno (piloto): practicar los trazos de cada palabra de la
-// lección de ejemplo, valorar y ver la ficha. Sin cuenta ni base propia: el
+// «Escribir» con las palabras de la lección de ejemplo. Sin cuenta ni base propia: el
 // avance queda en el dispositivo. Enlazada desde el índice del laboratorio.
 export const metadata: Metadata = {
   title: "Tarjeta del alumno · prueba · Renshi",
@@ -32,7 +31,7 @@ async function Student({ params }: { params: PageProps<"/[locale]/lab/estudiante
   setRequestLocale(locale);
   const lesson = await getDemoLesson();
   if (!lesson) notFound();
-  return <StudentCard lesson={lesson} />;
+  return <WriteGame lesson={lesson} />;
 }
 
 async function History({ params }: { params: PageProps<"/[locale]/lab/estudiante">["params"] }) {

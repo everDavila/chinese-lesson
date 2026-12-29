@@ -5,7 +5,6 @@ import { Check } from "lucide-react";
 import { closeClass, openBlock, saveBlock, setStartLevel, settleCheck, startClass, type CheckAnswer } from "@/actions/class-today";
 import { ClozeGame } from "@/components/student/cloze-game";
 import { ChooseGame } from "@/components/student/choose-game";
-import { ExitButton } from "@/components/student/exit-button";
 import { FreeCorrectionGame } from "@/components/student/free-correction-game";
 import { ListeningGame } from "@/components/student/listening-game";
 import { OrderGame } from "@/components/student/order-game";
@@ -13,7 +12,7 @@ import { ClassFlowProvider } from "@/components/student/practice/class-flow";
 import { ResultsLayout } from "@/components/student/practice/practice-results";
 import { PracticeActionBar } from "@/components/student/practice/practice-shell";
 import { SentenceListeningGame } from "@/components/student/sentence-listening-game";
-import { StudentCard } from "@/components/student/student-card";
+import { WriteGame } from "@/components/student/write-game";
 import { StudyCard } from "@/components/student/study-card";
 import { StudySheet } from "@/components/student/study-sheet";
 import { ToneText } from "@/components/student/tone-text";
@@ -251,13 +250,13 @@ export function ClassToday({ lab = false, settings, open, plans, closing: earlie
     <ClassFlowProvider value={{ classId: stored.id, href: lab ? "/lab/clase" : "/", finish: () => finish(), leave }}>
       <div className="flex min-h-[calc(100svh-6rem)] flex-col">
         {/* La clave es el bloque: el mismo ejercicio en otro bloque empieza de cero. */}
-        {material?.kind === "check" ? <CheckGame key={block} classId={stored.id} material={material} onDone={settle} onLeave={leave} /> : <Exercise key={block} material={material} onFinish={() => finish()} />}
+        {material?.kind === "check" ? <CheckGame key={block} classId={stored.id} material={material} onDone={settle} onLeave={leave} /> : <Exercise key={block} material={material} />}
       </div>
     </ClassFlowProvider>
   );
 }
 
-function Exercise({ material, onFinish }: { material: LoadedBlock | null; onFinish: () => void }) {
+function Exercise({ material }: { material: LoadedBlock | null }) {
   if (!material || material.kind === "empty" || material.kind === "check") return null;
   if (material.kind === "own") return <FreeCorrectionGame tasks={material.tasks} signedIn />;
   if (material.kind === "grammar") return <ClassGrammar questions={material.questions} />;
@@ -270,16 +269,7 @@ function Exercise({ material, onFinish }: { material: LoadedBlock | null; onFini
   if (material.block === "teclear") return <TypeWordGame lesson={lesson} signedIn questions={material.typing ?? []} />;
   if (material.block === "ordenar") return <OrderGame lesson={lesson} signedIn seed={seed} items={material.order ?? []} />;
   if (material.block === "fallos") return <ChooseGame lesson={lesson} signedIn seed={seed} ask={material.ask} />;
-  // Escribir no tiene final propio: el botón de seguir va arriba, siempre a la vista.
-  return (
-    <>
-      <div className="flex items-center justify-between gap-2 border-b border-border px-4 py-2 sm:px-6">
-        <ExitButton answered />
-        <Button onClick={onFinish}>Seguir con la clase</Button>
-      </div>
-      <StudentCard lesson={lesson} signedIn bookmarked={bookmarks} favoriteSentences={favorites} />
-    </>
-  );
+  return <WriteGame lesson={lesson} signedIn written={material.written} bookmarked={bookmarks} />;
 }
 
 /** `action`: el botón principal, fijo abajo para que no quede bajo el pliegue. */

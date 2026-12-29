@@ -146,6 +146,7 @@ export function PracticeResults({
   rightLabel = "Correcta",
   current,
   more,
+  sheetActions,
   children,
 }: {
   /** Todo lo practicado, en su orden. */
@@ -169,6 +170,8 @@ export function PracticeResults({
   current?: string;
   /** Lo que ofrece seguir. Por defecto, «N palabras más»; null si repetir traería las mismas (Tonos). */
   more?: React.ReactNode;
+  /** Acciones sobre la palabra en su ficha (Escribir: «Ya la sé»). */
+  sheetActions?: (item: LessonItem) => React.ReactNode;
   children?: React.ReactNode;
 }) {
   const [open, setOpen] = useState<number | null>(null);
@@ -228,7 +231,7 @@ export function PracticeResults({
         {group(`${nouns[1][0].toUpperCase()}${nouns[1].slice(1)} para reforzar`, weak, hollow === 0 ? undefined : hollow === 1 ? "La hueca te falta; al recuperarla, se llena de tinta." : "Las huecas te faltan; al recuperarlas, se llenan de tinta.")}
         {group(rightTitle, right)}
       </div>
-      <WordSheet items={sheet.flatMap((r) => items.get(r.id) ?? [])} index={open} onIndexChange={setOpen} />
+      <WordSheet items={sheet.flatMap((r) => items.get(r.id) ?? [])} index={open} onIndexChange={setOpen} actions={sheetActions} />
     </ResultsLayout>
   );
 }

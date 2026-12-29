@@ -5229,3 +5229,26 @@ valoración automática según los fallos, en vez de los cuatro botones. «Ya la
 sale de sus líneas centrales: se leyó en los 14 caracteres del prototipo; faltan los demás de HSK 1 a 3 y la revisión de la profesora.
 Capturas: `bitacora-capturas/2026-12-29/24-escribir-hoy.png`, `24-escribir-propuesta-claro.png`, `24-escribir-propuesta-oscuro.png` y
 `24-escribir-propuesta-escritorio.png`.
+
+## 2026-12-29 — «Escribir»: de memoria, y te dice qué trazo falló (rama `escribir-cuaderno`, D47)
+
+**Origen.** GO de Ever a los cuatro cambios del prototipo, incluida la valoración automática.
+
+**Qué cambió.**
+- **Sin lista previa** (enseñaba la respuesta) y con cabecera, panel, resultado y refuerzo comunes. `student-card.tsx` pasa a `write-game.tsx`.
+- **Una casilla grande** (`practice/write-pad.tsx`), un carácter a la vez. La guía sale sola en las palabras nunca escritas. «No me sale»
+  dibuja el orden (con 0,25 s entre trazos, antes 1 s) y se sigue sobre la guía o con «Seguir».
+- **El trazo que falló**, en rojo, se vuelve a dibujar y se explica (`src/lib/stroke-way.ts`), con la oración.
+- **La valoración sale de los fallos** (`src/lib/write-attempt.ts`), con la escala que la app ya sugería. Calcada sin fallos es «Bien», no «Fácil».
+- **Se guarda el primer intento**; repetirla o reforzarla ya no guarda nada. Antes se guardaba cada repetición.
+- «Ya la sé», «No me la preguntes más» y la favorita están en la ficha del resultado. En «Clase de hoy» no hay resultado, así que ahí no salen;
+  tampoco el botón para saltar el bloque, que los otros ejercicios no tienen.
+- Se retiran los ajustes que solo usaba esta pantalla: modo, qué hacer al terminar, qué mostrar y colores por tono.
+
+**Probado:** `tsc`, `eslint`, `next build`, 628 unitarias (siete nuevas), Xiaomo (83) y `escribir-cuaderno.mjs` (nuevo): siete anchos, claro y
+oscuro, en Chromium, y 360, 390 y 1280 en WebKit, más las palabras y oraciones más largas. Contra `hanzi-dev`: `escribir-con-sesion.mjs` (nuevo)
+y `clase-de-hoy.mjs` de 30 y 60 min; a este se le enseñó «Teclear» y a contar solo la destreza de reconocer.
+Los 5211 trazos de los 655 caracteres de HSK 1 a 3 dan 45 descripciones; se miraron todas con ejemplos dibujados.
+**Sin probar:** escribir con el dedo en un celular real, visuales y producción. Las descripciones no las ha visto la profesora. No lleva «Reportar»: la
+base no admite este ejercicio sin una migración.
+Capturas: `bitacora-capturas/2026-12-29/24-escribir-hoy.png` (antes) y `25-escribir-despues-*.png` (6).

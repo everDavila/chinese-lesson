@@ -16,19 +16,10 @@ export type PracticeRecord = {
 };
 
 export type Prefs = {
-  /** Cómo practica: con contorno, de memoria, o sorteado por palabra. */
-  mode: WritingMode | "random";
-  /** Al valorar: girar a la ficha, o solo practicar (sin valorar ni girar). */
-  after: "detail" | "practice";
-  /** Mientras escribe, mostrar el significado y/o el pinyin (con sus tonos) sobre la cuadrícula. */
-  showMeaning: boolean;
-  showPinyin: boolean;
   /** En la tarjeta de estudio, mostrar el pinyin ya en el frente (por defecto no: se reconoce primero). */
   studyPinyin: boolean;
   /** Pinyin de las frases de ejemplo en el reverso: por defecto oculto (se lee el chino primero); cada frase lo revela aparte. */
   sentencePinyin: boolean;
-  /** Pinta cada sílaba del pinyin (y su curva) del color de su tono. */
-  toneColors: boolean;
   /** Velocidad de la voz: la lee `speakChinese` de esta misma clave. */
   audioRate: 0.6 | 0.8 | 1;
 };
@@ -66,16 +57,13 @@ function createStore<T>(key: string, fallback: T, valid: (value: unknown) => val
   };
 }
 
-const DEFAULT_PREFS: Prefs = { mode: "guide", after: "detail", showMeaning: true, showPinyin: true, studyPinyin: false, sentencePinyin: false, toneColors: true, audioRate: 0.8 };
+const DEFAULT_PREFS: Prefs = { studyPinyin: false, sentencePinyin: false, audioRate: 0.8 };
 const isObject = (v: unknown): v is Record<string, unknown> => typeof v === "object" && v !== null;
 
 export const prefsStore = createStore<Prefs>(
   "renshi:alumno:preferencias",
   DEFAULT_PREFS,
-  (v): v is Prefs =>
-    isObject(v) &&
-    ["guide", "free", "random"].includes(v.mode as string) &&
-    ["detail", "practice"].includes(v.after as string),
+  isObject as (v: unknown) => v is Prefs,
   // Ajustes guardados antes de que existieran los nuevos: se completan, no se pierden.
   (v) => ({ ...DEFAULT_PREFS, ...v }),
 );
@@ -93,7 +81,7 @@ export const progressStore = {
   },
 };
 
-/** Valoración sugerida según los errores por carácter (el alumno puede cambiarla). */
+/** Valoración sugerida según los errores por carácter (en «Escribir» se guarda tal cual: write-attempt.ts). */
 export function suggestRating(mistakes: number, chars: number, gaveUp: boolean): Rating {
   if (gaveUp) return 1;
   const perChar = mistakes / Math.max(chars, 1);

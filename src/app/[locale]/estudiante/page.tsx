@@ -17,7 +17,7 @@ import { ListeningGame } from "@/components/student/listening-game";
 import { PracticeMemory } from "@/components/student/practice-memory";
 import { PairingGame } from "@/components/student/pairing-game";
 import { TonePractice } from "@/components/student/tone-practice";
-import { StudentCard } from "@/components/student/student-card";
+import { WriteGame } from "@/components/student/write-game";
 import { FreshAfterExit } from "@/components/student/exit-button";
 import { StudentShell } from "@/components/student/student-shell";
 import { StudyCard } from "@/components/student/study-card";
@@ -41,7 +41,7 @@ import { getEntries, getSpareCards, getSyllables, getToneTwins, withCharNotes } 
 import { buildQuestionsFor as buildTypeQuestions } from "@/lib/type-word";
 import { DEFAULT_AMOUNT, PRACTICE_AMOUNTS, parseAmount, parseExercise, parseExerciseId, parseWordIds, skillOf, type SourceProgress, type ThemeGroup } from "@/lib/practice-pick";
 import { getBookmarkIds, getLevelProgress, getSentenceBookmarkIds } from "@/lib/student-progress";
-import { getClozeMaterial, getSeenWords, getSoundAlikes, getBlockProgress, listFrequencyBlocks, listRadicalBlocks, getLexicon, listThemesWithProgress, planPractice } from "@/lib/student-practice";
+import { getClozeMaterial, getSeenWords, getSoundAlikes, getWrittenIds, getBlockProgress, listFrequencyBlocks, listRadicalBlocks, getLexicon, listThemesWithProgress, planPractice } from "@/lib/student-practice";
 import { getDueWords, getStudentStats } from "@/lib/student-stats";
 import { PracticeSkeleton } from "@/components/student/practice-skeleton";
 import { MistakesPractice } from "@/components/student/mistakes-practice";
@@ -224,6 +224,8 @@ async function Practice({
   const lesson = fitSentences(base, seenWords);
   // «Ordenar» parte las frases aquí, con el catálogo, y entrega al juego las piezas ya armadas.
   const orderItems = exercise === "order" ? orderItemsOf(lesson, await getLexicon(), ORDER_ADJUSTS, ORDER_NOTES) : [];
+  // «Escribir» pone la guía sola en las que nunca se escribieron.
+  const written = exercise === "write" ? await getWrittenIds(senseIds) : [];
   const key = `${exercise}:${title}:${senseIds.join(",")}`;
   // Semilla por visita: la misma práctica no pone la correcta siempre en el mismo sitio.
   // Sale del servidor para que el render y la hidratación barajen igual.
@@ -260,7 +262,7 @@ async function Practice({
     ) : exercise === "card" ? (
       <StudyCard key={key} lesson={lesson} signedIn bookmarked={bookmarks} favoriteSentences={favoriteSentences} />
     ) : (
-      <StudentCard key={key} lesson={lesson} signedIn bookmarked={bookmarks} favoriteSentences={favoriteSentences} />
+      <WriteGame key={key} lesson={lesson} signedIn written={written} bookmarked={bookmarks} />
     ),
   );
 }

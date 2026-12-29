@@ -10,6 +10,7 @@ import examples1 from "../../contenido/ejemplos-hsk1-curados-codex.json";
 import examples2 from "../../contenido/ejemplos-hsk2-curados-codex.json";
 import examples3 from "../../contenido/ejemplos-hsk3-curados-codex.json";
 import characters from "../../data/characters.json";
+import { readStrokes } from "./hanzi-data";
 import type { Lesson } from "./lesson-types";
 import { shuffled, type PairCard } from "./pairing";
 import { buildEntries, type SentenceEntry } from "./practice-sentences";
@@ -80,6 +81,23 @@ export function getToneTwins(lesson: Lesson): ToneTwins {
     return (sense && toneItem({ id: it.senseId ?? `n${i}`, hanzi: it.word.hanzi, meaning: "", pinyin: sense.pinyin })) || [];
   });
   return toneTwins(items, monosyllables);
+}
+
+/** Banco de «Escribir»: las palabras pedidas de HSK 1 a 3, con sus trazos y su primera frase. */
+export function writeLessonOf(hanzi: readonly string[]): Lesson {
+  const sources = [[level1, meanings1, examples1], [level2, meanings2, examples2], [level3, meanings3, examples3]] as const;
+  const items = hanzi.flatMap((h) => sources.flatMap(([, { meanings }, { examples }], i) => {
+    const m = meanings.find((x) => x.hanzi === h);
+    const s = examples.find((x) => x.hanzi === h)?.sentences[0];
+    if (!m) return [];
+    return [{
+      senseId: `n-${h}`,
+      senseIndex: 0,
+      characters: Array.from(h).map((char) => ({ char, info: null, strokes: readStrokes(char) })),
+      word: { hanzi: h, hsk: i + 1, senses: [{ pinyin: m.pinyin, category: "", meaning: { es: m.meaningEs, en: "" }, sentences: s ? [{ zh: s.zh, pinyin: s.pinyin, es: s.es, en: "" }] : [] }] },
+    }];
+  }).slice(0, 1));
+  return { title: "Escribir", componentMeanings: {}, items };
 }
 
 /** La lección que abre la ficha de cada palabra en la pantalla final. */

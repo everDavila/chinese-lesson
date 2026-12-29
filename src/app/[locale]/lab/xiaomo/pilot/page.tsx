@@ -17,11 +17,12 @@ import { PinyinGame } from "@/components/student/pinyin-game";
 import { StudyCard } from "@/components/student/study-card";
 import { StudySheet } from "@/components/student/study-sheet";
 import { TonePractice } from "@/components/student/tone-practice";
-import { getEntries, getSpareCards, getSyllables, getToneTwins, lessonOf, withCharNotes } from "@/lib/practice-sentences-data";
+import { getEntries, getSpareCards, getSyllables, getToneTwins, lessonOf, withCharNotes, writeLessonOf } from "@/lib/practice-sentences-data";
 import { buildQuestionsFor as buildSentenceQuestions } from "@/lib/listen-sentence";
 import { SentenceListeningGame } from "@/components/student/sentence-listening-game";
 import { buildQuestionsFor as buildTypeQuestions } from "@/lib/type-word";
 import { TypeWordGame } from "@/components/student/type-word-game";
+import { WriteGame } from "@/components/student/write-game";
 import { getDemoLesson } from "@/lib/demo-lesson";
 import { buildSession as buildGrammarSession, flattenPoints, type GrammarPoint } from "@/lib/grammar-practice";
 import { seededRng } from "@/lib/pairing";
@@ -34,7 +35,7 @@ import { BENCH_LEXICON, BENCH_WORDS, benchLesson, benchLongLesson, benchPairsLes
 // ejemplo y sin sesión (signedIn = false: no guardan nada ni llaman a la base). Sirve para
 // ver y probar la pantalla de resultados con Xiaomo sin necesitar una cuenta de alumno.
 // ?p=tarjeta | ficha | parejas | oir | tonos | cultura | vacio-alumno | vacio-docente
-//   | pinyin | pinyin-largas | tonos-largas | parejas-largas | ordenar | ordenar-largas | completar | completar-largas | elegir | elegir-largas | sonidos | sonidos-largas | gramatica | gramatica-ia
+//   | pinyin | pinyin-largas | tonos-largas | parejas-largas | ordenar | ordenar-largas | completar | completar-largas | elegir | elegir-largas | sonidos | sonidos-largas | escribir | gramatica | gramatica-ia
 // parejas20: cuatro rondas con 20 palabras fijas; con &fuente=x&n=20 el final ofrece «20 palabras más».
 // gramatica: 5 consignas HSK 1 con semilla fija (siempre las mismas), sin sesión.
 // gramatica-ia: las consignas de 想 y 很 con la revisión de la IA simulada (no llama a DeepSeek).
@@ -59,7 +60,7 @@ export default function Page({ params, searchParams }: PageProps<"/[locale]/lab/
 async function Pilot({ params, searchParams }: Pick<PageProps<"/[locale]/lab/xiaomo/pilot">, "params" | "searchParams">) {
   const { locale } = await params;
   setRequestLocale(locale);
-  const { p } = await searchParams;
+  const { p, palabras } = await searchParams;
   switch (p) {
     case "pinyin": return <PinyinGame lesson={benchLesson()} />;
     case "pinyin-largas": return <PinyinGame lesson={benchPinyinLesson()} />;
@@ -83,6 +84,11 @@ async function Pilot({ params, searchParams }: Pick<PageProps<"/[locale]/lab/xia
       const words = ["酒店", "教室", "坐", "女儿", "一点儿", "一边", "图书馆", "聊"].map((h) => h === erhua.hanzi ? [erhua] : getEntries().filter((e) => e.hanzi === h));
       const questions = withCharNotes(buildTypeQuestions(words, getSyllables(), seededRng(4)));
       return <TypeWordGame lesson={lessonOf("Teclear", questions.map((q) => q.card))} questions={questions} />;
+    }
+    // De uno a cuatro caracteres; con &palabras=水,朋友 salen esas (las que estén en HSK 1 a 3).
+    case "escribir": {
+      const wanted = typeof palabras === "string" ? palabras.split(",").slice(0, 40) : ["水", "朋友", "图书馆", "不好意思"];
+      return <WriteGame lesson={writeLessonOf(wanted)} />;
     }
     case "parejas-largas": { const lesson = benchPairsLongLesson(); return <PairingGame lesson={lesson} spares={getSpareCards(lesson, seededRng(1))} />; }
     case "parejas20": return <PairingGame lesson={benchPairsLesson()} />;

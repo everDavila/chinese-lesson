@@ -9,10 +9,10 @@ import { FichaEstudio } from "../ficha-estudio";
 
 /**
  * La ficha de una palabra ya practicada, en una hoja sobre el resultado: su oración en
- * contexto, su audio y cómo se forma. Solo consulta: no guarda nada ni mueve el repaso.
+ * contexto, su audio y cómo se forma. Solo consulta, salvo lo que traiga `actions`.
  * Con Anterior y Siguiente se recorre la lista sin cerrar. `index` null: cerrada.
  */
-export function WordSheet({ items, index, onIndexChange }: { items: readonly LessonItem[]; index: number | null; onIndexChange: (index: number | null) => void }) {
+export function WordSheet({ items, index, onIndexChange, actions }: { items: readonly LessonItem[]; index: number | null; onIndexChange: (index: number | null) => void; /** Lo que se puede hacer con la palabra, en una fila bajo la cabecera (Escribir). */ actions?: (item: LessonItem) => React.ReactNode }) {
   const body = useRef<HTMLDivElement>(null);
   // Cada palabra se lee desde arriba.
   useEffect(() => {
@@ -36,6 +36,7 @@ export function WordSheet({ items, index, onIndexChange }: { items: readonly Les
                   <X aria-hidden className="size-5" />
                 </Dialog.Close>
               </header>
+              {actions?.(item)}
               <div ref={body} className="min-h-0 flex-1 overflow-y-auto px-5 pt-3 pb-6">
                 <FichaEstudio key={index} item={item} />
               </div>

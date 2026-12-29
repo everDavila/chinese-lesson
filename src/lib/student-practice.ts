@@ -148,6 +148,12 @@ export async function skillStates(skill: Skill): Promise<Map<string, PickState>>
   return new Map(rows.map((r) => [r.sense_id, { stage: r.stage, dueAt: r.due_at, updatedAt: r.updated_at }]));
 }
 
+/** De estas palabras, las que ya escribió alguna vez. Si no se puede saber, ninguna: salen con la guía. */
+export async function getWrittenIds(senseIds: readonly string[]): Promise<string[]> {
+  const states = await skillStates("write").catch(() => new Map<string, PickState>());
+  return senseIds.filter((id) => states.has(id));
+}
+
 /** Las palabras que el alumno ya vio alguna vez, en cualquier destreza: para elegir frases que las reutilicen. */
 export async function getSeenWords(): Promise<Set<string>> {
   const supabase = await createClient();
