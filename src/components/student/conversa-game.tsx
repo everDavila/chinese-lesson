@@ -347,18 +347,20 @@ export function ConversaGame({ scene, openerPinyin, signedIn, onExit, onDone }: 
 
   return (
     <div className="mx-auto flex w-full max-w-xl min-h-0 flex-1 flex-col">
-      <header className="sticky top-[var(--lab-banner-h,0px)] z-10 flex flex-col gap-2 border-b border-border bg-background px-4 py-2">
+      <header className="sticky top-[var(--lab-banner-h,0px)] z-10 flex flex-col gap-2 border-b border-border bg-background px-4 pt-2 pb-3">
         <div className="flex items-center gap-2">
           <button type="button" onClick={onExit} aria-label="Salir de la escena" className="-ml-2 flex size-11 items-center justify-center"><ChevronLeft className="size-5" aria-hidden /></button>
           <h1 lang="zh-Hans" className="font-hanzi text-lg font-semibold">{scene.zh}</h1>
           <span className="ml-auto text-sm whitespace-nowrap text-muted-foreground">{goals.length} de {scene.metas.length} metas</span>
         </div>
         <GoalTrack scene={scene} goals={goals} />
-        <section aria-label="Metas de la conversación" className="rounded-xl border border-border bg-card px-3.5 pt-2.5 pb-1.5">
-          <h2 className="mb-0.5 text-[13px] font-medium text-muted-foreground">Metas de la conversación</h2>
-          <GoalList scene={scene} goals={goals} fresh={fresh} />
-        </section>
       </header>
+
+      {/* Fijos solo el título y los tramos (D37): la lista se ve al empezar y sube con la conversación, para que con el teclado abierto quede espacio. */}
+      <section aria-label="Metas de la conversación" className="mx-4 mt-3 rounded-xl border border-border bg-card px-3.5 pt-2.5 pb-1.5">
+        <h2 className="mb-0.5 text-[13px] font-medium text-muted-foreground">Metas de la conversación</h2>
+        <GoalList scene={scene} goals={goals} fresh={fresh} />
+      </section>
 
       <main className="flex flex-1 flex-col gap-2.5 px-4 py-4" aria-live="polite">
         {lines.map((l, i) => {

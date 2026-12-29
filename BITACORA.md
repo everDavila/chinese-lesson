@@ -4381,3 +4381,17 @@ Sin probar: celular real y Safari. La escalera depende de que la IA marque «no 
 - `corregir-hsk2-3.mjs --archivo correcciones-hsk1.json` (132) y `sync-curated-hsk-examples.mjs` con los tres lotes (4 de HSK 1, 3 de HSK 2 y 17 de HSK 3).
 - **Comprobado contra el respaldo:** de 11132 sentidos cambiaron 132, solo `meaning_es`; de 3390 frases cambiaron 24 (23 traducciones y un pinyin). Ningún hanzi cambió. Los 132 y los tres lotes quedaron iguales a lo aprobado. Recorrido de producción sin sesión, bien.
 - **Sin probar:** las fichas con sesión en producción.
+---
+
+## 2026-12-29 — «Conversa»: solo el título y los tramos quedan fijos
+
+**Por qué.** A 390 px, la cabecera fija con la lista de metas (≈280 px) más la barra de escribir (≈170 px) dejaban poca conversación a la vista con el teclado abierto. Ever eligió dejar fijos solo el título y los tramos.
+
+**Qué cambió.** La lista «Metas de la conversación» sale de la cabecera fija: se ve al empezar y sube con la conversación. Los tramos siguen mostrando el avance. D37 actualizada en `design-system/decisions.md`, CHANGELOG y BRIEF-CONVERSA.md.
+
+**Pruebas.** `tsc`, eslint, `test:unit` y `tests/scripts/conversa.mjs` contra `hanzi-dev` («Todo bien»).
+
+**Sin probar.** Celular real con el teclado abierto y Safari.
+
+Capturas: `bitacora-capturas/2026-12-29/conversa-3-conversando-390.png` (lista arriba, cabecera solo con título y tramos), `conversa-9-xiaomo-390.png` (la lista ya subió; quedan los tramos).
+

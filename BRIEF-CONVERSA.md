@@ -123,7 +123,7 @@ guardar el historial de conversaciones, HSK 4 en adelante.
 ## Metas y asistencia progresiva (2026-12-29, GO de Ever sobre el prototipo)
 
 - **Metas (D37):** bajo el título, tres tramos que se pintan al cumplir cada meta y «N de 3 metas»; debajo, la lista
-  «Metas de la conversación» siempre visible (check de acierto, punto dorado y negrita la que sigue, gris lo que falta).
+  «Metas de la conversación» visible al empezar; sube con la conversación y solo quedan fijos el título y los tramos (check de acierto, punto dorado y negrita la que sigue, gris lo que falta).
 - **Escalera de ayuda (D38):** 1.º ella reacciona; 2.º la reformula más simple (regla en su instrucción); al 3.º intento,
   sin llamar a la IA, Xiaomo con qué le preguntan, un molde con hueco y «Ver un ejemplo». El molde llega en el mismo
   turno (`ayuda` en el JSON, solo cuando no entendió) y el código lo valida; si falta, se abre «¿Cómo lo digo?».
