@@ -4057,7 +4057,7 @@ Capturas: `completar-antes-*`, `completar-despues-*` (390 y 1280, claro y oscuro
 
 ## 2026-12-28 — Ejemplos cuya traducción perdía la palabra (rama `ejemplos-que-ensenan`)
 
-- **Qué:** triaje de los avisos C (19), D (138) y G (536) de `auditar-ejemplos.mjs` en HSK 1 a 3. La mayoría es ruido; se corrigen 22 traducciones y un pinyin (把门开开, «Bǎmén» → «Bǎ mén»). Son 24 filas: 3 en HSK 1, 4 en HSK 2 y 17 en HSK 3. **Ningún cambio toca el chino.**
+- **Qué:** triaje de los avisos C (19), D (138) y G (536) de `auditar-ejemplos.mjs` en HSK 1 a 3. La mayoría es ruido; se corrigen 22 traducciones y un pinyin (把门开开, «Bǎmén» → «Bǎ mén»). Son 24 filas: 4 en HSK 1, 3 en HSK 2 y 17 en HSK 3. **Ningún cambio toca el chino.**
 - **El fallo típico:** la frase en español era natural, pero dejaba fuera la palabra que enseña. 那些狗都很大 sin «todos», 我现在不想吃午饭 «No quiero comer ahora», 别让狗进来 «Mantén al perro fuera», 你必须离开 «Es necesario que te vayas». También cinco frases con 您 traducidas de tú.
 - **Base:** aplicado en `hanzi-dev`; al repetir la simulación, 0 cambios. **Producción pendiente del GO de Ever:** la simulación da las mismas 24 actualizaciones, sin altas ni borrados.
 - **Quedan para la tanda del chino, con audio, tras la profesora:** 我起床早 (más natural 我起得早), 你听见吗 (你听见了吗), 我不要一辆车; y un espacio antes de «？» en 你愿意等吗, 谁渴了 y 这是谁的手表呢.
@@ -4262,3 +4262,14 @@ en falso.
 - Merge `a7968df`, en la revisión que ordenó Ever. Sin choques, migración, variables ni dependencias. Cierra el hueco anotado al integrar los frenos: la escena ya no se traba si la ayuda falla o se cierra.
 - **Probado:** GitHub en verde, `next build`, `tsc`, `eslint`, 589 unitarias, `validate:content` y Xiaomo (80 de 82: las dos conocidas de la analítica de Vercel en el build local).
 - **Sin probar:** el freno 2 en vivo, celular real y producción con sesión.
+
+## 2026-12-28 — Significados de HSK 1 sin restos de diccionario (rama `significados-hsk1`)
+
+- **Por qué:** HSK 2 y 3 se revisaron el 2026-12-27; HSK 1 seguía con restos de diccionario: 猫 «esconderse», 二 «tonto», 唱 «llamar a gritos», 没有 «no ser», 下雨 «lloviendo», 来 «yo lo hago», 想 «echar de menos». Y 明天, 上午 y 早上 decían «mañana» los tres.
+- **Qué cambia:** 132 de 300 significados, con el criterio de HSK 2 y 3: primero el uso principal, sin sentidos raros y en español latino neutro. Tabla: `contenido/borradores/correcciones-hsk1.md`. No toca chino, pinyin, frases ni audios.
+- **Guion:** `corregir-hsk2-3.mjs` acepta `--archivo correcciones-hsk1.json`; sin esa opción hace lo de siempre.
+- **Base (GO de Ever el 2026-12-29):** los 132 aplicados en `hanzi-dev`, con respaldo `backups/supabase-dev-2026-12-29T0503.json`; al repetir la simulación, 0 cambios. **Producción:** tiene el GO y falta cargarla, con respaldo previo; la simulación da 132, sin filas que no cuadren.
+- **Visto, sin tocar:** en 东西, 家, 觉得, 认识 y 知道 el archivo dice algo distinto de la base (la base está mejor). La columna en inglés no se revisó. Los matices de 想, 还 y 一 usan «echar de menos» y «segunda tonal». Algunas palabras conservan un sentido sin frase de ejemplo (大, 分, 开, 日, 想, 只, entre otras).
+- **Probado (2026-12-29, sobre `master` al día):** `tsc`, `eslint`, 589 unitarias, `validate:content`, `validate-spanish` y `next build`. Contra `hanzi-dev`, con alumnos temporales borrados: `significados-hsk1.mjs` (cinco fichas y la primera pregunta de «Elegir» a 360 y 390 px, claro y oscuro), `completar-con-sesion` y `escuchar-con-sesion`.
+- **Sin probar:** el resto de fichas una por una, celular real, Safari y la revisión del chino por una persona.
+- Capturas: `bitacora-capturas/2026-12-29/significados-hsk1-{mao,elegir}-390{,-oscuro}-{antes,despues}.png`.
