@@ -5207,3 +5207,9 @@ y los ejercicios la prefieren. `corregir-hsk2-3.mjs` acepta la sección `maestra
 temporales borrados. Respaldo `backups/supabase-dev-2026-12-29T2117.json`, carga en `hanzi-dev`; producción, solo simulación. Sin
 `next build`, visuales ni Xiaomo: no cambia código de la app. Sin probar: modo clase, «Ordenar» y celular real.
 Capturas: `bitacora-capturas/2026-12-29/maestra-jia-390-*` y `maestra-zhang-390-*`, antes y después, claro y oscuro.
+
+## 2026-12-29 — Integración de frases-maestras
+
+- Unida a `master`: el lote de 34 frases maestras y la sección `maestras` de `corregir-hsk2-3.mjs`. No cambia código de la app ni trae migración.
+- **Pruebas:** `tsc`, `eslint`, 621 unitarias, `validate:content`, `validate:spanish`, `next build`, 29 visuales y 81 de Xiaomo, con sus dos fallos ya conocidos.
+- **Pendiente:** los lotes de `clase-de-palabra` (24 filas) y `frases-maestras` (34 filas) no están cargados en la base de producción; la simulación cuadra y esperan el GO de Ever.
