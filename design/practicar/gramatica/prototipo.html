@@ -1,0 +1,553 @@
+<!DOCTYPE html>
+<html lang="es" data-estado="inicial">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="claude:search" content="Prototipo jugable del ejercicio Gramática de Renshi: se escribe la frase china en papel cuadriculado y la corrección va encima de lo que escribiste, en la franja libre entre renglones.">
+<title>Gramática: la corrección va sobre tu frase</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;700&family=Noto+Serif+SC:wght@400;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400..700;1,8..60,400..700&display=swap">
+<style>
+/* Tokens copiados de src/app/globals.css: no los edites aquí. */
+:root {
+  /* «only light»: el Chrome de algunos teléfonos oscurece a la fuerza las páginas
+     claras y mezcla los colores (el fondo sale marrón y el botón elegido pierde
+     contraste). El tema oscuro de verdad lo da la clase .dark, más abajo. */
+  color-scheme: only light;
+  --background: oklch(0.959 0.013 87); /* #F5F1E8 papel */
+  --foreground: oklch(0.254 0.009 75); /* #25221E tinta */
+  --card: oklch(0.991 0.01 87); /* #FFFCF5 superficie */
+  --card-foreground: oklch(0.254 0.009 75);
+  --popover: oklch(0.991 0.01 87);
+  --popover-foreground: oklch(0.254 0.009 75);
+  --primary: oklch(0.496 0.151 29); /* #A7352B rojo sello: botones principales */
+  --primary-foreground: oklch(0.991 0.01 87);
+  --secondary: oklch(0.93 0.015 85);
+  --secondary-foreground: oklch(0.254 0.009 75);
+  --muted: oklch(0.93 0.015 85);
+  --muted-foreground: oklch(0.45 0.02 60);
+  --accent: oklch(0.91 0.025 82); /* dorado secundario #99743D, versión tenue de fondo */
+  --accent-foreground: oklch(0.254 0.009 75);
+  --destructive: oklch(0.55 0.2 27);
+  --border: oklch(0.87 0.02 82);
+  /* Borde de campos y casillas: 3:1 contra fondo y tarjeta (WCAG 1.4.11). */
+  --input: oklch(0.6 0.02 80);
+  --ring: oklch(0.584 0.086 76); /* #99743D dorado secundario */
+  --chart-1: oklch(0.65 0.15 25);
+  --chart-2: oklch(0.75 0.14 70);
+  --chart-3: oklch(0.65 0.12 160);
+  --chart-4: oklch(0.6 0.1 250);
+  --chart-5: oklch(0.5 0.02 60);
+  --radius: 0.75rem;
+  /* Rojo sello: la acción de dar clase y el acento de identidad (igual en ambos
+     temas). Dorado: estructura (etiquetas, iconos de sección). En claro el
+     dorado va un poco más oscuro que #99743D para llegar a 4.5:1 en texto chico. */
+  --seal: oklch(0.496 0.151 29);
+  --gold: oklch(0.5 0.088 76);
+  /* «Pigmentos de tinta» de las cinco dimensiones de Practicar: ocre, índigo,
+     ciruela, sello y jade, con la misma saturación apagada. */
+  --dim-voc: #A9792F;
+  --dim-aud: #3F6A94;
+  --dim-fon: #7A4F8F;
+  --dim-esc: #A7352B;
+  --dim-ctx: #3F7A5E;
+  /* Tonos con los pigmentos de tinta (1 sello, 2 jade, 3 índigo, 4 ciruela): la misma convención rojo,
+     verde, azul y violeta, más apagada. Por ahora solo los usa «¿Cómo se lee?»; ToneText sigue con Tailwind. */
+  --tone-1: var(--dim-esc);
+  --tone-2: var(--dim-ctx);
+  --tone-3: var(--dim-aud);
+  --tone-4: var(--dim-fon);
+  /* Gramática («Estructura de la frase»): el color dice qué hace cada palabra. Azul, personas y cosas; jade,
+     acción y cómo es; dorado, lo que matiza; ciruela, lo que arma la frase (medidas, partículas, 在, 里).
+     Son los mismos pigmentos, así que cambian solos en oscuro. Nunca junto a los colores de los tonos. */
+  --grammar-thing: var(--dim-aud);
+  --grammar-action: var(--dim-ctx);
+  --grammar-nuance: var(--gold);
+  --grammar-link: var(--dim-fon);
+  --sidebar: oklch(0.94 0.014 86);
+  --sidebar-foreground: oklch(0.254 0.009 75);
+  --sidebar-primary: oklch(0.496 0.151 29);
+  --sidebar-primary-foreground: oklch(0.991 0.01 87);
+  --sidebar-accent: oklch(0.91 0.025 82);
+  --sidebar-accent-foreground: oklch(0.254 0.009 75);
+  --sidebar-border: oklch(0.87 0.02 82);
+  --sidebar-ring: oklch(0.584 0.086 76);
+
+  /* Semánticos del chino */
+  --keyword: oklch(0.6 0.13 25); /* rojo suave: solo la palabra clave */
+  /* La misma palabra clave dentro de texto chico (matiz, nota): con el rojo
+     suave daba 3.3:1 y el texto normal necesita 4.5:1 (prueba a11y.spec). */
+  --keyword-text: oklch(0.5 0.15 25);
+  --radical: oklch(0.58 0.09 155); /* verde: radical / parte semántica */
+  --phonetic: oklch(0.6 0.08 250); /* azul pizarra: componente fonético */
+  /* Anverso monocromático: todo el carácter en el tono de la tinta (h 60) y
+     los componentes solo cambian de saturación y luminosidad, nunca de tono.
+     Radical: tinta sepia más saturada; fonético: paso intermedio. */
+  --hanzi-ink: oklch(0.2 0.01 60); /* tinta de los hanzi, separada del texto */
+  --radical-subtle: oklch(0.42 0.09 55);
+  --phonetic-subtle: oklch(0.31 0.045 58);
+  --stroke-ghost: oklch(0.8 0.015 70); /* trazos pendientes de la animación */
+  --grid-line: oklch(0.78 0.03 40); /* retícula 米字格 */
+
+  /* Valoración y semáforo (mismo mapeo en ambos) */
+  --rating-1: oklch(0.62 0.16 20); /* No la sé · 🔴 */
+  --rating-2: oklch(0.75 0.14 65); /* Me costó · 🟡 */
+  --rating-3: oklch(0.68 0.13 135); /* Bien · 🟢 (más amarillo que el radical) */
+  --rating-4: oklch(0.62 0.1 240); /* Fácil */
+  --no-data: oklch(0.75 0.005 60); /* ⚪ pocos datos */
+}
+.dark {
+  color-scheme: dark;
+  /* Paleta "dorada" (rama estetica/dark-dorado): negro carbón frío (no marrón),
+     texto crema, botones y bordes dorados. */
+  --background: oklch(0.188 0.007 229); /* #101416 */
+  --foreground: oklch(0.938 0.028 79); /* #F5E9D6 crema */
+  --card: oklch(0.235 0.012 237); /* #191F23 superficie */
+  --card-foreground: oklch(0.938 0.028 79);
+  --popover: oklch(0.255 0.012 237);
+  --popover-foreground: oklch(0.938 0.028 79);
+  --primary: oklch(0.768 0.098 78); /* #D6AC69 dorado principal */
+  --primary-foreground: oklch(0.188 0.007 229);
+  --secondary: oklch(0.25 0.013 235);
+  --secondary-foreground: oklch(0.938 0.028 79);
+  --muted: oklch(0.25 0.013 235);
+  --muted-foreground: oklch(0.72 0.035 80);
+  --accent: oklch(0.27 0.014 235);
+  --accent-foreground: oklch(0.938 0.028 79);
+  --destructive: oklch(0.572 0.157 29); /* #C34B3D rojo sello */
+  --border: oklch(0.768 0.098 78 / 22%);
+  --input: oklch(0.55 0.05 80); /* 3:1 sobre fondo y tarjeta (WCAG 1.4.11) */
+  --ring: oklch(0.768 0.098 78 / 60%);
+  --chart-1: oklch(0.7 0.13 30);
+  --chart-2: oklch(0.8 0.12 75);
+  --chart-3: oklch(0.72 0.08 140);
+  --chart-4: oklch(0.7 0.07 230);
+  --chart-5: oklch(0.6 0.02 65);
+  --sidebar: oklch(0.21 0.01 233);
+  --seal: oklch(0.572 0.157 29); /* #C34B3D */
+  --gold: oklch(0.768 0.098 78); /* #D6AC69 */
+  --dim-voc: #D6AC69;
+  --dim-aud: #8FB0D0;
+  --dim-fon: #B39AD0;
+  --dim-esc: #E0705F;
+  --dim-ctx: #8DBB90;
+  /* Tonos con los pigmentos de tinta (1 sello, 2 jade, 3 índigo, 4 ciruela): la misma convención rojo,
+     verde, azul y violeta, más apagada. Por ahora solo los usa «¿Cómo se lee?»; ToneText sigue con Tailwind. */
+  --tone-1: var(--dim-esc);
+  --tone-2: var(--dim-ctx);
+  --tone-3: var(--dim-aud);
+  --tone-4: var(--dim-fon);
+  --sidebar-foreground: oklch(0.938 0.028 79);
+  --sidebar-primary: oklch(0.768 0.098 78);
+  --sidebar-primary-foreground: oklch(0.188 0.007 229);
+  --sidebar-accent: oklch(0.27 0.014 235);
+  --sidebar-accent-foreground: oklch(0.938 0.028 79);
+  --sidebar-border: oklch(0.768 0.098 78 / 22%);
+  --sidebar-ring: oklch(0.768 0.098 78 / 60%);
+
+  /* Colores de los hanzi: sin cambios respecto a la paleta anterior (Ever:
+     la paleta dorada es solo para el resto de la interfaz). */
+  --keyword: oklch(0.72 0.12 25);
+  --keyword-text: oklch(0.72 0.12 25); /* en oscuro el mismo ya pasa */
+  --radical: oklch(0.72 0.09 155);
+  --phonetic: oklch(0.72 0.07 250);
+  /* Los hanzi conservan su color de antes (Ever): solo cambia lo de alrededor. */
+  /* Idea de Ever: en vez de aclarar el radical, la tinta baja hacia él. El
+     radical conserva su dorado y el carácter se lee como una sola pieza. */
+  --hanzi-ink: oklch(0.84 0.035 80);
+  --radical-subtle: oklch(0.8 0.1 70);
+  --phonetic-subtle: oklch(0.82 0.06 76);
+  --stroke-ghost: oklch(0.33 0.012 240);
+  --grid-line: oklch(0.78 0.11 75 / 25%);
+
+  --rating-1: oklch(0.68 0.14 25);
+  --rating-2: oklch(0.8 0.12 70);
+  --rating-3: oklch(0.76 0.12 135);
+  --rating-4: oklch(0.7 0.08 235);
+  --no-data: oklch(0.5 0.01 240);
+}
+:root {
+  --sans: Inter, "Noto Sans SC", system-ui, sans-serif;
+  --display: "Source Serif 4", "Noto Serif SC", Georgia, serif;
+  --hanzi: "Noto Serif SC", serif;
+}
+*, *::before, *::after { box-sizing: border-box; }
+body { margin: 0; min-height: 100dvh; background: var(--background); color: var(--foreground); font-family: var(--sans); }
+:focus-visible { outline: 3px solid var(--ring); outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
+}
+/* ---------- Marco simulado de la app (no es parte de la propuesta) ---------- */
+body { height: 100dvh; overflow: hidden; }
+button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; text-align: inherit; }
+svg { display: block; }
+#app { height: 100%; display: flex; flex-direction: column; }
+.appbar { height: 56px; flex: none; display: flex; align-items: center; justify-content: space-between; padding: 0 16px; border-bottom: 1px solid var(--border); background: var(--sidebar); }
+.appbar b { font: 600 20px var(--hanzi); } .appbar span { font-size: 14px; }
+.side { display: none; }
+.main { flex: 1; min-height: 0; min-width: 0; display: flex; flex-direction: column; }
+.top { flex: none; height: 60px; display: flex; align-items: center; gap: 10px; padding: 0 16px; font-size: 14px; }
+.top .exit { min-height: 48px; min-width: 48px; font-weight: 500; }
+.top .bar { flex: 1; height: 6px; border-radius: 9px; background: var(--border); overflow: hidden; }
+.top .bar i { display: block; width: 10%; height: 100%; background: var(--dim-aud); }
+.top .n { color: var(--muted-foreground); font-variant-numeric: tabular-nums; }
+.top .py { min-height: 48px; padding: 0 12px; border: 1px solid var(--border); border-radius: var(--radius); font-weight: 500; }
+.top .py[aria-pressed=true] { background: var(--secondary); }
+
+
+:root { --font-source-serif: "Source Serif 4"; --font-noto-serif-sc: "Noto Serif SC"; }
+.top .bar i { background: var(--dim-ctx); }
+/* ---------- La hoja de cuaderno: copia de practice/notebook.css ---------- */
+/* La hoja de cuaderno de «Elegir» (prototipo aprobado: design/practicar/elegir/prototipo.html).
+   Las respuestas tienen alto fijo (--cua-row) y el sitio del panel está reservado: al corregir no se
+   mueve ninguna. Los tamaños salen del ancho y el alto de cada casilla (cq), no del de la pantalla. */
+.cua {
+  --cua-row: clamp(104px, 17dvh, 140px);
+  --cua-rule: color-mix(in oklab, var(--input) 45%, var(--card));
+  flex: 1 0 auto;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  min-width: 0;
+}
+.cua-ask { position: relative; flex: 1 0 auto; min-width: 0; min-height: 190px; display: flex; flex-direction: column; }
+/* La capa que mide (cqw, cqh): absoluta, porque un alto repartido por flex se resuelve como 0 en Chromium. */
+.cua-fill { position: absolute; inset: 0; display: flex; flex-direction: column; container-type: size; }
+.cua-stage { flex: 1; min-height: 0; display: flex; align-items: center; justify-content: center; overflow: hidden; }
+.cua-q { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; padding: 8px 20px 12px; }
+.cua-q h1 { font: 500 20px/1.2 var(--font-source-serif), serif; }
+
+/* Renglón de casillas: la palabra en el centro y las vecinas, vacías, siguen fuera de la hoja. */
+.cua-row { display: flex; }
+.cua-cell { position: relative; flex: none; width: var(--cell); height: var(--cell); margin-left: -1px; border: 1px solid var(--grid-line); display: grid; place-items: center; font: 400 calc(var(--cell) * .78)/1 var(--font-noto-serif-sc), serif; color: var(--hanzi-ink); }
+.cua-cell > span { position: relative; }
+.cua-cell-empty { opacity: .4; }
+.cua-stage .cua-row { --cell: min(270px, calc((100cqw - 48px) / var(--n)), calc(100cqh - 52px)); }
+
+/* El significado como pregunta: grande, pero siempre cabe. */
+.cua-mean { flex: 1; min-height: 0; display: flex; flex-direction: column; justify-content: center; padding: 8px 20px; }
+.cua-mean p:first-child { font: 600 min(61px, calc(590px / var(--w)), calc(var(--cap) * 1px))/1.05 var(--font-source-serif), serif; letter-spacing: -.01em; text-wrap: balance; }
+.cua-mean p + p { margin-top: 8px; font: 400 18px/1.35 var(--font-source-serif), serif; color: var(--muted-foreground); text-wrap: balance; }
+
+/* 田: cuatro casillas y una sola cruz. La línea es suave; que se toca lo dice el círculo. */
+.cua-opts { flex: none; height: calc(var(--cua-row) * var(--rows)); display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: minmax(0, 1fr); background: var(--card); border-block: 1px solid var(--cua-rule); }
+.cua-opts > li { display: flex; min-width: 0; container-type: inline-size; }
+.cua-opts > li:nth-child(even) { border-left: 1px solid var(--cua-rule); }
+.cua-opts > li:nth-child(n+3) { border-top: 1px solid var(--cua-rule); }
+.cua-opts > li:last-child:nth-child(odd) { grid-column: span 2; }
+.cua-opt { position: relative; width: 100%; min-width: 0; padding: 10px 36px 10px 20px; display: flex; flex-direction: column; justify-content: center; overflow: hidden; text-align: left; transition: background .15s; }
+.cua-opt:focus-visible { outline: 3px solid var(--ring); outline-offset: -4px; }
+.cua-main { font: 600 22px/1.15 var(--font-source-serif), serif; text-wrap: balance; overflow-wrap: break-word; }
+.cua-main[data-size="mid"] { font-size: 19px; }
+.cua-main[data-size="long"] { font-size: 16px; line-height: 1.2; }
+.cua-main[data-size="xlong"] { font-size: 14px; line-height: 1.2; }
+.cua-rest { margin-top: 4px; font-size: 14px; line-height: 1.35; color: var(--muted-foreground); display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
+.cua-main[data-size="long"] + .cua-rest { -webkit-line-clamp: 1; }
+.cua-zh { white-space: nowrap; } /* una palabra china no se parte entre renglones */
+.cua-opt-zh { align-items: center; padding-inline: 20px; text-align: center; }
+/* Las cuatro al mismo tamaño (--max, la más larga) y menores que la pregunta, que es la que manda. */
+.cua-hanzi { font: 400 min(34px, calc(68cqi / var(--max)))/1.2 var(--font-noto-serif-sc), serif; color: var(--hanzi-ink); white-space: nowrap; }
+.cua-note { margin-top: 4px; font: 400 15px/1.25 var(--font-source-serif), serif; }
+
+/* El círculo: vacío invita a marcar; al responder, ahí mismo cae ✓ o ✗. */
+.cua-mark { position: absolute; top: 12px; right: 12px; width: 22px; height: 22px; border: 1.5px solid var(--input); border-radius: 50%; display: grid; place-items: center; color: black; transition: box-shadow .12s, border-color .12s; }
+.cua-mark svg { width: 15px; height: 15px; }
+@media (hover: hover) {
+  .cua-opt:enabled:hover { background: color-mix(in oklab, var(--accent) 45%, var(--card)); }
+  .cua-opt:enabled:hover .cua-mark { border-color: var(--foreground); }
+}
+.cua-opt:enabled:active { background: var(--accent); }
+.cua-opt:enabled:active .cua-mark { border-color: var(--foreground); box-shadow: inset 0 0 0 4px var(--accent), inset 0 0 0 12px var(--foreground); }
+.cua-opt[data-state="right"] { background: color-mix(in oklab, var(--rating-3) 18%, var(--card)); }
+.cua-opt[data-state="right"] .cua-mark { background: var(--rating-3); border-color: var(--rating-3); }
+.cua-opt[data-state="wrong"] { background: color-mix(in oklab, var(--rating-1) 15%, var(--card)); }
+.dark .cua-opt[data-state="wrong"] { background: color-mix(in oklab, var(--rating-1) 10%, var(--card)); }
+.cua-opt[data-state="wrong"] .cua-mark { background: var(--rating-1); border-color: var(--rating-1); }
+.cua-opt[data-state="dim"] .cua-mark { visibility: hidden; }
+.cua-opt[data-state="dim"] :is(.cua-main, .cua-hanzi) { color: var(--muted-foreground); font-weight: 400; }
+/* La palabra dueña ocupa el sitio de las otras acepciones: la casilla no crece. */
+.cua-opt[data-state="wrong"] .cua-main { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
+.cua-owner { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 6px; margin: 4px -26px 0 0; font-size: 15px; line-height: 1.2; }
+.cua-owner > * { white-space: nowrap; }
+.cua-owner b { font: 400 min(34px, calc(70px / var(--n)))/1 var(--font-noto-serif-sc), serif; color: var(--hanzi-ink); }
+
+/* Respondida: dos renglones, palabra y oración, con el botón de audio en la misma columna. */
+.cua-done .cua-ask { container-type: inline-size; justify-content: center; gap: 12px; padding: 8px 16px 8px 20px; }
+.cua-line { display: grid; grid-template-columns: minmax(0, 1fr) 48px; align-items: center; gap: 12px; }
+.cua-word { display: flex; align-items: center; gap: 14px; min-width: 0; }
+.cua-word .cua-row { --cell: min(80px, calc(148px / var(--n))); margin-left: 1px; }
+@media (min-height: 760px) { .cua-word .cua-row { --cell: min(120px, calc(148px / var(--n))); } }
+.cua-pin { font: 500 26px/1.1 var(--font-source-serif), serif; }
+.cua-pin[data-long] { font-size: 20px; }
+.cua-was { font: 600 34px/1.1 var(--font-source-serif), serif; text-wrap: balance; }
+.cua-was[data-long] { font-size: 24px; }
+.cua-say { width: 48px; height: 48px; border: 1px solid var(--border); border-radius: 50%; display: grid; place-items: center; background: var(--card); color: var(--foreground); }
+.cua-say:hover { background: var(--muted); }
+.cua-say:focus-visible { outline: 3px solid var(--ring); outline-offset: 2px; }
+.cua :is(.cua-owner, .cua-note, .cua-line + *) { animation: cua-in .24s ease-out both; }
+@keyframes cua-in { from { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .cua * { animation: none !important; transition: none !important; } }
+/* El hueco del panel, mientras no hay panel. */
+.cua-gap { flex: none; height: 81px; }
+
+@media (max-width: 340px) { .cua-main[data-size="mid"] { font-size: 16px; } }
+/* Tableta: una columna de 600 px. */
+@media (min-width: 640px) and (max-width: 1023px) {
+  .cua { width: min(600px, 100%); margin-inline: auto; border-inline: 1px solid var(--cua-rule); }
+}
+/* Escritorio: pregunta y respuestas lado a lado, hasta 900 px. */
+@media (min-width: 1024px) {
+  .cua { flex: none; flex-direction: row; width: min(900px, calc(100% - 96px)); height: clamp(380px, calc(100dvh - 268px), 600px); margin: auto; border: 1px solid var(--cua-rule); overflow: hidden; }
+  .cua-ask { flex: 1 1 50%; min-height: 0; }
+  .cua-stage .cua-row { --cell: min(73cqw, calc((100cqw - 48px) / var(--n)), calc(100cqh - 90px)); }
+  .cua-q { padding: 0 32px 28px; }
+  .cua-q h1 { font-size: 26px; }
+  .cua-mean { padding: 32px; }
+  .cua-mean p:first-child { font-size: min(16.9cqw, calc(169cqw / var(--w)), calc(var(--cap) * .222cqw)); }
+  .cua-mean p + p { font-size: 20px; }
+  .cua-opts { flex: 1 1 50%; height: auto; border: 0; border-left: 1px solid var(--cua-rule); }
+  .cua-opt { padding: 24px 11cqi; }
+  .cua-main { font-size: min(30px, 14cqi); }
+  .cua-main[data-size="mid"] { font-size: min(25px, 12cqi); }
+  .cua-main[data-size="long"] { font-size: min(20px, 10cqi); }
+  .cua-main[data-size="xlong"] { font-size: min(18px, 9cqi); }
+  .cua-rest { margin-top: 8px; font-size: min(16px, 8.4cqi); -webkit-line-clamp: 3; }
+  .cua-hanzi { font-size: min(44px, calc(68cqi / var(--max))); }
+  .cua-note { margin-top: 8px; font-size: min(17px, 8.4cqi); }
+  .cua-mark { top: 14px; right: 14px; width: 26px; height: 26px; }
+  .cua-owner { flex-wrap: wrap; margin: 14px 0 0; font-size: 20px; }
+  .cua-owner b { font-size: min(64px, calc(58cqi / var(--n))); }
+  .cua-done .cua-ask { gap: 40px; padding: 32px; }
+  .cua-word { flex-wrap: wrap; gap: 10px 18px; }
+  .cua-word .cua-row { --cell: min(38cqw, calc(190px / var(--n))); }
+  .cua-pin { font-size: 48px; }
+  .cua-pin[data-long] { font-size: 24px; white-space: nowrap; }
+  .cua-was { font-size: 48px; }
+  .cua-was[data-long] { font-size: 34px; }
+}
+
+/* ---------- Gramática: lo nuevo ----------
+   Papel de redacción chino (作文纸): una casilla por carácter y una franja libre sobre cada renglón. Ahí corrige la
+   profesora, y ahí corrige Renshi: tu frase no se mueve ni se borra. */
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+p { margin: 0; } h1 { margin: 0; } ul { list-style: none; margin: 0; padding: 0; }
+body { display: flex; flex-direction: column; } #app { flex: 1; min-height: 0; height: auto; }
+.top .bar i { background: var(--ring); }
+.wrap { flex: 1; min-height: 0; overflow-y: auto; display: flex; flex-direction: column; margin-bottom: 80px; }
+.gra { --rule: color-mix(in oklab, var(--input) 45%, var(--card)); --strip: 24px; flex: 1 0 auto; padding: 4px 20px 16px; }
+.gra-es { font: 600 30px/1.15 var(--display); letter-spacing: -.01em; text-wrap: balance; }
+.gra-hint { margin-top: 6px; font: 400 17px/1.35 var(--display); color: var(--muted-foreground); }
+.gra [lang=zh-Hans] { font-family: var(--hanzi); color: var(--hanzi-ink); }
+.gra-hint [lang=zh-Hans] { font-size: 21px; }
+.paper { position: relative; margin: 16px auto 0; background: var(--card); border: 1px solid var(--rule); border-top: 0; width: calc(var(--cols) * var(--cell) + 2px); }
+.paper .strip { height: var(--strip); border-top: 1px solid var(--rule); }
+.paper .row { display: flex; height: var(--cell); }
+.paper .c { position: relative; flex: none; width: var(--cell); height: 100%; border-block: 1px solid var(--grid-line); border-left: 1px solid var(--grid-line); display: grid; place-items: center; font: 400 var(--f)/1 var(--hanzi); color: var(--hanzi-ink); }
+.paper .c:first-child { border-left: 0; }
+.paper .end { height: 10px; }
+.paper textarea { position: absolute; left: 0; top: calc(var(--strip) / 2); width: calc(var(--cols) * var(--cell) + var(--pad) + 1px); height: calc(var(--rows) * (var(--cell) + var(--strip))); margin: 0; padding: 0 0 0 var(--pad); border: 0; outline: 0; resize: none; overflow: hidden; background: none; color: var(--hanzi-ink); caret-color: var(--foreground); font: 400 var(--f)/calc(var(--cell) + var(--strip)) var(--hanzi); letter-spacing: calc(var(--pad) * 2); word-break: break-all; line-break: anywhere; }
+.paper:focus-within { outline: 3px solid var(--ring); outline-offset: 2px; }
+.paper.busy textarea { opacity: .55; }
+/* Marcas de corrección */
+.paper .c.del { background: color-mix(in oklab, var(--rating-1) 15%, var(--card)); }
+.paper .c.del::after { content: ""; position: absolute; left: 12%; right: 12%; top: 50%; height: 2.5px; background: var(--rating-1); transform: rotate(-18deg); }
+.paper .c.ok { background: color-mix(in oklab, var(--rating-3) 18%, var(--card)); }
+.fix { position: absolute; z-index: 1; bottom: calc(100% + 1px); left: 50%; transform: translateX(-50%); padding: 0 5px; background: color-mix(in oklab, var(--rating-3) 34%, var(--card)); border-radius: 3px; font: 600 18px/21px var(--hanzi); color: var(--foreground); white-space: nowrap; animation: cua-in .24s ease-out both; }
+.fix.gap { left: 0; } .fix.gap::after { content: ""; position: absolute; left: 50%; top: 100%; width: 2px; height: calc(var(--cell) + 1px); margin-left: -1px; background: var(--rating-3); }
+.fix.first { left: 2px; transform: none; } .fix.first::after { left: 0 !important; }
+/* Debajo del papel: antes, los botones; después, la frase buena. Mismo sitio. */
+.under { margin: 14px auto 0; width: 100%; }
+.acts { display: flex; gap: 10px; }
+.acts button { min-height: 52px; border-radius: var(--radius); font-weight: 600; text-align: center; }
+.acts .no { padding: 0 20px; border: 1px solid var(--input); background: var(--card); } .acts .chk { flex: 1; background: var(--primary); color: var(--primary-foreground); } .acts button:disabled { opacity: .5; cursor: default; }
+.priv { margin-top: 10px; font-size: 13px; line-height: 1.4; color: var(--muted-foreground); }
+.warn { margin-bottom: 10px; font: 500 16px/1.35 var(--display); } .warn::before { content: "↑ "; }
+.busyline { min-height: 52px; display: flex; align-items: center; gap: 10px; font: 500 18px var(--display); }
+.busyline i { width: 7px; height: 7px; border-radius: 9px; background: var(--ring); animation: pulse 1s infinite alternate; } .busyline i + i { animation-delay: .2s; } .busyline i + i + i { animation-delay: .4s; } @keyframes pulse { to { opacity: .2; } }
+.good { display: grid; grid-template-columns: minmax(0,1fr) 48px; gap: 12px; align-items: center; }
+.good .zh { font-size: 25px; line-height: 1.3; text-wrap: balance; } .good .py { text-wrap: balance; } .good .py { font: 400 17px/1.35 var(--display); color: var(--muted-foreground); }
+.good .zh + .py { margin-top: 2px; } .good.only .py { font-size: 20px; color: var(--foreground); }
+.also { margin-top: 6px; font: 400 15px/1.45 var(--display); color: var(--muted-foreground); } .also [lang=zh-Hans] { font-size: 18px; white-space: nowrap; }
+.why { margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--rule); font: 400 17px/1.45 var(--display); } .why b { display: block; font-weight: 600; } .why [lang=zh-Hans] { font-size: 1.08em; }
+.src { display: flex; flex-wrap: wrap; align-items: center; gap: 0 12px; margin-top: 4px; font-size: 13px; color: var(--muted-foreground); } .src button { min-height: 44px; text-decoration: underline; text-underline-offset: 3px; }
+.foot { position: fixed; inset: auto 0 0 0; height: 80px; display: flex; align-items: center; gap: 8px; padding: 0 16px 0 20px; border-top: 1px solid var(--border); background: var(--background); }
+.foot.ok { background: color-mix(in oklab, var(--rating-3) 18%, var(--background)); border-color: var(--rating-3); } .foot.ko { background: color-mix(in oklab, var(--rating-1) 15%, var(--background)); border-color: var(--rating-1); } .foot.mid { background: color-mix(in oklab, var(--rating-2) 18%, var(--background)); border-color: var(--rating-2); }
+.foot p { flex: 1; min-width: 0; font: 600 20px/1.15 var(--display); } .foot p.l { font-size: 17px; } .foot p [lang=zh-Hans] { font-family: var(--hanzi); }
+.foot .ic { flex: none; width: 48px; height: 48px; display: grid; place-items: center; color: var(--muted-foreground); }
+.go { flex: none; min-height: 52px; padding: 0 22px; border-radius: var(--radius); background: var(--primary); color: var(--primary-foreground); font-weight: 600; }
+/* Barra del prototipo (no es parte de la propuesta) */
+.lab { flex: none; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 0 14px; padding: 0 12px; background: var(--foreground); color: var(--background); font-size: 14px; }
+.lab div { display: flex; align-items: center; } .lab button { min-height: 44px; padding: 0 9px; border-bottom: 3px solid transparent; } .lab .m button { opacity: .72; } .lab button[aria-pressed=true] { border-color: currentColor; opacity: 1; font-weight: 700; } .lab .t button { text-decoration: underline; text-underline-offset: 3px; }
+.kb { display: none; } [data-estado=teclado] .kb { display: grid; place-items: center; position: fixed; inset: auto 0 0 0; height: 45dvh; background: var(--border); color: var(--muted-foreground); font-size: 14px; z-index: 5; } [data-estado=teclado] .wrap { margin-bottom: 45dvh; } [data-estado=teclado] .lab { display: none; }
+/* Hoy, para comparar */
+.hoy { width: 100%; max-width: 576px; margin: 0 auto; padding: 4px 16px 24px; font-size: 14px; } .hoy h1 { font: 500 18px var(--sans); margin-bottom: 18px; }
+.hoy .card { border: 1px solid var(--border); border-radius: 12px; background: var(--card); padding: 22px 16px; } .hoy .card p { color: var(--muted-foreground); } .hoy .card .es { margin: 8px 0 4px; font-size: 24px; font-weight: 500; color: var(--foreground); }
+.hoy input { width: 100%; height: 56px; margin: 18px 0 8px; border: 2px solid var(--input); border-radius: 12px; background: var(--card); color: inherit; text-align: center; font: 24px var(--hanzi); } .hoy input.ok { border-color: var(--rating-3); background: color-mix(in oklab, var(--rating-3) 15%, var(--card)); } .hoy input.ko { border-color: var(--rating-1); background: color-mix(in oklab, var(--rating-1) 10%, var(--card)); } .hoy .priv { text-align: center; font-size: 12px; }
+.old { position: fixed; inset: auto 0 0 0; max-height: 80%; overflow: auto; padding: 16px 16px 20px; font-size: 14px; line-height: 1.4; background: color-mix(in oklab, var(--rating-3) 18%, var(--background)); border-top: 3px solid var(--rating-3); } .old.ko { background: color-mix(in oklab, var(--rating-1) 15%, var(--background)); border-color: var(--rating-1); } .old b { display: block; font-size: 17px; margin-bottom: 8px; } .old .z { font: 24px/1.4 var(--hanzi); } .old small { font-size: 14px; color: var(--muted-foreground); } .old .go { width: 100%; margin-top: 14px; text-align: center; }
+@media (max-width: 1023px) { .appbar { display: none; } }
+@media (max-width: 1023px) and (max-height: 700px) { .gra-es { font-size: 25px; } .gra-hint { font-size: 16px; margin-top: 4px; } .paper { margin-top: 7px; } .top { height: 52px; } .under { margin-top: 8px; } .good .zh { font-size: 22px; } .why { margin-top: 8px; padding-top: 8px; font-size: 16px; line-height: 1.35; } }
+@media (min-width: 640px) and (max-width: 1023px) { .top, .foot { padding-inline: calc((100% - 560px) / 2); } .gra { width: 600px; margin: 0 auto; } }
+@media (min-width: 1024px) {
+  #app { flex-direction: row; } .appbar { display: none; }
+  .side { display: block; width: 256px; flex: none; background: var(--sidebar); border-right: 1px solid var(--border); padding: 24px 28px; } .side b { font: 600 24px var(--hanzi); } .side p { font-size: 14px; margin: 24px 0 0; }
+  .top { height: 76px; padding: 0 max(48px, calc((100% - 900px) / 2)); }
+  .gra { flex: none; width: min(900px, calc(100% - 96px)); min-height: clamp(400px, calc(100dvh - 330px), 520px); margin: auto; padding: 0; display: grid; grid-template-columns: 38% 62%; border: 1px solid var(--rule); background: var(--card); }
+  .gra-ask { padding: 36px 32px; background: var(--background); border-right: 1px solid var(--rule); } .gra-es { font-size: 40px; } .gra-hint { margin-top: 14px; font-size: 19px; } .gra-hint [lang=zh-Hans] { font-size: 25px; }
+  .gra-work { padding: 20px 32px 24px; } .paper { margin: 0 auto; } .good .zh { font-size: 28px; } .why { font-size: 18px; }
+  .foot { left: 256px; padding: 0 max(48px, calc((100vw - 256px - 900px) / 2)); } .go { min-width: 200px; text-align: center; } .old { left: 256px; } .kb { display: none !important; } [data-estado=teclado] .wrap { margin-bottom: 80px; }
+}
+</style>
+<script>
+const root = document.documentElement;
+const dark = matchMedia("(prefers-color-scheme: dark)");
+const applyState = () => { root.dataset.estado = location.hash.slice(1) || "inicial"; };
+const applyTheme = () => root.classList.toggle("dark", root.dataset.theme ? root.dataset.theme === "dark" : dark.matches);
+new MutationObserver(applyTheme).observe(root, { attributes: true, attributeFilter: ["data-theme"] });
+addEventListener("hashchange", applyState); dark.addEventListener("change", applyTheme); applyState(); applyTheme();
+</script>
+</head>
+<body>
+<div class="lab" role="group" aria-label="Prototipo"><div class="m"><button data-mode="hoy">Hoy</button><button data-mode="pro">Propuesta</button></div><div class="t"><span>Probar:</span><button data-try="ok">bien</button><button data-try="ko">con fallo</button><button data-try="alt">otra forma</button></div></div>
+<div id="app"></div><div class="kb" aria-hidden="true">Teclado del celular</div>
+<script>
+// Consignas, respuestas, pistas, reglas y «por qué» de contenido/gramatica-hsk1-piloto.json. «try» son frases de ejemplo del
+// prototipo: [texto, respuesta SIMULADA de la IA: veredicto, explicación, sugerida]. El pinyin sale de PY y no está en el contenido de hoy.
+const Q = [
+  { es: "Mi maestra es muy buena.", hint: "Usa 很", rule: "很 + adjetivo: el adjetivo no lleva 是", exp: "Los adverbios de grado van antes de los adjetivos; un predicado adjetivo a secas suele llevar 很.", ex: ["我今天很忙。","Hoy estoy muy ocupado."], a: ["我的老师很好。","我老师很好。"], uses: ["老师","很好"], avoid: [["是很","Con un adjetivo no se usa 是: 很 hace de enlace (我很忙, no 我是很忙)."]],
+    try: { ok: ["我的老师很好"], ko: ["我的老师是很好"], alt: ["我的女老师很好", ["right","También vale: 女老师 deja claro que es una maestra.",""]] } },
+  { es: "Todos somos amigos.", hint: "Usa 都", rule: "都: todos, los dos", exp: "El adverbio 都 antes del verbo significa «todos / ambos» y abarca todo lo mencionado antes.", ex: ["我们都是学生。","Todos somos estudiantes."], a: ["我们都是朋友。"], uses: ["我们","都","是朋友"], avoid: [["都我们","都 va después de lo que abarca y antes del verbo: 我们都是…"]],
+    try: { ok: ["我们都是朋友"], ko: ["都我们是朋友"], alt: ["我们是朋友", ["pattern","Es chino correcto y dice «somos amigos», pero falta la idea de «todos».","我们都是朋友"]] } },
+  { es: "Compré dos tazas.", hint: "Usa 了 después del verbo", rule: "verbo + 了: acción completada", exp: "La partícula de aspecto 了 justo tras el verbo marca una acción completada.", ex: ["我买了三本书。","Compré tres libros."], a: ["我买了两个杯子。"], uses: ["买了","两","杯子"], avoid: [["二个","Delante de un clasificador se dice 两, no 二."]],
+    try: { ok: ["我买了两个杯子"], ko: ["我买了二个杯子"], alt: ["我买两个杯子", ["wrong","Sin 了 la frase dice «compro»: para algo ya hecho va 了 justo después del verbo.","我买了两个杯子"]] } },
+  { es: "Estudio chino en casa.", hint: "Usa 在: el lugar va antes del verbo", rule: "在 + lugar + verbo", exp: "La preposición 在 introduce el lugar o el momento de una acción, antes del verbo.", ex: ["我在学校学习。","Estudio en la escuela."], a: ["我在家学习中文。","我在家学中文。","我在家学习汉语。","我在家学汉语。"], uses: ["在家","学"],
+    try: { ok: ["我在家学中文"], ko: ["我学习中文在家", ["wrong","El lugar va antes del verbo: primero dónde, después qué haces.","我在家学习中文"]], alt: ["我喜欢在家学中文", ["meaning","Es chino correcto, pero dice «me gusta estudiar chino en casa».","我在家学中文"]] } },
+  { es: "Ayer no fui a la escuela.", hint: "Usa 没", rule: "没 (有): lo que no pasó", exp: "没(有) niega la posesión y las acciones completadas: «no tener / no hizo».", ex: ["我没有钱。","No tengo dinero."], a: ["我昨天没去学校。","昨天我没去学校。","我昨天没有去学校。","昨天我没有去学校。"], uses: ["昨天","没","去学校"], avoid: [["了","Con 没 la acción no ocurrió: la frase no lleva 了."],["不去","不 niega lo habitual o lo que no quieres hacer; para lo que no pasó se usa 没."]],
+    try: { ok: ["昨天我没去学校"], ko: ["我昨天不去学校"], alt: ["昨天我没去学校了"] } },
+  { es: "Mi papá y mi mamá son maestros (los dos).", hint: "Usa 都", rule: "都: todos, los dos", exp: "El adverbio 都 antes del verbo significa «todos / ambos» y abarca todo lo mencionado antes.", ex: ["我们都是学生。","Todos somos estudiantes."], a: ["我爸爸妈妈都是老师。","我爸爸和妈妈都是老师。","我爸爸和我妈妈都是老师。","爸爸妈妈都是老师。"], uses: ["爸爸","妈妈","都","是老师"],
+    try: { ok: ["我爸爸和我妈妈都是老师。"], ko: ["我爸爸和我妈妈是都老师。", ["wrong","都 va antes del verbo 是.","我爸爸和我妈妈都是老师"]], alt: ["我爸爸是老师，我妈妈也是老师。", ["pattern","Dice lo mismo, con 也 («también») en vez de 都.","我爸爸和我妈妈都是老师"]] } },
+  { es: "¿Tienes tiempo o no?", hint: "Pregunta con 有 + negación + 有", rule: "verbo + 不 + verbo: ¿sí o no?", exp: "Una pregunta de sí o no formada yuxtaponiendo las formas positiva y negativa del verbo o adjetivo.", ex: ["你去不去？","¿Vas o no vas?"], a: ["你有没有时间？"], uses: ["有没有","时间"], avoid: [["有不有","La negación de 有 es 没有, así que se dice 有没有."],["吗","有没有 ya es una pregunta: no se le suma 吗."]],
+    try: { ok: ["你有没有时间？"], ko: ["你有不有时间？"], alt: ["你有没有时间吗？"] } },
+  { es: "Voy al restaurante a comer.", hint: "Primero 去 + lugar, después lo que vas a hacer", rule: "去 / 来 + lugar + verbo: ir a hacer algo", exp: "Dos verbos en sucesión comparten un sujeto; el primero es a menudo 去/来 indicando propósito o medio.", ex: ["我去商店买苹果。","Voy a la tienda a comprar manzanas."], a: ["我去饭店吃饭。"], uses: ["去饭店","吃饭"],
+    try: { ok: ["我去饭店吃饭"], ko: ["我吃饭去饭店", ["wrong","Primero vas y después comes: los verbos siguen el orden en que pasan las cosas.","我去饭店吃饭"]], alt: ["我去饭馆吃饭", ["right","饭馆 también es «restaurante».",""]] } },
+];
+const PY = Object.fromEntries("我 wǒ|我们 wǒmen|的 de|老师 lǎoshī|很 hěn|好 hǎo|女 nǚ|都 dōu|是 shì|朋友 péngyou|买 mǎi|了 le|两 liǎng|个 gè|杯子 bēizi|在 zài|家 jiā|学习 xuéxí|学 xué|中文 Zhōngwén|汉语 Hànyǔ|喜欢 xǐhuan|昨天 zuótiān|没 méi|没有 méiyǒu|去 qù|学校 xuéxiào|爸爸 bàba|妈妈 māma|和 hé|你 nǐ|有没有 yǒu méiyǒu|时间 shíjiān|饭店 fàndiàn|饭馆 fànguǎn|吃饭 chīfàn".split("|").map((x) => x.split(/ (.*)/)));
+const pinyin = (s) => { let out = [], i = 0; const end = /？/.test(s) ? "?" : "."; s = norm(s); while (i < s.length) { let n = 3; while (n > 1 && !PY[s.slice(i, i + n)]) n--; out.push(PY[s.slice(i, i + n)] ?? "‹?›"); i += n; } const t = out.join(" "); return t[0].toUpperCase() + t.slice(1) + end; };
+const norm = (t) => t.replace(/[\s\p{P}]/gu, "");
+const zh = (t) => t.replace(/\p{Script=Han}+/gu, (m) => `<span lang="zh-Hans">${m}</span>`);
+// La misma revisión de src/lib/grammar-check.ts
+function check(text, q) {
+  const t = norm(text); if (!/\p{Script=Han}/u.test(t)) return { kind: "latin" };
+  if (q.a.some((a) => norm(a) === t)) return { kind: "match" };
+  const bad = q.avoid?.find((a) => t.includes(a[0])); if (bad) return { kind: "avoid", why: bad[1] };
+  let from = 0; for (const p of q.uses) { const k = t.indexOf(p, from); if (k < 0) return { kind: "missing" }; from = k + 1; } return { kind: "pattern" };
+}
+// Qué cambia entre lo escrito y la respuesta: lo que sobra, lo que falta y dónde.
+function diff(a, b, flip) {
+  const L = Array.from({ length: a.length + 1 }, () => Array(b.length + 1).fill(0));
+  for (let i = a.length - 1; i >= 0; i--) for (let j = b.length - 1; j >= 0; j--) L[i][j] = a[i] === b[j] ? L[i + 1][j + 1] + 1 : Math.max(L[i + 1][j], L[i][j + 1]);
+  const ops = []; let i = 0, j = 0;
+  while (i < a.length || j < b.length) {
+    if (i < a.length && j < b.length && a[i] === b[j]) { i++; j++; ops.push(null); continue; }
+    let del = "", ins = ""; const at = i;
+    while (i < a.length || j < b.length) { if (i < a.length && j < b.length && a[i] === b[j]) break; if (j >= b.length || (i < a.length && (flip ? L[i + 1][j] > L[i][j + 1] : L[i + 1][j] >= L[i][j + 1]))) del += a[i++]; else ins += b[j++]; }
+    ops.push({ at, del, ins });
+  }
+  return { ops: ops.filter(Boolean), kept: L[0][0] };
+}
+// Si hay dos maneras de contarlo (是 va después o 都 va antes), manda la pieza que se practica.
+const best = (a, b, q) => { const d = [diff(a, b), diff(a, b, true)], hit = d.find((x) => x.ops.length === 2 && x.ops.some((o) => o.del && q.hint.includes(o.del))); return hit ?? d.sort((x, y) => x.ops.length - y.ops.length)[0]; };
+const closest = (t, list, q) => list.map((a) => ({ a, d: best(t, norm(a), q) })).sort((x, y) => (t.length + norm(x.a).length - 2 * x.d.kept) - (t.length + norm(y.a).length - 2 * y.d.kept))[0];
+function headline(ops) {
+  const del = ops.filter((o) => o.del), ins = ops.filter((o) => o.ins);
+  if (ops.length === 1) { const o = ops[0]; return o.del && o.ins ? `Va ${o.ins}, no ${o.del}` : o.del ? `Sobra ${o.del}` : `Falta ${o.ins}`; }
+  if (ops.length === 2 && del.length === 1 && ins.length === 1 && del[0].del === ins[0].ins) return `${del[0].del} va en otro sitio`;
+  return "Mira qué cambia";
+}
+const TALL = innerHeight >= 760; // medido al abrir: el teclado encoge la ventana
+let grow = 0, mode = "pro", n = 0, text = "", res = null, busy = false, warn = false, disputed = false, run = 0;
+const app = document.getElementById("app");
+const icon = (d, s = 20) => `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${d}"/></svg>`;
+const VOZ = "M11 5 6 9H2v6h4l5 4zM15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14", FLAG = "M4 22V4a1 1 0 0 1 .4-.8C8 .5 12 6 20 3v12c-8 3-12-2.5-16 0";
+const speak = (t) => { try { const u = new SpeechSynthesisUtterance(t); u.lang = "zh-CN"; u.rate = .85; speechSynthesis.cancel(); speechSynthesis.speak(u); } catch {} };
+const say = (t) => `<button class="cua-say" data-say="${t}" aria-label="Oír la frase">${icon(VOZ)}</button>`;
+
+function settle(q) {
+  const t = norm(text), c = check(text, q);
+  if (c.kind === "latin") { warn = true; return render(); }
+  const ai = Object.values(q.try).find((x) => norm(x[0]) === t)?.[1];
+  if (c.kind === "match") return done({ tone: "ok", title: "¡Bien!", model: q.a.find((a) => norm(a) === t), all: true });
+  if (c.kind === "avoid") { const m = closest(t, q.a, q); return done({ tone: "ko", title: headline(m.d.ops), ops: m.d.ops, model: m.a, why: c.why }); }
+  busy = true; render(); const id = ++run;
+  setTimeout(() => {
+    if (id !== run) return; busy = false;
+    if (!ai) { const m = closest(t, q.a, q); return done(c.kind === "missing" ? { tone: "ko", title: m.d.kept * 2 >= t.length ? headline(m.d.ops) : "No era así", ops: m.d.kept * 2 >= t.length ? m.d.ops : [], model: m.a, why: q.exp } : { tone: "mid", title: "Puede estar bien", model: m.a, why: "No está entre mis respuestas y ahora no pude revisarla. Compárala con esta." }); }
+    const [v, why, sug] = ai;
+    if (v === "right") return done({ tone: "ok", title: "¡Bien! Otra forma correcta", all: true, why, ai: true, pin: t });
+    if (v === "wrong") { const d = best(t, sug, q); return done({ tone: "ko", title: headline(d.ops), ops: d.ops, model: sug + "。", why, ai: true }); }
+    done({ tone: "mid", title: v === "meaning" ? "Casi: cambia el sentido" : `Bien dicho, pero ${q.hint[0].toLowerCase()}${q.hint.slice(1)}`, model: sug + "。", why, ai: true });
+  }, root.dataset.estado === "revisando" ? 1e9 : 900);
+}
+function done(r) { res = r; render(); if (r.model || r.pin) speak(r.model ?? r.pin); app.querySelector(".go")?.focus({ preventScroll: true }); }
+
+function paper() {
+  const w = innerWidth, desk = w >= 1024, room = desk ? Math.min(900, w - 256 - 96) * .62 - 66 : Math.min(w, 600) - 42;
+  const cols = desk ? 9 : w >= 640 ? 10 : 8, cell = Math.min(54, Math.floor(room / cols)), f = Math.round(cell * .7);
+  const rows = Math.max(desk || TALL ? 2 : 1, grow, Math.ceil(text.length / cols)), chars = [...text], marks = {};
+  if (res?.ops) {
+    const at = []; chars.forEach((c, k) => { if (norm(c)) at.push(k); });
+    for (const o of res.ops) {
+      [...o.del].forEach((_, k) => { (marks[at[o.at + k]] ??= {}).del = true; });
+      const k = o.at < at.length ? at[o.at] : (at.at(-1) ?? -1) + 1;
+      if (o.ins) (marks[k] ??= {}).fix = [o.ins, !o.del];
+    }
+  }
+  let html = "";
+  for (let r = 0; r < rows; r++) {
+    html += '<div class="strip"></div><div class="row">';
+    for (let c = 0; c < cols; c++) { const k = r * cols + c, m = marks[k] ?? {}, ch = res ? chars[k] ?? "" : ""; html += `<span class="c ${m.del ? "del" : ""} ${res?.all && norm(ch) ? "ok" : ""}">${ch}${m.fix ? `<span class="fix ${m.fix[1] ? "gap" : ""} ${c === 0 && m.fix[1] ? "first" : ""}">${m.fix[0]}</span>` : ""}</span>`; }
+    html += "</div>";
+  }
+  return `<div class="paper ${busy ? "busy" : ""}" lang="zh-Hans" style="--cols:${cols};--rows:${rows};--cell:${cell}px;--f:${f}px;--pad:${(cell - f) / 2}px"><div class="rows">${html}</div><div class="end"></div>${res ? "" : `<label class="sr" for="w">Tu frase en chino</label><textarea id="w" lang="zh-Hans" rows="1" enterkeyhint="done" autocapitalize="none" autocomplete="off" autocorrect="off" spellcheck="false" ${busy ? "readonly" : ""}>${text}</textarea>`}</div>`;
+}
+function under(q) {
+  if (busy) return `<p class="busyline" role="status">Revisando tu frase <i></i><i></i><i></i></p>`;
+  if (!res) return `${warn ? `<p class="warn" role="alert">Escríbela en caracteres, con el teclado chino de pinyin.</p>` : ""}<div class="acts"><button class="no" data-no>No sé</button><button class="chk" data-chk ${text.trim() ? "" : "disabled"}>Comprobar</button></div><p class="priv">Si no está entre mis respuestas, la revisa una IA externa (DeepSeek, en China), sin tu nombre. No escribas datos personales.</p>`;
+  const others = res.all && res.model ? q.a.filter((a) => a !== res.model) : [], model = res.model ?? res.pin;
+  return `<div class="good ${res.all ? "only" : ""}"><div>${res.all ? "" : `<p class="zh" lang="zh-Hans">${model}</p>`}<p class="py" lang="zh-Latn">${pinyin(model)}</p></div>${say(model)}</div>
+    ${others.length ? `<p class="also">También: ${zh(others.slice(0, 2).map((a) => a.replace(/[。？]/, "")).join(" · "))}</p>` : ""}
+    <p class="why">${res.all && !res.why ? `<b>${zh(q.rule)}</b>` : res.why ? zh(res.why) : `<b>${zh(q.rule)}</b>${zh(q.exp)}`}</p>
+    ${res.ai ? `<p class="src"><span>Revisada con IA · puede equivocarse</span>${disputed ? "<span>Gracias: la revisaremos.</span>" : "<button data-dis>¿No estás de acuerdo?</button>"}</p>` : ""}`;
+}
+const pro = (q) => `<main class="gra"><section class="gra-ask"><h1 class="gra-es"><span class="sr">Escribe en chino: </span>${q.es}</h1><p class="gra-hint">${zh(q.hint)}</p></section><section class="gra-work">${paper()}<div class="under">${under(q)}</div></section></main>`;
+function hoy(q) {
+  return `<main class="hoy"><h1>Arma la frase en chino</h1><div class="card"><p>${zh(q.rule)}</p><p class="es">${q.es}</p><p>${zh(q.hint)}</p></div><input value="${text}" class="${res ? (res.tone === "ko" ? "ko" : "ok") : ""}" placeholder="我…" aria-label="Tu frase en chino" ${res ? "readonly" : ""}>${res ? "" : `<div class="acts"><button class="no" data-no>No sé</button><button class="chk" data-chk ${text.trim() ? "" : "disabled"}>Comprobar</button></div><p class="priv">Si tu frase no está entre las respuestas modelo, la revisa una IA externa (DeepSeek, que la procesa en China) sin tu nombre. No escribas datos personales.</p>`}</main>`;
+}
+const old = (q) => `<div class="old ${res.tone === "ko" ? "ko" : ""}" role="status"><b>${res.tone === "ok" ? "¡Bien!" : "Cuidado con esto"}</b>${res.why ? `<p>${res.why}</p>` : ""}<small>Respuestas modelo</small><p class="z">${q.a.join("<br>")}</p><p>${q.exp}</p><p>${q.ex[0]} <small>${q.ex[1]}</small></p><button class="go">Siguiente</button></div>`;
+function render(keep) {
+  const q = Q[n]; document.querySelectorAll("[data-mode]").forEach((b) => b.setAttribute("aria-pressed", b.dataset.mode === mode));
+  app.innerHTML = `<aside class="side"><b>认识</b><p>Inicio</p><p><strong>Practicar</strong></p><p>Aprende</p></aside><div class="main"><div class="top"><button class="exit">Salir</button><span class="bar"><i style="width:${(n + 1) * 100 / Q.length}%"></i></span><span class="n">${n + 1} / ${Q.length}</span></div><div class="wrap">${mode === "hoy" ? hoy(q) : pro(q)}</div></div>` + (mode === "hoy" ? (res ? old(q) : "") : `<div class="foot ${res?.tone ?? ""}" role="status">${res ? `<p class="${res.title.length > 18 ? "l" : ""}">${zh(res.title)}</p><button class="ic" aria-label="Reportar">${icon(FLAG)}</button><button class="go">Siguiente</button>` : ""}</div>`);
+  const box = app.querySelector("textarea, input");
+  if (box && !res) {
+    // El papel crece solo; el campo no se vuelve a crear, para no cortar el pinyin a medio escribir.
+    const fit = () => { if (mode !== "pro") return; const el = box.parentElement, L = parseFloat(getComputedStyle(box).lineHeight); box.style.height = "0"; const rows = Math.max(1, Math.round(box.scrollHeight / L)); box.style.height = ""; if (rows !== +el.style.getPropertyValue("--rows")) { grow = rows; const t = document.createElement("div"); t.innerHTML = paper(); const made = t.firstChild; el.querySelector(".rows").innerHTML = made.querySelector(".rows").innerHTML; el.style.setProperty("--rows", made.style.getPropertyValue("--rows")); grow = 0; } };
+    box.oninput = () => { text = box.value.replace(/\n/g, ""); warn = false; app.querySelector("[data-chk]").disabled = !text.trim(); app.querySelector(".warn")?.remove(); fit(); };
+    box.onkeydown = (e) => { if (e.key === "Enter" && !e.isComposing) { e.preventDefault(); if (text.trim()) settle(q); } };
+    if (keep) { box.focus({ preventScroll: true }); box.setSelectionRange(text.length, text.length); }
+  }
+  const on = (s, f) => app.querySelectorAll(s).forEach((b) => (b.onclick = () => f(b)));
+  on("[data-say]", (b) => speak(b.dataset.say)); on("[data-dis]", () => { disputed = true; render(); });
+  on("[data-chk]", () => settle(q)); on("[data-no]", () => { text = ""; done({ tone: "ko", title: "Era así", model: q.a[0] }); });
+  on(".go", () => { run++; n = (n + 1) % Q.length; text = ""; res = null; warn = disputed = false; render(true); });
+}
+document.querySelectorAll("[data-mode]").forEach((b) => (b.onclick = () => { mode = b.dataset.mode; run++; busy = false; text = ""; res = null; warn = false; render(); }));
+document.querySelectorAll("[data-try]").forEach((b) => (b.onclick = () => { run++; busy = false; res = null; warn = disputed = false; text = Q[n].try[b.dataset.try][0]; render(true); }));
+addEventListener("resize", () => { const f = document.activeElement?.tagName === "TEXTAREA"; if (!f) render(); });
+// Estados para las capturas: modo, consigna, frase, ¿comprobar?
+const E = { inicial: ["pro",0,"",0], escrita: ["pro",0,"ko",0], fallo: ["pro",0,"ko",1], acierto: ["pro",0,"ok",1], orden: ["pro",1,"ko",1], casi: ["pro",1,"alt",1], falta: ["pro",2,"alt",1], cambia: ["pro",2,"ko",1], lugar: ["pro",3,"ko",1], otra: ["pro",0,"alt",1], largo: ["pro",5,"ko",1], largoescrita: ["pro",5,"alt",0], largoalt: ["pro",5,"alt",1], nose: ["pro",4,"",2], latin: ["pro",0,"latin",1], revisando: ["pro",3,"ko",1], teclado: ["pro",5,"ok",0], verbos: ["pro",7,"ko",1], hoy: ["hoy",0,"",0], hoyfallo: ["hoy",0,"ko",1] };
+function state() {
+  const [m, k, t, c] = E[root.dataset.estado] ?? E.inicial; run++; mode = m; n = k; res = null; busy = warn = disputed = false; text = t === "latin" ? "wo de laoshi" : t ? Q[k].try[t][0] : ""; render();
+  if (c === 1) settle(Q[k]); if (c === 2) app.querySelector("[data-no]").click();
+}
+addEventListener("hashchange", () => setTimeout(state)); state();
+</script>
+</body>
+</html>

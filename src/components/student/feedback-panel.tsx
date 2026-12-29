@@ -7,7 +7,7 @@ import { ReportButton } from "./practice/report-button";
 
 // Panel de resultado de los ejercicios: sustituye a la barra de acciones cuando
 // ya se corrigió. Va abajo, al alcance del pulgar, con el color del resultado
-// (verde acierto, rojo fallo, neutro cuando solo se resume) y un único botón para
+// (verde acierto, rojo fallo, ámbar ni lo uno ni lo otro, neutro cuando solo se resume) y un único botón para
 // seguir. El color no es lo único que informa: lleva icono y título. Las prácticas
 // con tarjeta y opciones (Elegir, Ordenar) muestran la respuesta en su contenido y
 // aquí solo dicen el resultado; las demás todavía pasan el detalle como children.
@@ -15,6 +15,8 @@ import { ReportButton } from "./practice/report-button";
 const STYLE = {
   right: { panel: ANSWER_TONE.right.surface, icon: ANSWER_TONE.right.solid },
   wrong: { panel: ANSWER_TONE.wrong.surface, icon: ANSWER_TONE.wrong.solid },
+  /** Ámbar: ni acierto ni fallo (Gramática: «Bien dicho, pero…», «Puede estar bien»). */
+  partial: { panel: ANSWER_TONE.partial.surface, icon: ANSWER_TONE.partial.solid },
   neutral: { panel: "border-border bg-card", icon: "bg-muted text-foreground" },
 } as const;
 
@@ -54,7 +56,7 @@ export function FeedbackPanel({
       <div className={cn("sticky bottom-0 z-10 border-t backdrop-blur", s.panel)} role="status" aria-live="polite">
         <div className="mx-auto flex h-20 w-full items-center gap-1 px-4 pl-5 sm:max-w-[600px] sm:px-0 lg:max-w-[min(900px,calc(100%-96px))]">
           {onBack && <Button variant="ghost" className="-ml-3 size-12 shrink-0 text-muted-foreground" aria-label={backLabel} onClick={onBack}><ArrowLeft className="size-5" /></Button>}
-          <p className={cn("min-w-0 flex-1 font-display text-foreground", result === "wrong" ? "text-[15px] leading-[1.25] font-medium lg:text-xl" : "text-xl font-semibold")}>
+          <p className={cn("min-w-0 flex-1 font-display text-foreground", result === "wrong" || result === "partial" ? "text-[15px] leading-[1.25] font-medium lg:text-xl" : "text-xl font-semibold")}>
             {result === "wrong" && <span className="sr-only">Incorrecto. </span>}
             {title}
           </p>

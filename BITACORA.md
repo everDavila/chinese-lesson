@@ -5123,6 +5123,16 @@ Respaldo `backups/supabase-dev-2026-12-29T1959.json` y las cuatro en `hanzi-dev`
 - **Sin hacer, piden GO de Ever:** cargar 4 significados en inglés de HSK 3 (simulados, cuadran) y generar los audios de Gramática con Azure.
 - **Sin probar:** celular real.
 
+## 2026-12-29 — «Gramática»: propuesta y prototipo (rama `gramatica-cuaderno`)
+
+- **Prototipo, sin programar:** `design/practicar/gramatica/prototipo.html` (Concentración). La frase se escribe en papel de redacción
+  chino (作文纸), una casilla por carácter, y la corrección va encima de lo escrito, en la franja libre entre renglones.
+- **Problemas de hoy:** la regla sale antes de responder; al fallar no se dice qué cambió y a 360 px el panel tapa la frase del alumno;
+  la respuesta no trae pinyin ni audio.
+- **Probado:** 20 estados en seis tamaños, claro y oscuro, en Chromium y WebKit. La IA y el teclado del celular están simulados.
+- Espera el GO de Ever.
+Capturas: `bitacora-capturas/2026-12-29/22-gramatica-antes-*.png` (4). Captura pendiente: el después, cuando se programe.
+
 ## 2026-12-29 — Carga en producción: 4 significados en inglés de HSK 3
 
 - Con GO de Ever. Respaldo previo: `backups/supabase-2026-12-29T2026.json`. Lote `correcciones-ingles-hsk3.json` (冰激凌, 电子书, 红绿灯, 检票), simulado antes sin descuadres.
@@ -5158,3 +5168,24 @@ Sin `next build`, visuales ni Xiaomo: no cambia código de la app. Capturas: `bi
 - Unidas a `master`: `leer-clase` (script de solo lectura) y `clase-de-palabra` (lote con la clase de 23 palabras y el significado de 练习). Ninguna cambia código de la app ni trae migración.
 - **Pruebas:** `tsc`, `eslint`, 616 unitarias, `validate:content`, `validate:spanish`, `next build`, 29 visuales y 80 de Xiaomo, con sus dos fallos ya conocidos.
 - **Pendiente:** el lote de `clase-de-palabra` (24 filas) no está cargado en la base de producción; espera el GO de Ever.
+
+## 2026-12-29 — «Gramática»: la corrección va sobre tu frase (rama `gramatica-cuaderno`, D46)
+
+**Origen.** GO de Ever a los cuatro cambios del prototipo.
+
+**Qué cambió.**
+- **Papel de redacción** (`practice/writing-paper.tsx`): una casilla por carácter y una franja encima, donde sale la corrección. El campo
+  es uno solo, con el paso de letra igual a la casilla, para no estorbar al teclado chino. Al corregir, la hoja no se mueve.
+- **Qué sobra, qué falta y dónde** (`src/lib/sentence-diff.ts`): compara con la respuesta más cercana o con la que sugiere la IA. Si casi
+  todo cambia, no marca nada. Una frase que puede estar bien va en ámbar y sin marcas.
+- **La regla sale al corregir**, no antes.
+- **La respuesta trae pinyin y audio.** El pinyin de las 43 respuestas es nuevo (`contenido/gramatica-hsk1-piloto.json`), cotejado con el
+  temario y sin revisión humana. Una frase sugerida por la IA que no está en el material sale sin pinyin.
+- El aviso de la IA es más corto y dice lo mismo: qué se envía, a quién, dónde y sin nombre.
+- No cambian la revisión, los límites de la IA ni lo que se guarda. El pinyin no entra en la huella, así que valen los veredictos guardados.
+
+**Probado:** `tsc`, `eslint`, `next build`, 621 unitarias (cinco nuevas), `validate:content`, Xiaomo (83, una nueva) y `gramatica-cuaderno.mjs`
+(nuevo): las 24 consignas bien, mal, con «No sé» y con una frase larga, 840 respuestas en Chromium en siete anchos y 360 en WebKit (360,
+390 y 1280). Contra `hanzi-dev`, `memoria-respuestas`.
+**Sin probar:** celular real con teclado chino, la IA de verdad (gasta; se probó simulada) y producción con sesión.
+Capturas: `bitacora-capturas/2026-12-29/22-gramatica-antes-*.png` (4) y `23-gramatica-despues-*.png` (6).
