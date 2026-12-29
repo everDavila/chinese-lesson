@@ -4834,3 +4834,19 @@ cerraba justo ahí y la integradora la vio fallar; ahora espera a ver las dos re
 
 **Sin probar:** celular real y producción con sesión. **Límite que ya existía:** la cola es del dispositivo, no de la cuenta; si alguien
 sale con respuestas sin enviar y entra otra persona en el mismo celular, se guardarían en la segunda cuenta.
+
+## 2026-12-29 — Cada respuesta pendiente espera a su dueño (rama `cola-por-cuenta`)
+
+**Por qué.** La cola del dispositivo no sabía de qué cuenta era cada respuesta. Medido con dos personas en un celular: lo de la primera
+sin enviar se rechazaba y a los cinco intentos se borraba. También se gastaban intentos con la sesión vencida, aunque fuera una sola
+persona. (La entrada de `clase-sin-senal` decía que se guardaría en la segunda cuenta: eso solo podría pasar si toda la práctica fue sin
+internet; no se midió.)
+
+**Qué cambió.** Cada envío lleva su cuenta. La anota la página del alumno (`src/lib/outbox-account.ts`), se borra al entrar otra
+persona y el servidor la compara con la sesión (`src/actions/outbox.ts`): si no coincide o no hay sesión, el envío se queda en el
+celular sin gastar intentos. Una clase solo espera lo de su alumno. Lo guardado antes de este cambio, sin dueño, se envía como hasta
+ahora. Sale de `clase-sin-senal` y la contiene. Ninguna pantalla cambia. Sin migración, variables ni dependencias.
+
+**Probado** contra `hanzi-dev` con `tests/scripts/dos-cuentas.mjs` (nuevo; antes fallaba: llegaba 1 de 3) y doce recorridos vecinos;
+`tsc`, `eslint`, `next build` y 606 unitarias. **Sin probar:** celular real y producción con sesión.
+**Límite:** lo pendiente de quien no vuelve a entrar se queda en ese celular (ids de palabras y resultados, sin nombre ni correo).

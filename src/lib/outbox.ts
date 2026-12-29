@@ -1,7 +1,8 @@
-import { recordAnswer } from "@/actions/answers";
-import { markKnown, markStudied, recordPracticeEvent, type PracticeEventInput, type Skill } from "@/actions/student";
+import { sendJob, type KnownInput } from "@/actions/outbox";
+import type { markStudied, PracticeEventInput } from "@/actions/student";
 import { createOutbox, drain, type Job, type JobStore } from "./outbox-core";
 import { noteHomeChange } from "./home-freshness";
+import { currentAccount } from "./outbox-account";
 import type { AnswerInput } from "./answer-memory";
 
 // Enlace de la cola con el navegador: IndexedDB para que lo pendiente sobreviva a
@@ -42,22 +43,12 @@ function memoryStore(): JobStore {
   return { all: async () => [...jobs.values()], put: async (j) => void jobs.set(j.id, j), remove: async (id) => void jobs.delete(id) };
 }
 
-type KnownInput = { senseId: string; kind: "known" | "dismissed"; sessionId: string; skill: Skill };
-
-// Una server action devuelve false si el servidor la rechazó y lanza si no hubo red.
-async function send(job: Job): Promise<boolean> {
-  if (job.kind === "studied") return markStudied(job.payload as Parameters<typeof markStudied>[0]);
-  if (job.kind === "known") {
-    const { senseId, kind, sessionId, skill } = job.payload as KnownInput;
-    return markKnown(senseId, kind, sessionId, skill, { eventId: job.id, at: job.createdAt });
-  }
-  if (job.kind === "answer") return recordAnswer(job.payload as AnswerInput, job.id, job.createdAt);
-  return recordPracticeEvent({ ...(job.payload as PracticeEventInput), eventId: job.id, at: job.createdAt });
-}
+// La server action devuelve false si rechazó el envío y lanza si no hubo red.
+const send = ({ id, kind, payload, createdAt, owner }: Job) => sendJob({ id, kind, payload, createdAt, owner });
 
 let box: ReturnType<typeof createOutbox> | null = null;
 function outbox() {
-  box ??= createOutbox(typeof indexedDB === "undefined" ? memoryStore() : idbStore(), send);
+  box ??= createOutbox(typeof indexedDB === "undefined" ? memoryStore() : idbStore(), send, undefined, undefined, currentAccount);
   return box;
 }
 
