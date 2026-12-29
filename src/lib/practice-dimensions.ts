@@ -20,7 +20,7 @@ export type Dimension = {
 
 export const DIMENSIONS: readonly Dimension[] = [
   { key: "voc", glyph: "词", title: "dimVocab", exercises: [{ id: "tarjeta", glyph: "卡", name: "exerciseCard" }, { id: "emparejar", glyph: "配", name: "exercisePair" }, { id: "elegir", glyph: "选", name: "exerciseChoose" }] },
-  { key: "aud", glyph: "听", title: "dimListen", exercises: [{ id: "escuchar", glyph: "听", name: "exerciseListen" }, { id: "frases", glyph: "句", name: "exerciseSentences" }] },
+  { key: "aud", glyph: "听", title: "dimListen", exercises: [{ id: "escuchar", glyph: "听", name: "exerciseListen" }, { id: "frases", glyph: "句", name: "exerciseSentences" }, { id: "responde", glyph: "答", name: "exerciseReply" }] },
   { key: "fon", glyph: "声", title: "dimPhonetics", exercises: [{ id: "pinyin", glyph: "拼", name: "exercisePinyin" }, { id: "sonidos", glyph: "读", name: "exerciseSounds" }, { id: "tonos", glyph: "声", name: "exerciseTones" }] },
   { key: "esc", glyph: "写", title: "dimWriting", exercises: [{ id: "escribir", glyph: "写", name: "exerciseWrite" }, { id: "teclear", glyph: "打", name: "exerciseType" }] },
   { key: "ctx", glyph: "语", title: "dimContext", exercises: [{ id: "completar", glyph: "填", name: "exerciseFill" }, { id: "ordenar", glyph: "序", name: "exerciseOrder" }, { id: "gramatica", glyph: "语", name: "exerciseGrammar" }] },

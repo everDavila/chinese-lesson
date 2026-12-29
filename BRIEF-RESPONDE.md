@@ -2,11 +2,10 @@
 
 Piloto en `/lab/responde`: doce conversaciones, cuatro por nivel, sin guardar avance. GO de Ever el 2026-12-27 para el
 primer piloto (una pregunta y una respuesta) y el 2026-12-28 para la conversación de dos turnos, que lo reemplaza.
-Pasarlo a Practicar sigue sin GO. Contenido: [contenido/dialogos/muestra.json](contenido/dialogos/muestra.json), en
+El 2026-12-28 dio GO a sus audios y a preparar el paso a Practicar. Contenido: [contenido/dialogos/muestra.json](contenido/dialogos/muestra.json), en
 borrador, sin revisión de una persona que sepa bien chino.
 
-Audio: los primeros turnos tienen la voz de Xiaoxiao. Los 24 textos nuevos (lo que te dicen en el segundo turno y su
-respuesta) suenan con la voz del dispositivo; generarlos pide otro GO.
+Audio: los 48 textos que suenan (lo que te dicen y la respuesta correcta) tienen la voz de Xiaoxiao en producción.
 
 ## Para qué
 
@@ -21,6 +20,14 @@ confirme el formato de 2026, así que el ejercicio se justifica por lo que entre
 3. Al tocar una, se corrige: quedan como burbujas lo que te dijeron y tu respuesta, traducidas; si fallaste, la tuya en rojo y debajo la que va. Un porqué de una línea.
 4. La otra persona reacciona a la respuesta correcta y contestas otra vez. Al acabar, empieza otra conversación.
 5. Al final: cuántas bien, cuántas solo de oído, y las conversaciones completas para escucharlas.
+
+## En Practicar
+
+- Está en «Comprensión auditiva». Se elige el nivel y salen cuatro conversaciones: primero las que no terminó, luego las que falló y al final las que ya le salieron, de la más antigua a la más nueva. Las tres respuestas se barajan.
+- **Solo salen las conversaciones con `"status": "reviewed"`.** Hoy no hay ninguna, así que el ejercicio no se ve. Al marcar la primera, aparece solo, con los niveles que tengan alguna.
+- Guarda la primera respuesta de cada turno en `student_answers` (`exercise` `responde`, `item` «conversación#turno»), con lo elegido y lo esperado si falló, y suma tiempo a la sesión. No toca el repaso de palabras y no entra en «Lo que te cuesta» ni en «Mis errores»: el fallo no es de una palabra.
+- «Hacerlas otra vez» no guarda. Usar «Ver lo que dice» o el pinyin no se guarda; solo se cuenta en el resumen.
+- `/lab/responde` sigue igual, sin sesión y con los borradores.
 
 ## Reglas de los diálogos
 
