@@ -4139,3 +4139,9 @@ GO de Ever a las cinco recomendaciones, incluidas las notas sin revisar por la p
 - **Sin probar:** celular real, lector de pantalla y producción con sesión.
 
 Capturas: `ordenar-despues-*`, `ordenar-despues-media-*` y `ordenar-despues-respondida-*`, `{390,1280}-{claro,oscuro}.png`, y `ordenar-sesion-390-{claro,oscuro}.png`.
+
+## 2026-12-28 — Integración de `ordenar-cuaderno` a `master`
+
+- Merge `580790f`, en la revisión que ordenó Ever. Sin choques, migración, variables ni dependencias. En `AGENTS.md` solo añade `ordenar-largas` a la lista de pantallas del banco. Según su sesión, Ever aprobó el prototipo, pero no ha visto la pantalla programada.
+- **Probado:** GitHub en verde, `next build`, `tsc`, `eslint`, 588 unitarias, `validate:content`, `ordenar-cuaderno.mjs` (154 frases), y contra `hanzi-dev` `ordenar-con-sesion`, `completar-con-sesion`, `clase-de-hoy` y `mis-errores`. Visuales, 29 pasan y 7 saltadas. Xiaomo, 80 de 82: las dos conocidas de la analítica de Vercel en el build local.
+- **Sin probar:** celular real, lector de pantalla y producción con sesión. Las 912 notas del porqué no las revisó la profesora.
