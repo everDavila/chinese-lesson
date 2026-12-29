@@ -1346,6 +1346,7 @@
     "classDoneScore": "{hits} de {total} a la primera, en {n} min.",
     "classDoneMinutes": "{n} min de clase.",
     "classLearned": "Conociste",
+    "classReviewed": "{n, plural, one {Repasaste # palabra.} other {Repasaste # palabras.}} {due, plural, =0 {Mañana no tienes nada por repasar.} one {De aquí a mañana te toca #} other {De aquí a mañana te tocan #}}{split, select, yes {, y en cada clase va una parte.} no {.} other {}}",
     "classTomorrow": "{n, plural, =0 {Mañana no tienes nada por repasar.} one {De aquí a mañana te toca # palabra de repaso.} other {De aquí a mañana te tocan # palabras de repaso.}}",
     "classAgain": "Hacer otra clase",
     "classLevelTitle": "¿Por dónde empezamos?",

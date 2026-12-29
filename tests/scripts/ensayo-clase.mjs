@@ -31,7 +31,8 @@ try {
   must(await db.from("student_word_state").insert(ids.map((sense_id, i) => ({ student_id: student, sense_id, skill: "recognize", stage: "seen", interval_days: i < 101 ? 0 : 4, due_at: i < 101 ? ago(2 + i / 10) : ago(-3), updated_at: ago(3 + i / 10) }))).select("sense_id"));
   page = await (await browser.newContext({ ...playwright.devices["iPhone 13"], locale: "es-PE", reducedMotion: "reduce" })).newPage();
   page.setDefaultTimeout(30_000);
-  page.on("pageerror", (e) => check("sin errores de página", false, e.message));
+  // WebKit avisa así de las precargas que cancela al cambiar de página: no son un fallo de la app.
+  page.on("pageerror", (e) => /due to access control checks/.test(e.message) || check("sin errores de página", false, e.message));
   page.on("console", (m) => m.type() === "error" && console.log(`   consola: ${m.text().slice(0, 200)}`));
   page.on("response", (r) => r.status() >= 400 && console.log(`   ${r.status()} ${r.url().slice(0, 140)}`));
   let n = 0;
@@ -116,9 +117,14 @@ try {
   await finished.waitFor({ timeout: 50_000 });
   await look("cierre");
   console.log((await page.locator("main").innerText()).split("\n").filter(Boolean).slice(0, 14).map((l) => `     | ${l}`).join("\n"));
-  check("la clase quedó terminada", !!(await stored()).finished_at);
+  const done = await stored();
+  check("la clase quedó terminada", !!done.finished_at);
+  const size = done.plan.blocks.filter((b) => b.kind === "repaso").reduce((n, b) => n + b.size, 0);
+  const said = new RegExp(`Repasaste ${size} palabras\\. De aquí a mañana te tocan \\d+, y en cada clase va una parte\\.`);
+  check("el cierre cuenta las repasadas", said.test(await page.locator("main").innerText()), size);
   await page.goto(`${base}/es`);
   await page.locator("section[aria-labelledby=today-title]").waitFor();
+  check("Inicio también las cuenta", said.test(await page.locator("section[aria-labelledby=today-title]").innerText()), size);
   await look("inicio-despues");
 } catch (e) {
   check("el recorrido terminó", false, { error: e.message.split("\n").slice(0, 3).join(" "), url: page?.url(), screen: (await page?.locator("main").first().innerText().catch(() => ""))?.slice(0, 500) });

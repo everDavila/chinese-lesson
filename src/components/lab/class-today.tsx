@@ -446,13 +446,20 @@ function WordList({ title, words }: { title: string; words: readonly ClosingWord
   );
 }
 
+/** Lo repasado hoy y lo que viene. En Inicio dice lo mismo: classReviewed y classTomorrow (messages/*.json). */
+function closingDetail({ reviewed, dueTomorrow: due, split }: ClassClosing) {
+  if (!reviewed) return due > 0 ? `De aquí a mañana te ${due === 1 ? "toca 1 palabra" : `tocan ${due} palabras`} de repaso.` : "Mañana no tienes nada por repasar.";
+  const done = `Repasaste ${reviewed} ${reviewed === 1 ? "palabra" : "palabras"}.`;
+  return due > 0 ? `${done} De aquí a mañana te ${due === 1 ? "toca" : "tocan"} ${due}${split ? ", y en cada clase va una parte" : ""}.` : `${done} Mañana no tienes nada por repasar.`;
+}
+
 function Closing({ closing, onAgain }: { closing: ClassClosing; onAgain: () => void }) {
-  const { minutes, learned, hits, total, missed, missedPoint, dueTomorrow } = closing;
+  const { minutes, learned, hits, total, missed, missedPoint } = closing;
   return (
     <ResultsLayout
       title="Clase terminada"
       summary={total > 0 ? `${hits} de ${total} a la primera, en ${minutes} min` : `${minutes} min de clase`}
-      detail={dueTomorrow > 0 ? `De aquí a mañana te ${dueTomorrow === 1 ? "toca 1 palabra" : `tocan ${dueTomorrow} palabras`} de repaso.` : "Mañana no tienes nada por repasar."}
+      detail={closingDetail(closing)}
       bar={
         <>
           <Link href="/" className={cn(buttonVariants({ size: "lg" }))}>Ir al inicio</Link>

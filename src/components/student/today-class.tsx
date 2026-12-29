@@ -200,7 +200,7 @@ function Done({ done, onAgain }: { done: NonNullable<Extract<HomeClass, { state:
             <p lang="zh-Hans" className="mt-0.5 flex flex-wrap gap-x-4 gap-y-1 font-hanzi text-3xl text-foreground/80">{done.words.map((h) => <span key={h}>{h}</span>)}</p>
           </>
         )}
-        <p className="mt-3 text-sm text-muted-foreground">{t("classTomorrow", { n: done.dueTomorrow })}</p>
+        <p className="mt-3 text-sm text-muted-foreground">{done.reviewed > 0 ? t("classReviewed", { n: done.reviewed, due: done.dueTomorrow, split: done.dueTomorrow === 0 ? "none" : done.split ? "yes" : "no" }) : t("classTomorrow", { n: done.dueTomorrow })}</p>
       </div>
       <Button size="lg" variant="outline" onClick={onAgain} className="mt-4 h-12 w-full text-base">{t("classAgain")}</Button>
     </>

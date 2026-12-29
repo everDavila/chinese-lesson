@@ -4645,3 +4645,21 @@ Capturas: `bitacora-capturas/2026-12-29/08-tonos-antes-*`, `09-tonos-despues-*`,
 - **Probado:** GitHub en verde, `next build`, `tsc`, `eslint`, 597 unitarias, `validate:content`, visuales (29 pasan, 7 saltadas); `tonos-cuaderno` (154, 0 avisos), `pinyin-cuaderno` (112, 0 avisos) y `escuchar-parecidas` (108); contra `hanzi-dev`, `tonos-con-sesion`, `pinyin-con-sesion`, `escuchar-con-sesion`, `mis-errores`, `memoria-respuestas`, `clase-de-hoy` y `ensayo-clase` en WebKit. Xiaomo, 80 de 82: las dos conocidas de la analítica de Vercel en el build local.
 - `resumen-cuaderno`: por grupos pasan las 54 pantallas. Con todos los estados a la vez (18 navegadores) se agotó el tiempo una vez; parece carga de la máquina, sin confirmar.
 - **Sin probar:** celular real, lector de pantalla y producción con sesión.
+
+## 2026-12-29 — El cierre de la clase dice cuántas palabras se repasaron (rama `cierre-repasadas`)
+
+**Por qué.** Tras repasar 36 palabras, el cierre callaba ese bloque y solo decía «te tocan 103»: parecía que se terminaba con más
+trabajo que al empezar. Texto propuesto a Ever, con su GO.
+
+**Qué cambió.** En el cierre y en la tarjeta de Inicio (es, en, zh): «Repasaste 36 palabras. De aquí a mañana te tocan 103, y en cada
+clase va una parte». Cuenta las tarjetas respondidas durante la clase, no las planeadas. «Y en cada clase va una parte» solo sale si
+lo que toca no cabe en el repaso de una clase igual; sin repaso, la línea queda como antes. Nivel de expresividad: Acompañamiento.
+Sin migración, variables ni dependencias; ningún componente ni token nuevo.
+
+`ensayo-clase.mjs` comprueba la línea en los dos sitios y ya no cuenta como fallo las precargas que WebKit cancela.
+
+**Probado** contra `hanzi-dev`: `ensayo-clase` (WebKit 30 min, Chromium 15 min), `clase-en-inicio`, `clase-de-hoy`; `tsc`, `eslint`,
+`next build` y 593 unitarias. **Sin probar:** celular real y producción con sesión.
+
+Capturas: `bitacora-capturas/2026-12-29/cierre-repasadas-antes-390.png`, `cierre-repasadas-despues-390.png`,
+`cierre-repasadas-inicio-antes-390.png` y `cierre-repasadas-inicio-despues-390.png`.
