@@ -4802,3 +4802,12 @@ tamaños) y 180 en WebKit (cinco), claro y oscuro, sin avisos. `frases-con-sesio
 alumno temporal borrado. `memoria-respuestas.mjs` y `clase-de-hoy.mjs` pasan (en esa clase no tocó el bloque «Frases»).
 Sin probar: `next build`, Xiaomo, celular real y lector de pantalla.
 Capturas: `bitacora-capturas/2026-12-29/14-frases-antes-*`, `15-frases-despues-*`, `16-frases-despues-oscuro-*`.
+
+## 2026-12-29 — «Teclear»: propuesta y prototipo (rama `teclear-cuaderno`)
+
+- **Prototipo, sin programar:** `design/practicar/teclear/prototipo.html` (Concentración). La frase con su hueco en casillas, el
+  renglón de pinyin y un solo sitio fijo debajo; al fallar señala la sílaba y dice qué es el carácter elegido; fallar el pinyin ya
+  no salta la elección de caracteres (seguiría contando como fallo).
+- **Probado:** 192 recorridos en Chromium y WebKit, seis tamaños, sin que se mueva nada; con el alto que deja el teclado (390 × 480)
+  se ven la frase, el renglón y «Comprobar». Falta en el prototipo, y se conservaría: escribir la palabra con teclado chino.
+- Espera el GO de Ever.
