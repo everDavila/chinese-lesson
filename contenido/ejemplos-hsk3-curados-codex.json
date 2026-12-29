@@ -1522,7 +1522,7 @@
         },
         {
           "zh": "不，我不是！你才是！",
-          "pinyin": "Bù, wǒ bú shì! nǐ cái shì!",
+          "pinyin": "Bù, wǒ bú shì! Nǐ cái shì!",
           "es": "¡No, no lo soy! ¡Lo eres tú!",
           "en": "No I'm not; you are!",
           "origin": "open_data",
@@ -1532,7 +1532,7 @@
         },
         {
           "zh": "我昨天十二点才睡。",
-          "pinyin": "Wǒ zuótiān shí’èr diǎn cái shuì.",
+          "pinyin": "Wǒ zuótiān shí'èr diǎn cái shuì.",
           "es": "Ayer no me dormí hasta las doce.",
           "en": "I didn't go to sleep until twelve yesterday.",
           "origin": "ai",
@@ -2004,7 +2004,7 @@
         },
         {
           "zh": "我要一件新衬衫。你想要什么？",
-          "pinyin": "Wǒ yào yí jiàn xīn chènshān. nǐ xiǎngyào shénme?",
+          "pinyin": "Wǒ yào yí jiàn xīn chènshān. Nǐ xiǎngyào shénme?",
           "es": "Yo quiero una camisa nueva, ¿y tú?",
           "en": "I want a new shirt. What do you want?",
           "origin": "open_data",
@@ -2619,7 +2619,7 @@
           "zh": "大熊猫很可爱。",
           "es": "El panda gigante es muy tierno.",
           "en": "The giant panda is very cute.",
-          "pinyin": "Dàxióngmāo hěn kě’ài.",
+          "pinyin": "Dàxióngmāo hěn kě'ài.",
           "origin": "ai",
           "source": "project-draft",
           "license": null
@@ -8789,7 +8789,7 @@
         },
         {
           "zh": "你有几分钟时间吗？我想跟你聊一下。",
-          "pinyin": "Nǐ yǒu jǐ fēnzhōng shíjiān ma? wǒ xiǎng gēn nǐ liáo yíxià.",
+          "pinyin": "Nǐ yǒu jǐ fēnzhōng shíjiān ma? Wǒ xiǎng gēn nǐ liáo yíxià.",
           "es": "¿Tienes unos minutos? Me gustaría tener una charla contigo.",
           "en": "Can you spare me a few minutes? I'd like to have a word with you.",
           "origin": "open_data",
@@ -10534,7 +10534,7 @@
       "sentences": [
         {
           "zh": "前天，他们离开了那儿。",
-          "pinyin": "Qiántiān, tāmen líkāi le nàér.",
+          "pinyin": "Qiántiān, tāmen líkāi le nàr.",
           "es": "Se fueron de allí anteayer.",
           "en": "They left there the day before yesterday.",
           "origin": "open_data",
@@ -14714,7 +14714,7 @@
       "sentences": [
         {
           "zh": "他以前住在这儿。",
-          "pinyin": "Tā yǐqián zhù zài zhèér.",
+          "pinyin": "Tā yǐqián zhù zài zhèr.",
           "es": "Antes vivía aquí.",
           "en": "He used to live here.",
           "origin": "open_data",

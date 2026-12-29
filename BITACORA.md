@@ -4841,3 +4841,16 @@ sale con respuestas sin enviar y entra otra persona en el mismo celular, se guar
 - **Primer intento (`32f6abc`), sin subir:** `clase-sin-senal.mjs` fallaba 7 de 7 veces al reabrir (11 de 12). La prueba cerraba la página antes de que IndexedDB guardara la última respuesta. Corregida la prueba en `2da580d`, pasa 3 de 3; el código de la app no cambió.
 - **Probado:** GitHub en verde, `next build`, `tsc`, `eslint`, 604 unitarias, `validate:content`, visuales (29, 7 saltadas) y Xiaomo, 80 de 82: las dos conocidas de la analítica de Vercel en el build local. Contra `hanzi-dev`: `ensayo-clase` en WebKit, `clase-en-inicio`, `clase-de-hoy` y `frases-con-sesion`; con el mismo código, en el primer intento, `volver-con-atraso`, `ya-las-sabes`, `memoria-respuestas` y `mis-errores`.
 - **Sin probar:** celular real y producción con sesión.
+
+## 2026-12-29 — Descuidos de escritura en el pinyin (rama `pinyin-escritura`)
+
+Se leyeron a mano las 104 frases que la comparación con el temario no pudo leer, casi todas por la 儿 pegada o por cifras. Había dos
+mal: «zhèér» y «nàér», que son zhèr y nàr. Una búsqueda de escritura en las 3390 sumó seis minúsculas después de punto, dos
+apóstrofos curvos y 早上好 pegado en dos frases (una ya contada entre las minúsculas). Son 11 correcciones en
+`correcciones-pinyin-b.json`, aparte de las 50 anteriores. No cambia el chino ni el audio. La prueba nueva
+`tests/unit/pinyin-escritura.test.ts` impide que vuelvan a los archivos.
+Quedan tres frases con espacio antes de «？» (你愿意等吗, 谁渴了, 这是谁的手表呢): es texto en chino con audio, así que va aparte.
+
+**Pruebas.** `tsc`, `eslint` sin errores, 605 unitarias, `validate:content`, `validate:spanish`. Respaldo
+`backups/supabase-dev-2026-12-29T1729.json` y carga en `hanzi-dev`; al repetir la búsqueda no queda ninguno. Producción: solo
+simulación, 11 cambios que cuadran. Sin `next build` ni visuales: no cambia código de la app. Sin capturas: microcambios.
