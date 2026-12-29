@@ -26,11 +26,12 @@ export function LabChrome() {
     const el = banner.current;
     if (!el) return;
     const root = document.documentElement;
-    const apply = () => { root.style.scrollPaddingTop = `${el.offsetHeight + 8}px`; };
+    // El alto de la franja queda en --lab-banner-h: una cabecera fija del piloto se pega debajo y no se tapan.
+    const apply = () => { root.style.scrollPaddingTop = `${el.offsetHeight + 8}px`; root.style.setProperty("--lab-banner-h", `${el.offsetHeight}px`); };
     apply();
     const observer = new ResizeObserver(apply);
     observer.observe(el);
-    return () => { observer.disconnect(); root.style.scrollPaddingTop = ""; };
+    return () => { observer.disconnect(); root.style.scrollPaddingTop = ""; root.style.removeProperty("--lab-banner-h"); };
   }, []);
   return (
     <>

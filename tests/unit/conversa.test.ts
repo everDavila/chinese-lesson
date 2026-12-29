@@ -13,6 +13,7 @@ import {
   offLevel,
   parseHint,
   parseReview,
+  parseScaffold,
   parseTurn,
   reviewMessages,
   sceneProblems,
@@ -36,9 +37,12 @@ test("las 12 escenas del piloto están bien formadas, 4 por nivel", () => {
 test("solo se acepta una frase en hanzi y corta", () => {
   assert.equal(lineProblem("我要一杯咖啡。"), null);
   assert.equal(lineProblem("  。"), "empty");
-  assert.equal(lineProblem("我要 coffee"), "not-hanzi");
+  assert.equal(lineProblem("我要 coffee"), "latin");
+  assert.equal(lineProblem("soy de peru"), "latin");
+  assert.equal(lineProblem("侧侧侧侧"), "nonsense");
+  assert.equal(lineProblem("哦哦"), null, "dos iguales pueden ser una frase");
   assert.equal(lineProblem("我的电话是123"), "not-hanzi");
-  assert.equal(lineProblem("我".repeat(41)), "long");
+  assert.equal(lineProblem("我是".repeat(21)), "long");
 });
 
 test("la conversación del navegador tiene que empezar por la apertura y alternar", () => {
@@ -75,7 +79,7 @@ test("detecta lo que ella dice por encima del nivel", () => {
 
 test("lee el turno de ella y descarta lo que no es una frase corta en chino", () => {
   const ok = parseTurn(JSON.stringify({ respuesta: "好，热咖啡加牛奶。要糖吗？", traduccion: "Bien. ¿Azúcar?", entendio: true, metas: ["cafe", "inventada"] }), cafe);
-  assert.deepEqual(ok, { zh: "好，热咖啡加牛奶。要糖吗？", es: "Bien. ¿Azúcar?", understood: true, claimed: ["cafe"] });
+  assert.deepEqual(ok, { zh: "好，热咖啡加牛奶。要糖吗？", es: "Bien. ¿Azúcar?", understood: true, claimed: ["cafe"], scaffold: null });
   assert.equal(parseTurn(JSON.stringify({ respuesta: "Hello!" }), cafe), null);
   assert.equal(parseTurn(JSON.stringify({ respuesta: "好".repeat(61) }), cafe), null);
   assert.equal(parseTurn("no es json", cafe), null);
@@ -125,4 +129,18 @@ test("frenos: la misma frase otra vez y los «no te entendí» seguidos", () => 
   assert.equal(missesInARow([true, false, false]), 2);
   assert.equal(missesInARow([false, true]), 0);
   assert.equal(missesInARow([]), 0);
+});
+
+test("la ayuda de Xiaomo: molde con un solo hueco, en hanzi; si falta algo, no hay ayuda", () => {
+  const ayuda = { pregunta: "de dónde eres", molde: "我是__人。", moldeEs: "Soy de ＿.", ejemplo: "我是秘鲁人。", ejemploEs: "Soy peruano." };
+  assert.deepEqual(parseScaffold(ayuda), { asks: "de dónde eres", frame: "我是＿人。", frameEs: "Soy de ___.", example: "我是秘鲁人。", exampleEs: "Soy peruano." });
+  assert.equal(parseScaffold({ ...ayuda, molde: "我是人。" }), null, "sin hueco");
+  assert.equal(parseScaffold({ ...ayuda, molde: "我＿是＿人" }), null, "dos huecos");
+  assert.equal(parseScaffold({ ...ayuda, ejemplo: "I am Peruvian" }), null, "ejemplo sin hanzi");
+  assert.equal(parseScaffold({ ...ayuda, pregunta: "" }), null);
+  assert.equal(parseScaffold(null), null);
+  const lost = parseTurn(JSON.stringify({ respuesta: "不好意思，我没听懂。", traduccion: "Perdón, no entendí.", entendio: false, metas: [], ayuda }), cafe);
+  assert.equal(lost?.scaffold?.frame, "我是＿人。");
+  const fine = parseTurn(JSON.stringify({ respuesta: "好的。", traduccion: "Bien.", entendio: true, metas: [], ayuda }), cafe);
+  assert.equal(fine?.scaffold, null, "si entendió, no hay ayuda");
 });

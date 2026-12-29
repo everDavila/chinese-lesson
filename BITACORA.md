@@ -4335,3 +4335,35 @@ Capturas: `bitacora-capturas/2026-12-29/conversa-8-tope-390.png` y `conversa-8-t
 - Merge `846ab1d`, en la revisión que ordenó Ever. Sin choques, migración, variables ni dependencias.
 - **Probado:** GitHub en verde, `next build`, `tsc`, `eslint`, 590 unitarias, `validate:content` y Xiaomo, 80 de 82: las dos conocidas de la analítica de Vercel en el build local. Leída la función `conversa_ai_reserve`: con sesión, solo devuelve vacío por el tope.
 - **Sin repetir:** `tests/scripts/conversa.mjs`, que gasta en DeepSeek y Azure; lo corrió su sesión contra `hanzi-dev`.
+
+---
+
+## 2026-12-29 — «Conversa»: metas a la vista y Xiaomo como tutor
+
+**Origen.** Ever propuso (2026-12-29) metas como misión comunicativa, ayuda progresiva y separar a la interlocutora del
+tutor. Se armó un prototipo de diez estados (artefacto privado «Conversa: metas y ayuda progresiva»); Ever cambió el
+panel de metas por su diseño (tres tramos y lista compacta), pidió «Xiaomo te ayuda» con solo la cabeza, y dio GO:
+«programa el prototipo en conversa». Nivel: Acompañamiento.
+
+**Qué cambió.**
+- `src/components/student/conversa-game.tsx`: `GoalTrack` (tres tramos), `GoalList` (también en el resumen, con «Las
+  pendientes te esperan si repites la escena»), `XiaomoFace` (recorte del ícono aprobado, claro y oscuro) y
+  `XiaomoHelp`. El freno 2 muestra a Xiaomo con el molde de la última pregunta; sin molde, abre «¿Cómo lo digo?» como
+  antes. «Te lo preguntó de otra forma.» bajo el segundo fallo. Letras latinas: aviso suave y «Ayúdame a decirlo en
+  chino». Con las metas cumplidas, «Terminar y ver correcciones» a todo el ancho.
+- `src/lib/conversa.ts`: `lineProblem` distingue `latin` y `nonsense` (un carácter tres veces o más); la instrucción de
+  ella pide reformular más simple al segundo fallo y devuelve `ayuda` cuando no entendió; `parseScaffold` valida el
+  molde (hanzi y un solo ＿) y el ejemplo.
+- `src/actions/conversa.ts`: pinyin del molde (sin mayúscula tras el hueco) y del ejemplo; peor caso del turno a
+  2800/500 tokens.
+- `src/components/lab/lab-chrome.tsx`: la franja de laboratorio publica su alto en `--lab-banner-h`; la cabecera de
+  «Conversa» se pega debajo (antes se tapaban al bajar; ya pasaba con las etiquetas, con la lista se notaba más).
+- Design System: D37, D38, «Conversación con IA» en learning-patterns, CHANGELOG y DECISIONES.md. Catálogos sin cambios.
+
+**Pruebas.** tsc, eslint, `test:unit` (591, con casos de `latin`, `nonsense` y `parseScaffold`) y
+`tests/scripts/conversa.mjs` contra hanzi-dev con IA real («Todo bien»): metas, latinas con la ayuda prellenada,
+carácter repetido, y la escalera en la escena del compañero (al tercer intento entró Xiaomo y no hubo llamada).
+Capturas: `bitacora-capturas/2026-12-29/conversa-2b-latinas-390.png`, `conversa-9-xiaomo-390.png`,
+`conversa-9-xiaomo-ejemplo-390.png` y `conversa-9-xiaomo-ejemplo-390-oscuro.png` (revisadas).
+Sin probar: celular real y Safari. La escalera depende de que la IA marque «no entendió»: en la prueba, su segundo
+«no entendí» repitió la pregunta en vez de reformularla.

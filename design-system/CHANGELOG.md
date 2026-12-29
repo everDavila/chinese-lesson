@@ -2,6 +2,10 @@
 
 Una entrada por cada cambio aprobado por Ever: qué cambió, su ID en decisions.md y qué catálogos se tocaron.
 
+## 2026-12-29 · Metas y asistencia progresiva en «Conversa»
+- Aprobadas D37 (metas: tres tramos y lista compacta, diseño de Ever) y D38 (asistencia conversacional progresiva y Xiaomo como tutor; matiza D05). learning-patterns suma «Conversación con IA». Prototipo: artefacto privado «Conversa: metas y ayuda progresiva».
+- Catálogos: sin cambios (dicen «diálogo con patrones propios», sigue siendo cierto).
+
 ## 2026-12-28 · «Ordenar» como renglón de cuaderno
 - Aprobada D36. Cambia la animación anterior de «Ordenar»: ahora viajan solo las palabras que cambian de sitio. learning-patterns y DIRECCION-VISUAL.md suman el patrón «señalar solo lo que hay que mover».
 - Pieza común: `PracticeActionBar notebook`, del mismo alto que el panel de resultado, para que nada se mueva al corregir. Catálogos: sin cambios.

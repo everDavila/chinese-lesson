@@ -79,9 +79,19 @@ try {
 
   const field = page.locator("#conversa-line");
   const alert = page.locator("p[role=alert]");
-  await field.fill("wo yao kafei");
+  check("metas: tres tramos y la lista a la vista", (await page.getByText("0 de 3 metas").count()) === 1 && (await page.getByRole("region", { name: "Metas de la conversación" }).locator("li").count()) === 3);
+  // Sin IA: letras latinas ofrecen «¿Cómo lo digo?» con lo escrito; un carácter repetido no es una frase.
+  await field.fill("un cafe con leche");
   await page.getByRole("button", { name: "Enviar" }).click();
-  check("avisa si hay letras latinas", /caracteres chinos/.test(await alert.innerText()));
+  check("con letras latinas ofrece decirlo en chino", (await page.getByText("Aquí se escribe en caracteres chinos.").count()) === 1);
+  await shot("2b-latinas-390");
+  await page.getByRole("button", { name: "Ayúdame a decirlo en chino" }).click();
+  check("la ayuda se abre con lo que escribió", (await page.locator("#conversa-want").inputValue()) === "un cafe con leche");
+  await page.getByRole("button", { name: "Cerrar" }).click();
+  await field.fill("侧侧侧侧");
+  await page.getByRole("button", { name: "Enviar" }).click();
+  check("un carácter repetido no se manda", /no parece una frase/.test(await alert.innerText()));
+  await field.fill("");
 
   const said = [];
   for (const [i, line] of LINES.entries()) {
@@ -122,7 +132,7 @@ try {
   }
   const played = await page.evaluate(() => window.__played);
   note("las respuestas suenan con la voz de Azure", played.filter((p) => p.startsWith("data:audio")).length >= LINES.length, played.length);
-  const metas = await page.getByText(/Metas \d de 3/).innerText();
+  const metas = await page.getByText(/\d de 3 metas/).innerText();
   note("metas marcadas", true, metas);
   await shot("5-metas-390");
 
@@ -168,6 +178,34 @@ try {
     await page.goto(`${base}/lab/conversa?nivel=${l}`);
     await page.locator("main ul > li > button").first().waitFor();
     check(`HSK ${l} lista 4 escenas`, (await page.locator("main ul > li > button").count()) === 4);
+  }
+
+  // Escalera de ayuda en la escena del compañero: dos frases sin sentido y, al tercer intento, Xiaomo (sin llamar).
+  // Depende de que la IA no las entienda: lo que no sale así se anota, no falla.
+  await page.goto(`${base}/lab/conversa?nivel=1`);
+  await page.getByRole("button", { name: /compañero nuevo/ }).click();
+  await page.getByRole("button", { name: "Empezar" }).click();
+  for (const line of ["我叫安娜。", "我呢", "去"]) {
+    const before = await bubbles();
+    await field.fill(line);
+    await page.getByRole("button", { name: "Enviar" }).click();
+    await page.waitForFunction((n) => document.querySelectorAll("main span.font-hanzi.text-xl, main p.font-hanzi.text-xl").length >= n + 2, before, { timeout: 30_000 });
+    console.log(`   ${line} → ${await page.locator("main div:has(> button[aria-expanded]) span.font-hanzi").last().innerText()}`);
+  }
+  note("cumplió «Di cómo te llamas»", (await page.getByText("1 de 3 metas").count()) === 1);
+  note("al segundo fallo lo pregunta de otra forma", (await page.getByText("Te lo preguntó de otra forma.").count()) === 1);
+  const calls = (await db.from("conversa_ai_usage").select("calls").eq("student_id", student)).data?.[0]?.calls;
+  await field.fill("哦");
+  await page.getByRole("button", { name: "Enviar" }).click();
+  await page.waitForTimeout(600);
+  const xiaomo = (await page.getByText("Xiaomo te ayuda").count()) === 1;
+  note("al tercer intento entra Xiaomo con el molde", xiaomo);
+  check("el tercer intento no llama a la IA", (await db.from("conversa_ai_usage").select("calls").eq("student_id", student)).data?.[0]?.calls === calls);
+  if (xiaomo) {
+    await shot("9-xiaomo-390");
+    await page.getByRole("button", { name: "Ver un ejemplo" }).click();
+    await shot("9-xiaomo-ejemplo-390");
+    await shot("9-xiaomo-ejemplo-390-oscuro", "dark");
   }
 
   // Tope del día: con el alumno en 300 llamadas, el aviso es propio y no invita a reintentar. No llama a la IA.
