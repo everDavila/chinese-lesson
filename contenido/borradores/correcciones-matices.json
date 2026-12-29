@@ -1,0 +1,316 @@
+{
+  "nota": "Matices de HSK 1-3 (2026-12-29): «tono» en vez de «tonal», «extrañar», datos flojos y matices que solo valían en una lección. Los significados solo igualan el archivo del repo con la base, que ya estaba mejor. Se aplica con scripts/corregir-hsk2-3.mjs --archivo correcciones-matices.json.",
+  "categorias": [],
+  "significados": [
+    {
+      "id": "V1",
+      "nivel": 1,
+      "orden": 40,
+      "hanzi": "东西",
+      "antes": "cosa, cualquier cosa",
+      "despues": "cosa; objeto"
+    },
+    {
+      "id": "V2",
+      "nivel": 1,
+      "orden": 86,
+      "hanzi": "家",
+      "antes": "hogar; familia; clasificador de negocios",
+      "despues": "casa; hogar; familia"
+    },
+    {
+      "id": "V3",
+      "nivel": 1,
+      "orden": 96,
+      "hanzi": "觉得",
+      "antes": "sentir; pensar",
+      "despues": "creer; opinar; parecerle a uno; sentir"
+    },
+    {
+      "id": "V4",
+      "nivel": 1,
+      "orden": 171,
+      "hanzi": "认识",
+      "antes": "conocer; reconocer; estar familiarizado con",
+      "despues": "conocer (a una persona)"
+    },
+    {
+      "id": "V5",
+      "nivel": 1,
+      "orden": 288,
+      "hanzi": "知道",
+      "antes": "saber; estar al tanto de",
+      "despues": "saber (un dato); estar enterado"
+    },
+    {
+      "id": "V6",
+      "nivel": 2,
+      "orden": 474,
+      "hanzi": "意思",
+      "antes": "significado; idea; opinión",
+      "despues": "significado; lo que alguien quiere decir"
+    },
+    {
+      "id": "V7",
+      "nivel": 3,
+      "orden": 655,
+      "hanzi": "关心",
+      "antes": "preocuparse por; interesarse en",
+      "despues": "preocuparse por; interesarse por"
+    },
+    {
+      "id": "V8",
+      "nivel": 3,
+      "orden": 757,
+      "hanzi": "了解",
+      "antes": "comprender; entender; saber; averiguar",
+      "despues": "conocer a fondo; entender bien; informarse"
+    },
+    {
+      "id": "V9",
+      "nivel": 3,
+      "orden": 878,
+      "hanzi": "文化",
+      "antes": "cultura; civilización",
+      "despues": "cultura"
+    }
+  ],
+  "traducciones": [],
+  "frases": [],
+  "matices": [
+    {
+      "id": "M1",
+      "nivel": 1,
+      "orden": 13,
+      "hanzi": "不",
+      "antes": {
+        "es": "Se pronuncia bú delante de otra cuarta tonal: 不是 bú shì. La escritura no cambia.",
+        "en": "It is pronounced bú before another fourth tone: 不是 bú shì. The written form does not change."
+      },
+      "despues": {
+        "es": "Se pronuncia bú delante de otro cuarto tono: 不是 bú shì. La escritura no cambia.",
+        "en": "It is pronounced bú before another fourth tone: 不是 bú shì. The written form does not change."
+      }
+    },
+    {
+      "id": "M2",
+      "nivel": 1,
+      "orden": 33,
+      "hanzi": "点",
+      "antes": {
+        "es": "En la hora significa «en punto»; con 一点儿 expresa una cantidad pequeña.",
+        "en": "In clock time it means “o’clock”; with 一点儿 it expresses a small amount."
+      },
+      "despues": {
+        "es": "Marca la hora: 两点, «las dos». Con 一点儿 expresa una cantidad pequeña.",
+        "en": "Marks the hour: 两点, “two o’clock.” With 一点儿 it expresses a small amount."
+      }
+    },
+    {
+      "id": "M3",
+      "nivel": 1,
+      "orden": 40,
+      "hanzi": "东西",
+      "antes": {
+        "es": "Con 西 en tono neutro (dōngxi) es \"cosa\". Con primer tono (dōngxī) significa \"este y oeste\".",
+        "en": "With 西 in the neutral tone (dōngxi) it means \"thing\". With the first tone (dōngxī) it means \"east and west\"."
+      },
+      "enArchivo": {
+        "es": "Con tono neutro en 西, dōngxi, significa «cosa». Dōngxī con ambos tonos léxicos puede significar «este y oeste».",
+        "en": "With a neutral tone on 西, dōngxi means “thing.” Dōngxī with both lexical tones can mean “east and west.”"
+      },
+      "despues": {
+        "es": "Con 西 en tono neutro (dōngxi) es \"cosa\". Con primer tono (dōngxī) significa \"este y oeste\".",
+        "en": "With 西 in the neutral tone (dōngxi) it means \"thing\". With the first tone (dōngxī) it means \"east and west\"."
+      }
+    },
+    {
+      "id": "M4",
+      "nivel": 1,
+      "orden": 67,
+      "hanzi": "还",
+      "antes": {
+        "es": "Aquí se lee hái y suele significar «todavía» o «además». Huán, con segunda tonal, significa «devolver».",
+        "en": "Here it is read hái and usually means “still” or “also.” Huán, with second tone, means “to return something.”"
+      },
+      "despues": {
+        "es": "Aquí se lee hái y suele significar «todavía» o «además». Leído huán significa «devolver».",
+        "en": "Here it is read hái and usually means “still” or “also.” Read huán, it means “to return something.”"
+      }
+    },
+    {
+      "id": "M5",
+      "nivel": 1,
+      "orden": 86,
+      "hanzi": "家",
+      "antes": {
+        "es": "家 es el hogar o la familia. La casa como edificio o propiedad es 房子.",
+        "en": "家 is home or family. A house as a building or property is 房子."
+      },
+      "enArchivo": {
+        "es": "Puede ser hogar, familia o clasificador de establecimientos: 一家公司. Para el edificio físico se usa 房子.",
+        "en": "Can mean home, family, or serve as a measure word for establishments: 一家公司. 房子 refers to the physical building."
+      },
+      "despues": {
+        "es": "家 es el hogar o la familia. La casa como edificio o propiedad es 房子.",
+        "en": "家 is home or family. A house as a building or property is 房子."
+      }
+    },
+    {
+      "id": "M6",
+      "nivel": 1,
+      "orden": 96,
+      "hanzi": "觉得",
+      "antes": {
+        "es": "Para opiniones personales y sensaciones. Es más suave y coloquial que 认为.",
+        "en": "For personal opinions and feelings. Softer and more colloquial than 认为."
+      },
+      "enArchivo": {
+        "es": "Introduce una opinión o sensación personal: 我觉得很好. 知道 expresa conocimiento de un dato.",
+        "en": "Introduces a personal opinion or feeling: 我觉得很好. 知道 expresses knowledge of a fact."
+      },
+      "despues": {
+        "es": "Para opiniones personales y sensaciones. Es más suave y coloquial que 认为.",
+        "en": "For personal opinions and feelings. Softer and more colloquial than 认为."
+      }
+    },
+    {
+      "id": "M7",
+      "nivel": 1,
+      "orden": 171,
+      "hanzi": "认识",
+      "antes": {
+        "es": "Sobre todo para personas, y para cosas que reconoces, como caracteres. \"Conocer un lugar\" (haber estado) suele ser 去过, y \"saber un dato\" es 知道.",
+        "en": "Mostly for people, and for things you recognize, like characters. \"Having been to a place\" is usually 去过, and \"knowing a fact\" is 知道."
+      },
+      "enArchivo": {
+        "es": "Se usa para conocer o reconocer personas y cosas. Saber un dato es 知道; conocer más a fondo, 了解.",
+        "en": "Used for knowing or recognizing people and things. 知道 is knowing a fact; 了解 is knowing something in greater depth."
+      },
+      "despues": {
+        "es": "Sobre todo para personas, y para cosas que reconoces, como caracteres. \"Conocer un lugar\" (haber estado) suele ser 去过, y \"saber un dato\" es 知道.",
+        "en": "Mostly for people, and for things you recognize, like characters. \"Having been to a place\" is usually 去过, and \"knowing a fact\" is 知道."
+      }
+    },
+    {
+      "id": "M8",
+      "nivel": 1,
+      "orden": 233,
+      "hanzi": "想",
+      "antes": {
+        "es": "Puede expresar pensar, echar de menos o querer hacer algo. 要 suele expresar una intención o necesidad más definida.",
+        "en": "Can mean think, miss someone, or want to do something. 要 usually expresses a firmer intention or need."
+      },
+      "despues": {
+        "es": "Puede expresar pensar, extrañar o querer hacer algo. 要 suele expresar una intención o necesidad más definida.",
+        "en": "Can mean think, miss someone, or want to do something. 要 usually expresses a firmer intention or need."
+      }
+    },
+    {
+      "id": "M9",
+      "nivel": 1,
+      "orden": 254,
+      "hanzi": "一",
+      "antes": {
+        "es": "Cambia de tono en el habla: yí antes de cuarta tonal y yì antes de primera, segunda o tercera; aislado se mantiene yī.",
+        "en": "Its spoken tone changes: yí before a fourth tone and yì before first, second, or third tones; alone it remains yī."
+      },
+      "despues": {
+        "es": "Cambia de tono en el habla: yí antes de cuarto tono y yì antes de primero, segundo o tercero; aislado se mantiene yī.",
+        "en": "Its spoken tone changes: yí before a fourth tone and yì before first, second, or third tones; alone it remains yī."
+      }
+    },
+    {
+      "id": "M10",
+      "nivel": 1,
+      "orden": 288,
+      "hanzi": "知道",
+      "antes": {
+        "es": "En esta lección, el \"saber\" del español se reparte en tres: 知道 (saber un dato), 会 (saber hacer algo) y 认识 (conocer a alguien). Hay otros, como 懂 (entender).",
+        "en": "In this lesson, Spanish \"saber\" splits into three: 知道 (to know a fact), 会 (to know how to do something) and 认识 (to know someone). There are others, like 懂 (to understand)."
+      },
+      "enArchivo": {
+        "es": "Es saber un dato o estar enterado. Para conocer a una persona o reconocer algo se usa 认识.",
+        "en": "Means knowing a fact or being aware. 认识 is used for knowing a person or recognizing something."
+      },
+      "despues": {
+        "es": "Es saber un dato. Saber hacer algo es 会; conocer a alguien, 认识; entender, 懂.",
+        "en": "To know a fact. Knowing how to do something is 会; knowing someone, 认识; understanding, 懂."
+      }
+    },
+    {
+      "id": "M11",
+      "nivel": 2,
+      "orden": 464,
+      "hanzi": "姓",
+      "antes": {
+        "es": "Se usa como verbo: 我姓王, «mi apellido es Wang». Para el nombre completo se pregunta 姓名.",
+        "en": "Used as a verb: 我姓王, “my surname is Wang.” 姓名 refers to the full name."
+      },
+      "despues": {
+        "es": "Se usa como verbo: 我姓王, «mi apellido es Wang». Para preguntarlo con cortesía: 您贵姓？",
+        "en": "Used as a verb: 我姓王, “my surname is Wang.” To ask politely: 您贵姓？"
+      }
+    },
+    {
+      "id": "M12",
+      "nivel": 3,
+      "orden": 587,
+      "hanzi": "得",
+      "antes": {
+        "es": "Děi significa «tener que». En conversación también aparece como 得 děi; no debe confundirse con dé, «obtener».",
+        "en": "Děi means “must” or “have to.” It should not be confused with dé, “obtain.”"
+      },
+      "despues": {
+        "es": "Děi significa «tener que» y es propio de la conversación: 我得走了, «tengo que irme». No debe confundirse con dé, «obtener».",
+        "en": "Děi means “must” or “have to” and is conversational: 我得走了, “I have to go.” It should not be confused with dé, “obtain.”"
+      }
+    },
+    {
+      "id": "M13",
+      "nivel": 3,
+      "orden": 757,
+      "hanzi": "了解",
+      "antes": {
+        "es": "Cierra el trío: 认识 (conocer a alguien), 知道 (saber un dato), 了解 (conocer a fondo). Puedes conocer a alguien (认识) sin conocerlo a fondo (了解).",
+        "en": "Completes the trio: 认识 (to know someone), 知道 (to know a fact), 了解 (to know in depth). You can know someone (认识) without really knowing them (了解)."
+      },
+      "enArchivo": {
+        "es": "Significa conocer o comprender con cierta profundidad. 认识 es conocer o reconocer; 知道, saber un dato.",
+        "en": "Means to know or understand in some depth. 认识 is to know or recognize; 知道 is to know a fact."
+      },
+      "despues": {
+        "es": "Es conocer a fondo. Puedes conocer a alguien (认识) sin conocerlo a fondo (了解). Saber un dato es 知道.",
+        "en": "To know in depth. You can know someone (认识) without really knowing them (了解). Knowing a fact is 知道."
+      }
+    },
+    {
+      "id": "M14",
+      "nivel": 3,
+      "orden": 968,
+      "hanzi": "长",
+      "antes": {
+        "es": "Zhǎng significa crecer o desarrollarse. Cháng, con segunda tonal, significa «largo».",
+        "en": "Zhǎng means to grow or develop. Cháng, with second tone, means “long.”"
+      },
+      "despues": {
+        "es": "Zhǎng significa crecer o desarrollarse. Cháng, en segundo tono, significa «largo».",
+        "en": "Zhǎng means to grow or develop. Cháng, with second tone, means “long.”"
+      }
+    },
+    {
+      "id": "M15",
+      "nivel": 3,
+      "orden": 984,
+      "hanzi": "种",
+      "antes": {
+        "es": "Zhǒng es un clasificador para tipos o clases: 这种方法. Zhòng, con cuarta tonal, significa plantar.",
+        "en": "Zhǒng is a measure word for kinds or types: 这种方法. Zhòng, with fourth tone, means to plant."
+      },
+      "despues": {
+        "es": "Zhǒng es un clasificador para tipos o clases: 这种方法. Zhòng, en cuarto tono, significa plantar.",
+        "en": "Zhǒng is a measure word for kinds or types: 这种方法. Zhòng, with fourth tone, means to plant."
+      }
+    }
+  ]
+}

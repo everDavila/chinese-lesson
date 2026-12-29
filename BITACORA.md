@@ -4375,6 +4375,79 @@ Sin probar: celular real y Safari. La escalera depende de que la IA marque «no 
 - **Sin repetir:** `tests/scripts/conversa.mjs`, que gasta en DeepSeek y Azure; lo corrió su sesión contra `hanzi-dev`.
 - **Por mirar en un celular real:** con el teclado abierto, la cabecera con la lista de metas y la barra de escribir pueden dejar poco sitio para la conversación (a 390 px ocupan unos 280 y 170 px).
 
+## 2026-12-29 — Carga en producción: 132 significados de HSK 1 y 24 frases de ejemplo
+
+- GO de Ever en la sesión integradora. Respaldo previo: `backups/supabase-2026-12-29T1418.json`. Simuladas antes de escribir: sin descuadres, inserciones ni borrados.
+- `corregir-hsk2-3.mjs --archivo correcciones-hsk1.json` (132) y `sync-curated-hsk-examples.mjs` con los tres lotes (4 de HSK 1, 3 de HSK 2 y 17 de HSK 3).
+- **Comprobado contra el respaldo:** de 11132 sentidos cambiaron 132, solo `meaning_es`; de 3390 frases cambiaron 24 (23 traducciones y un pinyin). Ningún hanzi cambió. Los 132 y los tres lotes quedaron iguales a lo aprobado. Recorrido de producción sin sesión, bien.
+- **Sin probar:** las fichas con sesión en producción.
+---
+
+## 2026-12-29 — «Conversa»: solo el título y los tramos quedan fijos
+
+**Por qué.** A 390 px, la cabecera fija con la lista de metas (≈280 px) más la barra de escribir (≈170 px) dejaban poca conversación a la vista con el teclado abierto. Ever eligió dejar fijos solo el título y los tramos.
+
+**Qué cambió.** La lista «Metas de la conversación» sale de la cabecera fija: se ve al empezar y sube con la conversación. Los tramos siguen mostrando el avance. D37 actualizada en `design-system/decisions.md`, CHANGELOG y BRIEF-CONVERSA.md.
+
+**Pruebas.** `tsc`, eslint, `test:unit` y `tests/scripts/conversa.mjs` contra `hanzi-dev` («Todo bien»).
+
+**Sin probar.** Celular real con el teclado abierto y Safari.
+
+Capturas: `bitacora-capturas/2026-12-29/conversa-3-conversando-390.png` (lista arriba, cabecera solo con título y tramos), `conversa-9-xiaomo-390.png` (la lista ya subió; quedan los tramos).
+
+## 2026-12-29 — Volver con atraso ya no deja la clase sin palabras nuevas (rama `vuelta-con-nuevas`)
+
+**Por qué.** Con más del doble de lo que cabe por repasar, la clase no traía ninguna palabra nueva. Con 101 vencidas, como Ever hoy,
+eso son semanas de puro repaso justo al volver.
+
+**Qué cambió.** En ese caso van 2 palabras nuevas y el rato que sobra sigue siendo repaso (16 palabras en la clase de 15, no 10). Con más
+de 15 clases de repaso por delante no va ninguna, para que la cola no crezca sin fin. La tarjeta de Inicio dice cuántas y por qué,
+también cuando ya había palabras pendientes de enseñar, que antes se callaba el motivo. Cambia una regla del brief que Ever había
+aprobado; **GO de Ever el 2026-12-29**, lista para integrar. Sin migración, variables ni dependencias; ningún componente cambia.
+
+**Medido** con una variante de `scripts/simular-clases.mjs` (101 vencidas al empezar, 90 días, clases a diario), antes y después:
+
+| Clase, acierto | Primera palabra nueva | Nuevas en 30 días | Dominadas a los 90 | Cola máxima |
+|---|---|---|---|---|
+| 15 min, 70 % | día 30 → 1 | 4 → 60 | 112 → 122 | 101 → 172 |
+| 15 min, 85 % | día 14 → 1 | 32 → 60 | 194 → 190 | 101 → 143 |
+| 30 min, 85 % | día 3 → 1 | 105 → 112 | 348 → 358 | 101 → 101 |
+| 60 min, 85 % | día 2 → 1 | 144 → 155 | 424 → 432 | 104 → 104 |
+
+Costo: en la clase de 15 el atraso tarda más en bajar. Con 3 o 5 nuevas crecía demasiado (hasta 315 y 518). Es un modelo, no una predicción.
+
+**Probado** contra un build con `hanzi-dev`: `volver-con-atraso.mjs` (nuevo), `ya-las-sabes`, `clase-en-inicio`, `clase-de-hoy` y
+`volver-a-oir`. `tsc`, `eslint` y 589 unitarias.
+
+**Sin probar:** celular real, Safari y producción con sesión.
+
+Capturas: `bitacora-capturas/2026-12-29/volver-con-atraso-antes-390.png` y `volver-con-atraso-despues-390.png`.
+
+## 2026-12-29 — Matices de HSK 1 a 3: español neutro y datos flojos (rama `matices-espanol`)
+
+**Origen.** Pendiente anotado al revisar los significados de HSK 1. Se leyeron los 113 matices de HSK 1 a 3.
+
+**Qué cambió** (`contenido/borradores/correcciones-matices.json`):
+- 11 matices que ve el alumno: «cuarta tonal» pasa a «cuarto tono» (不, 一, 长, 种) y «echar de menos» a «extrañar» (想).
+  点 decía que en la hora significa «en punto»; 姓 daba 姓名 como forma de preguntar el apellido, ahora 您贵姓？; 得 (děi)
+  tenía una frase circular; 还 distinguía hái de huán por el tono, que es el mismo; 知道 y 了解 hablaban de «esta
+  lección» y «el trío» en una ficha que sale en cualquier parte (también en la lección de demostración y `seed.sql`).
+- Archivos igualados a la base, que ya estaba mejor: 9 significados y 4 matices más (东西, 家, 觉得, 认识).
+- `scripts/corregir-hsk2-3.mjs` acepta `matices` en el lote, con las mismas defensas.
+
+**Pruebas.** `tsc`, `eslint`, 591 unitarias, validadores de contenido y español. Respaldo de `hanzi-dev`
+(`backups/supabase-dev-2026-12-29T1421.json`), carga y repetición con 0 cambios. `tests/scripts/matices-hsk.mjs`: las 11
+fichas a 390 px, claro y oscuro, antes y después. Simulado en producción: 11 cambios, sin descuadres; **no cargado**.
+Sin probar: `next build` (no cambia código de la app), celular real. Nadie que sepa bien chino ha revisado los matices.
+Capturas: `bitacora-capturas/2026-12-29/matices-dian-390{,-oscuro}-{antes,despues}.png`.
+
+## 2026-12-29 — Integración de `conversa`, `vuelta-con-nuevas` y `matices-espanol` a `master`
+
+- Merges `6510244`, `6ee80f1` y `94c22d3`, en la revisión que ordenó Ever. Choques solo en `BITACORA.md`; sin migración, variables ni dependencias. `matices-espanol` cambia dos textos de `supabase/seed.sql`, que es la semilla de pruebas.
+- **Probado con las tres juntas:** GitHub en verde en cada rama, `next build`, `tsc`, `eslint`, 591 unitarias, `validate:content`, `test:db`, y contra `hanzi-dev` `volver-con-atraso`, `ya-las-sabes`, `clase-en-inicio` y `clase-de-hoy`. Xiaomo, 80 de 82: las dos conocidas de la analítica de Vercel en el build local.
+- **Sin repetir:** `conversa.mjs`, que gasta en DeepSeek y Azure; lo corrió su sesión. **Sin probar:** celular real, Safari y producción con sesión.
+- Los 11 matices no están en la base de producción: esperan GO de Ever.
+
 ## 2026-12-29 — «Pinyin» como renglón de cuaderno (D39)
 
 **Origen.** Siguiente ejercicio de Practicar que pasa a la hoja de cuaderno. Propuesta y prototipo primero; Ever: «GO con
