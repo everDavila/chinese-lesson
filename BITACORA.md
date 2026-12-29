@@ -4093,3 +4093,9 @@ y `clase-en-inicio`. `tsc`, `eslint` y 578 unitarias (2 nuevas).
 **Sin probar:** celular real, Safari y producción con sesión. «Frases» usa el mismo código, pero no tiene recorrido propio de esto.
 
 Capturas: no aplica, ninguna pantalla cambia.
+
+## 2026-12-28 — Integración de `oido-aparte` a `master`
+
+- Merge `c529329`, en la revisión que ordenó Ever. Choque solo en la bitácora; sin migración, variables ni dependencias. Corrige un efecto de `oido-por-dia`, que ya estaba en producción.
+- **Probado:** GitHub en verde, `next build`, `tsc`, `eslint`, 581 unitarias, `validate:content`, y contra `hanzi-dev` `volver-a-oir`, `escuchar-con-sesion` en HSK 2, `completar-con-sesion`, `clase-en-inicio`, `clase-de-hoy` y `mis-errores`. Xiaomo, 80 de 82: las dos conocidas de la analítica de Vercel en el build local.
+- **Sin probar:** celular real, Safari y producción con sesión. «Frases» no tiene recorrido propio de este cambio.
