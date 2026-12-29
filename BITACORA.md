@@ -4206,3 +4206,9 @@ con su transcripción habitual (Ana → 安娜, Perú → 秘鲁), diciéndolo e
 
 **Pruebas.** tsc y `conversa.test.ts`. Dos llamadas reales con la instrucción nueva: «soy ever» → 我是埃韦尔。 y
 «soy de Perú» → 我是秘鲁人, las dos aceptadas por `parseHint`. Sin cambio visible.
+
+## 2026-12-28 — Integración de los nombres propios de `conversa` a `master`
+
+- Merge `b3d3d05`, en la revisión que ordenó Ever. Sin choques, migración, variables ni dependencias.
+- **Probado:** GitHub en verde, `next build`, `tsc`, `eslint`, 588 unitarias, `validate:content` y Xiaomo (80 de 82: las dos conocidas de la analítica de Vercel en el build local). Las llamadas con IA real las hizo su sesión; no se repitieron porque gastan.
+- **Sin probar:** celular real y producción con sesión.
