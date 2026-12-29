@@ -17,7 +17,9 @@ import { PinyinGame } from "@/components/student/pinyin-game";
 import { StudyCard } from "@/components/student/study-card";
 import { StudySheet } from "@/components/student/study-sheet";
 import { TonePractice } from "@/components/student/tone-practice";
-import { getSpareCards, getToneTwins } from "@/lib/practice-sentences-data";
+import { getEntries, getSpareCards, getToneTwins, lessonOf } from "@/lib/practice-sentences-data";
+import { buildQuestionsFor as buildSentenceQuestions } from "@/lib/listen-sentence";
+import { SentenceListeningGame } from "@/components/student/sentence-listening-game";
 import { getDemoLesson } from "@/lib/demo-lesson";
 import { buildSession as buildGrammarSession, flattenPoints, type GrammarPoint } from "@/lib/grammar-practice";
 import { seededRng } from "@/lib/pairing";
@@ -65,6 +67,13 @@ async function Pilot({ params, searchParams }: Pick<PageProps<"/[locale]/lab/xia
     case "elegir": return <ChooseGame lesson={benchLesson()} />;
     case "elegir-largas": return <ChooseGame lesson={benchLongLesson()} />;
     case "oir-parecidas": return <ListeningGame lesson={benchListenLesson()} others={BENCH_ALIKES} />;
+    // Frases reales de HSK 1 a 3: la que se distingue por una palabra, una corta y las más largas del temario.
+    case "frases": {
+      const wanted = ["这附近有超市吗？", "我生病了。", "世界就像一本书，不旅游的人只读了一页。", "今天的小饭馆明天就可以变成大饭店了。", "我们可以在二月二十八日三时左右见面吗？", "高铁比火车快很多。"];
+      const pool = getEntries();
+      const questions = buildSentenceQuestions(wanted.map((zh) => pool.filter((e) => e.zh === zh).slice(0, 1)), pool, seededRng(1));
+      return <SentenceListeningGame lesson={lessonOf("Frases", questions.map((q) => q.card))} questions={questions} />;
+    }
     case "parejas-largas": { const lesson = benchPairsLongLesson(); return <PairingGame lesson={lesson} spares={getSpareCards(lesson, seededRng(1))} />; }
     case "parejas20": return <PairingGame lesson={benchPairsLesson()} />;
     case "sonidos": return <SoundsGame lesson={benchLesson()} />;

@@ -3,6 +3,7 @@ import { readFileSync } from "node:fs";
 import { test } from "node:test";
 import { buildQuestions as buildListen, buildQuestionsFor as listenFor, distinct, MIN_TILES, OPTION_COUNT } from "../../src/lib/listen-sentence.ts";
 import { seededRng } from "../../src/lib/pairing.ts";
+import { comparePhrase, keyWord } from "../../src/lib/sentence-compare.ts";
 import { buildEntries, entriesOfLesson, type SentenceEntry, type SourceLevel } from "../../src/lib/practice-sentences.ts";
 import { buildQuestions as buildType, buildQuestionsFor as typeFor, fillForced, indexSyllables, judgeTyped, MAX_OPTIONS, syllablesOf, typedForm, undoPick } from "../../src/lib/type-word.ts";
 
@@ -148,4 +149,32 @@ test("Practicar: sin frases no hay pregunta, y la palabra repetida se tapa enter
   const [q, ...rest] = typeFor(entries, index, seededRng(1));
   assert.equal(rest.length, 0);
   assert.deepEqual([q.before, q.after], ["他", "听歌＿＿写字。"]);
+});
+
+test("«Frases»: al comparar, en tinta solo lo que cambia, y nunca se pierde una letra", () => {
+  const near = (what: string, py: string) => ({ zh: `这附近有${what}吗？`, zhPinyin: `Zhè fùjìn yǒu ${py} ma?`, tiles: ["这", "附近", "有", what, "吗"] });
+  const { zh, pinyin } = comparePhrase(near("超市", "chāoshì"), near("医院", "yīyuàn"));
+  assert.deepEqual(zh.filter((p) => p.ink).map((p) => p.text), ["超市"]);
+  assert.deepEqual(pinyin.filter((p) => p.ink).map((p) => p.text), ["chāoshì"]);
+  const whole = comparePhrase({ ...near("超市", "chāoshì"), tiles: [] }, near("医院", "yīyuàn"));
+  assert.ok(whole.zh.length === 1 && whole.zh[0].ink);
+  const text = (parts: { text: string }[]) => parts.map((p) => p.text).join("");
+  for (const level of [1, 2, 3]) for (const { card, options } of buildListen(pool, level, 200, seededRng(level))) for (const o of options) {
+    if (o.zh === card.zh) { assert.equal(o.key, undefined); continue; }
+    for (const [a, b] of [[card, o], [o, card]]) {
+      const c = comparePhrase(a, b);
+      assert.equal(text(c.zh), a.zh);
+      assert.equal(text(c.pinyin), a.zhPinyin);
+    }
+    if (o.key) assert.ok(card.tiles.includes(o.key.hanzi) && !o.tiles.includes(o.key.hanzi), card.zh);
+  }
+});
+
+test("«Frases»: la palabra clave dice solo una acepción que se lee en la traducción", () => {
+  const meanings: Record<string, string> = { 花: "flor; gastar", 什么: "qué", 超市: "supermercado" };
+  const key = (hanzi: string, es: string, other: string, tiles: string[] = []) => keyWord([hanzi], { es }, { es: other, tiles }, (h) => meanings[h]);
+  assert.deepEqual(key("花", "Gasté mucho dinero.", "Tengo dinero."), { hanzi: "花", meaning: "gastar" });
+  assert.equal(key("什么", "A la hora que quieras venir, ven.", "Ven a ver."), null);
+  assert.equal(key("超市", "¿Hay un supermercado?", "El supermercado cerró."), null);
+  assert.equal(key("超市", "¿Hay un supermercado?", "¿Hay un hospital?", ["超市"]), null);
 });
