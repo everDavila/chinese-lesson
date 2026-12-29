@@ -4598,3 +4598,10 @@ entrada normal, dirección ajena y chino; `volver-con-atraso`, `clase-en-inicio`
 **Sin probar:** celular real (WebKit en Windows no es Safari de iPhone), teclado, audio y producción con sesión.
 
 Capturas: `bitacora-capturas/2026-12-29/ensayo-clase-portada-safari-390.png` y `ensayo-clase-cierre-safari-390.png`.
+
+## 2026-12-29 — Integración de `ensayo-clase` a `master`
+
+- Merge `0d5e7c0`, en la revisión que ordenó Ever. Choque solo en `BITACORA.md`; sin migración, variables ni dependencias. Toca el inicio de sesión: el destino sale de una lista cerrada de dos páginas y se valida en el servidor.
+- **Probado:** GitHub en verde, `next build`, `tsc`, `eslint`, 593 unitarias, `validate:content`, visuales (29 pasan, 7 saltadas), y contra `hanzi-dev` `clase-en-inicio` y `ensayo-clase` en Chromium. Xiaomo, 80 de 82: las dos conocidas de la analítica de Vercel en el build local.
+- **`ensayo-clase` en WebKit, seis pasadas:** cinco completaron la clase. En una, con Xiaomo corriendo a la vez, se cayó el navegador de prueba («Target crashed») al empezar «Escuchar»; no se repitió. Dos de tres en paralelo marcaron precargas de enlaces canceladas al cambiar de página. Las dos corridas a solas, sin fallos.
+- **Sin probar:** iPhone real y producción con sesión.
