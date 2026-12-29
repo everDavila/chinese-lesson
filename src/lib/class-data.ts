@@ -14,7 +14,7 @@ import { buildQuestionsFor as buildSentenceQuestions, type SentenceQuestion } fr
 import type { ListenCard } from "./listening";
 import { memo } from "./memo";
 import { orderItemsOf, type OrderItem } from "./order";
-import { ORDER_ADJUSTS } from "./order-adjusts";
+import { ORDER_ADJUSTS, ORDER_NOTES } from "./order-adjusts";
 import { seededRng, shuffled } from "./pairing";
 import { entriesOfLesson } from "./practice-sentences";
 import { getEntries, getSyllables } from "./practice-sentences-data";
@@ -333,7 +333,7 @@ export async function loadBlock(stored: StoredClass, index: number): Promise<Loa
   if (block.kind === "escuchar") return { ...out, ...(await getSoundAlikes(lesson, seededRng(seed))) };
   if (block.kind === "completar") return { ...out, cloze: await getClozeMaterial(lesson, seededRng(seed)) };
   if (block.kind === "ordenar") {
-    const order = orderItemsOf(lesson, await getLexicon(), ORDER_ADJUSTS);
+    const order = orderItemsOf(lesson, await getLexicon(), ORDER_ADJUSTS, ORDER_NOTES);
     return order.length ? { ...out, order } : none();
   }
   if (block.kind === "frases" || block.kind === "teclear") {

@@ -67,17 +67,17 @@ const STRATEGY = {
     },
   },
   ordenar: {
-    ready: (page) => page.locator('[aria-label="Palabras"] button').first().waitFor(),
+    ready: (page) => page.getByRole("button", { name: /^Poner / }).first().waitFor(),
     // Coloca las fichas en el orden del banco (desordenado: casi siempre mal).
     any: async (page) => {
-      const bank = page.locator('[aria-label="Palabras"] button');
+      const bank = page.getByRole("button", { name: /^Poner / });
       while (await bank.count()) await bank.first().click();
       await page.getByRole("button", { name: "Comprobar" }).click();
     },
     // Arma la frase que dio el panel: en cada paso, la ficha con que empieza lo que falta.
     build: async (page, sentence) => {
       let rest = sentence;
-      const bank = page.locator('[aria-label="Palabras"] button');
+      const bank = page.getByRole("button", { name: /^Poner / });
       while (await bank.count()) {
         const texts = await bank.locator('span[lang="zh-Hans"]').allInnerTexts();
         const i = texts.findIndex((t) => rest.startsWith(t));

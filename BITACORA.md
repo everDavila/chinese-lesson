@@ -4099,3 +4099,43 @@ Capturas: no aplica, ninguna pantalla cambia.
 - Merge `c529329`, en la revisión que ordenó Ever. Choque solo en la bitácora; sin migración, variables ni dependencias. Corrige un efecto de `oido-por-dia`, que ya estaba en producción.
 - **Probado:** GitHub en verde, `next build`, `tsc`, `eslint`, 581 unitarias, `validate:content`, y contra `hanzi-dev` `volver-a-oir`, `escuchar-con-sesion` en HSK 2, `completar-con-sesion`, `clase-en-inicio`, `clase-de-hoy` y `mis-errores`. Xiaomo, 80 de 82: las dos conocidas de la analítica de Vercel en el build local.
 - **Sin probar:** celular real, Safari y producción con sesión. «Frases» no tiene recorrido propio de este cambio.
+
+## 2026-12-28 — Propuesta para «Ordenar» (D36, sin programar)
+
+**Medido** con las tandas de HSK 1 a 3 (973 frases; 27 palabras no tienen frase que sirva):
+- Con una sola pieza fuera de sitio, hoy se marca en rojo el 61 % de la frase de media, y en el 12 % de los casos, entera.
+  Si el «cuándo» se deja al final, como en español, el 79 %. Señalando solo lo que hay que mover, el 21 %.
+- Al tocar una pieza, todas las que quedan cambian de sitio (6 de 6 en 390 y en 1280 px).
+- 26 frases llevan una coma o un signo en medio que hoy no se muestra ni al corregir.
+- 295 frases son de tres piezas. En HSK 2 y 3, 134 de las 171 palabras con frase de tres tienen otra más larga (sin contar
+  el filtro de palabras ya vistas).
+- `reports/orden/frases-etiquetadas.json` (27 dic, borrador sin revisar) tiene una nota de «por qué» por frase: 751 de las 973
+  sirven sin problema señalado, y nombran la pieza movida en el 67 % de los errores de una pieza.
+
+**Hecho:** prototipo con ocho frases reales. Recorrido completo, con y sin pinyin, en 360, 390, 430, 1036 y 1280 px, y en 320 y
+768 px antes del último ajuste, que solo toca de 1024 a 1199 px: nada tocable se mueve y nada se corta. **Sin probar:**
+celular real y lector de pantalla. **Falta:** GO de Ever.
+
+Capturas: `ordenar-antes-*`, `ordenar-antes-media-*` y `ordenar-antes-respondida-*`, `{390,1280}-{claro,oscuro}.png`.
+
+## 2026-12-28 — «Ordenar» como renglón de cuaderno (D36, rama `ordenar-cuaderno`)
+
+GO de Ever a las cinco recomendaciones, incluidas las notas sin revisar por la profesora.
+
+- **Pantalla.** Se escribe en un renglón con cursor; cada palabra tiene su casilla fija y al usarla queda el hueco. Quitar una deja
+  el cursor ahí. «Comprobar» ocupa el sitio del panel (`PracticeActionBar notebook`): al corregir no se mueve nada.
+- **Al fallar.** En rojo solo lo que hay que mover (`checkOrder` busca el mínimo); solo eso viaja a su sitio.
+- **El porqué.** `contenido/ordenar-notas.json`: 912 notas del borrador del 27 dic, releídas una por una; fuera las que tenían un
+  problema señalado y una de corte dudoso, y cuatro con otra redacción. Sale solo si explica la palabra que falló (`orderWhy`); si no, entre cuáles va.
+- **Frase.** Desde HSK 2, si la que toca es de tres piezas, la primera de cuatro o más que no traiga más palabras sin ver. La maestra se respeta.
+- **Comas** de dentro, al corregir. Dos frases más admiten otro orden (最近她就要出国了 y 谢谢，我没事).
+- **Medido** con las tandas de HSK 1 a 3 en `hanzi-dev`, con la frase que de verdad elige Practicar (973):
+  con una pieza fuera de sitio se marca el 20 % de la frase (antes, el 60 %); frases de tres piezas en HSK 2 y 3, 52 (la regla cambia 95).
+- **Corrección a lo dicho en la propuesta:** la cobertura de las notas se midió con la primera frase de cada palabra, no con la que
+  elige Practicar. No son 751 de 973 sino **481**, y el porqué sale en el **30 %** de los errores de una pieza.
+- **Probado.** `tsc`, `eslint`, unitarias, `next build`, Xiaomo 82 de 82, `ordenar-cuaderno.mjs` (154 frases en Chromium y 154 en WebKit,
+  siete tamaños, claro y oscuro), las 973 frases reales en 360, 390, 1036 y 1280 px sin cortes ni saltos, y contra `hanzi-dev`
+  con alumnos temporales ya borrados, `ordenar-con-sesion` y `clase-de-hoy`.
+- **Sin probar:** celular real, lector de pantalla y producción con sesión.
+
+Capturas: `ordenar-despues-*`, `ordenar-despues-media-*` y `ordenar-despues-respondida-*`, `{390,1280}-{claro,oscuro}.png`, y `ordenar-sesion-390-{claro,oscuro}.png`.

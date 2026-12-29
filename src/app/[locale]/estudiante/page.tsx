@@ -30,7 +30,7 @@ import { pickDialogues, replyLevels, reviewedDialogues, shuffleReplies } from "@
 import { REPLY_SIZE } from "@/lib/dialogue";
 import { getPastReplies } from "@/lib/student-reply";
 import { orderItemsOf } from "@/lib/order";
-import { ORDER_ADJUSTS } from "@/lib/order-adjusts";
+import { ORDER_ADJUSTS, ORDER_NOTES } from "@/lib/order-adjusts";
 import { getDeck } from "@/lib/student-decks";
 import { getPracticeLesson } from "@/lib/lessons";
 import { fitSentences } from "@/lib/sentence-fit";
@@ -223,7 +223,7 @@ async function Practice({
   // En todos los ejercicios sale primero la frase que junta más palabras de la tanda o ya vistas.
   const lesson = fitSentences(base, seenWords);
   // «Ordenar» parte las frases aquí, con el catálogo, y entrega al juego las piezas ya armadas.
-  const orderItems = exercise === "order" ? orderItemsOf(lesson, await getLexicon(), ORDER_ADJUSTS) : [];
+  const orderItems = exercise === "order" ? orderItemsOf(lesson, await getLexicon(), ORDER_ADJUSTS, ORDER_NOTES) : [];
   const key = `${exercise}:${title}:${senseIds.join(",")}`;
   // Semilla por visita: la misma práctica no pone la correcta siempre en el mismo sitio.
   // Sale del servidor para que el render y la hidratación barajen igual.

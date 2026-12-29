@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { buildQuestions, checkOrder, cutWith, isCorrect, MAX_TILES, MIN_TILES } from "../../src/lib/order.ts";
-import { ORDER_ADJUSTS } from "../../src/lib/order-adjusts.ts";
+import { ORDER_ADJUSTS, ORDER_NOTES } from "../../src/lib/order-adjusts.ts";
 
 const card = (zh: string, pinyin: string) => ({ id: "a", hanzi: "x", pinyin: "x", meaning: "m", sentences: [{ zh, pinyin, es: "e" }] });
 
@@ -34,8 +34,8 @@ test("otro orden válido cuenta como acierto y se marca contra el más cercano",
   assert.equal(isCorrect(put("今天", "我", "不", "舒服"), q.tiles), false);
   const r = checkOrder(put("今天", "我", "舒服", "不"), q.tiles, q.others);
   assert.deepEqual(r.answer.map((t) => t.zh), ["今天", "我", "不", "舒服"]);
-  assert.deepEqual(r.fits, [true, true, false, false]);
-  assert.deepEqual(r.diagnosis, { kind: "swap", a: "舒服", b: "不" });
+  assert.equal(r.moved.size, 1);
+  assert.equal(r.diagnosis?.kind, "moved");
 });
 
 test("los ajustes guardados son coherentes", () => {
@@ -50,5 +50,13 @@ test("los ajustes guardados son coherentes", () => {
       assert.equal(o.join("").length, [...zh].filter((c) => /\p{Script=Han}/u.test(c)).length, zh);
       if (own) assert.deepEqual([...o].sort(), [...own].sort(), zh);
     }
+  }
+});
+
+test("las notas del porqué son cortas y sus claves son piezas", () => {
+  for (const [key, note] of Object.entries(ORDER_NOTES)) {
+    const own = key.split(" ");
+    assert.ok(own.length >= MIN_TILES && own.length <= MAX_TILES, key);
+    assert.ok(note.length <= 100, `${key}: ${note.length}`);
   }
 });
