@@ -1,5 +1,5 @@
 import { recordAnswer } from "@/actions/answers";
-import { markStudied, recordPracticeEvent, type PracticeEventInput } from "@/actions/student";
+import { markKnown, markStudied, recordPracticeEvent, type PracticeEventInput, type Skill } from "@/actions/student";
 import { createOutbox, drain, type Job, type JobStore } from "./outbox-core";
 import { noteHomeChange } from "./home-freshness";
 import type { AnswerInput } from "./answer-memory";
@@ -42,9 +42,15 @@ function memoryStore(): JobStore {
   return { all: async () => [...jobs.values()], put: async (j) => void jobs.set(j.id, j), remove: async (id) => void jobs.delete(id) };
 }
 
+type KnownInput = { senseId: string; kind: "known" | "dismissed"; sessionId: string; skill: Skill };
+
 // Una server action devuelve false si el servidor la rechazó y lanza si no hubo red.
 async function send(job: Job): Promise<boolean> {
   if (job.kind === "studied") return markStudied(job.payload as Parameters<typeof markStudied>[0]);
+  if (job.kind === "known") {
+    const { senseId, kind, sessionId, skill } = job.payload as KnownInput;
+    return markKnown(senseId, kind, sessionId, skill, { eventId: job.id, at: job.createdAt });
+  }
   if (job.kind === "answer") return recordAnswer(job.payload as AnswerInput, job.id, job.createdAt);
   return recordPracticeEvent({ ...(job.payload as PracticeEventInput), eventId: job.id, at: job.createdAt });
 }
@@ -68,7 +74,9 @@ export async function flushOutbox(): Promise<void> {
 }
 
 /** Espera a que salga lo pendiente mientras vaya avanzando. Devuelve si quedó vacía. */
-export function drainOutbox(): Promise<boolean> {
+export async function drainOutbox(): Promise<boolean> {
+  // Sin internet no hay nada que esperar.
+  if (typeof navigator !== "undefined" && navigator.onLine === false) return (await outbox().pending().catch(() => 0)) === 0;
   return drain(flushOutbox, () => outbox().pending().catch(() => 0));
 }
 
@@ -80,6 +88,11 @@ export function enqueueEvent(input: Omit<PracticeEventInput, "eventId" | "at">):
 /** Guarda «palabra vista» (idempotente en el servidor) y la manda en cuanto se pueda. */
 export function enqueueStudied(input: Parameters<typeof markStudied>[0]): void {
   noteHomeChange(outbox().add("studied", input).then(flushOutbox, () => {}));
+}
+
+/** Guarda «Ya la sé» (o «no me la preguntes más») y lo manda en cuanto se pueda. */
+export function enqueueKnown(input: KnownInput): void {
+  noteHomeChange(outbox().add("known", input).then(flushOutbox, () => {}));
 }
 
 /** Guarda la respuesta en la memoria del alumno («Lo que te cuesta»). No cambia ninguna cifra del inicio. */

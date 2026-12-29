@@ -2,9 +2,9 @@
 
 import { Suspense, useEffect, useRef, useState } from "react";
 import { ArrowLeft, ArrowRight, Volume2 } from "lucide-react";
-import { markStudied } from "@/actions/student";
 import { Button } from "@/components/ui/button";
 import type { Lesson } from "@/lib/lesson-types";
+import { drainOutbox, enqueueStudied } from "@/lib/outbox";
 import { cardsForWordsHref } from "@/lib/practice-pick";
 import { speakChinese } from "@/lib/speech";
 import { BookmarkButton } from "./bookmark-button";
@@ -27,8 +27,6 @@ export function StudySheet({ lesson, signedIn = false, bookmarked = [] }: { less
   const [saving, setSaving] = useState(false);
   const muted = useAutoMuted();
   const sessionId = useRef<string | null>(null);
-  // Las marcas se guardan en orden y «Terminar» espera a la última, para no perderla al navegar.
-  const marks = useRef<Promise<unknown>>(Promise.resolve());
   const { touch, activeMs } = usePracticeClock(() => {});
 
   const count = lesson.items.length;
@@ -47,8 +45,7 @@ export function StudySheet({ lesson, signedIn = false, bookmarked = [] }: { less
     touch();
     if (!signedIn || !item.senseId) return;
     sessionId.current ??= crypto.randomUUID();
-    const input = { sessionId: sessionId.current, senseId: item.senseId, activeMs: activeMs() };
-    marks.current = marks.current.then(() => markStudied(input)).catch(() => false);
+    enqueueStudied({ sessionId: sessionId.current, senseId: item.senseId, activeMs: activeMs() });
   };
   const next = async () => {
     leave();
@@ -57,7 +54,8 @@ export function StudySheet({ lesson, signedIn = false, bookmarked = [] }: { less
       return;
     }
     setSaving(true);
-    await marks.current;
+    // Lo que sigue (repasarlas, o el próximo bloque de la clase) las necesita ya guardadas.
+    if (signedIn) await drainOutbox();
     setFinished(true);
   };
   const back = () => index > 0 && setIndex(index - 1);

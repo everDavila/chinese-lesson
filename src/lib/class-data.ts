@@ -375,8 +375,10 @@ async function reviewedIn(stored: StoredClass): Promise<number> {
   if (!ids.length) return 0;
   const supabase = await createClient();
   // Fallar en otro ejercicio también deja un evento de la tarjeta, pero sin nota (use-practice-session.ts).
-  let query = supabase.from("student_events").select("sense_id").eq("exercise", "card").in("sense_id", ids).or("rating.not.is.null,outcome.eq.known").gte("at", stored.createdAt);
-  if (stored.finishedAt) query = query.lte("at", stored.finishedAt);
+  // La hora la pone el dispositivo y puede ir algo adelantada o atrasada: diez minutos de margen.
+  const clock = (iso: string, side: number) => new Date(Date.parse(iso) + side * 600_000).toISOString();
+  let query = supabase.from("student_events").select("sense_id").eq("exercise", "card").in("sense_id", ids).or("rating.not.is.null,outcome.eq.known").gte("at", clock(stored.createdAt, -1));
+  if (stored.finishedAt) query = query.lte("at", clock(stored.finishedAt, 1));
   const { data, error } = await query;
   if (error) throw error;
   return new Set(data.map((r) => r.sense_id)).size;

@@ -3,8 +3,9 @@
 import { Suspense, useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
 import { Popover } from "@base-ui/react/popover";
 import { ArrowLeft, ArrowRight, ChevronUp, HelpCircle, RotateCcw, Settings, Volume2 } from "lucide-react";
-import { importLocalProgress, markKnown, recordPracticeEvent } from "@/actions/student";
+import { importLocalProgress } from "@/actions/student";
 import { noteHomeChange } from "@/lib/home-freshness";
+import { enqueueEvent, enqueueKnown } from "@/lib/outbox";
 import { CardBack } from "@/components/present/card-back";
 import { SentencePinyinToggle } from "./sentence-pinyin-toggle";
 import { NextExercises } from "./practice/next-exercises";
@@ -147,7 +148,8 @@ export function StudentCard({ lesson: fullLesson, signedIn = false, bookmarked =
     sessionId.current ??= crypto.randomUUID();
     const suggestedRating = suggestRating(p.progress.mistakes, p.progress.total, p.progress.revealed);
     const effective = rating ?? suggestedRating;
-    noteHomeChange(recordPracticeEvent({
+    enqueueEvent({
+      skill: "write",
       sessionId: sessionId.current,
       senseId: p.senseId,
       outcome: p.progress.revealed ? "gave_up" : effective >= 3 ? "correct" : "wrong",
@@ -159,14 +161,14 @@ export function StudentCard({ lesson: fullLesson, signedIn = false, bookmarked =
       msToFirstAction: p.progress.msToFirstAction,
       msTotal: p.progress.msTotal,
       activeMs: Math.round(activity.current.activeMs),
-    }));
+    });
   };
   // «Ya la sé» / «No me la preguntes más»: lo marca y pasa a la siguiente palabra.
   const mark = (kind: "known" | "dismissed") => {
     if (!signedIn || !item.senseId) return;
     pending.current = null;
     sessionId.current ??= crypto.randomUUID();
-    noteHomeChange(markKnown(item.senseId, kind, sessionId.current));
+    enqueueKnown({ senseId: item.senseId, kind, sessionId: sessionId.current, skill: "write" });
     if (index < count - 1) go(index + 1);
     else {
       if (count > 1) setFinishedByMark(true);

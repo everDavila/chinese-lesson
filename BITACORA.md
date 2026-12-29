@@ -4809,3 +4809,28 @@ Capturas: `bitacora-capturas/2026-12-29/14-frases-antes-*`, `15-frases-despues-*
 - **Probado:** GitHub en verde, `next build`, `tsc`, `eslint`, 604 unitarias, `validate:content`, visuales (29, 7 saltadas) y Xiaomo, 80 de 82: las dos conocidas de la analítica de Vercel en el build local.
 - **Recorridos sobre el build:** `frases-cuaderno.mjs`, 252 respuestas en Chromium y 72 en WebKit (360 y 390 px), sin avisos; `frases-con-sesion.mjs` contra `hanzi-dev`, bien; `parejas-cuaderno.mjs`, 518 momentos y ya sin los avisos de la analítica.
 - **Sin probar:** celular real y lector de pantalla.
+
+## 2026-12-29 — Sin internet ya no se pierde lo respondido en la clase (rama `clase-sin-senal`)
+
+**Por qué.** La cola del dispositivo (`src/lib/outbox.ts`) guardaba lo pendiente solo en algunos sitios. «Repasar», «Palabras nuevas»,
+escribir y el avance por palabra de los demás ejercicios se enviaban directo: si se cortaba internet, se perdían sin aviso y el
+alumno volvía a tener esas palabras vencidas. Medido con un corte y la app cerrada a mitad de «Repasar»: llegaban 3 de 10.
+
+**Qué cambió.** Todo eso pasa por la cola: se guarda en el celular y sale al volver internet o al abrir la app. «Ya la sé» también, con
+su id, para que un reintento no la suba dos peldaños. «Repasar» espera lo que va en camino antes de pedir sus palabras, y sin internet
+la cola ya no hace esperar. El cierre cuenta las repasadas con diez minutos de margen, porque la hora la pone ahora el celular.
+Ninguna pantalla cambia. Sin migración, variables ni dependencias.
+
+**Probado** contra `hanzi-dev` con `tests/scripts/clase-sin-senal.mjs` (nuevo): 12 de 12, sin duplicados, también cuando se pierde la
+respuesta del servidor. Además `ensayo-clase` (WebKit), `clase-en-inicio`, `ya-las-sabes`, `volver-a-oir`, `clase-de-hoy`,
+`volver-con-atraso`, `completar-`, `escuchar-` y `ordenar-con-sesion`, `memoria-respuestas`, escribir a mano; `tsc`, `eslint`,
+`next build` y 602 unitarias. `probar-ejercicios-frases-sesion` guarda 10 de 10, pero marca fallo por el 404 de la analítica de Vercel,
+que no existe en local.
+
+**El toque perdido** en «¿Por dónde empezamos?» no se reprodujo con el procesador seis veces más lento y señal mala.
+
+**Hueco aceptado:** si la app se cierra en los milisegundos que tarda el celular en apuntar un toque, ese toque se pierde. La prueba
+cerraba justo ahí y la integradora la vio fallar; ahora espera a ver las dos respuestas en la cola.
+
+**Sin probar:** celular real y producción con sesión. **Límite que ya existía:** la cola es del dispositivo, no de la cuenta; si alguien
+sale con respuestas sin enviar y entra otra persona en el mismo celular, se guardarían en la segunda cuenta.
