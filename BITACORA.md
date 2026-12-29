@@ -4539,3 +4539,14 @@ claro y oscuro, antes y después. Simulado en producción: 100 y 13, sin descuad
 Sin probar: `next build` y visuales (no cambia código de la app ni la lección de muestra), el resto de fichas una por una,
 celular real. Nadie que sepa bien chino lo ha revisado.
 Capturas: `bitacora-capturas/2026-12-29/significados-hsk2-3-{xiamian,elegir}-390{,-oscuro}-{antes,despues}.png`.
+
+## 2026-12-29 — Hoja 7 para la profesora: usos sin ejemplo (rama `hoja-usos`)
+
+17 frases en borrador, con GO de Ever, para 15 usos frecuentes de HSK 2 y 3 que ningún ejemplo enseña (还是 «todavía», 信
+«creer», 扫 «escanear», 如果…就…). Datos en `contenido/borradores/frases-usos-hsk2-3.json` y `contenido/revision/tanda-7.json`;
+`scripts/hoja-profesora.mjs` acepta `usos`. Escritas con IA y sin revisar: no están en la app, en ninguna base ni en los
+archivos de ejemplos, y no tienen audio. Tres reemplazarían a otra (`reemplaza`): dos repetidas de 还是 y 请张开嘴 en 张.
+
+**Pruebas.** Las 17 respetan su nivel (`validate-content`), `eslint`, validadores y `tests/scripts/hoja-usos.mjs` a 360, 390
+oscuro y 1000. La hoja 6 se sigue armando igual (14 frases). Hoja creada como artefacto privado. Sin probar: celular real.
+Capturas: `bitacora-capturas/2026-12-29/hoja-usos-{inicio,marcada}-{360,390-oscuro,1000}.png`.
