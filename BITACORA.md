@@ -5158,3 +5158,19 @@ Sin `next build`, visuales ni Xiaomo: no cambia código de la app. Capturas: `bi
 - Unidas a `master`: `leer-clase` (script de solo lectura) y `clase-de-palabra` (lote con la clase de 23 palabras y el significado de 练习). Ninguna cambia código de la app ni trae migración.
 - **Pruebas:** `tsc`, `eslint`, 616 unitarias, `validate:content`, `validate:spanish`, `next build`, 29 visuales y 80 de Xiaomo, con sus dos fallos ya conocidos.
 - **Pendiente:** el lote de `clase-de-palabra` (24 filas) no está cargado en la base de producción; espera el GO de Ever.
+
+## 2026-12-29 — Propuesta de «Escribir» (rama `escribir-cuaderno`)
+
+Solo propuesta y prototipo jugable, sin tocar la app: `design/practicar/escribir/prototipo.html`. Nivel: Concentración, porque se
+recuerda un carácter y se escribe. **Hoy** la lista enseña los hanzi antes de escribirlos, la tarjeta reúne unos 25 controles, las palabras
+de varios caracteres van en casillas pequeñas y al terminar solo dice cuántos errores hubo.
+
+**Propuesta, espera el GO de Ever:** sin lista previa y con cabecera, panel y final comunes; una casilla grande, un carácter a la vez, con
+guía solo en palabras nuevas o si se pide; el trazo fallado en rojo, dibujado en su dirección y explicado, con la oración; y la
+valoración automática según los fallos, en vez de los cuatro botones. «Ya la sé», «No me la preguntes más» y la ficha pasarían al final.
+
+**Pruebas del prototipo:** 14 estados en seis tamaños (320 a 1280), claro y oscuro, Chromium y WebKit, sin desbordes ni textos cortados;
+水 escrito trazo a trazo con un fallo a propósito, y «No me sale». **Sin probar:** un celular real. La descripción de los trazos
+sale de sus líneas centrales: se leyó en los 14 caracteres del prototipo; faltan los demás de HSK 1 a 3 y la revisión de la profesora.
+Capturas: `bitacora-capturas/2026-12-29/24-escribir-hoy.png`, `24-escribir-propuesta-claro.png`, `24-escribir-propuesta-oscuro.png` y
+`24-escribir-propuesta-escritorio.png`.
