@@ -5057,3 +5057,10 @@ clase con «Completar», «Ordenar» y «Teclear»: 30 min, de 2,5 a 1,8; 60 min
 tarjetas; con la regla anterior falla), `volver-a-oir`, `teclear-con-sesion`, `memoria-respuestas`, `clase-de-hoy`, `clase-sin-senal`,
 `dos-cuentas` y `lo-de-ayer`. **Sin probar:** producción con sesión; el recorrido de «Teclear» no mira las tarjetas (usa el mismo código).
 Capturas: no aplica, ninguna pantalla cambia.
+
+## 2026-12-29 — Integración de `fallo-aparte` a `master`
+
+- Merge `213a3b1a`, en la revisión que ordenó Ever. Chocó solo `BITACORA.md`, por añadir al final: se conservaron los dos lados. Sin migración, variables ni dependencias. También entró el último commit de `voto-alumno`, solo de `TRABAJO-EN-CURSO.md`.
+- **Probado:** GitHub en verde, `next build`, `tsc`, `eslint`, 612 unitarias, `validate:content`, visuales (29, 7 saltadas) y Xiaomo, 80 de 82: las dos conocidas de la analítica de Vercel en el build local.
+- **Contra `hanzi-dev`:** `ordenar-con-sesion`, `teclear-con-sesion`, `volver-a-oir`, `memoria-respuestas`, `clase-de-hoy`, `clase-sin-senal`, `lo-de-ayer` y `ensayo-clase` en WebKit.
+- **Sin desplegar:** Vercel sigue en su tope diario. Sale con lo demás cuando haya cupo.
