@@ -4256,3 +4256,9 @@ fallos de esa racha dejan de contar y el siguiente envío va a la IA. «Repetir 
 en falso.
 
 **Pruebas.** tsc, eslint y `test:unit` (589). Sin cambio visible.
+
+## 2026-12-29 — Integración del arreglo del freno 2 de `conversa` a `master`
+
+- Merge `a7968df`, en la revisión que ordenó Ever. Sin choques, migración, variables ni dependencias. Cierra el hueco anotado al integrar los frenos: la escena ya no se traba si la ayuda falla o se cierra.
+- **Probado:** GitHub en verde, `next build`, `tsc`, `eslint`, 589 unitarias, `validate:content` y Xiaomo (80 de 82: las dos conocidas de la analítica de Vercel en el build local).
+- **Sin probar:** el freno 2 en vivo, celular real y producción con sesión.
