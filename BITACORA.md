@@ -4395,3 +4395,30 @@ Sin probar: celular real y Safari. La escalera depende de que la IA marque «no 
 
 Capturas: `bitacora-capturas/2026-12-29/conversa-3-conversando-390.png` (lista arriba, cabecera solo con título y tramos), `conversa-9-xiaomo-390.png` (la lista ya subió; quedan los tramos).
 
+## 2026-12-29 — Volver con atraso ya no deja la clase sin palabras nuevas (rama `vuelta-con-nuevas`)
+
+**Por qué.** Con más del doble de lo que cabe por repasar, la clase no traía ninguna palabra nueva. Con 101 vencidas, como Ever hoy,
+eso son semanas de puro repaso justo al volver.
+
+**Qué cambió.** En ese caso van 2 palabras nuevas y el rato que sobra sigue siendo repaso (16 palabras en la clase de 15, no 10). Con más
+de 15 clases de repaso por delante no va ninguna, para que la cola no crezca sin fin. La tarjeta de Inicio dice cuántas y por qué,
+también cuando ya había palabras pendientes de enseñar, que antes se callaba el motivo. Cambia una regla del brief que Ever había
+aprobado; **GO de Ever el 2026-12-29**, lista para integrar. Sin migración, variables ni dependencias; ningún componente cambia.
+
+**Medido** con una variante de `scripts/simular-clases.mjs` (101 vencidas al empezar, 90 días, clases a diario), antes y después:
+
+| Clase, acierto | Primera palabra nueva | Nuevas en 30 días | Dominadas a los 90 | Cola máxima |
+|---|---|---|---|---|
+| 15 min, 70 % | día 30 → 1 | 4 → 60 | 112 → 122 | 101 → 172 |
+| 15 min, 85 % | día 14 → 1 | 32 → 60 | 194 → 190 | 101 → 143 |
+| 30 min, 85 % | día 3 → 1 | 105 → 112 | 348 → 358 | 101 → 101 |
+| 60 min, 85 % | día 2 → 1 | 144 → 155 | 424 → 432 | 104 → 104 |
+
+Costo: en la clase de 15 el atraso tarda más en bajar. Con 3 o 5 nuevas crecía demasiado (hasta 315 y 518). Es un modelo, no una predicción.
+
+**Probado** contra un build con `hanzi-dev`: `volver-con-atraso.mjs` (nuevo), `ya-las-sabes`, `clase-en-inicio`, `clase-de-hoy` y
+`volver-a-oir`. `tsc`, `eslint` y 589 unitarias.
+
+**Sin probar:** celular real, Safari y producción con sesión.
+
+Capturas: `bitacora-capturas/2026-12-29/volver-con-atraso-antes-390.png` y `volver-con-atraso-despues-390.png`.

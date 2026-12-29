@@ -64,6 +64,10 @@ export const planMinutes = (plan: Pick<ClassPlan, "blocks">, from = 0) => Math.m
 
 /** Media tanda. También lo mínimo que vale la pena abrir de una: con menos, se sigue con la siguiente. */
 export const HALF_BATCH = 5;
+/** Con mucho atraso van estas pocas: aprender algo desde el primer día sin que el repaso deje de avanzar. */
+const FEW_NEW = 2;
+/** Con más de estas clases de repaso por delante, ninguna: ahí la cola ya no bajaría. */
+const TOO_FAR_BEHIND = 15;
 /** Por debajo de esto en las nuevas de la última clase, hoy van menos. */
 const LOW_ACCURACY = 0.6;
 /** Con menos palabras no hay opciones falsas con las que preguntar. */
@@ -90,9 +94,10 @@ export type LastClass = { /** Aciertos a la primera en las nuevas de la última 
 /** Cuántas nuevas caben hoy, como mucho, y si algo las recorta (regla 2 del brief). */
 function newLimit({ minutes, overdue, last }: { minutes: ClassMinutes; overdue: number; last: LastClass | null }): { limit: number; cut: string | null } {
   const full = sizeOf(minutes, "nuevas");
-  const late = overdue > sizeOf(minutes, "repaso");
+  const cap = sizeOf(minutes, "repaso");
+  const late = overdue > cap;
   const struggled = last !== null && last.total >= HALF_BATCH && last.hits / last.total < LOW_ACCURACY;
-  const limit = late || struggled ? HALF_BATCH : full;
+  const limit = overdue > 2 * cap ? FEW_NEW : late || struggled ? HALF_BATCH : full;
   if (limit === full) return { limit, cut: null };
   return { limit, cut: late ? `tienes ${overdue} por repasar` : `en tu última clase acertaste ${last?.hits} de ${last?.total} respuestas con las nuevas` };
 }
@@ -106,16 +111,23 @@ function noteFor(picked: readonly FreshWord[]): string {
   return `Hoy ${n === 1 ? "va" : "van"} ${words(n)} ${n === 1 ? "nueva" : "nuevas"}${picked.every((w) => w.level === level) ? ` de HSK ${level}` : ""}.`;
 }
 
+/** Lo mismo, cuando hoy van menos que de costumbre: dice por qué. */
+function noteCut(picked: readonly FreshWord[], limit: number, cut: string): string {
+  const [{ batch, level }] = picked;
+  const { length: n } = picked;
+  const from = batch ? `«${batch.title}»` : `HSK ${level}`;
+  return `${limit === FEW_NEW ? `Hoy ${n === 1 ? "va" : "van"} solo ${words(n)} ${n === 1 ? "nueva" : "nuevas"}` : "Hoy va media tanda"}, de ${from}: ${cut}.`;
+}
+
 /** Cuántas nuevas van hoy y por qué (regla 2 del brief). */
 export function newWordsToday(input: { minutes: ClassMinutes; overdue: number; fresh: readonly FreshWord[]; last: LastClass | null }): { picked: FreshWord[]; note: string } {
   const { minutes, overdue, fresh, last } = input;
   const cap = sizeOf(minutes, "repaso");
   if (!fresh.length) return { picked: [], note: "Ya viste todas las palabras hasta HSK 3: hoy se repasan y se usan." };
-  if (overdue > 2 * cap) return { picked: [], note: `Hoy no van palabras nuevas: tienes ${overdue} por repasar.` };
+  if (overdue > TOO_FAR_BEHIND * cap) return { picked: [], note: `Hoy no van palabras nuevas: tienes ${overdue} por repasar.` };
   const { limit, cut } = newLimit({ minutes, overdue, last });
   const picked = pickNewWords(fresh, limit);
-  const { batch, level } = picked[0];
-  return { picked, note: cut ? `Hoy va media tanda, de ${batch ? `«${batch.title}»` : `HSK ${level}`}: ${cut}.` : noteFor(picked) };
+  return { picked, note: cut ? noteCut(picked, limit, cut) : noteFor(picked) };
 }
 
 export type GrammarPick = { title: string; items: string[]; why: string };
@@ -291,7 +303,7 @@ export function buildPlan(input: PlanInput): ClassPlan {
       ask = [];
       const waiting = new Set(check.pending.map((w) => w.senseId));
       picked = [...check.pending, ...fresh.filter((w) => !waiting.has(w.senseId))].slice(0, limit);
-      note = noteFor(picked);
+      note = today.cut ? noteCut(picked, limit, today.cut) : noteFor(picked);
     } else {
       picked = [];
       note = `Primero dime cuáles de estas ${ask.length} ya sabes: las demás son tus palabras nuevas.${today.cut ? ` Hoy van ${limit} como mucho: ${today.cut}.` : ""}`;
