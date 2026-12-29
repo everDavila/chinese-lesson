@@ -4374,3 +4374,10 @@ Sin probar: celular real y Safari. La escalera depende de que la IA marque «no 
 - **Probado:** GitHub en verde, `next build`, `tsc`, `eslint`, 591 unitarias, `validate:content`, visuales (29 pasan, 7 saltadas) y Xiaomo, 80 de 82: las dos conocidas de la analítica de Vercel en el build local. `--lab-banner-h` solo lo usa «Conversa».
 - **Sin repetir:** `tests/scripts/conversa.mjs`, que gasta en DeepSeek y Azure; lo corrió su sesión contra `hanzi-dev`.
 - **Por mirar en un celular real:** con el teclado abierto, la cabecera con la lista de metas y la barra de escribir pueden dejar poco sitio para la conversación (a 390 px ocupan unos 280 y 170 px).
+
+## 2026-12-29 — Carga en producción: 132 significados de HSK 1 y 24 frases de ejemplo
+
+- GO de Ever en la sesión integradora. Respaldo previo: `backups/supabase-2026-12-29T1418.json`. Simuladas antes de escribir: sin descuadres, inserciones ni borrados.
+- `corregir-hsk2-3.mjs --archivo correcciones-hsk1.json` (132) y `sync-curated-hsk-examples.mjs` con los tres lotes (4 de HSK 1, 3 de HSK 2 y 17 de HSK 3).
+- **Comprobado contra el respaldo:** de 11132 sentidos cambiaron 132, solo `meaning_es`; de 3390 frases cambiaron 24 (23 traducciones y un pinyin). Ningún hanzi cambió. Los 132 y los tres lotes quedaron iguales a lo aprobado. Recorrido de producción sin sesión, bien.
+- **Sin probar:** las fichas con sesión en producción.
