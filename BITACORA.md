@@ -4663,3 +4663,21 @@ Sin migración, variables ni dependencias; ningún componente ni token nuevo.
 
 Capturas: `bitacora-capturas/2026-12-29/cierre-repasadas-antes-390.png`, `cierre-repasadas-despues-390.png`,
 `cierre-repasadas-inicio-antes-390.png` y `cierre-repasadas-inicio-despues-390.png`.
+
+## 2026-12-29 — «Completar» tapa palabras enteras (rama `hueco-palabra-entera`)
+
+**Qué pasaba.** Al elegir la frase, «Completar» tomaba la primera con hueco posible, aunque la palabra fuera un trozo de otra:
+家 se preguntaba con «大＿好！». Medido con los datos de producción: 103 de las 1000 palabras de HSK 1 a 3, y en 82 de ellas
+había otra frase donde la palabra va suelta.
+
+**Qué cambió.** `standsAlone` (`src/lib/cloze.ts`) lo decide por los espacios del pinyin guardado; un 了, 着 o 过 pegado no
+cuenta, y si el pinyin no encaja (cifras, 儿) no descarta nada. `pickSentence` prefiere esas frases, sin saltarse la maestra;
+«Teclea la palabra» (`src/lib/type-word.ts`), igual. Es solo una preferencia: 21 palabras (边, 店, 男, 名, 园…) no tienen
+otra frase y siguen como estaban. Sin cambios de contenido ni de diseño.
+
+**Pruebas.** `tsc`, `eslint`, 595 unitarias (3 nuevas), `next build`, visuales en celular y escritorio, `hueco-palabra.mjs`
+(nuevo: 20 palabras, antes 5 a media palabra, después ninguna), `completar-cuaderno.mjs` y `memoria-respuestas.mjs`, que
+responde «Teclea la palabra». `completar-con-sesion.mjs` falló una de tres veces en «ocho de diez con opciones del mismo
+tipo» (7); en 480 tandas simuladas la proporción es la misma con y sin el cambio (93,5 %). Sin probar: celular real y Safari;
+en «Teclea la palabra» no se comprobó frase por frase.
+Capturas: `bitacora-capturas/2026-12-29/hueco-palabra-390{,-oscuro}-{antes,despues}.png`.

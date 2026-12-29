@@ -3,6 +3,7 @@ import { missHelp, splitMeaning } from "./choose-text.ts";
 import { areTwins } from "./cloze-twins.ts";
 import { segment } from "./order.ts";
 import { shuffled } from "./pairing.ts";
+import { splitPinyin } from "./pinyin.ts";
 
 // Ejercicio «Completar»: una frase de ejemplo con la palabra tapada; se elige
 // cuál va en el hueco. Lógica pura: elige la frase y arma las opciones, que son del mismo tipo
@@ -52,7 +53,24 @@ export function blank(zh: string, hanzi: string): { before: string; after: strin
   return { before: zh.slice(0, at), after: zh.slice(at + hanzi.length) };
 }
 
-/** La frase maestra si sirve; si no, la primera con hueco posible. Una que es solo el hueco («＿。») queda para cuando no hay otra. */
+/**
+ * ¿La palabra va suelta, o es un trozo de otra (读 en 读书, 名 en 名字)? Lo dicen los espacios del pinyin guardado.
+ * Un 了, 着 o 过 pegado detrás no la hace otra palabra (坏了).
+ * Si el pinyin no encaja con el chino (儿, cifras) no se sabe: se da por suelta.
+ */
+export function standsAlone(zh: string, pinyin: string, hanzi: string): boolean {
+  const han = (s: string) => s.match(/\p{Script=Han}/gu)?.length ?? 0;
+  const bounds = new Set([0]);
+  let total = 0;
+  for (const token of pinyin.split(/\s+/)) bounds.add((total += splitPinyin(token.replace(/[^\p{L}']/gu, "")).length));
+  const at = zh.indexOf(hanzi);
+  if (at < 0 || total !== han(zh)) return true;
+  const start = han(zh.slice(0, at));
+  const end = start + han(hanzi);
+  return bounds.has(start) && (bounds.has(end) || (/[了着过]/.test(zh[at + hanzi.length] ?? "") && bounds.has(end + 1)));
+}
+
+/** La frase maestra si sirve; si no, la primera donde la palabra va suelta. Una que es solo el hueco («＿。») queda para cuando no hay otra. */
 export function pickSentence(card: ClozeCard): (ClozeSentence & { before: string; after: string }) | null {
   const usable = card.sentences.flatMap((s) => {
     const parts = blank(s.zh, card.hanzi);
@@ -60,7 +78,7 @@ export function pickSentence(card: ClozeCard): (ClozeSentence & { before: string
   });
   const withContext = usable.filter((s) => /\p{Script=Han}/u.test(s.before + s.after));
   const best = withContext.length ? withContext : usable;
-  return best.find((s) => s.master) ?? best[0] ?? null;
+  return best.find((s) => s.master) ?? best.find((s) => standsAlone(s.zh, s.pinyin, card.hanzi)) ?? best[0] ?? null;
 }
 
 /** Las que pueden acompañar a `card`, de mejor a peor: del mismo tipo y largo, del mismo tipo, del mismo largo, las demás; al final, las que ya se leen en la frase (se descartan sin pensar). Entre iguales, al azar. */
