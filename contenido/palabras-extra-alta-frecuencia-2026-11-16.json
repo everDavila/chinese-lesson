@@ -10,7 +10,7 @@
       "sentences": [
         { "zh": "他不是老师。", "pinyin": "Tā bú shì lǎoshī.", "es": "Él no es profesor.", "en": "He is not a teacher." },
         { "zh": "这不是我的书。", "pinyin": "Zhè bú shì wǒ de shū.", "es": "Este no es mi libro.", "en": "This is not my book." },
-        { "zh": "你不是学生吗？", "pinyin": "Nǐ bú shì xuésheng ma?", "es": "¿Acaso no eres estudiante?", "en": "Aren't you a student?" }
+        { "zh": "你不是学生吗？", "pinyin": "Nǐ bú shì xuéshēng ma?", "es": "¿Acaso no eres estudiante?", "en": "Aren't you a student?" }
       ]
     },
     {
@@ -117,7 +117,7 @@
       "en": "each; every one",
       "sentences": [
         { "zh": "每个人都有一本书。", "pinyin": "Měi gè rén dōu yǒu yì běn shū.", "es": "Cada persona tiene un libro.", "en": "Everyone has a book." },
-        { "zh": "每个学生都很努力。", "pinyin": "Měi gè xuésheng dōu hěn nǔlì.", "es": "Cada estudiante se esfuerza mucho.", "en": "Every student works hard." },
+        { "zh": "每个学生都很努力。", "pinyin": "Měi gè xuéshēng dōu hěn nǔlì.", "es": "Cada estudiante se esfuerza mucho.", "en": "Every student works hard." },
         { "zh": "我们每个人都喝茶。", "pinyin": "Wǒmen měi gè rén dōu hē chá.", "es": "Cada uno de nosotros toma té.", "en": "Each of us drinks tea." }
       ]
     },

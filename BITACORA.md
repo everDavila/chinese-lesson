@@ -4646,6 +4646,60 @@ Capturas: `bitacora-capturas/2026-12-29/08-tonos-antes-*`, `09-tonos-despues-*`,
 - `resumen-cuaderno`: por grupos pasan las 54 pantallas. Con todos los estados a la vez (18 navegadores) se agotó el tiempo una vez; parece carga de la máquina, sin confirmar.
 - **Sin probar:** celular real, lector de pantalla y producción con sesión.
 
+## 2026-12-29 — El cierre de la clase dice cuántas palabras se repasaron (rama `cierre-repasadas`)
+
+**Por qué.** Tras repasar 36 palabras, el cierre callaba ese bloque y solo decía «te tocan 103»: parecía que se terminaba con más
+trabajo que al empezar. Texto propuesto a Ever, con su GO.
+
+**Qué cambió.** En el cierre y en la tarjeta de Inicio (es, en, zh): «Repasaste 36 palabras. De aquí a mañana te tocan 103, y en cada
+clase va una parte». Cuenta las tarjetas respondidas durante la clase, no las planeadas. «Y en cada clase va una parte» solo sale si
+lo que toca no cabe en el repaso de una clase igual; sin repaso, la línea queda como antes. Nivel de expresividad: Acompañamiento.
+Sin migración, variables ni dependencias; ningún componente ni token nuevo.
+
+`ensayo-clase.mjs` comprueba la línea en los dos sitios y ya no cuenta como fallo las precargas que WebKit cancela.
+
+**Probado** contra `hanzi-dev`: `ensayo-clase` (WebKit 30 min, Chromium 15 min), `clase-en-inicio`, `clase-de-hoy`; `tsc`, `eslint`,
+`next build` y 593 unitarias. **Sin probar:** celular real y producción con sesión.
+
+Capturas: `bitacora-capturas/2026-12-29/cierre-repasadas-antes-390.png`, `cierre-repasadas-despues-390.png`,
+`cierre-repasadas-inicio-antes-390.png` y `cierre-repasadas-inicio-despues-390.png`.
+
+## 2026-12-29 — «Completar» tapa palabras enteras (rama `hueco-palabra-entera`)
+
+**Qué pasaba.** Al elegir la frase, «Completar» tomaba la primera con hueco posible, aunque la palabra fuera un trozo de otra:
+家 se preguntaba con «大＿好！». Medido con los datos de producción: 103 de las 1000 palabras de HSK 1 a 3, y en 82 de ellas
+había otra frase donde la palabra va suelta.
+
+**Qué cambió.** `standsAlone` (`src/lib/cloze.ts`) lo decide por los espacios del pinyin guardado; un 了, 着 o 过 pegado no
+cuenta, y si el pinyin no encaja (cifras, 儿) no descarta nada. `pickSentence` prefiere esas frases, sin saltarse la maestra;
+«Teclea la palabra» (`src/lib/type-word.ts`), igual. Es solo una preferencia: 21 palabras (边, 店, 男, 名, 园…) no tienen
+otra frase y siguen como estaban. Sin cambios de contenido ni de diseño.
+
+**Pruebas.** `tsc`, `eslint`, 595 unitarias (3 nuevas), `next build`, visuales en celular y escritorio, `hueco-palabra.mjs`
+(nuevo: 20 palabras, antes 5 a media palabra, después ninguna), `completar-cuaderno.mjs` y `memoria-respuestas.mjs`, que
+responde «Teclea la palabra». `completar-con-sesion.mjs` falló una de tres veces en «ocho de diez con opciones del mismo
+tipo» (7); en 480 tandas simuladas la proporción es la misma con y sin el cambio (93,5 %). Sin probar: celular real y Safari;
+en «Teclea la palabra» no se comprobó frase por frase.
+Capturas: `bitacora-capturas/2026-12-29/hueco-palabra-390{,-oscuro}-{antes,despues}.png`.
+---
+
+## 2026-12-29 — «Los trazos»: el pinyin largo ya no desborda a 360 px
+
+**Qué.** La integradora vio que el capítulo se desbordaba 1 px a 360 px (ya pasaba antes de `trazos-sobre-caracter`). La causa era la ficha de 横折折折钩: «héngzhézhézhégōu» no cabía en dos columnas y empujaba la ficha.
+
+**Arreglo.** Las fichas de `markdown.tsx` llevan `min-w-0` y `wrap-break-word`, como red para cualquier palabra larga. En el capítulo, ese pinyin tiene un espacio invisible (U+200B) entre «héngzhé» y «zhézhégōu», para que se parta entre las partes del nombre y no a mitad de sílaba.
+
+**Pruebas.** Sin desborde a 360 px, contra `hanzi-dev`. Pasan `tsc`, eslint y `test:unit` (597).
+
+Capturas: `bitacora-capturas/2026-12-29/trazos-3-antes-pinyin-largo-360.png`, `trazos-3-despues-pinyin-largo-360.png`.
+
+## 2026-12-29 — Integración de `cierre-repasadas`, `hueco-palabra-entera` y `trazos-desborde` a `master`
+
+- Merges `fc88e80`, `990642b` y `05e22ee`, en la revisión que ordenó Ever. Choques solo en `BITACORA.md`; sin migración, variables ni dependencias.
+- **Probado con las tres juntas:** GitHub en verde en cada rama, `next build`, `tsc`, `eslint`, 599 unitarias, `validate:content`, visuales (29 pasan, 7 saltadas), `completar-cuaderno` (154, 0 avisos), «Los trazos» sin desborde a 320, 360, 390 y 1280 px, y contra `hanzi-dev` `hueco-palabra`, `completar-con-sesion`, `memoria-respuestas` y `ensayo-clase` en WebKit. `clase-en-inicio` y `clase-de-hoy`, solo con `cierre-repasadas`. Xiaomo, 80 de 82: las dos conocidas.
+- **Toque perdido al arrancar:** `ensayo-clase` en WebKit falló una vez: con el servidor recién encendido, tocó «HSK 1» en «¿Por dónde empezamos?» antes de que la pantalla respondiera. A solas pasó tres de tres. No viene de estas ramas; en un celular lento bastaría tocar otra vez.
+- **Sin probar:** celular real y producción con sesión.
+
 ## 2026-12-29 — «Parejas»: propuesta y prototipo (rama `parejas-cuaderno`)
 
 - **Prototipo, sin programar:** `design/practicar/parejas/prototipo.html` (Concentración). Tabla de cuaderno con renglones de
@@ -4673,6 +4727,52 @@ contra `hanzi-dev`: 15 palabras, alumno temporal borrado. Las cinco de Xiaomo de
 Sin probar: `next build`, Xiaomo completo, celular real, lector de pantalla y `capturas-practicar-componentes.mjs`, actualizado sin correr.
 En celulares chicos, una ronda de seis o siete parejas pide deslizar; la explicación queda siempre a la vista.
 Capturas: `bitacora-capturas/2026-12-29/11-parejas-antes-*`, `12-parejas-despues-*`, `13-parejas-despues-oscuro-*`.
+
+## 2026-12-29 — Integración de `parejas-cuaderno` a `master`
+
+- Merge `cb1a2dc`, en la revisión que ordenó Ever. Choque solo en `BITACORA.md`; sin migración, variables ni dependencias.
+- **Probado:** GitHub en verde, `next build`, `tsc`, `eslint`, 602 unitarias, `validate:content`, visuales (29 pasan, 7 saltadas), y contra `hanzi-dev` `parejas-con-sesion`, `clase-de-hoy` y `mis-errores`. `capturas-practicar-componentes` funciona con los selectores nuevos. Xiaomo, 80 de 82: las dos conocidas de la analítica de Vercel en el build local.
+- `parejas-cuaderno.mjs`: 518 momentos sin avisos de «Parejas». Contra un build local marca 21, uno por página: el 404 de `/_vercel/insights/script.js`; convendría que el guion lo ignore.
+- **Sin probar:** celular real, lector de pantalla y producción con sesión.
+
+## 2026-12-29 — La hoja 7 pasa de 17 a 30 frases (rama `hoja-usos-2`)
+
+13 frases en borrador para palabras de HSK 1 a 3 que en sus ejemplos solo salían dentro de otra, así que «Completar» no
+tenía frase mejor: 店, 饭, 男, 女, 些, 早上, 歌, 唱, 头, 周, 名, 久 y 长. En los datos, con id `…-suelta`. Quedan fuera 边, 国, 外,
+季, 园 y 员, que casi nunca van solas, y 喂 y 完, cuyos ejemplos ya sirven. 妈妈做的饭很好吃 ya existe como ejemplo de otra
+palabra. Siguen sin revisar, sin audio y fuera de la app.
+
+**Pruebas.** Cada palabra va suelta (`standsAlone`) y dentro de su nivel; `tests/scripts/hoja-usos.mjs` a 360, 390 oscuro y
+1000. Mismo artefacto privado, actualizado. Capturas: las de `hoja-usos-*` del mismo día, rehechas.
+
+## 2026-12-29 — Integración de `hoja-usos-2` a `master`
+
+- Merge `3848379`, en la revisión que ordenó Ever. Sin choques; solo borradores, una prueba y documentos. Nada que cargar en la base.
+- **Probado:** GitHub en verde, `next build`, `tsc`, `eslint`, 602 unitarias, `validate:content` y `hoja-usos.mjs`. No se corrieron Xiaomo ni las visuales: no cambia la app.
+
+## 2026-12-29 — El pinyin de las frases, igual al del temario (rama `pinyin-temario`)
+
+**Origen.** La integradora vio 学生 como «xuésheng» en unas frases, y el temario oficial da xuéshēng. Se comparó el pinyin de las
+3390 frases con el del temario, palabra por palabra y carácter por carácter; 104 frases no se pudieron comparar así.
+
+**Qué cambió.** 48 pinyin de frases (49 filas) y el de la palabra 每个学生. Tonos equivocados: 漂亮 piàoliàng, 下雨 xiǎyu, 头发 tóufà,
+舒服 shūfú, 爸爸 bàbà, 谢谢 xièxiè, 大人 dàrén, 还是 háishì, 那个 nà gè. Variantes que el temario no usa: 学生, 那里, 这里, 起来, 回来,
+聪明, 别人, 太阳 y otras. 是不是 y 会不会, separados y con 不 sin tono. También cinco sitios en archivos: gramática, trazo, la
+colección Básico 1 y la portada (allí el pinyin no se pinta). 没关系 queda como estaba: el temario da méi guānxi.
+No cambia el chino ni se generó audio. `corregir-hsk2-3.mjs` acepta ahora la sección `pinyin`.
+
+**Pruebas.** `tsc`, `eslint`, 602 unitarias, validadores, `next build`. Respaldo `backups/supabase-dev-2026-12-29T1635.json`, carga en
+`hanzi-dev`; al repetir la comparación solo quedan falsos positivos (每个人, 把手机, 穿着). `hueco-palabra.mjs` bien. Visuales: 114
+pasan, 26 saltadas y cuatro de `demo.spec.ts` agotaron el tiempo con dos tandas a la vez; solas pasan, 8 de 8.
+Producción: solo simulación, 50 cambios que cuadran. Sin capturas: son microcambios de texto y no se miraron en pantalla.
+Sin probar: que alguien que sepa bien chino lo revise.
+
+## 2026-12-29 — Integración de `pinyin-temario` a `master`
+
+- Merge `7f327aa`, en la revisión que ordenó Ever. Sin choques, migración, variables ni dependencias.
+- **Probado:** GitHub en verde, `next build`, `tsc`, `eslint`, 602 unitarias, `validate:content`, visuales y Xiaomo, 80 de 82: las dos conocidas de la analítica de Vercel en el build local.
+- **Cotejado con el PDF oficial** (enlace en `contenido/hsk3-level1.json`): 学生 xuéshēng, 起来 qǐlái, 那里 nàlǐ, 聪明 cōngmíng y 太阳 tàiyáng van con el tono completo. El archivo publicado hoy tiene otra huella SHA-256 que la guardada el 2026-10-11: se actualizó y no se comparó entero.
+- Los 50 pinyin no están en la base de producción: simulados sin descuadres, esperan GO de Ever.
 
 ## 2026-12-29 — «Frases»: propuesta y prototipo (rama `frases-teclear-cuaderno`)
 

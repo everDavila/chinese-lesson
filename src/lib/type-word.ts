@@ -1,4 +1,4 @@
-import { blank } from "./cloze.ts";
+import { blank, standsAlone } from "./cloze.ts";
 import { shuffled } from "./pairing.ts";
 import { splitPinyin, toneless } from "./pinyin.ts";
 import { byFit, type SentenceEntry } from "./practice-sentences.ts";
@@ -59,6 +59,12 @@ export function syllablesOf(hanzi: string, pinyin: string, index: SyllableIndex,
   }));
 }
 
+/** Las frases donde la palabra va suelta y no es un trozo de otra (名 en 名字); si no hay ninguna, todas. */
+function wholeOnly<T extends { card: SentenceEntry }>(list: readonly T[]): readonly T[] {
+  const whole = list.filter(({ card }) => standsAlone(card.zh, card.zhPinyin, card.hanzi));
+  return whole.length ? whole : list;
+}
+
 /** `n` preguntas de un nivel, una por palabra, con una frase donde la palabra sale una sola vez. */
 export function buildQuestions(pool: readonly SentenceEntry[], level: number, n: number, index: SyllableIndex, rng: () => number): TypeQuestion[] {
   const usable = new Map<string, { card: SentenceEntry; before: string; after: string }[]>();
@@ -70,7 +76,8 @@ export function buildQuestions(pool: readonly SentenceEntry[], level: number, n:
   const out: TypeQuestion[] = [];
   for (const list of shuffled([...usable.values()], rng)) {
     if (out.length === n) break;
-    const pick = list[Math.floor(rng() * list.length)];
+    const whole = wholeOnly(list);
+    const pick = whole[Math.floor(rng() * whole.length)];
     const syllables = syllablesOf(pick.card.hanzi, pick.card.pinyin, index, rng);
     if (syllables) out.push({ ...pick, syllables });
   }
@@ -93,7 +100,7 @@ export function buildQuestionsFor(words: readonly (readonly SentenceEntry[])[], 
       return { card, before: card.zh.slice(0, at), after: card.zh.slice(at + card.hanzi.length).replaceAll(card.hanzi, "＿".repeat([...card.hanzi].length)) };
     }));
     const rich = usable.filter((u) => u.card.tiles.length >= 3);
-    const pick = shuffled(rich.length ? rich : usable, rng).sort((a, b) => byFit(a.card, b.card))[0];
+    const pick = shuffled(wholeOnly(rich.length ? rich : usable), rng).sort((a, b) => byFit(a.card, b.card))[0];
     const syllables = pick && syllablesOf(pick.card.hanzi, pick.card.pinyin, index, rng);
     return syllables ? [{ ...pick, syllables }] : [];
   });

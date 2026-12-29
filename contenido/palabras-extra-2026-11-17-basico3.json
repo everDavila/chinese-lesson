@@ -47,13 +47,13 @@
     },
     {
       "hanzi": "每个学生",
-      "pinyin": "měi ge xuésheng",
+      "pinyin": "měi ge xuéshēng",
       "category": "set phrase",
       "es": "cada estudiante",
       "en": "every student",
       "sentences": [
-        { "zh": "每个学生都有书。", "pinyin": "Měi ge xuésheng dōu yǒu shū.", "es": "Cada estudiante tiene un libro.", "en": "Every student has a book." },
-        { "zh": "每个学生都很高兴。", "pinyin": "Měi ge xuésheng dōu hěn gāoxìng.", "es": "Cada estudiante está contento.", "en": "Every student is happy." }
+        { "zh": "每个学生都有书。", "pinyin": "Měi ge xuéshēng dōu yǒu shū.", "es": "Cada estudiante tiene un libro.", "en": "Every student has a book." },
+        { "zh": "每个学生都很高兴。", "pinyin": "Měi ge xuéshēng dōu hěn gāoxìng.", "es": "Cada estudiante está contento.", "en": "Every student is happy." }
       ]
     },
     {

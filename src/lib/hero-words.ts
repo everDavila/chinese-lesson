@@ -18,7 +18,7 @@ function heroWord(hanzi: string, pinyin: string, meaning: Bilingual): LessonItem
 
 export function heroWords(): { studentItem: LessonItem | null; teacherItem: LessonItem | null } {
   return {
-    studentItem: heroWord("学生", "xuésheng", { es: "estudiante", en: "student" }),
+    studentItem: heroWord("学生", "xuéshēng", { es: "estudiante", en: "student" }),
     teacherItem: heroWord("老师", "lǎoshī", { es: "profesor, profesora", en: "teacher" }),
   };
 }

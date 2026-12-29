@@ -3147,7 +3147,7 @@
         },
         {
           "zh": "离这里不远。",
-          "pinyin": "Lí zhèli bù yuǎn.",
+          "pinyin": "Lí zhèlǐ bù yuǎn.",
           "es": "No está lejos de aquí.",
           "en": "It's not far from here to there.",
           "origin": "open_data",
@@ -3739,7 +3739,7 @@
       "sentences": [
         {
           "zh": "还是那么忙吗？",
-          "pinyin": "Háishì nàme máng ma?",
+          "pinyin": "Háishi nàme máng ma?",
           "es": "¿Sigues ocupado?",
           "en": "Are you still busy?",
           "origin": "open_data",
@@ -4026,7 +4026,7 @@
         },
         {
           "zh": "他跑了起来。",
-          "pinyin": "Tā pǎo le qǐlai.",
+          "pinyin": "Tā pǎo le qǐlái.",
           "es": "Él empezó a correr.",
           "en": "He began running.",
           "origin": "open_data",
@@ -4144,7 +4144,7 @@
         },
         {
           "zh": "他问了他妻子是不是跟他一起来。",
-          "pinyin": "Tā wèn le tā qīzi shìbùshì gēn tā yìqǐ lái.",
+          "pinyin": "Tā wèn le tā qīzi shì bu shì gēn tā yìqǐ lái.",
           "es": "Le preguntó a su mujer si venía con él.",
           "en": "He asked his wife if she was coming with him.",
           "origin": "open_data",
@@ -4531,7 +4531,7 @@
       "sentences": [
         {
           "zh": "你身体不舒服吗？",
-          "pinyin": "Nǐ shēntǐ bù shūfú ma?",
+          "pinyin": "Nǐ shēntǐ bù shūfu ma?",
           "es": "¿No te sientes bien?",
           "en": "Are you not feeling well?",
           "origin": "open_data",
@@ -5393,7 +5393,7 @@
         },
         {
           "zh": "那边的两位女士是谁？",
-          "pinyin": "Nàbian de liǎng wèi nǚshì shì shéi?",
+          "pinyin": "Nàbiān de liǎng wèi nǚshì shì shéi?",
           "es": "¿Quiénes son aquellas dos señoras?",
           "en": "Who are the two women over there?",
           "origin": "open_data",
@@ -6138,7 +6138,7 @@
       "sentences": [
         {
           "zh": "天阴了起来。",
-          "pinyin": "Tiān yīn le qǐlai.",
+          "pinyin": "Tiān yīn le qǐlái.",
           "es": "Se está nublando.",
           "en": "It's getting cloudy.",
           "origin": "open_data",

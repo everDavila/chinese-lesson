@@ -1346,6 +1346,7 @@
     "classDoneScore": "{hits} of {total} right first time, in {n} min.",
     "classDoneMinutes": "{n} min of class.",
     "classLearned": "You met",
+    "classReviewed": "{n, plural, one {You reviewed # word.} other {You reviewed # words.}} {due, plural, =0 {Nothing to review tomorrow.} other {# to review between now and tomorrow}}{split, select, yes {, a part in each class.} no {.} other {}}",
     "classTomorrow": "{n, plural, =0 {Nothing to review tomorrow.} one {# word to review between now and tomorrow.} other {# words to review between now and tomorrow.}}",
     "classAgain": "Do another class",
     "classLevelTitle": "Where shall we start?",
