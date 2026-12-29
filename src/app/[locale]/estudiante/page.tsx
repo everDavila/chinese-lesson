@@ -5,6 +5,7 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 import { PracticePicker } from "@/components/student/practice-picker";
 import { GrammarGame } from "@/components/student/grammar-game";
 import { PracticeEmpty } from "@/components/student/practice/practice-shell";
+import { ReplyGame } from "@/components/student/reply-game";
 import { SentenceListeningGame } from "@/components/student/sentence-listening-game";
 import { TypeWordGame } from "@/components/student/type-word-game";
 import { OrderGame } from "@/components/student/order-game";
@@ -25,6 +26,9 @@ import { Link } from "@/i18n/navigation";
 import { hskLevelCounts } from "@/lib/content";
 import { requireProfile } from "@/lib/guard";
 import { buildSession as buildGrammarSession } from "@/lib/grammar-practice";
+import { pickDialogues, replyLevels, reviewedDialogues, shuffleReplies } from "@/lib/reply-practice";
+import { REPLY_SIZE } from "@/lib/dialogue";
+import { getPastReplies } from "@/lib/student-reply";
 import { orderItemsOf } from "@/lib/order";
 import { ORDER_ADJUSTS } from "@/lib/order-adjusts";
 import { getDeck } from "@/lib/student-decks";
@@ -110,6 +114,18 @@ async function Practice({
     return shell(<GrammarGame key={grammarItems.map((i) => i.prompt.es).join("|")} items={grammarItems} signedIn />);
   }
 
+  // «Responde» tampoco parte de palabras: conversaciones de un nivel (?nivel=), primero las que no hizo o falló.
+  if (exercise === "reply" && !one(sp.repaso)) {
+    const levels = replyLevels();
+    const chosen = levels.find((l) => String(l.level) === one(sp.nivel)) ?? levels[0];
+    if (!chosen) return empty(t("replyEmptyTitle"), t("replyEmptyText"));
+    const rng = seededRng(randomInt(2 ** 30));
+    const pool = reviewedDialogues().filter((d) => d.level === chosen.level);
+    const dialogues = pickDialogues(pool, await getPastReplies()).map((d) => shuffleReplies(d, rng));
+    const next = chosen.count > REPLY_SIZE ? { href: `/estudiante?ejercicio=responde&nivel=${chosen.level}`, label: "Otras conversaciones" } : undefined;
+    return shell(<ReplyGame key={dialogues.map((d) => d.id).join("|")} level={chosen.level} dialogues={dialogues} next={next} signedIn />);
+  }
+
   // «Mis errores»: una tanda mezclada con lo que falla (src/lib/mistakes-practice.ts), cada error con su ejercicio.
   if (one(sp.repaso) === "errores") {
     const plan = await getMistakesPlan();
@@ -191,7 +207,7 @@ async function Practice({
         <Suspense fallback={<div className="h-44 animate-pulse rounded-2xl bg-muted" aria-busy />}>
           <MemoryStrip />
         </Suspense>
-        <PracticePicker levels={levels} levelProgress={levelProgress} blockProgress={blockProgress} frequency={frequency} radicals={radicals} themeGroups={themeGroups} amounts={[...PRACTICE_AMOUNTS]} defaultAmount={DEFAULT_AMOUNT} defaultExercise={parseExerciseId(one(sp.ejercicio))} />
+        <PracticePicker replyLevels={replyLevels()} levels={levels} levelProgress={levelProgress} blockProgress={blockProgress} frequency={frequency} radicals={radicals} themeGroups={themeGroups} amounts={[...PRACTICE_AMOUNTS]} defaultAmount={DEFAULT_AMOUNT} defaultExercise={parseExerciseId(one(sp.ejercicio))} />
       </main>,
     );
   }

@@ -3,7 +3,7 @@
 // código, sin IA. La tabla es student_answers; la acción, src/actions/answers.ts.
 import { tonePair } from "./sounds.ts";
 
-export const ANSWER_EXERCISES = ["emparejar", "tonos", "escuchar", "completar", "elegir", "pinyin", "sonidos", "ordenar", "gramatica", "frases", "teclear", "corregir", "conversa"] as const;
+export const ANSWER_EXERCISES = ["emparejar", "tonos", "escuchar", "completar", "elegir", "pinyin", "sonidos", "ordenar", "gramatica", "frases", "teclear", "corregir", "conversa", "responde"] as const;
 export type AnswerExercise = (typeof ANSWER_EXERCISES)[number];
 
 /**
