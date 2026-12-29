@@ -224,6 +224,12 @@ export function reviewQueue(words: readonly { id: string; dueAt: number }[], jus
   return Array.from({ length: Math.max(recent.length, old.length) }, (_, i) => [recent[i]?.id, old[i]?.id]).flat().filter((id) => id !== undefined);
 }
 
+/** Por qué estas palabras y qué pasa con las demás. Sin «atrasado»: el alumno lo leía como que él iba tarde. */
+function reviewNote(rest: number, recent: boolean): string {
+  const which = recent ? "Repasas lo de tus últimas clases y las palabras que llevas más tiempo sin repasar." : "Empezamos por las palabras que llevas más tiempo sin repasar.";
+  return `${which} ${rest === 1 ? "Otra queda para la próxima clase." : `Otras ${rest} quedan para las próximas clases.`}`;
+}
+
 export type HeardAnswer = { senseId: string; hit: boolean; at: string };
 /** Días hasta volver a oír una palabra, según en cuántos días seguidos la acertó de oído. */
 const EAR_GAPS = [1, 3, 10, 30, 90];
@@ -330,7 +336,7 @@ export function buildPlan(input: PlanInput): ClassPlan {
   // El rato de las nuevas que hoy no van se usa en repasar: si no, la cola no baja y las nuevas no vuelven.
   const review = overdue.slice(0, sizeOf(minutes, "repaso") + reviewsFor(sizeOf(minutes, "nuevas") - (ask.length ? limit : picked.length)));
   const rest = overdue.length - review.length;
-  const blocks: ClassBlock[] = review.length ? [{ kind: "repaso", size: review.length, senses: [...review], why: rest > 0 ? `${review.some((id) => input.justLearned?.has(id)) ? "Lo de tus últimas clases y lo más atrasado" : "Lo más atrasado primero"}. Quedan ${rest} para otro día.` : "Lo que ya te toca volver a ver." }] : [];
+  const blocks: ClassBlock[] = review.length ? [{ kind: "repaso", size: review.length, senses: [...review], why: rest > 0 ? reviewNote(rest, review.some((id) => input.justLearned?.has(id))) : "Lo que ya te toca volver a ver." }] : [];
   if (ask.length) {
     blocks.push({ kind: "comprobar", size: ask.length, senses: [...ask], why: "Las que ya sepas no te las enseño. Las demás son tus palabras nuevas." });
     // Un adelanto con los tamaños de costumbre: settlePlan pone las palabras.

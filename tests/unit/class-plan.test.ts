@@ -271,6 +271,8 @@ test("lo aprendido ayer se repasa hoy, aunque haya cola y falten unos minutos pa
   // Sin nada recién aprendido, como siempre: por atraso.
   assert.deepEqual(reviewQueue(old, new Set(), now), [...old].reverse().map((w) => w.id));
   const plan = buildPlan(input({ overdue: queue, justLearned: learned }));
-  assert.match(plan.blocks[0].why, /tus últimas clases y lo más atrasado/);
-  assert.match(buildPlan(input({ overdue: ids(101, "o"), justLearned: learned })).blocks[0].why, /Lo más atrasado primero/);
+  assert.match(plan.blocks[0].why, /^Repasas lo de tus últimas clases y las palabras que llevas más tiempo sin repasar\. Otras \d+ quedan para las próximas clases\.$/);
+  assert.match(buildPlan(input({ overdue: ids(101, "o"), justLearned: learned })).blocks[0].why, /^Empezamos por las palabras que llevas más tiempo sin repasar\. Otras \d+ quedan para las próximas clases\.$/);
+  const one = Array.from({ length: 101 }, (_, n) => buildPlan(input({ overdue: ids(n + 1, "o") })).blocks[0]).find((b, n) => b.size === n)!;
+  assert.match(one.why, /^Empezamos por .+ Otra queda para la próxima clase\.$/);
 });

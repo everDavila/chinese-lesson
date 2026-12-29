@@ -5293,3 +5293,18 @@ Capturas: `bitacora-capturas/2026-12-29/24-escribir-hoy.png` (antes) y `25-escri
 - **Fallo suelto:** `ensayo-clase.mjs` en WebKit falló 1 de 6 veces al elegir el nivel: la clase no apareció en 30 s. Repetido ese paso 41 veces, no volvió a pasar. Causa sin encontrar.
 - **Audios de Gramática HSK 2 y 3:** generados por la sesión «Ejercicios para HSK 3», con GO de Ever: 723 textos en dos velocidades, sin fallos según su aviso. Nadie los ha escuchado.
 - **Sin probar:** celular real y producción con sesión.
+
+## 2026-12-29 — La frase de «Repasar» se entiende (`frase-repasar`)
+
+En su primera clase, Ever preguntó qué quería decir «Lo más atrasado primero. Quedan 75 para otro día.». Con su GO, ahora dice:
+«Empezamos por las palabras que llevas más tiempo sin repasar. Otras 75 quedan para las próximas clases.»
+
+- La otra versión, con palabras de clases recientes, sigue el mismo texto: «Repasas lo de tus últimas clases y las palabras que llevas
+  más tiempo sin repasar.». Con una sola pendiente: «Otra queda para la próxima clase.».
+- Solo cambia el texto (`reviewNote`, `src/lib/class-plan.ts`); el orden y los tamaños siguen igual. Una clase ya empezada conserva la frase
+  anterior, porque se guarda con ella. Nivel Concentración.
+
+**Probado:** `tsc`, `eslint`, 628 unitarias, `next build` y, contra `hanzi-dev`, `lo-de-ayer.mjs` y `volver-con-atraso.mjs`; las dos frases, vistas
+a 360 y 390 px en claro. **Sin probar:** celular real, modo oscuro y escritorio.
+Capturas: `bitacora-capturas/2026-12-29/frase-repasar-despues-360.png` y `frase-repasar-despues-ultimas-clases-390.png`. Sin captura del antes: es
+un cambio de texto y la frase anterior queda citada arriba.

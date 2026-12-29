@@ -53,7 +53,7 @@ try {
   const start = page.locator("main").getByRole("button", { name: "Empezar", exact: true });
   await start.waitFor();
   const intro = await start.locator("xpath=ancestor::main[1]").innerText();
-  check("la portada del bloque dice qué trae", /Lo de tus últimas clases y lo más atrasado\. Quedan \d+ para otro día\./.test(intro), intro);
+  check("la portada del bloque dice qué trae", /Repasas lo de tus últimas clases y las palabras que llevas más tiempo sin repasar\. Otras \d+ quedan para las próximas clases\./.test(intro), intro);
   check("nada se sale de la pantalla", await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
   if (shot) await page.screenshot({ path: shot });
   // Valora la primera, que aún no vencía: tiene que contar como un repaso normal.
