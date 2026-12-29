@@ -224,6 +224,7 @@ Se prototipó en un artifact y se pasó al código en las ramas `menu-inferior-m
 Los tres nuevos usan el panel de feedback (`feedback-panel.tsx`) y repiten una vez lo fallado.
 Regla de repaso: Emparejar y Escuchar son reconocimiento con apoyo, más fáciles que la tarjeta,
 así que acertar NO sube el intervalo (solo marca «visto» y suma tiempo); fallar deja la palabra frágil.
+De oído (Escuchar, Frases), solo si la tarjeta aún no se ganó ningún día (2026-12-28).
 Tonos no toca el estado de las palabras (el tono no es reconocer): solo suma tiempo de sesión.
 
 **Descartado a propósito:** candados Pro, Comunidad, Podcast, topes de intentos.

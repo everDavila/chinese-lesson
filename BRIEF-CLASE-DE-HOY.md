@@ -95,7 +95,8 @@ semanas: llega justo a fines de marzo de 2027, sin margen para clases con media 
 8. **De oído, primero lo que toca volver a oír** (2026-12-28). Reconocer una palabra al leerla no dice nada de oírla, así que
    lleva su propia cuenta: 1, 3, 10, 30 y 90 días según los días seguidos que la acertó de oído; un fallo la reinicia.
    Las vencidas se alternan con las que ya vio y nunca oyó en un ejercicio. Las palabras de hoy llenan lo que sobre: ya
-   suenan al enseñarlas y se preguntan de oído en la clase siguiente.
+   suenan al enseñarlas y se preguntan de oído en la clase siguiente. Fallar de oído no baja la tarjeta de lectura que ya se
+   ganó sus días: solo reinicia la cuenta del oído.
 9. **Toda decisión se explica en una línea:** «Hoy va media tanda: tienes 31 por repasar».
 
 El plan se calcula al empezar y se guarda. Si no, al recargar cambiaría a mitad de clase.
