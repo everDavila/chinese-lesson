@@ -4483,3 +4483,9 @@ un poco. `src/components/hanzi/hanzi-cells.tsx` queda sin uso; no se borró.
 - **Probado:** GitHub en verde, `next build`, `tsc`, `eslint`, 592 unitarias, `validate:content`, `pinyin-cuaderno.mjs` (112 respuestas, 0 avisos), y contra `hanzi-dev` `pinyin-con-sesion` y `clase-de-hoy`. Xiaomo, 80 de 82: las dos conocidas de la analítica de Vercel en el build local.
 - **Visuales: 27 pasan y 2 fallan**, la misma prueba en claro y oscuro (`a11y.spec.ts:35`). No viene de esta rama: `matices-espanol` reescribió el matiz de 知道 y ya no contiene la palabra que la prueba mide. En aquella integración no se corrieron las visuales y no se vio. El contraste no cambió; falta ajustar la prueba.
 - **Sin probar:** celular real con el teclado abierto, lector de pantalla y producción con sesión.
+
+## 2026-12-29 — Carga en producción: 11 matices de HSK 1 a 3
+
+- GO de Ever en la sesión integradora. Respaldo previo: `backups/supabase-2026-12-29T1444.json`. Simulada antes: 11 cambios, sin descuadres.
+- `corregir-hsk2-3.mjs --archivo correcciones-matices.json --db --aplicar`. **Comprobado contra el respaldo:** de 11132 sentidos cambiaron 11, solo el matiz (11 en español, 6 en inglés); ninguna frase. Los 15 matices del lote quedaron iguales a lo aprobado (4 ya lo estaban).
+- **Sin probar:** las fichas con sesión en producción.
