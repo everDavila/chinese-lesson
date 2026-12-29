@@ -35,6 +35,8 @@ async function run([width, height], dark, choice) {
   page.on("pageerror", (e) => problems.add(`${tag}: ${e.message}`));
   page.on("console", (m) => { if (m.type() === "error" && !/va\.vercel-scripts\.com|\/_vercel\//.test(m.location().url)) problems.add(`${tag}: error en la consola: ${m.text().slice(0, 160)}`); });
   await page.goto(`http://localhost:${port}/es/lab/xiaomo/pilot?p=frases`, { waitUntil: "networkidle" });
+  // En WebKit la red se calma antes de que React tome los botones, y ese primer toque se pierde.
+  await page.waitForFunction(() => Object.keys(document.querySelector(".cua-opt") ?? {}).some((k) => k.startsWith("__reactProps")));
   const shot = (name) => out && page.screenshot({ path: `${out}/frases-${name}-${tag}.png`, style: "nextjs-portal { display: none }" });
   for (let i = 0, last = false; !last; i++) {
     const about = `${tag}, pregunta ${i + 1}, opción ${choice + 1}`;

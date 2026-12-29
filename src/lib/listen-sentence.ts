@@ -1,6 +1,7 @@
 import { shuffled } from "./pairing.ts";
 import { byFit, type SentenceEntry } from "./practice-sentences.ts";
 import { keyWord, type KeyWord } from "./sentence-compare.ts";
+import { saySame } from "./sentence-twins.ts";
 
 // Ejercicio «Escucha la frase»: suena una frase y se elige qué significa entre tres traducciones.
 // Las falsas son traducciones de otras frases del temario que comparten una palabra poco común con
@@ -33,11 +34,11 @@ export function likeness(a: string, b: string): number {
 
 const isQuestion = (e: SentenceEntry) => /[?？]/.test(e.zh);
 
-/** ¿Se distinguen sin duda? Cada una dice algo de peso que la otra no, y sus traducciones no se parecen demasiado. */
+/** ¿Se distinguen sin duda? Cada una dice algo de peso que la otra no, sus traducciones no se parecen demasiado y no están en la lista de las que dicen lo mismo. */
 export function distinct(a: SentenceEntry, b: SentenceEntry): boolean {
   const x = heavy(a);
   const y = heavy(b);
-  return x.some((t) => !y.includes(t)) && y.some((t) => !x.includes(t)) && likeness(a.es, b.es) < TOO_ALIKE;
+  return x.some((t) => !y.includes(t)) && y.some((t) => !x.includes(t)) && likeness(a.es, b.es) < TOO_ALIKE && !saySame(a.zh, b.zh);
 }
 
 /** Las frases que sirven de opción falsa, de la que más comparte a la que menos. */
@@ -125,7 +126,7 @@ export function buildQuestionsFor(words: readonly (readonly SentenceEntry[])[], 
       }
       const card = [...fresh].sort((a, b) => b.zh.length - a.zh.length)[0];
       if (!card) return null;
-      const clear = (a: SentenceEntry, b: SentenceEntry) => likeness(a.es, b.es) < TOO_ALIKE / 2;
+      const clear = (a: SentenceEntry, b: SentenceEntry) => likeness(a.es, b.es) < TOO_ALIKE / 2 && !saySame(a.zh, b.zh);
       const others = shuffled(pool.filter((e) => e.zh !== card.zh && isQuestion(e) === isQuestion(card) && Math.abs(e.es.length - card.es.length) <= MAX_LENGTH_GAP && clear(card, e)), rng);
       const wrong = pickWrong(others, clear);
       return wrong && question(card, wrong, catalog, rng);
