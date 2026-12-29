@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { buildQuestions, type ChooseCard } from "../../src/lib/choose.ts";
+import { buildQuestions, overlaps, type ChooseCard } from "../../src/lib/choose.ts";
 import { seededRng } from "../../src/lib/pairing.ts";
 
 const c = (id: string, hanzi: string, meaning: string): ChooseCard => ({ id, hanzi, pinyin: id, meaning });
@@ -46,4 +46,16 @@ test("con pocas palabras hay menos opciones, no menos de dos", () => {
 test("hanzi repetidos cuentan una vez", () => {
   const qs = buildQuestions([c("a", "猫", "gato"), c("a2", "猫", "minino"), c("b", "狗", "perro")], seededRng(1));
   assert.equal(qs.length, 2);
+});
+
+test("el artículo y los signos no hacen distinta una acepción; «el más» y «un poco» sí", () => {
+  assert.ok(overlaps("mes; luna", "la luna"));
+  assert.ok(overlaps("día (en una fecha); sol", "el sol"));
+  assert.ok(overlaps("medio; mitad", "la mitad"));
+  assert.ok(overlaps("cómo; por qué", "¿por qué?; ¿por qué razón?"));
+  assert.ok(overlaps("clase (grupo); turno", "clase (grupo de estudiantes); grado"));
+  assert.ok(!overlaps("entrar (hacia quien habla)", "entrar (alejándose de quien habla)"));
+  assert.ok(!overlaps("más; aún más", "el más; la más"));
+  assert.ok(!overlaps("pocos; poco", "un poco; un poquito"));
+  assert.ok(!overlaps("el sol", "solo; solamente"));
 });

@@ -1,3 +1,4 @@
+import { bareSense } from "./choose-text.ts";
 import { shuffled } from "./pairing.ts";
 
 // Ejercicio «Elegir» (multi opción): se ve la palabra y se elige su significado,
@@ -15,8 +16,8 @@ export type ChooseQuestion = {
 
 export const OPTION_COUNT = 4;
 
-/** Las acepciones de un significado («amar; gustar mucho» → «amar», «gustar mucho»), en minúsculas. */
-const senses = (meaning: string) => meaning.toLowerCase().split(/[;,/]/).map((s) => s.trim()).filter(Boolean);
+/** Las acepciones de un significado («amar; gustar mucho» → «amar», «gustar mucho»), en minúsculas y sin artículo. */
+const senses = (meaning: string) => meaning.split(/[;,/]/).map(bareSense).filter(Boolean);
 
 /** Una acepción es la otra, o la otra más algo («gustar» y «gustar mucho»): las dos serían correctas. */
 const same = (a: string, b: string) => a === b || a.startsWith(`${b} `) || b.startsWith(`${a} `);
