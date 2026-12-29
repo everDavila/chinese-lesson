@@ -4699,3 +4699,31 @@ Capturas: `bitacora-capturas/2026-12-29/trazos-3-antes-pinyin-largo-360.png`, `t
 - **Probado con las tres juntas:** GitHub en verde en cada rama, `next build`, `tsc`, `eslint`, 599 unitarias, `validate:content`, visuales (29 pasan, 7 saltadas), `completar-cuaderno` (154, 0 avisos), «Los trazos» sin desborde a 320, 360, 390 y 1280 px, y contra `hanzi-dev` `hueco-palabra`, `completar-con-sesion`, `memoria-respuestas` y `ensayo-clase` en WebKit. `clase-en-inicio` y `clase-de-hoy`, solo con `cierre-repasadas`. Xiaomo, 80 de 82: las dos conocidas.
 - **Toque perdido al arrancar:** `ensayo-clase` en WebKit falló una vez: con el servidor recién encendido, tocó «HSK 1» en «¿Por dónde empezamos?» antes de que la pantalla respondiera. A solas pasó tres de tres. No viene de estas ramas; en un celular lento bastaría tocar otra vez.
 - **Sin probar:** celular real y producción con sesión.
+
+## 2026-12-29 — «Parejas»: propuesta y prototipo (rama `parejas-cuaderno`)
+
+- **Prototipo, sin programar:** `design/practicar/parejas/prototipo.html` (Concentración). Tabla de cuaderno con renglones de
+  alto fijo; al fallar dice qué no es y no se borra solo; un significado sobra, para que la última pareja no salga por
+  descarte; al acertar, la oración de la palabra; la ronda espera a «Siguiente».
+- **Probado:** jugado entero en Chromium y WebKit, seis tamaños: nada se mueve ni se corta. Espera el GO de Ever.
+
+## 2026-12-29 — «Parejas» como tabla de cuaderno (D41, rama `parejas-cuaderno`)
+
+**Origen.** GO de Ever a los cinco cambios del prototipo. Antes, al fallar, el rojo duraba 0,7 s y no explicaba nada, la última
+pareja salía por descarte, no había oración y la ronda pasaba sola en 1,5 s.
+
+**Qué cambió.** `pairing-rounds.tsx` y su CSS: tabla de renglones fijos; al fallar, las dos quedan marcadas y dice qué no es; al
+acertar, la oración con audio; la ronda espera a «Siguiente». Se conserva: pista, pinyin, voz al tocar, refuerzo y qué se guarda.
+- **La que sobra** (`pickSpares`): de otra palabra de la práctica o, si hay una sola ronda, del catálogo de su nivel. No se guarda.
+- **Acepciones repetidas:** 238 significados de HSK 1 a 3 los comparten dos o más palabras (车 y 汽车, «auto»). Antes podían caer en
+  la misma ronda; ahora van separadas si hay sitio, y la que sobra nunca vale para otra.
+- **Arreglo de paso:** tras un fallo, volver a tocar la misma palabra la soltaba; ahora sigue elegida.
+- **Defecto propio, corregido antes de cerrar:** con la palabra junto a su significado, los dos botones del renglón compartían clave
+  de React. No se veía en pantalla; salió en la consola. `parejas-cuaderno.mjs` ahora falla con cualquier error de consola.
+
+**Pruebas.** `tsc`, `eslint`, 600 unitarias, `validate:content`. `parejas-cuaderno.mjs`: 518 momentos en siete tamaños, claro y
+oscuro, sin avisos en Chromium y WebKit (WebKit por grupos: con todo a la vez el equipo agotó el tiempo). `parejas-con-sesion.mjs`
+contra `hanzi-dev`: 15 palabras, alumno temporal borrado. Las cinco de Xiaomo de «Parejas»; ocultan el icono de desarrollo de Next.
+Sin probar: `next build`, Xiaomo completo, celular real, lector de pantalla y `capturas-practicar-componentes.mjs`, actualizado sin correr.
+En celulares chicos, una ronda de seis o siete parejas pide deslizar; la explicación queda siempre a la vista.
+Capturas: `bitacora-capturas/2026-12-29/11-parejas-antes-*`, `12-parejas-despues-*`, `13-parejas-despues-oscuro-*`.

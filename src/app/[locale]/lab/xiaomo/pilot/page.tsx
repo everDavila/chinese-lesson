@@ -17,20 +17,20 @@ import { PinyinGame } from "@/components/student/pinyin-game";
 import { StudyCard } from "@/components/student/study-card";
 import { StudySheet } from "@/components/student/study-sheet";
 import { TonePractice } from "@/components/student/tone-practice";
-import { getToneTwins } from "@/lib/practice-sentences-data";
+import { getSpareCards, getToneTwins } from "@/lib/practice-sentences-data";
 import { getDemoLesson } from "@/lib/demo-lesson";
 import { buildSession as buildGrammarSession, flattenPoints, type GrammarPoint } from "@/lib/grammar-practice";
 import { seededRng } from "@/lib/pairing";
 import { buildQuestions as buildOrderQuestions } from "@/lib/order";
 import { ORDER_NOTES } from "@/lib/order-adjusts";
 import grammarData from "../../../../../../contenido/gramatica-hsk1-piloto.json";
-import { BENCH_LEXICON, BENCH_WORDS, benchLesson, benchLongLesson, benchPairsLesson, BENCH_ALIKES, benchCloze, benchListenLesson, benchOrder, benchPinyinLesson, benchToneLesson } from "@/lib/xiaomo-bench-sample";
+import { BENCH_LEXICON, BENCH_WORDS, benchLesson, benchLongLesson, benchPairsLesson, benchPairsLongLesson, BENCH_ALIKES, benchCloze, benchListenLesson, benchOrder, benchPinyinLesson, benchToneLesson } from "@/lib/xiaomo-bench-sample";
 
 // Banco de pruebas del piloto v0.9: las pantallas REALES de práctica con la lección de
 // ejemplo y sin sesión (signedIn = false: no guardan nada ni llaman a la base). Sirve para
 // ver y probar la pantalla de resultados con Xiaomo sin necesitar una cuenta de alumno.
 // ?p=tarjeta | ficha | parejas | oir | tonos | cultura | vacio-alumno | vacio-docente
-//   | pinyin | pinyin-largas | tonos-largas | ordenar | ordenar-largas | completar | completar-largas | elegir | elegir-largas | sonidos | gramatica | gramatica-ia
+//   | pinyin | pinyin-largas | tonos-largas | parejas-largas | ordenar | ordenar-largas | completar | completar-largas | elegir | elegir-largas | sonidos | gramatica | gramatica-ia
 // parejas20: cuatro rondas con 20 palabras fijas; con &fuente=x&n=20 el final ofrece «20 palabras más».
 // gramatica: 5 consignas HSK 1 con semilla fija (siempre las mismas), sin sesión.
 // gramatica-ia: las consignas de 想 y 很 con la revisión de la IA simulada (no llama a DeepSeek).
@@ -65,6 +65,7 @@ async function Pilot({ params, searchParams }: Pick<PageProps<"/[locale]/lab/xia
     case "elegir": return <ChooseGame lesson={benchLesson()} />;
     case "elegir-largas": return <ChooseGame lesson={benchLongLesson()} />;
     case "oir-parecidas": return <ListeningGame lesson={benchListenLesson()} others={BENCH_ALIKES} />;
+    case "parejas-largas": { const lesson = benchPairsLongLesson(); return <PairingGame lesson={lesson} spares={getSpareCards(lesson, seededRng(1))} />; }
     case "parejas20": return <PairingGame lesson={benchPairsLesson()} />;
     case "sonidos": return <SoundsGame lesson={benchLesson()} />;
     case "gramatica": return <GrammarGame items={buildGrammarSession(5, seededRng(1))} />;
@@ -82,7 +83,7 @@ async function Pilot({ params, searchParams }: Pick<PageProps<"/[locale]/lab/xia
   if (!lesson) notFound();
   switch (p) {
     case "ficha": return <StudySheet lesson={lesson} />;
-    case "parejas": return <PairingGame lesson={lesson} />;
+    case "parejas": return <PairingGame lesson={lesson} spares={getSpareCards(lesson, seededRng(1))} />;
     case "oir": return <ListeningGame lesson={lesson} />;
     case "tonos": return <TonePractice lesson={lesson} twins={getToneTwins(lesson)} />;
     case "cultura": {

@@ -1,53 +1,35 @@
 "use client";
 
-import { useEffect, useEffectEvent, useLayoutEffect, useMemo, useRef, useState } from "react";
+import "./pairing-rounds.css";
+import { useLayoutEffect, useMemo, useRef, useState } from "react";
 import { Check, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { alignMatch, displayMeaning, layoutRound, seededRng, tap, type PairCard, type Pick } from "@/lib/pairing";
+import { alignMatch, layoutRound, rowMeaning, seededRng, tap, type PairCard, type Pick } from "@/lib/pairing";
 import { speakChinese } from "@/lib/speech";
-import { cn } from "@/lib/utils";
-import { ExitButton } from "./exit-button";
+import { FeedbackPanel } from "./feedback-panel";
 import { muteStore } from "./ficha-estudio";
-import { ANSWER_TONE } from "./practice/answer-tone";
-import { PracticeActionBar, PracticeFrame } from "./practice/practice-shell";
+import { ExampleSentence, type Example } from "./practice/example-sentence";
+import { MixedText, NotebookSay } from "./practice/notebook";
+import { nextLabel, PracticeActionBar, PracticeFrame, PracticeHeader } from "./practice/practice-shell";
 import { PinyinToggle } from "./practice/word-result";
-import { ToneText } from "./tone-text";
 
-// El tablero de Emparejar: una serie de rondas seguidas, sin pantallas en medio. Al
-// completar una, el tablero resuelto queda a la vista un momento y entra la siguiente
-// sola (un toque la adelanta). Lo usan la práctica y «Practicar errores»; qué se guarda
+// El tablero de Emparejar (D41): una tabla de cuaderno, el hanzi a la izquierda y el significado a la derecha,
+// en renglones de alto fijo. Sobra un significado, para que la última pareja no salga por descarte. Debajo, un
+// solo sitio para lo que se aprende en cada toque: qué no es, la pista o la oración de la palabra acertada.
+// La ronda resuelta queda a la vista hasta tocar «Siguiente». Lo usan la práctica y «Reforzar»; qué se guarda
 // y qué viene después lo decide PairingGame.
 
-/** Cuánto queda a la vista el tablero resuelto antes de pasar solo. */
-const ROUND_PAUSE_MS = 1500;
-const WRONG_MS = 700;
+type Side = "left" | "right";
+type Vars = React.CSSProperties & Record<`--${string}`, string | number>;
+const sizeOf = (text: string) => (text.length > 40 ? "xlong" : text.length > 22 ? "long" : undefined);
 
-// En pantalla ancha la ficha crece con el alto disponible: las cinco filas caben en un portátil de 768 px,
-// y siempre hay sitio para el pinyin que aparece al acertar, así que las filas no se mueven.
-const TALL = "sm:[@media(min-height:880px)]:text-4xl";
-const tile =
-  "relative flex min-h-[4.5rem] sm:min-h-[clamp(4.25rem,9vh,5.75rem)] w-full items-center justify-center rounded-xl border-2 px-5 py-2 sm:py-1 text-center transition-colors focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-ring/50";
-
-type Message = { kind: "right" | "wrong"; text: React.ReactNode };
-
-export function PairingRounds({
-  rounds,
-  seed,
-  title,
-  heading,
-  instruction,
-  showPinyin,
-  onShowPinyin,
-  onMatch,
-  onComplete,
-}: {
+export function PairingRounds({ rounds, spares, examples, seed, title, showPinyin, onShowPinyin, onMatch, onComplete }: {
   rounds: readonly PairCard[][];
+  /** El significado que sobra en cada ronda, si hay. */
+  spares: readonly (PairCard | null)[];
+  examples: ReadonlyMap<string, Example | undefined>;
   seed: number;
-  /** Nombre de la práctica: se ve en pantalla ancha. */
   title: string;
-  /** Título del tablero: se ve en pantalla ancha; en el celular queda para lectores de pantalla. */
-  heading: string;
-  instruction: string;
   showPinyin: boolean;
   onShowPinyin: (on: boolean) => void;
   /** Una palabra emparejada: con cuántos fallos y si se usó la pista. */
@@ -55,200 +37,187 @@ export function PairingRounds({
   /** Todas las rondas hechas: ids de las falladas o resueltas con pista. */
   onComplete: (weak: ReadonlySet<string>) => void;
 }) {
-  const layouts = useMemo(() => rounds.map((r, i) => layoutRound(r, seededRng(seed + i))), [rounds, seed]);
+  const layouts = useMemo(() => rounds.map((r, i) => layoutRound(r, seededRng(seed + i), spares[i])), [rounds, spares, seed]);
   const [roundIndex, setRoundIndex] = useState(0);
   const [pick, setPick] = useState<Pick>(null);
   const [matched, setMatched] = useState<ReadonlySet<string>>(new Set());
   const [mistakes, setMistakes] = useState<Readonly<Record<string, number>>>({});
   const [hinted, setHinted] = useState<ReadonlySet<string>>(new Set());
   const [hintVisible, setHintVisible] = useState(false);
-  const [wrongPair, setWrongPair] = useState<NonNullable<Pick>[]>([]);
-  const [message, setMessage] = useState<Message | null>(null);
-  // Orden de la columna derecha por ronda, una vez que los aciertos movieron fichas (ver alignMatch).
+  // La pareja fallada se queda marcada hasta el siguiente toque.
+  const [wrong, setWrong] = useState<Readonly<Record<Side, string>> | null>(null);
+  const [last, setLast] = useState<PairCard | null>(null);
+  // Orden de la columna derecha por ronda, una vez que los aciertos movieron significados (ver alignMatch).
   const [rightOrders, setRightOrders] = useState<Readonly<Record<number, string[]>>>({});
   const rightEls = useRef(new Map<string, HTMLElement>());
   // Dónde estaba cada significado antes de reordenar: el efecto lo desliza desde ahí (FLIP).
   const slideFrom = useRef<Map<string, DOMRect> | null>(null);
   const header = useRef<HTMLElement>(null);
-  const wrongTimer = useRef<ReturnType<typeof setTimeout>>(undefined);
+  const panel = useRef<HTMLDivElement>(null);
 
   const round = rounds[roundIndex];
-  const { left } = layouts[roundIndex];
-  const right = (rightOrders[roundIndex] ?? layouts[roundIndex].right.map((c) => c.id)).map((id) => round.find((c) => c.id === id)!);
+  const spare = spares[roundIndex];
+  const { left, right: firstRight } = layouts[roundIndex];
+  const right = (rightOrders[roundIndex] ?? firstRight.map((c) => c.id)).map((id) => firstRight.find((c) => c.id === id)!);
   const done = round.every((c) => matched.has(c.id));
-  const lastRound = roundIndex === rounds.length - 1;
   const total = rounds.reduce((n, r) => n + r.length, 0);
-  const hint = hintVisible && pick ? round.find((c) => c.id === pick.id) : undefined;
-
-  useEffect(() => () => clearTimeout(wrongTimer.current), []);
+  const hint = hintVisible && pick ? right.find((c) => c.id === pick.id) : undefined;
 
   useLayoutEffect(() => {
     const before = slideFrom.current;
     slideFrom.current = null;
     if (!before || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     for (const [id, el] of rightEls.current) {
-      const was = before.get(id);
-      if (!was) continue;
-      const dy = was.top - el.getBoundingClientRect().top;
-      if (!dy) continue;
+      const dy = (before.get(id)?.top ?? 0) - el.getBoundingClientRect().top;
+      if (!before.has(id) || !dy) continue;
       el.animate([{ transform: `translateY(${dy}px)` }, { transform: "translateY(0)" }], { duration: 260, easing: "cubic-bezier(0.2, 0, 0, 1)" });
     }
   }, [rightOrders]);
-
-  useEffect(() => {
+  useLayoutEffect(() => {
     if (roundIndex === 0) return;
     header.current?.scrollIntoView({ block: "start" });
     header.current?.focus({ preventScroll: true });
   }, [roundIndex]);
+  // Ronda resuelta: no queda nada que tocar en la tabla, el foco pasa a «Siguiente».
+  useLayoutEffect(() => {
+    if (done) panel.current?.querySelector<HTMLElement>("button:last-of-type")?.focus({ preventScroll: true });
+  }, [done]);
 
   const advance = () => {
-    if (lastRound) {
-      onComplete(new Set([...Object.keys(mistakes), ...hinted]));
-      return;
-    }
+    if (roundIndex === rounds.length - 1) return onComplete(new Set([...Object.keys(mistakes), ...hinted]));
     setRoundIndex(roundIndex + 1);
     setPick(null);
-    setMessage(null);
+    setLast(null);
   };
-  const autoAdvance = useEffectEvent(advance);
-  useEffect(() => {
-    if (!done) return;
-    const id = setTimeout(() => autoAdvance(), ROUND_PAUSE_MS);
-    return () => clearTimeout(id);
-  }, [done, roundIndex]);
 
-  const press = (side: "left" | "right", card: PairCard) => {
+  const press = (side: Side, card: PairCard) => {
     if (matched.has(card.id) || done) return;
     if (side === "left" && !muteStore.snapshot()) speakChinese(card.hanzi);
-    const result = tap(pick, side, card.id);
-    clearTimeout(wrongTimer.current);
-    setWrongPair([]);
+    // Tras un fallo, volver a tocar la misma la deja elegida: no la suelta.
+    const again = !!wrong && pick?.side === side && pick.id === card.id;
+    const result = again ? { pick } : tap(pick, side, card.id);
+    setWrong(null);
     setHintVisible(false);
-    setMessage(null);
-    setPick(result.mistake ? pick : result.pick);
-    if (result.matched) {
-      const order = alignMatch(left, right.map((c) => c.id), card.id);
-      if (order.some((id, i) => id !== right[i].id)) {
-        slideFrom.current = new Map([...rightEls.current].map(([id, el]) => [id, el.getBoundingClientRect()]));
-        setRightOrders({ ...rightOrders, [roundIndex]: order });
-      }
-      setMatched(new Set([...matched, card.id]));
-      setMessage({ kind: "right", text: <>¡Correcto! <span lang="zh-Hans" className="font-hanzi">{card.hanzi}</span>{card.pinyin && <> · <span lang="zh-Latn">{card.pinyin}</span></>}</> });
-      onMatch?.(card, mistakes[card.id] ?? 0, hinted.has(card.id));
-    } else if (result.mistake && pick) {
-      setMistakes({ ...mistakes, [result.mistake]: (mistakes[result.mistake] ?? 0) + 1 });
-      setWrongPair([pick, { side, id: card.id }]);
-      setMessage({ kind: "wrong", text: "No es esa pareja. Inténtalo otra vez." });
-      wrongTimer.current = setTimeout(() => setWrongPair([]), WRONG_MS);
+    if ("mistake" in result && result.mistake && pick) {
+      // El fallo es de la palabra del primer toque, salvo que sea la que sobra: esa no se practica.
+      const blame = result.mistake === spare?.id ? card.id : result.mistake;
+      setMistakes({ ...mistakes, [blame]: (mistakes[blame] ?? 0) + 1 });
+      setWrong(side === "left" ? { left: card.id, right: pick.id } : { left: pick.id, right: card.id });
+      return;
     }
+    setPick(result.pick);
+    if (!("matched" in result) || !result.matched) return;
+    const order = alignMatch(left, right.map((c) => c.id), card.id);
+    if (order.some((id, i) => id !== right[i].id)) {
+      slideFrom.current = new Map([...rightEls.current].map(([id, el]) => [id, el.getBoundingClientRect()]));
+      setRightOrders({ ...rightOrders, [roundIndex]: order });
+    }
+    const word = round.find((c) => c.id === card.id)!;
+    setMatched(new Set([...matched, word.id]));
+    setLast(word);
+    onMatch?.(word, mistakes[word.id] ?? 0, hinted.has(word.id));
   };
 
   const showHint = () => {
     if (!pick) return;
-    clearTimeout(wrongTimer.current);
-    setWrongPair([]);
-    setMessage(null);
+    setWrong(null);
     setHintVisible(true);
-    setHinted(new Set([...hinted, pick.id]));
+    if (pick.id !== spare?.id) setHinted(new Set([...hinted, pick.id]));
   };
 
-  // Una ficha. Acertada, se suelda con su pareja de la misma fila: pierde el borde y las
-  // esquinas del lado de adentro, y la de la izquierda tiende un puente sobre el hueco.
-  const tileButton = (side: "left" | "right", card: PairCard) => {
-    const welded = matched.has(card.id);
-    const selected = !!pick && pick.side === side && pick.id === card.id;
-    const wrong = wrongPair.some((t) => t.id === card.id && t.side === side);
-    const color = welded
-      ? "border-rating-3/40 bg-rating-3/10"
-      : hint?.id === card.id && !selected
-        ? "border-dashed border-gold bg-gold/15"
-        : wrong
-          ? ANSWER_TONE.wrong.surface
-          : selected
-            ? "border-foreground bg-muted"
-            : "border-border bg-card hover:bg-muted";
+  const stateOf = (side: Side, card: PairCard) => (wrong?.[side] === card.id ? "wrong" : hint?.id === card.id && pick?.side !== side ? "hint" : undefined);
+  const cell = (side: Side, card: PairCard, children: React.ReactNode) => {
+    const state = stateOf(side, card);
+    const ok = matched.has(card.id);
     return (
       <button
+        key={`${side}-${card.id}`}
+        ref={side === "right" ? (el) => { if (el) rightEls.current.set(card.id, el); else rightEls.current.delete(card.id); } : undefined}
         type="button"
-        onClick={() => press(side, card)}
-        disabled={welded}
-        aria-pressed={selected}
+        className={side === "left" ? "par-zh" : "par-es"}
         lang={side === "left" ? "zh-Hans" : "es"}
-        className={cn(
-          tile,
-          color,
-          side === "left" ? cn("font-hanzi text-2xl sm:text-3xl", TALL) : "text-base sm:text-lg",
-          welded && side === "left" && "rounded-r-none border-r-0 after:absolute after:-top-0.5 after:-bottom-0.5 after:left-full after:w-3 after:border-y-2 after:border-rating-3/40 after:bg-rating-3/10",
-          welded && side === "right" && "rounded-l-none border-l-0",
-        )}
+        data-state={state}
+        aria-pressed={!wrong && pick?.side === side && pick.id === card.id}
+        disabled={ok || done}
+        onClick={() => press(side, card)}
       >
-        {wrong && <X className={cn("absolute top-1 right-1 size-3.5", ANSWER_TONE.wrong.text)} aria-hidden />}
-        {welded && side === "right" && <Check className={cn("absolute top-1 right-1 size-3.5", ANSWER_TONE.right.text)} aria-hidden />}
-        {side === "left" ? (
-          <span className="flex flex-col items-center leading-tight">
-            {(showPinyin || welded) && card.pinyin && <ToneText pinyin={card.pinyin} colored className="font-sans text-sm" />}
-            {card.hanzi}
-          </span>
-        ) : (
-          <span className="min-w-0 wrap-break-word">{displayMeaning(card.meaning)}</span>
-        )}
+        {children}
+        {state === "wrong" && <span className="par-mark" aria-hidden><X strokeWidth={4} /></span>}
+        {ok && side === "right" && <span className="par-mark" aria-hidden><Check strokeWidth={4} /></span>}
       </button>
     );
   };
+  const word = (card: PairCard, pinyin: boolean) => (
+    <>
+      {pinyin && card.pinyin && <i lang="zh-Latn">{card.pinyin}</i>}
+      <b style={{ "--n": Array.from(card.hanzi).length } as Vars}>{card.hanzi}</b>
+    </>
+  );
+  const nameOf = (id: string) => rowMeaning(right.find((c) => c.id === id)!.meaning).main;
+
+  const example = last && examples.get(last.id);
+  let note: React.ReactNode;
+  if (wrong) {
+    const missed = left.find((c) => c.id === wrong.left)!;
+    note = (
+      <div className="cua-line">
+        <p><MixedText text={`${missed.hanzi} no es «${nameOf(wrong.right)}».`} /> Prueba con otro.</p>
+        <NotebookSay text={missed.hanzi} label={`Oír ${missed.hanzi}`} />
+      </div>
+    );
+  } else if (hint) {
+    note = <p>{hint.id === spare?.id ? `Pista: «${nameOf(hint.id)}» es el que sobra.` : <MixedText text={`Pista: ${hint.hanzi} es «${nameOf(hint.id)}».`} />}</p>;
+  } else if (last && example) {
+    note = <ExampleSentence key={last.id} word={{ ...last, pinyin: last.pinyin ?? "" }} sentence={example} notebook />;
+  } else if (last) {
+    note = <p><MixedText text={`${last.hanzi}${last.pinyin ? ` ${last.pinyin}` : ""} es «${nameOf(last.id)}».`} /></p>;
+  } else {
+    note = <p>Une cada palabra con su significado.{spare && " Uno sobra."}</p>;
+  }
 
   return (
     <PracticeFrame>
-      <header ref={header} tabIndex={-1} aria-label={`Ronda ${roundIndex + 1} de ${rounds.length}`} className="mx-auto flex w-full max-w-3xl scroll-mt-16 items-center gap-2 px-4 py-3 outline-none sm:gap-4 sm:px-6">
-        <ExitButton answered={matched.size > 0} />
-        <div className="flex min-w-0 flex-1 flex-col gap-1.5">
-          <p className="flex flex-wrap justify-between gap-x-2 text-xs tabular-nums sm:text-sm">
-            <span className="font-medium">Ronda {roundIndex + 1} de {rounds.length}</span>
-            <span className="text-muted-foreground">{matched.size} de {total} palabras</span>
-          </p>
-          {/* Un tramo por ronda: se ve cuánto falta de esta y cuántas quedan. */}
-          <div className="flex gap-1" role="progressbar" aria-label="Palabras emparejadas" aria-valuemin={0} aria-valuemax={total} aria-valuenow={matched.size}>
-            {rounds.map((r, i) => (
-              <div key={i} className="h-1.5 flex-1 overflow-hidden rounded-full bg-border">
-                <div className="h-full bg-primary transition-[width]" style={{ width: `${(r.filter((c) => matched.has(c.id)).length / r.length) * 100}%` }} />
-              </div>
-            ))}
-          </div>
-        </div>
+      <PracticeHeader
+        headerRef={header}
+        label={`Ronda ${roundIndex + 1} de ${rounds.length}`}
+        title={title}
+        index={matched.size}
+        count={total}
+        progress={{ value: matched.size, max: total, label: "Palabras emparejadas" }}
+        segments={rounds.map((r) => r.filter((c) => matched.has(c.id)).length / r.length)}
+        notebook
+      >
         <PinyinToggle on={showPinyin} onChange={onShowPinyin} />
-      </header>
-      <div className="relative flex min-h-0 flex-1 flex-col">
-        <main className="mx-auto flex w-full max-w-3xl flex-1 flex-col gap-3 overflow-y-auto px-4 pb-4 sm:px-6">
-          <div className="flex flex-col sm:pt-1">
-            <p className="hidden text-xs font-semibold tracking-[0.14em] text-gold uppercase sm:block">{title}</p>
-            <h1 className="sr-only sm:not-sr-only sm:font-display sm:text-3xl">{heading}</h1>
-            <p className="text-sm text-muted-foreground sm:text-base">{instruction}</p>
-          </div>
-          <div className="-mb-1 hidden grid-cols-2 gap-3 px-1 text-xs font-medium text-muted-foreground sm:grid" aria-hidden>
-            <span>Hanzi</span>
-            <span>Significado</span>
-          </div>
-          {/* Fila a fila (no dos columnas sueltas): así cada hanzi y el significado de su fila
-              miden lo mismo de alto, y el par acertado se suelda sin escalones. */}
-          <div key={roundIndex} className="grid grid-cols-2 gap-3 motion-safe:animate-in motion-safe:fade-in">
-            {left.map((card, i) => (
-              <div key={card.id} className="contents">
-                {tileButton("left", card)}
-                <div ref={(el) => { if (el) rightEls.current.set(right[i].id, el); else rightEls.current.delete(right[i].id); }} className="flex">
-                  {tileButton("right", right[i])}
-                </div>
-              </div>
-            ))}
-          </div>
-          <p className={cn("min-h-6 text-center text-sm font-medium", message?.kind === "wrong" && ANSWER_TONE.wrong.text)} role="status" aria-live="polite">
-            {hint ? <>Pista: <span lang="zh-Hans" className="font-hanzi">{hint.hanzi}</span> — {displayMeaning(hint.meaning)}</> : message?.text}
-            {done && <span className="sr-only"> Ronda {roundIndex + 1} completa.</span>}
-          </p>
-        </main>
-        <PracticeActionBar>
-          <Button variant="outline" size="lg" className="flex-1 sm:mx-auto sm:max-w-60" disabled={!pick || done} onClick={showHint}>Pista</Button>
-        </PracticeActionBar>
-        {/* Ronda resuelta: tocar en cualquier parte no espera a que pase sola. */}
-        {done && <button type="button" className="absolute inset-0 z-20 cursor-pointer" aria-label={lastRound ? "Ver el resultado" : "Siguiente ronda"} onClick={advance} />}
+      </PracticeHeader>
+      <main className="cua par" style={{ "--rows": right.length } as Vars}>
+        <h1 className="sr-only">Une cada palabra con su significado</h1>
+        <ul key={roundIndex}>
+          {right.map((meaning, i) => {
+            const mine = left[i] as PairCard | undefined;
+            const { main, rest } = rowMeaning(meaning.meaning);
+            return (
+              <li key={mine?.id ?? "sobra"} data-ok={(mine && matched.has(mine.id)) || undefined} data-spare={(done && !mine) || undefined}>
+                {mine ? cell("left", mine, word(mine, showPinyin || matched.has(mine.id))) : <span className="par-zh" lang="zh-Hans">{done && word(meaning, true)}</span>}
+                {cell("right", meaning, (
+                  <>
+                    <b data-size={sizeOf(main)}>{main}</b>
+                    {rest && sizeOf(main) !== "xlong" && <small>{rest}</small>}
+                  </>
+                ))}
+              </li>
+            );
+          })}
+        </ul>
+        <section className="par-note" role="status" aria-live="polite">{note}</section>
+      </main>
+      <div ref={panel} className="contents">
+        {done ? (
+          <FeedbackPanel compact result="right" title={roundIndex === rounds.length - 1 ? `¡Las ${total}!` : "Ronda completa"} actionLabel={nextLabel(roundIndex === rounds.length - 1)} onAction={advance} />
+        ) : (
+          <PracticeActionBar notebook>
+            <Button variant="outline" className="h-13 flex-1 text-base font-semibold lg:ml-auto lg:max-w-50" disabled={!pick} onClick={showHint}>Pista</Button>
+          </PracticeActionBar>
+        )}
       </div>
     </PracticeFrame>
   );

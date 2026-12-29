@@ -89,14 +89,14 @@ const STRATEGY = {
   },
   parejas: {
     ready: (page) => page.locator("main ul button").first().waitFor(),
-    left: (page) => page.locator("main .grid > ul").nth(0).locator("button:not([disabled])"),
-    right: (page) => page.locator("main .grid > ul").nth(1).locator("button:not([disabled])"),
+    left: (page) => page.locator("main button.par-zh:enabled"),
+    right: (page) => page.locator("main button.par-es:enabled"),
     // Toca la primera palabra libre, pide pista y devuelve el significado correcto.
     meaningOfFirst: async (page) => {
       await STRATEGY.parejas.left(page).first().click();
       await page.getByRole("button", { name: "Pista" }).click();
       const hint = await page.getByText(/^Pista: /).innerText();
-      return hint.split(" — ").slice(1).join(" — ").trim();
+      return hint.match(/«(.+)»/)[1];
     },
     // Resuelve la ronda en curso sin fallos (con pistas).
     solveRound: async (page) => {
@@ -185,7 +185,7 @@ async function rightAndWrong(p, scheme, tag) {
     return;
   }
   if (kind(p) === "parejas") {
-    // mal: una pareja que no coincide (el rojo dura 700 ms: captura enseguida).
+    // mal: una pareja que no coincide (se queda marcada hasta el siguiente toque).
     let { ctx, page, errors } = await open(p, scheme);
     const meaning = await s.meaningOfFirst(page);
     await s.right(page).filter({ hasNotText: meaning }).first().click();

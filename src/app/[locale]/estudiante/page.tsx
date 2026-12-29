@@ -37,7 +37,7 @@ import { fitSentences } from "@/lib/sentence-fit";
 import { buildQuestionsFor as buildSentenceQuestions } from "@/lib/listen-sentence";
 import { seededRng } from "@/lib/pairing";
 import { entriesOfLesson } from "@/lib/practice-sentences";
-import { getEntries, getSyllables, getToneTwins } from "@/lib/practice-sentences-data";
+import { getEntries, getSpareCards, getSyllables, getToneTwins } from "@/lib/practice-sentences-data";
 import { buildQuestionsFor as buildTypeQuestions } from "@/lib/type-word";
 import { DEFAULT_AMOUNT, PRACTICE_AMOUNTS, parseAmount, parseExercise, parseExerciseId, parseWordIds, skillOf, type SourceProgress, type ThemeGroup } from "@/lib/practice-pick";
 import { getBookmarkIds, getLevelProgress, getSentenceBookmarkIds } from "@/lib/student-progress";
@@ -238,7 +238,7 @@ async function Practice({
     exercise === "study" ? (
       <StudySheet key={key} lesson={lesson} signedIn bookmarked={bookmarks} />
     ) : exercise === "pair" ? (
-      <PairingGame key={key} seed={seed} lesson={lesson} signedIn />
+      <PairingGame key={key} seed={seed} lesson={lesson} spares={getSpareCards(lesson, seededRng(seed))} signedIn />
     ) : exercise === "order" ? (
       <OrderGame key={key} seed={seed} lesson={lesson} signedIn items={orderItems} />
     ) : exercise === "sentences" ? (

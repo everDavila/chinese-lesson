@@ -1,3 +1,5 @@
+import { splitMeaning } from "./choose-text.ts";
+
 // Ejercicio «Emparejar»: unir cada palabra con su significado. Lógica pura (sin
 // React ni red) para poder probarla: arma las rondas, baraja con semilla y
 // decide el resultado de cada toque.
@@ -36,11 +38,19 @@ export function shuffled<T>(items: readonly T[], rng: () => number): T[] {
 }
 
 const norm = (s: string) => s.trim().toLowerCase();
+const senses = (c: PairCard) => c.meaning.split(/[;；]/).map((s) => norm(s.replace(/\(.*?\)/g, ""))).filter(Boolean);
+
+/** Dos palabras que comparten una acepción (车 y 汽车, «auto»): juntas en un tablero, cualquiera de las dos valdría. */
+export function clash(a: PairCard, b: PairCard): boolean {
+  const of = senses(a);
+  return senses(b).some((s) => of.includes(s));
+}
 
 /**
  * Rondas de `size` pares. Se descartan las palabras cuyo hanzi o significado ya
  * salió (dos columnas con la misma respuesta no tienen solución única). Si la
- * última ronda queda con menos de 3 pares, se suma a la anterior. Sin al menos 2
+ * última ronda queda con menos de 3 pares, se suma a la anterior. Las que comparten
+ * una acepción van a rondas distintas mientras haya sitio. Sin al menos 2
  * pares distintos no hay ejercicio: devuelve [].
  */
 export function buildRounds(cards: readonly PairCard[], size = ROUND_SIZE): PairCard[][] {
@@ -54,20 +64,45 @@ export function buildRounds(cards: readonly PairCard[], size = ROUND_SIZE): Pair
     return true;
   });
   if (unique.length < 2) return [];
-  const rounds: PairCard[][] = [];
-  for (let i = 0; i < unique.length; i += size) rounds.push(unique.slice(i, i + size));
-  if (rounds.length > 1 && rounds[rounds.length - 1].length < MIN_ROUND) {
-    const last = rounds.pop() as PairCard[];
-    rounds[rounds.length - 1].push(...last);
+  const sizes = Array.from({ length: Math.ceil(unique.length / size) }, (_, i) => Math.min(size, unique.length - i * size));
+  if (sizes.length > 1 && sizes[sizes.length - 1] < MIN_ROUND) {
+    const last = sizes.pop() as number;
+    sizes[sizes.length - 1] += last;
+  }
+  return spread(unique, sizes);
+}
+
+/** Reparte en orden, cada una en la primera ronda con sitio donde no choque; si no hay ninguna, en la primera con sitio. */
+function spread(cards: readonly PairCard[], sizes: readonly number[]): PairCard[][] {
+  const rounds: PairCard[][] = sizes.map(() => []);
+  for (const c of cards) {
+    const free = rounds.filter((r, i) => r.length < sizes[i]);
+    (free.find((r) => !r.some((o) => clash(o, c))) ?? free[0]).push(c);
   }
   return rounds;
 }
 
-/** Orden de las dos columnas de una ronda: la derecha nunca queda igual que la izquierda. */
-export function layoutRound(round: readonly PairCard[], rng: () => number): { left: PairCard[]; right: PairCard[] } {
+/**
+ * Un significado de más por ronda, para que la última pareja no salga por descarte: de otra palabra de
+ * la práctica o, si no hay, de `extra`. Nunca una que también valdría para una palabra de la ronda.
+ */
+export function pickSpares(rounds: readonly PairCard[][], practiced: readonly PairCard[], extra: readonly PairCard[], rng: () => number): (PairCard | null)[] {
+  const used = new Set<string>();
+  return rounds.map((round) => {
+    const fits = (c: PairCard) => c.meaning && !used.has(c.hanzi) && round.every((o) => o.hanzi !== c.hanzi && !clash(o, c));
+    const spare = shuffled(practiced, rng).find(fits) ?? shuffled(extra, rng).find(fits);
+    if (!spare) return null;
+    used.add(spare.hanzi);
+    // Id propio: la misma palabra puede ser pareja en otra ronda.
+    return { ...spare, id: `sobra-${spare.id}` };
+  });
+}
+
+/** Orden de las dos columnas de una ronda: la derecha (con la que sobra) nunca queda igual que la izquierda. */
+export function layoutRound(round: readonly PairCard[], rng: () => number, spare: PairCard | null = null): { left: PairCard[]; right: PairCard[] } {
   const left = shuffled(round, rng);
-  let right = shuffled(round, rng);
-  if (round.length > 1 && right.every((c, i) => c.id === left[i].id)) right = [...right.slice(1), right[0]];
+  let right = shuffled(spare ? [...round, spare] : round, rng);
+  if (round.length > 1 && left.every((c, i) => c.id === right[i].id)) right = [...right.slice(1), right[0]];
   return { left, right };
 }
 
@@ -109,13 +144,14 @@ export function buildReinforcement(targets: readonly PairCard[], practiced: read
   const others = shuffled(practiced.filter((c) => !ids.has(c.id)), rng);
   const cards = [...targets, ...others.slice(0, Math.max(0, MIN_ROUND - targets.length))];
   const count = Math.ceil(cards.length / size);
-  const rounds: PairCard[][] = [];
-  for (let i = 0, from = 0; i < count; i++) {
-    const to = from + Math.ceil((cards.length - from) / (count - i));
-    rounds.push(cards.slice(from, to));
-    from = to;
-  }
-  return rounds;
+  return spread(cards, Array.from({ length: count }, (_, i) => Math.floor(cards.length / count) + (i < cards.length % count ? 1 : 0)));
+}
+
+/** El significado en su renglón: la primera acepción, y de las demás las que caben enteras. */
+export function rowMeaning(meaning: string, room = 28): { main: string; rest: string } {
+  const { main, rest } = splitMeaning(meaning);
+  const kept = rest.split("; ").filter(Boolean).reduce((all, one) => (all.length + one.length > room ? all : all ? `${all}; ${one}` : one), "");
+  return { main, rest: kept };
 }
 
 /** El significado como se muestra en la ficha: «querer; deber» → «Querer · deber». El contenido no cambia. */

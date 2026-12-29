@@ -3,8 +3,9 @@
 import { useMemo, useRef, useState } from "react";
 import type { Lesson } from "@/lib/lesson-types";
 import { enqueueAnswer, enqueueEvent, enqueueStudied } from "@/lib/outbox";
-import { buildReinforcement, buildRounds, seedFrom, seededRng, type PairCard } from "@/lib/pairing";
+import { buildReinforcement, buildRounds, pickSpares, seedFrom, seededRng, type PairCard } from "@/lib/pairing";
 import { PairingRounds } from "./pairing-rounds";
+import { pickExample } from "./practice/example-sentence";
 import { itemsById, PracticeResults, REINFORCE_TITLE } from "./practice/practice-results";
 import { PracticeEmpty } from "./practice/practice-shell";
 import { clock, usePracticeClock } from "./use-practice-clock";
@@ -21,7 +22,13 @@ import { clock, usePracticeClock } from "./use-practice-clock";
 /** Resultado de la práctica: las que costaron y, de esas, las que faltan recuperar. */
 type Outcome = { weak: ReadonlySet<string>; pending: ReadonlySet<string> };
 
-export function PairingGame({ lesson, signedIn = false, seed: visit = 0 }: { lesson: Lesson; signedIn?: boolean; seed?: number }) {
+export function PairingGame({ lesson, signedIn = false, seed: visit = 0, spares }: {
+  lesson: Lesson;
+  signedIn?: boolean;
+  seed?: number;
+  /** Otras palabras del catálogo, para el significado que sobra si la práctica es de una sola ronda. */
+  spares?: readonly PairCard[];
+}) {
   const cards = useMemo<PairCard[]>(
     () =>
       lesson.items.map((it, i) => ({
@@ -36,6 +43,9 @@ export function PairingGame({ lesson, signedIn = false, seed: visit = 0 }: { les
   const practiced = useMemo(() => rounds.flat(), [rounds]);
   const seed = useMemo(() => seedFrom(cards.map((c) => c.id).join(",")) + visit, [cards, visit]);
 
+  // La oración de cada palabra, para mostrarla al acertar (regla: siempre en contexto).
+  const examples = useMemo(() => new Map(lesson.items.map((it, i) => [it.senseId ?? `n${i}`, pickExample(it.word.senses[it.senseIndex]?.sentences)])), [lesson]);
+
   const [showPinyin, setShowPinyin] = useState(false);
   const [outcome, setOutcome] = useState<Outcome | null>(null);
   // El refuerzo en curso (null: práctica o resultado) y cuántos van.
@@ -44,6 +54,9 @@ export function PairingGame({ lesson, signedIn = false, seed: visit = 0 }: { les
   const startedAt = useRef(clock());
   const sessionId = useRef<string | null>(null);
   const { touch, activeMs } = usePracticeClock(() => {});
+
+  const board = retry ?? rounds;
+  const extra = useMemo(() => pickSpares(board, practiced, spares ?? [], seededRng(seed + retries * 7 + 1)), [board, practiced, spares, seed, retries]);
 
   if (rounds.length === 0) return <PracticeEmpty reason="Emparejar necesita al menos dos palabras con significados distintos. Elige otra fuente." />;
 
@@ -95,11 +108,11 @@ export function PairingGame({ lesson, signedIn = false, seed: visit = 0 }: { les
   return (
     <PairingRounds
       key={retry ? `retry-${retries}` : "main"}
-      rounds={retry ?? rounds}
+      rounds={board}
+      spares={extra}
+      examples={examples}
       seed={seed + retries * 101}
-      title={lesson.title}
-      heading={retry ? REINFORCE_TITLE : "Encuentra las parejas"}
-      instruction={retry ? "Solo las que te costaron: une cada palabra con su significado" : "Une cada palabra con su significado"}
+      title={retry ? REINFORCE_TITLE : lesson.title}
       showPinyin={showPinyin}
       onShowPinyin={setShowPinyin}
       onMatch={retry ? undefined : save}
