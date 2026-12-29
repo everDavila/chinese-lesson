@@ -5122,3 +5122,8 @@ Respaldo `backups/supabase-dev-2026-12-29T1959.json` y las cuatro en `hanzi-dev`
 - **Base de producción,** con GO de Ever: 8 pinyin de `correcciones-pinyin-c.json`. Respaldo `backups/supabase-2026-12-29T1958.json`; comparado con él, cambiaron solo esas 8 filas de `sentences`, solo en `pinyin`.
 - **Sin hacer, piden GO de Ever:** cargar 4 significados en inglés de HSK 3 (simulados, cuadran) y generar los audios de Gramática con Azure.
 - **Sin probar:** celular real.
+
+## 2026-12-29 — Carga en producción: 4 significados en inglés de HSK 3
+
+- Con GO de Ever. Respaldo previo: `backups/supabase-2026-12-29T2026.json`. Lote `correcciones-ingles-hsk3.json` (冰激凌, 电子书, 红绿灯, 检票), simulado antes sin descuadres.
+- **Comparado con el respaldo:** cambiaron solo esas 4 filas de `senses`, solo en `meaning_en`.
