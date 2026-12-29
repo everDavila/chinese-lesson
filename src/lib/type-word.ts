@@ -1,3 +1,4 @@
+import { splitMeaning } from "./choose-text.ts";
 import { blank, standsAlone } from "./cloze.ts";
 import { shuffled } from "./pairing.ts";
 import { splitPinyin, toneless } from "./pinyin.ts";
@@ -10,7 +11,9 @@ import { byFit, type SentenceEntry } from "./practice-sentences.ts";
 /** Sílaba sin tono, tal como se teclea (lǜ → «lv») → caracteres que se leen así. */
 export type SyllableIndex = ReadonlyMap<string, readonly string[]>;
 export type TypeSyllable = { typed: string; /** Barajados; incluyen el correcto. */ options: string[] };
-export type TypeQuestion = { card: SentenceEntry; before: string; after: string; syllables: TypeSyllable[] };
+/** Qué es un carácter que se ofreció y no era: cómo se lee aquí y qué significa, solo o dentro de una palabra. */
+export type CharNote = { pinyin: string; meaning?: string; word?: { hanzi: string; meaning: string } };
+export type TypeQuestion = { card: SentenceEntry; before: string; after: string; syllables: TypeSyllable[]; /** Por carácter, para explicar el que se elige mal. */ notes?: Record<string, CharNote> };
 
 export const MAX_OPTIONS = 5;
 
@@ -117,6 +120,77 @@ export function fillForced(picked: readonly string[], syllables: readonly TypeSy
 export function undoPick(picked: readonly string[], syllables: readonly TypeSyllable[]): string[] {
   const last = picked.findLastIndex((_, i) => syllables[i].options.length > 1);
   return last < 0 ? [...picked] : picked.slice(0, last);
+}
+
+/** Palabras del catálogo, las de niveles más fáciles primero. */
+export type CatalogWord = { hanzi: string; pinyin: string; meaning: string };
+/** Un significado más largo no cabe en la explicación; se busca otra forma de decirlo. */
+const NOTE_MAX = 32;
+
+/**
+ * Cómo se lee `char` cuando se teclea `typed` y qué significa: la acepción principal si es palabra por sí solo y, si no,
+ * una palabra del temario que lo lleva con ese sonido (店 diàn, el de 饭店 «restaurante»). `answer` no se usa de
+ * ejemplo. `sounds`: todas sus lecturas. null si no se sabe cómo se lee aquí.
+ */
+export function charNote(char: string, typed: string, answer: string, words: readonly CatalogWord[], sounds: readonly string[]): CharNote | null {
+  const mainOf = (w: CatalogWord) => splitMeaning(w.meaning).main;
+  const fits = (w: CatalogWord) => mainOf(w).length > 0 && mainOf(w).length <= NOTE_MAX;
+  // Con qué sílaba sale el carácter en cada palabra; solo las que se teclean igual.
+  const heard = words.flatMap((w) => {
+    const at = [...w.hanzi].indexOf(char);
+    const parts = at < 0 ? [] : splitPinyin(readings(w.pinyin)[0]);
+    return parts.length === [...w.hanzi].length && typedForm(parts[at]) === typed ? [{ w, pinyin: parts[at].toLowerCase() }] : [];
+  });
+  const alone = heard.find(({ w }) => w.hanzi === char && fits(w));
+  const inside = heard.filter(({ w }) => w.hanzi !== char && w.hanzi !== answer && fits(w)).sort((a, b) => a.w.hanzi.length - b.w.hanzi.length)[0];
+  const same = [...new Set(sounds.map((s) => s.toLowerCase()).filter((s) => typedForm(s) === typed))];
+  // Dentro de una palabra el tono puede cambiar (yí gè) o perderse: manda la lectura suelta, si es una sola.
+  const pinyin = alone?.pinyin ?? (same.length === 1 ? same[0] : inside?.pinyin);
+  if (!pinyin) return null;
+  if (alone) return { pinyin, meaning: mainOf(alone.w) };
+  return inside ? { pinyin, word: { hanzi: inside.w.hanzi, meaning: mainOf(inside.w) } } : { pinyin };
+}
+
+/** Una sílaba de lo escrito, frente a la que era. */
+export type TypedPart = { text: string; right: boolean };
+
+function distance(a: string, b: string): number {
+  let row = Array.from({ length: b.length + 1 }, (_, i) => i);
+  for (let i = 1; i <= a.length; i++) {
+    const next = [i];
+    for (let j = 1; j <= b.length; j++) next[j] = Math.min(row[j] + 1, next[j - 1] + 1, row[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+    row = next;
+  }
+  return row[b.length];
+}
+
+/**
+ * Lo escrito, repartido entre las sílabas de la palabra para señalar solo la que falló («jiutian» → jiu ✓, tian ✗).
+ * Se corta donde más se parece. Si no se parece a la palabra («hotel»), va entero: no hay sílaba que señalar.
+ */
+export function splitTyped(typed: string, syllables: readonly Pick<TypeSyllable, "typed">[]): TypedPart[] {
+  const text = typedForm(typed);
+  const want = syllables.map((s) => s.typed);
+  type Cut = { parts: string[]; cost: number; exact: number };
+  const cut = (from: number, k: number): Cut => {
+    if (k === want.length - 1) {
+      const last = text.slice(from);
+      return { parts: [last], cost: distance(last, want[k]), exact: last === want[k] ? 1 : 0 };
+    }
+    let best: Cut | null = null;
+    for (let to = from; to <= text.length; to++) {
+      const part = text.slice(from, to);
+      const rest = cut(to, k + 1);
+      const now = { parts: [part, ...rest.parts], cost: distance(part, want[k]) + rest.cost, exact: (part === want[k] ? 1 : 0) + rest.exact };
+      if (!best || now.cost < best.cost || (now.cost === best.cost && now.exact > best.exact)) best = now;
+    }
+    return best!;
+  };
+  // El campo admite texto largo; cortarlo de todas las formas solo tiene sentido si mide como la palabra.
+  const size = want.join("").length;
+  const best = text.length <= size * 2 ? cut(0, 0) : null;
+  if (!best || (!best.exact && best.cost > size / 2)) return [{ text: typed.trim(), right: false }];
+  return best.parts.map((part, i) => ({ text: part, right: part === want[i] }));
 }
 
 const HAN = /\p{Script=Han}/u;

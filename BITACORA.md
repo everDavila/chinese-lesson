@@ -4883,3 +4883,31 @@ ahora. Sale de `clase-sin-senal` y la contiene. Ninguna pantalla cambia. Sin mig
 - **Probado:** GitHub en verde, `next build`, `tsc`, `eslint`, 607 unitarias, `validate:content`, visuales (29, 7 saltadas) y Xiaomo, 80 de 82: las dos conocidas de la analítica de Vercel en el build local.
 - **Contra `hanzi-dev`:** `dos-cuentas` (3 de 3), `clase-sin-senal` (2 de 2), `ensayo-clase` en WebKit, `clase-en-inicio`, `clase-de-hoy`, `volver-con-atraso`, `ya-las-sabes`, `memoria-respuestas`, `mis-errores` y los recorridos con sesión de «Frases», «Completar» y «Escuchar».
 - **Sin probar:** celular real y producción con sesión.
+
+## 2026-12-29 — «Teclear»: propuesta y prototipo (rama `teclear-cuaderno`)
+
+- **Prototipo, sin programar:** `design/practicar/teclear/prototipo.html` (Concentración). La frase con su hueco en casillas, el
+  renglón de pinyin y un solo sitio fijo debajo; al fallar señala la sílaba y dice qué es el carácter elegido; fallar el pinyin ya
+  no salta la elección de caracteres (seguiría contando como fallo).
+- **Probado:** 192 recorridos en Chromium y WebKit, seis tamaños, sin que se mueva nada; con el alto que deja el teclado (390 × 480)
+  se ven la frase, el renglón y «Comprobar». Falta en el prototipo, y se conservaría: escribir la palabra con teclado chino.
+- Espera el GO de Ever.
+
+## 2026-12-29 — «Teclear» como hoja de cuaderno (D43, rama `teclear-cuaderno`)
+
+**Origen.** GO de Ever a los cuatro cambios del prototipo. Antes, fallar el pinyin cortaba la pregunta y el fallo solo daba la solución.
+
+**Qué cambió.** `type-word-game.tsx` y su CSS nuevo. Se conserva: qué se pregunta, teclado chino, «Borrar el último» y reforzar.
+- **Hoja de cuaderno:** hueco en casillas, renglón de pinyin y un solo sitio debajo. «Comprobar» va junto al renglón, porque el
+  teclado del teléfono tapa la mitad de abajo.
+- **La sílaba que falló:** `splitTyped` reparte lo escrito entre las sílabas; si no se parece a la palabra, se muestra entero.
+- **El carácter elegido:** `charNote` da su lectura y su significado, solo o dentro de una palabra del temario. Llega del servidor.
+- **Fallar el pinyin** se guarda en ese momento y se sigue con los caracteres: una sola respuesta por palabra.
+- **Ajustes al programar:** «Casi» solo si se acertó alguna sílaba; en computadora se reserva el alto de las explicaciones; y la
+  pregunta siguiente empieza desde arriba.
+
+**Pruebas.** `tsc`, `eslint` de lo tocado, 606 unitarias, `validate:content`. `teclear-cuaderno.mjs` (nuevo): siete tamaños en Chromium
+y tres en WebKit (360, 390 y 1280), siete clases de respuesta, claro y oscuro, sin avisos. `teclear-con-sesion.mjs` (nuevo) contra
+`hanzi-dev`: 20 palabras de HSK 1 a 3, alumno temporal borrado. `memoria-respuestas.mjs` pasa, con su paso de «Teclear» al flujo nuevo.
+Sin probar: `next build`, Xiaomo, celular real con el teclado abierto y lector de pantalla.
+Capturas: `bitacora-capturas/2026-12-29/17-teclear-antes-*`, `18-teclear-despues-*`, `19-teclear-despues-oscuro-*`.

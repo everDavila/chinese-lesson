@@ -7,7 +7,7 @@ import { LabHistory } from "@/components/lab/lab-history";
 import { SentencePracticeLab } from "@/components/lab/sentence-practice-lab";
 import { buildQuestions } from "@/lib/type-word";
 import { seededRng } from "@/lib/pairing";
-import { getEntries, getSyllables, LAB_AMOUNT, LAB_LEVELS, lessonOf, parseLabLevel } from "@/lib/practice-sentences-data";
+import { getEntries, getSyllables, LAB_AMOUNT, LAB_LEVELS, lessonOf, parseLabLevel, withCharNotes } from "@/lib/practice-sentences-data";
 
 // Demo de «Teclea la palabra» (BRIEF-EJERCICIOS-NUEVOS.md): se escribe la palabra que falta como en un teclado chino.
 // ?nivel=1|2|3. Sin sesión ni base; no guarda nada. Cada visita arma otra tanda.
@@ -34,6 +34,6 @@ async function Game({ searchParams }: { searchParams: PageProps<"/[locale]/lab/t
   // Cada visita baraja otra tanda: esto no se puede preparar antes.
   await connection();
   const level = parseLabLevel((await searchParams).nivel);
-  const questions = buildQuestions(getEntries(), level, LAB_AMOUNT, getSyllables(), seededRng(randomInt(2 ** 30)));
+  const questions = withCharNotes(buildQuestions(getEntries(), level, LAB_AMOUNT, getSyllables(), seededRng(randomInt(2 ** 30))));
   return <SentencePracticeLab level={level} levels={LAB_LEVELS} lesson={lessonOf(`HSK ${level}`, questions.map((q) => q.card))} game={{ kind: "type", questions }} />;
 }

@@ -65,7 +65,7 @@ try {
       if (count > 1) await page.getByRole("button", { name: "Comprobar" }).click();
     },
     frases: () => page.locator("main li button[aria-pressed]").first().click(),
-    teclear: async () => { await page.locator("#type-word-answer").fill("xo"); await page.locator("#type-word-answer").press("Enter"); },
+    teclear: async () => { await page.locator("#type-word-answer").fill("xo"); await page.locator("#type-word-answer").press("Enter"); await page.locator("p.tec-line").waitFor(); while (await page.locator(".tec-chars button").count()) await page.locator(".tec-chars button").first().click(); },
     ordenar: async () => {
       const ok = page.getByRole("button", { name: "Comprobar" });
       for (let i = 0; i < 10 && !(await ok.isEnabled()); i++) await page.getByRole("button", { name: /^(Poner|Colocar|Añadir)/ }).first().click();

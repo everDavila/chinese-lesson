@@ -253,6 +253,7 @@ carpeta sí permite pisarse archivos, dependencias y cambios de rama.
 | Claude Code | `tonos-cuaderno` | `claude-code-chinese-lesson-escuchar` | 3096 | «Tonos» como renglón de cuaderno: un solo juego de teclas, significado al corregir, otra palabra de oído y 一 / 不 (D40). Incluye el borrado de `hanzi-cells.tsx`, con GO | **Integrada en `master`** (2026-12-29, `006fbaf`). Sin migración, variables ni dependencias; no toca `AGENTS.md` |
 | Claude Code | `parejas-cuaderno` | `claude-code-chinese-lesson-escuchar` | 3096 | «Parejas» como tabla de cuaderno: sobra un significado, dice qué no es, oración al acertar y la ronda espera (D41) | **Integrada en `master`** (2026-12-29, `cb1a2dc`). Sin migración, variables ni dependencias; no toca `AGENTS.md` |
 | Claude Code | `frases-teclear-cuaderno` | `claude-code-chinese-lesson-escuchar` | 3096 | «Frases» como hoja de cuaderno: las dos frases frente a frente y la palabra clave (D42). «Teclear» no va aquí | **Integrada en `master`** (2026-12-29, `3153f60`). Sin migración, variables ni dependencias; no toca `AGENTS.md` |
+| Claude Code | `teclear-cuaderno` | `claude-code-chinese-lesson-escuchar` | 3096 | «Teclear» como hoja de cuaderno: señala la sílaba y el carácter que fallaron, y fallar el pinyin ya no corta el ejercicio (D43) | **LISTA PARA INTEGRAR** (2026-12-29). Sin migración, variables ni dependencias; no toca `AGENTS.md` |
 
 ### Pendientes de tareas ya integradas
 

@@ -17,9 +17,11 @@ import { PinyinGame } from "@/components/student/pinyin-game";
 import { StudyCard } from "@/components/student/study-card";
 import { StudySheet } from "@/components/student/study-sheet";
 import { TonePractice } from "@/components/student/tone-practice";
-import { getEntries, getSpareCards, getToneTwins, lessonOf } from "@/lib/practice-sentences-data";
+import { getEntries, getSpareCards, getSyllables, getToneTwins, lessonOf, withCharNotes } from "@/lib/practice-sentences-data";
 import { buildQuestionsFor as buildSentenceQuestions } from "@/lib/listen-sentence";
 import { SentenceListeningGame } from "@/components/student/sentence-listening-game";
+import { buildQuestionsFor as buildTypeQuestions } from "@/lib/type-word";
+import { TypeWordGame } from "@/components/student/type-word-game";
 import { getDemoLesson } from "@/lib/demo-lesson";
 import { buildSession as buildGrammarSession, flattenPoints, type GrammarPoint } from "@/lib/grammar-practice";
 import { seededRng } from "@/lib/pairing";
@@ -73,6 +75,14 @@ async function Pilot({ params, searchParams }: Pick<PageProps<"/[locale]/lab/xia
       const pool = getEntries();
       const questions = buildSentenceQuestions(wanted.map((zh) => pool.filter((e) => e.zh === zh).slice(0, 1)), pool, seededRng(1));
       return <SentenceListeningGame lesson={lessonOf("Frases", questions.map((q) => q.card))} questions={questions} />;
+    }
+    // Una de cada caso: dos y tres caracteres, ü y erhua, uno solo, la palabra repetida, sin nada que elegir y la frase más larga.
+    case "teclear": {
+      // El banco no trae las frases con erhua (su pinyin tiene una sílaba menos); en Practicar sí salen.
+      const erhua = { id: "n1-一点儿-0", level: 1, hanzi: "一点儿", pinyin: "yìdiǎnr", meaning: "un poco; un poquito", zh: "我想喝一点儿水。", zhPinyin: "Wǒ xiǎng hē yìdiǎnr shuǐ.", es: "Quiero beber un poco de agua.", tiles: [] };
+      const words = ["酒店", "教室", "坐", "女儿", "一点儿", "一边", "图书馆", "聊"].map((h) => h === erhua.hanzi ? [erhua] : getEntries().filter((e) => e.hanzi === h));
+      const questions = withCharNotes(buildTypeQuestions(words, getSyllables(), seededRng(4)));
+      return <TypeWordGame lesson={lessonOf("Teclear", questions.map((q) => q.card))} questions={questions} />;
     }
     case "parejas-largas": { const lesson = benchPairsLongLesson(); return <PairingGame lesson={lesson} spares={getSpareCards(lesson, seededRng(1))} />; }
     case "parejas20": return <PairingGame lesson={benchPairsLesson()} />;

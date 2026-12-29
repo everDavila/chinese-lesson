@@ -1,149 +1,229 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import "./type-word-game.css";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
+import { Check, X } from "lucide-react";
+import { RiceLines } from "@/components/hanzi/calligraphy-grid";
 import { Button } from "@/components/ui/button";
+import { splitMeaning } from "@/lib/choose-text";
 import type { Lesson } from "@/lib/lesson-types";
 import { displayMeaning } from "@/lib/pairing";
+import { splitPinyin } from "@/lib/pinyin";
 import { stopChinese } from "@/lib/speech";
-import { fillForced, judgeTyped, type TypeQuestion, undoPick } from "@/lib/type-word";
-import { cn } from "@/lib/utils";
+import { fillForced, judgeTyped, splitTyped, type TypedPart, type TypeQuestion, undoPick } from "@/lib/type-word";
 import { FeedbackPanel } from "./feedback-panel";
-import { ANSWER_TONE } from "./practice/answer-tone";
+import { MixedText, NotebookSay } from "./practice/notebook";
 import { itemsById, PracticeResults, REINFORCE_TITLE } from "./practice/practice-results";
-import { nextLabel, PracticeBody, PracticeEmpty, PracticeFrame, PracticeHeader } from "./practice/practice-shell";
+import { nextLabel, PracticeEmpty, PracticeFrame, PracticeHeader } from "./practice/practice-shell";
 import { usePracticeSession } from "./practice/use-practice-session";
-import { ReplayButton } from "./practice/word-result";
-import { ToneText } from "./tone-text";
 
 // Ejercicio «Teclea la palabra»: una frase con hueco; se recuerda la palabra y se escribe como en un
 // teclado chino: primero el pinyin sin tonos y después cada carácter entre los que suenan igual. Con
 // teclado chino se escribe la palabra y se salta el segundo paso. Las preguntas llegan armadas del
 // servidor (src/lib/type-word.ts).
 // El pinyin se corrige al comprobar, no mientras se escribe: si los caracteres aparecieran solos al
-// acertar, se podría ir probando. Feedback: tu respuesta se queda en su sitio y el hueco muestra la buena.
+// acertar, se podría ir probando.
+// Aprobado por Ever el 2026-12-29 (D43): al fallar se señala la sílaba y se dice qué es el carácter elegido;
+// fallar el pinyin cuenta como fallo en ese momento, pero se sigue con los caracteres.
 
-/** `gave`: lo que respondió, ya corregido. */
-type Step = { at: "typing" } | { at: "picking"; picked: string[] } | { at: "checked"; gave: string; right: boolean; /** El pinyin estaba bien y fallaron los caracteres. */ almost: boolean };
+/** Lo escrito, ya corregido por sílabas; `sound`: el pinyin era ese. `han`: se escribió con teclado chino. */
+type Written = { parts: TypedPart[]; sound: boolean; han: boolean };
+
+/** Desde aquí, la frase va en letra más chica. */
+const LONG = 13;
 
 export function TypeWordGame({ lesson, questions, signedIn = false, more }: { lesson: Lesson; questions: readonly TypeQuestion[]; signedIn?: boolean; /** Para seguir al terminar; por defecto, «N palabras más». */ more?: React.ReactNode }) {
   const session = usePracticeSession({ initial: questions, card: (q: TypeQuestion) => q.card, signedIn, exercise: "teclear" });
   const [typed, setTyped] = useState("");
-  const [step, setStep] = useState<Step>({ at: "typing" });
+  const [written, setWritten] = useState<Written | null>(null);
+  const [picked, setPicked] = useState<string[]>([]);
   const picker = useRef<HTMLDivElement>(null);
-  // El campo desaparece al acertar el pinyin: el foco pasa a los caracteres.
-  const syllable = step.at === "picking" ? step.picked.length : -1;
-  useEffect(() => {
-    if (syllable >= 0) picker.current?.focus({ preventScroll: true });
-  }, [syllable]);
+  const panel = useRef<HTMLDivElement>(null);
+  const { question } = session;
+  const size = question?.syllables.length ?? 0;
+  const checked = written !== null && picked.length === size;
+  // El campo desaparece al comprobar: el foco pasa a los caracteres y, al final, a «Siguiente».
+  const picking = written && !checked ? picked.length : -1;
+  useLayoutEffect(() => {
+    if (checked) panel.current?.querySelector<HTMLElement>("button:last-of-type")?.focus({ preventScroll: true });
+    else if (picking >= 0) picker.current?.focus({ preventScroll: true });
+  }, [picking, checked]);
   useEffect(() => stopChinese, []);
 
-  const { question } = session;
   if (!question) return <PracticeEmpty title="No hay frases" reason="Estas palabras aún no tienen frases de ejemplo. Elige otra fuente." />;
   if (session.finished) return <PracticeResults {...session.results} rows={session.cards.map((c) => ({ id: c.id, hanzi: c.hanzi, pinyin: c.pinyin, meaning: c.meaning }))} items={itemsById(lesson)} more={more} />;
 
-  const { card, before, after, syllables } = question;
-  const checked = step.at === "checked";
+  const { card, before, after, syllables, notes } = question;
+  const answer = [...card.hanzi];
+  const goodChars = picked.join("") === card.hanzi;
+  const right = checked && written.sound && goodChars;
+  const long = Array.from(card.zh).length - answer.length > LONG;
 
-  const finish = (gave: string, right: boolean, almost = false) => {
-    setStep({ at: "checked", gave, right, almost });
-    // Pinyin bien y caracteres mal, o la palabra equivocada en chino: es otra palabra; si no, son otras letras.
-    session.answer(right, { kind: almost || /\p{Script=Han}/u.test(gave) ? "word" : "syllable", chosen: gave, expected: almost ? card.hanzi : `${card.hanzi} ${card.pinyin}` });
-  };
-  // Pasa a la siguiente sílaba con algo que elegir, o corrige si ya no queda ninguna.
-  const advance = (chosen: readonly string[]) => {
-    const picked = fillForced(chosen, syllables);
-    if (picked.length < syllables.length) return setStep({ at: "picking", picked });
-    const word = picked.join("");
-    finish(word, word === card.hanzi, word !== card.hanzi);
+  // Pone lo elegido y lo que sigue con un solo carácter posible. Al llenarse la palabra, queda corregida.
+  const fill = (chosen: readonly string[], sound: boolean) => {
+    const now = fillForced(chosen, syllables);
+    setPicked(now);
+    // El fallo de pinyin ya se guardó al comprobar: una pregunta, una respuesta.
+    if (now.length === syllables.length && sound) {
+      const word = now.join("");
+      session.answer(word === card.hanzi, { kind: "word", chosen: word, expected: card.hanzi });
+    }
   };
   const check = () => {
-    if (step.at !== "typing" || !typed.trim()) return;
-    const verdict = judgeTyped(typed, question);
-    if (verdict === "sound") advance([]);
-    else finish(typed.trim(), verdict === "word");
-  };
-  const choose = (char: string) => {
-    if (step.at !== "picking") return;
-    advance([...step.picked, char]);
+    const text = typed.trim();
+    if (written || !text) return;
+    const verdict = judgeTyped(text, question);
+    const han = /\p{Script=Han}/u.test(text);
+    const sound = verdict !== "wrong";
+    setWritten({ parts: han ? [{ text, right: sound }] : splitTyped(text, syllables), sound, han });
+    if (!sound) session.answer(false, { kind: han ? "word" : "syllable", chosen: text, expected: `${card.hanzi} ${card.pinyin}` });
+    if (han) {
+      setPicked(answer);
+      if (sound) session.answer(true, { kind: "word", chosen: text, expected: card.hanzi });
+    } else fill([], sound);
   };
   const next = () => {
     stopChinese();
     session.next();
     setTyped("");
-    setStep({ at: "typing" });
+    setWritten(null);
+    setPicked([]);
+    // En un teléfono bajo se bajó para elegir: la frase nueva se lee desde arriba.
+    window.scrollTo({ top: 0 });
   };
 
-  // Mientras se elige, el hueco se va llenando; lo que falta, un guion por carácter.
-  const filled = step.at === "picking" ? step.picked : [];
+  // Lo que se eligió de verdad: sin contar lo que se puso solo ni lo escrito en chino.
+  const chose = !written?.han && syllables.some((s) => s.options.length > 1);
+  const title = right ? "¡Bien!" : written?.sound ? "Casi: el pinyin estaba bien" : chose && goodChars && written?.parts.some((p) => p.right) ? "Casi: los caracteres estaban bien" : "No era esa";
 
   return (
     <PracticeFrame>
-      <PracticeHeader title={session.reinforcing ? REINFORCE_TITLE : lesson.title} index={session.index} count={session.count} />
-      <PracticeBody prompt="Teclea la palabra que falta">
-        <div className="relative rounded-xl border border-border bg-card px-4 py-6 text-center">
-          <p lang="zh-Hans" className="font-hanzi text-3xl leading-relaxed">
-            {before}
-            <span className={cn("mx-1 inline-block border-b-2 border-foreground px-2 whitespace-nowrap", checked && ANSWER_TONE.right.border)}>
-              {checked ? card.hanzi : syllables.map((_, i) => <span key={i} className={cn(!filled[i] && "text-muted-foreground/40")}>{filled[i] ?? "＿"}</span>)}
-            </span>
-            {/* Ya corregida, la frase entera: `after` puede llevar tapada la misma palabra. */}
-            {checked ? card.zh.slice(before.length + card.hanzi.length) : after}
-          </p>
-          {checked && <ToneText pinyin={card.zhPinyin} colored={false} className="mt-2 text-sm text-muted-foreground" />}
-          <p className={cn("mt-3", checked && "px-10")}>{card.es}</p>
-          <p className={cn("mt-1 text-sm text-muted-foreground", checked && "px-10")}>
-            {checked && <><ToneText pinyin={card.pinyin} colored className="font-medium" />{" · "}</>}
-            {displayMeaning(card.meaning)}
-          </p>
-          {checked && <ReplayButton text={card.zh} label="Oír la frase" />}
-        </div>
+      <PracticeHeader title={session.reinforcing ? REINFORCE_TITLE : lesson.title} index={session.index} count={session.count} notebook />
+      <main className="tec" style={{ "--n": size } as React.CSSProperties}>
+        <section className="tec-ask" data-long={long || undefined}>
+          <div className="tec-row">
+            <p lang="zh-Hans" className="tec-zh">
+              {before}
+              <span className="tec-gap">
+                {answer.map((c, i) => {
+                  const hit = checked && chose && picked[i] === c && syllables[i].options.length > 1;
+                  return (
+                    <span key={i} className="cua-cell" data-right={checked || undefined} data-now={i === picking || undefined}>
+                      <RiceLines />
+                      <span>{checked ? c : picked[i]}</span>
+                      {hit && <span className="tec-mark" aria-hidden><Check strokeWidth={4} /></span>}
+                    </span>
+                  );
+                })}
+              </span>
+              {/* Ya corregida, la frase entera: `after` puede llevar tapada la misma palabra. */}
+              {checked ? card.zh.slice(before.length + card.hanzi.length) : after}
+            </p>
+            {checked && <NotebookSay text={card.zh} label="Oír la frase" />}
+          </div>
+          <p className="tec-es">{card.es}</p>
+          <div className="tec-under">
+            <p data-off={checked || undefined}>La palabra: {displayMeaning(card.meaning)}</p>
+            <p lang="zh-Latn" data-off={!checked || undefined}>{card.zhPinyin}</p>
+          </div>
+        </section>
 
-        {step.at === "typing" && (
-          <form className="flex flex-col gap-2" onSubmit={(e) => { e.preventDefault(); check(); }}>
-            <label htmlFor="type-word-answer" className="sr-only">Pinyin de la palabra, sin tonos</label>
+        {written ? (
+          <p className="tec-line" lang={written.han ? "zh-Hans" : "zh-Latn"} data-long={written.parts.some((p) => p.text.length > 9) || typed.length > 12 || undefined}>
+            <span className="sr-only" lang="es">Escribiste: </span>
+            {written.parts.map((p, i) => (
+              <span key={i} className="tec-syl" data-state={p.right ? "right" : "wrong"}>
+                <span>{p.text || "·"}</span>
+                <span className="tec-mark" aria-hidden>{p.right ? <Check strokeWidth={4} /> : <X strokeWidth={4} />}</span>
+                {!p.right && <span className="sr-only" lang="es"> (incorrecta) </span>}
+              </span>
+            ))}
+          </p>
+        ) : (
+          <form id="type-word-form" className="tec-line" onSubmit={(e) => { e.preventDefault(); check(); }}>
             <input
               id="type-word-answer"
               key={session.index}
+              aria-label="Pinyin de la palabra, sin tonos"
+              aria-describedby="type-word-help"
               value={typed}
               onChange={(e) => setTyped(e.target.value)}
+              maxLength={40}
               autoFocus
               autoCapitalize="none"
               autoCorrect="off"
               autoComplete="off"
               spellCheck={false}
+              enterKeyHint="done"
               placeholder="pinyin sin tonos"
-              className="min-h-14 w-full rounded-xl border-2 border-input bg-card px-4 text-center text-2xl placeholder:text-lg focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none"
             />
-            <p className="text-center text-sm text-muted-foreground">La ü se escribe v. Si tienes teclado chino, escribe la palabra.</p>
-            <Button type="submit" size="lg" disabled={!typed.trim()}>Comprobar</Button>
           </form>
         )}
 
-        {step.at === "picking" && (
-          <div ref={picker} tabIndex={-1} role="group" aria-label={`Elige el carácter ${syllable + 1} de ${syllables.length}: ${syllables[syllable].typed}`} className="flex flex-col items-center gap-3 outline-none">
-            <p className="text-muted-foreground">
-              {syllables.length > 1 ? `Carácter ${syllable + 1} de ${syllables.length}: ` : "Elige el carácter: "}
-              <strong className="font-semibold text-foreground">{syllables[syllable].typed}</strong>
-            </p>
-            <div className="flex flex-wrap justify-center gap-2">
-              {syllables[syllable].options.map((c) => (
-                <Button key={c} variant="outline" lang="zh-Hans" className="size-16 bg-card font-hanzi text-3xl" onClick={() => choose(c)}>{c}</Button>
-              ))}
+        <section className="tec-work">
+          {!written ? (
+            <div>
+              <div className="tec-go">
+                <h1 className="tec-q">¿Qué palabra falta?</h1>
+                <Button type="submit" form="type-word-form" className="h-12 px-5 text-base font-semibold" disabled={!typed.trim()}>Comprobar</Button>
+              </div>
+              <p id="type-word-help" className="tec-help">La ü se escribe v. Si tienes teclado chino, escribe la palabra.</p>
             </div>
-            {step.picked.some((_, i) => syllables[i].options.length > 1) && <Button variant="ghost" onClick={() => setStep({ at: "picking", picked: undoPick(step.picked, syllables) })}>Borrar el último</Button>}
-          </div>
+          ) : !checked ? (
+            <div ref={picker} tabIndex={-1} role="group" aria-labelledby="type-word-step" className="tec-pick">
+              <h1 id="type-word-step" className="tec-q">
+                {!written.sound && `Era «${syllables.map((s) => s.typed).join("")}». `}
+                {size > 1 ? `Carácter ${picking + 1} de ${size}: ` : "Elige el carácter: "}
+                <span lang="zh-Latn">{syllables[picking].typed}</span>
+              </h1>
+              <div className="tec-chars">
+                {syllables[picking].options.map((c) => <button key={c} type="button" lang="zh-Hans" onClick={() => fill([...picked, c], written.sound)}>{c}</button>)}
+              </div>
+            </div>
+          ) : (
+            <div className="tec-why">
+              {!written.sound && <PinyinMiss written={written} card={card} />}
+              {answer.map((c, i) => picked[i] !== c && <CharMiss key={i} picked={picked[i]} answer={c} pinyin={marked(card.pinyin, size)?.[i]} note={notes?.[picked[i]]} />)}
+              {right && <p><MixedText text={card.hanzi} /> <strong lang="zh-Latn">{card.pinyin}</strong> es «{splitMeaning(card.meaning).main}».</p>}
+            </div>
+          )}
+        </section>
+      </main>
+      <div ref={panel} className="contents">
+        {checked ? (
+          <FeedbackPanel compact result={right ? "right" : "wrong"} title={right ? title : <span className="text-lg leading-tight font-semibold">{title}</span>} actionLabel={nextLabel(session.isLast)} onAction={next} />
+        ) : picked.some((_, i) => syllables[i].options.length > 1) ? (
+          <div className="tec-undo"><Button variant="outline" className="h-13 px-5 text-base" onClick={() => setPicked(undoPick(picked, syllables))}>Borrar el último</Button></div>
+        ) : (
+          <div className="cua-gap" aria-hidden />
         )}
-
-        {step.at === "checked" && (
-          <div className={cn("flex min-h-14 flex-col items-center justify-center rounded-xl border-2 px-4 py-2 text-center", ANSWER_TONE[step.right ? "right" : "wrong"].surface)}>
-            <span className="text-sm text-muted-foreground">Escribiste</span>
-            <span lang="zh-Hans" className="max-w-full font-hanzi text-2xl wrap-break-word">{step.gave}</span>
-          </div>
-        )}
-      </PracticeBody>
-      {step.at === "checked" && (
-        <FeedbackPanel result={step.right ? "right" : "wrong"} title={step.right ? "¡Bien!" : step.almost ? "Casi: los caracteres" : "No era esa"} actionLabel={nextLabel(session.isLast)} onAction={next} />
-      )}
+      </div>
     </PracticeFrame>
+  );
+}
+
+/** El pinyin con tonos, una sílaba por carácter; null si no cuadran (点儿 «diǎnr» son dos caracteres). */
+function marked(pinyin: string, size: number): string[] | null {
+  const parts = splitPinyin(pinyin.split("/")[0]);
+  return parts.length === size ? parts : null;
+}
+
+/** Qué se escribió y cómo era: la sílaba, si falló una sola; si no, la palabra entera. */
+function PinyinMiss({ written, card }: { written: Written; card: TypeQuestion["card"] }) {
+  const wrong = written.parts.flatMap((p, i) => (p.right ? [] : [i]));
+  const one = wrong.length === 1 && written.parts.length > 1 ? marked(card.pinyin, written.parts.length)?.[wrong[0]] : undefined;
+  const text = one ? written.parts[wrong[0]].text : written.parts.map((p) => p.text).join("");
+  if (!text) return <p>Faltó una sílaba: es <strong lang="zh-Latn">{card.pinyin}</strong>.</p>;
+  return <p>Escribiste «<MixedText text={text} />»; es {written.han && <><MixedText text={card.hanzi} /> </>}<strong lang="zh-Latn">{one ?? card.pinyin}</strong>.</p>;
+}
+
+/** El carácter elegido por error: cómo se lee y qué es, y el que iba. */
+function CharMiss({ picked, answer, pinyin, note }: { picked: string; answer: string; pinyin?: string; note?: NonNullable<TypeQuestion["notes"]>[string] }) {
+  const is = !note ? "" : `${note.pinyin}${note.meaning ? `, «${note.meaning}»` : note.word ? `, el de ${note.word.hanzi} «${note.word.meaning}»` : ""}`;
+  return (
+    <div className="tec-miss">
+      <span lang="zh-Hans">{picked}</span>
+      <p><MixedText text={`Elegiste ${is || picked}. `} /><span className="whitespace-nowrap"><MixedText text={`Va ${answer}${pinyin ? ` ${pinyin}` : ""}.`} /></span></p>
+    </div>
   );
 }

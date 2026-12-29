@@ -17,7 +17,7 @@ import { orderItemsOf, type OrderItem } from "./order";
 import { ORDER_ADJUSTS, ORDER_NOTES } from "./order-adjusts";
 import { seededRng, shuffled } from "./pairing";
 import { entriesOfLesson } from "./practice-sentences";
-import { getEntries, getSyllables } from "./practice-sentences-data";
+import { getEntries, getSyllables, withCharNotes } from "./practice-sentences-data";
 import { fitSentences } from "./sentence-fit";
 import { getClozeMaterial, getLexicon, getSeenWords, getSoundAlikes, skillStates, type ClozeMaterial } from "./student-practice";
 import { getBookmarkIds, getSentenceBookmarkIds } from "./student-progress";
@@ -342,7 +342,7 @@ export async function loadBlock(stored: StoredClass, index: number): Promise<Loa
       const sentences = buildSentenceQuestions(entries, [...getEntries(), ...entries.flat()], seededRng(seed));
       return sentences.length ? { ...out, sentences } : none();
     }
-    const typing = buildTypeQuestions(entries, getSyllables(), seededRng(seed));
+    const typing = withCharNotes(buildTypeQuestions(entries, getSyllables(), seededRng(seed)));
     return typing.length ? { ...out, typing } : none();
   }
   return out;

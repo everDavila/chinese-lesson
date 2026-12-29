@@ -87,6 +87,8 @@ oscura) y se usa por su nombre.
   sin dar la respuesta. Al acertar, el renglón se une en verde y sale la oración. El panel aparece al cerrar la ronda.
 - **Frases** (D42, 2026-12-29): la que sonó y la elegida, una sobre otra, con lo que cambia en tinta y audio en las dos;
   el panel dice la palabra clave. Al acertar, la frase sola con la palabra que se practica en tinta.
+- **Teclear** (D43, 2026-12-29): hueco en casillas, pinyin en su renglón y caracteres en una barra, como en un teclado
+  chino; al fallar, la sílaba en rojo y cada carácter elegido con su lectura y su significado.
 - **Panel de abajo:** teñido de verde (acierto) o rojo (fallo), con icono, título («¡Bien!»,
   «No era esa», «No era así») y «Siguiente» en
   `primary`. Nunca avanza solo. Sin mascota: Xiaomo queda para el cierre.

@@ -14,7 +14,7 @@ import type { Lesson } from "./lesson-types";
 import { shuffled, type PairCard } from "./pairing";
 import { buildEntries, type SentenceEntry } from "./practice-sentences";
 import { indexMonosyllables, toneItem, toneTwins, type ToneTwin, type ToneTwins } from "./tone-quiz";
-import { indexSyllables, type SyllableIndex } from "./type-word";
+import { type CatalogWord, charNote, indexSyllables, type SyllableIndex, type TypeQuestion } from "./type-word";
 
 // Las frases de HSK 1–3 de «Escucha la frase» y «Teclea la palabra». Salen de los JSON del repo (los mismos
 // textos que la base, así que tienen audio de Xiaoxiao): el laboratorio es público y el catálogo pide sesión.
@@ -43,6 +43,21 @@ let syllables: SyllableIndex | null = null;
 export function getSyllables(): SyllableIndex {
   const chars = [level1, level2, level3].flatMap((l) => l.words.flatMap((w) => [...w.hanzi]));
   return (syllables ??= indexSyllables(chars, characters as Record<string, { pinyin: string[] }>));
+}
+
+let catalogWords: CatalogWord[] | null = null;
+/** «Teclear»: a cada carácter que se ofrece y no es, cómo se lee y qué significa, para explicarlo si se elige. */
+export function withCharNotes(questions: readonly TypeQuestion[]): TypeQuestion[] {
+  const info = characters as Record<string, { pinyin: string[] } | undefined>;
+  const words = (catalogWords ??= [meanings1, meanings2, meanings3].flatMap(({ meanings }) => meanings.map((m) => ({ hanzi: m.hanzi, pinyin: m.pinyin, meaning: m.meaningEs }))));
+  return questions.map((q) => {
+    const answer = [...q.card.hanzi];
+    const notes = Object.fromEntries(q.syllables.flatMap(({ typed, options }, i) => options.flatMap((c) => {
+      const note = c === answer[i] ? null : charNote(c, typed, q.card.hanzi, words, info[c]?.pinyin ?? []);
+      return note ? [[c, note] as const] : [];
+    })));
+    return { ...q, notes };
+  });
 }
 
 /** «Parejas»: palabras de los niveles de la lección, por si a una ronda le falta de dónde sacar el significado que sobra. */

@@ -5,7 +5,7 @@ import { buildQuestions as buildListen, buildQuestionsFor as listenFor, distinct
 import { seededRng } from "../../src/lib/pairing.ts";
 import { comparePhrase, keyWord } from "../../src/lib/sentence-compare.ts";
 import { buildEntries, entriesOfLesson, type SentenceEntry, type SourceLevel } from "../../src/lib/practice-sentences.ts";
-import { buildQuestions as buildType, buildQuestionsFor as typeFor, fillForced, indexSyllables, judgeTyped, MAX_OPTIONS, syllablesOf, typedForm, undoPick } from "../../src/lib/type-word.ts";
+import { buildQuestions as buildType, buildQuestionsFor as typeFor, charNote, fillForced, indexSyllables, judgeTyped, MAX_OPTIONS, splitTyped, syllablesOf, typedForm, undoPick } from "../../src/lib/type-word.ts";
 
 const json = (path: string) => JSON.parse(readFileSync(new URL(`../../${path}`, import.meta.url), "utf8"));
 const sources: SourceLevel[] = [1, 2, 3].map((level) => ({
@@ -177,4 +177,25 @@ test("«Frases»: la palabra clave dice solo una acepción que se lee en la trad
   assert.equal(key("什么", "A la hora que quieras venir, ven.", "Ven a ver."), null);
   assert.equal(key("超市", "¿Hay un supermercado?", "El supermercado cerró."), null);
   assert.equal(key("超市", "¿Hay un supermercado?", "¿Hay un hospital?", ["超市"]), null);
+});
+
+test("«Teclear»: señala solo la sílaba que falló", () => {
+  const split = (typed: string, ...want: string[]) => splitTyped(typed, want.map((t) => ({ typed: t }))).map((p) => `${p.text}${p.right ? "+" : "-"}`);
+  assert.deepEqual(split("jiutian", "jiu", "dian"), ["jiu+", "tian-"]);
+  assert.deepEqual(split("Jiǔ diàn", "jiu", "dian"), ["jiu+", "dian+"]);
+  assert.deepEqual(split("jiaosi", "jiao", "shi"), ["jiao+", "si-"]);
+  assert.deepEqual(split("tushugan", "tu", "shu", "guan"), ["tu+", "shu+", "gan-"]);
+  assert.deepEqual(split("nüer", "nv", "er"), ["nv+", "er+"]);
+  assert.deepEqual(split("jiu", "jiu", "dian"), ["jiu+", "-"]);
+  assert.deepEqual(split("hotel", "jiu", "dian"), ["hotel-"]);
+  assert.deepEqual(split("x".repeat(40), "jiu", "dian"), ["x".repeat(40) + "-"]);
+});
+
+test("«Teclear»: qué es el carácter elegido, con el sonido que toca", () => {
+  const words = [{ hanzi: "就", pinyin: "jiù", meaning: "enseguida; entonces" }, { hanzi: "了", pinyin: "le", meaning: "partícula" }, { hanzi: "酒店", pinyin: "jiǔdiàn", meaning: "hotel" }, { hanzi: "饭店", pinyin: "fàndiàn", meaning: "restaurante" }, { hanzi: "了解", pinyin: "liǎojiě", meaning: "entender" }, { hanzi: "只", pinyin: "zhǐ", meaning: "solo" }, { hanzi: "只", pinyin: "zhī", meaning: "clasificador" }];
+  assert.deepEqual(charNote("就", "jiu", "酒店", words, ["jiù"]), { pinyin: "jiù", meaning: "enseguida" });
+  assert.deepEqual(charNote("店", "dian", "酒店", words, ["diàn"]), { pinyin: "diàn", word: { hanzi: "饭店", meaning: "restaurante" } });
+  assert.deepEqual(charNote("了", "liao", "聊", words, ["le", "liǎo"]), { pinyin: "liǎo", word: { hanzi: "了解", meaning: "entender" } });
+  assert.deepEqual(charNote("典", "dian", "酒店", words, ["diǎn"]), { pinyin: "diǎn" });
+  assert.equal(charNote("典", "dian", "酒店", words, []), null);
 });
