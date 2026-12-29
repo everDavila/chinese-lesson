@@ -4495,3 +4495,8 @@ un poco. `src/components/hanzi/hanzi-cells.tsx` queda sin uso; no se borró.
 `matices-espanol` quitó 知道 de su propio matiz y `tests/visual/a11y.spec.ts` se quedó sin rojo que medir en texto normal.
 Error de esa rama: no corrió las pruebas visuales. Ahora la prueba abre 了解, cuyo matiz sí contiene la palabra, y la busca
 por palabra y no por posición. No cambia la app. Pasan `a11y.spec.ts` (16, los ocho proyectos), `card.spec.ts`, `tsc` y `eslint`.
+
+## 2026-12-29 — Integración de `arreglo-a11y-matiz` a `master`
+
+- Merge `7db22bf`, en la revisión que ordenó Ever. Solo cambia una prueba; choques en los dos documentos.
+- **Probado:** GitHub en verde, `next build`, `tsc`, `eslint`, 592 unitarias y visuales: 29 pasan y 7 saltadas, otra vez sin fallos.
