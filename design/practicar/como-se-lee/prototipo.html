@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="es" data-estado="inicial">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="claude:search" content="Prototipo jugable del ejercicio «¿Cómo se lee?» de Renshi: se ve un hanzi y se elige su pinyin, o al revés. Compara la pantalla de hoy con la propuesta.">
+<title>¿Cómo se lee?: la tarjeta que se completa</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;700&family=Noto+Serif+SC:wght@400;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400..700;1,8..60,400..700&display=swap">
+<style>
+/* Tokens copiados de src/app/globals.css: no los edites aquí. */
+:root {
+  /* «only light»: el Chrome de algunos teléfonos oscurece a la fuerza las páginas
+     claras y mezcla los colores (el fondo sale marrón y el botón elegido pierde
+     contraste). El tema oscuro de verdad lo da la clase .dark, más abajo. */
+  color-scheme: only light;
+  --background: oklch(0.959 0.013 87); /* #F5F1E8 papel */
+  --foreground: oklch(0.254 0.009 75); /* #25221E tinta */
+  --card: oklch(0.991 0.01 87); /* #FFFCF5 superficie */
+  --card-foreground: oklch(0.254 0.009 75);
+  --popover: oklch(0.991 0.01 87);
+  --popover-foreground: oklch(0.254 0.009 75);
+  --primary: oklch(0.496 0.151 29); /* #A7352B rojo sello: botones principales */
+  --primary-foreground: oklch(0.991 0.01 87);
+  --secondary: oklch(0.93 0.015 85);
+  --secondary-foreground: oklch(0.254 0.009 75);
+  --muted: oklch(0.93 0.015 85);
+  --muted-foreground: oklch(0.45 0.02 60);
+  --accent: oklch(0.91 0.025 82); /* dorado secundario #99743D, versión tenue de fondo */
+  --accent-foreground: oklch(0.254 0.009 75);
+  --destructive: oklch(0.55 0.2 27);
+  --border: oklch(0.87 0.02 82);
+  /* Borde de campos y casillas: 3:1 contra fondo y tarjeta (WCAG 1.4.11). */
+  --input: oklch(0.6 0.02 80);
+  --ring: oklch(0.584 0.086 76); /* #99743D dorado secundario */
+  --chart-1: oklch(0.65 0.15 25);
+  --chart-2: oklch(0.75 0.14 70);
+  --chart-3: oklch(0.65 0.12 160);
+  --chart-4: oklch(0.6 0.1 250);
+  --chart-5: oklch(0.5 0.02 60);
+  --radius: 0.75rem;
+  /* Rojo sello: la acción de dar clase y el acento de identidad (igual en ambos
+     temas). Dorado: estructura (etiquetas, iconos de sección). En claro el
+     dorado va un poco más oscuro que #99743D para llegar a 4.5:1 en texto chico. */
+  --seal: oklch(0.496 0.151 29);
+  --gold: oklch(0.5 0.088 76);
+  /* «Pigmentos de tinta» de las cinco dimensiones de Practicar: ocre, índigo,
+     ciruela, sello y jade, con la misma saturación apagada. */
+  --dim-voc: #A9792F;
+  --dim-aud: #3F6A94;
+  --dim-fon: #7A4F8F;
+  --dim-esc: #A7352B;
+  --dim-ctx: #3F7A5E;
+  /* Tonos con los pigmentos de tinta (1 sello, 2 jade, 3 índigo, 4 ciruela): la misma convención rojo,
+     verde, azul y violeta, más apagada. Por ahora solo los usa «¿Cómo se lee?»; ToneText sigue con Tailwind. */
+  --tone-1: var(--dim-esc);
+  --tone-2: var(--dim-ctx);
+  --tone-3: var(--dim-aud);
+  --tone-4: var(--dim-fon);
+  /* Gramática («Estructura de la frase»): el color dice qué hace cada palabra. Azul, personas y cosas; jade,
+     acción y cómo es; dorado, lo que matiza; ciruela, lo que arma la frase (medidas, partículas, 在, 里).
+     Son los mismos pigmentos, así que cambian solos en oscuro. Nunca junto a los colores de los tonos. */
+  --grammar-thing: var(--dim-aud);
+  --grammar-action: var(--dim-ctx);
+  --grammar-nuance: var(--gold);
+  --grammar-link: var(--dim-fon);
+  --sidebar: oklch(0.94 0.014 86);
+  --sidebar-foreground: oklch(0.254 0.009 75);
+  --sidebar-primary: oklch(0.496 0.151 29);
+  --sidebar-primary-foreground: oklch(0.991 0.01 87);
+  --sidebar-accent: oklch(0.91 0.025 82);
+  --sidebar-accent-foreground: oklch(0.254 0.009 75);
+  --sidebar-border: oklch(0.87 0.02 82);
+  --sidebar-ring: oklch(0.584 0.086 76);
+
+  /* Semánticos del chino */
+  --keyword: oklch(0.6 0.13 25); /* rojo suave: solo la palabra clave */
+  /* La misma palabra clave dentro de texto chico (matiz, nota): con el rojo
+     suave daba 3.3:1 y el texto normal necesita 4.5:1 (prueba a11y.spec). */
+  --keyword-text: oklch(0.5 0.15 25);
+  --radical: oklch(0.58 0.09 155); /* verde: radical / parte semántica */
+  --phonetic: oklch(0.6 0.08 250); /* azul pizarra: componente fonético */
+  /* Anverso monocromático: todo el carácter en el tono de la tinta (h 60) y
+     los componentes solo cambian de saturación y luminosidad, nunca de tono.
+     Radical: tinta sepia más saturada; fonético: paso intermedio. */
+  --hanzi-ink: oklch(0.2 0.01 60); /* tinta de los hanzi, separada del texto */
+  --radical-subtle: oklch(0.42 0.09 55);
+  --phonetic-subtle: oklch(0.31 0.045 58);
+  --stroke-ghost: oklch(0.8 0.015 70); /* trazos pendientes de la animación */
+  --grid-line: oklch(0.78 0.03 40); /* retícula 米字格 */
+
+  /* Valoración y semáforo (mismo mapeo en ambos) */
+  --rating-1: oklch(0.62 0.16 20); /* No la sé · 🔴 */
+  --rating-2: oklch(0.75 0.14 65); /* Me costó · 🟡 */
+  --rating-3: oklch(0.68 0.13 135); /* Bien · 🟢 (más amarillo que el radical) */
+  --rating-4: oklch(0.62 0.1 240); /* Fácil */
+  --no-data: oklch(0.75 0.005 60); /* ⚪ pocos datos */
+}
+.dark {
+  color-scheme: dark;
+  /* Paleta "dorada" (rama estetica/dark-dorado): negro carbón frío (no marrón),
+     texto crema, botones y bordes dorados. */
+  --background: oklch(0.188 0.007 229); /* #101416 */
+  --foreground: oklch(0.938 0.028 79); /* #F5E9D6 crema */
+  --card: oklch(0.235 0.012 237); /* #191F23 superficie */
+  --card-foreground: oklch(0.938 0.028 79);
+  --popover: oklch(0.255 0.012 237);
+  --popover-foreground: oklch(0.938 0.028 79);
+  --primary: oklch(0.768 0.098 78); /* #D6AC69 dorado principal */
+  --primary-foreground: oklch(0.188 0.007 229);
+  --secondary: oklch(0.25 0.013 235);
+  --secondary-foreground: oklch(0.938 0.028 79);
+  --muted: oklch(0.25 0.013 235);
+  --muted-foreground: oklch(0.72 0.035 80);
+  --accent: oklch(0.27 0.014 235);
+  --accent-foreground: oklch(0.938 0.028 79);
+  --destructive: oklch(0.572 0.157 29); /* #C34B3D rojo sello */
+  --border: oklch(0.768 0.098 78 / 22%);
+  --input: oklch(0.55 0.05 80); /* 3:1 sobre fondo y tarjeta (WCAG 1.4.11) */
+  --ring: oklch(0.768 0.098 78 / 60%);
+  --chart-1: oklch(0.7 0.13 30);
+  --chart-2: oklch(0.8 0.12 75);
+  --chart-3: oklch(0.72 0.08 140);
+  --chart-4: oklch(0.7 0.07 230);
+  --chart-5: oklch(0.6 0.02 65);
+  --sidebar: oklch(0.21 0.01 233);
+  --seal: oklch(0.572 0.157 29); /* #C34B3D */
+  --gold: oklch(0.768 0.098 78); /* #D6AC69 */
+  --dim-voc: #D6AC69;
+  --dim-aud: #8FB0D0;
+  --dim-fon: #B39AD0;
+  --dim-esc: #E0705F;
+  --dim-ctx: #8DBB90;
+  /* Tonos con los pigmentos de tinta (1 sello, 2 jade, 3 índigo, 4 ciruela): la misma convención rojo,
+     verde, azul y violeta, más apagada. Por ahora solo los usa «¿Cómo se lee?»; ToneText sigue con Tailwind. */
+  --tone-1: var(--dim-esc);
+  --tone-2: var(--dim-ctx);
+  --tone-3: var(--dim-aud);
+  --tone-4: var(--dim-fon);
+  --sidebar-foreground: oklch(0.938 0.028 79);
+  --sidebar-primary: oklch(0.768 0.098 78);
+  --sidebar-primary-foreground: oklch(0.188 0.007 229);
+  --sidebar-accent: oklch(0.27 0.014 235);
+  --sidebar-accent-foreground: oklch(0.938 0.028 79);
+  --sidebar-border: oklch(0.768 0.098 78 / 22%);
+  --sidebar-ring: oklch(0.768 0.098 78 / 60%);
+
+  /* Colores de los hanzi: sin cambios respecto a la paleta anterior (Ever:
+     la paleta dorada es solo para el resto de la interfaz). */
+  --keyword: oklch(0.72 0.12 25);
+  --keyword-text: oklch(0.72 0.12 25); /* en oscuro el mismo ya pasa */
+  --radical: oklch(0.72 0.09 155);
+  --phonetic: oklch(0.72 0.07 250);
+  /* Los hanzi conservan su color de antes (Ever): solo cambia lo de alrededor. */
+  /* Idea de Ever: en vez de aclarar el radical, la tinta baja hacia él. El
+     radical conserva su dorado y el carácter se lee como una sola pieza. */
+  --hanzi-ink: oklch(0.84 0.035 80);
+  --radical-subtle: oklch(0.8 0.1 70);
+  --phonetic-subtle: oklch(0.82 0.06 76);
+  --stroke-ghost: oklch(0.33 0.012 240);
+  --grid-line: oklch(0.78 0.11 75 / 25%);
+
+  --rating-1: oklch(0.68 0.14 25);
+  --rating-2: oklch(0.8 0.12 70);
+  --rating-3: oklch(0.76 0.12 135);
+  --rating-4: oklch(0.7 0.08 235);
+  --no-data: oklch(0.5 0.01 240);
+}
+:root {
+  --sans: Inter, "Noto Sans SC", system-ui, sans-serif;
+  --display: "Source Serif 4", "Noto Serif SC", Georgia, serif;
+  --hanzi: "Noto Serif SC", serif;
+}
+*, *::before, *::after { box-sizing: border-box; }
+body { margin: 0; min-height: 100dvh; background: var(--background); color: var(--foreground); font-family: var(--sans); }
+:focus-visible { outline: 3px solid var(--ring); outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
+}
+/* ---------- Marco simulado de la app (no es parte de la propuesta) ---------- */
+body { height: 100dvh; overflow: hidden; }
+button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; text-align: inherit; }
+svg { display: block; }
+#app { height: 100%; display: flex; flex-direction: column; }
+.appbar { height: 56px; flex: none; display: flex; align-items: center; justify-content: space-between; padding: 0 16px; border-bottom: 1px solid var(--border); background: var(--sidebar); }
+.appbar b { font: 600 20px var(--hanzi); } .appbar span { font-size: 14px; }
+.side { display: none; }
+.main { flex: 1; min-height: 0; min-width: 0; display: flex; flex-direction: column; }
+.top { flex: none; height: 60px; display: flex; align-items: center; gap: 10px; padding: 0 16px; font-size: 14px; }
+.top .exit { min-height: 48px; min-width: 48px; font-weight: 500; }
+.top .bar { flex: 1; height: 6px; border-radius: 9px; background: var(--border); overflow: hidden; }
+.top .bar i { display: block; width: 10%; height: 100%; background: var(--dim-aud); }
+.top .n { color: var(--muted-foreground); font-variant-numeric: tabular-nums; }
+.top .py { min-height: 48px; padding: 0 12px; border: 1px solid var(--border); border-radius: var(--radius); font-weight: 500; }
+.top .py[aria-pressed=true] { background: var(--secondary); }
+
+
+:root { --font-source-serif: "Source Serif 4"; --font-noto-serif-sc: "Noto Serif SC"; }
+.top .bar i { background: var(--dim-ctx); }
+/* ---------- La hoja de cuaderno: copia de practice/notebook.css ---------- */
+/* La hoja de cuaderno de «Elegir» (prototipo aprobado: design/practicar/elegir/prototipo.html).
+   Las respuestas tienen alto fijo (--cua-row) y el sitio del panel está reservado: al corregir no se
+   mueve ninguna. Los tamaños salen del ancho y el alto de cada casilla (cq), no del de la pantalla. */
+.cua {
+  --cua-row: clamp(104px, 17dvh, 140px);
+  --cua-rule: color-mix(in oklab, var(--input) 45%, var(--card));
+  flex: 1 0 auto;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  min-width: 0;
+}
+.cua-ask { position: relative; flex: 1 0 auto; min-width: 0; min-height: 190px; display: flex; flex-direction: column; }
+/* La capa que mide (cqw, cqh): absoluta, porque un alto repartido por flex se resuelve como 0 en Chromium. */
+.cua-fill { position: absolute; inset: 0; display: flex; flex-direction: column; container-type: size; }
+.cua-stage { flex: 1; min-height: 0; display: flex; align-items: center; justify-content: center; overflow: hidden; }
+.cua-q { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; padding: 8px 20px 12px; }
+.cua-q h1 { font: 500 20px/1.2 var(--font-source-serif), serif; }
+
+/* Renglón de casillas: la palabra en el centro y las vecinas, vacías, siguen fuera de la hoja. */
+.cua-row { display: flex; }
+.cua-cell { position: relative; flex: none; width: var(--cell); height: var(--cell); margin-left: -1px; border: 1px solid var(--grid-line); display: grid; place-items: center; font: 400 calc(var(--cell) * .78)/1 var(--font-noto-serif-sc), serif; color: var(--hanzi-ink); }
+.cua-cell > span { position: relative; }
+.cua-cell-empty { opacity: .4; }
+.cua-stage .cua-row { --cell: min(270px, calc((100cqw - 48px) / var(--n)), calc(100cqh - 52px)); }
+
+/* El significado como pregunta: grande, pero siempre cabe. */
+.cua-mean { flex: 1; min-height: 0; display: flex; flex-direction: column; justify-content: center; padding: 8px 20px; }
+.cua-mean p:first-child { font: 600 min(61px, calc(590px / var(--w)), calc(var(--cap) * 1px))/1.05 var(--font-source-serif), serif; letter-spacing: -.01em; text-wrap: balance; }
+.cua-mean p + p { margin-top: 8px; font: 400 18px/1.35 var(--font-source-serif), serif; color: var(--muted-foreground); text-wrap: balance; }
+
+/* 田: cuatro casillas y una sola cruz. La línea es suave; que se toca lo dice el círculo. */
+.cua-opts { flex: none; height: calc(var(--cua-row) * var(--rows)); display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: minmax(0, 1fr); background: var(--card); border-block: 1px solid var(--cua-rule); }
+.cua-opts > li { display: flex; min-width: 0; container-type: inline-size; }
+.cua-opts > li:nth-child(even) { border-left: 1px solid var(--cua-rule); }
+.cua-opts > li:nth-child(n+3) { border-top: 1px solid var(--cua-rule); }
+.cua-opts > li:last-child:nth-child(odd) { grid-column: span 2; }
+.cua-opt { position: relative; width: 100%; min-width: 0; padding: 10px 36px 10px 20px; display: flex; flex-direction: column; justify-content: center; overflow: hidden; text-align: left; transition: background .15s; }
+.cua-opt:focus-visible { outline: 3px solid var(--ring); outline-offset: -4px; }
+.cua-main { font: 600 22px/1.15 var(--font-source-serif), serif; text-wrap: balance; overflow-wrap: break-word; }
+.cua-main[data-size="mid"] { font-size: 19px; }
+.cua-main[data-size="long"] { font-size: 16px; line-height: 1.2; }
+.cua-main[data-size="xlong"] { font-size: 14px; line-height: 1.2; }
+.cua-rest { margin-top: 4px; font-size: 14px; line-height: 1.35; color: var(--muted-foreground); display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
+.cua-main[data-size="long"] + .cua-rest { -webkit-line-clamp: 1; }
+.cua-zh { white-space: nowrap; } /* una palabra china no se parte entre renglones */
+.cua-opt-zh { align-items: center; padding-inline: 20px; text-align: center; }
+/* Las cuatro al mismo tamaño (--max, la más larga) y menores que la pregunta, que es la que manda. */
+.cua-hanzi { font: 400 min(34px, calc(68cqi / var(--max)))/1.2 var(--font-noto-serif-sc), serif; color: var(--hanzi-ink); white-space: nowrap; }
+.cua-note { margin-top: 4px; font: 400 15px/1.25 var(--font-source-serif), serif; }
+
+/* El círculo: vacío invita a marcar; al responder, ahí mismo cae ✓ o ✗. */
+.cua-mark { position: absolute; top: 12px; right: 12px; width: 22px; height: 22px; border: 1.5px solid var(--input); border-radius: 50%; display: grid; place-items: center; color: black; transition: box-shadow .12s, border-color .12s; }
+.cua-mark svg { width: 15px; height: 15px; }
+@media (hover: hover) {
+  .cua-opt:enabled:hover { background: color-mix(in oklab, var(--accent) 45%, var(--card)); }
+  .cua-opt:enabled:hover .cua-mark { border-color: var(--foreground); }
+}
+.cua-opt:enabled:active { background: var(--accent); }
+.cua-opt:enabled:active .cua-mark { border-color: var(--foreground); box-shadow: inset 0 0 0 4px var(--accent), inset 0 0 0 12px var(--foreground); }
+.cua-opt[data-state="right"] { background: color-mix(in oklab, var(--rating-3) 18%, var(--card)); }
+.cua-opt[data-state="right"] .cua-mark { background: var(--rating-3); border-color: var(--rating-3); }
+.cua-opt[data-state="wrong"] { background: color-mix(in oklab, var(--rating-1) 15%, var(--card)); }
+.dark .cua-opt[data-state="wrong"] { background: color-mix(in oklab, var(--rating-1) 10%, var(--card)); }
+.cua-opt[data-state="wrong"] .cua-mark { background: var(--rating-1); border-color: var(--rating-1); }
+.cua-opt[data-state="dim"] .cua-mark { visibility: hidden; }
+.cua-opt[data-state="dim"] :is(.cua-main, .cua-hanzi) { color: var(--muted-foreground); font-weight: 400; }
+/* La palabra dueña ocupa el sitio de las otras acepciones: la casilla no crece. */
+.cua-opt[data-state="wrong"] .cua-main { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
+.cua-owner { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 6px; margin: 4px -26px 0 0; font-size: 15px; line-height: 1.2; }
+.cua-owner > * { white-space: nowrap; }
+.cua-owner b { font: 400 min(34px, calc(70px / var(--n)))/1 var(--font-noto-serif-sc), serif; color: var(--hanzi-ink); }
+
+/* Respondida: dos renglones, palabra y oración, con el botón de audio en la misma columna. */
+.cua-done .cua-ask { container-type: inline-size; justify-content: center; gap: 12px; padding: 8px 16px 8px 20px; }
+.cua-line { display: grid; grid-template-columns: minmax(0, 1fr) 48px; align-items: center; gap: 12px; }
+.cua-word { display: flex; align-items: center; gap: 14px; min-width: 0; }
+.cua-word .cua-row { --cell: min(80px, calc(148px / var(--n))); margin-left: 1px; }
+@media (min-height: 760px) { .cua-word .cua-row { --cell: min(120px, calc(148px / var(--n))); } }
+.cua-pin { font: 500 26px/1.1 var(--font-source-serif), serif; }
+.cua-pin[data-long] { font-size: 20px; }
+.cua-was { font: 600 34px/1.1 var(--font-source-serif), serif; text-wrap: balance; }
+.cua-was[data-long] { font-size: 24px; }
+.cua-say { width: 48px; height: 48px; border: 1px solid var(--border); border-radius: 50%; display: grid; place-items: center; background: var(--card); color: var(--foreground); }
+.cua-say:hover { background: var(--muted); }
+.cua-say:focus-visible { outline: 3px solid var(--ring); outline-offset: 2px; }
+.cua :is(.cua-owner, .cua-note, .cua-line + *) { animation: cua-in .24s ease-out both; }
+@keyframes cua-in { from { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .cua * { animation: none !important; transition: none !important; } }
+/* El hueco del panel, mientras no hay panel. */
+.cua-gap { flex: none; height: 81px; }
+
+@media (max-width: 340px) { .cua-main[data-size="mid"] { font-size: 16px; } }
+/* Tableta: una columna de 600 px. */
+@media (min-width: 640px) and (max-width: 1023px) {
+  .cua { width: min(600px, 100%); margin-inline: auto; border-inline: 1px solid var(--cua-rule); }
+}
+/* Escritorio: pregunta y respuestas lado a lado, hasta 900 px. */
+@media (min-width: 1024px) {
+  .cua { flex: none; flex-direction: row; width: min(900px, calc(100% - 96px)); height: clamp(380px, calc(100dvh - 268px), 600px); margin: auto; border: 1px solid var(--cua-rule); overflow: hidden; }
+  .cua-ask { flex: 1 1 50%; min-height: 0; }
+  .cua-stage .cua-row { --cell: min(73cqw, calc((100cqw - 48px) / var(--n)), calc(100cqh - 90px)); }
+  .cua-q { padding: 0 32px 28px; }
+  .cua-q h1 { font-size: 26px; }
+  .cua-mean { padding: 32px; }
+  .cua-mean p:first-child { font-size: min(16.9cqw, calc(169cqw / var(--w)), calc(var(--cap) * .222cqw)); }
+  .cua-mean p + p { font-size: 20px; }
+  .cua-opts { flex: 1 1 50%; height: auto; border: 0; border-left: 1px solid var(--cua-rule); }
+  .cua-opt { padding: 24px 11cqi; }
+  .cua-main { font-size: min(30px, 14cqi); }
+  .cua-main[data-size="mid"] { font-size: min(25px, 12cqi); }
+  .cua-main[data-size="long"] { font-size: min(20px, 10cqi); }
+  .cua-main[data-size="xlong"] { font-size: min(18px, 9cqi); }
+  .cua-rest { margin-top: 8px; font-size: min(16px, 8.4cqi); -webkit-line-clamp: 3; }
+  .cua-hanzi { font-size: min(44px, calc(68cqi / var(--max))); }
+  .cua-note { margin-top: 8px; font-size: min(17px, 8.4cqi); }
+  .cua-mark { top: 14px; right: 14px; width: 26px; height: 26px; }
+  .cua-owner { flex-wrap: wrap; margin: 14px 0 0; font-size: 20px; }
+  .cua-owner b { font-size: min(64px, calc(58cqi / var(--n))); }
+  .cua-done .cua-ask { gap: 40px; padding: 32px; }
+  .cua-word { flex-wrap: wrap; gap: 10px 18px; }
+  .cua-word .cua-row { --cell: min(38cqw, calc(190px / var(--n))); }
+  .cua-pin { font-size: 48px; }
+  .cua-pin[data-long] { font-size: 24px; white-space: nowrap; }
+  .cua-was { font-size: 48px; }
+  .cua-was[data-long] { font-size: 34px; }
+}
+
+/* ---------- ¿Cómo se lee?: lo nuevo ----------
+   La tarjeta 回纹 se queda: es el carácter de este ejercicio (D07). Tiene dos sitios, el pinyin arriba y el hanzi
+   debajo; uno viene vacío y se llena al responder. Las respuestas son la cuadrícula de «Elegir». */
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.top .bar i { background: var(--dim-fon); }
+p { margin: 0; } ul { list-style: none; margin: 0; padding: 0; } h1 { margin: 0; }
+body { display: flex; flex-direction: column; } #app { flex: 1; min-height: 0; height: auto; }
+.wrap { flex: 1; min-height: 0; overflow-y: auto; display: flex; flex-direction: column; margin-bottom: 80px; }
+.t1 { color: var(--tone-1); } .t2 { color: var(--tone-2); } .t3 { color: var(--tone-3); } .t4 { color: var(--tone-4); }
+.lee .cua-ask { padding: 4px 16px 0; min-height: 0; }
+.lee-card { position: relative; flex: 1 0 auto; display: grid; padding: 18px 22px; background: var(--card); }
+.lee-card > .edge { position: absolute; inset: 7px; border: 1.5px solid color-mix(in oklab, var(--seal) 80%, transparent); pointer-events: none; }
+.lee-card > svg { position: absolute; width: 34px; height: 34px; color: var(--seal); pointer-events: none; }
+.lee-card > svg:nth-of-type(1) { top: 0; left: 0; } .lee-card > svg:nth-of-type(2) { top: 0; right: 0; transform: scaleX(-1); }
+.lee-card > svg:nth-of-type(3) { bottom: 0; left: 0; transform: scaleY(-1); } .lee-card > svg:nth-of-type(4) { bottom: 0; right: 0; transform: scale(-1); }
+/* Las dos caras ocupan la misma casilla: la tarjeta mide desde el principio lo que medirá al corregir. */
+.face { grid-area: 1 / 1; min-width: 0; display: flex; flex-direction: column; justify-content: center; } .face[inert] { visibility: hidden; }
+.before { align-items: center; gap: 12px; }
+.before .cua-row { --cell: min(var(--han), calc((100vw - 92px) / var(--n))); }
+.lee-py { font: 500 min(var(--pin), calc((100vw - 92px) / var(--len) * 1.7))/1.1 var(--display); color: var(--hanzi-ink); white-space: nowrap; }
+.lee-gap { width: calc(var(--n) * 58px); max-width: 100%; height: 40px; border: 1px dashed var(--input); }
+.hole .cua-cell { border-style: dashed; border-color: var(--input); }
+.after .cua-line { gap: 8px; }
+.lee-word { display: flex; align-items: center; gap: 14px; min-width: 0; }
+.lee-word .cua-row { --cell: min(var(--small), calc(136px / var(--n))); margin-left: 1px; }
+.lee-word.many { gap: 10px; } .lee-word.many .cua-row { --cell: calc(102px / var(--n)); }
+.lee-word p { min-width: 0; } .lee-word .pin { display: block; font: 500 26px/1.15 var(--display); color: var(--hanzi-ink); white-space: nowrap; } .lee-word .pin.long { font-size: 19px; }
+.lee-word .es { display: block; font: 400 15px/1.25 var(--display); color: var(--muted-foreground); }
+.lee-ex { margin-top: 8px; padding-top: 8px; border-top: 1px solid var(--rule); }
+.lee { --rule: color-mix(in oklab, var(--input) 45%, var(--card)); --han: 84px; --pin: 54px; --small: 56px; --cua-row: clamp(92px, 16dvh, 140px); }
+.lee-ex .zh { font: 400 20px/1.3 var(--hanzi); color: var(--hanzi-ink); } .lee-ex .py, .lee-ex .tr { font: 400 14px/1.35 var(--display); color: var(--muted-foreground); }
+mark { background: none; color: var(--foreground); font-weight: 600; }
+.lee .cua-q { padding: 10px 20px; }
+.lee .cua-opts > li { container-type: inline-size; }
+.lee .cua-opt { align-items: center; text-align: center; padding-inline: 14px; }
+.lee-o { font: 500 min(27px, calc(122cqi / var(--maxp)))/1.2 var(--display); color: var(--hanzi-ink); white-space: nowrap; }
+.lee .cua-note { margin-top: 2px; font-size: 14px; color: var(--foreground); display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; } .lee .cua-note [lang=zh-Hans] { font: 400 20px/1 var(--hanzi); }
+.lee .cua-opt[data-state=dim] .lee-o { color: var(--muted-foreground); font-weight: 400; }
+.foot { position: fixed; inset: auto 0 0 0; height: 80px; display: flex; align-items: center; gap: 8px; padding: 0 16px 0 20px; border-top: 1px solid var(--border); background: var(--background); }
+.foot.ok { background: color-mix(in oklab, var(--rating-3) 18%, var(--background)); border-color: var(--rating-3); } .foot.ko { background: color-mix(in oklab, var(--rating-1) 15%, var(--background)); border-color: var(--rating-1); }
+.foot p { flex: 1; min-width: 0; font: 600 20px/1.1 var(--display); } .foot.ko p { font: 500 16px/1.25 var(--display); }
+.foot .ic { flex: none; width: 48px; height: 48px; display: grid; place-items: center; color: var(--muted-foreground); }
+.go { flex: none; min-height: 52px; padding: 0 22px; border-radius: var(--radius); background: var(--primary); color: var(--primary-foreground); font-weight: 600; text-align: center; }
+.lab { flex: none; display: flex; align-items: center; justify-content: center; gap: 12px; min-height: 56px; padding: 0 16px; background: var(--foreground); color: var(--background); font-size: 14px; }
+.lab div { display: flex; } .lab button { min-height: 48px; padding: 0 14px; border-bottom: 3px solid transparent; opacity: .72; } .lab button[aria-pressed=true] { border-color: currentColor; opacity: 1; font-weight: 700; }
+/* Hoy, para comparar. */
+.hoy { flex: 1 0 auto; width: 100%; max-width: 448px; margin: 0 auto; padding: 8px 20px 24px; --m: var(--seal); } .hoy.p { --m: var(--dim-ctx); }
+.hoy .k { font-size: 11px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--m); } .hoy h1 { font: 600 30px/1.2 var(--display); margin-bottom: 16px; }
+.hoy .lee-card { min-height: 240px; border: 1px solid var(--border); border-radius: 16px; background: linear-gradient(160deg, var(--card), var(--card), var(--accent)); box-shadow: 0 12px 28px rgb(37 34 30/.1); place-content: center; text-align: center; } .hoy.done .lee-card { min-height: 176px; }
+.hoy .big { font: 600 96px/1 var(--hanzi); } .hoy .big.py { font: 500 72px/1 var(--display); } .hoy .big.l { font-size: 52px; } .hoy.done .big { font-size: 52px; }
+.hoy .ask { margin: 20px 0 10px; font-size: 15px; color: var(--muted-foreground); } .hoy ul { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.hoy li button { width: 100%; height: 80px; border: 1px solid var(--border); border-radius: 12px; background: var(--card); text-align: center; font: 600 24px var(--sans); } .hoy li button.z { font: 600 34px var(--hanzi); } .hoy.done li button { height: 68px; opacity: .4; } .hoy li small { display: block; font: 12px var(--sans); color: var(--muted-foreground); }
+.hoy.done li button.ok { opacity: 1; border: 2px solid var(--rating-3); background: color-mix(in oklab, var(--rating-3) 15%, var(--card)); } .hoy.done li button.ko { opacity: 1; border: 2px solid var(--destructive); }
+.hoy .lee-ex { border: 0; }
+@media (max-width: 1023px) { .appbar { display: none; } }
+@media (max-width: 1023px) and (min-height: 760px) { .lee { --han: 150px; --pin: 76px; --small: 84px; } .lee-card { padding: 24px 26px; } .before { gap: 18px; } .lee-word .pin { font-size: 32px; } .lee-word .pin.long { font-size: 21px; } .lee-word .es { font-size: 17px; } .lee-ex { margin-top: 16px; padding-top: 16px; } .lee-ex .zh { font-size: 24px; } .lee-ex .py, .lee-ex .tr { font-size: 16px; } .lee .cua-q { padding-block: 16px; } .lee .cua-note { font-size: 15px; } }
+@media (max-width: 380px) { .lee .cua-mark { top: 7px; right: 7px; width: 20px; height: 20px; } .lee .cua-opt { padding: 12px 6px 4px; } .lee .cua-note { font-size: 13.5px; } .lee .cua-hanzi { font-size: min(34px, calc(62cqi / var(--max))); } .lee-o { font-size: min(26px, calc(114cqi / var(--maxp))); } }
+@media (max-width: 340px) { .lee-card { padding-inline: 16px; } .lee-word { gap: 8px; } .lee-word .cua-row { --cell: min(48px, calc(92px / var(--n))); } .lee-word.many .cua-row { --cell: calc(84px / var(--n)); } .lee-word .pin { font-size: 22px; } .lee-word .pin.long { font-size: 16px; } .lee-word .es { font-size: 14px; } .lee-ex .py, .lee-ex .tr { font-size: 13px; } .lee-ex .zh { font-size: 19px; } .lee .cua-q { padding-block: 6px; } .lee-o { font-size: min(24px, calc(104cqi / var(--maxp))); } }
+@media (min-width: 640px) and (max-width: 1023px) { .top, .foot { padding-inline: calc((100% - 600px) / 2); } .lee { --han: min(170px, 460px / var(--n, 1)); } .before .cua-row { --cell: min(var(--han), calc(480px / var(--n))); } .lee-py { font-size: min(var(--pin), calc(480px / var(--len) * 1.7)); } }
+@media (min-width: 1024px) {
+  #app { flex-direction: row; } .appbar { display: none; }
+  .side { display: block; width: 256px; flex: none; background: var(--sidebar); border-right: 1px solid var(--border); padding: 24px 28px; } .side b { font: 600 24px var(--hanzi); } .side p { font-size: 14px; margin: 24px 0 0; }
+  .top { height: 76px; padding: 0 max(48px, calc((100% - 900px) / 2)); }
+  .lee { --half: calc(min(900px, 100vw - 352px) / 2); --han: 190px; --pin: 96px; --small: 96px; } .lee .cua-ask { padding: 24px 24px 0; } .lee .cua-q { padding: 20px 4px 22px; }
+  .lee-card { padding: 30px 32px; } .before { gap: 24px; } .before .cua-row { --cell: min(var(--han), calc((var(--half) - 120px) / var(--n))); } .lee-py { font-size: min(var(--pin), calc((var(--half) - 120px) / var(--len) * 1.7)); }
+  .lee-word { flex-wrap: wrap; } .lee-word .cua-row, .lee-word.many .cua-row { --cell: min(var(--small), calc((var(--half) - 190px) / var(--n))); } .lee-word .pin { font-size: 38px; } .lee-word .pin.long { font-size: 28px; } .lee-word .es { font-size: 18px; }
+  .lee-ex { margin-top: 20px; padding-top: 20px; } .lee-ex .zh { font-size: 24px; } .lee-ex .py, .lee-ex .tr { font-size: 16px; }
+  .lee .cua-opt { padding: 20px; } .lee-o { font-size: min(36px, calc(130cqi / var(--maxp))); } .lee .cua-note { font-size: 17px; } .lee .cua-note [lang=zh-Hans] { font-size: 26px; }
+  .foot { left: 256px; padding: 0 max(48px, calc((100vw - 256px - 900px) / 2)); } .foot.ko p { font-size: 20px; } .go { min-width: 200px; }
+}
+</style>
+<script>
+const root = document.documentElement;
+const dark = matchMedia("(prefers-color-scheme: dark)");
+const applyState = () => { root.dataset.estado = location.hash.slice(1) || "inicial"; };
+const applyTheme = () => root.classList.toggle("dark", root.dataset.theme ? root.dataset.theme === "dark" : dark.matches);
+new MutationObserver(applyTheme).observe(root, { attributes: true, attributeFilter: ["data-theme"] });
+addEventListener("hashchange", applyState); dark.addEventListener("change", applyTheme); applyState(); applyTheme();
+</script>
+</head>
+<body>
+<div class="lab" role="group" aria-label="Versión"><span>¿Cómo se lee?</span><div><button data-mode="hoy">Hoy</button><button data-mode="pro">Propuesta</button></div></div>
+<div id="app"></div>
+<script>
+// Palabras, significados y oraciones de contenido/. «old»: opciones que arma hoy src/lib/sounds.ts en una tanda de diez.
+// Opción: [hanzi o "", pinyin, primera acepción, qué decir al fallar]. La primera es la correcta; se barajan con `order`.
+const Q = [
+  { ask: "h", o: [["九","jiǔ","nueve"],["就","jiù","enseguida","Cambia el tono: jiǔ y jiù."],["球","qiú","pelota","Cambia el comienzo: j- y q-; también el tono."],["","qiù","","Cambia el comienzo: j- y q-; también el tono."]], order: [2,1,3,0],
+    old: [["贵","guì","caro"],["","jiù",""],["字","zì","carácter"],["九","jiǔ","nueve"]], ex: ["我有[九]本书。","Wǒ yǒu [jiǔ] běn shū.","Tengo [nueve] libros."] },
+  { ask: "p", o: [["买","mǎi","comprar"],["卖","mài","vender","Cambia el tono: mǎi y mài."],["百","bǎi","cien","Cambia el comienzo: m- y b-."],["海","hǎi","mar","Cambia el comienzo: m- y h-."]], order: [1,3,0,2],
+    old: [["号","hào","fecha"],["没事","méishì","no pasa nada"],["面包","miànbāo","pan"],["买","mǎi","comprar"]], ex: ["我去[买]！","Wǒ qù [mǎi]!","¡Yo voy a [comprarlo]!"] },
+  { ask: "h", o: [["酒店","jiǔdiàn","hotel"],["","jiùdiàn","","Cambia el tono: jiǔ y jiù."],["商店","shāngdiàn","tienda","No era esa"],["","shǎngdiàn","","No era esa"]], order: [1,2,0,3],
+    old: [["面","miàn","lado"],["班","bān","clase"],["","jiǔdiān",""],["酒店","jiǔdiàn","hotel"]], ex: ["让我们回[酒店]吧。","Ràng wǒmen huí [jiǔdiàn] ba.","Volvamos al [hotel]."] },
+  { ask: "p", o: [["教室","jiàoshì","aula"],["考试","kǎoshì","examen","No era esa"],["超市","chāoshì","supermercado","No era esa"],["饺子","jiǎozi","empanadita china","No era esa"]], order: [3,0,1,2],
+    old: [["希望","xīwàng","esperar"],["教室","jiàoshì","aula"],["这么","zhème","tan"],["那么","nàme","tan"]], ex: ["老师在[教室]里上课。","Lǎoshī zài [jiàoshì] lǐ shàngkè.","El profesor da clase en el [aula]."] },
+  { ask: "h", o: [["大熊猫","dàxióngmāo","oso panda"],["","dàxióngmǎo","","Cambia el tono: māo y mǎo."],["大学生","dàxuéshēng","estudiante universitario","No era esa"],["","dàxuéshéng","","No era esa"]], order: [0,3,1,2],
+    old: [["大熊猫","dàxióngmāo","oso panda"],["","dàxiòngmāo",""],["以为","yǐwéi","creer"],["久","jiǔ","mucho tiempo"]], ex: ["[大熊猫]很可爱。","[Dàxióngmāo] hěn kě'ài.","El [panda gigante] es muy tierno."] },
+  { ask: "p", o: [["不好意思","bù hǎoyìsi","disculpa"],["没意思","méi yìsi","aburrido","No era esa"],["不客气","bú kèqi","de nada","No era esa"],["对不起","duìbuqǐ","perdón","No era esa"]], order: [2,0,3,1],
+    old: [["希望","xīwàng","esperar"],["不好意思","bù hǎoyìsi","disculpa"],["这么","zhème","tan"],["那么","nàme","tan"]], ex: ["[不好意思]，我要走了。","[Bù hǎoyìsi], wǒ yào zǒu le.","[Lo siento], me tengo que ir."] },
+];
+let mode = "pro", i = 0, pick = null;
+const app = document.getElementById("app");
+const icon = (d, s = 20, w = 2) => `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${d}"/></svg>`;
+const OK = "M20 6 9 17l-5-5", KO = "M18 6 6 18M6 6l12 12", VOZ = "M11 5 6 9H2v6h4l5 4zM15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14", FLAG = "M4 22V4a1 1 0 0 1 .4-.8C8 .5 12 6 20 3v12c-8 3-12-2.500-16 0";
+const T = { "\u0304": 1, "\u0301": 2, "\u030c": 3, "\u0300": 4 };
+const tone = (p) => [...p].map((c) => { const m = [...c.normalize("NFD")].find((x) => T[x]); return m ? `<span class="t${T[m]}">${c}</span>` : c; }).join("");
+const mk = (s) => s.replace("[", "<mark>").replace("]", "</mark>");
+const RICE = '<svg style="position:absolute;inset:0" width="100%" height="100%" viewBox="0 0 100 100" stroke="var(--grid-line)" stroke-dasharray="3 4" aria-hidden="true"><path d="M50 0V100M0 50H100M0 0 100 100M100 0 0 100" stroke-width=".7" opacity=".7"/></svg>';
+const cells = (w, hole) => `<div class="cua-row ${hole ? "hole" : ""}" lang="zh-Hans" style="--n:${w.length}" ${hole ? 'aria-hidden="true"' : ""}>${[...w].map((c) => `<span class="cua-cell">${hole ? "" : RICE}<span>${hole ? "" : c}</span></span>`).join("")}</div>`;
+const FRAME = '<i class="edge" aria-hidden="true"></i>' + '<svg viewBox="0 0 34 34" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M2 22V2H22M2 22H8M22 2V8M14 26V14H26M14 20H20V14"/></svg>'.repeat(4);
+const speak = (t) => { try { const u = new SpeechSynthesisUtterance(t); u.lang = "zh-CN"; u.rate = .85; speechSynthesis.cancel(); speechSynthesis.speak(u); } catch {} };
+const say = (t, label) => `<button class="cua-say" data-say="${t}" aria-label="${label}">${icon(VOZ)}</button>`;
+const plain = (s) => s.replace(/[[\]]/g, "");
+function pro(q) {
+  const [w, py, es] = q.o[0], done = pick !== null, h = q.ask === "h", list = q.order.map((k) => q.o[k]);
+  const before = `<div class="face before" ${done ? "inert" : ""}>${h ? `<span class="lee-gap" style="--n:${w.length}" aria-hidden="true"></span>${cells(w)}` : `<p class="lee-py" lang="zh-Latn" style="--len:${py.length}">${tone(py)}</p>${cells(w, true)}`}</div>`;
+  const after = `<div class="face after" ${done ? "" : "inert"}><div class="cua-line"><div class="lee-word ${w.length > 2 ? "many" : ""}">${cells(w)}<p><span class="pin ${py.length > 8 ? "long" : ""}" lang="zh-Latn">${tone(py)}</span><span class="es">${es}</span></p></div>${say(w, "Oír la palabra")}</div>
+    <div class="cua-line lee-ex"><div><p class="zh" lang="zh-Hans">${mk(q.ex[0])}</p><p class="py" lang="zh-Latn">${mk(q.ex[1])}</p><p class="tr">${mk(q.ex[2])}</p></div>${say(plain(q.ex[0]), "Oír la oración")}</div></div>`;
+  const opts = list.map((o) => {
+    const st = !done ? "idle" : o === q.o[0] ? "right" : o === q.o[pick] ? "wrong" : "dim";
+    const note = st !== "wrong" ? "" : h ? (o[0] ? `<span class="cua-note">es <span lang="zh-Hans">${o[0]}</span>${o[2].length > 14 ? "<br>" : " · "}${o[2]}</span>` : "") : `<span class="cua-note"><span lang="zh-Latn">${o[1]}</span> · ${o[2]}</span>`;
+    return `<li><button class="cua-opt" data-state="${st}" data-k="${q.o.indexOf(o)}" ${done ? "disabled" : ""}><span class="${h ? "lee-o" : "cua-hanzi"}" lang="${h ? "zh-Latn" : "zh-Hans"}">${h ? o[1] : o[0]}</span>${note}<span class="cua-mark" aria-hidden="true">${st === "right" ? icon(OK, 15, 3.5) : st === "wrong" ? icon(KO, 15, 3.5) : ""}</span></button></li>`;
+  }).join("");
+  return `<main class="cua lee"><section class="cua-ask"><div class="lee-card">${FRAME}${before}${after}</div><div class="cua-q"><h1>${h ? "¿Cómo se lee?" : "¿Cuál se lee así?"}</h1></div></section><ul class="cua-opts" style="--rows:2;--max:${Math.max(2, ...list.map((o) => o[0].length))};--maxp:${Math.max(6, ...list.map((o) => o[1].length))}">${opts}</ul></main>`;
+}
+function hoy(q) {
+  const [w, py] = q.o[0], done = pick !== null, h = q.ask === "h";
+  return `<main class="hoy ${h ? "" : "p"} ${done ? "done" : ""}"><p class="k">${h ? "Lee el hanzi" : "Lee el pinyin"}</p><h1>${h ? "Descubre cómo se lee" : "Encuentra el hanzi"}</h1><div class="lee-card">${FRAME}<div><span class="big ${h ? "" : "py"} ${(h ? w.length > 2 : py.length > 5) ? "l" : ""}">${h ? w : tone(py)}</span>${done ? `<div class="lee-ex"><p class="zh">${mk(q.ex[0])}</p><p class="py">${mk(q.ex[1])}</p><p class="tr">${mk(q.ex[2])}</p></div>` : ""}</div></div>
+    <p class="ask">${h ? "¿Cómo se lee este carácter?" : "¿Qué carácter se lee así?"}</p><ul>${q.old.map((o, k) => { const right = o[1] === py, mine = pick === k; return `<li><button data-k="${k}" class="${h ? "" : "z"} ${done && right ? "ok" : done && mine ? "ko" : ""}" ${done ? "disabled" : ""}>${h ? o[1] : o[0]}${done && mine && !right ? `<small>es ${h ? o[0] || "otro tono" : o[1]}${o[2] ? " · " + o[2] : ""}</small>` : ""}</button></li>`; }).join("")}</ul></main>`;
+}
+function render() {
+  const q = Q[i], done = pick !== null, right = mode === "hoy" ? done && q.old[pick][1] === q.o[0][1] : pick === 0;
+  document.querySelectorAll(".lab button").forEach((b) => b.setAttribute("aria-pressed", b.dataset.mode === mode));
+  const msg = right ? "¡Bien!" : mode === "hoy" ? "" : `<span class="sr">Incorrecto. </span>${q.o[pick]?.[3]}`;
+  app.innerHTML = `<div class="appbar"></div><aside class="side"><b>认识</b><p>Inicio</p><p><strong>Practicar</strong></p><p>Aprende</p></aside><div class="main"><div class="top"><button class="exit">Salir</button><span class="bar"><i style="width:${(i + 1) * 100 / Q.length}%"></i></span><span class="n">${i + 1} / ${Q.length}</span></div><div class="wrap">${mode === "hoy" ? hoy(q) : pro(q)}</div></div>
+    <div class="foot ${!done ? "" : right ? "ok" : "ko"}" role="status">${done ? `<p>${msg}</p><button class="ic" aria-label="Reportar">${icon(FLAG)}</button><button class="go">Siguiente</button>` : ""}</div>`;
+  app.querySelectorAll("[data-say]").forEach((b) => (b.onclick = () => speak(b.dataset.say)));
+  app.querySelectorAll("[data-k]").forEach((b) => (b.onclick = () => { pick = +b.dataset.k; render(); speak(q.o[0][0]); app.querySelector(".go").focus({ preventScroll: true }); }));
+  const go = app.querySelector(".go"); if (go) go.onclick = () => { i = (i + 1) % Q.length; pick = null; render(); };
+}
+document.querySelectorAll(".lab button").forEach((b) => (b.onclick = () => { mode = b.dataset.mode; pick = null; render(); }));
+// Estados para las capturas
+const E = { fallo: ["pro",0,1], acierto: ["pro",0,0], pinyin: ["pro",1,null], pinyinfallo: ["pro",1,1], dos: ["pro",2,null], dosfallo: ["pro",2,2], aulafallo: ["pro",3,3], tres: ["pro",4,null], tresfallo: ["pro",4,2], cuatro: ["pro",5,null], cuatrofallo: ["pro",5,1], hoy: ["hoy",0,null], hoyfallo: ["hoy",0,1] };
+function state() { [mode, i, pick] = E[root.dataset.estado] ?? ["pro", 0, null]; render(); }
+addEventListener("hashchange", () => setTimeout(state)); state();
+</script>
+</body>
+</html>

@@ -4963,3 +4963,13 @@ microcambios. Lo leyó un agente, no una persona que sepa bien chino.
 - **Probadas juntas:** GitHub en verde, `next build`, `tsc`, `eslint`, 610 unitarias, `validate:content`, visuales (29, 7 saltadas) y Xiaomo, 80 de 82: las dos conocidas de la analítica de Vercel en el build local. `frases-cuaderno.mjs`, 252 respuestas en Chromium y 72 en WebKit, sin avisos; `frases-con-sesion` y `clase-de-hoy` contra `hanzi-dev`.
 - Los 8 pinyin no están en la base de producción: simulados, cuadran los 8, esperan GO de Ever.
 - **Sin probar:** celular real.
+
+## 2026-12-29 — «¿Cómo se lee?»: propuesta y prototipo (rama `sonidos-cuaderno`)
+
+- **Prototipo, sin programar:** `design/practicar/como-se-lee/prototipo.html` (Concentración). La tarjeta 回纹 se queda (D07) y pasa
+  a tener dos sitios, pinyin y hanzi: uno viene vacío y se completa al responder. Respuestas en la cuadrícula de «Elegir».
+- **Medido con el temario** (tandas de diez al azar, HSK 1 a 3): al elegir el pinyin, en 99 de cada 100 preguntas hay una sola pareja
+  parecida y la correcta está en ella; al elegir el hanzi, en 82 a 89 de cada 100 ninguna opción suena parecido. La propuesta usa dos
+  parejas (jiǔ, jiù, qiú, qiù) y hanzi que suenan parecido, de la tanda o ya vistos.
+- **Probado:** 168 respuestas en Chromium y 168 en WebKit, siete tamaños, sin que se mueva nada ni se corte.
+- Espera el GO de Ever.
