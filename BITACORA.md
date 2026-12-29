@@ -4929,3 +4929,14 @@ Capturas: `bitacora-capturas/2026-12-29/17-teclear-antes-*`, `18-teclear-despues
 
 - Con GO de Ever. Los 15 archivos sueltos de `unslop-practicar` quedaron en el commit `65e83c2f`, y las dos ramas, que solo estaban en esta PC, se subieron a GitHub. No se unieron a `master` ni se probaron.
 - Antes de subirlas se revisó que no llevaran claves, correos ni archivos privados.
+
+## 2026-12-29 — Ocho lecturas equivocadas en el pinyin (rama `pinyin-lecturas`)
+
+La comparación con el temario no ve bien los caracteres con más de una lectura. Se listaron las lecturas de cada uno en las frases y
+se leyeron las sospechosas. Ocho mal: 得 en 变得, 过得 y 想得 (dé o děi por de), 过 en 过完 y 过街 (guo por guò), 只 en 这只鸟 (zhǐ por
+zhī), 中 en 选中 (zhōng por zhòng) y 好奇怪 (hàoqí guài por hǎo qíguài). También se revisó el cambio de tono de 一: sin errores.
+Unas 93 frases con 儿 o cifras quedan fuera de esta cuenta; ya se habían leído a mano. No cambia el chino ni el audio.
+
+**Pruebas.** `tsc`, 609 unitarias, `validate:content`, `validate:spanish`. Respaldo `backups/supabase-dev-2026-12-29T1918.json` y carga
+en `hanzi-dev`. Producción: solo simulación, 8 cambios que cuadran. Sin `next build` ni visuales: solo cambian datos. Sin capturas:
+microcambios. Lo leyó un agente, no una persona que sepa bien chino.
