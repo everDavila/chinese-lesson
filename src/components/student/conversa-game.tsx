@@ -273,15 +273,18 @@ export function ConversaGame({ scene, openerPinyin, signedIn, onExit, onDone }: 
           const shown = open.has(i);
           return (
             <div key={i} className="flex max-w-[85%] flex-col gap-1.5 self-start">
-              <button
-                type="button"
-                aria-expanded={shown}
-                onClick={() => setOpen((o) => { const n = new Set(o); if (n.has(i)) n.delete(i); else n.add(i); return n; })}
-                className="flex flex-col gap-1 rounded-2xl rounded-tl-sm border border-border bg-card px-3 py-2 text-left"
-              >
+              {/* La burbuja no puede ser un <button>: lleva dentro el de audio. Un botón la cubre entera y el de audio va encima. */}
+              <div className="relative flex flex-col gap-1 rounded-2xl rounded-tl-sm border border-border bg-card px-3 py-2 text-left">
+                <button
+                  type="button"
+                  aria-expanded={shown}
+                  aria-label={shown ? "Ocultar pinyin y traducción" : "Ver pinyin y traducción"}
+                  onClick={() => setOpen((o) => { const n = new Set(o); if (n.has(i)) n.delete(i); else n.add(i); return n; })}
+                  className="absolute inset-0 rounded-[inherit] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+                />
                 <span className="flex items-center gap-2.5">
                   <span lang="zh-Hans" className="font-hanzi text-xl">{l.zh}</span>
-                  {s && <PlayButton zh={l.zh} audio={s.audio} />}
+                  {s && <span className="relative"><PlayButton zh={l.zh} audio={s.audio} /></span>}
                 </span>
                 {shown && s && (
                   <span className="border-t border-dashed border-border pt-1 text-sm text-muted-foreground">
@@ -289,7 +292,7 @@ export function ConversaGame({ scene, openerPinyin, signedIn, onExit, onDone }: 
                     <span className="block">{s.es}</span>
                   </span>
                 )}
-              </button>
+              </div>
               {s && !s.understood && i === lines.length - 1 && (
                 <p className="rounded-xl bg-gold/12 px-3 py-2 text-sm">No te entendió, como pasaría de verdad. Dilo de otra forma o pide «¿Cómo lo digo?».</p>
               )}
