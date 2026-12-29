@@ -9,6 +9,8 @@ export type GrammarPrompt = {
   es: string;
   hint: string;
   answers: string[];
+  /** Pinyin de cada respuesta, en el mismo orden. */
+  pinyin?: string[];
   /** Piezas en orden; una lista interna es «cualquiera de estas». */
   uses: (string | string[])[];
   avoid?: { text: string; why: string }[];

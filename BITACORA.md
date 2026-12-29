@@ -5137,3 +5137,24 @@ Capturas: `bitacora-capturas/2026-12-29/22-gramatica-antes-*.png` (4). Captura p
 
 - Con GO de Ever. Respaldo previo: `backups/supabase-2026-12-29T2026.json`. Lote `correcciones-ingles-hsk3.json` (冰激凌, 电子书, 红绿灯, 检票), simulado antes sin descuadres.
 - **Comparado con el respaldo:** cambiaron solo esas 4 filas de `senses`, solo en `meaning_en`.
+
+## 2026-12-29 — «Gramática»: la corrección va sobre tu frase (rama `gramatica-cuaderno`, D46)
+
+**Origen.** GO de Ever a los cuatro cambios del prototipo.
+
+**Qué cambió.**
+- **Papel de redacción** (`practice/writing-paper.tsx`): una casilla por carácter y una franja encima, donde sale la corrección. El campo
+  es uno solo, con el paso de letra igual a la casilla, para no estorbar al teclado chino. Al corregir, la hoja no se mueve.
+- **Qué sobra, qué falta y dónde** (`src/lib/sentence-diff.ts`): compara con la respuesta más cercana o con la que sugiere la IA. Si casi
+  todo cambia, no marca nada. Una frase que puede estar bien va en ámbar y sin marcas.
+- **La regla sale al corregir**, no antes.
+- **La respuesta trae pinyin y audio.** El pinyin de las 43 respuestas es nuevo (`contenido/gramatica-hsk1-piloto.json`), cotejado con el
+  temario y sin revisión humana. Una frase sugerida por la IA que no está en el material sale sin pinyin.
+- El aviso de la IA es más corto y dice lo mismo: qué se envía, a quién, dónde y sin nombre.
+- No cambian la revisión, los límites de la IA ni lo que se guarda. El pinyin no entra en la huella, así que valen los veredictos guardados.
+
+**Probado:** `tsc`, `eslint`, `next build`, 621 unitarias (cinco nuevas), `validate:content`, Xiaomo (83, una nueva) y `gramatica-cuaderno.mjs`
+(nuevo): las 24 consignas bien, mal, con «No sé» y con una frase larga, 840 respuestas en Chromium en siete anchos y 360 en WebKit (360,
+390 y 1280). Contra `hanzi-dev`, `memoria-respuestas`.
+**Sin probar:** celular real con teclado chino, la IA de verdad (gasta; se probó simulada) y producción con sesión.
+Capturas: `bitacora-capturas/2026-12-29/22-gramatica-antes-*.png` (4) y `23-gramatica-despues-*.png` (6).

@@ -2,6 +2,10 @@
 
 Una entrada por cada cambio aprobado por Ever: qué cambió, su ID en decisions.md y qué catálogos se tocaron.
 
+## 2026-12-29 · «Gramática» en papel de redacción
+- Aprobada D46. learning-patterns y DIRECCION-VISUAL.md suman el caso. Catálogos: sin cambios.
+- Pieza nueva: `practice/writing-paper` (作文纸: casillas, franja y marcas de corrección). `FeedbackPanel` suma el resultado `partial`, en ámbar.
+
 ## 2026-12-29 · «¿Cómo se lee?»: la tarjeta que se completa
 - Aprobada D45. D01 y D07 al día; learning-patterns y DIRECCION-VISUAL.md cambian la descripción de la tarjeta. Catálogos: sin cambios.
 - Reutiliza `NotebookCells`, `NotebookOption`, `NotebookSay` y `FeedbackPanel`; el marco vive en su propio CSS.

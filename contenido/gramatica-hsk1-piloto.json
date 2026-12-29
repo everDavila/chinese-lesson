@@ -21,6 +21,7 @@
       "note": "Consignas, respuestas aceptadas y errores típicos redactados por Claude Code; vocabulario limitado a HSK 3.0 nivel 1. Falta revisión humana."
     },
     "fields": {
+      "pinyin": "Pinyin de cada respuesta, en el mismo orden que «answers». Escrito por Claude Code; falta revisión humana.",
       "uses": "Piezas que la frase debe contener, en ese orden. Una lista dentro de la lista significa «cualquiera de estas».",
       "avoid": "Texto que delata un error típico de este punto, con la explicación que se muestra."
     }
@@ -39,6 +40,7 @@
           "es": "Quiero ir a China.",
           "hint": "Usa 想",
           "answers": ["我想去中国。"],
+          "pinyin": ["Wǒ xiǎng qù Zhōngguó."],
           "uses": ["想", "去中国"]
         },
         {
@@ -46,6 +48,7 @@
           "es": "Quiero comer arroz.",
           "hint": "Usa 想",
           "answers": ["我想吃米饭。"],
+          "pinyin": ["Wǒ xiǎng chī mǐfàn."],
           "uses": ["想", "吃米饭"]
         }
       ]
@@ -63,6 +66,7 @@
           "es": "Mi maestra es muy buena.",
           "hint": "Usa 很",
           "answers": ["我的老师很好。", "我老师很好。"],
+          "pinyin": ["Wǒ de lǎoshī hěn hǎo.", "Wǒ lǎoshī hěn hǎo."],
           "uses": ["老师", "很好"],
           "avoid": [{ "text": "是很", "why": "Con un adjetivo no se usa 是: 很 hace de enlace (我很忙, no 我是很忙)." }]
         },
@@ -71,6 +75,7 @@
           "es": "Esta manzana es muy grande.",
           "hint": "Usa 很",
           "answers": ["这个苹果很大。"],
+          "pinyin": ["Zhège píngguǒ hěn dà."],
           "uses": ["苹果", "很大"],
           "avoid": [{ "text": "是很", "why": "Con un adjetivo no se usa 是: 很 hace de enlace." }]
         }
@@ -89,6 +94,7 @@
           "es": "Todos somos amigos.",
           "hint": "Usa 都",
           "answers": ["我们都是朋友。"],
+          "pinyin": ["Wǒmen dōu shì péngyou."],
           "uses": ["我们", "都", "是朋友"],
           "avoid": [{ "text": "都我们", "why": "都 va después de lo que abarca y antes del verbo: 我们都是…" }]
         },
@@ -97,6 +103,7 @@
           "es": "Mi papá y mi mamá son maestros (los dos).",
           "hint": "Usa 都",
           "answers": ["我爸爸妈妈都是老师。", "我爸爸和妈妈都是老师。", "我爸爸和我妈妈都是老师。", "爸爸妈妈都是老师。"],
+          "pinyin": ["Wǒ bàba māma dōu shì lǎoshī.", "Wǒ bàba hé māma dōu shì lǎoshī.", "Wǒ bàba hé wǒ māma dōu shì lǎoshī.", "Bàba māma dōu shì lǎoshī."],
           "uses": ["爸爸", "妈妈", "都", "是老师"]
         }
       ]
@@ -114,6 +121,7 @@
           "es": "Estudio chino en casa.",
           "hint": "Usa 在: el lugar va antes del verbo",
           "answers": ["我在家学习中文。", "我在家学中文。", "我在家学习汉语。", "我在家学汉语。"],
+          "pinyin": ["Wǒ zài jiā xuéxí Zhōngwén.", "Wǒ zài jiā xué Zhōngwén.", "Wǒ zài jiā xuéxí Hànyǔ.", "Wǒ zài jiā xué Hànyǔ."],
           "uses": ["在家", "学"]
         },
         {
@@ -121,6 +129,7 @@
           "es": "Mi papá trabaja en el hospital.",
           "hint": "Usa 在: el lugar va antes del verbo",
           "answers": ["我爸爸在医院工作。"],
+          "pinyin": ["Wǒ bàba zài yīyuàn gōngzuò."],
           "uses": ["爸爸", "在医院", "工作"]
         }
       ]
@@ -138,6 +147,7 @@
           "es": "Ayer no fui a la escuela.",
           "hint": "Usa 没",
           "answers": ["我昨天没去学校。", "昨天我没去学校。", "我昨天没有去学校。", "昨天我没有去学校。"],
+          "pinyin": ["Wǒ zuótiān méi qù xuéxiào.", "Zuótiān wǒ méi qù xuéxiào.", "Wǒ zuótiān méiyǒu qù xuéxiào.", "Zuótiān wǒ méiyǒu qù xuéxiào."],
           "uses": ["昨天", "没", "去学校"],
           "avoid": [
             { "text": "了", "why": "Con 没 la acción no ocurrió: la frase no lleva 了." },
@@ -149,6 +159,7 @@
           "es": "Mi amigo no vino.",
           "hint": "Usa 没",
           "answers": ["我朋友没来。", "我的朋友没来。", "我朋友没有来。", "我的朋友没有来。"],
+          "pinyin": ["Wǒ péngyou méi lái.", "Wǒ de péngyou méi lái.", "Wǒ péngyou méiyǒu lái.", "Wǒ de péngyou méiyǒu lái."],
           "uses": ["朋友", "没", "来"],
           "avoid": [{ "text": "了", "why": "Con 没 la acción no ocurrió: la frase no lleva 了." }]
         }
@@ -167,6 +178,7 @@
           "es": "Compré dos tazas.",
           "hint": "Usa 了 después del verbo",
           "answers": ["我买了两个杯子。"],
+          "pinyin": ["Wǒ mǎi le liǎng gè bēizi."],
           "uses": ["买了", "两", "杯子"],
           "avoid": [{ "text": "二个", "why": "Delante de un clasificador se dice 两, no 二." }]
         },
@@ -175,6 +187,7 @@
           "es": "Ayer vi una película.",
           "hint": "Usa 了 después del verbo",
           "answers": ["我昨天看了一个电影。", "昨天我看了一个电影。", "我昨天看了电影。", "昨天我看了电影。"],
+          "pinyin": ["Wǒ zuótiān kàn le yí gè diànyǐng.", "Zuótiān wǒ kàn le yí gè diànyǐng.", "Wǒ zuótiān kàn le diànyǐng.", "Zuótiān wǒ kàn le diànyǐng."],
           "uses": ["昨天", "看了", "电影"]
         }
       ]
@@ -192,6 +205,7 @@
           "es": "¿Usted es maestra?",
           "hint": "Usa 吗 y la forma cortés de «tú»",
           "answers": ["您是老师吗？"],
+          "pinyin": ["Nín shì lǎoshī ma?"],
           "uses": ["您", "是老师", "吗"],
           "avoid": [{ "text": "是不是", "why": "是不是 ya hace la pregunta; con 吗 se usa solo 是." }]
         },
@@ -200,6 +214,7 @@
           "es": "¿Te gusta tomar té?",
           "hint": "Usa 吗",
           "answers": ["你喜欢喝茶吗？"],
+          "pinyin": ["Nǐ xǐhuan hē chá ma?"],
           "uses": ["喜欢", "喝茶", "吗"]
         }
       ]
@@ -217,6 +232,7 @@
           "es": "¿Mañana vas a la escuela o no?",
           "hint": "Pregunta con 去不去",
           "answers": ["你明天去不去学校？", "明天你去不去学校？"],
+          "pinyin": ["Nǐ míngtiān qù bu qù xuéxiào?", "Míngtiān nǐ qù bu qù xuéxiào?"],
           "uses": ["明天", "去不去", "学校"],
           "avoid": [{ "text": "吗", "why": "去不去 ya es una pregunta: no se le suma 吗." }]
         },
@@ -225,6 +241,7 @@
           "es": "¿Tienes tiempo o no?",
           "hint": "Pregunta con 有 + negación + 有",
           "answers": ["你有没有时间？"],
+          "pinyin": ["Nǐ yǒu méiyǒu shíjiān?"],
           "uses": ["有没有", "时间"],
           "avoid": [
             { "text": "有不有", "why": "La negación de 有 es 没有, así que se dice 有没有." },
@@ -246,6 +263,7 @@
           "es": "Vamos a comer.",
           "hint": "Propón con 吧",
           "answers": ["我们去吃饭吧。", "我们吃饭吧。"],
+          "pinyin": ["Wǒmen qù chīfàn ba.", "Wǒmen chīfàn ba."],
           "uses": ["我们", "吃饭", "吧"]
         },
         {
@@ -253,6 +271,7 @@
           "es": "Eres estudiante, ¿no?",
           "hint": "Supón con 吧",
           "answers": ["你是学生吧？"],
+          "pinyin": ["Nǐ shì xuéshēng ba?"],
           "uses": ["是学生", "吧"],
           "avoid": [{ "text": "吗", "why": "Con 吗 preguntas sin suponer nada; 吧 dice «supongo que sí»." }]
         }
@@ -271,6 +290,7 @@
           "es": "Tengo tres libros.",
           "hint": "Libros se cuentan con 本",
           "answers": ["我有三本书。"],
+          "pinyin": ["Wǒ yǒu sān běn shū."],
           "uses": ["有", "三本书"],
           "avoid": [{ "text": "三书", "why": "Entre el número y el sustantivo va el clasificador: 三本书." }]
         },
@@ -279,6 +299,7 @@
           "es": "Quiero un vaso de agua.",
           "hint": "Usa 杯",
           "answers": ["我要一杯水。", "我想要一杯水。", "我想喝一杯水。", "我要喝一杯水。"],
+          "pinyin": ["Wǒ yào yì bēi shuǐ.", "Wǒ xiǎng yào yì bēi shuǐ.", "Wǒ xiǎng hē yì bēi shuǐ.", "Wǒ yào hē yì bēi shuǐ."],
           "uses": ["一杯水"]
         }
       ]
@@ -296,6 +317,7 @@
           "es": "Voy al restaurante a comer.",
           "hint": "Primero 去 + lugar, después lo que vas a hacer",
           "answers": ["我去饭店吃饭。"],
+          "pinyin": ["Wǒ qù fàndiàn chīfàn."],
           "uses": ["去饭店", "吃饭"]
         },
         {
@@ -303,6 +325,7 @@
           "es": "Mi amigo viene a China a estudiar.",
           "hint": "Primero 来 + lugar, después lo que viene a hacer",
           "answers": ["我朋友来中国学习。", "我的朋友来中国学习。"],
+          "pinyin": ["Wǒ péngyou lái Zhōngguó xuéxí.", "Wǒ de péngyou lái Zhōngguó xuéxí."],
           "uses": ["朋友", "来中国", "学习"]
         }
       ]
@@ -320,6 +343,7 @@
           "es": "No mires el celular.",
           "hint": "Usa 不要",
           "answers": ["不要看手机。", "你不要看手机。"],
+          "pinyin": ["Búyào kàn shǒujī.", "Nǐ búyào kàn shǒujī."],
           "uses": ["不要", "看手机"]
         },
         {
@@ -327,6 +351,7 @@
           "es": "Por favor, siéntese.",
           "hint": "Usa 请",
           "answers": ["请坐。"],
+          "pinyin": ["Qǐng zuò."],
           "uses": ["请", "坐"]
         }
       ]
