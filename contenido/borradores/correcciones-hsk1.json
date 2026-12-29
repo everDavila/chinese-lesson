@@ -1,0 +1,1064 @@
+{
+  "nota": "Significados de HSK 1 (2026-12-28): primero el uso principal, sin sentidos raros ni español de España. Se aplica con scripts/corregir-hsk2-3.mjs --archivo correcciones-hsk1.json.",
+  "categorias": [],
+  "significados": [
+    {
+      "id": "U1",
+      "nivel": 1,
+      "orden": 3,
+      "hanzi": "爸爸",
+      "antes": "padre, papá",
+      "despues": "papá; padre"
+    },
+    {
+      "id": "U2",
+      "nivel": 1,
+      "orden": 5,
+      "hanzi": "白天",
+      "antes": "de día; durante el día; día",
+      "despues": "el día (las horas de luz); de día"
+    },
+    {
+      "id": "U3",
+      "nivel": 1,
+      "orden": 6,
+      "hanzi": "百",
+      "antes": "cien; incontables; toda clase de",
+      "despues": "cien"
+    },
+    {
+      "id": "U4",
+      "nivel": 1,
+      "orden": 7,
+      "hanzi": "半",
+      "antes": "mitad",
+      "despues": "medio; mitad"
+    },
+    {
+      "id": "U5",
+      "nivel": 1,
+      "orden": 8,
+      "hanzi": "包子",
+      "antes": "panecillo al vapor relleno",
+      "despues": "baozi; pan al vapor relleno"
+    },
+    {
+      "id": "U6",
+      "nivel": 1,
+      "orden": 11,
+      "hanzi": "边",
+      "antes": "lado; borde; frontera; a la vez",
+      "despues": "lado; a la vez (como en 边…边…)"
+    },
+    {
+      "id": "U7",
+      "nivel": 1,
+      "orden": 15,
+      "hanzi": "不要",
+      "antes": "¡no!; no debes",
+      "despues": "no (para pedir que no se haga algo)"
+    },
+    {
+      "id": "U8",
+      "nivel": 1,
+      "orden": 16,
+      "hanzi": "菜",
+      "antes": "plato; verdura; cocina",
+      "despues": "plato (de comida); verdura"
+    },
+    {
+      "id": "U9",
+      "nivel": 1,
+      "orden": 18,
+      "hanzi": "唱",
+      "antes": "cantar; llamar a gritos",
+      "despues": "cantar"
+    },
+    {
+      "id": "U10",
+      "nivel": 1,
+      "orden": 23,
+      "hanzi": "穿",
+      "antes": "llevar puesto; ponerse; atravesar",
+      "despues": "ponerse; llevar puesto"
+    },
+    {
+      "id": "U11",
+      "nivel": 1,
+      "orden": 24,
+      "hanzi": "打电话",
+      "antes": "hacer una llamada telefónica",
+      "despues": "llamar por teléfono"
+    },
+    {
+      "id": "U12",
+      "nivel": 1,
+      "orden": 26,
+      "hanzi": "大家",
+      "antes": "todos",
+      "despues": "todos (la gente)"
+    },
+    {
+      "id": "U13",
+      "nivel": 1,
+      "orden": 28,
+      "hanzi": "大学生",
+      "antes": "estudiante universitario; universitario",
+      "despues": "estudiante universitario"
+    },
+    {
+      "id": "U14",
+      "nivel": 1,
+      "orden": 33,
+      "hanzi": "点",
+      "antes": "punto; un poco; en punto; pedir",
+      "despues": "hora (como en 两点); un poco"
+    },
+    {
+      "id": "U15",
+      "nivel": 1,
+      "orden": 34,
+      "hanzi": "店",
+      "antes": "tienda; hotel",
+      "despues": "tienda; local (como en 书店 y 饭店)"
+    },
+    {
+      "id": "U16",
+      "nivel": 1,
+      "orden": 38,
+      "hanzi": "电影",
+      "antes": "película, filme",
+      "despues": "película"
+    },
+    {
+      "id": "U17",
+      "nivel": 1,
+      "orden": 39,
+      "hanzi": "电影院",
+      "antes": "cine; sala de cine",
+      "despues": "cine"
+    },
+    {
+      "id": "U18",
+      "nivel": 1,
+      "orden": 41,
+      "hanzi": "都",
+      "antes": "todo; ambos; incluso; ya",
+      "despues": "todos; ambos"
+    },
+    {
+      "id": "U19",
+      "nivel": 1,
+      "orden": 43,
+      "hanzi": "读书",
+      "antes": "leer un libro; estudiar; asistir a la escuela",
+      "despues": "leer (un libro); estudiar"
+    },
+    {
+      "id": "U20",
+      "nivel": 1,
+      "orden": 49,
+      "hanzi": "二",
+      "antes": "dos; tonto",
+      "despues": "dos"
+    },
+    {
+      "id": "U21",
+      "nivel": 1,
+      "orden": 52,
+      "hanzi": "房间",
+      "antes": "cuarto",
+      "despues": "habitación; cuarto"
+    },
+    {
+      "id": "U22",
+      "nivel": 1,
+      "orden": 53,
+      "hanzi": "非常",
+      "antes": "extremadamente; extraordinario; muy",
+      "despues": "muy; extremadamente"
+    },
+    {
+      "id": "U23",
+      "nivel": 1,
+      "orden": 55,
+      "hanzi": "分",
+      "antes": "dividir; minuto; punto; céntimo",
+      "despues": "minuto; centavo; dividir"
+    },
+    {
+      "id": "U24",
+      "nivel": 1,
+      "orden": 61,
+      "hanzi": "给",
+      "antes": "dar; para; partícula pasiva",
+      "despues": "dar; para; a"
+    },
+    {
+      "id": "U25",
+      "nivel": 1,
+      "orden": 62,
+      "hanzi": "公司",
+      "antes": "empresa; corporación",
+      "despues": "empresa; compañía"
+    },
+    {
+      "id": "U26",
+      "nivel": 1,
+      "orden": 65,
+      "hanzi": "贵",
+      "antes": "caro; honorable",
+      "despues": "caro"
+    },
+    {
+      "id": "U27",
+      "nivel": 1,
+      "orden": 66,
+      "hanzi": "国",
+      "antes": "país; nación",
+      "despues": "país"
+    },
+    {
+      "id": "U28",
+      "nivel": 1,
+      "orden": 67,
+      "hanzi": "还",
+      "antes": "todavía; también; incluso",
+      "despues": "todavía; también"
+    },
+    {
+      "id": "U29",
+      "nivel": 1,
+      "orden": 68,
+      "hanzi": "孩子",
+      "antes": "niño; hijos; hijo o hija",
+      "despues": "niño; niña; hijo"
+    },
+    {
+      "id": "U30",
+      "nivel": 1,
+      "orden": 69,
+      "hanzi": "汉语",
+      "antes": "mandarín chino",
+      "despues": "idioma chino"
+    },
+    {
+      "id": "U31",
+      "nivel": 1,
+      "orden": 70,
+      "hanzi": "汉字",
+      "antes": "carácter(es) chino(s)",
+      "despues": "carácter chino"
+    },
+    {
+      "id": "U32",
+      "nivel": 1,
+      "orden": 73,
+      "hanzi": "好看",
+      "antes": "bonito; que se ve bien; entretenido de ver",
+      "despues": "bonito; que se ve bien; interesante (un libro o una película)"
+    },
+    {
+      "id": "U33",
+      "nivel": 1,
+      "orden": 75,
+      "hanzi": "好玩儿",
+      "antes": "divertido; entretenido (hablado, erhua)",
+      "despues": "divertido; entretenido"
+    },
+    {
+      "id": "U34",
+      "nivel": 1,
+      "orden": 78,
+      "hanzi": "和",
+      "antes": "y; pacífico; armonioso",
+      "despues": "y; con"
+    },
+    {
+      "id": "U35",
+      "nivel": 1,
+      "orden": 80,
+      "hanzi": "后",
+      "antes": "atrás; después; más tarde",
+      "despues": "después; detrás"
+    },
+    {
+      "id": "U36",
+      "nivel": 1,
+      "orden": 81,
+      "hanzi": "回",
+      "antes": "volver; veces; responder",
+      "despues": "volver; regresar"
+    },
+    {
+      "id": "U37",
+      "nivel": 1,
+      "orden": 82,
+      "hanzi": "会",
+      "antes": "poder; futuro; una reunión",
+      "despues": "saber (hacer algo); marca algo que pasará"
+    },
+    {
+      "id": "U38",
+      "nivel": 1,
+      "orden": 84,
+      "hanzi": "鸡蛋",
+      "antes": "huevo (de gallina)",
+      "despues": "huevo"
+    },
+    {
+      "id": "U39",
+      "nivel": 1,
+      "orden": 90,
+      "hanzi": "饺子",
+      "antes": "dumpling; empanadilla a la plancha",
+      "despues": "jiaozi; empanadita china"
+    },
+    {
+      "id": "U40",
+      "nivel": 1,
+      "orden": 91,
+      "hanzi": "叫",
+      "antes": "llamar; llamarse; gritar; mandar",
+      "despues": "llamarse; llamar; gritar"
+    },
+    {
+      "id": "U41",
+      "nivel": 1,
+      "orden": 97,
+      "hanzi": "开",
+      "antes": "abrir; encender; iniciar; conducir",
+      "despues": "abrir; encender; manejar (un vehículo)"
+    },
+    {
+      "id": "U42",
+      "nivel": 1,
+      "orden": 98,
+      "hanzi": "开车",
+      "antes": "conducir un auto (o un tren, etc.)",
+      "despues": "manejar (un auto)"
+    },
+    {
+      "id": "U43",
+      "nivel": 1,
+      "orden": 99,
+      "hanzi": "看",
+      "antes": "mirar; observar; leer; ver; opinar",
+      "despues": "mirar; ver; leer"
+    },
+    {
+      "id": "U44",
+      "nivel": 1,
+      "orden": 100,
+      "hanzi": "看病",
+      "antes": "ir al médico; ver a un paciente",
+      "despues": "ir al médico; atender a un paciente"
+    },
+    {
+      "id": "U45",
+      "nivel": 1,
+      "orden": 101,
+      "hanzi": "看见",
+      "antes": "ver; divisar",
+      "despues": "ver"
+    },
+    {
+      "id": "U46",
+      "nivel": 1,
+      "orden": 102,
+      "hanzi": "可以",
+      "antes": "poder; quizá; posible; de acuerdo",
+      "despues": "poder; estar permitido"
+    },
+    {
+      "id": "U47",
+      "nivel": 1,
+      "orden": 103,
+      "hanzi": "课",
+      "antes": "lección; clase; curso",
+      "despues": "clase; lección"
+    },
+    {
+      "id": "U48",
+      "nivel": 1,
+      "orden": 105,
+      "hanzi": "块",
+      "antes": "trozo; clasificador; yuan en conversación",
+      "despues": "yuan (al hablar); trozo"
+    },
+    {
+      "id": "U49",
+      "nivel": 1,
+      "orden": 106,
+      "hanzi": "来",
+      "antes": "venir; yo lo hago",
+      "despues": "venir"
+    },
+    {
+      "id": "U50",
+      "nivel": 1,
+      "orden": 107,
+      "hanzi": "老师",
+      "antes": "maestro",
+      "despues": "maestro; profesor"
+    },
+    {
+      "id": "U51",
+      "nivel": 1,
+      "orden": 109,
+      "hanzi": "冷",
+      "antes": "frío; distante",
+      "despues": "frío"
+    },
+    {
+      "id": "U52",
+      "nivel": 1,
+      "orden": 114,
+      "hanzi": "妈妈",
+      "antes": "madre",
+      "despues": "mamá; madre"
+    },
+    {
+      "id": "U53",
+      "nivel": 1,
+      "orden": 119,
+      "hanzi": "猫",
+      "antes": "gato; esconderse",
+      "despues": "gato"
+    },
+    {
+      "id": "U54",
+      "nivel": 1,
+      "orden": 122,
+      "hanzi": "没有",
+      "antes": "no tener; no ser",
+      "despues": "no tener; no haber; no (para algo que no pasó)"
+    },
+    {
+      "id": "U55",
+      "nivel": 1,
+      "orden": 129,
+      "hanzi": "明天",
+      "antes": "mañana",
+      "despues": "mañana (el día siguiente)"
+    },
+    {
+      "id": "U56",
+      "nivel": 1,
+      "orden": 131,
+      "hanzi": "哪",
+      "antes": "cuál; dónde",
+      "despues": "cuál; qué"
+    },
+    {
+      "id": "U57",
+      "nivel": 1,
+      "orden": 132,
+      "hanzi": "哪个",
+      "antes": "cuál; quién",
+      "despues": "cuál"
+    },
+    {
+      "id": "U58",
+      "nivel": 1,
+      "orden": 135,
+      "hanzi": "哪些",
+      "antes": "¿cuáles?; ¿quién?; ¿qué?",
+      "despues": "cuáles"
+    },
+    {
+      "id": "U59",
+      "nivel": 1,
+      "orden": 136,
+      "hanzi": "那",
+      "antes": "ese; en ese caso",
+      "despues": "ese; eso; entonces"
+    },
+    {
+      "id": "U60",
+      "nivel": 1,
+      "orden": 137,
+      "hanzi": "那边",
+      "antes": "allá; allí a lo lejos",
+      "despues": "allí; por allá"
+    },
+    {
+      "id": "U61",
+      "nivel": 1,
+      "orden": 141,
+      "hanzi": "那些",
+      "antes": "aquellos",
+      "despues": "esos; aquellos"
+    },
+    {
+      "id": "U62",
+      "nivel": 1,
+      "orden": 142,
+      "hanzi": "男",
+      "antes": "varón; hombre",
+      "despues": "hombre; masculino"
+    },
+    {
+      "id": "U63",
+      "nivel": 1,
+      "orden": 147,
+      "hanzi": "你好",
+      "antes": "hola; qué tal",
+      "despues": "hola"
+    },
+    {
+      "id": "U64",
+      "nivel": 1,
+      "orden": 151,
+      "hanzi": "牛奶",
+      "antes": "leche de vaca",
+      "despues": "leche"
+    },
+    {
+      "id": "U65",
+      "nivel": 1,
+      "orden": 155,
+      "hanzi": "女士",
+      "antes": "señora; dama; señorita",
+      "despues": "señora; dama"
+    },
+    {
+      "id": "U66",
+      "nivel": 1,
+      "orden": 158,
+      "hanzi": "漂亮",
+      "antes": "hermoso, bonito (cosas y chicas)",
+      "despues": "bonito; hermoso"
+    },
+    {
+      "id": "U67",
+      "nivel": 1,
+      "orden": 161,
+      "hanzi": "起床",
+      "antes": "levantarse de la cama",
+      "despues": "levantarse (de la cama)"
+    },
+    {
+      "id": "U68",
+      "nivel": 1,
+      "orden": 162,
+      "hanzi": "千",
+      "antes": "mil; incontables",
+      "despues": "mil"
+    },
+    {
+      "id": "U69",
+      "nivel": 1,
+      "orden": 163,
+      "hanzi": "前",
+      "antes": "delante de; antes; hace; anterior",
+      "despues": "delante; antes; hace (tiempo)"
+    },
+    {
+      "id": "U70",
+      "nivel": 1,
+      "orden": 166,
+      "hanzi": "请问",
+      "antes": "¿Disculpe, puedo preguntar...?",
+      "despues": "disculpe (para preguntar algo)"
+    },
+    {
+      "id": "U71",
+      "nivel": 1,
+      "orden": 169,
+      "hanzi": "热",
+      "antes": "caliente; cálido; popular",
+      "despues": "caliente; caluroso"
+    },
+    {
+      "id": "U72",
+      "nivel": 1,
+      "orden": 172,
+      "hanzi": "日",
+      "antes": "sol; día; fecha",
+      "despues": "día (en una fecha); sol"
+    },
+    {
+      "id": "U73",
+      "nivel": 1,
+      "orden": 173,
+      "hanzi": "三",
+      "antes": "tres; varios",
+      "despues": "tres"
+    },
+    {
+      "id": "U74",
+      "nivel": 1,
+      "orden": 176,
+      "hanzi": "上班",
+      "antes": "ir al trabajo; estar de servicio",
+      "despues": "ir a trabajar; estar en el trabajo"
+    },
+    {
+      "id": "U75",
+      "nivel": 1,
+      "orden": 177,
+      "hanzi": "上课",
+      "antes": "ir a clase; asistir a clase; ir a dar una clase",
+      "despues": "tener clase; ir a clase; dar clase"
+    },
+    {
+      "id": "U76",
+      "nivel": 1,
+      "orden": 178,
+      "hanzi": "上午",
+      "antes": "mañana",
+      "despues": "la mañana (antes del mediodía)"
+    },
+    {
+      "id": "U77",
+      "nivel": 1,
+      "orden": 179,
+      "hanzi": "上学",
+      "antes": "ir a la escuela; asistir a la escuela",
+      "despues": "ir a la escuela"
+    },
+    {
+      "id": "U78",
+      "nivel": 1,
+      "orden": 183,
+      "hanzi": "生病",
+      "antes": "enfermarse; caer enfermo",
+      "despues": "enfermarse; estar enfermo"
+    },
+    {
+      "id": "U79",
+      "nivel": 1,
+      "orden": 184,
+      "hanzi": "十",
+      "antes": "diez; completo",
+      "despues": "diez"
+    },
+    {
+      "id": "U80",
+      "nivel": 1,
+      "orden": 185,
+      "hanzi": "时候",
+      "antes": "tiempo; momento; cuando",
+      "despues": "momento; cuando"
+    },
+    {
+      "id": "U81",
+      "nivel": 1,
+      "orden": 188,
+      "hanzi": "是",
+      "antes": "es; ser; sí",
+      "despues": "ser; sí"
+    },
+    {
+      "id": "U82",
+      "nivel": 1,
+      "orden": 192,
+      "hanzi": "水",
+      "antes": "agua; líquido",
+      "despues": "agua"
+    },
+    {
+      "id": "U83",
+      "nivel": 1,
+      "orden": 196,
+      "hanzi": "说",
+      "antes": "decir; hablar; explicar; regañar",
+      "despues": "decir; hablar"
+    },
+    {
+      "id": "U84",
+      "nivel": 1,
+      "orden": 199,
+      "hanzi": "岁",
+      "antes": "años de edad",
+      "despues": "años (de edad)"
+    },
+    {
+      "id": "U85",
+      "nivel": 1,
+      "orden": 201,
+      "hanzi": "它",
+      "antes": "ello",
+      "despues": "él o ella (para animales y cosas)"
+    },
+    {
+      "id": "U86",
+      "nivel": 1,
+      "orden": 203,
+      "hanzi": "他们",
+      "antes": "ellos; los",
+      "despues": "ellos"
+    },
+    {
+      "id": "U87",
+      "nivel": 1,
+      "orden": 204,
+      "hanzi": "它们",
+      "antes": "ellos; los",
+      "despues": "ellos (para animales y cosas)"
+    },
+    {
+      "id": "U88",
+      "nivel": 1,
+      "orden": 205,
+      "hanzi": "她们",
+      "antes": "ellas; a ellas",
+      "despues": "ellas"
+    },
+    {
+      "id": "U89",
+      "nivel": 1,
+      "orden": 207,
+      "hanzi": "天",
+      "antes": "día; cielo; naturaleza; destino",
+      "despues": "día; cielo"
+    },
+    {
+      "id": "U90",
+      "nivel": 1,
+      "orden": 211,
+      "hanzi": "同学",
+      "antes": "compañero de clase; condiscípulo",
+      "despues": "compañero de clase"
+    },
+    {
+      "id": "U91",
+      "nivel": 1,
+      "orden": 212,
+      "hanzi": "外",
+      "antes": "afuera; exterior; además",
+      "despues": "afuera; exterior"
+    },
+    {
+      "id": "U92",
+      "nivel": 1,
+      "orden": 213,
+      "hanzi": "外边",
+      "antes": "afuera; parte exterior",
+      "despues": "afuera"
+    },
+    {
+      "id": "U93",
+      "nivel": 1,
+      "orden": 214,
+      "hanzi": "玩",
+      "antes": "jugar; pasarlo bien; pasar el rato",
+      "despues": "jugar; divertirse"
+    },
+    {
+      "id": "U94",
+      "nivel": 1,
+      "orden": 215,
+      "hanzi": "晚",
+      "antes": "anochecer; noche; tarde",
+      "despues": "tarde (no temprano); noche"
+    },
+    {
+      "id": "U95",
+      "nivel": 1,
+      "orden": 216,
+      "hanzi": "晚饭",
+      "antes": "comida de la tarde; cena; merienda cena",
+      "despues": "cena"
+    },
+    {
+      "id": "U96",
+      "nivel": 1,
+      "orden": 217,
+      "hanzi": "晚上",
+      "antes": "tarde; noche",
+      "despues": "la noche"
+    },
+    {
+      "id": "U97",
+      "nivel": 1,
+      "orden": 218,
+      "hanzi": "喂",
+      "antes": "hola; oye; dar de comer",
+      "despues": "hola (al teléfono); oye"
+    },
+    {
+      "id": "U98",
+      "nivel": 1,
+      "orden": 222,
+      "hanzi": "我们",
+      "antes": "nosotros, nos",
+      "despues": "nosotros; nosotras"
+    },
+    {
+      "id": "U99",
+      "nivel": 1,
+      "orden": 227,
+      "hanzi": "下雨",
+      "antes": "lloviendo",
+      "despues": "llover"
+    },
+    {
+      "id": "U100",
+      "nivel": 1,
+      "orden": 229,
+      "hanzi": "下课",
+      "antes": "terminar o salir de clase",
+      "despues": "salir de clase; terminar la clase"
+    },
+    {
+      "id": "U101",
+      "nivel": 1,
+      "orden": 230,
+      "hanzi": "下午",
+      "antes": "tarde",
+      "despues": "la tarde"
+    },
+    {
+      "id": "U102",
+      "nivel": 1,
+      "orden": 231,
+      "hanzi": "先生",
+      "antes": "señor; Sr.; maestro; marido",
+      "despues": "señor; esposo"
+    },
+    {
+      "id": "U103",
+      "nivel": 1,
+      "orden": 233,
+      "hanzi": "想",
+      "antes": "pensar en; querer; echar de menos; creer",
+      "despues": "querer; pensar; extrañar"
+    },
+    {
+      "id": "U104",
+      "nivel": 1,
+      "orden": 235,
+      "hanzi": "小朋友",
+      "antes": "niño; forma de dirigirse a un niño",
+      "despues": "niño; niña (trato cariñoso)"
+    },
+    {
+      "id": "U105",
+      "nivel": 1,
+      "orden": 237,
+      "hanzi": "小学",
+      "antes": "escuela primaria; primaria",
+      "despues": "escuela primaria"
+    },
+    {
+      "id": "U106",
+      "nivel": 1,
+      "orden": 240,
+      "hanzi": "写",
+      "antes": "escribir; redactar",
+      "despues": "escribir"
+    },
+    {
+      "id": "U107",
+      "nivel": 1,
+      "orden": 246,
+      "hanzi": "休息",
+      "antes": "descansar; tomarse un descanso",
+      "despues": "descansar"
+    },
+    {
+      "id": "U108",
+      "nivel": 1,
+      "orden": 247,
+      "hanzi": "学",
+      "antes": "aprender; estudiar; -ología",
+      "despues": "aprender; estudiar"
+    },
+    {
+      "id": "U109",
+      "nivel": 1,
+      "orden": 252,
+      "hanzi": "要",
+      "antes": "querer; haber de; deber",
+      "despues": "querer; ir a; tener que"
+    },
+    {
+      "id": "U110",
+      "nivel": 1,
+      "orden": 254,
+      "hanzi": "一",
+      "antes": "uno; entero; en cuanto",
+      "despues": "uno; una"
+    },
+    {
+      "id": "U111",
+      "nivel": 1,
+      "orden": 255,
+      "hanzi": "衣服",
+      "antes": "ropa; vestimenta",
+      "despues": "ropa"
+    },
+    {
+      "id": "U112",
+      "nivel": 1,
+      "orden": 258,
+      "hanzi": "一半",
+      "antes": "mitad",
+      "despues": "la mitad"
+    },
+    {
+      "id": "U113",
+      "nivel": 1,
+      "orden": 259,
+      "hanzi": "一下",
+      "antes": "un poquito/un rato; una vez; en una ocasión",
+      "despues": "un momento; una vez (acción breve)"
+    },
+    {
+      "id": "U114",
+      "nivel": 1,
+      "orden": 263,
+      "hanzi": "有",
+      "antes": "tener; hay; algunos",
+      "despues": "tener; haber"
+    },
+    {
+      "id": "U115",
+      "nivel": 1,
+      "orden": 264,
+      "hanzi": "有的",
+      "antes": "(hay) algunos (que son...); algunos (existen)",
+      "despues": "algunos"
+    },
+    {
+      "id": "U116",
+      "nivel": 1,
+      "orden": 265,
+      "hanzi": "有点儿",
+      "antes": "ligeramente; un poco; algo",
+      "despues": "un poco; algo"
+    },
+    {
+      "id": "U117",
+      "nivel": 1,
+      "orden": 266,
+      "hanzi": "有些",
+      "antes": "algo; un poco",
+      "despues": "algunos; un poco"
+    },
+    {
+      "id": "U118",
+      "nivel": 1,
+      "orden": 268,
+      "hanzi": "元",
+      "antes": "yuan; unidad monetaria; primero",
+      "despues": "yuan"
+    },
+    {
+      "id": "U119",
+      "nivel": 1,
+      "orden": 269,
+      "hanzi": "月",
+      "antes": "mes; la luna",
+      "despues": "mes; luna"
+    },
+    {
+      "id": "U120",
+      "nivel": 1,
+      "orden": 270,
+      "hanzi": "再",
+      "antes": "otra vez; luego; aún más",
+      "despues": "otra vez; más; luego"
+    },
+    {
+      "id": "U121",
+      "nivel": 1,
+      "orden": 273,
+      "hanzi": "早",
+      "antes": "temprano; mañana; buenos días",
+      "despues": "temprano; buenos días"
+    },
+    {
+      "id": "U122",
+      "nivel": 1,
+      "orden": 275,
+      "hanzi": "早上",
+      "antes": "(temprano por la) mañana",
+      "despues": "la mañana (temprano)"
+    },
+    {
+      "id": "U123",
+      "nivel": 1,
+      "orden": 281,
+      "hanzi": "这个",
+      "antes": "(pronombre) este; (adjetivo) este",
+      "despues": "este; esta; esto"
+    },
+    {
+      "id": "U124",
+      "nivel": 1,
+      "orden": 285,
+      "hanzi": "真",
+      "antes": "verdaderamente; real",
+      "despues": "de verdad; real"
+    },
+    {
+      "id": "U125",
+      "nivel": 1,
+      "orden": 286,
+      "hanzi": "正在",
+      "antes": "en proceso de (hacer algo); actualmente",
+      "despues": "estar (haciendo algo)"
+    },
+    {
+      "id": "U126",
+      "nivel": 1,
+      "orden": 287,
+      "hanzi": "只",
+      "antes": "clasificador para animales y objetos de una pieza",
+      "despues": "clasificador para animales y para una pieza de un par"
+    },
+    {
+      "id": "U127",
+      "nivel": 1,
+      "orden": 290,
+      "hanzi": "中文",
+      "antes": "la lengua china (escrita)",
+      "despues": "idioma chino"
+    },
+    {
+      "id": "U128",
+      "nivel": 1,
+      "orden": 293,
+      "hanzi": "中学生",
+      "antes": "estudiante de secundaria; estudiante de bachillerato",
+      "despues": "estudiante de secundaria"
+    },
+    {
+      "id": "U129",
+      "nivel": 1,
+      "orden": 294,
+      "hanzi": "住",
+      "antes": "vivir en; mantenerse firme",
+      "despues": "vivir (en un lugar)"
+    },
+    {
+      "id": "U130",
+      "nivel": 1,
+      "orden": 295,
+      "hanzi": "桌子",
+      "antes": "escritorio, mesa",
+      "despues": "mesa; escritorio"
+    },
+    {
+      "id": "U131",
+      "nivel": 1,
+      "orden": 298,
+      "hanzi": "坐",
+      "antes": "sentarse; ir en",
+      "despues": "sentarse; ir en (un transporte)"
+    },
+    {
+      "id": "U132",
+      "nivel": 1,
+      "orden": 300,
+      "hanzi": "做饭",
+      "antes": "preparar una comida; cocinar",
+      "despues": "cocinar"
+    }
+  ],
+  "frases": [],
+  "traducciones": []
+}

@@ -377,7 +377,7 @@
       "pinyin": "běn",
       "partOfSpeech": "副、代",
       "sourceLevelLabel": "5",
-      "meaningEs": "palabra de medida para libros; origen; original"
+      "meaningEs": "clasificador para libros; origen; original"
     },
     {
       "sourceOrder": 2041,
@@ -863,7 +863,7 @@
       "pinyin": "cè",
       "partOfSpeech": "量",
       "sourceLevelLabel": "5",
-      "meaningEs": "palabra de medida para volúmenes de un libro; volumen; registro; cuadernillo"
+      "meaningEs": "clasificador para volúmenes de un libro; volumen; registro; cuadernillo"
     },
     {
       "sourceOrder": 2095,
@@ -2708,7 +2708,7 @@
       "pinyin": "dǔ",
       "partOfSpeech": "动、形、量",
       "sourceLevelLabel": "5",
-      "meaningEs": "muro; bloquear; tapar; palabra de medida para muros"
+      "meaningEs": "muro; bloquear; tapar; clasificador para muros"
     },
     {
       "sourceOrder": 2300,
@@ -2816,7 +2816,7 @@
       "pinyin": "duǒ",
       "partOfSpeech": "量",
       "sourceLevelLabel": "5",
-      "meaningEs": "palabra de medida para flores y nubes; lóbulo de la oreja"
+      "meaningEs": "clasificador para flores y nubes; lóbulo de la oreja"
     },
     {
       "sourceOrder": 2312,
@@ -3338,7 +3338,7 @@
       "pinyin": "fù",
       "partOfSpeech": "量",
       "sourceLevelLabel": "5",
-      "meaningEs": "palabra de medida para pares y juegos; suplente; vice-"
+      "meaningEs": "clasificador para pares y juegos; suplente; vice-"
     },
     {
       "sourceOrder": 2370,
@@ -3644,7 +3644,7 @@
       "pinyin": "gēn",
       "partOfSpeech": "名、量",
       "sourceLevelLabel": "5",
-      "meaningEs": "palabra de medida para cosas largas y delgadas; raíz; base"
+      "meaningEs": "clasificador para cosas largas y delgadas; raíz; base"
     },
     {
       "sourceOrder": 2404,
@@ -4220,7 +4220,7 @@
       "pinyin": "háng",
       "partOfSpeech": "名、量",
       "sourceLevelLabel": "5",
-      "meaningEs": "palabra de medida para las hileras o las líneas"
+      "meaningEs": "clasificador para las hileras o las líneas"
     },
     {
       "sourceOrder": 2468,
@@ -4751,7 +4751,7 @@
       "pinyin": "jí",
       "partOfSpeech": "名、量",
       "sourceLevelLabel": "5",
-      "meaningEs": "grado; nivel; rango; palabra de medida para escalones"
+      "meaningEs": "grado; nivel; rango; clasificador para escalones"
     },
     {
       "sourceOrder": 2527,
@@ -5057,7 +5057,7 @@
       "pinyin": "jià",
       "partOfSpeech": "名、动、量",
       "sourceLevelLabel": "5",
-      "meaningEs": "palabra de medida para aviones y máquinas grandes; marco; bastidor; armazón"
+      "meaningEs": "clasificador para aviones y máquinas grandes; marco; bastidor; armazón"
     },
     {
       "sourceOrder": 2561,
@@ -5462,7 +5462,7 @@
       "pinyin": "jiè",
       "partOfSpeech": "量",
       "sourceLevelLabel": "5",
-      "meaningEs": "palabra de medida para eventos que vuelven cada año; plazo"
+      "meaningEs": "clasificador para eventos que vuelven cada año; plazo"
     },
     {
       "sourceOrder": 2606,
@@ -5975,7 +5975,7 @@
       "pinyin": "kē",
       "partOfSpeech": "量",
       "sourceLevelLabel": "5",
-      "meaningEs": "palabra de medida para cosas pequeñas y redondas"
+      "meaningEs": "clasificador para cosas pequeñas y redondas"
     },
     {
       "sourceOrder": 2663,
@@ -7469,7 +7469,7 @@
       "pinyin": "pǐ",
       "partOfSpeech": "量",
       "sourceLevelLabel": "5",
-      "meaningEs": "palabra de medida para caballos y rollos de tela; rollo de tela; equiparable; uno de un par"
+      "meaningEs": "clasificador para caballos y rollos de tela; rollo de tela; equiparable; uno de un par"
     },
     {
       "sourceOrder": 2829,
@@ -9611,7 +9611,7 @@
       "pinyin": "shù",
       "partOfSpeech": "量",
       "sourceLevelLabel": "5",
-      "meaningEs": "palabra de medida para ramos y atados; atar; contener"
+      "meaningEs": "clasificador para ramos y atados; atar; contener"
     },
     {
       "sourceOrder": 3067,
@@ -9899,7 +9899,7 @@
       "pinyin": "suǒ",
       "partOfSpeech": "量、名",
       "sourceLevelLabel": "5",
-      "meaningEs": "lugar; lo que; palabra de medida para edificios"
+      "meaningEs": "lugar; lo que; clasificador para edificios"
     },
     {
       "sourceOrder": 3099,

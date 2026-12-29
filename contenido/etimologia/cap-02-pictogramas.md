@@ -4,6 +4,8 @@
 > tradicionales y no están contrastadas con un especialista. La lista completa y su
 > clasificación están en `pictogramas-hsk1-3.json`. Duración prevista: 3 min.
 
+Entradilla: El sol, la luna, una montaña de tres picos. Son pocos, pero de estos dibujos sale casi todo lo demás.
+
 ## Idea central
 
 Los pictogramas son el punto de partida de la escritura china: un **dibujo
@@ -56,8 +58,7 @@ recordarlo.
 La fuente automática marca como pictográficos algunos caracteres que otras fuentes
 clasifican de otra forma. Por ejemplo 老 (ejemplo clásico de «derivado»), 北
 (dos personas de espaldas: compuesto), 少 y 元 (indicativos) o 再 y 能 (dudosos).
-Por eso la lista de `pictogramas-hsk1-3.json` los separa en **claros, dudosos y
-descartados**, para que la docente decida.
+Por eso nuestra lista los separa en **claros, dudosos y descartados**.
 
 ## Para llevarte
 
@@ -69,8 +70,7 @@ descartados**, para que la docente decida.
 ## Para practicar
 
 Al final del capítulo, el botón **«Practicar estos caracteres»** abre la colección
-«Pictogramas» (23 palabras de HSK 1 a 3 que son un dibujo). Es para el alumno con
-cuenta; sin sesión, el botón lleva a iniciar sesión.
+«Pictogramas» (23 palabras de HSK 1 a 3 que son un dibujo).
 
 ## Pendiente de verificar antes de publicar
 

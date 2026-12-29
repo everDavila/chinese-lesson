@@ -1,0 +1,86 @@
+{
+  "collection": {
+    "title": "Quehaceres del hogar",
+    "description": "Las tareas de la casa, la cocina, los objetos y lugares del hogar, y lo limpio y lo ordenado.",
+    "source_note": "Lista armada por Claude el 2026-11-23 a pedido de Ever, sobre el catálogo (HSK 3.0, niveles 1–9) más 22 expresiones y objetos fuera del temario que van sin nivel (contenido/palabras-extra-2026-11-23-quehaceres.json). Selección y orden nuestros, sin revisar por la profesora; las frases de las palabras fuera del temario son generadas y sin revisar."
+  },
+  "lessons": [
+    {
+      "title": "Tareas de la casa",
+      "words": [
+        "家务",
+        "打扫",
+        "打扫卫生",
+        "扫地",
+        "拖地",
+        "倒垃圾",
+        "收拾",
+        "整理",
+        "擦",
+        "擦桌子",
+        "洗",
+        "洗碗",
+        "洗衣服",
+        "晾",
+        "熨",
+        "铺床",
+        "浇花",
+        "洗手",
+        "修理",
+        "帮忙"
+      ]
+    },
+    {
+      "title": "En la cocina",
+      "words": [
+        "厨房",
+        "买菜",
+        "洗菜",
+        "切菜",
+        "炒菜",
+        "做饭",
+        "做菜",
+        "煮",
+        "烧水",
+        "蒸",
+        "锅",
+        "碗",
+        "盘子",
+        "筷子"
+      ]
+    },
+    {
+      "title": "Cosas y lugares de la casa",
+      "words": [
+        "家",
+        "房间",
+        "客厅",
+        "卧室",
+        "厕所",
+        "阳台",
+        "窗户",
+        "钥匙",
+        "洗衣机",
+        "吸尘器",
+        "拖把",
+        "抹布",
+        "垃圾",
+        "垃圾桶",
+        "毛巾",
+        "肥皂",
+        "开灯",
+        "关灯"
+      ]
+    },
+    {
+      "title": "Limpio y ordenado",
+      "words": [
+        "干净",
+        "脏",
+        "乱",
+        "整齐",
+        "清洁"
+      ]
+    }
+  ]
+}

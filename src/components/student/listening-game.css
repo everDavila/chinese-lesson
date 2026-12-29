@@ -1,0 +1,103 @@
+/* «Escuchar» (prototipo aprobado el 2026-12-28): la voz arriba y tres renglones de respuesta.
+   Los renglones tienen alto fijo (--oir-row) y el sitio del panel está reservado: al corregir no se
+   mueve ninguno. El círculo, el ✓ y los colores de cada respuesta son los de la hoja de cuaderno. */
+.oir {
+  --oir-row: clamp(66px, 10.5dvh, 92px);
+  --oir-rule: color-mix(in oklab, var(--input) 45%, var(--card));
+  --oir-line: color-mix(in oklab, var(--input) 70%, var(--background));
+  --oir-drop: clamp(96px, 17dvh, 144px);
+  --oir-ask: 254px;
+  --oir-top: 44px;
+  flex: 1 0 auto;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  min-width: 0;
+}
+/* El alto mínimo cubre los dos momentos: el botón con su pregunta, y la comparación con una oración de seis renglones. */
+.oir-ask { flex: 1 0 auto; min-width: 0; min-height: max(var(--oir-ask), calc(var(--oir-drop) + 88px)); display: flex; flex-direction: column; }
+
+/* Antes de responder: el botón sobre las cuerdas. */
+.oir-voice { position: relative; flex: 1; min-height: calc(var(--oir-drop) + 24px); display: grid; place-items: center; }
+.oir-strings { position: absolute; inset: 0; width: 100%; height: 100%; }
+.oir-strings path { stroke: var(--oir-line); stroke-width: 1; fill: none; }
+.oir-drop { position: relative; width: var(--oir-drop); height: var(--oir-drop); border-radius: 50%; background: var(--foreground); color: var(--background); display: grid; place-items: center; transition: transform .12s; }
+.oir-drop svg { width: 36%; height: 36%; }
+.oir-drop:active { transform: scale(.96); }
+.oir-drop:focus-visible { outline: 3px solid var(--ring); outline-offset: 4px; }
+.oir-q { flex: none; display: flex; align-items: center; gap: 8px; padding: 0 16px 10px 20px; }
+.oir-q h1 { flex: 1; font: 500 20px/1.2 var(--font-source-serif), serif; }
+.oir-q button { min-height: 48px; min-width: 48px; }
+
+/* Respondida: los dos sonidos frente a frente. En tinta lo que cambia, en gris lo común. */
+.oir-pair { flex: 1; min-height: 0; display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); }
+.oir-heard { container-type: inline-size; min-width: 0; min-height: 76px; display: grid; grid-template-rows: auto 1fr; padding-top: 10px; text-align: left; }
+.oir-heard + .oir-heard { border-left: 1px solid var(--oir-line); }
+.oir-heard:focus-visible { outline: 3px solid var(--ring); outline-offset: -4px; }
+@media (hover: hover) { .oir-heard:hover { background: color-mix(in oklab, var(--accent) 35%, var(--background)); } }
+.oir-cap { display: flex; align-items: center; gap: 8px; padding: 0 12px 0 20px; font-size: 14px; color: var(--muted-foreground); }
+.oir-heard + .oir-heard .oir-cap { padding-left: 14px; }
+.oir-cap svg { width: 18px; height: 18px; color: var(--foreground); }
+.oir-big { align-self: center; justify-self: center; padding-bottom: 8px; font: 400 min(var(--oir-top), calc((100cqi - 28px) / (var(--n) * .6)))/1.15 var(--font-source-serif), serif; color: var(--muted-foreground); white-space: nowrap; animation: oir-in .24s ease-out both; }
+.oir-big b { font-weight: 600; color: var(--hanzi-ink); }
+.oir-example { flex: none; padding: 6px 16px 8px 20px; animation: oir-in .24s ease-out both; }
+
+/* Los renglones de respuesta */
+.oir-opts { flex: none; background: var(--card); border-block: 1px solid var(--oir-rule); }
+.oir-opts > li { height: var(--oir-row); display: flex; min-width: 0; container-type: inline-size; }
+.oir-opts > li + li { border-top: 1px solid var(--oir-rule); }
+.oir-opts .cua-opt { --hz: min(44px, calc(144px / var(--max))); display: grid; grid-template-columns: max(76px, calc(var(--max) * var(--hz))) minmax(0, 1fr); align-items: center; gap: 16px; padding: 0 54px 0 20px; }
+.oir-opts .cua-mark { top: calc(50% - 11px); right: 16px; }
+.oir-hanzi { font: 400 var(--hz)/1.2 var(--font-noto-serif-sc), serif; color: var(--hanzi-ink); white-space: nowrap; }
+.oir-opts .cua-opt[data-state="dim"] .oir-hanzi { color: var(--muted-foreground); }
+.oir-note { min-width: 0; display: flex; flex-direction: column; }
+.oir-pin { font: 400 18px/1.2 var(--font-source-serif), serif; }
+.oir-main { font: 600 20px/1.15 var(--font-source-serif), serif; text-wrap: balance; animation: oir-in .24s ease-out both; }
+.oir-main[data-size="mid"] { font-size: 17px; }
+.oir-main[data-size="long"] { font-size: 14px; font-weight: 500; line-height: 1.2; }
+.oir-rest { margin-top: 2px; font-size: 13px; line-height: 1.3; color: var(--muted-foreground); display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; animation: oir-in .24s ease-out both; }
+@keyframes oir-in { from { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .oir * { animation: none !important; transition: none !important; } }
+
+/* En una pantalla alta sobra sitio: el sonido va más grande. */
+@media (min-height: 760px) { .oir { --oir-ask: 282px; --oir-top: 64px; } }
+@media (max-width: 350px) {
+  .oir { --oir-ask: 268px; --oir-top: 44px; }
+  .oir-opts .cua-opt { --hz: min(38px, calc(116px / var(--max))); gap: 10px; padding: 0 44px 0 14px; }
+  .oir-opts .cua-mark { right: 12px; }
+  .oir-main { font-size: 17px; }
+  .oir-main[data-size="mid"] { font-size: 15px; }
+  .oir-rest { font-size: 12px; line-height: 1.2; }
+}
+/* Tableta: una columna de 600 px, como la hoja de cuaderno. */
+@media (min-width: 640px) and (max-width: 1023px) {
+  .oir { width: min(600px, 100%); margin-inline: auto; border-inline: 1px solid var(--oir-rule); }
+}
+/* Escritorio: la voz y las respuestas lado a lado, hasta 900 px. */
+@media (min-width: 1024px) {
+  .oir { --oir-drop: 176px; --oir-top: 80px; flex: none; flex-direction: row; width: min(900px, calc(100% - 96px)); height: clamp(380px, calc(100dvh - 268px), 580px); margin: auto; border: 1px solid var(--oir-rule); overflow: hidden; }
+  .oir-ask { flex: 1 1 50%; min-height: 0; }
+  .oir-q { padding: 0 20px 20px 28px; }
+  .oir-q h1 { font-size: 22px; }
+  .oir-heard { padding-top: 20px; }
+  .oir-cap { padding-left: 28px; font-size: 15px; }
+  .oir-example { padding: 16px 24px 24px 28px; }
+  .oir-opts { flex: 1 1 50%; min-width: 0; display: grid; grid-auto-rows: minmax(0, 1fr); border: 0; border-left: 1px solid var(--oir-rule); }
+  .oir-opts > li { height: auto; min-height: 0; }
+  .oir-opts .cua-opt { --hz: min(60px, calc(46cqi / var(--max))); grid-template-columns: max(92px, calc(var(--max) * var(--hz))) minmax(0, 1fr); gap: 20px; padding: 0 68px 0 28px; }
+  .oir-opts .cua-mark { top: calc(50% - 13px); right: 24px; }
+  .oir-pin { font-size: 22px; }
+  .oir-main { font-size: 24px; }
+  .oir-main[data-size="mid"] { font-size: 20px; }
+  .oir-main[data-size="long"] { font-size: 16px; }
+  .oir-rest { margin-top: 4px; font-size: 15px; }
+  /* Angosto (1024): el significado baja bajo el hanzi, en un hueco ya reservado. */
+  @container (max-width: 400px) {
+    .oir-opts .cua-opt { --hz: min(48px, calc(66cqi / var(--max))); grid-template-columns: minmax(0, 1fr); grid-template-rows: 60px 58px; align-content: center; gap: 0; }
+    .oir-opts .cua-mark { top: 20px; }
+    .oir-note { align-self: start; }
+    .oir-main { font-size: 20px; }
+    .oir-main[data-size="mid"] { font-size: 18px; }
+    .oir-rest { font-size: 14px; }
+  }
+}

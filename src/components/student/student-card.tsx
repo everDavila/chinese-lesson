@@ -1,13 +1,16 @@
 "use client";
 
-import { useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
+import { Suspense, useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
 import { Popover } from "@base-ui/react/popover";
 import { ArrowLeft, ArrowRight, ChevronUp, HelpCircle, RotateCcw, Settings, Volume2 } from "lucide-react";
 import { importLocalProgress, markKnown, recordPracticeEvent } from "@/actions/student";
+import { noteHomeChange } from "@/lib/home-freshness";
 import { CardBack } from "@/components/present/card-back";
 import { SentencePinyinToggle } from "./sentence-pinyin-toggle";
+import { NextExercises } from "./practice/next-exercises";
 import { HskBadge } from "./hsk-badge";
 import { BookmarkButton } from "./bookmark-button";
+import { useRatingLabel } from "./rating-labels";
 import { RatingDot } from "./rating-dot";
 import { ToneCurves } from "./tone-curves";
 import { ToneText } from "./tone-text";
@@ -28,11 +31,11 @@ import { StrokeCells, type CellsProgress, type StrokeCellsHandle } from "./strok
 // el dispositivo. Frente = practicar los trazos; al valorar gira al reverso.
 // Texto solo en español mientras sea piloto (como /lab/escritura).
 
-const RATINGS: { value: Rating; label: string; tone: string }[] = [
-  { value: 1, label: "Aún no la sé", tone: "bg-rating-1" },
-  { value: 2, label: "Difícil", tone: "bg-rating-2" },
-  { value: 3, label: "Bien", tone: "bg-rating-3" },
-  { value: 4, label: "Lo sé", tone: "bg-rating-4" },
+const RATINGS: { value: Rating; tone: string }[] = [
+  { value: 1, tone: "bg-rating-1" },
+  { value: 2, tone: "bg-rating-2" },
+  { value: 3, tone: "bg-rating-3" },
+  { value: 4, tone: "bg-rating-4" },
 ];
 
 const MODES: { value: Prefs["mode"]; label: string }[] = [
@@ -78,6 +81,7 @@ type Pending = { key: string; senseId: string; progress: CellsProgress; guide: b
  * queda el avance local, como en el piloto.
  */
 export function StudentCard({ lesson: fullLesson, signedIn = false, bookmarked = [], favoriteSentences }: { lesson: Lesson; signedIn?: boolean; bookmarked?: string[]; favoriteSentences?: string[] }) {
+  const ratingLabel = useRatingLabel();
   const prefs = useSyncExternalStore(prefsStore.subscribe, prefsStore.snapshot, prefsStore.serverSnapshot);
   const progress = useSyncExternalStore(progressStore.subscribe, progressStore.snapshot, progressStore.serverSnapshot);
   const cells = useRef<StrokeCellsHandle>(null);
@@ -91,11 +95,33 @@ export function StudentCard({ lesson: fullLesson, signedIn = false, bookmarked =
     [fullLesson, retryKeys],
   );
 
-  const [view, setView] = useState<"list" | "card">("list");
+  // Con una sola palabra (p. ej. un repaso de escritura de 1) se abre directo el lienzo; «Lista» sigue a un toque.
+  const [view, setView] = useState<"list" | "card">(fullLesson.items.length === 1 ? "card" : "list");
+  // La lista y la tarjeta son estado local, no rutas: sin esto el «atrás» del
+  // sistema (gesto en Android, botón del navegador) sale de toda la pantalla. Abrir
+  // la tarjeta añade una entrada al historial y «atrás» la cierra hacia la lista.
+  const openCard = () => {
+    // Si quedó una entrada de otra tarjeta (se salió sin cerrarla), se usa esa: dos pedirían dos «atrás».
+    if (!window.history.state?.rsCard) window.history.pushState({ ...window.history.state, rsCard: true }, "");
+    setView("card");
+  };
+  const closeCard = () => {
+    if (window.history.state?.rsCard) window.history.back();
+    else setView("list");
+  };
+  useEffect(() => {
+    const onPop = () => {
+      if (!window.history.state?.rsCard) setView("list");
+    };
+    window.addEventListener("popstate", onPop);
+    return () => window.removeEventListener("popstate", onPop);
+  }, []);
   const [index, setIndex] = useState(0);
   const [side, setSide] = useState<"front" | "back">("front");
   const [run, setRun] = useState(0);
   const [listOpen, setListOpen] = useState(false);
+  // «Ya la sé» en la última palabra vuelve a la lista: ahí sigue la fila «Sigue con estas palabras».
+  const [finishedByMark, setFinishedByMark] = useState(false);
   const [state, setState] = useState<{ key: string; progress: CellsProgress } | null>(null);
 
   const pending = useRef<Pending | null>(null);
@@ -121,7 +147,7 @@ export function StudentCard({ lesson: fullLesson, signedIn = false, bookmarked =
     sessionId.current ??= crypto.randomUUID();
     const suggestedRating = suggestRating(p.progress.mistakes, p.progress.total, p.progress.revealed);
     const effective = rating ?? suggestedRating;
-    void recordPracticeEvent({
+    noteHomeChange(recordPracticeEvent({
       sessionId: sessionId.current,
       senseId: p.senseId,
       outcome: p.progress.revealed ? "gave_up" : effective >= 3 ? "correct" : "wrong",
@@ -133,16 +159,19 @@ export function StudentCard({ lesson: fullLesson, signedIn = false, bookmarked =
       msToFirstAction: p.progress.msToFirstAction,
       msTotal: p.progress.msTotal,
       activeMs: Math.round(activity.current.activeMs),
-    });
+    }));
   };
   // «Ya la sé» / «No me la preguntes más»: lo marca y pasa a la siguiente palabra.
   const mark = (kind: "known" | "dismissed") => {
     if (!signedIn || !item.senseId) return;
     pending.current = null;
     sessionId.current ??= crypto.randomUUID();
-    void markKnown(item.senseId, kind, sessionId.current);
+    noteHomeChange(markKnown(item.senseId, kind, sessionId.current));
     if (index < count - 1) go(index + 1);
-    else setView("list");
+    else {
+      if (count > 1) setFinishedByMark(true);
+      setView("list");
+    }
   };
   const flushRef = useRef(flush);
   useEffect(() => {
@@ -172,7 +201,7 @@ export function StudentCard({ lesson: fullLesson, signedIn = false, bookmarked =
       const records = Object.entries(progressStore.snapshot())
         .filter(([key]) => UUID.test(key))
         .map(([senseId, r]) => ({ senseId, rating: r.rating, mistakes: r.mistakes, mode: r.mode, gaveUp: r.gaveUp, at: r.at }));
-      void importLocalProgress(records).then((ok) => {
+      noteHomeChange(importLocalProgress(records)).then((ok) => {
         if (ok) localStorage.setItem(UPLOADED_KEY, new Date().toISOString());
       });
     } catch {}
@@ -245,18 +274,25 @@ export function StudentCard({ lesson: fullLesson, signedIn = false, bookmarked =
             )
           )}
         </header>
-        <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+        {finishedByMark && (
+          <Suspense fallback={null}>
+            <NextExercises words={lesson.items.flatMap((it) => it.senseId ?? [])} current="escribir" />
+          </Suspense>
+        )}
+        {/* grid-cols-1 = minmax(0,1fr): sin columna explícita, la pista crece con el
+            texto truncado y a 360 px la lista se sale por la derecha. */}
+        <ul className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
           {lesson.items.map((it, i) => {
             const key = it.senseId ?? `${it.word.hanzi}#${it.senseIndex}`;
             const record = progress[key];
             const s = it.word.senses[it.senseIndex];
             return (
-              <li key={key}>
+              <li key={key} className="min-w-0">
                 <button
                   type="button"
                   onClick={() => {
                     go(i);
-                    setView("card");
+                    openCard();
                   }}
                   className="flex w-full items-center gap-4 rounded-2xl border border-border bg-card p-4 text-left transition-colors hover:bg-muted"
                 >
@@ -269,7 +305,7 @@ export function StudentCard({ lesson: fullLesson, signedIn = false, bookmarked =
                     <span
                       className={cn("size-3 shrink-0 rounded-full", RATINGS[record.rating - 1].tone)}
                       role="img"
-                      aria-label={`Última valoración: ${RATINGS[record.rating - 1].label}`}
+                      aria-label={`Última valoración: ${ratingLabel(record.rating)}`}
                     />
                   )}
                 </button>
@@ -281,19 +317,28 @@ export function StudentCard({ lesson: fullLesson, signedIn = false, bookmarked =
     );
   }
 
+  // Escribir no tiene pantalla final: al terminar la última palabra, la fila «Sigue con estas
+  // palabras» ocupa el lugar de «Siguiente palabra» (y va también en su detalle).
+  const isLast = index === count - 1 && count > 1;
+  const nextRow = (
+    <Suspense fallback={null}>
+      <NextExercises words={lesson.items.flatMap((it) => it.senseId ?? [])} current="escribir" className="mt-2" />
+    </Suspense>
+  );
+
   const segment =
-    "flex cursor-pointer items-center rounded-full px-4 py-1.5 text-sm font-medium transition-colors has-checked:bg-primary has-checked:text-primary-foreground has-focus-visible:ring-2 has-focus-visible:ring-ring hover:bg-muted has-checked:hover:bg-primary";
+    "flex min-h-11 min-w-0 flex-1 cursor-pointer items-center justify-center rounded-full px-2 py-1.5 text-center sm:flex-none sm:px-4 text-sm font-medium transition-colors has-checked:bg-primary has-checked:text-primary-foreground has-focus-visible:ring-2 has-focus-visible:ring-ring hover:bg-muted has-checked:hover:bg-primary";
 
   return (
     <div className="flex min-h-0 flex-1 flex-col">
       {side === "front" ? (
-        <header className="grid grid-cols-[1fr_auto_1fr] items-center gap-3 px-4 py-3 sm:px-6">
-          <div>
-            <Button variant="ghost" onClick={() => setView("list")}>
+        <header className="flex flex-wrap items-center justify-between gap-x-3 gap-y-2 px-4 py-3 sm:grid sm:grid-cols-[1fr_auto_1fr] sm:px-6">
+          <div className="order-1">
+            <Button variant="ghost" onClick={closeCard}>
               <ArrowLeft /> Lista
             </Button>
           </div>
-          <fieldset className="flex gap-1 rounded-full border border-border bg-card p-1">
+          <fieldset className="order-3 flex w-full min-w-0 justify-between gap-1 rounded-full border border-border bg-card p-1 sm:order-2 sm:w-auto sm:justify-start">
             <legend className="sr-only">Modo de práctica</legend>
             {MODES.map((m) => (
               <label key={m.value} className={segment}>
@@ -311,7 +356,7 @@ export function StudentCard({ lesson: fullLesson, signedIn = false, bookmarked =
               </label>
             ))}
           </fieldset>
-          <div className="flex justify-end gap-2">
+          <div className="order-2 flex justify-end gap-2 sm:order-3">
             {signedIn && item.senseId && <BookmarkButton key={item.senseId} senseId={item.senseId} initial={bookmarked.includes(item.senseId)} />}
             <Button variant="outline" size="icon" aria-label="Escuchar la palabra" onClick={() => speakChinese(item.word.hanzi)}>
               <Volume2 />
@@ -412,7 +457,7 @@ export function StudentCard({ lesson: fullLesson, signedIn = false, bookmarked =
             </div>
 
             {/* Franja de acciones de alto fijo: al terminar cambia el contenido, no la posición. */}
-            <div className="flex min-h-28 flex-col items-center justify-start gap-3" aria-live="polite">
+            <div className="flex w-full min-h-28 min-w-0 flex-col items-center justify-start gap-3 text-center" aria-live="polite">
               {!finished ? (
                 <>
                   <div className="flex flex-wrap items-center justify-center gap-3">
@@ -436,20 +481,20 @@ export function StudentCard({ lesson: fullLesson, signedIn = false, bookmarked =
               ) : prefs.after === "detail" ? (
                 <>
                   <p className="font-medium">{feedback(current)}</p>
-                  <div className="grid grid-cols-4 gap-2" role="group" aria-label="¿Cómo te fue? Toca para guardar y ver el detalle">
+                  <div className="grid w-full max-w-md grid-cols-2 gap-2 sm:grid-cols-4" role="group" aria-label="¿Cómo te fue? Toca para guardar y ver el detalle">
                     {RATINGS.map((r) => (
                       <button
                         key={r.value}
                         type="button"
                         onClick={() => rate(r.value)}
-                        aria-label={`${r.label}${suggested === r.value ? " (sugerida)" : ""}`}
+                        aria-label={`${ratingLabel(r.value)}${suggested === r.value ? " (sugerida)" : ""}`}
                         className={cn(
-                          "flex min-w-24 items-center justify-center gap-2 rounded-xl border-2 px-3 py-2.5 text-sm font-medium transition-colors hover:bg-muted",
+                          "flex min-h-11 min-w-0 items-center justify-center gap-2 rounded-xl border-2 px-2 py-2.5 text-sm font-medium transition-colors hover:bg-muted",
                           suggested === r.value ? "border-primary" : "border-border",
                         )}
                       >
                         <RatingDot value={r.value} tone={r.tone} />
-                        {r.label}
+                        {ratingLabel(r.value)}
                       </button>
                     ))}
                   </div>
@@ -457,6 +502,7 @@ export function StudentCard({ lesson: fullLesson, signedIn = false, bookmarked =
                     <Button variant="ghost" size="sm" onClick={restart}>Reiniciar</Button>
                     <Button variant="ghost" size="sm" onClick={() => setSide("back")}>Ver detalle sin valorar</Button>
                   </div>
+                  {isLast && nextRow}
                 </>
               ) : (
                 <>
@@ -468,6 +514,7 @@ export function StudentCard({ lesson: fullLesson, signedIn = false, bookmarked =
                     {index < count - 1 && <Button onClick={() => go(index + 1)}>Siguiente palabra</Button>}
                     <Button variant="link" onClick={() => setSide("back")}>Ver detalle</Button>
                   </div>
+                  {isLast && nextRow}
                 </>
               )}
             </div>
@@ -475,7 +522,8 @@ export function StudentCard({ lesson: fullLesson, signedIn = false, bookmarked =
         ) : (
           <div className="min-h-0 flex-1">
             <SentencePinyinToggle />
-            <CardBack key={itemKey} item={item} showPinyin={prefs.sentencePinyin} showTranslations lang="es" noteTerms={lesson.noteTerms} favoriteSentences={signedIn ? favoriteSentences : undefined} />
+            {isLast && progress[itemKey] && <div className="mx-auto max-w-2xl px-4 pt-4">{nextRow}</div>}
+            <CardBack mascot dense collapseExamples key={itemKey} item={item} showPinyin={prefs.sentencePinyin} showTranslations lang="es" noteTerms={lesson.noteTerms} favoriteSentences={signedIn ? favoriteSentences : undefined} />
           </div>
         )}
       </main>

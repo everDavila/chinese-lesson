@@ -15,6 +15,10 @@ export type Sentence = {
   status?: "unreviewed" | "reviewed" | "corrected";
   /** Frase maestra: la marca el admin con una estrella; sale siempre y primera. */
   master?: boolean;
+  /** Cuánto encaja con lo que el alumno está aprendiendo (src/lib/sentence-fit.ts); solo en Practicar. */
+  fit?: number;
+  /** Cuántas de sus palabras no ha visto el alumno (ídem). */
+  unseen?: number;
 };
 
 export type Sense = {
@@ -64,6 +68,8 @@ export type CharacterCard = {
 export type LessonItem = {
   /** Id del sentido en Supabase; ausente en la lección de demo local. */
   senseId?: string;
+  /** Número en el temario HSK 1 a 3: solo de esas palabras se puede preguntar a la IA. Solo en Practicar. */
+  order?: number;
   word: Word;
   senseIndex: number;
   characters: CharacterCard[];

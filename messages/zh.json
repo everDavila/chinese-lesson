@@ -1,11 +1,13 @@
 {
   "Common": {
+    "navLoading": "加载中…",
     "appName": "认识",
     "language": "界面语言",
     "signOut": "退出",
     "theme": "切换主题",
     "hskNote": "依据新版 HSK 3.0（2025），共九级。",
     "credits": "致谢",
+    "privacy": "隐私",
     "lab": "实验室"
   },
   "Home": {
@@ -34,7 +36,7 @@
     "createCollection": "新建合集",
     "navLabel": "备课空间",
     "lab": "实验室",
-    "learn": "了解更多"
+    "learn": "阅读"
   },
   "TeacherHome": {
     "eyebrow": "你的备课空间",
@@ -75,7 +77,16 @@
     "collectionMeta": "{lessons} 课 · {words} 个词",
     "recentMeta": "{words} 个词 · {collection} · 编辑于 {date}",
     "edit": "编辑",
-    "openCollection": "打开合集"
+    "openCollection": "打开合集",
+    "progressTitle": "你的进度",
+    "progressHint": "已经在课堂上讲过的课",
+    "progressOf": "共 {total} 课，已讲 {done} 课",
+    "progressAria": "已讲课程占 {percent}%",
+    "statLessons": "{count} 课",
+    "statCollections": "{count} 个合集",
+    "statClasses": "已上 {count} 次课",
+    "resumeHint": "你最近编辑的一课",
+    "resume": "继续这一课"
   },
   "HskLibrary": {
     "library": "Renshi 资源库",
@@ -242,6 +253,9 @@
     "save": "保存",
     "cancel": "取消",
     "copyNote": "这是模板的副本：在这里的修改不会影响模板。",
+    "collectionIcon": "学生看到的主题图标",
+    "collectionIconAuto": "自动（根据标题）",
+    "collectionIconHint": "显示在“学习”和“练习”里的主题旁。自动会根据标题选择。",
     "newLesson": "课程名称（例如：第 {n} 课）",
     "addLesson": "添加课程",
     "moveUp": "上移",
@@ -415,6 +429,7 @@
   },
   "Landing": {
     "howItWorks": "使用方式",
+    "readings": "阅读",
     "login": "登录",
     "title": "<hl>在语境中</hl>教中文词汇，不用再自己做卡片和幻灯片。",
     "intro": "从 HSK 3.0 中选词，或粘贴课本里的词表。认识会准备好例句、发音和笔顺。你只管教。",
@@ -448,7 +463,22 @@
     "participate": "互动",
     "participateTitle1": "问问他们懂了没有。",
     "participateTitle2": "学生来回答。",
-    "participateSub": "学生用手机投票，无需账号，完全匿名。",
+    "participateSub": "学生用手机投票，无需账号，完全匿名。书写课上，他们写下笔画，你实时看到结果。",
+    "study": "学习",
+    "studyTitle1": "每天练一点。",
+    "studyTitle2": "该复习什么，认识都记得。",
+    "studySub": "学生按主题练习、复习，并查看进度。目前是内部测试，凭邀请加入。",
+    "ctaStudy": "开始学习",
+    "goalToday": "今日目标",
+    "goalValue": "{done}/{goal} 分钟",
+    "streak": "连续 {count} 天",
+    "dueReview": "{count} 个词待复习",
+    "exStudy": "学习",
+    "exReview": "复习",
+    "exWrite": "书写",
+    "exTones": "声调",
+    "exMatch": "配对",
+    "exListen": "听力",
     "voteDemo": "投票示例",
     "voteSaved": "已投票。",
     "mottoTranslation": "",
@@ -460,7 +490,11 @@
     "accessSubject": "申请使用认识",
     "accessBody": "您好：\n\n我教中文，想试用认识。\n\n我的学生（水平、线上或线下课）：\n\n我现在用什么准备词汇：\n\n谢谢。",
     "ideaSubject": "关于认识的建议",
-    "ideaBody": "您好：\n\n我在教/学中文，希望认识能……\n"
+    "ideaBody": "您好：\n\n我在教/学中文，希望认识能……\n",
+    "studentAccessSubject": "我想试用认识（内测）",
+    "studentAccessBody": "你好：\n\n我在学中文，想试试认识。\n\n我的水平（HSK 或学了多久）：\n\n我跟老师学还是自学？\n\n谢谢。",
+    "rescueSubject": "挽救一个已放弃的想法：{title}",
+    "rescueBody": "您好：\n\n我在实验室看到了已放弃的想法「{title}」，我觉得可以这样换个思路：\n\n"
   },
   "Credits": {
     "title": "致谢",
@@ -497,18 +531,68 @@
     "tryPanda": "试一试",
     "tryPandaHint": "随便输入一个六位代码：熊猫会跟着当前格子，如果课堂不存在会有反应。",
     "items": {
+      "simulacro": {
+        "title": "HSK 三级模拟考试",
+        "summary": "新版考试的一半：听力、阅读和书写，按考试的题型和时间，大约 37 分钟。做完以后再看答案。",
+        "history": {
+          "start": "第一个试验版：35 道原创题（草稿），题型参照 2025 年官方格式。每段录音播放两遍，有两种声音。最后告诉你离 60% 还远、接近还是已超过。进度只保存在你的浏览器里，服务器不保存任何数据。"
+        }
+      },
+      "la-ultima-puerta": {
+        "title": "最后一道门",
+        "summary": "口语游戏：木牌升向锁孔，你大声说出来。说对了就转动一把钥匙；说错了木牌会裂开并回到最后；裂开的再错就会碎掉。六把钥匙打开城门。",
+        "history": {
+          "start": "第一个试验版：整局麦克风常开，5 秒内开口（听到声音时计时暂停），8 块木牌、6 把钥匙、碎 3 块即输，一次提示机会，三种声调严格度。由 Azure 自由识别判断对错。面板可在无麦克风时模拟，也可用晓晓的声音当麦克风。不保存任何数据。"
+        }
+      },
+      "hablar": {
+        "title": "用中文说出来",
+        "summary": "看到一张卡片（汉字或西班牙语意思），大声说出来：由 Azure 评估发音。两次机会，中间没有提示；没说对就显示答案和音频，下一轮再来。",
+        "history": {
+          "start": "第一个试点：10 个 HSK 1–2 词语（包括只差声调的词，如 买/卖、四/十），用来测试 Azure 发音评估能否分辨声调，以及每次尝试用多少秒音频。技术面板显示词、音节和音素的分数，阈值可调。不保存任何数据。"
+        }
+      },
+      "arte-temas": {
+        "title": "主题插画",
+        "summary": "宽卡片：文字在左、插画在右，浅色与深色模式，适用于 40 个主题。",
+        "history": {
+          "start": "第一版示意：单列宽卡片（首页 3 个主题，「合集」中 40 个并带搜索），使用占位图，并与现有卡片对比。不使用数据库。"
+        }
+      },
       "escritura": {
         "title": "书写",
         "summary": "学生用手指写汉字：描红或默写，有三种容错程度。",
         "history": {
-          "start": "第一次试验：学生用手指写字，描红或默写，有三种容错程度。"
+          "start": "第一次试验：学生用手指写字，描红或默写，有三种容错程度。",
+          "app": "用手指描写进入“练习”，成为“书写”练习。"
         }
       },
       "gramatica": {
         "title": "语法",
         "summary": "用 HSK 1 的 12 个语法点组句，可在课堂上投屏。",
         "history": {
-          "start": "试点：用 HSK 1 的 12 个语法点组句，有提示，并可在课堂上投屏。"
+          "start": "试点：用 HSK 1 的 12 个语法点组句，有提示，并可在课堂上投屏。",
+          "app": "进入“练习”，成为“语法”练习：西班牙语题目、用中文造句并附参考答案，涵盖 12 个 HSK 1 语法点。投影模式仍只在这里。",
+          "ia": "试点：句子不在参考答案中时，由 AI（DeepSeek）判断是否正确；结果共享缓存，并列出供团队确认或更正。"
+        }
+      },
+      "gramatica-trazo": {
+        "title": "写出那一块",
+        "summary": "一个带空格的 HSK 1 句子：凭记忆手写缺少的语法成分（没、了、吗……）。",
+        "history": {
+          "start": "试点：24 个带空格的 HSK 1 句子。用“书写”的笔画手写缺少的成分，不显示轮廓；错两笔后出现语法提示，写完显示原因。代替拼音键盘。不保存任何数据。"
+        }
+      },
+      "gramatica-niveles": {
+        "title": "分级语法",
+        "summary": "HSK 1 到 3 的语法：排序、选择和反向；HSK 2 起增加找错误和改写；HSK 3 增加选词填空。选择级别和主题，或全部混合。",
+        "history": {
+          "start": "试点：129 道 HSK 1 草稿练习（排序用准确的词块，选择二选一，反向三选一），显示拼音并说明每个答案的原因。HSK 2 和 3 即将推出。不保存任何数据。",
+          "descompon": "所有句子新增“拆解”：每个词的意思和作用、为什么这样说，以及同句型的其他例句。内容预先写好，仍是草稿。",
+          "estructura": "全部129个句子新增“句子结构”：按作用给词语分组，用“记住”提示常见错误，并列出同结构的其他句子。仍是草稿。",
+          "hsk-2-3": "HSK 2 和 3：528 道草稿练习。排序时有多余的词块（HSK 2 一个，并会提示；HSK 3 两三个，不提示），每个都说明原因。新增找错误、改写和选词填空。HSK 3 回答后才显示拼音和语法点；按住词块可以听发音。",
+          "temas": "按主题进入：60 个语法点分为 8 类，根据进度推荐下一个主题；每个主题有规则、例句和常见错误。混合练习中，回答后才显示主题。进度只保存在浏览器中。",
+          "seis-puntos": "根据官方大纲新增六个 HSK 3 语法点：只有……才、为了、对……来说和看起来、比……更和不比、动词＋着＋动词、起来／下去。新增 66 道练习，均为草稿。"
         }
       },
       "tinta": {
@@ -572,11 +656,38 @@
           "pageN": "第 {n} 页"
         }
       },
+      "cazador-tonos": {
+        "title": "声调猎手",
+        "summary": "听到一个字，在时间条用完之前抓住它的声调：三条命、越来越短的时间，速度和连击都有加分。",
+        "history": {
+          "start": "第一个试点：每轮 15 个 HSK 1–2 的字，四个声调均匀分布；每答对一次时间条就缩短；三条命；速度和连击加分。按键 1–4。不用数据库，最高分只保存在浏览器里。",
+          "sonido": "第二版：以声音为目标（有中文语音时，答题后才显示汉字），中央有脉冲，选中的曲线飞向脉冲，字卡进入本轮收藏，每个词一个圆点，连续答对三次回复一颗心，还有一轮短的复习，练习漏掉的词。答错时画出正确的曲线并再次朗读。",
+          "anillo": "第三版，依据 Ever 的设计：目标周围的计时圆环，最后两秒脉冲加快；收藏即本轮进度（字按声调颜色显示）；答对与答错除了颜色，还用形状区分（✓、✕、虚线边框）；答错后手动点“下一个声调”；结束页以“2 / 15”为主，复习是主按钮；分数缩小显示。",
+          "escucha": "第四版：先听，听完之后圆环才开始走（音频结束时开始；若浏览器不通知，最多等 3.5 秒），有 6 秒决定；可以提前作答，重听不扣时间。如果设备没有中文语音，就播放练习音（声调的旋律）并显示汉字；也可以手动选择。",
+          "arrastre": "第五版：把“回声”（目标圆圈）拖到一条曲线上作答，经过时曲线会高亮；点曲线或按 1–4 键仍然可用，点回声会再次播放。纠正时显示西班牙语释义（Gushi 未审校草稿，CC BY-SA 4.0，并显示声明）。",
+          "radio": "演变为“小墨的收音机”（/lab/la-radio）：玩法从选择曲线变成用手指画出曲线，带有背景杂音、电量和逐词揭开的录音。这个试点保持原样，方便对比。"
+        }
+      },
+      "la-radio": {
+        "title": "小墨的收音机",
+        "summary": "声调猎手的重新设计：一个字夹在收音机的杂音里响起，你用手指画出它声调的升降，抓住之后声音就变得清晰。",
+        "body": "可玩的试点：不保存任何内容，判定阈值尚未校准。简报见 BRIEF-LA-RADIO.md。",
+        "openLink": "在新标签页查看最初的样稿（无代码）",
+        "history": {
+          "start": "第一版样稿：合成的音节夹着杂音，用手指画出声调，并实时发声。三格电量，6 秒内开始画（手指在屏幕上时暂停），答得接近时对比曲线并可免费重试，也可点轮廓作答，结束页显示“还差 N 个”和再来一局。匿名声音，没有小墨。",
+          "voz": "第二版：重新显示汉字，朗读使用浏览器的声音（与现在声调猎手的备用声音相同），下面叠加 WebAudio 杂音。第一版曾隐藏汉字并用合成嗡嗡声，事先没有讨论过。",
+          "xiaomo": "第三版：小墨成为主角（按 Ever 的要求，对本栏目规则的例外），使用官方姿势。整轮都有背景杂音，抓住声调时中断。封面讲述故事：“集市几小时前就关门了……”。",
+          "niveles": "第四版：封面使用 Ever 的插画；两个等级，看字和只听；没有固定目标，录音（奶奶，我爱你）每抓住一个就补全一点，没听到的字显示为 ▒；电量耗尽时录音断断续续；再来一局先练漏掉的。",
+          "piloto": "第一个已编程的试点（样稿不再是这个页面）：纯逻辑及 14 项测试，用 WebAudio 实现杂音、实时信号和音效，设备语音（或预生成音频），小墨的官方姿势，按形状判定笔画。第 01 集“家庭”，两个等级都开放。不保存任何内容：进度、徽章和等级锁属于第二阶段。",
+          "mensaje": "试点第二版，Ever 试玩之后：音频播放时，画笔区域明确锁定（“请听……”），播放结束后才开放，最多等 2.2 秒（之前会悄悄忽略手指，最长要等 3.5 秒）；录音改为“妈妈，爸爸，奶奶，孩子，哥哥，姐姐”：每找回一个字就揭开包含它的词，不再是几乎与片段无关的整句。片段分两轮（第二轮是再给一次机会），找回全部后游戏结束。"
+        }
+      },
       "emparejar": {
         "title": "汉字与拼音配对",
         "summary": "把每个汉字拖到（或点选后放入）对应拼音的空位，每组 6 个，提交后批改。",
         "history": {
-          "start": "首个试点：2 页，每页 6 个 HSK 1 词，可用手指或鼠标拖动，也可先点字块再点空位（支持键盘）。同组不含同音词。不使用数据库。"
+          "start": "首个试点：2 页，每页 6 个 HSK 1 词，可用手指或鼠标拖动，也可先点字块再点空位（支持键盘）。同组不含同音词。不使用数据库。",
+          "app": "进入“练习”，成为“配对”练习：每轮五个，有反馈面板，答错的放到最后重做。"
         }
       },
       "quiz": {
@@ -584,21 +695,332 @@
         "summary": "同一轮里混合四选一和判断题，按答题速度计分，并可只重做错题。",
         "history": {
           "start": "首个试点：10 道 HSK 1 题，混合四选一和判断，有计时和积分，可只重做错题。不使用数据库。",
-          "contexto": "三种模式（认读、声调、听音），涵盖 HSK 1 至 3。揭晓答案时显示带发音的词、词义和该级别的短句。计时条带颜色和秒数。"
+          "contexto": "三种模式（认读、声调、听音），涵盖 HSK 1 至 3。揭晓答案时显示带发音的词、词义和该级别的短句。计时条带颜色和秒数。",
+          "app": "进入“练习”，成为“选择”“声调”“听力”练习，使用同一个反馈面板。"
         }
       },
       "tarjetas": {
         "title": "学生卡片（新版）",
         "summary": "学习：查看词语及语境后继续。复习：回忆后仅在背面评分。书写：未轮到的格子会提示，完成后出现大号 OK 并自动前进。",
         "history": {
-          "start": "第一个原型：学习模式（不评分）与复习分开，评分标签为「还不会 / 较难 / 不错 / 我会」，写完后显示大号反馈。"
+          "start": "第一个原型：学习模式（不评分）与复习分开，评分标签为「还不会 / 较难 / 不错 / 我会」，写完后显示大号反馈。",
+          "app": "进入“练习”，成为“学习”（新词卡片，不评分）和“卡片”（回忆并评分）。"
         }
       },
       "estudiante": {
         "title": "学生卡片",
         "summary": "逐笔练习单词，给自己打分并查看详情，无需账号：进度只保存在本设备。",
         "history": {
-          "start": "第一个试点：正面是笔画格（有描红、无描红或随机），1–4 自评，背面是详情。进度只保存在本设备。"
+          "start": "第一个试点：正面是笔画格（有描红、无描红或随机），1–4 自评，背面是详情。进度只保存在本设备。",
+          "app": "笔画练习和评分进入“练习”，成为“书写”；进度现在保存在账号中。"
+        }
+      },
+      "xiaomo": {
+        "title": "Xiaomo 实验室",
+        "summary": "吉祥物 Xiaomo 的测试台：表情、动画、尺寸、主题和加载错误。",
+        "body": "在用于界面之前先试用 Xiaomo 组件（v0.8 包）：14 种表情、17 种动画、16 到 512 像素的尺寸、浅色和深色主题、减少动态效果以及错误情况。不会改动 Renshi 的任何界面。",
+        "history": {
+          "start": "第一版：图库、动画实验室、带 JSX 代码的配置器，以及尺寸、场景和性能测试。",
+          "v081": "0.8.1 版：统一组件、较重动画策略、减少动态效果模拟和自动化测试。",
+          "v09": "0.9 版（测试中）：体验部分，含 17 种行为、频率与优先级规则，以及不显示吉祥物的场景。"
+        },
+        "ui": {
+          "end": "Xiaomo 测试结束。",
+          "configTitle": "配置器",
+          "configHint": "选择表情、动画、尺寸和主题，旁边会生成 JSX 代码。主题会切换整个页面，与 Renshi 使用的相同。",
+          "previewAlt": "Xiaomo 预览",
+          "renderedAs": "渲染为",
+          "renderedIcon": "SVG 符号",
+          "renderedFrame": "逐帧动画 WebP",
+          "renderedCss": "静态 WebP + CSS 动画",
+          "renderedStatic": "静态 WebP",
+          "source": "文件",
+          "natural": "原始尺寸",
+          "shown": "显示尺寸",
+          "incompatible": "此动画内置了“{pose}”表情：使用其他表情时只显示静态图。",
+          "expression": "表情",
+          "auto": "自动（动画自带）",
+          "animation": "动画",
+          "none": "无（静态）",
+          "typeCss": "CSS",
+          "typeFrames": "逐帧 WebP",
+          "size": "尺寸",
+          "theme": "主题",
+          "themeLight": "浅色",
+          "themeDark": "深色",
+          "themeNote": "切换页面的真实主题。",
+          "motion": "动态效果",
+          "motionNormal": "跟随系统",
+          "motionReduced": "减少（模拟）",
+          "systemMotion": "系统偏好（减少动态效果）：{value}",
+          "yes": "是",
+          "no": "否",
+          "play": "播放",
+          "pause": "暂停",
+          "restart": "重新开始",
+          "jsx": "JSX 代码",
+          "copy": "复制",
+          "copied": "已复制",
+          "galleryTitle": "表情图库",
+          "galleryHint": "清单中的 {n} 种表情，附名称和技术标识。",
+          "gallerySelected": "已选择：",
+          "labTitle": "动画实验室",
+          "labHint": "{n} 种动画：{css} 种 CSS，{frames} 种逐帧 WebP。默认暂停：动画 WebP 只在播放时才下载。较重的（超过 600 KB）需允许后才加载。",
+          "typeCssShort": "CSS",
+          "typeFramesShort": "逐帧 WebP",
+          "compatAll": "适用于全部 14 种表情",
+          "compatFixed": "仅适用于“{pose}”；其他表情只显示静态图",
+          "loop": "循环",
+          "once": "一次",
+          "noDeform": "无变形",
+          "deform": "变形了！",
+          "sizesTitle": "尺寸",
+          "sizesHint": "小于 48 像素使用 SVG 符号；48 到 128 使用 256 的 WebP；更大使用 512 的。",
+          "contextTitle": "使用场景",
+          "contextHint": "Xiaomo 在实际使用场景中的样子。这些是带示例文字的示意，不是真实界面。",
+          "contextReplay": "重播动画",
+          "ctx": {
+            "welcome": {
+              "title": "欢迎",
+              "text": "你好，我在等你。继续学你的词吗？"
+            },
+            "empty": {
+              "title": "空状态",
+              "text": "难词会出现在这里。先练一个再回来。"
+            },
+            "correct": {
+              "title": "答对了",
+              "text": "对！认识的意思是“知道”。"
+            },
+            "wrong": {
+              "title": "答错了",
+              "text": "差一点。那个声调不是第二声。再试一次。"
+            },
+            "hint": {
+              "title": "学习提示",
+              "text": "看左边的部首：它告诉你这个字和什么有关。"
+            },
+            "celebrate": {
+              "title": "庆祝",
+              "text": "连续 7 天！今天的目标已完成。"
+            },
+            "loading": {
+              "title": "加载状态",
+              "text": "正在准备你的复习……"
+            }
+          },
+          "perfTitle": "性能",
+          "perfHint": "检查所有资源是否存在、大小，以及哪些已经下载。",
+          "perfVerify": "检查资源",
+          "perfMeasure": "测量已加载",
+          "perfMissing": "{total} 个资源中缺少 {n} 个。",
+          "perfAllOk": "全部 {total} 个资源都存在。",
+          "perfWeight": "总大小 {size}",
+          "perfDetail": "逐文件详情",
+          "perfLoaded": "打开页面后已下载：{total} 个 Xiaomo 资源，其中 {animated} 个是动画 WebP。",
+          "failTitle": "图片加载失败时",
+          "failText": "这两个故意使用不存在的路径。应留下同样大小的空位，不出现破损图标，并带有无障碍文字。",
+          "failAlt": "无法加载 Xiaomo",
+          "previewRegion": "Xiaomo 预览（可滚动）",
+          "stateTitle": "动态状态",
+          "stateValues": {
+            "static": "静态",
+            "playing": "播放中",
+            "paused": "已暂停（手动）",
+            "reduced": "减少动态效果"
+          },
+          "stateReducedSim": "减少动态效果（模拟）",
+          "stateReducedSystem": "减少动态效果（系统偏好）",
+          "allowHeavy": "允许较重的动画",
+          "allowHeavyHint": "超过 600 KB。未允许时使用轻量替代。",
+          "heavyBlocked": "较重动画未获允许：改为显示{fallback}。",
+          "fallbackStatic": "静态表情",
+          "heavyTag": "较重，特定用途",
+          "pauseManual": "手动暂停",
+          "pauseHint": "CSS 会停在当前位置；WebP 会回到静态表情。与减少动态效果不同。",
+          "sizeRegion": "Xiaomo {size} 像素（可滚动）",
+          "maxDuration": "最长时长",
+          "maxDurationNone": "不限制",
+          "maxDurationHint": "时间到后保持静止。只停止动画；仅在动画播放时计时。"
+        },
+        "exp": {
+          "title": "体验（v0.9）",
+          "hint": "按事件测试小墨的行为：使用真实组件，不改动任何页面。规则来自 design/xiaomo/experience，文字来自 messages/*.json。",
+          "lang": "消息语言",
+          "pinyin": "显示拼音",
+          "role": "角色",
+          "roleStudent": "学生",
+          "roleTeacher": "老师",
+          "reduced": "动效",
+          "reducedSystem": "跟随系统",
+          "reducedReduce": "减弱（模拟）",
+          "reducedNo": "不减弱（模拟）",
+          "context": "场景",
+          "ctxNone": "正常",
+          "ctxPresentation": "共享演示",
+          "ctxAudio": "正在播放音频",
+          "ctxStrokes": "笔画动画中",
+          "saveData": "省流量",
+          "achConfirmed": "成就已确认并可见",
+          "accountStore": "账号持久化可用",
+          "clock": "可控时钟",
+          "clockValue": "{s} 秒",
+          "clockPlus": "+{s} 秒",
+          "newCard": "新卡片",
+          "newPractice": "新练习",
+          "newAchievement": "新成就",
+          "newSession": "新会话",
+          "dismiss": "收起小墨",
+          "ids": "当前范围",
+          "events": "事件",
+          "groupStart": "开始与练习",
+          "groupRatings": "自评（不是对错）",
+          "groupResult": "答案、结果与成就",
+          "groupStates": "状态",
+          "request": "触发",
+          "decision": "决定",
+          "shown": "显示",
+          "hidden": "隐藏",
+          "reasonBlocked": "此场景不显示吉祥物",
+          "reasonRole": "其他角色",
+          "reasonFrequency": "已显示过（频率）",
+          "reasonLower": "已有更高优先级的显示中",
+          "reasonScope": "缺少卡片、练习或成就标识",
+          "noteReduced": "减弱动效：无动画",
+          "noteCooldown": "15 秒冷却：静态姿势",
+          "noteHeavy": "未确认成就的重动画：静态姿势",
+          "noteSave": "省流量：静态姿势",
+          "noteRepeat": "同一实例：不重复",
+          "replaces": "替换 {event}",
+          "degraded": "无持久化：「每账号一次」仅限本次会话",
+          "stageEmpty": "无吉祥物：请选择一个事件。",
+          "log": "记录",
+          "logEmpty": "还没有请求。",
+          "messages": "消息",
+          "contract": "事件契约",
+          "loading": "加载",
+          "loadingElapsed": "已过 {ms} 毫秒",
+          "phaseHidden": "不显示（加载很快）",
+          "phaseAnimated": "动画中",
+          "phaseStatic": "静态（已过 5 秒）",
+          "ratingNote": "学习者自评：小墨不会说「对」或「错」。",
+          "objective": "有客观答案的练习",
+          "reasonObjective": "结果不是客观的（自评）",
+          "greeting": "学生首页问候",
+          "greetingHint": "首页的真实组件：该用户在此设备上第一次进入时才带动画问候（localStorage）；之后保持中性、静止。",
+          "greetingUser": "用户",
+          "greetingEnter": "重新进入",
+          "greetingClear": "清除标记"
+        }
+      },
+      "portada": {
+        "title": "面向学生和老师的首页",
+        "summary": "公开首页的样稿：顶部三个按钮——学生、老师和实验室。每个按钮切换整个页面；默认显示学生版。",
+        "history": {
+          "start": "第一版样稿：学生首页（学习、练习、游戏）、老师首页（现在的首页及其优点），实验室作为第三个按钮。正式首页在批准前保持不变。",
+          "real": "成为正式首页（/）：默认显示学生版，老师和实验室作为按钮；「开始学习」通往内部测试（/alfa）。"
+        }
+      },
+      "sonidos": {
+        "title": "怎么读？",
+        "summary": "看拼音选汉字，或看汉字选读音，两个方向混在一起。练的是认读：选完之后才播放音频。",
+        "history": {
+          "start": "第一个试点：交替出现“是哪个汉字？”和“怎么读？”，4 个选项来自本次练习，按读音相近程度排序。使用 Azure 语音。使用示例课程，不保存任何数据。先从练习中移出，打磨好再给学生用。",
+          "rediseno": "改版：改名为“怎么读？”，练认读而不是听力（选之前不播放任何声音）。两个方向随机混合，带中式边框的纸质卡片，声调元音用对应颜色，答错时显示“你选的 / 正确答案”并可听两者，结束页显示最容易混淆的声调组合和“练习这些词对”。",
+          "practicar": "移到“练习”的“语音”里：可以用任何来源（HSK 1–3、主题、频率或部首）练习，并保存进度。去掉“你选的 / 正确答案”框：回答后，选错的选项会写出它实际是什么，这个词还会出现在例句里。"
+        }
+      },
+      "resumen-semanal": {
+        "title": "每周小结",
+        "summary": "这一周练了什么、有什么变化、哪里还觉得难，以及下周从哪里开始。",
+        "history": {
+          "start": "第一个试验版：显示最近结束的一周和之前各周，需要账号；没有账号时显示示例。由程序计算，不使用人工智能，也不保存新的数据。"
+        }
+      },
+      "escucha-la-frase": {
+        "title": "听句子",
+        "summary": "听一整句话，从三个意思里选出正确的。另外两个句子和它有相同的词，只听懂一个词是不够的。",
+        "history": {
+          "start": "第一个试验版：每组十句，选自 HSK 1、2 或 3 级，由晓晓朗读。回答之前不显示中文。不保存任何数据。",
+          "practicar": "进入“练习”的听力理解部分，名为“句子”：可用任何来源，并保存进度。这里保留无需账号的演示。"
+        }
+      },
+      "prueba-de-nivel": {
+        "title": "水平测试",
+        "summary": "从 HSK 1 到 3 的阶梯：读词、听词，答对就往上走，答错就停下，告诉你从哪里开始。",
+        "history": {
+          "start": "第一版：每级两轮，每轮 6 个词，可以选「不知道」。只测词汇，不测语法。登录后可保存「今日课程」的起点；不保存答案。"
+        }
+      },
+      "clase": {
+        "title": "今日课程",
+        "summary": "Renshi 决定今天学什么，带你依次完成练习：复习、生词、语法、自己造句，以及做错的内容。",
+        "history": {
+          "start": "首个试验版：15、30 或 60 分钟的课程，涵盖 HSK 1 至 3 级，需要登录。语法仅限 HSK 1，仍为草稿。"
+        }
+      },
+      "reconoce-las-palabras": {
+        "title": "认出词语",
+        "summary": "中文词与词之间没有空格。在字与字之间点一下，把句子分成词，再看每个词的意思。",
+        "history": {
+          "start": "第一个试验版：每级 24 句，每组八句，切分还是草稿。有不止一种正确切法时，都算对。不保存任何数据。",
+          "bloques": "第二版，根据 Ever 的设计改做，并改了名字：原名“断句分词”。句子是一整块，分开时位置不动；每句有一条提示，讲解就在句子下面，逐词说明。可以再试一次。"
+        }
+      },
+      "corregir-mi-chino": {
+        "title": "改我的中文",
+        "summary": "用两个正在学的词写一个自己的句子，人工智能告诉你哪里不对、为什么。",
+        "history": {
+          "start": "第一个试验版：每组五句，选自 HSK 1、2 或 3 级，需要账号。不保存句子；词语和错误类型会用于诊断。"
+        }
+      },
+      "responde": {
+        "title": "怎么回答？",
+        "summary": "听别人说一句话，选出合适的回答；对方接着说，你再回答一次。其他选项听起来也很自然，要真正听懂才行。",
+        "history": {
+          "start": "第一个试验版：十二组对话，每级四组，内容还是草稿。先听，回答以后才显示文字。使用设备自带的语音。不保存任何数据。",
+          "voz": "问题和正确的回答改由晓晓朗读，有正常和慢速两种。",
+          "conversacion": "改成两轮对话：对方的话在左边，你的话在右边。重写了错误选项，不再一眼就能排除。“退出”会回到实验室。新句子使用设备自带的语音。"
+        }
+      },
+      "lee-un-texto": {
+        "title": "读短文",
+        "summary": "几行字的小故事，没有拼音和翻译，读完回答三个问题。不认识的词可以点开看；最后会显示你查了几个词。",
+        "history": {
+          "start": "第一个试验版：HSK 1、2、3 级各一篇，内容还是草稿。回答以后，会标出答案所在的那一行。没有录音。不保存任何数据。",
+          "ayudas": "新增按钮，可以在每个词上方显示拼音；每句话都有晓晓的录音，读完后还能连续听全文。回答之前用到的，都算作帮助。",
+          "preguntas": "从 HSK 2 开始用中文提问（选项是西班牙语），HSK 3 全部用中文；问题里也能显示拼音、点词查看。回答以后，只标出答案所在的那几个词。",
+          "niveles": "可以在列表里选择级别和短文，页面会推荐下一篇，也会列出还没写的短文。每篇都有自己的链接。成绩只保存在这个浏览器里。",
+          "textos": "新增十二篇短文：每级五篇，有故事、笑话、文化和人物。内容还是草稿，老师还没有审阅。"
+        }
+      },
+      "di-la-palabra": {
+        "title": "说一说",
+        "summary": "大声读出词语。应用告诉你是否听懂了，你再把自己的声音和示范对比。",
+        "history": {
+          "start": "第一个试验版：每组十个双音节或多音节词，选自 HSK 1、2 或 3 级。不评判声调：在之前的测试中，58 个读错的声调里，有 43 个被 Azure 当成正确。进入下一个词时，你的录音会被删除。不保存任何数据。"
+        }
+      },
+      "teclea-la-palabra": {
+        "title": "打出词语",
+        "summary": "句子里缺一个词：想起这个词，输入不带声调的拼音，再从同音字里选出每个汉字。",
+        "history": {
+          "start": "第一个试验版：每组十句，选自 HSK 1、2 或 3 级。也可以用中文输入法直接输入。不保存任何数据。",
+          "practicar": "进入“练习”的书写部分，名为“打字”：可用任何来源，并保存进度。这里保留无需账号的演示。"
+        }
+      },
+      "preguntar-en-la-ficha": {
+        "title": "词卡提问",
+        "summary": "写下你对一个词的疑问，人工智能会简短回答并给出例句。",
+        "history": {
+          "start": "第一个试验版：HSK 1 至 3 级的 1000 个词，需要账号。相同的问题只回答一次，供所有人使用，不保存提问者。"
+        }
+      },
+      "conversa": {
+        "title": "对话",
+        "summary": "带目标的小场景（在咖啡店点单、打车）：AI 扮演对方，结束后再纠正你的句子。",
+        "history": {
+          "start": "第一版试点：12 个草稿场景，每级 4 个，需要登录。对方用晓晓的声音回答；对话不保存，错的语法点会记入「我的难点」。"
         }
       }
     },
@@ -612,18 +1034,133 @@
     "filterTesting": "测试中",
     "filterImplemented": "已实现",
     "testingSince": "{date} 起",
-    "implementedOn": "{date} 实现"
+    "implementedOn": "{date} 实现",
+    "discarded": {
+      "historias": {
+        "title": "故事阅读",
+        "why": "写故事并维护它们意味着无止境地生产内容。保留下来的便宜方案：用现有例句做小短文。"
+      },
+      "teclado-tonos": {
+        "title": "带声调按钮的拼音键盘",
+        "why": "每个声调一个按钮，外加只练声调的复习。参考其他应用后放弃；现在声调在游戏里练。"
+      },
+      "camara-trazo": {
+        "title": "用相机或手写查汉字",
+        "why": "需要识别照片里的文字或手写：以目前的收益来说成本太高。"
+      },
+      "clasificacion": {
+        "title": "好友和排行榜",
+        "why": "和别人比赛会把课堂和个人学习混在一起，我们想把两者分开。"
+      },
+      "recordatorio": {
+        "title": "小组件和每日提醒",
+        "why": "需要安装的应用和通知。如果认识打包成应用，可以重新考虑。"
+      },
+      "fotos": {
+        "title": "用照片表示词义",
+        "why": "照片只固定词的一个意思，还会和句子抢注意力。保留的是汉字的演变。"
+      }
+    },
+    "discardedTitle": "已放弃的想法",
+    "discardedText": "我们放下它们是有原因的，原因就写在这里。如果你有办法让其中一个起死回生，请写信告诉我们：它可以回来。",
+    "discardedTag": "已放弃 · {date}",
+    "rescueButton": "提出挽救方案",
+    "emailHint": "邮件打不开？请写信到",
+    "copy": "复制",
+    "copied": "已复制"
   },
   "StudentWorkspace": {
+    "pfEyebrow": "我的个人空间",
+    "pfTagline": "我的中文之路。",
+    "pfLearnTitle": "我的学习",
+    "pfLearnHint": "每个词都算数。",
+    "pfStudied": "已学词语",
+    "pfKnown": "已掌握词语",
+    "pfTime": "学习时间",
+    "pfTimeHint": "最近 7 天",
+    "pfStreak": "当前连续天数",
+    "pfStreakDays": "{n} 天",
+    "pfKnownNone": "暂时没有：连续答对两次即为掌握。",
+    "pfStreakNone": "暂无连续记录：今天就可以开始。",
+    "pfDefs": "已学：有练习记录的词语。已掌握：最近两次都答对。",
+    "pfLearnEmptyTitle": "你的学习从这里开始",
+    "pfLearnEmptyText": "练习第一个词，这里就会显示你的进步。",
+    "pfLearnEmptyCta": "开始学习",
+    "pfNoData": "暂无数据",
+    "pfRhythmTitle": "我的节奏",
+    "pfActivityTitle": "学习活动",
+    "pfPeriodLabel": "时间段",
+    "pfPeriod7": "7 天",
+    "pfPeriod30": "30 天",
+    "pfRhythmTotal": "最近 {days} 天共记录 {n} 分钟。",
+    "pfRhythmActiveDays": "{days} 天中有 {active} 天学习。",
+    "pfRhythmAvg": "每个学习日 {n} 分钟",
+    "pfRhythmBest": "最长连续：{n} 天",
+    "pfRhythmEmpty": "最近 {days} 天没有学习记录。哪怕学一小会儿也好。",
+    "pfRhythmShort": "你的记录比这个时间段短：最初几天是账号创建之前，并非没有学习。",
+    "pfRhythmFoot": "坚持本身也是进步。",
+    "pfChartLabel": "最近 {days} 天每天的学习分钟数：共 {total} 分钟，学习 {active} 天。",
+    "pfChartDay": "日期",
+    "pfChartMin": "分钟",
+    "pfHskTitle": "我的 HSK 之路",
+    "pfHskHint": "按词汇等级查看你的进度。",
+    "pfHskCta": "查看各等级进度",
+    "pfHskEmpty": "暂无可用等级。",
+    "pfHskStart": "你还没有开始任何等级。学一个词，进度就会出现在这里。",
+    "pfImproveTitle": "继续进步",
+    "pfImproveHint": "看看哪些需要多练习。",
+    "pfImproveEmpty": "练习之后，这里会告诉你哪些值得加强。",
+    "pfAccTitle": "各项技能的正确率",
+    "pfAccExplain": "这是答对的比例（100 % 表示没有错误），不是错误率。",
+    "pfHardCount": "{n} 个难词",
+    "pfHardNone": "目前没有让你吃力的词。继续保持！",
+    "pfRecWeakest": "先练{skill}：这里进步空间最大。",
+    "pfSkillRecognize": "认读",
+    "pfSkillWrite": "书写",
+    "pfPracticeHard": "练习难词",
+    "pfDiagnostic": "查看详细诊断",
+    "pfLibraryTitle": "我的资料库",
+    "pfLibraryText": "{words} 个收藏词 · {sentences} 个收藏句",
+    "pfLibraryEmpty": "在“学习”中收藏词语和句子。",
+    "pfAccountTitle": "我的账户",
+    "pfExport": "下载我的数据",
+    "pfExportHint": "包含你的进度的 JSON 文件。",
+    "pfBlockError": "无法加载此部分。",
+    "pfRetry": "重试",
+    "pfDiagBack": "个人资料",
+    "pfDiagTitle": "详细诊断",
+    "pfDiagIntro": "哪些词让你吃力，以及各项技能的表现。根据你最近的练习计算。",
+    "pfDiagWords": "难词",
+    "pfDiagMistakes": "共 {n} 个错误",
+    "strugTitle": "你的难点",
+    "strugPair": "<a></a> 和 <b></b>",
+    "strugTones": "第 {a} 声和第 {b} 声",
+    "strugPairWhy": "你常把它们弄混。",
+    "strugPairToneWhy": "你常把它们弄混：只有声调不同。",
+    "strugTonesWhy": "标声调时你常把它们弄混。",
+    "strugGrammarWhy": "这个语法点你常出错。",
+    "strugWordWhy": "你在“{exercise}”里常答错。",
+    "strugPractice": "练习这个",
+    "strugPracticeGrammar": "练习语法",
+    "strugExit": "同一内容在不同的日子答错 3 次会出现在这里，连续答对 3 次后消失。",
+    "strugLearningTitle": "我还在了解你",
+    "strugLearningText": "同一内容在不同的日子答错 3 次后，会出现在这里。偶尔一天状态不好不算。",
+    "strugRecent": "最近答错的",
+    "strugAnswered": "你答的是 {answer}",
+    "pfDiagEmpty": "还没有练习记录。练习一个词，诊断就会出现在这里。",
     "home": "首页",
-    "practice": "学习",
+    "profile": "我的",
+    "dueBadge": "有待复习的词",
+    "memoryTitle": "我的记忆",
+    "memoryDue": "待复习",
+    "practice": "练习",
     "navLabel": "学生空间",
     "role": "学生",
     "greeting": "你好，{name}",
     "intro": "这里是你练习汉字的空间。",
-    "practiceTitle": "学习",
+    "practiceTitle": "练习",
     "practiceHint": "选择一个 HSK 等级或主题和词数：认识新词，用卡片复习，或一笔一画地书写。",
-    "practiceCta": "开始练习",
+    "practiceCta": "练习",
     "progressTitle": "你觉得难的词",
     "progressEmpty": "这里会显示哪些词比较难、该复习什么。练习一个词后就会出现。",
     "progressHint": "根据你最近几天的练习计算。",
@@ -636,7 +1173,7 @@
     "hardNone": "目前没有让你觉得难的词。",
     "reviewTitle": "待复习",
     "reviewDue": "你有 {n} 个词需要复习。",
-    "reviewNone": "已经复习完：现在没有需要复习的词。",
+    "reviewNone": "现在没有需要复习的词。",
     "reviewCta": "现在复习",
     "progress": "进度",
     "streakTitle": "你的连续天数",
@@ -651,6 +1188,7 @@
     "accuracyWrite": "书写正确率",
     "accuracyNone": "暂无练习",
     "accuracyOf": "基于最近 {n} 次练习",
+    "accuracyFew": "仅 {n} 次练习：数据较少",
     "streakBest": "最长连续：{n} 天",
     "streakRested": "含 {n} 个休息日：每周可休息一天，不会中断连续记录。",
     "streakRestart": "今天开始新的连续记录。",
@@ -685,33 +1223,178 @@
     "wordBack": "返回进度表",
     "wordStars": "{n, plural, =0 {还没有星} other {3 颗星中的 # 颗}}",
     "wordStarsLabel": "词语掌握度：3 颗星中的 {n} 颗",
-    "trackerBack": "返回首页",
+    "trackerBack": "返回学习",
     "statusNone": "未开始",
     "statusProgress": "进行中",
     "statusMastered": "已掌握",
     "statusDismissed": "已忽略",
+    "statusKnown": "已会",
+    "returnToReview": "放回复习",
+    "returnToReviewDone": "好了：它回到你的复习里了。",
+    "knownNote": "你把这个词标记为“已会”。它之后会回来再检查一次，或者不再问你。",
+    "dismissedNote": "你把这个词移出了复习。",
     "viewWords": "词语",
     "viewDots": "圆点",
     "viewLabel": "视图",
+    "pagePrev": "上一页",
+    "pageNext": "下一页",
+    "pageOf": "第 {from}–{to} 个，共 {total} 个",
+    "pageLabel": "追踪器分页",
     "levelPicker": "等级",
-    "trackerSummary": "已掌握 {mastered} · 进行中 {progress} · 未开始 {none}",
+    "trackerSummary": "已掌握 {mastered} · 进行中 {progress} · 待学 {none}",
+    "nextTitle": "继续练这 {n} 个词",
+    "nextOneTitle": "继续练这个词",
+    "nextSpeak": "口语",
+    "nextSoon": "即将推出",
+    "searchLabel": "搜索词语",
+    "searchPlaceholder": "汉字、拼音或释义",
+    "searchClear": "清除搜索",
+    "selectStart": "选择词语",
+    "selectHint": "点选想练习或保存为词组的词。",
+    "selectVisible": "再选 {n} 个",
+    "selectMax": "已选 {max} 个：一次练习最多这么多。",
+    "selectedCount": "已选 {n} 个",
+    "selectCancel": "取消",
+    "practiceNow": "开始练习",
+    "practiceShort": "练习",
+    "deckSave": "保存",
+    "deckSaveTitle": "保存 {n} 个词",
+    "deckSavedTitle": "已保存到「{name}」",
+    "deckSavedText": "已加入 {n} 个词。",
+    "deckSavedNone": "这些词都已经在词组里了。",
+    "deckPractice": "练习这个词组",
+    "deckKeepPicking": "继续选择",
+    "deckNewLabel": "新词组",
+    "deckNewPlaceholder": "例如：食物",
+    "deckCreate": "创建",
+    "deckAddLabel": "或加入已有词组",
+    "deckFull": "已满",
+    "deckWords": "{n} 个词",
+    "deckErrorFull": "放不下：一个词组最多 60 个词。",
+    "deckErrorDecks": "你已有 30 个词组，已达上限。请先在「学习」里删除一个。",
+    "deckErrorName": "请输入不超过 40 个字的名称。",
+    "deckErrorFailed": "保存失败，请重试。",
+    "deckMissingTitle": "这个词组不在了",
+    "deckMissingText": "它已被删除或为空。你的词组在「学习」里。",
+    "trackerEyebrow": "HSK 进度",
+    "trackerProgressOf": "共 {total} 个词",
+    "trackerMapTitle": "词汇地图",
+    "trackerShown": "{n} 个词",
+    "viewMap": "地图",
+    "viewList": "列表",
+    "chipAll": "全部",
+    "chipNone": "待学",
+    "chipProgress": "进行中",
+    "chipMastered": "已掌握",
+    "chipDismissed": "已排除",
+    "trackerSheetPractice": "练习这个词",
+    "trackerSheetOpen": "查看完整词条",
+    "trackerSheetClose": "关闭",
+    "trackerSheetLabel": "词 {hanzi}",
+    "trackerLearn": "学习 {level} · {n} 个词",
+    "trackerWrite": "书写 {level} · {n} 个词",
+    "trackerReviewSeen": "复习正在学的词 · {n}",
+    "trackerReviewLevel": "复习 {level}",
     "trackerEmpty": "该等级目前词库里还没有词。",
     "stars": "{n} / 3 颗星",
     "dataTitle": "你的数据",
     "dataHint": "你的进度属于你：随时可以下载。",
     "dataExport": "下载我的进度（JSON）",
-    "pickTitle": "选择要学习的内容",
-    "pickHint": "用系统里的材料练习：一个 HSK 等级或主题。学习用来认识新词；复习和书写先从该复习的词开始。",
+    "pickTitle": "练习",
+    "pickHint": "检验你已经学过的内容。",
+    "dimVocab": "词汇",
+    "dimVocabHint": "认识并记住词语。",
+    "dimListen": "听力理解",
+    "dimListenHint": "听懂你听到的内容。",
+    "dimPhonetics": "语音",
+    "dimPhoneticsHint": "掌握发音和声调。",
+    "dimWriting": "书写",
+    "dimWritingHint": "写出每一个汉字。",
+    "dimContext": "语境与语法",
+    "dimContextHint": "词语放进句子里才有意义。",
+    "pickHubQuestion": "你想练什么？",
+    "pickByVocab": "你也可以先选择词汇。",
+    "pickSheetTitle": "选择练习方式",
+    "pickClose": "关闭",
+    "pickToLearn": "想学新内容？前往学习 →",
+    "classEyebrow": "今天",
+    "classTitle": "今日课程",
+    "classAgainTitle": "今天再上一课",
+    "classAbout": "大约",
+    "classMin": "分钟",
+    "classMoreWords": "还有 {n} 个",
+    "classHowLong": "你有多少时间？",
+    "classStart": "开始上课",
+    "classPreparing": "正在准备课程…",
+    "classStartFailed": "无法开始上课。请检查网络后重试。",
+    "classShowBlocks": "查看 {n} 个环节",
+    "classHideBlocks": "收起环节",
+    "classBlockDone": "已完成",
+    "classWords": "{n} 个词",
+    "classUpToWords": "最多 {n} 个词",
+    "classSentences": "{n} 个句子",
+    "classExercises": "{n} 道练习",
+    "classOnlyCards": "只复习 · {n}",
+    "classOnlyWrite": "只写字 · {n}",
+    "classNothing": "现在没有要复习的内容，也没有新词。你可以自由练习。",
+    "classLeft": "分钟剩余",
+    "classGoing": "现在是<b>{block}</b>。",
+    "classProgress": "课程进度",
+    "classBlocksDone": "已完成 {done} / {n} 个环节",
+    "classResume": "继续上课",
+    "classDoneTitle": "课程完成",
+    "classDoneScore": "{total} 题中一次答对 {hits} 题，用时 {n} 分钟。",
+    "classDoneMinutes": "上课 {n} 分钟。",
+    "classLearned": "学了新词",
+    "classTomorrow": "{n, plural, =0 {明天没有要复习的内容。} other {到明天为止有 # 个词要复习。}}",
+    "classAgain": "再上一课",
+    "classLevelTitle": "从哪里开始？",
+    "classLevelText": "选择你的水平，我来安排课程。以后可以更改。",
+    "classLevel1": "零基础或只会一点",
+    "classLevel2": "已经会 HSK 1 的 300 个词",
+    "classLevel3": "已经会 HSK 1 和 2 的 500 个词",
+    "classLevelTest": "不确定？做水平测试",
+    "classLevelTestHint": "不到 10 分钟，不用写字（西班牙语）",
+    "classLevelFailed": "无法保存，请重试。",
+    "classLevelChange": "从 HSK {n} 开始 · 更改",
+    "classLevelKeep": "继续 HSK {n}",
+    "classPickTheme": "我想在“学习”里选一个主题",
+    "classBlock": {
+      "repaso": "复习",
+      "comprobar": "这些认识吗？",
+      "nuevas": "新词",
+      "escuchar": "听力",
+      "frases": "听句子",
+      "completar": "填空",
+      "ordenar": "排序",
+      "teclear": "打字",
+      "gramatica": "语法",
+      "escribir": "手写",
+      "frase": "你的句子",
+      "fallos": "错过的词"
+    },
+    "memoryToday": "今天要复习",
+    "memoryAsk": "要复习学过的内容吗？",
+    "memoryDueText": "你有 {n} 项练习待完成。",
+    "memoryCardsBtn": "复习卡片 · {n}",
+    "memoryWriteBtn": "书写 · {n}",
     "pickLevels": "HSK 等级",
     "pickThemes": "主题",
     "pickMinutes": "练习多久？",
-    "pickByTime": "按时间",
+    "pickByTime": "按预计时间",
     "pickByCount": "按数量",
     "minutesShort": "{n} 分钟",
     "pickMinutesHint": "约 {n} 个词；仅为估算，不是计时。",
     "pickReviewOnly": "只复习，不学新词",
     "pickReviewOnlyHint": "只练习这个来源中已到复习时间的词。",
     "pickAmount": "练习多少个词？",
+    "exerciseGroupLearn": "学习",
+    "exerciseGroupRecognize": "认读",
+    "exerciseGroupProduce": "输出",
+    "exerciseRecommended": "今日推荐",
+    "pickReviewOnlyDue": "你有 {n} 个词待复习；这只练习已到期的词。",
+    "pickStudyOnlyNew": "这里只教新词，没有需要复习的内容。",
+    "pickStartWith": "开始 · {n} 个词 · 约 {min} 分钟",
     "pickStart": "开始",
     "pickWords": "{n} 个词",
     "pickBack": "换一个",
@@ -726,16 +1409,33 @@
     "favEmptyTitle": "还没有收藏",
     "reviewUpToDate": "已经复习完",
     "exerciseLabel": "练习方式",
-    "exerciseCard": "复习",
+    "exerciseCard": "卡片",
     "exerciseCardHint": "看它怎么写、回忆它并给自己打分。",
     "exerciseWrite": "书写",
     "exerciseWriteHint": "用手指一笔一画地写每个词。",
+    "exercisePair": "配对",
+    "exercisePairHint": "把每个词和它的意思连起来",
+    "exerciseTones": "声调",
+    "exerciseTonesHint": "听词，选出每个音节的声调",
+    "exerciseListen": "听力",
+    "exerciseListenHint": "听词，选出对应的汉字",
+    "pickSeenMastered": "已学 {seen}/{total}{mastered, plural, =0 {} other { · 已掌握 #}}",
+    "pickContinueHere": "从这里继续",
+    "pickBlockDone": "✓ 已掌握",
+    "pickBlockUpToDate": "已完成当前复习",
+    "pickBlockDue": "待复习 {n}",
+    "pickMasterWithCards": "用卡片复习学过的 {n} 个词，真正掌握它们",
+    "modeThese": "刚练习过的词",
+    "continueTitle": "继续上次的学习",
+    "difficultyBasic": "基础",
+    "difficultyIntermediate": "中级",
+    "difficultyAdvanced": "高级",
     "pickTabLevels": "HSK 等级",
     "pickTabThemes": "主题",
     "pickTabFrequency": "高频词",
     "pickTabRadicals": "部首",
     "pickRadicalsHint": "汉字里反复出现的构件：认出它们，就能猜到生字大概与什么有关。从最常用的开始。",
-    "pickFrequencyHint": "最常用的 1000 个词，从最常见到较少见。先从第一组开始。",
+    "pickFrequencyHint": "最常用的 1000 个词，从最常见到较少见。",
     "pickSource": "练习什么",
     "groupSituations": "场景",
     "groupTopics": "主题",
@@ -744,7 +1444,7 @@
     "groupOther": "其他",
     "pickSearch": "搜索主题",
     "pickNoThemes": "没有符合搜索的主题。",
-    "pickSummary": "{exercise} · {source} · {n} 个词",
+    "pickSummary": "{exercise} · {source} · {n} 个词 · 约 {min} 分钟",
     "pickChooseSource": "选择一个等级或主题开始。",
     "skillLabel": "技能",
     "skillRecognize": "认读",
@@ -753,7 +1453,7 @@
     "reviewDueWrite": "有 {n} 个词需要书写。",
     "reviewCtaCards": "现在复习",
     "reviewCtaWrite": "现在书写",
-    "learn": "了解更多",
+    "learn": "学习",
     "projTitle": "你的节奏",
     "projHint": "每周新开始的词数，以及距离当前级别还差多少。",
     "projEmpty": "练习满 2 周后会出现估算。目前 {days}/{need} 天。",
@@ -767,10 +1467,194 @@
     "exerciseStudy": "学习",
     "exerciseStudyHint": "认识新词：带拼音、释义和例句的词卡。不评分。",
     "pickDoneStudyTitle": "这里没有新词了",
-    "pickDoneStudyText": "这部分的词你都已学过，或已在复习中。请选择其他内容，或复习已学过的词。"
+    "pickDoneStudyText": "这部分的词你都已学过，或已在复习中。请选择其他内容，或复习已学过的词。",
+    "exerciseFill": "填空",
+    "exerciseFillHint": "选出句子里缺的词",
+    "exerciseChoose": "选择",
+    "exerciseChooseHint": "选出词的意思，或意思对应的词",
+    "exercisePinyin": "拼音",
+    "exercisePinyinHint": "写出词的拼音，带声调",
+    "exerciseGrammar": "语法",
+    "exerciseGrammarHint": "用一个 HSK 1 语法点造句",
+    "groupGrammarSource": "HSK 1 大纲",
+    "pickGrammarNoSource": "无需选择来源：涵盖 12 个 HSK 1 语法点的 {total} 道题，随机混合。不影响你的单词复习。",
+    "exerciseSounds": "怎么读？",
+    "exerciseSoundsHint": "看拼音选汉字，或看汉字选读音",
+    "exerciseOrder": "排序",
+    "exerciseOrderHint": "把句子里的词排成正确的顺序",
+    "tileDue": "待复习 {n}",
+    "tilesLearn": "学习与复习",
+    "tilesGames": "游戏",
+    "tilesAll": "选择等级或主题",
+    "homeEyebrow": "你的学习空间",
+    "homeIntro": "每天学一点中文。",
+    "homeIntroNew": "从你喜欢的地方开始，进度会显示在这里。",
+    "homePending": "待复习",
+    "homeDueCards": "{n} 张卡片",
+    "homeDueWrite": "{n} 次书写练习",
+    "homeReviewTitle": "复习学过的内容",
+    "homeCaughtUpCta": "选择练习内容",
+    "homeNewTitle": "开始吧",
+    "homeNewText": "暂时没有需要复习的内容。在“学习”中选一个主题，第一次复习就会出现在这里。",
+    "homeGoLearn": "去学习",
+    "homeContinueEmptyTitle": "选择第一个主题",
+    "homeContinueEmptyText": "开始一个合集，之后可以从这里接着学。",
+    "homeActivityTitle": "你的节奏",
+    "homeLastWeek": "上周回顾",
+    "homeLastWeekDetail": "练习 {days} 天 · {time}",
+    "homeProgressTitle": "你的进度",
+    "homeKnown": "已掌握的词",
+    "homeStudyTime": "学习时间 · 7 天",
+    "homeSeeProgress": "查看我的进度",
+    "homeStudied": "已学习的词",
+    "homeContinueLabel": "你的最近合集",
+    "goalEdit": "修改每日目标",
+    "levelCount": "{done} / {total}",
+    "homeContinueTitle": "继续学习",
+    "homeReinforceCount": "有 {n} 个词让你吃力",
+    "homeReinforceTitle": "巩固你的记忆",
+    "homeReinforceText": "花一点时间巩固它们。",
+    "games": "游戏",
+    "exerciseSentences": "句子",
+    "exerciseSentencesHint": "听一整句话，选出它的意思",
+    "exerciseType": "打字",
+    "exerciseCorrect": "改我的中文",
+    "exerciseTypeHint": "想起这个词，像用手机一样输入拼音",
+    "exerciseReply": "回答",
+    "exerciseReplyHint": "听对方说的话，选择怎么回答",
+    "replyCount": "{n} 段对话",
+    "replySummary": "回答 · HSK {level} · {n} 段对话 · 约 {min} 分钟",
+    "replyNoSource": "没做过或答错的对话先出现。不影响你的单词复习。",
+    "replyEmptyTitle": "还没有对话",
+    "replyEmptyText": "这些对话还需要精通中文的人审核。现在可以在实验室里找到它们。",
+    "mistakesTitle": "我的错题",
+    "mistakesCta": "练习我的错题（{n}）",
+    "mistakesAll": "一起练习",
+    "mistakesEmptyTitle": "没有要练习的错题",
+    "mistakesEmptyText": "在练习中答错的内容会出现在这里，并配上相应的练习。",
+    "mistakesErrorTitle": "无法读取你的答题记录",
+    "mistakesErrorText": "请稍后再试。",
+    "exerciseConversa": "对话"
   },
   "Learn": {
-    "title": "了解更多",
+    "exploreCollections": "浏览词集",
+    "collectionsPageTitle": "词集",
+    "collectionsPageCount": "共 {n} 个主题可探索",
+    "searchLabel": "搜索主题",
+    "searchPlaceholder": "搜索主题…",
+    "filtersLabel": "按进度筛选",
+    "filterAll": "全部",
+    "filterStarted": "学习中",
+    "filterNew": "未开始",
+    "filterDone": "已完成",
+    "noResults": "没有符合搜索的词集。",
+    "clearFilters": "清除筛选",
+    "topicsCount": "{n} 个主题",
+    "resultsCount": "{n} 个结果",
+    "familyEssentialTitle": "基础语言",
+    "familyEssentialHint": "动词、形容词、代词、助词…",
+    "familyDailyTitle": "日常生活",
+    "familyDailyHint": "饮食、购物、衣服、家居与健康",
+    "familyPeopleTitle": "人物与关系",
+    "familyPeopleHint": "家人、情感、工作与社会",
+    "familyTravelTitle": "出行与环境",
+    "familyTravelHint": "交通、旅行、国家与地点",
+    "familyWorldTitle": "文化与世界",
+    "familyWorldHint": "中国文化、动物、天气与科技",
+    "familyConceptsTitle": "基本概念",
+    "familyConceptsHint": "数字、时间、颜色与程度",
+    "familyOtherTitle": "其他词集",
+    "familyOtherHint": "更多可学习的主题",
+    "exploreEyebrow": "你的学习书库",
+    "exploreTitle": "探索与学习",
+    "exploreIntro": "发现词语、读音，以及每个汉字背后的故事。",
+    "continueLabel": "继续学习",
+    "studied": "已学 {done} / {total}",
+    "wordsCount": "{n} 个词",
+    "collectionDone": "已完成",
+    "collectionsEmpty": "暂无可用词集。",
+    "blockError": "无法加载此部分。",
+    "blockRetry": "重试",
+    "levelsHint": "循序渐进地扩充你的词汇。",
+    "levelsMore": "查看 HSK 4–9 级",
+    "levelsLess": "收起",
+    "levelsEmpty": "暂无可用等级。",
+    "levelProgressLabel": "共 {total} 个词，已掌握 {mastered}，学习中 {inProgress}",
+    "foundationsTitle": "汉语基础",
+    "foundationsHint": "了解汉语的基础，以及它如何运作。",
+    "pinyinGroupTitle": "入门",
+    "pinyinGroupHint": "会汉语意味着什么、拼音和声调",
+    "charsGroupTitle": "汉字",
+    "charsGroupHint": "起源、结构与书写",
+    "readings": "{n} 篇阅读",
+    "libraryTitle": "我的书库",
+    "libraryHint": "你的个人学习空间。",
+    "favTitle": "我的收藏",
+    "favCount": "已收藏 {n} 个词",
+    "favEmptyCta": "浏览词集",
+    "decksTitle": "我的词组",
+    "decksEmpty": "在 HSK 进度表里选词，保存为词组。",
+    "deckCount": "{n} 个词",
+    "deckEdit": "编辑{name}",
+    "deckEditTitle": "编辑词组",
+    "deckNameLabel": "名称",
+    "deckRename": "保存名称",
+    "deckRenameFailed": "改名失败。",
+    "deckDelete": "删除词组",
+    "deckDeleteTitle": "删除「{name}」？",
+    "deckDeleteText": "只删除这个列表，这些词的学习进度会保留。",
+    "deckDeleteFailed": "删除失败，请重试。",
+    "deckCancel": "取消",
+    "favEmpty": "学习时点心形图标即可收藏词语。",
+    "savedSentencesTitle": "我收藏的句子",
+    "savedSentencesCount": "已收藏 {n} 个句子",
+    "savedSentencesEmpty": "收藏你想记住的句子。",
+    "title": "阅读",
+    "heroEyebrow": "西班牙语短文",
+    "heroTitle": "汉语是怎么回事",
+    "heroQuote": "“Renshi 的起点是：单个的词对我来说不够。现在它想覆盖汉语分开的东西：听得出声调不等于说得出，认得字不等于写得出。”",
+    "heroNote": "这些短文正在由老师审阅。",
+    "startHere": "从这里开始 · {n} 分钟",
+    "grid": {
+      "understand": "理解",
+      "produce": "表达",
+      "sound": "声音",
+      "writing": "文字",
+      "listen": "听",
+      "speak": "说",
+      "read": "读",
+      "write": "写",
+      "summary": "表格：声音方面，听（理解）和说（表达）；文字方面，读（理解）和写（表达）。"
+    },
+    "dimension": {
+      "sound": {
+        "eyebrow": "声音 · 听和说",
+        "title": "怎么发音",
+        "hint": "普通话怎么读、怎么听。"
+      },
+      "read": {
+        "eyebrow": "文字 · 读",
+        "title": "汉字是怎么构成的",
+        "hint": "汉字从哪里来、遵循什么规则，帮助你认字。"
+      },
+      "write": {
+        "eyebrow": "文字 · 写",
+        "title": "怎么写",
+        "hint": "笔顺和笔画方向。"
+      }
+    },
+    "missingTitle": "对话和翻译",
+    "missingText": "还没有短文。等 Renshi 有真正可说的内容时再加。",
+    "inviteTitle": "想练习你读到的内容吗？",
+    "inviteText": "Renshi 处于封闭内测阶段。用手机即可，无需安装。",
+    "inviteCta": "申请使用",
+    "back": "返回",
+    "studentTitle": "学习",
+    "collectionsTitle": "词集",
+    "collectionsHint": "选一个，从 20 个新词开始。",
+    "collectionsMore": "查看其余 {n} 个",
+    "collectionsLess": "收起",
+    "levelsTitle": "按 HSK 等级",
     "intro": "汉字是怎么形成的，遵循哪些规律。篇幅短小，没有测验。正文为西班牙语。",
     "minutes": "阅读 {n} 分钟",
     "chapters": "章节",
@@ -795,7 +1679,31 @@
     },
     "practiceCta": "练习这些汉字",
     "practiceHint": "用你的复习队列练习本章的汉字。",
-    "practiceLogin": "需要学生账号才能练习这些汉字。"
+    "practiceLogin": "需要学生账号才能练习这些汉字。",
+    "startTitle": "第一步",
+    "startHint": "先学汉字之前：会汉语意味着什么，怎么读，怎么听。三篇短文，末尾有练习。",
+    "writingTitle": "文字是怎么运作的",
+    "practiceExerciseHint": "从阅读转到练习：选择来源和词数。",
+    "practiceExerciseLogin": "需要学生账号才能练习。",
+    "practiceExerciseCta": {
+      "estudiar": "学习词语",
+      "tonos": "练习声调",
+      "pinyin": "练习拼音"
+    },
+    "kind": {
+      "start": "开始",
+      "sound": "声音",
+      "read": "阅读",
+      "write": "书写"
+    },
+    "chapterOf": "第 {n} 章，共 {total} 章",
+    "inThisArticle": "本文内容",
+    "openIndex": "打开阅读目录",
+    "closeIndex": "关闭",
+    "allReadings": "查看全部阅读",
+    "prevShort": "上一章",
+    "nextShort": "下一章",
+    "minutesShort": "{n} 分钟"
   },
   "WriteClass": {
     "modeLabel": "环节",
@@ -849,5 +1757,391 @@
     "reconnecting": "网络中断，正在重试…",
     "precisionCol": "一次写对的笔画",
     "timeCol": "有效用时"
+  },
+  "XiaomoExperience": {
+    "welcome": {
+      "first": "你好！我们一起学中文吧。"
+    },
+    "home": {
+      "return": "欢迎回来！准备好了就继续吧。"
+    },
+    "practice": {
+      "start": "开始吧！一起学今天的词语。",
+      "hint": "想一想，看看句子里的线索。",
+      "rating": {
+        "unknown": "慢慢来，这个词可以再复习一下。",
+        "hard": "加油！下次再练习这个词。",
+        "good": "很好！继续练习吧。",
+        "easy": "不错！我们继续吧。"
+      },
+      "correct": "答对了！",
+      "incorrect": "这次不对，看看答案再继续。",
+      "complete": "太棒了！你完成了这次练习！"
+    },
+    "word": {
+      "culture": "你知道吗？来了解一下这个词吧。"
+    },
+    "achievement": {
+      "milestone": "真棒！你取得了新的成就。"
+    },
+    "empty": {
+      "student": "还没有可以练习的内容。",
+      "teacher": "创建一节课，开始吧！"
+    },
+    "loading": {
+      "long": "正在准备内容……"
+    },
+    "error": {
+      "recoverable": "操作未完成，请重试。"
+    }
+  },
+  "Ratings": {
+    "unknown": "不会",
+    "hard": "吃力",
+    "good": "不错",
+    "easy": "轻松"
+  },
+  "XiaomoPhrase": {
+    "welcome": {
+      "first": {
+        "hanzi": "你好！",
+        "pinyin": "Nǐ hǎo!"
+      }
+    },
+    "home": {
+      "return": {
+        "hanzi": "欢迎回来！",
+        "pinyin": "Huānyíng huílái!"
+      }
+    },
+    "practice": {
+      "start": {
+        "hanzi": "开始吧！",
+        "pinyin": "Kāishǐ ba!"
+      },
+      "hint": {
+        "hanzi": "想一想。",
+        "pinyin": "Xiǎng yi xiǎng."
+      },
+      "rating": {
+        "unknown": {
+          "hanzi": "慢慢来。",
+          "pinyin": "Mànmàn lái."
+        },
+        "hard": {
+          "hanzi": "加油！",
+          "pinyin": "Jiāyóu!"
+        },
+        "good": {
+          "hanzi": "很好！",
+          "pinyin": "Hěn hǎo!"
+        },
+        "easy": {
+          "hanzi": "不错！",
+          "pinyin": "Búcuò!"
+        }
+      },
+      "correct": {
+        "hanzi": "答对了！",
+        "pinyin": "Dá duì le!"
+      },
+      "incorrect": {
+        "hanzi": "没关系。",
+        "pinyin": "Méi guānxi."
+      },
+      "complete": {
+        "hanzi": "太棒了！",
+        "pinyin": "Tài bàng le!"
+      }
+    },
+    "word": {
+      "culture": {
+        "hanzi": "你知道吗？",
+        "pinyin": "Nǐ zhīdào ma?"
+      }
+    },
+    "achievement": {
+      "milestone": {
+        "hanzi": "真棒！",
+        "pinyin": "Zhēn bàng!"
+      }
+    },
+    "empty": {
+      "student": {
+        "hanzi": "还没有内容。",
+        "pinyin": "Hái méiyǒu nèiróng."
+      },
+      "teacher": {
+        "hanzi": "开始吧！",
+        "pinyin": "Kāishǐ ba!"
+      }
+    },
+    "loading": {
+      "long": {
+        "hanzi": "请稍等。",
+        "pinyin": "Qǐng shāo děng."
+      }
+    },
+    "error": {
+      "recoverable": {
+        "hanzi": "再试一次。",
+        "pinyin": "Zài shì yí cì."
+      }
+    }
+  },
+  "Games": {
+    "title": "游戏",
+    "intro": "用你学过的汉字来玩。玩游戏不会改变你的复习安排：只是为了好玩，也练练耳朵和手。",
+    "play": "开始",
+    "soon": "敬请期待",
+    "lab": "测试中",
+    "radio": {
+      "title": "小墨的收音机",
+      "hint": "收音机在杂音里捕捉一个声音。用手指画出汉字的声调来调台。"
+    },
+    "cazador": {
+      "title": "声调猎人",
+      "hint": "第一个声调游戏。它的进化版是小墨的收音机，留在这里作对比。"
+    },
+    "ensambla": {
+      "title": "拼汉字",
+      "hint": "把汉字的部件放回原位。准备中。"
+    },
+    "collectionTitle": "我的收藏",
+    "collectionCount": "已获得 {earned}/{total} 枚徽章",
+    "collectionIntro": "徽章是一项成就：在“练习”里掌握一个主题的全部汉字，或连续多天练习，就能获得。还没获得的会显示为空位。",
+    "masteryTitle": "主题精通",
+    "masteryHint": "掌握一个主题的全部汉字。",
+    "streakTitle": "坚持",
+    "streakHint": "你连续练习天数的最佳纪录。",
+    "missingWords": "还差 {n} 个汉字",
+    "notStarted": "未开始",
+    "earned": "已获得",
+    "streakDays": "连续 {n} 天",
+    "streakMissing": "还差 {n} 天",
+    "practiceTheme": "去练习",
+    "nextTitle": "下一枚徽章",
+    "nextMissing": "还差 {n} 个汉字",
+    "seeCollection": "查看我的收藏",
+    "nextNone": "在“练习”里开始一个主题，这里就会显示你的下一枚徽章。",
+    "back": "游戏",
+    "loadError": "暂时无法加载你的徽章，请稍后再试。",
+    "noPlayRepaso": "游戏不计入复习：掌握要在“练习”里完成。",
+    "path": {
+      "title": "小墨的收音机",
+      "episode": "第 1 集 · 家人",
+      "intro": "九个关卡，由易到难。拿到 1 颗星就能打开下一关；另外两颗星用来重玩。",
+      "starsTotal": "★ {n}/27",
+      "selected": "第 {n} 关",
+      "selectedStars": "第 {n} 关 · {s}/3 颗星",
+      "play": "开始第 {n} 关",
+      "improve": "提高我的星数",
+      "again": "再玩一次",
+      "missingLabel": "还需要：",
+      "missingLevel": "第 {n} 关（{title}）的一颗星。",
+      "goLevel": "去第 {n} 关",
+      "nodeOpen": "第 {n} 关，{title}，已开启",
+      "nodeStars": "第 {n} 关，{title}，{s}/3 颗星",
+      "nodeLocked": "第 {n} 关，{title}，未解锁",
+      "sealTitle": "收音机印章：家人",
+      "sealKicker": "终点印章",
+      "sealWhat": "这是技能印章：通过全部九关即可获得。“家人”的精通印章是另一回事，要在“练习”里获得。",
+      "sealMissing": "九个关卡各一颗星。你已有 {n} 个。",
+      "sealEarned": "你通过了全部九关！你已获得收音机印章：家人。",
+      "sealNode": "终点印章，{state}",
+      "sealStateEarned": "已获得",
+      "sealStateLocked": "未获得",
+      "back": "游戏",
+      "unavailable": "暂时无法加载你的星数，所以只显示第一关已开启。请稍后再试。",
+      "levels": {
+        "1": {
+          "title": "看着汉字",
+          "what": "声音响起时你能看到汉字。只有差别很大的声调（第一和第四声），杂音很少。"
+        },
+        "2": {
+          "title": "四个声调",
+          "what": "仍能看到汉字，现在是全部四个声调。"
+        },
+        "3": {
+          "title": "有杂音",
+          "what": "能看到汉字，但收音机的杂音更大。"
+        },
+        "4": {
+          "title": "只靠耳朵",
+          "what": "汉字被隐藏：画出你听到的声调。第一和第四声。"
+        },
+        "5": {
+          "title": "只靠耳朵，四个声调",
+          "what": "没有汉字，四个声调都有。"
+        },
+        "6": {
+          "title": "强杂音",
+          "what": "没有汉字，杂音很大：该练练耳朵了。"
+        },
+        "7": {
+          "title": "相近的声调",
+          "what": "最容易混淆的一对：第二声和第三声。"
+        },
+        "8": {
+          "title": "没有退路",
+          "what": "只有一格电量：第一次失误就结束。"
+        },
+        "9": {
+          "title": "那段录音",
+          "what": "所有汉字，看不见，杂音很强。"
+        }
+      }
+    },
+    "skillTitle": "技能",
+    "skillHint": "靠玩得好来获得：通过一个游戏的各个关卡。",
+    "skillRadioFamily": "收音机：家人",
+    "levelsPassed": "已通过 {n}/{total} 关"
+  },
+  "StudyCard": {
+    "exit": "退出",
+    "progress": "练习进度",
+    "wordN": "第 {n} 个，共 {total} 个",
+    "question": "你还记得这个词吗？",
+    "replayStroke": "再看一遍笔画",
+    "showPinyin": "显示拼音",
+    "hidePinyin": "隐藏拼音",
+    "reveal": "显示答案",
+    "alreadyKnow": "我已经会了",
+    "listenWord": "听这个词",
+    "spaceHint": "空格：显示答案",
+    "ratePrompt": "你记得怎么样？",
+    "rateHelp": "点按保存并进入下一个",
+    "backToWord": "回到这个词",
+    "doneTitle": "练习完成！",
+    "doneBody": "你学习了 {count} 个词。觉得难的很快会再出现，觉得容易的会晚一些。",
+    "doneAria": "完成情况",
+    "pickOther": "选择其他练习",
+    "goHome": "回到首页",
+    "allPinyin": "全部拼音",
+    "hideAllPinyin": "隐藏拼音",
+    "sentencePinyinShow": "显示例句拼音",
+    "sentencePinyinHide": "隐藏例句拼音",
+    "bookmarkOn": "取消收藏",
+    "bookmarkOff": "收藏",
+    "howItsBuilt": "字形构成"
+  },
+  "LabLanding": {
+    "audienceLabel": "首页显示给",
+    "forStudents": "学生",
+    "forTeachers": "老师",
+    "forLab": "实验室",
+    "howItWorks": "怎么用",
+    "studentsTitle": "<hl>在句子里</hl>学中文，而不是背单词。",
+    "studentsIntro": "每个词都有真实的例句、音频、笔顺和它的故事。你每天练一点，认识会记住你该复习什么。",
+    "studentsCta": "申请试用",
+    "studentsNote": "内部测试中：通过邮件开通。用手机就行，不用安装。",
+    "sAdv1Title": "句子，不是词表",
+    "sAdv2Title": "替你记住的复习",
+    "sAdv3Title": "耳朵和手",
+    "learn": "学习",
+    "learnTitle": "一个词，和它周围的一切。",
+    "learnSub": "当代的例句、词典不讲的细微差别，还有汉字的来历。",
+    "learnSentences": "语境中的句子",
+    "learnFoot": "点喇叭听句子；需要时再看拼音和翻译。",
+    "practice": "练习",
+    "practiceTitle1": "每天一点点。",
+    "practiceTitle2": "认识记得该练什么。",
+    "practiceSub": "复习、书写、听力、配对。连续天数、每日目标和各 HSK 级别的进度一目了然。",
+    "play": "游戏",
+    "playTitle": "玩也算学。",
+    "playSub": "每个游戏都有自己的故事，练耳朵也练手；掌握主题就能集齐徽章。",
+    "cazadorShort": "听一个字，抓住它的声调。",
+    "ensamblaShort": "把汉字的部件放到位。准备中。",
+    "badgesSub": "掌握一个主题或连续练习都能得到徽章。",
+    "labTitle": "<hl>抢先</hl>试用新功能。",
+    "labSub": "我们在实验室里边做边发布游戏和练习。来试试，告诉我们哪个最吸引你：好用的会进入认识。",
+    "labCta": "进入实验室",
+    "labIdea": "提个想法",
+    "labTesting": "正在测试",
+    "labGraduated": "已进入认识",
+    "labGraduatedSub": "它们从这里的试点开始，现在已是应用的一部分。",
+    "switchToStudentsShort": "看学生版认识",
+    "switchToTeachers": "你教中文吗？看老师版认识",
+    "tAdv1Title": "不用做卡片",
+    "tAdv1": "从 HSK 或课本里选词；例句、音频和笔顺都已准备好。",
+    "tAdv2Title": "全班都参与",
+    "tAdv2": "学生用手机投票和书写，你实时看到结果。",
+    "tAdv3Title": "回家继续学",
+    "tAdv3": "下课后自己练习，复习会记住该练什么。",
+    "atHome": "在家",
+    "atHomeTitle": "课结束了，学习没有。",
+    "atHomeSub": "学生用手机按主题练习、复习、玩游戏。上直播课不需要账号。",
+    "switchToStudents": "看看学生看到什么",
+    "labTestingSub": "打开试试：它们还可能大改。",
+    "labDiscarded": "已放弃的想法",
+    "labDiscardedSub": "我们放下它们是有原因的。如果你有办法让其中一个起死回生，它可以回来。",
+    "discardedTag": "已放弃 · {date}",
+    "discardedCta": "你能换个思路吗？告诉我们 →",
+    "spotlightTag": "最新",
+    "spotlightCta": "去试试",
+    "statTesting": "测试中",
+    "statGraduated": "已上线",
+    "statDiscarded": "已放弃",
+    "heroExample": "语境中的一个词",
+    "forStudentsShort": "学生",
+    "forTeachersShort": "老师",
+    "forLabShort": "实验室",
+    "heroPinyin": "拼音",
+    "heroTranslation": "翻译"
+  },
+  "StudentAccess": {
+    "eyebrow": "内部测试",
+    "title": "学生版认识正在内部测试。",
+    "text": "我们正在打造学习空间，并和一小组人一起测试。给我们写信，有名额时会通知你。",
+    "cta": "发邮件申请加入",
+    "emailHint": "或直接写信到",
+    "lab": "先去实验室看看",
+    "login": "已经收到邀请？登录",
+    "back": "回到首页"
+  },
+  "Privacy": {
+    "title": "隐私",
+    "intro": "Renshi 是一个仍在建设中的个人项目，目前处于封闭测试阶段。这里说明它保存哪些数据、用途是什么、会与谁共享。如有不清楚的地方，请写信到 {email}。",
+    "account": {
+      "title": "你的账号",
+      "text": "为了登录，Renshi 保存你的邮箱和你使用的名字。密码由账号服务 Supabase 管理，我看不到。测试期间，账号由人工创建。"
+    },
+    "practice": {
+      "title": "练习保存的内容",
+      "text": "你的答案、学习的词语、每个词的掌握情况、你答错的地方、“今日课程”的上课记录、练习时长、收藏的内容和设置。用于显示你的进度并决定复习什么。如果你报告问题，会保存题目、你的答案、原因和你的评论，以便审核。这些数据都与你的账号关联，在账号存在期间保存。"
+    },
+    "classroom": {
+      "title": "课堂上",
+      "text": "如果你用昵称加入课堂，昵称和你写的内容会被保存，方便老师实时查看。关于是否理解某个词的投票对老师是匿名的。"
+    },
+    "ai": {
+      "title": "语法练习和“改我的中文”中的人工智能",
+      "text": "在语法练习（“练习”和实验室）中，如果你的句子不在预设答案中，会发送给 DeepSeek 判断是否正确。只发送题目和你的句子，从服务器发出，不包含你的名字、邮箱或任何标识。DeepSeek 是一家总部位于中国的公司，在中国处理数据；其政策表示可能使用收到的内容改进模型，且未说明删除期限。因此请不要在句子里写个人信息。句子和判断结果保存在 Renshi 中，以免重复提问并供团队审核；系统还会统计你每天的查询次数，以防滥用。答案由人工智能生成，可能出错。在“改我的中文”和“今日课程”的造句环节中，你的句子、指定的两个词以及你填写的想表达的意思，会以同样方式发送给 DeepSeek。Renshi 不保存这里的句子，只保存词语、是否正确和错误类型。如果你举报某次修改，句子会发送给团队。在“词卡提问”中，你的问题和词语资料会以同样方式发送给 DeepSeek。Renshi 保存问题和回答，但不注明是谁提的，以便回答提出相同问题的人，并统计你每天的提问次数。如果你举报某个回答，团队会收到它和你的问题。 在「对话」（实验室）中，场景里的对话和你在「怎么说？」里写的内容会以同样的方式发给 DeepSeek。Renshi 不保存对话，只记录语法点、是否正确、错误类型，以及你每天的请求次数。"
+    },
+    "voice": {
+      "title": "你的声音",
+      "text": "在实验室的口语游戏和练习中，几秒钟的录音会发送到微软 Azure 语音服务，用来识别你说的话并评估发音。Renshi 不保存录音。在“最后一道门”中，服务器日志会记录 Azure 听到的内容与预期内容的对比，只有文字，不关联你的账号，用于调整游戏。 在「对话」中，对方说的话（AI 生成的文字，不是你的）由 Azure 转成语音。"
+    },
+    "browser": {
+      "title": "你的浏览器",
+      "text": "Renshi 使用一个 Cookie 保持登录状态，并用浏览器存储保存你的设置（主题、语言、声音）、首页的副本以加快加载，以及已下载的音频。没有广告 Cookie。"
+    },
+    "analytics": {
+      "title": "使用统计",
+      "text": "为了解哪些部分被使用，Vercel Web Analytics 以汇总方式统计页面访问量，不使用 Cookie，也不识别你的身份。"
+    },
+    "providers": {
+      "title": "数据存放在哪里",
+      "text": "网站托管在 Vercel，数据和账号保存在 Supabase。除上述的 DeepSeek 和微软外，我不会与任何人共享或出售你的数据。"
+    },
+    "minors": {
+      "title": "未成年人",
+      "text": "如果你未满 18 岁，请在父母或监护人的同意下使用 Renshi。"
+    },
+    "rights": {
+      "title": "查看、更正或删除你的数据",
+      "text": "你可以要求我提供你的数据副本、更正数据，或删除你的账号及其保存的全部内容：请写信到 {email}，我会人工处理。"
+    },
+    "updated": "最后更新：2026 年 12 月 27 日。"
   }
 }

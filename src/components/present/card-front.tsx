@@ -13,9 +13,11 @@ type CardFrontProps = {
   showPinyin: boolean;
   /** Estilo tinta china: solo aquí, en el carácter grande que se anima. */
   ink: boolean;
+  /** Para ajustar el contenedor desde fuera (p. ej. `flex-none` para no estirarlo). */
+  className?: string;
 };
 
-export function CardFront({ item, playing, speed, runId, showPinyin, ink }: CardFrontProps) {
+export function CardFront({ item, playing, speed, runId, showPinyin, ink, className }: CardFrontProps) {
   const sense = item.word.senses[item.senseIndex];
 
   // Los caracteres se animan uno tras otro: cada uno empieza donde acaba el anterior.
@@ -28,10 +30,10 @@ export function CardFront({ item, playing, speed, runId, showPinyin, ink }: Card
   // Las casillas van pegadas, como en un cuaderno 田字格: la palabra se lee
   // como una unidad y cada carácter conserva su retícula y su animación.
   // En celular se aprovecha casi todo el ancho; en escritorio limita la altura.
-  const size = `min(48vh, ${Math.floor(84 / item.characters.length)}vw, 30rem)`;
+  const size = `min(48vh, ${Math.floor(90 / item.characters.length)}vw, 30rem)`;
 
   return (
-    <div className="flex min-h-0 flex-1 flex-col items-center justify-center gap-4">
+    <div className={cn("flex min-h-0 flex-1 flex-col items-center justify-center gap-2 sm:gap-4", className)}>
       <div lang="zh-Hans" className="flex">
         {item.characters.map((c, i) => (
           // La key lleva el índice: en palabras repetidas (爸爸) el carácter solo
@@ -62,7 +64,7 @@ export function CardFront({ item, playing, speed, runId, showPinyin, ink }: Card
       </div>
 
       {/* Pinyin de la palabra entera, no sílaba por casilla. */}
-      <p lang="zh-Latn" className={cn("text-[clamp(1.75rem,3vw,2.5rem)] text-muted-foreground", !showPinyin && "invisible")}>
+      <p lang="zh-Latn" className={cn("text-[clamp(1.75rem,3vw,2.5rem)] leading-tight text-muted-foreground", !showPinyin && "invisible")}>
         {sense.pinyin}
       </p>
 

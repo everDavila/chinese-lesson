@@ -1,11 +1,13 @@
 {
   "Common": {
+    "navLoading": "Cargando…",
     "appName": "Renshi",
     "language": "Idioma de la interfaz",
     "signOut": "Salir",
     "theme": "Cambiar tema",
     "hskNote": "Basado en el nuevo HSK 3.0 (2025), que contempla 9 niveles.",
     "credits": "Créditos",
+    "privacy": "Privacidad",
     "lab": "Laboratorio"
   },
   "Home": {
@@ -34,7 +36,7 @@
     "createCollection": "Crear colección",
     "navLabel": "Espacio de preparación",
     "lab": "Laboratorio",
-    "learn": "Saber más"
+    "learn": "Lecturas"
   },
   "TeacherHome": {
     "eyebrow": "Tu espacio de preparación",
@@ -75,7 +77,16 @@
     "collectionMeta": "{lessons, plural, one {# lección} other {# lecciones}} · {words, plural, one {# palabra} other {# palabras}}",
     "recentMeta": "{words, plural, one {# palabra} other {# palabras}} · {collection} · Editada {date}",
     "edit": "Editar",
-    "openCollection": "Abrir colección"
+    "openCollection": "Abrir colección",
+    "progressTitle": "Tu progreso",
+    "progressHint": "Lecciones que ya presentaste en clase",
+    "progressOf": "{done} de {total} lecciones presentadas",
+    "progressAria": "{percent} % de tus lecciones presentadas",
+    "statLessons": "{count, plural, one {# lección} other {# lecciones}}",
+    "statCollections": "{count, plural, one {# colección} other {# colecciones}}",
+    "statClasses": "{count, plural, one {# clase dada} other {# clases dadas}}",
+    "resumeHint": "La última lección que tocaste",
+    "resume": "Reanudar lección"
   },
   "HskLibrary": {
     "library": "Biblioteca Renshi",
@@ -242,6 +253,9 @@
     "save": "Guardar",
     "cancel": "Cancelar",
     "copyNote": "Copia de una plantilla: los cambios aquí no la afectan.",
+    "collectionIcon": "Icono del tema para el alumno",
+    "collectionIconAuto": "Automático (según el título)",
+    "collectionIconHint": "Aparece junto al tema en Aprende y Practicar. Automático lo deduce del título.",
     "newLesson": "Nombre de la lección (p. ej. Lección {n})",
     "addLesson": "Añadir lección",
     "moveUp": "Subir",
@@ -415,6 +429,7 @@
   },
   "Landing": {
     "howItWorks": "Cómo funciona",
+    "readings": "Lecturas",
     "login": "Ingresar",
     "title": "Enseña vocabulario chino <hl>en contexto,</hl> sin crear tarjetas ni diapositivas.",
     "intro": "Elige palabras del HSK 3.0 o pega las de tu libro. Renshi prepara las frases, el audio y los trazos. Tú enseñas.",
@@ -448,7 +463,22 @@
     "participate": "Participar",
     "participateTitle1": "Pregunta si entendieron.",
     "participateTitle2": "Ellos responden.",
-    "participateSub": "Tus alumnos votan desde el celular, sin cuenta y de forma anónima.",
+    "participateSub": "Tus alumnos votan desde el celular, sin cuenta y de forma anónima. En clase de escritura, dibujan los trazos y tú ves el resultado en vivo.",
+    "study": "Estudiar",
+    "studyTitle1": "Practica un poco cada día.",
+    "studyTitle2": "Renshi recuerda qué toca repasar.",
+    "studySub": "Tus alumnos practican por temas, repasan y ven su avance. Estamos en alfa cerrada: el acceso es por invitación.",
+    "ctaStudy": "Entrar a estudiar",
+    "goalToday": "Meta de hoy",
+    "goalValue": "{done} de {goal} min",
+    "streak": "{count, plural, one {# día seguido} other {# días seguidos}}",
+    "dueReview": "{count} palabras para repasar",
+    "exStudy": "Estudiar",
+    "exReview": "Repasar",
+    "exWrite": "Escribir",
+    "exTones": "Tonos",
+    "exMatch": "Emparejar",
+    "exListen": "Escuchar",
     "voteDemo": "Ejemplo de votación",
     "voteSaved": "Voto registrado.",
     "mottoTranslation": "Conocer una palabra está bien. En una frase, mejor.",
@@ -460,7 +490,11 @@
     "accessSubject": "Quiero acceso a Renshi",
     "accessBody": "Hola:\n\nEnseño chino y me gustaría probar Renshi.\n\n¿A quién enseño? (niveles, clases por videollamada o presenciales):\n\n¿Qué uso hoy para preparar el vocabulario?\n\nGracias.",
     "ideaSubject": "Una idea para Renshi",
-    "ideaBody": "Hola:\n\nEnseño o aprendo chino y me gustaría que Renshi…\n"
+    "ideaBody": "Hola:\n\nEnseño o aprendo chino y me gustaría que Renshi…\n",
+    "studentAccessSubject": "Quiero probar Renshi (alfa)",
+    "studentAccessBody": "Hola:\n\nEstudio chino y me gustaría probar Renshi.\n\n¿Qué nivel tengo? (HSK o cuánto tiempo llevo estudiando):\n\n¿Estudio con profesor o por mi cuenta?\n\nGracias.",
+    "rescueSubject": "Rescatar una idea descartada: {title}",
+    "rescueBody": "Hola:\n\nVi en el Laboratorio la idea descartada «{title}» y creo que se le puede dar la vuelta así:\n\n"
   },
   "Credits": {
     "title": "Créditos",
@@ -497,18 +531,68 @@
     "tryPanda": "Pruébalo",
     "tryPandaHint": "Escribe un código inventado de seis letras: el panda sigue la casilla activa y reacciona si la clase no existe.",
     "items": {
+      "simulacro": {
+        "title": "Simulacro de HSK 3",
+        "summary": "La mitad del examen nuevo: escucha, lectura y escritura con sus tareas y su reloj, en unos 37 minutos. La corrección llega al final.",
+        "history": {
+          "start": "Primer piloto: 35 preguntas originales, en borrador, con el formato oficial de 2025. Los audios suenan dos veces, con dos voces. Dice si estás lejos, cerca o por encima del 60 %. El avance queda en tu navegador; en la base no guarda nada."
+        }
+      },
+      "la-ultima-puerta": {
+        "title": "La última puerta",
+        "summary": "Juego de hablar: una tablilla sube hacia la cerradura y la dices en voz alta. Si encaja, gira una llave; si fallas, se raja y vuelve al final; si falla rajada, se rompe. Seis llaves abren la puerta.",
+        "history": {
+          "start": "Primer piloto: micrófono abierto toda la partida, 5 s para empezar a hablar (se congela al oír tu voz), mazo de 8 tablillas, 6 llaves, 3 rotas pierden, comodín único y tres modos de severidad del tono. Acierto por reconocimiento libre de Azure. Panel con simulación sin micrófono y la voz de Xiaoxiao como micrófono. No guarda nada."
+        }
+      },
+      "hablar": {
+        "title": "Dilo en chino",
+        "summary": "Ves una tarjeta (hanzi o significado en español) y la dices en voz alta: Azure evalúa la pronunciación. Dos intentos sin pistas; si fallas, ves la respuesta con su audio y vuelve en otra ronda.",
+        "history": {
+          "start": "Primer piloto: 10 palabras de HSK 1–2 (con pares que solo cambian de tono, como 买/卖 y 四/十) para medir si la evaluación de pronunciación de Azure distingue tonos y cuántos segundos de audio gasta cada intento. Panel técnico con los puntajes por palabra, sílaba y fonema y un umbral ajustable. No guarda nada."
+        }
+      },
+      "arte-temas": {
+        "title": "Arte de los temas",
+        "summary": "Tarjeta ancha con la ilustración a la derecha y el texto a la izquierda, en claro y oscuro, para los 40 temas.",
+        "history": {
+          "start": "Primera maqueta: tarjeta ancha de una columna (3 temas en Inicio, 40 en Colecciones con buscador), con arte de relleno y comparada con la de hoy. Sin base de datos."
+        }
+      },
       "escritura": {
         "title": "Escritura",
         "summary": "El alumno traza el carácter con el dedo: calcando o de memoria, con tres niveles de tolerancia.",
         "history": {
-          "start": "Primera prueba: el alumno traza con el dedo, calcando o de memoria, con tres niveles de tolerancia."
+          "start": "Primera prueba: el alumno traza con el dedo, calcando o de memoria, con tres niveles de tolerancia.",
+          "app": "Trazar con el dedo pasa a Practicar como el ejercicio «Escribir»."
         }
       },
       "gramatica": {
         "title": "Gramática",
         "summary": "Armar frases con 12 puntos de gramática de HSK 1, con un modo para proyectar en clase.",
         "history": {
-          "start": "Piloto: armar frases con 12 puntos de gramática de HSK 1, con consignas y un modo para proyectar en clase."
+          "start": "Piloto: armar frases con 12 puntos de gramática de HSK 1, con consignas y un modo para proyectar en clase.",
+          "app": "Pasa a Practicar como el ejercicio «Gramática»: consigna en español, frase en chino y respuesta modelo con los 12 puntos de HSK 1. El modo para proyectar en clase sigue solo aquí.",
+          "ia": "Piloto: si la frase no está en la base, la revisa la IA (DeepSeek) y dice si es correcta, con caché compartido y una lista para que el equipo confirme o corrija."
+        }
+      },
+      "gramatica-trazo": {
+        "title": "Traza la pieza",
+        "summary": "Una frase de HSK 1 con un hueco: escribes a mano, de memoria, la pieza de gramática que falta (没, 了, 吗…).",
+        "history": {
+          "start": "Piloto: 24 frases de HSK 1 con un hueco. Se escribe la pieza a mano con los trazos de Escribir, sin contorno; desde el segundo fallo sale una pista de gramática y al terminar, el porqué. Reemplaza al teclado pinyin. No guarda nada."
+        }
+      },
+      "gramatica-niveles": {
+        "title": "Gramática por niveles",
+        "summary": "Gramática de HSK 1 a 3: Ordena, Elige y Al revés; desde HSK 2, Encuentra el error y Transforma; en HSK 3, Banco de palabras. Eliges el nivel y el tema, o todo mezclado.",
+        "history": {
+          "start": "Piloto: 129 ejercicios de HSK 1 en borrador (Ordena con fichas exactas, Elige entre dos piezas, Al revés entre tres significados), con pinyin visible y el porqué de cada respuesta. HSK 2 y 3, muy pronto. No guarda nada.",
+          "descompon": "«Descompón» en todas las frases: cada pieza con su significado y su papel, el porqué y la estructura, con otras frases. Escrito de antemano, en borrador.",
+          "estructura": "«Estructura de la frase» en las 129 frases: las palabras agrupadas por lo que hacen, «Recuerda» con el error típico y más frases con la misma estructura. En borrador.",
+          "hsk-2-3": "HSK 2 y 3: 528 ejercicios en borrador. Al ordenar sobran fichas (una en HSK 2, y se avisa; dos o tres en HSK 3, sin decir cuántas), cada una con su porqué. Nuevos: Encuentra el error, Transforma y Banco de palabras. En HSK 3 el pinyin y la regla salen al responder; mantener una ficha la hace sonar.",
+          "temas": "Entrada por temas: los 60 puntos agrupados en 8 familias, «Sigue con…» según tu avance y una ficha por tema con la regla, un ejemplo y el error típico. En «Todo mezclado» el tema se dice al responder. El avance se guarda solo en el navegador.",
+          "seis-puntos": "Seis puntos más de HSK 3, sacados del temario oficial: 只有…才, 为了, 对…来说 y 看起来, 比…更 y 不比, verbo + 着 + verbo, y 起来 / 下去. 66 ejercicios más, en borrador."
         }
       },
       "tinta": {
@@ -572,11 +656,38 @@
           "pageN": "Página {n}"
         }
       },
+      "cazador-tonos": {
+        "title": "Cazador de tonos",
+        "summary": "Suena un carácter y hay que cazar su tono antes de que se acabe la barra: tres vidas, tiempo que se acorta y puntos por rapidez y racha.",
+        "history": {
+          "start": "Primer piloto: rondas de 15 caracteres de HSK 1–2 con los cuatro tonos repartidos por igual, barra de tiempo que se acorta con cada acierto, tres vidas y puntos por rapidez y racha. Teclas 1–4. Sin base de datos; solo guarda el récord en el navegador.",
+          "sonido": "Segunda versión: el sonido es el objetivo (con voz china disponible, el carácter se revela al responder), un pulso en el centro, la curva elegida viaja al pulso y la ficha pasa a la colección de la ronda, un punto por palabra, un corazón de vuelta cada tres aciertos seguidos y una ronda corta con lo que se escapó. Al fallar se dibuja la curva correcta y la palabra suena otra vez.",
+          "anillo": "Tercera versión, a partir de un diseño de Ever: anillo de tiempo alrededor del objetivo con pulso que se acelera al final, la colección como progreso de la ronda (casillas con el carácter en el color de su tono), acierto y fallo distinguibles por forma (✓, ✕, borde discontinuo) y no solo por color, «Siguiente tono» manual al fallar, cierre con «2 / 15» y repaso como botón principal, y los puntos en pequeño.",
+          "escucha": "Cuarta versión: se escucha primero y el anillo solo corre después de oír (al terminar el audio, con un tope de 3,5 s si el navegador no avisa), con 6 s para decidir; se puede contestar antes y repetir el audio sin perder tiempo. Si el dispositivo no tiene voz china, suena un sonido de práctica (la melodía del tono) y el carácter se muestra; también se puede elegir a mano.",
+          "arrastre": "Quinta versión: la respuesta se da arrastrando el eco (el círculo del objetivo) a una curva, que se resalta al pasar por encima; tocar la curva o las teclas 1–4 siguen valiendo y tocar el eco lo vuelve a oír. La corrección muestra el significado en español (borrador sin revisar de Gushi, CC BY-SA 4.0, con el aviso a la vista).",
+          "radio": "Evoluciona en «La radio de Xiaomo» (/lab/la-radio): el verbo pasa de elegir una curva a dibujarla con el dedo, con estática de fondo, cargas de batería y una grabación que se destapa palabra a palabra. Este piloto se queda como estaba, para poder comparar."
+        }
+      },
+      "la-radio": {
+        "title": "La radio de Xiaomo",
+        "summary": "Rediseño de Cazador de tonos: suena un carácter entre la estática de una radio, dibujas con el dedo cómo sube o baja su tono y, al capturarlo, la voz se oye limpia.",
+        "body": "Piloto jugable: no guarda nada y los umbrales de acierto están sin calibrar. El brief está en BRIEF-LA-RADIO.md.",
+        "openLink": "Ver la maqueta original (sin código) en una pestaña aparte",
+        "history": {
+          "start": "Primera maqueta: se oye una sílaba sintética con estática y se dibuja el tono con el dedo, con una señal que suena en vivo. Tres cargas de batería, 6 s para empezar el trazo (se pausan con el dedo en pantalla), comparación de curvas y reintento gratis si fallas cerca, alternativa de tocar una silueta, y final con «Te faltó N» y revancha. Voz anónima, sin Xiaomo.",
+          "voz": "Segunda versión: el carácter vuelve a verse y la voz hablada es la del navegador (la misma de reserva que usa Cazador hoy), con la estática de WebAudio debajo. La primera maqueta escondía el carácter y usaba un zumbido sintético sin haberlo hablado.",
+          "xiaomo": "Tercera versión: Xiaomo es el protagonista (excepción a la regla de la sección, a pedido de Ever), con sus poses oficiales. La estática suena de fondo toda la ronda y se corta al capturar. La portada cuenta la historia: «El mercado cerró hace horas…».",
+          "niveles": "Cuarta versión: portada con la ilustración de Ever; dos niveles, con carácter y solo oído; sin meta fija, la grabación (奶奶，我爱你) se completa con cada captura y los caracteres sin oír se ven como ▒; si se acaba la batería suena entrecortada; la revancha abre con lo que se escapó.",
+          "piloto": "Primer piloto programado (la maqueta deja de ser la página): la lógica pura con 14 pruebas, la estática, la señal en vivo y los efectos con WebAudio, la voz del dispositivo (o el audio pregenerado), Xiaomo con sus poses oficiales y el trazo evaluado por forma. Episodio 01, Familia, con los dos niveles abiertos. No guarda nada: el progreso, las insignias y el candado de niveles son la fase 2.",
+          "mensaje": "Segunda versión del piloto, tras probarlo Ever: la zona de trazo se bloquea a la vista («Escucha…») mientras suena el audio y se habilita al terminar, con un tope de 2,2 s (antes ignoraba el dedo sin avisar y esperaba hasta 3,5 s); y la grabación pasa a ser «妈妈，爸爸，奶奶，孩子，哥哥，姐姐»: cada carácter recuperado destapa la palabra que lo contiene, en vez de una frase que apenas compartía un carácter con los fragmentos. Dos pasadas de fragmentos (la segunda es otra oportunidad) y la partida termina al recuperarlos todos."
+        }
+      },
       "emparejar": {
         "title": "Emparejar hanzi y pinyin",
         "summary": "Arrastrar o tocar cada ficha de hanzi al hueco de su pinyin, en tandas de 6, con corrección al enviar.",
         "history": {
-          "start": "Primer piloto: dos páginas de 6 palabras de HSK 1, arrastre con dedo o ratón y alternativa de tocar ficha y hueco (también con teclado). Sin homófonos en la misma tanda. Sin base de datos."
+          "start": "Primer piloto: dos páginas de 6 palabras de HSK 1, arrastre con dedo o ratón y alternativa de tocar ficha y hueco (también con teclado). Sin homófonos en la misma tanda. Sin base de datos.",
+          "app": "Pasa a Practicar como el ejercicio «Emparejar»: rondas de cinco, con panel de feedback y lo fallado vuelve al final."
         }
       },
       "quiz": {
@@ -584,21 +695,332 @@
         "summary": "Elegir entre cuatro y verdadero o falso en una misma ronda, con puntos por rapidez y repaso de los fallos.",
         "history": {
           "start": "Primer piloto: 10 preguntas de HSK 1 que mezclan elegir y verdadero o falso, con tiempo, puntos y una ronda solo con los fallos. Sin base de datos.",
-          "contexto": "Tres modos (reconocer, tonos y escuchar) con HSK 1 a 3. Al revelar: la palabra con audio, su significado y una frase corta de su nivel. Temporizador con color y segundos."
+          "contexto": "Tres modos (reconocer, tonos y escuchar) con HSK 1 a 3. Al revelar: la palabra con audio, su significado y una frase corta de su nivel. Temporizador con color y segundos.",
+          "app": "Pasa a Practicar como los ejercicios «Elegir», «Tonos» y «Escuchar», con el mismo panel de feedback."
         }
       },
       "tarjetas": {
         "title": "Tarjetas del alumno, versión nueva",
         "summary": "Estudiar: ver la palabra con todo su contexto y pasar. Repasar: recordar y valorar solo en el reverso. Escribir: casillas bloqueadas con aviso y un OK grande que pasa solo.",
         "history": {
-          "start": "Primer prototipo: modo Estudiar (sin valorar) separado de Repasar, etiquetas «Aún no la sé / Difícil / Bien / Lo sé» y feedback grande al terminar de escribir."
+          "start": "Primer prototipo: modo Estudiar (sin valorar) separado de Repasar, etiquetas «Aún no la sé / Difícil / Bien / Lo sé» y feedback grande al terminar de escribir.",
+          "app": "Pasa a Practicar como «Estudiar» (la ficha de palabras nuevas, sin valorar) y «Tarjetas» (recordar y valorar)."
         }
       },
       "estudiante": {
         "title": "Tarjeta del alumno",
         "summary": "Practicar la palabra trazo a trazo, valorar cómo te fue y ver la ficha, sin cuenta: el avance queda en el dispositivo.",
         "history": {
-          "start": "Primer piloto: frente con casillas de trazos (con guía, sin guía o aleatorio), valoración de 1 a 4 y reverso con la ficha. El avance se guarda solo en este dispositivo."
+          "start": "Primer piloto: frente con casillas de trazos (con guía, sin guía o aleatorio), valoración de 1 a 4 y reverso con la ficha. El avance se guarda solo en este dispositivo.",
+          "app": "La práctica de trazos y la valoración pasan a Practicar como «Escribir»; el avance ya se guarda en la cuenta."
+        }
+      },
+      "xiaomo": {
+        "title": "Xiaomo Lab",
+        "summary": "Banco de pruebas de Xiaomo, la mascota: poses, animaciones, tamaños, temas y errores de carga.",
+        "body": "Piloto para probar el componente Xiaomo (pack v0.8) antes de usarlo en pantallas: 14 expresiones, 17 animaciones, tamaños de 16 a 512 px, tema claro y oscuro, movimiento reducido y casos de error. No cambia ninguna pantalla de Renshi.",
+        "history": {
+          "start": "Primera versión: galería, laboratorio de animaciones, configurador con código JSX, pruebas de tamaño, de contexto y de rendimiento.",
+          "v081": "Versión 0.8.1: componente único, política de animaciones pesadas, simulación de movimiento reducido y pruebas automáticas.",
+          "v09": "Versión 0.9 (en pruebas): sección Experience con los 17 comportamientos, reglas de frecuencia y prioridad, y contextos sin mascota."
+        },
+        "ui": {
+          "end": "Fin de las pruebas de Xiaomo.",
+          "configTitle": "Configurador",
+          "configHint": "Elige pose, animación, tamaño y tema; el código JSX se genera al lado. El tema cambia el de toda la página, el mismo de Renshi.",
+          "previewAlt": "Vista previa de Xiaomo",
+          "renderedAs": "Renderizado como",
+          "renderedIcon": "Símbolo SVG",
+          "renderedFrame": "WebP animado por fotogramas",
+          "renderedCss": "WebP estático + animación CSS",
+          "renderedStatic": "WebP estático",
+          "source": "Archivo",
+          "natural": "Tamaño natural",
+          "shown": "Tamaño mostrado",
+          "incompatible": "Esta animación lleva la pose «{pose}» incorporada: con otra pose se muestra estática.",
+          "expression": "Expresión",
+          "auto": "Automática (la de la animación)",
+          "animation": "Animación",
+          "none": "Ninguna (estática)",
+          "typeCss": "CSS",
+          "typeFrames": "WebP por fotogramas",
+          "size": "Tamaño",
+          "theme": "Tema",
+          "themeLight": "Claro",
+          "themeDark": "Oscuro",
+          "themeNote": "Cambia el tema real de la página.",
+          "motion": "Movimiento",
+          "motionNormal": "Según el sistema",
+          "motionReduced": "Reducido (simulado)",
+          "systemMotion": "Preferencia del sistema (movimiento reducido): {value}",
+          "yes": "sí",
+          "no": "no",
+          "play": "Reproducir",
+          "pause": "Pausar",
+          "restart": "Reiniciar",
+          "jsx": "Código JSX",
+          "copy": "Copiar",
+          "copied": "Copiado",
+          "galleryTitle": "Galería de expresiones",
+          "galleryHint": "Las {n} expresiones del manifest, con su nombre y su identificador técnico.",
+          "gallerySelected": "Seleccionada:",
+          "labTitle": "Laboratorio de animaciones",
+          "labHint": "{n} animaciones: {css} de CSS y {frames} de WebP por fotogramas. Empiezan en pausa: un WebP animado solo se descarga al reproducirlo. Las pesadas (más de 600 KB) solo se cargan con permiso.",
+          "typeCssShort": "CSS",
+          "typeFramesShort": "WebP por fotogramas",
+          "compatAll": "Compatible con las 14 expresiones",
+          "compatFixed": "Solo con «{pose}»; con otra pose se ve estática",
+          "loop": "en bucle",
+          "once": "una vez",
+          "noDeform": "Sin deformación",
+          "deform": "¡Deformado!",
+          "sizesTitle": "Tamaños",
+          "sizesHint": "Por debajo de 48 px el componente usa el símbolo SVG; de 48 a 128, el WebP de 256; por encima, el de 512.",
+          "contextTitle": "Contextos de uso",
+          "contextHint": "Cómo se vería Xiaomo en los momentos donde se usaría. Son maquetas con texto de ejemplo, no pantallas reales.",
+          "contextReplay": "Repetir animaciones",
+          "ctx": {
+            "welcome": {
+              "title": "Bienvenida",
+              "text": "Hola, te estaba esperando. ¿Seguimos con tus palabras?"
+            },
+            "empty": {
+              "title": "Estado vacío",
+              "text": "Aquí aparecerán tus palabras difíciles. Practica una y vuelve."
+            },
+            "correct": {
+              "title": "Respuesta correcta",
+              "text": "¡Eso es! 认识 significa «conocer»."
+            },
+            "wrong": {
+              "title": "Respuesta incorrecta",
+              "text": "Casi. Ese tono no es el segundo. Prueba otra vez."
+            },
+            "hint": {
+              "title": "Pista de aprendizaje",
+              "text": "Fíjate en el radical de la izquierda: te dice de qué trata."
+            },
+            "celebrate": {
+              "title": "Celebración",
+              "text": "¡Racha de 7 días! Hoy ya cumpliste tu meta."
+            },
+            "loading": {
+              "title": "Estado de carga",
+              "text": "Preparando tu repaso…"
+            }
+          },
+          "perfTitle": "Rendimiento",
+          "perfHint": "Comprueba que todos los recursos existan, cuánto pesan y cuáles se han descargado ya.",
+          "perfVerify": "Verificar recursos",
+          "perfMeasure": "Medir lo cargado",
+          "perfMissing": "Faltan {n} de {total} recursos.",
+          "perfAllOk": "Los {total} recursos existen.",
+          "perfWeight": "peso total {size}",
+          "perfDetail": "Detalle por archivo",
+          "perfLoaded": "Descargados desde que abriste la página: {total} recursos de Xiaomo, {animated} de ellos WebP animados.",
+          "failTitle": "Si falla una imagen",
+          "failText": "Estos dos usan una ruta que no existe a propósito. Debe quedar un hueco del mismo tamaño, sin ícono roto, y con texto accesible.",
+          "failAlt": "Xiaomo no se pudo cargar",
+          "previewRegion": "Vista previa de Xiaomo (desplazable)",
+          "stateTitle": "Estado del movimiento",
+          "stateValues": {
+            "static": "Estática",
+            "playing": "En reproducción",
+            "paused": "En pausa (manual)",
+            "reduced": "Movimiento reducido"
+          },
+          "stateReducedSim": "Movimiento reducido (simulado)",
+          "stateReducedSystem": "Movimiento reducido (preferencia del sistema)",
+          "allowHeavy": "Permitir animaciones pesadas",
+          "allowHeavyHint": "Más de 600 KB. Sin permiso se usa una alternativa ligera.",
+          "heavyBlocked": "Animación pesada sin permiso: se muestra {fallback} en su lugar.",
+          "fallbackStatic": "una pose estática",
+          "heavyTag": "pesada, uso específico",
+          "pauseManual": "Pausa manual",
+          "pauseHint": "En CSS congela el movimiento donde está; en WebP vuelve a la pose estática. No es lo mismo que el movimiento reducido.",
+          "sizeRegion": "Xiaomo a {size} px (desplazable)",
+          "maxDuration": "Duración máxima",
+          "maxDurationNone": "Sin límite",
+          "maxDurationHint": "Al cumplirse, queda quieta. Solo detiene la animación; corre únicamente mientras se mueve."
+        },
+        "exp": {
+          "title": "Experience (v0.9)",
+          "hint": "Comportamiento de Xiaomo por evento, con el componente real y sin tocar ninguna pantalla. Las reglas salen de design/xiaomo/experience; los textos, de messages/*.json.",
+          "lang": "Idioma del mensaje",
+          "pinyin": "Mostrar pinyin",
+          "role": "Rol",
+          "roleStudent": "Alumno",
+          "roleTeacher": "Docente",
+          "reduced": "Movimiento",
+          "reducedSystem": "Según el sistema",
+          "reducedReduce": "Reducido (simulado)",
+          "reducedNo": "Sin reducir (simulado)",
+          "context": "Contexto",
+          "ctxNone": "Normal",
+          "ctxPresentation": "Presentación compartida",
+          "ctxAudio": "Audio en curso",
+          "ctxStrokes": "Trazos animándose",
+          "saveData": "Ahorro de datos",
+          "achConfirmed": "Logro confirmado y visible",
+          "accountStore": "Hay persistencia por cuenta",
+          "clock": "Reloj controlado",
+          "clockValue": "{s} s",
+          "clockPlus": "+{s} s",
+          "newCard": "Tarjeta nueva",
+          "newPractice": "Práctica nueva",
+          "newAchievement": "Logro nuevo",
+          "newSession": "Sesión nueva",
+          "dismiss": "Retirar a Xiaomo",
+          "ids": "Alcance actual",
+          "events": "Eventos",
+          "groupStart": "Inicio y práctica",
+          "groupRatings": "Autovaloración (no es acierto ni error)",
+          "groupResult": "Respuesta, resultado y logro",
+          "groupStates": "Estados",
+          "request": "Solicitar",
+          "decision": "Decisión",
+          "shown": "Se muestra",
+          "hidden": "Oculto",
+          "reasonBlocked": "contexto sin mascota",
+          "reasonRole": "otro rol",
+          "reasonFrequency": "ya se mostró (frecuencia)",
+          "reasonLower": "otra de mayor prioridad está visible",
+          "reasonScope": "falta el identificador de tarjeta, práctica o logro",
+          "noteReduced": "movimiento reducido: sin animación",
+          "noteCooldown": "cooldown de 15 s: pose estática",
+          "noteHeavy": "animación pesada sin logro confirmado: pose estática",
+          "noteSave": "ahorro de datos: pose estática",
+          "noteRepeat": "misma instancia: no se repite",
+          "replaces": "reemplaza a {event}",
+          "degraded": "sin persistencia: «una vez por cuenta» se limita a la sesión",
+          "stageEmpty": "Sin mascota: elige un evento.",
+          "log": "Registro",
+          "logEmpty": "Sin solicitudes todavía.",
+          "messages": "Mensajes",
+          "contract": "Contrato del evento",
+          "loading": "Carga",
+          "loadingElapsed": "Han pasado {ms} ms",
+          "phaseHidden": "sin mascota (carga rápida)",
+          "phaseAnimated": "animada",
+          "phaseStatic": "estática (pasaron 5 s)",
+          "ratingNote": "Autoevaluación del alumno: Xiaomo no dice «correcto» ni «incorrecto».",
+          "objective": "Ejercicio con respuesta objetiva",
+          "reasonObjective": "el resultado no es objetivo (autoevaluación)",
+          "greeting": "Saludo del inicio del alumno",
+          "greetingHint": "Componente real del inicio: saluda con animación solo la primera vez que ese usuario entra en este dispositivo (localStorage); después, neutral y quieta.",
+          "greetingUser": "Usuario",
+          "greetingEnter": "Volver a entrar",
+          "greetingClear": "Borrar marcas"
+        }
+      },
+      "portada": {
+        "title": "Portada para estudiantes y profesores",
+        "summary": "Maqueta de la portada pública con tres botones arriba: Para estudiantes, Para profesores y Laboratorio. Cada uno cambia la página entera; la de estudiantes sale por defecto.",
+        "history": {
+          "start": "Primera maqueta: la portada de estudiantes (aprende, practica, juega), la de profesores (la portada actual, con sus ventajas) y el Laboratorio como tercer botón. La portada real no cambia hasta el GO.",
+          "real": "Pasa a ser la portada real (/): estudiantes por defecto, profesores y Laboratorio como botones; «Empieza a estudiar» lleva a la alfa cerrada (/alfa)."
+        }
+      },
+      "sonidos": {
+        "title": "¿Cómo se lee?",
+        "summary": "Ves el pinyin y eliges el hanzi, o ves el hanzi y eliges cómo se lee; las dos direcciones van mezcladas. Mide lectura: el audio suena solo después de elegir.",
+        "history": {
+          "start": "Primer piloto: alterna «¿Qué hanzi es?» y «¿Cómo suena?» con 4 opciones sacadas de la propia práctica, ordenadas por parecido de sonido. Suena con la voz de Azure. Usa la lección de ejemplo y no guarda nada. Se sacó de Practicar para afinarlo antes de dárselo al alumno.",
+          "rediseno": "Rediseño: pasa a llamarse «¿Cómo se lee?» y mide lectura, no oído (nada suena antes de elegir). Direcciones mezcladas al azar, tarjeta de papel con marco chino, vocal del tono en su color, comparación «Elegiste / Era» con audio al fallar y cierre con el par de tonos que más cuesta y «Practicar estos pares».",
+          "practicar": "Pasa a Practicar, en Fonética: se juega con cualquier fuente (HSK 1 a 3, temas, frecuencia o radicales) y guarda el avance. Sin la caja «Elegiste / Era»: al responder, tu opción fallada dice lo que de verdad es y la palabra sale en una oración de ejemplo."
+        }
+      },
+      "resumen-semanal": {
+        "title": "Resumen semanal",
+        "summary": "Qué practicaste en la semana, qué cambió, qué te sigue costando y por dónde empezar la siguiente.",
+        "history": {
+          "start": "Primer piloto: la última semana cerrada y las anteriores, con tu cuenta. Sin cuenta se ve un ejemplo. Lo calcula el código, sin IA, y no guarda nada nuevo."
+        }
+      },
+      "escucha-la-frase": {
+        "title": "Escucha la frase",
+        "summary": "Suena una frase entera y eliges qué significa entre tres. Las otras dos comparten palabras con ella: no basta con pescar una.",
+        "history": {
+          "start": "Primer piloto: diez frases por tanda de HSK 1, 2 o 3, con la voz de Xiaoxiao. El chino no se ve hasta responder. No guarda nada.",
+          "practicar": "Pasa a Practicar, en Comprensión auditiva, como «Frases»: con cualquier fuente y guardando el avance. Aquí queda la demo, sin cuenta."
+        }
+      },
+      "prueba-de-nivel": {
+        "title": "Prueba de nivel",
+        "summary": "Una escalera de HSK 1 a 3 con palabras para leer y escuchar: sube si aciertas, para si fallas y te dice desde dónde empezar.",
+        "history": {
+          "start": "Primer piloto: dos rondas de 6 palabras por nivel, con «No lo sé». Mide vocabulario, no gramática. Con cuenta, guarda el nivel de partida de «Clase de hoy»; no guarda respuestas."
+        }
+      },
+      "clase": {
+        "title": "Clase de hoy",
+        "summary": "Renshi decide qué toca hoy y te lleva de un ejercicio a otro: repaso, palabras nuevas, gramática, una frase tuya y lo que falló.",
+        "history": {
+          "start": "Primer piloto: clases de 15, 30 o 60 minutos con HSK 1, 2 y 3, con cuenta. La gramática es solo de HSK 1 y está en borrador."
+        }
+      },
+      "reconoce-las-palabras": {
+        "title": "Reconoce las palabras",
+        "summary": "El chino se escribe sin espacios. Tocas entre los caracteres para separar la oración en palabras y ves qué significa cada una.",
+        "history": {
+          "start": "Primer piloto: 24 oraciones por nivel, en tandas de ocho, con los cortes en borrador. Donde hay más de una forma correcta de cortar, valen todas. No guarda nada.",
+          "bloques": "Segunda versión, sobre un diseño de Ever, y con otro nombre: antes era «Corta la frase». La oración es un bloque que se parte sin moverse, hay una pista por oración y la corrección sale justo debajo, palabra por palabra. Se puede volver a intentar."
+        }
+      },
+      "corregir-mi-chino": {
+        "title": "Corregir mi chino",
+        "summary": "Escribes tu propia frase con dos palabras que estás aprendiendo y una IA te dice qué falló y por qué.",
+        "history": {
+          "start": "Primer piloto: cinco frases por tanda de HSK 1, 2 o 3, con cuenta. La frase no se guarda; las palabras y el tipo de error van a «Lo que te cuesta»."
+        }
+      },
+      "responde": {
+        "title": "Responde",
+        "summary": "Alguien te dice algo en chino, eliges qué contestar, reacciona y contestas otra vez. Las otras respuestas también suenan naturales: hay que entender lo que te dicen.",
+        "history": {
+          "start": "Primer piloto: doce diálogos en borrador, cuatro por nivel. Lo que te dicen se oye y no se ve hasta responder. Suena con la voz del dispositivo. No guarda nada.",
+          "voz": "Las preguntas y sus respuestas correctas suenan con la voz de Xiaoxiao, en velocidad normal y lenta.",
+          "conversacion": "Ahora es una conversación de dos turnos: lo que te dicen va a la izquierda y lo tuyo a la derecha. Las respuestas falsas están reescritas para que no se descarten solas. «Salir» vuelve al laboratorio. Las frases nuevas suenan con la voz del dispositivo."
+        }
+      },
+      "lee-un-texto": {
+        "title": "Lee un texto corto",
+        "summary": "Una historia de pocas líneas, sin pinyin ni traducción, y tres preguntas. Si no sabes una palabra, la tocas; al final ves cuántas miraste.",
+        "history": {
+          "start": "Primer piloto: un texto de HSK 1, uno de HSK 2 y uno de HSK 3, en borrador. Al corregir se resalta la línea donde estaba la respuesta. Sin audio. No guarda nada.",
+          "ayudas": "Botón para mostrar el pinyin sobre cada palabra y audio de Xiaoxiao en cada oración; al terminar, el texto entero seguido. Lo que uses antes de responder se cuenta como ayuda.",
+          "preguntas": "Las preguntas pasan a chino desde HSK 2 (con las opciones en español) y todo va en chino en HSK 3; el pinyin y el toque valen también en la pregunta. Al corregir se marca solo el trozo que responde.",
+          "niveles": "Se elige nivel y texto en una lista, con «Sigue con…» y los que faltan escribir. Cada texto tiene su propio enlace. Tu resultado se guarda solo en este navegador.",
+          "textos": "Doce textos más: cinco por nivel, entre relatos, chistes, cultura y perfiles. Siguen en borrador, sin revisión de la profesora."
+        }
+      },
+      "di-la-palabra": {
+        "title": "Habla",
+        "summary": "Lees una palabra en voz alta. La app dice si se entendió y tú comparas tu voz con la de referencia.",
+        "history": {
+          "start": "Primer piloto: diez palabras de dos sílabas o más de HSK 1, 2 o 3. No califica el tono: en la medición previa, Azure dio por buenos 43 de 58 tonos mal dichos. Tu voz se borra al pasar de palabra. No guarda nada."
+        }
+      },
+      "teclea-la-palabra": {
+        "title": "Teclea la palabra",
+        "summary": "Una frase con un hueco: recuerdas la palabra, escribes su pinyin sin tonos y eliges cada carácter entre los que suenan igual.",
+        "history": {
+          "start": "Primer piloto: diez frases por tanda de HSK 1, 2 o 3. También acepta la palabra escrita con un teclado chino. No guarda nada.",
+          "practicar": "Pasa a Practicar, en Escritura, como «Teclear»: con cualquier fuente y guardando el avance. Aquí queda la demo, sin cuenta."
+        }
+      },
+      "preguntar-en-la-ficha": {
+        "title": "Preguntar en la ficha",
+        "summary": "Escribes tu duda sobre una palabra y una IA te responde en corto, con ejemplos.",
+        "history": {
+          "start": "Primer piloto: las 1000 palabras de HSK 1 a 3, con cuenta. La misma pregunta se responde una vez y sirve para todos, sin guardar quién la hizo."
+        }
+      },
+      "conversa": {
+        "title": "Conversa",
+        "summary": "Escenas cortas con una meta (pedir en un café, tomar un taxi): una IA hace de la otra persona y, al final, corrige tus frases.",
+        "history": {
+          "start": "Primer piloto: 12 escenas en borrador, 4 por nivel, con cuenta. Ella responde con la voz de Xiaoxiao; la conversación no se guarda y los puntos de gramática que fallas van a «Lo que te cuesta»."
         }
       }
     },
@@ -612,18 +1034,133 @@
     "filterTesting": "En prueba",
     "filterImplemented": "Implementados",
     "testingSince": "Desde el {date}",
-    "implementedOn": "Implementado el {date}"
+    "implementedOn": "Implementado el {date}",
+    "discarded": {
+      "historias": {
+        "title": "Lectura con historias",
+        "why": "Escribir y mantener historias es producir contenido sin fin. La alternativa barata que quedó: mini lecturas con las frases que ya existen."
+      },
+      "teclado-tonos": {
+        "title": "Teclado de pinyin con botones de tono",
+        "why": "Un teclado con un botón por tono y un repaso solo de tonos. Se descartó al revisar otras apps; hoy los tonos se entrenan jugando."
+      },
+      "camara-trazo": {
+        "title": "Buscar un carácter con la cámara o dibujándolo",
+        "why": "Necesita reconocer texto en fotos o escritura a mano: demasiado costoso para lo que aporta ahora."
+      },
+      "clasificacion": {
+        "title": "Amigos y clasificación",
+        "why": "Competir con otros mezcla la clase con el estudio personal, que queremos mantener separados."
+      },
+      "recordatorio": {
+        "title": "Widget y recordatorio diario",
+        "why": "Pedían una app instalada con notificaciones. Si Renshi llega a empaquetarse como app, se puede reabrir."
+      },
+      "fotos": {
+        "title": "Fotos que ilustran el significado",
+        "why": "Una foto fija un solo sentido de la palabra y compite con la frase. Sí se quedó la evolución del carácter."
+      }
+    },
+    "discardedTitle": "Ideas descartadas",
+    "discardedText": "Las dejamos de lado por un motivo, y aquí está cuál. Si se te ocurre cómo darle la vuelta a alguna, escríbenos: puede volver.",
+    "discardedTag": "Descartada · {date}",
+    "rescueButton": "Proponer cómo rescatarla",
+    "emailHint": "¿No se abre tu correo? Escríbenos a",
+    "copy": "Copiar",
+    "copied": "Copiado"
   },
   "StudentWorkspace": {
+    "pfEyebrow": "Mi espacio personal",
+    "pfTagline": "Mi camino con el chino.",
+    "pfLearnTitle": "Mi aprendizaje",
+    "pfLearnHint": "Cada palabra cuenta.",
+    "pfStudied": "Palabras estudiadas",
+    "pfKnown": "Palabras dominadas",
+    "pfTime": "Tiempo de estudio",
+    "pfTimeHint": "últimos 7 días",
+    "pfStreak": "Racha actual",
+    "pfStreakDays": "{n, plural, one {# día} other {# días}}",
+    "pfKnownNone": "Aún ninguna: se dominan con dos aciertos seguidos.",
+    "pfStreakNone": "Sin racha activa: hoy puedes empezar una.",
+    "pfDefs": "Estudiadas: palabras con práctica registrada. Dominadas: tus dos últimos intentos fueron correctos.",
+    "pfLearnEmptyTitle": "Tu aprendizaje empieza aquí",
+    "pfLearnEmptyText": "Practica tu primera palabra y aquí verás cómo crece tu avance.",
+    "pfLearnEmptyCta": "Empezar a aprender",
+    "pfNoData": "Sin dato",
+    "pfRhythmTitle": "Mi ritmo",
+    "pfActivityTitle": "Actividad de estudio",
+    "pfPeriodLabel": "Periodo",
+    "pfPeriod7": "7 días",
+    "pfPeriod30": "30 días",
+    "pfRhythmTotal": "{n} min registrados en los últimos {days} días.",
+    "pfRhythmActiveDays": "Estudiaste {active} de {days} días.",
+    "pfRhythmAvg": "{n} min por día de estudio",
+    "pfRhythmBest": "Mejor racha: {n, plural, one {# día} other {# días}}",
+    "pfRhythmEmpty": "Sin actividad registrada en los últimos {days} días. Un rato corto basta para empezar.",
+    "pfRhythmShort": "Tu historial es más corto que este periodo: los primeros días son anteriores a tu cuenta, no días sin estudiar.",
+    "pfRhythmFoot": "La constancia también es progreso.",
+    "pfChartLabel": "Minutos de estudio por día en los últimos {days} días: {total} min en total, {active} días con estudio.",
+    "pfChartDay": "Día",
+    "pfChartMin": "Minutos",
+    "pfHskTitle": "Mi camino HSK",
+    "pfHskHint": "Tu progreso por nivel de vocabulario.",
+    "pfHskCta": "Ver progreso por niveles",
+    "pfHskEmpty": "Aún no hay niveles disponibles.",
+    "pfHskStart": "Aún no has empezado ningún nivel. Estudia una palabra y verás aquí tu avance.",
+    "pfImproveTitle": "Sigue mejorando",
+    "pfImproveHint": "Descubre qué necesita más práctica.",
+    "pfImproveEmpty": "Cuando practiques, aquí verás qué conviene reforzar.",
+    "pfAccTitle": "Acierto por habilidad",
+    "pfAccExplain": "Es el porcentaje de intentos acertados (100 % = sin fallos), no el de errores.",
+    "pfHardCount": "{n, plural, one {# palabra difícil} other {# palabras difíciles}}",
+    "pfHardNone": "Ninguna palabra te está costando ahora mismo. ¡Sigue así!",
+    "pfRecWeakest": "Empieza por {skill}: es donde tienes más margen.",
+    "pfSkillRecognize": "reconocer",
+    "pfSkillWrite": "escribir",
+    "pfPracticeHard": "Practicar las difíciles",
+    "pfDiagnostic": "Ver diagnóstico detallado",
+    "pfLibraryTitle": "Mi biblioteca",
+    "pfLibraryText": "{words, plural, one {# favorita} other {# favoritas}} · {sentences, plural, one {# frase guardada} other {# frases guardadas}}",
+    "pfLibraryEmpty": "Guarda palabras y frases desde Aprende.",
+    "pfAccountTitle": "Mi cuenta",
+    "pfExport": "Descargar mis datos",
+    "pfExportHint": "Un archivo JSON con tu avance.",
+    "pfBlockError": "No pudimos cargar esta sección.",
+    "pfRetry": "Reintentar",
+    "pfDiagBack": "Perfil",
+    "pfDiagTitle": "Diagnóstico detallado",
+    "pfDiagIntro": "Qué palabras te cuestan y cómo vas en cada habilidad. Se calcula con tus últimos intentos.",
+    "pfDiagWords": "Palabras difíciles",
+    "pfDiagMistakes": "{n, plural, one {# error en total} other {# errores en total}}",
+    "strugTitle": "Lo que te cuesta",
+    "strugPair": "<a></a> y <b></b>",
+    "strugTones": "Tono {a} y tono {b}",
+    "strugPairWhy": "Las confundes entre sí.",
+    "strugPairToneWhy": "Las confundes entre sí: solo cambia el tono.",
+    "strugTonesWhy": "Se te cruzan al marcar los tonos.",
+    "strugGrammarWhy": "Este punto de gramática se te resiste.",
+    "strugWordWhy": "Se te resiste en «{exercise}».",
+    "strugPractice": "Practicar esto",
+    "strugPracticeGrammar": "Practicar gramática",
+    "strugExit": "Algo aparece aquí si lo fallas 3 veces en días distintos, y se va cuando lo aciertas 3 veces seguidas.",
+    "strugLearningTitle": "Todavía te estoy conociendo",
+    "strugLearningText": "Cuando falles lo mismo 3 veces en días distintos, aparecerá aquí. Un mal día no cuenta.",
+    "strugRecent": "Lo último que fallaste",
+    "strugAnswered": "respondiste {answer}",
+    "pfDiagEmpty": "Aún no hay práctica registrada. Practica una palabra y aquí aparecerá tu diagnóstico.",
     "home": "Inicio",
-    "practice": "Aprender",
+    "profile": "Perfil",
+    "dueBadge": "Hay repaso pendiente",
+    "memoryTitle": "Mi memoria",
+    "memoryDue": "Por repasar",
+    "practice": "Practicar",
     "navLabel": "Espacio del alumno",
     "role": "Alumno",
     "greeting": "Hola, {name}",
     "intro": "Este es tu espacio para practicar los caracteres.",
-    "practiceTitle": "Aprender",
+    "practiceTitle": "Practicar",
     "practiceHint": "Elige un nivel HSK o un tema y cuántas palabras: conoce las nuevas, repásalas con la tarjeta o escríbelas trazo a trazo.",
-    "practiceCta": "Aprender",
+    "practiceCta": "Practicar",
     "progressTitle": "Lo que te cuesta",
     "progressEmpty": "Aquí verás qué palabras te cuestan y qué te toca repasar. Practica una palabra y aparecerá.",
     "progressHint": "Se calcula con tu práctica de los últimos días.",
@@ -636,7 +1173,7 @@
     "hardNone": "Ninguna palabra te está costando ahora mismo.",
     "reviewTitle": "Para repasar",
     "reviewDue": "Te toca repasar {n} palabras.",
-    "reviewNone": "Estás al día: no hay palabras por repasar ahora.",
+    "reviewNone": "No hay palabras por repasar ahora.",
     "reviewCta": "Repasar ahora",
     "progress": "Progreso",
     "streakTitle": "Tu racha",
@@ -651,13 +1188,14 @@
     "accuracyWrite": "Acierto al escribir",
     "accuracyNone": "Aún sin intentos",
     "accuracyOf": "sobre tus últimos {n} intentos",
-    "streakBest": "Mejor racha: {n}",
+    "accuracyFew": "{n, plural, one {solo 1 intento: pocos datos} other {solo # intentos: pocos datos}}",
+    "streakBest": "Tu mejor racha: {n, plural, one {# día} other {# días}}",
     "streakRested": "Incluye {n, plural, one {# día libre} other {# días libres}}: un día sin práctica por semana no rompe la racha.",
     "streakRestart": "Hoy empieza una racha nueva.",
     "streakDone": "Practicaste",
     "streakMissed": "Sin práctica",
     "goalTitle": "Meta de hoy",
-    "goalProgress": "{done} de {goal} min activos",
+    "goalProgress": "{done} de {goal} minutos activos",
     "goalReached": "Meta cumplida",
     "goalLabel": "Meta diaria",
     "goalOption": "{n} min",
@@ -685,33 +1223,178 @@
     "wordBack": "Volver al rastreador",
     "wordStars": "{n, plural, =0 {Sin estrellas aún} one {# de 3 estrellas} other {# de 3 estrellas}}",
     "wordStarsLabel": "Dominio de la palabra: {n} de 3 estrellas",
-    "trackerBack": "Volver al inicio",
+    "trackerBack": "Volver a Aprende",
     "statusNone": "Sin empezar",
     "statusProgress": "En progreso",
     "statusMastered": "Dominada",
     "statusDismissed": "Descartada",
+    "statusKnown": "Ya la sé",
+    "returnToReview": "Devolver al repaso",
+    "returnToReviewDone": "Listo: vuelve a tu repaso.",
+    "knownNote": "Marcaste esta palabra como «Ya la sé». Volverá más adelante para comprobarla o ya no te la preguntaremos.",
+    "dismissedNote": "Quitaste esta palabra del repaso.",
     "viewWords": "Palabras",
     "viewDots": "Puntos",
     "viewLabel": "Vista",
+    "pagePrev": "Anteriores",
+    "pageNext": "Siguientes",
+    "pageOf": "{from}–{to} de {total}",
+    "pageLabel": "Páginas del rastreador",
     "levelPicker": "Nivel",
-    "trackerSummary": "{mastered} dominadas · {progress} en progreso · {none} sin empezar",
+    "trackerSummary": "{mastered, plural, one {# dominada} other {# dominadas}} · {progress} en progreso · {none} por aprender",
+    "nextTitle": "Sigue con estas {n} palabras",
+    "nextOneTitle": "Sigue con esta palabra",
+    "nextSpeak": "Habla",
+    "nextSoon": "Muy pronto",
+    "searchLabel": "Buscar palabra",
+    "searchPlaceholder": "Hanzi, pinyin o significado",
+    "searchClear": "Borrar búsqueda",
+    "selectStart": "Seleccionar palabras",
+    "selectHint": "Toca las palabras que quieras practicar o guardar en un mazo.",
+    "selectVisible": "Elegir {n} más",
+    "selectMax": "Ya tienes {max}: es lo que cabe en una práctica.",
+    "selectedCount": "{n, plural, =0 {Ninguna elegida} one {# elegida} other {# elegidas}}",
+    "selectCancel": "Cancelar",
+    "practiceNow": "Practicar ahora",
+    "practiceShort": "Practicar",
+    "deckSave": "Guardar",
+    "deckSaveTitle": "Guardar {n, plural, one {# palabra} other {# palabras}}",
+    "deckSavedTitle": "Guardado en «{name}»",
+    "deckSavedText": "{n, plural, one {Se sumó # palabra.} other {Se sumaron # palabras.}}",
+    "deckSavedNone": "Ya estaban todas en el mazo.",
+    "deckPractice": "Practicar este mazo",
+    "deckKeepPicking": "Seguir eligiendo",
+    "deckNewLabel": "Nuevo mazo",
+    "deckNewPlaceholder": "Por ejemplo: Comida",
+    "deckCreate": "Crear",
+    "deckAddLabel": "O súmalas a un mazo",
+    "deckFull": "Lleno",
+    "deckWords": "{n, plural, one {# palabra} other {# palabras}}",
+    "deckErrorFull": "No caben: un mazo tiene hasta 60 palabras.",
+    "deckErrorDecks": "Ya tienes 30 mazos, el máximo. Borra uno en Aprende para crear otro.",
+    "deckErrorName": "Ponle un nombre de hasta 40 letras.",
+    "deckErrorFailed": "No se pudo guardar. Intenta de nuevo.",
+    "deckMissingTitle": "Ese mazo ya no está",
+    "deckMissingText": "Se borró o está vacío. Tus mazos están en Aprende.",
+    "trackerEyebrow": "Rastreador HSK",
+    "trackerProgressOf": "de {total} palabras",
+    "trackerMapTitle": "Mapa de palabras",
+    "trackerShown": "{n, plural, one {# palabra} other {# palabras}}",
+    "viewMap": "Mapa",
+    "viewList": "Lista",
+    "chipAll": "Todas",
+    "chipNone": "Por aprender",
+    "chipProgress": "En progreso",
+    "chipMastered": "Dominadas",
+    "chipDismissed": "Descartadas",
+    "trackerSheetPractice": "Practicar esta palabra",
+    "trackerSheetOpen": "Ver la palabra completa",
+    "trackerSheetClose": "Cerrar",
+    "trackerSheetLabel": "Palabra {hanzi}",
+    "trackerLearn": "Aprender {level} · {n} palabras",
+    "trackerWrite": "Escribir {level} · {n} palabras",
+    "trackerReviewSeen": "Repasar las que estás aprendiendo · {n}",
+    "trackerReviewLevel": "Repasar {level}",
     "trackerEmpty": "Este nivel todavía no tiene palabras en el catálogo.",
     "stars": "{n} de 3 estrellas",
     "dataTitle": "Tus datos",
     "dataHint": "Todo tu avance es tuyo: bájalo cuando quieras.",
     "dataExport": "Descargar mi avance (JSON)",
-    "pickTitle": "Elige qué aprender",
-    "pickHint": "Practica con el material del sistema: un nivel HSK o un tema. Estudiar enseña palabras nuevas; Repasar y Escribir empiezan por lo que toca repasar.",
+    "pickTitle": "Practicar",
+    "pickHint": "Pon a prueba lo que ya aprendiste.",
+    "dimVocab": "Vocabulario",
+    "dimVocabHint": "Reconoce y recuerda palabras.",
+    "dimListen": "Comprensión auditiva",
+    "dimListenHint": "Reconoce lo que escuchas.",
+    "dimPhonetics": "Fonética",
+    "dimPhoneticsHint": "Domina sonidos y tonos.",
+    "dimWriting": "Escritura",
+    "dimWritingHint": "Construye cada carácter.",
+    "dimContext": "Contexto y gramática",
+    "dimContextHint": "Las palabras cobran sentido dentro de una frase.",
+    "pickHubQuestion": "¿Qué quieres entrenar?",
+    "pickByVocab": "También puedes empezar eligiendo tu vocabulario.",
+    "pickSheetTitle": "Elige cómo practicarlo",
+    "pickClose": "Cerrar",
+    "pickToLearn": "¿Algo nuevo? Ve a Aprende →",
+    "classEyebrow": "Hoy",
+    "classTitle": "Tu clase de hoy",
+    "classAgainTitle": "Otra clase para hoy",
+    "classAbout": "unos",
+    "classMin": "min",
+    "classMoreWords": "y {n} más",
+    "classHowLong": "¿Cuánto tiempo tienes?",
+    "classStart": "Empezar la clase",
+    "classPreparing": "Preparando tu clase…",
+    "classStartFailed": "No pude empezar la clase. Revisa tu conexión e inténtalo otra vez.",
+    "classShowBlocks": "{n, plural, one {Ver el bloque} other {Ver los # bloques}}",
+    "classHideBlocks": "Ocultar los bloques",
+    "classBlockDone": "Hecho",
+    "classWords": "{n, plural, one {# palabra} other {# palabras}}",
+    "classUpToWords": "hasta {n, plural, one {# palabra} other {# palabras}}",
+    "classSentences": "{n, plural, one {# frase} other {# frases}}",
+    "classExercises": "{n, plural, one {# ejercicio} other {# ejercicios}}",
+    "classOnlyCards": "Solo repasar · {n}",
+    "classOnlyWrite": "Solo escribir · {n}",
+    "classNothing": "No hay repaso ni palabras nuevas por ahora. Puedes practicar lo que quieras.",
+    "classLeft": "min te quedan",
+    "classGoing": "Vas en <b>{block}</b>.",
+    "classProgress": "Avance de la clase",
+    "classBlocksDone": "{done} de {n} bloques hechos",
+    "classResume": "Seguir la clase",
+    "classDoneTitle": "Clase terminada",
+    "classDoneScore": "{hits} de {total} a la primera, en {n} min.",
+    "classDoneMinutes": "{n} min de clase.",
+    "classLearned": "Conociste",
+    "classTomorrow": "{n, plural, =0 {Mañana no tienes nada por repasar.} one {De aquí a mañana te toca # palabra de repaso.} other {De aquí a mañana te tocan # palabras de repaso.}}",
+    "classAgain": "Hacer otra clase",
+    "classLevelTitle": "¿Por dónde empezamos?",
+    "classLevelText": "Elige tu nivel y armo tu clase. Puedes cambiarlo después.",
+    "classLevel1": "Empiezo de cero o sé muy poco",
+    "classLevel2": "Ya sé las 300 de HSK 1",
+    "classLevel3": "Ya sé las 500 de HSK 1 y 2",
+    "classLevelTest": "No sé mi nivel: hacer la prueba",
+    "classLevelTestHint": "Menos de 10 minutos, sin escribir",
+    "classLevelFailed": "No pude guardarlo. Inténtalo otra vez.",
+    "classLevelChange": "Empiezas desde HSK {n} · Cambiar",
+    "classLevelKeep": "Seguir en HSK {n}",
+    "classPickTheme": "Prefiero elegir un tema en Aprende",
+    "classBlock": {
+      "repaso": "Repasar",
+      "comprobar": "¿Ya las sabes?",
+      "nuevas": "Palabras nuevas",
+      "escuchar": "Escuchar",
+      "frases": "Escuchar frases",
+      "completar": "Completar",
+      "ordenar": "Ordenar",
+      "teclear": "Teclear",
+      "gramatica": "Gramática",
+      "escribir": "Escribir a mano",
+      "frase": "Tu frase",
+      "fallos": "Lo que falló"
+    },
+    "memoryToday": "Hoy te toca",
+    "memoryAsk": "¿Repasamos lo aprendido?",
+    "memoryDueText": "{n, plural, one {Tienes # actividad pendiente.} other {Tienes # actividades pendientes.}}",
+    "memoryCardsBtn": "Repasar tarjetas · {n}",
+    "memoryWriteBtn": "Escritura · {n}",
     "pickLevels": "Nivel HSK",
     "pickThemes": "Temas",
     "pickMinutes": "¿Cuánto tiempo?",
-    "pickByTime": "Por tiempo",
+    "pickByTime": "Por tiempo estimado",
     "pickByCount": "Por cantidad",
     "minutesShort": "{n} min",
     "pickMinutesHint": "Son unas {n} palabras; es una estimación, no un cronómetro.",
     "pickReviewOnly": "Solo repasar, sin palabras nuevas",
     "pickReviewOnlyHint": "Practica únicamente lo que ya toca repasar de esta fuente.",
     "pickAmount": "¿Cuántas palabras?",
+    "exerciseGroupLearn": "Aprender",
+    "exerciseGroupRecognize": "Reconocer",
+    "exerciseGroupProduce": "Producir",
+    "exerciseRecommended": "Recomendado hoy",
+    "pickReviewOnlyDue": "Tienes {n} palabras por repasar; esto practica solo lo ya vencido.",
+    "pickStudyOnlyNew": "Solo se enseñan palabras nuevas; no hay nada que repasar aquí.",
+    "pickStartWith": "Empezar · {n} palabras · ~{min} min",
     "pickStart": "Empezar",
     "pickWords": "{n, plural, one {# palabra} other {# palabras}}",
     "pickBack": "Elegir otra cosa",
@@ -726,16 +1409,33 @@
     "favEmptyTitle": "Aún no tienes favoritas",
     "reviewUpToDate": "Estás al día",
     "exerciseLabel": "Ejercicio",
-    "exerciseCard": "Repasar",
+    "exerciseCard": "Tarjetas",
     "exerciseCardHint": "Mira cómo se dibuja, recuérdala y valórate.",
     "exerciseWrite": "Escribir",
     "exerciseWriteHint": "Escribe cada palabra trazo a trazo con el dedo.",
+    "exercisePair": "Emparejar",
+    "exercisePairHint": "Une cada palabra con su significado",
+    "exerciseTones": "Tonos",
+    "exerciseTonesHint": "Oye la palabra y elige el tono de cada sílaba",
+    "exerciseListen": "Escuchar",
+    "exerciseListenHint": "Oye una palabra y elige su hanzi",
+    "pickSeenMastered": "{seen} de {total} vistas{mastered, plural, =0 {} one { · # dominada} other { · # dominadas}}",
+    "pickContinueHere": "Sigue aquí",
+    "pickBlockDone": "✓ Dominado",
+    "pickBlockUpToDate": "Al día",
+    "pickBlockDue": "{n} por repasar",
+    "pickMasterWithCards": "{n, plural, one {Repasar con tarjetas la que ya viste, para dominarla} other {Repasar con tarjetas # que ya viste, para dominarlas}}",
+    "modeThese": "Las que acabas de practicar",
+    "continueTitle": "Continúa donde lo dejaste",
+    "difficultyBasic": "Básico",
+    "difficultyIntermediate": "Intermedio",
+    "difficultyAdvanced": "Avanzado",
     "pickTabLevels": "Nivel HSK",
     "pickTabThemes": "Temas",
     "pickTabFrequency": "Alta frecuencia",
     "pickTabRadicals": "Radicales",
     "pickRadicalsHint": "Las piezas que se repiten dentro de los caracteres: si las reconoces, adivinas de qué trata un carácter nuevo. De los más usados a los menos.",
-    "pickFrequencyHint": "Las 1 000 palabras más útiles, de la más común a la menos común. Empieza por el primer bloque.",
+    "pickFrequencyHint": "Las 1 000 palabras más útiles, de la más común a la menos común.",
     "pickSource": "Qué practicar",
     "groupSituations": "Situaciones",
     "groupTopics": "Temas",
@@ -744,7 +1444,7 @@
     "groupOther": "Otros",
     "pickSearch": "Buscar un tema",
     "pickNoThemes": "Ningún tema coincide con tu búsqueda.",
-    "pickSummary": "{exercise} · {source} · {n} palabras",
+    "pickSummary": "{exercise} · {source} · {n} palabras · ~{min} min",
     "pickChooseSource": "Elige un nivel o un tema para empezar.",
     "skillLabel": "Habilidad",
     "skillRecognize": "Reconocer",
@@ -753,7 +1453,7 @@
     "reviewDueWrite": "{n, plural, one {# palabra para escribir.} other {# palabras para escribir.}}",
     "reviewCtaCards": "Repasar ahora",
     "reviewCtaWrite": "Escribir ahora",
-    "learn": "Saber más",
+    "learn": "Aprende",
     "projTitle": "Tu ritmo",
     "projHint": "Palabras nuevas que empezaste cada semana y cuánto falta para el nivel en el que vas.",
     "projEmpty": "La estimación aparece con 2 semanas de práctica. Llevas {days} de {need} días.",
@@ -767,10 +1467,194 @@
     "exerciseStudy": "Estudiar",
     "exerciseStudyHint": "Conoce palabras nuevas: la ficha con su pinyin, significado y frases. Sin valorar.",
     "pickDoneStudyTitle": "No quedan palabras nuevas aquí",
-    "pickDoneStudyText": "Ya conociste todas las palabras de esta fuente, o están en tu repaso. Elige otra, o repasa lo que ya viste."
+    "pickDoneStudyText": "Ya conociste todas las palabras de esta fuente, o están en tu repaso. Elige otra, o repasa lo que ya viste.",
+    "exerciseFill": "Completar",
+    "exerciseFillHint": "Elige la palabra que falta en una frase",
+    "exerciseChoose": "Elegir",
+    "exerciseChooseHint": "Elige el significado de la palabra, o la palabra de un significado",
+    "exercisePinyin": "Pinyin",
+    "exercisePinyinHint": "Escribe el pinyin de la palabra, con sus tonos",
+    "exerciseGrammar": "Gramática",
+    "exerciseGrammarHint": "Arma una frase con un punto de gramática de HSK 1",
+    "groupGrammarSource": "Temario HSK 1",
+    "pickGrammarNoSource": "Sin fuente: {total} consignas de los 12 puntos de gramática de HSK 1, mezcladas. No cambia tu repaso de palabras.",
+    "exerciseSounds": "¿Cómo se lee?",
+    "exerciseSoundsHint": "Lee el pinyin y elige el hanzi, o lee el hanzi y elige cómo se lee",
+    "exerciseOrder": "Ordenar",
+    "exerciseOrderHint": "Pon en orden las palabras de una frase",
+    "tileDue": "{n} por repasar",
+    "tilesLearn": "Aprender y repasar",
+    "tilesGames": "Juegos",
+    "tilesAll": "Elegir nivel o tema",
+    "homeEyebrow": "Tu espacio de aprendizaje",
+    "homeIntro": "Un poco de chino cada día.",
+    "homeIntroNew": "Empieza por donde quieras; aquí verás tu avance.",
+    "homePending": "{n, plural, one {pendiente} other {pendientes}}",
+    "homeDueCards": "{n, plural, one {# tarjeta} other {# tarjetas}}",
+    "homeDueWrite": "{n, plural, one {# práctica de escritura} other {# prácticas de escritura}}",
+    "homeReviewTitle": "Repasemos lo aprendido",
+    "homeCaughtUpCta": "Elegir qué practicar",
+    "homeNewTitle": "Empecemos",
+    "homeNewText": "Aún no hay nada que repasar. Elige un tema en Aprende y tu primer repaso aparecerá aquí.",
+    "homeGoLearn": "Ir a Aprende",
+    "homeContinueEmptyTitle": "Elige tu primer tema",
+    "homeContinueEmptyText": "Empieza una colección y aquí podrás retomarla donde la dejes.",
+    "homeActivityTitle": "Tu ritmo",
+    "homeLastWeek": "Tu semana pasada",
+    "homeLastWeekDetail": "{days, plural, one {# día} other {# días}} · {time}",
+    "homeProgressTitle": "Tu progreso",
+    "homeKnown": "Palabras dominadas",
+    "homeStudyTime": "Tiempo de estudio · 7 días",
+    "homeSeeProgress": "Ver mi progreso",
+    "homeStudied": "Palabras estudiadas",
+    "homeContinueLabel": "Tu última colección",
+    "goalEdit": "Cambiar la meta diaria",
+    "levelCount": "{done} de {total}",
+    "homeContinueTitle": "Sigue aprendiendo",
+    "homeReinforceCount": "{n, plural, one {Una palabra te cuesta} other {# palabras te cuestan}}",
+    "homeReinforceTitle": "Refuerza tu memoria",
+    "homeReinforceText": "Dedica un momento a reforzarlas.",
+    "games": "Juegos",
+    "exerciseSentences": "Frases",
+    "exerciseSentencesHint": "Oye una frase entera y elige qué significa",
+    "exerciseType": "Teclear",
+    "exerciseCorrect": "Corregir mi chino",
+    "exerciseTypeHint": "Recuerda la palabra y escríbela en pinyin, como en el teléfono",
+    "exerciseReply": "Responde",
+    "exerciseReplyHint": "Oye lo que te dicen y elige qué contestar",
+    "replyCount": "{n, plural, one {# conversación} other {# conversaciones}}",
+    "replySummary": "Responde · HSK {level} · {n, plural, one {# conversación} other {# conversaciones}} · ~{min} min",
+    "replyNoSource": "Primero salen las que no hiciste o fallaste. No cambia tu repaso de palabras.",
+    "replyEmptyTitle": "Todavía no hay conversaciones",
+    "replyEmptyText": "Falta que las revise una persona que sepa bien chino. Mientras tanto, están en el Laboratorio.",
+    "mistakesTitle": "Mis errores",
+    "mistakesCta": "Practicar mis errores ({n})",
+    "mistakesAll": "Practicar todo junto",
+    "mistakesEmptyTitle": "No hay errores que practicar",
+    "mistakesEmptyText": "Cuando falles algo en Practicar, aquí saldrá con el ejercicio que lo trabaja.",
+    "mistakesErrorTitle": "No se pudieron leer tus respuestas",
+    "mistakesErrorText": "Prueba de nuevo en un momento.",
+    "exerciseConversa": "Conversa"
   },
   "Learn": {
-    "title": "Saber más",
+    "exploreCollections": "Explorar colecciones",
+    "collectionsPageTitle": "Colecciones",
+    "collectionsPageCount": "{n, plural, one {# tema para explorar} other {# temas para explorar}}",
+    "searchLabel": "Buscar un tema",
+    "searchPlaceholder": "Buscar un tema…",
+    "filtersLabel": "Filtrar por progreso",
+    "filterAll": "Todas",
+    "filterStarted": "En curso",
+    "filterNew": "Nuevas",
+    "filterDone": "Completadas",
+    "noResults": "Ninguna colección coincide con tu búsqueda.",
+    "clearFilters": "Quitar filtros",
+    "topicsCount": "{n, plural, one {# tema} other {# temas}}",
+    "resultsCount": "{n, plural, one {# resultado} other {# resultados}}",
+    "familyEssentialTitle": "Lenguaje esencial",
+    "familyEssentialHint": "Verbos, adjetivos, pronombres, partículas…",
+    "familyDailyTitle": "Vida cotidiana",
+    "familyDailyHint": "Comidas, compras, ropa, hogar y salud",
+    "familyPeopleTitle": "Personas y relaciones",
+    "familyPeopleHint": "Familia, emociones, trabajo y sociedad",
+    "familyTravelTitle": "Viajes y entorno",
+    "familyTravelHint": "Transporte, viajes, países y lugares",
+    "familyWorldTitle": "Cultura y mundo",
+    "familyWorldHint": "Cultura china, animales, clima y tecnología",
+    "familyConceptsTitle": "Conceptos fundamentales",
+    "familyConceptsHint": "Números, tiempo, colores y grado",
+    "familyOtherTitle": "Otras colecciones",
+    "familyOtherHint": "Más temas para estudiar",
+    "exploreEyebrow": "Tu biblioteca de aprendizaje",
+    "exploreTitle": "Explora y aprende",
+    "exploreIntro": "Descubre palabras, sonidos y la historia detrás de cada carácter.",
+    "continueLabel": "Sigue aprendiendo",
+    "studied": "{done} de {total} estudiadas",
+    "wordsCount": "{n, plural, one {# palabra} other {# palabras}}",
+    "collectionDone": "Completada",
+    "collectionsEmpty": "Todavía no hay colecciones disponibles.",
+    "blockError": "No pudimos cargar esta sección.",
+    "blockRetry": "Reintentar",
+    "levelsHint": "Una ruta estructurada para ampliar tu vocabulario.",
+    "levelsMore": "Ver niveles HSK 4–9",
+    "levelsLess": "Ver menos niveles",
+    "levelsEmpty": "Todavía no hay niveles disponibles.",
+    "levelProgressLabel": "{mastered} dominadas y {inProgress} en progreso de {total}",
+    "foundationsTitle": "Fundamentos del chino",
+    "foundationsHint": "Conoce las bases del idioma y cómo funciona.",
+    "pinyinGroupTitle": "Primeros pasos",
+    "pinyinGroupHint": "Qué es saber chino, el pinyin y los tonos",
+    "charsGroupTitle": "Los caracteres (汉字)",
+    "charsGroupHint": "Origen, estructura y escritura",
+    "readings": "{n, plural, one {# lectura} other {# lecturas}}",
+    "libraryTitle": "Mi biblioteca",
+    "libraryHint": "Tu espacio personal de estudio.",
+    "favTitle": "Mis favoritas",
+    "favCount": "{n, plural, one {# palabra guardada} other {# palabras guardadas}}",
+    "favEmptyCta": "Ver colecciones",
+    "decksTitle": "Mis mazos",
+    "decksEmpty": "Elige palabras en el rastreador HSK y guárdalas como mazo.",
+    "deckCount": "{n, plural, one {# palabra} other {# palabras}}",
+    "deckEdit": "Editar {name}",
+    "deckEditTitle": "Editar mazo",
+    "deckNameLabel": "Nombre",
+    "deckRename": "Guardar nombre",
+    "deckRenameFailed": "No se pudo cambiar el nombre.",
+    "deckDelete": "Borrar mazo",
+    "deckDeleteTitle": "¿Borrar «{name}»?",
+    "deckDeleteText": "Se borra la lista; tu avance con esas palabras se queda.",
+    "deckDeleteFailed": "No se pudo borrar. Intenta de nuevo.",
+    "deckCancel": "Cancelar",
+    "favEmpty": "Guarda palabras con el corazón mientras estudias.",
+    "savedSentencesTitle": "Mis frases guardadas",
+    "savedSentencesCount": "{n, plural, one {# frase guardada} other {# frases guardadas}}",
+    "savedSentencesEmpty": "Guarda frases que quieras recordar.",
+    "title": "Lecturas",
+    "heroEyebrow": "Lecturas cortas, en español",
+    "heroTitle": "Cómo funciona el chino",
+    "heroQuote": "«Renshi empezó porque las palabras sueltas no me alcanzaban. Ahora quiere cubrir lo que el chino separa: oír un tono no es decirlo, y leer un carácter no es escribirlo.»",
+    "heroNote": "Las lecturas están en revisión con la profesora.",
+    "startHere": "Empieza aquí · {n} min",
+    "grid": {
+      "understand": "Entender",
+      "produce": "Producir",
+      "sound": "Sonido",
+      "writing": "Escritura",
+      "listen": "Escuchar",
+      "speak": "Hablar",
+      "read": "Leer",
+      "write": "Escribir",
+      "summary": "Cuadrícula: con sonido, escuchar (entender) y hablar (producir); con escritura, leer (entender) y escribir (producir)."
+    },
+    "dimension": {
+      "sound": {
+        "eyebrow": "Sonido · escuchar y hablar",
+        "title": "Cómo suena",
+        "hint": "Cómo se lee y cómo suena el mandarín."
+      },
+      "read": {
+        "eyebrow": "Escritura · leer",
+        "title": "Cómo se arman los caracteres",
+        "hint": "De dónde salen y qué reglas siguen, para reconocerlos."
+      },
+      "write": {
+        "eyebrow": "Escritura · escribir",
+        "title": "Cómo se escriben",
+        "hint": "El orden y la dirección de los trazos."
+      }
+    },
+    "missingTitle": "Conversar y traducir",
+    "missingText": "todavía no tienen lecturas. Llegarán cuando Renshi tenga algo honesto que decir sobre ellas.",
+    "inviteTitle": "¿Quieres practicar lo que lees?",
+    "inviteText": "Renshi está en alfa cerrada. Desde el celular, sin instalar nada.",
+    "inviteCta": "Solicitar acceso",
+    "back": "Volver",
+    "studentTitle": "Aprende",
+    "collectionsTitle": "Colecciones",
+    "collectionsHint": "Elige una y empieza con 20 palabras nuevas.",
+    "collectionsMore": "Ver las {n} restantes",
+    "collectionsLess": "Ver menos",
+    "levelsTitle": "Por nivel HSK",
     "intro": "Cómo funciona la escritura china: de dónde salen los caracteres y qué reglas siguen. Lecturas cortas, sin preguntas; el texto está en español.",
     "minutes": "{n} min de lectura",
     "chapters": "Capítulos",
@@ -795,7 +1679,31 @@
     },
     "practiceCta": "Practicar estos caracteres",
     "practiceHint": "Practica los caracteres de este capítulo con tu cola de repaso.",
-    "practiceLogin": "Para practicar estos caracteres necesitas una cuenta de alumno."
+    "practiceLogin": "Para practicar estos caracteres necesitas una cuenta de alumno.",
+    "startTitle": "Primeros pasos",
+    "startHint": "Antes de los caracteres: qué significa saber chino, cómo se lee y cómo suena. Tres lecturas cortas, con práctica al final.",
+    "writingTitle": "Cómo funciona la escritura",
+    "practiceExerciseHint": "Pasa de leer a practicar: eliges la fuente y cuántas palabras.",
+    "practiceExerciseLogin": "Para practicar necesitas una cuenta de alumno.",
+    "practiceExerciseCta": {
+      "estudiar": "Estudiar palabras",
+      "tonos": "Practicar los tonos",
+      "pinyin": "Practicar el pinyin"
+    },
+    "kind": {
+      "start": "Inicio",
+      "sound": "Sonido",
+      "read": "Leer",
+      "write": "Escribir"
+    },
+    "chapterOf": "capítulo {n} de {total}",
+    "inThisArticle": "En este artículo",
+    "openIndex": "Abrir el índice de lecturas",
+    "closeIndex": "Cerrar",
+    "allReadings": "Ver todas las lecturas",
+    "prevShort": "Anterior",
+    "nextShort": "Siguiente",
+    "minutesShort": "{n} min"
   },
   "WriteClass": {
     "modeLabel": "Ronda",
@@ -849,5 +1757,303 @@
     "reconnecting": "Sin conexión, reintentando…",
     "precisionCol": "Trazos a la primera",
     "timeCol": "Tiempo activo"
+  },
+  "XiaomoExperience": {
+    "welcome": {
+      "first": "¡Hola! Vamos a aprender chino."
+    },
+    "home": {
+      "return": "Continúa cuando quieras."
+    },
+    "practice": {
+      "start": "Empecemos con las palabras de hoy.",
+      "hint": "Lee la frase y fíjate en el contexto.",
+      "rating": {
+        "unknown": "Esta palabra necesita otro repaso.",
+        "hard": "Costó un poco. Volverás a practicarla.",
+        "good": "Bien. Sigue practicando.",
+        "easy": "Te resultó fácil. Continuemos."
+      },
+      "correct": "¡Correcto!",
+      "incorrect": "No era esa. Mira la respuesta y sigue.",
+      "complete": "¡Terminaste esta práctica!"
+    },
+    "word": {
+      "culture": "Descubre algo más sobre esta palabra."
+    },
+    "achievement": {
+      "milestone": "Has alcanzado un nuevo logro."
+    },
+    "empty": {
+      "student": "Todavía no hay contenido para practicar.",
+      "teacher": "Crea una lección para comenzar."
+    },
+    "loading": {
+      "long": "Preparando el contenido…"
+    },
+    "error": {
+      "recoverable": "No se pudo completar la acción. Inténtalo de nuevo."
+    }
+  },
+  "Ratings": {
+    "unknown": "No la sé",
+    "hard": "Me costó",
+    "good": "Bien",
+    "easy": "Fácil"
+  },
+  "Games": {
+    "title": "Juegos",
+    "intro": "Aquí juegas con los caracteres que estudias. Jugar no cambia tu repaso: es para divertirte y afianzar el oído y la mano.",
+    "play": "Jugar",
+    "soon": "Pronto",
+    "lab": "Todavía en prueba",
+    "radio": {
+      "title": "La radio de Xiaomo",
+      "hint": "Una radio capta una voz entre la estática. Dibuja con el dedo el tono del carácter para sintonizarla."
+    },
+    "cazador": {
+      "title": "Cazador de tonos",
+      "hint": "El primer juego de tonos. Su evolución es La radio de Xiaomo; sigue aquí para comparar."
+    },
+    "ensambla": {
+      "title": "Ensambla el hanzi",
+      "hint": "Coloca las piezas de un carácter en su sitio. Está en preparación."
+    },
+    "collectionTitle": "Mi colección",
+    "collectionCount": "{earned} de {total} insignias",
+    "collectionIntro": "Una insignia es un logro: se gana al dominar todos los caracteres de un tema en Practicar, o por días seguidos practicando. Las que faltan se ven como hueco.",
+    "masteryTitle": "Maestría por tema",
+    "masteryHint": "Domina todos los caracteres de un tema.",
+    "streakTitle": "Constancia",
+    "streakHint": "Tu mejor racha de días practicando.",
+    "missingWords": "{n, plural, one {Te falta # carácter} other {Te faltan # caracteres}}",
+    "notStarted": "Sin empezar",
+    "earned": "Ganada",
+    "streakDays": "{n} días seguidos",
+    "streakMissing": "{n, plural, one {Falta # día} other {Faltan # días}}",
+    "practiceTheme": "Practicar",
+    "nextTitle": "Siguiente insignia",
+    "nextMissing": "{n, plural, one {Te falta # carácter} other {Te faltan # caracteres}}",
+    "seeCollection": "Ver mi colección",
+    "nextNone": "Empieza un tema en Practicar y aquí verás tu siguiente insignia.",
+    "back": "Juegos",
+    "loadError": "No pudimos cargar tus insignias. Intenta de nuevo en un momento.",
+    "noPlayRepaso": "Los juegos no cuentan como repaso: dominar se logra en Practicar.",
+    "path": {
+      "title": "La radio de Xiaomo",
+      "episode": "Episodio 1 · Familia",
+      "intro": "Nueve niveles, de más fácil a más difícil. Con 1 estrella abres el siguiente; las otras dos son para repetir.",
+      "starsTotal": "★ {n} de 27",
+      "selected": "Nivel {n}",
+      "selectedStars": "Nivel {n} · {s} de 3 estrellas",
+      "play": "Jugar nivel {n}",
+      "improve": "Mejorar mis estrellas",
+      "again": "Jugar otra vez",
+      "missingLabel": "Te falta:",
+      "missingLevel": "una estrella en el nivel {n} ({title}).",
+      "goLevel": "Ir al nivel {n}",
+      "nodeOpen": "Nivel {n}, {title}, abierto",
+      "nodeStars": "Nivel {n}, {title}, {s} de 3 estrellas",
+      "nodeLocked": "Nivel {n}, {title}, bloqueado",
+      "sealTitle": "Sello de la radio: Familia",
+      "sealKicker": "Sello final",
+      "sealWhat": "Es el sello de habilidad: se gana al pasar los nueve niveles. La maestría de Familia es otra cosa y se gana en Practicar.",
+      "sealMissing": "una estrella en cada uno de los nueve niveles. Llevas {n}.",
+      "sealEarned": "¡Pasaste los nueve niveles! Ya tienes el sello de la radio: Familia.",
+      "sealNode": "Sello final, {state}",
+      "sealStateEarned": "ganado",
+      "sealStateLocked": "sin ganar",
+      "back": "Juegos",
+      "unavailable": "No pudimos cargar tus estrellas, así que solo ves el primer nivel abierto. Intenta de nuevo en un momento.",
+      "levels": {
+        "1": {
+          "title": "Con carácter",
+          "what": "Ves el carácter mientras suena. Solo tonos muy distintos (1.º y 4.º) y poca estática."
+        },
+        "2": {
+          "title": "Los cuatro tonos",
+          "what": "Sigues viendo el carácter, ahora con los cuatro tonos."
+        },
+        "3": {
+          "title": "Con estática",
+          "what": "Con carácter, pero la radio suena con más estática."
+        },
+        "4": {
+          "title": "Solo oído",
+          "what": "El carácter se oculta: dibujas lo que oyes. Tonos 1.º y 4.º."
+        },
+        "5": {
+          "title": "Solo oído, cuatro tonos",
+          "what": "Sin carácter y con los cuatro tonos."
+        },
+        "6": {
+          "title": "Estática fuerte",
+          "what": "Sin carácter y con mucha estática: hay que afinar el oído."
+        },
+        "7": {
+          "title": "Tonos parecidos",
+          "what": "Los pares que más se confunden: 2.º contra 3.º."
+        },
+        "8": {
+          "title": "Sin red",
+          "what": "Una sola carga de batería: el primer fallo acaba la partida."
+        },
+        "9": {
+          "title": "La grabación",
+          "what": "Todos los caracteres, sin verlos y con estática fuerte."
+        }
+      }
+    },
+    "skillTitle": "Habilidad",
+    "skillHint": "Se ganan jugando bien: pasa los niveles de un juego.",
+    "skillRadioFamily": "La radio: Familia",
+    "levelsPassed": "{n} de {total} niveles"
+  },
+  "StudyCard": {
+    "exit": "Salir",
+    "progress": "Avance de la práctica",
+    "wordN": "Palabra {n} de {total}",
+    "question": "¿Recuerdas esta palabra?",
+    "replayStroke": "Ver el trazo otra vez",
+    "showPinyin": "Mostrar pinyin",
+    "hidePinyin": "Ocultar pinyin",
+    "reveal": "Mostrar respuesta",
+    "alreadyKnow": "Ya la sé",
+    "listenWord": "Escuchar la palabra",
+    "spaceHint": "Espacio: mostrar respuesta",
+    "ratePrompt": "¿Qué tal la recordabas?",
+    "rateHelp": "Toca para guardar y pasar a la siguiente",
+    "backToWord": "Volver a la palabra",
+    "doneTitle": "¡Práctica completada!",
+    "doneBody": "Estudiaste {count, plural, one {# palabra} other {# palabras}}. Lo que te costó volverá pronto; lo que te salió fácil, más adelante.",
+    "doneAria": "Cómo te fue",
+    "pickOther": "Elegir otra práctica",
+    "goHome": "Volver al inicio",
+    "allPinyin": "Todo el pinyin",
+    "hideAllPinyin": "Ocultar pinyin",
+    "sentencePinyinShow": "Mostrar pinyin de las frases",
+    "sentencePinyinHide": "Ocultar pinyin de las frases",
+    "bookmarkOn": "Quitar de favoritas",
+    "bookmarkOff": "Guardar como favorita",
+    "howItsBuilt": "Cómo se forma"
+  },
+  "LabLanding": {
+    "audienceLabel": "Ver la portada para",
+    "forStudents": "Para estudiantes",
+    "forTeachers": "Para profesores",
+    "forLab": "Laboratorio",
+    "howItWorks": "Cómo funciona",
+    "studentsTitle": "Aprende chino <hl>en frases,</hl> no en palabras sueltas.",
+    "studentsIntro": "Cada palabra llega con frases reales, audio, trazos y su historia. Tú practicas un poco cada día; Renshi recuerda qué te toca repasar.",
+    "studentsCta": "Solicitar acceso",
+    "studentsNote": "Alfa cerrada: te damos acceso por correo. Desde el celular, sin instalar nada.",
+    "sAdv1Title": "Frases, no listas",
+    "sAdv2Title": "Un repaso que se acuerda por ti",
+    "sAdv3Title": "Oído y mano",
+    "learn": "Aprende",
+    "learnTitle": "Una palabra. Todo lo que la rodea.",
+    "learnSub": "Frases actuales, matices que el diccionario no explica y la historia del carácter.",
+    "learnSentences": "Frases en contexto",
+    "learnFoot": "Toca el altavoz para oírla; el pinyin y la traducción, solo si los necesitas.",
+    "practice": "Practica",
+    "practiceTitle1": "Un poco cada día.",
+    "practiceTitle2": "Renshi recuerda qué toca.",
+    "practiceSub": "Repasa, escribe, escucha y empareja. Tu racha, tu meta diaria y tu avance por nivel HSK, a la vista.",
+    "play": "Juega",
+    "playTitle": "Jugar también cuenta.",
+    "playSub": "Juegos con historia propia para afianzar el oído y la mano, y una colección de insignias que se completa dominando temas.",
+    "cazadorShort": "Escucha un carácter y caza su tono.",
+    "ensamblaShort": "Coloca las piezas de un carácter. En preparación.",
+    "badgesSub": "Una insignia por tema dominado y por días seguidos practicando.",
+    "labTitle": "Prueba lo que viene, <hl>antes que nadie.</hl>",
+    "labSub": "En el Laboratorio publicamos juegos y ejercicios mientras los construimos. Pruébalos y dinos qué te engancha: lo que funciona pasa a Renshi.",
+    "labCta": "Entrar al Laboratorio",
+    "labIdea": "Proponer una idea",
+    "labTesting": "En prueba ahora",
+    "labGraduated": "Ya pasaron a Renshi",
+    "labGraduatedSub": "Empezaron aquí como pilotos y hoy son parte de la app.",
+    "switchToStudentsShort": "Ver Renshi para estudiantes",
+    "switchToTeachers": "¿Enseñas chino? Mira Renshi para profesores",
+    "tAdv1Title": "Sin preparar tarjetas",
+    "tAdv1": "Eliges las palabras del HSK o de tu libro; las frases, el audio y los trazos ya están.",
+    "tAdv2Title": "Toda la clase participa",
+    "tAdv2": "Tus alumnos votan y escriben desde el celular, y tú ves el resultado en vivo.",
+    "tAdv3Title": "Siguen en casa",
+    "tAdv3": "Después de clase practican solos, con un repaso que recuerda qué les toca.",
+    "atHome": "En casa",
+    "atHomeTitle": "La clase termina. El aprendizaje, no.",
+    "atHomeSub": "Tus alumnos practican por temas, repasan y juegan desde el celular. Para la clase en vivo no necesitan cuenta.",
+    "switchToStudents": "Ver lo que ve tu alumno",
+    "labTestingSub": "Ábrelos y pruébalos: todavía pueden cambiar mucho.",
+    "labDiscarded": "Ideas descartadas",
+    "labDiscardedSub": "Las dejamos de lado por un motivo. Si se te ocurre cómo darle la vuelta a alguna, puede volver.",
+    "discardedTag": "Descartada · {date}",
+    "discardedCta": "¿Le das la vuelta? Propón cómo →",
+    "spotlightTag": "Lo más nuevo",
+    "spotlightCta": "Probarlo",
+    "statTesting": "en prueba",
+    "statGraduated": "ya en Renshi",
+    "statDiscarded": "descartadas",
+    "heroExample": "Una palabra en contexto",
+    "forStudentsShort": "Estudiantes",
+    "forTeachersShort": "Profesores",
+    "forLabShort": "Laboratorio",
+    "heroPinyin": "Pinyin",
+    "heroTranslation": "Traducción"
+  },
+  "StudentAccess": {
+    "eyebrow": "Alfa cerrada",
+    "title": "Renshi para estudiantes está en alfa cerrada.",
+    "text": "Estamos construyendo el espacio de estudio y lo probamos con un grupo pequeño. Escríbenos y te avisamos cuando haya un lugar para ti.",
+    "cta": "Pedir acceso por correo",
+    "emailHint": "O escríbenos directamente a",
+    "lab": "Mientras tanto, prueba el Laboratorio",
+    "login": "¿Ya tienes invitación? Ingresar",
+    "back": "Volver a la portada"
+  },
+  "Privacy": {
+    "title": "Privacidad",
+    "intro": "Renshi es un proyecto personal en construcción y está en alfa cerrada. Aquí cuento qué datos guarda, para qué y con quién se comparten. Si algo no queda claro, escríbeme a {email}.",
+    "account": {
+      "title": "Tu cuenta",
+      "text": "Para entrar, Renshi guarda tu correo y el nombre que uses. La contraseña la gestiona Supabase, el servicio de cuentas: yo no la veo. Durante la alfa, las cuentas se crean a mano."
+    },
+    "practice": {
+      "title": "Lo que guarda tu práctica",
+      "text": "Tus respuestas, las palabras que estudias, cómo te fue con cada una, en qué te equivocas, tus clases de «Clase de hoy», el tiempo de práctica, lo que guardas y tus ajustes. Sirve para mostrarte tu progreso y decidir qué repasar. Si reportas un problema, se guardan la pregunta, tu respuesta, el motivo y tu comentario, para revisarlo. Todo va unido a tu cuenta y se guarda mientras la tengas."
+    },
+    "classroom": {
+      "title": "En clase",
+      "text": "Si entras a una clase con un apodo, se guardan el apodo y lo que escribes, para que la docente lo vea en vivo. Los votos sobre cuánto entendiste una palabra son anónimos para la docente."
+    },
+    "ai": {
+      "title": "Inteligencia artificial en Gramática y Corregir mi chino",
+      "text": "En Gramática (en Practicar y en el laboratorio), cuando tu frase no está entre las respuestas previstas, se manda a DeepSeek para que diga si es correcta. Solo van la consigna y tu frase, desde el servidor, sin tu nombre, tu correo ni ningún identificador. DeepSeek es una empresa con sede en China y procesa los datos allí; su política dice que puede usar lo que recibe para mejorar sus modelos y no da un plazo de borrado. Por eso, no escribas datos personales en tus frases. La frase y la respuesta se guardan en Renshi, para no volver a preguntar lo mismo y para que el equipo las revise, y se cuenta cuántas consultas haces al día para poner un techo contra abusos. Las respuestas las genera una IA y pueden equivocarse. En «Corregir mi chino» y en «Tu frase» de Clase de hoy se mandan a DeepSeek, de la misma forma, tu frase, las dos palabras pedidas y lo que quisiste decir, si lo escribes. Ahí Renshi no guarda la frase: solo las palabras, si acertaste y el tipo de error. Si reportas una corrección, la frase sí se envía al equipo. En «Preguntar» en la ficha de una palabra se mandan a DeepSeek, de la misma forma, tu pregunta y los datos de la palabra. Renshi guarda la pregunta y la respuesta sin decir de quién son, para responder a otros que pregunten lo mismo, y cuenta cuántas haces al día. Si reportas una respuesta, el equipo la recibe con tu pregunta. En «Conversa» (laboratorio) se manda a DeepSeek, de la misma forma, la conversación de la escena y lo que escribes en «¿Cómo lo digo?». Renshi no guarda la conversación: solo los puntos de gramática, si acertaste y el tipo de error, y cuántas consultas haces al día."
+    },
+    "voice": {
+      "title": "Tu voz",
+      "text": "En los juegos y ejercicios de hablar del laboratorio, el audio (unos segundos) se manda a Azure Speech, de Microsoft, para reconocer lo que dijiste y evaluar la pronunciación. Renshi no guarda el audio. En «La última puerta» se anota en el registro del servidor qué entendió Azure frente a lo esperado, solo como texto y sin tu cuenta, para ajustar el juego. En «Conversa», lo que dice la otra persona (texto de la IA, no tuyo) lo convierte en voz Azure."
+    },
+    "browser": {
+      "title": "Tu navegador",
+      "text": "Renshi usa una cookie para mantener tu sesión abierta y el almacenamiento del navegador para tus ajustes (tema, idioma, sonido), una copia de tu inicio para que cargue rápido y los audios ya descargados. No hay cookies de publicidad."
+    },
+    "analytics": {
+      "title": "Estadísticas de uso",
+      "text": "Para saber qué partes se usan, Vercel Web Analytics cuenta las visitas a cada página de forma agregada, sin cookies y sin identificarte."
+    },
+    "providers": {
+      "title": "Dónde se guardan",
+      "text": "La web se aloja en Vercel y los datos y las cuentas están en Supabase. Además de DeepSeek y Microsoft para lo descrito arriba, no comparto tus datos con nadie ni los vendo."
+    },
+    "minors": {
+      "title": "Menores de edad",
+      "text": "Si tienes menos de 18 años, usa Renshi con el permiso de tu madre, tu padre o la persona que te cuida."
+    },
+    "rights": {
+      "title": "Ver, corregir o borrar tus datos",
+      "text": "Puedes pedirme una copia de tus datos, que los corrija o que borre tu cuenta con todo lo que guarda: escríbeme a {email} y lo hago a mano."
+    },
+    "updated": "Última actualización: 27 de diciembre de 2026."
   }
 }

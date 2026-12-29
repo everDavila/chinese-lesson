@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Estructura de la frase: prototipo</title>
+<meta name="claude:search" content="Prototipo de rediseño de «Estructura de la frase» de Renshi: la frase en chino como protagonista, sus grupos marcados con líneas finas y una nota sobre la palabra tocada.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Noto+Serif+SC:wght@400;600&family=Source+Serif+4:opsz,wght@8..60,400..700&display=swap">
+<style>
+/* Tokens copiados de src/app/globals.css: no los edites aquí. */
+:root {
+  /* «only light»: el Chrome de algunos teléfonos oscurece a la fuerza las páginas
+     claras y mezcla los colores (el fondo sale marrón y el botón elegido pierde
+     contraste). El tema oscuro de verdad lo da la clase .dark, más abajo. */
+  color-scheme: only light;
+  --background: oklch(0.959 0.013 87); /* #F5F1E8 papel */
+  --foreground: oklch(0.254 0.009 75); /* #25221E tinta */
+  --card: oklch(0.991 0.01 87); /* #FFFCF5 superficie */
+  --card-foreground: oklch(0.254 0.009 75);
+  --popover: oklch(0.991 0.01 87);
+  --popover-foreground: oklch(0.254 0.009 75);
+  --primary: oklch(0.496 0.151 29); /* #A7352B rojo sello: botones principales */
+  --primary-foreground: oklch(0.991 0.01 87);
+  --secondary: oklch(0.93 0.015 85);
+  --secondary-foreground: oklch(0.254 0.009 75);
+  --muted: oklch(0.93 0.015 85);
+  --muted-foreground: oklch(0.45 0.02 60);
+  --accent: oklch(0.91 0.025 82); /* dorado secundario #99743D, versión tenue de fondo */
+  --accent-foreground: oklch(0.254 0.009 75);
+  --destructive: oklch(0.55 0.2 27);
+  --border: oklch(0.87 0.02 82);
+  /* Borde de campos y casillas: 3:1 contra fondo y tarjeta (WCAG 1.4.11). */
+  --input: oklch(0.6 0.02 80);
+  --ring: oklch(0.584 0.086 76); /* #99743D dorado secundario */
+  --chart-1: oklch(0.65 0.15 25);
+  --chart-2: oklch(0.75 0.14 70);
+  --chart-3: oklch(0.65 0.12 160);
+  --chart-4: oklch(0.6 0.1 250);
+  --chart-5: oklch(0.5 0.02 60);
+  --radius: 0.75rem;
+  /* Rojo sello: la acción de dar clase y el acento de identidad (igual en ambos
+     temas). Dorado: estructura (etiquetas, iconos de sección). En claro el
+     dorado va un poco más oscuro que #99743D para llegar a 4.5:1 en texto chico. */
+  --seal: oklch(0.496 0.151 29);
+  --gold: oklch(0.5 0.088 76);
+  /* «Pigmentos de tinta» de las cinco dimensiones de Practicar: ocre, índigo,
+     ciruela, sello y jade, con la misma saturación apagada. */
+  --dim-voc: #A9792F;
+  --dim-aud: #3F6A94;
+  --dim-fon: #7A4F8F;
+  --dim-esc: #A7352B;
+  --dim-ctx: #3F7A5E;
+  /* Tonos con los pigmentos de tinta (1 sello, 2 jade, 3 índigo, 4 ciruela): la misma convención rojo,
+     verde, azul y violeta, más apagada. Por ahora solo los usa «¿Cómo se lee?»; ToneText sigue con Tailwind. */
+  --tone-1: var(--dim-esc);
+  --tone-2: var(--dim-ctx);
+  --tone-3: var(--dim-aud);
+  --tone-4: var(--dim-fon);
+  /* Gramática («Estructura de la frase»): el color dice qué hace cada palabra. Azul, personas y cosas; jade,
+     acción y cómo es; dorado, lo que matiza; ciruela, lo que arma la frase (medidas, partículas, 在, 里).
+     Son los mismos pigmentos, así que cambian solos en oscuro. Nunca junto a los colores de los tonos. */
+  --grammar-thing: var(--dim-aud);
+  --grammar-action: var(--dim-ctx);
+  --grammar-nuance: var(--gold);
+  --grammar-link: var(--dim-fon);
+  --sidebar: oklch(0.94 0.014 86);
+  --sidebar-foreground: oklch(0.254 0.009 75);
+  --sidebar-primary: oklch(0.496 0.151 29);
+  --sidebar-primary-foreground: oklch(0.991 0.01 87);
+  --sidebar-accent: oklch(0.91 0.025 82);
+  --sidebar-accent-foreground: oklch(0.254 0.009 75);
+  --sidebar-border: oklch(0.87 0.02 82);
+  --sidebar-ring: oklch(0.584 0.086 76);
+
+  /* Semánticos del chino */
+  --keyword: oklch(0.6 0.13 25); /* rojo suave: solo la palabra clave */
+  /* La misma palabra clave dentro de texto chico (matiz, nota): con el rojo
+     suave daba 3.3:1 y el texto normal necesita 4.5:1 (prueba a11y.spec). */
+  --keyword-text: oklch(0.5 0.15 25);
+  --radical: oklch(0.58 0.09 155); /* verde: radical / parte semántica */
+  --phonetic: oklch(0.6 0.08 250); /* azul pizarra: componente fonético */
+  /* Anverso monocromático: todo el carácter en el tono de la tinta (h 60) y
+     los componentes solo cambian de saturación y luminosidad, nunca de tono.
+     Radical: tinta sepia más saturada; fonético: paso intermedio. */
+  --hanzi-ink: oklch(0.2 0.01 60); /* tinta de los hanzi, separada del texto */
+  --radical-subtle: oklch(0.42 0.09 55);
+  --phonetic-subtle: oklch(0.31 0.045 58);
+  --stroke-ghost: oklch(0.8 0.015 70); /* trazos pendientes de la animación */
+  --grid-line: oklch(0.78 0.03 40); /* retícula 米字格 */
+
+  /* Valoración y semáforo (mismo mapeo en ambos) */
+  --rating-1: oklch(0.62 0.16 20); /* No la sé · 🔴 */
+  --rating-2: oklch(0.75 0.14 65); /* Me costó · 🟡 */
+  --rating-3: oklch(0.68 0.13 135); /* Bien · 🟢 (más amarillo que el radical) */
+  --rating-4: oklch(0.62 0.1 240); /* Fácil */
+  --no-data: oklch(0.75 0.005 60); /* ⚪ pocos datos */
+}
+.dark {
+  color-scheme: dark;
+  /* Paleta "dorada" (rama estetica/dark-dorado): negro carbón frío (no marrón),
+     texto crema, botones y bordes dorados. */
+  --background: oklch(0.188 0.007 229); /* #101416 */
+  --foreground: oklch(0.938 0.028 79); /* #F5E9D6 crema */
+  --card: oklch(0.235 0.012 237); /* #191F23 superficie */
+  --card-foreground: oklch(0.938 0.028 79);
+  --popover: oklch(0.255 0.012 237);
+  --popover-foreground: oklch(0.938 0.028 79);
+  --primary: oklch(0.768 0.098 78); /* #D6AC69 dorado principal */
+  --primary-foreground: oklch(0.188 0.007 229);
+  --secondary: oklch(0.25 0.013 235);
+  --secondary-foreground: oklch(0.938 0.028 79);
+  --muted: oklch(0.25 0.013 235);
+  --muted-foreground: oklch(0.72 0.035 80);
+  --accent: oklch(0.27 0.014 235);
+  --accent-foreground: oklch(0.938 0.028 79);
+  --destructive: oklch(0.572 0.157 29); /* #C34B3D rojo sello */
+  --border: oklch(0.768 0.098 78 / 22%);
+  --input: oklch(0.55 0.05 80); /* 3:1 sobre fondo y tarjeta (WCAG 1.4.11) */
+  --ring: oklch(0.768 0.098 78 / 60%);
+  --chart-1: oklch(0.7 0.13 30);
+  --chart-2: oklch(0.8 0.12 75);
+  --chart-3: oklch(0.72 0.08 140);
+  --chart-4: oklch(0.7 0.07 230);
+  --chart-5: oklch(0.6 0.02 65);
+  --sidebar: oklch(0.21 0.01 233);
+  --seal: oklch(0.572 0.157 29); /* #C34B3D */
+  --gold: oklch(0.768 0.098 78); /* #D6AC69 */
+  --dim-voc: #D6AC69;
+  --dim-aud: #8FB0D0;
+  --dim-fon: #B39AD0;
+  --dim-esc: #E0705F;
+  --dim-ctx: #8DBB90;
+  /* Tonos con los pigmentos de tinta (1 sello, 2 jade, 3 índigo, 4 ciruela): la misma convención rojo,
+     verde, azul y violeta, más apagada. Por ahora solo los usa «¿Cómo se lee?»; ToneText sigue con Tailwind. */
+  --tone-1: var(--dim-esc);
+  --tone-2: var(--dim-ctx);
+  --tone-3: var(--dim-aud);
+  --tone-4: var(--dim-fon);
+  --sidebar-foreground: oklch(0.938 0.028 79);
+  --sidebar-primary: oklch(0.768 0.098 78);
+  --sidebar-primary-foreground: oklch(0.188 0.007 229);
+  --sidebar-accent: oklch(0.27 0.014 235);
+  --sidebar-accent-foreground: oklch(0.938 0.028 79);
+  --sidebar-border: oklch(0.768 0.098 78 / 22%);
+  --sidebar-ring: oklch(0.768 0.098 78 / 60%);
+
+  /* Colores de los hanzi: sin cambios respecto a la paleta anterior (Ever:
+     la paleta dorada es solo para el resto de la interfaz). */
+  --keyword: oklch(0.72 0.12 25);
+  --keyword-text: oklch(0.72 0.12 25); /* en oscuro el mismo ya pasa */
+  --radical: oklch(0.72 0.09 155);
+  --phonetic: oklch(0.72 0.07 250);
+  /* Los hanzi conservan su color de antes (Ever): solo cambia lo de alrededor. */
+  /* Idea de Ever: en vez de aclarar el radical, la tinta baja hacia él. El
+     radical conserva su dorado y el carácter se lee como una sola pieza. */
+  --hanzi-ink: oklch(0.84 0.035 80);
+  --radical-subtle: oklch(0.8 0.1 70);
+  --phonetic-subtle: oklch(0.82 0.06 76);
+  --stroke-ghost: oklch(0.33 0.012 240);
+  --grid-line: oklch(0.78 0.11 75 / 25%);
+
+  --rating-1: oklch(0.68 0.14 25);
+  --rating-2: oklch(0.8 0.12 70);
+  --rating-3: oklch(0.76 0.12 135);
+  --rating-4: oklch(0.7 0.08 235);
+  --no-data: oklch(0.5 0.01 240);
+}
+*{box-sizing:border-box;margin:0}
+body{background:var(--background);color:var(--foreground);font:15px/1.5 Inter,sans-serif;-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+button:focus-visible{outline:3px solid var(--ring);outline-offset:1px}
+[lang=zh-Hans]{font-family:"Noto Serif SC",serif}
+.serif,h2{font-family:"Source Serif 4","Noto Serif SC",serif}
+.muted{color:var(--muted-foreground)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+
+/* Controles de la maqueta: no son parte del diseño. */
+.maqueta{display:flex;flex-wrap:wrap;gap:4px 16px;justify-content:space-between;padding:8px 16px;border-bottom:1px dashed var(--input);font-size:13px}
+.maqueta button{min-height:44px;padding:0 6px}
+.maqueta [aria-pressed=true]{text-decoration:underline;text-underline-offset:5px;font-weight:600}
+
+/* Columna de la app: 528 px como máximo. */
+.est{container-type:inline-size;max-width:528px;margin:24px auto 40px}
+@media(max-width:560px){.est{margin:20px 16px 40px}}
+h2{font-size:24px;line-height:1.2;font-weight:600;letter-spacing:-.01em}
+
+/* La frase: una sola línea de texto que se lee de corrido; los grupos son anotaciones debajo. */
+.frase{display:flex;flex-wrap:wrap;gap:22px 14px;margin-top:20px}
+.grupo{display:flex;flex-direction:column;min-width:0}
+.palabras{display:flex;flex:1}
+.palabra{--c:var(--grammar-thing);position:relative;flex:1 0 auto;display:flex;flex-direction:column;align-items:center;min-width:44px;padding:4px 4px 9px;border-bottom:2px solid var(--c);line-height:1.25;text-align:center}
+.action{--c:var(--grammar-action)}.nuance{--c:var(--grammar-nuance)}.link{--c:var(--grammar-link)}.thing{--c:var(--grammar-thing)}
+.palabra .py{font-size:13px;color:var(--muted-foreground);white-space:nowrap}
+.palabra .zh{font-size:36px;line-height:1.3;font-weight:600;white-space:nowrap}
+.palabra .es{font-size:12px;max-width:76px}
+.palabra:hover{background:color-mix(in oklab,var(--c) 7%,transparent)}
+.palabra[aria-pressed=true]{background:color-mix(in oklab,var(--c) 15%,transparent);box-shadow:inset 0 -3px var(--c)}
+.palabra[aria-pressed=true] .zh{color:var(--c)}
+.palabra[aria-pressed=true] .es{font-weight:600}
+.punt{align-self:flex-start;padding-top:20px;font-size:36px;line-height:1.3;color:var(--muted-foreground)}
+.papel{margin-top:5px;font-size:15px;line-height:1.25;text-align:center;text-wrap:balance}
+
+/* La nota: una llamada que sale de la palabra elegida. */
+.nota{position:relative;display:grid;grid-template-columns:auto 1fr 48px;align-items:center;column-gap:14px;min-height:104px;margin-top:26px;padding:14px 0;border-top:1px solid var(--c);border-bottom:1px solid var(--border)}
+.nota::before{content:"";position:absolute;top:-7px;left:calc(var(--x,20px) - 6px);width:12px;height:12px;background:var(--background);border:solid var(--c);border-width:1px 0 0 1px;transform:rotate(45deg)}
+.nota .zh{font-size:44px;line-height:1.1;font-weight:600;color:var(--c);white-space:nowrap}
+.nota .zh.largo{font-size:32px}
+.nota .que{font-size:17px;line-height:1.3;font-weight:600}
+.nota .que span{font-weight:400}
+.nota .aqui{margin-top:3px}
+.oir{display:grid;place-items:center;width:48px;height:48px;border-radius:50%}
+.oir:hover{background:var(--muted)}
+.oir svg{width:20px;height:20px}
+.porque{margin-top:18px;font-size:17px;line-height:1.55;text-wrap:pretty}
+
+/* «Recuerda»: apunte al margen. */
+.recuerda{margin-top:26px;padding-top:16px;border-top:1px solid var(--border)}
+.recuerda h3{font-size:19px;line-height:1.3;font-weight:600}
+.regla{font-size:17px;line-height:1.4}
+.pares{list-style:none;padding:0;margin-top:10px;font-size:23px;line-height:1.55}
+.pares li{display:flex;align-items:center;gap:10px}
+.pares svg{flex:none;width:18px;height:18px;stroke-width:2.5}
+.no{color:var(--muted-foreground)}.no svg{color:var(--rating-1)}.si svg{color:var(--rating-3)}
+mark{background:none;color:inherit;font-weight:600;border-bottom:2px solid currentColor;padding-bottom:1px}
+.mas{display:block;width:100%;min-height:48px;margin-top:26px;border:1px solid var(--input);border-radius:var(--radius);font-weight:500}
+.mas:hover{background:var(--muted)}
+.ejemplos{list-style:none;padding:0;margin-top:8px}
+.ejemplos li{display:flex;align-items:center;gap:8px;padding:14px 0;border-bottom:1px solid var(--border)}
+.ejemplos .fila{display:flex;flex-wrap:wrap;gap:4px 14px}
+.ejemplos .zh{display:flex;font-size:25px;line-height:1.4}.ejemplos .zh span{border-bottom:2px solid var(--c)}
+.ejemplos .papel{font-size:13px;margin-top:3px}
+.borrador{margin-top:18px;font-size:12px}
+@container(min-width:480px){
+  h2{font-size:28px}
+  .frase{gap:26px 20px}
+  .palabra .zh,.punt{font-size:44px}.palabra .py{font-size:14px}.palabra .es{font-size:13px;max-width:92px}
+  .palabra{padding:4px 5px 10px}
+  .papel{font-size:16px}
+  .nota .zh{font-size:56px}.nota .zh.largo{font-size:44px}
+  .recuerda{display:grid;grid-template-columns:112px 1fr}
+}
+@media(prefers-reduced-motion:no-preference){.palabra{transition:background-color .15s}}
+</style>
+</head>
+<body>
+<div class="maqueta"><div id="frases" role="group" aria-label="Frase de prueba"></div><button id="tema">Cambiar tema</button></div>
+<main><section class="est" aria-label="Descompón" id="est"></section></main>
+<script>
+const DATOS=[{"id": "liangci-ordena-1", "es": "En mi familia somos cuatro.", "zh": "我家有四口人。", "porque": "En español «somos cuatro». En chino, «mi familia tiene cuatro personas». 口 es «boca»: se cuentan las bocas.", "bloques": [{"papel": "Quién", "piezas": [{"zh": "我", "py": "wǒ", "corto": "yo", "significa": "yo", "clase": "pronombre", "fam": "thing", "aqui": "De quién es la familia. Sin 的.", "punt": false}, {"zh": "家", "py": "jiā", "corto": "familia", "significa": "familia", "clase": "sustantivo", "fam": "thing", "aqui": "Aquí es la familia, no la casa.", "punt": false}]}, {"papel": "Tiene", "piezas": [{"zh": "有", "py": "yǒu", "corto": "tener", "significa": "tener, haber", "clase": "verbo", "fam": "action", "aqui": "Sirve para «tener» y para «hay».", "punt": false}]}, {"papel": "Cuántos", "piezas": [{"zh": "四", "py": "sì", "corto": "cuatro", "significa": "cuatro", "clase": "número", "fam": "thing", "aqui": "La cantidad.", "punt": false}, {"zh": "口", "py": "kǒu", "corto": "clasificador", "significa": "(clasificador de familia)", "clase": "clasificador", "fam": "link", "aqui": "Al pie de la letra: «boca».", "punt": false}, {"zh": "人", "py": "rén", "corto": "persona", "significa": "persona, gente", "clase": "sustantivo", "fam": "thing", "aqui": "No cambia en plural.", "punt": false}]}], "key": 4, "recuerda": {"rule": "número + clasificador + sustantivo", "note": "Entre el número y la cosa siempre va un clasificador.", "wrong": "外边有一狗。", "right": "外边有一只狗。", "es": "Afuera hay un perro.", "status": "draft"}, "ejemplos": [{"es": "¿En tu familia son tres?", "py": "nǐ jiā yǒu sān kǒu rén ma", "bloques": [{"papel": "Quién", "piezas": [{"zh": "你", "fam": "thing"}, {"zh": "家", "fam": "thing"}]}, {"papel": "Tiene", "piezas": [{"zh": "有", "fam": "action"}]}, {"papel": "Cuántos", "piezas": [{"zh": "三", "fam": "thing"}, {"zh": "口", "fam": "link"}, {"zh": "人", "fam": "thing"}]}, {"papel": "Pregunta", "piezas": [{"zh": "吗", "fam": "link"}]}]}]}, {"id": "liandong-ordena-2", "es": "Mañana vamos al cine a ver una película.", "zh": "我们明天去电影院看电影。", "porque": "Cuándo va antes de las acciones. Y las acciones, en el orden en que pasan: ir al cine y ver la película.", "bloques": [{"papel": "Quién", "piezas": [{"zh": "我们", "py": "wǒmen", "corto": "nosotros", "significa": "nosotros", "clase": "pronombre", "fam": "thing", "aqui": "我 + 们, que marca varias personas.", "punt": false}]}, {"papel": "Cuándo", "piezas": [{"zh": "明天", "py": "míngtiān", "corto": "mañana", "significa": "mañana", "clase": "sustantivo", "fam": "thing", "aqui": "El día de mañana.", "punt": false}]}, {"papel": "Adónde", "piezas": [{"zh": "去", "py": "qù", "corto": "ir", "significa": "ir", "clase": "verbo", "fam": "action", "aqui": "Lejos de donde está quien habla.", "punt": false}, {"zh": "电影院", "py": "diànyǐngyuàn", "corto": "cine", "significa": "cine", "clase": "sustantivo", "fam": "thing", "aqui": "电影 (película) + 院 (local).", "punt": false}]}, {"papel": "Para qué", "piezas": [{"zh": "看", "py": "kàn", "corto": "ver", "significa": "ver, mirar", "clase": "verbo", "fam": "action", "aqui": "El verbo no cambia de forma.", "punt": false}, {"zh": "电影", "py": "diànyǐng", "corto": "película", "significa": "película", "clase": "sustantivo", "fam": "thing", "aqui": "Lo que van a ver.", "punt": false}]}], "key": 0, "recuerda": {"rule": "去 / 来 + lugar + verbo: ir a hacer algo", "note": "Primero adónde vas, luego para qué.", "wrong": "我们下班去吃晚饭外边。", "right": "我们下班去外边吃晚饭。", "es": "Al salir del trabajo vamos a cenar fuera.", "status": "draft"}, "ejemplos": [{"es": "Papá va a la tienda a comprar huevos.", "py": "bàba qù shāngdiàn mǎi jīdàn", "bloques": [{"papel": "Quién", "piezas": [{"zh": "爸爸", "fam": "thing"}]}, {"papel": "Adónde", "piezas": [{"zh": "去", "fam": "action"}, {"zh": "商店", "fam": "thing"}]}, {"papel": "Para qué", "piezas": [{"zh": "买", "fam": "action"}, {"zh": "鸡蛋", "fam": "thing"}]}]}, {"es": "Al salir del trabajo vamos a cenar fuera.", "py": "wǒmen xiàbān qù wàibian chī wǎnfàn", "bloques": [{"papel": "Quién", "piezas": [{"zh": "我们", "fam": "thing"}]}, {"papel": "Cuándo", "piezas": [{"zh": "下班", "fam": "action"}]}, {"papel": "Adónde", "piezas": [{"zh": "去", "fam": "action"}, {"zh": "外边", "fam": "link"}]}, {"papel": "Para qué", "piezas": [{"zh": "吃", "fam": "action"}, {"zh": "晚饭", "fam": "thing"}]}]}]}, {"id": "hen-adjetivo-ordena-3", "es": "Ese libro es muy bueno.", "zh": "那本书非常好看。", "porque": "En español dices «el libro es muy bueno». En chino no va 是: 非常 se pone directo entre el libro y cómo es.", "bloques": [{"papel": "De qué hablas", "piezas": [{"zh": "那", "py": "nà", "corto": "ese", "significa": "ese, esa", "clase": "demostrativo", "fam": "thing", "aqui": "Señala cuál de los libros.", "punt": false}, {"zh": "本", "py": "běn", "corto": "clasificador", "significa": "(clasificador de libros)", "clase": "clasificador", "fam": "link", "aqui": "Entre 那 y 书 va el clasificador; para libros es 本.", "punt": false}, {"zh": "书", "py": "shū", "corto": "libro", "significa": "libro", "clase": "sustantivo", "fam": "thing", "aqui": "De qué hablas.", "punt": false}]}, {"papel": "Cuánto", "piezas": [{"zh": "非常", "py": "fēicháng", "corto": "muy", "significa": "muy", "clase": "adverbio", "fam": "nuance", "aqui": "Más fuerte que 很. Va antes de cómo es.", "punt": false}]}, {"papel": "Cómo es", "piezas": [{"zh": "好看", "py": "hǎokàn", "corto": "bueno", "significa": "bueno, entretenido", "clase": "adjetivo", "fam": "action", "aqui": "De un libro: que da gusto leerlo. De una persona: guapa.", "punt": false}]}], "key": 1, "recuerda": {"rule": "很 + adjetivo: el adjetivo no lleva 是", "wrong": "那个超市是便宜。", "right": "那个超市很便宜。", "es": "Ese súper es muy barato.", "status": "draft"}, "ejemplos": [{"es": "La comida china es muy rica.", "py": "Zhōngguó cài hěn hǎochī", "bloques": [{"papel": "De qué hablas", "piezas": [{"zh": "中国", "fam": "thing"}, {"zh": "菜", "fam": "thing"}]}, {"papel": "Cuánto", "piezas": [{"zh": "很", "fam": "nuance"}]}, {"papel": "Cómo es", "piezas": [{"zh": "好吃", "fam": "action"}]}]}, {"es": "Ese súper es muy barato.", "py": "nàge chāoshì hěn piányi", "bloques": [{"papel": "De qué hablas", "piezas": [{"zh": "那个", "fam": "thing"}, {"zh": "超市", "fam": "thing"}]}, {"papel": "Cuánto", "piezas": [{"zh": "很", "fam": "nuance"}]}, {"papel": "Cómo es", "piezas": [{"zh": "便宜", "fam": "action"}]}]}]}, {"id": "v-bu-v-elige-4", "es": "Mañana vamos a la librería, ¿te parece?", "zh": "我们明天去书店，好不好？", "porque": "Primero dices el plan entero y al final preguntas 好不好, «¿bien o no?». En español usamos «¿te parece?».", "bloques": [{"papel": "Quién", "piezas": [{"zh": "我们", "py": "wǒmen", "corto": "nosotros", "significa": "nosotros", "clase": "pronombre", "fam": "thing", "aqui": "我 + 们, que marca varias personas.", "punt": false}]}, {"papel": "Cuándo", "piezas": [{"zh": "明天", "py": "míngtiān", "corto": "mañana", "significa": "mañana", "clase": "sustantivo", "fam": "thing", "aqui": "El día de mañana.", "punt": false}]}, {"papel": "Qué hace", "piezas": [{"zh": "去", "py": "qù", "corto": "ir", "significa": "ir", "clase": "verbo", "fam": "action", "aqui": "Lejos de donde está quien habla.", "punt": false}, {"zh": "书店", "py": "shūdiàn", "corto": "librería", "significa": "librería", "clase": "sustantivo", "fam": "thing", "aqui": "书 (libro) + 店 (tienda).", "punt": false}, {"zh": "，", "py": ",", "corto": "", "significa": "", "clase": "", "aqui": "", "punt": true}]}, {"papel": "¿Sí o no?", "piezas": [{"zh": "好", "py": "hǎo", "corto": "bien", "significa": "bien, bueno", "clase": "adjetivo", "fam": "action", "aqui": "La primera mitad: «¿bien…».", "punt": false}, {"zh": "不", "py": "bu", "corto": "no", "significa": "no", "clase": "adverbio", "fam": "nuance", "aqui": "En medio de los dos 好. Suena suave: bu.", "punt": false}, {"zh": "好", "py": "hǎo", "corto": "bien", "significa": "bien, bueno", "clase": "adjetivo", "fam": "action", "aqui": "La segunda mitad: «…o no?».", "punt": false}]}], "key": 0, "recuerda": {"rule": "verbo + 不 + verbo: ¿sí o no?", "note": "对不对 ya es la pregunta: 吗 sobra.", "wrong": "这些字对不对吗？", "right": "这些字对不对？", "es": "¿Estos caracteres están bien?", "status": "draft"}, "ejemplos": []}];
+const $=(s,r=document)=>r.querySelector(s), esc=s=>s.replace(/&/g,"&amp;").replace(/</g,"&lt;");
+const mix=s=>esc(s).replace(/\p{Script=Han}+/gu,m=>`<span lang="zh-Hans">${m}</span>`);
+const VOZ='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 4.7a.7.7 0 0 0-1.2-.5L6.4 7.6A1.4 1.4 0 0 1 5.4 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.4a1.4 1.4 0 0 1 1 .4l3.4 3.4a.7.7 0 0 0 1.2-.5z"/><path d="M16 9a5 5 0 0 1 0 6"/><path d="M19.4 18.4a9 9 0 0 0 0-12.7"/></svg>';
+const X='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>', OK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>';
+/** Lo que el ✓ tiene y el ✗ no: se subraya. */
+function dif(bien,mal){let a=0;while(a<bien.length&&bien[a]===mal[a])a++;let z=0;while(z<bien.length-a&&z<mal.length-a&&bien.at(-1-z)===mal.at(-1-z))z++;const m=bien.slice(a,bien.length-z);return m&&m.length<=3?bien.slice(0,a)+`<mark>${m}</mark>`+bien.slice(bien.length-z):bien;}
+let f,sel;
+function decir(t){try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang="zh-CN";speechSynthesis.speak(u);}catch{}}
+function pinta(i){f=DATOS[i];let n=0;
+ document.querySelectorAll("#frases button").forEach((b,j)=>b.setAttribute("aria-pressed",j===i));
+ const r=f.recuerda;
+ $("#est").innerHTML=`<h2>Estructura de la frase</h2><p class="muted">Toca una palabra para ver qué hace.</p>
+ <div class="frase">${f.bloques.map(b=>`<div class="grupo"><div class="palabras">${b.piezas.map(p=>{const k=n++;return p.punt?`<span class="punt" lang="zh-Hans">${p.zh}</span>`:`<button class="palabra ${p.fam}" data-k="${k}"><span class="py" lang="zh-Latn">${p.py}</span><span class="zh" lang="zh-Hans">${p.zh}</span><span class="es">${esc(p.corto)}</span></button>`}).join("")}</div><p class="papel serif">${esc(b.papel)}</p></div>`).join("")}</div>
+ <div class="nota" id="nota"></div><p class="porque serif">${mix(f.porque)}</p>
+ ${r?`<div class="recuerda"><h3 class="serif">Recuerda</h3><div><p class="regla serif">${mix(r.rule)}</p>${r.note?`<p class="muted">${mix(r.note)}</p>`:""}<ul class="pares"><li class="no">${X}<span class="sr">No se dice:</span><span lang="zh-Hans">${r.wrong}</span></li><li class="si">${OK}<span class="sr">Se dice:</span><span lang="zh-Hans">${dif(r.right,r.wrong)}</span></li></ul><p class="muted">${esc(r.es)}</p></div></div>`:""}
+ ${f.ejemplos.length?`<button class="mas" aria-expanded="false">Más frases con esta estructura</button><ul class="ejemplos" hidden>${f.ejemplos.map((e,j)=>`<li><div style="flex:1;min-width:0"><div class="fila">${e.bloques.map(b=>`<div><p class="zh" lang="zh-Hans">${b.piezas.map(p=>`<span class="${p.fam??"thing"}">${p.zh}</span>`).join("")}</p><p class="papel serif">${esc(b.papel)}</p></div>`).join("")}</div><p class="muted" style="margin-top:6px">${e.py}</p><p>${esc(e.es)}</p></div><button class="oir" data-oir="${e.bloques.flatMap(b=>b.piezas.map(p=>p.zh)).join("")}" aria-label="Oír: ${esc(e.es)}">${VOZ}</button></li>`).join("")}</ul>`:""}
+ <p class="borrador muted">Borrador: falta que lo revise una persona que sepa bien chino.</p>`;
+ fija();}
+/** Reserva el alto de la explicación más larga: al tocar otra palabra, lo de abajo no se mueve. */
+function fija(k=f.key){const n=$("#nota");n.style.minHeight="";let h=0;document.querySelectorAll(".palabra").forEach(b=>{elige(+b.dataset.k);h=Math.max(h,n.getBoundingClientRect().height)});n.style.minHeight=Math.ceil(h)+"px";elige(k);}
+function elige(k){sel=k;const p=f.bloques.flatMap(b=>b.piezas)[k],n=$("#nota"),sig=p.significa.replace(/^\((.*)\)$/,"$1");
+ document.querySelectorAll(".palabra").forEach(b=>b.setAttribute("aria-pressed",+b.dataset.k===k));
+ n.className="nota "+p.fam;
+ n.innerHTML=`<b class="zh${p.zh.length>2?" largo":""}" lang="zh-Hans">${p.zh}</b><div aria-live="polite"><p class="que serif">${esc(sig)}${p.significa.startsWith("("+p.clase)?"":` <span class="muted">· ${p.clase}</span>`}</p><p class="aqui">${mix(p.aqui)}</p></div><button class="oir" data-oir="${p.zh}" aria-label="Oír: ${p.zh}">${VOZ}</button>`;
+ apunta();}
+function apunta(){const b=$(`.palabra[data-k="${sel}"]`).getBoundingClientRect(),n=$("#nota");n.style.setProperty("--x",b.left+b.width/2-n.getBoundingClientRect().left+"px");}
+$("#est").onclick=e=>{const w=e.target.closest(".palabra"),o=e.target.closest(".oir"),m=e.target.closest(".mas");
+ if(w){elige(+w.dataset.k);decir(f.bloques.flatMap(b=>b.piezas)[sel].zh);}
+ if(o)decir(o.dataset.oir);
+ if(m){const a=m.getAttribute("aria-expanded")!=="true";m.setAttribute("aria-expanded",a);m.nextElementSibling.hidden=!a;}};
+$("#frases").innerHTML=DATOS.slice(0,4).map((_,i)=>`<button>Frase ${i+1}</button>`).join("");
+document.querySelectorAll("#frases button").forEach((b,i)=>b.onclick=()=>pinta(i));
+$("#tema").onclick=()=>document.documentElement.classList.toggle("dark");
+if(matchMedia("(prefers-color-scheme:dark)").matches)document.documentElement.classList.add("dark");
+addEventListener("resize",()=>fija(sel));pinta(0);document.fonts.ready.then(()=>fija(sel));
+</script>
+</body>
+</html>

@@ -4,6 +4,8 @@
 > antiguas con licencia. Las fechas son aproximadas y varían según la fuente; la
 > docente debe revisarlas antes de publicar. Duración prevista: 3 min.
 
+Entradilla: En tres mil años el dibujo se volvió trazo: lo curvo se hizo recto y lo pintado, línea. Por eso hoy cuesta ver el sol dentro de 日.
+
 ## Idea central
 
 Los caracteres de hoy no se escribieron siempre así. En unos tres mil años pasaron por

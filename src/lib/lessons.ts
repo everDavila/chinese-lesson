@@ -345,7 +345,12 @@ export async function getPracticeLesson(title: string, senseIds: string[]): Prom
   const ids = [...new Set(senseIds)];
   if (!ids.length) return null;
   const supabase = await createClient();
-  const rows = await inChunks(ids, (part) => supabase.from("senses").select(`id, words(${WORD_SELECT})`).in("id", part));
+  const [rows, orderRows] = await Promise.all([
+    inChunks(ids, (part) => supabase.from("senses").select(`id, words(${WORD_SELECT})`).in("id", part)),
+    // Sin este número la ficha solo pierde «Preguntar»: si falla, la práctica sigue.
+    inChunks(ids, (part) => supabase.from("word_levels").select("sense_id, source_order").eq("standard", "hsk-3.0").lte("level", 3).in("sense_id", part)).catch(() => []),
+  ]);
+  const orderOf = new Map((orderRows as { sense_id: string; source_order: number | null }[]).map((r) => [r.sense_id, r.source_order ?? undefined]));
   const wordOf = new Map(
     (rows as unknown as { id: string; words: WordRow | WordRow[] | null }[]).map((r) => [r.id, Array.isArray(r.words) ? r.words[0] : r.words]),
   );
@@ -353,7 +358,9 @@ export async function getPracticeLesson(title: string, senseIds: string[]): Prom
     const word = wordOf.get(senseId);
     return word ? [{ senseId, word }] : [];
   });
-  return items.length ? buildLesson(title, items) : null;
+  if (!items.length) return null;
+  const lesson = await buildLesson(title, items);
+  return { ...lesson, items: lesson.items.map((it) => ({ ...it, order: it.senseId ? orderOf.get(it.senseId) : undefined })) };
 }
 
 const keyOf = (t: SentenceRow) => t.key ?? (t.id ? `s:${t.id}` : "");

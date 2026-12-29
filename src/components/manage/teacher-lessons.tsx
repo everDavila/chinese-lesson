@@ -60,7 +60,7 @@ export function TeacherLessonsScreen({
           </div>
           <div className="mt-auto grid grid-cols-2 gap-2 pt-5">
             <Link href={`/collections/${lesson.collectionId}/${lesson.id}`} className={cn(buttonVariants({ variant: "outline" }), "w-full")}><PencilLine /> {t("edit")}</Link>
-            <form action={startSessionAction.bind(null, lesson.id)}><Button className="w-full" type="submit" disabled={!lesson.items}><Play /> {t("present")}</Button></form>
+            <form action={startSessionAction.bind(null, lesson.id)}><Button variant="seal" className="w-full" type="submit" disabled={!lesson.items}><Play /> {t("present")}</Button></form>
           </div>
         </li>
       ))}</ul>}
@@ -70,11 +70,11 @@ export function TeacherLessonsScreen({
           <div className="absolute top-3 right-3"><RemoveButton kind="lesson" id={lesson.id} title={lesson.title} classes={lesson.classes} compact /></div>
           <div className="mt-auto grid grid-cols-2 gap-2 pt-5">
             <Link href={`/lessons/${lesson.id}`} className={cn(buttonVariants({ variant: "outline" }), "w-full")}><PencilLine /> {t("edit")}</Link>
-            <form action={startSessionAction.bind(null, lesson.id)}><Button className="w-full" type="submit" disabled={!lesson.items}><Play /> {t("present")}</Button></form>
+            <form action={startSessionAction.bind(null, lesson.id)}><Button variant="seal" className="w-full" type="submit" disabled={!lesson.items}><Play /> {t("present")}</Button></form>
           </div>
         </li>
       ))}</ul></section>}
-      {shown.length === 0 && shownLoose.length === 0 && <Empty>{query.trim() ? t("noMatches") : t("empty")}</Empty>}
+      {shown.length === 0 && shownLoose.length === 0 && <Empty mascot={!query.trim()}>{query.trim() ? t("noMatches") : t("empty")}</Empty>}
     </ManageShell>
   );
 }

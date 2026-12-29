@@ -1,0 +1,158 @@
+{
+  "version": "0.9-draft",
+  "messages": {
+    "welcome.first": {
+      "es": "¡Hola! Vamos a aprender chino.",
+      "en": "Hello! Let’s learn Chinese.",
+      "zh": "你好！我们一起学中文吧。",
+      "learningPhrase": {
+        "hanzi": "你好！",
+        "pinyin": "Nǐ hǎo!"
+      }
+    },
+    "home.return": {
+      "es": "Continúa cuando quieras.",
+      "en": "Continue whenever you’re ready.",
+      "zh": "欢迎回来！准备好了就继续吧。",
+      "learningPhrase": {
+        "hanzi": "欢迎回来！",
+        "pinyin": "Huānyíng huílái!"
+      }
+    },
+    "practice.start": {
+      "es": "Empecemos con las palabras de hoy.",
+      "en": "Let’s start with today’s words.",
+      "zh": "开始吧！一起学今天的词语。",
+      "learningPhrase": {
+        "hanzi": "开始吧！",
+        "pinyin": "Kāishǐ ba!"
+      }
+    },
+    "practice.hint": {
+      "es": "Lee la frase y fíjate en el contexto.",
+      "en": "Read the sentence and look at the context.",
+      "zh": "想一想，看看句子里的线索。",
+      "learningPhrase": {
+        "hanzi": "想一想。",
+        "pinyin": "Xiǎng yi xiǎng."
+      }
+    },
+    "practice.rating.unknown": {
+      "es": "Esta palabra necesita otro repaso.",
+      "en": "This word needs another review.",
+      "zh": "慢慢来，这个词可以再复习一下。",
+      "learningPhrase": {
+        "hanzi": "慢慢来。",
+        "pinyin": "Mànmàn lái."
+      }
+    },
+    "practice.rating.hard": {
+      "es": "Costó un poco. Volverás a practicarla.",
+      "en": "That took some effort. You’ll practise it again.",
+      "zh": "加油！下次再练习这个词。",
+      "learningPhrase": {
+        "hanzi": "加油！",
+        "pinyin": "Jiāyóu!"
+      }
+    },
+    "practice.rating.good": {
+      "es": "Bien. Sigue practicando.",
+      "en": "Good. Keep practising.",
+      "zh": "很好！继续练习吧。",
+      "learningPhrase": {
+        "hanzi": "很好！",
+        "pinyin": "Hěn hǎo!"
+      }
+    },
+    "practice.rating.easy": {
+      "es": "Te resultó fácil. Continuemos.",
+      "en": "That felt easy. Let’s continue.",
+      "zh": "不错！我们继续吧。",
+      "learningPhrase": {
+        "hanzi": "不错！",
+        "pinyin": "Búcuò!"
+      }
+    },
+    "practice.correct": {
+      "es": "¡Correcto!",
+      "en": "Correct!",
+      "zh": "答对了！",
+      "learningPhrase": {
+        "hanzi": "答对了！",
+        "pinyin": "Dá duì le!"
+      }
+    },
+    "practice.incorrect": {
+      "es": "Revisa la pista e inténtalo otra vez.",
+      "en": "Check the hint and try again.",
+      "zh": "再试一次，看看提示吧。",
+      "learningPhrase": {
+        "hanzi": "再试一次。",
+        "pinyin": "Zài shì yí cì."
+      }
+    },
+    "word.culture": {
+      "es": "Descubre algo más sobre esta palabra.",
+      "en": "Discover something more about this word.",
+      "zh": "你知道吗？来了解一下这个词吧。",
+      "learningPhrase": {
+        "hanzi": "你知道吗？",
+        "pinyin": "Nǐ zhīdào ma?"
+      }
+    },
+    "practice.complete": {
+      "es": "¡Terminaste esta práctica!",
+      "en": "You finished this practice!",
+      "zh": "太棒了！你完成了这次练习！",
+      "learningPhrase": {
+        "hanzi": "太棒了！",
+        "pinyin": "Tài bàng le!"
+      }
+    },
+    "achievement.milestone": {
+      "es": "Has alcanzado un nuevo logro.",
+      "en": "You reached a new milestone.",
+      "zh": "真棒！你取得了新的成就。",
+      "learningPhrase": {
+        "hanzi": "真棒！",
+        "pinyin": "Zhēn bàng!"
+      }
+    },
+    "empty.student": {
+      "es": "Todavía no hay contenido para practicar.",
+      "en": "There is nothing to practise yet.",
+      "zh": "还没有可以练习的内容。",
+      "learningPhrase": {
+        "hanzi": "还没有内容。",
+        "pinyin": "Hái méiyǒu nèiróng."
+      }
+    },
+    "empty.teacher": {
+      "es": "Crea una lección para comenzar.",
+      "en": "Create a lesson to get started.",
+      "zh": "创建一节课，开始吧！",
+      "learningPhrase": {
+        "hanzi": "开始吧！",
+        "pinyin": "Kāishǐ ba!"
+      }
+    },
+    "loading.long": {
+      "es": "Preparando el contenido…",
+      "en": "Preparing the content…",
+      "zh": "正在准备内容……",
+      "learningPhrase": {
+        "hanzi": "请稍等。",
+        "pinyin": "Qǐng shāo děng."
+      }
+    },
+    "error.recoverable": {
+      "es": "No se pudo completar la acción. Inténtalo de nuevo.",
+      "en": "Could not complete the action. Try again.",
+      "zh": "操作未完成，请重试。",
+      "learningPhrase": {
+        "hanzi": "再试一次。",
+        "pinyin": "Zài shì yí cì."
+      }
+    }
+  }
+}

@@ -4,6 +4,8 @@
 // intermedio es «usa la estructura», no «está mal».
 
 export type GrammarPrompt = {
+  /** Fijo en el material (`<punto>-<n>`): clave del caché de la IA. */
+  id?: string;
   es: string;
   hint: string;
   answers: string[];

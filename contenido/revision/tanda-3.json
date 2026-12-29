@@ -1,0 +1,26 @@
+{
+  "titulo": "35 preguntas de examen por revisar",
+  "nota": "Las 35 preguntas de contenido/simulacro/piloto.json, en el orden del examen. `dudas`: lo que quien las escribió no tiene claro. El número es el de la pregunta; L, la oración; P, la pregunta; la letra final, la opción.",
+  "simulacro": [
+    { "id": "p-escenas", "dudas": [["2-L2", "¿Un médico diría 让我看一下? Evitamos 看看 por las listas del nivel."], ["5-L2", "¿Suena bien 我最喜欢吃蛋糕了 al recibir un regalo?"]] },
+    { "id": "p-6", "dudas": [["6-P", "¿Alguien podría elegir otra opción?"]] },
+    { "id": "p-7", "dudas": [["7-L2", "¿Se entiende que ella está de acuerdo en que es caro?"]] },
+    { "id": "p-8", "dudas": [["8-L2", "¿Basta con 还没呢, o hay que decir 还没准备好?"]] },
+    { "id": "p-9", "dudas": [["9-L3", "¿Suena natural 那你先去吃饭吧 en esta situación?"]] },
+    { "id": "p-10", "dudas": [["10-L4", "¿Está bien 我来买票 para ofrecerse?"]] },
+    { "id": "p-11", "dudas": [["11-L1", "¿Un anuncio de colegio se diría así? ¿Mejor 改到 que 换到? Es que 改 no está en el nivel."]] },
+    { "id": "p-12", "dudas": [["12-L3", "¿Es correcto 最大的希望 para un deseo así?"]] },
+    { "id": "p-13", "dudas": [["13-A", "¿La B podría parecer correcta, aunque sea del pasado?"]] },
+    { "id": "p-14", "dudas": [["14-L2", "¿Suena bien 回家一穿才发现?"]] },
+    { "id": "p-15", "dudas": [["15-L2", "¿关了手机 o 关上手机?"]] },
+    { "id": "p-replicas", "dudas": [["C", "Esta es la que sobra. ¿Podría contestar alguna de las cinco?"], ["17-R", "¿Queda claro que habla de dos faldas?"]] },
+    { "id": "p-banco-1", "dudas": [["23-F", "¿Es natural 几乎没感冒过?"], ["C", "认真 es la que sobra. ¿Cabría en algún hueco?"]] },
+    { "id": "p-banco-2", "dudas": [["24-F", "¿Está bien 只要不是冰的就可以?"]] },
+    { "id": "p-26", "dudas": [["26-L2", "¿Se puede decir 这个星期六和星期日过节?"]] },
+    { "id": "p-27", "dudas": [["27-L2", "¿Encaja 也开心多了 al final?"]] },
+    { "id": "p-28", "dudas": [["28-L2", "¿找一条小路慢慢走 se entiende como caminar por una callecita?"]] },
+    { "id": "p-29", "dudas": [["29-L1", "¿开店的 está bien para el dueño? Evitamos 老板 por el nivel."], ["29-L4", "¿Se entiende por qué el señor no contesta cuántos libros vende?"]] },
+    { "id": "p-caracteres", "dudas": [["33", "¿Podría ir otro carácter con la misma pronunciación en alguno de los tres?"]] },
+    { "id": "p-frases", "dudas": [["34-M", "¿帮助老人过马路 es lo normal, o se diría 扶?"]] }
+  ]
+}

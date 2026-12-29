@@ -674,7 +674,7 @@
       "pinyin": "chǎng",
       "partOfSpeech": "量",
       "sourceLevelLabel": "4",
-      "meaningEs": "palabra de medida para partidas y funciones; lugar"
+      "meaningEs": "clasificador para partidas y funciones; lugar"
     },
     {
       "sourceOrder": 1074,
@@ -1277,7 +1277,7 @@
       "pinyin": "dào",
       "partOfSpeech": "名、量",
       "sourceLevelLabel": "4",
-      "meaningEs": "camino; vía; método; palabra de medida para platos y preguntas"
+      "meaningEs": "camino; vía; método; clasificador para platos y preguntas"
     },
     {
       "sourceOrder": 1141,
@@ -1628,7 +1628,7 @@
       "pinyin": "dùn",
       "partOfSpeech": "量、（动）",
       "sourceLevelLabel": "4（7-9）",
-      "meaningEs": "palabra de medida para comidas; pausar; de inmediato"
+      "meaningEs": "clasificador para comidas; pausar; de inmediato"
     },
     {
       "sourceOrder": 1180,
@@ -1844,7 +1844,7 @@
       "pinyin": "fèn",
       "partOfSpeech": "量",
       "sourceLevelLabel": "4",
-      "meaningEs": "palabra de medida para porciones y documentos; porción"
+      "meaningEs": "clasificador para porciones y documentos; porción"
     },
     {
       "sourceOrder": 1204,
@@ -1880,7 +1880,7 @@
       "pinyin": "fú",
       "partOfSpeech": "量",
       "sourceLevelLabel": "4",
-      "meaningEs": "palabra de medida para cuadros y telas"
+      "meaningEs": "clasificador para cuadros y telas"
     },
     {
       "sourceOrder": 1208,
@@ -3833,7 +3833,7 @@
       "pinyin": "kē",
       "partOfSpeech": "量",
       "sourceLevelLabel": "4",
-      "meaningEs": "palabra de medida para árboles y plantas"
+      "meaningEs": "clasificador para árboles y plantas"
     },
     {
       "sourceOrder": 1425,
@@ -5003,7 +5003,7 @@
       "pinyin": "piān",
       "partOfSpeech": "名、量",
       "sourceLevelLabel": "4",
-      "meaningEs": "palabra de medida para artículos y ensayos; hoja; escrito; hoja de papel"
+      "meaningEs": "clasificador para artículos y ensayos; hoja; escrito; hoja de papel"
     },
     {
       "sourceOrder": 1555,
@@ -5012,7 +5012,7 @@
       "pinyin": "piàn",
       "partOfSpeech": "名、量",
       "sourceLevelLabel": "4",
-      "meaningEs": "rebanada; palabra de medida para cosas planas y extensiones"
+      "meaningEs": "rebanada; clasificador para cosas planas y extensiones"
     },
     {
       "sourceOrder": 1556,
@@ -6443,7 +6443,7 @@
       "pinyin": "tái",
       "partOfSpeech": "量、（名）",
       "sourceLevelLabel": "4（5）",
-      "meaningEs": "palabra de medida para máquinas; plataforma; Taiwán; escritorio; escenario"
+      "meaningEs": "clasificador para máquinas; plataforma; Taiwán; escritorio; escenario"
     },
     {
       "sourceOrder": 1715,
@@ -6515,7 +6515,7 @@
       "pinyin": "tàng",
       "partOfSpeech": "量",
       "sourceLevelLabel": "4",
-      "meaningEs": "palabra de medida para viajes; viaje"
+      "meaningEs": "clasificador para viajes; viaje"
     },
     {
       "sourceOrder": 1723,
@@ -8648,7 +8648,7 @@
       "pinyin": "zhòng",
       "partOfSpeech": "动",
       "sourceLevelLabel": "4",
-      "meaningEs": "tipo; palabra de medida para clases"
+      "meaningEs": "tipo; clasificador para clases"
     },
     {
       "sourceOrder": 1960,
@@ -8936,7 +8936,7 @@
       "pinyin": "zuò",
       "partOfSpeech": "名、量",
       "sourceLevelLabel": "4",
-      "meaningEs": "palabra de medida para montañas, puentes y edificios; palabra de medida para montañas; puentes; edificios…"
+      "meaningEs": "clasificador para montañas, puentes y edificios; clasificador para montañas; puentes; edificios…"
     },
     {
       "sourceOrder": 1992,

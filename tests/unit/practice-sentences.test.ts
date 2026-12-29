@@ -1,0 +1,151 @@
+import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+import { test } from "node:test";
+import { buildQuestions as buildListen, buildQuestionsFor as listenFor, distinct, MIN_TILES, OPTION_COUNT } from "../../src/lib/listen-sentence.ts";
+import { seededRng } from "../../src/lib/pairing.ts";
+import { buildEntries, entriesOfLesson, type SentenceEntry, type SourceLevel } from "../../src/lib/practice-sentences.ts";
+import { buildQuestions as buildType, buildQuestionsFor as typeFor, fillForced, indexSyllables, judgeTyped, MAX_OPTIONS, syllablesOf, typedForm, undoPick } from "../../src/lib/type-word.ts";
+
+const json = (path: string) => JSON.parse(readFileSync(new URL(`../../${path}`, import.meta.url), "utf8"));
+const sources: SourceLevel[] = [1, 2, 3].map((level) => ({
+  level,
+  words: json(`contenido/hsk3-level${level}.json`).words,
+  meanings: json(`contenido/significados-hsk${level}-sin-curar.json`).meanings,
+  examples: json(`contenido/ejemplos-hsk${level}-curados-codex.json`).examples,
+}));
+const pool = buildEntries(sources);
+const index = indexSyllables(sources.flatMap((s) => s.words.flatMap((w) => [...w.hanzi])), json("data/characters.json"));
+
+const entry = (tiles: string[], es: string): SentenceEntry => ({ id: "n", level: 1, hanzi: tiles[0], pinyin: "", meaning: "", zh: `${tiles.join("")}。`, zhPinyin: "", es, tiles });
+
+test("la palabra sale como palabra en su frase, no dentro de otra", () => {
+  const mini = buildEntries([{
+    level: 1,
+    words: [{ hanzi: "本", pinyin: "běn" }, { hanzi: "日本", pinyin: "Rìběn" }],
+    meanings: [],
+    examples: [{ hanzi: "本", sentences: [{ zh: "我去日本。", pinyin: "Wǒ qù Rìběn.", es: "Voy a Japón." }, { zh: "我有三本书。", pinyin: "Wǒ yǒu sān běn shū.", es: "Tengo tres libros." }] }],
+  }]);
+  assert.deepEqual(mini.map((e) => e.zh), ["我有三本书。"]);
+});
+
+test("cambiar solo el pronombre no distingue dos frases; cambiar la hora sí", () => {
+  assert.equal(distinct(entry(["他", "七", "点", "起床"], "Se levanta a las siete."), entry(["她", "七", "点", "起床"], "Ella se levanta a las siete.")), false);
+  assert.equal(distinct(entry(["他", "七", "点", "起床"], "Se levanta a las siete."), entry(["我", "六", "点", "半", "回来"], "Vuelvo a las seis y media.")), true);
+});
+
+test("dos traducciones casi iguales no van juntas aunque el chino cambie", () => {
+  assert.equal(distinct(entry(["我", "高兴"], "Estoy muy contento hoy."), entry(["我", "快乐"], "Hoy estoy muy contento.")), false);
+});
+
+for (const level of [1, 2, 3]) {
+  test(`HSK ${level}: hay de sobra para tandas distintas de «Escucha la frase» y todas cumplen las reglas`, () => {
+    const all = buildListen(pool, level, Infinity, seededRng(level));
+    assert.ok(all.length >= 100, `solo ${all.length}`);
+    assert.equal(new Set(all.map((q) => q.card.hanzi)).size, all.length);
+    for (const { card, options } of all) {
+      assert.ok(card.level === level && card.tiles.length >= MIN_TILES);
+      assert.equal(options.length, OPTION_COUNT);
+      assert.equal(new Set(options.map((o) => o.es)).size, OPTION_COUNT, card.zh);
+      assert.equal(options.filter((o) => o.zh === card.zh).length, 1);
+    }
+  });
+
+  test(`HSK ${level}: «Teclea la palabra» se puede acertar siempre`, () => {
+    const all = buildType(pool, level, Infinity, index, seededRng(level));
+    assert.ok(all.length >= 100, `solo ${all.length}`);
+    for (const q of all) {
+      assert.equal(q.before + q.card.hanzi + q.after, q.card.zh);
+      assert.ok(!(q.before + q.after).includes(q.card.hanzi), "la palabra se delataría");
+      assert.equal(judgeTyped(q.card.pinyin.split("/")[0], q), "sound", q.card.hanzi);
+      q.syllables.forEach((s, i) => {
+        assert.equal(s.options.filter((c) => c === [...q.card.hanzi][i]).length, 1);
+        assert.ok(s.options.length <= MAX_OPTIONS);
+      });
+    }
+  });
+}
+
+test("una tanda trae justo las pedidas y cambia con la semilla", () => {
+  const ids = (seed: number) => buildListen(pool, 1, 10, seededRng(seed)).map((q) => q.card.id);
+  assert.equal(ids(1).length, 10);
+  assert.deepEqual(ids(1), ids(1));
+  assert.notDeepEqual(ids(1), ids(2));
+});
+
+test("typedForm deja lo que se teclea", () => {
+  assert.equal(typedForm("Xī'ān"), "xian");
+  assert.equal(typedForm("lǜ sè"), "lvse");
+  assert.equal(typedForm("nü3"), "nv");
+  assert.equal(typedForm("péng you "), "pengyou");
+});
+
+test("el 儿 del erhua se teclea «r»; el de 女儿 es su propia sílaba", () => {
+  const typed = (hanzi: string, pinyin: string) => syllablesOf(hanzi, pinyin, index, seededRng(1))?.map((s) => s.typed);
+  assert.deepEqual(typed("玩儿", "wánr"), ["wan", "r"]);
+  assert.deepEqual(typed("一点儿", "yìdiǎnr"), ["yi", "dian", "r"]);
+  assert.deepEqual(typed("好玩儿", "hǎowánr"), ["hao", "wan", "r"]);
+  assert.deepEqual(typed("哪儿", "nǎr"), ["na", "r"]);
+  assert.deepEqual(typed("谁", "shéi/shuí"), ["shei"]);
+  assert.equal(typed("朋友", "péng"), undefined);
+  assert.deepEqual(syllablesOf("女儿", "nǚ'ér", index, seededRng(1))?.map((s) => s.typed), ["nv", "er"]);
+});
+
+test("una sílaba con un solo carácter se rellena sola, y deshacer vuelve a la última elección real", () => {
+  const syl = (...options: string[]) => ({ typed: "", options });
+  const word = [syl("朋"), syl("有", "友"), syl("们")];
+  assert.deepEqual(fillForced([], word), ["朋"]);
+  assert.deepEqual(fillForced(["朋", "友"], word), ["朋", "友", "们"]);
+  assert.deepEqual(undoPick(["朋", "友"], word), ["朋"]);
+  assert.deepEqual(undoPick(["朋"], word), ["朋"]);
+});
+
+test("judgeTyped: palabra en chino, pinyin o ninguna", () => {
+  const q = { card: { ...entry(["起飞"], ""), hanzi: "起飞", pinyin: "qǐfēi" } };
+  assert.equal(judgeTyped("起飞", q), "word");
+  assert.equal(judgeTyped("Qi fei", q), "sound");
+  assert.equal(judgeTyped("qǐfēi", q), "sound");
+  assert.equal(judgeTyped("起非", q), "wrong");
+  assert.equal(judgeTyped("feiqi", q), "wrong");
+  const who = { card: { ...q.card, hanzi: "谁", pinyin: "shéi/shuí" } };
+  assert.deepEqual(["shei", "shui", "sheishui"].map((t) => judgeTyped(t, who)), ["sound", "sound", "wrong"]);
+});
+
+// En Practicar: una palabra sin pregunta no avanzaría nunca y volvería en cada tanda.
+const lexicon = new Set(sources.flatMap((s) => s.words.map((w) => w.hanzi)));
+const itemOf = (hanzi: string, hsk: number, pinyin: string, sentences: { zh: string; pinyin: string; es: string }[]) => ({ senseId: `${hsk}-${hanzi}-${pinyin}`, senseIndex: 0, characters: [], word: { hanzi, hsk, senses: [{ pinyin, category: "", meaning: { es: "x", en: "" }, sentences: sentences.map((s) => ({ ...s, en: "" })) }] } });
+
+test("Practicar: cada palabra de HSK 1-3 con frases tiene su pregunta en los dos ejercicios, en orden y con su id", () => {
+  for (const { level, words, examples } of sources) {
+    const items = words.flatMap((w) => {
+      const sentences = examples.find((e) => e.hanzi === w.hanzi)?.sentences;
+      return sentences?.length ? [itemOf(w.hanzi, level, w.pinyin, sentences)] : [];
+    });
+    for (let i = 0; i < items.length; i += 10) {
+      const batch = items.slice(i, i + 10);
+      const entries = entriesOfLesson({ items: batch }, lexicon);
+      const ids = batch.map((it) => it.senseId);
+      const listen = listenFor(entries, [...pool, ...entries.flat()], seededRng(i));
+      assert.deepEqual(listen.map((q) => q.card.id), ids);
+      for (const { card, options } of listen) {
+        assert.equal(new Set(options.map((o) => o.es)).size, OPTION_COUNT, card.zh);
+        assert.equal(options.filter((o) => o.zh === card.zh).length, 1, card.zh);
+      }
+      const type = typeFor(entries, index, seededRng(i));
+      assert.deepEqual(type.map((q) => q.card.id), ids);
+      for (const { card, before, after, syllables } of type) {
+        assert.ok(!before.includes(card.hanzi) && !after.includes(card.hanzi), card.zh);
+        assert.equal(syllables.length, [...card.hanzi].length);
+        assert.ok(syllables.every((s, k) => s.options.includes([...card.hanzi][k])));
+      }
+    }
+  }
+});
+
+test("Practicar: sin frases no hay pregunta, y la palabra repetida se tapa entera", () => {
+  const twice = itemOf("一边", 3, "yìbiān", [{ zh: "他一边听歌一边写字。", pinyin: "Tā yìbiān tīng gē yìbiān xiězì.", es: "Escribe mientras oye música." }]);
+  const entries = entriesOfLesson({ items: [itemOf("唉", 5, "āi", []), twice] }, lexicon);
+  assert.equal(listenFor(entries, pool, seededRng(1)).length, 1);
+  const [q, ...rest] = typeFor(entries, index, seededRng(1));
+  assert.equal(rest.length, 0);
+  assert.deepEqual([q.before, q.after], ["他", "听歌＿＿写字。"]);
+});

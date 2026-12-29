@@ -109,6 +109,13 @@ await upsert("content_sources", data.content_sources, "id");
 await upsert("characters", data.characters, "char");
 await upsert("words", data.words, "id");
 await upsert("senses", data.senses, "id");
+// Las frases cambian de posición entre bases: actualizar una a una choca con la
+// unicidad (sense_id, position) mientras la vecina aún tiene la posición vieja.
+// En desarrollo todas vienen de producción, así que se vacían y se vuelven a cargar.
+{
+  const { error } = await dev.from("sentences").delete().not("id", "is", null);
+  if (error) throw new Error(`sentences (borrar): ${error.message}`);
+}
 await upsert("sentences", data.sentences, "id");
 for (const part of chunks(data.word_levels)) {
   const { error } = await dev.from("word_levels").insert(part);

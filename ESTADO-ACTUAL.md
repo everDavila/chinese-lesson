@@ -4,6 +4,10 @@
 > estado del producto o del contenido. Verifica las afirmaciones contra el
 > código y la base antes de actuar.
 
+- **Portada pública (2026-12-10):** `/` tiene tres botones que cambian la página entera:
+  estudiantes (por defecto), profesores y Laboratorio (`src/components/landing/landing-audiences.tsx`).
+  «Empieza a estudiar» lleva a `/alfa` (alfa cerrada, acceso por correo a renshi@davila.uno); `/login`
+  no deja crear cuenta. El tema sigue al del dispositivo.
 - **Producción:** https://renshi.davila.uno (el producto se llama Renshi, 认识;
   https://hanzi.davila.uno redirige ahí y https://davila-hanzi.vercel.app sigue),
   desde `master`. Última versión estable etiquetada: `estable-2026-10-12`.
@@ -26,6 +30,49 @@
   migración nueva. El rastreador y el progreso por nivel se leen por habilidad
   (por defecto reconocer). Probado en un navegador contra `hanzi-dev` con un
   alumno temporal; sin probar en un celular real.
+- **«Frases» y «Teclear» (2026-12-27, en producción):** dos ejercicios
+  más en Practicar que guardan avance (`recognize`): oír una frase y elegir su significado, y
+  escribir en pinyin la palabra que falta. Detalle en `BITACORA.md`.
+- **Practicar (2026-12-27, en producción):** «Ordenar» acepta otros órdenes válidos (98 frases)
+  y corrige 42 cortes; HSK 1 y 2 se estudian en tandas de 10 que forman frases, y cada ejercicio elige la frase
+  que más reutiliza lo que el alumno estudia. Contenido sin revisar por la profesora. Detalle en `BITACORA.md`.
+- **Memoria de respuestas (2026-12-27, en producción):** Practicar guarda cada respuesta en
+  `student_answers` y Perfil → Diagnóstico muestra «Lo que te cuesta». Sus migraciones (`20261227030000` y
+  `20261227040000`) también. Sin probar allí con una cuenta real. Detalle en `BITACORA.md`.
+- **Correcciones de HSK 2 y 3 (2026-12-27, en producción):** 170 significados, 156 frases y 51 traducciones,
+  en la base y en el repo. Sin revisión de un nativo. Detalle en `BITACORA.md`.
+- **«Lee un texto corto» (2026-12-27, en producción, solo en `/lab/lee-un-texto`):** tres textos de muestra (HSK 1 a 3)
+  con preguntas (en chino desde HSK 2), pinyin a pedido y audio. Se entra por una lista
+  por niveles; el avance queda solo en el navegador. Textos sin revisar. Detalle en `BRIEF-LEE-TEXTOS.md`.
+- **«Simulacro de HSK 3» (2026-12-28, en producción, solo en `/lab/simulacro`):** 35 preguntas con el formato y el reloj del examen nuevo, a la
+  mitad. El avance queda en el navegador; chino sin revisar. Detalle en `BRIEF-SIMULACRO.md`.
+- **«Prueba de nivel» (2026-12-28, en producción, solo en `/lab/prueba-de-nivel`):** escalera de palabras de HSK 1 a 3, sin IA. Con cuenta guarda
+  el nivel de partida de «Clase de hoy». Detalle en `BRIEF-PRUEBA-DE-NIVEL.md`.
+- **«Clase de hoy» (2026-12-28, en producción: en Inicio, en lugar de «Hoy te toca», y en `/lab/clase`):** arma y conduce la sesión del día (15, 30 o 60 min) con los
+  ejercicios de siempre. HSK 3 va en 50 tandas de palabras que se usan juntas. Pide cuenta; gramática solo de HSK 1, en borrador. Detalle en `BRIEF-CLASE-DE-HOY.md`.
+- **«Preguntar en la ficha» (2026-12-28, en producción: en las fichas de estudio y de resultados, y en `/lab/preguntar-en-la-ficha`):** una duda sobre una palabra, respondida
+  por DeepSeek. Pide cuenta; tope de USD 1 al día y 40 preguntas por alumno. Detalle en `BRIEF-PREGUNTAR-IA.md`.
+- **«Resumen semanal» (2026-12-28, en producción, solo en `/lab/resumen-semanal`):** qué cambió en la última semana cerrada,
+  sin IA y sin guardar nada. Sin cuenta se ve un ejemplo rotulado. Detalle en `BRIEF-RESUMEN-SEMANAL.md`.
+- **«Reconoce las palabras», antes «Corta la frase» (2026-12-28, en producción, solo en `/lab/reconoce-las-palabras`; la dirección vieja redirige):** se separan en palabras 72 oraciones de HSK 1 a 3.
+  No guarda nada; cortes sin revisar. Detalle en `BRIEF-RECONOCE-LAS-PALABRAS.md`.
+- **«Corregir mi chino» (2026-12-27, en producción, solo en `/lab/corregir-mi-chino`):** el alumno escribe una frase y
+  DeepSeek la corrige; la frase no se guarda. Pide cuenta; tope de USD 1 al día y 100 frases por alumno. Detalle en `BRIEF-CORREGIR-MI-CHINO.md`.
+- **«Responde» (2026-12-28, en producción, solo en `/lab/responde`):** conversación de dos turnos: se oye lo que dice otra persona y se elige la respuesta;
+  doce diálogos de HSK 1 a 3, en borrador. No guarda nada. Faltan 24 audios de Xiaoxiao; esos textos suenan con la voz del dispositivo. Detalle en `BRIEF-RESPONDE.md`.
+- **«Habla» (2026-12-27, en producción, solo en `/lab/di-la-palabra`):** se dice la palabra, Azure indica si se
+  entendió y el alumno compara su voz con la de referencia. No califica el tono ni guarda nada. Detalle en `BRIEF-HABLA.md`.
+- **Gramática por temas, HSK 1 a 3 (2026-12-28, en producción, solo en `/lab/gramatica-niveles`):** 60 puntos en 8 familias, ficha por tema y
+  528 ejercicios nuevos de HSK 2 y 3, en borrador. La rama `gramatica-hsk3-seis` (lista, sin integrar) sube HSK 3 a 30 puntos. El avance se guarda solo en el navegador. Detalle en `BRIEF-GRAMATICA-NIVELES.md`.
+- **Pilotos de gramática de HSK 1 (2026-12-27, en producción):** `/lab/gramatica-niveles`
+  (Ordena, Elige y Al revés, con «Estructura de la frase» y «Recuerda» en las 129 frases) y `/lab/gramatica-trazo` («Traza la pieza»). No guardan nada; contenido
+  en borrador, sin revisión de la profesora. Detalle en `BITACORA.md`.
+- **Mazos del alumno (2026-12-27, en producción):** en el rastreador HSK se guardan palabras en mazos con nombre (hasta 30 mazos de
+  60 palabras) y se practican desde Aprende → «Mis mazos». Sin probar en celular real ni Safari. Detalle en `BITACORA.md`.
+- **«Mis errores» (2026-12-27, en producción):** «Practicar mis errores» en Practicar arma una tanda de hasta 10 preguntas con lo que
+  el alumno falla, con el par confundido entre las opciones. Sin probar en celular real ni Safari. Detalle en `BITACORA.md`.
+- **Contenido de gramática de HSK 2 y 3 (2026-12-27, en `master`):** 288 ejercicios por nivel en
+  `contenido/gramatica/`, todos en borrador. La app todavía no los usa. Sin revisión humana, y el temario de HSK 3 se cotejó con el oficial el 2026-12-28 (`contenido/gramatica/cotejo-oficial.md`).
 - **Escritura en clase (en `master` desde 2026-11-18):** en la clase en vivo cada
   alumno escribe en su dispositivo y la profesora ve el resultado; el alumno entra con
   su cuenta o con un apodo. La migración `20261118000000` **figura aplicada en
@@ -42,7 +89,15 @@
 - **«Saber más», capítulo 7 «Los trazos» (2026-11-20, en `master`, borrador):** 5 trazos
   básicos, los 3 extra de 永 y 17 compuestos con ejemplo, y reglas de orden. Escrito
   sin fuente; ejemplos sin cotejar con la animación de la tarjeta. La cifra de «18
-  trazos» que se mencionó no se pudo respaldar.
+  trazos» que se mencionó no se pudo respaldar. Cada trazo lleva un **esquema SVG propio**
+  (aproximado, no es el trazo de una fuente). **Sin integrar:** la rama
+  `trazos-sobre-caracter` marca en verde el trazo sobre el carácter del ejemplo
+  (contornos de `hanzi-writer-data`); Ever aún no la ha visto en pantalla.
+- **Colección «Quehaceres del hogar» (2026-11-23, archivos en `master`):** 57 palabras en 4
+  lecciones (tareas, cocina, cosas y lugares de la casa, limpio y ordenado); 22 son
+  expresiones fuera del temario (洗碗, 倒垃圾, 吸尘器…) con 66 frases generadas, **sin
+  revisar**. **Cargada solo en `hanzi-dev`; no consta que exista en producción** (no se
+  comprobó): los pasos están en `TRABAJO-EN-CURSO.md`. No lleva migración.
 - **Funciona:** inicio docente en `/` para preparar la clase (lecciones y
   colecciones fijadas, lecciones recientes y acceso a edición; migración
   probada solo en `hanzi-dev`, pendiente de producción); docente en

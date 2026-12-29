@@ -27,6 +27,9 @@ await run("simulación de Supabase", `
   create table auth.users (id uuid primary key, email text, raw_user_meta_data jsonb);
   create function auth.uid() returns uuid language sql stable as
     $$ select nullif(current_setting('request.jwt.claim.sub', true), '')::uuid $$;
+  -- Storage: solo la tabla de buckets, para que pase la migración de audios.
+  create schema storage;
+  create table storage.buckets (id text primary key, name text not null, public boolean default false);
   grant usage on schema public, auth to authenticated;
   -- Como Supabase: toda función nueva de public es ejecutable por anon y
   -- authenticated salvo que la migración lo revoque explícitamente.
@@ -573,4 +576,320 @@ for (const fn of [`give_example_lesson('${T2}')`, `lesson_payload('00000000-0000
 
   await as(T1, `update class_sessions set status = 'ended' where id = '${wSes}'`);
   ok((await join(V("a"), "Tarde")).status === "invalid", "con la clase terminada ya no se puede entrar");
+}
+
+// ── Keep-alive con escritura (20261210000000) ───────────────────────────
+{
+  console.log("\n— Keep-alive (20261210000000) —");
+  const ping = async () => (await asAnon(`select keepalive_ping() as t`)).rows[0].t;
+  const t1 = await ping();
+  const t2 = await ping();
+  const fila = (await db.query(`select pings from keepalive`)).rows;
+  if (t1 && t2 && fila.length === 1 && Number(fila[0].pings) === 2) console.log("✓ anon llama a keepalive_ping y escribe (una sola fila, 2 pings)");
+  else { console.log("✗ keepalive_ping", t1, t2, fila); process.exitCode = 1; }
+  try { await asAnon(`select * from keepalive`); console.log("✗ anon leyó keepalive"); process.exitCode = 1; }
+  catch { console.log("✓ anon NO lee la tabla keepalive"); }
+  try { await asAnon(`update keepalive set pings = 0`); console.log("✗ anon escribió keepalive"); process.exitCode = 1; }
+  catch { console.log("✓ anon NO escribe la tabla keepalive directamente"); }
+}
+
+// ── Gramática con IA (20261227000000) ───────────────────────────────────
+{
+  console.log("\n— Gramática con IA (20261227000000) —");
+  const ok = (cond, label, extra = "") => {
+    console.log(`${cond ? "✓" : "✗"} ${label}${extra ? " " + extra : ""}`);
+    if (!cond) process.exitCode = 1;
+  };
+  const G = "00000000-0000-0000-0000-0000000000f1"; // alumno
+  await db.exec(`insert into auth.users (id, email) values ('${G}', 'g@x')`);
+  const rol = (await db.query(`select role from profiles where id = '${G}'`)).rows[0]?.role;
+  ok(rol === "student", "el alumno de prueba es student");
+
+  // Escritura directa: bloqueada para alumno y docente (RLS sin políticas de escritura).
+  await expectFail("el alumno NO escribe veredictos directamente", G,
+    `insert into grammar_ai_verdicts (prompt_id, answer, prompt_hash, correct, same_meaning, explanation) values ('p-1', '我', 'h', true, true, 'x') returning id`);
+  await expectFail("la docente NO escribe veredictos directamente", T1,
+    `insert into grammar_ai_verdicts (prompt_id, answer, prompt_hash, correct, same_meaning, explanation) values ('p-1', '我', 'h', true, true, 'x') returning id`);
+  await expectFail("el alumno NO toca su techo directamente", G,
+    `insert into grammar_ai_usage (student_id, day, calls) values ('${G}', current_date, 0) returning calls`);
+  await expectFail("el alumno NO toca el gasto del día", G,
+    `insert into grammar_ai_spend (day, usd) values (current_date, 0) returning day`);
+
+  // Guardar exige el token del servidor.
+  try {
+    await as(G, `select grammar_ai_save('falso', 'p-1', '我', 'h', true, true, 'x', '', 'm', 1, 1, 0.001)`);
+    ok(false, "grammar_ai_save con token falso debía fallar");
+  } catch (e) { ok(/no autorizado/.test(e.message), "grammar_ai_save rechaza un token falso"); }
+  try {
+    await as(G, `select grammar_ai_save(null, 'p-1', '我', 'h', true, true, 'x', '', 'm', 1, 1, 0.001)`);
+    ok(false, "grammar_ai_save sin token debía fallar");
+  } catch (e) { ok(/no autorizado/.test(e.message), "grammar_ai_save rechaza sin token"); }
+  const secret = process.env.GRAMMAR_AI_SECRET;
+  if (secret) {
+    await as(G, `select grammar_ai_save('${secret.replace(/'/g, "''")}', 'p-1', '我很想', 'h', true, true, 'Bien.', '我很想', 'm', 600, 70, 0.0004)`);
+    const v = (await db.query(`select correct, status from grammar_ai_verdicts where answer = '我很想'`)).rows[0];
+    ok(v?.correct === true && v?.status === "ai", "con el token del servidor SÍ guarda el veredicto");
+    const s = (await db.query(`select calls, usd from grammar_ai_spend`)).rows[0];
+    ok(Number(s?.calls) === 1 && Number(s?.usd) > 0, "y suma el gasto del día");
+  } else console.log("· sin GRAMMAR_AI_SECRET en el entorno: no se prueba el guardado con el token bueno");
+
+  // Un veredicto de prueba, sembrado como dueño.
+  await db.exec(`insert into grammar_ai_verdicts (prompt_id, answer, prompt_hash, correct, same_meaning, explanation)
+                 values ('p-2', '我要去', 'h2', true, true, 'Correcta.')`);
+
+  const look = await as(G, `select * from grammar_ai_lookup('p-2', '我要去', 'h2')`);
+  ok(look.rows.length === 1 && look.rows[0].correct === true, "el alumno lee un veredicto guardado con grammar_ai_lookup");
+  ok((await as(G, `select * from grammar_ai_lookup('p-2', '我要去', 'otra-huella')`)).rows.length === 0, "con otra huella de consigna no lo encuentra");
+  try { await asAnon(`select * from grammar_ai_lookup('p-2', '我要去', 'h2')`); ok(false, "anon NO debía llamar a grammar_ai_lookup"); }
+  catch { ok(true, "anon NO llama a grammar_ai_lookup"); }
+  await expectFail("el alumno NO lee la lista de veredictos", G, `select id from grammar_ai_verdicts`);
+  await expectOk("la docente SÍ lee la lista de veredictos", T1, `select answer, seen from grammar_ai_verdicts where prompt_id = 'p-2'`);
+
+  // Techo diario: 100 llamadas por alumno.
+  let reserved = 0;
+  for (let i = 0; i < 101; i++) if ((await as(G, `select grammar_ai_reserve() as r`)).rows[0].r) reserved++;
+  ok(reserved === 100, "el techo deja 100 llamadas al día por alumno", `(${reserved})`);
+  // Cada reserva aparta el peor caso (dos llamadas, USD 0,0018) en el tope ANTES de llamar a la IA.
+  const reservado = Number((await db.query(`select reserved_usd from grammar_ai_spend`)).rows[0].reserved_usd);
+  ok(Math.abs(reservado - 100 * 0.0018) < 1e-9, "las 100 reservas apartan el peor caso en el tope", `(USD ${reservado})`);
+  // Tope global: con USD 1 gastados, nadie reserva.
+  const T3 = "00000000-0000-0000-0000-0000000000f2";
+  await db.exec(`insert into auth.users (id, email) values ('${T3}', 'g2@x');
+                 insert into grammar_ai_spend (day, reserved_usd) values ((now() at time zone 'America/Lima')::date, 1.0)
+                 on conflict (day) do update set reserved_usd = 1.0`);
+  ok((await as(T3, `select grammar_ai_reserve() as r`)).rows[0].r === false, "con el tope de gasto del día alcanzado, nadie reserva");
+
+  // «Vista»: el alumno no la infla con lookup; solo el servidor con su token (touch).
+  const seenAntes = Number((await db.query(`select seen from grammar_ai_verdicts where prompt_id = 'p-2'`)).rows[0].seen);
+  for (let i = 0; i < 5; i++) await as(G, `select * from grammar_ai_lookup('p-2', '我要去', 'h2')`);
+  ok(Number((await db.query(`select seen from grammar_ai_verdicts where prompt_id = 'p-2'`)).rows[0].seen) === seenAntes, "lookup no cuenta «vista» (nadie infla el orden de la revisión)");
+  try { await as(G, `select grammar_ai_touch('falso', 'p-2', '我要去', 'h2')`); ok(false, "touch con token falso debía fallar"); }
+  catch (e) { ok(/no autorizado/.test(e.message), "grammar_ai_touch exige el token del servidor"); }
+  if (secret) {
+    await as(G, `select grammar_ai_touch('${secret.replace(/'/g, "''")}', 'p-2', '我要去', 'h2')`);
+    ok(Number((await db.query(`select seen from grammar_ai_verdicts where prompt_id = 'p-2'`)).rows[0].seen) === seenAntes + 1, "con el token, touch suma una «vista»");
+    // Una llamada fallida (sin veredicto) anota el gasto real y no guarda nada en el caché.
+    const antes = Number((await db.query(`select count(*) from grammar_ai_verdicts`)).rows[0].count);
+    await as(G, `select grammar_ai_save('${secret.replace(/'/g, "''")}', 'p-3', '我们', 'h3', null, null, '', '', 'm', 700, 400, 0.0008)`);
+    ok(Number((await db.query(`select count(*) from grammar_ai_verdicts`)).rows[0].count) === antes, "una respuesta inútil de la IA no entra al caché");
+  }
+
+  // Disputa y revisión.
+  await as(G, `select grammar_ai_dispute('p-2', '我要去', 'h2')`);
+  ok((await db.query(`select status, disputes from grammar_ai_verdicts where prompt_id = 'p-2'`)).rows[0].status === "disputed", "«¿No estás de acuerdo?» lo marca como disputado");
+  const vid = (await db.query(`select id from grammar_ai_verdicts where prompt_id = 'p-2'`)).rows[0].id;
+  try { await as(G, `select grammar_ai_review(${vid}, false, true, 'x', '')`); ok(false, "el alumno NO debía revisar"); }
+  catch (e) { ok(/no autorizado/.test(e.message), "el alumno NO revisa veredictos"); }
+  await as(T1, `select grammar_ai_review(${vid}, false, true, 'El orden está mal.', '我想去')`);
+  const r = (await db.query(`select status, correct, reviewed_by from grammar_ai_verdicts where id = ${vid}`)).rows[0];
+  ok(r.status === "corrected" && r.correct === false && r.reviewed_by === T1, "la docente corrige el veredicto y queda firmado");
+
+  // Disputas: como mucho 20 al día por alumno.
+  const disputasAntes = Number((await db.query(`select disputes from grammar_ai_verdicts where id = ${vid}`)).rows[0].disputes);
+  for (let i = 0; i < 30; i++) await as(G, `select grammar_ai_dispute('p-2', '我要去', 'h2')`);
+  const disputas = Number((await db.query(`select disputes from grammar_ai_verdicts where id = ${vid}`)).rows[0].disputes) - disputasAntes;
+  ok(disputas === 19, "las disputas tienen techo diario por alumno (20 en total)", `(+${disputas} tras la primera)`);
+
+  // Borrar: solo el equipo.
+  try { await as(G, `select grammar_ai_delete(${vid})`); ok(false, "el alumno NO debía borrar"); }
+  catch (e) { ok(/no autorizado/.test(e.message), "el alumno NO borra veredictos"); }
+  await as(T1, `select grammar_ai_delete(${vid})`);
+  ok((await db.query(`select count(*) from grammar_ai_verdicts where id = ${vid}`)).rows[0].count == 0, "la docente borra una frase guardada");
+}
+
+// ── Reportes de contenido (20261227020000) ──────────────────────────────
+{
+  console.log("\n— Reportes de contenido (20261227020000) —");
+  const ok = (cond, label, extra = "") => {
+    console.log(`${cond ? "✓" : "✗"} ${label}${extra ? " " + extra : ""}`);
+    if (!cond) process.exitCode = 1;
+  };
+  const R1 = "00000000-0000-0000-0000-000000000ee1"; // alumno
+  const R2 = "00000000-0000-0000-0000-000000000ee2"; // otro alumno
+  await db.exec(`insert into auth.users (id, email) values ('${R1}', 'r1@x'), ('${R2}', 'r2@x')`);
+  const report = (comment = "") => `insert into content_reports (exercise, item_id, question, expected, answer, correct, reason, comment)
+    values ('elegir', '${S}', '¿Qué significa? 测试词', 'prueba', 'casa', false, 'wrong_answer', '${comment}')`;
+
+  await expectOk("el alumno manda un reporte (user_id lo pone la base)", R1, report("creo que es otra"));
+  ok((await db.query(`select user_id from content_reports`)).rows[0]?.user_id === R1, "el reporte queda a su nombre");
+  await expectFail("el alumno NO manda un reporte a nombre de otro", R1,
+    `insert into content_reports (user_id, exercise, item_id, question, correct, reason) values ('${R2}', 'oir', 'x', 'q', true, 'other')`);
+  await expectFail("motivo fuera de la lista: rechazado", R1,
+    `insert into content_reports (exercise, item_id, question, correct, reason) values ('oir', 'x', 'q', true, 'spam')`);
+  await expectFail("comentario de más de 500: rechazado", R1, report("a".repeat(501)));
+  try { await asAnon(report()); ok(false, "anon NO debía mandar reportes"); }
+  catch { ok(true, "sin sesión (anon) NO manda reportes"); }
+  await expectOk("el otro alumno manda el suyo", R2, report());
+  await expectFail("el alumno NO lee los reportes de otros", R1, `select id from content_reports where user_id = '${R2}'`);
+  await expectFail("el alumno NO lee ni los suyos", R1, `select id from content_reports where user_id = '${R1}'`);
+  await expectFail("el alumno NO borra reportes", R1, `delete from content_reports returning id`);
+  await expectFail("el alumno NO se marca resuelto", R1, `update content_reports set resolved_at = now() returning id`);
+
+  // Techo: 30 al día por alumno (ya mandó 1).
+  let sent = 1;
+  for (let i = 0; i < 35; i++) {
+    try { await as(R1, report()); sent++; } catch { /* el techo */ }
+  }
+  ok(sent === 30, "el techo deja 30 reportes al día por alumno", `(${sent})`);
+  await expectOk("el techo de uno no frena a otro alumno", R2, report());
+
+  // Equipo.
+  const total = Number((await db.query(`select count(*) from content_reports`)).rows[0].count);
+  const visto = await as(T1, `select count(*)::int as n from content_reports`);
+  ok(visto.rows[0].n === total, "la docente lee todos los reportes", `(${visto.rows[0].n})`);
+  const admin = await as(A, `select count(*)::int as n from content_reports`);
+  ok(admin.rows[0].n === total, "la admin lee todos los reportes");
+  const rid = (await db.query(`select id from content_reports order by id limit 1`)).rows[0].id;
+  try { await as(R1, `select content_report_resolve(${rid})`); ok(false, "el alumno NO debía resolver"); }
+  catch (e) { ok(/no autorizado/.test(e.message), "el alumno NO marca reportes como resueltos"); }
+  await as(T1, `select content_report_resolve(${rid})`);
+  const res = (await db.query(`select resolved_at, resolved_by from content_reports where id = ${rid}`)).rows[0];
+  ok(res.resolved_at !== null && res.resolved_by === T1, "la docente marca «Resuelto» y queda firmado");
+  try { await asAnon(`select content_reports_today()`); ok(false, "anon NO debía contar reportes"); }
+  catch { ok(true, "anon NO llama a content_reports_today"); }
+}
+
+// Memoria de respuestas (student_answers): solo lo propio, sin editar ni borrar, y sin mover cifras.
+{
+  const ok = (cond, label) => { console.log(`${cond ? "✓" : "✗"} ${label}`); if (!cond) process.exitCode = 1; };
+  const M1 = "00000000-0000-0000-0000-000000000a71";
+  const M2 = "00000000-0000-0000-0000-000000000a72";
+  await run("alumnos de la memoria", `insert into auth.users (id, email) values ('${M1}', 'm1@x'), ('${M2}', 'm2@x');`);
+  const add = (extra = "") => `insert into student_answers (exercise, sense_id, hit${extra ? ", error_kind, chosen, expected" : ""}) values ('escuchar', '${S}', ${extra ? `false, '${extra}', 'a', 'b'` : "true"})`;
+  await expectOk("el alumno guarda un acierto (student_id lo pone la base)", M1, `${add()} returning id`);
+  await expectOk("el alumno guarda un fallo con su tipo", M1, `${add("tone")} returning id`);
+  await expectOk("Gramática guarda la consigna, sin palabra", M1, `insert into student_answers (exercise, item, hit, error_kind) values ('gramatica', 'mei-1', false, 'incorrect') returning id`);
+  await expectFail("NO a nombre de otro", M1, `insert into student_answers (student_id, exercise, sense_id, hit) values ('${M2}', 'escuchar', '${S}', true) returning id`);
+  await expectOk("Corregir mi chino guarda el punto y el tipo, sin la frase", M1, `insert into student_answers (exercise, sense_id, item, hit, error_kind, expected) values ('corregir', '${S}', 'orden-tiempo', false, 'order', '今天 + 去') returning id`);
+  await expectFail("un fallo sin tipo: rechazado", M1, `insert into student_answers (exercise, sense_id, hit) values ('escuchar', '${S}', false) returning id`);
+  await expectFail("un tipo de error inventado: rechazado", M1, `${add("raro")} returning id`);
+  await expectFail("sin palabra ni consigna: rechazado", M1, `insert into student_answers (exercise, hit) values ('escuchar', true) returning id`);
+  await expectOk("lee las suyas", M1, `select id from student_answers`);
+  await expectFail("otro alumno NO las ve", M2, `select id from student_answers`);
+  await expectFail("la docente NO las ve", T1, `select id from student_answers`);
+  await expectFail("no se editan", M1, `update student_answers set hit = true returning id`);
+  await expectFail("no se borran", M1, `delete from student_answers returning id`);
+  const home = (await as(M1, `select words_practiced, words_known, hard_count from student_home_stats()`)).rows[0];
+  ok(home.words_practiced === 0 && home.words_known === 0 && home.hard_count === 0, "la memoria no mueve las cifras del inicio");
+}
+
+// Clase de hoy (20261228010000): cada quien la suya, sin tocar el plan, y una abierta por día.
+{
+  const ok = (cond, label) => { console.log(`${cond ? "✓" : "✗"} ${label}`); if (!cond) process.exitCode = 1; };
+  const K1 = "00000000-0000-0000-0000-000000000d71";
+  const K2 = "00000000-0000-0000-0000-000000000d72";
+  await run("alumnos de la clase", `insert into auth.users (id, email) values ('${K1}', 'k1@x'), ('${K2}', 'k2@x');`);
+  // Arriba se dieron todos los permisos sobre todas las tablas: aquí mandan los de la migración, tal como están escritos.
+  const migration = readFileSync(new URL("../../supabase/migrations/20261228010000_clase_de_hoy.sql", import.meta.url), "utf8");
+  await db.exec(migration.match(/^(?:revoke|grant) .*on student_classes .*;$/gm).join("\n"));
+  const check = readFileSync(new URL("../../supabase/migrations/20261228080000_comprobar.sql", import.meta.url), "utf8");
+  await db.exec(check.match(/^grant .*on student_classes .*;$/gm).join("\n"));
+  const open = `insert into student_classes (minutes, plan) values (30, '{"version": 1}') returning id`;
+  const id = (await as(K1, open)).rows[0].id;
+  ok(Boolean(id), "el alumno empieza su clase (student_id y día los pone la base)");
+  await expectFail("NO una segunda abierta el mismo día", K1, open);
+  await expectFail("NO de 45 minutos", K2, `insert into student_classes (minutes, plan) values (45, '{}') returning id`);
+  await expectFail("NO a nombre de otro", K2, `insert into student_classes (student_id, minutes, plan) values ('${K1}', 30, '{}') returning id`);
+  await expectFail("NO elige el día", K2, `insert into student_classes (day, minutes, plan) values ('2020-01-01', 30, '{}') returning id`);
+  await expectFail("NO guarda un plan enorme", K2, `insert into student_classes (minutes, plan) values (30, jsonb_build_object('x', repeat('a', 50000))) returning id`);
+  await expectOk("avanza su clase", K1, `update student_classes set block = 1, active_ms = 5000 where id = '${id}' returning id`);
+  await expectOk("«¿Ya las sabes?» completa su plan", K1, `update student_classes set plan = '{"version": 1, "blocks": []}' where id = '${id}' returning id`);
+  await expectFail("NO con un plan enorme", K1, `update student_classes set plan = jsonb_build_object('x', repeat('a', 50000)) where id = '${id}' returning id`);
+  await expectFail("NO cambia el plan de otro", K2, `update student_classes set plan = '{}' where id = '${id}' returning id`);
+  await expectFail("NO cambia de día ni de duración", K1, `update student_classes set minutes = 60 where id = '${id}' returning id`);
+  await expectFail("NO borra la clase", K1, `delete from student_classes where id = '${id}' returning id`);
+  await expectFail("otro alumno NO la ve", K2, `select id from student_classes`);
+  await expectFail("otro alumno NO la avanza", K2, `update student_classes set block = 2 where id = '${id}' returning id`);
+  await expectFail("la docente NO la ve", T1, `select id from student_classes`);
+  const answer = `insert into student_answers (exercise, sense_id, hit, class_id) values ('escuchar', '${S}', true, '${id}') returning id`;
+  await expectOk("la respuesta guarda en qué clase se dio", K1, answer);
+  await expectFail("NO en la clase de otro", K2, answer);
+  await expectOk("guarda lo que respondió en «¿Ya las sabes?»", K1, `insert into student_answers (exercise, sense_id, hit, error_kind, class_id) values ('comprobar', '${S}', false, 'gave_up', '${id}') returning id`);
+  await expectOk("guarda su nivel de partida", K1, `insert into student_settings (student_id, start_level) values ('${K1}', 2) returning student_id`);
+  await expectFail("NO un nivel que no existe", K1, `update student_settings set start_level = 4 where student_id = '${K1}' returning student_id`);
+  await expectOk("terminada la primera, abre otra", K1, `update student_classes set finished_at = now() where id = '${id}' returning id`);
+  await expectOk("segunda clase del día", K1, open);
+  for (let i = 0; i < 8; i++) {
+    await as(K1, `update student_classes set finished_at = now() where finished_at is null`);
+    await as(K1, open);
+  }
+  await as(K1, `update student_classes set finished_at = now() where finished_at is null`);
+  await expectFail("la undécima clase del día: rechazada", K1, open);
+  await expectOk("el tope es de cada alumno", K2, open);
+}
+
+// Corregir mi chino (20261227050000): techo y tope propios; liberar gasto exige el token del servidor.
+{
+  const ok = (cond, label, extra = "") => { console.log(`${cond ? "✓" : "✗"} ${label}${extra ? " " + extra : ""}`); if (!cond) process.exitCode = 1; };
+  const C1 = "00000000-0000-0000-0000-000000000c71";
+  const C2 = "00000000-0000-0000-0000-000000000c72";
+  await run("alumnos de Corregir", `insert into auth.users (id, email) values ('${C1}', 'c1@x'), ('${C2}', 'c2@x');`);
+  const spend = async () => (await db.query(`select committed_usd::float8 as c, usd::float8 as u, calls from correction_ai_spend`)).rows[0];
+  const reserve = async (who) => (await as(who, `select correction_ai_reserve()::text as r`)).rows[0].r;
+  try { await asAnon(`select correction_ai_reserve()`); ok(false, "anon NO debía reservar"); } catch { ok(true, "anon NO llama a correction_ai_reserve"); }
+  let n = 0;
+  for (let i = 0; i < 101; i++) if (await reserve(C1)) n++;
+  ok(n === 100, "Corregir deja 100 frases al día por alumno", `(${n})`);
+  const day = await reserve(C2);
+  ok(typeof day === "string" && Math.abs((await spend()).c - 101 * 0.00502) < 1e-6, "cada reserva aparta el peor caso, y la rechazada no aparta nada");
+  await expectFail("el alumno NO lee el gasto", C1, `select day from correction_ai_spend`);
+  await expectFail("el alumno NO se borra la cuenta del día", C1, `delete from correction_ai_usage returning day`);
+  for (const [name, t] of [["falso", "'falso'"], ["vacío", "null"]]) {
+    try { await as(C1, `select correction_ai_settle(${t}, '${day}', 1, 1, 0)`); ok(false, `settle con token ${name} debía fallar`); }
+    catch (e) { ok(/no autorizado/.test(e.message), `un alumno NO libera gasto con el token ${name}`); }
+  }
+  const secret = process.env.GRAMMAR_AI_SECRET;
+  if (secret) {
+    const before = await spend();
+    await as(C2, `select correction_ai_settle('${secret.replace(/'/g, "''")}', '${day}', 800, 200, 0.0006)`);
+    const after = await spend();
+    ok(Math.abs(before.c - after.c - (0.00502 - 0.0006)) < 1e-6 && Math.abs(after.u - 0.0006) < 1e-6 && after.calls === 1, "con el token, la reserva se cambia por el gasto real");
+  } else console.log("· Sin GRAMMAR_AI_SECRET: no se prueba el ajuste del gasto");
+  await db.exec(`update correction_ai_spend set committed_usd = 0.996`);
+  ok((await reserve(C2)) === null, "si la reserva pasaría de USD 1, nadie reserva");
+  ok((await as(C2, `select grammar_ai_reserve() as r`)).rows[0].r !== undefined, "el tope de Corregir no toca el de Gramática");
+}
+
+// Preguntar en la ficha (20261228030000): caché compartido que solo escribe el servidor, techo y tope propios.
+{
+  const ok = (cond, label, extra = "") => { console.log(`${cond ? "✓" : "✗"} ${label}${extra ? " " + extra : ""}`); if (!cond) process.exitCode = 1; };
+  const Q1 = "00000000-0000-0000-0000-000000000f71";
+  const Q2 = "00000000-0000-0000-0000-000000000f72";
+  await run("alumnos de Preguntar", `insert into auth.users (id, email) values ('${Q1}', 'q1@x'), ('${Q2}', 'q2@x');`);
+  const KEY = "a".repeat(64);
+  const spend = async () => (await db.query(`select committed_usd::float8 as c, usd::float8 as u, calls from word_question_spend`)).rows[0];
+  const reserve = async (who) => (await as(who, `select word_question_reserve()::text as r`)).rows[0].r;
+  const settle = (who, token, day) => as(who, `select word_question_settle(${token}, '${day}', 800, 200, 0.0006, '${KEY}', 108, '¿了 es el pasado?', '{"text":"No.","examples":[],"sure":true}'::jsonb, 'x')`);
+  for (const fn of ["word_question_reserve()", `word_question_lookup('${KEY}')`]) {
+    try { await asAnon(`select ${fn}`); ok(false, `anon NO debía llamar a ${fn}`); } catch { ok(true, `anon NO llama a ${fn.split("(")[0]}`); }
+  }
+  let n = 0;
+  for (let i = 0; i < 41; i++) if (await reserve(Q1)) n++;
+  ok(n === 40, "Preguntar deja 40 preguntas nuevas al día por alumno", `(${n})`);
+  const day = await reserve(Q2);
+  ok(typeof day === "string" && Math.abs((await spend()).c - 41 * 0.00476) < 1e-6, "Preguntar: cada reserva aparta el peor caso, y la rechazada nada");
+  for (const [name, t] of [["falso", "'falso'"], ["vacío", "null"]]) {
+    try { await settle(Q1, t, day); ok(false, `settle de Preguntar con token ${name} debía fallar`); }
+    catch (e) { ok(/no autorizado/.test(e.message), `un alumno NO guarda respuestas con el token ${name}`); }
+  }
+  await expectFail("un alumno NO escribe en el caché", Q1, `insert into word_question_answers (key, source_order, question, answer) values ('${KEY}', 1, 'x', '{}') returning key`);
+  await run("una respuesta en el caché", `insert into word_question_answers (key, source_order, question, answer) values ('${"b".repeat(64)}', 1, 'x', '{"text":"sí"}');`);
+  ok((await as(Q2, `select word_question_lookup('${"b".repeat(64)}') as r`)).rows[0].r?.text === "sí", "un alumno recibe la respuesta guardada si sabe la huella");
+  await expectFail("un alumno NO lista las preguntas de otros", Q1, `select key from word_question_answers`);
+  await expectFail("un alumno NO borra respuestas", Q1, `delete from word_question_answers returning key`);
+  await expectFail("un alumno NO lee el gasto de Preguntar", Q1, `select day from word_question_spend`);
+  await expectFail("un alumno NO se borra la cuenta de Preguntar", Q1, `delete from word_question_usage returning day`);
+  await expectOk("la docente borra una respuesta mala", T1, `delete from word_question_answers returning key`);
+  const secret = process.env.GRAMMAR_AI_SECRET;
+  if (secret) {
+    const before = await spend();
+    await settle(Q2, `'${secret.replace(/'/g, "''")}'`, day);
+    const after = await spend();
+    ok(Math.abs(before.c - after.c - (0.00476 - 0.0006)) < 1e-6 && Math.abs(after.u - 0.0006) < 1e-6, "Preguntar: con el token, la reserva se cambia por el gasto real");
+    ok((await as(Q1, `select word_question_lookup('${KEY}') as r`)).rows[0].r?.text === "No.", "y la respuesta queda para todos");
+  } else console.log("· Sin GRAMMAR_AI_SECRET: no se prueba guardar la respuesta");
+  await db.exec(`update word_question_spend set committed_usd = 0.996`);
+  ok((await reserve(Q2)) === null, "Preguntar: si la reserva pasaría de USD 1, nadie reserva");
+  await as(Q1, `insert into content_reports (exercise, item_id, question, expected, correct, reason) values ('preguntar', '108', '了 · ¿es el pasado?', 'No.', false, 'wrong_answer')`);
+  ok((await db.query(`select 1 from content_reports where exercise = 'preguntar'`)).rows.length === 1, "Preguntar admite reportes");
 }

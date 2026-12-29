@@ -4,6 +4,8 @@
 > de nuestros propios datos (`data/characters.json`), pero la explicación general no
 > está contrastada con un especialista. Duración prevista: 5 min.
 
+Entradilla: Casi dos de cada tres caracteres llevan una pieza que dice de qué tratan y otra que sugiere cómo suenan. Aprender a separarlas cambia cómo los lees.
+
 ## Idea central
 
 La gran mayoría de los caracteres chinos tiene **dos piezas con trabajos distintos**:

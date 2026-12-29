@@ -204,3 +204,38 @@ meta diaria, intereses, widget, notificación diaria y guardar progreso.
   (marketing sin datos).
 - **Pendiente de decidir:** simplificado o tradicional (hoy solo simplificado; el
   capítulo de pictogramas muestra formas tradicionales como ayuda).
+
+## Rediseño del espacio del alumno (2026-12-06)
+
+Sale de dos apps de referencia (una con Learn/Practice/Profile y otra de mazos).
+Se prototipó en un artifact y se pasó al código en las ramas `menu-inferior-movil`,
+`ejercicio-emparejar`, `ejercicio-tonos`, `panel-feedback` y `cierre-iteracion-1`.
+
+**Estructura actual**
+- Barra inferior de 4 pestañas (máximo cómodo: 5): Inicio, Aprende, Practicar, Perfil.
+  Punto rojo en Practicar si hay repaso (`getDueCount`). En un ejercicio la barra se oculta.
+- **Inicio:** racha, meta, «Continuar», repaso, sabidas / por repasar, enlace a difíciles.
+- **Aprende:** «Continuar», colecciones con barra de dominio, niveles HSK y, debajo, las lecturas de «Saber más».
+- **Practicar:** memoria y difíciles, seis ejercicios como fichas con hanzi, y la fuente
+  (HSK, frecuencia, radicales, temas) con barra de dominio.
+- **Perfil** (`/estudiante/perfil`): progreso, difíciles, favoritas, nivel HSK con proyección, exportar.
+
+**Ejercicios:** Estudiar, Tarjetas y Escribir (ya existían); Emparejar, Tonos y Escuchar (nuevos).
+Los tres nuevos usan el panel de feedback (`feedback-panel.tsx`) y repiten una vez lo fallado.
+Regla de repaso: Emparejar y Escuchar son reconocimiento con apoyo, más fáciles que la tarjeta,
+así que acertar NO sube el intervalo (solo marca «visto» y suma tiempo); fallar deja la palabra frágil.
+De oído (Escuchar, Frases), solo si la tarjeta aún no se ganó ningún día (2026-12-28).
+Tonos no toca el estado de las palabras (el tono no es reconocer): solo suma tiempo de sesión.
+
+**Descartado a propósito:** candados Pro, Comunidad, Podcast, topes de intentos.
+
+**Hecho después:** el avance y la dificultad de cada tema (nivel HSK 3.0 medio: básico, intermedio, avanzado) los calcula la base con `student_theme_progress()` (migración `20261208000000_progreso_temas.sql`); la app ya no trae todas las palabras para contarlas. Esa migración debe estar aplicada antes de desplegar.
+
+**Pendiente**
+- Iconos por tema (Lucide): hechos. Salen en Aprende, Inicio y el selector, deducidos del título
+  (`src/lib/theme-icons.ts`) con ficha tintada por grupo; la migración
+  `20261207000000_icono_colecciones.sql` ya está aplicada en producción y desarrollo. El selector
+  de icono del admin está en la ficha de cada tema (`/admin/templates/<id>`).
+- Hanzi ancla por colección: descartado, el icono de cada tema cumple ese papel.
+- Mascota o ilustración para los estados vacíos (hoy, un icono en círculo tintado).
+- Probado en navegador con sesión de alumno (2026-12-07): todo bien.

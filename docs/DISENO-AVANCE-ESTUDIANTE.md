@@ -67,11 +67,15 @@ lee la cola diaria.
 
 - Etapas: **vista**, **frágil**, **dominada**; más **descartada** («no me la
   preguntes»). Una palabra acertada una vez no está dominada.
-- **«Ya la sé»** la saca de la cola diaria, pero hay **chequeo esporádico**: de
-  vez en cuando, con intervalos cada vez más largos, aparece una sola vez como
-  comprobación. Acertarla alarga el intervalo; fallarla la devuelve a la cola
-  y se lo dice sin drama.
-- «No me la preguntes más» la excluye del todo.
+- **«Ya la sé»** la saca de la cola diaria y abre una escalera corta: vuelve a
+  los **30 días**; si al volver se dice «Ya la sé» otra vez, o se valora «Bien»
+  o «Fácil», vuelve a los **60 días más** (el día 90); a la tercera se **retira**
+  del repaso. «Otra vez» o «Me costó» al volver reinician la escalera (la palabra
+  vuelve al repaso diario). La palabra sabe que va por esa escalera porque su
+  última marca guardada es `known`. Retirada = `mastered`, sin `due_at`.
+- En el repaso ya no hay «No me la preguntes más». Lo marcado «Ya la sé» (en
+  escalera o retirado) sale en el rastreador con su propio estado, y desde la
+  ficha de la palabra se devuelve al repaso con «Devolver al repaso».
 - Reconocer y escribir llevan etapa e intervalo cada uno.
 
 ## Diagnóstico y acción

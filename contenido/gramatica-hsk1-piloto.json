@@ -35,12 +35,14 @@
       "example": { "zh": "我想喝茶。", "es": "Quiero beber té." },
       "prompts": [
         {
+          "id": "xiang-yao-1",
           "es": "Quiero ir a China.",
           "hint": "Usa 想",
           "answers": ["我想去中国。"],
           "uses": ["想", "去中国"]
         },
         {
+          "id": "xiang-yao-2",
           "es": "Quiero comer arroz.",
           "hint": "Usa 想",
           "answers": ["我想吃米饭。"],
@@ -57,6 +59,7 @@
       "example": { "zh": "我今天很忙。", "es": "Hoy estoy muy ocupado." },
       "prompts": [
         {
+          "id": "hen-adjetivo-1",
           "es": "Mi maestra es muy buena.",
           "hint": "Usa 很",
           "answers": ["我的老师很好。", "我老师很好。"],
@@ -64,6 +67,7 @@
           "avoid": [{ "text": "是很", "why": "Con un adjetivo no se usa 是: 很 hace de enlace (我很忙, no 我是很忙)." }]
         },
         {
+          "id": "hen-adjetivo-2",
           "es": "Esta manzana es muy grande.",
           "hint": "Usa 很",
           "answers": ["这个苹果很大。"],
@@ -81,6 +85,7 @@
       "example": { "zh": "我们都是学生。", "es": "Todos somos estudiantes." },
       "prompts": [
         {
+          "id": "dou-1",
           "es": "Todos somos amigos.",
           "hint": "Usa 都",
           "answers": ["我们都是朋友。"],
@@ -88,6 +93,7 @@
           "avoid": [{ "text": "都我们", "why": "都 va después de lo que abarca y antes del verbo: 我们都是…" }]
         },
         {
+          "id": "dou-2",
           "es": "Mi papá y mi mamá son maestros (los dos).",
           "hint": "Usa 都",
           "answers": ["我爸爸妈妈都是老师。", "我爸爸和妈妈都是老师。", "我爸爸和我妈妈都是老师。", "爸爸妈妈都是老师。"],
@@ -104,12 +110,14 @@
       "example": { "zh": "我在学校学习。", "es": "Estudio en la escuela." },
       "prompts": [
         {
+          "id": "zai-lugar-1",
           "es": "Estudio chino en casa.",
           "hint": "Usa 在: el lugar va antes del verbo",
           "answers": ["我在家学习中文。", "我在家学中文。", "我在家学习汉语。", "我在家学汉语。"],
           "uses": ["在家", "学"]
         },
         {
+          "id": "zai-lugar-2",
           "es": "Mi papá trabaja en el hospital.",
           "hint": "Usa 在: el lugar va antes del verbo",
           "answers": ["我爸爸在医院工作。"],
@@ -126,6 +134,7 @@
       "example": { "zh": "我没有钱。", "es": "No tengo dinero." },
       "prompts": [
         {
+          "id": "mei-1",
           "es": "Ayer no fui a la escuela.",
           "hint": "Usa 没",
           "answers": ["我昨天没去学校。", "昨天我没去学校。", "我昨天没有去学校。", "昨天我没有去学校。"],
@@ -136,6 +145,7 @@
           ]
         },
         {
+          "id": "mei-2",
           "es": "Mi amigo no vino.",
           "hint": "Usa 没",
           "answers": ["我朋友没来。", "我的朋友没来。", "我朋友没有来。", "我的朋友没有来。"],
@@ -153,13 +163,15 @@
       "example": { "zh": "我买了三本书。", "es": "Compré tres libros." },
       "prompts": [
         {
+          "id": "le-completado-1",
           "es": "Compré dos tazas.",
           "hint": "Usa 了 después del verbo",
           "answers": ["我买了两个杯子。"],
           "uses": ["买了", "两", "杯子"],
-          "avoid": [{ "text": "二个", "why": "Delante de una palabra de medida se dice 两, no 二." }]
+          "avoid": [{ "text": "二个", "why": "Delante de un clasificador se dice 两, no 二." }]
         },
         {
+          "id": "le-completado-2",
           "es": "Ayer vi una película.",
           "hint": "Usa 了 después del verbo",
           "answers": ["我昨天看了一个电影。", "昨天我看了一个电影。", "我昨天看了电影。", "昨天我看了电影。"],
@@ -176,6 +188,7 @@
       "example": { "zh": "你是学生吗？", "es": "¿Eres estudiante?" },
       "prompts": [
         {
+          "id": "ma-1",
           "es": "¿Usted es maestra?",
           "hint": "Usa 吗 y la forma cortés de «tú»",
           "answers": ["您是老师吗？"],
@@ -183,6 +196,7 @@
           "avoid": [{ "text": "是不是", "why": "是不是 ya hace la pregunta; con 吗 se usa solo 是." }]
         },
         {
+          "id": "ma-2",
           "es": "¿Te gusta tomar té?",
           "hint": "Usa 吗",
           "answers": ["你喜欢喝茶吗？"],
@@ -199,6 +213,7 @@
       "example": { "zh": "你去不去？", "es": "¿Vas o no vas?" },
       "prompts": [
         {
+          "id": "v-bu-v-1",
           "es": "¿Mañana vas a la escuela o no?",
           "hint": "Pregunta con 去不去",
           "answers": ["你明天去不去学校？", "明天你去不去学校？"],
@@ -206,6 +221,7 @@
           "avoid": [{ "text": "吗", "why": "去不去 ya es una pregunta: no se le suma 吗." }]
         },
         {
+          "id": "v-bu-v-2",
           "es": "¿Tienes tiempo o no?",
           "hint": "Pregunta con 有 + negación + 有",
           "answers": ["你有没有时间？"],
@@ -226,12 +242,14 @@
       "example": { "zh": "我们回家吧。", "es": "Vayamos a casa." },
       "prompts": [
         {
+          "id": "ba-sugerencia-1",
           "es": "Vamos a comer.",
           "hint": "Propón con 吧",
           "answers": ["我们去吃饭吧。", "我们吃饭吧。"],
           "uses": ["我们", "吃饭", "吧"]
         },
         {
+          "id": "ba-sugerencia-2",
           "es": "Eres estudiante, ¿no?",
           "hint": "Supón con 吧",
           "answers": ["你是学生吧？"],
@@ -243,19 +261,21 @@
     {
       "id": "liangci",
       "point": "名量词（本、个、家、口、块、件、只、元；杯）",
-      "title": "número + palabra de medida + sustantivo",
+      "title": "número + clasificador + sustantivo",
       "pattern": "",
-      "explanation": "Una palabra de medida debe ir entre un número o un demostrativo y su sustantivo; 个 es la más general.",
+      "explanation": "Un clasificador debe ir entre un número o un demostrativo y su sustantivo; 个 es el más general.",
       "example": { "zh": "我买了三个苹果。", "es": "Compré tres manzanas." },
       "prompts": [
         {
+          "id": "liangci-1",
           "es": "Tengo tres libros.",
           "hint": "Libros se cuentan con 本",
           "answers": ["我有三本书。"],
           "uses": ["有", "三本书"],
-          "avoid": [{ "text": "三书", "why": "Entre el número y el sustantivo va la palabra de medida: 三本书." }]
+          "avoid": [{ "text": "三书", "why": "Entre el número y el sustantivo va el clasificador: 三本书." }]
         },
         {
+          "id": "liangci-2",
           "es": "Quiero un vaso de agua.",
           "hint": "Usa 杯",
           "answers": ["我要一杯水。", "我想要一杯水。", "我想喝一杯水。", "我要喝一杯水。"],
@@ -272,12 +292,14 @@
       "example": { "zh": "我去商店买苹果。", "es": "Voy a la tienda a comprar manzanas." },
       "prompts": [
         {
+          "id": "liandong-1",
           "es": "Voy al restaurante a comer.",
           "hint": "Primero 去 + lugar, después lo que vas a hacer",
           "answers": ["我去饭店吃饭。"],
           "uses": ["去饭店", "吃饭"]
         },
         {
+          "id": "liandong-2",
           "es": "Mi amigo viene a China a estudiar.",
           "hint": "Primero 来 + lugar, después lo que viene a hacer",
           "answers": ["我朋友来中国学习。", "我的朋友来中国学习。"],
@@ -294,12 +316,14 @@
       "example": { "zh": "不要说话。", "es": "No hables." },
       "prompts": [
         {
+          "id": "qing-buyao-1",
           "es": "No mires el celular.",
           "hint": "Usa 不要",
           "answers": ["不要看手机。", "你不要看手机。"],
           "uses": ["不要", "看手机"]
         },
         {
+          "id": "qing-buyao-2",
           "es": "Por favor, siéntese.",
           "hint": "Usa 请",
           "answers": ["请坐。"],

@@ -5,6 +5,8 @@
 > no están contrastados con el *Shuowen* ni con un especialista: que los revise la
 > docente antes de publicar. Duración prevista: 4 min.
 
+Entradilla: Los caracteres no son miles de dibujos sueltos. Casi todos siguen unas pocas reglas, y hace casi dos mil años alguien ya las había ordenado.
+
 ## Idea central
 
 Los caracteres chinos no son dibujos sueltos que haya que memorizar uno a uno. Casi
@@ -53,7 +55,7 @@ con lo que significa.
 
 ## Dato de nuestros datos
 
-De los 3088 caracteres con etimología en `data/characters.json`: 1937
+De los 3088 caracteres con etimología en nuestra base: 1937
 fonético-semánticos (63 %), 822 compuestos (27 %), 134 pictográficos (4 %) y 195
 sin dato (6 %). Esa fuente solo distingue tres tipos y mezcla indicativos con
 compuestos; no está revisada a mano.

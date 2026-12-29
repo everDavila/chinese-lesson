@@ -6,6 +6,7 @@ import type { SupabaseClient } from "@supabase/supabase-js";
 import type { EditableWord } from "@/lib/content";
 import { getProfile } from "@/lib/content";
 import { inChunks } from "@/lib/in-chunks";
+import { isThemeIconName } from "@/lib/theme-icons";
 import { createClient } from "@/lib/supabase/server";
 
 // Escrituras de las vistas de admin y docente. Cada acción comprueba la
@@ -57,6 +58,17 @@ export async function renameCollectionAction(id: string, title: string, descript
   if (!s) return { ok: false, error: "auth" };
   if (!title.trim()) return { ok: false, error: "invalid" };
   const { error } = await s.db.from("collections").update({ title: title.trim(), description: description?.trim() ?? null }).eq("id", id);
+  if (error) return fail(error);
+  refresh();
+  return { ok: true };
+}
+
+/** Fija (o quita, con null) el icono de una colección. Solo nombres de la lista de la app. */
+export async function setCollectionIconAction(id: string, icon: string | null): Promise<Result> {
+  const s = await session();
+  if (!s) return { ok: false, error: "auth" };
+  if (icon !== null && !isThemeIconName(icon)) return { ok: false, error: "invalid" };
+  const { error } = await s.db.from("collections").update({ icon }).eq("id", id);
   if (error) return fail(error);
   refresh();
   return { ok: true };

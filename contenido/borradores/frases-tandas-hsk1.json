@@ -1,0 +1,805 @@
+{
+ "nota": "60 frases para las tandas de HSK 1, escritas por Claude (2026-12-27). SIN REVISAR y sin cargar en ninguna base. `duda`: lo que pregunta quien las escribió.",
+ "frases": [
+  {
+   "id": "t01a",
+   "tanda": 1,
+   "titulo": "Presentarte",
+   "zh": "你叫什么名字？",
+   "pinyin": "Nǐ jiào shénme míngzi?",
+   "es": "¿Cómo te llamas?",
+   "nuevas": [
+    "你",
+    "叫",
+    "什么",
+    "名字"
+   ]
+  },
+  {
+   "id": "t01b",
+   "tanda": 1,
+   "titulo": "Presentarte",
+   "zh": "我叫大卫，你呢？",
+   "pinyin": "Wǒ jiào Dàwèi, nǐ ne?",
+   "es": "Me llamo David, ¿y tú?",
+   "nuevas": [
+    "我",
+    "叫",
+    "你",
+    "呢"
+   ],
+   "duda": "大卫 (David) no es vocabulario de HSK 1. ¿Preferimos un nombre chino?"
+  },
+  {
+   "id": "t02a",
+   "tanda": 2,
+   "titulo": "De dónde eres",
+   "zh": "您是哪国人？",
+   "pinyin": "Nín shì nǎ guó rén?",
+   "es": "¿De qué país es usted?",
+   "nuevas": [
+    "您",
+    "哪",
+    "国",
+    "人"
+   ]
+  },
+  {
+   "id": "t02b",
+   "tanda": 2,
+   "titulo": "De dónde eres",
+   "zh": "老师说汉语，我也说汉语。",
+   "pinyin": "Lǎoshī shuō Hànyǔ, wǒ yě shuō Hànyǔ.",
+   "es": "El profesor habla chino y yo también.",
+   "nuevas": [
+    "老师",
+    "说",
+    "汉语",
+    "也"
+   ]
+  },
+  {
+   "id": "t03a",
+   "tanda": 3,
+   "titulo": "Tu familia",
+   "zh": "他有儿子，没有女儿。",
+   "pinyin": "Tā yǒu érzi, méiyǒu nǚ'ér.",
+   "es": "Tiene un hijo, pero no una hija.",
+   "nuevas": [
+    "他",
+    "有",
+    "儿子",
+    "没有",
+    "女儿"
+   ]
+  },
+  {
+   "id": "t03b",
+   "tanda": 3,
+   "titulo": "Tu familia",
+   "zh": "妈妈爱她的女儿。",
+   "pinyin": "Māma ài tā de nǚ'ér.",
+   "es": "La mamá quiere a su hija.",
+   "nuevas": [
+    "妈妈",
+    "爱",
+    "她",
+    "的",
+    "女儿"
+   ]
+  },
+  {
+   "id": "t04a",
+   "tanda": 4,
+   "titulo": "Pedir de comer",
+   "zh": "我想喝茶，不想喝水。",
+   "pinyin": "Wǒ xiǎng hē chá, bù xiǎng hē shuǐ.",
+   "es": "Quiero tomar té, no agua.",
+   "nuevas": [
+    "想",
+    "喝",
+    "茶",
+    "水"
+   ]
+  },
+  {
+   "id": "t04b",
+   "tanda": 4,
+   "titulo": "Pedir de comer",
+   "zh": "我要米饭和苹果。",
+   "pinyin": "Wǒ yào mǐfàn hé píngguǒ.",
+   "es": "Quiero arroz y manzanas.",
+   "nuevas": [
+    "要",
+    "米饭",
+    "和",
+    "苹果"
+   ]
+  },
+  {
+   "id": "t05a",
+   "tanda": 5,
+   "titulo": "Cuántos son y qué edad tienen",
+   "zh": "你家有几口人？",
+   "pinyin": "Nǐ jiā yǒu jǐ kǒu rén?",
+   "es": "¿Cuántos son en tu familia?",
+   "nuevas": [
+    "家",
+    "几",
+    "口"
+   ]
+  },
+  {
+   "id": "t05b",
+   "tanda": 5,
+   "titulo": "Cuántos son y qué edad tienen",
+   "zh": "他儿子三岁。",
+   "pinyin": "Tā érzi sān suì.",
+   "es": "Su hijo tiene tres años.",
+   "nuevas": [
+    "三",
+    "岁"
+   ]
+  },
+  {
+   "id": "t06a",
+   "tanda": 6,
+   "titulo": "La hora",
+   "zh": "现在几点？",
+   "pinyin": "Xiànzài jǐ diǎn?",
+   "es": "¿Qué hora es?",
+   "nuevas": [
+    "现在",
+    "点"
+   ]
+  },
+  {
+   "id": "t06b",
+   "tanda": 6,
+   "titulo": "La hora",
+   "zh": "现在七点零五分。",
+   "pinyin": "Xiànzài qī diǎn líng wǔ fēn.",
+   "es": "Son las siete y cinco.",
+   "nuevas": [
+    "现在",
+    "七",
+    "点",
+    "零",
+    "分"
+   ]
+  },
+  {
+   "id": "t07a",
+   "tanda": 7,
+   "titulo": "Comprar",
+   "zh": "这个多少钱？",
+   "pinyin": "Zhège duōshao qián?",
+   "es": "¿Cuánto cuesta esto?",
+   "nuevas": [
+    "这个",
+    "多少",
+    "钱"
+   ]
+  },
+  {
+   "id": "t07b",
+   "tanda": 7,
+   "titulo": "Comprar",
+   "zh": "那个两百块。",
+   "pinyin": "Nàge liǎngbǎi kuài.",
+   "es": "Ese cuesta doscientos yuanes.",
+   "nuevas": [
+    "那个",
+    "两",
+    "百",
+    "块"
+   ]
+  },
+  {
+   "id": "t08a",
+   "tanda": 8,
+   "titulo": "Estudiar en la universidad",
+   "zh": "他在读大学，学习汉语。",
+   "pinyin": "Tā zài dú dàxué, xuéxí Hànyǔ.",
+   "es": "Está en la universidad y estudia chino.",
+   "nuevas": [
+    "在",
+    "读",
+    "大学",
+    "学习"
+   ],
+   "duda": "¿读大学 suena natural, o es mejor 上大学?"
+  },
+  {
+   "id": "t08b",
+   "tanda": 8,
+   "titulo": "Estudiar en la universidad",
+   "zh": "我的同学在学校读书。",
+   "pinyin": "Wǒ de tóngxué zài xuéxiào dúshū.",
+   "es": "Mi compañero estudia en la escuela.",
+   "nuevas": [
+    "同学",
+    "在",
+    "学校",
+    "读",
+    "书"
+   ]
+  },
+  {
+   "id": "t09a",
+   "tanda": 9,
+   "titulo": "Regatear ropa",
+   "zh": "这个太贵了，便宜一点儿吧。",
+   "pinyin": "Zhège tài guì le, piányi yìdiǎnr ba.",
+   "es": "Esto está muy caro, más barato, por favor.",
+   "nuevas": [
+    "太",
+    "贵",
+    "了",
+    "便宜",
+    "一点儿",
+    "吧"
+   ]
+  },
+  {
+   "id": "t09b",
+   "tanda": 9,
+   "titulo": "Regatear ropa",
+   "zh": "她的衣服太漂亮了！",
+   "pinyin": "Tā de yīfu tài piàoliang le!",
+   "es": "¡Su ropa es lindísima!",
+   "nuevas": [
+    "衣服",
+    "太",
+    "漂亮",
+    "了"
+   ]
+  },
+  {
+   "id": "t10a",
+   "tanda": 10,
+   "titulo": "Ir de un lugar a otro",
+   "zh": "你怎么去学校？",
+   "pinyin": "Nǐ zěnme qù xuéxiào?",
+   "es": "¿Cómo vas a la escuela?",
+   "nuevas": [
+    "怎么",
+    "去"
+   ]
+  },
+  {
+   "id": "t10b",
+   "tanda": 10,
+   "titulo": "Ir de un lugar a otro",
+   "zh": "他坐火车来中国。",
+   "pinyin": "Tā zuò huǒchē lái Zhōngguó.",
+   "es": "Viene a China en tren.",
+   "nuevas": [
+    "坐",
+    "火车",
+    "来"
+   ]
+  },
+  {
+   "id": "t11a",
+   "tanda": 11,
+   "titulo": "Tu mañana",
+   "zh": "我早上七点起床。",
+   "pinyin": "Wǒ zǎoshang qī diǎn qǐchuáng.",
+   "es": "Me levanto a las siete de la mañana.",
+   "nuevas": [
+    "早上",
+    "起床"
+   ]
+  },
+  {
+   "id": "t11b",
+   "tanda": 11,
+   "titulo": "Tu mañana",
+   "zh": "早饭我吃鸡蛋和面包。",
+   "pinyin": "Zǎofàn wǒ chī jīdàn hé miànbāo.",
+   "es": "En el desayuno como huevos y pan.",
+   "nuevas": [
+    "早饭",
+    "鸡蛋",
+    "面包"
+   ]
+  },
+  {
+   "id": "t12a",
+   "tanda": 12,
+   "titulo": "En clase",
+   "zh": "他在写汉字。",
+   "pinyin": "Tā zài xiě Hànzì.",
+   "es": "Está escribiendo caracteres chinos.",
+   "nuevas": [
+    "写",
+    "汉字"
+   ]
+  },
+  {
+   "id": "t12b",
+   "tanda": 12,
+   "titulo": "En clase",
+   "zh": "下课了，学生问老师问题。",
+   "pinyin": "Xiàkè le, xuésheng wèn lǎoshī wèntí.",
+   "es": "Terminó la clase y los alumnos le hacen preguntas al profesor.",
+   "nuevas": [
+    "下课",
+    "问",
+    "问题"
+   ]
+  },
+  {
+   "id": "t13a",
+   "tanda": 13,
+   "titulo": "En el restaurante",
+   "zh": "这个饭店的饺子很好吃。",
+   "pinyin": "Zhège fàndiàn de jiǎozi hěn hǎochī.",
+   "es": "Los jiaozi de este restaurante son muy ricos.",
+   "nuevas": [
+    "饭店",
+    "饺子",
+    "很",
+    "好吃"
+   ]
+  },
+  {
+   "id": "t13b",
+   "tanda": 13,
+   "titulo": "En el restaurante",
+   "zh": "请吃包子，很好吃。",
+   "pinyin": "Qǐng chī bāozi, hěn hǎochī.",
+   "es": "Prueba los baozi, son muy ricos.",
+   "nuevas": [
+    "请",
+    "包子",
+    "很",
+    "好吃"
+   ]
+  },
+  {
+   "id": "t14a",
+   "tanda": 14,
+   "titulo": "Buscar algo en casa",
+   "zh": "我在房间里找手机。",
+   "pinyin": "Wǒ zài fángjiān li zhǎo shǒujī.",
+   "es": "Estoy buscando el celular en la habitación.",
+   "nuevas": [
+    "房间",
+    "里",
+    "找",
+    "手机"
+   ]
+  },
+  {
+   "id": "t14b",
+   "tanda": 14,
+   "titulo": "Buscar algo en casa",
+   "zh": "杯子在桌子上。",
+   "pinyin": "Bēizi zài zhuōzi shang.",
+   "es": "El vaso está sobre la mesa.",
+   "nuevas": [
+    "杯子",
+    "桌子",
+    "上"
+   ]
+  },
+  {
+   "id": "t15a",
+   "tanda": 15,
+   "titulo": "El clima",
+   "zh": "今天天气怎么样？",
+   "pinyin": "Jīntiān tiānqì zěnmeyàng?",
+   "es": "¿Qué tal el clima hoy?",
+   "nuevas": [
+    "今天",
+    "天气",
+    "怎么样"
+   ]
+  },
+  {
+   "id": "t15b",
+   "tanda": 15,
+   "titulo": "El clima",
+   "zh": "昨天下雨了，很冷。",
+   "pinyin": "Zuótiān xiàyǔ le, hěn lěng.",
+   "es": "Ayer llovió y hacía mucho frío.",
+   "nuevas": [
+    "昨天",
+    "下雨",
+    "冷"
+   ]
+  },
+  {
+   "id": "t16a",
+   "tanda": 16,
+   "titulo": "Ir al médico",
+   "zh": "她生病了，去医院看病。",
+   "pinyin": "Tā shēngbìng le, qù yīyuàn kànbìng.",
+   "es": "Se enfermó y va al hospital a ver al médico.",
+   "nuevas": [
+    "生病",
+    "医院",
+    "看病"
+   ]
+  },
+  {
+   "id": "t16b",
+   "tanda": 16,
+   "titulo": "Ir al médico",
+   "zh": "你生病了，多休息。",
+   "pinyin": "Nǐ shēngbìng le, duō xiūxi.",
+   "es": "Estás enfermo, descansa más.",
+   "nuevas": [
+    "生病",
+    "多",
+    "休息"
+   ]
+  },
+  {
+   "id": "t17a",
+   "tanda": 17,
+   "titulo": "Ir al cine",
+   "zh": "明天晚上我和女朋友去看电影。",
+   "pinyin": "Míngtiān wǎnshang wǒ hé nǚpéngyou qù kàn diànyǐng.",
+   "es": "Mañana en la noche voy al cine con mi novia.",
+   "nuevas": [
+    "明天",
+    "晚上",
+    "女朋友",
+    "看",
+    "电影"
+   ]
+  },
+  {
+   "id": "t17b",
+   "tanda": 17,
+   "titulo": "Ir al cine",
+   "zh": "你什么时候去电影院？",
+   "pinyin": "Nǐ shénme shíhou qù diànyǐngyuàn?",
+   "es": "¿Cuándo vas al cine?",
+   "nuevas": [
+    "时候",
+    "电影院"
+   ]
+  },
+  {
+   "id": "t18a",
+   "tanda": 18,
+   "titulo": "Por teléfono",
+   "zh": "喂，您找谁？",
+   "pinyin": "Wéi, nín zhǎo shéi?",
+   "es": "¿Aló? ¿Con quién quiere hablar?",
+   "nuevas": [
+    "喂",
+    "谁"
+   ],
+   "duda": "喂 al teléfono suele decirse wéi, aunque el diccionario da wèi. ¿Cuál enseñamos?"
+  },
+  {
+   "id": "t18b",
+   "tanda": 18,
+   "titulo": "Por teléfono",
+   "zh": "他给医生打电话。",
+   "pinyin": "Tā gěi yīshēng dǎ diànhuà.",
+   "es": "Llama por teléfono al médico.",
+   "nuevas": [
+    "给",
+    "打电话"
+   ]
+  },
+  {
+   "id": "t19a",
+   "tanda": 19,
+   "titulo": "La jornada de trabajo",
+   "zh": "爸爸下午六点下班回家。",
+   "pinyin": "Bàba xiàwǔ liù diǎn xiàbān huí jiā.",
+   "es": "Papá sale del trabajo a las seis de la tarde y vuelve a casa.",
+   "nuevas": [
+    "下午",
+    "下班",
+    "回"
+   ]
+  },
+  {
+   "id": "t19b",
+   "tanda": 19,
+   "titulo": "La jornada de trabajo",
+   "zh": "他今天工作了十个小时。",
+   "pinyin": "Tā jīntiān gōngzuòle shí ge xiǎoshí.",
+   "es": "Hoy trabajó diez horas.",
+   "nuevas": [
+    "工作",
+    "小时"
+   ]
+  },
+  {
+   "id": "t20a",
+   "tanda": 20,
+   "titulo": "Quedar un día",
+   "zh": "星期天见，好吗？",
+   "pinyin": "Xīngqītiān jiàn, hǎo ma?",
+   "es": "Nos vemos el domingo, ¿sí?",
+   "nuevas": [
+    "星期天",
+    "见",
+    "好"
+   ]
+  },
+  {
+   "id": "t20b",
+   "tanda": 20,
+   "titulo": "Quedar un día",
+   "zh": "今天是九月十日。",
+   "pinyin": "Jīntiān shì jiǔ yuè shí rì.",
+   "es": "Hoy es 10 de septiembre.",
+   "nuevas": [
+    "月",
+    "日"
+   ]
+  },
+  {
+   "id": "t21a",
+   "tanda": 21,
+   "titulo": "Hermanos",
+   "zh": "我哥哥今年十八岁。",
+   "pinyin": "Wǒ gēge jīnnián shíbā suì.",
+   "es": "Mi hermano mayor tiene dieciocho años.",
+   "nuevas": [
+    "哥哥",
+    "今年"
+   ]
+  },
+  {
+   "id": "t21b",
+   "tanda": 21,
+   "titulo": "Hermanos",
+   "zh": "弟弟和妹妹都上学了。",
+   "pinyin": "Dìdi hé mèimei dōu shàngxué le.",
+   "es": "Mi hermano y mi hermana menores ya van a la escuela.",
+   "nuevas": [
+    "弟弟",
+    "妹妹",
+    "都",
+    "上学"
+   ]
+  },
+  {
+   "id": "t22a",
+   "tanda": 22,
+   "titulo": "Jugar con el perro",
+   "zh": "孩子在外边和狗玩。",
+   "pinyin": "Háizi zài wàibian hé gǒu wán.",
+   "es": "El niño juega afuera con el perro.",
+   "nuevas": [
+    "孩子",
+    "外边",
+    "狗",
+    "玩"
+   ]
+  },
+  {
+   "id": "t22b",
+   "tanda": 22,
+   "titulo": "Jugar con el perro",
+   "zh": "我家有两只猫，它们很好玩儿。",
+   "pinyin": "Wǒ jiā yǒu liǎng zhī māo, tāmen hěn hǎowánr.",
+   "es": "En casa tenemos dos gatos, son muy divertidos.",
+   "nuevas": [
+    "只",
+    "猫",
+    "它们",
+    "好玩儿"
+   ],
+   "duda": "¿好玩儿 sirve para un animal, o suena mejor 可爱, que no es de HSK 1?"
+  },
+  {
+   "id": "t23a",
+   "tanda": 23,
+   "titulo": "Cantar y saber hacer",
+   "zh": "大家都会唱中文歌。",
+   "pinyin": "Dàjiā dōu huì chàng Zhōngwén gē.",
+   "es": "Todos saben cantar canciones en chino.",
+   "nuevas": [
+    "大家",
+    "会",
+    "唱",
+    "中文",
+    "歌"
+   ]
+  },
+  {
+   "id": "t23b",
+   "tanda": 23,
+   "titulo": "Cantar y saber hacer",
+   "zh": "她唱的歌非常好听。",
+   "pinyin": "Tā chàng de gē fēicháng hǎotīng.",
+   "es": "Las canciones que canta suenan muy bien.",
+   "nuevas": [
+    "唱",
+    "歌",
+    "非常",
+    "好听"
+   ]
+  },
+  {
+   "id": "t24a",
+   "tanda": 24,
+   "titulo": "Cocinar en casa",
+   "zh": "妈妈正在做饭。",
+   "pinyin": "Māma zhèngzài zuò fàn.",
+   "es": "Mamá está cocinando.",
+   "nuevas": [
+    "正在",
+    "做饭"
+   ]
+  },
+  {
+   "id": "t24b",
+   "tanda": 24,
+   "titulo": "Cocinar en casa",
+   "zh": "中午我去超市买了一些水果。",
+   "pinyin": "Zhōngwǔ wǒ qù chāoshì mǎile yìxiē shuǐguǒ.",
+   "es": "Al mediodía fui al supermercado y compré algo de fruta.",
+   "nuevas": [
+    "中午",
+    "超市",
+    "一些",
+    "水果"
+   ]
+  },
+  {
+   "id": "t25a",
+   "tanda": 25,
+   "titulo": "En la librería",
+   "zh": "这本书是新的。",
+   "pinyin": "Zhè běn shū shì xīn de.",
+   "es": "Este libro es nuevo.",
+   "nuevas": [
+    "这",
+    "本",
+    "新"
+   ]
+  },
+  {
+   "id": "t25b",
+   "tanda": 25,
+   "titulo": "En la librería",
+   "zh": "那些书是在哪个书店买的？",
+   "pinyin": "Nàxiē shū shì zài nǎge shūdiàn mǎi de?",
+   "es": "¿En qué librería compraste esos libros?",
+   "nuevas": [
+    "那些",
+    "哪个",
+    "书店"
+   ],
+   "duda": "是…的 puede ser mucho para HSK 1."
+  },
+  {
+   "id": "t26a",
+   "tanda": 26,
+   "titulo": "Dónde queda",
+   "zh": "你住在哪里？",
+   "pinyin": "Nǐ zhù zài nǎlǐ?",
+   "es": "¿Dónde vives?",
+   "nuevas": [
+    "住",
+    "哪里"
+   ]
+  },
+  {
+   "id": "t26b",
+   "tanda": 26,
+   "titulo": "Dónde queda",
+   "zh": "我家不在这儿，在那儿。",
+   "pinyin": "Wǒ jiā bú zài zhèr, zài nàr.",
+   "es": "Mi casa no está aquí, está allá.",
+   "nuevas": [
+    "这儿",
+    "那儿"
+   ]
+  },
+  {
+   "id": "t27a",
+   "tanda": 27,
+   "titulo": "Pedir perdón",
+   "zh": "对不起，我没有听见。",
+   "pinyin": "Duìbuqǐ, wǒ méiyǒu tīngjiàn.",
+   "es": "Perdón, no te oí.",
+   "nuevas": [
+    "对不起",
+    "听见"
+   ],
+   "duda": "¿Más natural 我没听见? 没 solo no figura en la lista de HSK 1."
+  },
+  {
+   "id": "t27b",
+   "tanda": 27,
+   "titulo": "Pedir perdón",
+   "zh": "上课的时候不要说话。",
+   "pinyin": "Shàngkè de shíhou búyào shuōhuà.",
+   "es": "No hables durante la clase.",
+   "nuevas": [
+    "不要",
+    "说话"
+   ]
+  },
+  {
+   "id": "t28a",
+   "tanda": 28,
+   "titulo": "La escuela",
+   "zh": "他们是小学生，不是中学生。",
+   "pinyin": "Tāmen shì xiǎoxuéshēng, bú shì zhōngxuéshēng.",
+   "es": "Son alumnos de primaria, no de secundaria.",
+   "nuevas": [
+    "他们",
+    "小学生",
+    "中学生"
+   ]
+  },
+  {
+   "id": "t28b",
+   "tanda": 28,
+   "titulo": "La escuela",
+   "zh": "那个小朋友上小学了。",
+   "pinyin": "Nàge xiǎopéngyǒu shàng xiǎoxué le.",
+   "es": "Ese niño ya va a la primaria.",
+   "nuevas": [
+    "小朋友",
+    "小学"
+   ]
+  },
+  {
+   "id": "t29a",
+   "tanda": 29,
+   "titulo": "Dinero y años",
+   "zh": "你们去年去了哪些商店？",
+   "pinyin": "Nǐmen qùnián qùle nǎxiē shāngdiàn?",
+   "es": "¿A qué tiendas fueron el año pasado?",
+   "nuevas": [
+    "你们",
+    "去年",
+    "哪些"
+   ],
+   "duda": "Correcta, pero ¿alguien preguntaría esto?"
+  },
+  {
+   "id": "t29b",
+   "tanda": 29,
+   "titulo": "Dinero y años",
+   "zh": "一千元有点儿贵。",
+   "pinyin": "Yìqiān yuán yǒudiǎnr guì.",
+   "es": "Mil yuanes es un poco caro.",
+   "nuevas": [
+    "千",
+    "元",
+    "有点儿"
+   ]
+  },
+  {
+   "id": "t30a",
+   "tanda": 30,
+   "titulo": "De día y de noche",
+   "zh": "他白天读书，晚上工作。",
+   "pinyin": "Tā báitiān dúshū, wǎnshang gōngzuò.",
+   "es": "De día estudia y de noche trabaja.",
+   "nuevas": [
+    "白天",
+    "读书"
+   ]
+  },
+  {
+   "id": "t30b",
+   "tanda": 30,
+   "titulo": "De día y de noche",
+   "zh": "有的人白天睡觉，晚上工作。",
+   "pinyin": "Yǒude rén báitiān shuìjiào, wǎnshang gōngzuò.",
+   "es": "Hay gente que duerme de día y trabaja de noche.",
+   "nuevas": [
+    "有的",
+    "白天"
+   ]
+  }
+ ]
+}

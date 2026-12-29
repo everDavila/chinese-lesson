@@ -5,6 +5,7 @@ import type HanziWriter from "hanzi-writer";
 import { Check, Eye } from "lucide-react";
 import { CalligraphyGrid } from "@/components/hanzi/calligraphy-grid";
 import { cn } from "@/lib/utils";
+import { ANSWER_TONE } from "./practice/answer-tone";
 import { limitFor, type AttemptChar, type WriteConfig } from "@/lib/write-stats";
 
 // Práctica de trazos de una palabra: una casilla por carácter, con el modo
@@ -46,6 +47,8 @@ type Props = {
    * `perStroke` errores en un trazo, el siguiente intento se da por bueno.
    */
   config?: WriteConfig;
+  /** Tope del lado de cada casilla (CSS). Por defecto `min(30rem, 55dvh)`. */
+  maxSide?: string;
   ref?: Ref<StrokeCellsHandle>;
 };
 
@@ -56,7 +59,7 @@ const SETTINGS = {
   free: { leniency: 1, hint: 3 },
 } as const;
 
-export function StrokeCells({ chars, guide, onProgress, lockHint = false, config, ref }: Props) {
+export function StrokeCells({ chars, guide, onProgress, lockHint = false, config, maxSide = "min(30rem, 55dvh)", ref }: Props) {
   const targets = useRef<(HTMLDivElement | null)[]>([]);
   const writers = useRef<(HanziWriter | null)[]>([]);
   const mistakes = useRef<number[]>(chars.map(() => 0));
@@ -241,7 +244,7 @@ export function StrokeCells({ chars, guide, onProgress, lockHint = false, config
           )}
         >
           <div
-            style={{ width: `min(30rem, 55dvh, calc((100vw - 4rem) / ${n}))` }}
+            style={{ width: `min(${maxSide}, calc((100vw - 4rem) / ${n}))` }}
             className="relative aspect-square touch-none"
             onPointerDownCapture={() => {
               if (!lockHint || active === -1 || i <= active) return;
@@ -254,9 +257,9 @@ export function StrokeCells({ chars, guide, onProgress, lockHint = false, config
                 Empieza por el {active + 1 === 1 ? "primero" : `n.º ${active + 1}`}
               </span>
             )}
-            <div ref={(el) => void (targets.current[i] = el)} className="absolute inset-0" aria-label={`Casilla ${i + 1}: ${char}`} />
+            <div ref={(el) => void (targets.current[i] = el)} className="absolute inset-0" aria-label={guide ? `Casilla ${i + 1}: ${char}` : `Casilla ${i + 1} de ${n}`} />
             {done[i] && !shown[i] && (
-              <span className="absolute top-2 right-2 flex size-6 items-center justify-center rounded-full bg-rating-3 text-black">
+              <span className={cn("absolute top-2 right-2 flex size-6 items-center justify-center rounded-full", ANSWER_TONE.right.solid)}>
                 <Check className="size-4" aria-hidden />
               </span>
             )}

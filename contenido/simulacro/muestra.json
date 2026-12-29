@@ -1,0 +1,1964 @@
+{
+ "metadata": {
+  "standard": "hsk-3.0",
+  "level": 3,
+  "origin": "ai",
+  "generatedBy": "Claude, 2026-12-28",
+  "reviewed": false,
+  "note": "Muestra en borrador del Simulacro (BRIEF-SIMULACRO.md): una pantalla de cada tipo. Preguntas originales, sin revisión de una persona que sepa bien chino. answer: posición de la respuesta."
+ },
+ "items": [
+  {
+   "id": "m-escena",
+   "part": "escucha",
+   "type": "escena",
+   "lines": [
+    {
+     "voice": "hombre",
+     "pieces": [
+      "外面",
+      "下雨",
+      "了",
+      "，",
+      "你",
+      "的",
+      "伞",
+      "呢",
+      "？"
+     ],
+     "pinyin": [
+      "wàimiàn",
+      "xià yǔ",
+      "le",
+      "",
+      "nǐ",
+      "de",
+      "sǎn",
+      "ne",
+      ""
+     ],
+     "glosses": [
+      "afuera",
+      "llover",
+      "(cambio)",
+      "",
+      "tú",
+      "de",
+      "paraguas",
+      "¿y…?",
+      ""
+     ],
+     "es": "Está lloviendo. ¿Y tu paraguas?"
+    },
+    {
+     "voice": "mujer",
+     "pieces": [
+      "我",
+      "忘",
+      "在",
+      "办公室",
+      "了",
+      "，",
+      "我们",
+      "一起",
+      "用",
+      "你",
+      "的",
+      "吧",
+      "。"
+     ],
+     "pinyin": [
+      "wǒ",
+      "wàng",
+      "zài",
+      "bàngōngshì",
+      "le",
+      "",
+      "wǒmen",
+      "yìqǐ",
+      "yòng",
+      "nǐ",
+      "de",
+      "ba",
+      ""
+     ],
+     "glosses": [
+      "yo",
+      "olvidar",
+      "en",
+      "oficina",
+      "(ya pasó)",
+      "",
+      "nosotros",
+      "juntos",
+      "usar",
+      "tú",
+      "de",
+      "(propuesta)",
+      ""
+     ],
+     "es": "Lo dejé en la oficina. Usemos el tuyo."
+    }
+   ],
+   "question": null,
+   "options": [
+    "Alguien compra un paraguas en una tienda",
+    "Dos personas salen a la lluvia con un solo paraguas",
+    "Dos personas trabajan en una oficina",
+    "Alguien espera el bus bajo el sol"
+   ],
+   "answer": 1,
+   "why": "一起用你的吧: van a compartir el paraguas de él. La oficina solo es donde ella dejó el suyo."
+  },
+  {
+   "id": "m-dos-turnos",
+   "part": "escucha",
+   "type": "dialogo",
+   "lines": [
+    {
+     "voice": "mujer",
+     "pieces": [
+      "你",
+      "怎么",
+      "现在",
+      "才",
+      "来",
+      "？",
+      "电影",
+      "已经",
+      "开始",
+      "了",
+      "。"
+     ],
+     "pinyin": [
+      "nǐ",
+      "zěnme",
+      "xiànzài",
+      "cái",
+      "lái",
+      "",
+      "diànyǐng",
+      "yǐjīng",
+      "kāishǐ",
+      "le",
+      ""
+     ],
+     "glosses": [
+      "tú",
+      "cómo es que",
+      "ahora",
+      "recién",
+      "venir",
+      "",
+      "película",
+      "ya",
+      "empezar",
+      "(ya pasó)",
+      ""
+     ],
+     "es": "¿Recién llegas? La película ya empezó."
+    },
+    {
+     "voice": "hombre",
+     "pieces": [
+      "对不起",
+      "，",
+      "我",
+      "坐",
+      "错",
+      "车",
+      "了",
+      "。"
+     ],
+     "pinyin": [
+      "duìbuqǐ",
+      "",
+      "wǒ",
+      "zuò",
+      "cuò",
+      "chē",
+      "le",
+      ""
+     ],
+     "glosses": [
+      "perdón",
+      "",
+      "yo",
+      "tomar (un transporte)",
+      "mal, equivocado",
+      "bus, auto",
+      "(ya pasó)",
+      ""
+     ],
+     "es": "Perdón, me equivoqué de bus."
+    }
+   ],
+   "question": {
+    "pieces": [
+     "他",
+     "为什么",
+     "来",
+     "晚",
+     "了",
+     "？"
+    ],
+    "pinyin": [
+     "tā",
+     "wèishénme",
+     "lái",
+     "wǎn",
+     "le",
+     ""
+    ],
+    "glosses": [
+     "él",
+     "por qué",
+     "venir",
+     "tarde",
+     "(ya pasó)",
+     ""
+    ],
+    "es": "¿Por qué llegó tarde?"
+   },
+   "options": [
+    {
+     "pieces": [
+      "起",
+      "晚",
+      "了"
+     ],
+     "pinyin": [
+      "qǐ",
+      "wǎn",
+      "le"
+     ],
+     "glosses": [
+      "levantarse",
+      "tarde",
+      "(ya pasó)"
+     ],
+     "es": "Se levantó tarde"
+    },
+    {
+     "pieces": [
+      "忘",
+      "了",
+      "时间"
+     ],
+     "pinyin": [
+      "wàng",
+      "le",
+      "shíjiān"
+     ],
+     "glosses": [
+      "olvidar",
+      "(ya pasó)",
+      "hora"
+     ],
+     "es": "Se olvidó de la hora"
+    },
+    {
+     "pieces": [
+      "坐",
+      "错",
+      "车",
+      "了"
+     ],
+     "pinyin": [
+      "zuò",
+      "cuò",
+      "chē",
+      "le"
+     ],
+     "glosses": [
+      "tomar (un transporte)",
+      "mal, equivocado",
+      "bus, auto",
+      "(ya pasó)"
+     ],
+     "es": "Se equivocó de bus"
+    }
+   ],
+   "answer": 2,
+   "why": "坐错车 es subirse al bus equivocado: 错 va pegado al verbo y dice que salió mal."
+  },
+  {
+   "id": "m-cuatro-turnos",
+   "part": "escucha",
+   "type": "dialogo",
+   "lines": [
+    {
+     "voice": "hombre",
+     "pieces": [
+      "你",
+      "穿",
+      "这",
+      "条",
+      "裤子",
+      "真",
+      "好看",
+      "。"
+     ],
+     "pinyin": [
+      "nǐ",
+      "chuān",
+      "zhè",
+      "tiáo",
+      "kùzi",
+      "zhēn",
+      "hǎokàn",
+      ""
+     ],
+     "glosses": [
+      "tú",
+      "llevar puesto",
+      "este",
+      "(medidor de pantalones)",
+      "pantalón",
+      "de verdad",
+      "bonito",
+      ""
+     ],
+     "es": "Este pantalón te queda muy bien."
+    },
+    {
+     "voice": "mujer",
+     "pieces": [
+      "可是",
+      "有点儿",
+      "长",
+      "。"
+     ],
+     "pinyin": [
+      "kěshì",
+      "yǒudiǎnr",
+      "cháng",
+      ""
+     ],
+     "glosses": [
+      "pero",
+      "un poco",
+      "largo",
+      ""
+     ],
+     "es": "Pero está un poco largo."
+    },
+    {
+     "voice": "hombre",
+     "pieces": [
+      "没关系",
+      "，",
+      "那边",
+      "有",
+      "短",
+      "一点儿",
+      "的",
+      "。"
+     ],
+     "pinyin": [
+      "méi guānxi",
+      "",
+      "nàbiān",
+      "yǒu",
+      "duǎn",
+      "yìdiǎnr",
+      "de",
+      ""
+     ],
+     "glosses": [
+      "no importa",
+      "",
+      "allá",
+      "hay",
+      "corto",
+      "un poco",
+      "(los que son)",
+      ""
+     ],
+     "es": "No importa, allá hay unos más cortos."
+    },
+    {
+     "voice": "mujer",
+     "pieces": [
+      "好",
+      "，",
+      "那",
+      "我",
+      "再",
+      "试",
+      "一下",
+      "。"
+     ],
+     "pinyin": [
+      "hǎo",
+      "",
+      "nà",
+      "wǒ",
+      "zài",
+      "shì",
+      "yíxià",
+      ""
+     ],
+     "glosses": [
+      "bien",
+      "",
+      "entonces",
+      "yo",
+      "otra vez",
+      "probar",
+      "un poco",
+      ""
+     ],
+     "es": "Bueno, entonces me pruebo otro."
+    }
+   ],
+   "question": {
+    "pieces": [
+     "他们",
+     "最",
+     "可能",
+     "在",
+     "哪儿",
+     "？"
+    ],
+    "pinyin": [
+     "tāmen",
+     "zuì",
+     "kěnéng",
+     "zài",
+     "nǎr",
+     ""
+    ],
+    "glosses": [
+     "ellos",
+     "más",
+     "probable",
+     "en",
+     "dónde",
+     ""
+    ],
+    "es": "¿Dónde están, lo más probable?"
+   },
+   "options": [
+    {
+     "pieces": [
+      "商店"
+     ],
+     "pinyin": [
+      "shāngdiàn"
+     ],
+     "glosses": [
+      "tienda"
+     ],
+     "es": "En una tienda"
+    },
+    {
+     "pieces": [
+      "医院"
+     ],
+     "pinyin": [
+      "yīyuàn"
+     ],
+     "glosses": [
+      "hospital"
+     ],
+     "es": "En un hospital"
+    },
+    {
+     "pieces": [
+      "饭馆"
+     ],
+     "pinyin": [
+      "fànguǎn"
+     ],
+     "glosses": [
+      "restaurante"
+     ],
+     "es": "En un restaurante"
+    }
+   ],
+   "answer": 0,
+   "why": "Nadie dice «tienda»: se deduce de probarse un pantalón (试) y buscar otro más corto."
+  },
+  {
+   "id": "m-texto-oido",
+   "part": "escucha",
+   "type": "texto-oido",
+   "lines": [
+    {
+     "voice": "mujer",
+     "pieces": [
+      "我",
+      "以前",
+      "每天",
+      "开车",
+      "上班",
+      "，",
+      "路上",
+      "车",
+      "太",
+      "多",
+      "，",
+      "常常",
+      "迟到",
+      "。"
+     ],
+     "pinyin": [
+      "wǒ",
+      "yǐqián",
+      "měitiān",
+      "kāi chē",
+      "shàng bān",
+      "",
+      "lùshang",
+      "chē",
+      "tài",
+      "duō",
+      "",
+      "chángcháng",
+      "chídào",
+      ""
+     ],
+     "glosses": [
+      "yo",
+      "antes",
+      "cada día",
+      "manejar",
+      "ir a trabajar",
+      "",
+      "en el camino",
+      "autos",
+      "demasiado",
+      "muchos",
+      "",
+      "a menudo",
+      "llegar tarde",
+      ""
+     ],
+     "es": "Antes iba al trabajo en auto. Había demasiado tráfico y llegaba tarde a menudo."
+    },
+    {
+     "voice": "mujer",
+     "pieces": [
+      "现在",
+      "我",
+      "骑",
+      "自行车",
+      "去",
+      "公司",
+      "，",
+      "不但",
+      "更",
+      "快",
+      "，",
+      "身体",
+      "也",
+      "比",
+      "以前",
+      "好",
+      "多",
+      "了",
+      "。"
+     ],
+     "pinyin": [
+      "xiànzài",
+      "wǒ",
+      "qí",
+      "zìxíngchē",
+      "qù",
+      "gōngsī",
+      "",
+      "búdàn",
+      "gèng",
+      "kuài",
+      "",
+      "shēntǐ",
+      "yě",
+      "bǐ",
+      "yǐqián",
+      "hǎo",
+      "duō",
+      "le",
+      ""
+     ],
+     "glosses": [
+      "ahora",
+      "yo",
+      "montar",
+      "bicicleta",
+      "ir",
+      "empresa",
+      "",
+      "no solo",
+      "más",
+      "rápido",
+      "",
+      "salud",
+      "también",
+      "que (comparar)",
+      "antes",
+      "bien",
+      "mucho",
+      "(cambio)",
+      ""
+     ],
+     "es": "Ahora voy en bicicleta: no solo es más rápido, también estoy mucho mejor de salud."
+    }
+   ],
+   "question": {
+    "pieces": [
+     "关于",
+     "她",
+     "，",
+     "可以",
+     "知道",
+     "什么",
+     "？"
+    ],
+    "pinyin": [
+     "guānyú",
+     "tā",
+     "",
+     "kěyǐ",
+     "zhīdào",
+     "shénme",
+     ""
+    ],
+    "glosses": [
+     "sobre",
+     "ella",
+     "",
+     "se puede",
+     "saber",
+     "qué",
+     ""
+    ],
+    "es": "¿Qué se puede saber de ella?"
+   },
+   "options": [
+    {
+     "pieces": [
+      "现在",
+      "常常",
+      "迟到"
+     ],
+     "pinyin": [
+      "xiànzài",
+      "chángcháng",
+      "chídào"
+     ],
+     "glosses": [
+      "ahora",
+      "a menudo",
+      "llegar tarde"
+     ],
+     "es": "Ahora llega tarde a menudo"
+    },
+    {
+     "pieces": [
+      "不",
+      "开车",
+      "上班",
+      "了"
+     ],
+     "pinyin": [
+      "bù",
+      "kāi chē",
+      "shàng bān",
+      "le"
+     ],
+     "glosses": [
+      "no",
+      "manejar",
+      "ir a trabajar",
+      "(ya no)"
+     ],
+     "es": "Ya no va al trabajo en auto"
+    },
+    {
+     "pieces": [
+      "买",
+      "了",
+      "新",
+      "车"
+     ],
+     "pinyin": [
+      "mǎi",
+      "le",
+      "xīn",
+      "chē"
+     ],
+     "glosses": [
+      "comprar",
+      "(ya pasó)",
+      "nuevo",
+      "auto"
+     ],
+     "es": "Compró un auto nuevo"
+    }
+   ],
+   "answer": 1,
+   "why": "Llegar tarde era antes (以前). 现在 marca el cambio: ahora va en bicicleta."
+  },
+  {
+   "id": "m-replicas",
+   "part": "lectura",
+   "type": "replicas",
+   "options": [
+    {
+     "pieces": [
+      "没关系",
+      "，",
+      "我",
+      "也",
+      "刚",
+      "到",
+      "。"
+     ],
+     "pinyin": [
+      "méi guānxi",
+      "",
+      "wǒ",
+      "yě",
+      "gāng",
+      "dào",
+      ""
+     ],
+     "glosses": [
+      "no importa",
+      "",
+      "yo",
+      "también",
+      "recién",
+      "llegar",
+      ""
+     ],
+     "es": "No importa, yo también acabo de llegar."
+    },
+    {
+     "pieces": [
+      "当然",
+      "可以",
+      "，",
+      "你",
+      "什么",
+      "时候",
+      "要",
+      "用",
+      "？"
+     ],
+     "pinyin": [
+      "dāngrán",
+      "kěyǐ",
+      "",
+      "nǐ",
+      "shénme",
+      "shíhou",
+      "yào",
+      "yòng",
+      ""
+     ],
+     "glosses": [
+      "claro",
+      "se puede",
+      "",
+      "tú",
+      "qué",
+      "momento",
+      "necesitar",
+      "usar",
+      ""
+     ],
+     "es": "Claro que sí, ¿cuándo la necesitas?"
+    },
+    {
+     "pieces": [
+      "差不多",
+      "三",
+      "年",
+      "了",
+      "。"
+     ],
+     "pinyin": [
+      "chàbuduō",
+      "sān",
+      "nián",
+      "le",
+      ""
+     ],
+     "glosses": [
+      "casi, más o menos",
+      "tres",
+      "años",
+      "(hasta ahora)",
+      ""
+     ],
+     "es": "Casi tres años."
+    },
+    {
+     "pieces": [
+      "我",
+      "觉得",
+      "左边",
+      "的",
+      "更",
+      "好看",
+      "。"
+     ],
+     "pinyin": [
+      "wǒ",
+      "juéde",
+      "zuǒbian",
+      "de",
+      "gèng",
+      "hǎokàn",
+      ""
+     ],
+     "glosses": [
+      "yo",
+      "creer",
+      "izquierda",
+      "(el que es)",
+      "más",
+      "bonito",
+      ""
+     ],
+     "es": "Creo que el de la izquierda es más bonito."
+    }
+   ],
+   "questions": [
+    {
+     "question": {
+      "pieces": [
+       "你",
+       "的",
+       "中文",
+       "说",
+       "得",
+       "真",
+       "好",
+       "，",
+       "学",
+       "了",
+       "多",
+       "久",
+       "了",
+       "？"
+      ],
+      "pinyin": [
+       "nǐ",
+       "de",
+       "Zhōngwén",
+       "shuō",
+       "de",
+       "zhēn",
+       "hǎo",
+       "",
+       "xué",
+       "le",
+       "duō",
+       "jiǔ",
+       "le",
+       ""
+      ],
+      "glosses": [
+       "tú",
+       "de",
+       "chino",
+       "hablar",
+       "(cómo lo hace)",
+       "de verdad",
+       "bien",
+       "",
+       "estudiar",
+       "(hasta ahora)",
+       "cuánto",
+       "tiempo",
+       "(hasta ahora)",
+       ""
+      ],
+      "es": "Hablas muy bien chino. ¿Cuánto tiempo llevas estudiando?"
+     },
+     "options": null,
+     "answer": 2,
+     "why": "多久 pregunta cuánto tiempo: se contesta con una duración."
+    },
+    {
+     "question": {
+      "pieces": [
+       "你",
+       "的",
+       "相机",
+       "可以",
+       "借",
+       "我",
+       "用",
+       "一下",
+       "吗",
+       "？"
+      ],
+      "pinyin": [
+       "nǐ",
+       "de",
+       "xiàngjī",
+       "kěyǐ",
+       "jiè",
+       "wǒ",
+       "yòng",
+       "yíxià",
+       "ma",
+       ""
+      ],
+      "glosses": [
+       "tú",
+       "de",
+       "cámara",
+       "se puede",
+       "prestar",
+       "yo",
+       "usar",
+       "un poco",
+       "(pregunta)",
+       ""
+      ],
+      "es": "¿Me prestas tu cámara un rato?"
+     },
+     "options": null,
+     "answer": 1,
+     "why": "A un pedido con 可以…吗 se responde 可以. Y 用 retoma la cámara."
+    },
+    {
+     "question": {
+      "pieces": [
+       "对不起",
+       "，",
+       "让",
+       "你",
+       "等",
+       "了",
+       "这么",
+       "长",
+       "时间",
+       "。"
+      ],
+      "pinyin": [
+       "duìbuqǐ",
+       "",
+       "ràng",
+       "nǐ",
+       "děng",
+       "le",
+       "zhème",
+       "cháng",
+       "shíjiān",
+       ""
+      ],
+      "glosses": [
+       "perdón",
+       "",
+       "hacer (que alguien…)",
+       "tú",
+       "esperar",
+       "(ya pasó)",
+       "tanto",
+       "largo",
+       "tiempo",
+       ""
+      ],
+      "es": "Perdón por hacerte esperar tanto."
+     },
+     "options": null,
+     "answer": 0,
+     "why": "没关系 responde a una disculpa, y «yo también acabo de llegar» quita importancia a la espera."
+    }
+   ]
+  },
+  {
+   "id": "m-banco",
+   "part": "lectura",
+   "type": "banco",
+   "options": [
+    {
+     "pieces": [
+      "终于"
+     ],
+     "pinyin": [
+      "zhōngyú"
+     ],
+     "glosses": [
+      "por fin"
+     ],
+     "es": "por fin"
+    },
+    {
+     "pieces": [
+      "附近"
+     ],
+     "pinyin": [
+      "fùjìn"
+     ],
+     "glosses": [
+      "cerca"
+     ],
+     "es": "cerca"
+    },
+    {
+     "pieces": [
+      "习惯"
+     ],
+     "pinyin": [
+      "xíguàn"
+     ],
+     "glosses": [
+      "acostumbrarse"
+     ],
+     "es": "acostumbrarse"
+    },
+    {
+     "pieces": [
+      "当然"
+     ],
+     "pinyin": [
+      "dāngrán"
+     ],
+     "glosses": [
+      "claro"
+     ],
+     "es": "claro"
+    }
+   ],
+   "questions": [
+    {
+     "before": [
+      {
+       "pieces": [
+        "我",
+        "刚",
+        "来",
+        "中国",
+        "的",
+        "时候",
+        "，",
+        "不"
+       ],
+       "pinyin": [
+        "wǒ",
+        "gāng",
+        "lái",
+        "Zhōngguó",
+        "de",
+        "shíhou",
+        "",
+        "bù"
+       ],
+       "glosses": [
+        "yo",
+        "recién",
+        "venir",
+        "China",
+        "de",
+        "momento",
+        "",
+        "no"
+       ]
+      }
+     ],
+     "after": {
+      "pieces": [
+       "吃",
+       "这么",
+       "甜",
+       "的",
+       "菜",
+       "。"
+      ],
+      "pinyin": [
+       "chī",
+       "zhème",
+       "tián",
+       "de",
+       "cài",
+       ""
+      ],
+      "glosses": [
+       "comer",
+       "tan",
+       "dulce",
+       "(lo que es)",
+       "comida",
+       ""
+      ]
+     },
+     "es": "Recién llegado a China, no estaba acostumbrado a comer algo tan dulce.",
+     "answer": 2,
+     "why": "不 pide un verbo detrás: 不习惯 + verbo es «no estar acostumbrado a»."
+    },
+    {
+     "before": [
+      {
+       "pieces": [
+        "找",
+        "了",
+        "一",
+        "个",
+        "小时",
+        "，",
+        "我"
+       ],
+       "pinyin": [
+        "zhǎo",
+        "le",
+        "yí",
+        "gè",
+        "xiǎoshí",
+        "",
+        "wǒ"
+       ],
+       "glosses": [
+        "buscar",
+        "(ya pasó)",
+        "uno",
+        "(medidor)",
+        "hora",
+        "",
+        "yo"
+       ]
+      }
+     ],
+     "after": {
+      "pieces": [
+       "找到",
+       "手机",
+       "了",
+       "。"
+      ],
+      "pinyin": [
+       "zhǎodào",
+       "shǒujī",
+       "le",
+       ""
+      ],
+      "glosses": [
+       "encontrar",
+       "celular",
+       "(ya pasó)",
+       ""
+      ]
+     },
+     "es": "Después de buscar una hora, por fin encontré el celular.",
+     "answer": 0,
+     "why": "Una hora buscando y al final sale: 终于, «por fin», va delante del verbo."
+    },
+    {
+     "before": [
+      {
+       "pieces": [
+        "请问",
+        "，",
+        "这"
+       ],
+       "pinyin": [
+        "qǐngwèn",
+        "",
+        "zhè"
+       ],
+       "glosses": [
+        "disculpe",
+        "",
+        "este"
+       ]
+      }
+     ],
+     "after": {
+      "pieces": [
+       "有",
+       "超市",
+       "吗",
+       "？"
+      ],
+      "pinyin": [
+       "yǒu",
+       "chāoshì",
+       "ma",
+       ""
+      ],
+      "glosses": [
+       "hay",
+       "supermercado",
+       "(pregunta)",
+       ""
+      ]
+     },
+     "reply": {
+      "pieces": [
+       "有",
+       "，",
+       "就",
+       "在",
+       "前面",
+       "。"
+      ],
+      "pinyin": [
+       "yǒu",
+       "",
+       "jiù",
+       "zài",
+       "qiánmiàn",
+       ""
+      ],
+      "glosses": [
+       "hay",
+       "",
+       "justo",
+       "en",
+       "adelante",
+       ""
+      ],
+      "es": "Sí, justo adelante."
+     },
+     "es": "Disculpe, ¿hay un supermercado por aquí cerca?",
+     "answer": 1,
+     "why": "Falta un lugar: 这附近, «por aquí cerca». La respuesta también da un lugar."
+    }
+   ]
+  },
+  {
+   "id": "m-aviso",
+   "part": "lectura",
+   "type": "texto",
+   "lines": [
+    {
+     "pieces": [
+      "明天",
+      "的",
+      "会",
+      "不",
+      "在",
+      "上午",
+      "开",
+      "了",
+      "，",
+      "下午",
+      "三",
+      "点",
+      "开始",
+      "，",
+      "还",
+      "在",
+      "二",
+      "楼",
+      "的",
+      "办公室",
+      "。"
+     ],
+     "pinyin": [
+      "míngtiān",
+      "de",
+      "huì",
+      "bú",
+      "zài",
+      "shàngwǔ",
+      "kāi",
+      "le",
+      "",
+      "xiàwǔ",
+      "sān",
+      "diǎn",
+      "kāishǐ",
+      "",
+      "hái",
+      "zài",
+      "èr",
+      "lóu",
+      "de",
+      "bàngōngshì",
+      ""
+     ],
+     "glosses": [
+      "mañana",
+      "de",
+      "reunión",
+      "no",
+      "en",
+      "mañana (parte del día)",
+      "celebrar",
+      "(ya no)",
+      "",
+      "tarde",
+      "tres",
+      "hora",
+      "empezar",
+      "",
+      "todavía",
+      "en",
+      "dos",
+      "piso",
+      "de",
+      "oficina",
+      ""
+     ],
+     "es": "La reunión de mañana ya no es por la mañana: empieza a las tres de la tarde, en la misma oficina del segundo piso."
+    },
+    {
+     "pieces": [
+      "不",
+      "能",
+      "来",
+      "的",
+      "人",
+      "，",
+      "请",
+      "今天",
+      "告诉",
+      "我",
+      "。"
+     ],
+     "pinyin": [
+      "bù",
+      "néng",
+      "lái",
+      "de",
+      "rén",
+      "",
+      "qǐng",
+      "jīntiān",
+      "gàosu",
+      "wǒ",
+      ""
+     ],
+     "glosses": [
+      "no",
+      "poder",
+      "venir",
+      "(los que)",
+      "personas",
+      "",
+      "por favor",
+      "hoy",
+      "avisar",
+      "yo",
+      ""
+     ],
+     "es": "Quien no pueda venir, por favor avíseme hoy."
+    }
+   ],
+   "questions": [
+    {
+     "question": {
+      "pieces": [
+       "明天",
+       "的",
+       "会",
+       "："
+      ],
+      "pinyin": [
+       "míngtiān",
+       "de",
+       "huì",
+       ""
+      ],
+      "glosses": [
+       "mañana",
+       "de",
+       "reunión",
+       ""
+      ],
+      "es": "La reunión de mañana:"
+     },
+     "options": [
+      {
+       "pieces": [
+        "换",
+        "了",
+        "地方"
+       ],
+       "pinyin": [
+        "huàn",
+        "le",
+        "dìfang"
+       ],
+       "glosses": [
+        "cambiar",
+        "(ya pasó)",
+        "lugar"
+       ],
+       "es": "Cambió de lugar"
+      },
+      {
+       "pieces": [
+        "不",
+        "开",
+        "了"
+       ],
+       "pinyin": [
+        "bù",
+        "kāi",
+        "le"
+       ],
+       "glosses": [
+        "no",
+        "celebrar",
+        "(ya no)"
+       ],
+       "es": "Ya no se hace"
+      },
+      {
+       "pieces": [
+        "时间",
+        "变",
+        "了"
+       ],
+       "pinyin": [
+        "shíjiān",
+        "biàn",
+        "le"
+       ],
+       "glosses": [
+        "hora",
+        "cambiar",
+        "(ya pasó)"
+       ],
+       "es": "Cambió de hora"
+      }
+     ],
+     "answer": 2,
+     "why": "还在二楼的办公室: el lugar es el mismo (还). Lo que cambia es la hora."
+    }
+   ]
+  },
+  {
+   "id": "m-texto-largo",
+   "part": "lectura",
+   "type": "texto",
+   "lines": [
+    {
+     "pieces": [
+      "很多",
+      "人",
+      "觉得",
+      "，",
+      "学",
+      "外语",
+      "最",
+      "重要",
+      "的",
+      "是",
+      "记",
+      "新",
+      "词",
+      "。"
+     ],
+     "pinyin": [
+      "hěnduō",
+      "rén",
+      "juéde",
+      "",
+      "xué",
+      "wàiyǔ",
+      "zuì",
+      "zhòngyào",
+      "de",
+      "shì",
+      "jì",
+      "xīn",
+      "cí",
+      ""
+     ],
+     "glosses": [
+      "muchos",
+      "personas",
+      "creer",
+      "",
+      "aprender",
+      "idioma extranjero",
+      "más",
+      "importante",
+      "(lo que es)",
+      "ser",
+      "memorizar",
+      "nuevo",
+      "palabra",
+      ""
+     ],
+     "es": "Mucha gente cree que lo más importante para aprender un idioma es memorizar palabras."
+    },
+    {
+     "pieces": [
+      "我",
+      "开始",
+      "学",
+      "的",
+      "时候",
+      "也",
+      "每天",
+      "记",
+      "很多",
+      "词",
+      "，",
+      "可是",
+      "跟",
+      "中国",
+      "人",
+      "见面",
+      "的",
+      "时候",
+      "，",
+      "还是",
+      "不",
+      "知道",
+      "怎么",
+      "说",
+      "。"
+     ],
+     "pinyin": [
+      "wǒ",
+      "kāishǐ",
+      "xué",
+      "de",
+      "shíhou",
+      "yě",
+      "měitiān",
+      "jì",
+      "hěnduō",
+      "cí",
+      "",
+      "kěshì",
+      "gēn",
+      "Zhōngguó",
+      "rén",
+      "jiàn miàn",
+      "de",
+      "shíhou",
+      "",
+      "háishi",
+      "bù",
+      "zhīdào",
+      "zěnme",
+      "shuō",
+      ""
+     ],
+     "glosses": [
+      "yo",
+      "empezar",
+      "aprender",
+      "de",
+      "momento",
+      "también",
+      "cada día",
+      "memorizar",
+      "muchos",
+      "palabra",
+      "",
+      "pero",
+      "con",
+      "China",
+      "personas",
+      "encontrarse",
+      "de",
+      "momento",
+      "",
+      "aun así",
+      "no",
+      "saber",
+      "cómo",
+      "decir",
+      ""
+     ],
+     "es": "Cuando empecé, yo también memorizaba muchas cada día, pero al verme con chinos no sabía cómo decir las cosas."
+    },
+    {
+     "pieces": [
+      "后来",
+      "，",
+      "我",
+      "每",
+      "个",
+      "周末",
+      "都",
+      "跟",
+      "一",
+      "个",
+      "朋友",
+      "聊天儿",
+      "。"
+     ],
+     "pinyin": [
+      "hòulái",
+      "",
+      "wǒ",
+      "měi",
+      "gè",
+      "zhōumò",
+      "dōu",
+      "gēn",
+      "yí",
+      "gè",
+      "péngyou",
+      "liáo tiānr",
+      ""
+     ],
+     "glosses": [
+      "después",
+      "",
+      "yo",
+      "cada",
+      "(medidor)",
+      "fin de semana",
+      "siempre",
+      "con",
+      "uno",
+      "(medidor)",
+      "amigo",
+      "conversar",
+      ""
+     ],
+     "es": "Después empecé a conversar con un amigo todos los fines de semana."
+    },
+    {
+     "pieces": [
+      "虽然",
+      "常常",
+      "说",
+      "错",
+      "，",
+      "但是",
+      "说",
+      "得",
+      "比",
+      "以前",
+      "好",
+      "多",
+      "了",
+      "。"
+     ],
+     "pinyin": [
+      "suīrán",
+      "chángcháng",
+      "shuō",
+      "cuò",
+      "",
+      "dànshì",
+      "shuō",
+      "de",
+      "bǐ",
+      "yǐqián",
+      "hǎo",
+      "duō",
+      "le",
+      ""
+     ],
+     "glosses": [
+      "aunque",
+      "a menudo",
+      "hablar",
+      "mal, equivocado",
+      "",
+      "pero",
+      "hablar",
+      "(cómo lo hace)",
+      "que (comparar)",
+      "antes",
+      "bien",
+      "mucho",
+      "(cambio)",
+      ""
+     ],
+     "es": "Aunque me equivoco a menudo, hablo mucho mejor que antes."
+    }
+   ],
+   "questions": [
+    {
+     "question": {
+      "pieces": [
+       "刚",
+       "开始",
+       "学",
+       "的",
+       "时候",
+       "，",
+       "他",
+       "："
+      ],
+      "pinyin": [
+       "gāng",
+       "kāishǐ",
+       "xué",
+       "de",
+       "shíhou",
+       "",
+       "tā",
+       ""
+      ],
+      "glosses": [
+       "recién",
+       "empezar",
+       "aprender",
+       "de",
+       "momento",
+       "",
+       "él",
+       ""
+      ],
+      "es": "Cuando recién empezó, él:"
+     },
+     "options": [
+      {
+       "pieces": [
+        "不",
+        "喜欢",
+        "记",
+        "词"
+       ],
+       "pinyin": [
+        "bù",
+        "xǐhuan",
+        "jì",
+        "cí"
+       ],
+       "glosses": [
+        "no",
+        "gustar",
+        "memorizar",
+        "palabra"
+       ],
+       "es": "No le gustaba memorizar palabras"
+      },
+      {
+       "pieces": [
+        "不",
+        "会",
+        "跟",
+        "中国",
+        "人",
+        "聊天儿"
+       ],
+       "pinyin": [
+        "bú",
+        "huì",
+        "gēn",
+        "Zhōngguó",
+        "rén",
+        "liáo tiānr"
+       ],
+       "glosses": [
+        "no",
+        "saber",
+        "con",
+        "China",
+        "personas",
+        "conversar"
+       ],
+       "es": "No sabía conversar con chinos"
+      },
+      {
+       "pieces": [
+        "周末",
+        "常常",
+        "见",
+        "朋友"
+       ],
+       "pinyin": [
+        "zhōumò",
+        "chángcháng",
+        "jiàn",
+        "péngyou"
+       ],
+       "glosses": [
+        "fin de semana",
+        "a menudo",
+        "ver",
+        "amigos"
+       ],
+       "es": "Veía a menudo a amigos los fines de semana"
+      }
+     ],
+     "answer": 1,
+     "why": "不知道怎么说: al encontrarse con chinos no le salía. Lo del amigo vino después (后来)."
+    },
+    {
+     "question": {
+      "pieces": [
+       "他",
+       "觉得",
+       "学",
+       "外语",
+       "要",
+       "："
+      ],
+      "pinyin": [
+       "tā",
+       "juéde",
+       "xué",
+       "wàiyǔ",
+       "yào",
+       ""
+      ],
+      "glosses": [
+       "él",
+       "creer",
+       "aprender",
+       "idioma extranjero",
+       "hay que",
+       ""
+      ],
+      "es": "Él cree que para aprender un idioma hay que:"
+     },
+     "options": [
+      {
+       "pieces": [
+        "多",
+        "写"
+       ],
+       "pinyin": [
+        "duō",
+        "xiě"
+       ],
+       "glosses": [
+        "más",
+        "escribir"
+       ],
+       "es": "Escribir más"
+      },
+      {
+       "pieces": [
+        "多",
+        "听"
+       ],
+       "pinyin": [
+        "duō",
+        "tīng"
+       ],
+       "glosses": [
+        "más",
+        "escuchar"
+       ],
+       "es": "Escuchar más"
+      },
+      {
+       "pieces": [
+        "多",
+        "说"
+       ],
+       "pinyin": [
+        "duō",
+        "shuō"
+       ],
+       "glosses": [
+        "más",
+        "hablar"
+       ],
+       "es": "Hablar más"
+      }
+     ],
+     "answer": 2,
+     "why": "No lo dice con esas palabras: mejoró cuando empezó a conversar, aunque se equivocara."
+    }
+   ]
+  },
+  {
+   "id": "m-caracter",
+   "part": "escritura",
+   "type": "caracter",
+   "before": [
+    {
+     "pieces": [
+      "你",
+      "的",
+      "词典",
+      "可以"
+     ],
+     "pinyin": [
+      "nǐ",
+      "de",
+      "cídiǎn",
+      "kěyǐ"
+     ],
+     "glosses": [
+      "tú",
+      "de",
+      "diccionario",
+      "se puede"
+     ]
+    }
+   ],
+   "hint": "jiè",
+   "answerText": "借",
+   "after": {
+    "pieces": [
+     "我",
+     "看",
+     "一下",
+     "吗",
+     "？"
+    ],
+    "pinyin": [
+     "wǒ",
+     "kàn",
+     "yíxià",
+     "ma",
+     ""
+    ],
+    "glosses": [
+     "yo",
+     "mirar",
+     "un poco",
+     "(pregunta)",
+     ""
+    ]
+   },
+   "es": "¿Me prestas tu diccionario para mirarlo?",
+   "why": "借, «prestar». 介 (de 介绍) suena igual, pero significa otra cosa."
+  },
+  {
+   "id": "m-frase",
+   "part": "escritura",
+   "type": "frase",
+   "scene": "Una mujer corre en un parque, por la mañana.",
+   "word": {
+    "pieces": [
+     "跑步"
+    ],
+    "pinyin": [
+     "pǎo bù"
+    ],
+    "glosses": [
+     "correr"
+    ],
+    "es": "correr"
+   },
+   "model": {
+    "pieces": [
+     "她",
+     "每天",
+     "早上",
+     "都",
+     "去",
+     "公园",
+     "跑步",
+     "。"
+    ],
+    "pinyin": [
+     "tā",
+     "měitiān",
+     "zǎoshang",
+     "dōu",
+     "qù",
+     "gōngyuán",
+     "pǎo bù",
+     ""
+    ],
+    "glosses": [
+     "ella",
+     "cada día",
+     "mañana",
+     "siempre",
+     "ir",
+     "parque",
+     "correr",
+     ""
+    ],
+    "es": "Todas las mañanas va a correr al parque."
+   }
+  }
+ ]
+}
