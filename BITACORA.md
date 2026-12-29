@@ -4956,3 +4956,10 @@ Unas 93 frases con 儿 o cifras quedan fuera de esta cuenta; ya se habían leíd
 **Pruebas.** `tsc`, 609 unitarias, `validate:content`, `validate:spanish`. Respaldo `backups/supabase-dev-2026-12-29T1918.json` y carga
 en `hanzi-dev`. Producción: solo simulación, 8 cambios que cuadran. Sin `next build` ni visuales: solo cambian datos. Sin capturas:
 microcambios. Lo leyó un agente, no una persona que sepa bien chino.
+
+## 2026-12-29 — Integración de `frases-parecidas` y `pinyin-lecturas` a `master`
+
+- Merges `c82f4a24` y `4a26c2e2`, en la revisión que ordenó Ever. Chocó solo `BITACORA.md`, por añadir al final: se conservaron los dos lados. Sin migración, variables ni dependencias.
+- **Probadas juntas:** GitHub en verde, `next build`, `tsc`, `eslint`, 610 unitarias, `validate:content`, visuales (29, 7 saltadas) y Xiaomo, 80 de 82: las dos conocidas de la analítica de Vercel en el build local. `frases-cuaderno.mjs`, 252 respuestas en Chromium y 72 en WebKit, sin avisos; `frases-con-sesion` y `clase-de-hoy` contra `hanzi-dev`.
+- Los 8 pinyin no están en la base de producción: simulados, cuadran los 8, esperan GO de Ever.
+- **Sin probar:** celular real.
