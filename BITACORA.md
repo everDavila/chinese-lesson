@@ -5189,3 +5189,9 @@ Sin `next build`, visuales ni Xiaomo: no cambia código de la app. Capturas: `bi
 390 y 1280). Contra `hanzi-dev`, `memoria-respuestas`.
 **Sin probar:** celular real con teclado chino, la IA de verdad (gasta; se probó simulada) y producción con sesión.
 Capturas: `bitacora-capturas/2026-12-29/22-gramatica-antes-*.png` (4) y `23-gramatica-despues-*.png` (6).
+
+## 2026-12-29 — Integración de gramatica-cuaderno
+
+- Unida a `master`: «Gramática» en papel de redacción (D46). Sin migración, variables ni dependencias.
+- **Pruebas:** `tsc`, `eslint`, 621 unitarias, `validate:content`, `validate:spanish`, `next build`, 29 visuales y 81 de Xiaomo, con sus dos fallos ya conocidos. `gramatica-cuaderno.mjs`: 840 respuestas en Chromium (siete anchos) y 120 en WebKit a 390 px, sin avisos. Contra `hanzi-dev`: `memoria-respuestas.mjs` y `clase-de-hoy.mjs`.
+- **Sin probar:** la IA real, un celular real y producción con sesión.
