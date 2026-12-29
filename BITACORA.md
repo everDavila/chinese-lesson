@@ -4766,3 +4766,10 @@ No cambia el chino ni se generó audio. `corregir-hsk2-3.mjs` acepta ahora la se
 pasan, 26 saltadas y cuatro de `demo.spec.ts` agotaron el tiempo con dos tandas a la vez; solas pasan, 8 de 8.
 Producción: solo simulación, 50 cambios que cuadran. Sin capturas: son microcambios de texto y no se miraron en pantalla.
 Sin probar: que alguien que sepa bien chino lo revise.
+
+## 2026-12-29 — Integración de `pinyin-temario` a `master`
+
+- Merge `7f327aa`, en la revisión que ordenó Ever. Sin choques, migración, variables ni dependencias.
+- **Probado:** GitHub en verde, `next build`, `tsc`, `eslint`, 602 unitarias, `validate:content`, visuales y Xiaomo, 80 de 82: las dos conocidas de la analítica de Vercel en el build local.
+- **Cotejado con el PDF oficial** (enlace en `contenido/hsk3-level1.json`): 学生 xuéshēng, 起来 qǐlái, 那里 nàlǐ, 聪明 cōngmíng y 太阳 tàiyáng van con el tono completo. El archivo publicado hoy tiene otra huella SHA-256 que la guardada el 2026-10-11: se actualizó y no se comparó entero.
+- Los 50 pinyin no están en la base de producción: simulados sin descuadres, esperan GO de Ever.
