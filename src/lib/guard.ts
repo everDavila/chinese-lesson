@@ -3,13 +3,15 @@ import "server-only";
 import { getLocale } from "next-intl/server";
 import { redirect } from "@/i18n/navigation";
 import { getProfile, type Profile } from "./content";
+import type { LoginReturn } from "./login-return";
 
 // Protección de las vistas de docente y admin. RLS ya impide leer o escribir
 // lo ajeno; esto evita mostrar pantallas vacías a quien no corresponde.
 
-export async function requireProfile(): Promise<Profile> {
+/** `volver`: la página a la que regresar después de entrar (sin ella, Inicio). */
+export async function requireProfile(volver?: LoginReturn): Promise<Profile> {
   const profile = await getProfile();
-  if (!profile) return redirect({ href: "/login", locale: await getLocale() });
+  if (!profile) return redirect({ href: volver ? { pathname: "/login", query: { volver } } : "/login", locale: await getLocale() });
   return profile;
 }
 

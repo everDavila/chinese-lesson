@@ -25,7 +25,7 @@ export default function Page({ params }: PageProps<"/[locale]/estudiante/clase">
 async function Today({ params }: { params: PageProps<"/[locale]/estudiante/clase">["params"] }) {
   const { locale } = await params;
   setRequestLocale(locale);
-  const profile = await requireProfile();
+  const profile = await requireProfile("/estudiante/clase");
   const [settings, stored] = await Promise.all([getClassSettings(), getTodayClass()]);
   const open = stored && !stored.finished ? stored : null;
   if (open && hasDrafts(open.plan)) redirect({ href: "/lab/clase", locale: await getLocale() });
