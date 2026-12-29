@@ -391,7 +391,10 @@
       "Bien",
       "Fácil"
     ],
-    "saved": "Voto registrado. Puedes cambiarlo mientras siga abierta.",
+    "saved": "Voto registrado",
+    "savedHint": "Puedes cambiarlo mientras siga abierta.",
+    "selectOne": "Elige una opción.",
+    "saving": "Guardando…",
     "error": "No se pudo enviar. Revisa la conexión e inténtalo otra vez.",
     "anonymous": "Votas sin cuenta: nadie ve quién votó qué.",
     "writeTitle": "Escribe esta palabra",

@@ -5006,3 +5006,25 @@ como fichas separadas (zhè, gè). «Descompón» y «Conversa» no guardan el p
 
 **Pruebas.** `tsc`, 610 unitarias, `gramatica-validar`, `simulacro-validar`, `validate:content`, `validate:spanish`, `next build` y
 `gramatica-niveles.mjs` en claro y oscuro. No corrieron las visuales ni Xiaomo. Nada que cargar en la base. Sin capturas: microcambios.
+---
+
+## 2026-12-29 — Votación del alumno: la palabra manda (D44)
+
+**Origen.** La rama `ux-voto-alumno` (Codex, 2026-10-12) rediseñaba la votación, pero master iba más de 200 commits adelante. Ever la vio en pantalla, aprobó un prototipo y pidió dejar el pinyin. Se porta al componente de hoy en la rama nueva `voto-alumno`.
+
+**Qué cambió** (`src/components/vote/student-vote.tsx`):
+- La palabra crece según cuántos caracteres tenga, con un tope por ancho (`cqi`) para que no se parta en dos líneas.
+- El aviso de anónimo va bajo la pregunta, con candado.
+- La opción elegida lleva un check.
+- La línea de estado siempre ocupa su lugar: «Elige una opción.», «Guardando…» y «Voto registrado» con su aviso. Hay textos nuevos en es, en y zh.
+- La nota de HSK del pie ya no sale en `/live/<código>`, para que la votación entre en 360×640.
+
+**Pruebas.**
+- Script nuevo `tests/scripts/voto-alumno.mjs`: crea una clase temporal en `hanzi-dev`, vota como alumno sin cuenta, cambia el voto, prueba palabras de 1, 2 y 4 caracteres, comprueba que no se desplaza en 360×640 (claro y oscuro) y borra la clase. Resultado: «Todo bien».
+- El recorrido `recorridos.spec.ts` suma la comprobación de 360×640. No lo pude correr porque la sesión guardada de la profesora en desarrollo venció: renovarla pide escribir la contraseña (`npm run test:sesion:dev laoshi`).
+- Pasan `tsc`, eslint y `test:unit` (609).
+
+**Sin probar.** Celular real y Safari.
+
+Capturas: `bitacora-capturas/2026-12-29/voto-1-sin-votar-360.png`, `voto-2-guardado-360.png`, `voto-2-guardado-360-oscuro.png`, `voto-2-guardado-390.png`, `voto-2-guardado-390-oscuro.png`, `voto-3-un-caracter-360.png`, `voto-4-cuatro-caracteres-360.png`.
+

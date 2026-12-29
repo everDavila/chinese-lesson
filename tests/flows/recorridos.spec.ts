@@ -262,6 +262,12 @@ test.describe("votación de alumnos", () => {
     await phone.getByRole("radio", { name: es.Vote.ratings[2] }).click();
     await expect(phone.getByText(es.Vote.saved)).toBeVisible();
     await phone.screenshot({ path: `${SHOTS}/9-alumno-vota.png` });
+    // En un celular chico la votación entra entera, sin desplazar.
+    await phone.setViewportSize({ width: 360, height: 640 });
+    await phone.screenshot({ path: `${SHOTS}/9-alumno-vota-360.png` });
+    const overflow = await phone.evaluate(() => document.documentElement.scrollHeight - window.innerHeight);
+    expect(overflow, "la votación entra en 360×640 sin desplazar").toBeLessThanOrEqual(1);
+    await phone.setViewportSize({ width: 390, height: 844 });
     // Cambiar el voto no suma otro.
     await phone.getByRole("radio", { name: es.Vote.ratings[3] }).click();
     await expect(phone.getByRole("radio", { name: es.Vote.ratings[3] })).toHaveAttribute("aria-checked", "true");
