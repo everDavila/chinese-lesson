@@ -5152,3 +5152,9 @@ significado: «practicar; ejercicio» en vez de «práctica; ejercicio». La cla
 con un alumno temporal, borrado. Respaldo `backups/supabase-dev-2026-12-29T2104.json`, carga en `hanzi-dev`; producción, solo simulación.
 Sin `next build`, visuales ni Xiaomo: no cambia código de la app. Capturas: `bitacora-capturas/2026-12-29/clase-zhang-390-despues.png` y
 `clase-zhang-390-oscuro-despues.png`. Captura pendiente: el antes de 张, que ya no está en `hanzi-dev`.
+
+## 2026-12-29 — Integración de leer-clase y clase-de-palabra
+
+- Unidas a `master`: `leer-clase` (script de solo lectura) y `clase-de-palabra` (lote con la clase de 23 palabras y el significado de 练习). Ninguna cambia código de la app ni trae migración.
+- **Pruebas:** `tsc`, `eslint`, 616 unitarias, `validate:content`, `validate:spanish`, `next build`, 29 visuales y 80 de Xiaomo, con sus dos fallos ya conocidos.
+- **Pendiente:** el lote de `clase-de-palabra` (24 filas) no está cargado en la base de producción; espera el GO de Ever.
