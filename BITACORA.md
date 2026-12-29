@@ -4810,6 +4810,57 @@ Capturas: `bitacora-capturas/2026-12-29/14-frases-antes-*`, `15-frases-despues-*
 - **Recorridos sobre el build:** `frases-cuaderno.mjs`, 252 respuestas en Chromium y 72 en WebKit (360 y 390 px), sin avisos; `frases-con-sesion.mjs` contra `hanzi-dev`, bien; `parejas-cuaderno.mjs`, 518 momentos y ya sin los avisos de la analítica.
 - **Sin probar:** celular real y lector de pantalla.
 
+## 2026-12-29 — Sin internet ya no se pierde lo respondido en la clase (rama `clase-sin-senal`)
+
+**Por qué.** La cola del dispositivo (`src/lib/outbox.ts`) guardaba lo pendiente solo en algunos sitios. «Repasar», «Palabras nuevas»,
+escribir y el avance por palabra de los demás ejercicios se enviaban directo: si se cortaba internet, se perdían sin aviso y el
+alumno volvía a tener esas palabras vencidas. Medido con un corte y la app cerrada a mitad de «Repasar»: llegaban 3 de 10.
+
+**Qué cambió.** Todo eso pasa por la cola: se guarda en el celular y sale al volver internet o al abrir la app. «Ya la sé» también, con
+su id, para que un reintento no la suba dos peldaños. «Repasar» espera lo que va en camino antes de pedir sus palabras, y sin internet
+la cola ya no hace esperar. El cierre cuenta las repasadas con diez minutos de margen, porque la hora la pone ahora el celular.
+Ninguna pantalla cambia. Sin migración, variables ni dependencias.
+
+**Probado** contra `hanzi-dev` con `tests/scripts/clase-sin-senal.mjs` (nuevo): 12 de 12, sin duplicados, también cuando se pierde la
+respuesta del servidor. Además `ensayo-clase` (WebKit), `clase-en-inicio`, `ya-las-sabes`, `volver-a-oir`, `clase-de-hoy`,
+`volver-con-atraso`, `completar-`, `escuchar-` y `ordenar-con-sesion`, `memoria-respuestas`, escribir a mano; `tsc`, `eslint`,
+`next build` y 602 unitarias. `probar-ejercicios-frases-sesion` guarda 10 de 10, pero marca fallo por el 404 de la analítica de Vercel,
+que no existe en local.
+
+**El toque perdido** en «¿Por dónde empezamos?» no se reprodujo con el procesador seis veces más lento y señal mala.
+
+**Hueco aceptado:** si la app se cierra en los milisegundos que tarda el celular en apuntar un toque, ese toque se pierde. La prueba
+cerraba justo ahí y la integradora la vio fallar; ahora espera a ver las dos respuestas en la cola.
+
+**Sin probar:** celular real y producción con sesión. **Límite que ya existía:** la cola es del dispositivo, no de la cuenta; si alguien
+sale con respuestas sin enviar y entra otra persona en el mismo celular, se guardarían en la segunda cuenta.
+
+## 2026-12-29 — Integración de `clase-sin-senal` a `master`
+
+- Merge `3ca5d93`, en la revisión que ordenó Ever. Sin choques, migración, variables ni dependencias.
+- **Primer intento (`32f6abc`), sin subir:** `clase-sin-senal.mjs` fallaba 7 de 7 veces al reabrir (11 de 12). La prueba cerraba la página antes de que IndexedDB guardara la última respuesta. Corregida la prueba en `2da580d`, pasa 3 de 3; el código de la app no cambió.
+- **Probado:** GitHub en verde, `next build`, `tsc`, `eslint`, 604 unitarias, `validate:content`, visuales (29, 7 saltadas) y Xiaomo, 80 de 82: las dos conocidas de la analítica de Vercel en el build local. Contra `hanzi-dev`: `ensayo-clase` en WebKit, `clase-en-inicio`, `clase-de-hoy` y `frases-con-sesion`; con el mismo código, en el primer intento, `volver-con-atraso`, `ya-las-sabes`, `memoria-respuestas` y `mis-errores`.
+- **Sin probar:** celular real y producción con sesión.
+
+## 2026-12-29 — Descuidos de escritura en el pinyin (rama `pinyin-escritura`)
+
+Se leyeron a mano las 104 frases que la comparación con el temario no pudo leer, casi todas por la 儿 pegada o por cifras. Había dos
+mal: «zhèér» y «nàér», que son zhèr y nàr. Una búsqueda de escritura en las 3390 sumó seis minúsculas después de punto, dos
+apóstrofos curvos y 早上好 pegado en dos frases (una ya contada entre las minúsculas). Son 11 correcciones en
+`correcciones-pinyin-b.json`, aparte de las 50 anteriores. No cambia el chino ni el audio. La prueba nueva
+`tests/unit/pinyin-escritura.test.ts` impide que vuelvan a los archivos.
+Quedan tres frases con espacio antes de «？» (你愿意等吗, 谁渴了, 这是谁的手表呢): es texto en chino con audio, así que va aparte.
+
+**Pruebas.** `tsc`, `eslint` sin errores, 605 unitarias, `validate:content`, `validate:spanish`. Respaldo
+`backups/supabase-dev-2026-12-29T1729.json` y carga en `hanzi-dev`; al repetir la búsqueda no queda ninguno. Producción: solo
+simulación, 11 cambios que cuadran. Sin `next build` ni visuales: no cambia código de la app. Sin capturas: microcambios.
+
+## 2026-12-29 — Integración de `pinyin-escritura` a `master`
+
+- Merge `de36f32`, en la revisión que ordenó Ever. Chocó solo `BITACORA.md`, por añadir al final: se conservaron los dos lados. Sin migración, variables ni dependencias.
+- **Probado:** GitHub en verde, `next build`, `tsc`, `eslint`, 605 unitarias, `validate:content`, visuales (29, 7 saltadas) y Xiaomo, 80 de 82: las dos conocidas de la analítica de Vercel en el build local.
+- Los 11 pinyin no están en la base de producción: simulados, cuadran los 11, esperan GO de Ever.
+
 ## 2026-12-29 — «Teclear»: propuesta y prototipo (rama `teclear-cuaderno`)
 
 - **Prototipo, sin programar:** `design/practicar/teclear/prototipo.html` (Concentración). La frase con su hueco en casillas, el
