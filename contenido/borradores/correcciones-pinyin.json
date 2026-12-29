@@ -1,0 +1,304 @@
+{
+  "nota": "Pinyin de frases de ejemplo (2026-12-29) igualado al del temario oficial: tonos equivocados (漂亮 piàoliàng) y variantes con tono neutro que el temario no usa (学生 xuésheng). Vale para todas las filas con ese chino y ese pinyin. No cambia el chino ni el audio. scripts/corregir-hsk2-3.mjs --archivo correcciones-pinyin.json. «palabra»: es el pinyin de la palabra, no de una frase.",
+  "categorias": [],
+  "significados": [],
+  "traducciones": [],
+  "frases": [],
+  "pinyin": [
+    {
+      "id": "P1",
+      "zh": "谢谢您的关注。",
+      "antes": "Xièxiè nín de guānzhù.",
+      "despues": "Xièxie nín de guānzhù."
+    },
+    {
+      "id": "P2",
+      "zh": "他胖起来了。",
+      "antes": "Tā pàng qǐlai le.",
+      "despues": "Tā pàng qǐlái le."
+    },
+    {
+      "id": "P3",
+      "zh": "每个学生都很努力。",
+      "antes": "Měi gè xuésheng dōu hěn nǔlì.",
+      "despues": "Měi gè xuéshēng dōu hěn nǔlì."
+    },
+    {
+      "id": "P4",
+      "zh": "每个学生都很高兴。",
+      "antes": "Měi ge xuésheng dōu hěn gāoxìng.",
+      "despues": "Měi ge xuéshēng dōu hěn gāoxìng."
+    },
+    {
+      "id": "P5",
+      "zh": "他问了他妻子是不是跟他一起来。",
+      "antes": "Tā wèn le tā qīzi shìbùshì gēn tā yìqǐ lái.",
+      "despues": "Tā wèn le tā qīzi shì bu shì gēn tā yìqǐ lái."
+    },
+    {
+      "id": "P6",
+      "zh": "你不是学生吗？",
+      "antes": "Nǐ bú shì xuésheng ma?",
+      "despues": "Nǐ bú shì xuéshēng ma?"
+    },
+    {
+      "id": "P7",
+      "zh": "这门课讨论政治与社会的关系。",
+      "antes": "Zhè mén kè tǎolùn zhèngzhì yǔ shèhuì de guānxi.",
+      "despues": "Zhè mén kè tǎolùn zhèngzhì yǔ shèhuì de guānxì."
+    },
+    {
+      "id": "P8",
+      "zh": "你有着漂亮的腿。",
+      "antes": "Nǐ yǒuzhe piàoliàng de tuǐ.",
+      "despues": "Nǐ yǒuzhe piàoliang de tuǐ."
+    },
+    {
+      "id": "P9",
+      "zh": "我看见一个长头发的女生。",
+      "antes": "Wǒ kànjiàn yígè cháng tóufà de nǚshēng.",
+      "despues": "Wǒ kànjiàn yígè cháng tóufa de nǚshēng."
+    },
+    {
+      "id": "P10",
+      "zh": "我10分钟后回来。",
+      "antes": "Wǒ shí fēnzhōng hòu huílai.",
+      "despues": "Wǒ shí fēnzhōng hòu huílái."
+    },
+    {
+      "id": "P11",
+      "zh": "那边的两位女士是谁？",
+      "antes": "Nàbian de liǎng wèi nǚshì shì shéi?",
+      "despues": "Nàbiān de liǎng wèi nǚshì shì shéi?"
+    },
+    {
+      "id": "P12",
+      "zh": "他和班上其他男生一样聪明。",
+      "antes": "Tā hé bānshàng qítā nánshēng yíyàng cōngming.",
+      "despues": "Tā hé bānshàng qítā nánshēng yíyàng cōngmíng."
+    },
+    {
+      "id": "P13",
+      "zh": "还是那么忙吗？",
+      "antes": "Háishì nàme máng ma?",
+      "despues": "Háishi nàme máng ma?"
+    },
+    {
+      "id": "P14",
+      "zh": "他们看起来很健康。",
+      "antes": "Tāmen kànqǐlai hěn jiànkāng.",
+      "despues": "Tāmen kànqǐlái hěn jiànkāng."
+    },
+    {
+      "id": "P15",
+      "zh": "咱们去那里见他吧。",
+      "antes": "Zánmen qù nàli jiàn tā ba.",
+      "despues": "Zánmen qù nàlǐ jiàn tā ba."
+    },
+    {
+      "id": "P16",
+      "zh": "学校帮助学生了解社会。",
+      "antes": "Xuéxiào bāngzhù xuésheng liǎojiě shèhuì.",
+      "despues": "Xuéxiào bāngzhù xuéshēng liǎojiě shèhuì."
+    },
+    {
+      "id": "P17",
+      "zh": "我爸爸在花园里。",
+      "antes": "Wǒ bàbà zài huāyuán lǐ.",
+      "despues": "Wǒ bàba zài huāyuán lǐ."
+    },
+    {
+      "id": "P18",
+      "zh": "我回来了！",
+      "antes": "Wǒ huílai le!",
+      "despues": "Wǒ huílái le!"
+    },
+    {
+      "id": "P19",
+      "zh": "那个真好。",
+      "antes": "Nà gè zhēn hǎo.",
+      "despues": "Nàge zhēn hǎo."
+    },
+    {
+      "id": "P20",
+      "zh": "我们班有来自不同民族的学生。",
+      "antes": "Wǒmen bān yǒu láizì bùtóng mínzú de xuésheng.",
+      "despues": "Wǒmen bān yǒu láizì bùtóng mínzú de xuéshēng."
+    },
+    {
+      "id": "P21",
+      "zh": "我的衣服在那里。",
+      "antes": "Wǒ de yīfu zài nàli.",
+      "despues": "Wǒ de yīfu zài nàlǐ."
+    },
+    {
+      "id": "P22",
+      "zh": "这个孩子又聪明又可爱。",
+      "antes": "Zhège háizi yòu cōngming yòu kě'ài.",
+      "despues": "Zhège háizi yòu cōngmíng yòu kě'ài."
+    },
+    {
+      "id": "P23",
+      "zh": "那个啤酒多少钱？",
+      "antes": "Nèige píjiǔ duōshao qián?",
+      "despues": "Nàge píjiǔ duōshao qián?"
+    },
+    {
+      "id": "P24",
+      "zh": "刚才那是什么声音？",
+      "antes": "Gāngcái nà shì shénme shēngyin?",
+      "despues": "Gāngcái nà shì shénme shēngyīn?"
+    },
+    {
+      "id": "P25",
+      "zh": "我也喜欢那个歌手的声音。",
+      "antes": "Wǒ yě xǐhuan nèige gēshǒu de shēngyīn.",
+      "despues": "Wǒ yě xǐhuan nàge gēshǒu de shēngyīn."
+    },
+    {
+      "id": "P26",
+      "zh": "请放在那里。",
+      "antes": "Qǐng fàng zài nàli.",
+      "despues": "Qǐng fàng zài nàlǐ."
+    },
+    {
+      "id": "P27",
+      "zh": "你身体不舒服吗？",
+      "antes": "Nǐ shēntǐ bù shūfú ma?",
+      "despues": "Nǐ shēntǐ bù shūfu ma?"
+    },
+    {
+      "id": "P28",
+      "zh": "好久不见。你怎么样？",
+      "antes": "Hǎojiǔbujiàn. nǐ zěnmeyàng?",
+      "despues": "Hǎojiǔ bújiàn. Nǐ zěnmeyàng?"
+    },
+    {
+      "id": "P29",
+      "zh": "我们在找一个漂亮的屋子住。",
+      "antes": "Wǒmen zài zhǎo yígè piàoliàng de wūzi zhù.",
+      "despues": "Wǒmen zài zhǎo yígè piàoliang de wūzi zhù."
+    },
+    {
+      "id": "P30",
+      "zh": "他不聪明，可是很努力。",
+      "antes": "Tā bù cōngming, kěshì hěn nǔlì.",
+      "despues": "Tā bù cōngmíng, kěshì hěn nǔlì."
+    },
+    {
+      "id": "P31",
+      "zh": "衣服在那里。",
+      "antes": "Yīfu zài nàli.",
+      "despues": "Yīfu zài nàlǐ."
+    },
+    {
+      "id": "P32",
+      "zh": "你已经是大人了。",
+      "antes": "Nǐ yǐjīng shì dàrén le.",
+      "despues": "Nǐ yǐjīng shì dàren le."
+    },
+    {
+      "id": "P33",
+      "zh": "他愿意帮助别人。",
+      "antes": "Tā yuànyì bāngzhù biéren.",
+      "despues": "Tā yuànyì bāngzhù biérén."
+    },
+    {
+      "id": "P34",
+      "zh": "她不但漂亮，而且聪明。",
+      "antes": "Tā bú dàn piàoliang, érqiě cōngming.",
+      "despues": "Tā bú dàn piàoliang, érqiě cōngmíng."
+    },
+    {
+      "id": "P35",
+      "zh": "我六点半回来。",
+      "antes": "Wǒ liù diǎn bàn huílai.",
+      "despues": "Wǒ liù diǎn bàn huílái."
+    },
+    {
+      "id": "P36",
+      "zh": "天阴了起来。",
+      "antes": "Tiān yīn le qǐlai.",
+      "despues": "Tiān yīn le qǐlái."
+    },
+    {
+      "id": "P37",
+      "zh": "离这里不远。",
+      "antes": "Lí zhèli bù yuǎn.",
+      "despues": "Lí zhèlǐ bù yuǎn."
+    },
+    {
+      "id": "P38",
+      "zh": "我几分钟后回来。",
+      "antes": "Wǒ jǐ fēnzhōng hòu huílai.",
+      "despues": "Wǒ jǐ fēnzhōng hòu huílái."
+    },
+    {
+      "id": "P39",
+      "zh": "总是在下雨。",
+      "antes": "Zǒngshì zài xiǎyu.",
+      "despues": "Zǒngshì zài xiàyǔ."
+    },
+    {
+      "id": "P40",
+      "zh": "马上过来。",
+      "antes": "Mǎshàng guòlai.",
+      "despues": "Mǎshàng guòlái."
+    },
+    {
+      "id": "P41",
+      "zh": "把这个收起来。",
+      "antes": "Bǎ zhège shōu qǐlai.",
+      "despues": "Bǎ zhège shōu qǐlái."
+    },
+    {
+      "id": "P42",
+      "zh": "我打算去那里。",
+      "antes": "Wǒ dǎsuàn qù nàli.",
+      "despues": "Wǒ dǎsuàn qù nàlǐ."
+    },
+    {
+      "id": "P43",
+      "zh": "他跑了起来。",
+      "antes": "Tā pǎo le qǐlai.",
+      "despues": "Tā pǎo le qǐlái."
+    },
+    {
+      "id": "P44",
+      "zh": "太阳比月亮大。",
+      "antes": "Tàiyang bǐ yuèliang dà.",
+      "despues": "Tàiyáng bǐ yuèliang dà."
+    },
+    {
+      "id": "P45",
+      "zh": "每个学生都有书。",
+      "antes": "Měi ge xuésheng dōu yǒu shū.",
+      "despues": "Měi ge xuéshēng dōu yǒu shū."
+    },
+    {
+      "id": "P46",
+      "zh": "明天会不会又很热？",
+      "antes": "Míngtiān huìbùhuì yòu hěn rè?",
+      "despues": "Míngtiān huì bu huì yòu hěn rè?"
+    },
+    {
+      "id": "P47",
+      "zh": "那里发生什么了？",
+      "antes": "Nàli fāshēng shénme le?",
+      "despues": "Nàlǐ fāshēng shénme le?"
+    },
+    {
+      "id": "P48",
+      "zh": "我是这里的外地人。",
+      "antes": "Wǒ shì zhèli de wàidìrén.",
+      "despues": "Wǒ shì zhèlǐ de wàidìrén."
+    },
+    {
+      "id": "P49",
+      "zh": "每个学生",
+      "palabra": true,
+      "antes": "měi ge xuésheng",
+      "despues": "měi ge xuéshēng"
+    }
+  ]
+}

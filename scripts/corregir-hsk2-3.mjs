@@ -5,7 +5,7 @@
 // Se puede repetir: lo ya aplicado se salta. Simula por defecto.
 // Con --archivo <nombre> aplica otro lote de contenido/borradores con el mismo formato (p. ej. correcciones-hsk1.json).
 // Uso: node [--env-file=.env.dev.local] scripts/corregir-hsk2-3.mjs [--archivo <nombre>] [--db] [--aplicar]
-import { readFileSync, writeFileSync } from 'node:fs'
+import { readdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
@@ -19,8 +19,9 @@ const traducciones = C.traducciones.flatMap((t) => [t.orden, ...t.tambienEn].map
 const DESFASADOS = { S141: 'hábito; estar acostumbrado a; práctica habitual' }
 const matices = C.matices ?? []
 const ingles = C.ingles ?? [] // vive solo en la base: sin --db no hace nada
+const pinyin = C.pinyin ?? [] // todas las filas con ese chino y ese pinyin, de cualquier palabra
 const problemas = []
-const cuenta = { significados: 0, categorias: 0, matices: 0, ingles: 0, frases: 0, quitadas: 0, traducciones: 0, yaEstaban: 0 }
+const cuenta = { significados: 0, categorias: 0, matices: 0, ingles: 0, frases: 0, quitadas: 0, traducciones: 0, pinyin: 0, yaEstaban: 0 }
 
 if (!db) {
   const archivos = new Map()
@@ -52,6 +53,18 @@ if (!db) {
     if (n?.hanzi !== m.hanzi || texto.split(par(viejo)).length !== 2) { problemas.push(`${m.id} ${m.hanzi}: hay «${n?.es}»`); continue }
     textos.set(nombre, texto.replace(par(viejo), () => par(m.despues)))
     cuenta.matices++
+  }
+  // El pinyin de una frase puede estar en varios archivos: se cambia el texto exacto en los que alimentan la base.
+  if (pinyin.length) {
+    const vivos = readdirSync(raiz).filter((f) => /^(ejemplos-hsk\d-curados-codex|palabras-extra-.*|temas-frases-.*|frases-extra-.*)\.json$/.test(f))
+    for (const nombre of vivos) if (!textos.has(nombre)) textos.set(nombre, readFileSync(join(raiz, nombre), 'utf8'))
+    for (const x of pinyin) {
+      const [viejo, nuevo] = [x.antes, x.despues].map((s) => JSON.stringify(s))
+      const con = vivos.filter((f) => textos.get(f).includes(viejo))
+      for (const f of con) { cuenta.pinyin += textos.get(f).split(viejo).length - 1; textos.set(f, textos.get(f).replaceAll(viejo, () => nuevo)) }
+      if (!con.length && vivos.some((f) => textos.get(f).includes(nuevo))) cuenta.yaEstaban++
+      else if (!con.length) problemas.push(`${x.id} ${x.zh}: no está «${x.antes}»`)
+    }
   }
   // Las traducciones van antes que las frases: así «antes» es siempre lo que se aprobó.
   for (const t of traducciones) {
@@ -101,6 +114,14 @@ if (!db) {
     if (s?.meaning_es === m.despues) cuenta.yaEstaban++
     else if (s?.status !== 'unreviewed' || s.meaning_es !== m.antes) problemas.push(`${m.id} ${m.hanzi}: ${s?.status}, «${s?.meaning_es}»`)
     else { cambios.push([`senses?id=eq.${s.id}&status=eq.unreviewed`, { meaning_es: m.despues }]); cuenta.significados++ }
+  }
+  for (const x of pinyin) {
+    const tabla = x.palabra ? 'senses' : 'sentences'
+    const filas = await api(x.palabra ? `senses?select=id,pinyin,status,words!inner(hanzi)&words.hanzi=eq.${encodeURIComponent(x.zh)}` : `sentences?select=id,pinyin,status&zh=eq.${encodeURIComponent(x.zh)}`)
+    const viejas = filas.filter((f) => f.pinyin === x.antes)
+    if (!viejas.length && filas.some((f) => f.pinyin === x.despues)) cuenta.yaEstaban++
+    else if (!viejas.length || viejas.some((f) => f.status !== 'unreviewed')) problemas.push(`${x.id} ${x.zh}: ${filas.map((f) => `${f.status}, «${f.pinyin}»`).join(' · ')}`)
+    else for (const f of viejas) { cambios.push([`${tabla}?id=eq.${f.id}&status=eq.unreviewed`, { pinyin: x.despues }]); cuenta.pinyin++ }
   }
   for (const m of ingles) {
     const s = sentidos.get(m.orden)

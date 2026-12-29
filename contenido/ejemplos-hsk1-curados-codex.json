@@ -254,7 +254,7 @@
         },
         {
           "zh": "我六点半回来。",
-          "pinyin": "Wǒ liù diǎn bàn huílai.",
+          "pinyin": "Wǒ liù diǎn bàn huílái.",
           "es": "Vuelvo a las seis y media.",
           "en": "I will be back at half past six.",
           "origin": "open_data",
@@ -2006,7 +2006,7 @@
         },
         {
           "zh": "我10分钟后回来。",
-          "pinyin": "Wǒ shí fēnzhōng hòu huílai.",
+          "pinyin": "Wǒ shí fēnzhōng hòu huílái.",
           "es": "Volveré en diez minutos.",
           "en": "I'll be back in ten minutes.",
           "origin": "open_data",
@@ -2016,7 +2016,7 @@
         },
         {
           "zh": "我几分钟后回来。",
-          "pinyin": "Wǒ jǐ fēnzhōng hòu huílai.",
+          "pinyin": "Wǒ jǐ fēnzhōng hòu huílái.",
           "es": "Volveré en unos minutos.",
           "en": "I'll be back in a few minutes.",
           "origin": "open_data",
@@ -2142,7 +2142,7 @@
       "sentences": [
         {
           "zh": "那个真好。",
-          "pinyin": "Nà gè zhēn hǎo.",
+          "pinyin": "Nàge zhēn hǎo.",
           "es": "Ese es buenísimo.",
           "en": "It was superb.",
           "origin": "open_data",
@@ -2908,7 +2908,7 @@
         },
         {
           "zh": "我回来了！",
-          "pinyin": "Wǒ huílai le!",
+          "pinyin": "Wǒ huílái le!",
           "es": "¡Ya volví!",
           "en": "I'm back.",
           "origin": "open_data",
@@ -9154,7 +9154,7 @@
       "sentences": [
         {
           "zh": "衣服在那里。",
-          "pinyin": "Yīfu zài nàli.",
+          "pinyin": "Yīfu zài nàlǐ.",
           "es": "La ropa está allí.",
           "en": "The clothes are there.",
           "origin": "open_data",
@@ -9164,7 +9164,7 @@
         },
         {
           "zh": "我的衣服在那里。",
-          "pinyin": "Wǒ de yīfu zài nàli.",
+          "pinyin": "Wǒ de yīfu zài nàlǐ.",
           "es": "Mi ropa está allí.",
           "en": "My clothes are there.",
           "origin": "open_data",
@@ -10232,7 +10232,7 @@
         },
         {
           "zh": "那个真好。",
-          "pinyin": "Nà gè zhēn hǎo.",
+          "pinyin": "Nàge zhēn hǎo.",
           "es": "Ese es buenísimo.",
           "en": "It was superb.",
           "origin": "open_data",
