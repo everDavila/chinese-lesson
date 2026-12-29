@@ -26,7 +26,7 @@ async function Week({ params, searchParams }: PageProps<"/[locale]/estudiante/se
   const { locale } = await params;
   setRequestLocale(locale);
   await connection();
-  const profile = await requireProfile();
+  const profile = await requireProfile("/estudiante/semana");
   const { semana } = await searchParams;
   const week = await getWeek(requestedWeek(typeof semana === "string" ? semana : undefined)).catch((e: unknown) => {
     console.error(e instanceof Error ? e.message : "Resumen semanal");
