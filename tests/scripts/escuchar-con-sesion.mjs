@@ -47,7 +47,7 @@ try {
   const [asked, extra, alike] = [[], new Set(), []];
   let tones = 0;
   for (let i = 0; i < 10; i++) {
-    await page.locator(".oir-drop").waitFor();
+    await page.locator(".voz-drop").waitFor();
     const options = await page.locator(".oir-hanzi").allTextContents();
     // Si hay una pareja de solo tono, se elige una de las dos: una de cada dos veces es el fallo que se quiere ver.
     const rival = options.findIndex((o) => options.some((p) => toneRivals(pinyinOf.get(o), pinyinOf.get(p))));

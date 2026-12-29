@@ -66,10 +66,10 @@ oscura) y se usa por su nombre.
 > `AnswerMark`, `AnswerNote` (`practice/answer-option.tsx`) y `ReplayButton` (`practice/word-result.tsx`).
 > «¿Cómo se lee?» (2026-12-26): sin la caja «Elegiste / Era»; tu opción fallada dice «es 水 · agua» y la
 > tarjeta muestra la palabra en una **oración de ejemplo** (maestra o primera), resaltada en hanzi, pinyin y
-> traducción (`src/lib/sentence-highlight.ts`). Tonos y Parejas todavía con su versión anterior.
+> traducción (`src/lib/sentence-highlight.ts`). Parejas todavía con su versión anterior.
 >
-> **Regla de Ever (2026-12-26): al responder, siempre la palabra en contexto.** Hecho en Elegir, Oír y Pinyin
-> con `practice/example-sentence.tsx`; en Completar (D35) y Ordenar (D36) la frase es la propia pregunta. Falta en Tonos y Parejas.
+> **Regla de Ever (2026-12-26): al responder, siempre la palabra en contexto.** Hecho en Elegir, Oír, Pinyin y Tonos
+> con `practice/example-sentence.tsx`; en Completar (D35) y Ordenar (D36) la frase es la propia pregunta. Falta en Parejas.
 
 - **Al tocar**, sin paso de confirmación: cambian los estados y aparece el audio en la
   tarjeta (botón redondo, sin rojo: regla del rojo en DECISIONES.md; «Oír … otra vez»).
@@ -81,6 +81,8 @@ oscura) y se usa por su nombre.
   reducido aparecen puestas. Debajo, el porqué (nota escrita antes, sin IA en vivo) o entre cuáles va.
 - **Pinyin** (D39, 2026-12-29): lo que escribiste se queda en su renglón, partido en sílabas, y va en rojo con ✗ solo la
   que falló; debajo, la correcta en verde y el motivo. En tinta, sin color por tono.
+- **Tonos** (D40, 2026-12-29): igual que Pinyin, en el mismo renglón. Los hanzi y el significado salen al corregir, y si el
+  tono elegido da otra palabra real (买 / 卖) hay una línea más para oírla.
 - **Panel de abajo:** teñido de verde (acierto) o rojo (fallo), con icono, título («¡Bien!»,
   «No era esa», «No era así») y «Siguiente» en
   `primary`. Nunca avanza solo. Sin mascota: Xiaomo queda para el cierre.

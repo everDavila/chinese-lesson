@@ -49,7 +49,7 @@ await Promise.all(SIZES.map(async ([width, height]) => {
   for (const choice of [0, 1, 2]) {
     await page.goto(URL, { waitUntil: "networkidle" });
     for (let i = 0; ; i++) {
-      await page.locator(".oir-drop").waitFor();
+      await page.locator(".voz-drop").waitFor();
       await page.waitForTimeout(100);
       const before = await places(page);
       if (choice === 0 && i === 0) await shot("inicial");

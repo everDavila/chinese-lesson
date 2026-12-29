@@ -12,6 +12,7 @@ import examples3 from "../../contenido/ejemplos-hsk3-curados-codex.json";
 import characters from "../../data/characters.json";
 import type { Lesson } from "./lesson-types";
 import { buildEntries, type SentenceEntry } from "./practice-sentences";
+import { indexMonosyllables, toneItem, toneTwins, type ToneTwin, type ToneTwins } from "./tone-quiz";
 import { indexSyllables, type SyllableIndex } from "./type-word";
 
 // Las frases de HSK 1–3 de «Escucha la frase» y «Teclea la palabra». Salen de los JSON del repo (los mismos
@@ -41,6 +42,21 @@ let syllables: SyllableIndex | null = null;
 export function getSyllables(): SyllableIndex {
   const chars = [level1, level2, level3].flatMap((l) => l.words.flatMap((w) => [...w.hanzi]));
   return (syllables ??= indexSyllables(chars, characters as Record<string, { pinyin: string[] }>));
+}
+
+let monosyllables: ReadonlyMap<string, ToneTwin> | null = null;
+/** «Tonos»: con qué palabra real de HSK 1–3 se confunde cada una si se cambia el tono (买 / 卖). */
+export function getToneTwins(lesson: Lesson): ToneTwins {
+  const sources = [[level1, meanings1], [level2, meanings2], [level3, meanings3]] as const;
+  monosyllables ??= indexMonosyllables(sources.flatMap(([level, { meanings }]) => {
+    const meaningOf = new Map(meanings.map((m) => [m.hanzi, m.meaningEs]));
+    return level.words.map((w) => ({ hanzi: w.hanzi, pinyin: w.pinyin, meaning: meaningOf.get(w.hanzi) ?? "" }));
+  }));
+  const items = lesson.items.flatMap((it, i) => {
+    const sense = it.word.senses[it.senseIndex];
+    return (sense && toneItem({ id: it.senseId ?? `n${i}`, hanzi: it.word.hanzi, meaning: "", pinyin: sense.pinyin })) || [];
+  });
+  return toneTwins(items, monosyllables);
 }
 
 /** La lección que abre la ficha de cada palabra en la pantalla final. */

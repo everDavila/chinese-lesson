@@ -60,9 +60,9 @@ try {
     sonidos: () => page.locator("main li button[lang]").first().click(),
     pinyin: async () => { await page.locator("#pinyin-answer").fill("xo1"); await page.locator("#pinyin-answer").press("Enter"); },
     tonos: async () => {
-      const groups = page.locator("main fieldset");
-      for (let i = 0; i < (await groups.count()) && !(await status.count()); i++) await groups.nth(i).getByRole("button").first().click();
-      if (await page.locator("main fieldset").count() > 1) await page.getByRole("button", { name: "Comprobar" }).click();
+      const count = await page.locator(".ton-work .pin-syl").count();
+      for (let i = 0; i < count; i++) await page.locator(".ton-keys button").first().click();
+      if (count > 1) await page.getByRole("button", { name: "Comprobar" }).click();
     },
     frases: () => page.locator("main li button[aria-pressed]").first().click(),
     teclear: async () => { await page.locator("#type-word-answer").fill("xo"); await page.locator("#type-word-answer").press("Enter"); },

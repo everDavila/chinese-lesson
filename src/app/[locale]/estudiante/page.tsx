@@ -37,7 +37,7 @@ import { fitSentences } from "@/lib/sentence-fit";
 import { buildQuestionsFor as buildSentenceQuestions } from "@/lib/listen-sentence";
 import { seededRng } from "@/lib/pairing";
 import { entriesOfLesson } from "@/lib/practice-sentences";
-import { getEntries, getSyllables } from "@/lib/practice-sentences-data";
+import { getEntries, getSyllables, getToneTwins } from "@/lib/practice-sentences-data";
 import { buildQuestionsFor as buildTypeQuestions } from "@/lib/type-word";
 import { DEFAULT_AMOUNT, PRACTICE_AMOUNTS, parseAmount, parseExercise, parseExerciseId, parseWordIds, skillOf, type SourceProgress, type ThemeGroup } from "@/lib/practice-pick";
 import { getBookmarkIds, getLevelProgress, getSentenceBookmarkIds } from "@/lib/student-progress";
@@ -133,7 +133,7 @@ async function Practice({
     if (!plan.steps.length) return empty(t("mistakesEmptyTitle"), t("mistakesEmptyText"));
     const lesson = await getPracticeLesson(t("mistakesTitle"), plan.senseIds);
     const round = Number.parseInt(one(sp.ronda) ?? "0", 10) || 0;
-    return shell(<MistakesPractice key={round} lesson={lesson ?? { title: t("mistakesTitle"), items: [], componentMeanings: {} }} steps={plan.steps} grammar={plan.grammar} seed={randomInt(2 ** 30)} round={round} />);
+    return shell(<MistakesPractice key={round} lesson={lesson ?? { title: t("mistakesTitle"), items: [], componentMeanings: {} }} steps={plan.steps} grammar={plan.grammar} twins={lesson ? getToneTwins(lesson) : undefined} seed={randomInt(2 ** 30)} round={round} />);
   }
 
   // Los favoritos solo hacen falta dentro de un ejercicio (o en el repaso de favoritas): el selector no los usa.
@@ -256,7 +256,7 @@ async function Practice({
     ) : exercise === "listen" ? (
       <ListeningGame key={key} seed={seed} lesson={lesson} signedIn {...soundAlikes} />
     ) : exercise === "tones" ? (
-      <TonePractice key={key} lesson={lesson} signedIn />
+      <TonePractice key={key} lesson={lesson} twins={getToneTwins(lesson)} signedIn />
     ) : exercise === "card" ? (
       <StudyCard key={key} lesson={lesson} signedIn bookmarked={bookmarks} favoriteSentences={favoriteSentences} />
     ) : (

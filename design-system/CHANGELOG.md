@@ -2,6 +2,10 @@
 
 Una entrada por cada cambio aprobado por Ever: qué cambió, su ID en decisions.md y qué catálogos se tocaron.
 
+## 2026-12-29 · «Tonos» como renglón de cuaderno
+- Aprobada D40. learning-patterns y DIRECCION-VISUAL.md suman el caso. Catálogos: sin cambios.
+- Piezas comunes: `practice/pinyin-sheet` (la palabra, el renglón de cuatro líneas y su corrección, compartidas con «Pinyin») y `practice/voice-drop` (el botón de voz sobre las cuerdas, compartido con «Escuchar»). `FeedbackPanel compact` admite volver a la anterior.
+
 ## 2026-12-29 · «Pinyin» como renglón de cuaderno
 - Aprobada D39. learning-patterns y DIRECCION-VISUAL.md suman el caso: corregir por sílaba, con la correcta justo debajo. En la corrección el pinyin va en tinta: el color por tono chocaba con el rojo de «fallaste» (D02). Catálogos: sin cambios.
 

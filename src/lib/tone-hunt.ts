@@ -1,4 +1,4 @@
-import { toneItem, type Tone } from "./tone-quiz.ts";
+import { toneItem, TWO_READINGS, type Tone } from "./tone-quiz.ts";
 
 // Piloto «Cazador de tonos»: suena una sílaba y hay que cazar su tono antes de
 // que se acabe el tiempo. Lógica pura, probable sin navegador.
@@ -31,7 +31,8 @@ export function nextLives(lives: number, streak: number): number {
 // lectura que la de la lista (只 zhī/zhǐ, 还 hái/huán, 都 dōu/dū, 和 hé/hè/huò) o
 // que traen dos pinyin (谁 shéi/shuí). Una pregunta que se oye distinto del
 // pinyin escrito engaña, así que no entran.
-const AMBIGUOUS = new Set(["只", "谁", "还", "和", "都"]);
+// Tampoco 一 y 不, que cambian de tono según lo que sigue.
+const AMBIGUOUS: ReadonlySet<string> = new Set([...TWO_READINGS, "一", "不"]);
 
 /**
  * Palabras de un solo carácter con tono 1–4 y una única lectura. Se usan los

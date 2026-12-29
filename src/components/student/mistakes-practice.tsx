@@ -8,7 +8,7 @@ import type { GrammarItem } from "@/lib/grammar-practice";
 import type { Lesson, LessonItem } from "@/lib/lesson-types";
 import { rivalQuestion, type MistakeCard, type MistakeStep } from "@/lib/mistakes-practice";
 import { seededRng } from "@/lib/pairing";
-import { toneItem } from "@/lib/tone-quiz";
+import { toneItem, type ToneTwins } from "@/lib/tone-quiz";
 import { cn } from "@/lib/utils";
 import { ChooseGame } from "./choose-game";
 import { GrammarGame } from "./grammar-game";
@@ -32,10 +32,12 @@ type Question =
 
 const TITLE = "Mis errores";
 
-export function MistakesPractice({ lesson, steps, grammar, seed, round }: {
+export function MistakesPractice({ lesson, steps, grammar, twins, seed, round }: {
   lesson: Lesson;
   steps: MistakeStep[];
   grammar: Record<number, GrammarItem>;
+  /** Las palabras con que se confunde cada una si se cambia el tono (Tonos). */
+  twins?: ToneTwins;
   seed: number;
   /** Para que «Otra ronda» sea otra URL y el servidor arme la tanda de nuevo. */
   round: number;
@@ -105,7 +107,7 @@ export function MistakesPractice({ lesson, steps, grammar, seed, round }: {
   };
   const titled = { ...lesson, title: TITLE };
   if (seg.kind === "grammar") return <GrammarGame key={current} items={seg.grammar} signedIn step={step} />;
-  if (seg.kind === "tones") return <TonePractice key={current} lesson={{ ...titled, items: seg.tones }} signedIn step={step} />;
+  if (seg.kind === "tones") return <TonePractice key={current} lesson={{ ...titled, items: seg.tones }} twins={twins} signedIn step={step} />;
   if (seg.kind === "listen") return <ListeningGame key={current} lesson={titled} questions={seg.listen} signedIn step={step} />;
   return <ChooseGame key={current} lesson={titled} questions={seg.choose} signedIn step={step} />;
 }

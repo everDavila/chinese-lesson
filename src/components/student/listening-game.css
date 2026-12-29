@@ -5,7 +5,7 @@
   --oir-row: clamp(66px, 10.5dvh, 92px);
   --oir-rule: color-mix(in oklab, var(--input) 45%, var(--card));
   --oir-line: color-mix(in oklab, var(--input) 70%, var(--background));
-  --oir-drop: clamp(96px, 17dvh, 144px);
+  --drop: clamp(96px, 17dvh, 144px);
   --oir-ask: 254px;
   --oir-top: 44px;
   flex: 1 0 auto;
@@ -15,16 +15,9 @@
   min-width: 0;
 }
 /* El alto mínimo cubre los dos momentos: el botón con su pregunta, y la comparación con una oración de seis renglones. */
-.oir-ask { flex: 1 0 auto; min-width: 0; min-height: max(var(--oir-ask), calc(var(--oir-drop) + 88px)); display: flex; flex-direction: column; }
+.oir-ask { flex: 1 0 auto; min-width: 0; min-height: max(var(--oir-ask), calc(var(--drop) + 88px)); display: flex; flex-direction: column; }
 
-/* Antes de responder: el botón sobre las cuerdas. */
-.oir-voice { position: relative; flex: 1; min-height: calc(var(--oir-drop) + 24px); display: grid; place-items: center; }
-.oir-strings { position: absolute; inset: 0; width: 100%; height: 100%; }
-.oir-strings path { stroke: var(--oir-line); stroke-width: 1; fill: none; }
-.oir-drop { position: relative; width: var(--oir-drop); height: var(--oir-drop); border-radius: 50%; background: var(--foreground); color: var(--background); display: grid; place-items: center; transition: transform .12s; }
-.oir-drop svg { width: 36%; height: 36%; }
-.oir-drop:active { transform: scale(.96); }
-.oir-drop:focus-visible { outline: 3px solid var(--ring); outline-offset: 4px; }
+/* Antes de responder: el botón sobre las cuerdas (practice/voice-drop.css) y la pregunta. */
 .oir-q { flex: none; display: flex; align-items: center; gap: 8px; padding: 0 16px 10px 20px; }
 .oir-q h1 { flex: 1; font: 500 20px/1.2 var(--font-source-serif), serif; }
 .oir-q button { min-height: 48px; min-width: 48px; }
@@ -75,7 +68,7 @@
 }
 /* Escritorio: la voz y las respuestas lado a lado, hasta 900 px. */
 @media (min-width: 1024px) {
-  .oir { --oir-drop: 176px; --oir-top: 80px; flex: none; flex-direction: row; width: min(900px, calc(100% - 96px)); height: clamp(380px, calc(100dvh - 268px), 580px); margin: auto; border: 1px solid var(--oir-rule); overflow: hidden; }
+  .oir { --drop: 176px; --oir-top: 80px; flex: none; flex-direction: row; width: min(900px, calc(100% - 96px)); height: clamp(380px, calc(100dvh - 268px), 580px); margin: auto; border: 1px solid var(--oir-rule); overflow: hidden; }
   .oir-ask { flex: 1 1 50%; min-height: 0; }
   .oir-q { padding: 0 20px 20px 28px; }
   .oir-q h1 { font-size: 22px; }

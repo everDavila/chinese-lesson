@@ -551,7 +551,7 @@ test.describe("Piloto · ejercicios objetivos", () => {
   const toneless = (s: string) => s.normalize("NFD").replace(/[̀-ͯ]/g, "");
   const exact = (s: string) => new RegExp(`^${s}$`);
   const wordByHanzi = async (page: Page): Promise<Word> => {
-    // La pregunta pinta el hanzi en casillas 米字格 (HanziCells), una por carácter.
+    // La pregunta pinta el hanzi en casillas 米字格, una por carácter.
     const hanzi = (await page.locator('main div[lang="zh-Hans"]').first().textContent())!.replace(/\s/g, "");
     return WORDS.find((w) => w.hanzi === hanzi)!;
   };
@@ -834,8 +834,8 @@ test.describe("Piloto · ejercicios objetivos", () => {
           await page.locator("#pinyin-answer").fill("x");
           await page.getByRole("button", { name: "Comprobar" }).click();
         } else if (id === "tonos") {
-          const rows = page.locator("main fieldset");
-          for (let s = 0; s < (await rows.count()); s++) await rows.nth(s).getByRole("button").first().click();
+          await page.locator(".ton-keys").waitFor();
+          for (let n = await page.locator(".ton-work .pin-syl").count(); n > 0; n--) await page.locator(".ton-keys button").first().click();
           const check = page.getByRole("button", { name: "Comprobar" });
           if (await check.count()) await check.click();
         } else if (id === "ordenar") {

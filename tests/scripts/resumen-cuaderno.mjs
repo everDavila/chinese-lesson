@@ -39,7 +39,8 @@ const order = first(async (page) => {
   await page.getByRole("button", { name: "Comprobar" }).click();
 });
 const tones = first(async (page) => {
-  for (const set of await page.locator("main fieldset").all()) await set.getByRole("button").first().click();
+  await page.locator(".ton-keys").waitFor();
+  for (let n = await page.locator(".ton-work .pin-syl").count(); n > 0; n--) await page.locator(".ton-keys button").first().click();
   if (await page.getByRole("button", { name: "Comprobar" }).count()) await page.getByRole("button", { name: "Comprobar" }).click();
 });
 const STATES = {
