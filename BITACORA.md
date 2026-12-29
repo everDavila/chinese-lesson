@@ -4638,3 +4638,10 @@ guardadas con sus tonos y alumno temporal borrado. También `pinyin-cuaderno.mjs
 `memoria-respuestas.mjs`, `resumen-cuaderno.mjs` y 11 de Xiaomo (Oír, Pinyin, Tonos). Los guiones viejos ya usan la pantalla nueva.
 Sin probar: `next build`, Xiaomo completo, celular real y lector de pantalla. En 360 × 640 y menos, algunas correcciones piden deslizar.
 Capturas: `bitacora-capturas/2026-12-29/08-tonos-antes-*`, `09-tonos-despues-*`, `10-tonos-despues-oscuro-*`.
+
+## 2026-12-29 — Integración de `tonos-cuaderno` a `master`
+
+- Merge `006fbaf`, en la revisión que ordenó Ever. Choque solo en `BITACORA.md`; sin migración, variables ni dependencias.
+- **Probado:** GitHub en verde, `next build`, `tsc`, `eslint`, 597 unitarias, `validate:content`, visuales (29 pasan, 7 saltadas); `tonos-cuaderno` (154, 0 avisos), `pinyin-cuaderno` (112, 0 avisos) y `escuchar-parecidas` (108); contra `hanzi-dev`, `tonos-con-sesion`, `pinyin-con-sesion`, `escuchar-con-sesion`, `mis-errores`, `memoria-respuestas`, `clase-de-hoy` y `ensayo-clase` en WebKit. Xiaomo, 80 de 82: las dos conocidas de la analítica de Vercel en el build local.
+- `resumen-cuaderno`: por grupos pasan las 54 pantallas. Con todos los estados a la vez (18 navegadores) se agotó el tiempo una vez; parece carga de la máquina, sin confirmar.
+- **Sin probar:** celular real, lector de pantalla y producción con sesión.
