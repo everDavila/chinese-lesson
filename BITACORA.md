@@ -4311,3 +4311,21 @@ Capturas: `bitacora-capturas/2026-12-29/01-pinyin-antes-nver-mal-390.png`, `02-p
 - Merge `c8a2a9b`, en la revisión que ordenó Ever. Choques solo en los dos documentos; sin migración, variables ni dependencias.
 - **Probado:** GitHub en verde, `next build`, `tsc`, `eslint`, 590 unitarias, `validate:content`, `ordenar-cuaderno.mjs` (154 frases), y contra `hanzi-dev` `ordenar-con-sesion` y `clase-de-hoy`. Xiaomo, 80 de 82: las dos conocidas de la analítica de Vercel en el build local.
 - **Sin probar:** celular real y producción con sesión. Las notas, los órdenes y los cortes no los revisó la profesora.
+
+---
+
+## 2026-12-29 — «Conversa»: aviso propio cuando se acaba el cupo del día
+
+**Origen.** Con el tope (300 llamadas por alumno o USD 1 al día para todos) la reserva devuelve `null` y el alumno veía
+«No me llegó su respuesta… prueba de nuevo», que invita a reintentar en vano hasta el día siguiente. GO de Ever.
+
+**Qué cambió.**
+- `src/actions/conversa.ts`: un fallo nuevo, `limit`. Si la reserva no da error pero tampoco día, es el tope (la sesión
+  ya se comprobó antes); con error de base sigue siendo `unavailable`. No hace falta migración.
+- `src/components/student/conversa-game.tsx`: «Por hoy se acabó la práctica con IA. Vuelve mañana.» en el turno (la
+  frase queda en el campo) y en «¿Cómo lo digo?»; en la revisión final, además, «La revisión de tus frases también usa
+  la IA.» sin el botón «Probar de nuevo». El texto no promete que la conversación se guarde: no se guarda.
+
+**Pruebas.** tsc, eslint y `tests/scripts/conversa.mjs` contra hanzi-dev («Todo bien»), con un paso nuevo que pone al
+alumno temporal en 300 llamadas y comprueba el aviso sin llamar a la IA.
+Capturas: `bitacora-capturas/2026-12-29/conversa-8-tope-390.png` y `conversa-8-tope-390-oscuro.png` (revisadas).
