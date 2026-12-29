@@ -5317,3 +5317,9 @@ Capturas: `bitacora-capturas/2026-12-29/26-hoja-trazos-390-oscuro.png` y `26-hoj
   revisaron a ojo: son contrastes que enseñan (hijo/hija, 进来/进去) o coincidencias de la medición.
 - **Probado:** `tsc`, `eslint`, 629 unitarias (una nueva), `next build` y Xiaomo: 81 pasan y fallan los dos ya conocidos. Sin cambio visual, así que no hay capturas.
 - **Sin probar:** producción con sesión y celular real.
+
+## 2026-12-29 — Integración de hoja-trazos y opciones-ambiguas
+
+- Unidas a `master`: `hoja-trazos` (hoja 8 para la profesora, no toca la app) y `opciones-ambiguas` («Elegir» y «Emparejar» ya no muestran dos respuestas válidas). Sin migración, variables ni dependencias.
+- **Pruebas:** `tsc`, `eslint`, 629 unitarias, `validate:content`, `validate:spanish`, `next build`, 29 visuales y 81 de Xiaomo, con sus dos fallos ya conocidos. `hoja-trazos.mjs`; `elegir-cuaderno` y `parejas-cuaderno` a 360 y 390 px. Contra `hanzi-dev`: `parejas-con-sesion` y `clase-de-hoy` de 15 min.
+- **Sin probar:** celular real y producción con sesión.
