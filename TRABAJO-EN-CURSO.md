@@ -263,6 +263,7 @@ carpeta sí permite pisarse archivos, dependencias y cambios de rama.
 | Claude Code | `teclear-cuaderno` | `claude-code-chinese-lesson-escuchar` | 3096 | «Teclear» como hoja de cuaderno: señala la sílaba y el carácter que fallaron, y fallar el pinyin ya no corta el ejercicio (D43) | **Integrada en `master`** (2026-12-29, `f437eaa`). Sin migración, variables ni dependencias; no toca `AGENTS.md` |
 | Claude Code | `frases-parecidas` | `claude-code-chinese-lesson-escuchar` | 3096 | «Frases»: 27 pares que dicen lo mismo o casi lo mismo ya no salen juntos como respuestas | **Integrada en `master`** (2026-12-29, `c82f4a24`). Sin migración, variables ni dependencias; no toca `AGENTS.md` |
 | Claude Code | `sonidos-cuaderno` | `claude-code-chinese-lesson-escuchar` | 3096 | «¿Cómo se lee?»: la tarjeta se completa al responder, las opciones ya no delatan la respuesta y el fallo dice qué cambia (D45) | **Integrada en `master`** (2026-12-29, `c2ab179c`), con GO de Ever. Sin migración, variables ni dependencias; no toca `AGENTS.md`. **Tras unir:** `npm run test:unit`, `node tests/scripts/sonidos-cuaderno.mjs [puerto]`, `npm run test:xiaomo` y, contra `hanzi-dev`, `sonidos-con-sesion.mjs` y `memoria-respuestas.mjs` |
+| Claude Code | `gramatica-cuaderno` | `claude-code-chinese-lesson-escuchar` | 3096 | «Gramática»: propuesta y prototipo | Espera el GO de Ever. No integrar |
 
 ### Pendientes de tareas ya integradas
 

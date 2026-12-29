@@ -5122,3 +5122,13 @@ Respaldo `backups/supabase-dev-2026-12-29T1959.json` y las cuatro en `hanzi-dev`
 - **Base de producción,** con GO de Ever: 8 pinyin de `correcciones-pinyin-c.json`. Respaldo `backups/supabase-2026-12-29T1958.json`; comparado con él, cambiaron solo esas 8 filas de `sentences`, solo en `pinyin`.
 - **Sin hacer, piden GO de Ever:** cargar 4 significados en inglés de HSK 3 (simulados, cuadran) y generar los audios de Gramática con Azure.
 - **Sin probar:** celular real.
+
+## 2026-12-29 — «Gramática»: propuesta y prototipo (rama `gramatica-cuaderno`)
+
+- **Prototipo, sin programar:** `design/practicar/gramatica/prototipo.html` (Concentración). La frase se escribe en papel de redacción
+  chino (作文纸), una casilla por carácter, y la corrección va encima de lo escrito, en la franja libre entre renglones.
+- **Problemas de hoy:** la regla sale antes de responder; al fallar no se dice qué cambió y a 360 px el panel tapa la frase del alumno;
+  la respuesta no trae pinyin ni audio.
+- **Probado:** 20 estados en seis tamaños, claro y oscuro, en Chromium y WebKit. La IA y el teclado del celular están simulados.
+- Espera el GO de Ever.
+Capturas: `bitacora-capturas/2026-12-29/22-gramatica-antes-*.png` (4). Captura pendiente: el después, cuando se programe.
