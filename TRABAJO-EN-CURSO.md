@@ -21,8 +21,8 @@ La integradora revisa GitHub cada 30 minutos, por orden de Ever, y pone al día 
   `trazos-sobre-caracter`, `ensayo-clase`, `tonos-cuaderno`,
   `cierre-repasadas`, `hueco-palabra-entera`, `trazos-desborde`, `parejas-cuaderno`, `hoja-usos-2`, `pinyin-temario`, `frases-teclear-cuaderno`, `clase-sin-senal`, `pinyin-escritura`, `cola-por-cuenta` y `teclear-cuaderno`.
 - **Falló:** nada pendiente. La prueba de `clase-sin-senal` que falló primero ya pasa: cerraba la página antes de que el navegador guardara la respuesta.
-- **Espera a Ever (GO):**
-  - Guardar en GitHub una copia de `unslop-practicar` (15 archivos sin commit) y de `habla-practicar`, sin unirlas.
+- **Espera a Ever (GO):** nada.
+- **Solo como copia en GitHub, no integrar:** `unslop-practicar` (`65e83c2f`) y `habla-practicar` (`1819d0f1`).
 - **Base de producción:** 64 significados pasaron a «clasificador» el 2026-12-28, con GO de Ever y respaldo previo.
   El mismo día se cargaron el español y el pinyin de 120 frases de ejemplo de HSK 1 a 3, también con GO y respaldo.
   El 2026-12-29, 132 significados de HSK 1, 24 frases de ejemplo, 11 matices y 202 significados en inglés, igual.

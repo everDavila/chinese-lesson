@@ -4924,3 +4924,8 @@ Capturas: `bitacora-capturas/2026-12-29/17-teclear-antes-*`, `18-teclear-despues
 - Con GO de Ever. Respaldo previo: `backups/supabase-2026-12-29T1914.json` (46 tablas).
 - **Cargado:** 100 significados y 13 traducciones (`correcciones-hsk2-3-b.json`), 50 pinyin (`correcciones-pinyin.json`) y 11 pinyin (`correcciones-pinyin-b.json`). Los tres lotes se simularon antes, sin descuadres.
 - **Comparado con el respaldo:** cambiaron 101 filas de `senses` y 72 de `sentences`, solo en `meaning_es`, `pinyin` y `translation_es`. Todo coincide con lo aprobado. No cambió ninguna frase en chino ni el número de filas.
+
+## 2026-12-29 — Copia en GitHub de `unslop-practicar` y `habla-practicar`
+
+- Con GO de Ever. Los 15 archivos sueltos de `unslop-practicar` quedaron en el commit `65e83c2f`, y las dos ramas, que solo estaban en esta PC, se subieron a GitHub. No se unieron a `master` ni se probaron.
+- Antes de subirlas se revisó que no llevaran claves, correos ni archivos privados.
