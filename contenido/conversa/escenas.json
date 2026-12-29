@@ -14,7 +14,7 @@
       "abre": { "zh": "你好！我叫王丽。你叫什么名字？", "es": "¡Hola! Me llamo Wang Li. ¿Cómo te llamas?" },
       "metas": [
         { "id": "nombre", "es": "Di cómo te llamas.", "cues": [["叫", "是"]] },
-        { "id": "pais", "es": "Pregúntale de dónde es.", "cues": [["哪国人", "哪里人", "哪儿人", "哪儿来", "哪里来"]] },
+        { "id": "pais", "es": "Pregúntale de dónde es.", "cues": [["哪国人", "哪里人", "哪儿人", "哪儿来", "哪里来", "哪国", "你呢"]] },
         { "id": "chino", "es": "Cuéntale que estudias chino.", "cues": [["汉语", "中文"]] }
       ],
       "palabras": [

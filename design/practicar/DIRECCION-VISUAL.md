@@ -69,17 +69,16 @@ oscura) y se usa por su nombre.
 > traducción (`src/lib/sentence-highlight.ts`). Tonos y Parejas todavía con su versión anterior.
 >
 > **Regla de Ever (2026-12-26): al responder, siempre la palabra en contexto.** Hecho en Elegir, Oír y Pinyin
-> con `practice/example-sentence.tsx`; en Completar la frase es la propia pregunta (D35). Falta en Ordenar, Tonos y Parejas.
+> con `practice/example-sentence.tsx`; en Completar (D35) y Ordenar (D36) la frase es la propia pregunta. Falta en Tonos y Parejas.
 
 - **Al tocar**, sin paso de confirmación: cambian los estados y aparece el audio en la
   tarjeta (botón redondo, sin rojo: regla del rojo en DECISIONES.md; «Oír … otra vez»).
 - **La respuesta va en el contenido, no en el panel.** La correcta en verde con ✓; la tuya,
   si fallaste, en rojo con ✗ y **lo que de verdad es** («es 朋友 péngyou», o «es "amigo"»).
   Nada se repite: lo que ya está en pantalla no vuelve a salir abajo.
-- **Ordenar:** tu orden se queda en rojo (pieza por pieza). Debajo, «Era así»: las mismas
-  piezas bajan una a una desde tu frase hasta su sitio (unos 1,2 s, tocar lo salta, con
-  movimiento reducido aparece armada); al terminar la fila se pone verde y salen el porqué y
-  el audio.
+- **Ordenar** (D36, 2026-12-28): tu orden se queda en el renglón y van en rojo con ✗ solo las palabras que
+  hay que mover. Esas viajan a su sitio en la respuesta, que ocupa las casillas ya vacías; con movimiento
+  reducido aparecen puestas. Debajo, el porqué (nota escrita antes, sin IA en vivo) o entre cuáles va.
 - **Panel de abajo:** teñido de verde (acierto) o rojo (fallo), con icono, título («¡Bien!»,
   «No era esa», «No era así») y «Siguiente» en
   `primary`. Nunca avanza solo. Sin mascota: Xiaomo queda para el cierre.

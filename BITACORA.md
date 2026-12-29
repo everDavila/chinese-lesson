@@ -4036,6 +4036,25 @@ Capturas: `completar-antes-*`, `completar-despues-*` (390 y 1280, claro y oscuro
 - **Visto, sin corregir:** a 360 × 640 px y con la frase más larga del banco, el panel de abajo tapa parte de la segunda fila de opciones al responder; se ve al deslizar.
 - **Sin probar:** celular real, lector de pantalla y producción con sesión. La lista de palabras equivalentes no la revisó la profesora.
 
+## 2026-12-28 — «Responde» preparado para Practicar, y sus 24 audios (rama `responde-practicar`)
+
+- **Audios (GO de Ever):** los 24 textos del segundo turno, con Xiaoxiao, en producción. 336 caracteres facturados, 324 KB, 0 fallos. Comprobado: los 48 textos que suenan tienen su mp3.
+- **Practicar:** «Responde» entra en «Comprensión auditiva». Se elige el nivel y salen cuatro conversaciones, primero las que no hizo o falló. Guarda cada respuesta en la memoria y suma tiempo; no toca el repaso de palabras. Detalle en BRIEF-RESPONDE.md.
+- **No se ve todavía, a propósito:** solo muestra conversaciones con estado `reviewed` y las 12 siguen en borrador. Al marcar la primera, aparece. Por enlace directo dice que falta la revisión.
+- **Nivel de expresividad:** Concentración en las preguntas. Reusa la hoja de Practicar, las tarjetas de nivel y la pantalla del piloto; nada visual nuevo.
+- **Migración `20261228090000_responde.sql`:** solo añade `responde` a los ejercicios admitidos en `student_answers`. **Aplicada solo en `hanzi-dev`** (respaldo `backups/supabase-dev-2026-12-29T0042.json`). En producción va antes que el código.
+- **Probado:** `tsc`, `eslint`, 579 unitarias (3 nuevas), `next build` y `capturas-responde.mjs` en los tres niveles. `tests/scripts/responde-con-sesion.mjs`, contra `hanzi-dev` con un alumno temporal que se borra, en los dos casos: con todo en borrador no sale; con las 12 marcadas como revisadas solo durante la prueba, guarda las 8 respuestas, no toca el repaso, repetir no guarda, la siguiente tanda empieza por la fallada y Diagnóstico abre.
+- **Corregido en el recorrido:** `capturas-responde.mjs` esperaba 8 s a que sonara la última conversación entera; con los mp3 reales dura hasta 12 y ahora espera 20.
+- **Sin probar:** celular real, Safari, inglés y chino en pantalla, y nadie que sepa bien chino ha revisado los diálogos.
+- Capturas: `bitacora-capturas/2026-12-28/practicar-responde-390{,-oscuro}-{practicar,hoja,final}.png`.
+
+## 2026-12-28 — Integración de `responde-practicar` a `master`
+
+- Merge `b288ff2`, con GO de Ever y sin choques. Migración `20261228090000_responde.sql` aplicada en producción antes de subir el código; respaldo previo `backups/supabase-2026-12-29T0333.json` y ninguna migración pendiente después.
+- **Probado:** GitHub en verde, `next build`, `tsc`, `eslint`, 579 unitarias, `validate:content`, `test:db`, `capturas-responde.mjs` y, contra `hanzi-dev`, `responde-con-sesion` (con todo en borrador), `mis-errores` y `clase-de-hoy`. Xiaomo, 80 de 82: las dos conocidas de la analítica de Vercel en el build local.
+- **No se ve todavía:** las 12 conversaciones siguen en borrador hasta que las revise la profesora.
+- **Sin probar:** celular real, Safari y producción con sesión.
+
 ## 2026-12-28 — Ejemplos cuya traducción perdía la palabra (rama `ejemplos-que-ensenan`)
 
 - **Qué:** triaje de los avisos C (19), D (138) y G (536) de `auditar-ejemplos.mjs` en HSK 1 a 3. La mayoría es ruido; se corrigen 22 traducciones y un pinyin (把门开开, «Bǎmén» → «Bǎ mén»). Son 24 filas: 4 en HSK 1, 3 en HSK 2 y 17 en HSK 3. **Ningún cambio toca el chino.**
@@ -4044,6 +4063,185 @@ Capturas: `completar-antes-*`, `completar-despues-*` (390 y 1280, claro y oscuro
 - **Quedan para la tanda del chino, con audio, tras la profesora:** 我起床早 (más natural 我起得早), 你听见吗 (你听见了吗), 我不要一辆车; y un espacio antes de «？» en 你愿意等吗, 谁渴了 y 这是谁的手表呢.
 - **Probado:** `validate:content`, `validate-spanish` y 576 unitarias.
 - **Sin probar:** `next build`, celular real y la revisión del chino por una persona. Sin capturas: son textos dentro de pantallas que no cambian.
+
+## 2026-12-28 — Integración de `ejemplos-que-ensenan` a `master`
+
+- Merge `12280f9`, en la revisión que ordenó Ever. Choque solo en la bitácora. Solo contenido: no cambia ningún carácter chino ni la estructura; sin migración, variables ni dependencias.
+- **Probado:** GitHub en verde, `next build`, `tsc`, `eslint`, 579 unitarias, `validate:content`, `validate-spanish` y Xiaomo (80 de 82: las dos conocidas de la analítica de Vercel en el build local).
+- **Pendiente:** cargar las 24 frases en la base de producción espera el GO de Ever. La simulación da 4 de HSK 1, 3 de HSK 2 y 17 de HSK 3, sin altas ni borrados.
+- **Sin probar:** celular real y la revisión del chino por una persona.
+
+## 2026-12-28 — Fallar de oído ya no reinicia la lectura (rama `oido-aparte`)
+
+**Por qué.** Fallar una palabra en «Escuchar» o «Frases» también ponía a cero su tarjeta de lectura. Era un detalle mientras ahí
+salían casi solo palabras del día; desde `oido-por-dia` la clase trae palabras viejas para oírlas, y las que ya se leían bien
+volvían al repaso desde cero. La simulación de aquella rama no lo contaba.
+
+**Qué cambió.** Si la tarjeta ya se ganó algún día, un fallo de oído no la toca: solo reinicia la cuenta del oído. Si la palabra
+apenas empieza o nunca se vio, vuelve en minutos, como antes. Vale en la clase y en Practicar. El fallo se guarda igual
+(`student_events`, `student_answers`), así que «Lo que te cuesta» no cambia. Los demás ejercicios siguen igual. Ninguna pantalla
+cambia. Sin migración, variables ni dependencias. Lo ya reiniciado antes de este cambio no se repara.
+
+**Medido** con `scripts/simular-clases.mjs`, que ahora cuenta este efecto (`FALLO_REINICIA=1` da el comportamiento anterior).
+Palabras vistas en 90 días, con 85 % de acierto y a diario: 15 min, de 166 a 195; 30 min, de 315 a 364; 60 min, de 343 a 449.
+Costo: con menos palabras que vuelven a cero hay más por oír, y las oídas en tres días distintos bajan (30 min: del 62 al 49 %).
+Es un modelo, no una predicción.
+
+**Probado** contra un build con `hanzi-dev`: `volver-a-oir.mjs` (ahora responde el bloque y mira las tarjetas), `escuchar-con-sesion`
+y `clase-en-inicio`. `tsc`, `eslint` y 578 unitarias (2 nuevas).
+
+**Sin probar:** celular real, Safari y producción con sesión. «Frases» usa el mismo código, pero no tiene recorrido propio de esto.
+
+Capturas: no aplica, ninguna pantalla cambia.
+
+## 2026-12-28 — Integración de `oido-aparte` a `master`
+
+- Merge `c529329`, en la revisión que ordenó Ever. Choque solo en la bitácora; sin migración, variables ni dependencias. Corrige un efecto de `oido-por-dia`, que ya estaba en producción.
+- **Probado:** GitHub en verde, `next build`, `tsc`, `eslint`, 581 unitarias, `validate:content`, y contra `hanzi-dev` `volver-a-oir`, `escuchar-con-sesion` en HSK 2, `completar-con-sesion`, `clase-en-inicio`, `clase-de-hoy` y `mis-errores`. Xiaomo, 80 de 82: las dos conocidas de la analítica de Vercel en el build local.
+- **Sin probar:** celular real, Safari y producción con sesión. «Frases» no tiene recorrido propio de este cambio.
+
+## 2026-12-28 — Propuesta para «Ordenar» (D36, sin programar)
+
+**Medido** con las tandas de HSK 1 a 3 (973 frases; 27 palabras no tienen frase que sirva):
+- Con una sola pieza fuera de sitio, hoy se marca en rojo el 61 % de la frase de media, y en el 12 % de los casos, entera.
+  Si el «cuándo» se deja al final, como en español, el 79 %. Señalando solo lo que hay que mover, el 21 %.
+- Al tocar una pieza, todas las que quedan cambian de sitio (6 de 6 en 390 y en 1280 px).
+- 26 frases llevan una coma o un signo en medio que hoy no se muestra ni al corregir.
+- 295 frases son de tres piezas. En HSK 2 y 3, 134 de las 171 palabras con frase de tres tienen otra más larga (sin contar
+  el filtro de palabras ya vistas).
+- `reports/orden/frases-etiquetadas.json` (27 dic, borrador sin revisar) tiene una nota de «por qué» por frase: 751 de las 973
+  sirven sin problema señalado, y nombran la pieza movida en el 67 % de los errores de una pieza.
+
+**Hecho:** prototipo con ocho frases reales. Recorrido completo, con y sin pinyin, en 360, 390, 430, 1036 y 1280 px, y en 320 y
+768 px antes del último ajuste, que solo toca de 1024 a 1199 px: nada tocable se mueve y nada se corta. **Sin probar:**
+celular real y lector de pantalla. **Falta:** GO de Ever.
+
+Capturas: `ordenar-antes-*`, `ordenar-antes-media-*` y `ordenar-antes-respondida-*`, `{390,1280}-{claro,oscuro}.png`.
+
+## 2026-12-28 — «Ordenar» como renglón de cuaderno (D36, rama `ordenar-cuaderno`)
+
+GO de Ever a las cinco recomendaciones, incluidas las notas sin revisar por la profesora.
+
+- **Pantalla.** Se escribe en un renglón con cursor; cada palabra tiene su casilla fija y al usarla queda el hueco. Quitar una deja
+  el cursor ahí. «Comprobar» ocupa el sitio del panel (`PracticeActionBar notebook`): al corregir no se mueve nada.
+- **Al fallar.** En rojo solo lo que hay que mover (`checkOrder` busca el mínimo); solo eso viaja a su sitio.
+- **El porqué.** `contenido/ordenar-notas.json`: 912 notas del borrador del 27 dic, releídas una por una; fuera las que tenían un
+  problema señalado y una de corte dudoso, y cuatro con otra redacción. Sale solo si explica la palabra que falló (`orderWhy`); si no, entre cuáles va.
+- **Frase.** Desde HSK 2, si la que toca es de tres piezas, la primera de cuatro o más que no traiga más palabras sin ver. La maestra se respeta.
+- **Comas** de dentro, al corregir. Dos frases más admiten otro orden (最近她就要出国了 y 谢谢，我没事).
+- **Medido** con las tandas de HSK 1 a 3 en `hanzi-dev`, con la frase que de verdad elige Practicar (973):
+  con una pieza fuera de sitio se marca el 20 % de la frase (antes, el 60 %); frases de tres piezas en HSK 2 y 3, 52 (la regla cambia 95).
+- **Corrección a lo dicho en la propuesta:** la cobertura de las notas se midió con la primera frase de cada palabra, no con la que
+  elige Practicar. No son 751 de 973 sino **481**, y el porqué sale en el **30 %** de los errores de una pieza.
+- **Probado.** `tsc`, `eslint`, unitarias, `next build`, Xiaomo 82 de 82, `ordenar-cuaderno.mjs` (154 frases en Chromium y 154 en WebKit,
+  siete tamaños, claro y oscuro), las 973 frases reales en 360, 390, 1036 y 1280 px sin cortes ni saltos, y contra `hanzi-dev`
+  con alumnos temporales ya borrados, `ordenar-con-sesion` y `clase-de-hoy`.
+- **Sin probar:** celular real, lector de pantalla y producción con sesión.
+
+Capturas: `ordenar-despues-*`, `ordenar-despues-media-*` y `ordenar-despues-respondida-*`, `{390,1280}-{claro,oscuro}.png`, y `ordenar-sesion-390-{claro,oscuro}.png`.
+
+## 2026-12-28 — Integración de `ordenar-cuaderno` a `master`
+
+- Merge `580790f`, en la revisión que ordenó Ever. Sin choques, migración, variables ni dependencias. En `AGENTS.md` solo añade `ordenar-largas` a la lista de pantallas del banco. Según su sesión, Ever aprobó el prototipo, pero no ha visto la pantalla programada.
+- **Probado:** GitHub en verde, `next build`, `tsc`, `eslint`, 588 unitarias, `validate:content`, `ordenar-cuaderno.mjs` (154 frases), y contra `hanzi-dev` `ordenar-con-sesion`, `completar-con-sesion`, `clase-de-hoy` y `mis-errores`. Visuales, 29 pasan y 7 saltadas. Xiaomo, 80 de 82: las dos conocidas de la analítica de Vercel en el build local.
+- **Sin probar:** celular real, lector de pantalla y producción con sesión. Las 912 notas del porqué no las revisó la profesora.
+
+---
+
+## 2026-12-28 — «Conversa»: «你呢？» cumple «Pregúntale de dónde es»
+
+**Qué pasó.** Ever probó la escena del compañero nuevo en el servidor de desarrollo: contestó de dónde es y devolvió
+la pregunta con «你呢？». La meta `pais` no se marcó. Una meta pide que la IA la dé por cumplida **y** que lo escrito
+tenga una de sus pistas; las pistas eran solo 哪国人, 哪里人, 哪儿人, 哪儿来 y 哪里来.
+
+**Arreglo.**
+- `contenido/conversa/escenas.json`: `h1-companero/pais` suma las pistas 哪国 y 你呢.
+- `src/lib/conversa.ts`: la instrucción de la IA dice que un «你呢？» que devuelve la pregunta que ella hizo cuenta
+  como hacer esa pregunta. La IA sigue siendo la que juzga el contexto: la pista sola no basta.
+- `tests/unit/conversa.test.ts`: caso con «我是秘鲁人。你呢？».
+
+**Pruebas.** tsc, eslint, `conversa.test.ts` (10/10) y `validate:content`. Sin capturas: no cambia nada visible.
+Sin probar con la IA real: lo prueba Ever en el servidor (puerto 3095).
+
+## 2026-12-28 — Integración del arreglo de `conversa` a `master`
+
+- Merge `565ce3f`, en la revisión que ordenó Ever. Choques solo en los documentos; la rama traía dos filas viejas de `TRABAJO-EN-CURSO.md`, retiradas. Sin migración, variables ni dependencias.
+- **Probado:** `next build`, `tsc`, `eslint`, 588 unitarias, `validate:content`, `test:db` y Xiaomo (80 de 82: las dos conocidas de la analítica de Vercel en el build local). La rama es anterior al flujo de GitHub y no tiene corrida propia; valen estas y la de `master`.
+- **Sin probar:** con la IA real, porque gasta en DeepSeek y Azure.
+
+---
+
+## 2026-12-28 — «Conversa»: la burbuja ya no es un botón con otro botón dentro
+
+**Qué pasó.** Al probar en el celular, Ever vio el aviso de Next «In HTML, `<button>` cannot be a descendant of
+`<button>`». Cada burbuja de ella era un `<button>` (al tocarla muestra el pinyin y qué dice) con el botón «Oír otra
+vez» dentro.
+
+**Arreglo** (`src/components/student/conversa-game.tsx`). La burbuja es un `div` con las mismas clases. Un `<button>`
+vacío la cubre entera (`absolute inset-0`, con `aria-expanded` y `aria-label` «Ver/Ocultar pinyin y traducción»), y el
+botón de audio va encima con `relative`. Se ve igual y se toca igual.
+
+**Pruebas.** tsc, eslint y `tests/scripts/conversa.mjs` contra hanzi-dev con IA y voz reales: «Todo bien». El
+recorrido ahora también falla si la consola avisa de HTML inválido o de hidratación (antes solo miraba errores de
+página, por eso no lo vio).
+Capturas: `bitacora-capturas/2026-12-28/conversa-3-conversando-390.png` y `conversa-3-conversando-390-oscuro.png`
+(revisadas: sin cambio visible). Sin captura del antes: el aviso salía en el celular de Ever.
+
+## 2026-12-28 — Integración del arreglo de las burbujas de `conversa` a `master`
+
+- Merge `38b45d3`, en la revisión que ordenó Ever. Sin choques, migración, variables ni dependencias. Se conserva la fila anterior de `TRABAJO-EN-CURSO.md`, que dice lo de su migración.
+- **Probado:** GitHub en verde, `next build`, `tsc`, `eslint`, 588 unitarias, `validate:content` y Xiaomo (80 de 82: las dos conocidas de la analítica de Vercel en el build local). El recorrido con IA real lo pasó su sesión; no se repitió porque gasta.
+- **Sin probar:** que el aviso ya no salga en el celular de Ever.
+
+---
+
+## 2026-12-28 — «Conversa»: «¿Cómo lo digo?» con nombres propios
+
+**Qué pasó.** Ever pidió «soy ever» y vio «No pude buscarlo ahora». DeepSeek sí respondía (tres llamadas de ~1,3 s en
+el registro del servidor), pero con el nombre en letras latinas (我是Ever), y `parseHint` solo acepta hanzi: la
+respuesta se descartaba y salía el mensaje genérico.
+
+**Arreglo.** `HINT_SYSTEM` (`src/lib/conversa.ts`) pide solo hanzi y que un nombre propio o una palabra extranjera vaya
+con su transcripción habitual (Ana → 安娜, Perú → 秘鲁), diciéndolo en «porque».
+
+**Pruebas.** tsc y `conversa.test.ts`. Dos llamadas reales con la instrucción nueva: «soy ever» → 我是埃韦尔。 y
+«soy de Perú» → 我是秘鲁人, las dos aceptadas por `parseHint`. Sin cambio visible.
+
+## 2026-12-28 — Integración de los nombres propios de `conversa` a `master`
+
+- Merge `b3d3d05`, en la revisión que ordenó Ever. Sin choques, migración, variables ni dependencias.
+- **Probado:** GitHub en verde, `next build`, `tsc`, `eslint`, 588 unitarias, `validate:content` y Xiaomo (80 de 82: las dos conocidas de la analítica de Vercel en el build local). Las llamadas con IA real las hizo su sesión; no se repitieron porque gastan.
+- **Sin probar:** celular real y producción con sesión.
+
+---
+
+## 2026-12-28 — «Conversa»: dos frenos antes de pagar otra respuesta
+
+**Origen.** Ever escribió 哦 tres veces seguidas: tres llamadas pagadas y tres respuestas iguales (没关系。你是哪国人？).
+El gasto ya tenía techo (12 turnos por escena, 300 llamadas por alumno al día, USD 1 al día para todos), pero cada
+mensaje sin sentido se pagaba igual. GO de Ever a los dos frenos propuestos.
+
+**Qué cambió.**
+- `src/lib/conversa.ts`: `repeatsLast` (la frase es igual a la última del alumno, sin contar puntuación ni espacios),
+  `missesInARow` y `MISSES_BEFORE_HELP = 2`.
+- `src/components/student/conversa-game.tsx`: freno 1, «Ya lo dijiste. Prueba otra forma o pide «¿Cómo lo digo?».» y no
+  se manda. Freno 2: con dos «no te entendí» seguidos, el siguiente envío no va a la IA; se abre «¿Cómo lo digo?» con la
+  nota «Dos veces no te entendió. Antes de intentarlo otra vez, mira cómo se dice.» (mismo estilo que el aviso de «No te
+  entendió»). Tras recibir una ayuda, los fallos anteriores dejan de contar; la frase escrita queda en el campo.
+- `src/actions/conversa.ts`: el turno rechaza una frase igual a la anterior del alumno aunque llegue sin pasar por el
+  navegador.
+
+**Pruebas.** tsc, eslint, `test:unit` (589) con un caso nuevo de los frenos, y `tests/scripts/conversa.mjs` contra
+hanzi-dev con IA real («Todo bien»), que ahora comprueba el freno 1.
+Captura pendiente: la nota del freno 2 en «¿Cómo lo digo?» (depende de que la IA no entienda dos veces; la prueba Ever
+en vivo).
+
+## 2026-12-28 — Integración de los dos frenos de `conversa` a `master`
+
+- Merge `6506a20`, en la revisión que ordenó Ever. Sin choques, migración, variables ni dependencias.
+- **Probado:** GitHub en verde, `next build`, `tsc`, `eslint`, 589 unitarias, `validate:content` y Xiaomo (80 de 82: las dos conocidas de la analítica de Vercel en el build local). El recorrido con IA real lo pasó su sesión; no se repitió porque gasta.
+- **Visto al leer el código, sin corregir:** tras dos «no te entendí», cada envío reabre «¿Cómo lo digo?» hasta recibir una ayuda. Si la ayuda falla, no se puede seguir la escena: solo queda «Terminar aquí».
+- **Sin probar:** el freno 2, celular real y producción con sesión.
 
 ## 2026-12-28 — Significados de HSK 1: propuesta (rama `significados-hsk1`)
 

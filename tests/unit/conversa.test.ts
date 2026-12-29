@@ -3,6 +3,8 @@ import { readFileSync } from "node:fs";
 import test from "node:test";
 import {
   cuesMet,
+  missesInARow,
+  repeatsLast,
   goalsMet,
   hintMessages,
   lineProblem,
@@ -58,6 +60,8 @@ test("una meta se cumple solo si la IA lo dice y el alumno escribió la pista; h
   assert.deepEqual(goalsMet(cafe, ["cafe", "azucar"], ["我要一杯咖啡", "加牛奶"]), ["cafe"], "la IA dijo azúcar sin que lo escribiera");
   assert.deepEqual(goalsMet(cafe, [], ["我要一杯咖啡", "加牛奶"]), [], "la pista sola no basta");
   assert.deepEqual(goalsMet(cafe, ["total"], ["多少钱？"], ["cafe"]), ["cafe", "total"]);
+  const pais = scenes.find((s) => s.id === "h1-companero")!.metas.find((g) => g.id === "pais")!;
+  assert.ok(cuesMet(pais, ["我是秘鲁人。你呢？"]), "«你呢» devuelve la pregunta de dónde es");
 });
 
 test("detecta lo que ella dice por encima del nivel", () => {
@@ -110,4 +114,15 @@ test("las instrucciones llevan la conversación como datos y piden ignorar órde
 
 test("palabras de la escena que usó el alumno", () => {
   assert.deepEqual(wordsUsed(cafe, mine([open, { who: "yo", zh: "热的，加牛奶" }, { who: "ella", zh: "要糖吗" }])), ["热", "加"]);
+});
+
+test("frenos: la misma frase otra vez y los «no te entendí» seguidos", () => {
+  const lines = [{ who: "ella" as const, zh: "你叫什么名字？" }, { who: "yo" as const, zh: "哦" }, { who: "ella" as const, zh: "不好意思，我没听懂。" }];
+  assert.ok(repeatsLast(lines, "哦"), "igual a su frase anterior");
+  assert.ok(repeatsLast(lines, " 哦。"), "la puntuación y los espacios no cuentan");
+  assert.ok(!repeatsLast(lines, "我叫安娜"));
+  assert.ok(!repeatsLast(lines.slice(0, 1), "你叫什么名字？"), "lo que dijo ella no cuenta");
+  assert.equal(missesInARow([true, false, false]), 2);
+  assert.equal(missesInARow([false, true]), 0);
+  assert.equal(missesInARow([]), 0);
 });

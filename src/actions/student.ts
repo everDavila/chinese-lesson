@@ -1,6 +1,6 @@
 "use server";
 
-import { dismissedState, nextState, type SrsNext, type SrsOutcome, type Stage } from "@/lib/srs";
+import { afterEarMiss, dismissedState, nextState, type SrsNext, type SrsOutcome, type Stage } from "@/lib/srs";
 import { createClient } from "@/lib/supabase/server";
 
 // Avance del alumno con cuenta (docs/DISENO-AVANCE-ESTUDIANTE.md). Sin sesión
@@ -12,6 +12,8 @@ export type Skill = "recognize" | "write";
 export type PracticeEventInput = {
   /** Habilidad practicada; por defecto la escritura (el ejercicio de trazos). */
   skill?: Skill;
+  /** Se preguntó de oído: fallar no baja la tarjeta de lectura que ya se ganó sus días. */
+  byEar?: boolean;
   sessionId: string;
   senseId: string;
   outcome: "correct" | "wrong" | "gave_up" | "known";
@@ -62,7 +64,7 @@ async function updateWordState(
   senseId: string,
   skill: Skill,
   lastOutcome: string | null,
-  compute: (prev: { stage: Stage; intervalDays: number; lastOutcome: string | null } | null) => SrsNext,
+  compute: (prev: { stage: Stage; intervalDays: number; lastOutcome: string | null } | null) => SrsNext | null,
 ) {
   const { data: row } = await supabase
     .from("student_word_state")
@@ -72,6 +74,7 @@ async function updateWordState(
     .eq("skill", skill)
     .maybeSingle();
   const next = compute(row ? { stage: row.stage as Stage, intervalDays: Number(row.interval_days), lastOutcome: (row.last_outcome as string | null) ?? null } : null);
+  if (!next) return;
   const { error } = await supabase.from("student_word_state").upsert(
     {
       student_id: studentId,
@@ -127,7 +130,7 @@ export async function recordPracticeEvent(e: PracticeEventInput): Promise<boolea
     console.error("Evento del alumno:", error.message);
     return false;
   }
-  await updateWordState(supabase, id, e.senseId, e.skill ?? "write", e.outcome, (prev) => nextState(prev, e.outcome as SrsOutcome, e.rating, new Date()));
+  await updateWordState(supabase, id, e.senseId, e.skill ?? "write", e.outcome, (prev) => (e.byEar === true && e.outcome === "wrong" ? afterEarMiss(prev, new Date()) : nextState(prev, e.outcome as SrsOutcome, e.rating, new Date())));
   return true;
 }
 

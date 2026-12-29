@@ -2,6 +2,10 @@
 
 Una entrada por cada cambio aprobado por Ever: qué cambió, su ID en decisions.md y qué catálogos se tocaron.
 
+## 2026-12-28 · «Ordenar» como renglón de cuaderno
+- Aprobada D36. Cambia la animación anterior de «Ordenar»: ahora viajan solo las palabras que cambian de sitio. learning-patterns y DIRECCION-VISUAL.md suman el patrón «señalar solo lo que hay que mover».
+- Pieza común: `PracticeActionBar notebook`, del mismo alto que el panel de resultado, para que nada se mueva al corregir. Catálogos: sin cambios.
+
 ## 2026-12-28 · «Completar» sobre la hoja de cuaderno
 - Aprobada D35. La cuadrícula 2×2 de «Elegir» suma un segundo ejercicio; learning-patterns suma su caso. Catálogos: sin cambios.
 

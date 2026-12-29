@@ -83,7 +83,7 @@ try {
     if (await visible(btn("No sé"))) return btn("No sé").click();
     const option = page.locator("main ul button[aria-pressed=false]:enabled");
     if (await visible(option)) return option.first().click();
-    const tile = page.locator("main button[aria-label^='Poner']:enabled, main [aria-label^='Palabras'] button:enabled, main [aria-label^='Piezas'] button:enabled");
+    const tile = page.locator("main button[aria-label^='Poner']:enabled, main [aria-label^='Palabras'] button:enabled:not([aria-disabled]), main [aria-label^='Piezas'] button:enabled");
     if (await visible(tile)) return tile.first().click();
     await page.waitForTimeout(80);
   };

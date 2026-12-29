@@ -34,3 +34,9 @@ export function score(turns: readonly Turn[], answers: readonly number[], helped
 
 /** «Entendiste 3 solo de oído.» */
 export const earSummary = (byEar: number) => (byEar === 0 ? "Ninguna fue solo de oído." : `Entendiste ${byEar} solo de oído.`);
+
+/** Conversaciones por tanda: a dos turnos cada una, ocho respuestas. */
+export const REPLY_SIZE = 4;
+
+/** Con qué nombre se guarda cada respuesta en la memoria (`item`). */
+export const replyItem = (dialogue: string, turn: number) => `${dialogue}#${turn + 1}`;

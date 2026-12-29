@@ -37,16 +37,19 @@ function wordsOf({ zh, pinyin }: Pick<Sentence, "zh" | "pinyin">, known: Readonl
   });
 }
 
+const newWords = (words: readonly string[], batch: ReadonlySet<string>, seen: ReadonlySet<string>) => words.filter((w) => !batch.has(w) && !seen.has(w)).length;
+const otherWords = (sentence: Pick<Sentence, "zh" | "pinyin">, own: string, batch: ReadonlySet<string>, seen: ReadonlySet<string>) =>
+  [...new Set(wordsOf(sentence, new Set([...batch, ...seen, own])))].filter((w) => w !== own);
+
 /**
  * Cuánto encaja una frase de `own`: suma por cada otra palabra de la tanda (hasta dos) y por tener
  * alguna ya vista; resta por cada palabra que el alumno no conoce.
  */
 export function sentenceFit(sentence: Pick<Sentence, "zh" | "pinyin">, own: string, batch: ReadonlySet<string>, seen: ReadonlySet<string>): number {
-  const words = [...new Set(wordsOf(sentence, new Set([...batch, ...seen, own])))].filter((w) => w !== own);
+  const words = otherWords(sentence, own, batch, seen);
   const linked = words.filter((w) => batch.has(w) && !COMMON_WORDS.has(w)).length;
   const reused = words.some((w) => seen.has(w) && !batch.has(w) && !COMMON_WORDS.has(w));
-  const unknown = words.filter((w) => !batch.has(w) && !seen.has(w)).length;
-  return 2 * Math.min(linked, 2) + Number(reused) - unknown;
+  return 2 * Math.min(linked, 2) + Number(reused) - newWords(words, batch, seen);
 }
 
 /** Lo que pierde una frase que ya salió con otra palabra de la tanda: repetir la pregunta no es conectar. Es el máximo que puede sumar. */
@@ -58,7 +61,7 @@ export function fitSentences(lesson: Lesson, seen: ReadonlySet<string>): Lesson 
   const used = new Set<string>();
   const ordered = (sentences: readonly Sentence[], own: string) => {
     const out = sentences
-      .map((s) => ({ ...s, fit: sentenceFit(s, own, batch, seen) - (used.has(s.zh) ? REPEATED : 0) }))
+      .map((s) => ({ ...s, fit: sentenceFit(s, own, batch, seen) - (used.has(s.zh) ? REPEATED : 0), unseen: newWords(otherWords(s, own, batch, seen), batch, seen) }))
       .sort((a, b) => Number(b.master ?? false) - Number(a.master ?? false) || b.fit - a.fit);
     if (out[0]) used.add(out[0].zh);
     return out;

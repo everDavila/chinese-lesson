@@ -41,6 +41,7 @@ try {
   const page = await ctx.newPage();
   page.setDefaultTimeout(30_000);
   page.on("pageerror", (e) => check("sin errores de página", false, e.message));
+  page.on("console", (m) => { if (m.type() === "error" && /cannot be a descendant|hydration/i.test(m.text())) check("sin errores de HTML en la consola", false, m.text().slice(0, 120)); });
   const shot = async (name, scheme = "light", full = false) => {
     await page.emulateMedia({ colorScheme: scheme });
     await page.addStyleTag({ content: "nextjs-portal{display:none!important}" });
@@ -89,12 +90,19 @@ try {
     const t = Date.now();
     await page.getByRole("button", { name: "Enviar" }).click();
     await page.waitForFunction((n) => document.querySelectorAll("main span.font-hanzi.text-xl, main p.font-hanzi.text-xl").length >= n + 2, before, { timeout: 30_000 });
-    const reply = await page.locator("main button[aria-expanded] span.font-hanzi").last().innerText();
+    const reply = await page.locator("main div:has(> button[aria-expanded]) span.font-hanzi").last().innerText();
     said.push(line);
     console.log(`   ${line} → ${reply} · ${((Date.now() - t) / 1000).toFixed(1)} s`);
     if (i === 0) {
       await page.locator("main button[aria-expanded]").first().click();
       check("al tocar su frase sale el pinyin y qué dice", /Nǐ hǎo/.test(await page.locator("main").innerText()) && /quieres tomar/.test(await page.locator("main").innerText()));
+      // Freno 1: la misma frase otra vez no llega a la IA.
+      const count = await bubbles();
+      await field.fill(line);
+      await page.getByRole("button", { name: "Enviar" }).click();
+      await page.waitForTimeout(800);
+      check("la misma frase otra vez no se manda", (await page.getByText("Ya lo dijiste").count()) === 1 && (await bubbles()) === count);
+      await field.fill("");
     }
     if (i === 1) {
       await noOverflow("conversación");

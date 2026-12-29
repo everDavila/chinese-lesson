@@ -702,7 +702,7 @@ test.describe("Piloto · ejercicios objetivos", () => {
     await expect(page.locator("#pinyin-answer")).toHaveClass(/border-rating-1/);
   });
 
-  test("ordenar · al fallar, tu orden se queda y «Era así» arma la frase; con movimiento reducido, ya armada", async ({ page }) => {
+  test("ordenar · al fallar, tu orden se queda, solo se señala lo que hay que mover y «Era así» trae la frase con su porqué", async ({ page }) => {
     for (const reduce of [false, true]) {
       await page.emulateMedia({ reducedMotion: reduce ? "reduce" : "no-preference" });
       await open(page, `${PILOT}?p=ordenar`);
@@ -710,9 +710,13 @@ test.describe("Piloto · ejercicios objetivos", () => {
       await GAMES[3].answer(page, false);
       await expect(page.getByLabel("Tu frase")).toBeVisible();
       const answer = page.getByRole("region", { name: "Era así" });
-      await expect(answer.locator("[data-answer-tile]")).toHaveText(w.sentence.tiles.map((t) => new RegExp(`${t}$`)));
-      if (reduce) await expect(answer.getByRole("button", { name: "Oír la frase" })).toBeVisible({ timeout: 300 });
-      else await expect(answer.getByRole("button", { name: "Oír la frase" })).toBeVisible();
+      await expect(answer.locator("[data-ord-answer]")).toHaveText(w.sentence.tiles.map((t) => new RegExp(`${t}。?$`)));
+      await expect(answer.getByRole("button", { name: "Oír la frase" })).toBeVisible();
+      await expect(answer.locator(".ord-why")).toHaveText(/\S/);
+      const red = await page.locator("[data-ord-line][data-move]").count();
+      expect(red).toBeGreaterThan(0);
+      expect(red).toBeLessThan(w.sentence.tiles.length);
+      await expect(answer.locator("[data-move]")).toHaveCount(red);
     }
   });
 
