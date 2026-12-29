@@ -5358,3 +5358,9 @@ un cambio de texto y la frase anterior queda citada arriba.
   `hanzi-dev`, a 390 y 1280 px, claro y oscuro. **Sin probar:** producción con sesión, celular real y la clase en vivo. Nadie que sepa bien chino ha revisado las marcas.
 - **Hallazgo, sin corregir:** unas 25 traducciones al inglés no dicen lo del chino (他高 «He weighs 270 pounds»; 你有一只鸟吗 «Are you mad?»; 她昨天病了 «I was ill yesterday»).
 - Capturas: `bitacora-capturas/2026-12-29/pintada-wei-{390,1280}{,-oscuro}-{antes,despues}.png` (8).
+
+## 2026-12-29 — Integración de traduccion-pintada
+
+- Unida a `master`: en la ficha, la traducción lleva pintado lo que equivale a la palabra. Lo pidió Ever. Sin migración, variables ni dependencias.
+- **Pruebas:** `tsc`, `eslint`, 634 unitarias, `validate:content`, `validate:spanish`, `next build`, 29 visuales y 81 de Xiaomo, con sus dos fallos ya conocidos. `completar-cuaderno` a 360 y 390 px. Contra `hanzi-dev`: `traduccion-pintada`, `completar-con-sesion` y `clase-de-hoy` de 15 min.
+- **Sin probar:** celular real, producción con sesión y clase en vivo, que usa la misma ficha.
