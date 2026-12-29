@@ -169,3 +169,13 @@ export const benchPairsLongLesson = () => lessonOfRows("Parejas", [
   ["买", "mǎi", "comprar", "我去买！", "Wǒ qù mǎi!", "¡Yo voy a comprarlo!"],
 ]);
 export const benchToneLesson = () => lessonOfRows("Tonos", BENCH_TONES);
+
+/** `?p=sonidos-largas`: de una a cuatro sílabas, con dos lecturas (谁), erhua, significados largos y oraciones de dos renglones. */
+export const benchSoundsLesson = () => lessonOfRows("¿Cómo se lee?", [
+  ...BENCH_PINYIN,
+  ["环境", "huánjìng", "ambiente", "它们对环境一点都没有影响。", "Tāmen duì huánjìng yìdiǎn dōu méiyǒu yǐngxiǎng.", "No tienen ningún impacto sobre el ambiente."],
+  ["不好意思", "bù hǎoyìsi", "disculpa (por algo leve); sentir vergüenza", "真不好意思，让你等了这么长时间。", "Zhēn bù hǎoyìsi, ràng nǐ děng le zhème cháng shíjiān.", "Disculpa por hacerte esperar tanto tiempo."],
+  ["大熊猫", "dàxióngmāo", "oso panda (Ailuropoda melanoleuca)", "大熊猫很可爱。", "Dàxióngmāo hěn kě'ài.", "El panda gigante es muy tierno."],
+  ["吗", "ma", "partícula de pregunta", "你好吗？", "Nǐ hǎo ma?", "¿Cómo estás?"],
+  ["买", "mǎi", "comprar", "我去买！", "Wǒ qù mǎi!", "¡Yo voy a comprarlo!"],
+]);

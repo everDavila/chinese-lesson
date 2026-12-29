@@ -109,3 +109,9 @@ export function soundHelp(right: string, chosen: string): { text: string; sound:
   if (!i || !j) return say("Cambia el comienzo: ", x, " y ", y, tail);
   return say("Cambia el comienzo: ", `${i}-`, " y ", `${j}-`, tail);
 }
+
+/** Lo mismo al leer («¿Cómo se lee?»): solo si se puede decir en qué cambian; si no, null y basta con ver las dos. */
+export function readHelp(right: string, chosen: string) {
+  const help = soundHelp(right, chosen);
+  return help[0]?.text.startsWith("Cambia") ? help : null;
+}

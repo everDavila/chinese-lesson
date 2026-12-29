@@ -1,33 +1,38 @@
 "use client";
 
-import { useMemo, useState, type CSSProperties, type ReactNode } from "react";
-import { Check, Volume2, X } from "lucide-react";
-import { Button, buttonVariants } from "@/components/ui/button";
+import "./sounds-game.css";
+import { useMemo, useState } from "react";
+import { Button } from "@/components/ui/button";
 import { wrongOption } from "@/lib/answer-memory";
+import { splitMeaning } from "@/lib/choose-text";
 import type { Lesson } from "@/lib/lesson-types";
-import { buildQuestions, hardestTonePair, markedParts, type SoundCard, type SoundQuestion } from "@/lib/sounds";
 import { seedFrom, seededRng } from "@/lib/pairing";
+import { moveAnswer } from "@/lib/reorder";
+import { readHelp } from "@/lib/sound-likeness";
+import { buildQuestions, hardestTonePair, markedParts, type SoundCard, type SoundQuestion } from "@/lib/sounds";
 import { speakChinese, stopChinese } from "@/lib/speech";
 import { cn } from "@/lib/utils";
+import { FeedbackPanel } from "./feedback-panel";
+import { answerState } from "./practice/answer-option";
 import { ExampleSentence, pickExample } from "./practice/example-sentence";
+import { NotebookCells, NotebookOption, NotebookSay } from "./practice/notebook";
 import { itemsById, PracticeResults, REINFORCE_TITLE } from "./practice/practice-results";
-import { nextLabel, PracticeEmpty } from "./practice/practice-shell";
-import { ReportButton } from "./practice/report-button";
+import { nextLabel, PracticeEmpty, PracticeFrame, PracticeHeader } from "./practice/practice-shell";
 import { usePracticeSession } from "./practice/use-practice-session";
-import { moveAnswer } from "@/lib/reorder";
-import { ExitButton } from "./exit-button";
 
 // Práctica «¿Cómo se lee?» (antes «Sonidos»): mide LECTURA, no oído. Se ve el pinyin y se elige
 // el hanzi, o se ve el hanzi y se elige el pinyin, con las dos direcciones mezcladas al azar.
-// Nada suena antes de elegir; al tocar una opción suena la correcta, la tarjeta muestra la palabra
-// en una oración de ejemplo (resaltada en hanzi, pinyin y traducción) y, si fallaste, tu opción
-// dice lo que de verdad es («es 水 · agua»). Como Elegir, es reconocimiento con apoyo:
+// La tarjeta 回纹 es el carácter de este ejercicio (D07, D45): tiene un sitio para el pinyin y otro para el
+// hanzi, uno viene vacío y al responder se completa, con la oración de ejemplo. Las dos caras miden lo mismo
+// desde el principio, así que nada se mueve. Nada suena antes de elegir. Como Elegir, es reconocimiento con apoyo:
 // acertar a la primera solo marca la palabra como vista; fallar la deja frágil. El recorrido, el
-// registro y el resultado vienen de practice/. Dirección visual: design/practicar/DIRECCION-VISUAL.md. Textos en español
-// mientras sea piloto.
+// registro y el resultado vienen de practice/. Prototipo aprobado: design/practicar/como-se-lee/prototipo.html.
 
-/** Color del modo: jade al leer el pinyin, rojo sello al leer el hanzi (pigmentos de globals.css). */
-const MODE_COLOR = { "pinyin-hanzi": "var(--dim-ctx)", "hanzi-pinyin": "var(--seal)" } as const;
+type Vars = React.CSSProperties & Record<`--${string}`, string | number>;
+const vars = (v: Vars) => v;
+/** «shéi/shuí» son dos lecturas de la misma palabra: aquí se pregunta por la primera. */
+const firstReading = (pinyin: string) => pinyin.split("/")[0];
+
 // El 5 es el tono neutro: tonePair lo devuelve cuando se cruza con uno de los cuatro.
 const TONE_TEXT: Record<number, string> = { 1: "text-tone-1", 2: "text-tone-2", 3: "text-tone-3", 4: "text-tone-4", 5: "text-muted-foreground" };
 const TONE_NAME: Record<number, string> = { 1: "1.er tono", 2: "2.º tono", 3: "3.er tono", 4: "4.º tono", 5: "tono neutro" };
@@ -44,64 +49,42 @@ function TonedPinyin({ pinyin, colored = true, className }: { pinyin: string; co
   );
 }
 
-/** Esquina de greca china (回纹), dibujada para la esquina superior izquierda. */
-function Corner({ className }: { className: string }) {
+/**
+ * ¿La oración ocupa de más en un celular bajo (360 × 640)? Cuenta renglones con lo que cabe en cada uno; si se pasa,
+ * las respuestas van más bajas desde el principio, para que las cuatro se vean antes de elegir.
+ */
+const isTall = (s: SoundCard["sentence"]) => !!s && 26 * Math.ceil(s.zh.length / 11) + 19 * (Math.ceil(s.pinyin.length / 32) + Math.ceil(s.es.length / 32)) > 83;
+
+/** Un significado mediano va en su propio renglón; uno más largo ocupa menos seguido. */
+const ownLine = (meaning: string) => meaning.length > 14 && meaning.length <= 24;
+
+/** El marco 回纹: un filete y cuatro esquinas de greca, en rojo sello. */
+function Fret() {
   return (
-    <svg aria-hidden viewBox="0 0 34 34" className={cn("pointer-events-none absolute size-[46px] text-seal", className)}>
-      <path d="M2 22V2H22M2 22H8M22 2V8M14 26V14H26M14 20H20V14" stroke="currentColor" strokeWidth="1.6" fill="none" />
-    </svg>
+    <>
+      <span aria-hidden className="lee-edge" />
+      {["tl", "tr", "bl", "br"].map((at) => (
+        <svg key={at} aria-hidden data-at={at} viewBox="0 0 34 34" className="lee-corner"><path d="M2 22V2H22M2 22H8M22 2V8M14 26V14H26M14 20H20V14" stroke="currentColor" strokeWidth="1.6" fill="none" /></svg>
+      ))}
+    </>
   );
 }
 
-/** La tarjeta protagonista: papel con textura, marco rojo sello y esquinas de greca. */
-function PaperCard({ label, compact = false, children }: { label: string; compact?: boolean; children: ReactNode }) {
-  return (
-    <div className="relative overflow-hidden rounded-2xl border border-border bg-linear-160 from-card via-card to-accent shadow-[0_12px_28px_rgb(37_34_30/0.10)]">
-      <svg aria-hidden className="pointer-events-none absolute inset-0 size-full opacity-50 mix-blend-multiply dark:opacity-20 dark:mix-blend-screen">
-        <filter id="papel-textura">
-          <feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="3" stitchTiles="stitch" />
-          <feColorMatrix values="0 0 0 0 0.45 0 0 0 0 0.37 0 0 0 0 0.26 0 0 0 0.22 0" />
-        </filter>
-        <rect width="100%" height="100%" filter="url(#papel-textura)" />
-      </svg>
-      <div aria-hidden className="pointer-events-none absolute inset-[13px] border-[1.5px] border-seal/80" />
-      <Corner className="top-0.5 left-0.5" />
-      <Corner className="top-0.5 right-0.5 -scale-x-100" />
-      <Corner className="bottom-0.5 left-0.5 -scale-y-100" />
-      <Corner className="right-0.5 bottom-0.5 -scale-100" />
-      {/* Tras responder se compacta: la comparación y «Siguiente» caben sin desplazar a 390 px. */}
-      <div className={cn("relative flex flex-col items-center justify-center gap-2 px-10 transition-[min-height,padding]", compact ? "min-h-44 py-5" : "min-h-60 py-8")}>
-        <span className="text-[11px] font-semibold tracking-[0.2em] text-gold uppercase">{label}</span>
-        {children}
-      </div>
-    </div>
-  );
-}
-
-/** Botón redondo de audio dentro de la tarjeta (solo icono, con nombre accesible). */
-function SpeakButton({ label, onClick, small = false }: { label: string; onClick: () => void; small?: boolean }) {
-  return (
-    <button
-      type="button"
-      aria-label={label}
-      onClick={onClick}
-      className={cn(
-        "flex shrink-0 items-center justify-center rounded-full border border-border bg-card/90 text-seal transition-colors hover:bg-muted",
-        small ? "size-9" : "size-11",
-      )}
-    >
-      <Volume2 aria-hidden className={small ? "size-4" : "size-5"} />
-    </button>
-  );
-}
-
-export function SoundsGame(props: { lesson: Lesson; signedIn?: boolean; seed?: number }) {
+export function SoundsGame(props: { lesson: Lesson; signedIn?: boolean; seed?: number; others?: readonly Omit<SoundCard, "sentence">[] }) {
   // Solo en la demo del laboratorio: empezar de nuevo, con otra baraja.
   const [round, setRound] = useState(0);
   return <SoundsRound key={round} {...props} round={round} onRestart={() => setRound(round + 1)} />;
 }
 
-function SoundsRound({ lesson, signedIn = false, seed = 0, round, onRestart }: { lesson: Lesson; signedIn?: boolean; seed?: number; round: number; onRestart: () => void }) {
+function SoundsRound({ lesson, signedIn = false, seed = 0, others, round, onRestart }: {
+  lesson: Lesson;
+  signedIn?: boolean;
+  seed?: number;
+  /** Palabras ya vistas que suenan parecido: solo para las opciones. */
+  others?: readonly SoundCard[];
+  round: number;
+  onRestart: () => void;
+}) {
   const cards = useMemo<SoundCard[]>(
     () =>
       lesson.items.map((it, i) => {
@@ -109,14 +92,14 @@ function SoundsRound({ lesson, signedIn = false, seed = 0, round, onRestart }: {
         return {
           id: it.senseId ?? `n${i}`,
           hanzi: it.word.hanzi,
-          pinyin: sense?.pinyin ?? "",
+          pinyin: firstReading(sense?.pinyin ?? ""),
           meaning: sense?.meaning.es ?? "",
           sentence: pickExample(sense?.sentences),
         };
       }),
     [lesson],
   );
-  const initial = useMemo<SoundQuestion[]>(() => buildQuestions(cards, seededRng(seedFrom(cards.map((c) => c.id).join(",")) + seed + round)), [cards, seed, round]);
+  const initial = useMemo<SoundQuestion[]>(() => buildQuestions(cards, seededRng(seedFrom(cards.map((c) => c.id).join(",")) + seed + round), others?.map((c) => ({ ...c, pinyin: firstReading(c.pinyin) }))), [cards, others, seed, round]);
   const session = usePracticeSession({ initial, card: (q: SoundQuestion) => q.card, signedIn, exercise: "sonidos", reorder: (q) => ({ ...q, options: moveAnswer(q.options) }) });
   const [chosen, setChosen] = useState<SoundCard | null>(null);
   // Lo que elegiste en lugar de cada fallada, para el resultado.
@@ -159,9 +142,14 @@ function SoundsRound({ lesson, signedIn = false, seed = 0, round, onRestart }: {
 
   const { card, options, direction } = question;
   const toHanzi = direction === "pinyin-hanzi";
-  const { index, count } = session;
   const checked = chosen !== null;
   const right = chosen?.id === card.id;
+  const prompt = toHanzi ? "¿Cuál se lee así?" : "¿Cómo se lee?";
+  const chars = Array.from(card.hanzi).length;
+  const { main } = splitMeaning(card.meaning);
+  // El trozo más largo del pinyin entre espacios: manda en su tamaño.
+  const longest = Math.max(...card.pinyin.split(" ").map((part) => part.length));
+  const help = chosen && !right ? readHelp(card.pinyin, chosen.pinyin) : null;
 
   const pick = (option: SoundCard) => {
     if (checked) return;
@@ -179,108 +167,89 @@ function SoundsRound({ lesson, signedIn = false, seed = 0, round, onRestart }: {
   };
 
   return (
-    <main className="mx-auto flex w-full max-w-md flex-1 flex-col px-5 pt-5 pb-6" style={{ "--mode": MODE_COLOR[direction] } as CSSProperties}>
-      {/* En Practicar (con sesión) se sale al selector, con aviso si ya respondió; en el laboratorio no hace falta. */}
-      <div className="flex items-center justify-between gap-3">
-        {signedIn && <ExitButton answered={index > 0 || chosen !== null} className="-ml-3" />}
-        <span className="flex-1 text-xs font-semibold tracking-[0.14em] text-gold uppercase">{session.reinforcing ? `${REINFORCE_TITLE} · Lectura` : "Práctica · Lectura"}</span>
-        <span className="text-[13px] font-semibold tabular-nums">{String(index + 1).padStart(2, "0")} / {String(count).padStart(2, "0")}</span>
-      </div>
-      <div className="mt-2 h-1 overflow-hidden rounded-full bg-muted" role="progressbar" aria-label="Avance de la práctica" aria-valuemin={0} aria-valuemax={count} aria-valuenow={index + 1}>
-        <div className="h-full bg-(--mode) transition-[width]" style={{ width: `${((index + 1) / count) * 100}%` }} />
-      </div>
-
-      <div className="mt-6 flex flex-col gap-1">
-        <span className="text-[11px] font-semibold tracking-[0.14em] text-(--mode) uppercase">{toHanzi ? "Lee el pinyin" : "Lee el hanzi"}</span>
-        <h1 className="font-display text-[30px] leading-tight font-semibold">{toHanzi ? "Encuentra el hanzi" : "Descubre cómo se lee"}</h1>
-      </div>
-
-      <div className="mt-4">
-        <PaperCard label={toHanzi ? "Pinyin" : "Hanzi"} compact={checked}>
-          <div className="flex items-center gap-3">
-            {toHanzi ? (
-              <TonedPinyin pinyin={card.pinyin} className={cn("font-display leading-none font-medium text-hanzi-ink", checked ? "text-6xl" : "text-7xl sm:text-8xl")} />
-            ) : (
-              <span lang="zh-Hans" className={cn("font-hanzi leading-none font-semibold text-hanzi-ink", checked ? "text-6xl" : "text-8xl")}>{card.hanzi}</span>
-            )}
-            {checked && <SpeakButton label={`Oír ${card.pinyin} otra vez`} onClick={() => speakChinese(card.hanzi)} />}
+    <PracticeFrame>
+      <PracticeHeader title={session.reinforcing ? REINFORCE_TITLE : lesson.title} index={session.shown.index} count={session.shown.count} notebook />
+      <main className="cua lee" data-tall={isTall(card.sentence) || undefined}>
+        <section className="cua-ask">
+          <div className="lee-card">
+            <Fret />
+            {/* La pregunta: lo que se lee, y el sitio vacío de lo que falta. */}
+            <div className="lee-face lee-before" inert={checked} style={vars({ "--n": chars, "--len": card.pinyin.length })}>
+              {toHanzi ? <TonedPinyin pinyin={card.pinyin} className="lee-py" /> : <span aria-hidden className="lee-gap" />}
+              {toHanzi ? <div aria-hidden className="cua-row lee-hole">{Array.from({ length: chars }, (_, i) => <span key={i} className="cua-cell" />)}</div> : <NotebookCells hanzi={card.hanzi} />}
+            </div>
+            {/* La respuesta, en el mismo sitio. Antes de elegir solo reserva el alto: no se ve ni se lee. */}
+            <div className="lee-face lee-after" inert={!checked} aria-hidden={!checked || undefined} style={vars({ "--n": chars, "--p": Math.max(longest, 4) })}>
+              <div className="cua-line">
+                <div className="lee-word" data-many={chars > 2 || longest > 8 || undefined}>
+                  <NotebookCells hanzi={card.hanzi} />
+                  <p>
+                    <TonedPinyin pinyin={card.pinyin} className="lee-pin" />
+                    <span className="lee-es">{main}</span>
+                  </p>
+                </div>
+                <NotebookSay text={card.hanzi} label={`Oír ${card.pinyin} otra vez`} />
+              </div>
+              {card.sentence && (checked ? <ExampleSentence word={card} sentence={card.sentence} notebook className="lee-ex" /> : <Spacer sentence={card.sentence} />)}
+            </div>
           </div>
-          {checked && card.sentence && (
-            <ExampleSentence word={card} sentence={card.sentence} markClassName="text-(--mode)" audioClassName="text-seal" className="mt-2 border-t border-seal/25 pt-3" />
-          )}
-        </PaperCard>
-      </div>
-
-      <p className="mt-5 mb-2.5 text-[15px] font-medium text-muted-foreground">{toHanzi ? "¿Qué carácter se lee así?" : "¿Cómo se lee este carácter?"}</p>
-      <ul className="grid grid-cols-2 gap-2.5">
-        {options.map((o) => {
-          const isAnswer = o.id === card.id;
-          const mine = chosen?.id === o.id;
-          // Lo que de verdad es tu opción fallada («es 水 · agua»): lo que antes decía «Elegiste».
-          const note = checked && mine && !isAnswer ? `es ${toHanzi ? o.pinyin : o.hanzi || "otro tono"}${o.hanzi && o.meaning ? ` · ${o.meaning}` : ""}` : null;
-          return (
-            <li key={o.id}>
-              <button
-                type="button"
-                onClick={() => pick(o)}
-                disabled={checked}
-                aria-label={checked ? `${toHanzi ? o.hanzi : o.pinyin}${isAnswer ? ", correcta" : mine ? `, tu respuesta, incorrecta: ${note}` : ""}` : undefined}
-                lang={toHanzi ? "zh-Hans" : "zh-Latn"}
-                className={cn(
-                  "relative flex w-full flex-col items-center justify-center rounded-xl border transition-colors focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none",
-                  checked ? "h-17" : "h-20",
-                  !checked && "border-border bg-card shadow-xs hover:bg-muted",
-                  checked && isAnswer && "border-2 border-rating-3 bg-rating-3/15",
-                  checked && mine && !isAnswer && "border-2 border-destructive bg-destructive/8",
-                  checked && !mine && !isAnswer && "border-border bg-card opacity-40",
-                )}
-              >
-                {toHanzi ? (
-                  <span className={cn("font-hanzi text-4xl font-semibold", checked && isAnswer ? "text-tone-2" : "text-hanzi-ink")}>{o.hanzi}</span>
-                ) : (
-                  <TonedPinyin pinyin={o.pinyin} colored={checked} className="text-2xl font-semibold text-hanzi-ink" />
-                )}
-                {note && <span lang={toHanzi ? "zh-Latn" : "zh-Hans"} className="mt-0.5 max-w-full truncate px-2 text-xs text-muted-foreground">{note}</span>}
-                {checked && (isAnswer || mine) && (
-                  <span aria-hidden className={cn("absolute top-2 right-2 flex size-5 items-center justify-center rounded-full text-card", isAnswer ? "bg-tone-2" : "bg-destructive")}>
-                    {isAnswer ? <Check className="size-3.5" strokeWidth={3} /> : <X className="size-3.5" strokeWidth={3} />}
-                  </span>
-                )}
-              </button>
-            </li>
-          );
-        })}
-      </ul>
-
-      {!checked && <p className="mt-auto pt-6 text-center text-[13px] text-muted-foreground">Una pregunta a la vez, sin cronómetro.</p>}
-
-      {checked && right && (
-        <p className="mt-5 flex flex-wrap items-center justify-center gap-x-2 text-[15px]" aria-live="polite">
-          <strong className="text-tone-2">Bien leído.</strong>
-          <span lang="zh-Hans" className="font-hanzi">{card.hanzi}</span>
-          <TonedPinyin pinyin={card.pinyin} />
-          <span className="text-muted-foreground">· {card.meaning}</span>
-        </p>
-      )}
-
-      {checked && (
-        <div className="mt-auto flex items-center gap-2 pt-4">
-          <ReportButton
-            signedIn={signedIn}
-            target={{
+          <div className="cua-q"><h1>{prompt}</h1></div>
+        </section>
+        <ul className="cua-opts" style={vars({ "--rows": 2, "--max": Math.max(2, ...options.map((o) => Array.from(o.hanzi).length)), "--maxp": Math.max(6, ...options.map((o) => o.pinyin.length)) })}>
+          {options.map((o) => {
+            const state = answerState({ checked, isAnswer: o.id === card.id, chosen: chosen?.id === o.id });
+            const meaning = splitMeaning(o.meaning).main;
+            return (
+              <li key={o.id}>
+                <NotebookOption state={state} pressed={chosen?.id === o.id} onClick={() => pick(o)} hanzi={toHanzi}>
+                  {toHanzi ? <span className="cua-hanzi">{o.hanzi}</span> : <span lang="zh-Latn" className="lee-o">{o.pinyin}</span>}
+                  {/* Lo que de verdad es tu opción fallada. Una lectura con otro tono puede no ser ninguna palabra: ahí habla el panel. */}
+                  {state === "wrong" && (toHanzi ? (
+                    <span className="cua-note" lang="es"><span lang="zh-Latn">{o.pinyin}</span>{ownLine(meaning) ? <br /> : " · "}{meaning}</span>
+                  ) : o.hanzi && (
+                    <span className="cua-note" lang="es">es <span lang="zh-Hans">{o.hanzi}</span>{ownLine(meaning) ? <br /> : " · "}{meaning}</span>
+                  ))}
+                </NotebookOption>
+              </li>
+            );
+          })}
+        </ul>
+      </main>
+      {!checked && <div className="cua-gap" aria-hidden />}
+      {chosen && (
+        <FeedbackPanel
+          compact
+          result={right ? "right" : "wrong"}
+          title={right ? "¡Bien!" : help ? help.map((b, i) => (b.sound ? <strong key={i} lang="zh-Latn" className="font-bold whitespace-nowrap">{b.text}</strong> : b.text)) : "No era esa"}
+          actionLabel={nextLabel(session.isLast)}
+          onAction={next}
+          report={{
+            signedIn,
+            target: {
               exercise: "sonidos",
               itemId: card.id,
-              question: toHanzi ? `¿Qué carácter se lee así? ${card.pinyin}` : `¿Cómo se lee este carácter? ${card.hanzi}`,
+              question: toHanzi ? `¿Cuál se lee así? ${card.pinyin}` : `¿Cómo se lee? ${card.hanzi}`,
               expected: `${card.hanzi} ${card.pinyin}`,
-              answer: chosen ? `${chosen.hanzi} ${chosen.pinyin}` : "",
+              answer: `${chosen.hanzi} ${chosen.pinyin}`.trim(),
               correct: right,
-            }}
-          />
-          <button type="button" onClick={next} className={cn(buttonVariants({ size: "lg" }), "h-13 flex-1 rounded-xl text-base")}>
-            {nextLabel(session.isLast)}
-          </button>
-        </div>
+            },
+          }}
+        />
       )}
-    </main>
+    </PracticeFrame>
+  );
+}
+
+/** El alto de la oración antes de responder, sin su contenido accesible ni sus botones. */
+function Spacer({ sentence }: { sentence: NonNullable<SoundCard["sentence"]> }) {
+  return (
+    <div className="cua-line lee-ex text-sm leading-normal">
+      <div>
+        <p lang="zh-Hans" className="font-hanzi">{sentence.zh}</p>
+        <p lang="zh-Latn">{sentence.pinyin}</p>
+        <p lang="es">{sentence.es}</p>
+      </div>
+      <span className="cua-say" />
+    </div>
   );
 }
