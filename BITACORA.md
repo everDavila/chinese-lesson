@@ -4918,3 +4918,9 @@ Capturas: `bitacora-capturas/2026-12-29/17-teclear-antes-*`, `18-teclear-despues
 - **Probado:** GitHub en verde, `next build`, `tsc`, `eslint`, 609 unitarias, `validate:content`, visuales (29, 7 saltadas) y Xiaomo, 80 de 82: las dos conocidas de la analítica de Vercel en el build local.
 - **Recorridos sobre el build:** `teclear-cuaderno.mjs`, 504 respuestas en Chromium y 144 en WebKit (360 y 390 px), sin avisos. Contra `hanzi-dev`: `teclear-con-sesion`, `memoria-respuestas`, `clase-de-hoy`, `frases-con-sesion`, `clase-sin-senal` y `ensayo-clase` en WebKit.
 - **Sin probar:** celular real (sobre todo con el teclado abierto) y lector de pantalla.
+
+## 2026-12-29 — Carga en producción: significados de HSK 2 y 3 y pinyin
+
+- Con GO de Ever. Respaldo previo: `backups/supabase-2026-12-29T1914.json` (46 tablas).
+- **Cargado:** 100 significados y 13 traducciones (`correcciones-hsk2-3-b.json`), 50 pinyin (`correcciones-pinyin.json`) y 11 pinyin (`correcciones-pinyin-b.json`). Los tres lotes se simularon antes, sin descuadres.
+- **Comparado con el respaldo:** cambiaron 101 filas de `senses` y 72 de `sentences`, solo en `meaning_es`, `pinyin` y `translation_es`. Todo coincide con lo aprobado. No cambió ninguna frase en chino ni el número de filas.
