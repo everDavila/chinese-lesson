@@ -4162,3 +4162,9 @@ tenga una de sus pistas; las pistas eran solo 哪国人, 哪里人, 哪儿人, �
 
 **Pruebas.** tsc, eslint, `conversa.test.ts` (10/10) y `validate:content`. Sin capturas: no cambia nada visible.
 Sin probar con la IA real: lo prueba Ever en el servidor (puerto 3095).
+
+## 2026-12-28 — Integración del arreglo de `conversa` a `master`
+
+- Merge `565ce3f`, en la revisión que ordenó Ever. Choques solo en los documentos; la rama traía dos filas viejas de `TRABAJO-EN-CURSO.md`, retiradas. Sin migración, variables ni dependencias.
+- **Probado:** `next build`, `tsc`, `eslint`, 588 unitarias, `validate:content`, `test:db` y Xiaomo (80 de 82: las dos conocidas de la analítica de Vercel en el build local). La rama es anterior al flujo de GitHub y no tiene corrida propia; valen estas y la de `master`.
+- **Sin probar:** con la IA real, porque gasta en DeepSeek y Azure.
