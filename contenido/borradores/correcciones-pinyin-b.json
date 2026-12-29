@@ -1,0 +1,75 @@
+{
+  "nota": "Descuidos de escritura en el pinyin de las frases (2026-12-29): zhèér y nàér por zhèr y nàr, mayúscula tras punto y apóstrofo recto. No cambia el chino ni el audio.",
+  "categorias": [],
+  "significados": [],
+  "traducciones": [],
+  "frases": [],
+  "pinyin": [
+    {
+      "id": "E1",
+      "zh": "不，我不是！你才是！",
+      "antes": "Bù, wǒ bú shì! nǐ cái shì!",
+      "despues": "Bù, wǒ bú shì! Nǐ cái shì!"
+    },
+    {
+      "id": "E2",
+      "zh": "他以前住在这儿。",
+      "antes": "Tā yǐqián zhù zài zhèér.",
+      "despues": "Tā yǐqián zhù zài zhèr."
+    },
+    {
+      "id": "E3",
+      "zh": "你有几分钟时间吗？我想跟你聊一下。",
+      "antes": "Nǐ yǒu jǐ fēnzhōng shíjiān ma? wǒ xiǎng gēn nǐ liáo yíxià.",
+      "despues": "Nǐ yǒu jǐ fēnzhōng shíjiān ma? Wǒ xiǎng gēn nǐ liáo yíxià."
+    },
+    {
+      "id": "E4",
+      "zh": "我要一件新衬衫。你想要什么？",
+      "antes": "Wǒ yào yí jiàn xīn chènshān. nǐ xiǎngyào shénme?",
+      "despues": "Wǒ yào yí jiàn xīn chènshān. Nǐ xiǎngyào shénme?"
+    },
+    {
+      "id": "E5",
+      "zh": "我昨天十二点才睡。",
+      "antes": "Wǒ zuótiān shí’èr diǎn cái shuì.",
+      "despues": "Wǒ zuótiān shí'èr diǎn cái shuì."
+    },
+    {
+      "id": "E6",
+      "zh": "看！火车来了！",
+      "antes": "Kàn! huǒchē lái le!",
+      "despues": "Kàn! Huǒchē lái le!"
+    },
+    {
+      "id": "E7",
+      "zh": "不。它们太小了。",
+      "antes": "Bù. tāmen tài xiǎo le.",
+      "despues": "Bù. Tāmen tài xiǎo le."
+    },
+    {
+      "id": "E8",
+      "zh": "大熊猫很可爱。",
+      "antes": "Dàxióngmāo hěn kě’ài.",
+      "despues": "Dàxióngmāo hěn kě'ài."
+    },
+    {
+      "id": "E9",
+      "zh": "大家早上好。",
+      "antes": "Dàjiā zǎoshanghǎo.",
+      "despues": "Dàjiā zǎoshang hǎo."
+    },
+    {
+      "id": "E10",
+      "zh": "你好啊！早上好！",
+      "antes": "Nǐhǎo ā! zǎoshanghǎo!",
+      "despues": "Nǐhǎo ā! Zǎoshang hǎo!"
+    },
+    {
+      "id": "E11",
+      "zh": "前天，他们离开了那儿。",
+      "antes": "Qiántiān, tāmen líkāi le nàér.",
+      "despues": "Qiántiān, tāmen líkāi le nàr."
+    }
+  ]
+}
