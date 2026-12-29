@@ -4834,3 +4834,10 @@ cerraba justo ahí y la integradora la vio fallar; ahora espera a ver las dos re
 
 **Sin probar:** celular real y producción con sesión. **Límite que ya existía:** la cola es del dispositivo, no de la cuenta; si alguien
 sale con respuestas sin enviar y entra otra persona en el mismo celular, se guardarían en la segunda cuenta.
+
+## 2026-12-29 — Integración de `clase-sin-senal` a `master`
+
+- Merge `3ca5d93`, en la revisión que ordenó Ever. Sin choques, migración, variables ni dependencias.
+- **Primer intento (`32f6abc`), sin subir:** `clase-sin-senal.mjs` fallaba 7 de 7 veces al reabrir (11 de 12). La prueba cerraba la página antes de que IndexedDB guardara la última respuesta. Corregida la prueba en `2da580d`, pasa 3 de 3; el código de la app no cambió.
+- **Probado:** GitHub en verde, `next build`, `tsc`, `eslint`, 604 unitarias, `validate:content`, visuales (29, 7 saltadas) y Xiaomo, 80 de 82: las dos conocidas de la analítica de Vercel en el build local. Contra `hanzi-dev`: `ensayo-clase` en WebKit, `clase-en-inicio`, `clase-de-hoy` y `frases-con-sesion`; con el mismo código, en el primer intento, `volver-con-atraso`, `ya-las-sabes`, `memoria-respuestas` y `mis-errores`.
+- **Sin probar:** celular real y producción con sesión.
