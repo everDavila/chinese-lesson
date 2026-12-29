@@ -20,7 +20,7 @@
       "sourceOrder": 302,
       "hanzi": "爱好",
       "pinyin": "àihào",
-      "meaningEs": "pasatiempo; aficionado a; gustar; interés",
+      "meaningEs": "pasatiempo; afición",
       "sourceMeaningEs": "pasatiempo; aficionado a; gustar; interés"
     },
     {
@@ -34,7 +34,7 @@
       "sourceOrder": 304,
       "hanzi": "班",
       "pinyin": "bān",
-      "meaningEs": "clase; turno",
+      "meaningEs": "clase (grupo); turno",
       "sourceMeaningEs": "clase; turno"
     },
     {
@@ -62,7 +62,7 @@
       "sourceOrder": 308,
       "hanzi": "本子",
       "pinyin": "běnzi",
-      "meaningEs": "cuaderno; libro",
+      "meaningEs": "cuaderno",
       "sourceMeaningEs": "cuaderno; libro"
     },
     {
@@ -76,7 +76,7 @@
       "sourceOrder": 310,
       "hanzi": "笔",
       "pinyin": "bǐ",
-      "meaningEs": "bolígrafo; instrumento de escritura",
+      "meaningEs": "bolígrafo; lápiz o pluma",
       "sourceMeaningEs": "pluma; instrumento de escritura; trazo; palabra de medida para sumas de dinero"
     },
     {
@@ -111,14 +111,14 @@
       "sourceOrder": 315,
       "hanzi": "车站",
       "pinyin": "chēzhàn",
-      "meaningEs": "estación de ferrocarril; parada de autobús",
+      "meaningEs": "estación (de tren o autobús); parada",
       "sourceMeaningEs": "estación de ferrocarril; parada de autobús"
     },
     {
       "sourceOrder": 316,
       "hanzi": "出",
       "pinyin": "chū",
-      "meaningEs": "salir; surgir",
+      "meaningEs": "salir; ocurrir (como en 出事)",
       "sourceMeaningEs": "salir; surgir"
     },
     {
@@ -132,7 +132,7 @@
       "sourceOrder": 318,
       "hanzi": "出来",
       "pinyin": "chūlái",
-      "meaningEs": "salir (hacia quien habla); aparecer",
+      "meaningEs": "salir (hacia quien habla)",
       "sourceMeaningEs": "salir; aparecer; surgir"
     },
     {
@@ -272,7 +272,7 @@
       "sourceOrder": 338,
       "hanzi": "动",
       "pinyin": "dòng",
-      "meaningEs": "mover; movimiento; conmover",
+      "meaningEs": "moverse; mover",
       "sourceMeaningEs": "mover; movimiento; conmover"
     },
     {
@@ -286,14 +286,14 @@
       "sourceOrder": 340,
       "hanzi": "飞",
       "pinyin": "fēi",
-      "meaningEs": "volar; rápido",
+      "meaningEs": "volar",
       "sourceMeaningEs": "volar; rápido"
     },
     {
       "sourceOrder": 341,
       "hanzi": "高",
       "pinyin": "gāo",
-      "meaningEs": "alto; elevado",
+      "meaningEs": "alto",
       "sourceMeaningEs": "alto; elevado"
     },
     {
@@ -314,7 +314,7 @@
       "sourceOrder": 344,
       "hanzi": "个子",
       "pinyin": "gèzi",
-      "meaningEs": "altura; estatura; complexión",
+      "meaningEs": "estatura",
       "sourceMeaningEs": "altura; estatura; complexión"
     },
     {
@@ -328,7 +328,7 @@
       "sourceOrder": 346,
       "hanzi": "公交车",
       "pinyin": "gōngjiāochē",
-      "meaningEs": "vehículo de transporte público; autobús urbano",
+      "meaningEs": "autobús urbano",
       "sourceMeaningEs": "vehículo de transporte público; autobús urbano"
     },
     {
@@ -426,7 +426,7 @@
       "sourceOrder": 360,
       "hanzi": "坏",
       "pinyin": "huài",
-      "meaningEs": "malo; roto; muchísimo",
+      "meaningEs": "malo; roto; descomponerse",
       "sourceMeaningEs": "malo; roto; muchísimo"
     },
     {
@@ -447,14 +447,14 @@
       "sourceOrder": 363,
       "hanzi": "机场",
       "pinyin": "jīchǎng",
-      "meaningEs": "aeropuerto; aeródromo",
+      "meaningEs": "aeropuerto",
       "sourceMeaningEs": "aeropuerto; aeródromo"
     },
     {
       "sourceOrder": 364,
       "hanzi": "机票",
       "pinyin": "jīpiào",
-      "meaningEs": "boleto de avión; pasaje aéreo",
+      "meaningEs": "boleto de avión",
       "sourceMeaningEs": "boleto de avión; pasaje aéreo"
     },
     {
@@ -496,7 +496,7 @@
       "sourceOrder": 370,
       "hanzi": "进",
       "pinyin": "jìn",
-      "meaningEs": "entrar; adentro; avanzar",
+      "meaningEs": "entrar",
       "sourceMeaningEs": "entrar; adentro; avanzar"
     },
     {
@@ -524,7 +524,7 @@
       "sourceOrder": 374,
       "hanzi": "经常",
       "pinyin": "jīngcháng",
-      "meaningEs": "a menudo; con frecuencia; a diario",
+      "meaningEs": "a menudo; con frecuencia",
       "sourceMeaningEs": "a menudo; con frecuencia; a diario"
     },
     {
@@ -573,7 +573,7 @@
       "sourceOrder": 381,
       "hanzi": "考试",
       "pinyin": "kǎoshì",
-      "meaningEs": "examen; prueba; aplicar o presentar una prueba",
+      "meaningEs": "examen; presentar un examen",
       "sourceMeaningEs": "examen; prueba; aplicar o presentar una prueba"
     },
     {
@@ -622,7 +622,7 @@
       "sourceOrder": 388,
       "hanzi": "累",
       "pinyin": "lèi",
-      "meaningEs": "agotado; cansado; agotador",
+      "meaningEs": "cansado",
       "sourceMeaningEs": "agotado; cansado; agotador"
     },
     {
@@ -650,7 +650,7 @@
       "sourceOrder": 392,
       "hanzi": "路",
       "pinyin": "lù",
-      "meaningEs": "camino; vía; línea; senda",
+      "meaningEs": "camino; calle",
       "sourceMeaningEs": "camino; vía; línea; senda"
     },
     {
@@ -706,7 +706,7 @@
       "sourceOrder": 400,
       "hanzi": "门",
       "pinyin": "mén",
-      "meaningEs": "puerta; portón; rama; clasificador para cursos",
+      "meaningEs": "puerta",
       "sourceMeaningEs": "puerta; portón; rama; palabra de medida para cursos"
     },
     {
@@ -720,7 +720,7 @@
       "sourceOrder": 402,
       "hanzi": "门票",
       "pinyin": "ménpiào",
-      "meaningEs": "boleto (para teatro, cine, etc.)",
+      "meaningEs": "boleto de entrada",
       "sourceMeaningEs": "boleto (para teatro, cine, etc.)"
     },
     {
@@ -734,7 +734,7 @@
       "sourceOrder": 404,
       "hanzi": "名",
       "pinyin": "míng",
-      "meaningEs": "nombre; clasificador para personas",
+      "meaningEs": "clasificador para personas; nombre (como en 有名)",
       "sourceMeaningEs": "nombre; famoso; palabra de medida para personas"
     },
     {
@@ -804,7 +804,7 @@
       "sourceOrder": 414,
       "hanzi": "跑",
       "pinyin": "pǎo",
-      "meaningEs": "correr; huir; escapar",
+      "meaningEs": "correr",
       "sourceMeaningEs": "correr; huir; escapar"
     },
     {
@@ -818,7 +818,7 @@
       "sourceOrder": 416,
       "hanzi": "票",
       "pinyin": "piào",
-      "meaningEs": "boleto; voto",
+      "meaningEs": "boleto",
       "sourceMeaningEs": "boleto; voto"
     },
     {
@@ -846,14 +846,14 @@
       "sourceOrder": 420,
       "hanzi": "晴",
       "pinyin": "qíng",
-      "meaningEs": "buen tiempo; claro; soleado",
+      "meaningEs": "despejado; soleado",
       "sourceMeaningEs": "buen tiempo; claro; soleado"
     },
     {
       "sourceOrder": 421,
       "hanzi": "球",
       "pinyin": "qiú",
-      "meaningEs": "pelota; esfera; globo",
+      "meaningEs": "pelota",
       "sourceMeaningEs": "pelota; esfera; globo"
     },
     {
@@ -867,7 +867,7 @@
       "sourceOrder": 423,
       "hanzi": "肉",
       "pinyin": "ròu",
-      "meaningEs": "carne; carne del cuerpo; pulpa; blando",
+      "meaningEs": "carne",
       "sourceMeaningEs": "carne; carne del cuerpo; pulpa; blando"
     },
     {
@@ -888,7 +888,7 @@
       "sourceOrder": 426,
       "hanzi": "上面",
       "pinyin": "shàngmiàn",
-      "meaningEs": "encima de; arriba mencionado",
+      "meaningEs": "encima; arriba",
       "sourceMeaningEs": "encima de; arriba mencionado"
     },
     {
@@ -930,14 +930,14 @@
       "sourceOrder": 432,
       "hanzi": "事情",
       "pinyin": "shìqing",
-      "meaningEs": "asunto; cuestión; cosa; negocio",
+      "meaningEs": "asunto; cosa",
       "sourceMeaningEs": "asunto; cuestión; cosa; negocio"
     },
     {
       "sourceOrder": 433,
       "hanzi": "手",
       "pinyin": "shǒu",
-      "meaningEs": "mano; persona hábil",
+      "meaningEs": "mano",
       "sourceMeaningEs": "mano; persona hábil"
     },
     {
@@ -951,7 +951,7 @@
       "sourceOrder": 435,
       "hanzi": "书包",
       "pinyin": "shūbāo",
-      "meaningEs": "mochila escolar; cartera; bolso de libros",
+      "meaningEs": "mochila escolar",
       "sourceMeaningEs": "mochila escolar; cartera; bolso de libros"
     },
     {
@@ -986,7 +986,7 @@
       "sourceOrder": 440,
       "hanzi": "疼",
       "pinyin": "téng",
-      "meaningEs": "dolor; doler; amar con ternura",
+      "meaningEs": "doler; dolor",
       "sourceMeaningEs": "dolor; doler; amar con ternura"
     },
     {
@@ -1021,7 +1021,7 @@
       "sourceOrder": 445,
       "hanzi": "头",
       "pinyin": "tóu",
-      "meaningEs": "cabeza; parte de arriba; extremo; jefe",
+      "meaningEs": "cabeza",
       "sourceMeaningEs": "cabeza; parte de arriba; extremo; jefe"
     },
     {
@@ -1119,7 +1119,7 @@
       "sourceOrder": 459,
       "hanzi": "下面",
       "pinyin": "xiàmiàn",
-      "meaningEs": "debajo; bajo; siguiente; lo siguiente; hervir fideos",
+      "meaningEs": "debajo; abajo; siguiente",
       "sourceMeaningEs": "debajo; bajo; siguiente; lo siguiente; hervir fideos"
     },
     {
@@ -1182,7 +1182,7 @@
       "sourceOrder": 468,
       "hanzi": "药",
       "pinyin": "yào",
-      "meaningEs": "medicina; producto químico",
+      "meaningEs": "medicina",
       "sourceMeaningEs": "medicina; producto químico"
     },
     {
@@ -1231,7 +1231,7 @@
       "sourceOrder": 475,
       "hanzi": "阴",
       "pinyin": "yīn",
-      "meaningEs": "nublado (tiempo); yin; sombra; negativo",
+      "meaningEs": "nublado",
       "sourceMeaningEs": "nublado (tiempo); yin; sombra; negativo"
     },
     {
@@ -1245,7 +1245,7 @@
       "sourceOrder": 477,
       "hanzi": "游",
       "pinyin": "yóu",
-      "meaningEs": "nadar; viajar",
+      "meaningEs": "nadar",
       "sourceMeaningEs": "recorrido; nadar; viajar; deambular"
     },
     {
@@ -1259,7 +1259,7 @@
       "sourceOrder": 479,
       "hanzi": "有意思",
       "pinyin": "yǒu yìsi",
-      "meaningEs": "interesante; significativo; ameno; divertido",
+      "meaningEs": "interesante; divertido",
       "sourceMeaningEs": "interesante; significativo; ameno; divertido"
     },
     {
@@ -1301,7 +1301,7 @@
       "sourceOrder": 485,
       "hanzi": "运动",
       "pinyin": "yùndòng",
-      "meaningEs": "ejercicio (físico); movimiento; deportes; campaña",
+      "meaningEs": "deporte; hacer ejercicio",
       "sourceMeaningEs": "ejercicio (físico); movimiento; deportes; campaña"
     },
     {
@@ -1350,7 +1350,7 @@
       "sourceOrder": 492,
       "hanzi": "周",
       "pinyin": "zhōu",
-      "meaningEs": "semana; alrededor",
+      "meaningEs": "semana",
       "sourceMeaningEs": "semana; alrededor"
     },
     {

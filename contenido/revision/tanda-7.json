@@ -1,0 +1,92 @@
+{
+  "titulo": "17 frases nuevas",
+  "revision": 7,
+  "nota": "Usos frecuentes de HSK 2 y 3 sin ejemplo (contenido/borradores/frases-usos-hsk2-3.json). El id es el de esa lista.",
+  "frases": [
+    {
+      "de": "usos",
+      "id": "还是-todavía",
+      "duda": "¿Es natural 还是没来, o aquí diría 还没来?"
+    },
+    {
+      "de": "usos",
+      "id": "还是-mejor",
+      "duda": "¿Se entiende que es una sugerencia, «mejor hagamos esto»?"
+    },
+    {
+      "de": "usos",
+      "id": "包-envolver",
+      "duda": "¿Es la forma normal de invitar a preparar jiaozi?"
+    },
+    {
+      "de": "usos",
+      "id": "等-etcétera",
+      "duda": "¿Se dice al hablar, o 等 así suena a texto escrito?"
+    },
+    {
+      "de": "usos",
+      "id": "就-entonces",
+      "duda": "No ponemos 如果 porque es de un nivel más alto. ¿Se entiende igual?"
+    },
+    {
+      "de": "usos",
+      "id": "那么-entonces",
+      "duda": "¿Diría 那么, o aquí lo normal es 那?"
+    },
+    {
+      "de": "usos",
+      "id": "起来-levantarse",
+      "duda": "¿Es natural 快起来, o diría 快起床?"
+    },
+    {
+      "de": "usos",
+      "id": "半天-medio",
+      "duda": "¿Es correcto 上半天班?"
+    },
+    {
+      "de": "usos",
+      "id": "比较-comparar",
+      "duda": "¿Suena bien 两个手机, o hace falta 两部手机?"
+    },
+    {
+      "de": "usos",
+      "id": "才-solo",
+      "duda": "¿Se entiende sin decir 你?"
+    },
+    {
+      "de": "usos",
+      "id": "节-festividad",
+      "duda": "¿Diría 今天过节, o 今天放假?"
+    },
+    {
+      "de": "usos",
+      "id": "老-siempre",
+      "duda": "¿Suena normal o demasiado fuerte?"
+    },
+    {
+      "de": "usos",
+      "id": "如果-si",
+      "duda": "¿El 了 del final hace falta aquí?"
+    },
+    {
+      "de": "usos",
+      "id": "扫-escanear",
+      "duda": "Es para agregarse en WeChat con el código QR. ¿Se entiende sin más explicación?"
+    },
+    {
+      "de": "usos",
+      "id": "糖-caramelo",
+      "duda": "¿一块糖 se entiende como un caramelo, o como un trozo de azúcar?"
+    },
+    {
+      "de": "usos",
+      "id": "信-creer",
+      "duda": "¿Es mejor 我不相信他说的话?"
+    },
+    {
+      "de": "usos",
+      "id": "张-clasificador",
+      "duda": "¿Le cambiaría algo para decirlo en la taquilla?"
+    }
+  ]
+}

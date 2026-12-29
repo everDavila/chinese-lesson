@@ -11,6 +11,7 @@ const { titulo, revision = 1, frases = [], textos, simulacro, gramatica } = read
 const grammar = new Map(read("contenido/gramatica/hsk-1.json").points.flatMap((p) => p.items).map((i) => [i.id, i]));
 const levels = Object.fromEntries([1, 2, 3].map((n) => [n, new Map(read(`contenido/gramatica/hsk-${n}.json`).points.flatMap((p) => p.items).map((i) => [i.id, i]))]));
 const batches = read("contenido/borradores/frases-tandas-hsk1.json").frases;
+const uses = new Map(read("contenido/borradores/frases-usos-hsk2-3.json").frases.map((f) => [f.id, f]));
 const texts = new Map(read("contenido/lecturas/muestra.json").texts.map((t) => [t.id, t]));
 const join = (pinyin) => pinyin.filter((p) => p && p !== ",").join(" ");
 
@@ -29,6 +30,10 @@ function resolve(f) {
     for (const z of pieces) if (!pinyin.has(z)) throw new Error(`${f.id}: no conozco la pieza ${z}`);
     const zh = pieces.map((z, k) => z + (f.corte === k + 1 ? "，" : "")).join("");
     return { id: `hsk${f.nivel}/${f.id}${f.orden ? "/otra" : ""}`, zh: zh + it.end, py: join(pieces.map((z) => pinyin.get(z))), es: it.es, uso: f.orden ? `Otra forma de un ejercicio, HSK ${f.nivel}` : `Ejercicio de gramática, HSK ${f.nivel}` };
+  }
+  if (f.de === "usos") {
+    const s = uses.get(f.id);
+    return s && { id: s.id, zh: s.zh, py: s.pinyin, es: s.es, uso: `${s.hanzi}: ${s.uso} · HSK ${s.nivel}` };
   }
   if (f.de === "tandas") {
     const s = batches.find((x) => x.zh === f.zh);

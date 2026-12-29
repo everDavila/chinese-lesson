@@ -4525,6 +4525,60 @@ Capturas: `bitacora-capturas/2026-12-29/ingles-hsk1-lista-390{,-oscuro}-{antes,d
 - **Probado:** GitHub en verde, `next build`, `tsc`, `eslint`, 592 unitarias, `validate:content`, visuales (29 pasan, 7 saltadas) y `ingles-hsk1.mjs` contra `hanzi-dev`.
 - Los 202 significados no están en la base de producción: simulados sin descuadres, esperan GO de Ever.
 
+## 2026-12-29 — Carga en producción: 202 significados en inglés de HSK 1
+
+- GO de Ever en la sesión integradora. Respaldo previo: `backups/supabase-2026-12-29T1523.json`. Simulada antes: 202 cambios, sin descuadres.
+- `corregir-hsk2-3.mjs --archivo correcciones-ingles-hsk1.json --db --aplicar`. **Comprobado contra el respaldo:** de 11132 sentidos cambiaron 202, solo `meaning_en`; ninguna frase. Los 202 quedaron iguales a lo aprobado.
+- **Sin probar:** la lista con sesión y la app en inglés en producción.
+
+## 2026-12-29 — HSK 2 y 3: significados que ninguna frase enseña (rama `significados-sin-frase`)
+
+**Origen.** Se compararon con sus frases las 475 palabras de HSK 2 y 3 que anuncian más de un sentido.
+
+**Qué cambió, con GO de Ever** (tabla en `contenido/borradores/correcciones-hsk2-3-b.md`): 100 significados sin sentidos de
+diccionario (头 «jefe», 肉 «blando», 下面 «hervir fideos») y 12 traducciones que no decían lo que dice el chino o sonaban raras
+(13 filas). No cambia el chino ni el audio. Los 15 usos frecuentes sin frase van aparte, a la profesora.
+
+**Pruebas.** `tsc`, `eslint`, 592 unitarias, validadores. Respaldo `backups/supabase-dev-2026-12-29T1523.json`, carga en
+`hanzi-dev` y repetición con 0 cambios. `tests/scripts/significados-hsk2-3.mjs`: cinco fichas a 390 px y «Elegir» a 360 y 390,
+claro y oscuro, antes y después. Simulado en producción: 100 y 13, sin descuadres; **no cargado**.
+Sin probar: `next build` y visuales (no cambia código de la app ni la lección de muestra), el resto de fichas una por una,
+celular real. Nadie que sepa bien chino lo ha revisado.
+Capturas: `bitacora-capturas/2026-12-29/significados-hsk2-3-{xiamian,elegir}-390{,-oscuro}-{antes,despues}.png`.
+
+## 2026-12-29 — Hoja 7 para la profesora: usos sin ejemplo (rama `hoja-usos`)
+
+17 frases en borrador, con GO de Ever, para 15 usos frecuentes de HSK 2 y 3 que ningún ejemplo enseña (还是 «todavía», 信
+«creer», 扫 «escanear», 如果…就…). Datos en `contenido/borradores/frases-usos-hsk2-3.json` y `contenido/revision/tanda-7.json`;
+`scripts/hoja-profesora.mjs` acepta `usos`. Escritas con IA y sin revisar: no están en la app, en ninguna base ni en los
+archivos de ejemplos, y no tienen audio. Tres reemplazarían a otra (`reemplaza`): dos repetidas de 还是 y 请张开嘴 en 张.
+
+**Pruebas.** Las 17 respetan su nivel (`validate-content`), `eslint`, validadores y `tests/scripts/hoja-usos.mjs` a 360, 390
+oscuro y 1000. La hoja 6 se sigue armando igual (14 frases). Hoja creada como artefacto privado. Sin probar: celular real.
+Capturas: `bitacora-capturas/2026-12-29/hoja-usos-{inicio,marcada}-{360,390-oscuro,1000}.png`.
+---
+
+## 2026-12-29 — Capítulo «Los trazos»: el ejemplo, marcado sobre el carácter
+
+**Qué.** Ever vio en pantalla la rama `trazos-sobre-caracter` (del 2026-11-20) y dio GO. En cada ficha del capítulo, el ejemplo sale como el carácter en gris con su trazo pintado en verde (contornos de `hanzi-writer-data`).
+
+**Ajuste pedido.** El texto al lado del dibujo repetía el carácter («三 el de arriba» junto al 三 dibujado). Ahora solo queda la aclaración, cuando la hay. El carácter sigue nombrado en la etiqueta accesible del dibujo.
+
+**Unión con master.** Dos conflictos de imports en `markdown.tsx` y `stroke-icons.tsx`, resueltos sumando ambos lados.
+
+**Pruebas.** `tsc`, eslint, `test:unit` (592) y `next build`.
+
+**Sin probar.** Celular real. Los verdes de trazos cortos (el punto de 六) se ven poco: queda anotado.
+
+Capturas: `bitacora-capturas/2026-12-29/trazos-1-antes-repetido-390.png`, `trazos-2-despues-sin-repetir-390.png`, `trazos-2-despues-sin-repetir-390-oscuro.png`.
+
+## 2026-12-29 — Integración de `significados-sin-frase`, `hoja-usos` y `trazos-sobre-caracter` a `master`
+
+- Merges `c84fb18`, `bc7dbf1` y `32adc9d`, en la revisión que ordenó Ever. Choques solo en `BITACORA.md`; sin migración, variables ni dependencias.
+- **Probado con las tres juntas:** GitHub en verde en cada rama, `next build`, `tsc`, `eslint`, 592 unitarias, `validate:content`, visuales (29 pasan, 7 saltadas), `significados-hsk2-3.mjs` contra `hanzi-dev`, `hoja-usos.mjs` y el capítulo «Los trazos» a 360, 390 y 1280 px (25 dibujos). Xiaomo, 80 de 82: las dos conocidas de la analítica de Vercel en el build local.
+- «Los trazos» se desborda 1 px a 360 px; ya pasaba en producción antes de esta integración.
+- Los 100 significados y 13 traducciones no están en la base de producción: simulados sin descuadres, esperan GO de Ever.
+
 ## 2026-12-29 — «Tonos»: propuesta y prototipo; se borra `hanzi-cells.tsx`
 
 - **Borrado con GO de Ever:** `src/components/hanzi/hanzi-cells.tsx`, sin uso desde D39. `tsc` limpio.

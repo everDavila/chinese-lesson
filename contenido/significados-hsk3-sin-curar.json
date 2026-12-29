@@ -244,7 +244,7 @@
       "sourceOrder": 534,
       "hanzi": "冰",
       "pinyin": "bīng",
-      "meaningEs": "hielo; enfriar",
+      "meaningEs": "hielo; helado (muy frío)",
       "sourceMeaningEs": "hielo; enfriar"
     },
     {
@@ -258,7 +258,7 @@
       "sourceOrder": 536,
       "hanzi": "冰箱",
       "pinyin": "bīngxiāng",
-      "meaningEs": "refrigerador; congelador",
+      "meaningEs": "refrigerador",
       "sourceMeaningEs": "refrigerador; congelador"
     },
     {
@@ -342,7 +342,7 @@
       "sourceOrder": 548,
       "hanzi": "草地",
       "pinyin": "cǎodì",
-      "meaningEs": "césped; pradera; tepe; pasto",
+      "meaningEs": "césped; pasto",
       "sourceMeaningEs": "césped; pradera; tepe; pasto"
     },
     {
@@ -419,7 +419,7 @@
       "sourceOrder": 559,
       "hanzi": "成绩",
       "pinyin": "chéngjì",
-      "meaningEs": "notas; resultados; logro; éxito",
+      "meaningEs": "notas; resultados",
       "sourceMeaningEs": "notas; resultados; logro; éxito"
     },
     {
@@ -496,7 +496,7 @@
       "sourceOrder": 570,
       "hanzi": "聪明",
       "pinyin": "cōngmíng",
-      "meaningEs": "inteligente; listo; brillante; despierto",
+      "meaningEs": "inteligente; listo",
       "sourceMeaningEs": "inteligente; listo; brillante; despierto"
     },
     {
@@ -524,7 +524,7 @@
       "sourceOrder": 574,
       "hanzi": "大人",
       "pinyin": "dàren",
-      "meaningEs": "adulto; persona mayor; título de respeto hacia los superiores",
+      "meaningEs": "adulto",
       "sourceMeaningEs": "adulto; persona mayor; título de respeto hacia los superiores"
     },
     {
@@ -545,7 +545,7 @@
       "sourceOrder": 577,
       "hanzi": "大衣",
       "pinyin": "dàyī",
-      "meaningEs": "abrigo; sobretodo; capa",
+      "meaningEs": "abrigo",
       "sourceMeaningEs": "abrigo; sobretodo; capa"
     },
     {
@@ -650,7 +650,7 @@
       "sourceOrder": 592,
       "hanzi": "地图",
       "pinyin": "dìtú",
-      "meaningEs": "mapa; atlas",
+      "meaningEs": "mapa",
       "sourceMeaningEs": "mapa; atlas"
     },
     {
@@ -671,7 +671,7 @@
       "sourceOrder": 595,
       "hanzi": "电子书",
       "pinyin": "diànzǐshū",
-      "meaningEs": "libro electrónico; e-book; lector de libros electrónicos",
+      "meaningEs": "libro electrónico",
       "sourceMeaningEs": "libro electrónico; e-book; lector de libros electrónicos"
     },
     {
@@ -692,7 +692,7 @@
       "sourceOrder": 598,
       "hanzi": "东北",
       "pinyin": "dōngběi",
-      "meaningEs": "el Noreste de China; Manchuria; noreste",
+      "meaningEs": "el noreste (de China)",
       "sourceMeaningEs": "el Noreste de China; Manchuria; noreste"
     },
     {
@@ -797,7 +797,7 @@
       "sourceOrder": 613,
       "hanzi": "耳机",
       "pinyin": "ěrjī",
-      "meaningEs": "audífonos; auriculares; auricular del teléfono",
+      "meaningEs": "audífonos",
       "sourceMeaningEs": "audífonos; auriculares; auricular del teléfono"
     },
     {
@@ -867,7 +867,7 @@
       "sourceOrder": 623,
       "hanzi": "房子",
       "pinyin": "fángzi",
-      "meaningEs": "casa; edificio (de una o dos plantas); departamento; habitación",
+      "meaningEs": "casa",
       "sourceMeaningEs": "casa; edificio (de una o dos plantas); departamento; habitación"
     },
     {
@@ -958,7 +958,7 @@
       "sourceOrder": 636,
       "hanzi": "干净",
       "pinyin": "gānjìng",
-      "meaningEs": "limpio; ordenado y aseado",
+      "meaningEs": "limpio",
       "sourceMeaningEs": "limpio; ordenado y aseado"
     },
     {
@@ -1042,7 +1042,7 @@
       "sourceOrder": 648,
       "hanzi": "公园",
       "pinyin": "gōngyuán",
-      "meaningEs": "parque; jardín",
+      "meaningEs": "parque",
       "sourceMeaningEs": "parque; jardín"
     },
     {
@@ -1063,7 +1063,7 @@
       "sourceOrder": 651,
       "hanzi": "刮",
       "pinyin": "guā",
-      "meaningEs": "soplar (el viento); afeitar",
+      "meaningEs": "soplar (el viento)",
       "sourceMeaningEs": "sopla; raspar; afeitar"
     },
     {
@@ -1112,7 +1112,7 @@
       "sourceOrder": 658,
       "hanzi": "国家",
       "pinyin": "guójiā",
-      "meaningEs": "país; estado; nación",
+      "meaningEs": "país",
       "sourceMeaningEs": "país; estado; nación"
     },
     {
@@ -1133,7 +1133,7 @@
       "sourceOrder": 661,
       "hanzi": "海",
       "pinyin": "hǎi",
-      "meaningEs": "mar; océano; gran cantidad",
+      "meaningEs": "mar",
       "sourceMeaningEs": "mar; océano; gran cantidad"
     },
     {
@@ -1196,7 +1196,7 @@
       "sourceOrder": 670,
       "hanzi": "红绿灯",
       "pinyin": "hóng-lǜdēng",
-      "meaningEs": "semáforo; señal de tráfico",
+      "meaningEs": "semáforo",
       "sourceMeaningEs": "semáforo; señal de tráfico"
     },
     {
@@ -1259,7 +1259,7 @@
       "sourceOrder": 679,
       "hanzi": "环境",
       "pinyin": "huánjìng",
-      "meaningEs": "entorno; alrededores; situación",
+      "meaningEs": "entorno; ambiente",
       "sourceMeaningEs": "entorno; alrededores; situación"
     },
     {
@@ -1308,7 +1308,7 @@
       "sourceOrder": 686,
       "hanzi": "或者",
       "pinyin": "huòzhě",
-      "meaningEs": "o; posible; quizá; tal vez",
+      "meaningEs": "o",
       "sourceMeaningEs": "o; posible; quizá; tal vez"
     },
     {
@@ -1679,14 +1679,14 @@
       "sourceOrder": 739,
       "hanzi": "空调",
       "pinyin": "kōngtiáo",
-      "meaningEs": "aire acondicionado; climatización",
+      "meaningEs": "aire acondicionado",
       "sourceMeaningEs": "aire acondicionado; climatización"
     },
     {
       "sourceOrder": 740,
       "hanzi": "哭",
       "pinyin": "kū",
-      "meaningEs": "llorar; lagrimear",
+      "meaningEs": "llorar",
       "sourceMeaningEs": "llorar; lagrimear"
     },
     {
@@ -1749,7 +1749,7 @@
       "sourceOrder": 749,
       "hanzi": "历史",
       "pinyin": "lìshǐ",
-      "meaningEs": "historia; registros pasados",
+      "meaningEs": "historia",
       "sourceMeaningEs": "historia; registros pasados"
     },
     {
@@ -1777,7 +1777,7 @@
       "sourceOrder": 753,
       "hanzi": "凉快",
       "pinyin": "liángkuai",
-      "meaningEs": "rico y fresco; agradablemente fresco",
+      "meaningEs": "fresco (el clima, agradable)",
       "sourceMeaningEs": "rico y fresco; agradablemente fresco"
     },
     {
@@ -1833,7 +1833,7 @@
       "sourceOrder": 761,
       "hanzi": "楼梯",
       "pinyin": "lóutī",
-      "meaningEs": "escalón; escalera",
+      "meaningEs": "escalera",
       "sourceMeaningEs": "escalón; escalera"
     },
     {
@@ -1882,7 +1882,7 @@
       "sourceOrder": 768,
       "hanzi": "毛",
       "pinyin": "máo",
-      "meaningEs": "diez centavos (de yuan); pelo",
+      "meaningEs": "diez centavos (de yuan); pelo (de animal)",
       "sourceMeaningEs": "pelo; piel; pluma; diez centavos"
     },
     {
@@ -1931,7 +1931,7 @@
       "sourceOrder": 775,
       "hanzi": "难",
       "pinyin": "nán",
-      "meaningEs": "difícil; desagradable",
+      "meaningEs": "difícil",
       "sourceMeaningEs": "difícil; desagradable"
     },
     {
@@ -1945,14 +1945,14 @@
       "sourceOrder": 777,
       "hanzi": "难过",
       "pinyin": "nánguò",
-      "meaningEs": "estar afligido; estar triste; pasarlo mal",
+      "meaningEs": "triste",
       "sourceMeaningEs": "estar afligido; estar triste; pasarlo mal"
     },
     {
       "sourceOrder": 778,
       "hanzi": "难看",
       "pinyin": "nánkàn",
-      "meaningEs": "feo; antiestético",
+      "meaningEs": "feo",
       "sourceMeaningEs": "feo; antiestético"
     },
     {
@@ -2001,7 +2001,7 @@
       "sourceOrder": 785,
       "hanzi": "牛",
       "pinyin": "niú",
-      "meaningEs": "buey; vaca; impresionante",
+      "meaningEs": "vaca; toro",
       "sourceMeaningEs": "buey; vaca; impresionante"
     },
     {
@@ -2050,14 +2050,14 @@
       "sourceOrder": 792,
       "hanzi": "盘子",
       "pinyin": "pánzi",
-      "meaningEs": "plato; fuente; bandeja",
+      "meaningEs": "plato",
       "sourceMeaningEs": "plato; fuente; bandeja"
     },
     {
       "sourceOrder": 793,
       "hanzi": "胖",
       "pinyin": "pàng",
-      "meaningEs": "gordo; grasa; rollizo",
+      "meaningEs": "gordo",
       "sourceMeaningEs": "gordo; grasa; rollizo"
     },
     {
@@ -2085,7 +2085,7 @@
       "sourceOrder": 797,
       "hanzi": "骑",
       "pinyin": "qí",
-      "meaningEs": "montar; sentarse a horcajadas",
+      "meaningEs": "montar (en bicicleta, a caballo)",
       "sourceMeaningEs": "montar; sentarse a horcajadas"
     },
     {
@@ -2127,7 +2127,7 @@
       "sourceOrder": 803,
       "hanzi": "汽车",
       "pinyin": "qìchē",
-      "meaningEs": "auto; automóvil; autobús",
+      "meaningEs": "auto; vehículo",
       "sourceMeaningEs": "auto; automóvil; autobús"
     },
     {
@@ -2183,14 +2183,14 @@
       "sourceOrder": 811,
       "hanzi": "球场",
       "pinyin": "qiúchǎng",
-      "meaningEs": "cancha; campo deportivo; estadio",
+      "meaningEs": "cancha",
       "sourceMeaningEs": "estadio; campo deportivo; cancha; campo; campo; campo de golf"
     },
     {
       "sourceOrder": 812,
       "hanzi": "裙子",
       "pinyin": "qúnzi",
-      "meaningEs": "falda; enagua",
+      "meaningEs": "falda",
       "sourceMeaningEs": "falda; enagua"
     },
     {
@@ -2232,7 +2232,7 @@
       "sourceOrder": 818,
       "hanzi": "容易",
       "pinyin": "róngyì",
-      "meaningEs": "fácil; probable; propenso (a)",
+      "meaningEs": "fácil",
       "sourceMeaningEs": "fácil; probable; propenso (a)"
     },
     {
@@ -2246,7 +2246,7 @@
       "sourceOrder": 820,
       "hanzi": "伞",
       "pinyin": "sǎn",
-      "meaningEs": "paraguas; parasol",
+      "meaningEs": "paraguas",
       "sourceMeaningEs": "paraguas; parasol"
     },
     {
@@ -2274,14 +2274,14 @@
       "sourceOrder": 824,
       "hanzi": "上衣",
       "pinyin": "shàngyī",
-      "meaningEs": "prenda de arriba; camisa; chaqueta",
+      "meaningEs": "prenda de arriba (camisa, chaqueta)",
       "sourceMeaningEs": "chaqueta; prenda exterior superior"
     },
     {
       "sourceOrder": 825,
       "hanzi": "勺子",
       "pinyin": "sháozi",
-      "meaningEs": "cuchara; cucharón; cazo",
+      "meaningEs": "cuchara",
       "sourceMeaningEs": "cuchara; cucharón; cazo"
     },
     {
@@ -2309,7 +2309,7 @@
       "sourceOrder": 829,
       "hanzi": "生活",
       "pinyin": "shēnghuó",
-      "meaningEs": "vida; sustento; vivir",
+      "meaningEs": "vida; vivir",
       "sourceMeaningEs": "vida; sustento; vivir"
     },
     {
@@ -2330,7 +2330,7 @@
       "sourceOrder": 832,
       "hanzi": "市",
       "pinyin": "shì",
-      "meaningEs": "ciudad; mercado",
+      "meaningEs": "ciudad",
       "sourceMeaningEs": "mercado; ciudad"
     },
     {
@@ -2372,14 +2372,14 @@
       "sourceOrder": 838,
       "hanzi": "受",
       "pinyin": "shòu",
-      "meaningEs": "recibir; pasar por; sufrir",
+      "meaningEs": "recibir; aguantar (como en 受不了)",
       "sourceMeaningEs": "recibir; pasar por; sufrir"
     },
     {
       "sourceOrder": 839,
       "hanzi": "瘦",
       "pinyin": "shòu",
-      "meaningEs": "delgado; magro; apretado",
+      "meaningEs": "delgado; adelgazar",
       "sourceMeaningEs": "delgado; magro; apretado"
     },
     {
@@ -2428,7 +2428,7 @@
       "sourceOrder": 846,
       "hanzi": "水平",
       "pinyin": "shuǐpíng",
-      "meaningEs": "estándar; nivel; competencia",
+      "meaningEs": "nivel",
       "sourceMeaningEs": "estándar; nivel; competencia"
     },
     {
@@ -2477,7 +2477,7 @@
       "sourceOrder": 853,
       "hanzi": "体育",
       "pinyin": "tǐyù",
-      "meaningEs": "educación física / entrenamiento; deportes",
+      "meaningEs": "deporte; educación física",
       "sourceMeaningEs": "educación física / entrenamiento; deportes"
     },
     {
@@ -2491,14 +2491,14 @@
       "sourceOrder": 855,
       "hanzi": "甜",
       "pinyin": "tián",
-      "meaningEs": "dulce; agradable",
+      "meaningEs": "dulce",
       "sourceMeaningEs": "dulce; agradable"
     },
     {
       "sourceOrder": 856,
       "hanzi": "跳",
       "pinyin": "tiào",
-      "meaningEs": "saltar; palpitar",
+      "meaningEs": "saltar",
       "sourceMeaningEs": "saltar; palpitar"
     },
     {
@@ -2624,7 +2624,7 @@
       "sourceOrder": 874,
       "hanzi": "忘记",
       "pinyin": "wàngjì",
-      "meaningEs": "olvidar; pasar por alto; descuidar",
+      "meaningEs": "olvidar",
       "sourceMeaningEs": "olvidar; pasar por alto; descuidar"
     },
     {
@@ -2841,7 +2841,7 @@
       "sourceOrder": 905,
       "hanzi": "新鲜",
       "pinyin": "xīnxiān",
-      "meaningEs": "fresco (una experiencia, un alimento, etc.); nuevo; novedoso",
+      "meaningEs": "fresco (un alimento)",
       "sourceMeaningEs": "fresco (una experiencia, un alimento, etc.); nuevo; novedoso"
     },
     {
@@ -2890,7 +2890,7 @@
       "sourceOrder": 912,
       "hanzi": "需要",
       "pinyin": "xūyào",
-      "meaningEs": "necesitar; querer; exigir",
+      "meaningEs": "necesitar",
       "sourceMeaningEs": "necesitar; querer; exigir"
     },
     {
@@ -3086,7 +3086,7 @@
       "sourceOrder": 940,
       "hanzi": "影响",
       "pinyin": "yǐngxiǎng",
-      "meaningEs": "influencia; influir; efecto",
+      "meaningEs": "influir; influencia",
       "sourceMeaningEs": "influencia; influir; efecto"
     },
     {
@@ -3114,7 +3114,7 @@
       "sourceOrder": 944,
       "hanzi": "游戏",
       "pinyin": "yóuxì",
-      "meaningEs": "juego; jugar; recreación",
+      "meaningEs": "juego",
       "sourceMeaningEs": "juego; jugar; recreación"
     },
     {
@@ -3247,7 +3247,7 @@
       "sourceOrder": 963,
       "hanzi": "脏",
       "pinyin": "zāng",
-      "meaningEs": "sucio; inmundo",
+      "meaningEs": "sucio",
       "sourceMeaningEs": "sucio; inmundo"
     },
     {
@@ -3303,7 +3303,7 @@
       "sourceOrder": 971,
       "hanzi": "照顾",
       "pinyin": "zhàogù",
-      "meaningEs": "atender; cuidar de; tomar en consideración",
+      "meaningEs": "cuidar de; atender",
       "sourceMeaningEs": "atender; cuidar de; tomar en consideración"
     },
     {
@@ -3352,7 +3352,7 @@
       "sourceOrder": 978,
       "hanzi": "只是",
       "pinyin": "zhǐshì",
-      "meaningEs": "meramente; solo; apenas; nada más que; simplemente; pero; sin embargo",
+      "meaningEs": "solo; nada más que",
       "sourceMeaningEs": "meramente; solo; apenas; nada más que; simplemente; pero; sin embargo"
     },
     {
@@ -3401,7 +3401,7 @@
       "sourceOrder": 985,
       "hanzi": "重要",
       "pinyin": "zhòngyào",
-      "meaningEs": "importante; significativo; mayor",
+      "meaningEs": "importante",
       "sourceMeaningEs": "importante; significativo; mayor"
     },
     {
@@ -3415,14 +3415,14 @@
       "sourceOrder": 987,
       "hanzi": "主要",
       "pinyin": "zhǔyào",
-      "meaningEs": "principal; central; mayor",
+      "meaningEs": "principal; principalmente",
       "sourceMeaningEs": "principal; central; mayor"
     },
     {
       "sourceOrder": 988,
       "hanzi": "注意",
       "pinyin": "zhùyì",
-      "meaningEs": "prestar atención a; tomar nota de; tener cuidado",
+      "meaningEs": "prestar atención; tener cuidado",
       "sourceMeaningEs": "prestar atención a; tomar nota de; tener cuidado"
     },
     {

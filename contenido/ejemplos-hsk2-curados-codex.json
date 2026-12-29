@@ -1057,7 +1057,7 @@
         {
           "zh": "我本来想走的，但后来忘了。",
           "pinyin": "Wǒ běnlái xiǎng zǒu de, dàn hòulái wàng le.",
-          "es": "Tenía intención de ir, pero se me olvidó.",
+          "es": "Pensaba irme, pero después se me olvidó.",
           "en": "I intended to go, but forgot to.",
           "origin": "open_data",
           "source": "gushi",
@@ -1481,7 +1481,7 @@
       "sentences": [
         {
           "zh": "我哥哥在上高中。",
-          "es": "Mi hermano mayor estudia en secundaria superior.",
+          "es": "Mi hermano mayor está en el bachillerato.",
           "en": "My older brother is in high school.",
           "pinyin": "Wǒ gēge zài shàng gāozhōng.",
           "origin": "ai",
@@ -1491,7 +1491,7 @@
         {
           "zh": "你要去哪个高中读书？",
           "pinyin": "Nǐ yào qù nǎge gāozhōng dúshū?",
-          "es": "¿A qué instituto vas?",
+          "es": "¿En qué bachillerato vas a estudiar?",
           "en": "Where do you attend high school?",
           "origin": "open_data",
           "source": "tatoeba",
@@ -5765,7 +5765,7 @@
         {
           "zh": "你的姓怎么读？",
           "pinyin": "Nǐ de xìng zěnme dú?",
-          "es": "¿Cómo se pronuncia su apellido?",
+          "es": "¿Cómo se pronuncia tu apellido?",
           "en": "How do you pronounce your last name?",
           "origin": "open_data",
           "source": "tatoeba",
