@@ -5304,3 +5304,17 @@ Capturas: `bitacora-capturas/2026-12-29/24-escribir-hoy.png` (antes) y `25-escri
   revisaron a ojo: son contrastes que enseñan (hijo/hija, 进来/进去) o coincidencias de la medición.
 - **Probado:** `tsc`, `eslint`, 629 unitarias (una nueva), `next build` y Xiaomo: 81 pasan y fallan los dos ya conocidos. Sin cambio visual, así que no hay capturas.
 - **Sin probar:** producción con sesión y celular real.
+
+## 2026-12-29 — La traducción lleva pintado lo que equivale a la palabra
+
+- **Pedido de Ever,** mirando 为: «entendería mejor si el equivalente también está pintado». En 我为你高兴 ahora van del mismo color 为, «por» y «for».
+- Elegir, Escuchar y Pinyin ya lo hacían en español; la ficha no. Ahora también, en español e inglés, en la ficha del alumno y en la de la clase
+  (`card-back.tsx`). Nivel Acompañamiento; color `keyword`, sin nada nuevo en el sistema.
+- **La regla** (`sentence-highlight.ts`) ya no confunde «está» con «esta» y tiene versión para el inglés.
+- **Lo que la regla no encuentra** («voy» por 去, «por» por 为) está en `contenido/equivalencias.json`: 1417 frases, marcadas por agentes y revisadas
+  por otros, que cambiaron 157 de las 3014. Se pintan 2698 en español y 2687 en inglés; el resto no tiene equivalente claro. También lo usan los ejercicios.
+- Si una frase cambia y su marca ya no aparece, decide la regla. `equivalents.test.ts` avisa cuando pasa con el español.
+- **Probado:** `tsc`, `eslint`, 634 unitarias (cinco nuevas), `next build`, Xiaomo (81 y los dos fallos conocidos) y `traduccion-pintada.mjs` (nuevo) contra
+  `hanzi-dev`, a 390 y 1280 px, claro y oscuro. **Sin probar:** producción con sesión, celular real y la clase en vivo. Nadie que sepa bien chino ha revisado las marcas.
+- **Hallazgo, sin corregir:** unas 25 traducciones al inglés no dicen lo del chino (他高 «He weighs 270 pounds»; 你有一只鸟吗 «Are you mad?»; 她昨天病了 «I was ill yesterday»).
+- Capturas: `bitacora-capturas/2026-12-29/pintada-wei-{390,1280}{,-oscuro}-{antes,despues}.png` (8).

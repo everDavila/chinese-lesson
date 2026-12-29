@@ -15,6 +15,8 @@ export type Sentence = {
   status?: "unreviewed" | "reviewed" | "corrected";
   /** Frase maestra: la marca el admin con una estrella; sale siempre y primera. */
   master?: boolean;
+  /** Qué se pinta en cada traducción, si se marcó a mano (contenido/equivalencias.json). */
+  mark?: { es?: string; en?: string };
   /** Cuánto encaja con lo que el alumno está aprendiendo (src/lib/sentence-fit.ts); solo en Practicar. */
   fit?: number;
   /** Cuántas de sus palabras no ha visto el alumno (ídem). */

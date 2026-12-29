@@ -59,13 +59,8 @@ export function findMeaning(sentence: string, meaning: string): Span | null {
   // `base` conserva la longitud letra a letra en español (é → e), así los índices valen.
   const hay = [...sentence].map(base).join("");
   for (const v of variants) {
-    const needle = [...v].map(base).join("");
-    let at = hay.indexOf(needle);
-    while (at >= 0) {
-      const end = at + needle.length;
-      if (!isLetter(hay[at - 1]) && !isLetter(hay[end])) return { start: at, end };
-      at = hay.indexOf(needle, at + 1);
-    }
+    const exact = findWhole(hay, [...v].map(base).join(""), (at) => !accentPair(sentence.slice(at, at + v.length), v));
+    if (exact) return exact;
   }
   // Mismo hanzi, otra forma: «beber» → «bebo», «amigo» → «amigos», «alto» → «alta».
   for (const v of variants) {
@@ -74,10 +69,64 @@ export function findMeaning(sentence: string, meaning: string): Span | null {
     if (stem.length < 3) continue;
     for (const m of hay.matchAll(/\p{L}+/gu)) {
       const word = m[0];
-      if (word.startsWith(stem) && INFLECTION.test(word.slice(stem.length))) return { start: m.index, end: m.index + word.length };
+      if (word.startsWith(stem) && INFLECTION.test(word.slice(stem.length)) && !accentPair(sentence.slice(m.index, m.index + word.length), word)) return { start: m.index, end: m.index + word.length };
     }
   }
   return null;
+}
+
+/** `needle` como palabra entera dentro de `hay`, la primera que `ok` acepte. */
+function findWhole(hay: string, needle: string, ok: (at: number) => boolean = () => true): Span | null {
+  for (let at = hay.indexOf(needle); at >= 0; at = hay.indexOf(needle, at + 1)) {
+    const end = at + needle.length;
+    if (!isLetter(hay[at - 1]) && !isLetter(hay[end]) && ok(at)) return { start: at, end };
+  }
+  return null;
+}
+
+/** «Está mal» no lleva «esta», ni «él» es «el»: palabras que solo la tilde distingue. */
+const ACCENT_PAIRS = new Set(["esta", "el", "si", "se", "tu", "mi", "de", "mas", "solo"]);
+const accentPair = (a: string, b: string) => {
+  const [x, y] = [a, b].map((s) => s.normalize("NFC").toLowerCase());
+  return x !== y && ACCENT_PAIRS.has([...x].map(base).join(""));
+};
+
+/** Como `findMeaning`, para la traducción al inglés: «to buy; to purchase» encuentra «buying», «movie» encuentra «movies». */
+export function findEnglish(sentence: string, meaning: string): Span | null {
+  const variants = meaning
+    .replace(/\([^)]*\)/g, "")
+    .split(/[;,/]/)
+    .map((v) => v.trim().toLowerCase().replace(/^(?:to be|to|a|an|the) (?=\S)/, ""))
+    .filter((v) => v.length > 1 || v === "i")
+    .sort((a, b) => b.length - a.length);
+  const hay = sentence.toLowerCase();
+  for (const v of variants) {
+    const exact = findWhole(hay, v);
+    if (exact) return exact;
+  }
+  for (const v of variants) {
+    if (!/^[a-z]{3,}$/.test(v)) continue;
+    const last = v.slice(-1);
+    const forms = [`${v}s`, `${v}es`, `${v}ed`, `${v}ing`, `${v}${last}ed`, `${v}${last}ing`];
+    if (last === "e") forms.push(`${v}d`, `${v.slice(0, -1)}ing`);
+    if (last === "y") forms.push(`${v.slice(0, -1)}ies`, `${v.slice(0, -1)}ied`);
+    for (const form of forms) {
+      const found = findWhole(hay, form);
+      if (found) return found;
+    }
+  }
+  return null;
+}
+
+/** Lo que equivale a la palabra en cada traducción, marcado a mano; «» si no hay nada que pintar. */
+export type Mark = { es?: string; en?: string };
+
+/** El tramo de la traducción que se pinta: lo marcado a mano y, si no hay (o la frase cambió y ya no aparece), la regla. */
+export function findTranslation(sentence: { es: string; en?: string; mark?: Mark }, meaning: string, lang: "es" | "en" = "es"): Span | null {
+  const text = sentence[lang] ?? "";
+  const mark = sentence.mark?.[lang];
+  if (mark === "") return null;
+  return (mark ? findWhole(text, mark) : null) ?? (lang === "es" ? findMeaning : findEnglish)(text, meaning);
 }
 
 /** La raíz para buscar otras formas: el verbo sin -ar/-er/-ir, el nombre sin su vocal final. */

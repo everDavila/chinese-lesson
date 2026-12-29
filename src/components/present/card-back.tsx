@@ -7,11 +7,13 @@ import { ChevronDown, Languages, Type, Volume2, X } from "lucide-react";
 import { RiceLines } from "@/components/hanzi/calligraphy-grid";
 import { StrokeArt } from "@/components/hanzi/stroke-art";
 import { Button } from "@/components/ui/button";
-import type { LessonItem, NoteTerm, Sentence } from "@/lib/lesson-types";
+import type { Bilingual, LessonItem, NoteTerm, Sentence } from "@/lib/lesson-types";
 import { categoryLabel, studentLabels, type ContentLanguage, type StudentLabels } from "@/lib/student-labels";
 import { segmentHan } from "@/lib/note-terms";
+import { findTranslation } from "@/lib/sentence-highlight";
 import { speakChinese } from "@/lib/speech";
 import type { SentenceMode } from "./sentence-mode-store";
+import { Marked } from "@/components/student/practice/example-sentence";
 import { SentenceBookmarkButton } from "@/components/student/sentence-bookmark-button";
 import { cn } from "@/lib/utils";
 import { RADICALS, radicalHint } from "@/lib/radicals";
@@ -140,6 +142,7 @@ export function SentenceText({
 function SentenceRow({
   sentence,
   keyword,
+  meaning,
   index,
   showPinyin,
   showTranslations,
@@ -157,6 +160,8 @@ function SentenceRow({
   dense?: boolean;
   sentence: Sentence;
   keyword: string;
+  /** Para pintar en la traducción lo que equivale a la palabra. */
+  meaning: Bilingual;
   noteTerms?: Record<string, NoteTerm>;
   index: number;
   showPinyin: boolean;
@@ -209,6 +214,7 @@ function SentenceRow({
       <SentenceText text={sentence.zh} keyword={keyword} noteTerms={noteTerms} lang={lang} labels={labels} />
     </p>
   );
+  const translated = (l: ContentLanguage) => <Marked text={sentence[l]} span={findTranslation(sentence, meaning[l], l)} className="text-keyword-text" />;
   // El estado de revisión de la frase (sentences.status) no se muestra aquí:
   // es información editorial interna, no material de clase.
   return (
@@ -279,8 +285,8 @@ function SentenceRow({
             {/* Traducción en los dos idiomas: a veces se entiende mejor en inglés (Ever). */}
             {revealed && (
               <div id={revealId} className={cn("mt-1 text-[clamp(1rem,1.6vw,1.375rem)]", dn)}>
-                {sentence[lang] && <p>{sentence[lang]}</p>}
-                {sentence[other] && <p className="text-muted-foreground">{sentence[other]}</p>}
+                {sentence[lang] && <p lang={lang}>{translated(lang)}</p>}
+                {sentence[other] && <p lang={other} className="text-muted-foreground">{translated(other)}</p>}
               </div>
             )}
           </>
@@ -548,6 +554,7 @@ export function CardBack({ item, showPinyin, showTranslations, sentenceMode = "z
                     mode={sentenceMode}
                     sentence={sent}
                     keyword={word.hanzi}
+                    meaning={sense.meaning}
                     index={i}
                     // Solo la que el admin marcó con estrella: con la rotación, la
                     // primera de cada clase podría ser cualquiera (2026-10-20).

@@ -4,12 +4,13 @@ import { areTwins } from "./cloze-twins.ts";
 import { segment } from "./order.ts";
 import { shuffled } from "./pairing.ts";
 import { splitPinyin } from "./pinyin.ts";
+import type { Mark } from "./sentence-highlight.ts";
 
 // Ejercicio «Completar»: una frase de ejemplo con la palabra tapada; se elige
 // cuál va en el hueco. Lógica pura: elige la frase y arma las opciones, que son del mismo tipo
 // de palabra que la respuesta (D35): si no, la gramática la delata sin entender la frase.
 
-export type ClozeSentence = { zh: string; pinyin: string; es: string; master?: boolean };
+export type ClozeSentence = { zh: string; pinyin: string; es: string; master?: boolean; mark?: Mark };
 export type ClozeCard = { id: string; hanzi: string; pinyin: string; meaning: string; sentences: readonly ClozeSentence[]; /** Qué tipo de palabra es (名, 动…), si se sabe. */ classes?: readonly string[] };
 export type ClozeQuestion = {
   card: ClozeCard;
