@@ -526,7 +526,7 @@
       "sentences": [
         {
           "zh": "我们班有来自不同民族的学生。",
-          "pinyin": "Wǒmen bān yǒu láizì bùtóng mínzú de xuésheng.",
+          "pinyin": "Wǒmen bān yǒu láizì bùtóng mínzú de xuéshēng.",
           "es": "En nuestra clase hay estudiantes de distintos grupos étnicos.",
           "en": "Our class has students from different ethnic groups.",
           "origin": "ai",
@@ -680,7 +680,7 @@
       "sentences": [
         {
           "zh": "学校帮助学生了解社会。",
-          "pinyin": "Xuéxiào bāngzhù xuésheng liǎojiě shèhuì.",
+          "pinyin": "Xuéxiào bāngzhù xuéshēng liǎojiě shèhuì.",
           "es": "La escuela ayuda a los estudiantes a conocer la sociedad.",
           "en": "The school helps students understand society.",
           "origin": "ai",

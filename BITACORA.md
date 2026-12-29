@@ -4749,3 +4749,20 @@ palabra. Siguen sin revisar, sin audio y fuera de la app.
 
 - Merge `3848379`, en la revisión que ordenó Ever. Sin choques; solo borradores, una prueba y documentos. Nada que cargar en la base.
 - **Probado:** GitHub en verde, `next build`, `tsc`, `eslint`, 602 unitarias, `validate:content` y `hoja-usos.mjs`. No se corrieron Xiaomo ni las visuales: no cambia la app.
+
+## 2026-12-29 — El pinyin de las frases, igual al del temario (rama `pinyin-temario`)
+
+**Origen.** La integradora vio 学生 como «xuésheng» en unas frases, y el temario oficial da xuéshēng. Se comparó el pinyin de las
+3390 frases con el del temario, palabra por palabra y carácter por carácter; 104 frases no se pudieron comparar así.
+
+**Qué cambió.** 48 pinyin de frases (49 filas) y el de la palabra 每个学生. Tonos equivocados: 漂亮 piàoliàng, 下雨 xiǎyu, 头发 tóufà,
+舒服 shūfú, 爸爸 bàbà, 谢谢 xièxiè, 大人 dàrén, 还是 háishì, 那个 nà gè. Variantes que el temario no usa: 学生, 那里, 这里, 起来, 回来,
+聪明, 别人, 太阳 y otras. 是不是 y 会不会, separados y con 不 sin tono. También cinco sitios en archivos: gramática, trazo, la
+colección Básico 1 y la portada (allí el pinyin no se pinta). 没关系 queda como estaba: el temario da méi guānxi.
+No cambia el chino ni se generó audio. `corregir-hsk2-3.mjs` acepta ahora la sección `pinyin`.
+
+**Pruebas.** `tsc`, `eslint`, 602 unitarias, validadores, `next build`. Respaldo `backups/supabase-dev-2026-12-29T1635.json`, carga en
+`hanzi-dev`; al repetir la comparación solo quedan falsos positivos (每个人, 把手机, 穿着). `hueco-palabra.mjs` bien. Visuales: 114
+pasan, 26 saltadas y cuatro de `demo.spec.ts` agotaron el tiempo con dos tandas a la vez; solas pasan, 8 de 8.
+Producción: solo simulación, 50 cambios que cuadran. Sin capturas: son microcambios de texto y no se miraron en pantalla.
+Sin probar: que alguien que sepa bien chino lo revise.

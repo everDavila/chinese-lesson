@@ -2424,7 +2424,7 @@
         },
         {
           "zh": "这个孩子又聪明又可爱。",
-          "pinyin": "Zhège háizi yòu cōngming yòu kě'ài.",
+          "pinyin": "Zhège háizi yòu cōngmíng yòu kě'ài.",
           "es": "Este niño es listo y también adorable.",
           "en": "This child is both smart and cute.",
           "origin": "ai",
@@ -2432,7 +2432,7 @@
         },
         {
           "zh": "他不聪明，可是很努力。",
-          "pinyin": "Tā bù cōngming, kěshì hěn nǔlì.",
+          "pinyin": "Tā bù cōngmíng, kěshì hěn nǔlì.",
           "es": "No es muy listo, pero se esfuerza mucho.",
           "en": "He isn't very bright, but he works hard.",
           "origin": "ai",
@@ -2503,7 +2503,7 @@
         },
         {
           "zh": "我打算去那里。",
-          "pinyin": "Wǒ dǎsuàn qù nàli.",
+          "pinyin": "Wǒ dǎsuàn qù nàlǐ.",
           "es": "Pienso ir allí.",
           "en": "I intend to go there.",
           "origin": "open_data",
@@ -2552,7 +2552,7 @@
       "sentences": [
         {
           "zh": "你已经是大人了。",
-          "pinyin": "Nǐ yǐjīng shì dàrén le.",
+          "pinyin": "Nǐ yǐjīng shì dàren le.",
           "es": "Ya eres una persona adulta.",
           "en": "You are already an adult.",
           "origin": "ai",
@@ -3820,7 +3820,7 @@
         },
         {
           "zh": "她不但漂亮，而且聪明。",
-          "pinyin": "Tā bú dàn piàoliang, érqiě cōngming.",
+          "pinyin": "Tā bú dàn piàoliang, érqiě cōngmíng.",
           "es": "No sólo es guapa, sino que también es inteligente.",
           "en": "She is as clever as she is beautiful.",
           "origin": "open_data",
@@ -4000,7 +4000,7 @@
         },
         {
           "zh": "那里发生什么了？",
-          "pinyin": "Nàli fāshēng shénme le?",
+          "pinyin": "Nàlǐ fāshēng shénme le?",
           "es": "¿Qué pasó ahí?",
           "en": "What happened there?",
           "origin": "open_data",
@@ -4264,7 +4264,7 @@
         },
         {
           "zh": "请放在那里。",
-          "pinyin": "Qǐng fàng zài nàli.",
+          "pinyin": "Qǐng fàng zài nàlǐ.",
           "es": "Por favor, déjalo allí.",
           "en": "Please put it there.",
           "origin": "ai",
@@ -4892,7 +4892,7 @@
         },
         {
           "zh": "刚才那是什么声音？",
-          "pinyin": "Gāngcái nà shì shénme shēngyin?",
+          "pinyin": "Gāngcái nà shì shénme shēngyīn?",
           "es": "¿Qué fue ese sonido?",
           "en": "What was that sound?",
           "origin": "open_data",
@@ -5396,7 +5396,7 @@
       "sentences": [
         {
           "zh": "谢谢您的关注。",
-          "pinyin": "Xièxiè nín de guānzhù.",
+          "pinyin": "Xièxie nín de guānzhù.",
           "es": "Gracias por su atención.",
           "en": "Thank you for your attention.",
           "origin": "open_data",
@@ -5648,7 +5648,7 @@
         },
         {
           "zh": "好久不见。你怎么样？",
-          "pinyin": "Hǎojiǔbujiàn. nǐ zěnmeyàng?",
+          "pinyin": "Hǎojiǔ bújiàn. Nǐ zěnmeyàng?",
           "es": "¡Cuánto tiempo sin verte! ¿Cómo estás?",
           "en": "It's been a while. How are you?",
           "origin": "open_data",
@@ -6019,7 +6019,7 @@
       "sentences": [
         {
           "zh": "我爸爸在花园里。",
-          "pinyin": "Wǒ bàbà zài huāyuán lǐ.",
+          "pinyin": "Wǒ bàba zài huāyuán lǐ.",
           "es": "Mi padre está en el jardín.",
           "en": "My father's in the garden.",
           "origin": "open_data",
@@ -6926,7 +6926,7 @@
         },
         {
           "zh": "他们看起来很健康。",
-          "pinyin": "Tāmen kànqǐlai hěn jiànkāng.",
+          "pinyin": "Tāmen kànqǐlái hěn jiànkāng.",
           "es": "Ellos parecen muy sanos.",
           "en": "They look healthy.",
           "origin": "open_data",
@@ -9151,7 +9151,7 @@
         },
         {
           "zh": "马上过来。",
-          "pinyin": "Mǎshàng guòlai.",
+          "pinyin": "Mǎshàng guòlái.",
           "es": "Ven inmediatamente.",
           "en": "Come here this instant.",
           "origin": "open_data",
@@ -9642,7 +9642,7 @@
         },
         {
           "zh": "他和班上其他男生一样聪明。",
-          "pinyin": "Tā hé bānshàng qítā nánshēng yíyàng cōngming.",
+          "pinyin": "Tā hé bānshàng qítā nánshēng yíyàng cōngmíng.",
           "es": "Es igual de listo que cualquier otro niño de la clase.",
           "en": "He is as smart as any other boy in the class.",
           "origin": "open_data",
@@ -9900,7 +9900,7 @@
       "sentences": [
         {
           "zh": "我看见一个长头发的女生。",
-          "pinyin": "Wǒ kànjiàn yígè cháng tóufà de nǚshēng.",
+          "pinyin": "Wǒ kànjiàn yígè cháng tóufa de nǚshēng.",
           "es": "Vi a una muchacha de pelo largo.",
           "en": "I saw a girl with long hair.",
           "origin": "open_data",
@@ -10086,7 +10086,7 @@
         },
         {
           "zh": "他胖起来了。",
-          "pinyin": "Tā pàng qǐlai le.",
+          "pinyin": "Tā pàng qǐlái le.",
           "es": "Él engordó.",
           "en": "He has gotten fat.",
           "origin": "open_data",
@@ -10122,7 +10122,7 @@
         },
         {
           "zh": "那个啤酒多少钱？",
-          "pinyin": "Nèige píjiǔ duōshao qián?",
+          "pinyin": "Nàge píjiǔ duōshao qián?",
           "es": "¿Cuánto cuesta esa cerveza?",
           "en": "How much did that beer cost?",
           "origin": "open_data",
@@ -11413,7 +11413,7 @@
         },
         {
           "zh": "我也喜欢那个歌手的声音。",
-          "pinyin": "Wǒ yě xǐhuan nèige gēshǒu de shēngyīn.",
+          "pinyin": "Wǒ yě xǐhuan nàge gēshǒu de shēngyīn.",
           "es": "A mí también me gusta la voz de ese cantante.",
           "en": "I like the singer's voice, too.",
           "origin": "open_data",
@@ -11571,7 +11571,7 @@
       "sentences": [
         {
           "zh": "把这个收起来。",
-          "pinyin": "Bǎ zhège shōu qǐlai.",
+          "pinyin": "Bǎ zhège shōu qǐlái.",
           "es": "Guarda esto.",
           "en": "Keep this.",
           "origin": "open_data",
@@ -12550,7 +12550,7 @@
       "sentences": [
         {
           "zh": "你有着漂亮的腿。",
-          "pinyin": "Nǐ yǒuzhe piàoliàng de tuǐ.",
+          "pinyin": "Nǐ yǒuzhe piàoliang de tuǐ.",
           "es": "Tienes unas piernas hermosas.",
           "en": "You have beautiful legs.",
           "origin": "open_data",
@@ -12593,7 +12593,7 @@
         },
         {
           "zh": "我是这里的外地人。",
-          "pinyin": "Wǒ shì zhèli de wàidìrén.",
+          "pinyin": "Wǒ shì zhèlǐ de wàidìrén.",
           "es": "No soy de aquí; vengo de otra ciudad.",
           "en": "I'm not from around here.",
           "origin": "open_data",
@@ -13066,7 +13066,7 @@
       "sentences": [
         {
           "zh": "我们在找一个漂亮的屋子住。",
-          "pinyin": "Wǒmen zài zhǎo yígè piàoliàng de wūzi zhù.",
+          "pinyin": "Wǒmen zài zhǎo yígè piàoliang de wūzi zhù.",
           "es": "Buscamos un cuarto bonito para vivir.",
           "en": "We're looking for a nice house to live in.",
           "origin": "open_data",
@@ -15466,7 +15466,7 @@
         },
         {
           "zh": "明天会不会又很热？",
-          "pinyin": "Míngtiān huìbùhuì yòu hěn rè?",
+          "pinyin": "Míngtiān huì bu huì yòu hěn rè?",
           "es": "¿Mañana volverá a hacer calor?",
           "en": "Will it be hot again tomorrow?",
           "origin": "open_data",
@@ -15755,7 +15755,7 @@
         },
         {
           "zh": "他愿意帮助别人。",
-          "pinyin": "Tā yuànyì bāngzhù biéren.",
+          "pinyin": "Tā yuànyì bāngzhù biérén.",
           "es": "Él quiere ayudar a otras personas.",
           "en": "He was willing to help others.",
           "origin": "open_data",
@@ -15806,7 +15806,7 @@
       "sentences": [
         {
           "zh": "太阳比月亮大。",
-          "pinyin": "Tàiyang bǐ yuèliang dà.",
+          "pinyin": "Tàiyáng bǐ yuèliang dà.",
           "es": "El sol es más grande que la luna.",
           "en": "The sun is larger than the moon.",
           "origin": "open_data",
@@ -15915,7 +15915,7 @@
         },
         {
           "zh": "咱们去那里见他吧。",
-          "pinyin": "Zánmen qù nàli jiàn tā ba.",
+          "pinyin": "Zánmen qù nàlǐ jiàn tā ba.",
           "es": "Vamos allá a verlo.",
           "en": "We are going there to see him.",
           "origin": "open_data",
@@ -17033,7 +17033,7 @@
         },
         {
           "zh": "总是在下雨。",
-          "pinyin": "Zǒngshì zài xiǎyu.",
+          "pinyin": "Zǒngshì zài xiàyǔ.",
           "es": "Siempre está lloviendo.",
           "en": "It is raining all the time.",
           "origin": "open_data",
