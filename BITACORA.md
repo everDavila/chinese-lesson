@@ -5338,3 +5338,9 @@ En su primera clase, Ever preguntó qué quería decir «Lo más atrasado primer
 a 360 y 390 px en claro. **Sin probar:** celular real, modo oscuro y escritorio.
 Capturas: `bitacora-capturas/2026-12-29/frase-repasar-despues-360.png` y `frase-repasar-despues-ultimas-clases-390.png`. Sin captura del antes: es
 un cambio de texto y la frase anterior queda citada arriba.
+
+## 2026-12-29 — Integración de frase-repasar
+
+- Unida a `master`: el texto que explica el bloque «Repasar», aprobado por Ever. Sin migración, variables ni dependencias. Sale en la misma subida que `hoja-trazos` y `opciones-ambiguas`.
+- **Pruebas, con las tres juntas:** `tsc`, `eslint`, 629 unitarias, `validate:content`, `next build`, 29 visuales y 81 de Xiaomo, con sus dos fallos ya conocidos. Contra `hanzi-dev`: `lo-de-ayer`, `volver-con-atraso` y `clase-de-hoy` de 15 min.
+- **Sin probar:** celular real y producción con sesión.
