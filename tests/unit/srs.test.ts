@@ -1,10 +1,25 @@
 // npm run test:unit
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { dismissedState, nextState } from "../../src/lib/srs.ts";
+import { afterEarMiss, dismissedState, nextState } from "../../src/lib/srs.ts";
 
 const now = new Date("2026-11-10T12:00:00Z");
 const days = (d: Date | null) => (d ? (d.getTime() - now.getTime()) / 86_400_000 : null);
+
+test("fallar de oído no baja la tarjeta que ya se ganó sus días", () => {
+  assert.equal(afterEarMiss({ stage: "mastered", intervalDays: 35 }, now), null);
+  assert.equal(afterEarMiss({ stage: "seen", intervalDays: 1 }, now), null);
+  assert.equal(afterEarMiss({ stage: "mastered", intervalDays: 30, lastOutcome: "known" }, now), null);
+  assert.equal(afterEarMiss({ stage: "dismissed", intervalDays: 0 }, now), null);
+});
+
+test("fallar de oído la que apenas empieza, o la que nunca vio, la trae en minutos", () => {
+  for (const prev of [null, { stage: "seen", intervalDays: 0 } as const, { stage: "fragile", intervalDays: 0 } as const]) {
+    const n = afterEarMiss(prev, now);
+    assert.equal(n?.stage, "fragile");
+    assert.equal(n?.dueAt?.getTime(), now.getTime() + 600_000);
+  }
+});
 
 test("primer acierto: vista, vuelve mañana", () => {
   const n = nextState(null, "correct", 3, now);

@@ -52,6 +52,14 @@ export function nextState(prev: SrsState | null, outcome: SrsOutcome, rating: nu
   return { stage, intervalDays: days, dueAt: new Date(now.getTime() + days * DAY) };
 }
 
+/**
+ * Fallar de oído no dice que se olvidó al leerla: la tarjeta que ya se ganó algún día se queda como está (null), y de
+ * volver a oírla se encarga su propia cuenta (earQueue, class-plan.ts). La que apenas empieza sí vuelve en minutos.
+ */
+export function afterEarMiss(prev: SrsState | null, now: Date): SrsNext | null {
+  return prev && (prev.intervalDays >= 1 || prev.stage === "dismissed") ? null : nextState(prev, "wrong", null, now);
+}
+
 /** Siguiente peldaño de «Ya la sé»: 30 días, luego 60 más, y a la tercera se retira. */
 function knownStep(prev: SrsState | null, now: Date): SrsNext {
   const rung = !prev ? 0 : prev.intervalDays <= KNOWN_INTERVALS[0] ? 1 : prev.intervalDays <= KNOWN_INTERVALS[1] ? 2 : 3;

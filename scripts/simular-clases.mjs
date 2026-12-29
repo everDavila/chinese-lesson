@@ -4,7 +4,7 @@
 // Uso: node --experimental-strip-types --no-warnings scripts/simular-clases.mjs [días=90]
 import { readFileSync } from "node:fs";
 import { buildPlan, earQueue } from "../src/lib/class-plan.ts";
-import { nextState } from "../src/lib/srs.ts";
+import { afterEarMiss, nextState } from "../src/lib/srs.ts";
 import { batchOf, inStudyOrder } from "../src/lib/study-order.ts";
 
 const DAYS = Number(process.argv[2] ?? 90);
@@ -25,7 +25,7 @@ function run({ minutes, accuracy, attend, backlog, seed }) {
   const waiting = () => [...touched].sort((a, b) => Number(states.get(a[0]).stage === "mastered") - Number(states.get(b[0]).stage === "mastered") || b[1] - a[1]).map(([id]) => id);
   // Con `backlog`, empieza con palabras vistas hace tiempo y nunca oídas, y cada clase da por sabidas unas cuantas.
   for (let i = 0; i < backlog; i++) { states.set(`x${i}`, { stage: "fragile", intervalDays: 1, dueAt: START - (i + 1) * 3_600_000 }); touched.set(`x${i}`, START - 20 * DAY); }
-  let reviews = 0, noNew = 0, peak = 0, classes = 0, first300 = null;
+  let lost = 0, reviews = 0, noNew = 0, peak = 0, classes = 0, first300 = null;
   for (let d = 0; d < DAYS; d++) {
     if (random() > attend) continue;
     classes++;
@@ -46,7 +46,19 @@ function run({ minutes, accuracy, attend, backlog, seed }) {
     if (!plan.newSenses.length) noNew++;
     for (const senseId of plan.newSenses) { t += 40_000; learned.set(senseId, d); touched.set(senseId, t); states.set(senseId, { stage: "seen", intervalDays: 0, dueAt: random() < accuracy ? t + DAY : t }); }
     // De oído acierta algo menos que leyendo.
-    for (const b of plan.blocks) if (b.kind === "escuchar" || b.kind === "frases") for (const senseId of b.senses) { t += 15_000; heard.push({ senseId, hit: random() < accuracy - 0.1, at: new Date(t).toISOString(), d }); }
+    for (const b of plan.blocks) if (b.kind === "escuchar" || b.kind === "frases") for (const senseId of b.senses) {
+      t += 15_000;
+      const hit = random() < accuracy - 0.1;
+      heard.push({ senseId, hit, at: new Date(t).toISOString(), d });
+      const s = states.get(senseId);
+      // Acertar algo vencido lo pasa a mañana (markStudied). Con FALLO_REINICIA=1, fallar de oído reinicia la tarjeta de lectura, como hasta el 2026-12-28.
+      if (hit) { if (s?.dueAt && s.dueAt <= t) states.set(senseId, { ...s, dueAt: t + DAY }); }
+      else if (s) {
+        const next = process.env.FALLO_REINICIA ? nextState(s, "wrong", null, new Date(t)) : afterEarMiss(s, new Date(t));
+        if (next && s.intervalDays >= 7) lost++;
+        if (next) states.set(senseId, { ...next, dueAt: next.dueAt.getTime() });
+      }
+    }
     if (first300 === null && states.size >= 300) first300 = d + 1;
   }
   // Las que aprendió hace dos semanas o más: cuántas volvió a oír otro día, y cuántas al menos dos días.
@@ -54,7 +66,7 @@ function run({ minutes, accuracy, attend, backlog, seed }) {
   const later = (id, d) => new Set(heard.filter((h) => h.senseId === id && h.d > d).map((h) => h.d)).size;
   const again = old.map(([id, d]) => later(id, d));
   const share = (n) => (100 * again.filter((x) => x >= n).length) / old.length;
-  return { oidasOtroDia: share(1), oidasDosDias: share(2), oidasTresDias: share(3), vistas: states.size, dominadas: [...states.values()].filter((s) => s.stage === "mastered").length, repasosPorClase: reviews / classes, clasesSinNuevas: noNew / classes, colaMaxima: peak, dia300: first300 ?? NaN };
+  return { dominadasPerdidas: lost, oidasOtroDia: share(1), oidasDosDias: share(2), oidasTresDias: share(3), vistas: states.size, dominadas: [...states.values()].filter((s) => s.stage === "mastered").length, repasosPorClase: reviews / classes, clasesSinNuevas: noNew / classes, colaMaxima: peak, dia300: first300 ?? NaN };
 }
 
 const rows = [];

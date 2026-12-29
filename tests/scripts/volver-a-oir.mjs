@@ -1,5 +1,6 @@
 // «Escuchar» en la clase pregunta primero lo que toca volver a oír. Contra la base de DESARROLLO, con un alumno temporal
-// que se borra: tiene palabras oídas hace días, falladas, oídas hoy y nunca oídas.
+// que se borra: tiene palabras oídas hace días, falladas, oídas hoy y nunca oídas. Luego responde el bloque y mira que un
+// fallo de oído no baje la tarjeta de lectura que ya se ganó sus días.
 // Uso: node --env-file=.env.dev.local tests/scripts/volver-a-oir.mjs [puerto=3075] [carpeta de capturas]
 import { readFileSync } from "node:fs";
 import path from "node:path";
@@ -28,7 +29,7 @@ const browser = await chromium.launch();
 let page;
 try {
   must(await db.from("student_settings").insert({ student_id: student, start_level: 1 }).select("student_id"));
-  must(await db.from("student_word_state").insert(ids.slice(0, 20).map((sense_id, i) => ({ student_id: student, sense_id, skill: "recognize", stage: known.includes(sense_id) ? "mastered" : "seen", due_at: ago(-5), updated_at: ago(8 + i) }))).select("sense_id"));
+  must(await db.from("student_word_state").insert(ids.slice(0, 20).map((sense_id, i) => ({ student_id: student, sense_id, skill: "recognize", stage: known.includes(sense_id) ? "mastered" : "seen", interval_days: known.includes(sense_id) ? 16 : 0, due_at: ago(-5), updated_at: ago(8 + i) }))).select("sense_id"));
   const heard = (sense_id, days, hit = true, exercise = "escuchar") => ({ student_id: student, sense_id, exercise, hit, error_kind: hit ? null : "word", at: ago(days) });
   must(await db.from("student_answers").insert([
     ...fine.flatMap((id) => [heard(id, 6), heard(id, 4), heard(id, 2)]), // tres días seguidos: hasta dentro de 8 no toca
@@ -74,6 +75,27 @@ try {
   await page.waitForFunction(() => document.querySelectorAll(".cua-opt").length >= 3);
   check("el ejercicio abre con sus opciones", await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
   if (shots) await page.waitForTimeout(400).then(() => page.screenshot({ path: path.join(shots, "volver-a-oir-pregunta-390.png") }));
+
+  // Siempre la primera opción: falla más o menos dos de cada tres.
+  for (let i = 0; i < 10; i++) {
+    await page.locator(".cua-opt").first().click();
+    await page.locator(".cua-opt[data-state=right]").first().waitFor();
+    await page.getByRole("button", { name: /^(Siguiente|Terminar)$/ }).click();
+    if (i < 9) await page.waitForFunction(() => !document.querySelector(".cua-opt[data-state=right]"));
+  }
+  let answers = [], misses = [];
+  for (let i = 0; i < 40 && (answers.length < 10 || misses.length < answers.filter((a) => !a.hit).length); i++) {
+    await page.waitForTimeout(250);
+    answers = must(await db.from("student_answers").select("sense_id, hit").eq("class_id", cls.id).eq("exercise", "escuchar"));
+    misses = must(await db.from("student_events").select("sense_id").eq("student_id", student).eq("outcome", "wrong"));
+  }
+  await page.waitForTimeout(1500);
+  const wrong = answers.filter((a) => !a.hit).map((a) => a.sense_id);
+  check("las diez respuestas y sus fallos quedan guardados", answers.length === 10 && misses.length === wrong.length, [answers.length, misses.length, wrong.length]);
+  const states = new Map(must(await db.from("student_word_state").select("sense_id, stage, interval_days").eq("student_id", student)).map((s) => [s.sense_id, s]));
+  const [earned, starting] = [wrong.filter((id) => known.includes(id)), wrong.filter((id) => !known.includes(id))];
+  check(`lo que ya lee bien (${earned.length} falladas de oído) conserva sus días`, earned.length > 0 && earned.every((id) => states.get(id).stage === "mastered" && Number(states.get(id).interval_days) === 16), earned.map((id) => states.get(id)));
+  check(`lo que apenas empieza (${starting.length} falladas) vuelve pronto`, starting.length > 0 && starting.every((id) => states.get(id).stage === "fragile"), starting.map((id) => states.get(id)));
 } catch (e) {
   check("el recorrido terminó", false, { error: e.message.split("\n").slice(0, 3).join(" "), url: page?.url(), screen: (await page?.locator("main").first().innerText().catch(() => ""))?.slice(0, 400) });
 } finally {

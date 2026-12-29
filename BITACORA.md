@@ -4055,6 +4055,51 @@ Capturas: `completar-antes-*`, `completar-despues-*` (390 y 1280, claro y oscuro
 - **No se ve todavía:** las 12 conversaciones siguen en borrador hasta que las revise la profesora.
 - **Sin probar:** celular real, Safari y producción con sesión.
 
+## 2026-12-28 — Ejemplos cuya traducción perdía la palabra (rama `ejemplos-que-ensenan`)
+
+- **Qué:** triaje de los avisos C (19), D (138) y G (536) de `auditar-ejemplos.mjs` en HSK 1 a 3. La mayoría es ruido; se corrigen 22 traducciones y un pinyin (把门开开, «Bǎmén» → «Bǎ mén»). Son 24 filas: 3 en HSK 1, 4 en HSK 2 y 17 en HSK 3. **Ningún cambio toca el chino.**
+- **El fallo típico:** la frase en español era natural, pero dejaba fuera la palabra que enseña. 那些狗都很大 sin «todos», 我现在不想吃午饭 «No quiero comer ahora», 别让狗进来 «Mantén al perro fuera», 你必须离开 «Es necesario que te vayas». También cinco frases con 您 traducidas de tú.
+- **Base:** aplicado en `hanzi-dev`; al repetir la simulación, 0 cambios. **Producción pendiente del GO de Ever:** la simulación da las mismas 24 actualizaciones, sin altas ni borrados.
+- **Quedan para la tanda del chino, con audio, tras la profesora:** 我起床早 (más natural 我起得早), 你听见吗 (你听见了吗), 我不要一辆车; y un espacio antes de «？» en 你愿意等吗, 谁渴了 y 这是谁的手表呢.
+- **Probado:** `validate:content`, `validate-spanish` y 576 unitarias.
+- **Sin probar:** `next build`, celular real y la revisión del chino por una persona. Sin capturas: son textos dentro de pantallas que no cambian.
+
+## 2026-12-28 — Integración de `ejemplos-que-ensenan` a `master`
+
+- Merge `12280f9`, en la revisión que ordenó Ever. Choque solo en la bitácora. Solo contenido: no cambia ningún carácter chino ni la estructura; sin migración, variables ni dependencias.
+- **Probado:** GitHub en verde, `next build`, `tsc`, `eslint`, 579 unitarias, `validate:content`, `validate-spanish` y Xiaomo (80 de 82: las dos conocidas de la analítica de Vercel en el build local).
+- **Pendiente:** cargar las 24 frases en la base de producción espera el GO de Ever. La simulación da 4 de HSK 1, 3 de HSK 2 y 17 de HSK 3, sin altas ni borrados.
+- **Sin probar:** celular real y la revisión del chino por una persona.
+
+## 2026-12-28 — Fallar de oído ya no reinicia la lectura (rama `oido-aparte`)
+
+**Por qué.** Fallar una palabra en «Escuchar» o «Frases» también ponía a cero su tarjeta de lectura. Era un detalle mientras ahí
+salían casi solo palabras del día; desde `oido-por-dia` la clase trae palabras viejas para oírlas, y las que ya se leían bien
+volvían al repaso desde cero. La simulación de aquella rama no lo contaba.
+
+**Qué cambió.** Si la tarjeta ya se ganó algún día, un fallo de oído no la toca: solo reinicia la cuenta del oído. Si la palabra
+apenas empieza o nunca se vio, vuelve en minutos, como antes. Vale en la clase y en Practicar. El fallo se guarda igual
+(`student_events`, `student_answers`), así que «Lo que te cuesta» no cambia. Los demás ejercicios siguen igual. Ninguna pantalla
+cambia. Sin migración, variables ni dependencias. Lo ya reiniciado antes de este cambio no se repara.
+
+**Medido** con `scripts/simular-clases.mjs`, que ahora cuenta este efecto (`FALLO_REINICIA=1` da el comportamiento anterior).
+Palabras vistas en 90 días, con 85 % de acierto y a diario: 15 min, de 166 a 195; 30 min, de 315 a 364; 60 min, de 343 a 449.
+Costo: con menos palabras que vuelven a cero hay más por oír, y las oídas en tres días distintos bajan (30 min: del 62 al 49 %).
+Es un modelo, no una predicción.
+
+**Probado** contra un build con `hanzi-dev`: `volver-a-oir.mjs` (ahora responde el bloque y mira las tarjetas), `escuchar-con-sesion`
+y `clase-en-inicio`. `tsc`, `eslint` y 578 unitarias (2 nuevas).
+
+**Sin probar:** celular real, Safari y producción con sesión. «Frases» usa el mismo código, pero no tiene recorrido propio de esto.
+
+Capturas: no aplica, ninguna pantalla cambia.
+
+## 2026-12-28 — Integración de `oido-aparte` a `master`
+
+- Merge `c529329`, en la revisión que ordenó Ever. Choque solo en la bitácora; sin migración, variables ni dependencias. Corrige un efecto de `oido-por-dia`, que ya estaba en producción.
+- **Probado:** GitHub en verde, `next build`, `tsc`, `eslint`, 581 unitarias, `validate:content`, y contra `hanzi-dev` `volver-a-oir`, `escuchar-con-sesion` en HSK 2, `completar-con-sesion`, `clase-en-inicio`, `clase-de-hoy` y `mis-errores`. Xiaomo, 80 de 82: las dos conocidas de la analítica de Vercel en el build local.
+- **Sin probar:** celular real, Safari y producción con sesión. «Frases» no tiene recorrido propio de este cambio.
+
 ## 2026-12-28 — Propuesta para «Ordenar» (D36, sin programar)
 
 **Medido** con las tandas de HSK 1 a 3 (973 frases; 27 palabras no tienen frase que sirva):

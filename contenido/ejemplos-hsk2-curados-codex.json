@@ -389,7 +389,7 @@
         {
           "zh": "别让狗进来。",
           "pinyin": "Bié ràng gǒu jìnlái.",
-          "es": "Mantén al perro fuera.",
+          "es": "No dejes entrar al perro.",
           "en": "Keep the dog out.",
           "origin": "open_data",
           "source": "gushi",
@@ -1526,7 +1526,7 @@
         {
           "zh": "您会告诉我吗？",
           "pinyin": "Nín huì gàosu wǒ ma?",
-          "es": "¿Me lo vas a contar?",
+          "es": "¿Me lo va a contar?",
           "en": "Will you tell me?",
           "origin": "open_data",
           "source": "tatoeba",
@@ -2594,7 +2594,7 @@
         {
           "zh": "您经常去吗？",
           "pinyin": "Nín jīngcháng qù ma?",
-          "es": "¿Vas a menudo?",
+          "es": "¿Va a menudo?",
           "en": "Do you go often?",
           "origin": "open_data",
           "source": "gushi",
