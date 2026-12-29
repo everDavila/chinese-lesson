@@ -1,10 +1,10 @@
 "use client";
 
 import { useRef, useState } from "react";
-import { markStudied, recordPracticeEvent, recordSessionTime } from "@/actions/student";
+import { recordSessionTime } from "@/actions/student";
 import type { AnswerDetail, AnswerExercise } from "@/lib/answer-memory";
 import { noteHomeChange } from "@/lib/home-freshness";
-import { enqueueAnswer } from "@/lib/outbox";
+import { enqueueAnswer, enqueueEvent, enqueueStudied } from "@/lib/outbox";
 import { clock, usePracticeClock } from "../use-practice-clock";
 import { useClassFlow } from "./class-flow";
 import { stepPosition, type MixedStep } from "./mixed-step";
@@ -93,10 +93,10 @@ export function usePracticeSession<Q, C extends { id: string }>({
     }
     if (reinforcing || current.id.startsWith("n")) return;
     if (hit) {
-      noteHomeChange(markStudied({ sessionId: sessionId.current, senseId: current.id, activeMs: activeMs(), recognized: true }));
+      enqueueStudied({ sessionId: sessionId.current, senseId: current.id, activeMs: activeMs(), recognized: true });
       return;
     }
-    noteHomeChange(recordPracticeEvent({
+    enqueueEvent({
       skill: "recognize",
       byEar: exercise === "escuchar" || exercise === "frases",
       sessionId: sessionId.current,
@@ -110,7 +110,7 @@ export function usePracticeSession<Q, C extends { id: string }>({
       msToFirstAction: null,
       msTotal: clock() - startedAt.current,
       activeMs: activeMs(),
-    }));
+    });
   };
 
   /** Pasa a la siguiente pregunta, o termina si era la última. Devuelve si sigue. */

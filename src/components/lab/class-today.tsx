@@ -116,7 +116,9 @@ export function ClassToday({ lab = false, settings, open, plans, closing: earlie
     setFailed(false);
     setView("intro");
     // «Lo que falló» sale de las respuestas de hoy: primero tienen que haber llegado todas.
-    const complete = cls.plan.blocks[i].kind !== "fallos" || (await drainOutbox());
+    // «Repasar» también las espera, sin exigirlas, para no preguntar otra vez lo que aún iba en camino.
+    const { kind } = cls.plan.blocks[i];
+    const complete = (kind !== "fallos" && kind !== "repaso") || (await drainOutbox()) || kind === "repaso";
     const got = complete ? await fetchBlock(cls.id, i) : null;
     if (wanted.current !== i) return;
     setMaterial(got);

@@ -6,7 +6,7 @@
 export type Job = {
   /** Para un evento es también su id en la base: así un reintento no lo duplica. */
   id: string;
-  kind: "event" | "studied" | "answer";
+  kind: "event" | "studied" | "answer" | "known";
   payload: unknown;
   createdAt: string;
   /** Veces que el servidor lo rechazó (no cuenta la falta de red). */

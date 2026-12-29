@@ -138,10 +138,12 @@ export async function recordPracticeEvent(e: PracticeEventInput): Promise<boolea
  * «Ya la sé» (sale de la cola diaria; vuelve a los 30 días, luego a los 60 más y
  * a la tercera se retira) o «no me la preguntes más» (fuera de la cola del
  * todo; ya no hay botón en el repaso, queda para quien lo use desde otro sitio).
- * Queda como evento y como marca; el estado de repaso se recalcula.
+ * Queda como evento y como marca; el estado de repaso se recalcula. `saved`: el id y la hora que le puso la
+ * cola del dispositivo; un reintento con el mismo id no vuelve a subir la palabra de peldaño.
  */
-export async function markKnown(senseId: string, kind: "known" | "dismissed", sessionId: string, skill: Skill = "write"): Promise<boolean> {
+export async function markKnown(senseId: string, kind: "known" | "dismissed", sessionId: string, skill: Skill = "write", saved?: { eventId: string; at: string }): Promise<boolean> {
   if (!UUID.test(senseId) || !UUID.test(sessionId) || !["known", "dismissed"].includes(kind) || !SKILLS.includes(skill)) return false;
+  if (saved && (!UUID.test(saved.eventId) || Number.isNaN(Date.parse(saved.at)))) return false;
   const { supabase, id } = await userId();
   if (!id) return false;
   const session = await supabase.from("student_sessions").upsert({ id: sessionId, student_id: id }, { onConflict: "id", ignoreDuplicates: true });
@@ -152,8 +154,10 @@ export async function markKnown(senseId: string, kind: "known" | "dismissed", se
     return false;
   }
   const ev = await supabase.from("student_events").insert({
+    ...(saved ? { id: saved.eventId, at: saved.at } : {}),
     student_id: id, session_id: sessionId, sense_id: senseId, skill, exercise: EXERCISE[skill], outcome: "known",
   });
+  if (saved && ev.error?.code === "23505") return true;
   if (ev.error) console.error("Evento «ya la sé»:", ev.error.message);
   if (kind === "known") {
     // «Ya la sé» vale para la habilidad que se estaba practicando.

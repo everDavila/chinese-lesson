@@ -4773,3 +4773,25 @@ Sin probar: que alguien que sepa bien chino lo revise.
 - **Probado:** GitHub en verde, `next build`, `tsc`, `eslint`, 602 unitarias, `validate:content`, visuales y Xiaomo, 80 de 82: las dos conocidas de la analítica de Vercel en el build local.
 - **Cotejado con el PDF oficial** (enlace en `contenido/hsk3-level1.json`): 学生 xuéshēng, 起来 qǐlái, 那里 nàlǐ, 聪明 cōngmíng y 太阳 tàiyáng van con el tono completo. El archivo publicado hoy tiene otra huella SHA-256 que la guardada el 2026-10-11: se actualizó y no se comparó entero.
 - Los 50 pinyin no están en la base de producción: simulados sin descuadres, esperan GO de Ever.
+
+## 2026-12-29 — Sin internet ya no se pierde lo respondido en la clase (rama `clase-sin-senal`)
+
+**Por qué.** La cola del dispositivo (`src/lib/outbox.ts`) guardaba lo pendiente solo en algunos sitios. «Repasar», «Palabras nuevas»,
+escribir y el avance por palabra de los demás ejercicios se enviaban directo: si se cortaba internet, se perdían sin aviso y el
+alumno volvía a tener esas palabras vencidas. Medido con un corte y la app cerrada a mitad de «Repasar»: llegaban 3 de 10.
+
+**Qué cambió.** Todo eso pasa por la cola: se guarda en el celular y sale al volver internet o al abrir la app. «Ya la sé» también, con
+su id, para que un reintento no la suba dos peldaños. «Repasar» espera lo que va en camino antes de pedir sus palabras, y sin internet
+la cola ya no hace esperar. El cierre cuenta las repasadas con diez minutos de margen, porque la hora la pone ahora el celular.
+Ninguna pantalla cambia. Sin migración, variables ni dependencias.
+
+**Probado** contra `hanzi-dev` con `tests/scripts/clase-sin-senal.mjs` (nuevo): 12 de 12, sin duplicados, también cuando se pierde la
+respuesta del servidor. Además `ensayo-clase` (WebKit), `clase-en-inicio`, `ya-las-sabes`, `volver-a-oir`, `clase-de-hoy`,
+`volver-con-atraso`, `completar-`, `escuchar-` y `ordenar-con-sesion`, `memoria-respuestas`, escribir a mano; `tsc`, `eslint`,
+`next build` y 602 unitarias. `probar-ejercicios-frases-sesion` guarda 10 de 10, pero marca fallo por el 404 de la analítica de Vercel,
+que no existe en local.
+
+**El toque perdido** en «¿Por dónde empezamos?» no se reprodujo con el procesador seis veces más lento y señal mala.
+
+**Sin probar:** celular real y producción con sesión. **Límite que ya existía:** la cola es del dispositivo, no de la cuenta; si alguien
+sale con respuestas sin enviar y entra otra persona en el mismo celular, se guardarían en la segunda cuenta.
