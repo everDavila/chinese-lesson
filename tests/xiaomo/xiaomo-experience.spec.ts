@@ -551,7 +551,7 @@ test.describe("Piloto · ejercicios objetivos", () => {
   const toneless = (s: string) => s.normalize("NFD").replace(/[̀-ͯ]/g, "");
   const exact = (s: string) => new RegExp(`^${s}$`);
   const wordByHanzi = async (page: Page): Promise<Word> => {
-    // La pregunta pinta el hanzi en casillas 米字格 (HanziCells), una por carácter.
+    // La pregunta pinta el hanzi en casillas 米字格, una por carácter.
     const hanzi = (await page.locator('main div[lang="zh-Hans"]').first().textContent())!.replace(/\s/g, "");
     return WORDS.find((w) => w.hanzi === hanzi)!;
   };
