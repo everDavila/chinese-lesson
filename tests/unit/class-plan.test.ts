@@ -3,7 +3,7 @@ import { test } from "node:test";
 import level1 from "../../contenido/hsk3-level1.json" with { type: "json" };
 import batches1 from "../../contenido/tandas-hsk1.json" with { type: "json" };
 import { grammarPoint, toAnswerRow } from "../../src/lib/answer-memory.ts";
-import { accuracyOnNew, buildPlan, CLASS_MINUTES, earQueue, isUnsettled, mixToAsk, newWordsToday, parsePlan, pickGrammar, pickNewWords, planMinutes, settlePlan, sizeOf, unknownPieces, wordsToRetry, type ClassAnswer, type FreshWord, type PlanInput } from "../../src/lib/class-plan.ts";
+import { accuracyOnNew, buildPlan, CLASS_MINUTES, earQueue, isUnsettled, mixToAsk, newWordsToday, parsePlan, pickGrammar, pickNewWords, planMinutes, reviewQueue, settlePlan, sizeOf, unknownPieces, wordsToRetry, type ClassAnswer, type FreshWord, type PlanInput } from "../../src/lib/class-plan.ts";
 import type { Task } from "../../src/lib/free-correction.ts";
 import { questionsOf } from "../../src/lib/grammar-levels.ts";
 import { batchOf } from "../../src/lib/study-order.ts";
@@ -254,4 +254,23 @@ test("cada palabra de HSK 1 a 3 sabe su tanda; las de HSK 4 no tienen", () => {
   assert.deepEqual(batchOf(464), { level: 2, number: 1, title: "Presentar a alguien" });
   assert.deepEqual(batchOf(509), { level: 3, number: 1, title: "Mudarse" });
   assert.equal(batchOf(1001), undefined);
+});
+
+test("lo aprendido ayer se repasa hoy, aunque haya cola y falten unos minutos para que venza", () => {
+  const H = 3_600_000;
+  const now = 100 * 24 * H;
+  const old = ids(101, "o").map((id, i) => ({ id, dueAt: now - (i + 2) * 24 * H }));
+  const yesterday = ids(4, "n").map((id) => ({ id, dueAt: now + H / 4 }));
+  const learned = new Set(yesterday.map((w) => w.id));
+  const queue = reviewQueue([...old, ...yesterday], learned, now);
+  assert.equal(queue.length, 105);
+  assert.deepEqual(queue.slice(0, 8).filter((id) => learned.has(id)).length, 4);
+  assert.equal(queue[1], old[100].id, "lo más atrasado va alternado");
+  // Lo que aún no toca no se adelanta: ni lo aprendido que vence mañana, ni una palabra de siempre que vence en un rato.
+  assert.deepEqual(reviewQueue([{ id: "a", dueAt: now + 20 * H }, { id: "b", dueAt: now + H }], new Set(["a"]), now), []);
+  // Sin nada recién aprendido, como siempre: por atraso.
+  assert.deepEqual(reviewQueue(old, new Set(), now), [...old].reverse().map((w) => w.id));
+  const plan = buildPlan(input({ overdue: queue, justLearned: learned }));
+  assert.match(plan.blocks[0].why, /tus últimas clases y lo más atrasado/);
+  assert.match(buildPlan(input({ overdue: ids(101, "o"), justLearned: learned })).blocks[0].why, /Lo más atrasado primero/);
 });

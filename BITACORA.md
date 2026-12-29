@@ -4918,3 +4918,29 @@ Capturas: `bitacora-capturas/2026-12-29/17-teclear-antes-*`, `18-teclear-despues
 - **Probado:** GitHub en verde, `next build`, `tsc`, `eslint`, 609 unitarias, `validate:content`, visuales (29, 7 saltadas) y Xiaomo, 80 de 82: las dos conocidas de la analítica de Vercel en el build local.
 - **Recorridos sobre el build:** `teclear-cuaderno.mjs`, 504 respuestas en Chromium y 144 en WebKit (360 y 390 px), sin avisos. Contra `hanzi-dev`: `teclear-con-sesion`, `memoria-respuestas`, `clase-de-hoy`, `frases-con-sesion`, `clase-sin-senal` y `ensayo-clase` en WebKit.
 - **Sin probar:** celular real (sobre todo con el teclado abierto) y lector de pantalla.
+
+## 2026-12-29 — La clase repasa primero lo de ayer (rama `lo-de-ayer`)
+
+**Origen.** «Sigue con la siguiente mejora del profesor particular». El repaso iba solo por atraso: con 101 palabras vencidas, lo
+aprendido en una clase esperaba detrás de todas. Además vencía 24 horas exactas después, así que con clase a hora fija lo de
+ayer «aún no tocaba».
+
+**Qué cambió.** `reviewQueue` (`class-plan.ts`): las palabras nuevas de las clases de los últimos 4 días, alternadas con lo más
+atrasado y con medio día de margen. Lo aprendido hoy no vuelve en una segunda clase. El motivo del bloque lo dice: «Lo de tus
+últimas clases y lo más atrasado. Quedan 89 para otro día.» Nivel Concentración; ni tamaños ni pantallas cambian.
+
+**Medido** con `scripts/simular-clases.mjs` (96 vencidas al empezar, acierta el 85 %, 90 días; `SOLO_ATRASO=1` da lo anterior).
+Palabras de la primera semana repasadas al día siguiente:
+
+| Clase | Antes | Después | Días hasta el primer repaso | Vistas en 90 días |
+|---|---|---|---|---|
+| 15 min, a diario | 0 % | 100 % | 8 → 1 | 565 → 566 |
+| 30 min, a diario | 21 % | 100 % | 2,3 → 1 | 700 → 696 |
+| 30 min, 7 de cada 10 días | 6 % | 55 % | 3,6 → 1,7 | 525 → 513 |
+
+**Descartado:** adelantar también todo lo fallado hace poco. Con clases de 15 min la cola máxima subía de unas 190 a 260.
+
+**Probado:** `tsc`, `eslint`, `next build`, 610 unitarias (una nueva) y, contra `hanzi-dev`, `lo-de-ayer` (nuevo),
+`volver-con-atraso`, `ya-las-sabes`, `clase-de-hoy`, `clase-en-inicio`, `clase-sin-senal` y `ensayo-clase` de 15 min.
+**Límite:** lo aprendido fuera de la clase, en «Estudiar», sigue yendo por atraso. **Sin probar:** producción con sesión.
+Capturas: `bitacora-capturas/2026-12-29/lo-de-ayer-despues-390.png` (solo cambia una frase; sin captura de antes).

@@ -3,7 +3,7 @@
 // reglas (se cambia class-plan.ts o srs.ts y se vuelve a correr), no para predecir a una persona.
 // Uso: node --experimental-strip-types --no-warnings scripts/simular-clases.mjs [días=90]
 import { readFileSync } from "node:fs";
-import { buildPlan, earQueue } from "../src/lib/class-plan.ts";
+import { buildPlan, earQueue, JUST_LEARNED_DAYS, reviewQueue } from "../src/lib/class-plan.ts";
 import { afterEarMiss, nextState } from "../src/lib/srs.ts";
 import { batchOf, inStudyOrder } from "../src/lib/study-order.ts";
 
@@ -20,6 +20,7 @@ const START = Date.parse("2027-01-04T13:00:00Z"); // 8:00 en Lima
 function run({ minutes, accuracy, attend, backlog, seed }) {
   const random = rng(seed);
   const states = new Map();
+  const firstReview = new Map();
   const heard = [], learned = new Map(), touched = new Map();
   // Como en class-data.ts: lo último que tocó primero, y al final lo que ya domina o dijo saber.
   const waiting = () => [...touched].sort((a, b) => Number(states.get(a[0]).stage === "mastered") - Number(states.get(b[0]).stage === "mastered") || b[1] - a[1]).map(([id]) => id);
@@ -30,13 +31,16 @@ function run({ minutes, accuracy, attend, backlog, seed }) {
     if (random() > attend) continue;
     classes++;
     const now = START + d * DAY + (random() - 0.5) * 3_600_000; // media hora antes o después
-    const due = [...states].filter(([, s]) => s.dueAt && s.dueAt <= now).sort((a, b) => a[1].dueAt - b[1].dueAt).map(([id]) => id);
+    // Con SOLO_ATRASO=1, lo más atrasado primero y nada más, como hasta el 2026-12-29.
+    const justLearned = new Set(process.env.SOLO_ATRASO ? [] : [...learned].filter(([, l]) => l >= d - JUST_LEARNED_DAYS).map(([id]) => id));
+    const due = reviewQueue([...states].flatMap(([id, s]) => (s.dueAt ? [{ id, dueAt: s.dueAt }] : [])), justLearned, now);
     if (backlog && d < 40) for (let i = 0; i < 9; i++) { const id = `k${d}-${i}`; states.set(id, { stage: "mastered", intervalDays: 30, dueAt: now + (24 + random() * 12) * DAY, lastOutcome: "known" }); touched.set(id, now); }
     peak = Math.max(peak, due.length);
     const plan = buildPlan({ minutes, overdue: due, fresh: words.filter((w) => !states.has(w.senseId)), recent: [...touched].filter(([, at]) => at > now - 7 * DAY).sort((a, b) => b[1] - a[1]).map(([id]) => id), ear: earQueue(waiting(), heard, now), last: null, grammar: () => null, tasks: () => [] });
     const review = plan.blocks.find((b) => b.kind === "repaso")?.senses ?? [];
     let t = now;
     for (const id of review) {
+      if (learned.has(id) && !firstReview.has(id)) firstReview.set(id, d - learned.get(id));
       reviews++;
       touched.set(id, t);
       t += 20_000;
@@ -66,7 +70,10 @@ function run({ minutes, accuracy, attend, backlog, seed }) {
   const later = (id, d) => new Set(heard.filter((h) => h.senseId === id && h.d > d).map((h) => h.d)).size;
   const again = old.map(([id, d]) => later(id, d));
   const share = (n) => (100 * again.filter((x) => x >= n).length) / old.length;
-  return { dominadasPerdidas: lost, oidasOtroDia: share(1), oidasDosDias: share(2), oidasTresDias: share(3), vistas: states.size, dominadas: [...states.values()].filter((s) => s.stage === "mastered").length, repasosPorClase: reviews / classes, clasesSinNuevas: noNew / classes, colaMaxima: peak, dia300: first300 ?? NaN };
+  // Lo aprendido la primera semana, con la cola entera por delante: días hasta volver a verlo en la tarjeta.
+  const early = [...learned].filter(([, l]) => l < 7).map(([id]) => firstReview.get(id) ?? DAYS);
+  const mean = early.reduce((a, b) => a + b, 0) / early.length;
+  return { primerRepaso: mean, alDiaSiguiente: (100 * early.filter((x) => x <= 1).length) / early.length, dominadasPerdidas: lost, oidasOtroDia: share(1), oidasDosDias: share(2), oidasTresDias: share(3), vistas: states.size, dominadas: [...states.values()].filter((s) => s.stage === "mastered").length, repasosPorClase: reviews / classes, clasesSinNuevas: noNew / classes, colaMaxima: peak, dia300: first300 ?? NaN };
 }
 
 const rows = [];
