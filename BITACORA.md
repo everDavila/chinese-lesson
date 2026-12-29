@@ -5214,6 +5214,12 @@ Capturas: `bitacora-capturas/2026-12-29/maestra-jia-390-*` y `maestra-zhang-390-
 - **Pruebas:** `tsc`, `eslint`, 621 unitarias, `validate:content`, `validate:spanish`, `next build`, 29 visuales y 81 de Xiaomo, con sus dos fallos ya conocidos.
 - **Pendiente:** los lotes de `clase-de-palabra` (24 filas) y `frases-maestras` (34 filas) no están cargados en la base de producción; la simulación cuadra y esperan el GO de Ever.
 
+## 2026-12-29 — Carga en producción de clases de palabra y frases maestras
+
+- Con GO de Ever, respaldo previo `backups/supabase-2026-12-29T2146.json`.
+- `correcciones-clase.json`: 23 clases de palabra y el significado de 练习. `frases-maestras.json`: 34 frases con estrella.
+- **Comprobado contra el respaldo:** cambiaron solo 24 significados y 34 frases, los previstos. Sin ver las fichas en producción con sesión.
+
 ## 2026-12-29 — Propuesta de «Escribir» (rama `escribir-cuaderno`)
 
 Solo propuesta y prototipo jugable, sin tocar la app: `design/practicar/escribir/prototipo.html`. Nivel: Concentración, porque se
