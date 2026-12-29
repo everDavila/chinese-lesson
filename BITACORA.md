@@ -4572,3 +4572,9 @@ Capturas: `bitacora-capturas/2026-12-29/hoja-usos-{inicio,marcada}-{360,390-oscu
 
 Capturas: `bitacora-capturas/2026-12-29/trazos-1-antes-repetido-390.png`, `trazos-2-despues-sin-repetir-390.png`, `trazos-2-despues-sin-repetir-390-oscuro.png`.
 
+## 2026-12-29 — Integración de `significados-sin-frase`, `hoja-usos` y `trazos-sobre-caracter` a `master`
+
+- Merges `c84fb18`, `bc7dbf1` y `32adc9d`, en la revisión que ordenó Ever. Choques solo en `BITACORA.md`; sin migración, variables ni dependencias.
+- **Probado con las tres juntas:** GitHub en verde en cada rama, `next build`, `tsc`, `eslint`, 592 unitarias, `validate:content`, visuales (29 pasan, 7 saltadas), `significados-hsk2-3.mjs` contra `hanzi-dev`, `hoja-usos.mjs` y el capítulo «Los trazos» a 360, 390 y 1280 px (25 dibujos). Xiaomo, 80 de 82: las dos conocidas de la analítica de Vercel en el build local.
+- «Los trazos» se desborda 1 px a 360 px; ya pasaba en producción antes de esta integración.
+- Los 100 significados y 13 traducciones no están en la base de producción: simulados sin descuadres, esperan GO de Ever.
