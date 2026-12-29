@@ -15,7 +15,8 @@ La integradora revisa GitHub cada 30 minutos, por orden de Ever, y pone al día 
   `segunda-lectura-hsk3`, `segunda-lectura-hsk2`, `hoja-dudas-hsk1`,
   `ejemplos-hsk1`, `escuchar-parecidas`, `segunda-lectura-resto`, `escuchar-tonos`,
   `palabras-ya-sabidas` (con su migración), `oido-por-dia`, `completar-cuaderno`,
-  `responde-practicar` (con su migración), `ejemplos-que-ensenan`, `oido-aparte`, `ordenar-cuaderno` y `significados-hsk1`.
+  `responde-practicar` (con su migración), `ejemplos-que-ensenan`, `oido-aparte`, `ordenar-cuaderno`, `significados-hsk1`
+  y `ordenar-notas`.
 - **Falló:** nada.
 - **Espera a Ever (GO):**
   - Cargar en la base de producción las 24 frases de `ejemplos-que-ensenan` (4 de HSK 1, 3 de HSK 2 y 17 de HSK 3), con respaldo previo. No cambia el chino. Ya está en `hanzi-dev`.
@@ -225,7 +226,7 @@ carpeta sí permite pisarse archivos, dependencias y cambios de rama.
 | Claude Code | `ejemplos-que-ensenan` | `claude-code-chinese-lesson-lee-textos` | 3081 | 22 traducciones y un pinyin de ejemplos de HSK 1 a 3 que perdían la palabra que enseñan, sin tocar el chino | **Integrada en `master`** (2026-12-28, `12280f9`). Solo contenido y documentos; sin migración, variables ni dependencias. Tras unir: `npm run validate:content` y `test:unit`. **La base va aparte:** ya está en `hanzi-dev`; producción espera GO de Ever, con respaldo previo |
 | Claude Code | `ordenar-cuaderno` | `claude-code-chinese-lesson-escuchar` | 3096 | «Ordenar» como renglón de cuaderno: en rojo solo lo que hay que mover y el porqué (D36), en Practicar y «Clase de hoy» | **Integrada en `master`** (2026-12-28, `580790f`), con GO de Ever. Sin migración, variables ni dependencias. **Tras unir:** `node tests/scripts/ordenar-cuaderno.mjs [puerto]`, `npm run test:xiaomo` y, contra `hanzi-dev`, `ordenar-con-sesion.mjs` y `clase-de-hoy.mjs` |
 | Claude Code | `significados-hsk1` | `claude-code-chinese-lesson-lee-textos` | 3081 | 132 significados de HSK 1 sin restos de diccionario; el guion `corregir-hsk2-3.mjs` acepta `--archivo` | **Integrada en `master`** (2026-12-29, `014010c`), con GO de Ever, también para cargar producción. Sin migración, variables ni dependencias. Tras unir: `npm run validate:content`, `test:unit` y `next build`. **La base va aparte:** ya está en `hanzi-dev`; en producción, `npm run db:backup` y `node --env-file=.env.local scripts/corregir-hsk2-3.mjs --archivo correcciones-hsk1.json --db --aplicar` (132 cambios) |
-| Claude Code | `ordenar-notas` | `claude-code-chinese-lesson-escuchar` | 3096 | «Ordenar»: el porqué en todas sus frases y otros órdenes correctos; «Pinyin»: seis palabras que siempre salían mal | **LISTA PARA INTEGRAR** (2026-12-29), con GO de Ever a las notas. Sin migración, variables ni dependencias; no toca `AGENTS.md`. **Tras unir:** `npm run test:unit`, `validate:content` y `node tests/scripts/ordenar-cuaderno.mjs [puerto]` |
+| Claude Code | `ordenar-notas` | `claude-code-chinese-lesson-escuchar` | 3096 | «Ordenar»: el porqué en todas sus frases y otros órdenes correctos; «Pinyin»: seis palabras que siempre salían mal | **Integrada en `master`** (2026-12-29, `c8a2a9b`), con GO de Ever a las notas. Sin migración, variables ni dependencias; no toca `AGENTS.md`. **Tras unir:** `npm run test:unit`, `validate:content` y `node tests/scripts/ordenar-cuaderno.mjs [puerto]` |
 
 ### Pendientes de tareas ya integradas
 

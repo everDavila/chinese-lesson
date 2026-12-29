@@ -4305,3 +4305,9 @@ con sesión. **Sin revisar por la profesora:** las notas, los órdenes y los cor
 
 Capturas: `bitacora-capturas/2026-12-29/01-pinyin-antes-nver-mal-390.png`, `02-pinyin-despues-nver-bien-390.png`,
 `03-ordenar-antes-solo-posicion-390.png`, `04-ordenar-despues-con-porque-390.png`.
+
+## 2026-12-29 — Integración de `ordenar-notas` a `master`
+
+- Merge `c8a2a9b`, en la revisión que ordenó Ever. Choques solo en los dos documentos; sin migración, variables ni dependencias.
+- **Probado:** GitHub en verde, `next build`, `tsc`, `eslint`, 590 unitarias, `validate:content`, `ordenar-cuaderno.mjs` (154 frases), y contra `hanzi-dev` `ordenar-con-sesion` y `clase-de-hoy`. Xiaomo, 80 de 82: las dos conocidas de la analítica de Vercel en el build local.
+- **Sin probar:** celular real y producción con sesión. Las notas, los órdenes y los cortes no los revisó la profesora.
