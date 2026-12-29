@@ -12,6 +12,8 @@
 // --fuente frecuencia (en vez de HSK 1-N: las palabras de la colección «Alta frecuencia» y sus frases),
 // --simulacro contenido/simulacro/piloto.json (en vez de HSK 1-N: la escucha del simulacro, con voz de mujer y de
 // hombre en un solo mp3; se guarda bajo --voz, con el hash de «女：…男：…问：…», como audioScript en src/lib/mock-exam.ts),
+// --gramatica 2,3 (en vez de HSK 1-N: las frases y fichas de Gramática de esos niveles, con el texto exacto que pide el
+// ejercicio; hace falta node --experimental-strip-types),
 // --lento (versión lenta, al 80 % con <prosody> de Azure, guardada como voz «<voz>-lento»: el reproductor
 // la usa para las velocidades 0.8 y 0.6 en vez de estirar el mp3 normal, que suena arrastrado).
 // Reanudable: lo que ya está en `audios_voz` se salta. Cada hanzi cuenta ×2 en
@@ -124,6 +126,26 @@ if (simulacro) {
       textos.set(hashTexto(texto), { texto, tipo: "frase", partes });
     }
   }
+}
+
+const gramatica = opt("gramatica", "");
+if (gramatica) {
+  const { sentenceOf } = await import("../src/lib/grammar-levels.ts");
+  textos.clear();
+  const fichas = new Set();
+  const frases = new Set();
+  for (const n of gramatica.split(",")) {
+    for (const it of JSON.parse(readFileSync(new URL(`../contenido/gramatica/hsk-${n}.json`, import.meta.url), "utf8")).points.flatMap((p) => p.items)) {
+      frases.add(sentenceOf(it));
+      if (it.from) frases.add(sentenceOf(it.from));
+      // Mantener una ficha presionada la hace sonar: también las trampas y las del banco.
+      for (const p of [it, it.from, ...(it.sentences ?? [])]) for (const z of p?.pieces ?? []) fichas.add(z);
+      for (const x of [it.trap, ...(it.traps ?? []), ...(it.bank ?? []), it.wrong, it.error]) if (x?.piece) fichas.add(x.piece);
+    }
+  }
+  for (const z of fichas) if (hanzi(z)) textos.set(hashTexto(z), { texto: z, tipo: "palabra" });
+  nPalabras = textos.size;
+  for (const z of frases) textos.set(hashTexto(z), textos.get(hashTexto(z)) ?? { texto: z, tipo: "frase" });
 }
 
 // 2. Qué falta (lo ya generado con esta voz se salta).
