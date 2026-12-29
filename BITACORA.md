@@ -4518,3 +4518,9 @@ claro y oscuro, antes y después. Simulado en producción: 202 cambios, sin desc
 revirtió y se volvió a cargar el lote en `hanzi-dev`. La lista guarda el catálogo diez minutos en memoria.
 Sin probar: `next build` y visuales (no cambia código de la app), tarjeta de clase, biblioteca docente, celular real.
 Capturas: `bitacora-capturas/2026-12-29/ingles-hsk1-lista-390{,-oscuro}-{antes,despues}.png`.
+
+## 2026-12-29 — Integración de `ingles-hsk1` a `master`
+
+- Merge `331da70`, en la revisión que ordenó Ever. Choques solo en los dos documentos; sin migración, variables ni dependencias. No cambia código de la app: un guion, el lote en borradores y una prueba.
+- **Probado:** GitHub en verde, `next build`, `tsc`, `eslint`, 592 unitarias, `validate:content`, visuales (29 pasan, 7 saltadas) y `ingles-hsk1.mjs` contra `hanzi-dev`.
+- Los 202 significados no están en la base de producción: simulados sin descuadres, esperan GO de Ever.
