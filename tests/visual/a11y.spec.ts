@@ -36,7 +36,10 @@ test("contraste WCAG del rojo de la palabra clave", async ({ page }, testInfo) =
   await page.goto("/es/present");
   await page.locator(".transform-3d").waitFor();
   await page.waitForLoadState("networkidle");
-  await page.getByRole("combobox").selectOption({ index: 3 }); // 知道: matiz y nota con la palabra
+  // 了解: su matiz contiene la palabra. Se elige por palabra y no por posición, para no medir otra si cambia la lección.
+  const select = page.getByRole("combobox");
+  const value = await select.locator("option").filter({ hasText: "了解" }).first().getAttribute("value");
+  await select.selectOption(value!);
   await page.keyboard.press("Space");
   await page.waitForTimeout(700);
   // Matiz: la palabra clave en texto de tamaño normal.

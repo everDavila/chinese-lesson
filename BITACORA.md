@@ -4483,3 +4483,9 @@ un poco. `src/components/hanzi/hanzi-cells.tsx` queda sin uso; no se borró.
 - **Probado:** GitHub en verde, `next build`, `tsc`, `eslint`, 592 unitarias, `validate:content`, `pinyin-cuaderno.mjs` (112 respuestas, 0 avisos), y contra `hanzi-dev` `pinyin-con-sesion` y `clase-de-hoy`. Xiaomo, 80 de 82: las dos conocidas de la analítica de Vercel en el build local.
 - **Visuales: 27 pasan y 2 fallan**, la misma prueba en claro y oscuro (`a11y.spec.ts:35`). No viene de esta rama: `matices-espanol` reescribió el matiz de 知道 y ya no contiene la palabra que la prueba mide. En aquella integración no se corrieron las visuales y no se vio. El contraste no cambió; falta ajustar la prueba.
 - **Sin probar:** celular real con el teclado abierto, lector de pantalla y producción con sesión.
+
+## 2026-12-29 — La prueba de contraste vuelve a pasar (rama `arreglo-a11y-matiz`)
+
+`matices-espanol` quitó 知道 de su propio matiz y `tests/visual/a11y.spec.ts` se quedó sin rojo que medir en texto normal.
+Error de esa rama: no corrió las pruebas visuales. Ahora la prueba abre 了解, cuyo matiz sí contiene la palabra, y la busca
+por palabra y no por posición. No cambia la app. Pasan `a11y.spec.ts` (16, los ocho proyectos), `card.spec.ts`, `tsc` y `eslint`.
