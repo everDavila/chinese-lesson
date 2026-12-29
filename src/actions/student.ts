@@ -1,6 +1,6 @@
 "use server";
 
-import { afterEarMiss, dismissedState, nextState, type SrsNext, type SrsOutcome, type Stage } from "@/lib/srs";
+import { afterOtherMiss, dismissedState, nextState, type SrsNext, type SrsOutcome, type Stage } from "@/lib/srs";
 import { createClient } from "@/lib/supabase/server";
 
 // Avance del alumno con cuenta (docs/DISENO-AVANCE-ESTUDIANTE.md). Sin sesión
@@ -13,6 +13,8 @@ export type PracticeEventInput = {
   /** Habilidad practicada; por defecto la escritura (el ejercicio de trazos). */
   skill?: Skill;
   /** Se preguntó de oído: fallar no baja la tarjeta de lectura que ya se ganó sus días. */
+  notReading?: boolean;
+  /** Como se llamaba antes: puede venir en la cola de un celular que aún no lo envió. */
   byEar?: boolean;
   sessionId: string;
   senseId: string;
@@ -130,7 +132,7 @@ export async function recordPracticeEvent(e: PracticeEventInput): Promise<boolea
     console.error("Evento del alumno:", error.message);
     return false;
   }
-  await updateWordState(supabase, id, e.senseId, e.skill ?? "write", e.outcome, (prev) => (e.byEar === true && e.outcome === "wrong" ? afterEarMiss(prev, new Date()) : nextState(prev, e.outcome as SrsOutcome, e.rating, new Date())));
+  await updateWordState(supabase, id, e.senseId, e.skill ?? "write", e.outcome, (prev) => ((e.notReading === true || e.byEar === true) && e.outcome === "wrong" ? afterOtherMiss(prev, new Date()) : nextState(prev, e.outcome as SrsOutcome, e.rating, new Date())));
   return true;
 }
 

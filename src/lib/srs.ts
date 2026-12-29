@@ -53,10 +53,17 @@ export function nextState(prev: SrsState | null, outcome: SrsOutcome, rating: nu
 }
 
 /**
- * Fallar de oído no dice que se olvidó al leerla: la tarjeta que ya se ganó algún día se queda como está (null), y de
- * volver a oírla se encarga su propia cuenta (earQueue, class-plan.ts). La que apenas empieza sí vuelve en minutos.
+ * Ejercicios que piden otra cosa que reconocer la palabra al leerla: oírla, ordenar la frase o escribirla. «Completar»
+ * no está: ahí se lee y se elige la palabra.
  */
-export function afterEarMiss(prev: SrsState | null, now: Date): SrsNext | null {
+export const NOT_READING: readonly string[] = ["escuchar", "frases", "ordenar", "teclear"];
+
+/**
+ * Fallar en uno de esos no dice que se olvidó al leerla: la tarjeta que ya se ganó algún día se queda como está (null).
+ * De volver a oírla se encarga su propia cuenta (earQueue, class-plan.ts), y en la clase lo fallado se pregunta de nuevo
+ * en «Lo que falló», que sí es leerla. La que apenas empieza vuelve en minutos.
+ */
+export function afterOtherMiss(prev: SrsState | null, now: Date): SrsNext | null {
   return prev && (prev.intervalDays >= 1 || prev.stage === "dismissed") ? null : nextState(prev, "wrong", null, now);
 }
 
