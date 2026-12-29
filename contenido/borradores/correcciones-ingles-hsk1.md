@@ -1,6 +1,6 @@
 # Significados en inglés de HSK 1
 
-202 cambios. Pendiente del GO de Ever. El español es el que ya está en producción.
+202 cambios. GO de Ever el 2026-12-29. El español es el que ya está en producción.
 
 | Id | Palabra | Español | Inglés hoy | Inglés propuesto |
 |---|---|---|---|---|
