@@ -4611,3 +4611,10 @@ guardadas con sus tonos y alumno temporal borrado. También `pinyin-cuaderno.mjs
 `memoria-respuestas.mjs`, `resumen-cuaderno.mjs` y 11 de Xiaomo (Oír, Pinyin, Tonos). Los guiones viejos ya usan la pantalla nueva.
 Sin probar: `next build`, Xiaomo completo, celular real y lector de pantalla. En 360 × 640 y menos, algunas correcciones piden deslizar.
 Capturas: `bitacora-capturas/2026-12-29/08-tonos-antes-*`, `09-tonos-despues-*`, `10-tonos-despues-oscuro-*`.
+
+## 2026-12-29 — «Parejas»: propuesta y prototipo (rama `parejas-cuaderno`)
+
+- **Prototipo, sin programar:** `design/practicar/parejas/prototipo.html` (Concentración). Tabla de cuaderno con renglones de
+  alto fijo; al fallar dice qué no es y no se borra solo; un significado sobra, para que la última pareja no salga por
+  descarte; al acertar, la oración de la palabra; la ronda espera a «Siguiente».
+- **Probado:** jugado entero en Chromium y WebKit, seis tamaños: nada se mueve ni se corta. Espera el GO de Ever.
