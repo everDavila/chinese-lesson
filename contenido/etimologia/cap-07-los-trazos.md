@@ -52,7 +52,7 @@ pincel**. El nombre dice los pasos en orden: 横折钩 es *héng* + *zhé* + *g�
 | 横折提 | {{trazo:hengzheti}} | héngzhétí | {{ej:说:1}} el 讠 |
 | 横折弯钩 | {{trazo:hengzhewangou}} | héngzhéwāngōu | {{ej:九:1}} |
 | 横折折撇 | {{trazo:hengzhezhepie}} | héngzhézhépiě | {{ej:及:1}} |
-| 横折折折钩 | {{trazo:hengzhezhezhegou}} | héngzhézhézhégōu | {{ej:乃:0}} |
+| 横折折折钩 | {{trazo:hengzhezhezhegou}} | héngzhé​zhézhégōu | {{ej:乃:0}} |
 | 竖钩 | {{trazo:shugou}} | shùgōu | {{ej:小:0}} |
 | 竖提 | {{trazo:shuti}} | shùtí | {{ej:比:1}} el segundo trazo |
 | 竖折 | {{trazo:shuzhe}} | shùzhé | {{ej:山:1}} |

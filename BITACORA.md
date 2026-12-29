@@ -4645,3 +4645,16 @@ Capturas: `bitacora-capturas/2026-12-29/08-tonos-antes-*`, `09-tonos-despues-*`,
 - **Probado:** GitHub en verde, `next build`, `tsc`, `eslint`, 597 unitarias, `validate:content`, visuales (29 pasan, 7 saltadas); `tonos-cuaderno` (154, 0 avisos), `pinyin-cuaderno` (112, 0 avisos) y `escuchar-parecidas` (108); contra `hanzi-dev`, `tonos-con-sesion`, `pinyin-con-sesion`, `escuchar-con-sesion`, `mis-errores`, `memoria-respuestas`, `clase-de-hoy` y `ensayo-clase` en WebKit. Xiaomo, 80 de 82: las dos conocidas de la analítica de Vercel en el build local.
 - `resumen-cuaderno`: por grupos pasan las 54 pantallas. Con todos los estados a la vez (18 navegadores) se agotó el tiempo una vez; parece carga de la máquina, sin confirmar.
 - **Sin probar:** celular real, lector de pantalla y producción con sesión.
+
+---
+
+## 2026-12-29 — «Los trazos»: el pinyin largo ya no desborda a 360 px
+
+**Qué.** La integradora vio que el capítulo se desbordaba 1 px a 360 px (ya pasaba antes de `trazos-sobre-caracter`). La causa era la ficha de 横折折折钩: «héngzhézhézhégōu» no cabía en dos columnas y empujaba la ficha.
+
+**Arreglo.** Las fichas de `markdown.tsx` llevan `min-w-0` y `wrap-break-word`, como red para cualquier palabra larga. En el capítulo, ese pinyin tiene un espacio invisible (U+200B) entre «héngzhé» y «zhézhégōu», para que se parta entre las partes del nombre y no a mitad de sílaba.
+
+**Pruebas.** Sin desborde a 360 px, contra `hanzi-dev`. Pasan `tsc`, eslint y `test:unit` (597).
+
+Capturas: `bitacora-capturas/2026-12-29/trazos-3-antes-pinyin-largo-360.png`, `trazos-3-despues-pinyin-largo-360.png`.
+
