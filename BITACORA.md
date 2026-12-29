@@ -5045,3 +5045,32 @@ Capturas: `bitacora-capturas/2026-12-29/voto-1-sin-votar-360.png`, `voto-2-guard
   parejas (jiǔ, jiù, qiú, qiù) y hanzi que suenan parecido, de la tanda o ya vistos.
 - **Probado:** 168 respuestas en Chromium y 168 en WebKit, siete tamaños, sin que se mueva nada ni se corte.
 - Espera el GO de Ever.
+
+## 2026-12-29 — Ordenar mal una frase ya no borra lo que lees bien (rama `fallo-aparte`)
+
+**Origen.** «Sigue con la siguiente mejora del profesor particular». Fallar en «Ordenar» o «Teclear» ponía a cero la tarjeta de
+lectura de la palabra, aunque ya estuviera dominada. Reproducido en la app: 5 palabras con 16 días ganados, 5 a cero.
+
+**Qué cambió.** La regla que ya valía para el oído (`oido-aparte`) vale también para «Ordenar» y «Teclear» (`NOT_READING`, `srs.ts`):
+si la tarjeta ya se ganó algún día, no se toca; si la palabra apenas empieza, vuelve en minutos. Vale en la clase y en Practicar.
+El fallo se guarda igual, así que «Lo que te cuesta» no cambia. En la clase lo fallado puede volver en «Lo que falló», que sí
+es leerla: si ahí tampoco la reconoce, la tarjeta se reinicia. El servidor sigue aceptando `byEar`, el nombre anterior del dato, por si queda algo en la
+cola de un celular. Ninguna pantalla cambia. Lo ya reiniciado no se repara.
+
+**«Completar» sigue reiniciando**, a propósito: ahí se lee y se elige la palabra. La simulación daría mejores números quitándolo
+también, pero dejar de contar fallos siempre los mejora: eso no prueba que se aprenda más.
+
+**Medido** con la simulación (alumno que acierta el 85 %, a diario, 101 vencidas al empezar, 90 días). Tarjetas reiniciadas por
+clase con «Completar», «Ordenar» y «Teclear»: 30 min, de 2,5 a 1,8; 60 min, de 5,2 a 2,7. En 15 min no cambia: no lleva esos bloques.
+
+**Probado:** `tsc`, `eslint`, `next build`, 611 unitarias (una nueva) y, contra `hanzi-dev`, `ordenar-con-sesion` (ahora mira las
+tarjetas; con la regla anterior falla), `volver-a-oir`, `teclear-con-sesion`, `memoria-respuestas`, `clase-de-hoy`, `clase-sin-senal`,
+`dos-cuentas` y `lo-de-ayer`. **Sin probar:** producción con sesión; el recorrido de «Teclear» no mira las tarjetas (usa el mismo código).
+Capturas: no aplica, ninguna pantalla cambia.
+
+## 2026-12-29 — Integración de `fallo-aparte` a `master`
+
+- Merge `213a3b1a`, en la revisión que ordenó Ever. Chocó solo `BITACORA.md`, por añadir al final: se conservaron los dos lados. Sin migración, variables ni dependencias. También entró el último commit de `voto-alumno`, solo de `TRABAJO-EN-CURSO.md`.
+- **Probado:** GitHub en verde, `next build`, `tsc`, `eslint`, 612 unitarias, `validate:content`, visuales (29, 7 saltadas) y Xiaomo, 80 de 82: las dos conocidas de la analítica de Vercel en el build local.
+- **Contra `hanzi-dev`:** `ordenar-con-sesion`, `teclear-con-sesion`, `volver-a-oir`, `memoria-respuestas`, `clase-de-hoy`, `clase-sin-senal`, `lo-de-ayer` y `ensayo-clase` en WebKit.
+- **Sin desplegar:** Vercel sigue en su tope diario. Sale con lo demás cuando haya cupo.
