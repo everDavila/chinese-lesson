@@ -20,7 +20,7 @@ La integradora revisa GitHub cada 30 minutos, por orden de Ever, y pone al día 
   `arreglo-a11y-matiz`, `ingles-hsk1`, `significados-sin-frase`, `hoja-usos`,
   `trazos-sobre-caracter`, `ensayo-clase`, `tonos-cuaderno`,
   `cierre-repasadas`, `hueco-palabra-entera`, `trazos-desborde`, `parejas-cuaderno`, `hoja-usos-2`, `pinyin-temario` y `frases-teclear-cuaderno`.
-- **Falló:** nada pendiente. La prueba visual de contraste que falló desde `matices-espanol` ya pasa (`arreglo-a11y-matiz`).
+- **Falló:** `clase-sin-senal` (`32f6abc`), sin subir. Sobre el build, `clase-sin-senal.mjs` falla siempre en «al abrir de nuevo llegan las 12»: llegan 11. La prueba cierra la página antes de que el navegador guarde la última respuesta; con 100 ms de espera antes de `page.close()` llegan las 12. El resto pasa. Falta ajustar la prueba en su rama. La prueba visual de contraste que falló desde `matices-espanol` ya pasa (`arreglo-a11y-matiz`).
 - **Espera a Ever (GO):**
   - Cargar en la base de producción los 50 pinyin de `pinyin-temario`, con el mismo respaldo que la carga de abajo. No cambia el chino ni el audio. Ya está en `hanzi-dev`.
   - Cargar en la base de producción los 100 significados y 13 traducciones de `significados-sin-frase` (HSK 2 y 3), con respaldo previo. No cambia las frases en chino. Ya está en `hanzi-dev`.
