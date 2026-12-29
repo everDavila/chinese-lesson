@@ -4989,3 +4989,10 @@ Palabras de la primera semana repasadas al día siguiente:
 `volver-con-atraso`, `ya-las-sabes`, `clase-de-hoy`, `clase-en-inicio`, `clase-sin-senal` y `ensayo-clase` de 15 min.
 **Límite:** lo aprendido fuera de la clase, en «Estudiar», sigue yendo por atraso. **Sin probar:** producción con sesión.
 Capturas: `bitacora-capturas/2026-12-29/lo-de-ayer-despues-390.png` (solo cambia una frase; sin captura de antes).
+
+## 2026-12-29 — Integración de `lo-de-ayer` a `master`
+
+- Merge `71ea4531`, en la revisión que ordenó Ever. Chocó solo `BITACORA.md`, por añadir al final: se conservaron los dos lados. Sin migración, variables ni dependencias.
+- **Probado:** GitHub en verde, `next build`, `tsc`, `eslint`, 611 unitarias, `validate:content`, visuales (29, 7 saltadas) y Xiaomo, 80 de 82: las dos conocidas de la analítica de Vercel en el build local.
+- **Contra `hanzi-dev`:** `lo-de-ayer`, `volver-con-atraso`, `ya-las-sabes`, `clase-de-hoy`, `clase-sin-senal`, `clase-en-inicio` y `ensayo-clase` en WebKit.
+- **Sin probar:** celular real y producción con sesión.
