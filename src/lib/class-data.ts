@@ -2,7 +2,7 @@ import "server-only";
 
 import { randomInt } from "node:crypto";
 import { limaDay } from "./answer-memory";
-import { accuracyOnNew, BLOCK_TITLE, buildPlan, earQueue, isUnsettled, mixToAsk, settlePlan, CLASS_MINUTES, firstAnswers, HALF_BATCH, RETRY_EXERCISE, isClassMinutes, isStartLevel, parsePlan, pickGrammar, planMinutes, sizeOf, unknownPieces, wordsToRetry, type ClassAnswer, type ClassBlock, type ClassMinutes, type ClassPlan, type FreshWord, type PlanInput, type StartLevel } from "./class-plan";
+import { accuracyOnNew, BLOCK_TITLE, buildPlan, earQueue, isUnsettled, JUST_LEARNED_DAYS, mixToAsk, reviewQueue, settlePlan, CLASS_MINUTES, firstAnswers, HALF_BATCH, RETRY_EXERCISE, isClassMinutes, isStartLevel, parsePlan, pickGrammar, planMinutes, sizeOf, unknownPieces, wordsToRetry, type ClassAnswer, type ClassBlock, type ClassMinutes, type ClassPlan, type FreshWord, type PlanInput, type StartLevel } from "./class-plan";
 import { buildQuestions } from "./choose";
 import { buildClassTasks, levelWord, withSenses } from "./correction-data";
 import type { Task } from "./free-correction";
@@ -100,24 +100,28 @@ export async function getClass(id: string): Promise<StoredClass | null> {
 /** Todo lo que las reglas miran del alumno en este momento, menos la duración. */
 async function planInput(startLevel: StartLevel, drafts: boolean): Promise<Omit<PlanInput, "minutes">> {
   const supabase = await createClient();
-  const [catalog, states, seenHanzi, struggles, grammarRows, lastRow, asked, heard] = await Promise.all([
+  const [catalog, states, seenHanzi, struggles, grammarRows, classRows, asked, heard] = await Promise.all([
     loadCatalog(),
     skillStates("recognize"),
     getSeenWords(),
     getStruggles(),
     supabase.from("student_answers").select("exercise, sense_id, item, hit, at").eq("exercise", "gramatica").order("at", { ascending: false }).limit(1000),
-    supabase.from("student_classes").select(CLASS_COLUMNS).order("created_at", { ascending: false }).limit(1).maybeSingle(),
+    supabase.from("student_classes").select(CLASS_COLUMNS).order("created_at", { ascending: false }).limit(12),
     allPages<{ sense_id: string }>((from, to) => supabase.from("student_answers").select("sense_id").eq("exercise", CHECK_EXERCISE).eq("hit", false).order("at").order("id").range(from, to)),
     // Lo que respondió de oído, en la clase o fuera de ella.
     allPages<AnswerRow>((from, to) => supabase.from("student_answers").select("exercise, sense_id, item, hit, at").in("exercise", ["escuchar", "frases"]).not("sense_id", "is", null).order("at").order("id").range(from, to)),
   ]);
   if (grammarRows.error) throw grammarRows.error;
-  if (lastRow.error) throw lastRow.error;
+  if (classRows.error) throw classRows.error;
 
   const now = Date.now();
   const live = [...states].filter(([, s]) => s.stage !== "dismissed");
   const at = (iso: string | null | undefined) => (iso ? Date.parse(iso) : 0);
-  const overdue = live.filter(([, s]) => s.dueAt && at(s.dueAt) <= now).sort((a, b) => at(a[1].dueAt) - at(b[1].dueAt)).map(([id]) => id);
+  const classes = (classRows.data as ClassRow[]).map(toClass);
+  // Lo de hoy no: una segunda clase el mismo día no vuelve a preguntar lo que acaba de enseñar.
+  const [today, since] = [limaDay(new Date(now).toISOString()), limaDay(new Date(now - JUST_LEARNED_DAYS * DAY).toISOString())];
+  const justLearned = new Set(classes.flatMap((c) => (c && c.day < today && c.day >= since ? c.plan.newSenses : [])));
+  const overdue = reviewQueue(live.flatMap(([id, s]) => (s.dueAt ? [{ id, dueAt: at(s.dueAt) }] : [])), justLearned, now);
   // Lo de la semana: primero lo frágil, al final lo que ya domina o dijo saber, y dentro de eso lo más reciente.
   const rank = (stage: string) => (stage === "fragile" ? 0 : stage === "mastered" ? 2 : 1);
   const newest = (a: (typeof live)[number], b: (typeof live)[number]) => at(b[1].updatedAt) - at(a[1].updatedAt);
@@ -140,7 +144,7 @@ async function planInput(startLevel: StartLevel, drafts: boolean): Promise<Omit<
     ask: mixToAsk(askable.filter((w) => w.level >= startLevel), askable.filter((w) => w.level < startLevel).reverse()).map((w) => w.senseId),
   };
 
-  const lastClass = toClass(lastRow.data as ClassRow | null);
+  const [lastClass] = classes;
   const last = lastClass?.plan.newSenses.length ? accuracyOnNew(await answersOf(lastClass.id), lastClass.plan.newSenses) : null;
 
   const hanziOf = new Map(catalog.map((w) => [w.senseId, w.hanzi]));
@@ -162,6 +166,7 @@ async function planInput(startLevel: StartLevel, drafts: boolean): Promise<Omit<
   const seed = randomInt(2 ** 30);
   return {
     overdue,
+    justLearned,
     fresh,
     recent,
     ear,

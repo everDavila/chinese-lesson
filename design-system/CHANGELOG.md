@@ -2,6 +2,9 @@
 
 Una entrada por cada cambio aprobado por Ever: qué cambió, su ID en decisions.md y qué catálogos se tocaron.
 
+## 2026-12-29 · Votación del alumno: la palabra manda
+- Aprobada D44 sobre el prototipo «Votación del alumno: prototipo» (artefacto privado). Ever pidió dejar el pinyin. Catálogos: sin cambios (no muestran la votación).
+
 ## 2026-12-29 · «Teclear» como hoja de cuaderno
 - Aprobada D43. learning-patterns y DIRECCION-VISUAL.md suman el caso. Catálogos: sin cambios.
 - Reutiliza las casillas (`cua-cell`), `NotebookSay` y `FeedbackPanel`; el renglón tiene la forma del de «Pinyin», en su propio CSS.

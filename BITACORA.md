@@ -4964,6 +4964,78 @@ microcambios. Lo leyó un agente, no una persona que sepa bien chino.
 - Los 8 pinyin no están en la base de producción: simulados, cuadran los 8, esperan GO de Ever.
 - **Sin probar:** celular real.
 
+## 2026-12-29 — La clase repasa primero lo de ayer (rama `lo-de-ayer`)
+
+**Origen.** «Sigue con la siguiente mejora del profesor particular». El repaso iba solo por atraso: con 101 palabras vencidas, lo
+aprendido en una clase esperaba detrás de todas. Además vencía 24 horas exactas después, así que con clase a hora fija lo de
+ayer «aún no tocaba».
+
+**Qué cambió.** `reviewQueue` (`class-plan.ts`): las palabras nuevas de las clases de los últimos 4 días, alternadas con lo más
+atrasado y con medio día de margen. Lo aprendido hoy no vuelve en una segunda clase. El motivo del bloque lo dice: «Lo de tus
+últimas clases y lo más atrasado. Quedan 89 para otro día.» Nivel Concentración; ni tamaños ni pantallas cambian.
+
+**Medido** con `scripts/simular-clases.mjs` (96 vencidas al empezar, acierta el 85 %, 90 días; `SOLO_ATRASO=1` da lo anterior).
+Palabras de la primera semana repasadas al día siguiente:
+
+| Clase | Antes | Después | Días hasta el primer repaso | Vistas en 90 días |
+|---|---|---|---|---|
+| 15 min, a diario | 0 % | 100 % | 8 → 1 | 565 → 566 |
+| 30 min, a diario | 21 % | 100 % | 2,3 → 1 | 700 → 696 |
+| 30 min, 7 de cada 10 días | 6 % | 55 % | 3,6 → 1,7 | 525 → 513 |
+
+**Descartado:** adelantar también todo lo fallado hace poco. Con clases de 15 min la cola máxima subía de unas 190 a 260.
+
+**Probado:** `tsc`, `eslint`, `next build`, 610 unitarias (una nueva) y, contra `hanzi-dev`, `lo-de-ayer` (nuevo),
+`volver-con-atraso`, `ya-las-sabes`, `clase-de-hoy`, `clase-en-inicio`, `clase-sin-senal` y `ensayo-clase` de 15 min.
+**Límite:** lo aprendido fuera de la clase, en «Estudiar», sigue yendo por atraso. **Sin probar:** producción con sesión.
+Capturas: `bitacora-capturas/2026-12-29/lo-de-ayer-despues-390.png` (solo cambia una frase; sin captura de antes).
+
+## 2026-12-29 — Integración de `lo-de-ayer` a `master`
+
+- Merge `71ea4531`, en la revisión que ordenó Ever. Chocó solo `BITACORA.md`, por añadir al final: se conservaron los dos lados. Sin migración, variables ni dependencias.
+- **Probado:** GitHub en verde, `next build`, `tsc`, `eslint`, 611 unitarias, `validate:content`, visuales (29, 7 saltadas) y Xiaomo, 80 de 82: las dos conocidas de la analítica de Vercel en el build local.
+- **Contra `hanzi-dev`:** `lo-de-ayer`, `volver-con-atraso`, `ya-las-sabes`, `clase-de-hoy`, `clase-sin-senal`, `clase-en-inicio` y `ensayo-clase` en WebKit.
+- **Sin probar:** celular real y producción con sesión.
+
+## 2026-12-29 — El mismo pinyin en Gramática y en el simulacro (rama `pinyin-gramatica`)
+
+La revisión del pinyin de las frases se repitió en lo que vive en archivos: Gramática HSK 1 a 3, lecturas, diálogos, simulacro, trazo,
+lección de muestra y colección Básico 1 (unos 2400 textos). Ninguna lectura equivocada. Se igualaron al temario 16 sitios: 进来, 上去,
+下来, 下去, 出去, 心里 y 小朋友 en Gramática, 进来 en la colección, un apóstrofo en el simulacro y 学生 en un borrador. 这 y 个 siguen
+como fichas separadas (zhè, gè). «Descompón» y «Conversa» no guardan el pinyin en ese formato y no se cotejaron.
+
+**Pruebas.** `tsc`, 610 unitarias, `gramatica-validar`, `simulacro-validar`, `validate:content`, `validate:spanish`, `next build` y
+`gramatica-niveles.mjs` en claro y oscuro. No corrieron las visuales ni Xiaomo. Nada que cargar en la base. Sin capturas: microcambios.
+---
+
+## 2026-12-29 — Votación del alumno: la palabra manda (D44)
+
+**Origen.** La rama `ux-voto-alumno` (Codex, 2026-10-12) rediseñaba la votación, pero master iba más de 200 commits adelante. Ever la vio en pantalla, aprobó un prototipo y pidió dejar el pinyin. Se porta al componente de hoy en la rama nueva `voto-alumno`.
+
+**Qué cambió** (`src/components/vote/student-vote.tsx`):
+- La palabra crece según cuántos caracteres tenga, con un tope por ancho (`cqi`) para que no se parta en dos líneas.
+- El aviso de anónimo va bajo la pregunta, con candado.
+- La opción elegida lleva un check.
+- La línea de estado siempre ocupa su lugar: «Elige una opción.», «Guardando…» y «Voto registrado» con su aviso. Hay textos nuevos en es, en y zh.
+- La nota de HSK del pie ya no sale en `/live/<código>`, para que la votación entre en 360×640.
+
+**Pruebas.**
+- Script nuevo `tests/scripts/voto-alumno.mjs`: crea una clase temporal en `hanzi-dev`, vota como alumno sin cuenta, cambia el voto, prueba palabras de 1, 2 y 4 caracteres, comprueba que no se desplaza en 360×640 (claro y oscuro) y borra la clase. Resultado: «Todo bien».
+- El recorrido `recorridos.spec.ts` suma la comprobación de 360×640. No lo pude correr porque la sesión guardada de la profesora en desarrollo venció: renovarla pide escribir la contraseña (`npm run test:sesion:dev laoshi`).
+- Pasan `tsc`, eslint y `test:unit` (609).
+
+**Sin probar.** Celular real y Safari.
+
+Capturas: `bitacora-capturas/2026-12-29/voto-1-sin-votar-360.png`, `voto-2-guardado-360.png`, `voto-2-guardado-360-oscuro.png`, `voto-2-guardado-390.png`, `voto-2-guardado-390-oscuro.png`, `voto-3-un-caracter-360.png`, `voto-4-cuatro-caracteres-360.png`.
+
+## 2026-12-29 — Integración de `pinyin-gramatica` y `voto-alumno` a `master`
+
+- Merges `9bf25c6e` y `3b6d7fe3`, en la revisión que ordenó Ever. Chocó solo `BITACORA.md`, por añadir al final: se conservaron los dos lados. Sin migración, variables ni dependencias.
+- **Probadas juntas:** GitHub en verde, `next build`, `tsc`, `eslint`, 611 unitarias, `validate:content`, `gramatica-validar`, `simulacro-validar`, `gramatica-niveles.mjs`, visuales (29, 7 saltadas) y Xiaomo, 80 de 82: las dos conocidas de la analítica de Vercel en el build local.
+- **Votación, contra `hanzi-dev`:** `voto-alumno.mjs` pasa 2 de 2. Antes falló una vez por la propia prueba: inventó un código de clase con «L», que la base no admite (`^[A-HJ-KM-NP-Z2-9]{6}$`). Falta corregir ese generador.
+- **Sin probar:** el chequeo nuevo de `recorridos.spec.ts` (la sesión de la profesora en desarrollo venció) y celular real.
+- **Tope de Vercel:** el despliegue de `lo-de-ayer` (`23c446e7`) no salió: «Deployment rate limited — retry in 24 hours». Iban 102 despliegues en 24 horas, 64 de ellos vistas previas de ramas. No es un fallo del código; producción siguió en `2928eb2c`.
+
 ## 2026-12-29 — «¿Cómo se lee?»: propuesta y prototipo (rama `sonidos-cuaderno`)
 
 - **Prototipo, sin programar:** `design/practicar/como-se-lee/prototipo.html` (Concentración). La tarjeta 回纹 se queda (D07) y pasa

@@ -4208,7 +4208,7 @@
             "cóng",
             "wàimiàn",
             "zǒu",
-            "jìnlai",
+            "jìnlái",
             "le"
           ],
           "end": "。",
@@ -4254,7 +4254,7 @@
             "wǒmen",
             "yìqǐ",
             "pá",
-            "shàngqu",
+            "shàngqù",
             "kàn",
             "hǎi",
             "ba"
@@ -4361,7 +4361,7 @@
             "nǐ",
             ",",
             "nǐ",
-            "xiàlai",
+            "xiàlái",
             "ba"
           ],
           "end": "。",
@@ -4370,7 +4370,7 @@
           "gap": 7,
           "wrong": {
             "piece": "下去",
-            "pinyin": "xiàqu",
+            "pinyin": "xiàqù",
             "why": "下去 es bajar alejándose de quien habla; aquí viene hacia él."
           }
         },
@@ -4435,7 +4435,7 @@
             "lóu",
             "shàng",
             "zǒu",
-            "xiàlai",
+            "xiàlái",
             "le"
           ],
           "end": "。",
@@ -4477,7 +4477,7 @@
             "gè",
             "shāfā",
             "bān",
-            "chūqu",
+            "chūqù",
             "ba"
           ],
           "end": "。",
@@ -4515,7 +4515,7 @@
             "huānyíng",
             ",",
             "qǐng",
-            "jìnlai",
+            "jìnlái",
             "ba"
           ],
           "end": "。",
@@ -4574,7 +4574,7 @@
             "cóng",
             "lóutī",
             "zǒu",
-            "shàngqu",
+            "shàngqù",
             "le"
           ],
           "end": "。",
@@ -4602,7 +4602,7 @@
             "pinyin": [
               "kèrén",
               "zǒu",
-              "jìnlai",
+              "jìnlái",
               "le"
             ],
             "end": "。",
@@ -4641,7 +4641,7 @@
           "traps": [
             {
               "piece": "进来",
-              "pinyin": "jìnlai",
+              "pinyin": "jìnlái",
               "why": "Con un lugar, 进来 se parte: el lugar va entre 进 y 来 (走进房间来)."
             },
             {
@@ -4742,7 +4742,7 @@
             },
             {
               "piece": "下去",
-              "pinyin": "xiàqu",
+              "pinyin": "xiàqù",
               "why": "Ponerse de pie es hacia arriba: 站起来; 下去 es hacia abajo."
             }
           ]
@@ -6332,7 +6332,7 @@
           ],
           "pinyin": [
             "tā",
-            "xīnli",
+            "xīnlǐ",
             "nánguò",
             "de",
             "hěn"
