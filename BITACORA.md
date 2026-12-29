@@ -4235,3 +4235,10 @@ mensaje sin sentido se pagaba igual. GO de Ever a los dos frenos propuestos.
 hanzi-dev con IA real («Todo bien»), que ahora comprueba el freno 1.
 Captura pendiente: la nota del freno 2 en «¿Cómo lo digo?» (depende de que la IA no entienda dos veces; la prueba Ever
 en vivo).
+
+## 2026-12-28 — Integración de los dos frenos de `conversa` a `master`
+
+- Merge `6506a20`, en la revisión que ordenó Ever. Sin choques, migración, variables ni dependencias.
+- **Probado:** GitHub en verde, `next build`, `tsc`, `eslint`, 589 unitarias, `validate:content` y Xiaomo (80 de 82: las dos conocidas de la analítica de Vercel en el build local). El recorrido con IA real lo pasó su sesión; no se repitió porque gasta.
+- **Visto al leer el código, sin corregir:** tras dos «no te entendí», cada envío reabre «¿Cómo lo digo?» hasta recibir una ayuda. Si la ayuda falla, no se puede seguir la escena: solo queda «Terminar aquí».
+- **Sin probar:** el freno 2, celular real y producción con sesión.
