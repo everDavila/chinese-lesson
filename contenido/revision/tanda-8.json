@@ -1,0 +1,16 @@
+{
+  "titulo": "Cómo explicamos los trazos",
+  "revision": 8,
+  "nota": "Las descripciones que da src/lib/stroke-way.ts a los trazos de los caracteres de HSK 1 a 3, tal como salen en «Escribir» cuando un trazo falla. La hoja las agrupa sola (scripts/hoja-trazos.mjs); aquí solo van las dudas, por descripción. Una corrección se aplica en stroke-way.ts, no aquí.",
+  "muestras": { "baja a la derecha": ["八2", "六1", "小3"], "va a la derecha y luego baja a la izquierda": ["又1", "久2", "吃2"] },
+  "dudas": {
+    "baja a la derecha": "Lo decimos igual para un punto corto y para una pincelada larga. ¿Hace falta distinguirlos?",
+    "va a la derecha y luego baja a la izquierda": "En algunas cajas pequeñas, como la de 吃, el lado derecho baja casi recto. ¿Ayuda decir «a la izquierda», o confunde?",
+    "va a la derecha, con gancho": "¿Se entiende que el final baja un poco, o hay que decirlo?",
+    "sube": "Es el trazo de abajo del agua (氵). ¿Diría «sube a la derecha»?",
+    "va a la derecha, baja a la derecha y luego baja a la izquierda": "¿Son tres movimientos, o bastaría con «va a la derecha y luego baja a la izquierda»?",
+    "baja a la derecha y luego baja recto, con gancho": "¿Se entiende que es un trazo curvo, o parece que tiene una esquina?",
+    "dobla varias veces": "No contamos cada doblez porque la frase salía muy larga. ¿Basta con esto?",
+    "dobla varias veces, con gancho": "No contamos cada doblez porque la frase salía muy larga. ¿Basta con esto?"
+  }
+}

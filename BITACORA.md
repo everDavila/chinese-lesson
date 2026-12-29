@@ -5293,3 +5293,16 @@ Capturas: `bitacora-capturas/2026-12-29/24-escribir-hoy.png` (antes) y `25-escri
 - **Fallo suelto:** `ensayo-clase.mjs` en WebKit falló 1 de 6 veces al elegir el nivel: la clase no apareció en 30 s. Repetido ese paso 41 veces, no volvió a pasar. Causa sin encontrar.
 - **Audios de Gramática HSK 2 y 3:** generados por la sesión «Ejercicios para HSK 3», con GO de Ever: 723 textos en dos velocidades, sin fallos según su aviso. Nadie los ha escuchado.
 - **Sin probar:** celular real y producción con sesión.
+
+## 2026-12-29 — Hoja 8 para la profesora: cómo explicamos los trazos (rama `hoja-trazos`)
+
+**Origen.** «Escribir» (D47) salió con 45 descripciones de trazos que arma un programa y que nadie que sepa bien chino ha revisado.
+
+**Qué se hizo.** `scripts/hoja-trazos.mjs` arma la hoja con la misma página de las anteriores: una tarjeta por descripción, con hasta tres
+caracteres y su trazo resaltado, de la más usada a la menos usada. Las diez primeras cubren el 93 % de los 5211 trazos. Las dudas y las
+muestras elegidas a mano están en `contenido/revision/tanda-8.json`. Las correcciones se aplican en `src/lib/stroke-way.ts`.
+La hoja es un artefacto privado; Ever decide si la envía.
+
+**Probado:** `tests/scripts/hoja-trazos.mjs` (marcar, corregir, copiar, recargar) a 360, 390 en oscuro y 1000 px, `eslint` y las 45 tarjetas
+miradas juntas. No toca la app. **Sin probar:** un celular real.
+Capturas: `bitacora-capturas/2026-12-29/26-hoja-trazos-390-oscuro.png` y `26-hoja-trazos-1000-claro.png`.
