@@ -161,4 +161,11 @@ const BENCH_TONES: typeof BENCH_PINYIN = [
   ["一起", "yìqǐ", "juntos", "我们一起去吧。", "Wǒmen yìqǐ qù ba.", "Vamos juntos."],
   ["水", "shuǐ", "agua", "我想喝水。", "Wǒ xiǎng hē shuǐ.", "Quiero beber agua."],
 ];
+/** `?p=parejas-largas`: una sola ronda de siete (el significado que sobra sale del catálogo), con lo más largo que hay. */
+export const benchPairsLongLesson = () => lessonOfRows("Parejas", [
+  ...BENCH_PINYIN.filter(([hanzi]) => ["眼睛", "一点儿", "人工智能", "双重"].includes(hanzi)),
+  ["把", "bǎ", "partícula que adelanta el objeto; clasificador para objetos con mango", "请把门关上。", "Qǐng bǎ mén guānshang.", "Cierra la puerta, por favor."],
+  ["好看", "hǎokàn", "bonito; que se ve bien; interesante (un libro o una película)", "她好看吗？", "Tā hǎokàn ma?", "¿Es guapa?"],
+  ["买", "mǎi", "comprar", "我去买！", "Wǒ qù mǎi!", "¡Yo voy a comprarlo!"],
+]);
 export const benchToneLesson = () => lessonOfRows("Tonos", BENCH_TONES);

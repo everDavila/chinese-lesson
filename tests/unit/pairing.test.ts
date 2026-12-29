@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { alignMatch, buildReinforcement, buildRounds, displayMeaning, layoutRound, seedFrom, seededRng, shuffled, tap, type PairCard } from "../../src/lib/pairing.ts";
+import { alignMatch, buildReinforcement, buildRounds, clash, displayMeaning, layoutRound, pickSpares, rowMeaning, seedFrom, seededRng, shuffled, tap, type PairCard } from "../../src/lib/pairing.ts";
 
 const cards = (n: number): PairCard[] => Array.from({ length: n }, (_, i) => ({ id: `s${i}`, hanzi: `字${i}`, meaning: `significado ${i}` }));
 
@@ -80,4 +80,44 @@ test("el significado se muestra con · y mayúscula inicial", () => {
   assert.equal(displayMeaning("querer; haber de;deber"), "Querer · haber de · deber");
   assert.equal(displayMeaning("él"), "Él");
   assert.equal(displayMeaning(""), "");
+});
+
+const word = (hanzi: string, meaning: string): PairCard => ({ id: hanzi, hanzi, meaning });
+
+test("dos palabras que comparten una acepción van a rondas distintas mientras haya sitio", () => {
+  assert.ok(clash(word("车", "vehículo; auto"), word("汽车", "auto")));
+  assert.ok(clash(word("只", "clasificador (para animales)"), word("个", "clasificador")));
+  assert.ok(!clash(word("买", "comprar"), word("卖", "vender")));
+  const list = [word("车", "vehículo; auto"), word("汽车", "auto"), ...cards(8)];
+  const rounds = buildRounds(list);
+  assert.deepEqual(rounds.map((r) => r.length), [5, 5]);
+  assert.ok(rounds.every((r) => !(r.some((c) => c.id === "车") && r.some((c) => c.id === "汽车"))));
+  // En una sola ronda no hay adónde llevarla: se queda.
+  assert.equal(buildRounds(list.slice(0, 4))[0].length, 4);
+});
+
+test("sobra un significado por ronda, de otra palabra y que no valga para ninguna", () => {
+  const all = [word("车", "vehículo; auto"), ...cards(4), word("汽车", "auto"), ...cards(8).slice(4)];
+  const rounds = buildRounds(all);
+  for (let s = 0; s < 60; s++) {
+    const spares = pickSpares(rounds, all, [], seededRng(s));
+    rounds.forEach((round, i) => {
+      const spare = spares[i]!;
+      assert.match(spare.id, /^sobra-/);
+      assert.ok(round.every((c) => c.hanzi !== spare.hanzi && !clash(c, spare)));
+      const { left, right } = layoutRound(round, seededRng(s), spare);
+      assert.equal(left.length, 5);
+      assert.equal(right.length, 6);
+      assert.ok(left.some((c, k) => c.id !== right[k].id));
+    });
+  }
+  // Una sola ronda: sale de las de reserva; sin reserva, no sobra ninguna.
+  assert.equal(pickSpares([all], all, [word("书", "libro")], seededRng(1))[0]?.hanzi, "书");
+  assert.deepEqual(pickSpares([all], all, [], seededRng(1)), [null]);
+});
+
+test("el significado en su renglón: la primera acepción y las demás que quepan enteras", () => {
+  assert.deepEqual(rowMeaning("bonito; que se ve bien; interesante (un libro o una película)"), { main: "bonito", rest: "que se ve bien" });
+  assert.deepEqual(rowMeaning("clasificador (para libros)"), { main: "clasificador", rest: "(para libros)" });
+  assert.deepEqual(rowMeaning("tú"), { main: "tú", rest: "" });
 });

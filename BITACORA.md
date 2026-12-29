@@ -4645,3 +4645,22 @@ Capturas: `bitacora-capturas/2026-12-29/08-tonos-antes-*`, `09-tonos-despues-*`,
   alto fijo; al fallar dice qué no es y no se borra solo; un significado sobra, para que la última pareja no salga por
   descarte; al acertar, la oración de la palabra; la ronda espera a «Siguiente».
 - **Probado:** jugado entero en Chromium y WebKit, seis tamaños: nada se mueve ni se corta. Espera el GO de Ever.
+
+## 2026-12-29 — «Parejas» como tabla de cuaderno (D41, rama `parejas-cuaderno`)
+
+**Origen.** GO de Ever a los cinco cambios del prototipo. Antes, al fallar, el rojo duraba 0,7 s y no explicaba nada, la última
+pareja salía por descarte, no había oración y la ronda pasaba sola en 1,5 s.
+
+**Qué cambió.** `pairing-rounds.tsx` y su CSS: tabla de renglones fijos; al fallar, las dos quedan marcadas y dice qué no es; al
+acertar, la oración con audio; la ronda espera a «Siguiente». Se conserva: pista, pinyin, voz al tocar, refuerzo y qué se guarda.
+- **La que sobra** (`pickSpares`): de otra palabra de la práctica o, si hay una sola ronda, del catálogo de su nivel. No se guarda.
+- **Acepciones repetidas:** 238 significados de HSK 1 a 3 los comparten dos o más palabras (车 y 汽车, «auto»). Antes podían caer en
+  la misma ronda; ahora van separadas si hay sitio, y la que sobra nunca vale para otra.
+- **Arreglo de paso:** tras un fallo, volver a tocar la misma palabra la soltaba; ahora sigue elegida.
+
+**Pruebas.** `tsc`, `eslint`, 600 unitarias, `validate:content`. `parejas-cuaderno.mjs`: 518 momentos en siete tamaños, claro y
+oscuro, sin avisos en Chromium y WebKit (WebKit por grupos: con todo a la vez el equipo agotó el tiempo). `parejas-con-sesion.mjs`
+contra `hanzi-dev`: 15 palabras, alumno temporal borrado. Las cinco de Xiaomo de «Parejas»; ocultan el icono de desarrollo de Next.
+Sin probar: `next build`, Xiaomo completo, celular real, lector de pantalla y `capturas-practicar-componentes.mjs`, actualizado sin correr.
+En celulares chicos, una ronda de seis o siete parejas pide deslizar; la explicación queda siempre a la vista.
+Capturas: `bitacora-capturas/2026-12-29/11-parejas-antes-*`, `12-parejas-despues-*`, `13-parejas-despues-oscuro-*`.

@@ -1,0 +1,49 @@
+/* «Parejas» como tabla de cuaderno (prototipo aprobado: design/practicar/parejas/prototipo.html).
+   Renglones de alto fijo y, debajo, un sitio reservado para la explicación: al tocar no se mueve nada.
+   310 px son las dos cabeceras, la explicación y la barra de abajo. */
+.par { --note: 108px; --row: clamp(50px, calc((100dvh - 310px) / var(--rows)), 92px); }
+.par > ul { flex: none; background: var(--card); border-block: 1px solid var(--cua-rule); }
+.par li { height: var(--row); display: grid; grid-template-columns: 38% minmax(0, 1fr); }
+.par li + li { border-top: 1px solid var(--cua-rule); }
+.par li > * { position: relative; min-width: 0; display: flex; flex-direction: column; justify-content: center; }
+.par-zh { container-type: inline-size; align-items: center; border-right: 1px solid var(--cua-rule); text-align: center; }
+.par-zh b { font: 400 min(40px, calc(var(--row) * .56), calc((100cqw - 16px) / var(--n)))/1.05 var(--font-noto-serif-sc), serif; color: var(--hanzi-ink); white-space: nowrap; }
+.par-zh i { font: 400 15px/1.15 var(--font-source-serif), serif; color: var(--muted-foreground); white-space: nowrap; }
+.par-es { padding: 0 34px 0 18px; text-align: left; }
+.par-es b { font: 600 20px/1.12 var(--font-source-serif), serif; text-wrap: balance; }
+.par-es b[data-size="long"] { font-size: 16px; font-weight: 500; }
+.par-es b[data-size="xlong"] { font-size: 14px; font-weight: 500; }
+.par-es small { font-size: 13px; line-height: 1.25; color: var(--muted-foreground); white-space: nowrap; }
+.par button[aria-pressed="true"] { background: color-mix(in oklab, var(--accent) 80%, transparent); box-shadow: inset 0 -3px 0 var(--foreground); }
+.par button[data-state="wrong"] { background: color-mix(in oklab, var(--rating-1) 17%, var(--card)); box-shadow: inset 0 -3px 0 var(--rating-1); }
+.par button[data-state="hint"] { background: color-mix(in oklab, var(--gold) 16%, var(--card)); box-shadow: inset 0 -3px 0 var(--gold); }
+@media (hover: hover) { .par li > button:enabled:not([aria-pressed="true"], [data-state]):hover { background: color-mix(in oklab, var(--accent) 40%, var(--card)); } }
+.par li > button:focus-visible { outline: 3px solid var(--ring); outline-offset: -4px; }
+
+/* Acertada: el renglón se vuelve uno solo. La que sobraba dice de quién era, en gris. */
+.par li[data-ok] { background: color-mix(in oklab, var(--rating-3) 15%, var(--card)); }
+.par li[data-ok] .par-zh { border-right-color: transparent; }
+.par li[data-spare] :is(b, small) { color: var(--muted-foreground); font-weight: 400; }
+.par-mark { position: absolute; right: 10px; top: calc(50% - 9px); width: 18px; height: 18px; border-radius: 50%; display: grid; place-items: center; background: var(--rating-3); color: black; }
+.par-zh .par-mark { right: 5px; }
+[data-state="wrong"] > .par-mark { background: var(--rating-1); }
+.par-mark svg { width: 11px; height: 11px; }
+
+.par-note { flex: 1 0 auto; min-height: var(--note); display: flex; flex-direction: column; justify-content: center; padding: 8px 14px 8px 20px; }
+.par-note > p, .par-note > div > p { font: 500 19px/1.3 var(--font-source-serif), serif; text-wrap: balance; }
+.par-note .cua-zh { font-family: var(--font-noto-serif-sc), serif; }
+.par-note strong { font-weight: inherit; text-decoration: underline 2px var(--rating-3); text-underline-offset: 4px; }
+/* Con seis o siete parejas la tabla no cabe en un celular chico: la explicación se queda encima de la barra. */
+@media (max-width: 1023px) { .par-note { position: sticky; bottom: 81px; z-index: 1; background: var(--background); border-top: 1px solid var(--cua-rule); margin-top: -1px; } }
+
+@media (min-width: 1024px) {
+  .cua.par { --row: clamp(50px, calc((100dvh - 300px) / var(--rows)), 86px); height: auto; }
+  .par > ul { flex: 1 1 62%; min-width: 0; border: 0; border-right: 1px solid var(--cua-rule); }
+  .par-note { flex: 1 1 38%; min-width: 0; padding: 28px; }
+  .par-note > p, .par-note > div > p { font-size: 24px; }
+  .par-es { padding-left: 24px; }
+  .par-es b { font-size: 23px; }
+  .par-es b[data-size="long"] { font-size: 18px; }
+  .par-es b[data-size="xlong"] { font-size: 16px; }
+  .par-es small { font-size: 14px; }
+}

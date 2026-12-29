@@ -24,6 +24,7 @@ export function PracticeHeader({
   count,
   progress,
   steps,
+  segments,
   headerRef,
   label,
   onExit,
@@ -38,6 +39,8 @@ export function PracticeHeader({
   progress?: { value: number; max: number; label: string };
   /** Un tramo por pregunta en vez de la barra seguida, con cómo salió cada una. */
   steps?: readonly PracticeStep[];
+  /** Un tramo por ronda y cuánto lleva cada una, de 0 a 1 (Parejas). El contador es el de `progress`. */
+  segments?: readonly number[];
   /** Para llevar el foco a la cabecera al cambiar de ronda. */
   headerRef?: React.Ref<HTMLElement>;
   label?: string;
@@ -59,11 +62,11 @@ export function PracticeHeader({
       {onExit ? <Button variant="ghost" onClick={onExit}>Salir</Button> : <ExitButton answered={index > 0} />}
       <div className="flex min-w-0 flex-1 flex-col gap-1">
         <p className="line-clamp-2 text-center text-sm leading-tight text-muted-foreground">{title}</p>
-        <div className={cn("h-1.5 overflow-hidden rounded-full", steps ? "flex gap-1" : "bg-border")} role="progressbar" aria-label={bar.label} aria-valuemin={0} aria-valuemax={bar.max} aria-valuenow={bar.value}>
-          {steps ? steps.map((s, i) => <span key={i} data-step={s} className={cn("h-full flex-1 rounded-full", STEP[s])} />) : <div className={cn("h-full transition-[width]", notebook ? "bg-[var(--dim-voc)]" : "bg-primary")} style={{ width: `${(bar.value / bar.max) * 100}%` }} />}
+        <div className={cn("h-1.5 overflow-hidden rounded-full", steps || segments ? "flex gap-1" : "bg-border")} role="progressbar" aria-label={bar.label} aria-valuemin={0} aria-valuemax={bar.max} aria-valuenow={bar.value}>
+          {steps ? steps.map((s, i) => <span key={i} data-step={s} className={cn("h-full flex-1 rounded-full", STEP[s])} />) : segments ? segments.map((part, i) => <span key={i} className="flex-1 overflow-hidden rounded-full bg-border"><span className="block h-full bg-[var(--dim-voc)] transition-[width]" style={{ width: `${part * 100}%` }} /></span>) : <div className={cn("h-full transition-[width]", notebook ? "bg-[var(--dim-voc)]" : "bg-primary")} style={{ width: `${(bar.value / bar.max) * 100}%` }} />}
         </div>
       </div>
-      <span className="text-sm tabular-nums text-muted-foreground">{index + 1} / {count}</span>
+      <span className="text-sm tabular-nums text-muted-foreground">{segments ? bar.value : index + 1} / {count}</span>
       {children}
     </header>
   );

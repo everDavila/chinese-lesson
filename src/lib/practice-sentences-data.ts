@@ -11,6 +11,7 @@ import examples2 from "../../contenido/ejemplos-hsk2-curados-codex.json";
 import examples3 from "../../contenido/ejemplos-hsk3-curados-codex.json";
 import characters from "../../data/characters.json";
 import type { Lesson } from "./lesson-types";
+import { shuffled, type PairCard } from "./pairing";
 import { buildEntries, type SentenceEntry } from "./practice-sentences";
 import { indexMonosyllables, toneItem, toneTwins, type ToneTwin, type ToneTwins } from "./tone-quiz";
 import { indexSyllables, type SyllableIndex } from "./type-word";
@@ -42,6 +43,13 @@ let syllables: SyllableIndex | null = null;
 export function getSyllables(): SyllableIndex {
   const chars = [level1, level2, level3].flatMap((l) => l.words.flatMap((w) => [...w.hanzi]));
   return (syllables ??= indexSyllables(chars, characters as Record<string, { pinyin: string[] }>));
+}
+
+/** «Parejas»: palabras de los niveles de la lección, por si a una ronda le falta de dónde sacar el significado que sobra. */
+export function getSpareCards(lesson: Lesson, rng: () => number): PairCard[] {
+  const top = Math.max(1, ...lesson.items.map((it) => it.word.hsk ?? 1));
+  const words = new Map(getEntries().flatMap((e) => (e.level <= top && e.meaning ? [[e.hanzi, e] as const] : [])));
+  return shuffled([...words.values()], rng).slice(0, 12).map((e) => ({ id: e.id, hanzi: e.hanzi, pinyin: e.pinyin, meaning: e.meaning }));
 }
 
 let monosyllables: ReadonlyMap<string, ToneTwin> | null = null;

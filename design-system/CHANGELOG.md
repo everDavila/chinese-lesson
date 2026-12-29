@@ -2,6 +2,10 @@
 
 Una entrada por cada cambio aprobado por Ever: qué cambió, su ID en decisions.md y qué catálogos se tocaron.
 
+## 2026-12-29 · «Parejas» como tabla de cuaderno
+- Aprobada D41. learning-patterns y DIRECCION-VISUAL.md suman el caso. Catálogos: sin cambios.
+- `PracticeHeader` admite un tramo por ronda con su avance (`segments`); «Parejas» deja de tener cabecera propia.
+
 ## 2026-12-29 · «Tonos» como renglón de cuaderno
 - Aprobada D40. learning-patterns y DIRECCION-VISUAL.md suman el caso. Catálogos: sin cambios.
 - Piezas comunes: `practice/pinyin-sheet` (la palabra, el renglón de cuatro líneas y su corrección, compartidas con «Pinyin») y `practice/voice-drop` (el botón de voz sobre las cuerdas, compartido con «Escuchar»). `FeedbackPanel compact` admite volver a la anterior.
