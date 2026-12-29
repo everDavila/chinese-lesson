@@ -5284,3 +5284,12 @@ Los 5211 trazos de los 655 caracteres de HSK 1 a 3 dan 45 descripciones; se mira
 **Sin probar:** escribir con el dedo en un celular real, visuales y producción. Las descripciones no las ha visto la profesora. No lleva «Reportar»: la
 base no admite este ejercicio sin una migración.
 Capturas: `bitacora-capturas/2026-12-29/24-escribir-hoy.png` (antes) y `25-escribir-despues-*.png` (6).
+
+## 2026-12-29 — Integración de portada-clase y escribir-cuaderno
+
+- **Origen de `portada-clase`:** a las 16:48 de Lima, un despliegue de esta sesión que solo llevaba documentos salió con Renshi abierto y Ever no pudo empezar su clase. Desde ahora los documentos van con la siguiente rama, no en una subida aparte.
+- Unidas a `master`: `portada-clase` (la página se recarga sola si salió una versión nueva y sigue donde iba) y `escribir-cuaderno` («Escribir», D47). Sin migración, variables ni dependencias. La segunda quita de `AGENTS.md` un dato que ya no es cierto.
+- **Pruebas, con las dos ramas juntas:** `tsc`, `eslint`, 628 unitarias, `validate:content`, `validate:spanish`, `next build`, 29 visuales y 81 de Xiaomo, con sus dos fallos ya conocidos. `escribir-cuaderno.mjs` en siete anchos y en WebKit a 390 px. Contra `hanzi-dev`: `escribir-con-sesion`, `clase-de-hoy` de 15 y 60 min, `clase-en-inicio`, `clase-sin-senal`, `ya-las-sabes`, `dos-cuentas` y `ensayo-clase` en WebKit. `version-nueva.mjs`, con dos compilaciones, solo con `portada-clase`.
+- **Fallo suelto:** `ensayo-clase.mjs` en WebKit falló 1 de 6 veces al elegir el nivel: la clase no apareció en 30 s. Repetido ese paso 41 veces, no volvió a pasar. Causa sin encontrar.
+- **Audios de Gramática HSK 2 y 3:** generados por la sesión «Ejercicios para HSK 3», con GO de Ever: 723 textos en dos velocidades, sin fallos según su aviso. Nadie los ha escuchado.
+- **Sin probar:** celular real y producción con sesión.
