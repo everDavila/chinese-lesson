@@ -4145,3 +4145,20 @@ Capturas: `ordenar-despues-*`, `ordenar-despues-media-*` y `ordenar-despues-resp
 - Merge `580790f`, en la revisión que ordenó Ever. Sin choques, migración, variables ni dependencias. En `AGENTS.md` solo añade `ordenar-largas` a la lista de pantallas del banco. Según su sesión, Ever aprobó el prototipo, pero no ha visto la pantalla programada.
 - **Probado:** GitHub en verde, `next build`, `tsc`, `eslint`, 588 unitarias, `validate:content`, `ordenar-cuaderno.mjs` (154 frases), y contra `hanzi-dev` `ordenar-con-sesion`, `completar-con-sesion`, `clase-de-hoy` y `mis-errores`. Visuales, 29 pasan y 7 saltadas. Xiaomo, 80 de 82: las dos conocidas de la analítica de Vercel en el build local.
 - **Sin probar:** celular real, lector de pantalla y producción con sesión. Las 912 notas del porqué no las revisó la profesora.
+
+---
+
+## 2026-12-28 — «Conversa»: «你呢？» cumple «Pregúntale de dónde es»
+
+**Qué pasó.** Ever probó la escena del compañero nuevo en el servidor de desarrollo: contestó de dónde es y devolvió
+la pregunta con «你呢？». La meta `pais` no se marcó. Una meta pide que la IA la dé por cumplida **y** que lo escrito
+tenga una de sus pistas; las pistas eran solo 哪国人, 哪里人, 哪儿人, 哪儿来 y 哪里来.
+
+**Arreglo.**
+- `contenido/conversa/escenas.json`: `h1-companero/pais` suma las pistas 哪国 y 你呢.
+- `src/lib/conversa.ts`: la instrucción de la IA dice que un «你呢？» que devuelve la pregunta que ella hizo cuenta
+  como hacer esa pregunta. La IA sigue siendo la que juzga el contexto: la pista sola no basta.
+- `tests/unit/conversa.test.ts`: caso con «我是秘鲁人。你呢？».
+
+**Pruebas.** tsc, eslint, `conversa.test.ts` (10/10) y `validate:content`. Sin capturas: no cambia nada visible.
+Sin probar con la IA real: lo prueba Ever en el servidor (puerto 3095).
