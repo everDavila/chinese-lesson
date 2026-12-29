@@ -5113,3 +5113,12 @@ palabras y 2725 frases distintas tienen audio en las dos velocidades. Dos huecos
 
 **Pruebas.** `tsc`, `eslint`, 612 unitarias. El guion de audio, simulado también en sus modos HSK y simulacro: igual que antes.
 Respaldo `backups/supabase-dev-2026-12-29T1959.json` y las cuatro en `hanzi-dev`; en producción, solo simulación. Sin cambio visual.
+
+## 2026-12-29 — Integración de `sonidos-cuaderno` y `audio-gramatica-23`, vistas previas apagadas y 8 pinyin
+
+- Merges `c2ab179c` y `2e76a23a`, en la revisión que ordenó Ever. Chocó solo `BITACORA.md`, por añadir al final: se conservaron los dos lados. Sin migración, variables ni dependencias.
+- **Probado:** GitHub en verde, `next build`, `tsc`, `eslint`, 616 unitarias, `validate:content`, visuales (29, 7 saltadas) y Xiaomo, 80 de 82: las dos conocidas de la analítica de Vercel en el build local. `sonidos-cuaderno.mjs`, 868 respuestas en Chromium y 248 en WebKit, sin avisos. Contra `hanzi-dev`: `sonidos-con-sesion`, `escuchar-con-sesion`, `memoria-respuestas`, `clase-de-hoy` y `ensayo-clase` en WebKit. `audio-gramatica-23` solo añade un modo a un guion y un lote de datos: se repitieron build, tipos, lint y unitarias.
+- **Vistas previas de Vercel, apagadas** con GO de Ever, en el ajuste del proyecto (`previewDeploymentsDisabled`), no en `vercel.json`: vale para todas las ramas, también las viejas. Comprobado: `audio-gramatica-23` se subió después, sin ninguna regla, y Vercel no la desplegó. Por eso no se une `sin-vistas-previas`. Para volver a encenderlas, poner ese ajuste en `false`.
+- **Base de producción,** con GO de Ever: 8 pinyin de `correcciones-pinyin-c.json`. Respaldo `backups/supabase-2026-12-29T1958.json`; comparado con él, cambiaron solo esas 8 filas de `sentences`, solo en `pinyin`.
+- **Sin hacer, piden GO de Ever:** cargar 4 significados en inglés de HSK 3 (simulados, cuadran) y generar los audios de Gramática con Azure.
+- **Sin probar:** celular real.
