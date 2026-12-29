@@ -4047,3 +4047,10 @@ Capturas: `completar-antes-*`, `completar-despues-*` (390 y 1280, claro y oscuro
 - **Corregido en el recorrido:** `capturas-responde.mjs` esperaba 8 s a que sonara la última conversación entera; con los mp3 reales dura hasta 12 y ahora espera 20.
 - **Sin probar:** celular real, Safari, inglés y chino en pantalla, y nadie que sepa bien chino ha revisado los diálogos.
 - Capturas: `bitacora-capturas/2026-12-28/practicar-responde-390{,-oscuro}-{practicar,hoja,final}.png`.
+
+## 2026-12-28 — Integración de `responde-practicar` a `master`
+
+- Merge `b288ff2`, con GO de Ever y sin choques. Migración `20261228090000_responde.sql` aplicada en producción antes de subir el código; respaldo previo `backups/supabase-2026-12-29T0333.json` y ninguna migración pendiente después.
+- **Probado:** GitHub en verde, `next build`, `tsc`, `eslint`, 579 unitarias, `validate:content`, `test:db`, `capturas-responde.mjs` y, contra `hanzi-dev`, `responde-con-sesion` (con todo en borrador), `mis-errores` y `clase-de-hoy`. Xiaomo, 80 de 82: las dos conocidas de la analítica de Vercel en el build local.
+- **No se ve todavía:** las 12 conversaciones siguen en borrador hasta que las revise la profesora.
+- **Sin probar:** celular real, Safari y producción con sesión.
