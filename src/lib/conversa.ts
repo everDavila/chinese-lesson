@@ -113,7 +113,7 @@ Reglas:
 Devuelve SOLO un JSON: {"respuesta": "...", "traduccion": "...", "entendio": true|false, "metas": ["..."]}
 - "traduccion": tu respuesta en español latino neutro.
 - "entendio": false solo si no pudiste entender lo que quiso decir el alumno en su última frase.
-- "metas": los ids de las metas que el alumno ya cumplió con lo que ÉL escribió en toda la conversación (no cuenta lo que dijiste tú).`;
+- "metas": los ids de las metas que el alumno ya cumplió con lo que ÉL escribió en toda la conversación (no cuenta lo que dijiste tú). Si tú le hiciste una pregunta y el alumno, después de contestarla, te la devuelve con «你呢？», cuenta como si te hubiera hecho esa misma pregunta.`;
 }
 
 const asDialogue = (lines: readonly Line[]) => lines.map((l) => ({ quien: l.who === "ella" ? "tú" : "alumno", texto: l.zh }));

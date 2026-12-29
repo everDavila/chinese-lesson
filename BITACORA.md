@@ -2822,3 +2822,20 @@ Capturas: antes `bitacora-capturas/2026-12-27/01…06-gramatica-ia-{estructura,s
 - **Sin probar:** celular real con teclado chino y dictado, Safari, las otras 11 escenas, cortes de red a mitad de la conversación. Sin reportar con la bandera (no está en el piloto). Las escenas y las correcciones no las revisó una persona nativa.
 - Capturas: `bitacora-capturas/2026-12-27/conversa-1-escenas-390.png`, `conversa-1-escenas-390-oscuro.png`, `conversa-2-antes-390.png`, `conversa-3-conversando-390.png`, `conversa-3-conversando-390-oscuro.png`, `conversa-4-ayuda-390.png`, `conversa-5-metas-390.png`, `conversa-6-resumen-390.png`, `conversa-6-resumen-390-oscuro.png`, `conversa-7-reescribir-390.png`.
 
+
+---
+
+## 2026-12-28 — «Conversa»: «你呢？» cumple «Pregúntale de dónde es»
+
+**Qué pasó.** Ever probó la escena del compañero nuevo en el servidor de desarrollo: contestó de dónde es y devolvió
+la pregunta con «你呢？». La meta `pais` no se marcó. Una meta pide que la IA la dé por cumplida **y** que lo escrito
+tenga una de sus pistas; las pistas eran solo 哪国人, 哪里人, 哪儿人, 哪儿来 y 哪里来.
+
+**Arreglo.**
+- `contenido/conversa/escenas.json`: `h1-companero/pais` suma las pistas 哪国 y 你呢.
+- `src/lib/conversa.ts`: la instrucción de la IA dice que un «你呢？» que devuelve la pregunta que ella hizo cuenta
+  como hacer esa pregunta. La IA sigue siendo la que juzga el contexto: la pista sola no basta.
+- `tests/unit/conversa.test.ts`: caso con «我是秘鲁人。你呢？».
+
+**Pruebas.** tsc, eslint, `conversa.test.ts` (10/10) y `validate:content`. Sin capturas: no cambia nada visible.
+Sin probar con la IA real: lo prueba Ever en el servidor (puerto 3095).

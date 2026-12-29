@@ -58,6 +58,8 @@ test("una meta se cumple solo si la IA lo dice y el alumno escribió la pista; h
   assert.deepEqual(goalsMet(cafe, ["cafe", "azucar"], ["我要一杯咖啡", "加牛奶"]), ["cafe"], "la IA dijo azúcar sin que lo escribiera");
   assert.deepEqual(goalsMet(cafe, [], ["我要一杯咖啡", "加牛奶"]), [], "la pista sola no basta");
   assert.deepEqual(goalsMet(cafe, ["total"], ["多少钱？"], ["cafe"]), ["cafe", "total"]);
+  const pais = scenes.find((s) => s.id === "h1-companero")!.metas.find((g) => g.id === "pais")!;
+  assert.ok(cuesMet(pais, ["我是秘鲁人。你呢？"]), "«你呢» devuelve la pregunta de dónde es");
 });
 
 test("detecta lo que ella dice por encima del nivel", () => {
