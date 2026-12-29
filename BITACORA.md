@@ -5064,3 +5064,18 @@ Capturas: no aplica, ninguna pantalla cambia.
 - **Probado:** GitHub en verde, `next build`, `tsc`, `eslint`, 612 unitarias, `validate:content`, visuales (29, 7 saltadas) y Xiaomo, 80 de 82: las dos conocidas de la analítica de Vercel en el build local.
 - **Contra `hanzi-dev`:** `ordenar-con-sesion`, `teclear-con-sesion`, `volver-a-oir`, `memoria-respuestas`, `clase-de-hoy`, `clase-sin-senal`, `lo-de-ayer` y `ensayo-clase` en WebKit.
 - **Sin desplegar:** Vercel sigue en su tope diario. Sale con lo demás cuando haya cupo.
+
+## 2026-12-29 — Qué le falta a HSK 1 a 3, y el audio de Gramática preparado (rama `audio-gramatica-23`)
+
+Medido en producción, solo lectura: las 1000 palabras de HSK 1 a 3 tienen tres frases o más, todas con español e inglés, y las 988
+palabras y 2725 frases distintas tienen audio en las dos velocidades. Dos huecos:
+- **Gramática HSK 2 y 3 suena con la voz del navegador**, no con Xiaoxiao: 723 textos (frases enteras y fichas) no tienen audio.
+  `generar-audios-azure.mjs` acepta ahora `--gramatica 1,2,3` y usa `sentenceOf` de la app, para que el texto coincida exacto.
+  Generarlo en las dos velocidades son unos 28 000 caracteres, el 5,6 % del cupo gratis mensual, y unos 80 minutos.
+  **No se generó nada: espera el GO de Ever.**
+- **Cuatro palabras de HSK 3 sin inglés:** 冰激凌, 电子书, 红绿灯 y 检票, en `correcciones-ingles-hsk3.json`.
+
+«Descompón» y «Conversa» no guardan pinyin propio, así que no había nada que cotejar.
+
+**Pruebas.** `tsc`, `eslint`, 612 unitarias. El guion de audio, simulado también en sus modos HSK y simulacro: igual que antes.
+Respaldo `backups/supabase-dev-2026-12-29T1959.json` y las cuatro en `hanzi-dev`; en producción, solo simulación. Sin cambio visual.

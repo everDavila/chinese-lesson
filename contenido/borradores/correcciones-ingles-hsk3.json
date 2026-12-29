@@ -1,0 +1,41 @@
+{
+  "nota": "Las cuatro palabras de HSK 3 sin significado en inglés (2026-12-29). Solo en la base.",
+  "categorias": [],
+  "significados": [],
+  "traducciones": [],
+  "frases": [],
+  "ingles": [
+    {
+      "id": "EN1",
+      "nivel": 3,
+      "orden": 535,
+      "hanzi": "冰激凌",
+      "antes": null,
+      "despues": "ice cream"
+    },
+    {
+      "id": "EN2",
+      "nivel": 3,
+      "orden": 595,
+      "hanzi": "电子书",
+      "antes": null,
+      "despues": "e-book"
+    },
+    {
+      "id": "EN3",
+      "nivel": 3,
+      "orden": 670,
+      "hanzi": "红绿灯",
+      "antes": null,
+      "despues": "traffic light"
+    },
+    {
+      "id": "EN4",
+      "nivel": 3,
+      "orden": 700,
+      "hanzi": "检票",
+      "antes": null,
+      "despues": "to check tickets"
+    }
+  ]
+}
