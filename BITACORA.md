@@ -4273,3 +4273,11 @@ en falso.
 - **Probado (2026-12-29, sobre `master` al día):** `tsc`, `eslint`, 589 unitarias, `validate:content`, `validate-spanish` y `next build`. Contra `hanzi-dev`, con alumnos temporales borrados: `significados-hsk1.mjs` (cinco fichas y la primera pregunta de «Elegir» a 360 y 390 px, claro y oscuro), `completar-con-sesion` y `escuchar-con-sesion`.
 - **Sin probar:** el resto de fichas una por una, celular real, Safari y la revisión del chino por una persona.
 - Capturas: `bitacora-capturas/2026-12-29/significados-hsk1-{mao,elegir}-390{,-oscuro}-{antes,despues}.png`.
+
+## 2026-12-29 — Integración de `significados-hsk1` a `master`
+
+- Merge `014010c`, en la revisión que ordenó Ever. Choque solo en la bitácora; sin migración, variables ni dependencias.
+- **Comprobado:** en `significados-hsk1-sin-curar.json` cambian 132 significados en español y nada más. La simulación en la base de producción da los mismos 132.
+- **Probado:** GitHub en verde, `next build`, `tsc`, `eslint`, 589 unitarias, `validate:content`, `validate-spanish`, `test:db`, y contra `hanzi-dev` `significados-hsk1`, `completar-con-sesion` y `escuchar-con-sesion`. Xiaomo, 80 de 82: las dos conocidas de la analítica de Vercel en el build local.
+- **Pendiente:** cargarlos en la base de producción. Hasta entonces, las fichas siguen con los significados viejos.
+- **Sin probar:** celular real y la revisión del chino por una persona.
