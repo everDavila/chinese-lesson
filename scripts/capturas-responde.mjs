@@ -38,7 +38,7 @@ async function run(level, width, height, scheme) {
   const fits = async (where) => check(!(await page.evaluate(() => document.documentElement.scrollWidth > innerWidth)), `${tag} ${where}: desborda`);
   const main = page.locator("main").first();
   const options = main.locator("ul button");
-  const said = (text) => page.waitForFunction((ts) => ts.some((t) => window.__said.includes(t)), [text, hashTexto(text)], { timeout: 8000 }).then(() => true, () => false);
+  const said = (text, timeout = 8000) => page.waitForFunction((ts) => ts.some((t) => window.__said.includes(t)), [text, hashTexto(text)], { timeout }).then(() => true, () => false);
   const flat = async () => (await main.innerText()).replace(/\s/g, "");
   const squash = (t) => t.replace(/\s/g, "");
   const steps = list.flatMap((d) => d.turns.map((t, n) => ({ d, t, n })));
@@ -94,7 +94,8 @@ async function run(level, width, height, scheme) {
   await fits("final");
   await page.evaluate(() => { window.__said = []; });
   await page.getByRole("button", { name: "Escuchar", exact: true }).last().click();
-  check(await said(zh(steps.at(-1).t.options[steps.at(-1).t.answer].line)), `${tag}: la última conversación no suena entera`);
+  // Son cuatro frases seguidas con su mp3: unos diez segundos.
+  check(await said(zh(steps.at(-1).t.options[steps.at(-1).t.answer].line), 20_000), `${tag}: la última conversación no suena entera`);
   await page.getByRole("button", { name: "Hacerlas otra vez" }).click();
   await page.getByRole("button", { name: "Ver lo que dice" }).waitFor();
   await page.getByRole("button", { name: "Salir" }).click();

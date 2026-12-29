@@ -85,8 +85,8 @@ export async function getStruggles(): Promise<StrugglesView | null> {
   const answers = await loadAnswers();
   if (!answers) return null;
   const struggles = findStruggles(answers).slice(0, RECENT);
-  // Lo último que falló, una vez cada cosa: es lo que se muestra mientras no hay nada que se repita.
-  const recentRows = struggles.length ? [] : [...new Map(answers.filter((a) => !a.hit).reverse().map((a) => [a.senseId ?? a.item, a])).values()].sort((a, b) => b.at.localeCompare(a.at)).slice(0, RECENT);
+  // Lo último que falló, una vez cada cosa: es lo que se muestra mientras no hay nada que se repita. Un fallo de «Responde» no es de una palabra ni de un punto.
+  const recentRows = struggles.length ? [] : [...new Map(answers.filter((a) => !a.hit && a.exercise !== "responde").reverse().map((a) => [a.senseId ?? a.item, a])).values()].sort((a, b) => b.at.localeCompare(a.at)).slice(0, RECENT);
 
   const words = await loadWords([...new Set([...idsOf(struggles), ...recentRows.flatMap((a) => (a.senseId ? [a.senseId] : []))])]);
   return {

@@ -10,6 +10,7 @@ import { useRouter } from "@/i18n/navigation";
 import { cn } from "@/lib/utils";
 import { GRAMMAR_TOTAL } from "@/lib/grammar-practice";
 import { DIMENSIONS, PRACTICE_EXERCISES, type DimensionKey } from "@/lib/practice-dimensions";
+import { REPLY_SIZE } from "@/lib/dialogue";
 import { PRACTICE_MINUTES, minutesForWords, nextBlock, wordsForMinutes, type Difficulty, type ExerciseId, type SourceProgress, type ThemeGroup } from "@/lib/practice-pick";
 import { DifficultyBadge } from "./difficulty-badge";
 import { DimensionArt } from "./dimension-art";
@@ -42,6 +43,7 @@ const card =
 // escritura, contexto) o, si prefiere, empezar por el vocabulario. Al elegir
 // sube una hoja con la fuente, la cantidad y el botón de empezar.
 export function PracticePicker({
+  replyLevels,
   levels: hskLevels,
   levelProgress,
   blockProgress,
@@ -52,6 +54,8 @@ export function PracticePicker({
   defaultAmount,
   defaultExercise,
 }: {
+  /** Niveles con conversaciones revisadas para «Responde»; sin ninguno, el ejercicio no sale. */
+  replyLevels: { level: number; count: number }[];
   levels: Option[];
   /** Avance por nivel (`hsk-1` → avance): llega aparte porque tarda más que el resto. */
   levelProgress: Promise<Record<string, SourceProgress>>;
@@ -78,8 +82,13 @@ export function PracticePicker({
   const timing: ExerciseId = exercise ?? "tarjeta";
   const requestedAmount = unit === "minutes" ? wordsForMinutes(minutes, timing) : amount;
   // «Gramática» no usa fuente y tiene un total fijo de consignas.
-  const noSource = exercise === "gramatica";
-  const effective = noSource ? Math.min(requestedAmount, GRAMMAR_TOTAL) : requestedAmount;
+  // «Responde» tampoco: solo se elige el nivel, y la tanda es siempre de las mismas conversaciones.
+  const isReply = exercise === "responde";
+  const noSource = exercise === "gramatica" || isReply;
+  const [replyLevel, setReplyLevel] = useState(replyLevels[0]?.level);
+  const replyCount = Math.min(REPLY_SIZE, replyLevels.find((l) => l.level === replyLevel)?.count ?? 0);
+  const effective = isReply ? replyCount : noSource ? Math.min(requestedAmount, GRAMMAR_TOTAL) : requestedAmount;
+  const offered = <E extends { id: ExerciseId }>(list: readonly E[]) => list.filter((e) => e.id !== "responde" || replyLevels.length > 0);
   const [tab, setTab] = useState<Tab>("hsk");
   // null: nadie ha elegido todavía y manda la sugerida de la pestaña (en frecuencia y radicales, «Sigue aquí»).
   const [picked, setSource] = useState<string | null>(null);
@@ -117,7 +126,7 @@ export function PracticePicker({
     if (nextTab && nextTab !== tab) changeTab(nextTab);
     setOpen(true);
   };
-  const canStart = exercise !== null && (noSource || !!selected);
+  const canStart = exercise !== null && (isReply ? replyCount > 0 : noSource || !!selected);
 
   const choice = (name: string, value: string, current: string, set: (v: never) => void, label: React.ReactNode, className: string) => (
     <label key={value} className={className}>
@@ -145,7 +154,7 @@ export function PracticePicker({
                 <DimensionArt dimension={d.key} className="h-12 w-auto shrink-0 text-(--a) sm:h-14" />
               </header>
               <div className="mt-auto grid grid-cols-[repeat(auto-fit,minmax(6rem,1fr))] gap-2">
-                {d.exercises.map((e) => (
+                {offered(d.exercises).map((e) => (
                   <button key={e.id} type="button" title={t(`${e.name}Hint`)} onClick={() => openWith(e.id)} className="dim-chip flex min-h-16 cursor-pointer flex-col items-start justify-center gap-1 rounded-xl px-3 py-2 text-left focus-visible:ring-2 focus-visible:ring-ring">
                     <span lang="zh-Hans" aria-hidden className="font-hanzi text-xl leading-none text-(--a)">{e.glyph}</span>
                     <span className="leading-tight font-medium">{t(e.name)}<span className="sr-only">. {t(`${e.name}Hint`)}</span></span>
@@ -179,7 +188,8 @@ export function PracticePicker({
                 e.preventDefault();
                 if (!exercise) return;
                 window.dispatchEvent(new Event(NAV_START));
-                if (noSource) router.push(`/estudiante?ejercicio=gramatica&n=${effective}`);
+                if (isReply) router.push(`/estudiante?ejercicio=responde&nivel=${replyLevel}`);
+                else if (noSource) router.push(`/estudiante?ejercicio=gramatica&n=${effective}`);
                 else if (source) router.push(`/estudiante?fuente=${encodeURIComponent(source)}&n=${effective}&ejercicio=${exercise}${reviewOnly && exercise !== "estudiar" ? "&nuevas=no" : ""}`);
               }}
             >
@@ -207,8 +217,18 @@ export function PracticePicker({
                   <fieldset className="space-y-2">
                     <legend className="mb-2 text-sm font-medium text-muted-foreground">{t("exerciseLabel")}</legend>
                     <div className="flex flex-wrap gap-2">
-                      {PRACTICE_EXERCISES.map((e) => choice("ejercicio", e.id, "", (v: ExerciseId) => setExercise(v), <><span lang="zh-Hans" aria-hidden className="mr-1.5 font-hanzi">{e.glyph}</span>{t(e.name)}</>, segment))}
+                      {offered(PRACTICE_EXERCISES).map((e) => choice("ejercicio", e.id, "", (v: ExerciseId) => setExercise(v), <><span lang="zh-Hans" aria-hidden className="mr-1.5 font-hanzi">{e.glyph}</span>{t(e.name)}</>, segment))}
                     </div>
+                  </fieldset>
+                )}
+
+                {isReply && (
+                  <fieldset>
+                    <legend className="mb-2 text-sm font-medium text-muted-foreground">{t("pickLevels")}</legend>
+                    <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
+                      {replyLevels.map((l) => choice("nivel", String(l.level), String(replyLevel), (v: string) => setReplyLevel(Number(v)), <OptionBody o={{ value: String(l.level), title: t("levelName", { n: l.level }), hint: t("replyCount", { n: l.count }) }} suggested={false} />, card))}
+                    </div>
+                    <p className="pt-3 text-sm text-muted-foreground">{t("replyNoSource")}</p>
                   </fieldset>
                 )}
 
@@ -275,7 +295,7 @@ export function PracticePicker({
                   </div>
                 )}
 
-                <fieldset className="space-y-2">
+                {!isReply && <fieldset className="space-y-2">
                   <legend className="mb-2 text-sm font-medium text-muted-foreground">{unit === "words" ? t("pickAmount") : t("pickMinutes")}</legend>
                   <div className="flex flex-wrap items-center gap-2">
                     {unit === "words"
@@ -299,13 +319,15 @@ export function PracticePicker({
                       </span>
                     </label>
                   )}
-                </fieldset>
+                </fieldset>}
               </div>
 
               <footer className="flex flex-wrap items-center gap-3 border-t border-border px-5 py-3 pb-[max(0.75rem,env(safe-area-inset-bottom))]">
                 <p className={cn("min-w-48 flex-1 text-sm", !canStart && "text-muted-foreground")} aria-live="polite">
                   {exercise === null
                     ? t("pickSheetTitle")
+                    : canStart && isReply
+                      ? t("replySummary", { level: replyLevel ?? 1, n: effective, min: minutesForWords(effective, exercise) })
                     : canStart
                       ? t("pickSummary", { exercise: t(EXERCISE_NAME[exercise]), source: selected?.title ?? t("groupGrammarSource"), n: effective, min: minutesForWords(effective, exercise) })
                       : t("pickChooseSource")}
@@ -323,7 +345,7 @@ export function PracticePicker({
                   </button>
                 )}
                 <Button type="submit" size="lg" className="h-12 min-w-40" disabled={!canStart}>
-                  {canStart && exercise ? t("pickStartWith", { n: effective, min: minutesForWords(effective, exercise) }) : t("pickStart")}
+                  {canStart && exercise && !isReply ? t("pickStartWith", { n: effective, min: minutesForWords(effective, exercise) }) : t("pickStart")}
                 </Button>
               </footer>
             </form>
