@@ -4374,3 +4374,18 @@ Sin probar: celular real y Safari. La escalera depende de que la IA marque «no 
 - **Probado:** GitHub en verde, `next build`, `tsc`, `eslint`, 591 unitarias, `validate:content`, visuales (29 pasan, 7 saltadas) y Xiaomo, 80 de 82: las dos conocidas de la analítica de Vercel en el build local. `--lab-banner-h` solo lo usa «Conversa».
 - **Sin repetir:** `tests/scripts/conversa.mjs`, que gasta en DeepSeek y Azure; lo corrió su sesión contra `hanzi-dev`.
 - **Por mirar en un celular real:** con el teclado abierto, la cabecera con la lista de metas y la barra de escribir pueden dejar poco sitio para la conversación (a 390 px ocupan unos 280 y 170 px).
+
+---
+
+## 2026-12-29 — «Conversa»: solo el título y los tramos quedan fijos
+
+**Por qué.** A 390 px, la cabecera fija con la lista de metas (≈280 px) más la barra de escribir (≈170 px) dejaban poca conversación a la vista con el teclado abierto. Ever eligió dejar fijos solo el título y los tramos.
+
+**Qué cambió.** La lista «Metas de la conversación» sale de la cabecera fija: se ve al empezar y sube con la conversación. Los tramos siguen mostrando el avance. D37 actualizada en `design-system/decisions.md`, CHANGELOG y BRIEF-CONVERSA.md.
+
+**Pruebas.** `tsc`, eslint, `test:unit` y `tests/scripts/conversa.mjs` contra `hanzi-dev` («Todo bien»).
+
+**Sin probar.** Celular real con el teclado abierto y Safari.
+
+Capturas: `bitacora-capturas/2026-12-29/conversa-3-conversando-390.png` (lista arriba, cabecera solo con título y tramos), `conversa-9-xiaomo-390.png` (la lista ya subió; quedan los tramos).
+
