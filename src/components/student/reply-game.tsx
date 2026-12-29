@@ -4,8 +4,11 @@ import { Fragment, useEffect, useRef, useState } from "react";
 import { Check, Eye, EyeOff, Play, Square, Volume2, X } from "lucide-react";
 import { Button, buttonVariants } from "@/components/ui/button";
 import { Link, useRouter } from "@/i18n/navigation";
-import { earSummary, score, type Dialogue } from "@/lib/dialogue";
+import { earSummary, replyItem, score, type Dialogue } from "@/lib/dialogue";
 import { lineText, type ReadingLine } from "@/lib/reading";
+import { enqueueAnswer } from "@/lib/outbox";
+import { noteHomeChange } from "@/lib/home-freshness";
+import { recordSessionTime } from "@/actions/student";
 import { speakChinese, whenAudioReady } from "@/lib/speech";
 import { cn } from "@/lib/utils";
 import { FeedbackPanel } from "./feedback-panel";
@@ -16,12 +19,14 @@ import { Mixed, Words } from "./practice/chinese-words";
 import { ResultsLayout } from "./practice/practice-results";
 import { nextLabel, PracticeBody, PracticeHeader } from "./practice/practice-shell";
 import { useLineAudio } from "./practice/use-line-audio";
+import { clock, usePracticeClock } from "./use-practice-clock";
 
 // «Responde» (BRIEF-RESPONDE.md): alguien te dice algo, eliges qué contestar, reacciona y contestas otra vez. Se ve como
 // una conversación: lo que te dicen, a la izquierda; lo tuyo, a la derecha. Lo que te dicen se oye y no se ve hasta
 // responder, salvo que lo pidas (cuenta como ayuda, igual que el pinyin). La conversación sigue siempre con la correcta.
+// Con sesión (Practicar) guarda la primera respuesta de cada turno y el tiempo; no toca el repaso de palabras.
 
-export function ReplyGame({ level, dialogues, next }: { level: number; dialogues: readonly Dialogue[]; next?: { href: string; label: string } }) {
+export function ReplyGame({ level, dialogues, next, signedIn = false }: { level: number; dialogues: readonly Dialogue[]; next?: { href: string; label: string }; signedIn?: boolean }) {
   const steps = dialogues.flatMap((dialogue) => dialogue.turns.map((turn, n) => ({ dialogue, turn, n })));
   const [index, setIndex] = useState(0);
   const [answers, setAnswers] = useState<readonly number[]>([]);
@@ -29,6 +34,11 @@ export function ReplyGame({ level, dialogues, next }: { level: number; dialogues
   const [helped, setHelped] = useState<ReadonlySet<number>>(new Set());
   const [pinyin, setPinyin] = useState(false);
   const router = useRouter();
+  const sessionId = useRef<string | null>(null);
+  const shownAt = useRef(clock());
+  // «Hacerlas otra vez» no se guarda: cuenta la primera respuesta.
+  const [again, setAgain] = useState(false);
+  const { touch, activeMs } = usePracticeClock(() => {});
   const muted = useAutoMuted();
   const frame = useRef<HTMLDivElement>(null);
   const chat = useRef<HTMLDivElement>(null);
@@ -66,6 +76,7 @@ export function ReplyGame({ level, dialogues, next }: { level: number; dialogues
     setPeeked(false);
     setHelped(new Set());
     setPinyin(false);
+    setAgain(true);
     window.scrollTo({ top: 0 });
   };
   if (!step) return <ReplyResults dialogues={dialogues} answers={answers} helped={helped} next={next} onRestart={restart} />;
@@ -78,6 +89,17 @@ export function ReplyGame({ level, dialogues, next }: { level: number; dialogues
   const pick = (i: number) => {
     stop();
     setAnswers([...answers, i]);
+    if (!signedIn) return;
+    touch();
+    sessionId.current ??= crypto.randomUUID();
+    if (!again) {
+      const hit = i === turn.answer;
+      enqueueAnswer({
+        exercise: "responde", sessionId: sessionId.current, item: replyItem(dialogue.id, n), hit, msTotal: Math.round(clock() - shownAt.current),
+        detail: hit ? undefined : { kind: "meaning", chosen: lineText(turn.options[i].line), expected: lineText(turn.options[turn.answer].line) },
+      });
+    }
+    noteHomeChange(recordSessionTime({ sessionId: sessionId.current, activeMs: activeMs() }));
   };
   const togglePinyin = () => {
     if (!pinyin && !checked) help(index);
@@ -88,12 +110,13 @@ export function ReplyGame({ level, dialogues, next }: { level: number; dialogues
     // El pinyin prendido sigue ayudando en el turno que viene.
     if (pinyin && !isLast) help(index + 1);
     setPeeked(false);
+    shownAt.current = clock();
     setIndex(index + 1);
   };
 
   return (
     <div ref={frame} className="flex min-h-0 flex-1 scroll-mt-16 flex-col">
-      <PracticeHeader title={`HSK ${level} · Responde`} index={index} count={steps.length} onExit={() => router.push("/lab")}>
+      <PracticeHeader title={`HSK ${level} · Responde`} index={index} count={steps.length} onExit={signedIn ? undefined : () => router.push("/lab")}>
         <VoiceRateButton />
         <AutoAudioToggle />
       </PracticeHeader>

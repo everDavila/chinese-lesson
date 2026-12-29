@@ -4035,3 +4035,15 @@ Capturas: `completar-antes-*`, `completar-despues-*` (390 y 1280, claro y oscuro
 - **Probado:** GitHub en verde, `next build`, `tsc`, `eslint`, 576 unitarias, `validate:content`, `completar-cuaderno.mjs` (154 respuestas), `escuchar-parecidas.mjs`, y contra `hanzi-dev` `completar-con-sesion`, `escuchar-con-sesion` en HSK 2, `clase-de-hoy` y `mis-errores`. Visuales, 29 pasan y 7 saltadas. Xiaomo, 80 de 82: las dos conocidas de la analítica de Vercel en el build local.
 - **Visto, sin corregir:** a 360 × 640 px y con la frase más larga del banco, el panel de abajo tapa parte de la segunda fila de opciones al responder; se ve al deslizar.
 - **Sin probar:** celular real, lector de pantalla y producción con sesión. La lista de palabras equivalentes no la revisó la profesora.
+
+## 2026-12-28 — «Responde» preparado para Practicar, y sus 24 audios (rama `responde-practicar`)
+
+- **Audios (GO de Ever):** los 24 textos del segundo turno, con Xiaoxiao, en producción. 336 caracteres facturados, 324 KB, 0 fallos. Comprobado: los 48 textos que suenan tienen su mp3.
+- **Practicar:** «Responde» entra en «Comprensión auditiva». Se elige el nivel y salen cuatro conversaciones, primero las que no hizo o falló. Guarda cada respuesta en la memoria y suma tiempo; no toca el repaso de palabras. Detalle en BRIEF-RESPONDE.md.
+- **No se ve todavía, a propósito:** solo muestra conversaciones con estado `reviewed` y las 12 siguen en borrador. Al marcar la primera, aparece. Por enlace directo dice que falta la revisión.
+- **Nivel de expresividad:** Concentración en las preguntas. Reusa la hoja de Practicar, las tarjetas de nivel y la pantalla del piloto; nada visual nuevo.
+- **Migración `20261228090000_responde.sql`:** solo añade `responde` a los ejercicios admitidos en `student_answers`. **Aplicada solo en `hanzi-dev`** (respaldo `backups/supabase-dev-2026-12-29T0042.json`). En producción va antes que el código.
+- **Probado:** `tsc`, `eslint`, 579 unitarias (3 nuevas), `next build` y `capturas-responde.mjs` en los tres niveles. `tests/scripts/responde-con-sesion.mjs`, contra `hanzi-dev` con un alumno temporal que se borra, en los dos casos: con todo en borrador no sale; con las 12 marcadas como revisadas solo durante la prueba, guarda las 8 respuestas, no toca el repaso, repetir no guarda, la siguiente tanda empieza por la fallada y Diagnóstico abre.
+- **Corregido en el recorrido:** `capturas-responde.mjs` esperaba 8 s a que sonara la última conversación entera; con los mp3 reales dura hasta 12 y ahora espera 20.
+- **Sin probar:** celular real, Safari, inglés y chino en pantalla, y nadie que sepa bien chino ha revisado los diálogos.
+- Capturas: `bitacora-capturas/2026-12-28/practicar-responde-390{,-oscuro}-{practicar,hoja,final}.png`.
