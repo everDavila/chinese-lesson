@@ -4918,3 +4918,19 @@ Capturas: `bitacora-capturas/2026-12-29/17-teclear-antes-*`, `18-teclear-despues
 - **Probado:** GitHub en verde, `next build`, `tsc`, `eslint`, 609 unitarias, `validate:content`, visuales (29, 7 saltadas) y Xiaomo, 80 de 82: las dos conocidas de la analítica de Vercel en el build local.
 - **Recorridos sobre el build:** `teclear-cuaderno.mjs`, 504 respuestas en Chromium y 144 en WebKit (360 y 390 px), sin avisos. Contra `hanzi-dev`: `teclear-con-sesion`, `memoria-respuestas`, `clase-de-hoy`, `frases-con-sesion`, `clase-sin-senal` y `ensayo-clase` en WebKit.
 - **Sin probar:** celular real (sobre todo con el teclado abierto) y lector de pantalla.
+
+## 2026-12-29 — «Frases»: 27 pares que dicen lo mismo ya no salen juntos (rama `frases-parecidas`)
+
+**Origen.** GO de Ever a separar los 27 pares de los grupos 1 y 2 de `design/practicar/frases/respuestas-parecidas.md` y dejar los
+28 que separa una sola palabra. En esos 27, una respuesta buena podía salir mal.
+
+**Qué cambió.** Lista nueva `src/lib/sentence-twins.ts`. `listen-sentence.ts` la mira al elegir las respuestas parecidas y también en
+la vía de respaldo, que las toma al azar; vale entre la correcta y una falsa, y entre las dos falsas. La pantalla no cambia.
+- **Efecto:** otras respuestas en 36 de 1878 frases. En Practicar, 你叫什么名字？, 他叫什么名字？ y 这里有药店吗？ pueden llevar
+  respuestas al azar, más fáciles.
+- **Si cambia una frase de la lista** en `contenido/`, la prueba unitaria falla y pide actualizarla.
+- **Prueba arreglada:** `frases-cuaderno.mjs` fallaba a veces en WebKit porque tocaba antes de que React estuviera listo; ahora espera.
+
+**Pruebas.** `tsc`, `eslint`, 610 unitarias (la nueva falla si se quita el cambio en cualquiera de las dos vías), `validate:content`,
+`frases-cuaderno.mjs` a 390 y 1280 en Chromium y a 360 y 390 en WebKit, y `frases-con-sesion.mjs` contra `hanzi-dev`, con el alumno
+temporal borrado. Sin probar: `next build`, Xiaomo y celular real. Sin capturas: no hay cambio visual.

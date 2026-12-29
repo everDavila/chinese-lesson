@@ -1,14 +1,15 @@
 # «Frases»: respuestas que se parecen demasiado
 
-Revisión del 2026-12-29. En «Frases» suena una frase y se elige su significado entre tres. Aquí están los pares que hoy pueden
-salir juntos y cuestan de separar. **No se ha quitado ninguno: decide Ever.**
+Revisión del 2026-12-29. En «Frases» suena una frase y se elige su significado entre tres. Aquí están los pares que podían
+salir juntos y cuestan de separar. Ever aprobó separar los 27 de los grupos 1 y 2 (2026-12-29): están en
+`src/lib/sentence-twins.ts` y ya no salen juntos. Los 28 del grupo 3 se quedan.
 
 Se leyeron los 2650 pares de respuesta correcta y falsa que el ejercicio arma con frases parecidas de HSK 1 a 3. No entran las
 frases sin otras parecidas (210 de 1877): esas llevan respuestas al azar, que solo se comparan por palabras repetidas en español.
 
 ## 1. Dicen lo mismo (11)
 
-Las dos respuestas valen para lo que suena. Recomendación: que no salgan juntas.
+Las dos respuestas valen para lo que suena. **Separadas.**
 
 | Una | La otra |
 |---|---|
@@ -26,7 +27,7 @@ Las dos respuestas valen para lo que suena. Recomendación: que no salgan juntas
 
 ## 2. Dicen casi lo mismo (16)
 
-Hay una diferencia, pero fallar aquí no enseña nada. Recomendación: que no salgan juntas.
+Hay una diferencia, pero fallar aquí no enseña nada. **Separadas.**
 
 | Una | La otra |
 |---|---|
@@ -49,7 +50,7 @@ Hay una diferencia, pero fallar aquí no enseña nada. Recomendación: que no sa
 
 ## 3. Se parecen, pero una palabra las separa (28)
 
-Oír esa palabra es justo el ejercicio. Recomendación: dejarlas.
+Oír esa palabra es justo el ejercicio. **Se quedan.**
 
 | Una | La otra |
 |---|---|
