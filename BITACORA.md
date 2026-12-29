@@ -5127,3 +5127,15 @@ Respaldo `backups/supabase-dev-2026-12-29T1959.json` y las cuatro en `hanzi-dev`
 
 - Con GO de Ever. Respaldo previo: `backups/supabase-2026-12-29T2026.json`. Lote `correcciones-ingles-hsk3.json` (冰激凌, 电子书, 红绿灯, 检票), simulado antes sin descuadres.
 - **Comparado con el respaldo:** cambiaron solo esas 4 filas de `senses`, solo en `meaning_en`.
+
+## 2026-12-29 — Leer una clase como la miraría un profesor (rama `leer-clase`)
+
+**Por qué.** Las últimas reglas de la clase salieron de alumnos simulados. La siguiente mejora tiene que salir de una clase real.
+
+**Qué hay.** `scripts/leer-clase.mjs`, solo lectura: por bloque, hasta dónde llegó, aciertos a la primera y segundos por respuesta;
+bloques sin respuestas; qué confundió con qué; lo que le costó en la tarjeta, y las pausas de más de minuto y medio. El correo
+va por la variable `CORREO` y no se imprime. Sin correo solo acepta la base de desarrollo. No toca la app.
+
+**Probado** contra `hanzi-dev` durante `ensayo-clase` de 30 min en Chromium (a mitad y casi al final) y contra producción con una
+cuenta sin clases. **Sin probar:** una clase terminada, una clase real, «Tu frase» respondida y las pausas largas.
+Capturas: no aplica.
