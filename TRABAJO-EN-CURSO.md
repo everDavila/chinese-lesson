@@ -16,7 +16,8 @@ La integradora revisa GitHub cada 30 minutos, por orden de Ever, y pone al día 
   `ejemplos-hsk1`, `escuchar-parecidas`, `segunda-lectura-resto`, `escuchar-tonos`,
   `palabras-ya-sabidas` (con su migración), `oido-por-dia` y `completar-cuaderno`.
 - **Falló:** nada.
-- **Espera a Ever:** nada por integrar.
+- **Espera a Ever (GO):**
+  - `responde-practicar` (48813b0): lista y probada por la integradora sobre `6a41c2b`, todo bien. Trae la migración `20261228090000_responde.sql`, que solo añade `responde` a los ejercicios admitidos y falta aplicar en producción: respaldo, migración y luego la subida.
 - **Base de producción:** 64 significados pasaron a «clasificador» el 2026-12-28, con GO de Ever y respaldo previo.
   El mismo día se cargaron el español y el pinyin de 120 frases de ejemplo de HSK 1 a 3, también con GO y respaldo.
 
