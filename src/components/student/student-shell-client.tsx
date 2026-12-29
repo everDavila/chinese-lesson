@@ -10,13 +10,15 @@ import { LanguageSwitcher } from "@/components/language-switcher";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { Button } from "@/components/ui/button";
 import { Link, usePathname } from "@/i18n/navigation";
+import { flushOutbox } from "@/lib/outbox";
+import { setCurrentAccount } from "@/lib/outbox-account";
 import { cn } from "@/lib/utils";
 
 // Marco del espacio del alumno: el de la docente sin crear lecciones ni
 // colecciones. Solo enlaza lo que existe; las colecciones de estudio y el
 // progreso se suman cuando haya con qué llenarlos. Muestra quién tiene la
 // sesión abierta.
-export function StudentShellClient({ name, dueCountPromise, children }: { name: string; dueCountPromise: Promise<number>; children: React.ReactNode }) {
+export function StudentShellClient({ name, dueCountPromise, accountPromise, children }: { name: string; dueCountPromise: Promise<number>; accountPromise: Promise<string | null>; children: React.ReactNode }) {
   // El punto de aviso llega cuando el servidor termina de contar; el marco no lo espera.
   const [dueCount, setDueCount] = useState(0);
   useEffect(() => {
@@ -26,6 +28,18 @@ export function StudentShellClient({ name, dueCountPromise, children }: { name: 
       alive = false;
     };
   }, [dueCountPromise]);
+  // De quién es lo que se responda aquí; lo suyo que quedó sin enviar sale ahora.
+  useEffect(() => {
+    let alive = true;
+    accountPromise.then((id) => {
+      if (!alive || !id) return;
+      setCurrentAccount(id);
+      void flushOutbox();
+    }, () => {});
+    return () => {
+      alive = false;
+    };
+  }, [accountPromise]);
   const t = useTranslations("StudentWorkspace");
   const tc = useTranslations("Common");
   const pathname = usePathname();

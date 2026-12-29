@@ -4861,6 +4861,29 @@ simulación, 11 cambios que cuadran. Sin `next build` ni visuales: no cambia có
 - **Probado:** GitHub en verde, `next build`, `tsc`, `eslint`, 605 unitarias, `validate:content`, visuales (29, 7 saltadas) y Xiaomo, 80 de 82: las dos conocidas de la analítica de Vercel en el build local.
 - Los 11 pinyin no están en la base de producción: simulados, cuadran los 11, esperan GO de Ever.
 
+## 2026-12-29 — Cada respuesta pendiente espera a su dueño (rama `cola-por-cuenta`)
+
+**Por qué.** La cola del dispositivo no sabía de qué cuenta era cada respuesta. Medido con dos personas en un celular: lo de la primera
+sin enviar se rechazaba y a los cinco intentos se borraba. También se gastaban intentos con la sesión vencida, aunque fuera una sola
+persona. (La entrada de `clase-sin-senal` decía que se guardaría en la segunda cuenta: eso solo podría pasar si toda la práctica fue sin
+internet; no se midió.)
+
+**Qué cambió.** Cada envío lleva su cuenta. La anota la página del alumno (`src/lib/outbox-account.ts`), se borra al entrar otra
+persona y el servidor la compara con la sesión (`src/actions/outbox.ts`): si no coincide o no hay sesión, el envío se queda en el
+celular sin gastar intentos. Una clase solo espera lo de su alumno. Lo guardado antes de este cambio, sin dueño, se envía como hasta
+ahora. Sale de `clase-sin-senal` y la contiene. Ninguna pantalla cambia. Sin migración, variables ni dependencias.
+
+**Probado** contra `hanzi-dev` con `tests/scripts/dos-cuentas.mjs` (nuevo; antes fallaba: llegaba 1 de 3) y doce recorridos vecinos;
+`tsc`, `eslint`, `next build` y 606 unitarias. **Sin probar:** celular real y producción con sesión.
+**Límite:** lo pendiente de quien no vuelve a entrar se queda en ese celular (ids de palabras y resultados, sin nombre ni correo).
+
+## 2026-12-29 — Integración de `cola-por-cuenta` a `master`
+
+- Merge `80bb675`, en la revisión que ordenó Ever. Chocaron solo los dos documentos: se conservaron ambos lados y se quitó la fila repetida de `clase-sin-senal`. Sin migración, variables ni dependencias.
+- **Probado:** GitHub en verde, `next build`, `tsc`, `eslint`, 607 unitarias, `validate:content`, visuales (29, 7 saltadas) y Xiaomo, 80 de 82: las dos conocidas de la analítica de Vercel en el build local.
+- **Contra `hanzi-dev`:** `dos-cuentas` (3 de 3), `clase-sin-senal` (2 de 2), `ensayo-clase` en WebKit, `clase-en-inicio`, `clase-de-hoy`, `volver-con-atraso`, `ya-las-sabes`, `memoria-respuestas`, `mis-errores` y los recorridos con sesión de «Frases», «Completar» y «Escuchar».
+- **Sin probar:** celular real y producción con sesión.
+
 ## 2026-12-29 — «Teclear»: propuesta y prototipo (rama `teclear-cuaderno`)
 
 - **Prototipo, sin programar:** `design/practicar/teclear/prototipo.html` (Concentración). La frase con su hueco en casillas, el
@@ -4888,3 +4911,10 @@ y tres en WebKit (360, 390 y 1280), siete clases de respuesta, claro y oscuro, s
 `hanzi-dev`: 20 palabras de HSK 1 a 3, alumno temporal borrado. `memoria-respuestas.mjs` pasa, con su paso de «Teclear» al flujo nuevo.
 Sin probar: `next build`, Xiaomo, celular real con el teclado abierto y lector de pantalla.
 Capturas: `bitacora-capturas/2026-12-29/17-teclear-antes-*`, `18-teclear-despues-*`, `19-teclear-despues-oscuro-*`.
+
+## 2026-12-29 — Integración de `teclear-cuaderno` a `master`
+
+- Merge `f437eaa`, en la revisión que ordenó Ever. «Teclear» como hoja de cuaderno (D43). Chocó solo `BITACORA.md`, por añadir al final: se conservaron los dos lados. Sin migración, variables ni dependencias.
+- **Probado:** GitHub en verde, `next build`, `tsc`, `eslint`, 609 unitarias, `validate:content`, visuales (29, 7 saltadas) y Xiaomo, 80 de 82: las dos conocidas de la analítica de Vercel en el build local.
+- **Recorridos sobre el build:** `teclear-cuaderno.mjs`, 504 respuestas en Chromium y 144 en WebKit (360 y 390 px), sin avisos. Contra `hanzi-dev`: `teclear-con-sesion`, `memoria-respuestas`, `clase-de-hoy`, `frases-con-sesion`, `clase-sin-senal` y `ensayo-clase` en WebKit.
+- **Sin probar:** celular real (sobre todo con el teclado abierto) y lector de pantalla.
