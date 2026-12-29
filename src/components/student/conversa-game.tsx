@@ -73,7 +73,7 @@ export function ConversaGame({ scene, openerPinyin, signedIn, onExit, onDone }: 
   const [helpWarning, setHelpWarning] = useState("");
   const [helpBusy, setHelpBusy] = useState(false);
   const [helps, setHelps] = useState(0);
-  /** Cuántas frases había cuando recibió la última ayuda: los «no te entendí» de antes ya no cuentan para el freno. */
+  /** Desde qué frase cuentan los «no te entendí» para el freno: avanza al saltar el freno y al recibir una ayuda, así salta una vez por racha. */
   const [hintAt, setHintAt] = useState(0);
   /** La ayuda se abrió por el freno de los «no te entendí»: lo dice arriba. */
   const [braked, setBraked] = useState(false);
@@ -109,6 +109,7 @@ export function ConversaGame({ scene, openerPinyin, signedIn, onExit, onDone }: 
     if (missesInARow(herUnderstood) >= MISSES_BEFORE_HELP) {
       setWarning("");
       setBraked(true);
+      setHintAt(lines.length);
       setHelpOpen(true);
       return;
     }
@@ -225,7 +226,7 @@ export function ConversaGame({ scene, openerPinyin, signedIn, onExit, onDone }: 
         bar={
           <>
             <Button size="lg" onClick={onExit}>Otra escena</Button>
-            <Button size="lg" variant="outline" onClick={() => { setLines([{ who: "ella", zh: scene.abre.zh }]); setGoals([]); setHelps(0); setReview(null); setReviewFailed(false); setOpen(new Set()); setPhase("intro"); }}>Repetir la escena</Button>
+            <Button size="lg" variant="outline" onClick={() => { setLines([{ who: "ella", zh: scene.abre.zh }]); setGoals([]); setHelps(0); setHintAt(0); setBraked(false); setReview(null); setReviewFailed(false); setOpen(new Set()); setPhase("intro"); }}>Repetir la escena</Button>
           </>
         }
       >

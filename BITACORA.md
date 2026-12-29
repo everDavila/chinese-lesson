@@ -4242,3 +4242,17 @@ en vivo).
 - **Probado:** GitHub en verde, `next build`, `tsc`, `eslint`, 589 unitarias, `validate:content` y Xiaomo (80 de 82: las dos conocidas de la analítica de Vercel en el build local). El recorrido con IA real lo pasó su sesión; no se repitió porque gasta.
 - **Visto al leer el código, sin corregir:** tras dos «no te entendí», cada envío reabre «¿Cómo lo digo?» hasta recibir una ayuda. Si la ayuda falla, no se puede seguir la escena: solo queda «Terminar aquí».
 - **Sin probar:** el freno 2, celular real y producción con sesión.
+
+---
+
+## 2026-12-29 — «Conversa»: el freno 2 salta una vez por racha
+
+**Qué pasó.** La integradora vio, leyendo `send` y `askHelp`, que `hintAt` solo avanzaba al recibir una ayuda: tras dos
+«no te entendí», si el alumno cerraba la ayuda sin pedirla o la ayuda fallaba, cada envío la reabría y la escena
+quedaba trabada (solo quedaba «Terminar aquí»). Y «Repetir la escena» no reiniciaba `hintAt` ni `braked`.
+
+**Arreglo** (`src/components/student/conversa-game.tsx`). Al saltar el freno, `hintAt` pasa a la frase actual: los
+fallos de esa racha dejan de contar y el siguiente envío va a la IA. «Repetir la escena» pone `hintAt` en 0 y `braked`
+en falso.
+
+**Pruebas.** tsc, eslint y `test:unit` (589). Sin cambio visible.
