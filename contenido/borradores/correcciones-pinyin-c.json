@@ -1,0 +1,57 @@
+{
+  "nota": "Caracteres con más de una lectura, mal leídos en el pinyin de la frase (2026-12-29): 得, 过, 只, 中 y 好. No cambia el chino ni el audio.",
+  "categorias": [],
+  "significados": [],
+  "traducciones": [],
+  "frases": [],
+  "pinyin": [
+    {
+      "id": "L1",
+      "zh": "我的假期一下就过完了。",
+      "antes": "Wǒ de jiàqī yíxià jiù guo wánle.",
+      "despues": "Wǒ de jiàqī yíxià jiù guòwán le."
+    },
+    {
+      "id": "L2",
+      "zh": "白天变得越来越长。",
+      "antes": "Báitiān biàndé yuèláiyuè cháng.",
+      "despues": "Báitiān biànde yuèláiyuè cháng."
+    },
+    {
+      "id": "L3",
+      "zh": "你周末过得怎么样？",
+      "antes": "Nǐ zhōumò guòdé zěnmeyàng?",
+      "despues": "Nǐ zhōumò guò de zěnmeyàng?"
+    },
+    {
+      "id": "L4",
+      "zh": "你或者我会被选中。",
+      "antes": "Nǐ huòzhě wǒ huì bèi xuǎnzhōng.",
+      "despues": "Nǐ huòzhě wǒ huì bèi xuǎnzhòng."
+    },
+    {
+      "id": "L5",
+      "zh": "我们过街吧。",
+      "antes": "Wǒmen guo jiē ba.",
+      "despues": "Wǒmen guò jiē ba."
+    },
+    {
+      "id": "L6",
+      "zh": "我和你想得一样。",
+      "antes": "Wǒ hé nǐ xiǎng děi yíyàng.",
+      "despues": "Wǒ hé nǐ xiǎng de yíyàng."
+    },
+    {
+      "id": "L7",
+      "zh": "这只鸟不能飞。",
+      "antes": "Zhè zhǐ niǎo bù néng fēi.",
+      "despues": "Zhè zhī niǎo bù néng fēi."
+    },
+    {
+      "id": "L8",
+      "zh": "好奇怪的一个人！",
+      "antes": "Hàoqí guài de yí gè rén!",
+      "despues": "Hǎo qíguài de yí gè rén!"
+    }
+  ]
+}
