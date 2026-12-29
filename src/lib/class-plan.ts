@@ -182,8 +182,10 @@ export function pickGrammar(input: GrammarInput, n: number): GrammarPick | null 
 
 export type PlanInput = {
   minutes: ClassMinutes;
-  /** Lo vencido, lo más atrasado primero (entero, no solo lo que cabe). */
+  /** Lo que toca repasar, en el orden de reviewQueue (entero, no solo lo que cabe). */
   overdue: readonly string[];
+  /** Lo que aprendió en sus últimas clases: para decirlo en el motivo del repaso. */
+  justLearned?: ReadonlySet<string>;
   /** Lo que aún no ha visto, en orden de estudio, desde su nivel. */
   fresh: readonly FreshWord[];
   /** Lo visto esta semana, lo que mejor acompaña primero. */
@@ -204,6 +206,22 @@ export function mixToAsk<T>(current: readonly T[], skipped: readonly T[]): T[] {
   const [a, b] = [[...current], [...skipped]];
   while (a.length || b.length) out.push(...a.splice(0, 3), ...b.splice(0, 1));
   return out;
+}
+
+/** Medio día de margen: la clase no empieza siempre a la misma hora, y lo de ayer venció «24 horas después». */
+const HALF_DAY = 43_200_000;
+/** Lo aprendido en las clases de estos últimos días se repasa sin hacer la cola. */
+export const JUST_LEARNED_DAYS = 4;
+
+/**
+ * El orden del repaso: lo que aprendió en sus últimas clases, alternado con lo más atrasado. Solo por atraso, con mucha
+ * cola, lo de ayer esperaría días detrás de ella; alternados, ninguno de los dos tapa al otro.
+ */
+export function reviewQueue(words: readonly { id: string; dueAt: number }[], justLearned: ReadonlySet<string>, now: number): string[] {
+  const byDue = [...words].sort((a, b) => a.dueAt - b.dueAt);
+  const recent = byDue.filter((w) => justLearned.has(w.id) && w.dueAt - HALF_DAY <= now);
+  const old = byDue.filter((w) => !justLearned.has(w.id) && w.dueAt <= now);
+  return Array.from({ length: Math.max(recent.length, old.length) }, (_, i) => [recent[i]?.id, old[i]?.id]).flat().filter((id) => id !== undefined);
 }
 
 export type HeardAnswer = { senseId: string; hit: boolean; at: string };
@@ -234,8 +252,7 @@ export function earQueue(seen: readonly string[], heard: readonly HeardAnswer[],
     const list = [...mine.values()];
     const streak = list.length - 1 - list.findLastIndex((x) => !x.hit);
     const at = list[list.length - 1].at + EAR_GAPS[Math.min(Math.max(streak - 1, 0), EAR_GAPS.length - 1)] * 86_400_000;
-    // Con medio día de margen: la clase no empieza siempre a la misma hora.
-    if (at - 43_200_000 <= now) due.push({ id, at });
+    if (at - HALF_DAY <= now) due.push({ id, at });
   }
   due.sort((a, b) => a.at - b.at);
   return Array.from({ length: Math.max(never.length, due.length) }, (_, i) => [due[i]?.id, never[i]]).flat().filter((id) => id !== undefined);
@@ -313,7 +330,7 @@ export function buildPlan(input: PlanInput): ClassPlan {
   // El rato de las nuevas que hoy no van se usa en repasar: si no, la cola no baja y las nuevas no vuelven.
   const review = overdue.slice(0, sizeOf(minutes, "repaso") + reviewsFor(sizeOf(minutes, "nuevas") - (ask.length ? limit : picked.length)));
   const rest = overdue.length - review.length;
-  const blocks: ClassBlock[] = review.length ? [{ kind: "repaso", size: review.length, senses: [...review], why: rest > 0 ? `Lo más atrasado primero. Quedan ${rest} para otro día.` : "Lo que ya te toca volver a ver." }] : [];
+  const blocks: ClassBlock[] = review.length ? [{ kind: "repaso", size: review.length, senses: [...review], why: rest > 0 ? `${review.some((id) => input.justLearned?.has(id)) ? "Lo de tus últimas clases y lo más atrasado" : "Lo más atrasado primero"}. Quedan ${rest} para otro día.` : "Lo que ya te toca volver a ver." }] : [];
   if (ask.length) {
     blocks.push({ kind: "comprobar", size: ask.length, senses: [...ask], why: "Las que ya sepas no te las enseño. Las demás son tus palabras nuevas." });
     // Un adelanto con los tamaños de costumbre: settlePlan pone las palabras.
