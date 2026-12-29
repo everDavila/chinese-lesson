@@ -4192,3 +4192,17 @@ Capturas: `bitacora-capturas/2026-12-28/conversa-3-conversando-390.png` y `conve
 - Merge `38b45d3`, en la revisión que ordenó Ever. Sin choques, migración, variables ni dependencias. Se conserva la fila anterior de `TRABAJO-EN-CURSO.md`, que dice lo de su migración.
 - **Probado:** GitHub en verde, `next build`, `tsc`, `eslint`, 588 unitarias, `validate:content` y Xiaomo (80 de 82: las dos conocidas de la analítica de Vercel en el build local). El recorrido con IA real lo pasó su sesión; no se repitió porque gasta.
 - **Sin probar:** que el aviso ya no salga en el celular de Ever.
+
+---
+
+## 2026-12-28 — «Conversa»: «¿Cómo lo digo?» con nombres propios
+
+**Qué pasó.** Ever pidió «soy ever» y vio «No pude buscarlo ahora». DeepSeek sí respondía (tres llamadas de ~1,3 s en
+el registro del servidor), pero con el nombre en letras latinas (我是Ever), y `parseHint` solo acepta hanzi: la
+respuesta se descartaba y salía el mensaje genérico.
+
+**Arreglo.** `HINT_SYSTEM` (`src/lib/conversa.ts`) pide solo hanzi y que un nombre propio o una palabra extranjera vaya
+con su transcripción habitual (Ana → 安娜, Perú → 秘鲁), diciéndolo en «porque».
+
+**Pruebas.** tsc y `conversa.test.ts`. Dos llamadas reales con la instrucción nueva: «soy ever» → 我是埃韦尔。 y
+«soy de Perú» → 我是秘鲁人, las dos aceptadas por `parseHint`. Sin cambio visible.
