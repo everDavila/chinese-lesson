@@ -5364,3 +5364,19 @@ un cambio de texto y la frase anterior queda citada arriba.
 - Unida a `master`: en la ficha, la traducción lleva pintado lo que equivale a la palabra. Lo pidió Ever. Sin migración, variables ni dependencias.
 - **Pruebas:** `tsc`, `eslint`, 634 unitarias, `validate:content`, `validate:spanish`, `next build`, 29 visuales y 81 de Xiaomo, con sus dos fallos ya conocidos. `completar-cuaderno` a 360 y 390 px. Contra `hanzi-dev`: `traduccion-pintada`, `completar-con-sesion` y `clase-de-hoy` de 15 min.
 - **Sin probar:** celular real, producción con sesión y clase en vivo, que usa la misma ficha.
+
+## 2026-12-29 — «Explicar», bajo las frases de la ficha
+
+- **Pedido de Ever:** cuando los ejemplos no bastan, un botón que explique la palabra. La IA la escribe la primera vez que un alumno la pide y queda guardada
+  para todos: al siguiente no le cuesta nada a nadie. Nivel Acompañamiento.
+- **Dónde:** la ficha del rastreador, el reverso de «Repasar» y «Estudiar», solo HSK 1 a 3 y con cuenta. En la clase de la docente no sale.
+- **Si la palabra ya tiene matiz escrito** (117 de 1000), sale ese, sin IA, y deja de repetirse en «Detalles».
+- **Sin migración:** usa el guardado, el tope de 40 al día por alumno y el de USD 1 al día de «Preguntar». A DeepSeek va solo la ficha, nada del alumno.
+  Los reportes llegan como «preguntar», con la palabra y «Explicar». Texto de `/privacidad` al día en los tres idiomas.
+- **Código:** `explain-word.tsx`, `ai-answer.tsx` (la respuesta que ya tenía «Preguntar», ahora compartida), `explainWord` y `EXPLAIN_SYSTEM`.
+- **Diez palabras de prueba** (为 对 跟 被 向 才 起来 应该 地 关于): USD 0.024, unos USD 0.0024 cada una, de 4 a 11 s. Leídas una por una, sin errores claros a mi
+  juicio; no las ha visto nadie que sepa bien chino. A 为 se le acabó el margen razonando y salió la respuesta rápida, que avisa «no está segura» y no se guarda.
+- **Probado:** `tsc`, `eslint`, 635 unitarias (una nueva), `next build`, Xiaomo (81 y los dos fallos conocidos) y `explicar-ficha.mjs` (nuevo) contra `hanzi-dev` con DeepSeek
+  real: el segundo alumno recibe la misma en 0,9 s sin gastar. A 390 y 1280 px, claro y oscuro. **Sin probar:** producción, celular real y lector de pantalla.
+- En producción «Preguntar» y la IA de Gramática no tienen ni una llamada registrada. Las claves están puestas; falta verlas responder allí.
+- Capturas: `bitacora-capturas/2026-12-29/explicar-{1-boton,2-respuesta,3-matiz,4-repasar}-{390,1280}{,-oscuro}.png` (16). El antes es `pintada-wei-*-despues.png`.
