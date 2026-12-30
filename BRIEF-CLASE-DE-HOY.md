@@ -72,6 +72,19 @@ Los bloques 3, 4 y 7 usan la tanda de hoy y completan con lo visto esta semana. 
 **La cuenta para HSK 3:** a una tanda por clase, HSK 2 y 3 son 700 palabras, 70 clases. Con 6 por semana son casi 12
 semanas: llega justo a fines de marzo de 2027, sin margen para clases con media tanda. Desde cero serían 100 clases.
 
+**Corrección (2026-12-29):** esa cuenta supone una tanda entera en cada clase, y no pasa: al crecer el repaso, casi todas llevan media.
+Simulado con las reglas reales desde 96 palabras vistas y sus repasos vencidos, a 92 días, con 85 % de acierto y clase diaria:
+
+| Clase diaria | Palabras vistas, de 1000 | Con 7 días o más de intervalo |
+|---|---|---|
+| 15 min | 230 a 280 | 130 a 190 |
+| 30 min | 280 a 380 | 200 a 330 |
+| 60 min | 380 a 460 | 300 a 390 |
+| Dos de 30 min | 510 a 710 | 380 a 630 |
+
+El rango va de 34 a 20 segundos por tarjeta. No cuenta las que ya sepa y pase en «¿Ya las sabes?», que suben el total. Es un modelo, no una
+predicción.
+
 ### Reglas para decidir
 
 1. **Lo vencido va primero**, lo más atrasado antes (`pickForPractice`). Con tope de tiempo (2026-12-29): un tercio de la clase; lo que

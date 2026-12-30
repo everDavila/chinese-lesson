@@ -5509,3 +5509,16 @@ Capturas: `bitacora-capturas/2026-12-29/tope-antes/1-portada-repasar.png` y `top
 - Subida por la orden de Ever de integrar lo marcado: `tope-repasar` (3fa574a4), sin migración. «Repasar» dura como mucho un tercio de la clase y lo que falta queda para otra. Se unió sin choque de código con el «Repasar» nuevo (D49).
 - Pruebas sobre la unión: tsc, eslint, 638 unitarias, next build, visuales, Xiaomo (los 2 fallos conocidos) y, contra `hanzi-dev`, tope-repasar, repasar-frente, clase-de-hoy, ensayo-clase en WebKit, clase-sin-senal, lo-de-ayer, volver-con-atraso y ya-las-sabes.
 - Sin probar: celular real y producción con sesión.
+
+## 2026-12-29 — ¿Alcanza la clase para HSK 3 a fines de marzo? (`ritmo-hsk3`)
+
+El brief decía que una tanda por clase «llega justo». Simulado con las reglas reales (variante de `scripts/simular-clases.mjs`, sin leer
+ninguna cuenta: 96 palabras vistas, repasos vencidos, 92 días, 85 % de acierto), no llega: 30 minutos diarios dan entre 280 y 380 palabras vistas
+de 1000, y dos clases de 30, entre 510 y 710. Sin contar las que ya sepa y pase en «¿Ya las sabes?».
+
+- **Las reglas no son el freno.** Con 30 minutos diarios: contar «Completar» como repaso suma 2 a 8 palabras; permitir más nuevas con atraso, 25 a 33, con más cola; dejar
+  media clase al repaso, 0 a 32. Doblar el tiempo suma 226 a 331. No se cambió ninguna regla.
+- **Corregido** en `BRIEF-CLASE-DE-HOY.md`, con la tabla. Solo documentos: sin pruebas de la app ni capturas.
+- **Es un modelo:** acierto fijo y al azar, y un atraso inicial de 96 (son 91). Falta saber cuántas palabras conoce ya Ever.
+
+**LISTA PARA INTEGRAR** (2026-12-29). Solo documentos, sin migración ni variables.
