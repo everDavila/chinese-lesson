@@ -22,7 +22,7 @@ import { Button, buttonVariants } from "@/components/ui/button";
 import { Link, useRouter } from "@/i18n/navigation";
 import { limaDay } from "@/lib/answer-memory";
 import type { ClassClosing, ClassSettings, ClosingWord, LoadedBlock, StoredClass } from "@/lib/class-data";
-import { BLOCK_TITLE, blockMinutes, isUnsettled, planMinutes, reviewLimitMs, type ClassBlock, type ClassMinutes, type ClassPlan, type StartLevel } from "@/lib/class-plan";
+import { BLOCK_TITLE, blockMinutes, isUnsettled, planMinutes, reviewedMs, reviewLimitMs, type ClassBlock, type ClassMinutes, type ClassPlan, type StartLevel } from "@/lib/class-plan";
 import { noteHomeChange } from "@/lib/home-freshness";
 import { AGAIN_NOTE, CLASS_NOTE, leaveNote, noteOutdated, reloadIfOutdated, takeNote } from "@/lib/new-version";
 import { drainOutbox } from "@/lib/outbox";
@@ -69,8 +69,8 @@ export function ClassToday({ lab = false, settings, open, plans, closing: earlie
   const unsaved = useRef<Unsaved[]>([]);
   const saving = useRef<Promise<boolean>>(Promise.resolve(true));
   const counted = useRef(0);
-  // Lo que ya duró «Repasar», que es siempre el primer bloque, y desde cuándo corre este rato.
-  const reviewed = useRef(open?.block === 0 ? open.activeMs : 0);
+  // Lo que ya duró «Repasar» y desde cuándo corre este rato.
+  const reviewed = useRef(open ? reviewedMs(open.plan, open.block, open.activeMs) : 0);
   const reviewFrom = useRef(0);
   // El repaso se cortó por tiempo: la portada siguiente dice qué pasa con lo que faltó.
   const [reviewCut, setReviewCut] = useState(false);
@@ -170,10 +170,10 @@ export function ClassToday({ lab = false, settings, open, plans, closing: earlie
     setFailed(false);
     setView("intro");
     // «Lo que falló» sale de las respuestas de hoy: primero tienen que haber llegado todas.
-    // «Repasar» también las espera, sin exigirlas, para no preguntar otra vez lo que aún iba en camino.
+    // «Repasar» y las frases también las esperan, sin exigirlas, para no preguntar otra vez lo que aún iba en camino.
     if (renew(cls, i)) return;
     const { kind } = cls.plan.blocks[i];
-    const complete = (kind !== "fallos" && kind !== "repaso") || (await drainOutbox()) || kind === "repaso";
+    const complete = !["fallos", "repaso", "frases"].includes(kind) || (await drainOutbox()) || kind !== "fallos";
     const got = complete ? await fetchBlock(cls.id, i) : null;
     if (wanted.current !== i || (!got && renew(cls, i))) return;
     setMaterial(got);
@@ -205,7 +205,7 @@ export function ClassToday({ lab = false, settings, open, plans, closing: earlie
         ready.current.clear();
         unsaved.current = [];
         counted.current = activeMs();
-        reviewed.current = cls.block === 0 ? cls.activeMs : 0;
+        reviewed.current = reviewedMs(cls.plan, cls.block, cls.activeMs);
         setReviewCut(false);
         setClosing(null);
       }
@@ -318,7 +318,7 @@ export function ClassToday({ lab = false, settings, open, plans, closing: earlie
           ready.current.clear();
           unsaved.current = [];
           counted.current = activeMs();
-          reviewed.current = cls.block === 0 ? cls.activeMs : 0;
+          reviewed.current = reviewedMs(cls.plan, cls.block, cls.activeMs);
           setReviewCut(false);
           setStored(cls);
           void prepare(cls, cls.block);
@@ -464,7 +464,7 @@ function Resume({ stored, block, onResume }: { stored: StoredClass; block: numbe
 }
 
 const unit = (b: ClassBlock, n: number) => {
-  if (b.kind === "frase") return n === 1 ? "frase" : "frases";
+  if (b.kind === "frase" || b.kind === "frases") return n === 1 ? "frase" : "frases";
   if (b.kind === "gramatica") return n === 1 ? "ejercicio" : "ejercicios";
   return n === 1 ? "palabra" : "palabras";
 };

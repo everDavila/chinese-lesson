@@ -254,7 +254,7 @@ function Blocks({ plan, done = 0, children }: { plan: HomePlan; done?: number; c
                 {i < done ? <Check className="size-3.5" aria-label={t("classBlockDone")} /> : i + 1}
               </span>
               <span className={cn("min-w-0 flex-1", i < done && "text-muted-foreground", done > 0 && i === done && "font-semibold")}>{t(`classBlock.${b.kind}`)}</span>
-              <span className="shrink-0 text-sm text-muted-foreground tabular-nums">{t(b.kind === "frase" ? "classSentences" : b.kind === "gramatica" ? "classExercises" : b.kind === "fallos" ? "classUpToWords" : "classWords", { n: b.size })} · {t("minutes", { n: blockMinutes(b) })}</span>
+              <span className="shrink-0 text-sm text-muted-foreground tabular-nums">{t(b.kind === "frase" || b.kind === "frases" ? "classSentences" : b.kind === "gramatica" ? "classExercises" : b.kind === "fallos" ? "classUpToWords" : "classWords", { n: b.size })} · {t("minutes", { n: blockMinutes(b) })}</span>
             </li>
           ))}
         </ol>

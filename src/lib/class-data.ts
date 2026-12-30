@@ -290,6 +290,11 @@ async function sensesOf(stored: StoredClass, block: ClassBlock): Promise<{ sense
     });
     return { senses: left, reason: block.kind === "nuevas" ? "Ya conociste las palabras de hoy." : "Ya repasaste lo de hoy." };
   }
+  if (block.kind === "frases") {
+    // Es lo primero de la clase: al salir y volver, sigue en la que iba.
+    const heard = new Set((await answersOf(stored.id)).filter((a) => a.exercise === "frases").map((a) => a.senseId));
+    return { senses: (block.senses ?? []).filter((id) => !heard.has(id)), reason: "Ya oíste las frases de hoy." };
+  }
   if (block.kind === "fallos") {
     const [answers, struggles] = await Promise.all([answersOf(stored.id), getStruggles()]);
     const hard = (struggles?.struggles ?? []).flatMap((s) => (s.type === "grammar" ? [] : s.words.map((w) => w.senseId)));

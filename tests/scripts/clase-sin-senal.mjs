@@ -32,6 +32,8 @@ const browser = await chromium.launch();
 let page;
 try {
   must(await db.from("student_word_state").insert(ids.map((sense_id, i) => ({ student_id: student, sense_id, skill: "recognize", stage: "seen", interval_days: 0, due_at: ago(2 + i / 10), updated_at: ago(3) }))).select("sense_id"));
+  // Las oyó todas hoy: la clase va directo a las tarjetas (con frases primero, en abre-con-frases.mjs).
+  must(await db.from("student_answers").insert(ids.map((sense_id) => ({ student_id: student, sense_id, exercise: "escuchar", hit: true, at: ago(0) }))).select("id"));
   const context = await browser.newContext({ ...devices["iPhone 13"], defaultBrowserType: undefined, locale: "es-PE", reducedMotion: "reduce" });
   page = await context.newPage();
   page.setDefaultTimeout(30_000);

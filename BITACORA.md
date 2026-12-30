@@ -5774,3 +5774,17 @@ Capturas: `2026-12-30/sin-ia-{antes,despues}-{ficha,tarjeta}-{con,sin}-matiz-390
 - Subidas con GO de Ever, tras enviarle las capturas, sin migración: `entrada-practicar` (03b28c82), la entrada de Practicar como hoja de caligrafía (D52), y `tarjetas-sin-ia` (80b8ca98), fuera «Explicar» y «¿Tienes una duda…?» de la ficha y las tarjetas; el matiz escrito vuelve a «Matiz».
 - Pruebas sobre la unión: tsc, eslint, 645 unitarias, next build, validadores, visuales, Xiaomo (los 2 fallos conocidos) y, contra `hanzi-dev`, entrada-practicar, ficha-sin-ia, repasar-frente, traduccion-pintada y clase-de-hoy. La entrada, también en WebKit y con mis-errores.
 - Sin probar: la ficha a 360 y 1280 px, celular real y producción con sesión.
+
+## 2026-12-30 — La clase abre con frases, no con tarjetas (`clase-arranca-con-frases`)
+
+- **Por qué:** dos clases de Ever seguidas se quedaron en «Repasar», el primer bloque: 9 de 16 el 29 y 2 de 16 el 30. El 30 dejó las tarjetas (una le tomó casi dos minutos), entró por su cuenta a «Frases» y respondió cuatro. Vercel no muestra errores en esas horas.
+- **Qué cambia:** el primer bloque son 5 frases de oído (10 en la de 60) con palabras ya vistas. Ocupan el sitio de «Escuchar» en la de 15, de la mitad en la de 30 y de «Escuchar frases» en la de 60. No llevan palabras del repaso de hoy: al corregir se vería su significado. Con menos de cuatro posibles, la clase va como antes.
+- **Al salir a mitad y volver**, quedan las frases que faltaban. Su tiempo no se le descuenta al tope de «Repasar»; al retomar se resta lo previsto, no lo medido.
+- Los bloques de frases dicen «5 frases», ya no «5 palabras». Una clase ya empezada conserva su orden.
+- `clase-en-inicio.mjs` confundía el enlace «Laboratorio» del menú con la franja de piloto (desde `enlace-lab`): corregido en la prueba.
+
+**Probado:** `tsc`, `eslint`, 648 unitarias, `next build` y, contra `hanzi-dev`, `abre-con-frases.mjs` (nuevo, 390 claro y 1280 oscuro) y otros catorce recorridos que pasan por la clase, con los dos de versión nueva.
+
+**Sin probar:** celular real, audio oído por una persona y si de verdad ayuda a terminar la clase: eso lo dirá la próxima de Ever.
+
+Capturas: `bitacora-capturas/2026-12-30/abre-con-frases-{portada,frase,repasar}-390.png` y `abre-con-frases-portada-1280-oscuro.png`. Sin captura del antes: la portada de «Repasar» no cambió, solo pasó al segundo lugar.

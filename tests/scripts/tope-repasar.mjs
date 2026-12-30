@@ -28,6 +28,8 @@ let page;
 try {
   must(await db.from("student_settings").insert({ student_id: student, start_level: 1, class_minutes: 15 }).select("student_id"));
   must(await db.from("student_word_state").insert(due.map((sense_id, i) => ({ student_id: student, sense_id, skill: "recognize", stage: "seen", interval_days: 0, due_at: ago(2 + i / 10), updated_at: ago(3 + i / 10) }))).select("sense_id"));
+  // Ya las oyó todas hoy: la clase no abre con frases y este recorrido va directo a las tarjetas (lo otro, en abre-con-frases.mjs).
+  must(await db.from("student_answers").insert(due.map((sense_id) => ({ student_id: student, sense_id, exercise: "escuchar", hit: true, at: ago(0) }))).select("id"));
   // Nueve que no supo en otra clase: hoy se enseñan sin preguntar y el plan sale completo.
   must(await db.from("student_answers").insert(missed.map((sense_id) => ({ student_id: student, sense_id, exercise: "comprobar", hit: false, error_kind: "gave_up", at: ago(3) }))).select("id"));
   page = await (await browser.newContext({ viewport: { width: Number(process.argv[4] ?? 390), height: 844 }, colorScheme: process.argv[5] ?? "light", deviceScaleFactor: 2, reducedMotion: "reduce" })).newPage();

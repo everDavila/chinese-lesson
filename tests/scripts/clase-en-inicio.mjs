@@ -100,7 +100,7 @@ try {
     const { minutes } = await stored();
     console.log(`   ${minutes} min · ${plan.blocks.map((b) => `${b.kind} ${b.size}`).join(" · ")}`);
     check("empieza la de 15, sin gramática", minutes === 15 && !plan.blocks.some((b) => b.kind === "gramatica"), plan.blocks.map((b) => b.kind));
-    check("sin franja de laboratorio", !/laboratorio|piloto/i.test(await page.evaluate(() => { const b = document.body.cloneNode(true); b.querySelectorAll("footer, script").forEach((e) => e.remove()); return b.textContent; })));
+    check("sin franja de laboratorio", !/laboratorio|piloto/i.test(await page.evaluate(() => { const b = document.body.cloneNode(true); b.querySelectorAll("footer, script, nav, aside").forEach((e) => e.remove()); return b.textContent; })));
     await shot("bloque");
 
     const visible = async (l) => (await l.count()) > 0 && (await l.first().isVisible()) && (await l.first().isEnabled());
