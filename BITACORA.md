@@ -5574,3 +5574,10 @@ Capturas: `bitacora-capturas/2026-12-29/32-responde-*.png`.
 - Subida con GO de Ever, tras ver las capturas: `responde-cuaderno` (eeac0854), sin migración. «Responde» pasa de burbujas a diálogo escrito (D50). Se ve en `/lab/responde`; en Practicar sigue oculto hasta que haya conversaciones revisadas.
 - Pruebas sobre la unión: tsc, eslint, 640 unitarias, next build, validadores de contenido y español, visuales, Xiaomo (los 2 fallos conocidos), responde-cuaderno (360 y 390, y WebKit a 390), capturas-responde y, contra `hanzi-dev`, responde-con-sesion.
 - Sin probar: celular real y producción con sesión.
+
+## 2026-12-29 — «Preguntar» ya no saca la respuesta rápida (`preguntar-sin-rapida`)
+
+- **Por qué:** cuando la IA se quedaba sin tiempo razonando, «Preguntar» mostraba una segunda respuesta sin razonar. En «Explicar» esa misma reserva dijo que 跟 no significa «y», y ahí se quitó.
+- **Ahora** los dos usan una sola llamada razonada: 3300 tokens de salida y 24 s (antes 2500 y 18 s, más 500 y 6 s de la rápida). La espera máxima sigue en 24 s y el tope de gasto no cambia. Si no llega, sale el aviso de siempre.
+- Se va el bucle de intentos de `src/actions/word-question.ts`. Sin migración. Las respuestas guardadas siguen valiendo.
+- **Probado:** `tsc`, `eslint`, unitarias (una nueva: el peor caso cabe en la reserva) y `next build`. **Sin probar:** con DeepSeek, porque gasta: el sondeo de 32 preguntas (`scripts/sondeo-preguntar.mjs`) espera el GO de Ever. La pantalla no cambia: sin capturas.
