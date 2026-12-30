@@ -2031,6 +2031,8 @@
     "rateFront": "你还记得多少？",
     "rateCheck": "是这个吗？不是的话，改一下你的选择。",
     "fullCard": "查看完整词卡",
+    "backToFront": "回到正面",
+    "keys": "空格：翻面 · 1–4：评分并继续",
     "answer": "答案",
     "listenSentence": "听例句",
     "sayFirst": "先小声说出来，再选择。",

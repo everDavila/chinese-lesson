@@ -1943,6 +1943,8 @@
     "rateFront": "How well do you remember it?",
     "rateCheck": "Was that it? If not, change your answer.",
     "fullCard": "See the full card",
+    "backToFront": "Back to the front",
+    "keys": "Space: flip the card · 1 to 4: rate and continue",
     "answer": "Answer",
     "listenSentence": "Listen to the sentence",
     "sayFirst": "Say it quietly before you decide.",

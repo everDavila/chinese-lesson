@@ -1,0 +1,31 @@
+/* La tarjeta de «Repasar»: dos caras del mismo tamaño, así girarla no mueve nada. La página no se desplaza;
+   si la ficha es más larga, se desplaza dentro de la tarjeta. */
+.tar { flex: 1; width: 100%; padding: 4px 12px calc(var(--bar) + 12px); }
+.tar-card { height: max(330px, calc(100svh - var(--bar) - 76px)); display: flex; flex-direction: column; border: 1px solid var(--input); border-radius: 20px; background: var(--card); color: var(--card-foreground); overflow: hidden; perspective: 1400px; }
+.tar-face { flex: 1; min-height: 0; display: flex; flex-direction: column; container-type: size; }
+.tar-front { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; padding: 12px 16px; --side: min(calc((100cqw - 40px) / var(--n)), calc(100cqh - 170px), 210px); }
+.tar-back { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; }
+.tar-back:focus-visible { outline: 3px solid var(--ring); outline-offset: -3px; }
+.tar-back .fic { border: 0; }
+.tar-back .fic > :last-child { border-bottom: 1px solid var(--fic-rule); }
+.tar-flip { flex: none; display: flex; gap: 8px; padding: 12px; }
+.tar-card:has([data-side="back"]) .tar-flip { border-top: 1px solid color-mix(in oklab, var(--input) 45%, var(--card)); }
+
+.tar-bar { position: fixed; inset: auto 0 0; z-index: 40; display: grid; gap: 8px; padding: 10px 12px max(12px, env(safe-area-inset-bottom)); border-top: 1px solid var(--border); background: var(--background); }
+.tar-rates { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+.tar-rates button { min-height: 64px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; padding: 4px 2px; border: 1px solid color-mix(in srgb, var(--r) 55%, var(--input)); border-radius: 12px; background: var(--card); font-size: 14px; line-height: 1.15; font-weight: 600; transition: background .15s; }
+@media (hover: hover) { .tar-rates button:hover { background: color-mix(in srgb, var(--r) 16%, var(--card)); } }
+.tar-rates button:active { background: color-mix(in srgb, var(--r) 28%, var(--card)); }
+.tar-rates button:focus-visible { outline: 3px solid var(--ring); outline-offset: 2px; }
+
+@media (min-width: 640px) { .tar-card, .tar-bar > * { width: min(640px, 100%); margin-inline: auto; } }
+@media (min-width: 1024px) {
+  .tar { display: flex; flex-direction: column; justify-content: center; gap: 14px; padding: 4px 24px 20px; }
+  .tar-card { flex: none; height: clamp(330px, calc(100svh - 290px), 560px); }
+  .tar-front { --side: min(calc((100cqw - 40px) / var(--n)), calc(100cqh - 170px), 240px); }
+  .tar-bar { position: static; padding: 0; border: 0; background: none; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .tar-face { animation: tar-turn .28s ease-out; }
+  @keyframes tar-turn { from { transform: rotateY(-90deg); } }
+}

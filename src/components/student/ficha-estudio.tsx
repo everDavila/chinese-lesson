@@ -10,6 +10,7 @@ import { AskWord } from "./ask-word";
 import { ExplainWord } from "./explain-word";
 import { ExampleSentence } from "./practice/example-sentence";
 import { NotebookCells, NotebookSay } from "./practice/notebook";
+import { SentenceBookmarkButton } from "./sentence-bookmark-button";
 import { ToneText } from "./tone-text";
 
 // Ficha de estudio del alumno: conocer una palabra nueva, con todo a la vista y
@@ -27,7 +28,7 @@ function Fold({ title, onToggle, children }: { title: React.ReactNode; onToggle?
 }
 
 // Una sola hoja, orden fijo: lo esencial a la vista, el resto plegado (D48).
-export function FichaEstudio({ item }: { item: Lesson["items"][number] }) {
+export function FichaEstudio({ item, favorites }: { item: Lesson["items"][number]; /** Frases guardadas del alumno: con ellas, cada frase lleva su corazón. */ favorites?: string[] }) {
   const [more, setMore] = useState(false);
   const labels = studentLabels("es");
   const { word, senseIndex } = item;
@@ -38,8 +39,12 @@ export function FichaEstudio({ item }: { item: Lesson["items"][number] }) {
   const [first, ...rest] = sentences;
   const cat = sense.category ? categoryLabel(sense.category, labels) : null;
 
+  const heart = (key: string | undefined) => {
+    const id = favorites && key?.startsWith("s:") ? key.slice(2) : null;
+    return id && <SentenceBookmarkButton sentenceId={id} initial={favorites?.includes(id) ?? false} className="border-transparent bg-transparent" />;
+  };
   const sentence = (sn: (typeof sentences)[number], label: string) => (
-    <ExampleSentence notebook label={label} word={{ hanzi: word.hanzi, pinyin: sense.pinyin, meaning: sense.meaning.es }} sentence={{ zh: sn.zh, pinyin: sn.pinyin, es: sn.es || sn.en || "", mark: sn.mark }} />
+    <ExampleSentence notebook label={label} action={heart(sn.key)} word={{ hanzi: word.hanzi, pinyin: sense.pinyin, meaning: sense.meaning.es }} sentence={{ zh: sn.zh, pinyin: sn.pinyin, es: sn.es || sn.en || "", mark: sn.mark }} />
   );
 
   return (
