@@ -3,7 +3,7 @@ import { test } from "node:test";
 import level1 from "../../contenido/hsk3-level1.json" with { type: "json" };
 import batches1 from "../../contenido/tandas-hsk1.json" with { type: "json" };
 import { grammarPoint, toAnswerRow } from "../../src/lib/answer-memory.ts";
-import { accuracyOnNew, buildPlan, CLASS_MINUTES, earQueue, isUnsettled, mixToAsk, newWordsToday, parsePlan, pickGrammar, pickNewWords, planMinutes, reviewQueue, settlePlan, sizeOf, unknownPieces, wordsToRetry, type ClassAnswer, type FreshWord, type PlanInput } from "../../src/lib/class-plan.ts";
+import { accuracyOnNew, buildPlan, CLASS_MINUTES, earQueue, isUnsettled, mixToAsk, newWordsToday, parsePlan, pickGrammar, pickNewWords, planMinutes, reviewLimitMs, reviewQueue, settlePlan, sizeOf, unknownPieces, wordsToRetry, type ClassAnswer, type FreshWord, type PlanInput } from "../../src/lib/class-plan.ts";
 import type { Task } from "../../src/lib/free-correction.ts";
 import { questionsOf } from "../../src/lib/grammar-levels.ts";
 import { batchOf } from "../../src/lib/study-order.ts";
@@ -275,4 +275,13 @@ test("lo aprendido ayer se repasa hoy, aunque haya cola y falten unos minutos pa
   assert.match(buildPlan(input({ overdue: ids(101, "o"), justLearned: learned })).blocks[0].why, /^Empezamos por las palabras que llevas más tiempo sin repasar\. Otras \d+ quedan para las próximas clases\.$/);
   const one = Array.from({ length: 101 }, (_, n) => buildPlan(input({ overdue: ids(n + 1, "o") })).blocks[0]).find((b, n) => b.size === n)!;
   assert.match(one.why, /^Empezamos por .+ Otra queda para la próxima clase\.$/);
+});
+
+test("Repasar dura como mucho un tercio de la clase, y nunca menos de lo que anuncia", () => {
+  const block = (size: number) => ({ kind: "repaso" as const, size, why: "" });
+  assert.equal(reviewLimitMs({ minutes: 15, blocks: [block(3)] }), 300_000);
+  assert.equal(reviewLimitMs({ minutes: 15, blocks: [block(16)] }), 320_000);
+  assert.equal(reviewLimitMs({ minutes: 30, blocks: [block(20)] }), 600_000);
+  assert.equal(reviewLimitMs({ minutes: 60, blocks: [block(30)] }), 1_200_000);
+  assert.equal(reviewLimitMs({ minutes: 15, blocks: [] }), 0);
 });

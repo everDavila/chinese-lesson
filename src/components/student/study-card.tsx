@@ -1,6 +1,7 @@
 "use client";
 
 import { Suspense, useEffect, useRef, useState, useSyncExternalStore } from "react";
+import { useClassFlow } from "./practice/class-flow";
 import { NextExercises } from "./practice/next-exercises";
 import { ResultsLayout } from "./practice/practice-results";
 import { ArrowRight, Eye, EyeOff, RotateCcw, Volume2, X } from "lucide-react";
@@ -33,6 +34,7 @@ export function StudyCard({ lesson, signedIn = false, bookmarked = [], favoriteS
   const t = useTranslations("StudyCard");
   const ratingLabel = useRatingLabel();
   const prefs = useSyncExternalStore(prefsStore.subscribe, prefsStore.snapshot, prefsStore.serverSnapshot);
+  const flow = useClassFlow();
   const [index, setIndex] = useState(0);
   const [side, setSide] = useState<"front" | "back">("front");
   const [runId, setRunId] = useState(0);
@@ -80,7 +82,7 @@ export function StudyCard({ lesson, signedIn = false, bookmarked = [], favoriteS
     usedHelp.current = true;
     setRunId((r) => r + 1);
   };
-  const next = () => (index < count - 1 ? begin(index + 1) : setFinished(true));
+  const next = () => (index < count - 1 && !flow?.timeUp() ? begin(index + 1) : setFinished(true));
 
   const rate = (rating: Rating) => {
     touch();

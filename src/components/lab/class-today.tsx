@@ -22,7 +22,7 @@ import { Button, buttonVariants } from "@/components/ui/button";
 import { Link, useRouter } from "@/i18n/navigation";
 import { limaDay } from "@/lib/answer-memory";
 import type { ClassClosing, ClassSettings, ClosingWord, LoadedBlock, StoredClass } from "@/lib/class-data";
-import { BLOCK_TITLE, blockMinutes, isUnsettled, planMinutes, type ClassBlock, type ClassMinutes, type ClassPlan, type StartLevel } from "@/lib/class-plan";
+import { BLOCK_TITLE, blockMinutes, isUnsettled, planMinutes, reviewLimitMs, type ClassBlock, type ClassMinutes, type ClassPlan, type StartLevel } from "@/lib/class-plan";
 import { noteHomeChange } from "@/lib/home-freshness";
 import { AGAIN_NOTE, CLASS_NOTE, leaveNote, noteOutdated, reloadIfOutdated, takeNote } from "@/lib/new-version";
 import { drainOutbox } from "@/lib/outbox";
@@ -69,6 +69,11 @@ export function ClassToday({ lab = false, settings, open, plans, closing: earlie
   const unsaved = useRef<Unsaved[]>([]);
   const saving = useRef<Promise<boolean>>(Promise.resolve(true));
   const counted = useRef(0);
+  // Lo que ya duró «Repasar», que es siempre el primer bloque, y desde cuándo corre este rato.
+  const reviewed = useRef(open?.block === 0 ? open.activeMs : 0);
+  const reviewFrom = useRef(0);
+  // El repaso se cortó por tiempo: la portada siguiente dice qué pasa con lo que faltó.
+  const [reviewCut, setReviewCut] = useState(false);
   // La última pantalla pedida: una respuesta que llega tarde no pisa a la de ahora.
   const wanted = useRef(-1);
 
@@ -118,6 +123,28 @@ export function ClassToday({ lab = false, settings, open, plans, closing: earlie
     return asked;
   };
 
+  const reviewOver = (cls: StoredClass, i: number) => cls.plan.blocks[i]?.kind === "repaso" && i + 1 < cls.plan.blocks.length && reviewed.current >= reviewLimitMs(cls.plan);
+
+  const timeUp = () => {
+    if (!stored || stored.plan.blocks[block].kind !== "repaso") return false;
+    touch();
+    const now = activeMs();
+    reviewed.current += now - reviewFrom.current;
+    reviewFrom.current = now;
+    const over = reviewOver(stored, block);
+    if (over) setReviewCut(true);
+    return over;
+  };
+
+  /** Retoma en el bloque `i`. Si el tiempo de repaso ya se gastó, va directo a lo siguiente. */
+  const resume = (cls: StoredClass, i: number) => {
+    if (!reviewOver(cls, i)) return void prepare(cls, i);
+    setReviewCut(true);
+    unsaved.current.push({ from: i, ms: 0, done: true });
+    void noteHomeChange(save(cls.id));
+    void prepare(cls, i + 1);
+  };
+
   /** Entre bloques no hay nada a medias: si salió una versión nueva, se recarga y se sigue en el bloque `i`. */
   const renew = (cls: StoredClass, i: number) => reloadIfOutdated(() => leaveNote(CLASS_NOTE, { id: cls.id, block: i, unsaved: unsaved.current } satisfies ClassNote));
 
@@ -163,6 +190,8 @@ export function ClassToday({ lab = false, settings, open, plans, closing: earlie
         ready.current.clear();
         unsaved.current = [];
         counted.current = activeMs();
+        reviewed.current = cls.block === 0 ? cls.activeMs : 0;
+        setReviewCut(false);
         setClosing(null);
       }
       setStored(cls);
@@ -174,7 +203,7 @@ export function ClassToday({ lab = false, settings, open, plans, closing: earlie
         void save(cls.id);
       }
       const at = Math.max(same ? block : 0, open.block, mine?.block ?? 0);
-      void (at >= cls.plan.blocks.length ? close(cls) : prepare(cls, at));
+      void (at >= cls.plan.blocks.length ? close(cls) : resume(cls, at));
     };
   });
   useEffect(() => {
@@ -183,6 +212,9 @@ export function ClassToday({ lab = false, settings, open, plans, closing: earlie
 
   const begin = () => {
     if (!stored) return;
+    touch();
+    reviewFrom.current = activeMs();
+    setReviewCut(false);
     setView("block");
     // El siguiente se pide mientras se hace este, salvo los que dependen de las respuestas.
     const next = stored.plan.blocks[block + 1];
@@ -222,6 +254,7 @@ export function ClassToday({ lab = false, settings, open, plans, closing: earlie
     wanted.current = -1;
     if (stored && view === "block") {
       note(false);
+      if (stored.plan.blocks[block].kind === "repaso") reviewed.current += activeMs() - reviewFrom.current;
       void noteHomeChange(save(stored.id));
     }
     // Al volver, el bloque se pide de nuevo: lo ya repasado no se repite.
@@ -254,7 +287,7 @@ export function ClassToday({ lab = false, settings, open, plans, closing: earlie
   if (view === "home" || !stored) {
     if (stored) return <Resume stored={stored} block={block} onResume={() => {
       // La página pudo quedarse abierta desde ayer: esa clase no se arrastra.
-      if (stored.day === limaDay(new Date().toISOString())) return void prepare(stored, block);
+      if (stored.day === limaDay(new Date().toISOString())) return resume(stored, block);
       setStored(null);
       setBlock(0);
       refresh();
@@ -270,6 +303,8 @@ export function ClassToday({ lab = false, settings, open, plans, closing: earlie
           ready.current.clear();
           unsaved.current = [];
           counted.current = activeMs();
+          reviewed.current = cls.block === 0 ? cls.activeMs : 0;
+          setReviewCut(false);
           setStored(cls);
           void prepare(cls, cls.block);
         }}
@@ -280,10 +315,10 @@ export function ClassToday({ lab = false, settings, open, plans, closing: earlie
 
   const current = stored.plan.blocks[block];
   if (view === "intro") {
-    return <Intro block={current} index={block} count={stored.plan.blocks.length} material={material} failed={failed} onBegin={begin} onSkip={() => void skip()} onRetry={() => void prepare(stored, block)} onLeave={leave} />;
+    return <Intro block={current} index={block} count={stored.plan.blocks.length} material={material} failed={failed} reviewCut={reviewCut} onBegin={begin} onSkip={() => void skip()} onRetry={() => void prepare(stored, block)} onLeave={leave} />;
   }
   return (
-    <ClassFlowProvider value={{ classId: stored.id, href: lab ? "/lab/clase" : "/", finish: () => finish(), leave }}>
+    <ClassFlowProvider value={{ classId: stored.id, href: lab ? "/lab/clase" : "/", finish: () => finish(), timeUp, leave }}>
       <div className="flex min-h-[calc(100svh-6rem)] flex-col">
         {/* La clave es el bloque: el mismo ejercicio en otro bloque empieza de cero. */}
         {material?.kind === "check" ? <CheckGame key={block} classId={stored.id} material={material} onDone={settle} onLeave={leave} /> : <Exercise key={block} material={material} />}
@@ -422,7 +457,7 @@ const unit = (b: ClassBlock, n: number) => {
 /** Cuántas cosas trae de verdad, ya con el material en la mano. */
 const amountOf = (m: LoadedBlock) => (m.kind === "check" ? m.questions.length : m.kind === "own" ? m.tasks.length : m.kind === "grammar" ? m.questions.length : m.kind === "lesson" ? (m.ask ?? m.order ?? m.sentences ?? m.typing ?? m.lesson.items).length : 0);
 
-function Intro({ block, index, count, material, failed, onBegin, onSkip, onRetry, onLeave }: { block: ClassBlock; index: number; count: number; material: LoadedBlock | null; failed: boolean; onBegin: () => void; onSkip: () => void; onRetry: () => void; onLeave: () => void }) {
+function Intro({ block, index, count, material, failed, reviewCut, onBegin, onSkip, onRetry, onLeave }: { block: ClassBlock; index: number; count: number; material: LoadedBlock | null; failed: boolean; reviewCut: boolean; onBegin: () => void; onSkip: () => void; onRetry: () => void; onLeave: () => void }) {
   const heading = useRef<HTMLHeadingElement>(null);
   useEffect(() => {
     heading.current?.focus({ preventScroll: true });
@@ -441,7 +476,8 @@ function Intro({ block, index, count, material, failed, onBegin, onSkip, onRetry
       <div className="flex flex-1 flex-col justify-center gap-3 text-center">
         <h1 ref={heading} tabIndex={-1} className="font-display text-4xl font-semibold outline-none">{BLOCK_TITLE[block.kind]}</h1>
         <p className="text-lg text-balance">{material?.kind === "empty" ? material.reason : (material?.kind === "lesson" && material.why) || block.why}</p>
-        {!empty && !failed && <p className="text-muted-foreground tabular-nums">{block.kind === "fallos" && !material ? "Mirando tus respuestas…" : `${n} ${unit(block, n)} · unos ${blockMinutes({ kind: block.kind, size: n })} min`}</p>}
+        {!empty && !failed && <p className="text-muted-foreground tabular-nums">{block.kind === "fallos" && !material ? "Mirando tus respuestas…" : `${block.kind === "repaso" && n > 1 ? "Hasta " : ""}${n} ${unit(block, n)} · unos ${blockMinutes({ kind: block.kind, size: n })} min`}</p>}
+        {reviewCut && <p className="text-balance text-muted-foreground">Lo que faltó del repaso queda para otra clase.</p>}
         {failed && <p role="alert" className="text-destructive">No pude traer este bloque. Revisa tu conexión.</p>}
       </div>
       {failed ? (
