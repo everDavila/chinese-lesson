@@ -5552,6 +5552,8 @@ Leídas las 2725 frases de ejemplo distintas contra el chino. Cambian las de 237
   笔记本, «laptop»), un pasado que el chino no tiene (河里没有水了, «No había agua») y singular por plural. También español peninsular: «andando», «hacer fotos», «deberes», «despacho».
 - **Qué no:** traducciones libres pero correctas, y nada de chino, pinyin ni audio.
 - Lote `contenido/borradores/correcciones-traducciones-2.json`, con `corregir-hsk2-3.mjs`. 81 marcas de `equivalencias.json` al día: ninguna de las frases cambiadas apunta a un texto que ya no está.
-- **Base:** aplicado en `hanzi-dev` (respaldo `backups/supabase-dev-2026-12-30T0326.json`; repetirlo no cambia nada). En producción solo se simuló: cuadra todo. **La carga espera el GO de Ever.**
-  Hasta cargarla, las marcas que no encajen con el texto viejo caen en la regla.
+- **Base:** aplicado en `hanzi-dev` (respaldo `backups/supabase-dev-2026-12-30T0326.json`; repetirlo no cambia nada). **Producción:** cargado con GO de Ever, con respaldo `backups/supabase-2026-12-30T0331.json`; repetirlo no cambia nada.
+  Hasta que se despliegue la rama, las marcas viejas que no encajen con el texto nuevo caen en la regla.
 - **Probado:** `tsc`, 638 unitarias, `validate:content` y `validate:spanish`. Sin cambio de interfaz: no hay capturas. **Sin probar:** en pantalla. La leyó un solo agente; nadie que sepa bien chino la ha revisado.
+
+**LISTA PARA INTEGRAR** (2026-12-29). Solo contenido, sin migración ni variables.
