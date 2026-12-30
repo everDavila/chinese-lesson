@@ -415,9 +415,9 @@ test.describe("Piloto · pantalla de resultados", () => {
 
   async function finishCard(page: Page) {
     for (let i = 0; i < 40 && !(await page.getByRole("heading", { name: "¡Práctica completada!" }).isVisible()); i++) {
-      const show = page.getByRole("button", { name: "Mostrar respuesta" });
+      const show = page.getByRole("button", { name: "Ver ficha completa" });
       if (await show.isVisible()) await show.click();
-      else await page.getByRole("group", { name: /Qué tal la recordabas/ }).getByRole("button", { name: "Bien", exact: true }).click();
+      else await page.getByRole("group", { name: /Qué tal la recuerdas/ }).getByRole("button", { name: "Bien", exact: true }).click();
     }
     await expect(page.getByRole("heading", { name: "¡Práctica completada!" })).toBeVisible();
   }

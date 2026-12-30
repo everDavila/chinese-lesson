@@ -77,7 +77,7 @@ try {
   const btn = (name, exact = true) => page.getByRole("button", { name, exact });
   // Un paso de cualquier ejercicio: responde lo que haya (la primera opción: a veces falla, a propósito) o sigue.
   const step = async () => {
-    for (const l of [btn("Siguiente"), btn("Terminar"), btn(/^Siguiente palabra/, false), btn("Comprobar"), btn("Saltar"), btn("Mostrar respuesta"), btn(/^Bien/, false)]) if (await visible(l)) return l.first().click();
+    for (const l of [btn("Siguiente"), btn("Terminar"), btn(/^Siguiente palabra/, false), btn("Comprobar"), btn("Saltar"), btn("Ver ficha completa"), btn(/^Bien/, false)]) if (await visible(l)) return l.first().click();
     const field = page.locator("main input[type=text]:not([readonly]), main input:not([type]):not([readonly])");
     if ((await visible(field)) && !(await field.first().inputValue())) return field.first().fill("a");
     if (await visible(btn("No sé"))) return btn("No sé").click();

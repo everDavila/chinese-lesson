@@ -5749,13 +5749,19 @@ y un solo botón rojo; la hoja para elegir palabras en renglones, con la cantida
 
 Capturas: `bitacora-capturas/2026-12-30/entrada-practicar-*.png`.
 
-## 2026-12-30 — «Repasar» vuelve a ser una tarjeta (`repasar-ficha`, SIN ACEPTAR)
+## 2026-12-30 — «Repasar» vuelve a ser una tarjeta (`repasar-ficha`, D53)
 
 - **Por qué:** Ever no reconoció las tarjetas en el «Repasar» de D49. Pide que la tarjeta siga siendo tarjeta y que el revés solo salga con «Ver ficha completa».
-- **Propuesta:** dos caras del mismo tamaño; el revés lleva la ficha en papel (D48). Valorar, desde cualquier cara, guarda y pasa a la siguiente. Reemplazaría la respuesta corta de D49.
+- **Qué cambia:** dos caras del mismo tamaño; el revés lleva la ficha en papel (D48). Valorar, desde cualquier cara, guarda y pasa a la siguiente. Reemplaza la respuesta corta de D49. Vale también en «Clase de hoy».
 - **Fallo encontrado:** «Todo el pinyin» se pasaba 4 px y sacaba una barra a lo ancho en la ficha vieja. Arreglado en esta rama; la ficha vieja sigue en el rastreador.
-- Unida con master `acedcd51`: el revés queda sin IA y conserva «Matiz». tsc, eslint, 645 unitarias y `repasar-ficha.mjs` bien. Sin correr: build, Xiaomo y celular real.
-- No integrar hasta que Ever lo acepte. Faltan los documentos del Design System y poner al día las pruebas que tocan «Mostrar respuesta».
+- Unida con master `acedcd51`: el revés queda sin IA y conserva «Matiz».
+- **Probado** sobre lo compilado, contra `hanzi-dev`: tsc, eslint, 645 unitarias, build y Xiaomo 82 de 84 (los 2 fallos conocidos contra un build local). Bien: `repasar-ficha`, `repasar-frente`, `ficha-sin-ia`, `tope-repasar`, `lo-de-ayer`, `dos-cuentas`, `clase-sin-senal`, `clase-de-hoy`, `clase-en-inicio` y `ensayo-clase`.
+- `clase-en-inicio` fallaba por otra causa: buscaba «laboratorio» en toda la página y el menú ya lo enlaza. Ahora no mira el menú.
+- **Sin probar:** `version-nueva` y `retomar-version-vieja` (piden dos compilaciones; solo se les cambió el nombre del botón), celular real y producción con sesión.
+- `study-answer.tsx` queda sin uso; borrarlo espera GO.
+
+Aceptada por Ever (2026-12-30). **LISTA PARA INTEGRAR.** Sin migración, variables ni dependencias.
+
 Capturas: `bitacora-capturas/2026-12-30/repasar-*.png`.
 
 ## 2026-12-30 — La ficha y las tarjetas, sin IA (rama `tarjetas-sin-ia`)
