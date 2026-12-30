@@ -101,7 +101,7 @@ ni aumenta el total (en los juegos sí puede volver). El final lo muestra y el a
 
 **Un mismo final en todas** (`practice/practice-results.tsx`): Xiaomo, «¡Práctica completada!»,
 «N de M a la primera», «Palabras para reforzar · N» y «Correctas · N» (recuadro con el hanzi en
-una línea, pinyin, significado; al tocar se abre la ficha) y, fijos abajo, «Reforzar N palabras» y
+una línea, pinyin, significado; al tocar se abre la ficha, una hoja de líneas rectas: D48) y, fijos abajo, «Reforzar N palabras» y
 «N palabras más». Reforzar es otra tanda aparte, con su contador; el resultado no cambia, solo
 añade «Recuperaste X de N». «¿Cómo se lee?» suma **lo que más cuesta** (el par de tonos que más
 se cruzó) y lo que elegiste en cada fallada. Gramática, Estudiar y Tarjetas usan el mismo armazón

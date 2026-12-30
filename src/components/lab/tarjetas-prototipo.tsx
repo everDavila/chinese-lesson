@@ -83,7 +83,7 @@ function Estudiar({ lesson }: { lesson: Lesson }) {
         </Button>
         <AutoAudioToggle title />
       </header>
-      <main className="mx-auto flex w-full max-w-2xl flex-1 flex-col overflow-y-auto px-4 pb-4 sm:px-6">
+      <main className="fic-page flex w-full flex-1 flex-col overflow-y-auto pb-6">
         <FichaEstudio key={index} item={item} />
       </main>
       <PracticeActionBar>

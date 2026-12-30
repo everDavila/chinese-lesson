@@ -1,21 +1,31 @@
 "use client";
 
+import "./ficha-estudio.css";
 import { useState } from "react";
-import { Volume2 } from "lucide-react";
 import { Highlighted, Piece, buildFormula } from "@/components/present/card-back";
-import { Button } from "@/components/ui/button";
 import type { Lesson } from "@/lib/lesson-types";
 import { categoryLabel, studentLabels } from "@/lib/student-labels";
-import { speakChinese } from "@/lib/speech";
 import { cn } from "@/lib/utils";
 import { AskWord } from "./ask-word";
+import { ExampleSentence } from "./practice/example-sentence";
+import { NotebookCells, NotebookSay } from "./practice/notebook";
 import { ToneText } from "./tone-text";
 
 // Ficha de estudio del alumno: conocer una palabra nueva, con todo a la vista y
 // sin giro ni valoración. La usan el ejercicio «Estudiar» y el prototipo
 // /lab/tarjetas. El silencio del audio automático vive aquí también.
 
-// Una columna, orden fijo: lo esencial a la vista, el resto plegado.
+/** Un apartado plegado de la hoja. */
+function Fold({ title, onToggle, children }: { title: React.ReactNode; onToggle?: React.ReactEventHandler<HTMLDetailsElement>; children: React.ReactNode }) {
+  return (
+    <details className="scroll-mt-4" onToggle={onToggle}>
+      <summary><span>{title}</span><span className="fic-sign" aria-hidden /></summary>
+      <div className="fic-body">{children}</div>
+    </details>
+  );
+}
+
+// Una sola hoja, orden fijo: lo esencial a la vista, el resto plegado (D48).
 export function FichaEstudio({ item }: { item: Lesson["items"][number] }) {
   const [more, setMore] = useState(false);
   const labels = studentLabels("es");
@@ -27,51 +37,41 @@ export function FichaEstudio({ item }: { item: Lesson["items"][number] }) {
   const [first, ...rest] = sentences;
   const cat = sense.category ? categoryLabel(sense.category, labels) : null;
 
-  const sentence = (sn: (typeof sentences)[number]) => (
-    <div className="flex items-start gap-3">
-      <div className="min-w-0 flex-1">
-        <p lang="zh-Hans" className="font-hanzi text-2xl leading-snug sm:text-3xl"><Highlighted text={sn.zh} keyword={word.hanzi} /></p>
-        <p lang="zh-Latn" className="mt-1 text-muted-foreground">{sn.pinyin}</p>
-        <p className="mt-1">{sn.es || sn.en}</p>
-      </div>
-      <Button variant="outline" size="icon" aria-label="Escuchar la frase" onClick={() => speakChinese(sn.zh)}><Volume2 /></Button>
-    </div>
+  const sentence = (sn: (typeof sentences)[number], label: string) => (
+    <ExampleSentence notebook label={label} word={{ hanzi: word.hanzi, pinyin: sense.pinyin, meaning: sense.meaning.es }} sentence={{ zh: sn.zh, pinyin: sn.pinyin, es: sn.es || sn.en || "", mark: sn.mark }} />
   );
 
   return (
-    <div className="flex flex-col gap-6 pt-2">
-      <section className="flex flex-col items-center gap-2 text-center">
-        <p lang="zh-Hans" className="font-hanzi text-8xl leading-none sm:text-9xl">{word.hanzi}</p>
-        <div className="flex items-center gap-2">
-          <ToneText pinyin={sense.pinyin} colored className="text-3xl font-medium" />
-          <Button variant="ghost" size="icon-lg" aria-label="Escuchar la palabra" onClick={() => speakChinese(word.hanzi)}><Volume2 /></Button>
+    <div className="fic">
+      <section className="fic-word" data-n={Array.from(word.hanzi).length}>
+        <NotebookCells hanzi={word.hanzi} />
+        <div className="fic-data">
+          <div>
+            <ToneText pinyin={sense.pinyin} colored className="fic-pinyin" />
+            <p className="fic-meaning" data-long={sense.meaning.es.length > 44 || undefined}>{sense.meaning.es}</p>
+            <p className="fic-level">
+              {word.hsk ? `HSK ${word.hsk === 7 ? "7–9" : word.hsk}` : labels.noHsk}
+              {cat && ` · ${cat}`}
+            </p>
+          </div>
+          <NotebookSay text={word.hanzi} label="Escuchar la palabra" />
         </div>
-        <p className="text-2xl font-medium">{sense.meaning.es}</p>
-        <p className="text-sm text-muted-foreground">
-          {word.hsk ? `HSK ${word.hsk === 7 ? "7–9" : word.hsk}` : labels.noHsk}
-          {cat && ` · ${cat}`}
-        </p>
       </section>
 
-      {first && (
-        <section aria-label="Frase en contexto" className="rounded-2xl border border-border bg-card p-4">
-          <h2 className="mb-2 text-sm font-medium text-muted-foreground">En una frase</h2>
-          {sentence(first)}
-          {rest.length > 0 && (
-            <>
-              <Button variant="link" className="mt-2 px-0" aria-expanded={more} onClick={() => setMore(!more)}>
-                {more ? "Ver menos frases" : `Ver más frases (${rest.length})`}
-              </Button>
-              {more && <ul className="mt-2 flex flex-col gap-4 border-t border-border pt-4">{rest.map((sn, i) => <li key={i}>{sentence(sn)}</li>)}</ul>}
-            </>
-          )}
-        </section>
+      {first && <div className="fic-line">{sentence(first, "Frase en contexto")}</div>}
+      {rest.length > 0 && (
+        <div>
+          <button type="button" className="fic-toggle" aria-expanded={more} onClick={() => setMore(!more)}>
+            {more ? "Ver menos frases" : `Ver más frases (${rest.length})`}
+            <span className="fic-sign" aria-hidden />
+          </button>
+          {more && <ul>{rest.map((sn, i) => <li key={i} className="fic-line">{sentence(sn, `Otra frase ${i + 1}`)}</li>)}</ul>}
+        </div>
       )}
 
       {formulas.length > 0 && (
-        <details className="rounded-xl border border-border px-4 py-3">
-          <summary className="cursor-pointer font-medium">{labels.howItsBuilt}</summary>
-          <div className="mt-3 flex flex-wrap gap-x-10 gap-y-3">
+        <Fold title={labels.howItsBuilt}>
+          <div className="flex flex-wrap gap-x-10 gap-y-3">
             {formulas.map((f, i) => (
               <p key={`${i}-${f.char}`} className="flex items-start gap-x-2 font-hanzi text-3xl leading-none">
                 <Piece char={f.char} pinyin={f.pinyin} />
@@ -85,32 +85,28 @@ export function FichaEstudio({ item }: { item: Lesson["items"][number] }) {
               </p>
             ))}
           </div>
-        </details>
+        </Fold>
       )}
       {sense.nuance && (
-        <details className="rounded-xl border border-border px-4 py-3">
-          <summary className="cursor-pointer font-medium">{labels.nuance}</summary>
-          <p className="mt-3 text-sm leading-relaxed"><Highlighted text={sense.nuance.es} keyword={word.hanzi} small /></p>
-        </details>
+        <Fold title={labels.nuance}>
+          <p className="leading-relaxed"><Highlighted text={sense.nuance.es} keyword={word.hanzi} small /></p>
+        </Fold>
       )}
       {otherSenses.length > 0 && (
-        <details className="rounded-xl border border-border px-4 py-3">
-          <summary className="cursor-pointer font-medium">{labels.otherUses}</summary>
-          <ul className="mt-3 space-y-2 text-sm">{otherSenses.map((o, i) => <li key={i}>{o.meaning.es}</li>)}</ul>
-        </details>
+        <Fold title={labels.otherUses}>
+          <ul className="space-y-2">{otherSenses.map((o, i) => <li key={i}>{o.meaning.es}</li>)}</ul>
+        </Fold>
       )}
       {word.culturalNote && (
-        <details className="rounded-xl border border-border px-4 py-3">
-          <summary className="cursor-pointer font-medium">{labels.culturalNote}</summary>
-          <p className="mt-3 text-sm leading-relaxed"><Highlighted text={word.culturalNote.es} keyword={word.hanzi} small /></p>
-        </details>
+        <Fold title={labels.culturalNote}>
+          <p className="leading-relaxed"><Highlighted text={word.culturalNote.es} keyword={word.hanzi} small /></p>
+        </Fold>
       )}
       {/* Va al final y se abre hacia abajo: se sube a la vista para que la caja no quede bajo el pliegue. */}
       {item.order !== undefined && (
-        <details className="scroll-mt-4 rounded-xl border border-border px-4 py-3" onToggle={(e) => e.currentTarget.open && e.currentTarget.scrollIntoView({ block: "start" })}>
-          <summary className="cursor-pointer font-medium">¿Tienes una duda sobre <span lang="zh-Hans" className="font-hanzi text-lg">{word.hanzi}</span>?</summary>
-          <div className="mt-3"><AskWord order={item.order} hanzi={word.hanzi} signedIn titled={false} /></div>
-        </details>
+        <Fold onToggle={(e) => e.currentTarget.open && e.currentTarget.scrollIntoView({ block: "start" })} title={<>¿Tienes una duda sobre <span lang="zh-Hans" className="font-hanzi">{word.hanzi}</span>?</>}>
+          <AskWord order={item.order} hanzi={word.hanzi} signedIn titled={false} />
+        </Fold>
       )}
     </div>
   );
