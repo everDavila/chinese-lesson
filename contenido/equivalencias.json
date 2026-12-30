@@ -60,7 +60,7 @@
     "你是大学生吗？": ["universitario",null]
   },
   "到": {
-    "我到了。": ["llegué","came"]
+    "我到了。": ["llegué","arrived"]
   },
   "弟弟": {
     "我有个弟弟。": ["hermano","brother"],
@@ -97,7 +97,7 @@
   "对": {
     "你说对了。": ["Tienes razón",null],
     "对，是我的。": ["Sí","Yes"],
-    "不对。": [null,"true"]
+    "不对。": [null,"right"]
   },
   "对不起": {
     "对不起，我爱你。": ["Lo siento",null],
@@ -111,7 +111,7 @@
     "我非常喜欢它。": ["mucho",null]
   },
   "飞机": {
-    "那飞机真大！": [null,"airship"],
+    "那飞机真大！": [null,"plane"],
     "你坐飞机吧。": [null,"plane"],
     "他上了飞机。": [null,"plane"]
   },
@@ -156,7 +156,7 @@
     "我在学汉字。": ["caracteres chinos","Chinese characters"]
   },
   "好": {
-    "好。": [null,"Terrific"]
+    "好。": [null,"OK"]
   },
   "好吃": {
     "我想吃点好吃的。": ["delicioso",null],
@@ -240,7 +240,7 @@
   "可以": {
     "我可以问你一件事吗？": ["Puedo",null],
     "我可以爱。": ["Puedo",null],
-    "他可以做。": ["Puede","could"]
+    "他可以做。": ["Puede","can"]
   },
   "块": {
     "我有一百块钱。": [null,"RMB"]
@@ -249,13 +249,13 @@
     "她来了！": ["vino","came"]
   },
   "冷": {
-    "我冷。": [null,"chill"]
+    "我冷。": [null,"cold"]
   },
   "里": {
     "学校里有很多人。": [null,"at"]
   },
   "买": {
-    "我去买！": ["comprarlo","shopping"],
+    "我去买！": ["comprarlo","buy"],
     "请给我们买水。": ["cómpranos",null]
   },
   "卖": {
@@ -263,7 +263,7 @@
   },
   "没关系": {
     "没关系！": ["No pasa nada","Never mind"],
-    "没关系。": [null,"It's not important"],
+    "没关系。": [null,"It's OK"],
     "我想没关系。": ["no hay problema","it's OK"]
   },
   "没事": {
@@ -315,10 +315,10 @@
   },
   "那儿": {
     "他去那儿了吗？": ["allá",null],
-    "那儿没有猫。": [null,""]
+    "那儿没有猫。": [null,"there"]
   },
   "那些": {
-    "我写了那些东西。": ["esas","that"]
+    "我写了那些东西。": ["esas","those"]
   },
   "呢": {
     "我很好，你呢？": ["¿y","And"],
@@ -354,7 +354,7 @@
   },
   "去": {
     "去了超市。": ["Fui","went"],
-    "我去买！": ["voy","going"]
+    "我去买！": ["voy","go"]
   },
   "热": {
     "热一点水。": [null,"Warm up"],
@@ -474,7 +474,7 @@
     "我明天会问他。": ["preguntaré",null]
   },
   "问题": {
-    "你有什么问题？": [null,"matter"]
+    "你有什么问题？": ["pregunta","question"]
   },
   "午饭": {
     "他们在吃午饭。": ["almorzando",null],
@@ -482,7 +482,7 @@
     "我现在不想吃午饭。": ["almorzar",null]
   },
   "喜欢": {
-    "我喜欢你！": [null,"love"]
+    "我喜欢你！": [null,"like"]
   },
   "下": {
     "下星期见。": ["próxima",null],
@@ -509,7 +509,7 @@
     "那个先生是老师。": [null,"gentleman"]
   },
   "现在": {
-    "现在太晚了。": ["Ya",null]
+    "现在太晚了。": ["Ahora",null]
   },
   "想": {
     "我只想睡觉。": ["quiero",null],
@@ -554,7 +554,7 @@
   },
   "有": {
     "有零钱吗？": ["Tienes",null],
-    "有吗？": ["Hay","exist"],
+    "有吗？": ["Hay","Is there"],
     "你有吗？": ["Tienes",null]
   },
   "有的": {
@@ -580,7 +580,7 @@
   },
   "再见": {
     "我不会再见他了。": ["volveré a verlo","see"],
-    "再见！": [null,"See you again"],
+    "再见！": [null,"Goodbye"],
     "我不想再见到你！": ["volver a verte",null]
   },
   "怎么": {
@@ -637,7 +637,7 @@
     "你想坐下吗？": ["sentarte",null]
   },
   "做": {
-    "你做吗？": [null,"done"],
+    "你做吗？": [null,"do it"],
     "你做什么？": [null,"doing"]
   },
   "帮": {
@@ -693,7 +693,7 @@
     "他从家里出来了。": [null,"came out"]
   },
   "出门": {
-    "她在准备出门。": [null,"leaving home"],
+    "她在准备出门。": [null,"go out"],
     "我今天想出门。": ["salir","going out"],
     "他一出门，雨就开始下了。": ["salió por la puerta","went out of the house"]
   },
@@ -753,16 +753,16 @@
   },
   "等": {
     "我在门口等你。": [null,"wait"],
-    "等等！": [null,"Hold it"],
+    "等等！": [null,"Wait"],
     "等一下。": [null,"Wait"]
   },
   "地铁": {
-    "地铁站有点儿远。": [null,"metro"]
+    "地铁站有点儿远。": [null,"subway"]
   },
   "懂": {
     "你们懂吗？": ["Entienden",null],
     "我不懂。": ["entiendo","get it"],
-    "我不懂你。": ["entiendo","see your point"]
+    "我不懂你。": ["entiendo","understand"]
   },
   "动": {
     "别动！": ["muevas",null]
@@ -775,7 +775,7 @@
   "告诉": {
     "告诉我！": ["Cuéntame",null],
     "您会告诉我吗？": ["contar",null],
-    "您想告诉我什么？": ["contarme","say to me"]
+    "您想告诉我什么？": ["contarme","tell"]
   },
   "个子": {
     "那个男孩儿个子很高。": ["",""],
@@ -830,7 +830,7 @@
   },
   "回来": {
     "我下午回来。": ["Vuelvo",null],
-    "请回来。": ["Vuelve","Turn back"],
+    "请回来。": ["Vuelve","come back"],
     "你什么时候回来？": ["regresas","coming back"]
   },
   "回去": {
@@ -873,7 +873,7 @@
     "让我进去。": [null,"in"]
   },
   "经常": {
-    "最近经常下雨。": ["todo el tiempo","all the time"]
+    "最近经常下雨。": ["a menudo","often"]
   },
   "就": {
     "就是！": ["",""],
@@ -912,8 +912,8 @@
     "我很快乐。": ["contento",null]
   },
   "快要": {
-    "他快要睡了。": [null,"on the verge of"],
-    "天快要下雨了。": ["Amenaza","threatening to"]
+    "他快要睡了。": [null,"about to"],
+    "天快要下雨了。": ["Está por","about to"]
   },
   "篮球": {
     "他喜欢打篮球。": ["básquet",null]
@@ -925,10 +925,10 @@
   },
   "里面": {
     "杯子里面有水。": ["en","in"],
-    "我在里面等你。": [null,"in here"]
+    "我在里面等你。": [null,"inside"]
   },
   "楼": {
-    "我们的房间在几楼？": [null,"storey"],
+    "我们的房间在几楼？": [null,"floor"],
     "这个楼很高。": [null,"building"]
   },
   "路": {
@@ -941,7 +941,7 @@
   },
   "旅游": {
     "明年他要去国外旅游。": [null,"travel"],
-    "他很喜欢旅游。": [null,"travelling"],
+    "他很喜欢旅游。": [null,"traveling"],
     "我很喜欢去国外旅游。": [null,"travel"]
   },
   "慢": {
@@ -1065,7 +1065,7 @@
     "我的书包很大。": [null,"school bag"]
   },
   "舒服": {
-    "不好意思，我有点儿不舒服。": ["me encuentro bien",""],
+    "不好意思，我有点儿不舒服。": ["me siento un poco mal","unwell"],
     "你最近是不是身体有点不舒服？": ["te sientes bien",null]
   },
   "送": {
@@ -1084,7 +1084,7 @@
   },
   "踢": {
     "我踢足球。": ["Juego",null],
-    "他在踢我！": ["pateándome",null]
+    "他在踢我！": ["pateando",null]
   },
   "题": {
     "这个题你会吗？": [null,"problem"],
@@ -1131,7 +1131,7 @@
   },
   "为什么": {
     "为什么不？": ["Por qué","Why"],
-    "为什么？": [null,"For what"],
+    "为什么？": [null,"Why"],
     "你为什么不去？": ["Por qué","Why"]
   },
   "洗手间": {
@@ -1150,7 +1150,7 @@
     "我下去买水。": [null,"down"]
   },
   "小孩儿": {
-    "我们是大人，不是小孩儿。": [null,"boys"],
+    "我们是大人，不是小孩儿。": [null,"children"],
     "小孩儿都喜欢这个。": [null,"kids"]
   },
   "小时候": {
@@ -1174,7 +1174,7 @@
     "你的眼睛为什么那么大？": ["ojos",null]
   },
   "药": {
-    "这些是什么药？": [null,"tablets"]
+    "这些是什么药？": [null,"medicines"]
   },
   "药店": {
     "最近的药店在哪里？": [null,"drugstore"]
@@ -1194,7 +1194,7 @@
   },
   "阴": {
     "天阴了起来。": ["nublando",null],
-    "天阴了，要下雨了。": ["oscureciéndose","darker"]
+    "天阴了，要下雨了。": ["nubló","clouded over"]
   },
   "因为": {
     "因为他有钱，所以能去那儿。": ["Como",null]
@@ -1205,7 +1205,7 @@
     "他游泳游得很快。": [null,"swim"]
   },
   "游泳": {
-    "我要游泳。": ["Nadaré",null]
+    "我要游泳。": ["nadar",null]
   },
   "右边": {
     "学校在右边。": ["a la derecha",null],
@@ -1238,11 +1238,11 @@
     "请不要这样说。": ["eso","that"]
   },
   "正": {
-    "我正吃饭呢。": [null,"just"],
+    "我正吃饭呢。": [null,"right now"],
     "他正打电话呢。": [null,"right now"]
   },
   "准备": {
-    "他已经准备好了。": ["preparativos",null],
+    "他已经准备好了。": ["listo","ready"],
     "你准备好了吗？": ["listo","ready"],
     "她在准备出门。": [null,"getting ready"]
   },
@@ -1257,7 +1257,7 @@
     "走吧。": ["Vamos",null]
   },
   "走路": {
-    "我走路去。": ["andando",null],
+    "我走路去。": ["caminando",null],
     "她走路去上学。": ["a pie","on foot"]
   },
   "最": {
@@ -1295,7 +1295,7 @@
     "他在银行办了一张卡。": [null,"applied for"]
   },
   "办公室": {
-    "我必须回办公室。": ["despacho",null]
+    "我必须回办公室。": ["oficina",null]
   },
   "半天": {
     "我等了你半天了！": [null,"for ages"],
@@ -1318,7 +1318,7 @@
     "今天比较冷。": [null,"rather"]
   },
   "笔记本": {
-    "我的笔记本在哪里？": [null,"laptop"]
+    "我的笔记本在哪里？": [null,"notebook"]
   },
   "比如": {
     "我爱吃水果，比如西瓜和苹果。": ["como",null]
@@ -1360,7 +1360,7 @@
     "别人都走了，只有我在这里。": ["Los demás",null]
   },
   "冰": {
-    "和冰一样冷。": [null,"freezing"]
+    "和冰一样冷。": [null,"ice"]
   },
   "冰箱": {
     "小冰箱很脏。": [null,"fridge"]
@@ -1433,7 +1433,7 @@
     "他的考试成绩很好。": [null,"results"]
   },
   "迟到": {
-    "公交车迟到了。": ["con retraso","behind schedule"],
+    "公交车迟到了。": ["llegó tarde","late"],
     "不要迟到。": ["llegues tarde","be late"],
     "她很少迟到。": ["llega tarde","late"]
   },
@@ -1475,7 +1475,7 @@
     "到那里大概要一个小时。": ["más o menos",null]
   },
   "大人": {
-    "我们是大人，不是小孩儿。": [null,"men"]
+    "我们是大人，不是小孩儿。": [null,"adults"]
   },
   "大小": {
     "这件衣服大小合适。": ["talla",null]
@@ -1557,7 +1557,7 @@
     "爸爸昨天带了我们去动物园。": ["zoo",null]
   },
   "段": {
-    "我跟你说段历史。": [null,""],
+    "我跟你说段历史。": ["un poco","a bit"],
     "我还需要多休息一段时间。": ["",""]
   },
   "锻炼": {
@@ -1598,18 +1598,18 @@
     "这家公司发展得很好。": ["creciendo",null]
   },
   "方便": {
-    "这很方便。": ["práctico","handy"],
+    "这很方便。": ["práctico","convenient"],
     "你什么时候方便？": ["te viene bien",null]
   },
   "方法": {
     "他们在找一个解决方法。": ["",""]
   },
   "方向": {
-    "她从这个方向离开。": [null,"way"],
+    "她从这个方向离开。": [null,"direction"],
     "你走错方向了。": [null,"way"]
   },
   "放": {
-    "放下！": ["Déjalo","Leave"],
+    "放下！": ["Bájalo","Put"],
     "请放在那里。": ["déjalo",null],
     "你把书放在哪儿了？": ["pusiste",null]
   },
@@ -1655,11 +1655,11 @@
   },
   "该": {
     "您也该去！": ["debería","should"],
-    "我该做什么？": ["tengo que",null],
-    "我该去吗？": ["Debería","Ought"]
+    "我该做什么？": ["debo","should"],
+    "我该去吗？": ["Debería","Should"]
   },
   "干净": {
-    "雨水是干净的。": [null,"pure"]
+    "雨水是干净的。": [null,"clean"]
   },
   "感兴趣": {
     "我不感兴趣。": ["interesa",null],
@@ -1674,7 +1674,7 @@
   "感冒": {
     "我常常感冒。": ["Me resfrío",null],
     "他感冒了。": ["Se resfrió",null],
-    "我感冒了。": [null,"got sick"]
+    "我感冒了。": [null,"have a cold"]
   },
   "干": {
     "你在干什么？": [null,"doing"],
@@ -1687,7 +1687,7 @@
     "我刚写完信。": ["Acabo de","just"]
   },
   "刚才": {
-    "刚才那是什么声音？": [null,""]
+    "刚才那是什么声音？": ["de hace un momento","just now"]
   },
   "刚刚": {
     "我刚刚吃完。": ["Acabo de","just"],
@@ -1703,7 +1703,7 @@
     "这是根据他的回答写的。": ["basándose en",null]
   },
   "更": {
-    "她比我更高。": [null,""]
+    "她比我更高。": ["aún más","even"]
   },
   "公斤": {
     "他是80公斤。": ["kilos",null],
@@ -1731,7 +1731,7 @@
   },
   "关心": {
     "我很关心他的健康。": ["Me preocupa",null],
-    "你身边有很多关心你的朋友。": ["se preocupan por","caring"],
+    "你身边有很多关心你的朋友。": ["se preocupan por","care about"],
     "妈妈很关心我的学习。": ["preocupan","cares"]
   },
   "关于": {
@@ -1859,7 +1859,7 @@
     "车站的人在门口检票。": ["revisa los boletos",null]
   },
   "健康": {
-    "我希望你很健康。": ["bien","well"],
+    "我希望你很健康。": ["buena salud","good health"],
     "他们看起来很健康。": ["sanos",null]
   },
   "见面": {
@@ -1944,7 +1944,7 @@
   },
   "开会": {
     "我们正在开会。": ["en una reunión","in a meeting"],
-    "他正在开会。": ["en una reunión","in conference"],
+    "他正在开会。": ["en una reunión","in a meeting"],
     "经理下午两点开会。": ["tiene reunión","has a meeting"]
   },
   "开机": {
@@ -1991,7 +1991,7 @@
   },
   "老": {
     "这是只老狗。": [null,"old"],
-    "我们是老朋友。": [null,"from way back"],
+    "我们是老朋友。": [null,"old"],
     "我有辆老旧的车。": [null,"old"]
   },
   "老人": {
@@ -2019,12 +2019,12 @@
     "你有几分钟时间吗？我想跟你聊一下。": [null,"have a word"]
   },
   "了解": {
-    "我了解你。": ["entiendo","get"],
+    "我了解你。": ["conozco","know"],
     "我对日本的了解不多。": [null,"know"],
     "如果你不了解，就问问题。": ["entiendes","understand"]
   },
   "留学": {
-    "他出国留学了。": ["Estudió en el extranjero","studied abroad"],
+    "他出国留学了。": ["estudiar al extranjero","study"],
     "她想去中国留学。": ["estudiar","study"],
     "他在外国留学三年了。": ["estudia en el extranjero","studying abroad"]
   },
@@ -2059,8 +2059,8 @@
   },
   "明白": {
     "明白了吗？": ["Entiendes","follow"],
-    "我明白。": ["Entiendo","catching on"],
-    "你明白了吗？": [null,"getting"]
+    "我明白。": ["Entiendo","understand"],
+    "你明白了吗？": [null,"understand"]
   },
   "名单": {
     "他的名字不在名单里。": ["lista","list"],
@@ -2103,10 +2103,10 @@
     "他唱歌真难听。": ["fatal","really bad"]
   },
   "年级": {
-    "他现在四年级。": ["curso",null]
+    "他现在四年级。": ["grado","grade"]
   },
   "年轻": {
-    "你还年轻。": [null,"green"]
+    "你还年轻。": [null,"young"]
   },
   "努力": {
     "我在努力。": ["esforzando","working"],
@@ -2114,7 +2114,7 @@
     "你工作太努力了。": [null,"hard"]
   },
   "女人": {
-    "我是个女人。": [null,"lady"]
+    "我是个女人。": [null,"woman"]
   },
   "女生": {
     "女生们都喜欢唱歌。": ["chicas",null],
@@ -2130,8 +2130,8 @@
   },
   "拍照": {
     "我喜欢拍照。": ["tomando fotos","taking pictures"],
-    "我能在这里拍照吗？": ["hacer fotos","take pictures"],
-    "请别在这里拍照。": ["hagas fotos","take photos"]
+    "我能在这里拍照吗？": ["tomar fotos","take pictures"],
+    "请别在这里拍照。": ["tomes fotos","take photos"]
   },
   "胖": {
     "我比你胖。": [null,"fatter"],
@@ -2194,7 +2194,7 @@
     "球场上有很多人在跑步。": [null,"field"]
   },
   "裙子": {
-    "她不喜欢这条裙子的颜色。": [null,"dress"]
+    "她不喜欢这条裙子的颜色。": [null,"skirt"]
   },
   "然后": {
     "我们先吃饭，然后再走。": ["luego",null]
@@ -2229,8 +2229,8 @@
     "我要一个小勺子。": [null,"spoon"]
   },
   "身边": {
-    "我希望你在我身边。": ["cerca de mí","close to me"],
-    "她让我坐在她的身边。": [null,"by her"],
+    "我希望你在我身边。": ["a mi lado","by my side"],
+    "她让我坐在她的身边。": [null,"beside"],
     "你身边有很多关心你的朋友。": ["a tu alrededor",null]
   },
   "身高": {
@@ -2256,7 +2256,7 @@
     "那个在教室写信的人是我的朋友。": ["",""]
   },
   "收": {
-    "把这个收起来。": ["Guarda","Keep"],
+    "把这个收起来。": ["Guarda","Put"],
     "她不收礼物。": ["acepta",null],
     "他收了我的钱。": [null,"took"]
   },
@@ -2352,7 +2352,7 @@
     "明天晚上有新年晚会。": ["fiesta","party"]
   },
   "忘记": {
-    "别忘记给我回电话。": [null,"fail"]
+    "别忘记给我回电话。": [null,"forget"]
   },
   "为": {
     "我为你高兴。": ["por",null],
@@ -2529,7 +2529,7 @@
   },
   "应该": {
     "你应该对邻居好点。": ["Deberías",null],
-    "我应该写信吗？": ["Tengo que","have to"],
+    "我应该写信吗？": ["Debería","Should"],
     "你不应该去。": ["deberías","shouldn't"]
   },
   "影响": {
@@ -2550,7 +2550,7 @@
     "他在找有关历史的书。": ["relacionados con","about"]
   },
   "有用": {
-    "真的有用。": ["funciona","works"],
+    "真的有用。": ["útil","useful"],
     "这个办法没有用。": ["sirve",null]
   },
   "又": {
@@ -2563,7 +2563,7 @@
     "他遇到了一个难题。": ["se topó con","ran into"]
   },
   "遇见": {
-    "我没有遇见她。": ["encontré","met"],
+    "我没有遇见她。": ["encontré","run into"],
     "我遇见一个朋友。": ["Me encontré","met"],
     "我在车站遇见他。": ["encontré","met"]
   },
@@ -2575,7 +2575,7 @@
   "愿意": {
     "你愿意来吗？": ["Te gustaría","Would you like"],
     "你愿意等吗 ？": ["Quieres","Would you like"],
-    "他愿意帮助别人。": ["quiere","willing"]
+    "他愿意帮助别人。": ["dispuesto","willing"]
   },
   "越": {
     "白天变得越来越长。": ["cada vez más",null],
@@ -2631,7 +2631,7 @@
     "请给我们照张相。": ["tómanos una foto","take a photo"]
   },
   "直到": {
-    "坚持下去直到我找到你。": [null,"till"]
+    "坚持下去直到我找到你。": [null,"until"]
   },
   "纸": {
     "请给我张纸。": ["hoja",null]
@@ -2639,7 +2639,7 @@
   "只能": {
     "我只能给你十分钟。": ["Solo puedo",null],
     "我只能等了。": ["Sólo puedo",null],
-    "我只能走路，因为打不到出租车。": ["Tuve que","had to"]
+    "我只能走路，因为打不到出租车。": ["Solo puedo","can only"]
   },
   "只要": {
     "只要你来，我就高兴。": ["Con que","As long as"],
@@ -2669,7 +2669,7 @@
     "这本书主要说中国文化。": [null,"mainly"]
   },
   "注意": {
-    "注意！": ["atención","Look out"],
+    "注意！": ["atención","Pay attention"],
     "请注意听。": ["presta atención","carefully"]
   },
   "住院": {
@@ -2686,12 +2686,12 @@
     "总是在下雨。": [null,"all the time"]
   },
   "最好": {
-    "你最好去。": ["Deberías","should"],
+    "你最好去。": ["Más vale","better"],
     "你最好早点儿睡。": [null,"better"],
     "我们最好坐地铁去。": [null,"better"]
   },
   "最后": {
-    "最后她没有来。": [null,"After all"]
+    "最后她没有来。": [null,"In the end"]
   },
   "最近": {
     "我最近很忙。": ["Estos días","these days"],
