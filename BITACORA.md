@@ -5653,3 +5653,24 @@ to find Server Action»), tres minutos después de crearse otro despliegue. Esa 
 - Subidas con GO de Ever, tras ver las capturas, sin migración y sin clase abierta: `cierre-comun` (147b1aad), un mismo cierre para Gramática, Repasar, Conocer, Mis errores y Clase de hoy (D25) con ocho reacciones de Xiaomo (D51), y `preguntar-sin-rapida` (2de69857), «Preguntar» usa una sola llamada razonada.
 - Pruebas sobre la unión: tsc, eslint, 645 unitarias, next build, validadores, visuales, Xiaomo (los 2 fallos conocidos), cierre-comun (todos los anchos y WebKit a 390), resumen-cuaderno, mis-errores, repasar-frente, clase-de-hoy, clase-en-inicio, clase-sin-senal, tope-repasar y ensayo-clase en WebKit.
 - Sin probar: celular real, producción con sesión y «Preguntar» con DeepSeek en producción.
+
+## 2026-12-29 — Cinco palabras de cantidad ya no salen como «numeral» (rama `etiqueta-cantidad`)
+
+**Problema.** La ficha daba la misma clase a 一下, 一点儿, 一些, 一会儿 y 半天 que a 八: «numeral». El temario
+oficial las pone aparte, en 数量. 好多 se queda como está: el temario la da como 数.
+
+**Cambio.** Etiqueta nueva «cantidad» («quantity» en inglés) en `student-labels.ts`, en Gestionar y en
+`build-catalogo.mjs`. Las palabras de HSK 4-9 que guardan 数量 en chino toman la etiqueta solas. Lote
+`correcciones-cantidad.json` con las cinco filas. No cambia el diseño. Nivel: Concentración.
+
+**Orden al publicar.** Primero el código y después las cinco filas en producción (con respaldo). Al revés, la ficha
+mostraría «quantity» en español hasta que subiera el código.
+
+**Probado.** `hanzi-dev`: respaldo, lote aplicado y repetido sin cambios. Ficha con alumno temporal, ya borrado: las cinco
+dicen «cantidad» y 八 sigue en «numeral». tsc, eslint, 641 unitarias, validate:content, validate:spanish y build bien.
+**Sin probar:** producción, Gestionar en pantalla, inglés en pantalla y las palabras de HSK 4-9 en pantalla.
+
+**LISTA PARA INTEGRAR** (2026-12-30). Sin migración, variables ni dependencias. Ever aprobó «cantidad» y la carga de las cinco
+filas; se cargan cuando este código esté en producción.
+
+Capturas: `2026-12-29/ficha-cantidad-antes-390-{claro,oscuro}.png`, `2026-12-29/ficha-cantidad-despues-390-{claro,oscuro}.png`.

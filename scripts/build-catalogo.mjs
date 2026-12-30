@@ -48,7 +48,7 @@ function glossFor(hanzi, pinyin, cat) {
 // Primera categoría del temario ("名、动" → noun).
 const POS = {
   名: "noun", 动: "verb", 形: "adjective", 副: "adverb", 代: "pronoun", 量: "measure word",
-  数: "numeral", 数量: "numeral", 助: "particle", 介: "preposition", 连: "conjunction",
+  数: "numeral", 数量: "quantity", 助: "particle", 介: "preposition", 连: "conjunction",
   叹: "interjection", 前缀: "affix", 后缀: "affix",
 };
 const category = (pos) => POS[(pos ?? "").split(/[、（(]/)[0].trim()] ?? "";
