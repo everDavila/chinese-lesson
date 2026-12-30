@@ -5388,3 +5388,22 @@ contra `hanzi-dev` sus `*-con-sesion.mjs` y `reportar-con-sesion.mjs` (nuevo: ma
 Migración aplicada en `hanzi-dev`, con respaldo antes (`backups/supabase-dev-2026-12-30T0054.json`). **En producción no está aplicada.**
 **Sin probar:** celular real, y `/lab/reportes` con estos reportes a la vista.
 Capturas: `bitacora-capturas/2026-12-29/27-reportar-*.png` (4).
+
+## 2026-12-29 — «Explicar», bajo las frases de la ficha
+
+- **Pedido de Ever:** cuando los ejemplos no bastan, un botón que explique la palabra. La IA la escribe la primera vez que un alumno la pide y queda guardada
+  para todos: al siguiente no le cuesta nada a nadie. Nivel Acompañamiento.
+- **Dónde:** la ficha del rastreador, el reverso de «Repasar» y «Estudiar», solo HSK 1 a 3 y con cuenta. En la clase de la docente no sale.
+- **Si la palabra ya tiene matiz escrito** (117 de 1000), sale ese, sin IA, y deja de repetirse en «Detalles».
+- **Sin migración:** usa el guardado, el tope de 40 al día por alumno y el de USD 1 al día de «Preguntar». A DeepSeek va solo la ficha, nada del alumno.
+  Los reportes llegan como «preguntar», con la palabra y «Explicar». Texto de `/privacidad` al día en los tres idiomas.
+- **Código:** `explain-word.tsx`, `ai-answer.tsx` (la respuesta que ya tenía «Preguntar», ahora compartida), `explainWord` y `EXPLAIN_SYSTEM`.
+- **Diez palabras de prueba** (为 对 跟 被 向 才 起来 应该 地 关于): USD 0.024, unos USD 0.0024 cada una, de 4 a 11 s. Leídas una por una, sin errores claros a mi
+  juicio; no las ha visto nadie que sepa bien chino.
+- **Un solo intento, con más margen:** a 为 y a 跟 se les acabó razonando y salió la respuesta rápida, que no se guarda y en 跟 traía un error (decía que no significa «y»). «Explicar»
+  ya no usa la rápida: un intento razonado de hasta 3300 tokens, dentro de la misma reserva de gasto. Repetidas tres veces cada una, 6 de 6. Si falla, lo dice y se puede reintentar.
+- **Probado:** `tsc`, `eslint`, 635 unitarias (una nueva), `next build`, Xiaomo (81 y los dos fallos conocidos) y `explicar-ficha.mjs` (nuevo) contra `hanzi-dev` con DeepSeek
+  real: el segundo alumno recibe la misma en 0,9 s sin gastar. A 390 y 1280 px, claro y oscuro. **Sin probar:** producción, celular real y lector de pantalla.
+- En «Repasar», escribir un número en el comentario de «Reportar» valoraba la palabra por detrás (teclas 1 a 4). Corregido y con su comprobación.
+- En producción «Preguntar» y la IA de Gramática no tienen ni una llamada registrada. Las claves están puestas; falta verlas responder allí.
+- Capturas: `bitacora-capturas/2026-12-29/explicar-{1-boton,2-respuesta,3-matiz,4-repasar}-{390,1280}{,-oscuro}.png` (16). El antes es `pintada-wei-*-despues.png`.

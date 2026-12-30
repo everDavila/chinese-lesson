@@ -1,15 +1,12 @@
 "use client";
 
 import { useEffect, useId, useRef, useState } from "react";
-import { Volume2 } from "lucide-react";
 import { askAboutWord, type QuestionResult } from "@/actions/word-question";
-import { ReportButton } from "@/components/student/practice/report-button";
-import { ToneText } from "@/components/student/tone-text";
 import { Button, buttonVariants } from "@/components/ui/button";
 import { Link } from "@/i18n/navigation";
-import { speakChinese } from "@/lib/speech";
 import { cn } from "@/lib/utils";
-import { questionProblem, splitHanzi, suggestionsFor, type QuestionProblem } from "@/lib/word-question";
+import { questionProblem, suggestionsFor, type QuestionProblem } from "@/lib/word-question";
+import { AiAnswer, Mixed, type Answer } from "./ai-answer";
 
 // «Preguntar» al pie de la ficha de una palabra (BRIEF-PREGUNTAR-IA.md): una duda, una respuesta corta de la IA.
 // Sin conversación: «Preguntar otra cosa» empieza de nuevo. Quien lo use pone key={order} para que cada
@@ -21,12 +18,6 @@ const PROBLEM: Record<QuestionProblem, string> = {
   personal: "Quita correos, enlaces y teléfonos: la pregunta sale a una IA externa.",
 };
 const FAILED = "No pude responder ahora. Tu pregunta sigue aquí: intenta de nuevo en un rato.";
-
-type Answer = Extract<QuestionResult, { kind: "answer" }>;
-
-function Mixed({ text }: { text: string }) {
-  return splitHanzi(text).map((p, i) => (p.zh ? <span key={i} lang="zh-Hans" className="font-hanzi">{p.text}</span> : p.text));
-}
 
 /** `titled`: con su título y su línea. En la ficha real no hace falta: los pone el plegable que lo abre. */
 export function AskWord({ order, hanzi, signedIn, titled = true }: { order: number; hanzi: string; signedIn: boolean; titled?: boolean }) {
@@ -71,31 +62,7 @@ export function AskWord({ order, hanzi, signedIn, titled = true }: { order: numb
       ) : answer ? (
         <div ref={answerRef} tabIndex={-1} data-testid="ask-answer" className="flex flex-col gap-4 outline-none">
           <p className="max-w-[85%] self-end rounded-2xl rounded-br-sm border border-input bg-muted px-4 py-2.5 wrap-anywhere"><Mixed text={question} /></p>
-          <p className="leading-relaxed whitespace-pre-line wrap-anywhere"><Mixed text={answer.text} /></p>
-          {answer.examples.length > 0 && (
-            <ul className="flex flex-col gap-3" aria-label="Ejemplos">
-              {answer.examples.map((e) => (
-                <li key={e.zh} className="flex items-start gap-2">
-                  <Button variant="ghost" size="icon-lg" className="size-11 shrink-0 rounded-full" aria-label={`Escuchar ${e.zh}`} onClick={() => speakChinese(e.zh)}>
-                    <Volume2 aria-hidden className="size-5" />
-                  </Button>
-                  <div className="min-w-0">
-                    <p lang="zh-Hans" className="font-hanzi text-xl">{e.zh}</p>
-                    {e.pinyin && <ToneText pinyin={e.pinyin} colored className="text-sm" />}
-                    <p className="text-sm text-muted-foreground">{e.es}</p>
-                  </div>
-                </li>
-              ))}
-            </ul>
-          )}
-          {!answer.sure && <p className="text-sm font-medium">La IA no está segura de esta respuesta. Confírmala con tu profesora o con un nativo.</p>}
-          <div className="flex items-center justify-between gap-2 border-t border-border">
-            <p className="text-sm text-muted-foreground">Respuesta de IA · puede equivocarse</p>
-            <ReportButton
-              signedIn={signedIn}
-              target={{ exercise: "preguntar", itemId: String(order), question: `${hanzi} · ${question}`, expected: [answer.text, ...answer.examples.map((e) => e.zh)].join(" · "), answer: "", correct: false }}
-            />
-          </div>
+          <AiAnswer order={order} label={`${hanzi} · ${question}`} answer={answer} signedIn={signedIn} />
           <Button
             variant="outline"
             size="lg"

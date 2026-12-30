@@ -27,7 +27,7 @@ export function WordConsult({
   return (
     <div className="flex flex-col gap-3">
       {bookmark && <div className="flex justify-end max-sm:hidden">{bookmark}</div>}
-      <CardBack mascot dense collapseExamples headerAction={bookmark} examplesAction={<SentencePinyinToggle compact />} item={item} showPinyin={prefs.sentencePinyin} showTranslations lang="es" noteTerms={lesson.noteTerms} favoriteSentences={favoriteSentences} />
+      <CardBack explain mascot dense collapseExamples headerAction={bookmark} examplesAction={<SentencePinyinToggle compact />} item={item} showPinyin={prefs.sentencePinyin} showTranslations lang="es" noteTerms={lesson.noteTerms} favoriteSentences={favoriteSentences} />
     </div>
   );
 }
