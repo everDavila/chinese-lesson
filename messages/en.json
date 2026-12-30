@@ -983,7 +983,8 @@
         "history": {
           "start": "First pilot: twelve draft dialogues, four per level. You hear the line but do not see it until you answer. Plays with the device voice. Saves nothing.",
           "voz": "The questions and their correct replies now play in Xiaoxiao's voice, at normal and slow speed.",
-          "conversacion": "Now it is a two-turn conversation: their lines on the left, yours on the right. The wrong replies were rewritten so they are harder to rule out. “Exit” goes back to the lab. The new lines play with the device voice."
+          "conversacion": "Now it is a two-turn conversation: their lines on the left, yours on the right. The wrong replies were rewritten so they are harder to rule out. “Exit” goes back to the lab. The new lines play with the device voice.",
+          "dialogo": "Now it is a written dialogue: the speaker is in the margin and your line fills in when you answer. All three replies stay in view, translated, and what links the question to its reply is underlined."
         }
       },
       "lee-un-texto": {

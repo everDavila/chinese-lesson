@@ -5544,6 +5544,37 @@ Capturas: `bitacora-capturas/2026-12-29/foco-teclado-antes-390-claro.png`, `foco
 - `responde-cuaderno` queda unida y probada en local, sin publicar: espera el GO de Ever a las capturas.
 - Sin probar: el foco pantalla por pantalla, celular real y producción con sesión.
 
+## 2026-12-29 — Propuesta para «Responde» (sin aprobar)
+
+Prototipo en `design/practicar/responde/prototipo.html`, con cuatro de las doce conversaciones. Nada programado: espera el GO de Ever.
+La conversación pasa de burbujas a un diálogo escrito; las respuestas ya no desaparecen al corregir y el porqué ocupa el sitio de la pregunta.
+Medido de 320 a 1280 px: nada se mueve al responder desde 360 px; a 320 px, una de las ocho preguntas baja 12 px.
+Capturas: `bitacora-capturas/2026-12-29/31-responde-hoy-390-claro.png`, `31-responde-propuesta-390-claro.png` y `31-responde-propuesta-390-oscuro.png`.
+
+## 2026-12-29 — «Responde» como diálogo escrito (D50)
+
+GO de Ever a los cuatro cambios de la propuesta. Rama `responde-cuaderno`. La conversación deja las burbujas: quién habla al margen y tu
+renglón, vacío, que se completa. Las tres respuestas ya no desaparecen, el porqué ocupa el sitio de la pregunta y se subraya lo que une las dos
+frases (en 16 de las 24 preguntas se marcan las dos). El audio deja el rojo.
+
+**Lo que costó.** A 360 px las respuestas bajaban al corregir, porque el diálogo crecía. Ahora el sitio está reservado desde el principio
+con el texto invisible; en tu renglón van las tres respuestas superpuestas, para que el alto no delate cuál es.
+
+**Cambia:** «Escuchar las dos» ya no está (cada frase tiene su botón); dónde estás y quién te habla sale solo en el primer turno.
+**No cambia:** qué se guarda, la ayuda contada, la rotación ni el contenido. En Practicar sigue oculto hasta que haya conversaciones revisadas.
+
+**Probado:** `responde-cuaderno.mjs` (nuevo; doce conversaciones, cada respuesta posible, 320 a 1280 px, con pinyin y en WebKit a 390),
+`capturas-responde.mjs`, `responde-con-sesion.mjs` en `hanzi-dev` (con las conversaciones marcadas como revisadas solo durante la prueba),
+unitarias, `tsc`, `eslint`, `next build` y Xiaomo. **Sin probar:** celular real.
+A 360×640, el segundo turno queda hasta 11 px más alto que la pantalla; con pinyin, hasta 131 px.
+Capturas: `bitacora-capturas/2026-12-29/32-responde-*.png`.
+
+## 2026-12-29 — Integración de responde-cuaderno
+
+- Subida con GO de Ever, tras ver las capturas: `responde-cuaderno` (eeac0854), sin migración. «Responde» pasa de burbujas a diálogo escrito (D50). Se ve en `/lab/responde`; en Practicar sigue oculto hasta que haya conversaciones revisadas.
+- Pruebas sobre la unión: tsc, eslint, 640 unitarias, next build, validadores de contenido y español, visuales, Xiaomo (los 2 fallos conocidos), responde-cuaderno (360 y 390, y WebKit a 390), capturas-responde y, contra `hanzi-dev`, responde-con-sesion.
+- Sin probar: celular real y producción con sesión.
+
 ## 2026-12-29 — Lectura completa de las traducciones de HSK 1 a 3 (`traducciones-ejemplos`)
 
 Leídas las 2725 frases de ejemplo distintas contra el chino. Cambian las de 237: 87 cambios en español y 247 en inglés, contando las frases que están en varias palabras.

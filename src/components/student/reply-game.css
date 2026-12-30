@@ -1,0 +1,140 @@
+/* «Responde» (D50, prototipo: design/practicar/responde/prototipo.html): un diálogo escrito, como en el libro de chino.
+   Quién habla va al margen y su renglón al lado; el tuyo está vacío y se completa. Las respuestas tienen alto fijo
+   (--res-row) y el porqué ocupa el sitio de la pregunta: al corregir no se mueve nada. */
+.res {
+  --res-rule: color-mix(in oklab, var(--input) 45%, var(--card));
+  --res-row: clamp(62px, 9.6dvh, 84px);
+  --res-who: 70px;
+  --drop: 68px;
+  flex: 1 0 auto;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  min-width: 0;
+}
+.res-script { flex: 1 0 auto; display: flex; flex-direction: column; min-width: 0; outline: none; scroll-margin-top: 128px; }
+.res-where { padding: 2px 16px 8px 20px; font-size: 14px; color: var(--muted-foreground); }
+
+.res-line { display: grid; grid-template-columns: var(--res-who) minmax(0, 1fr) auto; align-items: center; column-gap: 0; padding: 4px 14px 4px 20px; border-top: 1px solid var(--res-rule); }
+.res-script > .res-line { flex: 1 0 96px; }
+.res-script > .res-mine { flex-basis: 84px; background: var(--card); }
+.res-script > .res-past { flex: none; min-height: 38px; padding-block: 0; }
+.res-who { font: 500 14px/1.2 var(--font-source-serif), serif; color: var(--muted-foreground); }
+.res-text { min-width: 0; }
+.res-zh { font: 400 24px/1.3 var(--font-noto-serif-sc), serif; color: var(--hanzi-ink); text-wrap: balance; }
+.res-es { font: 400 15px/1.3 var(--font-source-serif), serif; color: var(--muted-foreground); text-wrap: balance; }
+.res-past .res-zh { font-size: 18px; color: var(--muted-foreground); }
+.res-line .cua-say { margin-left: 8px; }
+/* El sitio reservado: mismas medidas que el renglón ya corregido (56 px son del botón de audio). */
+.res-room { grid-area: 1 / 2 / 2 / 4; display: grid; visibility: hidden; padding-right: 56px; }
+.res-room ~ .res-text { grid-area: 1 / 2; }
+.res-room ~ .cua-say { grid-area: 1 / 3; }
+.res-room > * { grid-area: 1 / 1; }
+.res-es[data-wait] { visibility: hidden; }
+/* Lo que une la pregunta con la respuesta. */
+.res-line [data-mark] { font-weight: 600; box-shadow: inset 0 -2px 0 currentColor; }
+/* El pinyin no engorda: ensancharía la palabra y el renglón podría partirse. */
+.res-line [data-mark] > :first-child:not(:last-child) { font-weight: 400; }
+
+/* Antes de responder: la voz sobre sus cuerdas, y tu renglón vacío con el cursor. */
+.res-voice { position: relative; grid-area: 1 / 2 / 2 / 4; display: flex; height: 76px; }
+.res-voice .voz { min-height: 0; place-items: center start; }
+.res-tools { position: absolute; inset: 0 0 0 auto; display: flex; align-items: center; gap: 6px; }
+.res-tools button { min-width: 48px; min-height: 48px; padding-inline: 10px; background: var(--background); }
+.res-blank { grid-area: 1 / 2 / 2 / 4; height: 34px; border-bottom: 1.5px solid var(--input); }
+.res-blank::before { content: ""; display: block; width: 2px; height: 26px; background: var(--foreground); animation: res-cursor 1.1s steps(2, jump-none) infinite; }
+@keyframes res-cursor { to { opacity: 0; } }
+
+/* La pregunta y, al corregir, el porqué: mismo alto. */
+.res-q { flex: none; height: 60px; display: flex; align-items: center; gap: 8px; padding: 0 16px 0 20px; border-top: 1px solid var(--res-rule); }
+.res-q h1 { flex: 1; font: 500 20px/1.2 var(--font-source-serif), serif; }
+.res-q button { min-height: 48px; }
+.res-q p { font: 500 16px/1.3 var(--font-source-serif), serif; text-wrap: balance; outline: none; }
+
+.res-opts { flex: none; background: var(--card); border-block: 1px solid var(--res-rule); }
+.res-opts > li { height: var(--res-row); display: flex; min-width: 0; }
+.res-opts > li + li { border-top: 1px solid var(--res-rule); }
+.res-opts .cua-opt { align-items: flex-start; padding: 0 50px 0 20px; }
+.res-opts .cua-mark { top: calc(50% - 11px); right: 16px; }
+.res-opts .res-zh { font-size: 22px; line-height: 1.25; white-space: nowrap; }
+.res-opts[data-size="long"] .res-zh { font-size: 20px; }
+.res-opts .res-es { font-family: inherit; font-size: 14px; line-height: 1.2; }
+.res-opts .cua-opt:is([data-state="right"], [data-state="wrong"]) .res-es { color: var(--foreground); }
+.res-opts .cua-opt[data-state="dim"] .res-zh { color: var(--muted-foreground); }
+
+/* Con el pinyin encima, cada respuesta necesita más alto; lo decide el alumno, no la corrección. */
+.res[data-pinyin] { --res-row: 78px; }
+.res[data-pinyin] .res-opts .res-zh { font-size: 20px; }
+.res[data-pinyin] .res-opts[data-size="long"] .res-zh { font-size: 17px; }
+
+/* El cierre: las conversaciones enteras, en la hoja del resumen. */
+.res-final { --res-who: 70px; }
+.res-final section { padding-bottom: 14px; }
+.res-final header { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 8px 14px 0 0; }
+.res-final .res-line { border: 0; align-items: start; padding-block: 5px; }
+.res-final .res-who { padding-top: 7px; }
+.res-final .res-zh { font-size: 21px; }
+.res-was { display: flex; align-items: center; gap: 6px; margin-top: 4px; font-size: 14px; }
+.res-was svg { flex: none; width: 15px; height: 15px; stroke-width: 3; color: var(--rating-1); }
+
+@media (prefers-reduced-motion: no-preference) { .res-line .cua-say, .res-text, .res-opts .res-es { animation: res-in .22s ease-out both; } }
+@keyframes res-in { from { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .res-blank::before { animation: none; } }
+
+@media (max-width: 639px) and (max-height: 700px) {
+  .res { --res-row: 54px; --drop: 56px; }
+  .res-script > .res-line:not(.res-past) { flex-basis: 64px; }
+  .res-script > .res-line.res-mine { flex-basis: 56px; }
+  .res-script > .res-past { min-height: 28px; }
+  .res-line { padding-block: 2px; }
+  .res-voice { height: 58px; }
+  .res-script .res-zh { font-size: 21px; }
+  .res-script .res-past ~ .res-line:not(.res-past) .res-zh { font-size: 20px; line-height: 1.2; }
+  .res-script .res-past .res-zh { font-size: 16px; }
+  .res-script .res-es { font-size: 13px; line-height: 1.2; }
+  .res-q { height: 50px; }
+  .res-q p { font-size: 15px; line-height: 1.25; }
+  .res-opts .cua-opt { padding-right: 44px; }
+  .res-opts .res-es { font-size: 13px; }
+}
+@media (max-width: 350px) {
+  .res { --res-who: 60px; --res-row: 60px; }
+  .res-line { padding-left: 14px; }
+  .res-script > .res-line:not(.res-past) .res-zh { font-size: 18px; line-height: 1.2; }
+  .res-q { padding-left: 14px; }
+  .res-q h1 { font-size: 18px; }
+  .res-q p { font-size: 14px; }
+  .res-opts .cua-opt { padding-left: 14px; }
+  .res-opts .res-zh { font-size: 19px; }
+  .res-opts[data-size="long"] .res-zh { font-size: 17px; }
+  .res[data-pinyin] .res-opts[data-size="long"] .res-zh { font-size: 14px; }
+  .res[data-pinyin] .res-opts[data-size="long"] .res-zh .text-xs { font-size: 10px; }
+}
+@media (min-width: 640px) and (max-width: 1023px) {
+  .res { width: min(600px, 100%); margin-inline: auto; border-inline: 1px solid var(--res-rule); }
+}
+/* Escritorio: el diálogo a la izquierda y las respuestas a la derecha, hasta 900 px. */
+@media (min-width: 1024px) {
+  .res { --res-who: 76px; flex: none; display: grid; grid-template: 76px minmax(0, 1fr) / minmax(0, 1fr) minmax(0, 1fr); width: min(900px, calc(100% - 96px)); height: clamp(400px, calc(100dvh - 268px), 500px); margin: auto; border: 1px solid var(--res-rule); }
+  .res-script { grid-row: 1 / 3; border-right: 1px solid var(--res-rule); }
+  .res-script > .res-line:first-child { border-top: 0; }
+  .res-where { padding: 18px 24px 12px 28px; font-size: 15px; }
+  .res-line { padding: 6px 20px 6px 28px; }
+  .res-zh { font-size: 28px; }
+  .res-es { font-size: 17px; }
+  .res-script > .res-past { min-height: 48px; }
+  .res-past .res-zh { font-size: 20px; }
+  .res-q { height: auto; border: 0; padding: 0 20px 0 28px; }
+  .res-q h1 { font-size: 22px; }
+  .res-q p { font-size: 17px; }
+  .res-opts { display: grid; grid-auto-rows: minmax(0, 1fr); border-bottom: 0; }
+  .res-opts > li { height: auto; min-height: 0; }
+  .res-opts .cua-opt { padding: 0 60px 0 28px; }
+  .res-opts .cua-mark { top: calc(50% - 13px); right: 22px; }
+  .res-opts .res-zh, .res-opts[data-size="long"] .res-zh { font-size: 25px; }
+  .res-opts .res-es { font-size: 16px; }
+  .res[data-pinyin] .res-opts .res-zh { font-size: 24px; }
+  .res[data-pinyin] .res-opts[data-size="long"] .res-zh { font-size: 20px; }
+  .res-final .res-line { padding-left: 20px; }
+  .res-final .res-zh { font-size: 24px; }
+}
