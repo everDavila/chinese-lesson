@@ -36,7 +36,7 @@ const VOCAB_TABS: { tab: Tab; label: string; short: string }[] = [
 
 // Elegir qué practicar (D52): una hoja de caligrafía con una fila por dimensión y un carácter por
 // ejercicio. Al elegir sube una hoja con la fuente, la cantidad y el botón de empezar. Se entra
-// siempre por el ejercicio: la hoja ya trae las pestañas de vocabulario (D53).
+// siempre por el ejercicio: la hoja ya trae las pestañas de vocabulario (D54).
 export function PracticePicker({
   replyLevels,
   levels: hskLevels,

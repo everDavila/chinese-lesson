@@ -5775,7 +5775,7 @@ Capturas: `2026-12-30/sin-ia-{antes,despues}-{ficha,tarjeta}-{con,sin}-matiz-390
 - Pruebas sobre la unión: tsc, eslint, 645 unitarias, next build, validadores, visuales, Xiaomo (los 2 fallos conocidos) y, contra `hanzi-dev`, entrada-practicar, ficha-sin-ia, repasar-frente, traduccion-pintada y clase-de-hoy. La entrada, también en WebKit y con mis-errores.
 - Sin probar: la ficha a 360 y 1280 px, celular real y producción con sesión.
 
-## 2026-12-30 — Practicar se empieza por el ejercicio (`practica-sin-extras`, D53)
+## 2026-12-30 — Practicar se empieza por el ejercicio (`practica-sin-extras`, D54)
 
 **Pedido de Ever:** dejar D52 como está y quitarle tres cosas. La fila «O empieza por las palabras» confundía, porque al
 entrar al ejercicio la hoja ya pide nivel HSK, tema, frecuencia o radicales. Nivel: Acompañamiento (se elige, todavía no se
