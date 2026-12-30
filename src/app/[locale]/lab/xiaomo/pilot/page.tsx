@@ -14,6 +14,7 @@ import { ListeningGame } from "@/components/student/listening-game";
 import { OrderGame } from "@/components/student/order-game";
 import { PairingGame } from "@/components/student/pairing-game";
 import { PinyinGame } from "@/components/student/pinyin-game";
+import { ReplyGame } from "@/components/student/reply-game";
 import { StudyCard } from "@/components/student/study-card";
 import { StudySheet } from "@/components/student/study-sheet";
 import { TonePractice } from "@/components/student/tone-practice";
@@ -28,6 +29,8 @@ import { buildSession as buildGrammarSession, flattenPoints, type GrammarPoint }
 import { seededRng } from "@/lib/pairing";
 import { buildQuestions as buildOrderQuestions } from "@/lib/order";
 import { ORDER_NOTES } from "@/lib/order-adjusts";
+import type { Dialogue } from "@/lib/dialogue";
+import dialogueData from "../../../../../../contenido/dialogos/muestra.json";
 import grammarData from "../../../../../../contenido/gramatica-hsk1-piloto.json";
 import { BENCH_LEXICON, BENCH_WORDS, benchLesson, benchLongLesson, benchPairsLesson, benchPairsLongLesson, BENCH_ALIKES, benchCloze, benchListenLesson, benchOrder, benchPinyinLesson, benchSoundsLesson, benchToneLesson } from "@/lib/xiaomo-bench-sample";
 
@@ -35,7 +38,7 @@ import { BENCH_LEXICON, BENCH_WORDS, benchLesson, benchLongLesson, benchPairsLes
 // ejemplo y sin sesión (signedIn = false: no guardan nada ni llaman a la base). Sirve para
 // ver y probar la pantalla de resultados con Xiaomo sin necesitar una cuenta de alumno.
 // ?p=tarjeta | ficha | parejas | oir | tonos | cultura | vacio-alumno | vacio-docente
-//   | pinyin | pinyin-largas | tonos-largas | parejas-largas | ordenar | ordenar-largas | completar | completar-largas | elegir | elegir-largas | sonidos | sonidos-largas | escribir | gramatica | gramatica-ia
+//   | pinyin | pinyin-largas | tonos-largas | parejas-largas | ordenar | ordenar-largas | completar | completar-largas | elegir | elegir-largas | sonidos | sonidos-largas | escribir | responde | gramatica | gramatica-ia
 // parejas20: cuatro rondas con 20 palabras fijas; con &fuente=x&n=20 el final ofrece «20 palabras más».
 // gramatica: 5 consignas HSK 1 con semilla fija (siempre las mismas), sin sesión.
 // gramatica-ia: las consignas de 想 y 很 con la revisión de la IA simulada (no llama a DeepSeek).
@@ -70,6 +73,8 @@ async function Pilot({ params, searchParams }: Pick<PageProps<"/[locale]/lab/xia
     case "elegir": return <ChooseGame lesson={benchLesson()} />;
     case "elegir-largas": return <ChooseGame lesson={benchLongLesson()} />;
     case "oir-parecidas": return <ListeningGame lesson={benchListenLesson()} others={BENCH_ALIKES} />;
+    // Las doce conversaciones, de HSK 1 a 3.
+    case "responde": return <ReplyGame level={1} dialogues={dialogueData.dialogues as Dialogue[]} />;
     // Frases reales de HSK 1 a 3: la que se distingue por una palabra, una corta y las más largas del temario.
     case "frases": {
       const wanted = ["这附近有超市吗？", "我生病了。", "世界就像一本书，不旅游的人只读了一页。", "今天的小饭馆明天就可以变成大饭店了。", "我们可以在二月二十八日三时左右见面吗？", "高铁比火车快很多。"];

@@ -2,6 +2,10 @@
 
 Una entrada por cada cambio aprobado por Ever: qué cambió, su ID en decisions.md y qué catálogos se tocaron.
 
+## 2026-12-29 · «Responde» como diálogo escrito
+- Aprobada D50. learning-patterns suma el caso. Catálogos: sin cambios (no muestran «Responde»).
+- Reutiliza `NotebookOption`, `VoiceDrop`, `FeedbackPanel` compacto y la hoja del resumen (`ResultsLayout` con `aside`). `Words` avisa con `data-mark` de lo marcado que no se toca. El diálogo vive en `reply-game.css`.
+
 ## 2026-12-29 · Foco de teclado visible en el anillo dorado
 - Sin decisión nueva: aplica la regla de foco de la auditoría UX/UI del 2026-10-12 (3:1 como mínimo). El anillo `ring-ring/50` medía 1,8 a 1,9:1; `ring-ring` mide 3,7 a 4,2:1 en claro y oscuro. 62 usos en 42 archivos, incluidos `Button` y `Checkbox`. Rescatado del pase `unslop-practicar`, que se descarta. Catálogos: sin cambios.
 

@@ -40,3 +40,34 @@ export const REPLY_SIZE = 4;
 
 /** Con qué nombre se guarda cada respuesta en la memoria (`item`). */
 export const replyItem = (dialogue: string, turn: number) => `${dialogue}#${turn + 1}`;
+
+/** Quién habla, al margen del diálogo. En HSK 3 no se dice quién es. */
+export const whoSays = (speaker?: string) => (!speaker ? "Te dicen" : speaker.startsWith("Una") ? "Ella" : "Él");
+
+const HAN = /\p{Script=Han}+/gu;
+/** Las piezas seguidas de una frase que forman `text`. */
+function piecesOf({ pieces }: ReadingLine, text: string): number[] {
+  for (let from = 0; from < pieces.length; from++) {
+    let to = from;
+    let joined = "";
+    while (to < pieces.length && joined.length < text.length) joined += pieces[to++];
+    if (joined === text) return Array.from({ length: to - from }, (_, i) => from + i);
+  }
+  return [];
+}
+
+/**
+ * Lo que une la pregunta con su respuesta (做什么 → 看书), en posiciones de `pieces`. Sale del porqué de la correcta, que
+ * ya nombra esas palabras: no hay que escribir nada aparte. Si el porqué no nombra las de una frase, esa queda sin marcar.
+ */
+export function linkMarks(turn: Turn): { ask: ReadonlySet<number>; reply: ReadonlySet<number> } {
+  const { line, why } = turn.options[turn.answer];
+  const ask = new Set<number>();
+  const reply = new Set<number>();
+  for (const [word] of why.matchAll(HAN)) {
+    const heard = piecesOf(turn.ask, word);
+    if (heard.length) heard.forEach((i) => ask.add(i));
+    else piecesOf(line, word).forEach((i) => reply.add(i));
+  }
+  return { ask, reply };
+}

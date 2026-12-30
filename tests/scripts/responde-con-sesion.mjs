@@ -72,8 +72,8 @@ try {
         if (i % 2 === 0) seen.push(d.id);
         const right = texts.indexOf(zh(turn.options[turn.answer].line));
         await options.nth(miss.includes(i) ? (right + 1) % 3 : right).click();
-        await page.getByText(miss.includes(i) ? "No era esa" : "¡Bien!", { exact: true }).waitFor();
-        await page.getByRole("button", { name: /^(Seguir la conversación|Otra conversación|Terminar)$/ }).click();
+        await page.locator("[role=status]").getByText(miss.includes(i) ? "No era esa" : "¡Bien!").waitFor();
+        await page.getByRole("button", { name: /^(Seguir|Otra conversación|Terminar)$/ }).click();
       }
       await page.getByRole("heading", { name: "¡Práctica completada!" }).waitFor();
       return seen;
