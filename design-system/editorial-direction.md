@@ -40,7 +40,7 @@ El HTML de showcase es una reinterpretación ajustada, no una copia del código 
 - Las celdas tienen contenido alineado según la naturaleza: hanzi cortos centrados; definiciones/explicaciones a la izquierda. Blanco visual intencional, no huecos enormes.
 - En móvil: consigna y estímulo en el mismo bloque, luego opciones, feedback y continuar al terminar. Conservar una posición lógica de la consigna (p. ej. al pie del estímulo) si se reconoce bien. El orden semántico debe seguir siendo claro.
 - En escritorio: estímulo a la izquierda y respuestas en cuadrícula a la derecha si el contenido cabe; en diálogos o lectura larga usar composición vertical. Acotar la anchura de este lienzo y evitar grandes huecos entre estímulo y resultado.
-- Acción primaria con el color y radio del Button existente; los controles pueden ser redondeados porque son controles, no porque todas las superficies deban serlo.
+- Acción primaria con el color y radio del Button existente; los controles pueden ser redondeados porque son controles, no porque todas las superficies deban serlo. Papel recto, controles redondeados, audio en círculo; las respuestas en cuadrícula son papel (D48).
 
 ## Ajustes propuestos antes de aprobar
 1. Líneas de cuadrícula: 1 CSS px compartido, contraste sutil pero perceptible. No duplicar borde entre celdas. Fondo de hover/foco y selección evidente, además de indicación no cromática.

@@ -28,6 +28,7 @@ export function ExampleSentence({
   audioClassName,
   className,
   notebook = false,
+  label = "En contexto",
 }: {
   word: { hanzi: string; pinyin: string; meaning: string };
   sentence: Example;
@@ -37,11 +38,13 @@ export function ExampleSentence({
   className?: string;
   /** En la hoja de cuaderno: a la izquierda, con el audio en su columna y la palabra en tinta. */
   notebook?: boolean;
+  /** Nombre para lectores de pantalla, si hay varias juntas. */
+  label?: string;
 }) {
   if (notebook) {
     const mark = "text-foreground";
     return (
-      <section aria-label="En contexto" className={cn("cua-line text-sm leading-normal text-muted-foreground lg:text-[17px]", className)}>
+      <section aria-label={label} className={cn("cua-line text-sm leading-normal text-muted-foreground lg:text-[17px]", className)}>
         <div>
           <p lang="zh-Hans" className="font-hanzi text-[22px] leading-[1.3] lg:text-[28px]"><Marked text={sentence.zh} span={findHanzi(sentence.zh, word.hanzi)} className={mark} /></p>
           {sentence.pinyin && <p lang="zh-Latn"><Marked text={sentence.pinyin} span={findPinyin(sentence.pinyin, word.pinyin)} className={mark} /></p>}
@@ -52,7 +55,7 @@ export function ExampleSentence({
     );
   }
   return (
-    <section aria-label="En contexto" className={cn("flex w-full flex-col items-center gap-0.5 text-center", className)}>
+    <section aria-label={label} className={cn("flex w-full flex-col items-center gap-0.5 text-center", className)}>
       <div className="flex items-center gap-2">
         <p lang="zh-Hans" className="font-hanzi text-xl leading-snug text-hanzi-ink">
           <Marked text={sentence.zh} span={findHanzi(sentence.zh, word.hanzi)} className={markClassName} />

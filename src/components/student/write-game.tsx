@@ -174,7 +174,17 @@ export function WriteGame({ lesson, signedIn = false, written = [], bookmarked =
             </div>
           </main>
           <div ref={panel} className="contents">
-            <FeedbackPanel compact result={verdict.right ? "right" : "wrong"} title={<span className="text-[17px] leading-tight font-semibold lg:text-xl">{verdict.title}</span>} actionLabel={nextLabel(session.isLast)} onAction={next} />
+            <FeedbackPanel compact result={verdict.right ? "right" : "wrong"} title={<span className="text-[17px] leading-tight font-semibold lg:text-xl">{verdict.title}</span>} actionLabel={nextLabel(session.isLast)} onAction={next} report={{
+              signedIn,
+              target: {
+                exercise: "escribir",
+                itemId: card.id,
+                question: `Escribe: ${card.meaning} (${card.pinyin})`,
+                expected: card.hanzi,
+                answer: reportedAttempt(card, attempt),
+                correct: verdict.right,
+              },
+            }} />
           </div>
         </>
       ) : (
@@ -182,6 +192,12 @@ export function WriteGame({ lesson, signedIn = false, written = [], bookmarked =
       )}
     </PracticeFrame>
   );
+}
+
+/** Lo que pasó al escribirla, para «Reportar»: qué trazos falló y si vio la ayuda. */
+function reportedAttempt(card: Card, attempt: WriteAttempt): string {
+  const misses = attempt.misses.flatMap((own, i) => Object.entries(own).map(([stroke, times]) => `${card.chars[i].char} trazo ${Number(stroke) + 1}${times > 1 ? ` (${times} veces)` : ""}`));
+  return [misses.length ? `Falló: ${misses.join(", ")}` : "Sin fallos", attempt.shown ? "vio el orden" : attempt.guided ? "con guía" : "de memoria"].join(" · ");
 }
 
 const sizeOf = (text: string) => (text.length > 44 ? "xlong" : text.length > 26 ? "long" : text.length > 14 ? "mid" : undefined);
@@ -287,8 +303,8 @@ function Writing({ card, isNew, onDone }: { card: Card; isNew: boolean; onDone: 
       </main>
       <PracticeActionBar notebook className="lg:justify-end">
         {/* Ya vista, puede seguir sin copiarla: nadie se queda atascado en un trazo. */}
-        <Button variant="outline" className="h-13 flex-1 text-base font-semibold lg:max-w-50" disabled={help === "showing"} onClick={help === "shown" ? finish : () => void show()}>{help === "shown" ? "Seguir" : "No me sale"}</Button>
-        <Button variant="outline" className="h-13 flex-1 text-base font-semibold aria-pressed:border-foreground aria-pressed:bg-accent dark:aria-pressed:border-foreground dark:aria-pressed:bg-accent lg:max-w-50" aria-pressed={guide} disabled={help !== "none"} onClick={toggle}>{guide ? "Quitar guía" : "Ver guía"}</Button>
+        <Button variant="secondary" className="esc-help" disabled={help === "showing"} onClick={help === "shown" ? finish : () => void show()}>{help === "shown" ? "Seguir" : "No me sale"}</Button>
+        <Button variant="secondary" className="esc-help" disabled={help !== "none"} onClick={toggle}>{guide ? "Quitar guía" : "Ver guía"}</Button>
       </PracticeActionBar>
     </>
   );

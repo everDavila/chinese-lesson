@@ -191,7 +191,17 @@ export function TypeWordGame({ lesson, questions, signedIn = false, more }: { le
       </main>
       <div ref={panel} className="contents">
         {checked ? (
-          <FeedbackPanel compact result={right ? "right" : "wrong"} title={right ? title : <span className="text-lg leading-tight font-semibold">{title}</span>} actionLabel={nextLabel(session.isLast)} onAction={next} />
+          <FeedbackPanel compact result={right ? "right" : "wrong"} title={right ? title : <span className="text-lg leading-tight font-semibold">{title}</span>} actionLabel={nextLabel(session.isLast)} onAction={next} report={{
+            signedIn,
+            target: {
+              exercise: "teclear",
+              itemId: card.id,
+              question: `¿Qué palabra falta? ${before}＿${after} · ${card.es}`,
+              expected: `${card.hanzi} ${card.pinyin}`,
+              answer: written.han ? typed.trim() : `${typed.trim()} → ${picked.join("")}`,
+              correct: right,
+            },
+          }} />
         ) : picked.some((_, i) => syllables[i].options.length > 1) ? (
           <div className="tec-undo"><Button variant="outline" className="h-13 px-5 text-base" onClick={() => setPicked(undoPick(picked, syllables))}>Borrar el último</Button></div>
         ) : (

@@ -1,7 +1,8 @@
 // npm run test:unit
 import assert from "node:assert/strict";
+import { readdirSync, readFileSync } from "node:fs";
 import { test } from "node:test";
-import { normalizeReport, REPORT_LIMITS, REPORT_REASONS, REPORT_REASON_LABEL } from "../../src/lib/content-report.ts";
+import { normalizeReport, reasonOptions, REPORT_EXERCISES, REPORT_LIMITS, REPORT_REASONS, REPORT_REASON_LABEL } from "../../src/lib/content-report.ts";
 
 const base = {
   exercise: "elegir",
@@ -30,6 +31,20 @@ test("los cuatro motivos tienen su texto, en el orden del diálogo", () => {
 test("rechaza ejercicio o motivo fuera de la lista", () => {
   assert.equal(normalizeReport({ ...base, exercise: "parejas" }), null);
   assert.equal(normalizeReport({ ...base, reason: "spam" }), null);
+});
+
+test("cada ejercicio tiene sus motivos: los comunes, dos en Preguntar y los de trazos en Escribir", () => {
+  assert.deepEqual(reasonOptions("frases").map((o) => o.label), REPORT_REASONS.map((r) => REPORT_REASON_LABEL[r]));
+  assert.deepEqual(reasonOptions("preguntar").map((o) => o.reason), ["wrong_answer", "other"]);
+  assert.deepEqual(reasonOptions("escribir").map((o) => o.reason), [...REPORT_REASONS]);
+  assert.equal(reasonOptions("escribir")[1].label, "Lo escribí bien y lo marcó mal");
+});
+
+test("la lista de ejercicios es la misma que la última migración que la cambió", () => {
+  const dir = "supabase/migrations/";
+  const last = readdirSync(dir).sort().map((f) => readFileSync(dir + f, "utf8")).findLast((sql) => sql.includes("add constraint content_reports_exercise_check"));
+  const list = last?.match(/exercise in \(([^)]*)\)/)?.[1].match(/\w+/g);
+  assert.deepEqual(list, [...REPORT_EXERCISES]);
 });
 
 test("rechaza tipos que no son los suyos y entradas que no son objeto", () => {

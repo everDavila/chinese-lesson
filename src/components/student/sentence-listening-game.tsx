@@ -119,6 +119,7 @@ export function SentenceListeningGame({ lesson, questions, signedIn = false, mor
           title={right ? "¡Bien!" : picked.key ? <MixedText text={`La clave: ${picked.key.hanzi} es «${picked.key.meaning}».`} /> : "No era esa"}
           actionLabel={nextLabel(session.isLast)}
           onAction={next}
+          report={{ signedIn, target: { exercise: "frases", itemId: card.id, question: `¿Qué significa lo que oyes? ${card.zh}`, expected: card.es, answer: picked.es, correct: right } }}
         />
       ) : (
         <div className="cua-gap" aria-hidden />

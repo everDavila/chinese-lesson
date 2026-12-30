@@ -20,9 +20,10 @@ const DESFASADOS = { S141: 'hábito; estar acostumbrado a; práctica habitual' }
 const matices = C.matices ?? []
 const ingles = C.ingles ?? [] // vive solo en la base: sin --db no hace nada
 const pinyin = C.pinyin ?? [] // todas las filas con ese chino y ese pinyin, de cualquier palabra
+const frasesIngles = C.frasesIngles ?? [] // el inglés de una frase, en todas las palabras que la llevan
 const maestras = C.maestras ?? [] // la estrella (sentences.is_master); vive solo en la base
 const problemas = []
-const cuenta = { significados: 0, categorias: 0, matices: 0, ingles: 0, frases: 0, quitadas: 0, traducciones: 0, pinyin: 0, maestras: 0, yaEstaban: 0 }
+const cuenta = { significados: 0, categorias: 0, matices: 0, ingles: 0, frases: 0, quitadas: 0, traducciones: 0, frasesIngles: 0, pinyin: 0, maestras: 0, yaEstaban: 0 }
 
 if (!db) {
   const archivos = new Map()
@@ -74,6 +75,13 @@ if (!db) {
     if (f?.es !== t.antes) { problemas.push(`${t.id} (${t.orden}) ${t.zh}: hay «${f?.es}»`); continue }
     f.es = t.despues
     cuenta.traducciones++
+  }
+  for (const x of frasesIngles) {
+    const con = [1, 2, 3].flatMap((n) => abrir(`ejemplos-hsk${n}-curados-codex.json`).examples.flatMap((e) => e.sentences)).filter((f) => f.zh === x.zh)
+    const viejas = con.filter((f) => f.en === x.antes)
+    if (!viejas.length && con.some((f) => f.en === x.despues)) cuenta.yaEstaban++
+    else if (!viejas.length) problemas.push(`${x.id} ${x.zh}: hay ${con.map((f) => `«${f.en}»`).join(' · ') || 'nada'}`)
+    else for (const f of viejas) { f.en = x.despues; cuenta.frasesIngles++ }
   }
   for (const x of C.frases) {
     const e = entrada(x.orden)
@@ -155,6 +163,13 @@ if (!db) {
     if (f?.translation_es === t.despues) cuenta.yaEstaban++
     else if (f?.status !== 'unreviewed' || f.translation_es !== t.antes) problemas.push(`${t.id} (${t.orden}) ${t.zh}: ${f?.status}, «${f?.translation_es}»`)
     else { cambios.push([`sentences?id=eq.${f.id}&status=eq.unreviewed`, { translation_es: t.despues }]); cuenta.traducciones++ }
+  }
+  for (const x of frasesIngles) {
+    const filas = await api(`sentences?select=id,translation_en,status&zh=eq.${encodeURIComponent(x.zh)}`)
+    const viejas = filas.filter((f) => f.translation_en === x.antes)
+    if (!viejas.length && filas.some((f) => f.translation_en === x.despues)) cuenta.yaEstaban++
+    else if (!viejas.length || viejas.some((f) => f.status !== 'unreviewed')) problemas.push(`${x.id} ${x.zh}: ${filas.map((f) => `${f.status}, «${f.translation_en}»`).join(' · ')}`)
+    else for (const f of viejas) { cambios.push([`sentences?id=eq.${f.id}&status=eq.unreviewed`, { translation_en: x.despues }]); cuenta.frasesIngles++ }
   }
   for (const x of C.frases) {
     const f = lista(x.orden).find((y) => y.zh === x.antes)

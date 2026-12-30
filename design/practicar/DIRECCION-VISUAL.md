@@ -81,7 +81,7 @@ oscura) y se usa por su nombre.
 - **Gramática** (D46, 2026-12-29): la corrección va en la franja del papel, sobre la frase del alumno; el panel dice qué
   sobra, qué falta o qué cambia de sitio.
 - **Escribir** (D47, 2026-12-29): en el cuadro donde se escribió, la palabra con el trazo fallado en rojo, que se vuelve a
-  dibujar, su dirección en palabras y la oración. Sin «Reportar» todavía: pide una migración.
+  dibujar, su dirección en palabras y la oración. «Reportar» trae motivos propios, sobre los trazos.
 - **Panel de abajo:** teñido de verde (acierto), rojo (fallo) o ámbar (ni lo uno ni lo otro), con icono, título («¡Bien!»,
   «No era esa», «No era así») y «Siguiente» en
   `primary`. Nunca avanza solo. Sin mascota: Xiaomo queda para el cierre.
@@ -101,7 +101,7 @@ ni aumenta el total (en los juegos sí puede volver). El final lo muestra y el a
 
 **Un mismo final en todas** (`practice/practice-results.tsx`): Xiaomo, «¡Práctica completada!»,
 «N de M a la primera», «Palabras para reforzar · N» y «Correctas · N» (recuadro con el hanzi en
-una línea, pinyin, significado; al tocar se abre la ficha) y, fijos abajo, «Reforzar N palabras» y
+una línea, pinyin, significado; al tocar se abre la ficha, una hoja de líneas rectas: D48) y, fijos abajo, «Reforzar N palabras» y
 «N palabras más». Reforzar es otra tanda aparte, con su contador; el resultado no cambia, solo
 añade «Recuperaste X de N». «¿Cómo se lee?» suma **lo que más cuesta** (el par de tonos que más
 se cruzó) y lo que elegiste en cada fallada. Gramática, Estudiar y Tarjetas usan el mismo armazón

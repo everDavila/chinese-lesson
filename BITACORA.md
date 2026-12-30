@@ -5365,6 +5365,30 @@ un cambio de texto y la frase anterior queda citada arriba.
 - **Pruebas:** `tsc`, `eslint`, 634 unitarias, `validate:content`, `validate:spanish`, `next build`, 29 visuales y 81 de Xiaomo, con sus dos fallos ya conocidos. `completar-cuaderno` a 360 y 390 px. Contra `hanzi-dev`: `traduccion-pintada`, `completar-con-sesion` y `clase-de-hoy` de 15 min.
 - **Sin probar:** celular real, producción con sesión y clase en vivo, que usa la misma ficha.
 
+## 2026-12-29 — Traducciones que no decían lo que dice el chino
+
+- 34 filas: 32 en inglés (30 frases) y dos en español. 他高 decía «He weighs 270 pounds»; 你有一只鸟吗, «Are you mad?»; 她昨天病了, «I was ill»; 我女儿常来看我,
+  «venía a verme» en vez de «viene a verme a menudo». Salieron al marcar los equivalentes: no es una revisión completa del inglés.
+- Lote `contenido/borradores/correcciones-ingles-frases.json`; `corregir-hsk2-3.mjs` tiene una sección nueva, `frasesIngles`. No cambia chino, pinyin ni audio.
+- Aplicado en los archivos y en `hanzi-dev` (respaldo `backups/supabase-dev-2026-12-29T2334.json`; repetirlo no cambia nada). En producción solo se simuló: cuadran las 34. **La carga espera el GO de Ever.**
+- 14 marcas de `equivalencias.json` al día. Hasta que se cargue la base, las que no encajen caen en la regla.
+- **Probado:** `tsc`, 634 unitarias y `validate:spanish`. Sin cambio de interfaz: no hay capturas. **Sin probar:** en pantalla.
+
+## 2026-12-29 — «Reportar» en Escribir, Frases y Teclear (rama `reportar-tres`)
+
+**Origen.** GO de Ever. Eran los tres ejercicios con panel de corrección que no dejaban avisar de un error: la base no los admitía.
+
+**Qué cambió.** Migración `20261229200000_reportar_escribir_frases_teclear.sql`: solo amplía la lista de ejercicios de `content_reports`; no
+toca permisos ni datos. La bandera sale en el panel de los tres, como en los demás. En «Escribir» los motivos hablan de los trazos («Lo escribí
+bien y lo marcó mal»), y el reporte dice qué trazos fallaron y si se usó la guía. `/lab/reportes` enseña el motivo con las palabras que vio el alumno.
+Una prueba unitaria compara la lista del código con la de la última migración.
+
+**Probado:** `tsc`, `eslint`, 636 unitarias, `test:db`, `next build`, Xiaomo (83), los guiones `*-cuaderno.mjs` de los tres a 360, 390 y 1280, y
+contra `hanzi-dev` sus `*-con-sesion.mjs` y `reportar-con-sesion.mjs` (nuevo: manda un reporte desde cada uno y lee lo guardado).
+Migración aplicada en `hanzi-dev`, con respaldo antes (`backups/supabase-dev-2026-12-30T0054.json`). **En producción no está aplicada.**
+**Sin probar:** celular real, y `/lab/reportes` con estos reportes a la vista.
+Capturas: `bitacora-capturas/2026-12-29/27-reportar-*.png` (4).
+
 ## 2026-12-29 — «Explicar», bajo las frases de la ficha
 
 - **Pedido de Ever:** cuando los ejemplos no bastan, un botón que explique la palabra. La IA la escribe la primera vez que un alumno la pide y queda guardada
@@ -5384,6 +5408,63 @@ un cambio de texto y la frase anterior queda citada arriba.
 - En producción «Preguntar» y la IA de Gramática no tienen ni una llamada registrada. Las claves están puestas; falta verlas responder allí.
 - Capturas: `bitacora-capturas/2026-12-29/explicar-{1-boton,2-respuesta,3-matiz,4-repasar}-{390,1280}{,-oscuro}.png` (16). El antes es `pintada-wei-*-despues.png`.
 
+## 2026-12-29 — «Reportar» en Escribir, Frases y Teclear (rama `reportar-tres`)
+
+**Origen.** GO de Ever. Eran los tres ejercicios con panel de corrección que no dejaban avisar de un error: la base no los admitía.
+
+**Qué cambió.** Migración `20261229200000_reportar_escribir_frases_teclear.sql`: solo amplía la lista de ejercicios de `content_reports`; no
+toca permisos ni datos. La bandera sale en el panel de los tres, como en los demás. En «Escribir» los motivos hablan de los trazos («Lo escribí
+bien y lo marcó mal»), y el reporte dice qué trazos fallaron y si se usó la guía. `/lab/reportes` enseña el motivo con las palabras que vio el alumno.
+Una prueba unitaria compara la lista del código con la de la última migración.
+
+**Probado:** `tsc`, `eslint`, 636 unitarias, `test:db`, `next build`, Xiaomo (83), los guiones `*-cuaderno.mjs` de los tres a 360, 390 y 1280, y
+contra `hanzi-dev` sus `*-con-sesion.mjs` y `reportar-con-sesion.mjs` (nuevo: manda un reporte desde cada uno y lee lo guardado).
+Migración aplicada en `hanzi-dev`, con respaldo antes (`backups/supabase-dev-2026-12-30T0054.json`). **En producción no está aplicada.**
+**Sin probar:** celular real, y `/lab/reportes` con estos reportes a la vista.
+Capturas: `bitacora-capturas/2026-12-29/27-reportar-*.png` (4).
+
+## 2026-12-29 — Propuesta: papel recto y botones redondeados (rama `ficha-cuaderno`)
+
+**Origen.** Ever vio esquinas rectas y redondeadas mezcladas en «Escribir». La regla existía a medias y la ficha no la cumplía: es la única
+pantalla de Practicar con tarjetas sueltas. GO de Ever para el prototipo; la app no cambia.
+
+**Propuesta.** Nivel Concentración: conocer una palabra. La ficha pasa a una sola hoja de líneas rectas, con la palabra en casillas y los mismos
+apartados en el mismo orden. En «Escribir», los dos botones de abajo van sin borde y con un fondo suave.
+**Probado:** el prototipo a 320, 360, 390 y 1280, claro y oscuro, con palabras de uno, dos y cuatro caracteres, sin desbordes.
+Prototipo: `design/practicar/ficha/prototipo.html`. Capturas: `bitacora-capturas/2026-12-29/28-bordes-hoy.png` y `28-bordes-propuesta.png`.
+
+## 2026-12-29 — La ficha como hoja de cuaderno y «Escribir» sin bordes en los botones (rama `ficha-cuaderno`, D48)
+
+**Origen.** GO de Ever a los cuatro cambios del prototipo anterior.
+
+**Qué cambió.**
+- `ficha-estudio.tsx`: una sola hoja recta con la palabra en casillas; los apartados son renglones con + y –. Mismo contenido y orden. Vale en
+  «Conocer» y en la ficha que se abre desde los resultados.
+- La frase usa `ExampleSentence`, como en los ejercicios: la palabra en negrita también en el pinyin y la traducción.
+- «Conocer» lleva la cabecera y la barra comunes. «Ver más frases» no se mueve al abrirse.
+- «Escribir»: «No me sale» y la guía, sin borde y con fondo suave. La guía ya no se marca como presionada: su texto ya cambia.
+- El pinyin conserva sus colores de tono: los del prototipo eran otros y eso sigue pendiente (D16).
+
+**Falló en el camino.** La primera frase perdió su nombre para lectores de pantalla («Frase en contexto»); lo detectó Xiaomo y se corrigió.
+
+**Probado:** `tsc`, `eslint`, 636 unitarias, `next build`, Xiaomo (83), `ficha-cuaderno.mjs` (nuevo; palabras de 1 a 4 caracteres en cinco
+anchos, claro y oscuro, y WebKit a 390), `escribir-cuaderno.mjs` y `escribir-con-sesion.mjs`. **Sin probar:** celular real, visuales y
+«Preguntar» con la IA dentro de la hoja nueva.
+Capturas: antes `bitacora-capturas/2026-12-29/28-bordes-hoy.png`; después `29-ficha-*.png` (4) y `29-escribir-botones-390-oscuro.png`.
+
+**Unión con `explicar-palabra`.** Chocaban en `ficha-estudio.tsx`. «Explicar» es ahora un renglón más de la hoja, tras las frases, con + y –
+(`ExplainWord` acepta `sheet`); en las otras fichas sigue como botón. El matiz escrito sale solo ahí. `ficha-con-sesion.mjs` (nuevo) lo comprueba
+en `hanzi-dev` sin llamar a la IA: 了 con su matiz y 跟 con la explicación ya guardada. **Sin repetir:** `explicar-ficha.mjs`, que gasta en DeepSeek.
+Repetidos sobre la unión: `tsc`, `eslint`, unitarias, `next build`, Xiaomo y `ficha-cuaderno.mjs`.
+Capturas: `bitacora-capturas/2026-12-29/30-ficha-explicar-390-claro.png` y `30-ficha-explicar-390-oscuro.png`.
+
+## 2026-12-29 — Integración de ingles-frases, reportar-tres, explicar-palabra y ficha-cuaderno
+
+- Unidas a `master` las cuatro. `reportar-tres` (`1539c274`) trae la migración `20261229200000_reportar_escribir_frases_teclear.sql`; las demás, ninguna. Sin variables ni dependencias.
+- **Base de producción**, con GO de Ever y respaldo previo `backups/supabase-2026-12-30T0208.json`: cargado `correcciones-ingles-frases.json` y aplicada la migración, que era la única pendiente. Comparado con el respaldo, cambiaron 32 frases (32 traducciones al inglés y 2 al español) y ningún significado.
+- **Pruebas, con las cuatro juntas:** `tsc`, `eslint`, 637 unitarias, `validate:content`, `validate:spanish`, `next build`, 29 visuales y 81 de Xiaomo, con sus dos fallos ya conocidos. `ficha-cuaderno.mjs` (280 fichas) y `escribir-cuaderno` a 360 y 390 px. Contra `hanzi-dev`: `ficha-con-sesion`, `reportar-con-sesion` y `clase-de-hoy` de 15 min. `test:db` antes de sumar `ficha-cuaderno`, que no toca la base.
+- **Sin probar:** «Explicar» con la IA real (gasta; su sesión sí lo probó en desarrollo), un reporte en producción, celular real y producción con sesión.
+
 ## 2026-12-29 — «Repasar»: decidir en el frente y comprobar (D49)
 
 - **Idea de Ever,** con su propia maqueta: las cuatro valoraciones a la vista desde el frente. Antes había cuatro botones casi iguales y no se podía valorar sin girar.
@@ -5396,3 +5477,4 @@ un cambio de texto y la frase anterior queda citada arriba.
   `explicar-ficha`, `lo-de-ayer`, `clase-de-hoy` de 15 min y `clase-sin-senal`. A 360, 390 y 1280 px, claro y oscuro. **Sin probar:** celular real, lector de pantalla y visuales de Playwright.
 - `clase-sin-senal` falla en modo desarrollo por el peso de la página con señal lenta; con la compilación real pasa (711 ms).
 - Capturas: `bitacora-capturas/2026-12-29/repasar-{1-frente,2-respuesta}-{360,390,1280}{,-oscuro}-{antes,despues}.png`, y `repasar-{3-ficha,4-sin-decidir,5-dos-caracteres}-*-despues.png`.
+- **Unión con `master`** (`f67a232f`, con `ficha-cuaderno`): solo chocaron documentos. Repetidos `tsc`, `eslint`, 637 unitarias, `next build`, Xiaomo, `repasar-frente` y `clase-sin-senal`. La fila de valoraciones queda redondeada, como en el prototipo aprobado; si la D48 debe hacerla recta, lo decide Ever.

@@ -6,6 +6,10 @@ Una entrada por cada cambio aprobado por Ever: qué cambió, su ID en decisions.
 - Aprobada D49. learning-patterns suma el caso. Catálogos: sin cambios.
 - Pieza nueva: `study-answer` (la respuesta corta). `CardFront` acepta el tamaño de la casilla y puede ir sin el renglón del pinyin.
 
+## 2026-12-29 · Papel recto, controles redondeados
+- Aprobada D48; D15 queda solo para las pantallas fuera de Practicar. editorial-direction y DIRECCION-VISUAL.md al día. Catálogos: sin cambios (no muestran la ficha).
+- La ficha reutiliza `NotebookCells`, `NotebookSay` y `ExampleSentence` (que acepta `label`); la hoja vive en `ficha-estudio.css`.
+
 ## 2026-12-29 · «Escribir» de memoria, en una casilla grande
 - Aprobada D47. learning-patterns y DIRECCION-VISUAL.md suman el caso. Catálogos: sin cambios.
 - Pieza nueva: `practice/write-pad` (una casilla para un carácter). `WordSheet` y `PracticeResults` aceptan una fila de acciones en la ficha.
