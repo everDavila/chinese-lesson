@@ -5768,3 +5768,9 @@ temporal ya borrado): falla con el código viejo y pasa con el nuevo, con 爱 y 
 **LISTA PARA INTEGRAR** (2026-12-30). Puede chocar con `repasar-ficha`, que toca la misma ficha.
 
 Capturas: `2026-12-30/sin-ia-{antes,despues}-{ficha,tarjeta}-{con,sin}-matiz-390-{claro,oscuro}.png`.
+
+## 2026-12-30 — Integración de entrada-practicar y tarjetas-sin-ia
+
+- Subidas con GO de Ever, tras enviarle las capturas, sin migración: `entrada-practicar` (03b28c82), la entrada de Practicar como hoja de caligrafía (D52), y `tarjetas-sin-ia` (80b8ca98), fuera «Explicar» y «¿Tienes una duda…?» de la ficha y las tarjetas; el matiz escrito vuelve a «Matiz».
+- Pruebas sobre la unión: tsc, eslint, 645 unitarias, next build, validadores, visuales, Xiaomo (los 2 fallos conocidos) y, contra `hanzi-dev`, entrada-practicar, ficha-sin-ia, repasar-frente, traduccion-pintada y clase-de-hoy. La entrada, también en WebKit y con mis-errores.
+- Sin probar: la ficha a 360 y 1280 px, celular real y producción con sesión.
