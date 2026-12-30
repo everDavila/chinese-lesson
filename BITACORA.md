@@ -5647,3 +5647,9 @@ to find Server Action»), tres minutos después de crearse otro despliegue. Esa 
 - **Sin probar:** en producción con sesión, y el aviso cuando de verdad se acaba el tiempo.
 
 **LISTA PARA INTEGRAR** (2026-12-29). Sin migración, variables ni dependencias.
+
+## 2026-12-30 — Integración de cierre-comun y preguntar-sin-rapida
+
+- Subidas con GO de Ever, tras ver las capturas, sin migración y sin clase abierta: `cierre-comun` (147b1aad), un mismo cierre para Gramática, Repasar, Conocer, Mis errores y Clase de hoy (D25) con ocho reacciones de Xiaomo (D51), y `preguntar-sin-rapida` (2de69857), «Preguntar» usa una sola llamada razonada.
+- Pruebas sobre la unión: tsc, eslint, 645 unitarias, next build, validadores, visuales, Xiaomo (los 2 fallos conocidos), cierre-comun (todos los anchos y WebKit a 390), resumen-cuaderno, mis-errores, repasar-frente, clase-de-hoy, clase-en-inicio, clase-sin-senal, tope-repasar y ensayo-clase en WebKit.
+- Sin probar: celular real, producción con sesión y «Preguntar» con DeepSeek en producción.
