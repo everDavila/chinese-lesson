@@ -5790,3 +5790,11 @@ Capturas: `2026-12-30/sin-ia-{antes,despues}-{ficha,tarjeta}-{con,sin}-matiz-390
 - Subidas con GO de Ever, tras enviarle las capturas, sin migración: `entrada-practicar` (03b28c82), la entrada de Practicar como hoja de caligrafía (D52), y `tarjetas-sin-ia` (80b8ca98), fuera «Explicar» y «¿Tienes una duda…?» de la ficha y las tarjetas; el matiz escrito vuelve a «Matiz».
 - Pruebas sobre la unión: tsc, eslint, 645 unitarias, next build, validadores, visuales, Xiaomo (los 2 fallos conocidos) y, contra `hanzi-dev`, entrada-practicar, ficha-sin-ia, repasar-frente, traduccion-pintada y clase-de-hoy. La entrada, también en WebKit y con mis-errores.
 - Sin probar: la ficha a 360 y 1280 px, celular real y producción con sesión.
+
+## 2026-12-30 — Propuesta: «Clase de hoy» como hoja que se escribe (rama `clase-hoja`, SIN ACEPTAR)
+
+- **Por qué:** la clase son ocho pantallas casi vacías e iguales, con las partes escondidas en un enlace. «Empezar» mide 36 px de alto y «Salir», 32.
+- **Idea:** una sola hoja con un carácter por parte, en gris como en una cartilla; pasa a tinta al terminarla. Nivel: Acompañamiento.
+- **Prototipo:** `design/practicar/clase-de-hoy/prototipo.html`, contra capturas de hoy con los mismos datos. Mirado a 320, 360, 390 y 1280 px, claro y oscuro. Sin código de la app.
+
+Capturas: `bitacora-capturas/2026-12-30/clase-hoja-*.png`.
