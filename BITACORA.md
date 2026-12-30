@@ -5612,3 +5612,23 @@ to find Server Action»), tres minutos después de crearse otro despliegue. Esa 
 - Origen: a las 22:22, tras publicar `ceaafc54`, producción rechazó una petición de la clase. La integradora solo miraba la última respuesta guardada antes de publicar. Desde ahora mira también `student_classes` de hoy sin `finished_at` y, si hay una abierta, pregunta a Ever.
 - Pruebas sobre la unión: tsc, eslint, 640 unitarias, next build, validadores, visuales, Xiaomo (los 2 fallos conocidos), retomar-version-vieja y version-nueva con dos compilaciones, siete recorridos de la clase y traduccion-pintada.
 - Sin probar: celular real y producción con sesión.
+
+## 2026-12-29 — Cinco palabras de cantidad ya no salen como «numeral» (rama `etiqueta-cantidad`)
+
+**Problema.** La ficha daba la misma clase a 一下, 一点儿, 一些, 一会儿 y 半天 que a 八: «numeral». El temario
+oficial las pone aparte, en 数量. 好多 se queda como está: el temario la da como 数.
+
+**Cambio.** Etiqueta nueva «cantidad» («quantity» en inglés) en `student-labels.ts`, en Gestionar y en
+`build-catalogo.mjs`. Las palabras de HSK 4-9 que guardan 数量 en chino toman la etiqueta solas. Lote
+`correcciones-cantidad.json` con las cinco filas. No cambia el diseño. Nivel: Concentración.
+
+**Orden al publicar.** Primero el código y después las cinco filas en producción (con respaldo). Al revés, la ficha
+mostraría «quantity» en español hasta que subiera el código.
+
+**Probado.** `hanzi-dev`: respaldo, lote aplicado y repetido sin cambios. Ficha con alumno temporal, ya borrado: las cinco
+dicen «cantidad» y 八 sigue en «numeral». tsc, eslint, 641 unitarias, validate:content, validate:spanish y build bien.
+**Sin probar:** producción, Gestionar en pantalla, inglés en pantalla y las palabras de HSK 4-9 en pantalla.
+
+**Estado.** NO está lista para integrar: falta que Ever apruebe el término y la carga en producción.
+
+Capturas: `2026-12-29/ficha-cantidad-antes-390-{claro,oscuro}.png`, `2026-12-29/ficha-cantidad-despues-390-{claro,oscuro}.png`.
