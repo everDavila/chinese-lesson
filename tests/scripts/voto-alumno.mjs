@@ -29,7 +29,9 @@ const sense = async (hanzi) => {
 };
 
 const { data: lesson } = await db.from("lessons").select("id, teacher_id").limit(1).single();
-const code = "VQ" + Math.random().toString(36).slice(2, 6).toUpperCase().replace(/[^A-Z2-9]/g, "Z");
+// La base solo admite códigos sin I, L, O, 0 ni 1 (^[A-HJ-KM-NP-Z2-9]{6}$).
+const CODE_CHARS = "ABCDEFGHJKMNPQRSTUVWXYZ23456789";
+const code = "VQ" + Array.from({ length: 4 }, () => CODE_CHARS[Math.floor(Math.random() * CODE_CHARS.length)]).join("");
 const { data: session, error } = await db
   .from("class_sessions")
   .insert({ lesson_id: lesson.id, teacher_id: lesson.teacher_id, join_code: code })

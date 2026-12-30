@@ -16,7 +16,7 @@ import { cn } from "@/lib/utils";
 
 export type ExplorerItem = { id: string; title: string; words: number; mastered: number; inProgress: number; icon: ThemeIconName; href: string; family: FamilyId };
 
-const focusRing = "focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-ring/50";
+const focusRing = "focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-ring";
 const OCHRE = { "--a": "var(--dim-voc)" } as CSSProperties;
 const FILTER_KEY = { all: "filterAll", started: "filterStarted", new: "filterNew", done: "filterDone" } as const;
 

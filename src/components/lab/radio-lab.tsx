@@ -340,7 +340,7 @@ export function RadioLab({ items, message, path }: { items: HuntItem[]; message:
               aria-checked={level === l}
               onClick={() => setLevel(l)}
               className={cn(
-                "flex min-h-14 flex-col gap-0.5 rounded-xl border-[1.5px] bg-card px-3 py-2.5 text-left outline-none focus-visible:ring-3 focus-visible:ring-ring/50",
+                "flex min-h-14 flex-col gap-0.5 rounded-xl border-[1.5px] bg-card px-3 py-2.5 text-left outline-none focus-visible:ring-3 focus-visible:ring-ring",
                 level === l ? "border-gold shadow-[inset_0_0_0_1px_var(--gold)]" : "border-border",
               )}
             >
@@ -548,7 +548,7 @@ export function RadioLab({ items, message, path }: { items: HuntItem[]; message:
               type="button"
               disabled={phase !== "ready"}
               onClick={() => answerTap(t)}
-              className="flex min-h-24 flex-col items-center justify-center gap-1 rounded-xl border-[1.5px] border-border bg-card p-2 text-sm font-medium outline-none focus-visible:ring-3 focus-visible:ring-ring/50 disabled:opacity-50"
+              className="flex min-h-24 flex-col items-center justify-center gap-1 rounded-xl border-[1.5px] border-border bg-card p-2 text-sm font-medium outline-none focus-visible:ring-3 focus-visible:ring-ring disabled:opacity-50"
             >
               <svg viewBox="0 0 64 40" className="h-10 w-16" aria-hidden>
                 <path

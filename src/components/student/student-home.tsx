@@ -177,7 +177,7 @@ async function ContinueSection() {
     <section aria-labelledby="continue-title" className="space-y-3 lg:col-start-1 lg:row-start-2">
       <h2 id="continue-title" className={sectionTitle}>{t("homeContinueTitle")}</h2>
       {theme ? (
-        <Link href={startThemeHref(theme.id)} className="flex items-center gap-4 rounded-2xl border border-border bg-card p-4 transition-colors hover:border-gold/60 focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-ring/50">
+        <Link href={startThemeHref(theme.id)} className="flex items-center gap-4 rounded-2xl border border-border bg-card p-4 transition-colors hover:border-gold/60 focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-ring">
           <span lang="zh-Hans" aria-hidden className="grid size-14 shrink-0 place-items-center rounded-xl bg-gold/20 font-hanzi text-3xl text-gold">{THEME_GLYPH[theme.icon]}</span>
           <span className="flex min-w-0 flex-1 flex-col gap-2">
             <span>
@@ -195,7 +195,7 @@ async function ContinueSection() {
           <ArrowRight className="size-5 shrink-0 text-muted-foreground" aria-hidden />
         </Link>
       ) : (
-        <Link href="/aprende" className="flex items-center gap-4 rounded-2xl border border-dashed border-border p-4 transition-colors hover:bg-muted focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-ring/50">
+        <Link href="/aprende" className="flex items-center gap-4 rounded-2xl border border-dashed border-border p-4 transition-colors hover:bg-muted focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-ring">
           <span className="min-w-0 flex-1">
             <span className="block font-medium">{t("homeContinueEmptyTitle")}</span>
             <span className="block text-sm text-muted-foreground">{t("homeContinueEmptyText")}</span>
@@ -216,7 +216,7 @@ async function RhythmSection() {
         <div className={cn("p-4", recalcSoft)}><WeekStreak streak={streak} bare /></div>
         <div className={cn("px-4 py-3", recalcSoft)}><DailyGoal todayMs={streak.todayMs} goalMinutes={streak.goalMinutes ?? DEFAULT_GOAL_MINUTES} options={GOAL_OPTIONS} bare /></div>
         {lastWeek && (
-          <Link href="/estudiante/semana" className="flex min-h-14 items-center gap-3 rounded-b-2xl px-4 py-3 transition-colors hover:bg-muted focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-ring/50">
+          <Link href="/estudiante/semana" className="flex min-h-14 items-center gap-3 rounded-b-2xl px-4 py-3 transition-colors hover:bg-muted focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-ring">
             <span className="min-w-0 flex-1">
               <span className="block font-medium">{t("homeLastWeek")}</span>
               <span className="block text-sm text-muted-foreground tabular-nums">{t("homeLastWeekDetail", { days: lastWeek.days, time: durationText(lastWeek.minutes) })}</span>

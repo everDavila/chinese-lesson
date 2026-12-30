@@ -13,7 +13,7 @@ import { cn } from "@/lib/utils";
 // Entrada del piloto de Gramática: nivel → tema → ficha del tema → practicar. Prototipo aprobado por
 // Ever el 2026-12-27 (BRIEF-GRAMATICA-NIVELES.md, «Entrada por temas»).
 
-const FOCUS = "focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-ring/50";
+const FOCUS = "focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-ring";
 /** Desde aquí el resultado lleva ✓: con menos, el tema está visto, pero no sabido. */
 const GOOD = 0.8;
 const plural = (n: number, one: string, many: string) => `${n} ${n === 1 ? one : many}`;

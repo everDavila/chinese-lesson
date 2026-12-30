@@ -106,7 +106,7 @@ export function DeckSave({ senseIds, decks, onSaved }: { senseIds: string[]; dec
                       onChange={(e) => setName(e.target.value)}
                       placeholder={t("deckNewPlaceholder")}
                       disabled={decks.length >= MAX_DECKS}
-                      className="min-h-11 min-w-0 flex-1 rounded-lg border border-input bg-background px-3 text-base outline-none focus-visible:ring-3 focus-visible:ring-ring/50 disabled:opacity-50"
+                      className="min-h-11 min-w-0 flex-1 rounded-lg border border-input bg-background px-3 text-base outline-none focus-visible:ring-3 focus-visible:ring-ring disabled:opacity-50"
                     />
                     <Button type="submit" disabled={pending || decks.length >= MAX_DECKS} className="min-h-11 px-4">{t("deckCreate")}</Button>
                   </div>
@@ -125,7 +125,7 @@ export function DeckSave({ senseIds, decks, onSaved }: { senseIds: string[]; dec
                               type="button"
                               disabled={pending || room <= 0}
                               onClick={() => add(d)}
-                              className="flex min-h-12 w-full cursor-pointer items-center justify-between gap-3 rounded-xl border border-border bg-card px-4 text-left hover:bg-muted focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-ring/50 disabled:cursor-not-allowed disabled:opacity-50"
+                              className="flex min-h-12 w-full cursor-pointer items-center justify-between gap-3 rounded-xl border border-border bg-card px-4 text-left hover:bg-muted focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-ring disabled:cursor-not-allowed disabled:opacity-50"
                             >
                               <span className="min-w-0 truncate font-medium">{d.name}</span>
                               <span className="shrink-0 text-sm text-muted-foreground tabular-nums">{room <= 0 ? t("deckFull") : t("deckWords", { n: d.count })}</span>

@@ -5510,6 +5510,40 @@ Capturas: `bitacora-capturas/2026-12-29/tope-antes/1-portada-repasar.png` y `top
 - Pruebas sobre la unión: tsc, eslint, 638 unitarias, next build, visuales, Xiaomo (los 2 fallos conocidos) y, contra `hanzi-dev`, tope-repasar, repasar-frente, clase-de-hoy, ensayo-clase en WebKit, clase-sin-senal, lo-de-ayer, volver-con-atraso y ya-las-sabes.
 - Sin probar: celular real y producción con sesión.
 
+## 2026-12-29 — ¿Alcanza la clase para HSK 3 a fines de marzo? (`ritmo-hsk3`)
+
+El brief decía que una tanda por clase «llega justo». Simulado con las reglas reales (variante de `scripts/simular-clases.mjs`, sin leer
+ninguna cuenta: 96 palabras vistas, repasos vencidos, 92 días, 85 % de acierto), no llega: 30 minutos diarios dan entre 280 y 380 palabras vistas
+de 1000, y dos clases de 30, entre 510 y 710. Sin contar las que ya sepa y pase en «¿Ya las sabes?».
+
+- **Las reglas no son el freno.** Con 30 minutos diarios: contar «Completar» como repaso suma 2 a 8 palabras; permitir más nuevas con atraso, 25 a 33, con más cola; dejar
+  media clase al repaso, 0 a 32. Doblar el tiempo suma 226 a 331. No se cambió ninguna regla.
+- **Corregido** en `BRIEF-CLASE-DE-HOY.md`, con la tabla. Solo documentos: sin pruebas de la app ni capturas.
+- **Es un modelo:** acierto fijo y al azar, y un atraso inicial de 96 (son 91). Falta saber cuántas palabras conoce ya Ever.
+
+**LISTA PARA INTEGRAR** (2026-12-29). Solo documentos, sin migración ni variables.
+
+## 2026-12-29 — Foco de teclado que se ve (`foco-teclado`)
+
+El pase de diseño `unslop-practicar` (2026-12-23) quedó viejo con los ejercicios de cuaderno (D35 a D43); de él solo se rescata el foco. Con
+el GO de Ever:
+
+- **El anillo de foco dorado iba al 50 %:** 1,8 a 1,9:1 contra el papel y la superficie, cuando un indicador de foco pide 3:1. Pasa a `ring-ring`
+  entero: 3,8 y 4,2:1 en claro, 3,9 y 3,7:1 en oscuro. Mismo grosor y mismo color; solo deja de ser casi invisible.
+- **62 usos en 42 archivos** (`focus-visible:` y un `focus-within:`), incluidos `Button` y `Checkbox` de `components/ui`. Nada más cambia: el
+  contorno global de `globals.css` sigue para lo hecho a mano.
+
+**Probado:** `tsc`, `eslint` y el foco con teclado en `/es/aprende`, 390 px a 3x, claro y oscuro, antes y después. **Sin probar:** cada una de las
+42 pantallas; el cambio es el mismo en todas.
+Capturas: `bitacora-capturas/2026-12-29/foco-teclado-antes-390-claro.png`, `foco-teclado-despues-390-claro.png` y las dos `-oscuro`.
+
+## 2026-12-29 — Integración de foco-teclado y ritmo-hsk3
+
+- Subidas por la orden de Ever de integrar lo marcado, sin migración: `foco-teclado` (77b15cb1), el anillo de foco del teclado entero en vez de al 50 %, y `ritmo-hsk3` (363d1054), solo documentos.
+- Pruebas sobre la unión: tsc, eslint, 638 unitarias, next build, visuales, Xiaomo (los 2 fallos conocidos) y, contra `hanzi-dev`, voto-alumno y clase-de-hoy.
+- `responde-cuaderno` queda unida y probada en local, sin publicar: espera el GO de Ever a las capturas.
+- Sin probar: el foco pantalla por pantalla, celular real y producción con sesión.
+
 ## 2026-12-29 — Propuesta para «Responde» (sin aprobar)
 
 Prototipo en `design/practicar/responde/prototipo.html`, con cuatro de las doce conversaciones. Nada programado: espera el GO de Ever.
@@ -5541,3 +5575,9 @@ Trece ejercicios de Practicar ya terminan en la hoja de cuaderno (D30). Gramáti
 anterior: Gramática no muestra ninguna frase y Xiaomo celebra también con «0 de 5». El prototipo lleva los cinco a la misma hoja:
 `design/practicar/cierre/prototipo.html`. Nada programado: espera el GO de Ever.
 Capturas: `bitacora-capturas/2026-12-29/33-cierre-hoy-cinco-390-claro.png` y `33-cierre-propuesta-{gramatica,repasar,clase}-390-claro.png`.
+
+## 2026-12-29 — Integración de responde-cuaderno
+
+- Subida con GO de Ever, tras ver las capturas: `responde-cuaderno` (eeac0854), sin migración. «Responde» pasa de burbujas a diálogo escrito (D50). Se ve en `/lab/responde`; en Practicar sigue oculto hasta que haya conversaciones revisadas.
+- Pruebas sobre la unión: tsc, eslint, 640 unitarias, next build, validadores de contenido y español, visuales, Xiaomo (los 2 fallos conocidos), responde-cuaderno (360 y 390, y WebKit a 390), capturas-responde y, contra `hanzi-dev`, responde-con-sesion.
+- Sin probar: celular real y producción con sesión.

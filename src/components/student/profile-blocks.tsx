@@ -26,7 +26,7 @@ export const FEW_ATTEMPTS = 5;
 
 const eyebrow = "text-xs tracking-widest text-muted-foreground uppercase";
 const sectionTitle = "font-display text-2xl font-semibold";
-const focusRing = "focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-ring/50";
+const focusRing = "focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-ring";
 const accent = (a: string) => ({ "--a": a }) as CSSProperties;
 const GOLD = "var(--gold)";
 const SAGE = "var(--dim-ctx)";

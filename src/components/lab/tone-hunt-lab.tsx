@@ -614,7 +614,7 @@ export function ToneHuntLab({ items }: { items: HuntItem[] }) {
               aria-label={`Tono ${t}, ${NAME[t]}`}
               className={cn(
                 "relative flex flex-col items-center gap-1 rounded-2xl border-2 bg-card px-1 pt-6 pb-3 transition-colors sm:px-3 sm:py-4",
-                !resolved && "hover:bg-muted focus-visible:ring-3 focus-visible:ring-ring/50",
+                !resolved && "hover:bg-muted focus-visible:ring-3 focus-visible:ring-ring",
                 !resolved && drag?.over === t && "border-primary bg-muted ring-2 ring-primary/50",
                 resolved && isAnswer && ANSWER_TONE.right.surface,
                 resolved && isPicked && !isAnswer && "border-foreground/60 bg-muted",
