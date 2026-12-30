@@ -19,10 +19,10 @@ La integradora revisa GitHub cada 30 minutos, por orden de Ever, y pone al día 
   `ordenar-notas`, `vuelta-con-nuevas`, `matices-espanol`, `pinyin-cuaderno`,
   `arreglo-a11y-matiz`, `ingles-hsk1`, `significados-sin-frase`, `hoja-usos`,
   `trazos-sobre-caracter`, `ensayo-clase`, `tonos-cuaderno`,
-  `cierre-repasadas`, `hueco-palabra-entera`, `trazos-desborde`, `parejas-cuaderno`, `hoja-usos-2`, `pinyin-temario`, `frases-teclear-cuaderno`, `clase-sin-senal`, `pinyin-escritura`, `cola-por-cuenta`, `teclear-cuaderno`, `frases-parecidas`, `pinyin-lecturas`, `lo-de-ayer`, `pinyin-gramatica`, `voto-alumno`, `fallo-aparte`, `sonidos-cuaderno`, `audio-gramatica-23`, `leer-clase`, `clase-de-palabra`, `gramatica-cuaderno`, `frases-maestras`, `portada-clase`, `escribir-cuaderno`, `hoja-trazos`, `opciones-ambiguas`, `frase-repasar`, `traduccion-pintada`, `ingles-frases`, `explicar-palabra`, `reportar-tres`, `ficha-cuaderno`, `repasar-frente`, `tope-repasar`, `foco-teclado`, `responde-cuaderno`, `clase-no-guarda` y `cierre-comun`.
+  `cierre-repasadas`, `hueco-palabra-entera`, `trazos-desborde`, `parejas-cuaderno`, `hoja-usos-2`, `pinyin-temario`, `frases-teclear-cuaderno`, `clase-sin-senal`, `pinyin-escritura`, `cola-por-cuenta`, `teclear-cuaderno`, `frases-parecidas`, `pinyin-lecturas`, `lo-de-ayer`, `pinyin-gramatica`, `voto-alumno`, `fallo-aparte`, `sonidos-cuaderno`, `audio-gramatica-23`, `leer-clase`, `clase-de-palabra`, `gramatica-cuaderno`, `frases-maestras`, `portada-clase`, `escribir-cuaderno`, `hoja-trazos`, `opciones-ambiguas`, `frase-repasar`, `traduccion-pintada`, `ingles-frases`, `explicar-palabra`, `reportar-tres`, `ficha-cuaderno`, `repasar-frente`, `tope-repasar`, `foco-teclado`, `responde-cuaderno`, `clase-no-guarda`, `traducciones-ejemplos`, `ritmo-hsk3`, `preguntar-sin-rapida`, `cierre-comun` y `etiqueta-cantidad`.
 - **Falló:** nada pendiente. El tope diario de Vercel del 2026-12-29 ya se resolvió y todo lo integrado salió.
-- **Espera a Ever (GO):** borrar la rama `unslop-practicar` y su carpeta; no corre prisa.
-- **Solo como copia en GitHub, no integrar:** `unslop-practicar` (`65e83c2f`) y `habla-practicar` (`1819d0f1`).
+- **Espera a Ever (GO):** nada.
+- **Solo como copia en GitHub, no integrar:** `habla-practicar` (`1819d0f1`). `unslop-practicar` se borró el 2026-12-30 con GO de Ever; su último commit fue `65e83c2f`.
 - **No integrar `sin-vistas-previas`:** las vistas previas ya están apagadas en el ajuste del proyecto de Vercel.
 - **Base de producción:** 64 significados pasaron a «clasificador» el 2026-12-28, con GO de Ever y respaldo previo.
   El mismo día se cargaron el español y el pinyin de 120 frases de ejemplo de HSK 1 a 3, también con GO y respaldo.

@@ -5674,3 +5674,9 @@ dicen «cantidad» y 八 sigue en «numeral». tsc, eslint, 641 unitarias, valid
 filas; se cargan cuando este código esté en producción.
 
 Capturas: `2026-12-29/ficha-cantidad-antes-390-{claro,oscuro}.png`, `2026-12-29/ficha-cantidad-despues-390-{claro,oscuro}.png`.
+
+## 2026-12-30 — Integración de etiqueta-cantidad
+
+- Subida por la orden de Ever de integrar lo marcado: `etiqueta-cantidad` (974cf0cd), sin migración. Las cinco filas de la base las carga su sesión después, con el código ya en producción.
+- Pruebas sobre la unión: tsc, eslint, 646 unitarias, next build, validadores, visuales, Xiaomo (los 2 fallos conocidos) y ficha-con-sesion contra `hanzi-dev`.
+- Sin probar: celular real, producción con sesión, inglés y Gestionar en pantalla.
