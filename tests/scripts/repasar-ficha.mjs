@@ -62,6 +62,7 @@ try {
   const ids = levels.map((l) => l.sense_id);
   await page.goto(`${base}/estudiante?repaso=estas&palabras=${ids.join(",")}&ejercicio=tarjeta`);
   await page.waitForFunction(() => Object.keys(document.querySelector(".tar-rates button") ?? {}).some((k) => k.startsWith("__reactProps")));
+  await page.addStyleTag({ content: "nextjs-portal{display:none!important}" });
   const at = async (n) => { await page.getByRole("region", { name: `Palabra ${n} de ${ids.length}` }).waitFor(); if (!(await page.locator(".tar-front").count())) { bad++; console.log(`✗ la ${n} no empieza por el frente`); } };
   await at(1);
   await page.locator(".tar-rates button").nth(2).click();
