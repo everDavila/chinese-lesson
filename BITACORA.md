@@ -5722,3 +5722,29 @@ producción (respaldo `supabase-2026-12-30T0542.json`); no hay que cargar nada.
 - Pruebas sobre la unión: tsc, eslint, 646 unitarias, next build, validadores, visuales, Xiaomo (los 2 fallos conocidos) y enlace-lab contra `hanzi-dev`.
 - La visual «demo: las citas de la nota» agotó su tiempo una vez, probando otra unión, y luego pasó tres de tres. Causa desconocida; si se repite, mirarla.
 - Sin probar: celular real y producción con sesión.
+
+## 2026-12-29 — Propuesta para la entrada de Practicar (sin aprobar)
+
+La entrada todavía usa tarjetas de colores: en el teléfono mide 1920 px y se ven 3 de los 13 ejercicios. El prototipo la convierte en una hoja de
+caligrafía, un carácter por ejercicio, con los 13 a la vista en 390×844 y 1280×800. También ordena la hoja para elegir palabras.
+`design/practicar/entrada/prototipo.html`. Nada programado: espera el GO de Ever.
+Capturas: `bitacora-capturas/2026-12-29/35-practicar-entrada-propuesta-*.png` (hoy y propuesta al mismo tamaño).
+
+## 2026-12-30 — La entrada de Practicar como hoja de caligrafía (`entrada-practicar`)
+
+GO de Ever a los cuatro cambios (D52). Una sola hoja con un carácter por ejercicio en vez de cinco tarjetas de colores; arriba, cuántas palabras tocan
+y un solo botón rojo; la hoja para elegir palabras en renglones, con la cantidad y «Empezar» siempre a la vista.
+
+- **Medido:** a 390×844 se ven los 13 ejercicios (antes 3) y a 1280×800 también (antes 5). A 360×640 y 320×640 se ven 5 y se empieza a repasar sin desplazar.
+- **Cuenta distinta:** la misma palabra pendiente en tarjetas y en escritura se cuenta una vez. Antes se sumaba dos veces como «actividades».
+- **Si toca de las dos formas**, los botones dicen «Con tarjetas · 12» y «Escribir · 3».
+- **Al entrar por las palabras**, la cantidad y «Empezar» salen al elegir el ejercicio: antes estaban a la vista sin poder usarse.
+- Gramática pregunta «¿Cuántas frases?», no «palabras». «Practicar las difíciles» pasa al pie, junto a «Ve a Aprende».
+- `dimension-art.tsx` queda sin uso; borrarlo espera el GO de Ever.
+- Prueba nueva: `tests/scripts/entrada-practicar.mjs` (siete tamaños y tres idiomas; alumno temporal en desarrollo, que se borra).
+- **Probado:** 646 unitarias, `tsc`, `eslint`, `next build`, Xiaomo 84/84, `mis-errores.mjs` y `responde-con-sesion.mjs`; la entrada también en WebKit.
+- **Sin probar:** celular real y producción con sesión.
+
+**LISTA PARA INTEGRAR** (2026-12-30). Sin migración, variables ni dependencias.
+
+Capturas: `bitacora-capturas/2026-12-30/entrada-practicar-*.png`.

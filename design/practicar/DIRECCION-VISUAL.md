@@ -108,6 +108,11 @@ se cruzó) y lo que elegiste en cada fallada. Gramática, Repasar, Conocer, Mis 
 la misma hoja (D25): Gramática con la frase y lo que escribiste; Repasar sin nota, agrupado por tu valoración.
 La cara de Xiaomo sale del resultado (D51, `src/lib/result-mood.ts`).
 
+## Entrada
+
+Una hoja de caligrafía (D52, `practice-picker.tsx` y `practice-hub.css`): una fila por habilidad y una casilla 米字格 por
+ejercicio, con su nombre debajo. La hoja para elegir palabras va en renglones; el rojo es solo de «Empezar».
+
 ## Lo que no va
 
 Puntos, vidas, rachas, cronómetros ni historia: es práctica, no juego. Tampoco

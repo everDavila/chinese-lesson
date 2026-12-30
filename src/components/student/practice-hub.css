@@ -1,0 +1,130 @@
+/* La entrada de «Practicar» como hoja de caligrafía (D52; prototipo: design/practicar/entrada/prototipo.html).
+   pra-: la página y la cuadrícula de ejercicios. pal-: la hoja para elegir palabras.
+   Mide el ancho del contenido (cq), no el de la pantalla: en escritorio la barra lateral quita 256 px. */
+.pra-page { container-type: inline-size; flex: 1; width: 100%; min-width: 0; }
+.pra, .pal { --rule: color-mix(in oklab, var(--input) 45%, var(--card)); }
+.pra { display: grid; grid-template-columns: minmax(0, 1fr); }
+
+.pra-head { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: end; padding: 10px 12px 0 20px; }
+.pra-head > :first-child { padding-bottom: 16px; }
+.pra-over { display: block; font-size: 15px; line-height: 1.4; color: var(--muted-foreground); }
+.pra-big { display: block; margin-top: 4px; font: 600 32px/1.08 var(--font-source-serif), serif; letter-spacing: -.01em; text-wrap: balance; }
+.pra-xm { position: relative; z-index: 1; display: block; width: 112px !important; height: 112px !important; margin-bottom: -6px; pointer-events: none; }
+.pra-do { display: flex; flex-wrap: wrap; gap: 8px; padding: 12px 16px; background: var(--card); border-top: 1px solid var(--rule); }
+.pra-go { flex: 1 1 auto; height: auto; min-height: 48px; font-size: 15px; font-weight: 600; }
+.pra-big .pra-wait { width: 6em; max-width: 100%; height: 2.16em; }
+.pra-wait { display: block; min-height: 1em; border-radius: var(--radius); background: var(--muted); }
+
+.pra-sheet { min-width: 0; background: var(--card); border-block: 1px solid var(--rule); }
+.pra-row { display: grid; grid-template-columns: 100px minmax(0, 1fr); }
+.pra-row + .pra-row { border-top: 1px solid var(--rule); }
+.pra-row.pra-words { border-top-color: var(--input); }
+.pra-side { min-width: 0; display: flex; flex-direction: column; justify-content: center; padding: 8px 4px 8px 14px; border-right: 1px solid var(--grid-line); }
+.pra-side h2 { font: 600 13.5px/1.2 var(--font-source-serif), serif; color: color-mix(in srgb, var(--a, var(--foreground)) 70%, var(--foreground)); hyphens: auto; overflow-wrap: break-word; }
+.pra-side p { display: none; }
+.pra-words .pra-side h2 { font-weight: 400; color: var(--muted-foreground); }
+.pra-cells { display: grid; grid-template-columns: repeat(var(--n, 3), minmax(0, 1fr)); }
+
+.pra-cell { min-width: 0; min-height: 92px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; padding: 6px 2px 8px; border-left: 1px solid var(--rule); color: var(--foreground); }
+.pra-cell:first-child { border-left: 0; }
+button.pra-cell { cursor: pointer; transition: background .15s; }
+@media (hover: hover) { button.pra-cell:hover { background: color-mix(in oklab, var(--accent) 45%, var(--card)); } }
+button.pra-cell:active { background: var(--accent); }
+button.pra-cell:focus-visible { outline: 3px solid var(--ring); outline-offset: -3px; }
+.pra-z { position: relative; flex: none; width: var(--z, 50px); height: var(--z, 50px); display: grid; place-items: center; border: 1px solid var(--grid-line); font: 400 calc(var(--z, 50px) * .72)/1 var(--font-noto-serif-sc), serif; color: var(--hanzi-ink); }
+.pra-z > span { position: relative; }
+.pra-name { max-width: 100%; font-size: 13px; line-height: 1.15; font-weight: 500; text-align: center; text-wrap: balance; overflow-wrap: break-word; }
+.pra-words .pra-cell { --z: 38px; min-height: 84px; }
+.pra-foot { display: flex; flex-wrap: wrap; gap: 0 20px; padding: 8px 20px 20px; font-size: 14px; }
+.pra-foot a { display: inline-flex; align-items: center; min-height: 44px; text-decoration: underline; text-underline-offset: 4px; }
+
+@container (min-width: 600px) and (max-width: 739px) {
+  .pra { width: 600px; margin: 16px auto; }
+  .pra-sheet, .pra-do { border-inline: 1px solid var(--rule); }
+}
+@container (min-width: 740px) {
+  .pra { width: min(928px, calc(100% - 48px)); margin: 24px auto; grid-template-columns: 210px minmax(0, 1fr); grid-template-rows: auto 1fr; column-gap: 24px; }
+  .pra-head { grid-template-columns: minmax(0, 1fr); padding: 0; }
+  .pra-xm { order: -1; width: 176px !important; height: 176px !important; margin: 0 0 8px -12px; }
+  .pra-over { font-size: 17px; }
+  .pra-big { font-size: 34px; }
+  .pra-do { flex-direction: column; padding: 0; background: none; border: 0; }
+  .pra-go { flex: none; }
+  .pra-sheet { grid-column: 2; grid-row: 1 / 3; align-self: start; border: 1px solid var(--rule); }
+  .pra-foot { flex-direction: column; padding: 12px 0; }
+  .pra-row { grid-template-columns: 116px minmax(0, 1fr); }
+  .pra-cell { --z: 60px; min-height: 108px; }
+  .pra-name { font-size: 14px; }
+  .pra-words .pra-cell { --z: 44px; min-height: 92px; }
+}
+@container (min-width: 900px) {
+  .pra { grid-template-columns: 252px minmax(0, 1fr); column-gap: 36px; }
+  .pra-big { font-size: 40px; }
+  .pra-row { grid-template-columns: 196px minmax(0, 1fr); }
+  .pra-side { padding-left: 20px; }
+  .pra-side h2 { font-size: 18px; }
+  .pra-side p { display: block; margin-top: 4px; font-size: 14px; line-height: 1.35; color: var(--muted-foreground); }
+}
+
+/* ---------- La hoja para elegir palabras ---------- */
+.pal { display: flex; flex-direction: column; min-height: 0; flex: 1; }
+.pal-head { flex: none; display: flex; align-items: center; gap: 12px; padding: 10px 8px 10px 16px; border-bottom: 1px solid var(--rule); }
+.pal-head > div { flex: 1; min-width: 0; }
+.pal-head h2 { font: 600 22px/1.15 var(--font-source-serif), serif; outline: none; }
+.pal-head p { margin-top: 2px; font-size: 14px; line-height: 1.35; color: var(--muted-foreground); }
+
+.pal-how { flex: none; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); border-bottom: 1px solid var(--rule); }
+.pal-how .pra-cell { --z: 34px; min-height: 70px; }
+.pal-how .pra-cell:nth-child(5n+1) { border-left: 0; }
+.pal-how .pra-cell:nth-child(n+6) { border-top: 1px solid var(--rule); }
+.pal-how .pra-name { font-size: 12px; }
+
+/* Pestañas subrayadas en tinta: el rojo es solo de «Empezar». */
+.pal-tabs { flex: none; display: flex; border-bottom: 1px solid var(--rule); }
+.pal-tabs label { flex: 1 1 auto; min-height: 46px; display: grid; place-items: center; padding: 0 4px; font-size: 14px; font-weight: 500; text-align: center; color: var(--muted-foreground); cursor: pointer; }
+.pal-tabs label + label { border-left: 1px solid var(--rule); }
+.pal-tabs label:has(:checked) { color: var(--foreground); font-weight: 600; box-shadow: inset 0 -3px 0 var(--foreground); }
+
+/* El mismo alto en todas las pestañas: al cambiar, la hoja no salta. */
+.pal-list { flex: 0 1 326px; min-height: 92px; overflow-y: auto; overscroll-behavior: contain; }
+.pal-list[data-short] { flex-basis: auto; min-height: 0; }
+.pal-tip { padding: 10px 16px; font-size: 14px; line-height: 1.4; color: var(--muted-foreground); }
+.pal-list h3 { padding: 14px 16px 6px; font: 600 15px/1.2 var(--font-source-serif), serif; border-bottom: 1px solid var(--rule); }
+.pal-search { position: sticky; top: 0; z-index: 1; display: block; padding: 8px 16px; background: var(--card); border-bottom: 1px solid var(--rule); }
+
+.pal-op { position: relative; display: flex; align-items: center; gap: 10px; min-height: 46px; padding: 6px 16px; cursor: pointer; }
+.pal-op + .pal-op, .pal-tip + .pal-op { border-top: 1px solid var(--rule); }
+.pal-ring { flex: none; width: 22px; height: 22px; display: grid; place-items: center; border: 1.5px solid var(--input); border-radius: 50%; color: transparent; }
+.pal-op:has(:checked) { background: color-mix(in oklab, var(--accent) 55%, var(--card)); }
+.pal-op:has(:checked) .pal-ring { background: var(--foreground); border-color: var(--foreground); color: var(--background); }
+@media (hover: hover) { .pal-op:hover .pal-ring { border-color: var(--foreground); } }
+.pal-body { flex: 1; min-width: 0; }
+.pal-line { display: flex; align-items: center; gap: 12px; }
+.pal-line b { flex: 0 1 auto; min-width: 0; font: 600 16px/1.2 var(--font-source-serif), serif; hyphens: auto; overflow-wrap: anywhere; }
+.pal-line b:has(+ .pal-bar) { min-width: 58px; }
+.pal-line > :last-child { margin-left: auto; flex: none; font-size: 14px; color: var(--muted-foreground); font-variant-numeric: tabular-nums; }
+.pal-bar { position: relative; display: block; flex: 1 1 40px; min-width: 24px; height: 6px; background: var(--border); }
+.pal-bar i { position: absolute; inset: 0 auto 0 0; background: var(--foreground); }
+.pal-bar i:first-child { opacity: .45; }
+.pal-body > .pal-bar { height: 4px; margin-top: 5px; }
+.pal-extra { display: flex; flex-wrap: wrap; gap: 0 12px; margin-top: 3px; font-size: 13px; line-height: 1.35; color: var(--muted-foreground); }
+.pal-extra strong { font-weight: 600; color: var(--foreground); }
+
+.pal-many { flex: none; display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 4px 12px; padding: 10px 16px; border-top: 1px solid var(--rule); }
+.pal-list + .pal-many { margin-top: -1px; }
+.pal-head + .pal-many { border-top: 0; }
+.pal-many legend, .pal-many > b { font: 600 16px/1.2 var(--font-source-serif), serif; }
+.pal-seg { display: flex; border: 1px solid var(--input); border-radius: var(--radius); overflow: hidden; }
+.pal-seg label { min-width: 52px; min-height: 44px; display: grid; place-items: center; font-size: 15px; font-weight: 500; font-variant-numeric: tabular-nums; cursor: pointer; }
+.pal-seg label + label { border-left: 1px solid var(--rule); }
+.pal-seg label:has(:checked) { background: var(--foreground); color: var(--background); font-weight: 600; }
+.pal-link { justify-self: start; min-height: 44px; font-size: 14px; color: var(--muted-foreground); text-align: left; text-decoration: underline; text-underline-offset: 4px; cursor: pointer; }
+.pal-only { justify-self: end; display: flex; align-items: center; gap: 8px; min-height: 44px; font-size: 14px; cursor: pointer; }
+.pal-only input { width: 18px; height: 18px; accent-color: var(--foreground); }
+.pal-many > p { grid-column: 1 / -1; padding-bottom: 4px; font-size: 14px; line-height: 1.4; color: var(--muted-foreground); }
+.pal-foot { flex: none; display: flex; flex-direction: column; padding: 12px 16px max(12px, env(safe-area-inset-bottom)); border-top: 1px solid var(--rule); }
+.pal-foot .pal-link { align-self: center; margin-bottom: -6px; color: var(--foreground); }
+.pal label:has(:focus-visible) { outline: 3px solid var(--ring); outline-offset: -3px; }
+
+/* Pantalla muy baja (teléfono echado, teclado abierto): se desplaza la hoja entera. */
+@media (max-height: 520px) { .pal { overflow-y: auto; } .pal-list { flex: none; overflow: visible; } .pal-search { position: static; } }
