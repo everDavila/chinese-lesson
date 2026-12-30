@@ -5464,3 +5464,10 @@ Capturas: `bitacora-capturas/2026-12-29/30-ficha-explicar-390-claro.png` y `30-f
 - **Base de producción**, con GO de Ever y respaldo previo `backups/supabase-2026-12-30T0208.json`: cargado `correcciones-ingles-frases.json` y aplicada la migración, que era la única pendiente. Comparado con el respaldo, cambiaron 32 frases (32 traducciones al inglés y 2 al español) y ningún significado.
 - **Pruebas, con las cuatro juntas:** `tsc`, `eslint`, 637 unitarias, `validate:content`, `validate:spanish`, `next build`, 29 visuales y 81 de Xiaomo, con sus dos fallos ya conocidos. `ficha-cuaderno.mjs` (280 fichas) y `escribir-cuaderno` a 360 y 390 px. Contra `hanzi-dev`: `ficha-con-sesion`, `reportar-con-sesion` y `clase-de-hoy` de 15 min. `test:db` antes de sumar `ficha-cuaderno`, que no toca la base.
 - **Sin probar:** «Explicar» con la IA real (gasta; su sesión sí lo probó en desarrollo), un reporte en producción, celular real y producción con sesión.
+
+## 2026-12-29 — Propuesta para «Responde» (sin aprobar)
+
+Prototipo en `design/practicar/responde/prototipo.html`, con cuatro de las doce conversaciones. Nada programado: espera el GO de Ever.
+La conversación pasa de burbujas a un diálogo escrito; las respuestas ya no desaparecen al corregir y el porqué ocupa el sitio de la pregunta.
+Medido de 320 a 1280 px: nada se mueve al responder desde 360 px; a 320 px, una de las ocho preguntas baja 12 px.
+Capturas: `bitacora-capturas/2026-12-29/31-responde-hoy-390-claro.png`, `31-responde-propuesta-390-claro.png` y `31-responde-propuesta-390-oscuro.png`.
