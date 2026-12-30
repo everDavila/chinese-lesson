@@ -5569,11 +5569,34 @@ unitarias, `tsc`, `eslint`, `next build` y Xiaomo. **Sin probar:** celular real.
 A 360×640, el segundo turno queda hasta 11 px más alto que la pantalla; con pinyin, hasta 131 px.
 Capturas: `bitacora-capturas/2026-12-29/32-responde-*.png`.
 
+## 2026-12-29 — Propuesta de cierre común (D25, sin aprobar)
+
+Trece ejercicios de Practicar ya terminan en la hoja de cuaderno (D30). Gramática, Repasar, Conocer, Mis errores y Clase de hoy siguen con el cierre
+anterior: Gramática no muestra ninguna frase y Xiaomo celebra también con «0 de 5». El prototipo lleva los cinco a la misma hoja:
+`design/practicar/cierre/prototipo.html`. Nada programado: espera el GO de Ever.
+Capturas: `bitacora-capturas/2026-12-29/33-cierre-hoy-cinco-390-claro.png` y `33-cierre-propuesta-{gramatica,repasar,clase}-390-claro.png`.
+
 ## 2026-12-29 — Integración de responde-cuaderno
 
 - Subida con GO de Ever, tras ver las capturas: `responde-cuaderno` (eeac0854), sin migración. «Responde» pasa de burbujas a diálogo escrito (D50). Se ve en `/lab/responde`; en Practicar sigue oculto hasta que haya conversaciones revisadas.
 - Pruebas sobre la unión: tsc, eslint, 640 unitarias, next build, validadores de contenido y español, visuales, Xiaomo (los 2 fallos conocidos), responde-cuaderno (360 y 390, y WebKit a 390), capturas-responde y, contra `hanzi-dev`, responde-con-sesion.
 - Sin probar: celular real y producción con sesión.
+
+## 2026-12-29 — Un mismo cierre para todos los ejercicios (`cierre-comun`, D25)
+
+GO de Ever para escritorio y, después, para el teléfono con Xiaomo y sus ocho reacciones (D51).
+- La hoja del resumen sale a `practice/results-sheet.tsx` y la usan también Gramática, Repasar, Conocer, Mis errores y Clase de hoy.
+- Gramática muestra cada frase con lo que escribiste, ofrece «Reforzar N frases» como tanda aparte (no se guarda) y separa «Sin confirmar».
+- Repasar no pone nota: agrupa por «No la sé / Me costó / Bien / Fácil» y, si las hay, «Ya la sé». Lo principal es seguir repasando.
+- Fuera «Habla · Muy pronto» de «Sigue con estas palabras».
+- Ever vio a Xiaomo caído en Repasar: el texto de al lado era más alto. En el teléfono, el detalle pasó a ser el primer renglón de la hoja, también
+  en los cierres que ya existían («Recuperaste 1 de 2 al reforzar»).
+- Ever pidió más emociones: Xiaomo solo celebraba o se quedaba tranquilo. Ahora son ocho, según el resultado, en todos los cierres con hoja, también
+  los que ya estaban. Faltan dos dibujos, «te acompaña» y «orgulloso»; mientras, usan «tranquilo» y «contento».
+
+**Probado:** `cierre-comun.mjs` (nuevo; Gramática, Repasar y Conocer, de 320 a 1600 px y WebKit a 390) y, contra `hanzi-dev`, `mis-errores.mjs`,
+`repasar-frente.mjs` y `clase-de-hoy.mjs`; además unitarias, `tsc`, `eslint`, `next build` y Xiaomo. **Sin probar:** celular real.
+Capturas: `bitacora-capturas/2026-12-29/34-cierre-*.png`.
 
 ## 2026-12-29 — Lectura completa de las traducciones de HSK 1 a 3 (`traducciones-ejemplos`)
 

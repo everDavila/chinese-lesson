@@ -158,6 +158,13 @@ try {
   console.log(`   el cierre tardó ${((Date.now() - t1) / 1000).toFixed(1)} s`);
   await shot("cierre-390");
   console.log(`   ${(await page.locator("main").innerText()).split("\n").filter(Boolean).slice(0, 4).join(" / ")}`);
+  const groups = await page.locator(".fin-sheet h2").allInnerTexts();
+  check("el cierre es la hoja, con lo que hay que reforzar y lo que conoció", groups.length > 0 && groups.every((g) => /^(Para reforzar|Conociste) · \d+$/.test(g)) && /^\d+ de \d+ a la primera$/.test(await page.locator(".fin-score").innerText()), groups);
+  check("en el cierre nada se corta", await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth && [...document.querySelectorAll('.fin-text > *:not(.sr-only)')].every((e) => e.scrollWidth <= e.clientWidth + 1 || getComputedStyle(e).display === 'inline')));
+  await page.setViewportSize({ width: 1280, height: 800 });
+  await page.waitForTimeout(300);
+  await shot("cierre-1280");
+  await page.setViewportSize({ width: 390, height: 844 });
   check("pasó por todos los bloques en orden", seen.length === plan.blocks.length, seen);
 
   const done = await stored();

@@ -10,12 +10,12 @@ import { ListeningGame } from "@/components/student/listening-game";
 import { OrderGame } from "@/components/student/order-game";
 import { ClassFlowProvider } from "@/components/student/practice/class-flow";
 import { ResultsLayout } from "@/components/student/practice/practice-results";
+import { ResultsSheet, type SheetRow } from "@/components/student/practice/results-sheet";
 import { PracticeActionBar } from "@/components/student/practice/practice-shell";
 import { SentenceListeningGame } from "@/components/student/sentence-listening-game";
 import { WriteGame } from "@/components/student/write-game";
 import { StudyCard } from "@/components/student/study-card";
 import { StudySheet } from "@/components/student/study-sheet";
-import { ToneText } from "@/components/student/tone-text";
 import { TypeWordGame } from "@/components/student/type-word-game";
 import { usePracticeClock } from "@/components/student/use-practice-clock";
 import { Button, buttonVariants } from "@/components/ui/button";
@@ -26,7 +26,7 @@ import { BLOCK_TITLE, blockMinutes, isUnsettled, planMinutes, reviewLimitMs, typ
 import { noteHomeChange } from "@/lib/home-freshness";
 import { AGAIN_NOTE, CLASS_NOTE, leaveNote, noteOutdated, reloadIfOutdated, takeNote } from "@/lib/new-version";
 import { drainOutbox } from "@/lib/outbox";
-import { displayMeaning } from "@/lib/pairing";
+import { resultMood } from "@/lib/result-mood";
 import { cn } from "@/lib/utils";
 import { CheckGame } from "./check-game";
 import { ClassGrammar } from "./grammar-levels-lab";
@@ -506,25 +506,6 @@ function Intro({ block, index, count, material, failed, reviewCut, onBegin, onSk
   );
 }
 
-function WordList({ title, words }: { title: string; words: readonly ClosingWord[] }) {
-  return (
-    <section>
-      <h2 className="border-b border-border pb-2 font-medium">{title}</h2>
-      <ul className="md:grid md:grid-cols-2 md:gap-x-10">
-        {words.map((w) => (
-          <li key={w.senseId} className="flex items-center gap-3 border-b border-border py-3">
-            <span lang="zh-Hans" className="flex h-12 min-w-12 shrink-0 items-center justify-center rounded-lg bg-muted px-2 font-hanzi text-2xl whitespace-nowrap">{w.hanzi}</span>
-            <span className="flex min-w-0 flex-col">
-              <ToneText pinyin={w.pinyin} colored className="text-sm font-medium" />
-              <span className="text-sm wrap-break-word">{displayMeaning(w.meaning)}</span>
-            </span>
-          </li>
-        ))}
-      </ul>
-    </section>
-  );
-}
-
 /** Lo repasado hoy y lo que viene. En Inicio dice lo mismo: classReviewed y classTomorrow (messages/*.json). */
 function closingDetail({ reviewed, dueTomorrow: due, split }: ClassClosing) {
   if (!reviewed) return due > 0 ? `De aquí a mañana te ${due === 1 ? "toca 1 palabra" : `tocan ${due} palabras`} de repaso.` : "Mañana no tienes nada por repasar.";
@@ -532,27 +513,32 @@ function closingDetail({ reviewed, dueTomorrow: due, split }: ClassClosing) {
   return due > 0 ? `${done} De aquí a mañana te ${due === 1 ? "toca" : "tocan"} ${due}${split ? ", y en cada clase va una parte" : ""}.` : `${done} Mañana no tienes nada por repasar.`;
 }
 
+const closingRow = ({ senseId, hanzi, pinyin, meaning }: ClosingWord, hollow = false): SheetRow => ({ id: senseId, hanzi, pinyin, meaning, hollow });
+
 function Closing({ closing, onAgain }: { closing: ClassClosing; onAgain: () => void }) {
   const { minutes, learned, hits, total, missed, missedPoint } = closing;
+  const point: SheetRow[] = missedPoint ? [{ id: "punto", hanzi: "", meaning: missedPoint, kind: "Gramática" }] : [];
+  const time = `${minutes} ${minutes === 1 ? "minuto" : "minutos"}`;
   return (
     <ResultsLayout
       title="Clase terminada"
-      summary={total > 0 ? `${hits} de ${total} a la primera, en ${minutes} min` : `${minutes} min de clase`}
-      detail={closingDetail(closing)}
+      summary={total > 0 ? `${hits} de ${total} a la primera` : `${time} de clase`}
+      detail={`${total > 0 ? `${time}. ` : ""}${closingDetail(closing)}`}
+      mood={resultMood(hits, total)}
       bar={
         <>
           <Link href="/" className={cn(buttonVariants({ size: "lg" }))}>Ir al inicio</Link>
           <Button size="lg" variant="outline" onClick={onAgain}>Hacer otra clase</Button>
         </>
       }
+      aside={null}
     >
-      {learned.length > 0 && <WordList title={`Conociste · ${learned.length}`} words={learned} />}
-      {(missed.length > 0 || missedPoint) && (
-        <div className="flex flex-col gap-3">
-          {missed.length > 0 && <WordList title={`Falló a la primera · ${missed.length}`} words={missed} />}
-          {missedPoint && <p><span className="font-medium">Gramática por afirmar:</span> {missedPoint}</p>}
-        </div>
-      )}
+      <ResultsSheet
+        groups={[
+          { title: "Para reforzar", hint: "Vuelven en tus próximas clases.", rows: [...missed.map((w) => closingRow(w, true)), ...point] },
+          { title: "Conociste", rows: learned.map((w) => closingRow(w)) },
+        ]}
+      />
     </ResultsLayout>
   );
 }

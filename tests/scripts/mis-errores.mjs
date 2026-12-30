@@ -16,7 +16,7 @@ const main = path.dirname(execFileSync("git", ["rev-parse", "--path-format=absol
 const d = new Date();
 const dir = path.join(main, "bitacora-capturas", `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`);
 mkdirSync(dir, { recursive: true });
-const shot = (page, name) => page.screenshot({ path: path.join(dir, `mis-errores-${name}.png`), fullPage: true });
+const shot = async (page, name) => { await page.addStyleTag({ content: "nextjs-portal{display:none!important}" }); return page.screenshot({ path: path.join(dir, `mis-errores-${name}.png`), fullPage: true }); };
 
 const db = createClient(process.env.NEXT_PUBLIC_SUPABASE_URL, process.env.SUPABASE_SECRET_KEY, { auth: { persistSession: false } });
 const failures = [];
@@ -88,7 +88,7 @@ try {
       const count = await page.locator(".ton-work .pin-syl").count();
       for (let g = 0; g < count; g++) await page.locator(".ton-keys button").first().click();
       if (count > 1) await page.getByRole("button", { name: "Comprobar" }).click();
-    } else if (await page.locator('main input[placeholder="我…"]').count()) {
+    } else if (await page.locator(".hoja textarea").count()) {
       kinds.push("gramatica");
       if (i === 0 || !kinds.slice(0, -1).includes("gramatica")) await shot(page, "gramatica-390");
       await page.getByRole("button", { name: "No sé" }).click();
@@ -119,6 +119,16 @@ try {
   await page.waitForTimeout(500);
   await shot(page, "final-390");
   check("final: nada se sale a 390 px", await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+  // El cierre común (D25): un renglón por pregunta, con su ejercicio, y el titular cuenta los grupos.
+  const groups = (await page.locator(".fin-sheet h2").allInnerTexts()).map((x) => x.split(" · "));
+  const of = (name) => Number(groups.find(([n]) => n === name)?.[1] ?? 0);
+  check("final: un renglón por pregunta y su ejercicio", (await page.locator(".fin-row").count()) === total && (await page.locator(".fin-kind").count()) === total, groups);
+  check("final: el titular cuenta lo que salió", (await page.locator(".fin-score").innerText()) === `${of("Esta vez te salieron")} de ${total} a la primera`, groups);
+  check("final: nada se corta", await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth && [...document.querySelectorAll('.fin-text > *:not(.sr-only)')].every((e) => e.scrollWidth <= e.clientWidth + 1 || getComputedStyle(e).display === 'inline')));
+  await page.setViewportSize({ width: 1280, height: 800 });
+  await page.waitForTimeout(300);
+  await shot(page, "final-1280");
+  await page.setViewportSize({ width: 390, height: 844 });
   check("la tanda mezcla ejercicios", new Set(kinds).size >= 3, kinds);
   check("el par confundido sale con su rival entre las opciones", rivalSeen);
   check("un fallo de «Corregir mi chino» trae su punto de gramática, y el que no se practica se salta", kinds.filter((k) => k === "gramatica").length === 2, kinds);

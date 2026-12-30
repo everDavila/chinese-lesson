@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
-import { Check, X } from "lucide-react";
 import { buttonVariants } from "@/components/ui/button";
 import { Link } from "@/i18n/navigation";
 import type { GrammarItem } from "@/lib/grammar-practice";
@@ -9,15 +8,15 @@ import type { Lesson, LessonItem } from "@/lib/lesson-types";
 import { rivalQuestion, type MistakeCard, type MistakeStep } from "@/lib/mistakes-practice";
 import { seededRng } from "@/lib/pairing";
 import { toneItem, type ToneTwins } from "@/lib/tone-quiz";
+import { resultMood } from "@/lib/result-mood";
 import { cn } from "@/lib/utils";
 import { ChooseGame } from "./choose-game";
 import { GrammarGame } from "./grammar-game";
 import { ListeningGame } from "./listening-game";
-import { ToneText } from "./tone-text";
 import { TonePractice } from "./tone-practice";
 import type { StepOutcome } from "./practice/mixed-step";
-import { ANSWER_TONE } from "./practice/answer-tone";
-import { ResultsLayout } from "./practice/practice-results";
+import { OTHER, ResultsLayout } from "./practice/practice-results";
+import { ResultsSheet, type SheetRow } from "./practice/results-sheet";
 import { PracticeEmpty } from "./practice/practice-shell";
 
 // «Mis errores»: una sola tanda con preguntas de varios ejercicios (src/lib/mistakes-practice.ts).
@@ -92,7 +91,7 @@ export function MistakesPractice({ lesson, steps, grammar, twins, seed, round }:
   }, [current]);
 
   if (!questions.length) return <PracticeEmpty xiaomo title="No hay errores para practicar" reason="Lo que fallaste ya no está en el catálogo. Practica otra cosa y vuelve." />;
-  if (done) return <MistakesResults questions={questions} outcomes={outcomes} round={round} />;
+  if (done) return <MistakesResults lesson={lesson} questions={questions} outcomes={outcomes} round={round} />;
 
   const seg = segments[current];
   const step = {
@@ -114,50 +113,39 @@ export function MistakesPractice({ lesson, steps, grammar, twins, seed, round }:
 
 const KIND_NAME = { choose: "Elegir", listen: "Escuchar", tones: "Tonos", grammar: "Gramática" } as const;
 
-function MistakesResults({ questions, outcomes, round }: { questions: Question[]; outcomes: StepOutcome[]; round: number }) {
-  const right = outcomes.filter((o) => o.hit === true).length;
+function MistakesResults({ lesson, questions, outcomes, round }: { lesson: Lesson; questions: Question[]; outcomes: StepOutcome[]; round: number }) {
+  const items = new Map(lesson.items.flatMap((it) => (it.senseId ? [[it.senseId, it] as const] : [])));
+  const rowsOf = (hit: boolean | null) => questions.flatMap((q, i) => ((outcomes[i]?.hit ?? null) === hit ? [rowOf(q, i, hit === false, items)] : []));
+  const [missed, right, unsure] = [rowsOf(false), rowsOf(true), rowsOf(null)];
   return (
     <ResultsLayout
-      summary={`${right} de ${questions.length} bien a la primera.`}
-      detail="Lo que aciertes tres veces seguidas sale de «Lo que te cuesta»."
+      summary={`${right.length} de ${questions.length} a la primera`}
+      detail="A la tercera vez seguida, salen de «Lo que te cuesta»."
+      mood={resultMood(right.length, right.length + missed.length)}
       bar={
         <>
           <Link href={`/estudiante?repaso=errores&ronda=${round + 1}`} className={cn(buttonVariants({ size: "lg" }))}>Otra ronda</Link>
-          <Link href="/estudiante" className={cn(buttonVariants({ size: "lg", variant: "outline" }))}>Elegir otra práctica</Link>
+          <Link href={OTHER.href} className={cn(buttonVariants({ size: "lg", variant: "outline" }))}>{OTHER.label}</Link>
         </>
       }
+      aside={null}
     >
-      <ul className="divide-y divide-border rounded-2xl border border-border bg-card">
-        {questions.map((q, i) => {
-          const hit = outcomes[i]?.hit;
-          return (
-            <li key={i} className="flex items-center gap-3 px-4 py-3">
-              <span className={cn("grid size-7 shrink-0 place-items-center rounded-full", hit === true ? ANSWER_TONE.right.solid : hit === false ? ANSWER_TONE.wrong.solid : "bg-muted text-muted-foreground")}>
-                {hit === true ? <Check className="size-4" aria-label="Bien" /> : hit === false ? <X className="size-4" aria-label="Mal" /> : <span aria-label="Sin juzgar">·</span>}
-              </span>
-              <div className="min-w-0 flex-1">{rowText(q)}</div>
-              <span className="text-sm text-muted-foreground">{KIND_NAME[q.kind]}</span>
-            </li>
-          );
-        })}
-      </ul>
+      <ResultsSheet groups={[{ title: "Todavía te cuestan", rows: missed }, { title: "Sin confirmar", rows: unsure }, { title: "Esta vez te salieron", rows: right }]} />
     </ResultsLayout>
   );
 }
 
-function rowText(q: Question) {
-  if (q.kind === "grammar") return <span>{q.item.point.title}</span>;
-  const word = q.kind === "tones" ? { hanzi: q.item.word.hanzi, pinyin: q.item.word.senses[q.item.senseIndex]?.pinyin ?? "" } : q.q.card;
-  const rival = q.kind !== "tones" && q.step.kind !== "grammar" && q.step.kind !== "tones" && q.step.rival ? q.q.options.find((o) => o.id === (q.step as { rival?: string }).rival) : undefined;
-  return (
-    <>
-      <span lang="zh-Hans" className="font-hanzi text-xl">{word.hanzi}</span> <ToneText pinyin={word.pinyin} colored className="text-sm text-muted-foreground" />
-      {rival && (
-        <p className="text-sm text-muted-foreground">
-          la confundías con <span lang="zh-Hans" className="font-hanzi">{rival.hanzi}</span> {rival.pinyin}
-        </p>
-      )}
-      {q.kind === "tones" && q.step.kind === "tones" && q.step.tones && <p className="text-sm text-muted-foreground">tonos {q.step.tones[0]} y {q.step.tones[1]}</p>}
-    </>
-  );
+/** Un renglón por pregunta: la palabra, o el punto de gramática, y con qué la confundías si aún te cuesta. */
+function rowOf(q: Question, i: number, missed: boolean, items: ReadonlyMap<string, LessonItem>): SheetRow {
+  const base = { id: `${i}`, kind: KIND_NAME[q.kind], hollow: missed };
+  if (q.kind === "grammar") return { ...base, hanzi: "", meaning: q.item.point.title };
+  if (q.kind === "tones") {
+    const sense = q.item.word.senses[q.item.senseIndex];
+    const tones = q.step.kind === "tones" ? q.step.tones : undefined;
+    return { ...base, hanzi: q.item.word.hanzi, pinyin: sense?.pinyin, meaning: sense?.meaning.es ?? "", item: q.item, note: missed && tones ? `Tonos ${tones[0]} y ${tones[1]}` : undefined };
+  }
+  const { card, options } = q.q;
+  const rivalId = "rival" in q.step ? q.step.rival : undefined;
+  const rival = rivalId ? options.find((o) => o.id === rivalId) : undefined;
+  return { ...base, hanzi: card.hanzi, pinyin: card.pinyin, meaning: card.meaning, item: items.get(card.id), note: missed && rival ? <>La confundías con <span lang="zh-Hans">{rival.hanzi}</span> {rival.pinyin}</> : undefined };
 }
