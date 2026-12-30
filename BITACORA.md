@@ -5809,3 +5809,22 @@ lista del laboratorio vista a 390 (claro y oscuro) y 1280 px. **Sin probar:** vi
 **LISTA PARA INTEGRAR** (2026-12-30). Sin migración, variables ni dependencias. Sale de `master` `acedcd51`.
 
 Capturas: `2026-12-30/sin-piloto-preguntar-{antes,despues}-{390-claro,390-oscuro,1280-claro}.png`.
+## 2026-12-30 — Practicar se empieza por el ejercicio (`practica-sin-extras`, D54)
+
+**Pedido de Ever:** dejar D52 como está y quitarle tres cosas. La fila «O empieza por las palabras» confundía, porque al
+entrar al ejercicio la hoja ya pide nivel HSK, tema, frecuencia o radicales. Nivel: Acompañamiento (se elige, todavía no se
+responde).
+
+**Qué cambia.** En la entrada sale la última fila. En la hoja salen «Elegir por tiempo» y «Mejor repaso con tarjetas las que
+ya vi»; «Sin palabras nuevas» pasa a su propio renglón bajo la cantidad. Se borran siete textos sin uso en los tres idiomas
+y las clases `.pra-words`, `.pal-how` y `.pal-link`. Las direcciones de «Empezar» no cambian. Sin migración, variables ni
+dependencias.
+
+**Pruebas.** tsc, eslint, 645 unitarias y build bien. `entrada-practicar.mjs` (`hanzi-dev`, alumnos temporales ya
+borrados) puesta al día: comprueba que no estén las tres piezas y recorre Temas desde «Tonos»; todo bien en sus doce
+tamaños e idiomas. `mis-errores.mjs`, bien. **Sin probar:** celular real y producción con sesión. Mi intento anterior
+(rama local `hoja-practica`, el prototipo de Ever entero) queda sin subir: chocaba con D52.
+
+**LISTA PARA INTEGRAR** (2026-12-30).
+
+Capturas: antes `2026-12-30/entrada-practicar-{390,hoja-390}.png`; después `2026-12-30/practica-sin-extras-{390,hoja-390,hoja-390-oscuro,1280,temas-390}.png`.

@@ -76,7 +76,7 @@ try {
     return [...document.querySelectorAll(`${s} *`)].filter((e) => e.offsetWidth && getComputedStyle(e).backgroundColor === primary).map((e) => e.textContent.slice(0, 40));
   }, scope);
   // Cuántos ejercicios se ven enteros sin desplazar, por encima de la barra de abajo.
-  const inView = (page) => page.evaluate(() => [...document.querySelectorAll(".pra-row:not(.pra-words) button.pra-cell")].filter((b) => {
+  const inView = (page) => page.evaluate(() => [...document.querySelectorAll("button.pra-cell")].filter((b) => {
     const r = b.getBoundingClientRect();
     return document.elementFromPoint(r.x + r.width / 2, r.bottom - 3)?.closest("button.pra-cell") === b;
   }).length);
@@ -90,7 +90,7 @@ try {
     check(`${id}: un solo rojo`, (await red(page, "main")).length === 1, await red(page, "main"));
     const go = await page.locator(".pra-go").first().evaluate((e) => document.elementFromPoint(e.getBoundingClientRect().x + 20, e.getBoundingClientRect().bottom - 4)?.closest(".pra-go") === e);
     check(`${id}: se empieza a repasar sin desplazar`, go);
-    const total = await page.locator(".pra-row:not(.pra-words) button.pra-cell").count(), seen = await inView(page);
+    const total = await page.locator("button.pra-cell").count(), seen = await inView(page);
     console.log(`  ${id}: ${seen} de ${total} ejercicios a la vista`);
     if (h >= 844 || w >= 1280) check(`${id}: todos los ejercicios a la vista`, seen === total, seen);
     await page.locator(".pra-row").nth(1).locator("button").first().click();
@@ -130,26 +130,25 @@ try {
     await start(/^Empezar · 40 palabras/, "?fuente=hsk-1&n=40&ejercicio=escuchar&nuevas=no");
     await enter(page);
     await page.getByRole("button", { name: /^Elegir/ }).click();
-    await start("Mejor repaso con tarjetas las que ya vi", "?fuente=hsk-1&n=20&ejercicio=tarjeta&vistas=si");
+    check("sin «Mejor repaso con tarjetas» ni «Elegir por tiempo»", !(await sheet.getByText(/Mejor repaso con tarjetas|Elegir por tiempo/).count()));
+    await page.keyboard.press("Escape");
+    await sheet.waitFor({ state: "detached" });
     await enter(page);
     await page.getByRole("button", { name: /^Gramática/ }).click();
     check("Gramática no pide fuente", (await sheet.locator(".pal-tabs").count()) === 0);
     await shot(page, "gramatica-hoja");
     await start(/^Empezar · 20 frases/, "?ejercicio=gramatica&n=20");
     await enter(page);
-    await page.locator(".pra-words button").nth(1).click();
-    await sheet.getByRole("heading", { name: "Elige cómo practicarlo" }).waitFor();
-    check("por palabras: abre en Temas", await sheet.getByRole("radio", { name: "Temas" }).isChecked());
-    await shot(page, "por-palabras");
-    check("por palabras: nada se corta", !(await flaws(page)).length, await flaws(page));
+    check("sin fila para empezar por las palabras", !(await page.getByRole("heading", { name: "O empieza por las palabras" }).count()));
+    await page.getByRole("button", { name: /^Tonos/ }).click();
+    await sheet.locator(".pal-tabs label", { hasText: "Temas" }).click();
+    await shot(page, "temas");
+    check("temas: nada se corta", !(await flaws(page)).length, await flaws(page));
     await sheet.getByPlaceholder("Buscar un tema").fill("famil");
     await sheet.locator(".pal-op").first().click();
-    await sheet.getByRole("button", { name: /^Tonos/ }).click();
     const picked = await sheet.locator("input[name=fuente]:checked").inputValue();
-    await sheet.getByText("Elegir por tiempo").click();
-    await sheet.getByText("5", { exact: true }).click();
-    const n = (await sheet.locator(".pal-foot button").first().innerText()).match(/\d+/)[0];
-    await start(/^Empezar/, `?fuente=${picked}&n=${n}&ejercicio=tonos`);
+    await sheet.getByText("10", { exact: true }).click();
+    await start(/^Empezar · 10 palabras/, `?fuente=${picked}&n=10&ejercicio=tonos`);
     await enter(page, "es", "?ejercicio=pinyin");
     check("con ?ejercicio= la hoja llega abierta", await sheet.getByRole("heading", { name: "Pinyin" }).isVisible());
     await page.keyboard.press("Escape");
