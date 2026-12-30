@@ -5407,3 +5407,53 @@ Capturas: `bitacora-capturas/2026-12-29/27-reportar-*.png` (4).
 - En «Repasar», escribir un número en el comentario de «Reportar» valoraba la palabra por detrás (teclas 1 a 4). Corregido y con su comprobación.
 - En producción «Preguntar» y la IA de Gramática no tienen ni una llamada registrada. Las claves están puestas; falta verlas responder allí.
 - Capturas: `bitacora-capturas/2026-12-29/explicar-{1-boton,2-respuesta,3-matiz,4-repasar}-{390,1280}{,-oscuro}.png` (16). El antes es `pintada-wei-*-despues.png`.
+
+## 2026-12-29 — «Reportar» en Escribir, Frases y Teclear (rama `reportar-tres`)
+
+**Origen.** GO de Ever. Eran los tres ejercicios con panel de corrección que no dejaban avisar de un error: la base no los admitía.
+
+**Qué cambió.** Migración `20261229200000_reportar_escribir_frases_teclear.sql`: solo amplía la lista de ejercicios de `content_reports`; no
+toca permisos ni datos. La bandera sale en el panel de los tres, como en los demás. En «Escribir» los motivos hablan de los trazos («Lo escribí
+bien y lo marcó mal»), y el reporte dice qué trazos fallaron y si se usó la guía. `/lab/reportes` enseña el motivo con las palabras que vio el alumno.
+Una prueba unitaria compara la lista del código con la de la última migración.
+
+**Probado:** `tsc`, `eslint`, 636 unitarias, `test:db`, `next build`, Xiaomo (83), los guiones `*-cuaderno.mjs` de los tres a 360, 390 y 1280, y
+contra `hanzi-dev` sus `*-con-sesion.mjs` y `reportar-con-sesion.mjs` (nuevo: manda un reporte desde cada uno y lee lo guardado).
+Migración aplicada en `hanzi-dev`, con respaldo antes (`backups/supabase-dev-2026-12-30T0054.json`). **En producción no está aplicada.**
+**Sin probar:** celular real, y `/lab/reportes` con estos reportes a la vista.
+Capturas: `bitacora-capturas/2026-12-29/27-reportar-*.png` (4).
+
+## 2026-12-29 — Propuesta: papel recto y botones redondeados (rama `ficha-cuaderno`)
+
+**Origen.** Ever vio esquinas rectas y redondeadas mezcladas en «Escribir». La regla existía a medias y la ficha no la cumplía: es la única
+pantalla de Practicar con tarjetas sueltas. GO de Ever para el prototipo; la app no cambia.
+
+**Propuesta.** Nivel Concentración: conocer una palabra. La ficha pasa a una sola hoja de líneas rectas, con la palabra en casillas y los mismos
+apartados en el mismo orden. En «Escribir», los dos botones de abajo van sin borde y con un fondo suave.
+**Probado:** el prototipo a 320, 360, 390 y 1280, claro y oscuro, con palabras de uno, dos y cuatro caracteres, sin desbordes.
+Prototipo: `design/practicar/ficha/prototipo.html`. Capturas: `bitacora-capturas/2026-12-29/28-bordes-hoy.png` y `28-bordes-propuesta.png`.
+
+## 2026-12-29 — La ficha como hoja de cuaderno y «Escribir» sin bordes en los botones (rama `ficha-cuaderno`, D48)
+
+**Origen.** GO de Ever a los cuatro cambios del prototipo anterior.
+
+**Qué cambió.**
+- `ficha-estudio.tsx`: una sola hoja recta con la palabra en casillas; los apartados son renglones con + y –. Mismo contenido y orden. Vale en
+  «Conocer» y en la ficha que se abre desde los resultados.
+- La frase usa `ExampleSentence`, como en los ejercicios: la palabra en negrita también en el pinyin y la traducción.
+- «Conocer» lleva la cabecera y la barra comunes. «Ver más frases» no se mueve al abrirse.
+- «Escribir»: «No me sale» y la guía, sin borde y con fondo suave. La guía ya no se marca como presionada: su texto ya cambia.
+- El pinyin conserva sus colores de tono: los del prototipo eran otros y eso sigue pendiente (D16).
+
+**Falló en el camino.** La primera frase perdió su nombre para lectores de pantalla («Frase en contexto»); lo detectó Xiaomo y se corrigió.
+
+**Probado:** `tsc`, `eslint`, 636 unitarias, `next build`, Xiaomo (83), `ficha-cuaderno.mjs` (nuevo; palabras de 1 a 4 caracteres en cinco
+anchos, claro y oscuro, y WebKit a 390), `escribir-cuaderno.mjs` y `escribir-con-sesion.mjs`. **Sin probar:** celular real, visuales y
+«Preguntar» con la IA dentro de la hoja nueva.
+Capturas: antes `bitacora-capturas/2026-12-29/28-bordes-hoy.png`; después `29-ficha-*.png` (4) y `29-escribir-botones-390-oscuro.png`.
+
+**Unión con `explicar-palabra`.** Chocaban en `ficha-estudio.tsx`. «Explicar» es ahora un renglón más de la hoja, tras las frases, con + y –
+(`ExplainWord` acepta `sheet`); en las otras fichas sigue como botón. El matiz escrito sale solo ahí. `ficha-con-sesion.mjs` (nuevo) lo comprueba
+en `hanzi-dev` sin llamar a la IA: 了 con su matiz y 跟 con la explicación ya guardada. **Sin repetir:** `explicar-ficha.mjs`, que gasta en DeepSeek.
+Repetidos sobre la unión: `tsc`, `eslint`, unitarias, `next build`, Xiaomo y `ficha-cuaderno.mjs`.
+Capturas: `bitacora-capturas/2026-12-29/30-ficha-explicar-390-claro.png` y `30-ficha-explicar-390-oscuro.png`.

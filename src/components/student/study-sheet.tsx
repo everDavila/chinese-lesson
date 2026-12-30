@@ -75,22 +75,22 @@ export function StudySheet({ lesson, signedIn = false, bookmarked = [] }: { less
 
   return (
     <PracticeFrame>
-      <PracticeHeader title={lesson.title} index={index} count={count}>
+      <PracticeHeader title={lesson.title} index={index} count={count} notebook>
         {signedIn && item.senseId && <BookmarkButton key={item.senseId} senseId={item.senseId} initial={bookmarked.includes(item.senseId)} />}
         <Button variant="outline" size="icon" aria-label="Escuchar la palabra" onClick={() => speakChinese(item.word.hanzi)}>
           <Volume2 />
         </Button>
         <AutoAudioToggle title />
       </PracticeHeader>
-      <main className="mx-auto flex w-full max-w-2xl flex-1 flex-col overflow-y-auto px-4 pb-4 sm:px-6">
+      <main className="fic-page flex w-full flex-1 flex-col pb-6">
         <h1 className="sr-only">Conoce la palabra {index + 1} de {count}</h1>
         <FichaEstudio key={item.senseId ?? index} item={item} />
       </main>
-      <PracticeActionBar>
-        <Button variant="outline" size="icon-lg" aria-label="Palabra anterior" disabled={index === 0} onClick={back}>
+      <PracticeActionBar notebook className="lg:max-w-[600px]">
+        <Button variant="outline" className="size-13" aria-label="Palabra anterior" disabled={index === 0} onClick={back}>
           <ArrowLeft />
         </Button>
-        <Button size="lg" className="flex-1" onClick={next} disabled={saving}>
+        <Button className="h-13 flex-1 text-base font-semibold" onClick={next} disabled={saving}>
           {index === count - 1 ? (saving ? "Guardando…" : "Terminar") : <>Siguiente palabra <ArrowRight /></>}
         </Button>
       </PracticeActionBar>

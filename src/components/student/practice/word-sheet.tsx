@@ -37,7 +37,7 @@ export function WordSheet({ items, index, onIndexChange, actions }: { items: rea
                 </Dialog.Close>
               </header>
               {actions?.(item)}
-              <div ref={body} className="min-h-0 flex-1 overflow-y-auto px-5 pt-3 pb-6">
+              <div ref={body} className="min-h-0 flex-1 overflow-y-auto pb-6 [&>.fic]:border-t-0">
                 <FichaEstudio key={index} item={item} />
               </div>
               {items.length > 1 && (

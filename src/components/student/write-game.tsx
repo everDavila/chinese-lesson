@@ -303,8 +303,8 @@ function Writing({ card, isNew, onDone }: { card: Card; isNew: boolean; onDone: 
       </main>
       <PracticeActionBar notebook className="lg:justify-end">
         {/* Ya vista, puede seguir sin copiarla: nadie se queda atascado en un trazo. */}
-        <Button variant="outline" className="h-13 flex-1 text-base font-semibold lg:max-w-50" disabled={help === "showing"} onClick={help === "shown" ? finish : () => void show()}>{help === "shown" ? "Seguir" : "No me sale"}</Button>
-        <Button variant="outline" className="h-13 flex-1 text-base font-semibold aria-pressed:border-foreground aria-pressed:bg-accent dark:aria-pressed:border-foreground dark:aria-pressed:bg-accent lg:max-w-50" aria-pressed={guide} disabled={help !== "none"} onClick={toggle}>{guide ? "Quitar guía" : "Ver guía"}</Button>
+        <Button variant="secondary" className="esc-help" disabled={help === "showing"} onClick={help === "shown" ? finish : () => void show()}>{help === "shown" ? "Seguir" : "No me sale"}</Button>
+        <Button variant="secondary" className="esc-help" disabled={help !== "none"} onClick={toggle}>{guide ? "Quitar guía" : "Ver guía"}</Button>
       </PracticeActionBar>
     </>
   );

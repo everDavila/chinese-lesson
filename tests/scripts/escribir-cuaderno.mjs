@@ -72,7 +72,7 @@ async function journey(width, height, dark) {
   const say = page.locator(".esc-say");
   // 1. Nueva: con guía, sin fallos.
   await expect("aviso", say, "Palabra nueva");
-  if ((await button(page, "Quitar guía").getAttribute("aria-pressed")) !== "true") note("la nueva no trae la guía");
+  if (!(await button(page, "Quitar guía").count())) note("la nueva no trae la guía");
   if ((await page.locator("main").innerText()).includes("水")) note("la respuesta está a la vista");
   let before = await step("1-nueva");
   await write(page, "水");

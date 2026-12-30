@@ -27,6 +27,11 @@
 .esc-say { display: flex; align-items: center; width: max(var(--side), min(320px, 100%)); min-height: 48px; font: 400 16px/1.25 var(--font-source-serif), serif; color: var(--muted-foreground); }
 .esc-say b { font-weight: 600; color: var(--foreground); }
 
+/* Las dos ayudas: sin borde, para que no parezcan otra casilla (D48). */
+.esc-help { flex: 1; height: 52px; font-size: 16px; font-weight: 600; background: color-mix(in oklab, var(--foreground) 11%, var(--background)); }
+.esc-help:hover, .esc-help:active { background: color-mix(in oklab, var(--foreground) 17%, var(--background)); }
+@media (min-width: 1024px) { .esc-help { max-width: 200px; } }
+
 /* Terminada. Si la explicación y la oración no caben, el cuadro crece hacia abajo. */
 .esc-done { display: flex; flex-direction: column; height: auto; min-height: var(--side); animation: cua-in .25s ease-out both; }
 .esc-cells { display: flex; flex: none; border-bottom: 1px solid var(--grid-line); }
