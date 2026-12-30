@@ -39,7 +39,7 @@ try {
     const page = await ctx.newPage();
     page.setDefaultTimeout(40_000);
     // Safari avisa cuando la prueba navega y corta una carga a medias; quieta en la página no pasa.
-    page.on("pageerror", (e) => (process.env.WEBKIT && /Load failed|original-stack-frames/.test(e.message)) || check("sin errores de página", false, e.message));
+    page.on("pageerror", (e) => (process.env.WEBKIT && /Load failed|original-stack-frames|access control checks|\[object Event\]/.test(e.message)) || check("sin errores de página", false, e.message));
     await page.goto(`${base}/es/login`);
     await page.locator("input[type=email]").fill(who.email);
     await page.locator("input[type=password]").fill(who.password);

@@ -5700,7 +5700,7 @@ y un solo botón rojo; la hoja para elegir palabras en renglones, con la cantida
 - Gramática pregunta «¿Cuántas frases?», no «palabras». «Practicar las difíciles» pasa al pie, junto a «Ve a Aprende».
 - `dimension-art.tsx` queda sin uso; borrarlo espera el GO de Ever.
 - Prueba nueva: `tests/scripts/entrada-practicar.mjs` (siete tamaños y tres idiomas; alumno temporal en desarrollo, que se borra).
-- **Probado:** 645 unitarias, `tsc`, `eslint`, `next build`, Xiaomo 84/84, `mis-errores.mjs` y `responde-con-sesion.mjs`; la entrada también en WebKit.
+- **Probado:** 646 unitarias, `tsc`, `eslint`, `next build`, Xiaomo 84/84, `mis-errores.mjs` y `responde-con-sesion.mjs`; la entrada también en WebKit.
 - **Sin probar:** celular real y producción con sesión.
 
 **LISTA PARA INTEGRAR** (2026-12-30). Sin migración, variables ni dependencias.
