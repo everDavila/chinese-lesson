@@ -264,7 +264,7 @@ export function StudyCard({ lesson, signedIn = false, bookmarked = [], favoriteS
         ) : (
           <>
             <div className="min-h-0 flex-1">
-              <CardBack mascot dense collapseExamples headerAction={bookmark} examplesAction={<SentencePinyinToggle compact />} key={item.senseId ?? index} item={item} showPinyin={prefs.sentencePinyin} showTranslations={false} lang="es" noteTerms={lesson.noteTerms} favoriteSentences={signedIn ? favoriteSentences : undefined} />
+              <CardBack explain={signedIn} mascot dense collapseExamples headerAction={bookmark} examplesAction={<SentencePinyinToggle compact />} key={item.senseId ?? index} item={item} showPinyin={prefs.sentencePinyin} showTranslations={false} lang="es" noteTerms={lesson.noteTerms} favoriteSentences={signedIn ? favoriteSentences : undefined} />
             </div>
             {ratingBar}
           </>

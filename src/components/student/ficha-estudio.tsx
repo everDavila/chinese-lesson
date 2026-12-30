@@ -9,6 +9,7 @@ import { categoryLabel, studentLabels } from "@/lib/student-labels";
 import { speakChinese } from "@/lib/speech";
 import { cn } from "@/lib/utils";
 import { AskWord } from "./ask-word";
+import { ExplainWord } from "./explain-word";
 import { ToneText } from "./tone-text";
 
 // Ficha de estudio del alumno: conocer una palabra nueva, con todo a la vista y
@@ -68,6 +69,10 @@ export function FichaEstudio({ item }: { item: Lesson["items"][number] }) {
         </section>
       )}
 
+      {item.order !== undefined && (
+        <ExplainWord order={item.order} hanzi={word.hanzi} written={sense.nuance && <Highlighted text={sense.nuance.es} keyword={word.hanzi} small />} />
+      )}
+
       {formulas.length > 0 && (
         <details className="rounded-xl border border-border px-4 py-3">
           <summary className="cursor-pointer font-medium">{labels.howItsBuilt}</summary>
@@ -87,7 +92,8 @@ export function FichaEstudio({ item }: { item: Lesson["items"][number] }) {
           </div>
         </details>
       )}
-      {sense.nuance && (
+      {/* Con número del temario, el matiz sale en «Explicar». */}
+      {sense.nuance && item.order === undefined && (
         <details className="rounded-xl border border-border px-4 py-3">
           <summary className="cursor-pointer font-medium">{labels.nuance}</summary>
           <p className="mt-3 text-sm leading-relaxed"><Highlighted text={sense.nuance.es} keyword={word.hanzi} small /></p>

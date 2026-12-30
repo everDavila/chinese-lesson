@@ -14,6 +14,7 @@ import { findTranslation } from "@/lib/sentence-highlight";
 import { speakChinese } from "@/lib/speech";
 import type { SentenceMode } from "./sentence-mode-store";
 import { Marked } from "@/components/student/practice/example-sentence";
+import { ExplainWord } from "@/components/student/explain-word";
 import { SentenceBookmarkButton } from "@/components/student/sentence-bookmark-button";
 import { cn } from "@/lib/utils";
 import { RADICALS, radicalHint } from "@/lib/radicals";
@@ -377,6 +378,8 @@ type CardBackProps = {
   headerAction?: React.ReactNode;
   /** Control a la derecha del título «Frases en contexto» (p. ej. el pinyin de todas las frases). */
   examplesAction?: React.ReactNode;
+  /** «Explicar» bajo las frases, para el alumno con cuenta. El matiz sale ahí y deja de ir en los detalles. */
+  explain?: boolean;
 };
 
 type Detail = "nuance" | "uses" | "culture";
@@ -413,7 +416,7 @@ function DetailDisclosure({
   );
 }
 
-export function CardBack({ item, showPinyin, showTranslations, sentenceMode = "zh", lang, noteTerms, favoriteSentences, footer, mascot = false, collapseExamples = false, dense = false, headerAction, examplesAction }: CardBackProps) {
+export function CardBack({ item, showPinyin, showTranslations, sentenceMode = "zh", lang, noteTerms, favoriteSentences, footer, mascot = false, collapseExamples = false, dense = false, headerAction, examplesAction, explain = false }: CardBackProps) {
   // En un radical el matiz lleva los ejemplos: se muestra abierto.
   const [detail, setDetail] = useState<Detail | null>(item.word.senses[item.senseIndex]?.category === "radical" ? "nuance" : null);
   // Solo en el repaso del celular: «Cómo se forma» empieza plegado.
@@ -426,7 +429,9 @@ export function CardBack({ item, showPinyin, showTranslations, sentenceMode = "z
 
   // En escritorio solo se desplazan las dos zonas inferiores: la palabra y su
   // composición permanecen visibles mientras la docente recorre la ficha.
-  const hasDetails = Boolean(sense.nuance || word.culturalNote || otherSenses.length);
+  const explained = explain && item.order !== undefined && sense.category !== "radical" ? item.order : undefined;
+  const nuance = sense.nuance && <Highlighted text={sense.nuance[lang]} keyword={word.hanzi} small noteTerms={noteTerms} lang={lang} labels={labels} />;
+  const hasDetails = Boolean((sense.nuance && explained === undefined) || word.culturalNote || otherSenses.length);
 
   return (
     <div className="mx-auto h-full w-full max-w-6xl">
@@ -584,6 +589,7 @@ export function CardBack({ item, showPinyin, showTranslations, sentenceMode = "z
                 );
               })()
             )}
+            {explained !== undefined && <div className="mt-3"><ExplainWord key={`${word.hanzi}-${senseIndex}`} order={explained} hanzi={word.hanzi} written={nuance || undefined} /></div>}
           </section>
         </div>
 
@@ -595,9 +601,9 @@ export function CardBack({ item, showPinyin, showTranslations, sentenceMode = "z
             <section aria-label={labels.moreDetails}>
               <h2 className={cn("mb-2", SECTION_TITLE)}>{labels.moreDetails}</h2>
               <div className={cn("overflow-hidden rounded-xl border border-border bg-background/60", dense && "max-sm:rounded-none max-sm:border-x-0 max-sm:bg-transparent")}>
-                {sense.nuance && (
+                {nuance && explained === undefined && (
                   <DetailDisclosure dense={dense} label={labels.nuance} open={detail === "nuance"} onToggle={() => setDetail(detail === "nuance" ? null : "nuance")}>
-                    <Highlighted text={sense.nuance[lang]} keyword={word.hanzi} small noteTerms={noteTerms} lang={lang} labels={labels} />
+                    {nuance}
                   </DetailDisclosure>
                 )}
                 {otherSenses.length > 0 && (
