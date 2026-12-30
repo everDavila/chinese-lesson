@@ -5774,3 +5774,15 @@ Capturas: `2026-12-30/sin-ia-{antes,despues}-{ficha,tarjeta}-{con,sin}-matiz-390
 - Subidas con GO de Ever, tras enviarle las capturas, sin migración: `entrada-practicar` (03b28c82), la entrada de Practicar como hoja de caligrafía (D52), y `tarjetas-sin-ia` (80b8ca98), fuera «Explicar» y «¿Tienes una duda…?» de la ficha y las tarjetas; el matiz escrito vuelve a «Matiz».
 - Pruebas sobre la unión: tsc, eslint, 645 unitarias, next build, validadores, visuales, Xiaomo (los 2 fallos conocidos) y, contra `hanzi-dev`, entrada-practicar, ficha-sin-ia, repasar-frente, traduccion-pintada y clase-de-hoy. La entrada, también en WebKit y con mis-errores.
 - Sin probar: la ficha a 360 y 1280 px, celular real y producción con sesión.
+
+## 2026-12-30 — Prototipo: pide tu clase con tus palabras (`clase-a-pedido`)
+
+- **De dónde sale:** Ever preguntó si quien no sabe navegar podría decirle a DeepSeek qué quiere aprender. GO solo para el prototipo.
+- **Idea:** se escribe en un renglón de Inicio; la IA elige entre las 100 tandas de HSK 1 a 3 y Renshi pone las palabras. La IA no escribe chino. Casos: hay tema, no hay, «no sé qué estudiar», entrenar el oído, no entendió y la IA no responde.
+- **Nivel:** Acompañamiento: el alumno decide con ayuda. Sin componentes nuevos aprobados.
+- En `design/clase-a-pedido/prototipo.html`, con temas, pinyin y significados reales. DeepSeek no está conectado: las respuestas son de ejemplo o por coincidencia de palabras.
+- Lo revisó `renshi-design-director`: se cambió el orden de los temas del ejemplo, la tarjeta de Inicio y varios textos.
+- **Visto de paso:** en la tanda «Pedir en un restaurante», 点 sale como «hora (como en 两点)»; ahí hace falta «pedir». Sin corregir.
+- **Sin probar:** si DeepSeek elige bien, cuánto cuesta cada pedido y un celular real.
+
+Capturas: `bitacora-capturas/2026-12-30/pide-tu-clase-{inicio,pedir,cena,lejos,temas}-390.png` y `pide-tu-clase-cena-1280-oscuro.png`.
