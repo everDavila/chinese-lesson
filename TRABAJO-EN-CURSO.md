@@ -19,9 +19,9 @@ La integradora revisa GitHub cada 30 minutos, por orden de Ever, y pone al día 
   `ordenar-notas`, `vuelta-con-nuevas`, `matices-espanol`, `pinyin-cuaderno`,
   `arreglo-a11y-matiz`, `ingles-hsk1`, `significados-sin-frase`, `hoja-usos`,
   `trazos-sobre-caracter`, `ensayo-clase`, `tonos-cuaderno`,
-  `cierre-repasadas`, `hueco-palabra-entera`, `trazos-desborde`, `parejas-cuaderno`, `hoja-usos-2`, `pinyin-temario`, `frases-teclear-cuaderno`, `clase-sin-senal`, `pinyin-escritura`, `cola-por-cuenta`, `teclear-cuaderno`, `frases-parecidas`, `pinyin-lecturas`, `lo-de-ayer`, `pinyin-gramatica`, `voto-alumno`, `fallo-aparte`, `sonidos-cuaderno`, `audio-gramatica-23`, `leer-clase`, `clase-de-palabra`, `gramatica-cuaderno`, `frases-maestras`, `portada-clase`, `escribir-cuaderno`, `hoja-trazos`, `opciones-ambiguas`, `frase-repasar`, `traduccion-pintada`, `ingles-frases`, `explicar-palabra`, `reportar-tres`, `ficha-cuaderno`, `repasar-frente` y `tope-repasar`.
+  `cierre-repasadas`, `hueco-palabra-entera`, `trazos-desborde`, `parejas-cuaderno`, `hoja-usos-2`, `pinyin-temario`, `frases-teclear-cuaderno`, `clase-sin-senal`, `pinyin-escritura`, `cola-por-cuenta`, `teclear-cuaderno`, `frases-parecidas`, `pinyin-lecturas`, `lo-de-ayer`, `pinyin-gramatica`, `voto-alumno`, `fallo-aparte`, `sonidos-cuaderno`, `audio-gramatica-23`, `leer-clase`, `clase-de-palabra`, `gramatica-cuaderno`, `frases-maestras`, `portada-clase`, `escribir-cuaderno`, `hoja-trazos`, `opciones-ambiguas`, `frase-repasar`, `traduccion-pintada`, `ingles-frases`, `explicar-palabra`, `reportar-tres`, `ficha-cuaderno`, `repasar-frente`, `tope-repasar` y `foco-teclado`.
 - **Falló:** nada pendiente. El tope diario de Vercel del 2026-12-29 ya se resolvió y todo lo integrado salió.
-- **Espera a Ever (GO):** nada.
+- **Espera a Ever (GO):** `responde-cuaderno`, unida y probada en local; falta su visto bueno a las capturas.
 - **Solo como copia en GitHub, no integrar:** `unslop-practicar` (`65e83c2f`) y `habla-practicar` (`1819d0f1`).
 - **No integrar `sin-vistas-previas`:** las vistas previas ya están apagadas en el ajuste del proyecto de Vercel.
 - **Base de producción:** 64 significados pasaron a «clasificador» el 2026-12-28, con GO de Ever y respaldo previo.
@@ -277,7 +277,7 @@ carpeta sí permite pisarse archivos, dependencias y cambios de rama.
 | Claude Code | `ingles-frases` | `claude-code-chinese-lesson-lee-textos` | 3082 | 34 traducciones de ejemplos que no decían lo que dice el chino | **Integrada en `master`** (2026-12-29, `5083f701`). Sin migración, variables ni dependencias. **Base de producción cargada** (2026-12-29, 32 frases), con GO de Ever y respaldo previo |
 | Claude Code | `explicar-palabra` | `claude-code-chinese-lesson-lee-textos` | 3082 | «Explicar» bajo las frases de la ficha: matiz escrito o IA, guardada para todos | **Integrada en `master`** (2026-12-29, `a50115a2`) (GO de Ever, 2026-12-29). Sin migración, variables ni dependencias. Tras unir: `tsc`, `test:unit`, `next build`, `test:xiaomo` y `explicar-ficha.mjs` |
 | Claude Code | `repasar-frente` | `claude-code-chinese-lesson-lee-textos` | 3082 | «Repasar»: se decide en el frente y se comprueba (D49) | **Integrada en `master`** (2026-12-29, `33ace932`) (GO de Ever, 2026-12-29). Contiene `explicar-palabra`. Sin migración, variables ni dependencias. Tras unir: `tsc`, `test:unit`, `next build`, `test:xiaomo`, `repasar-frente.mjs` y `clase-sin-senal.mjs` |
-| Claude Code | `foco-teclado` | `claude-code-chinese-lesson-foco` | — | Anillo de foco dorado entero (antes al 50 %, 1,9:1): 62 usos en 42 archivos | **LISTA PARA INTEGRAR** (2026-12-29, GO de Ever). Sin migración, variables ni dependencias. La rama `unslop-practicar` queda para descartar. |
+| Claude Code | `foco-teclado` | `claude-code-chinese-lesson-foco` | — | Anillo de foco dorado entero (antes al 50 %, 1,9:1): 62 usos en 42 archivos | **Integrada en `master`** (2026-12-29, `77b15cb1`) (2026-12-29, GO de Ever). Sin migración, variables ni dependencias. La rama `unslop-practicar` queda para descartar. |
 
 ### Pendientes de tareas ya integradas
 

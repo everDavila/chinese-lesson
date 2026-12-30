@@ -5537,3 +5537,9 @@ el GO de Ever:
 42 pantallas; el cambio es el mismo en todas.
 Capturas: `bitacora-capturas/2026-12-29/foco-teclado-antes-390-claro.png`, `foco-teclado-despues-390-claro.png` y las dos `-oscuro`.
 
+## 2026-12-29 — Integración de foco-teclado y ritmo-hsk3
+
+- Subidas por la orden de Ever de integrar lo marcado, sin migración: `foco-teclado` (77b15cb1), el anillo de foco del teclado entero en vez de al 50 %, y `ritmo-hsk3` (363d1054), solo documentos.
+- Pruebas sobre la unión: tsc, eslint, 638 unitarias, next build, visuales, Xiaomo (los 2 fallos conocidos) y, contra `hanzi-dev`, voto-alumno y clase-de-hoy.
+- `responde-cuaderno` queda unida y probada en local, sin publicar: espera el GO de Ever a las capturas.
+- Sin probar: el foco pantalla por pantalla, celular real y producción con sesión.
