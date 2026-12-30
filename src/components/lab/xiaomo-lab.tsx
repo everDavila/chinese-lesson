@@ -159,7 +159,7 @@ function Configurator() {
     <Section id="xiaomo-config" title={t("configTitle")} hint={t("configHint")}>
       <div className="grid grid-cols-[minmax(0,1fr)] gap-4 md:grid-cols-[minmax(0,1fr)_minmax(0,18rem)]">
         <div className={cn(card, "flex min-h-72 flex-col items-center justify-center gap-4")}>
-          <div ref={ref} tabIndex={0} aria-label={t("previewRegion")} className="flex min-h-[8rem] max-w-full items-center justify-center overflow-x-auto focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none" data-testid="xiaomo-preview">
+          <div ref={ref} tabIndex={0} aria-label={t("previewRegion")} className="flex min-h-[8rem] max-w-full items-center justify-center overflow-x-auto focus-visible:ring-3 focus-visible:ring-ring focus-visible:outline-none" data-testid="xiaomo-preview">
             <Xiaomo
               expression={expression || undefined}
               animation={animation}
@@ -258,7 +258,7 @@ function Configurator() {
             {copied ? <Check aria-hidden /> : <Copy aria-hidden />} {copied ? t("copied") : t("copy")}
           </Button>
         </div>
-        <pre tabIndex={0} aria-label={t("jsx")} className="overflow-x-auto rounded-lg bg-muted p-3 text-xs focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none" data-testid="xiaomo-jsx"><code>{jsx}</code></pre>
+        <pre tabIndex={0} aria-label={t("jsx")} className="overflow-x-auto rounded-lg bg-muted p-3 text-xs focus-visible:ring-3 focus-visible:ring-ring focus-visible:outline-none" data-testid="xiaomo-jsx"><code>{jsx}</code></pre>
       </div>
     </Section>
   );
@@ -278,7 +278,7 @@ function Gallery() {
               type="button"
               aria-pressed={selected === k}
               onClick={() => setSelected(k)}
-              className={cn(card, "flex w-full flex-col items-center gap-2 text-center transition-colors hover:bg-muted focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none", selected === k && "border-primary ring-2 ring-primary/40")}
+              className={cn(card, "flex w-full flex-col items-center gap-2 text-center transition-colors hover:bg-muted focus-visible:ring-3 focus-visible:ring-ring focus-visible:outline-none", selected === k && "border-primary ring-2 ring-primary/40")}
             >
               <Xiaomo expression={k} size={96} />
               <span className="text-sm font-medium">{xiaomoConfig.assets[k].label}</span>
@@ -359,7 +359,7 @@ function SizeCell({ size, wide }: { size: number; wide?: boolean }) {
   const kind = info?.kind === "icon" ? "SVG" : info ? `WebP ${info.src.includes("/512/") ? 512 : 256}` : "—";
   return (
     <li className={cn(card, "flex min-w-0 flex-col items-center gap-2 text-center", wide && "max-w-full")} data-testid={`size-${size}`}>
-      <div ref={ref} tabIndex={size >= 128 ? 0 : undefined} aria-label={size >= 128 ? t("sizeRegion", { size }) : undefined} className="flex min-h-14 max-w-full items-end justify-center overflow-x-auto focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none"><Xiaomo size={size} eager /></div>
+      <div ref={ref} tabIndex={size >= 128 ? 0 : undefined} aria-label={size >= 128 ? t("sizeRegion", { size }) : undefined} className="flex min-h-14 max-w-full items-end justify-center overflow-x-auto focus-visible:ring-3 focus-visible:ring-ring focus-visible:outline-none"><Xiaomo size={size} eager /></div>
       <p className="text-sm font-medium tabular-nums">{size} px</p>
       <p className="text-xs text-muted-foreground" data-testid={`size-${size}-kind`}>{kind}</p>
       <p className="text-xs text-muted-foreground tabular-nums">{info?.natural ?? "—"} → {info?.box ?? "—"}</p>

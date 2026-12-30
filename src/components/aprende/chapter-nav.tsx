@@ -14,7 +14,7 @@ export type TocGroup = { key: string; label: string; color: string; items: { slu
 export type TocSection = { id: string; title: string };
 type Labels = { readings: string; inThisArticle: string; open: string; close: string; all: string };
 
-const focusRing = "focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-ring/50";
+const focusRing = "focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-ring";
 
 /** Sección visible y fracción leída de la página. */
 function useReading(sections: TocSection[]) {

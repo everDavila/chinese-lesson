@@ -87,7 +87,7 @@ export function AskWord({ order, hanzi, signedIn, titled = true }: { order: numb
             placeholder="Por ejemplo: ¿puedo decir…?"
             aria-describedby={`${id}-nota`}
             onChange={(e) => { setQuestion(e.target.value); setWarning(""); }}
-            className="w-full resize-none rounded-xl border border-input bg-card px-4 py-3 text-base focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none"
+            className="w-full resize-none rounded-xl border border-input bg-card px-4 py-3 text-base focus-visible:ring-3 focus-visible:ring-ring focus-visible:outline-none"
           />
           <div className="flex flex-wrap gap-2">
             {suggestionsFor(hanzi).map((s) => (

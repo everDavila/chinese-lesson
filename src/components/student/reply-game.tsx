@@ -131,7 +131,7 @@ export function ReplyGame({ level, dialogues, next, signedIn = false }: { level:
             </Fragment>
           ))}
           <div className={cn(BUBBLE, "flex w-[88%] flex-col gap-2 rounded-tl-sm border-border bg-card")}>
-            <button type="button" aria-label={playing === null ? "Escuchar lo que te dicen" : "Detener"} onClick={() => (playing === null ? play(0) : stop())} className="flex w-full cursor-pointer items-center gap-3.5 rounded-xl focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none">
+            <button type="button" aria-label={playing === null ? "Escuchar lo que te dicen" : "Detener"} onClick={() => (playing === null ? play(0) : stop())} className="flex w-full cursor-pointer items-center gap-3.5 rounded-xl focus-visible:ring-3 focus-visible:ring-ring focus-visible:outline-none">
               <span className="flex size-15 shrink-0 items-center justify-center rounded-full bg-primary text-primary-foreground">
                 {playing === null ? <Play className="ml-1 size-6 fill-current" aria-hidden /> : <Square className="size-5 fill-current" aria-hidden />}
               </span>

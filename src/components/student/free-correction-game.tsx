@@ -24,7 +24,7 @@ type Verdict = Extract<CorrectionResult, { kind: "verdict" }>;
 /** write: escribe · checking: espera a la IA · verdict: lee la corrección · rewrite: la repite tapada · fixed: la repitió bien. */
 type Phase = "write" | "checking" | "verdict" | "rewrite" | "fixed";
 
-const FIELD = "min-h-14 w-full rounded-xl border-2 border-input bg-card px-4 text-center font-hanzi text-2xl focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-ring/50";
+const FIELD = "min-h-14 w-full rounded-xl border-2 border-input bg-card px-4 text-center font-hanzi text-2xl focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-ring";
 
 function HanziInput({ id, label, ...props }: { id: string; label: string } & React.ComponentProps<"input">) {
   return (
@@ -184,7 +184,7 @@ export function FreeCorrectionGame({ tasks, signedIn, more }: { tasks: Task[]; s
             <HanziInput key={index} id="own-sentence" label="Tu frase en chino" placeholder="我…" value={typed} readOnly={phase === "checking"} onChange={(e) => { setTyped(e.target.value); setWarning(""); }} />
             <div className="flex flex-col gap-1.5">
               <label htmlFor="own-intent" className="text-sm">¿Qué quisiste decir? <span className="text-muted-foreground">En español, si quieres.</span></label>
-              <input id="own-intent" lang="es" autoComplete="off" maxLength={INTENT_MAX} value={intent} readOnly={phase === "checking"} onChange={(e) => { setIntent(e.target.value); setWarning(""); }} className="min-h-11 w-full rounded-xl border border-input bg-card px-4 focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-ring/50" />
+              <input id="own-intent" lang="es" autoComplete="off" maxLength={INTENT_MAX} value={intent} readOnly={phase === "checking"} onChange={(e) => { setIntent(e.target.value); setWarning(""); }} className="min-h-11 w-full rounded-xl border border-input bg-card px-4 focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-ring" />
             </div>
             {warning && <p role="alert" className="text-sm text-destructive">{warning}</p>}
             <div className="flex gap-2">

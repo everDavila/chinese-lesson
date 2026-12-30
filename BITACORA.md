@@ -5522,3 +5522,18 @@ de 1000, y dos clases de 30, entre 510 y 710. Sin contar las que ya sepa y pase 
 - **Es un modelo:** acierto fijo y al azar, y un atraso inicial de 96 (son 91). Falta saber cuántas palabras conoce ya Ever.
 
 **LISTA PARA INTEGRAR** (2026-12-29). Solo documentos, sin migración ni variables.
+
+## 2026-12-29 — Foco de teclado que se ve (`foco-teclado`)
+
+El pase de diseño `unslop-practicar` (2026-12-23) quedó viejo con los ejercicios de cuaderno (D35 a D43); de él solo se rescata el foco. Con
+el GO de Ever:
+
+- **El anillo de foco dorado iba al 50 %:** 1,8 a 1,9:1 contra el papel y la superficie, cuando un indicador de foco pide 3:1. Pasa a `ring-ring`
+  entero: 3,8 y 4,2:1 en claro, 3,9 y 3,7:1 en oscuro. Mismo grosor y mismo color; solo deja de ser casi invisible.
+- **62 usos en 42 archivos** (`focus-visible:` y un `focus-within:`), incluidos `Button` y `Checkbox` de `components/ui`. Nada más cambia: el
+  contorno global de `globals.css` sigue para lo hecho a mano.
+
+**Probado:** `tsc`, `eslint` y el foco con teclado en `/es/aprende`, 390 px a 3x, claro y oscuro, antes y después. **Sin probar:** cada una de las
+42 pantallas; el cambio es el mismo en todas.
+Capturas: `bitacora-capturas/2026-12-29/foco-teclado-antes-390-claro.png`, `foco-teclado-despues-390-claro.png` y las dos `-oscuro`.
+

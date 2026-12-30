@@ -19,7 +19,7 @@ import { cn } from "@/lib/utils";
 const eyebrow = "text-xs tracking-widest text-muted-foreground uppercase";
 const heading = "font-display text-2xl font-semibold text-gold";
 const main = "h-12 w-full justify-between bg-seal px-5 text-base text-[oklch(0.991_0.01_87)] hover:bg-seal/90";
-const link = "inline-flex min-h-11 items-center rounded-md text-sm font-medium underline underline-offset-4 hover:text-primary focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-ring/50";
+const link = "inline-flex min-h-11 items-center rounded-md text-sm font-medium underline underline-offset-4 hover:text-primary focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-ring";
 // Mientras llega la foto nueva de Inicio (HomeRefresher), lo que puede haber cambiado se atenúa y late.
 const recalc = "transition-opacity group-data-[recalc=true]/home:opacity-40 group-data-[recalc=true]/home:motion-safe:animate-pulse";
 
@@ -81,7 +81,7 @@ function PickLevel({ current, isNew, onDone }: { current?: StartLevel; isNew: bo
       <ul className={cn("mt-4 flex flex-col gap-2", recalc)} aria-busy={picked !== null || refreshing || undefined}>
         {LEVELS.map(({ level, sample }) => (
           <li key={level}>
-            <button type="button" disabled={picked !== null} aria-pressed={level === (picked ?? current)} onClick={() => void pick(level)} className={cn("flex min-h-15 w-full items-center gap-4 rounded-xl border-2 bg-card px-4 py-2.5 text-left transition-colors hover:bg-muted focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-ring/50", level === (picked ?? current) ? "border-primary" : "border-border", picked !== null && picked !== level && "opacity-50")}>
+            <button type="button" disabled={picked !== null} aria-pressed={level === (picked ?? current)} onClick={() => void pick(level)} className={cn("flex min-h-15 w-full items-center gap-4 rounded-xl border-2 bg-card px-4 py-2.5 text-left transition-colors hover:bg-muted focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-ring", level === (picked ?? current) ? "border-primary" : "border-border", picked !== null && picked !== level && "opacity-50")}>
               <span lang="zh-Hans" aria-hidden className="w-13 shrink-0 font-hanzi text-2xl">{sample}</span>
               <span className="min-w-0">
                 <span className="block font-medium">{t("levelName", { n: level })}</span>
@@ -163,7 +163,7 @@ function Start({ today, onChangeLevel }: { today: Extract<HomeClass, { state: "s
         <legend className="mb-1.5 text-sm text-muted-foreground">{t("classHowLong")}</legend>
         <div className="grid grid-cols-3 gap-2">
           {today.plans.map((p) => (
-            <label key={p.minutes} className={cn("flex min-h-12 cursor-pointer items-center justify-center rounded-xl border-2 font-medium transition-colors has-focus-visible:ring-3 has-focus-visible:ring-ring/50", p.minutes === minutes ? "border-primary bg-primary/10" : "border-border bg-card hover:bg-muted")}>
+            <label key={p.minutes} className={cn("flex min-h-12 cursor-pointer items-center justify-center rounded-xl border-2 font-medium transition-colors has-focus-visible:ring-3 has-focus-visible:ring-ring", p.minutes === minutes ? "border-primary bg-primary/10" : "border-border bg-card hover:bg-muted")}>
               <input type="radio" name="minutos" className="sr-only" checked={p.minutes === minutes} disabled={starting} onChange={() => setMinutes(p.minutes)} />
               {t("minutes", { n: p.minutes })}
             </label>

@@ -34,7 +34,7 @@ export function RadioPath({ stars, unavailable }: { stars: Record<number, number
     const open = isUnlocked(n, map);
     const done = star(n) > 0;
     return cn(
-      "relative grid size-14 place-items-center rounded-full border-[3px] text-xl font-semibold outline-none focus-visible:ring-3 focus-visible:ring-ring/50",
+      "relative grid size-14 place-items-center rounded-full border-[3px] text-xl font-semibold outline-none focus-visible:ring-3 focus-visible:ring-ring",
       done ? "border-seal bg-seal text-white" : open ? "border-gold bg-card text-gold" : "border-dashed border-gold/40 bg-background text-muted-foreground",
       open && !done && "shadow-[0_0_0_4px_color-mix(in_oklab,var(--gold)_20%,transparent)]",
       sel === n && "ring-4 ring-gold/50",
@@ -73,7 +73,7 @@ export function RadioPath({ stars, unavailable }: { stars: Record<number, number
                     type="button"
                     onClick={() => setSel(n)}
                     aria-label={t("sealNode", { state: earned ? t("sealStateEarned") : t("sealStateLocked") })}
-                    className={cn("relative z-10 flex min-h-11 flex-col items-center rounded-xl outline-none focus-visible:ring-3 focus-visible:ring-ring/50", sel === n && "ring-4 ring-gold/50")}
+                    className={cn("relative z-10 flex min-h-11 flex-col items-center rounded-xl outline-none focus-visible:ring-3 focus-visible:ring-ring", sel === n && "ring-4 ring-gold/50")}
                   >
                     <Seal earned={earned} progress={passed / LEVEL_COUNT} className="size-[60px]"><span className="text-[28px]">家</span></Seal>
                   </button>

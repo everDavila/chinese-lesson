@@ -31,7 +31,7 @@ export function BottomNav({ items, label }: { items: BottomNavItem[]; label: str
               href={href}
               aria-current={active ? "page" : undefined}
               className={cn(
-                "flex h-16 flex-col items-center justify-center gap-0.5 px-1 text-xs font-medium text-muted-foreground transition-colors focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-inset focus-visible:ring-ring/50",
+                "flex h-16 flex-col items-center justify-center gap-0.5 px-1 text-xs font-medium text-muted-foreground transition-colors focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-inset focus-visible:ring-ring",
                 active && "text-primary",
               )}
             >

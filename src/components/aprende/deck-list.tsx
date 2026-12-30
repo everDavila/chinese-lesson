@@ -12,7 +12,7 @@ import { cn } from "@/lib/utils";
 export type DeckRow = { id: string; name: string; count: number };
 
 const rowBox = "rounded-2xl border border-border/70 bg-card/70";
-const focusRing = "focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-ring/50";
+const focusRing = "focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-ring";
 const tile = { "--a": "var(--gold)" } as CSSProperties;
 
 /**
@@ -119,7 +119,7 @@ export function DeckList({ decks }: { decks: DeckRow[] }) {
                 value={name}
                 maxLength={40}
                 onChange={(e) => setName(e.target.value)}
-                className="min-h-11 rounded-lg border border-input bg-background px-3 text-base outline-none focus-visible:ring-3 focus-visible:ring-ring/50"
+                className="min-h-11 rounded-lg border border-input bg-background px-3 text-base outline-none focus-visible:ring-3 focus-visible:ring-ring"
               />
               {failed && <p role="alert" className="text-sm text-destructive">{t("deckRenameFailed")}</p>}
               <Button type="submit" size="lg" disabled={pending || !name.trim()} className="mt-2 h-12 text-base">{t("deckRename")}</Button>

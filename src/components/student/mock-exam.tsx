@@ -151,7 +151,7 @@ export function MockExam({ exam, signedIn }: { exam: Exam; signedIn: boolean }) 
                       autoCapitalize="none"
                       autoCorrect="off"
                       spellCheck={false}
-                      className="h-12 w-14 rounded-lg border-2 border-input bg-card text-center font-hanzi text-2xl focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none"
+                      className="h-12 w-14 rounded-lg border-2 border-input bg-card text-center font-hanzi text-2xl focus-visible:ring-3 focus-visible:ring-ring focus-visible:outline-none"
                     />
                   </label>
                   {zh(q.after)}
@@ -431,7 +431,7 @@ function SentencePage({ n, task, value, onChange }: { n: number; task: SentenceQ
       </div>
       <label className="flex flex-col gap-2">
         <span className="text-sm text-muted-foreground">Tu frase, en caracteres</span>
-        <textarea lang="zh-Hans" rows={2} maxLength={SENTENCE_MAX + 20} value={value} onChange={(e) => onChange(e.target.value)} autoCapitalize="none" autoCorrect="off" spellCheck={false} className="w-full rounded-xl border-2 border-input bg-card px-4 py-3 font-hanzi text-2xl focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none" />
+        <textarea lang="zh-Hans" rows={2} maxLength={SENTENCE_MAX + 20} value={value} onChange={(e) => onChange(e.target.value)} autoCapitalize="none" autoCorrect="off" spellCheck={false} className="w-full rounded-xl border-2 border-input bg-card px-4 py-3 font-hanzi text-2xl focus-visible:ring-3 focus-visible:ring-ring focus-visible:outline-none" />
       </label>
     </div>
   );
@@ -586,7 +586,7 @@ function Item({ n, right, yours, correct, why, script, children }: { n: number; 
   const Icon = right ? Check : X;
   return (
     <details open={!right} className="border-b border-border py-1">
-      <summary className="flex min-h-11 cursor-pointer items-center gap-3 rounded-md focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none">
+      <summary className="flex min-h-11 cursor-pointer items-center gap-3 rounded-md focus-visible:ring-3 focus-visible:ring-ring focus-visible:outline-none">
         <Icon className={cn("size-5 shrink-0", ANSWER_TONE[right ? "right" : "wrong"].text)} aria-hidden />
         <span className="sr-only">{right ? "Bien: " : "Mal: "}</span>
         <span className="text-sm text-muted-foreground tabular-nums">{n}</span>

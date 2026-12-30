@@ -2,6 +2,9 @@
 
 Una entrada por cada cambio aprobado por Ever: qué cambió, su ID en decisions.md y qué catálogos se tocaron.
 
+## 2026-12-29 · Foco de teclado visible en el anillo dorado
+- Sin decisión nueva: aplica la regla de foco de la auditoría UX/UI del 2026-10-12 (3:1 como mínimo). El anillo `ring-ring/50` medía 1,8 a 1,9:1; `ring-ring` mide 3,7 a 4,2:1 en claro y oscuro. 62 usos en 42 archivos, incluidos `Button` y `Checkbox`. Rescatado del pase `unslop-practicar`, que se descarta. Catálogos: sin cambios.
+
 ## 2026-12-29 · «Repasar»: decidir en el frente
 - Aprobada D49. learning-patterns suma el caso. Catálogos: sin cambios.
 - Pieza nueva: `study-answer` (la respuesta corta). `CardFront` acepta el tamaño de la casilla y puede ir sin el renglón del pinyin.

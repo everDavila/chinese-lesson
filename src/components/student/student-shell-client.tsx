@@ -83,7 +83,7 @@ export function StudentShellClient({ name, dueCountPromise, accountPromise, chil
               <ThemeToggle />
               <LanguageSwitcher />
               <details className="group relative">
-                <summary className="flex h-12 cursor-pointer list-none items-center gap-2 rounded-xl px-2 text-sm font-medium transition-colors hover:bg-muted focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-ring/50 [&::-webkit-details-marker]:hidden">
+                <summary className="flex h-12 cursor-pointer list-none items-center gap-2 rounded-xl px-2 text-sm font-medium transition-colors hover:bg-muted focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-ring [&::-webkit-details-marker]:hidden">
                   <CircleUserRound className="size-8 text-muted-foreground" aria-hidden />
                   <span className="hidden flex-col items-start leading-tight sm:flex">
                     <span>{name}</span>

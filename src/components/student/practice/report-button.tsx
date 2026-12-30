@@ -100,7 +100,7 @@ export function ReportButton({ target, signedIn, className }: { target: ReportTa
                 {reasonOptions(target.exercise).map(({ reason: r, label }) => (
                   <label
                     key={r}
-                    className="flex min-h-12 cursor-pointer items-center gap-3 rounded-xl border border-border bg-card px-4 py-2 has-checked:border-primary has-checked:bg-primary/10 has-focus-visible:ring-3 has-focus-visible:ring-ring/50"
+                    className="flex min-h-12 cursor-pointer items-center gap-3 rounded-xl border border-border bg-card px-4 py-2 has-checked:border-primary has-checked:bg-primary/10 has-focus-visible:ring-3 has-focus-visible:ring-ring"
                   >
                     <input type="radio" name="report-reason" value={r} checked={reason === r} onChange={() => setReason(r)} className="size-5 accent-primary" />
                     <span>{label}</span>
@@ -114,7 +114,7 @@ export function ReportButton({ target, signedIn, className }: { target: ReportTa
                   maxLength={REPORT_LIMITS.comment}
                   rows={3}
                   onChange={(e) => setComment(e.target.value)}
-                  className="rounded-xl border border-input bg-card px-3 py-2 text-base focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none"
+                  className="rounded-xl border border-input bg-card px-3 py-2 text-base focus-visible:ring-3 focus-visible:ring-ring focus-visible:outline-none"
                 />
               </label>
               {!signedIn && <p className="text-sm text-muted-foreground">Entra con tu cuenta para reportar.</p>}

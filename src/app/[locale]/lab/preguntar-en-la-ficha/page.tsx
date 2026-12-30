@@ -60,7 +60,7 @@ async function Lab({ searchParams }: { searchParams: PageProps<"/[locale]/lab/pr
         </nav>
         <form className="flex gap-2">
           <label htmlFor="other-word" className="sr-only">Otra palabra de HSK 1 a 3, en caracteres</label>
-          <input id="other-word" name="palabra" lang="zh-Hans" autoComplete="off" maxLength={20} placeholder="Otra palabra, en caracteres" className="min-h-11 min-w-0 flex-1 rounded-xl border border-input bg-card px-4 text-base focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none" />
+          <input id="other-word" name="palabra" lang="zh-Hans" autoComplete="off" maxLength={20} placeholder="Otra palabra, en caracteres" className="min-h-11 min-w-0 flex-1 rounded-xl border border-input bg-card px-4 text-base focus-visible:ring-3 focus-visible:ring-ring focus-visible:outline-none" />
           <Button type="submit" variant="outline" className="min-h-11 px-4">Ver</Button>
         </form>
         {typed && !found.length && <p role="alert" className="text-sm text-destructive">«{typed}» no está entre las 1000 palabras de HSK 1 a 3. Escríbela en caracteres simplificados.</p>}
