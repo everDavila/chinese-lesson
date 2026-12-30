@@ -5635,3 +5635,10 @@ to find Server Action»), tres minutos después de crearse otro despliegue. Esa 
 - Origen: a las 22:22, tras publicar `ceaafc54`, producción rechazó una petición de la clase. La integradora solo miraba la última respuesta guardada antes de publicar. Desde ahora mira también `student_classes` de hoy sin `finished_at` y, si hay una abierta, pregunta a Ever.
 - Pruebas sobre la unión: tsc, eslint, 640 unitarias, next build, validadores, visuales, Xiaomo (los 2 fallos conocidos), retomar-version-vieja y version-nueva con dos compilaciones, siete recorridos de la clase y traduccion-pintada.
 - Sin probar: celular real y producción con sesión.
+
+## 2026-12-29 — Propuesta para la entrada de Practicar (sin aprobar)
+
+La entrada todavía usa tarjetas de colores: en el teléfono mide 1920 px y se ven 3 de los 13 ejercicios. El prototipo la convierte en una hoja de
+caligrafía, un carácter por ejercicio, con los 13 a la vista en 390×844 y 1280×800. También ordena la hoja para elegir palabras.
+`design/practicar/entrada/prototipo.html`. Nada programado: espera el GO de Ever.
+Capturas: `bitacora-capturas/2026-12-29/35-practicar-entrada-propuesta-*.png` (hoy y propuesta al mismo tamaño).
