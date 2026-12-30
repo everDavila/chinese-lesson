@@ -5509,3 +5509,18 @@ Capturas: `bitacora-capturas/2026-12-29/tope-antes/1-portada-repasar.png` y `top
 - Subida por la orden de Ever de integrar lo marcado: `tope-repasar` (3fa574a4), sin migración. «Repasar» dura como mucho un tercio de la clase y lo que falta queda para otra. Se unió sin choque de código con el «Repasar» nuevo (D49).
 - Pruebas sobre la unión: tsc, eslint, 638 unitarias, next build, visuales, Xiaomo (los 2 fallos conocidos) y, contra `hanzi-dev`, tope-repasar, repasar-frente, clase-de-hoy, ensayo-clase en WebKit, clase-sin-senal, lo-de-ayer, volver-con-atraso y ya-las-sabes.
 - Sin probar: celular real y producción con sesión.
+
+## 2026-12-29 — Foco de teclado que se ve (`foco-teclado`)
+
+El pase de diseño `unslop-practicar` (2026-12-23) quedó viejo con los ejercicios de cuaderno (D35 a D43); de él solo se rescata el foco. Con
+el GO de Ever:
+
+- **El anillo de foco dorado iba al 50 %:** 1,8 a 1,9:1 contra el papel y la superficie, cuando un indicador de foco pide 3:1. Pasa a `ring-ring`
+  entero: 3,8 y 4,2:1 en claro, 3,9 y 3,7:1 en oscuro. Mismo grosor y mismo color; solo deja de ser casi invisible.
+- **62 usos en 42 archivos** (`focus-visible:` y un `focus-within:`), incluidos `Button` y `Checkbox` de `components/ui`. Nada más cambia: el
+  contorno global de `globals.css` sigue para lo hecho a mano.
+
+**Probado:** `tsc`, `eslint` y el foco con teclado en `/es/aprende`, 390 px a 3x, claro y oscuro, antes y después. **Sin probar:** cada una de las
+42 pantallas; el cambio es el mismo en todas.
+Capturas: `bitacora-capturas/2026-12-29/foco-teclado-antes-390-claro.png`, `foco-teclado-despues-390-claro.png` y las dos `-oscuro`.
+

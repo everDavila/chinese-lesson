@@ -165,7 +165,7 @@ export function ReadingGame({ text, onFinish, ...around }: { text: Reading; onFi
         {tools}
         <div className="overflow-hidden rounded-xl border border-border bg-card">
           {/* Con desplazamiento propio: el texto y la pregunta se ven a la vez en el celular. */}
-          <div ref={box} role="region" aria-label="Texto" tabIndex={0} className="relative flex max-h-[28svh] flex-col gap-1 overflow-y-auto px-4 py-3 focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none focus-visible:ring-inset sm:px-6">
+          <div ref={box} role="region" aria-label="Texto" tabIndex={0} className="relative flex max-h-[28svh] flex-col gap-1 overflow-y-auto px-4 py-3 focus-visible:ring-3 focus-visible:ring-ring focus-visible:outline-none focus-visible:ring-inset sm:px-6">
             {lines}
           </div>
           <div className="border-t border-border px-4">{hint}</div>

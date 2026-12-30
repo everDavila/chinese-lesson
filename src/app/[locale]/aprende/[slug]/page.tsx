@@ -19,7 +19,7 @@ import { cn } from "@/lib/utils";
 // practicar y pasar al capítulo anterior o siguiente en el orden del índice.
 
 const strip = (title: string) => title.replace(/^(?:Cap\.|Paso) \d+ · /, "");
-const focusRing = "focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-ring/50";
+const focusRing = "focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-ring";
 
 type Kind = "start" | NonNullable<ChapterInfo["dimension"]>;
 const kindOf = (c: ChapterInfo): Kind => c.dimension ?? "start";

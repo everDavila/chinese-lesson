@@ -49,7 +49,7 @@ export function TrackerSearch({ initial }: { initial: string }) {
         value={value}
         onChange={(e) => change(e.target.value)}
         placeholder={t("searchPlaceholder")}
-        className="h-12 w-full rounded-xl border border-border bg-card pr-12 pl-11 text-base outline-none placeholder:text-muted-foreground focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 [&::-webkit-search-cancel-button]:hidden"
+        className="h-12 w-full rounded-xl border border-border bg-card pr-12 pl-11 text-base outline-none placeholder:text-muted-foreground focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring [&::-webkit-search-cancel-button]:hidden"
       />
       {value && (
         <button type="button" onClick={() => change("")} aria-label={t("searchClear")} className="absolute top-1/2 right-1 grid size-10 -translate-y-1/2 cursor-pointer place-items-center rounded-full text-muted-foreground hover:bg-muted">

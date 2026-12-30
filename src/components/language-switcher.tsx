@@ -14,7 +14,7 @@ export function LanguageSwitcher({ compact = false }: { compact?: boolean }) {
   const router = useRouter();
   const pathname = usePathname();
   return (
-    <label className={cn("flex h-11 items-center gap-1 rounded-lg px-2 text-sm transition-colors hover:bg-muted focus-within:ring-3 focus-within:ring-ring/50", compact && "relative sm:static")}>
+    <label className={cn("flex h-11 items-center gap-1 rounded-lg px-2 text-sm transition-colors hover:bg-muted focus-within:ring-3 focus-within:ring-ring", compact && "relative sm:static")}>
       <Globe2 className="size-5" aria-hidden />
       <span className="sr-only">{t("language")}</span>
       {compact && (

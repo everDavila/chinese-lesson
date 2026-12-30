@@ -171,7 +171,7 @@ function Gap({ before, after, cut, state, onToggle }: { before: string; after: s
       aria-label={`Separación entre ${before} y ${after}${said}`}
       disabled={state !== "open"}
       onClick={onToggle}
-      className="group absolute top-0 left-1/2 z-1 flex h-16 w-full cursor-pointer justify-center rounded-md focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none disabled:cursor-default"
+      className="group absolute top-0 left-1/2 z-1 flex h-16 w-full cursor-pointer justify-center rounded-md focus-visible:ring-3 focus-visible:ring-ring focus-visible:outline-none disabled:cursor-default"
     >
       {state === "missed" ? (
         <span className="h-13 border-l-3 border-dashed border-rating-2" aria-hidden />

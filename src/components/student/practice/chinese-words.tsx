@@ -35,7 +35,7 @@ export function Words({ line, pinyin, marked = NO_MARK, selected = null, onTouch
             data-mark={marked.has(i) || undefined}
             aria-pressed={selected === i}
             onClick={() => onTouch(i)}
-            className={cn("cursor-pointer rounded-sm py-0.5 focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none", stack, mark || "transition-colors hover:bg-muted", selected === i && "bg-primary/20")}
+            className={cn("cursor-pointer rounded-sm py-0.5 focus-visible:ring-3 focus-visible:ring-ring focus-visible:outline-none", stack, mark || "transition-colors hover:bg-muted", selected === i && "bg-primary/20")}
           >
             {word}
           </button>

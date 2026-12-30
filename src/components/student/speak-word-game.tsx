@@ -179,7 +179,7 @@ export function SpeakWordGame({ lesson, words, signedIn = false, more }: { lesso
             aria-label={phase.at === "recording" ? "Terminar de grabar" : "Grabar"}
             disabled={busy}
             onClick={phase.at === "recording" ? recorder.stop : record}
-            className={cn("flex size-24 items-center justify-center rounded-full bg-seal text-white transition-opacity focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none disabled:opacity-50", phase.at === "recording" && "ring-8 ring-seal/25 motion-safe:animate-pulse")}
+            className={cn("flex size-24 items-center justify-center rounded-full bg-seal text-white transition-opacity focus-visible:ring-3 focus-visible:ring-ring focus-visible:outline-none disabled:opacity-50", phase.at === "recording" && "ring-8 ring-seal/25 motion-safe:animate-pulse")}
           >
             {phase.at === "recording" ? <Square className="size-8 fill-current" aria-hidden /> : <Mic className="size-10" aria-hidden />}
           </button>

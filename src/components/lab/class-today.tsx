@@ -48,7 +48,7 @@ const orElse = <T,>(otherwise: T) => (e: unknown): T => {
   return otherwise;
 };
 
-const FOCUS = "focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-ring/50";
+const FOCUS = "focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-ring";
 
 export function ClassToday({ lab = false, settings, open, plans, closing: earlier }: { lab?: boolean; settings: ClassSettings; open: StoredClass | null; plans: ClassPlan[]; closing: ClassClosing | null }) {
   const router = useRouter();
@@ -409,7 +409,7 @@ function Start({ lab, settings, plans, again, onStarted, onChangeLevel }: { lab:
         <legend className="mb-2 text-sm text-muted-foreground">¿Cuánto tiempo tienes?</legend>
         <div className="grid grid-cols-3 gap-2">
           {plans.map((p) => (
-            <label key={p.minutes} className={cn("flex min-h-12 cursor-pointer items-center justify-center rounded-xl border-2 font-medium transition-colors has-focus-visible:ring-3 has-focus-visible:ring-ring/50", p.minutes === minutes ? "border-primary bg-primary/10" : "border-border bg-card hover:bg-muted")}>
+            <label key={p.minutes} className={cn("flex min-h-12 cursor-pointer items-center justify-center rounded-xl border-2 font-medium transition-colors has-focus-visible:ring-3 has-focus-visible:ring-ring", p.minutes === minutes ? "border-primary bg-primary/10" : "border-border bg-card hover:bg-muted")}>
               <input type="radio" name="minutos" className="sr-only" checked={p.minutes === minutes} disabled={starting} onChange={() => setMinutes(p.minutes)} />
               {p.minutes} min
             </label>

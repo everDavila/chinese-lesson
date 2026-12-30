@@ -277,6 +277,7 @@ carpeta sí permite pisarse archivos, dependencias y cambios de rama.
 | Claude Code | `ingles-frases` | `claude-code-chinese-lesson-lee-textos` | 3082 | 34 traducciones de ejemplos que no decían lo que dice el chino | **Integrada en `master`** (2026-12-29, `5083f701`). Sin migración, variables ni dependencias. **Base de producción cargada** (2026-12-29, 32 frases), con GO de Ever y respaldo previo |
 | Claude Code | `explicar-palabra` | `claude-code-chinese-lesson-lee-textos` | 3082 | «Explicar» bajo las frases de la ficha: matiz escrito o IA, guardada para todos | **Integrada en `master`** (2026-12-29, `a50115a2`) (GO de Ever, 2026-12-29). Sin migración, variables ni dependencias. Tras unir: `tsc`, `test:unit`, `next build`, `test:xiaomo` y `explicar-ficha.mjs` |
 | Claude Code | `repasar-frente` | `claude-code-chinese-lesson-lee-textos` | 3082 | «Repasar»: se decide en el frente y se comprueba (D49) | **Integrada en `master`** (2026-12-29, `33ace932`) (GO de Ever, 2026-12-29). Contiene `explicar-palabra`. Sin migración, variables ni dependencias. Tras unir: `tsc`, `test:unit`, `next build`, `test:xiaomo`, `repasar-frente.mjs` y `clase-sin-senal.mjs` |
+| Claude Code | `foco-teclado` | `claude-code-chinese-lesson-foco` | — | Anillo de foco dorado entero (antes al 50 %, 1,9:1): 62 usos en 42 archivos | **LISTA PARA INTEGRAR** (2026-12-29, GO de Ever). Sin migración, variables ni dependencias. La rama `unslop-practicar` queda para descartar. |
 
 ### Pendientes de tareas ya integradas
 

@@ -347,7 +347,7 @@ function Tile({ zh, pinyin, showPinyin, onClick, disabled, label, fit, className
       disabled={disabled}
       aria-label={label}
       className={cn(
-        "relative flex min-h-14 min-w-14 touch-manipulation flex-col items-center justify-center rounded-xl border-2 border-border bg-card px-3 py-2 transition-colors select-none [-webkit-touch-callout:none] hover:bg-muted focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-ring/50 disabled:opacity-100",
+        "relative flex min-h-14 min-w-14 touch-manipulation flex-col items-center justify-center rounded-xl border-2 border-border bg-card px-3 py-2 transition-colors select-none [-webkit-touch-callout:none] hover:bg-muted focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-ring disabled:opacity-100",
         tone?.surface,
         className,
       )}
@@ -440,7 +440,7 @@ function Answer({ item, pieces, label = "Era así", onOpen }: { item: GrammarIte
             disabled={!onOpen}
             aria-label={onOpen ? `${zh}. Ver qué hace` : undefined}
             onClick={() => onOpen?.(item.pieces.indexOf(zh))}
-            className="flex min-h-14 min-w-14 flex-col items-center justify-center rounded-xl border-2 border-border bg-card px-3 py-2 focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none enabled:hover:bg-muted"
+            className="flex min-h-14 min-w-14 flex-col items-center justify-center rounded-xl border-2 border-border bg-card px-3 py-2 focus-visible:ring-3 focus-visible:ring-ring focus-visible:outline-none enabled:hover:bg-muted"
           >
             <ToneText pinyin={item.pinyin[item.pieces.indexOf(zh)]} colored className="text-xs" />
             <span lang="zh-Hans" className="font-hanzi text-2xl">{zh}</span>
@@ -709,7 +709,7 @@ function Banco({ item, question, answered, onAnswer, isLast, onNext }: ExerciseP
                     aria-label={chosen[i] ? `Hueco ${i + 1}: ${chosen[i]}. Quitar` : `Hueco ${i + 1}, vacío`}
                     aria-pressed={!checked && active === i}
                     className={cn(
-                      "mx-0.5 inline-block min-w-[2.2em] rounded-md border-b-2 px-1 text-center align-baseline transition-colors focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none",
+                      "mx-0.5 inline-block min-w-[2.2em] rounded-md border-b-2 px-1 text-center align-baseline transition-colors focus-visible:ring-3 focus-visible:ring-ring focus-visible:outline-none",
                       !checked && (active === i ? "border-primary bg-primary/10" : "border-muted-foreground/50"),
                       tone?.surface,
                     )}
