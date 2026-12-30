@@ -5654,6 +5654,33 @@ to find Server Action»), tres minutos después de crearse otro despliegue. Esa 
 - Pruebas sobre la unión: tsc, eslint, 645 unitarias, next build, validadores, visuales, Xiaomo (los 2 fallos conocidos), cierre-comun (todos los anchos y WebKit a 390), resumen-cuaderno, mis-errores, repasar-frente, clase-de-hoy, clase-en-inicio, clase-sin-senal, tope-repasar y ensayo-clase en WebKit.
 - Sin probar: celular real, producción con sesión y «Preguntar» con DeepSeek en producción.
 
+## 2026-12-29 — Cinco palabras de cantidad ya no salen como «numeral» (rama `etiqueta-cantidad`)
+
+**Problema.** La ficha daba la misma clase a 一下, 一点儿, 一些, 一会儿 y 半天 que a 八: «numeral». El temario
+oficial las pone aparte, en 数量. 好多 se queda como está: el temario la da como 数.
+
+**Cambio.** Etiqueta nueva «cantidad» («quantity» en inglés) en `student-labels.ts`, en Gestionar y en
+`build-catalogo.mjs`. Las palabras de HSK 4-9 que guardan 数量 en chino toman la etiqueta solas. Lote
+`correcciones-cantidad.json` con las cinco filas. No cambia el diseño. Nivel: Concentración.
+
+**Orden al publicar.** Primero el código y después las cinco filas en producción (con respaldo). Al revés, la ficha
+mostraría «quantity» en español hasta que subiera el código.
+
+**Probado.** `hanzi-dev`: respaldo, lote aplicado y repetido sin cambios. Ficha con alumno temporal, ya borrado: las cinco
+dicen «cantidad» y 八 sigue en «numeral». tsc, eslint, 641 unitarias, validate:content, validate:spanish y build bien.
+**Sin probar:** producción, Gestionar en pantalla, inglés en pantalla y las palabras de HSK 4-9 en pantalla.
+
+**LISTA PARA INTEGRAR** (2026-12-30). Sin migración, variables ni dependencias. Ever aprobó «cantidad» y la carga de las cinco
+filas; se cargan cuando este código esté en producción.
+
+Capturas: `2026-12-29/ficha-cantidad-antes-390-{claro,oscuro}.png`, `2026-12-29/ficha-cantidad-despues-390-{claro,oscuro}.png`.
+
+## 2026-12-30 — Integración de etiqueta-cantidad
+
+- Subida por la orden de Ever de integrar lo marcado: `etiqueta-cantidad` (974cf0cd), sin migración. Las cinco filas de la base las carga su sesión después, con el código ya en producción.
+- Pruebas sobre la unión: tsc, eslint, 646 unitarias, next build, validadores, visuales, Xiaomo (los 2 fallos conocidos) y ficha-con-sesion contra `hanzi-dev`.
+- Sin probar: celular real, producción con sesión, inglés y Gestionar en pantalla.
+
 ## 2026-12-29 — Propuesta para la entrada de Practicar (sin aprobar)
 
 La entrada todavía usa tarjetas de colores: en el teléfono mide 1920 px y se ven 3 de los 13 ejercicios. El prototipo la convierte en una hoja de
@@ -5672,5 +5699,10 @@ y un solo botón rojo; la hoja para elegir palabras en renglones, con la cantida
 - **Al entrar por las palabras**, la cantidad y «Empezar» salen al elegir el ejercicio: antes estaban a la vista sin poder usarse.
 - Gramática pregunta «¿Cuántas frases?», no «palabras». «Practicar las difíciles» pasa al pie, junto a «Ve a Aprende».
 - `dimension-art.tsx` queda sin uso; borrarlo espera el GO de Ever.
-- Prueba nueva: `tests/scripts/entrada-practicar.mjs` (siete tamaños y tres idiomas; alumno temporal en desarrollo, que se borra). RESULTADOS
+- Prueba nueva: `tests/scripts/entrada-practicar.mjs` (siete tamaños y tres idiomas; alumno temporal en desarrollo, que se borra).
+- **Probado:** 645 unitarias, `tsc`, `eslint`, `next build`, Xiaomo 84/84, `mis-errores.mjs` y `responde-con-sesion.mjs`; la entrada también en WebKit.
+- **Sin probar:** celular real y producción con sesión.
+
+**LISTA PARA INTEGRAR** (2026-12-30). Sin migración, variables ni dependencias.
+
 Capturas: `bitacora-capturas/2026-12-30/entrada-practicar-*.png`.

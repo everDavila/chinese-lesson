@@ -205,6 +205,7 @@ const CATEGORIES: [string, string][] = [
   ["adverb", "adverbio"],
   ["pronoun", "pronombre"],
   ["numeral", "numeral"],
+  ["quantity", "cantidad"],
   ["measure word", "clasificador"],
   ["preposition", "preposición"],
   ["conjunction", "conjunción"],

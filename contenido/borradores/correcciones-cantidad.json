@@ -1,0 +1,48 @@
+{
+  "nota": "Cinco palabras que la ficha llamaba «numeral», como 八. El temario oficial las pone aparte, en 数量 (cantidad) (2026-12-29). 好多 se queda: el temario la da como 数.",
+  "categorias": [
+    {
+      "id": "Q1",
+      "orden": 259,
+      "nivel": 1,
+      "hanzi": "一下",
+      "antes": "numeral",
+      "despues": "quantity"
+    },
+    {
+      "id": "Q2",
+      "orden": 261,
+      "nivel": 1,
+      "hanzi": "一点儿",
+      "antes": "numeral",
+      "despues": "quantity"
+    },
+    {
+      "id": "Q3",
+      "orden": 262,
+      "nivel": 1,
+      "hanzi": "一些",
+      "antes": "numeral",
+      "despues": "quantity"
+    },
+    {
+      "id": "Q4",
+      "orden": 471,
+      "nivel": 2,
+      "hanzi": "一会儿",
+      "antes": "numeral",
+      "despues": "quantity"
+    },
+    {
+      "id": "Q5",
+      "orden": 513,
+      "nivel": 3,
+      "hanzi": "半天",
+      "antes": "numeral",
+      "despues": "quantity"
+    }
+  ],
+  "significados": [],
+  "frases": [],
+  "traducciones": []
+}
