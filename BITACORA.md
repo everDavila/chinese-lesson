@@ -5534,3 +5534,10 @@ con el texto invisible; en tu renglón van las tres respuestas superpuestas, par
 unitarias, `tsc`, `eslint`, `next build` y Xiaomo. **Sin probar:** celular real.
 A 360×640, el segundo turno queda hasta 11 px más alto que la pantalla; con pinyin, hasta 131 px.
 Capturas: `bitacora-capturas/2026-12-29/32-responde-*.png`.
+
+## 2026-12-29 — Propuesta de cierre común (D25, sin aprobar)
+
+Trece ejercicios de Practicar ya terminan en la hoja de cuaderno (D30). Gramática, Repasar, Conocer, Mis errores y Clase de hoy siguen con el cierre
+anterior: Gramática no muestra ninguna frase y Xiaomo celebra también con «0 de 5». El prototipo lleva los cinco a la misma hoja:
+`design/practicar/cierre/prototipo.html`. Nada programado: espera el GO de Ever.
+Capturas: `bitacora-capturas/2026-12-29/33-cierre-hoy-cinco-390-claro.png` y `33-cierre-propuesta-{gramatica,repasar,clase}-390-claro.png`.
