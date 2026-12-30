@@ -69,6 +69,7 @@ export function StudySheet({ lesson, signedIn = false, bookmarked = [] }: { less
       <ResultsLayout
         summary={`Conociste ${count} ${count === 1 ? "palabra" : "palabras"}`}
         detail={signedIn ? (count === 1 ? "Ya está en tu repaso." : "Ya están en tu repaso.") : undefined}
+        mood="learned"
         bar={
           <>
             <Link href={cardsForWordsHref(ids) ?? REVIEW_CARDS.href} className={cn(buttonVariants({ size: "lg" }))}>{count === 1 ? "Repasarla ahora" : "Repasarlas ahora"}</Link>

@@ -3,9 +3,9 @@
 Una entrada por cada cambio aprobado por Ever: qué cambió, su ID en decisions.md y qué catálogos se tocaron.
 
 ## 2026-12-29 · Un mismo cierre para todos los ejercicios
-- D25 pasa de pendiente a aprobada en escritorio; en el teléfono falta el GO de Ever. Catálogos: sin cambios (no muestran el resumen).
+- Aprobadas D25 (el cierre común) y D51 (ocho reacciones de Xiaomo). Catálogos: sin cambios (no muestran el resumen).
 - Pieza nueva: `ResultsSheet` (`practice/results-sheet.tsx`), la hoja con sus grupos y renglones, que comparten todos los cierres. Se retira `PracticeFinished`.
-- D51 queda propuesta: qué cara pone Xiaomo según el resultado.
+- `result-mood.ts` decide la cara; `ResultsLayout` cambia `calm` por `mood`. Faltan dos dibujos: `design/xiaomo/EXPRESIONES-PENDIENTES.md`.
 
 ## 2026-12-29 · «Responde» como diálogo escrito
 - Aprobada D50. learning-patterns suma el caso. Catálogos: sin cambios (no muestran «Responde»).

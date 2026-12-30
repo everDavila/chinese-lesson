@@ -183,7 +183,7 @@ export function StudyCard({ lesson, signedIn = false, bookmarked = [], favoriteS
         title={t("doneTitle")}
         summary={t("doneReviewed", { count: given.length })}
         detail={easy > 0 ? t("doneEasy", { count: easy }) : undefined}
-        calm={rowsOf(1).length > given.length / 2}
+        mood="reviewed"
         bar={
           <>
             <Suspense fallback={null}><MorePracticeLink fallback={REVIEW_CARDS} size="lg" /></Suspense>

@@ -1,5 +1,5 @@
 // El cierre común (D25) donde se puede ver sin sesión: Gramática (con refuerzo), Repasar y Conocer, en el banco /lab/xiaomo/pilot.
-// Comprueba los textos, el refuerzo, que nada se corte ni desborde y que Xiaomo solo celebre si fue bien.
+// Comprueba los textos, el refuerzo, que nada se corte ni desborde y qué cara pone Xiaomo (D51).
 // Uso: node tests/scripts/cierre-comun.mjs [puerto=3096] [carpeta de capturas]   MOTOR=webkit, ANCHOS=360,390 para partirlo.
 import { mkdirSync, readFileSync } from "node:fs";
 import { chromium, webkit } from "playwright";
@@ -40,19 +40,19 @@ async function run([width, height], dark, name) {
     await page.evaluate(() => document.fonts.ready);
     await page.waitForTimeout(250);
     for (const b of await page.evaluate(measure)) problems.add(`${tag} ${step}: ${b}`);
-    const [score, titles, calm] = [await page.locator(".fin-score").innerText(), (await groups()).join(" | "), await page.locator(".fin-xm[data-calm]").count()];
+    const [score, titles, mood] = [await page.locator(".fin-score").innerText(), (await groups()).join(" | "), await page.locator(".fin-xm").getAttribute("data-mood")];
     expect(score === wants.score, `${step}: titular «${score}»`);
     expect(titles === wants.groups, `${step}: grupos «${titles}»`);
-    expect(!!calm === !!wants.calm, `${step}: Xiaomo ${calm ? "tranquilo" : "celebra"}`);
+    expect(mood === wants.mood && (await page.locator(".fin-xm img").count()) > 0, `${step}: Xiaomo pone «${mood}» y toca «${wants.mood}»`);
     expect(!(await page.getByText("Muy pronto").count()), `${step}: sigue «Muy pronto»`);
     if (out) { await page.screenshot({ path: `${out}/${tag}-${step}.png` }); if (width === 390 || width === 1280) await page.screenshot({ path: `${out}/${tag}-${step}-completa.png`, fullPage: true }); }
     checked += 1;
   };
   try {
-    await page.goto(`http://localhost:${port}/es/lab/xiaomo/pilot?p=${{ mal: "gramatica", bien: "gramatica" }[name] ?? name}`);
+    await page.goto(`http://localhost:${port}/es/lab/xiaomo/pilot?p=${name === "tarjeta" || name === "ficha" ? name : "gramatica"}`);
     await page.addStyleTag({ content: "nextjs-portal{display:none!important}" });
     await page.waitForFunction(() => [...document.querySelectorAll(document.querySelector(".gra") ? ".hoja textarea" : "main button, button")].some((e) => Object.keys(e).some((k) => k.startsWith("__reactProps"))));
-    if (name === "bien" || name === "mal") {
+    if (["bien", "mal", "perfecta", "ninguna"].includes(name)) {
       await page.waitForFunction(() => document.activeElement?.matches(".hoja textarea"));
       const round = async (n, how) => {
         for (let i = 0; i < n; i++) {
@@ -66,21 +66,27 @@ async function run([width, height], dark, name) {
       };
       if (name === "bien") {
         await round(5, ["ok", "mal", "ok", "nose", "ok"]);
-        await end("1-final", { score: "3 de 5 bien", groups: "Frases para reforzar · 2 | Correctas · 3" });
+        await end("1-final", { mood: "half", score: "3 de 5 bien", groups: "Frases para reforzar · 2 | Correctas · 3" });
         const wrong = (await page.locator(".fin-wrong").allInnerTexts()).join("|");
         expect(wrong === "Escribiste 苹果|No la sabías", `lo que escribió: ${wrong}`);
         await btn("Reforzar 2 frases").click();
         expect(await page.getByText("Frases para reforzar").count() === 1, "la cabecera no dice que es refuerzo");
         await round(2, ["ok", "nose"]);
-        await end("2-reforzado", { score: "3 de 5 bien", groups: "Frases para reforzar · 2 | Correctas · 3" });
+        await end("2-reforzado", { mood: "most", score: "3 de 5 bien", groups: "Frases para reforzar · 2 | Correctas · 3" });
         expect(await page.getByText("Recuperaste 1 de 2 al reforzar.").count() === 1, "no dice cuántas recuperó");
         await btn("Reforzar 1 frase").click();
         await round(1, ["ok"]);
-        await end("3-todo", { score: "3 de 5 bien", groups: "Frases para reforzar · 2 | Correctas · 3" });
+        await end("3-todo", { mood: "recovered", score: "3 de 5 bien", groups: "Frases para reforzar · 2 | Correctas · 3" });
         expect(!(await page.getByRole("button", { name: /^Reforzar/ }).count()), "sigue ofreciendo reforzar");
+      } else if (name === "perfecta") {
+        await round(5, Array(5).fill("ok"));
+        await end("1-final", { mood: "all", score: "5 de 5 bien", groups: "Correctas · 5" });
+      } else if (name === "ninguna") {
+        await round(5, ["mal", "nose", "mal", "mal", "nose"]);
+        await end("1-final", { mood: "none", score: "0 de 5 bien", groups: "Frases para reforzar · 5" });
       } else {
         await round(5, ["mal", "nose", "ok", "mal", "nose"]);
-        await end("1-final", { score: "1 de 5 bien", groups: "Frases para reforzar · 4 | Correctas · 1", calm: true });
+        await end("1-final", { mood: "few", score: "1 de 5 bien", groups: "Frases para reforzar · 4 | Correctas · 1"});
       }
     } else if (name === "tarjeta") {
       let n = 0;
@@ -94,19 +100,19 @@ async function run([width, height], dark, name) {
         await page.waitForTimeout(80);
       }
       const signs = { "No la sé": "↶", "Me costó": "~", Bien: "✓", "Fácil": "✓✓" };
-      await end("1-final", { score: `Repasaste ${n} ${n === 1 ? "palabra" : "palabras"}`, groups: rates.filter((r) => count[r]).map((r) => `${signs[r]}${r} · ${count[r]}`).join(" | "), calm: count["No la sé"] > n / 2 });
+      await end("1-final", { mood: "reviewed", score: `Repasaste ${n} ${n === 1 ? "palabra" : "palabras"}`, groups: rates.filter((r) => count[r]).map((r) => `${signs[r]}${r} · ${count[r]}`).join(" | ") });
     } else {
       let n = 1;
       while (!(await btn("Terminar").count()) && n < 40) { await btn("Siguiente palabra").click(); n += 1; await page.waitForTimeout(80); }
       await btn("Terminar").click();
-      await end("1-final", { score: `Conociste ${n} ${n === 1 ? "palabra" : "palabras"}`, groups: `Palabras nuevas · ${n}` });
+      await end("1-final", { mood: "learned", score: `Conociste ${n} ${n === 1 ? "palabra" : "palabras"}`, groups: `Palabras nuevas · ${n}` });
       await page.locator("button.fin-row").first().click();
       expect(await page.getByRole("dialog").waitFor().then(() => true, () => false), "tocar una palabra no abre su ficha");
     }
   } catch (e) { problems.add(`${tag}: ${e.message.split("\n").slice(0, 3).join(" ")}`); if (out) await page.screenshot({ path: `${out}/FALLO-${tag}.png` }).catch(() => {}); }
   await page.close();
 }
-const jobs = SIZES.flatMap((s) => [["bien", false], ["mal", true], ["tarjeta", false], ["tarjeta", true], ["ficha", false]].map(([n, d]) => () => run(s, d, n)));
+const jobs = SIZES.flatMap((s) => [["bien", false], ["mal", true], ["perfecta", false], ["ninguna", true], ["tarjeta", false], ["tarjeta", true], ["ficha", false]].map(([n, d]) => () => run(s, d, n)));
 await Promise.all(Array.from({ length: 4 }, async () => { while (jobs.length) await jobs.shift()(); }));
 await browser.close();
 console.log(`${checked} cierres mirados. ${problems.size ? `Problemas: ${problems.size}\n${[...problems].join("\n")}` : "Sin problemas."}`);

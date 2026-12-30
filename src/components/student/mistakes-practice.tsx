@@ -8,6 +8,7 @@ import type { Lesson, LessonItem } from "@/lib/lesson-types";
 import { rivalQuestion, type MistakeCard, type MistakeStep } from "@/lib/mistakes-practice";
 import { seededRng } from "@/lib/pairing";
 import { toneItem, type ToneTwins } from "@/lib/tone-quiz";
+import { resultMood } from "@/lib/result-mood";
 import { cn } from "@/lib/utils";
 import { ChooseGame } from "./choose-game";
 import { GrammarGame } from "./grammar-game";
@@ -120,7 +121,7 @@ function MistakesResults({ lesson, questions, outcomes, round }: { lesson: Lesso
     <ResultsLayout
       summary={`${right.length} de ${questions.length} a la primera`}
       detail="A la tercera vez seguida, salen de «Lo que te cuesta»."
-      calm={missed.length > questions.length / 2}
+      mood={resultMood(right.length, right.length + missed.length)}
       bar={
         <>
           <Link href={`/estudiante?repaso=errores&ronda=${round + 1}`} className={cn(buttonVariants({ size: "lg" }))}>Otra ronda</Link>

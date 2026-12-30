@@ -8,6 +8,7 @@ import { Button, buttonVariants } from "@/components/ui/button";
 import { Link } from "@/i18n/navigation";
 import type { Lesson, LessonItem } from "@/lib/lesson-types";
 import { cardsForWordsHref } from "@/lib/practice-pick";
+import { MOOD_FACE, resultMood, type ResultMood } from "@/lib/result-mood";
 import { cn } from "@/lib/utils";
 import { ContinueClass, useClassFlow } from "./class-flow";
 import { MorePracticeLink } from "./more-practice-link";
@@ -25,7 +26,7 @@ import { ResultsSheet, type SheetRow } from "./results-sheet";
 /** Título de la tanda de refuerzo, en la cabecera del ejercicio. */
 export const REINFORCE_TITLE = "Palabras para reforzar";
 
-export function ResultsLayout({ title = "¡Práctica completada!", summary, detail, bar, aside, calm = false, children }: {
+export function ResultsLayout({ title = "¡Práctica completada!", summary, detail, bar, aside, mood = "reviewed", children }: {
   title?: string;
   summary: string;
   /** Línea menor bajo el resumen (cuántas se recuperaron). */
@@ -34,8 +35,8 @@ export function ResultsLayout({ title = "¡Práctica completada!", summary, deta
   bar: React.ReactNode;
   /** Página de cuaderno: el resumen pasa a ser el titular y esto va debajo de la hoja (en escritorio, a su izquierda). `null` si no hay nada que ofrecer. */
   aside?: React.ReactNode;
-  /** Falta más de la mitad: en la página de cuaderno, Xiaomo acompaña tranquilo en vez de celebrar. */
-  calm?: boolean;
+  /** En la página de cuaderno, qué cara pone Xiaomo (D51). Sin nota que mirar, saluda. */
+  mood?: ResultMood;
   children?: React.ReactNode;
 }) {
   const flow = useClassFlow();
@@ -61,9 +62,12 @@ export function ResultsLayout({ title = "¡Práctica completada!", summary, deta
                 <span className="fin-score" data-long={summary.length > 26 || undefined}>{summary}</span>
               </h1>
             </div>
-            {calm
-              ? <div className="fin-xm" aria-hidden data-calm><Xiaomo expression="neutral" size={wide ? 208 : 128} eager /></div>
-              : <XiaomoMoment event="practice.complete" size={wide ? 208 : 128} collapse className="fin-xm" />}
+            {/* Solo celebra, con movimiento, si salió todo; las demás caras van quietas. */}
+            <div className="fin-xm" aria-hidden data-mood={mood}>
+              {mood === "all"
+                ? <XiaomoMoment event="practice.complete" size={wide ? 208 : 128} collapse />
+                : <Xiaomo expression={MOOD_FACE[mood]} size={wide ? 208 : 128} eager />}
+            </div>
             {detail && <p>{detail}</p>}
           </header>
           <div className="fin-page">{children}</div>
@@ -170,7 +174,8 @@ export function PracticeResults({
   const look = { size: "lg", variant: pending.size > 0 ? "outline" : "default" } as const;
   return (
     <ResultsLayout
-      calm={pending.size > rows.length / 2}
+      // Lo que no se pudo confirmar no cuenta, ni a favor ni en contra.
+      mood={resultMood(rows.length - doubtful.length - pending.size, rows.length - doubtful.length, missed.size > 0)}
       summary={`${right.length} de ${rows.length} ${qualifier}`}
       detail={reinforced ? `Recuperaste ${weak.length - pending.size} de ${weak.length} al reforzar.` : undefined}
       bar={

@@ -1,3 +1,4 @@
+import { readFileSync } from "node:fs";
 import { expect, test, type Locator, type Page } from "@playwright/test";
 
 // Xiaomo Lab · sección Experience (pack v0.9), con el componente real en Chromium.
@@ -405,6 +406,8 @@ test.describe("Xiaomo · maxDuration", () => {
   });
 });
 
+const GRAMMAR = JSON.parse(readFileSync("contenido/gramatica-hsk1-piloto.json", "utf8")) as { points: { prompts: { es: string; answers: string[] }[] }[] };
+
 // Piloto: pantalla de resultados real (practice.complete) en /lab/xiaomo/pilot, con la lección de ejemplo y sin sesión.
 test.describe("Piloto · pantalla de resultados", () => {
   const PILOT = "/es/lab/xiaomo/pilot";
@@ -425,26 +428,51 @@ test.describe("Piloto · pantalla de resultados", () => {
     await expect(page.getByRole("heading", { name: "¡Práctica completada!" })).toBeVisible();
   }
 
-  test("tarjeta de estudio: al terminar, Xiaomo celebra una vez, decorativo y sin mover el botón", async ({ page }) => {
+  // La cara depende de cómo salió (D51); solo celebra, con movimiento, si salió todo.
+  const mood = (page: Page) => page.locator(".fin-xm");
+  async function finishGrammar(page: Page) {
+    const prompts = new Map(GRAMMAR.points.flatMap((p) => p.prompts).map((p) => [p.es, p.answers[0]]));
+    for (let i = 1; i <= 5; i++) {
+      await expect(page.getByText(`${i} / 5`)).toBeVisible();
+      const es = (await page.locator(".gra-es").textContent())!.replace("Escribe en chino:", "").trim();
+      await page.locator(".hoja textarea").fill(prompts.get(es)!);
+      await page.getByRole("button", { name: "Comprobar" }).click();
+      await page.getByRole("button", { name: i === 5 ? "Terminar" : "Siguiente" }).click();
+    }
+    await expect(page.getByRole("heading", { name: "¡Práctica completada!" })).toBeVisible();
+  }
+
+  test("tarjeta de estudio: sin nota, Xiaomo saluda quieto y decorativo", async ({ page }) => {
     const { requests, errors } = await open(page, `${PILOT}?p=tarjeta`);
-    await expect(moment(page)).toHaveCount(0); // mientras se estudia no hay mascota
+    await expect(mood(page)).toHaveCount(0); // mientras se estudia no hay mascota
     await finishCard(page);
-    const m = moment(page);
-    await expect(m).toHaveAttribute("data-xiaomo-moment", "practice.complete");
+    const m = mood(page);
+    await expect(m).toHaveAttribute("data-mood", "reviewed");
     await expect(m).toHaveAttribute("aria-hidden", "true");
-    await expect(m.locator("img")).toHaveAttribute("alt", "");
-    await expect(m.locator(".xiaomo-root")).toHaveAttribute("data-xiaomo-state", "playing");
-    await expect(m.locator("img")).toHaveAttribute("data-motion", "celebrate");
+    await expect(m.locator("img")).toHaveAttribute("src", /default/);
+    await expect(m.locator("img")).not.toHaveAttribute("data-motion", /.+/);
     expect((await m.boundingBox())!.height).toBe(208); // la hoja de cuaderno en escritorio (D25)
     await expect(page.getByRole("link", { name: "Elegir otra práctica" })).toBeVisible();
     expect(requests.filter((u) => /\/motion\/webp\//.test(u))).toEqual([]);
     expect(errors).toEqual([]);
   });
 
+  test("todo bien: Xiaomo celebra una vez, decorativo", async ({ page }) => {
+    const { requests } = await open(page, `${PILOT}?p=gramatica`);
+    await finishGrammar(page);
+    await expect(mood(page)).toHaveAttribute("data-mood", "all");
+    const m = moment(page);
+    await expect(m).toHaveAttribute("data-xiaomo-moment", "practice.complete");
+    await expect(m).toHaveAttribute("aria-hidden", "true");
+    await expect(m.locator("img")).toHaveAttribute("alt", "");
+    await expect(m.locator("img")).toHaveAttribute("src", /celebrating/);
+    expect(requests.filter((u) => /\/motion\/webp\//.test(u))).toEqual([]);
+  });
+
   test("con movimiento reducido: la pose queda quieta", async ({ page }) => {
     await page.emulateMedia({ reducedMotion: "reduce" });
-    await open(page, `${PILOT}?p=tarjeta`);
-    await finishCard(page);
+    await open(page, `${PILOT}?p=gramatica`);
+    await finishGrammar(page);
     await expect(moment(page).locator(".xiaomo-root")).toHaveAttribute("data-xiaomo-state", /static|reduced/);
     await expect(moment(page).locator("img")).not.toHaveAttribute("data-motion", /.+/);
   });
@@ -462,7 +490,8 @@ test.describe("Piloto · pantalla de resultados", () => {
   test("ficha de palabras nuevas: misma pantalla de resultados con Xiaomo", async ({ page }) => {
     await open(page, `${PILOT}?p=ficha`);
     await finishSheet(page);
-    await expect(moment(page)).toHaveAttribute("data-xiaomo-moment", "practice.complete");
+    await expect(mood(page)).toHaveAttribute("data-mood", "learned");
+    await expect(mood(page).locator("img")).toHaveAttribute("src", /studying/);
   });
 });
 

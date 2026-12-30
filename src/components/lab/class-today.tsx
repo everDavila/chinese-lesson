@@ -26,6 +26,7 @@ import { BLOCK_TITLE, blockMinutes, isUnsettled, planMinutes, reviewLimitMs, typ
 import { noteHomeChange } from "@/lib/home-freshness";
 import { AGAIN_NOTE, CLASS_NOTE, leaveNote, noteOutdated, reloadIfOutdated, takeNote } from "@/lib/new-version";
 import { drainOutbox } from "@/lib/outbox";
+import { resultMood } from "@/lib/result-mood";
 import { cn } from "@/lib/utils";
 import { CheckGame } from "./check-game";
 import { ClassGrammar } from "./grammar-levels-lab";
@@ -508,7 +509,7 @@ function Closing({ closing, onAgain }: { closing: ClassClosing; onAgain: () => v
       title="Clase terminada"
       summary={total > 0 ? `${hits} de ${total} a la primera` : `${time} de clase`}
       detail={`${total > 0 ? `${time}. ` : ""}${closingDetail(closing)}`}
-      calm={hits < total / 2}
+      mood={resultMood(hits, total)}
       bar={
         <>
           <Link href="/" className={cn(buttonVariants({ size: "lg" }))}>Ir al inicio</Link>
