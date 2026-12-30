@@ -126,6 +126,8 @@ export function StudyCard({ lesson, signedIn = false, bookmarked = [], favoriteS
   useEffect(() => {
     onKey.current = (e) => {
       if (finished || e.metaKey || e.ctrlKey || e.altKey) return;
+      // Escribir «3» en el comentario de «Reportar» no valora la palabra.
+      if (e.target instanceof Element && e.target.closest("input, textarea, [role=dialog]")) return;
       if (side === "front" && (e.key === " " || e.key === "Enter") && e.target === document.body) {
         e.preventDefault();
         reveal();
