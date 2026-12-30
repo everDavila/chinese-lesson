@@ -2,6 +2,10 @@
 
 Una entrada por cada cambio aprobado por Ever: qué cambió, su ID en decisions.md y qué catálogos se tocaron.
 
+## 2026-12-30 · La entrada de Practicar como hoja de caligrafía
+- Aprobada D52. learning-patterns y DIRECCION-VISUAL.md suman el caso. Catálogos: sin cambios (no muestran la entrada).
+- Piezas en `practice-hub.css`: `pra-` (la página y sus casillas) y `pal-` (la hoja para elegir). Reutiliza `RiceLines`, `Button` y `Xiaomo`. Se retiran `.dim-card` y `.dim-chip`; `dimension-art.tsx` queda sin uso.
+
 ## 2026-12-29 · Un mismo cierre para todos los ejercicios
 - Aprobadas D25 (el cierre común) y D51 (ocho reacciones de Xiaomo). Catálogos: sin cambios (no muestran el resumen).
 - Pieza nueva: `ResultsSheet` (`practice/results-sheet.tsx`), la hoja con sus grupos y renglones, que comparten todos los cierres. Se retira `PracticeFinished`.

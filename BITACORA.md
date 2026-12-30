@@ -5660,3 +5660,17 @@ La entrada todavía usa tarjetas de colores: en el teléfono mide 1920 px y se v
 caligrafía, un carácter por ejercicio, con los 13 a la vista en 390×844 y 1280×800. También ordena la hoja para elegir palabras.
 `design/practicar/entrada/prototipo.html`. Nada programado: espera el GO de Ever.
 Capturas: `bitacora-capturas/2026-12-29/35-practicar-entrada-propuesta-*.png` (hoy y propuesta al mismo tamaño).
+
+## 2026-12-30 — La entrada de Practicar como hoja de caligrafía (`entrada-practicar`)
+
+GO de Ever a los cuatro cambios (D52). Una sola hoja con un carácter por ejercicio en vez de cinco tarjetas de colores; arriba, cuántas palabras tocan
+y un solo botón rojo; la hoja para elegir palabras en renglones, con la cantidad y «Empezar» siempre a la vista.
+
+- **Medido:** a 390×844 se ven los 13 ejercicios (antes 3) y a 1280×800 también (antes 5). A 360×640 y 320×640 se ven 5 y se empieza a repasar sin desplazar.
+- **Cuenta distinta:** la misma palabra pendiente en tarjetas y en escritura se cuenta una vez. Antes se sumaba dos veces como «actividades».
+- **Si toca de las dos formas**, los botones dicen «Con tarjetas · 12» y «Escribir · 3».
+- **Al entrar por las palabras**, la cantidad y «Empezar» salen al elegir el ejercicio: antes estaban a la vista sin poder usarse.
+- Gramática pregunta «¿Cuántas frases?», no «palabras». «Practicar las difíciles» pasa al pie, junto a «Ve a Aprende».
+- `dimension-art.tsx` queda sin uso; borrarlo espera el GO de Ever.
+- Prueba nueva: `tests/scripts/entrada-practicar.mjs` (siete tamaños y tres idiomas; alumno temporal en desarrollo, que se borra). RESULTADOS
+Capturas: `bitacora-capturas/2026-12-30/entrada-practicar-*.png`.

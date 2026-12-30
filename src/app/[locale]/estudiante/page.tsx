@@ -14,7 +14,8 @@ import { SoundsGame } from "@/components/student/sounds-game";
 import { ChooseGame } from "@/components/student/choose-game";
 import { ClozeGame } from "@/components/student/cloze-game";
 import { ListeningGame } from "@/components/student/listening-game";
-import { PracticeMemory } from "@/components/student/practice-memory";
+import "@/components/student/practice-hub.css";
+import { PracticeMemory, PracticeMemoryFallback } from "@/components/student/practice-memory";
 import { PairingGame } from "@/components/student/pairing-game";
 import { TonePractice } from "@/components/student/tone-practice";
 import { WriteGame } from "@/components/student/write-game";
@@ -78,10 +79,15 @@ async function KeyedPractice({ params, searchParams }: PageProps<"/[locale]/estu
   );
 }
 
-// La franja de «lo que toca repasar»: lee el historial del alumno (lo más pesado de la página), así que llega por su cuenta y no retrasa el selector.
+// El encabezado con lo que toca repasar: lee el historial del alumno, así que llega por su cuenta y no retrasa la hoja.
 async function MemoryStrip() {
-  const [stats, dueCards, dueWrite, mistakes] = await Promise.all([getStudentStats(), getDueWords("recognize"), getDueWords("write"), countMistakes().catch(() => 0)]);
-  return <PracticeMemory stats={stats} dueCards={dueCards} dueWrite={dueWrite} mistakes={mistakes} />;
+  const [dueCards, dueWrite, mistakes] = await Promise.all([getDueWords("recognize"), getDueWords("write"), countMistakes().catch(() => 0)]);
+  return <PracticeMemory dueCards={dueCards} dueWrite={dueWrite} mistakes={mistakes} />;
+}
+
+async function HardLink() {
+  const [stats, t] = await Promise.all([getStudentStats(), getTranslations("StudentWorkspace")]);
+  return stats.hard.length > 0 && <Link href="/estudiante?repaso=dificiles">{t("weakCta")}</Link>;
 }
 
 const GROUP_ORDER: ThemeGroup[] = ["situations", "topics", "wordTypes", "functions", "other"];
@@ -195,19 +201,18 @@ async function Practice({
       options: themes.filter((th) => th.group === g).map((th) => ({ value: `tema-${th.id}`, title: th.title, hint: t("pickWords", { n: th.words }), progress: { total: th.words, seen: th.mastered + th.inProgress, mastered: th.mastered }, icon: { name: th.icon, group: th.group }, difficulty: th.difficulty ? { level: th.difficulty, label: t(DIFFICULTY_KEY[th.difficulty]) } : undefined })),
     })).filter((g) => g.options.length > 0);
     return shell(
-      <main className="mx-auto flex w-full max-w-5xl flex-1 flex-col gap-4 px-4 pt-4 sm:gap-6 sm:px-6 sm:pt-8">
-        <header className="flex flex-wrap items-start justify-between gap-x-6 gap-y-0">
-          <div>
-            <h1 className="text-2xl font-semibold sm:text-3xl">{t("pickTitle")}</h1>
-            <p className="mt-1 text-muted-foreground">{t("pickHint")}</p>
-          </div>
-          <Link href="/aprende" className="inline-flex min-h-11 items-center text-sm text-muted-foreground underline underline-offset-4 hover:text-foreground">{t("pickToLearn")}</Link>
-        </header>
+      <main className="pra-page">
         <FreshAfterExit />
-        <Suspense fallback={<div className="h-44 animate-pulse rounded-2xl bg-muted" aria-busy />}>
-          <MemoryStrip />
-        </Suspense>
-        <PracticePicker replyLevels={replyLevels()} levels={levels} levelProgress={levelProgress} blockProgress={blockProgress} frequency={frequency} radicals={radicals} themeGroups={themeGroups} amounts={[...PRACTICE_AMOUNTS]} defaultAmount={DEFAULT_AMOUNT} defaultExercise={parseExerciseId(one(sp.ejercicio))} />
+        <div className="pra">
+          <Suspense fallback={<PracticeMemoryFallback />}>
+            <MemoryStrip />
+          </Suspense>
+          <PracticePicker replyLevels={replyLevels()} levels={levels} levelProgress={levelProgress} blockProgress={blockProgress} frequency={frequency} radicals={radicals} themeGroups={themeGroups} amounts={[...PRACTICE_AMOUNTS]} defaultAmount={DEFAULT_AMOUNT} defaultExercise={parseExerciseId(one(sp.ejercicio))} />
+          <nav className="pra-foot" aria-label={t("pickMore")}>
+            <Link href="/aprende">{t("pickToLearn")}</Link>
+            <Suspense fallback={null}><HardLink /></Suspense>
+          </nav>
+        </div>
       </main>,
     );
   }

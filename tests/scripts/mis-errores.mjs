@@ -63,7 +63,7 @@ try {
 
   // Entrada desde Practicar.
   await page.goto(`${base}/estudiante`);
-  const cta = page.getByRole("link", { name: /^Practicar mis errores \(\d+\)$/ });
+  const cta = page.getByRole("link", { name: /^Mis errores · \d+$/ });
   await cta.waitFor();
   await page.waitForTimeout(500);
   await shot(page, "entrada-practicar-390");
