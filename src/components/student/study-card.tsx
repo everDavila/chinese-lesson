@@ -3,7 +3,10 @@
 import { Suspense, useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { useClassFlow } from "./practice/class-flow";
 import { NextExercises } from "./practice/next-exercises";
-import { ResultsLayout } from "./practice/practice-results";
+import { MorePracticeLink } from "./practice/more-practice-link";
+import { OTHER, ResultsLayout } from "./practice/practice-results";
+import { REVIEW_CARDS } from "./practice/practice-shell";
+import { ResultsSheet } from "./practice/results-sheet";
 import { ArrowLeft, Eye, EyeOff, RotateCcw, Volume2, X } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { enqueueEvent, enqueueKnown } from "@/lib/outbox";
@@ -14,6 +17,7 @@ import { Button, buttonVariants } from "@/components/ui/button";
 import { Link } from "@/i18n/navigation";
 import type { Lesson } from "@/lib/lesson-types";
 import { speakChinese } from "@/lib/speech";
+import { RETRY_MINUTES } from "@/lib/srs";
 import { cn } from "@/lib/utils";
 import { HskBadge } from "./hsk-badge";
 import { BookmarkButton } from "./bookmark-button";
@@ -54,7 +58,8 @@ export function StudyCard({ lesson, signedIn = false, bookmarked = [], favoriteS
   const [full, setFull] = useState(false);
   const goRef = useRef<HTMLButtonElement>(null);
   const [runId, setRunId] = useState(0);
-  const [counts, setCounts] = useState<[number, number, number, number]>([0, 0, 0, 0]);
+  // Lo que dijo de cada palabra, para el final.
+  const [given, setGiven] = useState<readonly { at: number; as: Rating | "known" }[]>([]);
   const [finished, setFinished] = useState(false);
   // El corazón aparece en dos sitios según la cara y el ancho: un solo estado para los dos.
   const [favs, setFavs] = useState<Record<string, boolean>>({});
@@ -104,7 +109,7 @@ export function StudyCard({ lesson, signedIn = false, bookmarked = [], favoriteS
 
   const rate = (rating: Rating) => {
     touch();
-    setCounts((c) => c.map((n, i) => (i === rating - 1 ? n + 1 : n)) as [number, number, number, number]);
+    setGiven([...given, { at: index, as: rating }]);
     if (signedIn && item.senseId) {
       sessionId.current ??= crypto.randomUUID();
       enqueueEvent({
@@ -140,6 +145,7 @@ export function StudyCard({ lesson, signedIn = false, bookmarked = [], favoriteS
     if (!canMarkKnown || !item.senseId) return;
     touch();
     sessionId.current ??= crypto.randomUUID();
+    setGiven([...given, { at: index, as: "known" }]);
     enqueueKnown({ senseId: item.senseId, kind: "known", sessionId: sessionId.current, skill: "recognize" });
     next();
   };
@@ -165,26 +171,38 @@ export function StudyCard({ lesson, signedIn = false, bookmarked = [], favoriteS
   }, []);
 
   if (finished) {
-    const total = counts.reduce((a, b) => a + b, 0);
+    // Es lo que dijo el alumno, no una nota: por eso no hay «X de Y» (D25).
+    const rowsOf = (as: Rating | "known") => given.filter((g) => g.as === as).map(({ at }) => {
+      const it = lesson.items[at];
+      const sense = it.word.senses[it.senseIndex];
+      return { id: `${at}`, hanzi: it.word.hanzi, pinyin: sense?.pinyin, meaning: sense?.meaning.es ?? "", hollow: as === 1, item: it };
+    });
+    const easy = given.filter((g) => g.as !== 1 && g.as !== 2).length;
     return (
       <ResultsLayout
         title={t("doneTitle")}
-        summary={t("doneBody", { count: total })}
+        summary={t("doneReviewed", { count: given.length })}
+        detail={easy > 0 ? t("doneEasy", { count: easy }) : undefined}
+        calm={rowsOf(1).length > given.length / 2}
         bar={
           <>
-            <Link href="/estudiante" className={cn(buttonVariants({ size: "lg" }))}>{t("pickOther")}</Link>
-            <Link href="/" className={cn(buttonVariants({ size: "lg", variant: "outline" }))}>{t("goHome")}</Link>
+            <Suspense fallback={null}><MorePracticeLink fallback={REVIEW_CARDS} size="lg" /></Suspense>
+            <Link href={OTHER.href} className={cn(buttonVariants({ size: "lg", variant: "outline" }))}>{t("pickOther")}</Link>
           </>
         }
+        aside={<Suspense fallback={null}><NextExercises words={lesson.items.flatMap((i) => i.senseId ?? [])} current="tarjeta" className="fin-next" /></Suspense>}
       >
-        <ul className="flex flex-wrap justify-center gap-3" aria-label={t("doneAria")}>
-          {RATINGS.map((r) => (
-            <li key={r.value} className="flex items-center gap-2 rounded-xl border border-border px-3 py-2 text-sm">
-              <RatingGlyph value={r.value} className="text-base" /> {ratingLabel(r.value)}: <strong className="tabular-nums">{counts[r.value - 1]}</strong>
-            </li>
-          ))}
-        </ul>
-        <Suspense fallback={null}><NextExercises words={lesson.items.flatMap((i) => i.senseId ?? [])} current="tarjeta" className="md:text-center" /></Suspense>
+        <ResultsSheet
+          groups={[
+            ...RATINGS.map(({ value }) => ({
+              title: ratingLabel(value),
+              sign: <RatingGlyph value={value} className="fin-sign" />,
+              hint: value === 1 && signedIn ? t("doneRetry", { minutes: RETRY_MINUTES }) : undefined,
+              rows: rowsOf(value),
+            })),
+            { title: t("alreadyKnow"), rows: rowsOf("known") },
+          ]}
+        />
       </ResultsLayout>
     );
   }

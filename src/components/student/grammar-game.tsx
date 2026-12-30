@@ -4,21 +4,24 @@ import "./grammar-game.css";
 import { useRef, useState } from "react";
 import { recordSessionTime } from "@/actions/student";
 import { noteHomeChange } from "@/lib/home-freshness";
-import { Button } from "@/components/ui/button";
+import { Button, buttonVariants } from "@/components/ui/button";
+import { Link } from "@/i18n/navigation";
 import type { ErrorKind } from "@/lib/answer-memory";
 import { enqueueAnswer } from "@/lib/outbox";
 import type { GrammarAiResult } from "@/actions/grammar-ai";
 import { aiVerdictTitle, needsAi } from "@/lib/grammar-ai";
 import { checkSentence, normalize, type CheckResult } from "@/lib/grammar-check";
 import type { GrammarItem } from "@/lib/grammar-practice";
+import type { LessonItem } from "@/lib/lesson-types";
 import { closestAnswer, diffTitle, isMarkable, sentenceDiff, type Change } from "@/lib/sentence-diff";
 import { speakChinese, stopChinese } from "@/lib/speech";
+import { cn } from "@/lib/utils";
 import { FeedbackPanel } from "./feedback-panel";
 import { usePracticeClock } from "./use-practice-clock";
 import { AI_VERDICT_TONE, GrammarAiLoading, GrammarAiSource } from "./practice/grammar-ai-feedback";
 import { MixedText, NotebookSay } from "./practice/notebook";
 import { useGrammarAi, type GrammarAiCalls } from "./practice/use-grammar-ai";
-import { PracticeFinished } from "./practice/practice-results";
+import { PracticeResults } from "./practice/practice-results";
 import { stepPosition, type MixedStep, type StepOutcome } from "./practice/mixed-step";
 import { PracticeEmpty, PracticeFrame, PracticeHeader, nextLabel } from "./practice/practice-shell";
 import { WritingPaper } from "./practice/writing-paper";
@@ -28,8 +31,9 @@ import { WritingPaper } from "./practice/writing-paper";
 // de lo escrito (D46, prototipo: design/practicar/gramatica/prototipo.html). La regla sale al corregir, no antes. La revisión es
 // mínima: compara con las respuestas modelo y busca las piezas del patrón, así
 // que «usa la estructura» no es acierto ni fallo. No toca el repaso de
-// palabras; solo suma tiempo a la sesión. Sin cola ni reintentos: avanza en
-// línea. La cabecera, el final y los colores vienen de practice/.
+// palabras; solo suma tiempo a la sesión. Lo fallado no vuelve a la tanda: el
+// final (D25) lo muestra con lo que escribiste y ofrece reforzarlo aparte, sin
+// guardar esas respuestas. La cabecera, el final y los colores vienen de practice/.
 // Con sesión, si la frase no coincide con la base ni es un error típico escrito, la revisa la IA
 // como en el piloto /lab/gramatica (BRIEF-GRAMATICA-IA.md; practice/use-grammar-ai.ts). Su
 // veredicto es la respuesta de esa consigna (10 son 10: nada vuelve a la tanda). Si la IA no
@@ -68,7 +72,18 @@ function lessonOf({ point, prompt }: GrammarItem, typed: string, verdict: Verdic
   return { ...model, title: (marked && diffTitle(near.changes)) || "Mira qué cambia", changes: marked ? near.changes : [], rule: detail ? undefined : point.title, why: detail || point.explanation };
 }
 
-export function GrammarGame({ items, signedIn = false, ai: aiCalls, step }: { items: GrammarItem[]; signedIn?: boolean; ai?: GrammarAiCalls; step?: MixedStep }) {
+/** La consigna, siempre la misma aunque cambie de posición al reforzar. */
+const keyOf = ({ point, prompt }: GrammarItem) => prompt.id ?? `${point.id}|${prompt.es}`;
+
+/** Cómo salió una consigna: `null` si usa la estructura y no se pudo confirmar. `typed` vacío: no la sabía. */
+type Outcome = { hit: boolean | null; typed: string; sentence: string };
+
+const NO_ITEMS: ReadonlyMap<string, LessonItem> = new Map();
+
+export function GrammarGame({ items: all, signedIn = false, ai: aiCalls, step }: { items: GrammarItem[]; signedIn?: boolean; ai?: GrammarAiCalls; step?: MixedStep }) {
+  // La tanda en curso: todas o, al reforzar, solo las pendientes.
+  const [items, setItems] = useState<readonly GrammarItem[]>(all);
+  const [reinforced, setReinforced] = useState(false);
   const [index, setIndex] = useState(0);
   const [typed, setTyped] = useState("");
   const [verdict, setVerdict] = useState<(Verdict | "gave") | null>(null);
@@ -76,11 +91,11 @@ export function GrammarGame({ items, signedIn = false, ai: aiCalls, step }: { it
   const [aiVerdict, setAiVerdict] = useState<AiVerdictResult | null>(null);
   const [aiDown, setAiDown] = useState(false);
   const [warn, setWarn] = useState(false);
-  const [tally, setTally] = useState({ good: 0, pattern: 0, wrong: 0 });
+  // La primera respuesta de cada consigna, que es la que cuenta, y las que aún no salen bien.
+  const [outcomes, setOutcomes] = useState<ReadonlyMap<string, Outcome>>(new Map());
+  const [pending, setPending] = useState<ReadonlySet<string>>(new Set());
   const [finished, setFinished] = useState(false);
   const sessionId = useRef<string | null>(step?.sessionId ?? null);
-  // Cómo salió cada consigna, para el final de una práctica mezclada.
-  const outcomes = useRef<StepOutcome[]>([]);
   const saves = useRef<Promise<unknown>>(Promise.resolve());
   const { touch, activeMs } = usePracticeClock(() => {});
   const aiOn = signedIn || aiCalls !== undefined;
@@ -105,7 +120,7 @@ export function GrammarGame({ items, signedIn = false, ai: aiCalls, step }: { it
   // La memoria guarda la consigna y el tipo de error, nunca la frase. «Usa la estructura» sin veredicto
   // de la IA no se guarda: no se sabe si estaba bien.
   const remember = (v: Verdict | "gave", byAi: AiVerdictResult | null) => {
-    if (!signedIn || !prompt.id || (v === "pattern" && !byAi)) return;
+    if (!signedIn || reinforced || !prompt.id || (v === "pattern" && !byAi)) return;
     const kind: ErrorKind | null = byAi
       ? byAi.verdict === "meaning" ? "meaning" : byAi.verdict === "wrong" ? "incorrect" : null
       : v === "match" ? null : v === "avoid" ? "typical" : v === "gave" ? "gave_up" : "missing_piece";
@@ -118,9 +133,14 @@ export function GrammarGame({ items, signedIn = false, ai: aiCalls, step }: { it
     setDetail(why);
     setAiVerdict(byAi);
     const bucket = byAi ? (byAi.verdict === "right" || byAi.verdict === "pattern" ? "good" : "wrong") : v === "match" ? "good" : v === "pattern" ? "pattern" : "wrong";
-    speakChinese(lessonOf(item, typed, v, why, byAi).answer);
-    setTally((t) => ({ ...t, [bucket]: t[bucket] + 1 }));
-    outcomes.current[index] = { id: prompt.id ?? `${point.id}-${index}`, hit: bucket === "good" ? true : bucket === "wrong" ? false : null };
+    const { answer } = lessonOf(item, typed, v, why, byAi);
+    speakChinese(answer);
+    const key = keyOf(item);
+    const hit = bucket === "good" ? true : bucket === "wrong" ? false : null;
+    // Si la IA dio por buena otra forma de decirlo, la frase correcta es la que escribiste.
+    if (!reinforced) setOutcomes(new Map(outcomes).set(key, { hit, typed: v === "gave" ? "" : typed.trim(), sentence: byAi?.verdict === "right" ? typed.trim() : answer }));
+    if (hit === false) setPending(new Set([...pending, key]));
+    else if (hit) setPending(new Set([...pending].filter((k) => k !== key)));
     remember(v, byAi);
     saveTime();
   };
@@ -154,16 +174,8 @@ export function GrammarGame({ items, signedIn = false, ai: aiCalls, step }: { it
     settle("gave");
   };
 
-  const next = () => {
-    touch();
-    stopChinese();
-    if (index === count - 1) {
-      saveTime();
-      if (step) return step.onFinish(outcomes.current.filter(Boolean));
-      setFinished(true);
-      return;
-    }
-    setIndex(index + 1);
+  const start = (at: number) => {
+    setIndex(at);
     setTyped("");
     setVerdict(null);
     setDetail("");
@@ -173,9 +185,47 @@ export function GrammarGame({ items, signedIn = false, ai: aiCalls, step }: { it
     ai.reset();
   };
 
+  const reinforce = () => {
+    setItems(all.filter((it) => pending.has(keyOf(it))));
+    setReinforced(true);
+    start(0);
+    setFinished(false);
+  };
+
+  const next = () => {
+    touch();
+    stopChinese();
+    if (index === count - 1) {
+      saveTime();
+      if (step) return step.onFinish(all.flatMap((it): StepOutcome[] => { const o = outcomes.get(keyOf(it)); return o ? [{ id: keyOf(it), hit: o.hit }] : []; }));
+      setFinished(true);
+      return;
+    }
+    start(index + 1);
+  };
+
   if (finished) {
-    const summary = `${tally.good} de ${count} bien${tally.pattern > 0 ? `, ${tally.pattern} usan la estructura` : ""}${tally.wrong > 0 ? `, ${tally.wrong} para repasar` : ""}.`;
-    return <PracticeFinished summary={summary} primary={{ href: "/estudiante?ejercicio=gramatica&n=10", label: "Otra ronda" }} />;
+    const by = (hit: boolean | null) => new Set([...outcomes].flatMap(([key, o]) => (o.hit === hit ? [key] : [])));
+    return (
+      <PracticeResults
+        rows={all.flatMap((it) => {
+          const key = keyOf(it);
+          const o = outcomes.get(key);
+          if (!o) return [];
+          const wrote = o.typed && <>Escribiste <span lang="zh-Hans">{o.typed}</span></>;
+          return [{ id: key, hanzi: o.sentence, meaning: it.prompt.es, wide: true, wrong: o.hit === false ? wrote || "No la sabías" : undefined, note: o.hit === null ? wrote : undefined }];
+        })}
+        items={NO_ITEMS}
+        missed={by(false)}
+        pending={pending}
+        unsure={{ ids: by(null), hint: "Usaste la estructura, pero la frase no está entre las que conozco." }}
+        reinforced={reinforced}
+        onReinforce={reinforce}
+        qualifier="bien"
+        nouns={["frase", "frases"]}
+        more={<Link href="/estudiante?ejercicio=gramatica&n=10" className={cn(buttonVariants({ size: "lg", variant: pending.size > 0 ? "outline" : "default" }))}>Otra ronda</Link>}
+      />
+    );
   }
 
   const lesson = verdict ? lessonOf(item, typed, verdict, detail, aiVerdict) : null;
@@ -183,7 +233,7 @@ export function GrammarGame({ items, signedIn = false, ai: aiCalls, step }: { it
 
   return (
     <PracticeFrame>
-      <PracticeHeader title={step?.title ?? "Gramática · HSK 1"} index={shown.index} count={shown.count} notebook />
+      <PracticeHeader title={step?.title ?? (reinforced ? "Frases para reforzar" : "Gramática · HSK 1")} index={shown.index} count={shown.count} notebook />
       <main className="gra">
         <section className="gra-ask">
           <h1 className="gra-es"><span className="sr-only">Escribe en chino: </span>{prompt.es}</h1>

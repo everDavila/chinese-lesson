@@ -435,7 +435,7 @@ test.describe("Piloto · pantalla de resultados", () => {
     await expect(m.locator("img")).toHaveAttribute("alt", "");
     await expect(m.locator(".xiaomo-root")).toHaveAttribute("data-xiaomo-state", "playing");
     await expect(m.locator("img")).toHaveAttribute("data-motion", "celebrate");
-    expect((await m.boundingBox())!.height).toBe(96);
+    expect((await m.boundingBox())!.height).toBe(208); // la hoja de cuaderno en escritorio (D25)
     await expect(page.getByRole("link", { name: "Elegir otra práctica" })).toBeVisible();
     expect(requests.filter((u) => /\/motion\/webp\//.test(u))).toEqual([]);
     expect(errors).toEqual([]);

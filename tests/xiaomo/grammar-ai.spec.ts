@@ -54,7 +54,10 @@ test("veredictos de la IA en Gramática de Practicar", async ({ page }) => {
   await panel(page).getByRole("button", { name: "Terminar" }).click();
 
   await expect(page.getByRole("heading", { name: "¡Práctica completada!" })).toBeVisible();
-  await expect(page.getByText("3 de 4 bien, 1 usan la estructura.")).toBeVisible();
+  await expect(page.getByText("3 de 4 bien", { exact: true })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Sin confirmar · 1" })).toBeVisible();
+  await expect(main).toContainText("Escribiste 我的老师很好吗");
+  await expect(page.getByRole("button", { name: /^Reforzar/ })).toHaveCount(0);
 });
 
 test("sin sesión y sin IA simulada no se ofrece la revisión con IA", async ({ page }) => {

@@ -112,6 +112,14 @@ try {
     // Una palabra de dos caracteres.
     await btn("Ocultar pinyin").click();
     await shots("5-dos-caracteres", [[360, 640]]);
+    // El final (D25): sin nota, agrupado por lo que dijo de cada palabra.
+    for (let i = 5; i < ids.length; i++) { await show.waitFor(); await rate("Bien").click(); await btn("Siguiente").click(); }
+    await page.locator(".fin").waitFor();
+    const groups = (await page.locator(".fin-sheet h2").allInnerTexts()).join(" | ");
+    check("el final agrupa por valoración", groups === "↶No la sé · 1 | ~Me costó · 1 | ✓Bien · 3 | ✓✓Fácil · 1 | Ya la sé · 1", groups);
+    check("el final no pone nota", (await page.locator(".fin-score").innerText()) === "Repasaste 7 palabras" && (await page.getByText("Según tú, recordaste 5 sin esfuerzo.").count()) === 1 && (await page.getByText("Vuelven en unos 10 minutos.").count()) === 1);
+    check("lo principal es seguir repasando", /Seguir repasando|palabras más/.test(await page.locator(".fin-bar > *").first().innerText()), await page.locator(".fin-bar").innerText());
+    await shots("6-final");
   }
 } catch (e) {
   check("el recorrido terminó", false, e.message.split("\n").slice(0, 3).join(" "));

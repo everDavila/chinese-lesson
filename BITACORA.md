@@ -5581,3 +5581,17 @@ Capturas: `bitacora-capturas/2026-12-29/33-cierre-hoy-cinco-390-claro.png` y `33
 - Subida con GO de Ever, tras ver las capturas: `responde-cuaderno` (eeac0854), sin migración. «Responde» pasa de burbujas a diálogo escrito (D50). Se ve en `/lab/responde`; en Practicar sigue oculto hasta que haya conversaciones revisadas.
 - Pruebas sobre la unión: tsc, eslint, 640 unitarias, next build, validadores de contenido y español, visuales, Xiaomo (los 2 fallos conocidos), responde-cuaderno (360 y 390, y WebKit a 390), capturas-responde y, contra `hanzi-dev`, responde-con-sesion.
 - Sin probar: celular real y producción con sesión.
+
+## 2026-12-29 — Un mismo cierre para todos los ejercicios (`cierre-comun`, D25)
+
+GO de Ever para escritorio; en el teléfono falta su GO (con Xiaomo o sin él).
+- La hoja del resumen sale a `practice/results-sheet.tsx` y la usan también Gramática, Repasar, Conocer, Mis errores y Clase de hoy.
+- Gramática muestra cada frase con lo que escribiste, ofrece «Reforzar N frases» como tanda aparte (no se guarda) y separa «Sin confirmar».
+- Repasar no pone nota: agrupa por «No la sé / Me costó / Bien / Fácil» y, si las hay, «Ya la sé». Lo principal es seguir repasando.
+- Fuera «Habla · Muy pronto» de «Sigue con estas palabras».
+- Ever vio a Xiaomo caído en Repasar: el texto de al lado era más alto. En el teléfono, el detalle pasó a ser el primer renglón de la hoja, también
+  en los cierres que ya existían («Recuperaste 1 de 2 al reforzar»).
+
+**Probado:** `cierre-comun.mjs` (nuevo; Gramática, Repasar y Conocer, de 320 a 1600 px y WebKit a 390) y, contra `hanzi-dev`, `mis-errores.mjs`,
+`repasar-frente.mjs` y `clase-de-hoy.mjs`; además unitarias, `tsc`, `eslint`, `next build` y Xiaomo. **Sin probar:** celular real.
+Capturas: `bitacora-capturas/2026-12-29/34-cierre-*.png`.
