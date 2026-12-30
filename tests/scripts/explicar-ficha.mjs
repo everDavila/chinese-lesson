@@ -102,6 +102,7 @@ try {
     // «Repasar» y «Estudiar»: las otras dos fichas.
     await b.page.goto(`${base}/estudiante?repaso=estas&palabras=${sense(AI).id}&ejercicio=tarjeta`);
     await b.page.getByRole("button", { name: "Mostrar respuesta" }).locator("visible=true").click();
+    await b.page.getByRole("button", { name: "Ver la ficha completa" }).click();
     await button(b.page).click();
     await answer(b.page).waitFor();
     check("en «Repasar» también sale, sin gastar", !saved || (await b.calls()) === before);

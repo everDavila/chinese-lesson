@@ -78,6 +78,7 @@ try {
   await context.setOffline(true);
   await review(3);
   await review(1, /^Otra vez|^No/);
+  await btn("Mostrar respuesta").click();
   await known.click();
   await btn("Mostrar respuesta").waitFor();
   check("sin internet no llega nada, y la clase sigue", (await events()).length === 2);
@@ -93,6 +94,7 @@ try {
     await route.fetch().catch(() => {});
     await route.abort();
   });
+  await btn("Mostrar respuesta").click();
   await known.click();
   await btn("Mostrar respuesta").waitFor();
   await page.waitForTimeout(1500);

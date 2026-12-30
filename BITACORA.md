@@ -5464,3 +5464,17 @@ Capturas: `bitacora-capturas/2026-12-29/30-ficha-explicar-390-claro.png` y `30-f
 - **Base de producción**, con GO de Ever y respaldo previo `backups/supabase-2026-12-30T0208.json`: cargado `correcciones-ingles-frases.json` y aplicada la migración, que era la única pendiente. Comparado con el respaldo, cambiaron 32 frases (32 traducciones al inglés y 2 al español) y ningún significado.
 - **Pruebas, con las cuatro juntas:** `tsc`, `eslint`, 637 unitarias, `validate:content`, `validate:spanish`, `next build`, 29 visuales y 81 de Xiaomo, con sus dos fallos ya conocidos. `ficha-cuaderno.mjs` (280 fichas) y `escribir-cuaderno` a 360 y 390 px. Contra `hanzi-dev`: `ficha-con-sesion`, `reportar-con-sesion` y `clase-de-hoy` de 15 min. `test:db` antes de sumar `ficha-cuaderno`, que no toca la base.
 - **Sin probar:** «Explicar» con la IA real (gasta; su sesión sí lo probó en desarrollo), un reporte en producción, celular real y producción con sesión.
+
+## 2026-12-29 — «Repasar»: decidir en el frente y comprobar (D49)
+
+- **Idea de Ever,** con su propia maqueta: las cuatro valoraciones a la vista desde el frente. Antes había cuatro botones casi iguales y no se podía valorar sin girar.
+- **Ahora:** tocar una valoración enseña la respuesta corta con lo elegido marcado; se cambia si no era eso y se guarda con «Siguiente». «Mostrar respuesta» sigue, y ahí valorar pasa sola.
+  Son dos toques, como antes. Nivel Concentración. Ever eligió esta variante; la otra pasaba sin enseñar la respuesta.
+- «Ya la sé» pasa junto a la respuesta. La ficha entera, con «Explicar», queda en «Ver la ficha completa». Teclado: 1 a 4 decide; Espacio muestra o pasa.
+- **Vale también** para el bloque «Repasar» de Clase de hoy: es el mismo componente (`study-card.tsx`). Pieza nueva: `study-answer.tsx`. Sin migración: se guarda lo mismo que antes.
+- **Un matiz:** si el alumno decide y cierra sin tocar «Siguiente», esa palabra no se guarda.
+- **Probado:** `tsc`, `eslint`, 635 unitarias, `next build`, Xiaomo (81 y los dos fallos conocidos) y, contra `hanzi-dev`, `repasar-frente.mjs` (nuevo: lo que se guarda, teclado, que nada se mueva),
+  `explicar-ficha`, `lo-de-ayer`, `clase-de-hoy` de 15 min y `clase-sin-senal`. A 360, 390 y 1280 px, claro y oscuro. **Sin probar:** celular real, lector de pantalla y visuales de Playwright.
+- `clase-sin-senal` falla en modo desarrollo por el peso de la página con señal lenta; con la compilación real pasa (711 ms).
+- Capturas: `bitacora-capturas/2026-12-29/repasar-{1-frente,2-respuesta}-{360,390,1280}{,-oscuro}-{antes,despues}.png`, y `repasar-{3-ficha,4-sin-decidir,5-dos-caracteres}-*-despues.png`.
+- **Unión con `master`** (`f67a232f`, con `ficha-cuaderno`): solo chocaron documentos. Repetidos `tsc`, `eslint`, 637 unitarias, `next build`, Xiaomo, `repasar-frente` y `clase-sin-senal`. La fila de valoraciones queda redondeada, como en el prototipo aprobado; si la D48 debe hacerla recta, lo decide Ever.
