@@ -5503,3 +5503,9 @@ segundos y luego se quedaba leyendo la ficha: más de tres minutos en 就 y en �
 `volver-con-atraso`, `lo-de-ayer` y `version-nueva` (dos compilaciones). **Sin probar:** celular real, y si 5 minutos es lo justo: lo dirán las próximas clases de Ever.
 Las demás partes de la clase siguen sin tope.
 Capturas: `bitacora-capturas/2026-12-29/tope-antes/1-portada-repasar.png` y `tope-despues/` (dos por ancho; las de 360 y 1280, en su carpeta).
+
+## 2026-12-29 — Integración de tope-repasar
+
+- Subida por la orden de Ever de integrar lo marcado: `tope-repasar` (3fa574a4), sin migración. «Repasar» dura como mucho un tercio de la clase y lo que falta queda para otra. Se unió sin choque de código con el «Repasar» nuevo (D49).
+- Pruebas sobre la unión: tsc, eslint, 638 unitarias, next build, visuales, Xiaomo (los 2 fallos conocidos) y, contra `hanzi-dev`, tope-repasar, repasar-frente, clase-de-hoy, ensayo-clase en WebKit, clase-sin-senal, lo-de-ayer, volver-con-atraso y ya-las-sabes.
+- Sin probar: celular real y producción con sesión.
