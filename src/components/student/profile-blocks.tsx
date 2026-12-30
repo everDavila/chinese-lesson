@@ -1,4 +1,4 @@
-import { ArrowRight, ChevronRight, Download, Heart, LogOut, User } from "lucide-react";
+import { ArrowRight, ChevronRight, Download, FlaskConical, Heart, LogOut, User } from "lucide-react";
 import { getFormatter, getLocale, getTranslations } from "next-intl/server";
 import type { CSSProperties } from "react";
 import { signOut } from "@/actions/auth";
@@ -354,6 +354,18 @@ export async function LibraryLink({ saved }: { saved: Promise<Loaded<{ words: nu
         <span className="block font-medium">{t("pfLibraryTitle")}</span>
         {s.ok && <span className="block text-sm text-muted-foreground">{empty ? t("pfLibraryEmpty") : t("pfLibraryText", s.data)}</span>}
       </span>
+      <ChevronRight className="size-5 shrink-0 text-muted-foreground" aria-hidden />
+    </Link>
+  );
+}
+
+/** El Laboratorio, donde no hay menú lateral que lo lleve (student-shell-client.tsx). */
+export async function LabLink() {
+  const t = await getTranslations("Lab");
+  return (
+    <Link href="/lab" className={cn("flex min-h-16 items-center gap-3 rounded-2xl border border-border bg-card p-3 transition-colors hover:border-gold/60 lg:hidden", focusRing)}>
+      <span aria-hidden className="grid size-10 shrink-0 place-items-center rounded-xl bg-gold/15 text-gold"><FlaskConical className="size-5" /></span>
+      <span className="min-w-0 flex-1 font-medium">{t("title")}</span>
       <ChevronRight className="size-5 shrink-0 text-muted-foreground" aria-hidden />
     </Link>
   );

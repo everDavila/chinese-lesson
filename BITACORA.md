@@ -5680,3 +5680,15 @@ Capturas: `2026-12-29/ficha-cantidad-antes-390-{claro,oscuro}.png`, `2026-12-29/
 - Subida por la orden de Ever de integrar lo marcado: `etiqueta-cantidad` (974cf0cd), sin migración. Las cinco filas de la base las carga su sesión después, con el código ya en producción.
 - Pruebas sobre la unión: tsc, eslint, 646 unitarias, next build, validadores, visuales, Xiaomo (los 2 fallos conocidos) y ficha-con-sesion contra `hanzi-dev`.
 - Sin probar: celular real, producción con sesión, inglés y Gestionar en pantalla.
+
+## 2026-12-30 — El Laboratorio, en el menú del alumno (`enlace-lab`)
+
+Lo pidió Ever, con una captura que señalaba el sitio: debajo de «Perfil». Hasta ahora el alumno solo llegaba por el pie de página.
+
+- **Escritorio:** «Laboratorio» en el menú lateral, separado de las cinco secciones, con el mismo icono y lugar secundario que en el del docente.
+- **Celular y tableta:** no hay menú lateral y la barra de abajo ya tiene cinco pestañas. Va como fila en Perfil, tras «Mi biblioteca».
+- Reutiliza las piezas y el texto que ya existían. Nivel Acompañamiento.
+
+**Probado:** `tsc`, `eslint`, 646 unitarias, `next build` y, contra `hanzi-dev`, `enlace-lab.mjs` (nuevo): 360, 390, 1024 y 1280, claro y oscuro.
+**Sin probar:** celular real. Al abrir el Laboratorio se deja de ver el menú del alumno; se vuelve con el logo 认识, como antes.
+Capturas: `bitacora-capturas/2026-12-30/enlace-lab-{antes,despues}-{360,390,1024,1280}{,-oscuro}.png`.
