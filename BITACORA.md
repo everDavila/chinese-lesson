@@ -5478,3 +5478,9 @@ Capturas: `bitacora-capturas/2026-12-29/30-ficha-explicar-390-claro.png` y `30-f
 - `clase-sin-senal` falla en modo desarrollo por el peso de la página con señal lenta; con la compilación real pasa (711 ms).
 - Capturas: `bitacora-capturas/2026-12-29/repasar-{1-frente,2-respuesta}-{360,390,1280}{,-oscuro}-{antes,despues}.png`, y `repasar-{3-ficha,4-sin-decidir,5-dos-caracteres}-*-despues.png`.
 - **Unión con `master`** (`f67a232f`, con `ficha-cuaderno`): solo chocaron documentos. Repetidos `tsc`, `eslint`, 637 unitarias, `next build`, Xiaomo, `repasar-frente` y `clase-sin-senal`. La fila de valoraciones queda redondeada: lo decidió Ever, porque es barra de botones y no parte de la hoja (D48).
+
+## 2026-12-29 — «Repasar» se decide en el frente
+
+- Subida con GO de Ever, tras ver las capturas: `repasar-frente` (33ace932), sin migración. Dices qué tal recuerdas la palabra antes de ver la respuesta, la compruebas y puedes corregirte (D49). La fila de valoraciones queda con esquinas redondeadas, como en las capturas aprobadas.
+- Pruebas sobre la unión: tsc, eslint, 637 unitarias, next build, visuales, repasar-frente, clase-de-hoy, lo-de-ayer, clase-sin-senal y ensayo-clase en WebKit, todo bien. Xiaomo lo corrió su sesión (81 y los 2 fallos conocidos).
+- Sin probar: celular real y producción con sesión.
