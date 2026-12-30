@@ -5681,6 +5681,48 @@ Capturas: `2026-12-29/ficha-cantidad-antes-390-{claro,oscuro}.png`, `2026-12-29/
 - Pruebas sobre la unión: tsc, eslint, 646 unitarias, next build, validadores, visuales, Xiaomo (los 2 fallos conocidos) y ficha-con-sesion contra `hanzi-dev`.
 - Sin probar: celular real, producción con sesión, inglés y Gestionar en pantalla.
 
+## 2026-12-30 — El Laboratorio, en el menú del alumno (`enlace-lab`)
+
+Lo pidió Ever, con una captura que señalaba el sitio: debajo de «Perfil». Hasta ahora el alumno solo llegaba por el pie de página.
+
+- **Escritorio:** «Laboratorio» en el menú lateral, separado de las cinco secciones, con el mismo icono y lugar secundario que en el del docente.
+- **Celular y tableta:** no hay menú lateral y la barra de abajo ya tiene cinco pestañas. Va como fila en Perfil, tras «Mi biblioteca».
+- Reutiliza las piezas y el texto que ya existían. Nivel Acompañamiento.
+
+**Probado:** `tsc`, `eslint`, 646 unitarias, `next build` y, contra `hanzi-dev`, `enlace-lab.mjs` (nuevo): 360, 390, 1024 y 1280, claro y oscuro.
+**Sin probar:** celular real. Al abrir el Laboratorio se deja de ver el menú del alumno; se vuelve con el logo 认识, como antes.
+Capturas: `bitacora-capturas/2026-12-30/enlace-lab-{antes,despues}-{360,390,1024,1280}{,-oscuro}.png`.
+
+## 2026-12-30 — Lo último que quedaba en español de España (rama `espanol-neutro-resto`)
+
+**Etiqueta «cantidad».** Las cinco filas se cargaron en producción con GO de Ever, después de comprobar que
+`renshi.davila.uno` servía el commit 59307764 (respaldo `supabase-2026-12-30T0528.json`).
+
+**Notas culturales.** Leídas las 45: ningún dato falso a la vista. Cinco decían «billetes», «aseo», «festivos largos» o
+«plataformas móviles». No las ha revisado nadie que sepa bien chino.
+
+**Barrido.** `validate:spanish` solo miraba los seis lotes de ejemplos. Buscando en todo lo que ve el alumno salieron 19 textos:
+5 notas, 9 frases («¿Has estado en Perú?», «Su coche es plateado») y 5 significados (deberes, aseo, bocadillo, cerilla y
+皆大欢喜, que decía «Como gustéis, comedia de Shakespeare»). No cambia el chino. Lote `correcciones-espanol-resto.json`, que
+aplica `scripts/corregir-textos-es.mjs`. También dos avisos del alumno: «Todavía no empiezas ningún nivel» y «Alcanzaste un
+nuevo logro».
+
+**Para que no vuelva.** `validate:spanish` revisa ahora también las notas culturales, las palabras y frases añadidas y la lección
+de demo. No mira los significados de HSK 4-9, la gramática ni las lecturas.
+
+**Probado.** `hanzi-dev`: respaldo, lote aplicado y repetido sin cambios. En producción, igual: aplicado y repetido sin cambios.
+tsc, eslint, 646 unitarias, validate:content, validate:spanish y build bien. **Sin probar:** en pantalla.
+
+**LISTA PARA INTEGRAR** (2026-12-30). Sin migración, variables ni dependencias. Con GO de Ever, los 19 textos ya están en
+producción (respaldo `supabase-2026-12-30T0542.json`); no hay que cargar nada.
+
+## 2026-12-30 — Integración de enlace-lab y espanol-neutro-resto
+
+- Subidas por la orden de Ever de integrar lo marcado, sin migración: `enlace-lab` (b50e132a), «Laboratorio» en el menú del alumno y, en celular, en Perfil, y `espanol-neutro-resto` (d0a3dee7), 19 textos y dos avisos en español neutro.
+- Pruebas sobre la unión: tsc, eslint, 646 unitarias, next build, validadores, visuales, Xiaomo (los 2 fallos conocidos) y enlace-lab contra `hanzi-dev`.
+- La visual «demo: las citas de la nota» agotó su tiempo una vez, probando otra unión, y luego pasó tres de tres. Causa desconocida; si se repite, mirarla.
+- Sin probar: celular real y producción con sesión.
+
 ## 2026-12-29 — Propuesta para la entrada de Practicar (sin aprobar)
 
 La entrada todavía usa tarjetas de colores: en el teléfono mide 1920 px y se ven 3 de los 13 ejercicios. El prototipo la convierte en una hoja de
@@ -5714,3 +5756,30 @@ Capturas: `bitacora-capturas/2026-12-30/entrada-practicar-*.png`.
 - **Fallo encontrado:** «Todo el pinyin» se pasaba 4 px y sacaba una barra a lo ancho en la ficha vieja. Arreglado en esta rama; la ficha vieja sigue en el rastreador.
 - No integrar hasta que Ever lo acepte. Faltan los documentos del Design System y poner al día las pruebas que tocan «Mostrar respuesta».
 Capturas: `bitacora-capturas/2026-12-30/repasar-*.png`.
+
+## 2026-12-30 — La ficha y las tarjetas, sin IA (rama `tarjetas-sin-ia`)
+
+**Pedido de Ever:** quitar «Explicar» con IA de las tarjetas y dejar la IA solo en lo de gramática. Nivel: Concentración.
+
+**Qué cambia.** En la ficha, en el reverso de «Repasar» y en la consulta de una palabra ya no salen «Explicar» ni «¿Tienes una
+duda…?». Las 117 palabras de HSK 1 a 3 con nota escrita a mano la conservan en «Matiz», el apartado que ya existía. Se borran
+`ExplainWord`, la acción `explainWord` y la consulta a `word_levels` que cada práctica hacía solo para esto. Privacidad al día
+en los tres idiomas.
+
+**Qué sigue igual.** Gramática, «Corregir mi chino», «Tu frase» de Clase de hoy, «Conversa» y el piloto
+`/lab/preguntar-en-la-ficha`. Las respuestas guardadas en la base no se tocan. Sin migración, variables ni dependencias.
+
+**Pruebas.** tsc, eslint, 645 unitarias (sale la de «Explicar») y build bien. `tests/scripts/ficha-sin-ia.mjs` (nuevo, `hanzi-dev`, alumno
+temporal ya borrado): falla con el código viejo y pasa con el nuevo, con 爱 y 八, a 390 px. Reemplaza a `ficha-con-sesion`,
+`explicar-ficha` y `preguntar-real`, que probaban lo retirado. `matices-hsk.mjs` busca ahora «Matiz», sin repetirlo.
+**Sin probar:** la ficha a 360 y 1280 px, visuales, Xiaomo, celular real y producción.
+
+**LISTA PARA INTEGRAR** (2026-12-30). Puede chocar con `repasar-ficha`, que toca la misma ficha.
+
+Capturas: `2026-12-30/sin-ia-{antes,despues}-{ficha,tarjeta}-{con,sin}-matiz-390-{claro,oscuro}.png`.
+
+## 2026-12-30 — Integración de entrada-practicar y tarjetas-sin-ia
+
+- Subidas con GO de Ever, tras enviarle las capturas, sin migración: `entrada-practicar` (03b28c82), la entrada de Practicar como hoja de caligrafía (D52), y `tarjetas-sin-ia` (80b8ca98), fuera «Explicar» y «¿Tienes una duda…?» de la ficha y las tarjetas; el matiz escrito vuelve a «Matiz».
+- Pruebas sobre la unión: tsc, eslint, 645 unitarias, next build, validadores, visuales, Xiaomo (los 2 fallos conocidos) y, contra `hanzi-dev`, entrada-practicar, ficha-sin-ia, repasar-frente, traduccion-pintada y clase-de-hoy. La entrada, también en WebKit y con mis-errores.
+- Sin probar: la ficha a 360 y 1280 px, celular real y producción con sesión.

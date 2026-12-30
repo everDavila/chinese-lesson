@@ -37,7 +37,7 @@
       "hanzi": "发炎",
       "sentences": [
         { "zh": "我的喉咙发炎了。", "pinyin": "Wǒ de hóulóng fāyán le.", "es": "Tengo la garganta inflamada.", "en": "My throat is inflamed." },
-        { "zh": "他的伤口发炎了。", "pinyin": "Tā de shāngkǒu fāyán le.", "es": "Su herida se ha inflamado.", "en": "His wound has become inflamed." },
+        { "zh": "他的伤口发炎了。", "pinyin": "Tā de shāngkǒu fāyán le.", "es": "Se le inflamó la herida.", "en": "His wound has become inflamed." },
         { "zh": "我的眼睛发炎了。", "pinyin": "Wǒ de yǎnjing fāyán le.", "es": "Tengo el ojo inflamado.", "en": "My eye is inflamed." }
       ]
     },

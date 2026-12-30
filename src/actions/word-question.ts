@@ -6,10 +6,10 @@ import { DEEPSEEK_MODEL, deepseekJson } from "@/lib/deepseek";
 import { costUsd } from "@/lib/grammar-ai";
 import { sentencePinyin } from "@/lib/sentence-pinyin";
 import { createClient } from "@/lib/supabase/server";
-import { ANSWER_CALL, cleanQuestion, EXPLAIN_LABEL, explainMessages, parseAnswer, questionKey, questionMessages, questionProblem, type WordAnswer } from "@/lib/word-question";
+import { ANSWER_CALL, cleanQuestion, parseAnswer, questionKey, questionMessages, questionProblem, type WordAnswer } from "@/lib/word-question";
 import { wordByOrder } from "@/lib/word-question-data";
 
-// «Preguntar en la ficha»: una duda sobre una palabra, respondida por DeepSeek. Orden: validar (se repite
+// «Preguntar en la ficha», solo en su piloto de /lab: una duda sobre una palabra, respondida por DeepSeek. Orden: validar (se repite
 // aquí, sin fiarse del navegador), sesión, caché compartido, reservar en el tope del día y recién entonces
 // llamar. La pregunta se guarda con su respuesta, sin quién la hizo. Sin respuesta útil no se inventa una.
 
@@ -32,14 +32,6 @@ export async function askAboutWord(order: number, question: string): Promise<Que
   if (!word) return { kind: "invalid" };
   // Si cambian las instrucciones o la ficha, las respuestas viejas dejan de usarse.
   return answerOnce(order, questionMessages(word, question), questionMessages(word, questionKey(question)), cleanQuestion(question));
-}
-
-/** «Explicar»: la primera vez que alguien lo pide lo escribe la IA; para los demás sale guardado. */
-export async function explainWord(order: number): Promise<QuestionResult> {
-  const word = Number.isSafeInteger(order) ? wordByOrder(order) : undefined;
-  if (!word) return { kind: "invalid" };
-  const messages = explainMessages(word);
-  return answerOnce(order, messages, messages, EXPLAIN_LABEL);
 }
 
 type Messages = ReturnType<typeof questionMessages>;

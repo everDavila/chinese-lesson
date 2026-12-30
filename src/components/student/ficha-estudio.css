@@ -19,7 +19,7 @@
 .fic-line + .fic-line, .fic-toggle + ul { border-top: 1px solid var(--fic-rule); }
 .fic-toggle, .fic summary { width: 100%; padding: 8px 20px; display: flex; align-items: center; justify-content: space-between; gap: 12px; text-align: left; cursor: pointer; }
 .fic-toggle { min-height: 48px; font-weight: 500; }
-.fic summary, .fic-toggle.fic-title { min-height: 56px; font: 600 18px/1.2 var(--font-source-serif), serif; }
+.fic summary { min-height: 56px; font: 600 18px/1.2 var(--font-source-serif), serif; }
 .fic summary { list-style: none; }
 .fic summary::-webkit-details-marker { display: none; }
 .fic-body { padding: 0 20px 18px; }

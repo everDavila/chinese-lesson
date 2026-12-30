@@ -1,0 +1,162 @@
+{
+  "nota": "Lo último que quedaba en español de España, o con «he/has/ha + participio», en notas culturales, frases y significados que ve el alumno (2026-12-30). No cambia el chino.",
+  "textos": [
+    {
+      "id": "E1",
+      "tabla": "words",
+      "clave": "高铁",
+      "columna": "cultural_note_es",
+      "antes": "高铁 es la abreviatura cotidiana de 高速铁路 y forma parte normal de los viajes interurbanos en la China contemporánea. En billetes y estaciones convive con 动车, que no siempre designa exactamente el mismo tipo de servicio.",
+      "despues": "高铁 es la abreviatura cotidiana de 高速铁路 y forma parte normal de los viajes interurbanos en la China contemporánea. En boletos y estaciones convive con 动车, que no siempre designa exactamente el mismo tipo de servicio."
+    },
+    {
+      "id": "E2",
+      "tabla": "words",
+      "clave": "卫生间",
+      "columna": "cultural_note_es",
+      "antes": "卫生间 suele aparecer en viviendas, hoteles y señalización con el sentido de baño o aseo. No implica necesariamente que haya bañera o ducha; el contexto decide.",
+      "despues": "卫生间 suele aparecer en viviendas, hoteles y señalización con el sentido de baño. No implica necesariamente que haya bañera o ducha; el contexto decide."
+    },
+    {
+      "id": "E3",
+      "tabla": "words",
+      "clave": "周末",
+      "columna": "cultural_note_es",
+      "antes": "周末 significa fin de semana, pero el calendario laboral puede ajustarse alrededor de festivos largos: algunos sábados o domingos se convierten oficialmente en días laborables para compensar días libres.",
+      "despues": "周末 significa fin de semana, pero el calendario laboral puede ajustarse alrededor de feriados largos: algunos sábados o domingos se convierten oficialmente en días laborables para compensar días libres."
+    },
+    {
+      "id": "E4",
+      "tabla": "words",
+      "clave": "工作日",
+      "columna": "cultural_note_es",
+      "antes": "工作日 es un día laborable. Al consultar horarios en China conviene revisar el calendario oficial de cada año, porque los festivos largos pueden intercambiar días libres y fines de semana laborables.",
+      "despues": "工作日 es un día laborable. Al consultar horarios en China conviene revisar el calendario oficial de cada año, porque los feriados largos pueden intercambiar días libres y fines de semana laborables."
+    },
+    {
+      "id": "E5",
+      "tabla": "sentences",
+      "clave": "你习惯这儿的天气吗？",
+      "columna": "translation_es",
+      "antes": "¿Te has acostumbrado al clima de aquí?",
+      "despues": "¿Te acostumbraste al clima de aquí?"
+    },
+    {
+      "id": "E6",
+      "tabla": "sentences",
+      "clave": "你去过美国吗？",
+      "columna": "translation_es",
+      "antes": "¿Has estado en Estados Unidos?",
+      "despues": "¿Alguna vez fuiste a Estados Unidos?"
+    },
+    {
+      "id": "E7",
+      "tabla": "sentences",
+      "clave": "我去过意大利。",
+      "columna": "translation_es",
+      "antes": "He estado en Italia.",
+      "despues": "Ya fui a Italia."
+    },
+    {
+      "id": "E8",
+      "tabla": "sentences",
+      "clave": "你去过秘鲁吗？",
+      "columna": "translation_es",
+      "antes": "¿Has estado en Perú?",
+      "despues": "¿Alguna vez fuiste a Perú?"
+    },
+    {
+      "id": "E9",
+      "tabla": "sentences",
+      "clave": "你去过香港吗？",
+      "columna": "translation_es",
+      "antes": "¿Has estado en Hong Kong?",
+      "despues": "¿Alguna vez fuiste a Hong Kong?"
+    },
+    {
+      "id": "E10",
+      "tabla": "sentences",
+      "clave": "他的伤口发炎了。",
+      "columna": "translation_es",
+      "antes": "Su herida se ha inflamado.",
+      "despues": "Se le inflamó la herida."
+    },
+    {
+      "id": "E11",
+      "tabla": "sentences",
+      "clave": "他的车是银色的。",
+      "columna": "translation_es",
+      "antes": "Su coche es plateado.",
+      "despues": "Su carro es plateado."
+    },
+    {
+      "id": "E12",
+      "tabla": "sentences",
+      "clave": "我没吃饭。",
+      "columna": "translation_es",
+      "antes": "No he comido.",
+      "despues": "No comí."
+    },
+    {
+      "id": "E13",
+      "tabla": "senses",
+      "clave": 457,
+      "hanzi": "洗手间",
+      "columna": "meaning_es",
+      "antes": "baño; sanitario; aseo",
+      "despues": "baño; sanitario"
+    },
+    {
+      "id": "E14",
+      "tabla": "senses",
+      "clave": 1000,
+      "hanzi": "作业",
+      "columna": "meaning_es",
+      "antes": "tarea escolar; deberes; tarea",
+      "despues": "tarea; tarea escolar"
+    },
+    {
+      "id": "E15",
+      "tabla": "senses",
+      "clave": 1812,
+      "hanzi": "小吃",
+      "columna": "meaning_es",
+      "antes": "bocadillo; refrigerio",
+      "despues": "refrigerio; bocadito"
+    },
+    {
+      "id": "E16",
+      "tabla": "senses",
+      "clave": 4199,
+      "hanzi": "火柴",
+      "columna": "meaning_es",
+      "antes": "cerilla (para encender fuego)",
+      "despues": "fósforo (para encender fuego)"
+    },
+    {
+      "id": "E17",
+      "tabla": "senses",
+      "clave": 7471,
+      "hanzi": "皆大欢喜",
+      "columna": "meaning_es",
+      "antes": "Como gustéis, comedia de Shakespeare; para deleite y satisfacción de todos",
+      "despues": "para alegría de todos; todos quedan contentos"
+    },
+    {
+      "id": "E18",
+      "tabla": "sentences",
+      "clave": "我没去过北京。",
+      "columna": "translation_es",
+      "antes": "Nunca he ido a Beijing.",
+      "despues": "Nunca fui a Beijing."
+    },
+    {
+      "id": "E19",
+      "tabla": "words",
+      "clave": "外卖",
+      "columna": "cultural_note_es",
+      "antes": "外卖 es comida u otros productos pedidos para entrega, normalmente mediante plataformas móviles en la vida urbana contemporánea. 点外卖 significa hacer el pedido; 送外卖, repartirlo.",
+      "despues": "外卖 es comida u otros productos pedidos para entrega, normalmente mediante aplicaciones del celular en la vida urbana contemporánea. 点外卖 significa hacer el pedido; 送外卖, repartirlo."
+    }
+  ]
+}

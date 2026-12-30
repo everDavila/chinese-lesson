@@ -6,8 +6,6 @@ import { Highlighted, Piece, buildFormula } from "@/components/present/card-back
 import type { Lesson } from "@/lib/lesson-types";
 import { categoryLabel, studentLabels } from "@/lib/student-labels";
 import { cn } from "@/lib/utils";
-import { AskWord } from "./ask-word";
-import { ExplainWord } from "./explain-word";
 import { ExampleSentence } from "./practice/example-sentence";
 import { NotebookCells, NotebookSay } from "./practice/notebook";
 import { SentenceBookmarkButton } from "./sentence-bookmark-button";
@@ -18,9 +16,9 @@ import { ToneText } from "./tone-text";
 // /lab/tarjetas. El silencio del audio automático vive aquí también.
 
 /** Un apartado plegado de la hoja. */
-function Fold({ title, onToggle, children }: { title: React.ReactNode; onToggle?: React.ReactEventHandler<HTMLDetailsElement>; children: React.ReactNode }) {
+function Fold({ title, children }: { title: React.ReactNode; children: React.ReactNode }) {
   return (
-    <details className="scroll-mt-4" onToggle={onToggle}>
+    <details>
       <summary><span>{title}</span><span className="fic-sign" aria-hidden /></summary>
       <div className="fic-body">{children}</div>
     </details>
@@ -75,10 +73,6 @@ export function FichaEstudio({ item, favorites }: { item: Lesson["items"][number
         </div>
       )}
 
-      {item.order !== undefined && (
-        <ExplainWord sheet order={item.order} hanzi={word.hanzi} written={sense.nuance && <Highlighted text={sense.nuance.es} keyword={word.hanzi} small />} />
-      )}
-
       {formulas.length > 0 && (
         <Fold title={labels.howItsBuilt}>
           <div className="flex flex-wrap gap-x-10 gap-y-3">
@@ -97,8 +91,7 @@ export function FichaEstudio({ item, favorites }: { item: Lesson["items"][number
           </div>
         </Fold>
       )}
-      {/* Con número del temario, el matiz sale en «Explicar». */}
-      {sense.nuance && item.order === undefined && (
+      {sense.nuance && (
         <Fold title={labels.nuance}>
           <p className="leading-relaxed"><Highlighted text={sense.nuance.es} keyword={word.hanzi} small /></p>
         </Fold>
@@ -111,12 +104,6 @@ export function FichaEstudio({ item, favorites }: { item: Lesson["items"][number
       {word.culturalNote && (
         <Fold title={labels.culturalNote}>
           <p className="leading-relaxed"><Highlighted text={word.culturalNote.es} keyword={word.hanzi} small /></p>
-        </Fold>
-      )}
-      {/* Va al final y se abre hacia abajo: se sube a la vista para que la caja no quede bajo el pliegue. */}
-      {item.order !== undefined && (
-        <Fold onToggle={(e) => e.currentTarget.open && e.currentTarget.scrollIntoView({ block: "start" })} title={<>¿Tienes una duda sobre <span lang="zh-Hans" className="font-hanzi">{word.hanzi}</span>?</>}>
-          <AskWord order={item.order} hanzi={word.hanzi} signedIn titled={false} />
         </Fold>
       )}
     </div>

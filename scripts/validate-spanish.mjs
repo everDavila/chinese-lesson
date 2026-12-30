@@ -57,5 +57,22 @@ for (const file of files) {
   }
 }
 
-console.log(problems ? `\n${problems} traducción(es) fuera de la política.` : `✓ ${files.length} lotes usan español neutro latinoamericano.`);
+// Lo demás que ve el alumno y no pasa por los lotes de ejemplos: notas culturales, palabras y frases añadidas, y la lección de demo.
+const extras = readdirSync("contenido").filter((name) => /^(?:notas-culturales|frases-extra|palabras-extra|leccion-demo).*\.json$/.test(name)).sort();
+const spanishTexts = (value, key = "") =>
+  typeof value === "string" ? (key === "es" ? [value] : [])
+    : value && typeof value === "object" ? Object.entries(value).flatMap(([k, v]) => spanishTexts(v, Array.isArray(value) ? key : k)) : [];
+let extraTexts = 0;
+for (const file of extras) {
+  for (const text of spanishTexts(JSON.parse(readFileSync(`contenido/${file}`, "utf8")))) {
+    extraTexts++;
+    const match = findRegionalSpanish(text) ?? findPeninsularSpanish(text);
+    if (!match) continue;
+    problems++;
+    console.log(`✗ ${file} · «${match}»: ${text}`);
+  }
+}
+assert.ok(extraTexts > 0, "No se leyó ningún texto de los archivos extra.");
+
+console.log(problems ? `\n${problems} traducción(es) fuera de la política.` : `✓ ${files.length} lotes y ${extraTexts} textos de ${extras.length} archivos extra usan español neutro latinoamericano.`);
 process.exit(problems ? 1 : 0);
