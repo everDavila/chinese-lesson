@@ -2,7 +2,7 @@ import { Suspense } from "react";
 import type { Activity, Period } from "@/lib/student-activity";
 import type { LevelProgress, Streak } from "@/lib/student-progress";
 import type { StudentStats } from "@/lib/student-stats";
-import { AccountBlock, HskBlock, ImproveBlock, LearningBlock, LibraryLink, ProfileHeader, ProfileSkeleton, RhythmBlock, type Loaded } from "./profile-blocks";
+import { AccountBlock, HskBlock, ImproveBlock, LabLink, LearningBlock, LibraryLink, ProfileHeader, ProfileSkeleton, RhythmBlock, type Loaded } from "./profile-blocks";
 import { StudentShell } from "./student-shell";
 
 // Perfil del alumno: ¿cómo estoy evolucionando? Primero lo que ha avanzado (aprendizaje, ritmo,
@@ -47,6 +47,7 @@ export function StudentProfile({
             <div className="order-3 lg:order-none"><Suspense fallback={<ProfileSkeleton className="h-80" />}><HskBlock levels={levels} firstSeen={firstSeen} /></Suspense></div>
             <div className="order-4 lg:order-none"><Suspense fallback={<ProfileSkeleton className="h-96" />}><ImproveBlock stats={stats} /></Suspense></div>
             <div className="order-5 lg:order-none"><Suspense fallback={<ProfileSkeleton className="h-16" />}><LibraryLink saved={saved} /></Suspense></div>
+            <div className="order-5 lg:hidden"><Suspense fallback={<ProfileSkeleton className="h-16" />}><LabLink /></Suspense></div>
           </div>
         </div>
       </main>

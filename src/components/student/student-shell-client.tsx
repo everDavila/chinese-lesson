@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { BookOpen,ChevronDown, CircleUserRound, Gamepad2, Home, LogOut, PenLine } from "lucide-react";
+import { BookOpen,ChevronDown, CircleUserRound, FlaskConical, Gamepad2, Home, LogOut, PenLine } from "lucide-react";
 import { useSearchParams } from "next/navigation";
 import { useTranslations } from "next-intl";
 import { signOut } from "@/actions/auth";
@@ -42,6 +42,7 @@ export function StudentShellClient({ name, dueCountPromise, accountPromise, chil
   }, [accountPromise]);
   const t = useTranslations("StudentWorkspace");
   const tc = useTranslations("Common");
+  const tl = useTranslations("Lab");
   const pathname = usePathname();
   // Dentro de un ejercicio (con ?fuente o ?repaso) la barra inferior estorba: los ejercicios traen su propia barra de acciones abajo.
   const params = useSearchParams();
@@ -73,6 +74,10 @@ export function StudentShellClient({ name, dueCountPromise, accountPromise, chil
               {badge && <span role="img" aria-label={badge} className="ml-auto size-2.5 rounded-full bg-destructive" />}
             </Link>
           ))}
+          {/* Secundario, como en el espacio del docente. En celular no cabe otra pestaña: está en Perfil. */}
+          <Link href="/lab" className="mt-5 flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm transition-colors hover:bg-sidebar-accent">
+            <FlaskConical className="size-5" aria-hidden /> {tl("title")}
+          </Link>
         </nav>
       </aside>
       <div className={cn("flex min-w-0 flex-1 flex-col", !inExercise && BOTTOM_NAV_PADDING)}>
