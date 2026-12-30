@@ -1,7 +1,8 @@
 // «Reportar» en las prácticas (design/practicar/DIRECCION-VISUAL.md, panel de abajo): qué se
 // guarda de cada reporte y cómo se valida antes de mandarlo a la base. Lógica pura: la usan el
 // diálogo del alumno, la server action (que valida de nuevo) y la lista de revisión del equipo.
-// Los mismos valores y largos están en la migración 20261227020000_reportes_de_contenido.sql.
+// Los mismos valores y largos están en la migración 20261227020000_reportes_de_contenido.sql; la lista de
+// ejercicios, en la última que la amplió (20261229200000).
 
 export const REPORT_REASONS = ["wrong_answer", "also_valid", "bad_question", "other"] as const;
 export type ReportReason = (typeof REPORT_REASONS)[number];
@@ -13,13 +14,18 @@ export const REPORT_REASON_LABEL: Record<ReportReason, string> = {
   other: "Otro problema",
 };
 
-/** En «Preguntar» quien responde es la IA: solo hay dos cosas que reportar. */
-export const reasonOptions = (exercise: ReportExercise): { reason: ReportReason; label: string }[] =>
-  exercise === "preguntar"
-    ? [{ reason: "wrong_answer", label: "La respuesta está mal" }, { reason: "other", label: REPORT_REASON_LABEL.other }]
-    : REPORT_REASONS.map((reason) => ({ reason, label: REPORT_REASON_LABEL[reason] }));
+/** Los motivos dichos según el ejercicio. En «Preguntar» quien responde es la IA: solo hay dos. En «Escribir» lo que falla son los trazos. */
+const OWN_REASONS: Partial<Record<ReportExercise, Partial<Record<ReportReason, string>>>> = {
+  preguntar: { wrong_answer: "La respuesta está mal", other: REPORT_REASON_LABEL.other },
+  escribir: { wrong_answer: "El carácter o un trazo está mal", also_valid: "Lo escribí bien y lo marcó mal", bad_question: "El significado o el pinyin está mal", other: REPORT_REASON_LABEL.other },
+};
 
-export const REPORT_EXERCISES = ["elegir", "completar", "oir", "pinyin", "tonos", "ordenar", "sonidos", "gramatica", "corregir", "preguntar"] as const;
+export const reasonOptions = (exercise: ReportExercise): { reason: ReportReason; label: string }[] => {
+  const labels = OWN_REASONS[exercise] ?? REPORT_REASON_LABEL;
+  return REPORT_REASONS.flatMap((reason) => (labels[reason] ? [{ reason, label: labels[reason] }] : []));
+};
+
+export const REPORT_EXERCISES = ["elegir", "completar", "oir", "pinyin", "tonos", "ordenar", "sonidos", "gramatica", "corregir", "preguntar", "escribir", "frases", "teclear"] as const;
 export type ReportExercise = (typeof REPORT_EXERCISES)[number];
 
 export const REPORT_EXERCISE_LABEL: Record<ReportExercise, string> = {
@@ -33,6 +39,9 @@ export const REPORT_EXERCISE_LABEL: Record<ReportExercise, string> = {
   gramatica: "Gramática",
   corregir: "Corregir mi chino",
   preguntar: "Preguntar en la ficha",
+  escribir: "Escribir",
+  frases: "Frases",
+  teclear: "Teclear",
 };
 
 export const REPORT_LIMITS = { itemId: 80, text: 300, comment: 500 } as const;

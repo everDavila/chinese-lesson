@@ -4,7 +4,7 @@ import { useState } from "react";
 import { resolveContentReport } from "@/actions/report";
 import { Button } from "@/components/ui/button";
 import { ANSWER_TONE } from "@/components/student/practice/answer-tone";
-import { REPORT_EXERCISE_LABEL, REPORT_REASON_LABEL, type ReportExercise, type ReportReason } from "@/lib/content-report";
+import { REPORT_EXERCISE_LABEL, reasonOptions, type ReportExercise } from "@/lib/content-report";
 import { cn } from "@/lib/utils";
 
 // Lista de reportes pendientes de las prácticas (/lab/reportes). Mismo patrón que la revisión de
@@ -49,7 +49,7 @@ function Row({ row, onResolved }: { row: ContentReportRow; onResolved: () => voi
         </span>
         <time dateTime={row.createdAt}>{DATE.format(new Date(row.createdAt))}</time>
       </div>
-      <p className="font-medium">{REPORT_REASON_LABEL[row.reason as ReportReason] ?? row.reason}</p>
+      <p className="font-medium">{reasonOptions(row.exercise as ReportExercise).find((o) => o.reason === row.reason)?.label ?? row.reason}</p>
       <p className="text-lg">{row.question}</p>
       <dl className="grid grid-cols-[auto_1fr] gap-x-3 gap-y-1 text-sm">
         <dt className="text-muted-foreground">{row.exercise === "preguntar" ? "La IA dijo" : "Correcta"}</dt>
