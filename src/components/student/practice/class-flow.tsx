@@ -14,6 +14,8 @@ export type ClassFlow = {
   href: string;
   /** El bloque terminó: pasa al siguiente. */
   finish: () => void;
+  /** Quedan tarjetas, pero se acabó el tiempo de «Repasar»: toca terminar el bloque. Se pregunta al pasar de tarjeta. */
+  timeUp: () => boolean;
   /** Volver a la portada de la clase, sin perder el sitio. */
   leave: () => void;
 };

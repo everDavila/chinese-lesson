@@ -74,7 +74,8 @@ semanas: llega justo a fines de marzo de 2027, sin margen para clases con media 
 
 ### Reglas para decidir
 
-1. **Lo vencido va primero**, lo más atrasado antes (`pickForPractice`).
+1. **Lo vencido va primero**, lo más atrasado antes (`pickForPractice`). Con tope de tiempo (2026-12-29): un tercio de la clase; lo que
+   falta queda para otra y nunca se corta una tarjeta abierta.
 2. **Las nuevas van por tandas enteras o medias:**
    - Si lo vencido no cabe en el bloque 1, va media tanda. Si pasa del doble, van 2 (2026-12-29; antes, ninguna) y el rato que
      sobra es repaso. Ninguna solo con más de 15 clases de repaso por delante.

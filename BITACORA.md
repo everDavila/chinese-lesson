@@ -5484,3 +5484,22 @@ Capturas: `bitacora-capturas/2026-12-29/30-ficha-explicar-390-claro.png` y `30-f
 - Subida con GO de Ever, tras ver las capturas: `repasar-frente` (33ace932), sin migración. Dices qué tal recuerdas la palabra antes de ver la respuesta, la compruebas y puedes corregirte (D49). La fila de valoraciones queda con esquinas redondeadas, como en las capturas aprobadas.
 - Pruebas sobre la unión: tsc, eslint, 637 unitarias, next build, visuales, repasar-frente, clase-de-hoy, lo-de-ayer, clase-sin-senal y ensayo-clase en WebKit, todo bien. Xiaomo lo corrió su sesión (81 y los 2 fallos conocidos).
 - Sin probar: celular real y producción con sesión.
+
+## 2026-12-29 — «Repasar» tiene tope de tiempo (`tope-repasar`)
+
+En su primera clase, de 15 minutos, Ever repasó 9 de 16 palabras en 9 minutos y no llegó a las otras seis partes. Mostraba la respuesta en
+segundos y luego se quedaba leyendo la ficha: más de tres minutos en 就 y en 自己. El plan calculaba 20 segundos por palabra. Con su GO:
+
+- **El tope** (`reviewLimitMs`, `src/lib/class-plan.ts`) es un tercio de la clase: 5, 10 o 20 minutos. Nunca menos de lo que la portada
+  anuncia, para no recortar a quien va al ritmo previsto.
+- **No corta una tarjeta:** se revisa al valorarla o al tocar «Ya la sé». Lo que falta sigue pendiente y vuelve en otra clase.
+- **Cuenta el tiempo activo,** también el de antes de salir y volver. Una pausa de más de tres minutos no suma. Quien vuelve con el tiempo gastado
+  va directo a lo siguiente.
+- **Dos textos:** «Hasta 16 palabras · unos 5 min» en la portada y «Lo que faltó del repaso queda para otra clase.» en la siguiente. Solo dentro de
+  la clase: las tarjetas sueltas de Practicar no tienen tope. Nivel Concentración.
+
+**Probado:** `tsc`, `eslint`, 638 unitarias, `next build` y, contra `hanzi-dev`: `tope-repasar.mjs` (nuevo; 390 y 1280 en claro, 360 en oscuro),
+`ensayo-clase` (Chromium 15 min, WebKit 30), `clase-de-hoy`, `clase-en-inicio`, `ya-las-sabes`, `clase-sin-senal`, `volver-a-oir`,
+`volver-con-atraso`, `lo-de-ayer` y `version-nueva` (dos compilaciones). **Sin probar:** celular real, y si 5 minutos es lo justo: lo dirán las próximas clases de Ever.
+Las demás partes de la clase siguen sin tope.
+Capturas: `bitacora-capturas/2026-12-29/tope-antes/1-portada-repasar.png` y `tope-despues/` (dos por ancho; las de 360 y 1280, en su carpeta).
