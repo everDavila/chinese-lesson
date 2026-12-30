@@ -9,11 +9,10 @@ import { useTranslations } from "next-intl";
 import { RiceLines } from "@/components/hanzi/calligraphy-grid";
 import { Button } from "@/components/ui/button";
 import { useRouter } from "@/i18n/navigation";
-import { cn } from "@/lib/utils";
 import { GRAMMAR_TOTAL } from "@/lib/grammar-practice";
 import { DIMENSIONS, PRACTICE_EXERCISES } from "@/lib/practice-dimensions";
 import { REPLY_SIZE } from "@/lib/dialogue";
-import { PRACTICE_MINUTES, minutesForWords, nextBlock, wordsForMinutes, type Difficulty, type ExerciseId, type SourceProgress, type ThemeGroup } from "@/lib/practice-pick";
+import { minutesForWords, nextBlock, type Difficulty, type ExerciseId, type SourceProgress, type ThemeGroup } from "@/lib/practice-pick";
 import { DifficultyBadge } from "./difficulty-badge";
 import type { ThemeIconName } from "@/lib/theme-icons";
 import { ThemeIcon } from "./theme-icon";
@@ -27,17 +26,17 @@ type Tab = "hsk" | "frecuencia" | "radicales" | "temas";
 const EXERCISE_NAME: Record<ExerciseId, string> = { estudiar: "exerciseStudy", ...Object.fromEntries(PRACTICE_EXERCISES.map((e) => [e.id, e.name])) } as Record<ExerciseId, string>;
 const EXERCISE_GLYPH: Record<ExerciseId, string> = { estudiar: "学", ...Object.fromEntries(PRACTICE_EXERCISES.map((e) => [e.id, e.glyph])) } as Record<ExerciseId, string>;
 
-/** Por dónde empezar si se elige primero el vocabulario; `short` es el nombre en las pestañas de la hoja. */
-const VOCAB_TABS: { tab: Tab; glyph: string; label: string; short: string }[] = [
-  { tab: "hsk", glyph: "级", label: "pickTabLevels", short: "pickTabLevels" },
-  { tab: "temas", glyph: "题", label: "pickTabThemes", short: "pickTabThemes" },
-  { tab: "frecuencia", glyph: "常", label: "pickTabFrequency", short: "pickTabFrequencyShort" },
-  { tab: "radicales", glyph: "部", label: "pickTabRadicals", short: "pickTabRadicals" },
+/** Las pestañas de la hoja para elegir de dónde salen las palabras; `short` es su nombre en la pestaña. */
+const VOCAB_TABS: { tab: Tab; label: string; short: string }[] = [
+  { tab: "hsk", label: "pickTabLevels", short: "pickTabLevels" },
+  { tab: "temas", label: "pickTabThemes", short: "pickTabThemes" },
+  { tab: "frecuencia", label: "pickTabFrequency", short: "pickTabFrequencyShort" },
+  { tab: "radicales", label: "pickTabRadicals", short: "pickTabRadicals" },
 ];
 
 // Elegir qué practicar (D52): una hoja de caligrafía con una fila por dimensión y un carácter por
-// ejercicio; la última fila empieza por el vocabulario. Al elegir sube una hoja con la fuente,
-// la cantidad y el botón de empezar.
+// ejercicio. Al elegir sube una hoja con la fuente, la cantidad y el botón de empezar. Se entra
+// siempre por el ejercicio: la hoja ya trae las pestañas de vocabulario (D53).
 export function PracticePicker({
   replyLevels,
   levels: hskLevels,
@@ -68,22 +67,18 @@ export function PracticePicker({
   const t = useTranslations("StudentWorkspace");
   const router = useRouter();
   const [open, setOpen] = useState(defaultExercise !== undefined);
-  // Sin ejercicio elegido (se entró por el vocabulario) la hoja pide uno.
+  // null solo mientras la hoja no se ha abierto nunca.
   const [exercise, setExercise] = useState<ExerciseId | null>(defaultExercise ?? null);
   const [amount, setAmount] = useState(defaultAmount);
-  // «Por tiempo»: el alumno elige minutos y la cantidad de palabras se calcula con una estimación por ejercicio.
-  const [unit, setUnit] = useState<"words" | "minutes">("words");
-  const [minutes, setMinutes] = useState<number>(PRACTICE_MINUTES[1]);
   const [reviewOnly, setReviewOnly] = useState(false);
   const timing: ExerciseId = exercise ?? "tarjeta";
-  const requestedAmount = unit === "minutes" ? wordsForMinutes(minutes, timing) : amount;
   // «Gramática» no usa fuente y tiene un total fijo de consignas.
   // «Responde» tampoco: solo se elige el nivel, y la tanda es siempre de las mismas conversaciones.
   const isReply = exercise === "responde";
   const noSource = exercise === "gramatica" || isReply;
   const [replyLevel, setReplyLevel] = useState(replyLevels[0]?.level);
   const replyCount = Math.min(REPLY_SIZE, replyLevels.find((l) => l.level === replyLevel)?.count ?? 0);
-  const effective = isReply ? replyCount : noSource ? Math.min(requestedAmount, GRAMMAR_TOTAL) : requestedAmount;
+  const effective = isReply ? replyCount : noSource ? Math.min(amount, GRAMMAR_TOTAL) : amount;
   const offered = <E extends { id: ExerciseId }>(list: readonly E[]) => list.filter((e) => e.id !== "responde" || replyLevels.length > 0);
   const [tab, setTab] = useState<Tab>("hsk");
   // null: nadie ha elegido todavía y manda la sugerida de la pestaña (en frecuencia y radicales, «Sigue aquí»).
@@ -117,9 +112,8 @@ export function PracticePicker({
   }, [themeGroups, query]);
 
   const changeTab = (v: Tab) => { setTab(v); setSource(null); };
-  const openWith = (next: ExerciseId | null, nextTab?: Tab) => {
+  const openWith = (next: ExerciseId) => {
     setExercise(next);
-    if (nextTab && nextTab !== tab) changeTab(nextTab);
     setOpen(true);
   };
   const tabs = VOCAB_TABS.filter((v) => (v.tab === "frecuencia" ? frequency.length > 0 : v.tab !== "radicales" || radicals.length > 0));
@@ -132,10 +126,6 @@ export function PracticePicker({
       {label}
     </label>
   );
-  // Lo ya visto y sin dominar de la fuente elegida: se puede llevar a las tarjetas antes de empezar.
-  const toMaster = noSource || exercise === null || exercise === "escribir" || !selected?.progress ? 0 : selected.progress.seen - selected.progress.mastered;
-  // Si alguna fuente la ofrece, el sitio queda reservado: al cambiar de renglón la hoja no salta.
-  const anyToMaster = !noSource && exercise !== "escribir" && all.some((o) => o.progress && o.progress.seen > o.progress.mastered);
   const sourceChoice = (o: Option) => choice("fuente", o.value, source, setSource, <OptionBody o={o} suggested={o.value === suggested} />, "pal-op");
   const min = minutesForWords(effective, timing);
 
@@ -153,12 +143,6 @@ export function PracticePicker({
             </div>
           </section>
         ))}
-        <section aria-labelledby="byvocab" className="pra-row pra-words">
-          <div className="pra-side"><h2 id="byvocab">{t("pickByVocab")}</h2></div>
-          <div className="pra-cells" style={{ "--n": tabs.length } as React.CSSProperties}>
-            {tabs.map((v) => <Cell key={v.tab} glyph={v.glyph} name={t(v.label)} onClick={() => openWith(null, v.tab)} />)}
-          </div>
-        </section>
       </div>
 
       <Dialog.Root open={open} onOpenChange={setOpen}>
@@ -179,7 +163,7 @@ export function PracticePicker({
               <header className="pal-head">
                 {exercise && <Glyph>{EXERCISE_GLYPH[exercise]}</Glyph>}
                 <div>
-                  <Dialog.Title ref={titleRef} tabIndex={-1}>{exercise ? t(EXERCISE_NAME[exercise]) : t("pickSheetTitle")}</Dialog.Title>
+                  <Dialog.Title ref={titleRef} tabIndex={-1}>{exercise && t(EXERCISE_NAME[exercise])}</Dialog.Title>
                   {exercise && <Dialog.Description>{t(`${EXERCISE_NAME[exercise]}Hint`)}</Dialog.Description>}
                 </div>
                 <Dialog.Close aria-label={t("pickClose")} className="grid size-11 cursor-pointer place-items-center rounded-full hover:bg-muted focus-visible:ring-2 focus-visible:ring-ring">
@@ -187,13 +171,6 @@ export function PracticePicker({
                 </Dialog.Close>
               </header>
 
-              {/* Se entró por el vocabulario: falta decir con qué. La cantidad y «Empezar» salen al elegirlo. */}
-              {exercise === null && (
-                <div className="pal-how" role="group" aria-label={t("exerciseLabel")}>
-                  {offered(PRACTICE_EXERCISES).map((e) => <Cell key={e.id} glyph={e.glyph} name={t(e.name)} hint={t(`${e.name}Hint`)} onClick={() => { setExercise(e.id); titleRef.current?.focus(); }} />)}
-                  {Array.from({ length: (5 - (offered(PRACTICE_EXERCISES).length % 5)) % 5 }, (_, i) => <span key={i} aria-hidden className="pra-cell" />)}
-                </div>
-              )}
 
               {isReply && (
                 <div className="pal-list" data-short role="radiogroup" aria-label={t("pickLevels")}>
@@ -243,13 +220,10 @@ export function PracticePicker({
 
               {exercise !== null && !isReply && (
                 <div className="pal-many">
-                  <b id="pal-many">{unit === "minutes" ? t("pickMinutes") : exercise === "gramatica" ? t("pickAmountItems") : t("pickAmount")}</b>
+                  <b id="pal-many">{exercise === "gramatica" ? t("pickAmountItems") : t("pickAmount")}</b>
                   <div className="pal-seg" role="radiogroup" aria-labelledby="pal-many">
-                    {unit === "words"
-                      ? amounts.map((n) => choice("n", String(n), String(amount), (v: string) => setAmount(Number(v)), n))
-                      : PRACTICE_MINUTES.map((m) => choice("min", String(m), String(minutes), (v: string) => setMinutes(Number(v)), m))}
+                    {amounts.map((n) => choice("n", String(n), String(amount), (v: string) => setAmount(Number(v)), n))}
                   </div>
-                  <button type="button" className="pal-link" onClick={() => setUnit(unit === "words" ? "minutes" : "words")}>{unit === "words" ? t("pickByTime") : t("pickByCount")}</button>
                   {noSource ? (
                     <p>{t("pickGrammarNoSource", { total: GRAMMAR_TOTAL })}</p>
                   ) : exercise === "estudiar" ? (
@@ -268,18 +242,6 @@ export function PracticePicker({
                   <Button type="submit" size="lg" className="h-auto min-h-[50px] w-full text-base font-semibold whitespace-normal" disabled={!canStart}>
                     {!canStart ? t("pickChoose") : isReply ? t("pickStartReply", { n: effective, min }) : exercise === "gramatica" ? t("pickStartItems", { n: effective, min }) : t("pickStartWith", { n: effective, min })}
                   </Button>
-                  {anyToMaster && (
-                    <button
-                      type="button"
-                      className={cn("pal-link", toMaster <= 0 && "invisible")}
-                      onClick={() => {
-                        window.dispatchEvent(new Event(NAV_START));
-                        router.push(`/estudiante?fuente=${encodeURIComponent(source)}&n=${effective}&ejercicio=tarjeta&vistas=si`);
-                      }}
-                    >
-                      {t("pickMasterWithCards")}
-                    </button>
-                  )}
                 </footer>
               )}
             </form>
