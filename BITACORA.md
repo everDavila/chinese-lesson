@@ -5574,3 +5574,20 @@ Capturas: `bitacora-capturas/2026-12-29/32-responde-*.png`.
 - Subida con GO de Ever, tras ver las capturas: `responde-cuaderno` (eeac0854), sin migración. «Responde» pasa de burbujas a diálogo escrito (D50). Se ve en `/lab/responde`; en Practicar sigue oculto hasta que haya conversaciones revisadas.
 - Pruebas sobre la unión: tsc, eslint, 640 unitarias, next build, validadores de contenido y español, visuales, Xiaomo (los 2 fallos conocidos), responde-cuaderno (360 y 390, y WebKit a 390), capturas-responde y, contra `hanzi-dev`, responde-con-sesion.
 - Sin probar: celular real y producción con sesión.
+
+## 2026-12-29 — La clase se pone al día al volver a la ventana (`clase-no-guarda`)
+
+Ever dijo dos veces que terminó su clase y en la base seguía en «Repasar», 9 de 16. A las 22:22 producción rechazó un guardado de la clase («Failed
+to find Server Action»), tres minutos después de crearse otro despliegue. Esa noche salieron cuatro versiones entre las 21:47 y las 22:28.
+
+- **Reproducido con dos compilaciones:** con las tarjetas abiertas, sale otra versión y el alumno cambia de ventana. Hay un solo rechazo, igual que en
+  producción, y al volver la página seguía siendo la vieja, sin el tope nuevo. Es lo más probable, no algo probado: no se vio su pantalla.
+- **Ahora,** al volver a la ventana en «Repasar» o «Palabras nuevas», la página se recarga y sigue en su sitio. En los demás ejercicios no, porque
+  empezarían de cero: ahí se pone al día al pasar de parte, como antes.
+- **Tiempo perdido:** al tocar «Salir» con una página vieja, el tiempo estudiado se perdía. Queda anotado en la pestaña y se guarda al retomar la clase.
+- **Las respuestas no se perdían:** esperan en el dispositivo y llegan al volver. Comprobado al salir y al cerrar la pestaña.
+
+**Límites:** solo se nota la versión nueva si algún guardado fue rechazado. Si cierra la pestaña sin volver a la clase, el tiempo sí se pierde.
+**Probado:** `tsc`, `eslint`, 640 unitarias, `next build` y, contra `hanzi-dev`: `retomar-version-vieja.mjs` (nuevo, cuatro casos), `version-nueva`,
+`tope-repasar`, `clase-de-hoy`, `clase-sin-senal`, `ensayo-clase` (Chromium y WebKit), `ya-las-sabes`, `clase-en-inicio`, `dos-cuentas` y
+`repasar-frente`. **Sin probar:** celular real y producción con sesión. Sin capturas: no cambia nada a la vista.

@@ -81,15 +81,24 @@ export function ClassToday({ lab = false, settings, open, plans, closing: earlie
     window.scrollTo({ top: 0 });
   }, [view, block]);
 
-  const save = (id: string) =>
-    (saving.current = saving.current.then(async () => {
+  /** Deja escrito en esta pestaña lo que falta guardar: con una página vieja, salir la recarga y la memoria se pierde. */
+  const keepUnsaved = (id: string) => {
+    const last = unsaved.current.at(-1);
+    leaveNote(CLASS_NOTE, last ? ({ id, block: last.from + Number(last.done), unsaved: unsaved.current } satisfies ClassNote) : null);
+  };
+
+  const save = (id: string) => {
+    keepUnsaved(id);
+    return (saving.current = saving.current.then(async () => {
       while (unsaved.current.length) {
         const { from, ms, done } = unsaved.current[0];
         if (!(await saveBlock(id, from, ms, done).catch(orElse(false)))) return false;
         unsaved.current.shift();
+        keepUnsaved(id);
       }
       return true;
     }));
+  };
 
   /** Apunta lo trabajado desde la última vez en el bloque de ahora. */
   const note = (done: boolean) => {
@@ -99,17 +108,26 @@ export function ClassToday({ lab = false, settings, open, plans, closing: earlie
     counted.current = total;
   };
 
+  /** Entre bloques no hay nada a medias: si salió una versión nueva, se recarga y se sigue en el bloque `i`. */
+  const renew = (cls: StoredClass, i: number) => reloadIfOutdated(() => leaveNote(CLASS_NOTE, { id: cls.id, block: i, unsaved: unsaved.current } satisfies ClassNote));
+
   // Si cambia de app o cierra a mitad de un bloque, esos minutos también cuentan.
   const onHidden = useRef(() => {});
+  // Al volver a la ventana con una página vieja, se pone al día aquí y no al final del bloque: las tarjetas ya
+  // respondidas no se repiten. En los demás ejercicios no, que empezarían de cero.
+  const onShown = useRef(() => {});
   useEffect(() => {
     onHidden.current = () => {
       if (!stored || view !== "block") return;
       note(false);
       void save(stored.id);
     };
+    onShown.current = () => {
+      if (stored && view === "block" && ["repaso", "nuevas"].includes(stored.plan.blocks[block].kind)) renew(stored, block);
+    };
   });
   useEffect(() => {
-    const listen = () => { if (document.visibilityState === "hidden") onHidden.current(); };
+    const listen = () => (document.visibilityState === "hidden" ? onHidden : onShown).current();
     document.addEventListener("visibilitychange", listen);
     return () => document.removeEventListener("visibilitychange", listen);
   }, []);
@@ -144,9 +162,6 @@ export function ClassToday({ lab = false, settings, open, plans, closing: earlie
     void noteHomeChange(save(cls.id));
     void prepare(cls, i + 1);
   };
-
-  /** Entre bloques no hay nada a medias: si salió una versión nueva, se recarga y se sigue en el bloque `i`. */
-  const renew = (cls: StoredClass, i: number) => reloadIfOutdated(() => leaveNote(CLASS_NOTE, { id: cls.id, block: i, unsaved: unsaved.current } satisfies ClassNote));
 
   const prepare = async (cls: StoredClass, i: number) => {
     wanted.current = i;
