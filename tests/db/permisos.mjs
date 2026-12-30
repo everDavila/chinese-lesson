@@ -714,6 +714,8 @@ for (const fn of [`give_example_lesson('${T2}')`, `lesson_payload('00000000-0000
   ok((await db.query(`select user_id from content_reports`)).rows[0]?.user_id === R1, "el reporte queda a su nombre");
   await expectFail("el alumno NO manda un reporte a nombre de otro", R1,
     `insert into content_reports (user_id, exercise, item_id, question, correct, reason) values ('${R2}', 'oir', 'x', 'q', true, 'other')`);
+  for (const e of ["escribir", "frases", "teclear"]) await expectOk(`«${e}» admite reportes`, R2, `insert into content_reports (exercise, item_id, question, correct, reason) values ('${e}', 'x', 'q', true, 'other')`);
+  await expectFail("ejercicio fuera de la lista: rechazado", R2, `insert into content_reports (exercise, item_id, question, correct, reason) values ('parejas', 'x', 'q', true, 'other')`);
   await expectFail("motivo fuera de la lista: rechazado", R1,
     `insert into content_reports (exercise, item_id, question, correct, reason) values ('oir', 'x', 'q', true, 'spam')`);
   await expectFail("comentario de más de 500: rechazado", R1, report("a".repeat(501)));

@@ -5373,3 +5373,18 @@ un cambio de texto y la frase anterior queda citada arriba.
 - Aplicado en los archivos y en `hanzi-dev` (respaldo `backups/supabase-dev-2026-12-29T2334.json`; repetirlo no cambia nada). En producción solo se simuló: cuadran las 34. **La carga espera el GO de Ever.**
 - 14 marcas de `equivalencias.json` al día. Hasta que se cargue la base, las que no encajen caen en la regla.
 - **Probado:** `tsc`, 634 unitarias y `validate:spanish`. Sin cambio de interfaz: no hay capturas. **Sin probar:** en pantalla.
+
+## 2026-12-29 — «Reportar» en Escribir, Frases y Teclear (rama `reportar-tres`)
+
+**Origen.** GO de Ever. Eran los tres ejercicios con panel de corrección que no dejaban avisar de un error: la base no los admitía.
+
+**Qué cambió.** Migración `20261229200000_reportar_escribir_frases_teclear.sql`: solo amplía la lista de ejercicios de `content_reports`; no
+toca permisos ni datos. La bandera sale en el panel de los tres, como en los demás. En «Escribir» los motivos hablan de los trazos («Lo escribí
+bien y lo marcó mal»), y el reporte dice qué trazos fallaron y si se usó la guía. `/lab/reportes` enseña el motivo con las palabras que vio el alumno.
+Una prueba unitaria compara la lista del código con la de la última migración.
+
+**Probado:** `tsc`, `eslint`, 636 unitarias, `test:db`, `next build`, Xiaomo (83), los guiones `*-cuaderno.mjs` de los tres a 360, 390 y 1280, y
+contra `hanzi-dev` sus `*-con-sesion.mjs` y `reportar-con-sesion.mjs` (nuevo: manda un reporte desde cada uno y lee lo guardado).
+Migración aplicada en `hanzi-dev`, con respaldo antes (`backups/supabase-dev-2026-12-30T0054.json`). **En producción no está aplicada.**
+**Sin probar:** celular real, y `/lab/reportes` con estos reportes a la vista.
+Capturas: `bitacora-capturas/2026-12-29/27-reportar-*.png` (4).
