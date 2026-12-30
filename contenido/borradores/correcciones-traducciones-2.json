@@ -1,0 +1,2020 @@
+{
+  "nota": "Lectura completa de las traducciones de los ejemplos de HSK 1 a 3 (2026-12-29). No cambia el chino, el pinyin ni el audio.",
+  "categorias": [],
+  "significados": [],
+  "frases": [],
+  "traducciones": [
+    {
+      "id": "T1",
+      "orden": 79,
+      "tambienEn": [],
+      "zh": "很好！",
+      "antes": "¡Qué bien!",
+      "despues": "¡Muy bien!"
+    },
+    {
+      "id": "T2",
+      "orden": 130,
+      "tambienEn": [],
+      "zh": "他叫什么名字？",
+      "antes": "¿Cuál es su nombre?",
+      "despues": "¿Cómo se llama él?"
+    },
+    {
+      "id": "T3",
+      "orden": 404,
+      "tambienEn": [],
+      "zh": "他叫什么名字？",
+      "antes": "¿Cuál es su nombre?",
+      "despues": "¿Cómo se llama él?"
+    },
+    {
+      "id": "T4",
+      "orden": 220,
+      "tambienEn": [],
+      "zh": "你有什么问题？",
+      "antes": "¿Cuál es tu problema?",
+      "despues": "¿Qué pregunta tienes?"
+    },
+    {
+      "id": "T5",
+      "orden": 232,
+      "tambienEn": [],
+      "zh": "现在太晚了。",
+      "antes": "Ya es muy de noche.",
+      "despues": "Ahora es demasiado tarde."
+    },
+    {
+      "id": "T6",
+      "orden": 240,
+      "tambienEn": [],
+      "zh": "这是我写的？",
+      "antes": "¿Yo escribí eso?",
+      "despues": "¿Esto lo escribí yo?"
+    },
+    {
+      "id": "T7",
+      "orden": 41,
+      "tambienEn": [],
+      "zh": "他们都知道。",
+      "antes": "Todos ellos lo sabían.",
+      "despues": "Todos ellos lo saben."
+    },
+    {
+      "id": "T8",
+      "orden": 244,
+      "tambienEn": [],
+      "zh": "我在星期日不工作。",
+      "antes": "El domingo no es día laborable para mí.",
+      "despues": "Los domingos no trabajo."
+    },
+    {
+      "id": "T9",
+      "orden": 62,
+      "tambienEn": [],
+      "zh": "那是公司的钱。",
+      "antes": "El dinero pertenece a la compañía.",
+      "despues": "Ese dinero es de la empresa."
+    },
+    {
+      "id": "T10",
+      "orden": 260,
+      "tambienEn": [],
+      "zh": "有只猫坐在椅子上。",
+      "antes": "Un gato estaba sentado en la silla.",
+      "despues": "Hay un gato sentado en la silla."
+    },
+    {
+      "id": "T11",
+      "orden": 303,
+      "tambienEn": [],
+      "zh": "这只狗是白色的。",
+      "antes": "El perro es blanco.",
+      "despues": "Este perro es blanco."
+    },
+    {
+      "id": "T12",
+      "orden": 315,
+      "tambienEn": [],
+      "zh": "这就是车站吗？",
+      "antes": "¿Es esta la estación de tren?",
+      "despues": "¿Es esta la estación?"
+    },
+    {
+      "id": "T13",
+      "orden": 486,
+      "tambienEn": [],
+      "zh": "这就是车站吗？",
+      "antes": "¿Es esta la estación de tren?",
+      "despues": "¿Es esta la estación?"
+    },
+    {
+      "id": "T14",
+      "orden": 360,
+      "tambienEn": [],
+      "zh": "你没有这么坏。",
+      "antes": "No eras tan malo.",
+      "despues": "No eres tan malo."
+    },
+    {
+      "id": "T15",
+      "orden": 374,
+      "tambienEn": [],
+      "zh": "最近经常下雨。",
+      "antes": "Últimamente llueve todo el tiempo.",
+      "despues": "Últimamente llueve a menudo."
+    },
+    {
+      "id": "T16",
+      "orden": 377,
+      "tambienEn": [],
+      "zh": "你喝茶还是咖啡？",
+      "antes": "¿Preferirías té o café?",
+      "despues": "¿Tomas té o café?"
+    },
+    {
+      "id": "T17",
+      "orden": 382,
+      "tambienEn": [],
+      "zh": "不可能！",
+      "antes": "¡De ninguna manera!",
+      "despues": "¡Imposible!"
+    },
+    {
+      "id": "T18",
+      "orden": 386,
+      "tambienEn": [],
+      "zh": "天快要下雨了。",
+      "antes": "Amenaza lluvia.",
+      "despues": "Está por llover."
+    },
+    {
+      "id": "T19",
+      "orden": 392,
+      "tambienEn": [],
+      "zh": "我走路去。",
+      "antes": "Iré andando.",
+      "despues": "Iré caminando."
+    },
+    {
+      "id": "T20",
+      "orden": 496,
+      "tambienEn": [],
+      "zh": "我走路去。",
+      "antes": "Iré andando.",
+      "despues": "Iré caminando."
+    },
+    {
+      "id": "T21",
+      "orden": 406,
+      "tambienEn": [],
+      "zh": "还是那么忙吗？",
+      "antes": "¿Sigues ocupado?",
+      "despues": "¿Sigues tan ocupado?"
+    },
+    {
+      "id": "T22",
+      "orden": 411,
+      "tambienEn": [],
+      "zh": "它是一只鸟。",
+      "antes": "Eso es un pájaro.",
+      "despues": "Es un pájaro."
+    },
+    {
+      "id": "T23",
+      "orden": 432,
+      "tambienEn": [],
+      "zh": "这件事情很好。",
+      "antes": "Este asunto está muy bien.",
+      "despues": "Esto es algo muy bueno."
+    },
+    {
+      "id": "T24",
+      "orden": 436,
+      "tambienEn": [],
+      "zh": "不好意思，我有点儿不舒服。",
+      "antes": "Disculpe, no me encuentro bien.",
+      "despues": "Disculpe, me siento un poco mal."
+    },
+    {
+      "id": "T25",
+      "orden": 441,
+      "tambienEn": [],
+      "zh": "他在踢我！",
+      "antes": "¡¡Él está pateándome!!",
+      "despues": "¡Me está pateando!"
+    },
+    {
+      "id": "T26",
+      "orden": 455,
+      "tambienEn": [],
+      "zh": "我希望这是对的。",
+      "antes": "Espero que sea cierto.",
+      "despues": "Espero que esto sea correcto."
+    },
+    {
+      "id": "T27",
+      "orden": 475,
+      "tambienEn": [],
+      "zh": "天阴了，要下雨了。",
+      "antes": "Las nubes están oscureciéndose; va a llover.",
+      "despues": "Se nubló; va a llover."
+    },
+    {
+      "id": "T28",
+      "orden": 478,
+      "tambienEn": [],
+      "zh": "我要游泳。",
+      "antes": "Nadaré.",
+      "despues": "Voy a nadar."
+    },
+    {
+      "id": "T29",
+      "orden": 493,
+      "tambienEn": [],
+      "zh": "他已经准备好了。",
+      "antes": "Ya completó los preparativos.",
+      "despues": "Él ya está listo."
+    },
+    {
+      "id": "T30",
+      "orden": 528,
+      "tambienEn": [],
+      "zh": "今天的小饭馆明天就可以变成大饭店了。",
+      "antes": "El pequeño restaurante de hoy puede convertirse mañana en un gran hotel.",
+      "despues": "El pequeño restaurante de hoy puede convertirse mañana en un gran restaurante."
+    },
+    {
+      "id": "T31",
+      "orden": 534,
+      "tambienEn": [],
+      "zh": "她双手冰冷。",
+      "antes": "Sus manos estaban frías como el hielo.",
+      "despues": "Tiene las manos heladas."
+    },
+    {
+      "id": "T32",
+      "orden": 845,
+      "tambienEn": [],
+      "zh": "她双手冰冷。",
+      "antes": "Sus manos estaban frías como el hielo.",
+      "despues": "Tiene las manos heladas."
+    },
+    {
+      "id": "T33",
+      "orden": 545,
+      "tambienEn": [],
+      "zh": "这是你的菜单。",
+      "antes": "Aquí está su menú.",
+      "despues": "Aquí está tu menú."
+    },
+    {
+      "id": "T34",
+      "orden": 558,
+      "tambienEn": [],
+      "zh": "这衬衫脏了。",
+      "antes": "La camisa está sucia.",
+      "despues": "Esta camisa está sucia."
+    },
+    {
+      "id": "T35",
+      "orden": 561,
+      "tambienEn": [],
+      "zh": "公交车迟到了。",
+      "antes": "El autobús iba con retraso.",
+      "despues": "El autobús llegó tarde."
+    },
+    {
+      "id": "T36",
+      "orden": 561,
+      "tambienEn": [],
+      "zh": "她很少迟到。",
+      "antes": "Ella rara vez llega tarde a las citas.",
+      "despues": "Ella rara vez llega tarde."
+    },
+    {
+      "id": "T37",
+      "orden": 607,
+      "tambienEn": [],
+      "zh": "我跟你说段历史。",
+      "antes": "Te contaré una historia.",
+      "despues": "Te cuento un poco de historia."
+    },
+    {
+      "id": "T38",
+      "orden": 749,
+      "tambienEn": [],
+      "zh": "我跟你说段历史。",
+      "antes": "Te contaré una historia.",
+      "despues": "Te cuento un poco de historia."
+    },
+    {
+      "id": "T39",
+      "orden": 618,
+      "tambienEn": [],
+      "zh": "中国发展得太快了。",
+      "antes": "El desarrollo de China es demasiado rápido.",
+      "despues": "China se está desarrollando rapidísimo."
+    },
+    {
+      "id": "T40",
+      "orden": 619,
+      "tambienEn": [],
+      "zh": "这很方便。",
+      "antes": "Eso es muy práctico.",
+      "despues": "Esto es muy práctico."
+    },
+    {
+      "id": "T41",
+      "orden": 622,
+      "tambienEn": [],
+      "zh": "她从这个方向离开。",
+      "antes": "Ella se fue en esa dirección.",
+      "despues": "Ella se fue en esta dirección."
+    },
+    {
+      "id": "T42",
+      "orden": 624,
+      "tambienEn": [],
+      "zh": "放下！",
+      "antes": "¡Déjalo!",
+      "despues": "¡Bájalo!"
+    },
+    {
+      "id": "T43",
+      "orden": 635,
+      "tambienEn": [],
+      "zh": "我该做什么？",
+      "antes": "¿Qué tengo que hacer?",
+      "despues": "¿Qué debo hacer?"
+    },
+    {
+      "id": "T44",
+      "orden": 642,
+      "tambienEn": [],
+      "zh": "刚才那是什么声音？",
+      "antes": "¿Qué fue ese sonido?",
+      "despues": "¿Qué fue ese sonido de hace un momento?"
+    },
+    {
+      "id": "T45",
+      "orden": 646,
+      "tambienEn": [],
+      "zh": "她比我更高。",
+      "antes": "Es más alta que yo.",
+      "despues": "Es aún más alta que yo."
+    },
+    {
+      "id": "T46",
+      "orden": 667,
+      "tambienEn": [],
+      "zh": "河里没有水了。",
+      "antes": "No había agua en el río.",
+      "despues": "Ya no hay agua en el río."
+    },
+    {
+      "id": "T47",
+      "orden": 675,
+      "tambienEn": [],
+      "zh": "花园里没有人。",
+      "antes": "No había nadie en el jardín.",
+      "despues": "No hay nadie en el jardín."
+    },
+    {
+      "id": "T48",
+      "orden": 955,
+      "tambienEn": [],
+      "zh": "花园里没有人。",
+      "antes": "No había nadie en el jardín.",
+      "despues": "No hay nadie en el jardín."
+    },
+    {
+      "id": "T49",
+      "orden": 674,
+      "tambienEn": [],
+      "zh": "这是我们的护照。",
+      "antes": "Este es nuestro pasaporte.",
+      "despues": "Estos son nuestros pasaportes."
+    },
+    {
+      "id": "T50",
+      "orden": 680,
+      "tambienEn": [],
+      "zh": "这件衣服小了，我想换大的。",
+      "antes": "Esta ropa me queda chica; quiero cambiarla por una grande.",
+      "despues": "Esta ropa me queda chica; quiero cambiarla por una más grande."
+    },
+    {
+      "id": "T51",
+      "orden": 688,
+      "tambienEn": [],
+      "zh": "我几乎不回家。",
+      "antes": "Casi nunca estoy en casa.",
+      "despues": "Casi nunca vuelvo a casa."
+    },
+    {
+      "id": "T52",
+      "orden": 697,
+      "tambienEn": [],
+      "zh": "他们坚持让他走。",
+      "antes": "Insisten en que él debería ir.",
+      "despues": "Insisten en que se vaya."
+    },
+    {
+      "id": "T53",
+      "orden": 701,
+      "tambienEn": [],
+      "zh": "我希望你很健康。",
+      "antes": "Espero que estés muy bien.",
+      "despues": "Espero que tengas buena salud."
+    },
+    {
+      "id": "T54",
+      "orden": 737,
+      "tambienEn": [],
+      "zh": "她是最后一个客人。",
+      "antes": "Ella fue la última cliente.",
+      "despues": "Ella es la última invitada."
+    },
+    {
+      "id": "T55",
+      "orden": 757,
+      "tambienEn": [],
+      "zh": "我了解你。",
+      "antes": "Te entiendo.",
+      "despues": "Te conozco bien."
+    },
+    {
+      "id": "T56",
+      "orden": 759,
+      "tambienEn": [],
+      "zh": "他出国留学了。",
+      "antes": "Estudió en el extranjero.",
+      "despues": "Se fue a estudiar al extranjero."
+    },
+    {
+      "id": "T57",
+      "orden": 783,
+      "tambienEn": [],
+      "zh": "他现在四年级。",
+      "antes": "Está en el cuarto curso.",
+      "despues": "Ahora está en cuarto grado."
+    },
+    {
+      "id": "T58",
+      "orden": 791,
+      "tambienEn": [],
+      "zh": "我能在这里拍照吗？",
+      "antes": "¿Puedo hacer fotos aquí?",
+      "despues": "¿Puedo tomar fotos aquí?"
+    },
+    {
+      "id": "T59",
+      "orden": 791,
+      "tambienEn": [],
+      "zh": "请别在这里拍照。",
+      "antes": "Por favor, no hagas fotos aquí.",
+      "despues": "Por favor, no tomes fotos aquí."
+    },
+    {
+      "id": "T60",
+      "orden": 794,
+      "tambienEn": [],
+      "zh": "他喝太多啤酒。",
+      "antes": "Él bebe demasiada cantidad de cerveza.",
+      "despues": "Él bebe demasiada cerveza."
+    },
+    {
+      "id": "T61",
+      "orden": 800,
+      "tambienEn": [],
+      "zh": "我还有其他选择吗？",
+      "antes": "¿Qué otras opciones tengo?",
+      "despues": "¿Tengo otras opciones?"
+    },
+    {
+      "id": "T62",
+      "orden": 914,
+      "tambienEn": [],
+      "zh": "我还有其他选择吗？",
+      "antes": "¿Qué otras opciones tengo?",
+      "despues": "¿Tengo otras opciones?"
+    },
+    {
+      "id": "T63",
+      "orden": 818,
+      "tambienEn": [],
+      "zh": "可不容易。",
+      "antes": "No fue nada fácil.",
+      "despues": "No es nada fácil."
+    },
+    {
+      "id": "T64",
+      "orden": 820,
+      "tambienEn": [],
+      "zh": "这把伞是谁的？",
+      "antes": "¿De quién es ese paraguas?",
+      "despues": "¿De quién es este paraguas?"
+    },
+    {
+      "id": "T65",
+      "orden": 823,
+      "tambienEn": [],
+      "zh": "我以前在山里。",
+      "antes": "Yo estaba en las montañas.",
+      "despues": "Antes yo estaba en las montañas."
+    },
+    {
+      "id": "T66",
+      "orden": 826,
+      "tambienEn": [],
+      "zh": "我希望你在我身边。",
+      "antes": "Ojalá estuvieras cerca de mí.",
+      "despues": "Ojalá estuvieras a mi lado."
+    },
+    {
+      "id": "T67",
+      "orden": 826,
+      "tambienEn": [],
+      "zh": "她让我坐在她的身边。",
+      "antes": "Ella me pidió que me pusiera a su lado.",
+      "despues": "Ella me pidió que me sentara a su lado."
+    },
+    {
+      "id": "T68",
+      "orden": 844,
+      "tambienEn": [],
+      "zh": "别忘了刷牙。",
+      "antes": "Acuérdate de cepillarte los dientes.",
+      "despues": "No te olvides de cepillarte los dientes."
+    },
+    {
+      "id": "T69",
+      "orden": 916,
+      "tambienEn": [],
+      "zh": "别忘了刷牙。",
+      "antes": "Acuérdate de cepillarte los dientes.",
+      "despues": "No te olvides de cepillarte los dientes."
+    },
+    {
+      "id": "T70",
+      "orden": 859,
+      "tambienEn": [],
+      "zh": "这衣服是我同事的，不是我的。",
+      "antes": "Esta camisa es de mi compañero de trabajo, no es mía.",
+      "despues": "Esta ropa es de mi compañero de trabajo, no es mía."
+    },
+    {
+      "id": "T71",
+      "orden": 874,
+      "tambienEn": [],
+      "zh": "马上做，不要忘记。",
+      "antes": "Hazlo ahora para que no te olvides.",
+      "despues": "Hazlo ahora mismo, no te olvides."
+    },
+    {
+      "id": "T72",
+      "orden": 876,
+      "tambienEn": [],
+      "zh": "那是为了什么？",
+      "antes": "¿Para qué era?",
+      "despues": "¿Para qué es eso?"
+    },
+    {
+      "id": "T73",
+      "orden": 884,
+      "tambienEn": [],
+      "zh": "学校在城市西南。",
+      "antes": "La escuela está al suroeste de la ciudad.",
+      "despues": "La escuela está en el suroeste de la ciudad."
+    },
+    {
+      "id": "T74",
+      "orden": 897,
+      "tambienEn": [],
+      "zh": "他跟我不住在一个小区。",
+      "antes": "Él no vive en mi barrio.",
+      "despues": "Él y yo no vivimos en el mismo conjunto residencial."
+    },
+    {
+      "id": "T75",
+      "orden": 906,
+      "tambienEn": [],
+      "zh": "我应该写信吗？",
+      "antes": "¿Tengo que escribir una carta?",
+      "despues": "¿Debería escribir una carta?"
+    },
+    {
+      "id": "T76",
+      "orden": 939,
+      "tambienEn": [],
+      "zh": "我应该写信吗？",
+      "antes": "¿Tengo que escribir una carta?",
+      "despues": "¿Debería escribir una carta?"
+    },
+    {
+      "id": "T77",
+      "orden": 918,
+      "tambienEn": [],
+      "zh": "我们有两只羊。",
+      "antes": "Tenemos dos cabras.",
+      "despues": "Tenemos dos ovejas."
+    },
+    {
+      "id": "T78",
+      "orden": 920,
+      "tambienEn": [],
+      "zh": "他要求我讲慢一点。",
+      "antes": "Me pidió que hable más despacio.",
+      "despues": "Me pidió que hablara más despacio."
+    },
+    {
+      "id": "T79",
+      "orden": 948,
+      "tambienEn": [],
+      "zh": "真的有用。",
+      "antes": "Realmente funciona.",
+      "despues": "De verdad es útil."
+    },
+    {
+      "id": "T80",
+      "orden": 957,
+      "tambienEn": [],
+      "zh": "他愿意帮助别人。",
+      "antes": "Él quiere ayudar a otras personas.",
+      "despues": "Él está dispuesto a ayudar a otras personas."
+    },
+    {
+      "id": "T81",
+      "orden": 974,
+      "tambienEn": [],
+      "zh": "坚持下去直到我找到你。",
+      "antes": "Aguanta hasta que llegue a ti.",
+      "despues": "Aguanta hasta que te encuentre."
+    },
+    {
+      "id": "T82",
+      "orden": 977,
+      "tambienEn": [],
+      "zh": "我只能走路，因为打不到出租车。",
+      "antes": "Tuve que caminar porque no había taxis.",
+      "despues": "Solo puedo ir caminando, porque no consigo taxi."
+    },
+    {
+      "id": "T83",
+      "orden": 996,
+      "tambienEn": [],
+      "zh": "你最好去。",
+      "antes": "Deberías ir.",
+      "despues": "Más vale que vayas."
+    },
+    {
+      "id": "T84",
+      "orden": 1000,
+      "tambienEn": [],
+      "zh": "我等你把作业做完。",
+      "antes": "Esperaré hasta que acabes los deberes.",
+      "despues": "Esperaré hasta que acabes la tarea."
+    },
+    {
+      "id": "T85",
+      "orden": 1000,
+      "tambienEn": [],
+      "zh": "我正在做我的作业。",
+      "antes": "Estoy haciendo los deberes.",
+      "despues": "Estoy haciendo mi tarea."
+    },
+    {
+      "id": "T86",
+      "orden": 700,
+      "tambienEn": [],
+      "zh": "上车前要先检票。",
+      "antes": "Los boletos se revisan antes de embarcar.",
+      "despues": "Los boletos se revisan antes de subir."
+    },
+    {
+      "id": "T87",
+      "orden": 512,
+      "tambienEn": [],
+      "zh": "我必须回办公室。",
+      "antes": "Tengo que volver al despacho.",
+      "despues": "Tengo que volver a la oficina."
+    }
+  ],
+  "frasesIngles": [
+    {
+      "id": "E1",
+      "zh": "不对。",
+      "antes": "This is not true.",
+      "despues": "That's not right."
+    },
+    {
+      "id": "E2",
+      "zh": "我到了。",
+      "antes": "I came.",
+      "despues": "I've arrived."
+    },
+    {
+      "id": "E3",
+      "zh": "真的吗？",
+      "antes": "You don't say.",
+      "despues": "Really?"
+    },
+    {
+      "id": "E4",
+      "zh": "我是大学生。",
+      "antes": "I am a student.",
+      "despues": "I am a university student."
+    },
+    {
+      "id": "E5",
+      "zh": "那飞机真大！",
+      "antes": "How huge that airship is!",
+      "despues": "That plane is really big!"
+    },
+    {
+      "id": "E6",
+      "zh": "那个真好。",
+      "antes": "It was superb.",
+      "despues": "That one is really good."
+    },
+    {
+      "id": "E7",
+      "zh": "汉字有多少个？",
+      "antes": "How many kanji characters are there?",
+      "despues": "How many Chinese characters are there?"
+    },
+    {
+      "id": "E8",
+      "zh": "我工作。",
+      "antes": "I am working.",
+      "despues": "I work."
+    },
+    {
+      "id": "E9",
+      "zh": "好。",
+      "antes": "Terrific!",
+      "despues": "OK."
+    },
+    {
+      "id": "E10",
+      "zh": "很好！",
+      "antes": "Terrific!",
+      "despues": "Very good!"
+    },
+    {
+      "id": "E11",
+      "zh": "他会开车吗？",
+      "antes": "Do you know how to drive a car?",
+      "despues": "Can he drive?"
+    },
+    {
+      "id": "E12",
+      "zh": "再见！",
+      "antes": "See you again.",
+      "despues": "Goodbye!"
+    },
+    {
+      "id": "E13",
+      "zh": "那件事谁都知道。",
+      "antes": "Anybody knows it.",
+      "despues": "Everybody knows about that."
+    },
+    {
+      "id": "E14",
+      "zh": "你们能看见吗？",
+      "antes": "See?",
+      "despues": "Can you see it?"
+    },
+    {
+      "id": "E15",
+      "zh": "他可以做。",
+      "antes": "He could do it.",
+      "despues": "He can do it."
+    },
+    {
+      "id": "E16",
+      "zh": "请回来。",
+      "antes": "Turn back, please.",
+      "despues": "Please come back."
+    },
+    {
+      "id": "E17",
+      "zh": "我冷。",
+      "antes": "I have a chill.",
+      "despues": "I'm cold."
+    },
+    {
+      "id": "E18",
+      "zh": "你妈妈在哪？",
+      "antes": "Where is mother?",
+      "despues": "Where is your mother?"
+    },
+    {
+      "id": "E19",
+      "zh": "有吗？",
+      "antes": "Does it exist?",
+      "despues": "Is there any?"
+    },
+    {
+      "id": "E20",
+      "zh": "我去买！",
+      "antes": "I'm going shopping.",
+      "despues": "I'll go buy it!"
+    },
+    {
+      "id": "E21",
+      "zh": "卖车是我的工作。",
+      "antes": "Selling motorcars is my business.",
+      "despues": "Selling cars is my job."
+    },
+    {
+      "id": "E22",
+      "zh": "没关系。",
+      "antes": "It's not important.",
+      "despues": "It's OK."
+    },
+    {
+      "id": "E23",
+      "zh": "他叫什么名字？",
+      "antes": "What is your name?",
+      "despues": "What is his name?"
+    },
+    {
+      "id": "E24",
+      "zh": "那是什么？",
+      "antes": "What is over there?",
+      "despues": "What is that?"
+    },
+    {
+      "id": "E25",
+      "zh": "那儿没有猫。",
+      "antes": "There was no cat.",
+      "despues": "There is no cat there."
+    },
+    {
+      "id": "E26",
+      "zh": "我写了那些东西。",
+      "antes": "I wrote that.",
+      "despues": "I wrote those things."
+    },
+    {
+      "id": "E27",
+      "zh": "她男朋友很多。",
+      "antes": "She has too many boyfriends.",
+      "despues": "She has a lot of boyfriends."
+    },
+    {
+      "id": "E28",
+      "zh": "2014年要到来了。",
+      "antes": "The year 2014 has arrived.",
+      "despues": "The year 2014 is about to arrive."
+    },
+    {
+      "id": "E29",
+      "zh": "我们是朋友。",
+      "antes": "I'm friends with him.",
+      "despues": "We are friends."
+    },
+    {
+      "id": "E30",
+      "zh": "你起床了吗？",
+      "antes": "Are you awake?",
+      "despues": "Are you up yet?"
+    },
+    {
+      "id": "E31",
+      "zh": "请！",
+      "antes": "Come in.",
+      "despues": "Please!"
+    },
+    {
+      "id": "E32",
+      "zh": "下了一个上午的大雨。",
+      "antes": "It rained hard during the morning.",
+      "despues": "It rained hard all morning."
+    },
+    {
+      "id": "E33",
+      "zh": "什么？",
+      "antes": "What do you mean?",
+      "despues": "What?"
+    },
+    {
+      "id": "E34",
+      "zh": "他们喜欢水果。",
+      "antes": "You like fruit.",
+      "despues": "They like fruit."
+    },
+    {
+      "id": "E35",
+      "zh": "我住在国外十年了。",
+      "antes": "I lived abroad for ten years.",
+      "despues": "I've been living abroad for ten years."
+    },
+    {
+      "id": "E36",
+      "zh": "我有很多外国朋友。",
+      "antes": "I have many friends in foreign countries.",
+      "despues": "I have many foreign friends."
+    },
+    {
+      "id": "E37",
+      "zh": "你有什么问题？",
+      "antes": "What is the matter with you?",
+      "despues": "What question do you have?"
+    },
+    {
+      "id": "E38",
+      "zh": "我喜欢你！",
+      "antes": "I love you.",
+      "despues": "I like you!"
+    },
+    {
+      "id": "E39",
+      "zh": "这是我写的？",
+      "antes": "Did I write that?",
+      "despues": "Did I write this?"
+    },
+    {
+      "id": "E40",
+      "zh": "你学什么？",
+      "antes": "What do you learn?",
+      "despues": "What are you studying?"
+    },
+    {
+      "id": "E41",
+      "zh": "你也是。",
+      "antes": "The pleasure is mine.",
+      "despues": "You too."
+    },
+    {
+      "id": "E42",
+      "zh": "我不想再见到你！",
+      "antes": "Get out of my life!",
+      "despues": "I don't want to see you again!"
+    },
+    {
+      "id": "E43",
+      "zh": "早上好！",
+      "antes": "Have a nice day!",
+      "despues": "Good morning!"
+    },
+    {
+      "id": "E44",
+      "zh": "这个不对。",
+      "antes": "It's a mistake.",
+      "despues": "This is wrong."
+    },
+    {
+      "id": "E45",
+      "zh": "不知道。",
+      "antes": "I don't know that.",
+      "despues": "I don't know."
+    },
+    {
+      "id": "E46",
+      "zh": "我想知道。",
+      "antes": "I am curious.",
+      "despues": "I want to know."
+    },
+    {
+      "id": "E47",
+      "zh": "他是中国人。",
+      "antes": "This man is Chinese.",
+      "despues": "He is Chinese."
+    },
+    {
+      "id": "E48",
+      "zh": "你做吗？",
+      "antes": "Have you done it?",
+      "despues": "Do you do it?"
+    },
+    {
+      "id": "E49",
+      "zh": "我！",
+      "antes": "It's me!",
+      "despues": "Me!"
+    },
+    {
+      "id": "E50",
+      "zh": "他一边唱歌一边工作。",
+      "antes": "He sang while working.",
+      "despues": "He sings while he works."
+    },
+    {
+      "id": "E51",
+      "zh": "他们都知道。",
+      "antes": "They all knew.",
+      "despues": "They all know."
+    },
+    {
+      "id": "E52",
+      "zh": "房间里有人吗？",
+      "antes": "Was there anyone in the room?",
+      "despues": "Is there anyone in the room?"
+    },
+    {
+      "id": "E53",
+      "zh": "我太高兴了！",
+      "antes": "I am happy.",
+      "despues": "I'm so happy!"
+    },
+    {
+      "id": "E54",
+      "zh": "穿上衣服。",
+      "antes": "Dress up.",
+      "despues": "Put your clothes on."
+    },
+    {
+      "id": "E55",
+      "zh": "那是我儿子。",
+      "antes": "This is my son.",
+      "despues": "That is my son."
+    },
+    {
+      "id": "E56",
+      "zh": "谢谢！",
+      "antes": "I thank you.",
+      "despues": "Thank you!"
+    },
+    {
+      "id": "E57",
+      "zh": "我在星期日不工作。",
+      "antes": "Sunday is not a workday for me.",
+      "despues": "I don't work on Sundays."
+    },
+    {
+      "id": "E58",
+      "zh": "有只猫坐在椅子上。",
+      "antes": "A cat was sitting on the chair.",
+      "despues": "There is a cat sitting on the chair."
+    },
+    {
+      "id": "E59",
+      "zh": "昨天星期几？",
+      "antes": "Yesterday was what day of the week?",
+      "despues": "What day was it yesterday?"
+    },
+    {
+      "id": "E60",
+      "zh": "我想请你帮忙。",
+      "antes": "I look to you for help.",
+      "despues": "I'd like to ask you for help."
+    },
+    {
+      "id": "E61",
+      "zh": "这就是车站吗？",
+      "antes": "Is this the train station?",
+      "despues": "Is this the station?"
+    },
+    {
+      "id": "E62",
+      "zh": "她在准备出门。",
+      "antes": "She was getting ready for leaving home.",
+      "despues": "She is getting ready to go out."
+    },
+    {
+      "id": "E63",
+      "zh": "等等！",
+      "antes": "Hold it!",
+      "despues": "Wait!"
+    },
+    {
+      "id": "E64",
+      "zh": "别动！",
+      "antes": "Hold it!",
+      "despues": "Don't move!"
+    },
+    {
+      "id": "E65",
+      "zh": "地铁站有点儿远。",
+      "antes": "The metro station is quite far.",
+      "despues": "The subway station is a bit far."
+    },
+    {
+      "id": "E66",
+      "zh": "我不懂你。",
+      "antes": "I don't see your point.",
+      "despues": "I don't understand you."
+    },
+    {
+      "id": "E67",
+      "zh": "你要去哪个高中读书？",
+      "antes": "Where do you attend high school?",
+      "despues": "Which high school are you going to attend?"
+    },
+    {
+      "id": "E68",
+      "zh": "您想告诉我什么？",
+      "antes": "What do you mean to say to me?",
+      "despues": "What do you want to tell me?"
+    },
+    {
+      "id": "E69",
+      "zh": "我就在你后面。",
+      "antes": "I was right behind you.",
+      "despues": "I'm right behind you."
+    },
+    {
+      "id": "E70",
+      "zh": "你没有这么坏。",
+      "antes": "You weren't that bad.",
+      "despues": "You're not that bad."
+    },
+    {
+      "id": "E71",
+      "zh": "这间房间很冷。",
+      "antes": "The room is cold.",
+      "despues": "This room is cold."
+    },
+    {
+      "id": "E72",
+      "zh": "我教书。",
+      "antes": "I am teaching.",
+      "despues": "I teach."
+    },
+    {
+      "id": "E73",
+      "zh": "小猫想进来。",
+      "antes": "The kitten wanted in.",
+      "despues": "The kitten wants to come in."
+    },
+    {
+      "id": "E74",
+      "zh": "最近经常下雨。",
+      "antes": "It's been raining all the time recently.",
+      "despues": "It has been raining often lately."
+    },
+    {
+      "id": "E75",
+      "zh": "我住在这间酒店。",
+      "antes": "I'm staying at that hotel.",
+      "despues": "I'm staying at this hotel."
+    },
+    {
+      "id": "E76",
+      "zh": "你喝茶还是咖啡？",
+      "antes": "Would you prefer tea or coffee?",
+      "despues": "Do you drink tea or coffee?"
+    },
+    {
+      "id": "E77",
+      "zh": "不可能！",
+      "antes": "No way!",
+      "despues": "Impossible!"
+    },
+    {
+      "id": "E78",
+      "zh": "他快要睡了。",
+      "antes": "He was just on the verge of going to sleep.",
+      "despues": "He is about to go to sleep."
+    },
+    {
+      "id": "E79",
+      "zh": "天快要下雨了。",
+      "antes": "It's threatening to rain.",
+      "despues": "It's about to rain."
+    },
+    {
+      "id": "E80",
+      "zh": "离这里不远。",
+      "antes": "It's not far from here to there.",
+      "despues": "It's not far from here."
+    },
+    {
+      "id": "E81",
+      "zh": "我在里面等你。",
+      "antes": "I'll wait for you in here.",
+      "despues": "I'll wait for you inside."
+    },
+    {
+      "id": "E82",
+      "zh": "我们的房间在几楼？",
+      "antes": "What storey is our room?",
+      "despues": "What floor is our room on?"
+    },
+    {
+      "id": "E83",
+      "zh": "他很喜欢旅游。",
+      "antes": "He has a great fancy for travelling.",
+      "despues": "He really likes traveling."
+    },
+    {
+      "id": "E84",
+      "zh": "门在哪里？",
+      "antes": "Where is the gate?",
+      "despues": "Where is the door?"
+    },
+    {
+      "id": "E85",
+      "zh": "还是那么忙吗？",
+      "antes": "Are you still busy?",
+      "despues": "Are you still so busy?"
+    },
+    {
+      "id": "E86",
+      "zh": "它是一只鸟。",
+      "antes": "That's a bird.",
+      "despues": "It is a bird."
+    },
+    {
+      "id": "E87",
+      "zh": "明天天气不好，不是晴天，要下雪，很冷。",
+      "antes": "Tomorrow's weather won't be so good, with cloudy skies, heavy snow, and very cold temperatures.",
+      "despues": "Tomorrow's weather will be bad: it won't be sunny, it's going to snow, and it will be very cold."
+    },
+    {
+      "id": "E88",
+      "zh": "你最近是不是身体有点不舒服？",
+      "antes": "Haven't you been feeling well lately?",
+      "despues": "Have you been feeling a bit unwell lately?"
+    },
+    {
+      "id": "E89",
+      "zh": "这件事情很好。",
+      "antes": "This matter is going well.",
+      "despues": "This is a very good thing."
+    },
+    {
+      "id": "E90",
+      "zh": "不好意思，我有点儿不舒服。",
+      "antes": "Excuse me, but I feel sick.",
+      "despues": "Excuse me, I'm feeling a little unwell."
+    },
+    {
+      "id": "E91",
+      "zh": "她想知道是谁送的花。",
+      "antes": "She is curious to find who sent the flowers.",
+      "despues": "She wants to know who sent the flowers."
+    },
+    {
+      "id": "E92",
+      "zh": "为什么？",
+      "antes": "For what?",
+      "despues": "Why?"
+    },
+    {
+      "id": "E93",
+      "zh": "我希望你去。",
+      "antes": "I wish you'd go.",
+      "despues": "I hope you go."
+    },
+    {
+      "id": "E94",
+      "zh": "我希望这是对的。",
+      "antes": "I hope this is the right one.",
+      "despues": "I hope this is right."
+    },
+    {
+      "id": "E95",
+      "zh": "我们是大人，不是小孩儿。",
+      "antes": "We're men, not boys.",
+      "despues": "We're adults, not children."
+    },
+    {
+      "id": "E96",
+      "zh": "这些是什么药？",
+      "antes": "What are these tablets?",
+      "despues": "What medicines are these?"
+    },
+    {
+      "id": "E97",
+      "zh": "天阴了，要下雨了。",
+      "antes": "The clouds are getting darker; it's going to rain.",
+      "despues": "It has clouded over; it's going to rain."
+    },
+    {
+      "id": "E98",
+      "zh": "因为他有钱，所以能去那儿。",
+      "antes": "Because he was wealthy, he was able to go there.",
+      "despues": "Because he has money, he can go there."
+    },
+    {
+      "id": "E99",
+      "zh": "我要游泳。",
+      "antes": "I'll swim.",
+      "despues": "I'm going to swim."
+    },
+    {
+      "id": "E100",
+      "zh": "我每天做运动。",
+      "antes": "I play sports every day.",
+      "despues": "I exercise every day."
+    },
+    {
+      "id": "E101",
+      "zh": "我在哪站下？",
+      "antes": "Which stop do I alight at?",
+      "despues": "Which stop do I get off at?"
+    },
+    {
+      "id": "E102",
+      "zh": "我正吃饭呢。",
+      "antes": "I'm just eating.",
+      "despues": "I'm eating right now."
+    },
+    {
+      "id": "E103",
+      "zh": "他已经准备好了。",
+      "antes": "He already completed preparations.",
+      "despues": "He is ready."
+    },
+    {
+      "id": "E104",
+      "zh": "走吧。",
+      "antes": "Come on!",
+      "despues": "Let's go."
+    },
+    {
+      "id": "E105",
+      "zh": "做得好！",
+      "antes": "Great!",
+      "despues": "Well done!"
+    },
+    {
+      "id": "E106",
+      "zh": "我们开始吧！",
+      "antes": "Let's go!",
+      "despues": "Let's start!"
+    },
+    {
+      "id": "E107",
+      "zh": "我比他矮。",
+      "antes": "I am shorter than he.",
+      "despues": "I am shorter than him."
+    },
+    {
+      "id": "E108",
+      "zh": "我的笔记本在哪里？",
+      "antes": "Where's my laptop?",
+      "despues": "Where's my notebook?"
+    },
+    {
+      "id": "E109",
+      "zh": "变成了绿色。",
+      "antes": "The traffic light turned green.",
+      "despues": "It turned green."
+    },
+    {
+      "id": "E110",
+      "zh": "今天的小饭馆明天就可以变成大饭店了。",
+      "antes": "The small restaurant of today may be a big hotel tomorrow.",
+      "despues": "The small restaurant of today may become a big restaurant tomorrow."
+    },
+    {
+      "id": "E111",
+      "zh": "那是一家宾馆。",
+      "antes": "That's the hotel.",
+      "despues": "That is a hotel."
+    },
+    {
+      "id": "E112",
+      "zh": "和冰一样冷。",
+      "antes": "It is freezing cold.",
+      "despues": "It's as cold as ice."
+    },
+    {
+      "id": "E113",
+      "zh": "她双手冰冷。",
+      "antes": "Her hands were as cold as ice.",
+      "despues": "Her hands are ice-cold."
+    },
+    {
+      "id": "E114",
+      "zh": "那天我不行。",
+      "antes": "That's a bad day for me.",
+      "despues": "I can't that day."
+    },
+    {
+      "id": "E115",
+      "zh": "这衬衫脏了。",
+      "antes": "The dress shirt is dirty.",
+      "despues": "This shirt is dirty."
+    },
+    {
+      "id": "E116",
+      "zh": "公交车迟到了。",
+      "antes": "The bus was behind schedule.",
+      "despues": "The bus was late."
+    },
+    {
+      "id": "E117",
+      "zh": "她很少迟到。",
+      "antes": "She is rarely late for appointments.",
+      "despues": "She is rarely late."
+    },
+    {
+      "id": "E118",
+      "zh": "别担心。",
+      "antes": "Take it easy.",
+      "despues": "Don't worry."
+    },
+    {
+      "id": "E119",
+      "zh": "我们什么也没有得到。",
+      "antes": "No one gave us anything.",
+      "despues": "We didn't get anything."
+    },
+    {
+      "id": "E120",
+      "zh": "我想要一张地图。",
+      "antes": "I'd like to buy a map.",
+      "despues": "I'd like a map."
+    },
+    {
+      "id": "E121",
+      "zh": "我跟你说段历史。",
+      "antes": "I am talking to you about history.",
+      "despues": "Let me tell you a bit of history."
+    },
+    {
+      "id": "E122",
+      "zh": "我饿了！",
+      "antes": "I felt hungry.",
+      "despues": "I'm hungry!"
+    },
+    {
+      "id": "E123",
+      "zh": "我好饿！",
+      "antes": "Am I hungry!",
+      "despues": "I'm so hungry!"
+    },
+    {
+      "id": "E124",
+      "zh": "她不但漂亮，而且聪明。",
+      "antes": "She is as clever as she is beautiful.",
+      "despues": "She is not only beautiful but also smart."
+    },
+    {
+      "id": "E125",
+      "zh": "中国发展得太快了。",
+      "antes": "China's developing too quickly.",
+      "despues": "China is developing so fast!"
+    },
+    {
+      "id": "E126",
+      "zh": "这很方便。",
+      "antes": "That's very handy.",
+      "despues": "This is very convenient."
+    },
+    {
+      "id": "E127",
+      "zh": "她从这个方向离开。",
+      "antes": "She went that way.",
+      "despues": "She left in this direction."
+    },
+    {
+      "id": "E128",
+      "zh": "这间房子很大。",
+      "antes": "It's big for a house.",
+      "despues": "This house is very big."
+    },
+    {
+      "id": "E129",
+      "zh": "放下！",
+      "antes": "Leave it!",
+      "despues": "Put it down!"
+    },
+    {
+      "id": "E130",
+      "zh": "我们放学以后一起打了网球。",
+      "antes": "Let's play tennis after school.",
+      "despues": "We played tennis together after school."
+    },
+    {
+      "id": "E131",
+      "zh": "我该做什么？",
+      "antes": "What is it that you want me to do?",
+      "despues": "What should I do?"
+    },
+    {
+      "id": "E132",
+      "zh": "我该去吗？",
+      "antes": "Ought I to go?",
+      "despues": "Should I go?"
+    },
+    {
+      "id": "E133",
+      "zh": "雨水是干净的。",
+      "antes": "Rainwater is pure.",
+      "despues": "Rainwater is clean."
+    },
+    {
+      "id": "E134",
+      "zh": "我感冒了。",
+      "antes": "I got sick.",
+      "despues": "I have a cold."
+    },
+    {
+      "id": "E135",
+      "zh": "我刚才在家。",
+      "antes": "I was at home.",
+      "despues": "I was at home just now."
+    },
+    {
+      "id": "E136",
+      "zh": "刚才那是什么声音？",
+      "antes": "What was that sound?",
+      "despues": "What was that sound just now?"
+    },
+    {
+      "id": "E137",
+      "zh": "刚才桌子上有一本书吗？",
+      "antes": "Was there a book on the desk?",
+      "despues": "Was there a book on the desk a moment ago?"
+    },
+    {
+      "id": "E138",
+      "zh": "她比我更高。",
+      "antes": "She is taller than me.",
+      "despues": "She is even taller than me."
+    },
+    {
+      "id": "E139",
+      "zh": "他是80公斤。",
+      "antes": "It weighs eighty kilograms.",
+      "despues": "He weighs eighty kilograms."
+    },
+    {
+      "id": "E140",
+      "zh": "香蕉多少钱一公斤？",
+      "antes": "How much is the kilo of bananas?",
+      "despues": "How much is a kilo of bananas?"
+    },
+    {
+      "id": "E141",
+      "zh": "河里没有水了。",
+      "antes": "There was no water in the river.",
+      "despues": "There is no more water in the river."
+    },
+    {
+      "id": "E142",
+      "zh": "花园里没有人。",
+      "antes": "There was nobody in the garden.",
+      "despues": "There is nobody in the garden."
+    },
+    {
+      "id": "E143",
+      "zh": "这是我们的护照。",
+      "antes": "This is our passport.",
+      "despues": "These are our passports."
+    },
+    {
+      "id": "E144",
+      "zh": "欢迎。",
+      "antes": "Welcome aboard!",
+      "despues": "Welcome."
+    },
+    {
+      "id": "E145",
+      "zh": "我几乎不回家。",
+      "antes": "I'm almost never home.",
+      "despues": "I almost never go home."
+    },
+    {
+      "id": "E146",
+      "zh": "我有个到国外旅游的机会。",
+      "antes": "I had a chance to travel abroad.",
+      "despues": "I have a chance to travel abroad."
+    },
+    {
+      "id": "E147",
+      "zh": "他们坚持让他走。",
+      "antes": "They insist that he should go.",
+      "despues": "They insist that he leave."
+    },
+    {
+      "id": "E148",
+      "zh": "我希望你很健康。",
+      "antes": "I hope that you are very well.",
+      "despues": "I hope you are in good health."
+    },
+    {
+      "id": "E149",
+      "zh": "我担心他的健康。",
+      "antes": "I am anxious about your health.",
+      "despues": "I am worried about his health."
+    },
+    {
+      "id": "E150",
+      "zh": "回家的路上，我经过一家书店。",
+      "antes": "On my way home, I pass by a bookstore.",
+      "despues": "On my way home, I passed by a bookstore."
+    },
+    {
+      "id": "E151",
+      "zh": "我有酒。",
+      "antes": "I have wine.",
+      "despues": "I have some alcohol."
+    },
+    {
+      "id": "E152",
+      "zh": "您有会员卡吗？",
+      "antes": "Do you have a points card?",
+      "despues": "Do you have a membership card?"
+    },
+    {
+      "id": "E153",
+      "zh": "他正在开会。",
+      "antes": "He is in conference.",
+      "despues": "He is in a meeting."
+    },
+    {
+      "id": "E154",
+      "zh": "我真的非常开心。",
+      "antes": "I was really very happy.",
+      "despues": "I'm really very happy."
+    },
+    {
+      "id": "E155",
+      "zh": "你在哭吗？",
+      "antes": "Were you crying?",
+      "despues": "Are you crying?"
+    },
+    {
+      "id": "E156",
+      "zh": "她是最后一个客人。",
+      "antes": "She was the last guest.",
+      "despues": "She is the last guest."
+    },
+    {
+      "id": "E157",
+      "zh": "我们是老朋友。",
+      "antes": "We're friends from way back.",
+      "despues": "We're old friends."
+    },
+    {
+      "id": "E158",
+      "zh": "我了解你。",
+      "antes": "I get you.",
+      "despues": "I know you well."
+    },
+    {
+      "id": "E159",
+      "zh": "他出国留学了。",
+      "antes": "He studied abroad.",
+      "despues": "He went abroad to study."
+    },
+    {
+      "id": "E160",
+      "zh": "我真是满意。",
+      "antes": "I was quite satisfied.",
+      "despues": "I'm really satisfied."
+    },
+    {
+      "id": "E161",
+      "zh": "我明白。",
+      "antes": "I'm catching on.",
+      "despues": "I understand."
+    },
+    {
+      "id": "E162",
+      "zh": "你明白了吗？",
+      "antes": "Are you getting this?",
+      "despues": "Do you understand?"
+    },
+    {
+      "id": "E163",
+      "zh": "我们的饭店在汽车南站附近。",
+      "antes": "Our hotel is close to the South Bus Station.",
+      "despues": "Our restaurant is close to the South Bus Station."
+    },
+    {
+      "id": "E164",
+      "zh": "她穿着一条很难看的裙子。",
+      "antes": "She was wearing an ugly dress.",
+      "despues": "She is wearing an ugly skirt."
+    },
+    {
+      "id": "E165",
+      "zh": "他现在四年级。",
+      "antes": "He's in the fourth year.",
+      "despues": "He's in fourth grade now."
+    },
+    {
+      "id": "E166",
+      "zh": "你还年轻。",
+      "antes": "You're still green.",
+      "despues": "You're still young."
+    },
+    {
+      "id": "E167",
+      "zh": "我在努力。",
+      "antes": "I'm working on doing that.",
+      "despues": "I'm working hard at it."
+    },
+    {
+      "id": "E168",
+      "zh": "我是个女人。",
+      "antes": "I'm a lady.",
+      "despues": "I'm a woman."
+    },
+    {
+      "id": "E169",
+      "zh": "这女生不喜欢洗碗。",
+      "antes": "The girl didn't like to wash dishes.",
+      "despues": "This girl doesn't like to wash dishes."
+    },
+    {
+      "id": "E170",
+      "zh": "那个啤酒多少钱？",
+      "antes": "How much did that beer cost?",
+      "despues": "How much is that beer?"
+    },
+    {
+      "id": "E171",
+      "zh": "我还有其他选择吗？",
+      "antes": "What other options do I have?",
+      "despues": "Do I have any other options?"
+    },
+    {
+      "id": "E172",
+      "zh": "她不喜欢这条裙子的颜色。",
+      "antes": "She doesn't like the colour of this dress.",
+      "despues": "She doesn't like the color of this skirt."
+    },
+    {
+      "id": "E173",
+      "zh": "请你给我看一下这条裙子好吗？",
+      "antes": "Would you please show me that skirt?",
+      "despues": "Would you please show me this skirt?"
+    },
+    {
+      "id": "E174",
+      "zh": "房子里面的人我一个也不认得。",
+      "antes": "I didn't recognize anyone in the room.",
+      "despues": "I don't recognize any of the people in the house."
+    },
+    {
+      "id": "E175",
+      "zh": "可不容易。",
+      "antes": "It hasn't been easy.",
+      "despues": "It's really not easy."
+    },
+    {
+      "id": "E176",
+      "zh": "我以前在山里。",
+      "antes": "I was in the mountains.",
+      "despues": "I used to be in the mountains."
+    },
+    {
+      "id": "E177",
+      "zh": "我希望你在我身边。",
+      "antes": "I wish you were close to me.",
+      "despues": "I wish you were by my side."
+    },
+    {
+      "id": "E178",
+      "zh": "她让我坐在她的身边。",
+      "antes": "She let me sit by her.",
+      "despues": "She asked me to sit beside her."
+    },
+    {
+      "id": "E179",
+      "zh": "说大声点。",
+      "antes": "Raise your voice.",
+      "despues": "Speak a little louder."
+    },
+    {
+      "id": "E180",
+      "zh": "在这间教室里有二十四张椅子。",
+      "antes": "We have twenty-four chairs in this class-room.",
+      "despues": "There are twenty-four chairs in this classroom."
+    },
+    {
+      "id": "E181",
+      "zh": "世界很小。",
+      "antes": "What a small world!",
+      "despues": "The world is small."
+    },
+    {
+      "id": "E182",
+      "zh": "把这个收起来。",
+      "antes": "Keep this.",
+      "despues": "Put this away."
+    },
+    {
+      "id": "E183",
+      "zh": "她是个数学天才。",
+      "antes": "She was a genius in mathematics.",
+      "despues": "She is a math genius."
+    },
+    {
+      "id": "E184",
+      "zh": "别忘了刷牙。",
+      "antes": "Remember to brush your teeth.",
+      "despues": "Don't forget to brush your teeth."
+    },
+    {
+      "id": "E185",
+      "zh": "快去刷牙。",
+      "antes": "Brush your teeth.",
+      "despues": "Go brush your teeth, quickly!"
+    },
+    {
+      "id": "E186",
+      "zh": "我昨天放学回家的时候突然下起了大雨。",
+      "antes": "Yesterday I was caught in a shower on my way home from school.",
+      "despues": "Yesterday, on my way home from school, it suddenly started raining hard."
+    },
+    {
+      "id": "E187",
+      "zh": "去帮我洗碗。",
+      "antes": "Go and help wash the dishes.",
+      "despues": "Go wash the dishes for me."
+    },
+    {
+      "id": "E188",
+      "zh": "我只想忘记。",
+      "antes": "I only wanted to forget.",
+      "despues": "I just want to forget."
+    },
+    {
+      "id": "E189",
+      "zh": "马上做，不要忘记。",
+      "antes": "Do it right now, before you forget.",
+      "despues": "Do it right away, don't forget."
+    },
+    {
+      "id": "E190",
+      "zh": "别忘记给我回电话。",
+      "antes": "Don't fail to call me back.",
+      "despues": "Don't forget to call me back."
+    },
+    {
+      "id": "E191",
+      "zh": "那是为了什么？",
+      "antes": "What was it for?",
+      "despues": "What is that for?"
+    },
+    {
+      "id": "E192",
+      "zh": "他们有他们自己的文化。",
+      "antes": "They had a culture of their own.",
+      "despues": "They have their own culture."
+    },
+    {
+      "id": "E193",
+      "zh": "我们在找一个漂亮的屋子住。",
+      "antes": "We're looking for a nice house to live in.",
+      "despues": "We're looking for a nice room to live in."
+    },
+    {
+      "id": "E194",
+      "zh": "夏天来了。",
+      "antes": "Summer is coming.",
+      "despues": "Summer is here."
+    },
+    {
+      "id": "E195",
+      "zh": "他们不相信！",
+      "antes": "You guys are not going to believe this!",
+      "despues": "They don't believe it!"
+    },
+    {
+      "id": "E196",
+      "zh": "面包车里放得下这个箱子吗？",
+      "antes": "Will the box fit in the van?",
+      "despues": "Will this box fit in the van?"
+    },
+    {
+      "id": "E197",
+      "zh": "他跟我不住在一个小区。",
+      "antes": "He doesn't live in my neighborhood.",
+      "despues": "He and I don't live in the same residential complex."
+    },
+    {
+      "id": "E198",
+      "zh": "这是一个很重要的新闻。",
+      "antes": "The news is of great importance.",
+      "despues": "This is a very important piece of news."
+    },
+    {
+      "id": "E199",
+      "zh": "我应该写信吗？",
+      "antes": "Do I have to write a letter?",
+      "despues": "Should I write a letter?"
+    },
+    {
+      "id": "E200",
+      "zh": "我在休假。",
+      "antes": "I've been on vacation.",
+      "despues": "I'm on vacation."
+    },
+    {
+      "id": "E201",
+      "zh": "这把是我的牙刷。",
+      "antes": "That's my toothbrush.",
+      "despues": "This one is my toothbrush."
+    },
+    {
+      "id": "E202",
+      "zh": "我们有两只羊。",
+      "antes": "We keep two goats.",
+      "despues": "We have two sheep."
+    },
+    {
+      "id": "E203",
+      "zh": "真的有用。",
+      "antes": "It really works.",
+      "despues": "It's really useful."
+    },
+    {
+      "id": "E204",
+      "zh": "他的房子又小又旧。",
+      "antes": "His house was small and old.",
+      "despues": "His house is small and old."
+    },
+    {
+      "id": "E205",
+      "zh": "我读语言学。",
+      "antes": "My major is linguistics.",
+      "despues": "I study linguistics."
+    },
+    {
+      "id": "E206",
+      "zh": "我没有遇见她。",
+      "antes": "I haven't met her.",
+      "despues": "I didn't run into her."
+    },
+    {
+      "id": "E207",
+      "zh": "他愿意帮助别人。",
+      "antes": "He was willing to help others.",
+      "despues": "He is willing to help others."
+    },
+    {
+      "id": "E208",
+      "zh": "坚持下去直到我找到你。",
+      "antes": "Hang on till I get to you.",
+      "despues": "Hang on until I find you."
+    },
+    {
+      "id": "E209",
+      "zh": "直到现在我还不知道。",
+      "antes": "I still don't know until now.",
+      "despues": "Even now, I still don't know."
+    },
+    {
+      "id": "E210",
+      "zh": "我只能走路，因为打不到出租车。",
+      "antes": "There being no taxis, I had to walk.",
+      "despues": "I can only walk, because I can't get a taxi."
+    },
+    {
+      "id": "E211",
+      "zh": "路中间有一辆卡车。",
+      "antes": "A truck was standing in the middle of the road.",
+      "despues": "There is a truck in the middle of the road."
+    },
+    {
+      "id": "E212",
+      "zh": "他等的那封信终于到了。",
+      "antes": "The letter I've been waiting for has arrived at last.",
+      "despues": "The letter he was waiting for has finally arrived."
+    },
+    {
+      "id": "E213",
+      "zh": "你周末过得怎么样？",
+      "antes": "Did you have a good weekend?",
+      "despues": "How was your weekend?"
+    },
+    {
+      "id": "E214",
+      "zh": "注意！",
+      "antes": "Look out!",
+      "despues": "Pay attention!"
+    },
+    {
+      "id": "E215",
+      "zh": "她也买了字典。",
+      "antes": "She bought the dictionary, too.",
+      "despues": "She also bought a dictionary."
+    },
+    {
+      "id": "E216",
+      "zh": "你有自行车吗？",
+      "antes": "Don't you have a bicycle?",
+      "despues": "Do you have a bicycle?"
+    },
+    {
+      "id": "E217",
+      "zh": "你最好去。",
+      "antes": "You should go.",
+      "despues": "You'd better go."
+    },
+    {
+      "id": "E218",
+      "zh": "最后她没有来。",
+      "antes": "After all she did not come.",
+      "despues": "In the end, she didn't come."
+    },
+    {
+      "id": "E219",
+      "zh": "你身边有很多关心你的朋友。",
+      "antes": "You have many caring friends.",
+      "despues": "You have many friends around you who care about you."
+    }
+  ]
+}
