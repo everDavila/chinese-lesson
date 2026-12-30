@@ -5568,3 +5568,9 @@ con el texto invisible; en tu renglón van las tres respuestas superpuestas, par
 unitarias, `tsc`, `eslint`, `next build` y Xiaomo. **Sin probar:** celular real.
 A 360×640, el segundo turno queda hasta 11 px más alto que la pantalla; con pinyin, hasta 131 px.
 Capturas: `bitacora-capturas/2026-12-29/32-responde-*.png`.
+
+## 2026-12-29 — Integración de responde-cuaderno
+
+- Subida con GO de Ever, tras ver las capturas: `responde-cuaderno` (eeac0854), sin migración. «Responde» pasa de burbujas a diálogo escrito (D50). Se ve en `/lab/responde`; en Practicar sigue oculto hasta que haya conversaciones revisadas.
+- Pruebas sobre la unión: tsc, eslint, 640 unitarias, next build, validadores de contenido y español, visuales, Xiaomo (los 2 fallos conocidos), responde-cuaderno (360 y 390, y WebKit a 390), capturas-responde y, contra `hanzi-dev`, responde-con-sesion.
+- Sin probar: celular real y producción con sesión.
