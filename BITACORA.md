@@ -5605,3 +5605,10 @@ to find Server Action»), tres minutos después de crearse otro despliegue. Esa 
 **Probado:** `tsc`, `eslint`, 640 unitarias, `next build` y, contra `hanzi-dev`: `retomar-version-vieja.mjs` (nuevo, cuatro casos), `version-nueva`,
 `tope-repasar`, `clase-de-hoy`, `clase-sin-senal`, `ensayo-clase` (Chromium y WebKit), `ya-las-sabes`, `clase-en-inicio`, `dos-cuentas` y
 `repasar-frente`. **Sin probar:** celular real y producción con sesión. Sin capturas: no cambia nada a la vista.
+
+## 2026-12-29 — Integración de clase-no-guarda y traducciones-ejemplos
+
+- Subidas con GO de Ever, con Renshi cerrado en sus dispositivos y sin migración: `clase-no-guarda` (29d3e035), la clase se pone al día al volver a la ventana y no pierde el tiempo estudiado con una página vieja, y `traducciones-ejemplos` (0b94f064), 237 traducciones de ejemplos y sus marcas de color.
+- Origen: a las 22:22, tras publicar `ceaafc54`, producción rechazó una petición de la clase. La integradora solo miraba la última respuesta guardada antes de publicar. Desde ahora mira también `student_classes` de hoy sin `finished_at` y, si hay una abierta, pregunta a Ever.
+- Pruebas sobre la unión: tsc, eslint, 640 unitarias, next build, validadores, visuales, Xiaomo (los 2 fallos conocidos), retomar-version-vieja y version-nueva con dos compilaciones, siete recorridos de la clase y traduccion-pintada.
+- Sin probar: celular real y producción con sesión.
