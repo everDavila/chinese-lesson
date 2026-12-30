@@ -5692,3 +5692,26 @@ Lo pidió Ever, con una captura que señalaba el sitio: debajo de «Perfil». Ha
 **Probado:** `tsc`, `eslint`, 646 unitarias, `next build` y, contra `hanzi-dev`, `enlace-lab.mjs` (nuevo): 360, 390, 1024 y 1280, claro y oscuro.
 **Sin probar:** celular real. Al abrir el Laboratorio se deja de ver el menú del alumno; se vuelve con el logo 认识, como antes.
 Capturas: `bitacora-capturas/2026-12-30/enlace-lab-{antes,despues}-{360,390,1024,1280}{,-oscuro}.png`.
+
+## 2026-12-30 — Lo último que quedaba en español de España (rama `espanol-neutro-resto`)
+
+**Etiqueta «cantidad».** Las cinco filas se cargaron en producción con GO de Ever, después de comprobar que
+`renshi.davila.uno` servía el commit 59307764 (respaldo `supabase-2026-12-30T0528.json`).
+
+**Notas culturales.** Leídas las 45: ningún dato falso a la vista. Cinco decían «billetes», «aseo», «festivos largos» o
+«plataformas móviles». No las ha revisado nadie que sepa bien chino.
+
+**Barrido.** `validate:spanish` solo miraba los seis lotes de ejemplos. Buscando en todo lo que ve el alumno salieron 19 textos:
+5 notas, 9 frases («¿Has estado en Perú?», «Su coche es plateado») y 5 significados (deberes, aseo, bocadillo, cerilla y
+皆大欢喜, que decía «Como gustéis, comedia de Shakespeare»). No cambia el chino. Lote `correcciones-espanol-resto.json`, que
+aplica `scripts/corregir-textos-es.mjs`. También dos avisos del alumno: «Todavía no empiezas ningún nivel» y «Alcanzaste un
+nuevo logro».
+
+**Para que no vuelva.** `validate:spanish` revisa ahora también las notas culturales, las palabras y frases añadidas y la lección
+de demo. No mira los significados de HSK 4-9, la gramática ni las lecturas.
+
+**Probado.** `hanzi-dev`: respaldo, lote aplicado y repetido sin cambios. En producción, igual: aplicado y repetido sin cambios.
+tsc, eslint, 646 unitarias, validate:content, validate:spanish y build bien. **Sin probar:** en pantalla.
+
+**LISTA PARA INTEGRAR** (2026-12-30). Sin migración, variables ni dependencias. Con GO de Ever, los 19 textos ya están en
+producción (respaldo `supabase-2026-12-30T0542.json`); no hay que cargar nada.
