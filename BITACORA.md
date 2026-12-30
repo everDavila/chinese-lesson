@@ -5383,3 +5383,16 @@ un cambio de texto y la frase anterior queda citada arriba.
 - En «Repasar», escribir un número en el comentario de «Reportar» valoraba la palabra por detrás (teclas 1 a 4). Corregido y con su comprobación.
 - En producción «Preguntar» y la IA de Gramática no tienen ni una llamada registrada. Las claves están puestas; falta verlas responder allí.
 - Capturas: `bitacora-capturas/2026-12-29/explicar-{1-boton,2-respuesta,3-matiz,4-repasar}-{390,1280}{,-oscuro}.png` (16). El antes es `pintada-wei-*-despues.png`.
+
+## 2026-12-29 — «Repasar»: decidir en el frente y comprobar (D49)
+
+- **Idea de Ever,** con su propia maqueta: las cuatro valoraciones a la vista desde el frente. Antes había cuatro botones casi iguales y no se podía valorar sin girar.
+- **Ahora:** tocar una valoración enseña la respuesta corta con lo elegido marcado; se cambia si no era eso y se guarda con «Siguiente». «Mostrar respuesta» sigue, y ahí valorar pasa sola.
+  Son dos toques, como antes. Nivel Concentración. Ever eligió esta variante; la otra pasaba sin enseñar la respuesta.
+- «Ya la sé» pasa junto a la respuesta. La ficha entera, con «Explicar», queda en «Ver la ficha completa». Teclado: 1 a 4 decide; Espacio muestra o pasa.
+- **Vale también** para el bloque «Repasar» de Clase de hoy: es el mismo componente (`study-card.tsx`). Pieza nueva: `study-answer.tsx`. Sin migración: se guarda lo mismo que antes.
+- **Un matiz:** si el alumno decide y cierra sin tocar «Siguiente», esa palabra no se guarda.
+- **Probado:** `tsc`, `eslint`, 635 unitarias, `next build`, Xiaomo (81 y los dos fallos conocidos) y, contra `hanzi-dev`, `repasar-frente.mjs` (nuevo: lo que se guarda, teclado, que nada se mueva),
+  `explicar-ficha`, `lo-de-ayer`, `clase-de-hoy` de 15 min y `clase-sin-senal`. A 360, 390 y 1280 px, claro y oscuro. **Sin probar:** celular real, lector de pantalla y visuales de Playwright.
+- `clase-sin-senal` falla en modo desarrollo por el peso de la página con señal lenta; con la compilación real pasa (711 ms).
+- Capturas: `bitacora-capturas/2026-12-29/repasar-{1-frente,2-respuesta}-{360,390,1280}{,-oscuro}-{antes,despues}.png`, y `repasar-{3-ficha,4-sin-decidir,5-dos-caracteres}-*-despues.png`.
