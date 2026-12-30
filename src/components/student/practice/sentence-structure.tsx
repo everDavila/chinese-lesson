@@ -47,7 +47,7 @@ export function AnswerRow({ result, title, pieces, onPick }: { result: "right" |
             disabled={!onPick || index === null}
             aria-label={`${zh}${fits ? "" : index === null ? ": sobra" : ": fuera de su sitio"}${onPick && index !== null ? ". Ver qué hace" : ""}`}
             onClick={() => index !== null && onPick?.(index)}
-            className={cn("min-h-11 rounded-lg border-2 bg-card px-2 font-hanzi text-xl transition-colors enabled:hover:bg-muted focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none", fits ? "border-border" : ANSWER_TONE.wrong.border)}
+            className={cn("min-h-11 rounded-lg border-2 bg-card px-2 font-hanzi text-xl transition-colors enabled:hover:bg-muted focus-visible:ring-3 focus-visible:ring-ring focus-visible:outline-none", fits ? "border-border" : ANSWER_TONE.wrong.border)}
           >
             <span lang="zh-Hans">{zh}</span>
           </button>

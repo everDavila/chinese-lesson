@@ -13,7 +13,7 @@ import { cn } from "@/lib/utils";
 //   2. un tema abstracto (gramática, funciones): su propio hanzi;
 //   3. un tema con motivo: su icono de trazo fino (provisional hasta que llegue el arte).
 
-const focusRing = "focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-ring/50";
+const focusRing = "focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-ring";
 
 // El arte se ancla a la derecha y se desvanece hacia el texto: la zona del texto queda limpia
 // pinte lo que pinte el dibujante. Lo garantizado es el 70 % derecho del lienzo.

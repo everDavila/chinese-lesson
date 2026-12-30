@@ -27,7 +27,7 @@ type Said = { es: string; pinyin: string; audio: string | null; understood: bool
 type Phase = "intro" | "chat" | "reviewing" | "summary";
 
 const LABEL = "text-xs font-semibold tracking-[0.14em] text-gold";
-const FIELD = "min-h-12 w-full min-w-0 rounded-xl border-2 border-input bg-card px-4 focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-ring/50";
+const FIELD = "min-h-12 w-full min-w-0 rounded-xl border-2 border-input bg-card px-4 focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-ring";
 
 let playing: HTMLAudioElement | null = null;
 function play(zh: string, audio: string | null) {

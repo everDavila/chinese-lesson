@@ -13,7 +13,7 @@ import { cn } from "@/lib/utils";
 
 type Item = { chapter: Chapter; title: string };
 
-const focusRing = "focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-ring/50";
+const focusRing = "focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-ring";
 const eyebrow = "text-xs font-semibold tracking-[0.12em] uppercase";
 const strip = (title: string) => title.replace(/^(?:Cap\.|Paso) \d+ · /, "");
 

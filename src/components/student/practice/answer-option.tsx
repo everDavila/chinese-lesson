@@ -55,7 +55,7 @@ export function AnswerOption({
       aria-label={label}
       lang={lang}
       className={cn(
-        "relative flex h-full min-h-16 w-full flex-col items-center justify-center rounded-xl border-2 px-3 py-3 transition-colors focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-ring/50",
+        "relative flex h-full min-h-16 w-full flex-col items-center justify-center rounded-xl border-2 px-3 py-3 transition-colors focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-ring",
         STATE[state],
         className,
       )}

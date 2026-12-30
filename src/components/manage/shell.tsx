@@ -113,10 +113,10 @@ export function ManageShell({
                 }}
               >
                 <Search className="pointer-events-none absolute top-1/2 left-4 size-5 -translate-y-1/2 text-muted-foreground" aria-hidden />
-                <input value={search} onChange={(event) => setSearch(event.target.value)} type="search" placeholder={tw("search")} aria-label={tw("search")} className="h-12 w-full rounded-2xl border border-input bg-card pl-12 pr-4 text-base outline-none transition-colors focus-visible:border-primary/60 focus-visible:ring-3 focus-visible:ring-ring/30" />
+                <input value={search} onChange={(event) => setSearch(event.target.value)} type="search" placeholder={tw("search")} aria-label={tw("search")} className="h-12 w-full rounded-2xl border border-input bg-card pl-12 pr-4 text-base outline-none transition-colors focus-visible:border-primary/60 focus-visible:ring-3 focus-visible:ring-ring" />
               </form>
               <details className="group relative hidden md:block">
-                <summary className="flex h-12 cursor-pointer list-none items-center gap-2 rounded-xl bg-primary px-5 text-sm font-semibold text-primary-foreground shadow-sm transition-colors hover:bg-primary/80 focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-ring/50 [&::-webkit-details-marker]:hidden">
+                <summary className="flex h-12 cursor-pointer list-none items-center gap-2 rounded-xl bg-primary px-5 text-sm font-semibold text-primary-foreground shadow-sm transition-colors hover:bg-primary/80 focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-ring [&::-webkit-details-marker]:hidden">
                   <Plus className="size-5" aria-hidden /> {t("create")}
                   <ChevronDown className="size-4 transition-transform group-open:rotate-180" aria-hidden />
                 </summary>
@@ -133,7 +133,7 @@ export function ManageShell({
                 <ThemeToggle />
                 <LanguageSwitcher />
                 <details className="group relative">
-                  <summary className="flex h-12 cursor-pointer list-none items-center gap-2 rounded-xl px-2 text-sm font-medium transition-colors hover:bg-muted focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-ring/50 [&::-webkit-details-marker]:hidden">
+                  <summary className="flex h-12 cursor-pointer list-none items-center gap-2 rounded-xl px-2 text-sm font-medium transition-colors hover:bg-muted focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-ring [&::-webkit-details-marker]:hidden">
                     <CircleUserRound className="size-8 text-muted-foreground" aria-hidden />
                     <span className="hidden sm:inline">{th("teacher")}</span>
                     <ChevronDown className="size-4 text-muted-foreground transition-transform group-open:rotate-180" aria-hidden />

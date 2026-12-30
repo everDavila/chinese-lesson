@@ -59,6 +59,14 @@ export const sizeOf = (minutes: ClassMinutes, kind: BlockKind) => SHAPE[minutes]
 /** Segundos por palabra o ejercicio: una estimación. Los que existen en el selector, con su mismo número. */
 const SECONDS: Record<BlockKind, number> = { repaso: 20, comprobar: 8, nuevas: 40, escuchar: 15, frases: 20, completar: 20, ordenar: 25, teclear: 25, gramatica: 45, escribir: 45, frase: 90, fallos: 15 };
 const secondsOf = (b: Pick<ClassBlock, "kind" | "size">) => SECONDS[b.kind] * b.size;
+/**
+ * Cuánto dura «Repasar» como mucho: un tercio de la clase, y nunca menos de lo que la portada anuncia. Quien estudia la
+ * ficha entera tarda minutos por palabra, y sin tope el repaso se come la clase (Ever, 2026-12-29). 0 si no hay repaso.
+ */
+export function reviewLimitMs(plan: Pick<ClassPlan, "minutes" | "blocks">): number {
+  const review = plan.blocks.find((b) => b.kind === "repaso");
+  return review ? Math.max((plan.minutes / 3) * 60, secondsOf(review)) * 1000 : 0;
+}
 export const blockMinutes = (b: Pick<ClassBlock, "kind" | "size">) => Math.max(1, Math.round(secondsOf(b) / 60));
 export const planMinutes = (plan: Pick<ClassPlan, "blocks">, from = 0) => Math.max(1, Math.round(plan.blocks.slice(from).reduce((n, b) => n + secondsOf(b), 0) / 60));
 

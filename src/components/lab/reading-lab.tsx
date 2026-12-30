@@ -13,7 +13,7 @@ import { readingProgressStore } from "./reading-progress-store";
 // Entrada del piloto de lecturas: nivel → lista → texto. Prototipo aprobado por Ever el 2026-12-27
 // (BRIEF-LEE-TEXTOS.md, «Entrada por niveles»). Cada texto tiene su dirección (?texto=…): Atrás vuelve a la lista solo.
 
-const FOCUS = "focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-ring/50";
+const FOCUS = "focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-ring";
 const useReadings = () => useSyncExternalStore(readingProgressStore.subscribe, readingProgressStore.getSnapshot, readingProgressStore.getServerSnapshot);
 
 /** La lista ya se abrió en esta visita: salir de un texto es volver atrás, a la altura donde estaba. Muere al recargar. */

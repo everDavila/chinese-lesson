@@ -71,7 +71,7 @@ async function Diagnostic({ params }: { params: PageProps<"/[locale]/estudiante/
                 <ul className="overflow-hidden rounded-2xl border border-border bg-card">
                   {stats.hard.map((w) => (
                     <li key={w.senseId} className="border-b border-border last:border-b-0">
-                      <Link href={`/estudiante/palabra/${w.senseId}?volver=${encodeURIComponent("/estudiante/perfil/diagnostico")}`} className="flex flex-wrap items-center gap-3 p-3 transition-colors hover:bg-muted focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-ring/50">
+                      <Link href={`/estudiante/palabra/${w.senseId}?volver=${encodeURIComponent("/estudiante/perfil/diagnostico")}`} className="flex flex-wrap items-center gap-3 p-3 transition-colors hover:bg-muted focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-ring">
                         <span lang="zh-Hans" className="font-hanzi text-3xl">{w.hanzi}</span>
                         <span className="min-w-40 flex-1">
                           <span lang="zh-Latn" className="block text-sm text-muted-foreground">{w.pinyin}</span>

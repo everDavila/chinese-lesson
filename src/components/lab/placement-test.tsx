@@ -104,7 +104,7 @@ export function PlacementTest({ lab = false, bank, signedIn, currentLevel }: { l
               type="button"
               onClick={() => speakChinese(question.word.hanzi)}
               aria-label="Escuchar otra vez"
-              className="flex size-24 items-center justify-center rounded-full bg-primary text-primary-foreground shadow-lg focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-ring/50"
+              className="flex size-24 items-center justify-center rounded-full bg-primary text-primary-foreground shadow-lg focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-ring"
             >
               <Volume2 className="size-10" aria-hidden />
             </button>
