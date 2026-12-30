@@ -20,9 +20,9 @@
       "es": "no (en pasado); no haber; no tener",
       "en": "not (past); have not; there is not",
       "sentences": [
-        { "zh": "我没吃饭。", "pinyin": "Wǒ méi chī fàn.", "es": "No he comido.", "en": "I haven't eaten." },
+        { "zh": "我没吃饭。", "pinyin": "Wǒ méi chī fàn.", "es": "No comí.", "en": "I haven't eaten." },
         { "zh": "他昨天没来。", "pinyin": "Tā zuótiān méi lái.", "es": "Ayer él no vino.", "en": "He didn't come yesterday." },
-        { "zh": "我没去过北京。", "pinyin": "Wǒ méi qù guo Běijīng.", "es": "Nunca he ido a Beijing.", "en": "I have never been to Beijing." }
+        { "zh": "我没去过北京。", "pinyin": "Wǒ méi qù guo Běijīng.", "es": "Nunca fui a Beijing.", "en": "I have never been to Beijing." }
       ]
     },
     {

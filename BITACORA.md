@@ -5680,3 +5680,25 @@ Capturas: `2026-12-29/ficha-cantidad-antes-390-{claro,oscuro}.png`, `2026-12-29/
 - Subida por la orden de Ever de integrar lo marcado: `etiqueta-cantidad` (974cf0cd), sin migración. Las cinco filas de la base las carga su sesión después, con el código ya en producción.
 - Pruebas sobre la unión: tsc, eslint, 646 unitarias, next build, validadores, visuales, Xiaomo (los 2 fallos conocidos) y ficha-con-sesion contra `hanzi-dev`.
 - Sin probar: celular real, producción con sesión, inglés y Gestionar en pantalla.
+
+## 2026-12-30 — Lo último que quedaba en español de España (rama `espanol-neutro-resto`)
+
+**Etiqueta «cantidad».** Las cinco filas se cargaron en producción con GO de Ever, después de comprobar que
+`renshi.davila.uno` servía el commit 59307764 (respaldo `supabase-2026-12-30T0528.json`).
+
+**Notas culturales.** Leídas las 45: ningún dato falso a la vista. Cinco decían «billetes», «aseo», «festivos largos» o
+«plataformas móviles». No las ha revisado nadie que sepa bien chino.
+
+**Barrido.** `validate:spanish` solo miraba los seis lotes de ejemplos. Buscando en todo lo que ve el alumno salieron 19 textos:
+5 notas, 9 frases («¿Has estado en Perú?», «Su coche es plateado») y 5 significados (deberes, aseo, bocadillo, cerilla y
+皆大欢喜, que decía «Como gustéis, comedia de Shakespeare»). No cambia el chino. Lote `correcciones-espanol-resto.json`, que
+aplica `scripts/corregir-textos-es.mjs`. También dos avisos del alumno: «Todavía no empiezas ningún nivel» y «Alcanzaste un
+nuevo logro».
+
+**Para que no vuelva.** `validate:spanish` revisa ahora también las notas culturales, las palabras y frases añadidas y la lección
+de demo. No mira los significados de HSK 4-9, la gramática ni las lecturas.
+
+**Probado.** `hanzi-dev`: respaldo, lote aplicado y repetido sin cambios. En producción solo se simuló: encajan las 19.
+tsc, eslint, 646 unitarias, validate:content, validate:spanish y build bien. **Sin probar:** en pantalla.
+
+**Estado.** NO está lista para integrar: falta el GO de Ever para los textos y la carga en producción.

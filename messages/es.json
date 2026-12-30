@@ -1110,7 +1110,7 @@
     "pfHskHint": "Tu progreso por nivel de vocabulario.",
     "pfHskCta": "Ver progreso por niveles",
     "pfHskEmpty": "Aún no hay niveles disponibles.",
-    "pfHskStart": "Aún no has empezado ningún nivel. Estudia una palabra y verás aquí tu avance.",
+    "pfHskStart": "Todavía no empiezas ningún nivel. Estudia una palabra y verás aquí tu avance.",
     "pfImproveTitle": "Sigue mejorando",
     "pfImproveHint": "Descubre qué necesita más práctica.",
     "pfImproveEmpty": "Cuando practiques, aquí verás qué conviene reforzar.",
@@ -1785,7 +1785,7 @@
       "culture": "Descubre algo más sobre esta palabra."
     },
     "achievement": {
-      "milestone": "Has alcanzado un nuevo logro."
+      "milestone": "Alcanzaste un nuevo logro."
     },
     "empty": {
       "student": "Todavía no hay contenido para practicar.",
