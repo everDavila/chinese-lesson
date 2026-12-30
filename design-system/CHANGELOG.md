@@ -2,6 +2,9 @@
 
 Una entrada por cada cambio aprobado por Ever: qué cambió, su ID en decisions.md y qué catálogos se tocaron.
 
+## 2026-12-30 · La ficha y las tarjetas, sin IA
+- Pedido de Ever: la IA queda para lo de gramática. Salen «Explicar» y «¿Tienes una duda…?»; el matiz vuelve a su apartado, «Matiz». learning-patterns al día. Catálogos: sin cambios (no los mostraban). Se retira `ExplainWord`.
+
 ## 2026-12-29 · Un mismo cierre para todos los ejercicios
 - Aprobadas D25 (el cierre común) y D51 (ocho reacciones de Xiaomo). Catálogos: sin cambios (no muestran el resumen).
 - Pieza nueva: `ResultsSheet` (`practice/results-sheet.tsx`), la hoja con sus grupos y renglones, que comparten todos los cierres. Se retira `PracticeFinished`.
