@@ -43,6 +43,8 @@ try {
       await page.getByRole("button", { name: "Volver al frente" }).waitFor();
       await page.waitForTimeout(300);
       if (!hidden || before !== await spot()) { bad++; console.log(`✗ ${hanzi} ${width}: el frente enseña la ficha, se corta o la tarjeta se mueve al girar`, hidden, before, await spot()); }
+      const ai = (await page.locator(".tar-back").innerText()).match(/Explicar|Tienes una duda/);
+      if (ai) { bad++; console.log(`✗ ${hanzi} ${width}: vuelve la IA`, ai[0]); }
       const wide = await page.evaluate(() => [document.documentElement, ...document.querySelectorAll("main *")].filter((e) => e.scrollWidth > e.clientWidth + 1 && (e === document.documentElement || /auto|scroll/.test(getComputedStyle(e).overflowX))).map((e) => {
         const right = e.getBoundingClientRect().right;
         return `${e.tagName} ${e.scrollWidth}>${e.clientWidth}: ${[...e.querySelectorAll("*")].filter((c) => c.getBoundingClientRect().right > right).slice(0, 3).map((c) => `${c.tagName}.${c.getAttribute("class")?.slice(0, 90)}`).join(" | ")}`;

@@ -5754,6 +5754,7 @@ Capturas: `bitacora-capturas/2026-12-30/entrada-practicar-*.png`.
 - **Por qué:** Ever no reconoció las tarjetas en el «Repasar» de D49. Pide que la tarjeta siga siendo tarjeta y que el revés solo salga con «Ver ficha completa».
 - **Propuesta:** dos caras del mismo tamaño; el revés lleva la ficha en papel (D48). Valorar, desde cualquier cara, guarda y pasa a la siguiente. Reemplazaría la respuesta corta de D49.
 - **Fallo encontrado:** «Todo el pinyin» se pasaba 4 px y sacaba una barra a lo ancho en la ficha vieja. Arreglado en esta rama; la ficha vieja sigue en el rastreador.
+- Unida con master `acedcd51`: el revés queda sin IA y conserva «Matiz». tsc, eslint, 645 unitarias y `repasar-ficha.mjs` bien. Sin correr: build, Xiaomo y celular real.
 - No integrar hasta que Ever lo acepte. Faltan los documentos del Design System y poner al día las pruebas que tocan «Mostrar respuesta».
 Capturas: `bitacora-capturas/2026-12-30/repasar-*.png`.
 
