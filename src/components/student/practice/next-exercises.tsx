@@ -25,8 +25,7 @@ const NEXT: { id: ExerciseId; key: "exerciseCard" | "exerciseWrite" | "exerciseL
 /**
  * «Sigue con estas palabras»: al terminar una práctica, otro ejercicio con las mismas palabras
  * (sin repetir el que se acaba de hacer, que se lee de ?ejercicio=, ni los de `exclude`, que la
- * pantalla ya ofrece con su propio botón). «Habla» va desactivado con
- * «Muy pronto»: el ejercicio de pronunciar aún no existe. Sin palabras reales, no se muestra.
+ * pantalla ya ofrece con su propio botón). Solo lo que ya existe. Sin palabras reales, no se muestra.
  */
 export function NextExercises({ words, current, exclude = [], className }: { words: readonly string[]; current?: string; exclude?: readonly ExerciseId[]; className?: string }) {
   const t = useTranslations("StudentWorkspace");
@@ -50,12 +49,6 @@ export function NextExercises({ words, current, exclude = [], className }: { wor
             </Link>
           </li>
         ))}
-        <li>
-          <span aria-disabled className={cn(chip, "gap-2 border-dashed text-muted-foreground")}>
-            {t("nextSpeak")}
-            <span className="rounded-full bg-muted px-2 py-0.5 text-xs">{t("nextSoon")}</span>
-          </span>
-        </li>
       </ul>
     </section>
   );

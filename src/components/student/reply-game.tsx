@@ -11,6 +11,7 @@ import { enqueueAnswer } from "@/lib/outbox";
 import { noteHomeChange } from "@/lib/home-freshness";
 import { recordSessionTime } from "@/actions/student";
 import { speakChinese, whenAudioReady } from "@/lib/speech";
+import { resultMood } from "@/lib/result-mood";
 import { cn } from "@/lib/utils";
 import { FeedbackPanel } from "./feedback-panel";
 import { answerState } from "./practice/answer-option";
@@ -236,7 +237,7 @@ function ReplyResults({ dialogues, answers, helped, next, onRestart }: { dialogu
   const { playing, play, stop } = useLineAudio(turns.flatMap((t) => [t.ask, t.options[t.answer].line]));
   return (
     <ResultsLayout
-      calm={right < turns.length / 2}
+      mood={resultMood(right, turns.length)}
       summary={`${right} de ${turns.length} respuestas`}
       detail={earSummary(byEar)}
       bar={

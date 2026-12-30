@@ -2,16 +2,19 @@
 
 import { Suspense, useEffect, useRef, useState } from "react";
 import { ArrowLeft, ArrowRight, Volume2 } from "lucide-react";
-import { Button } from "@/components/ui/button";
+import { Button, buttonVariants } from "@/components/ui/button";
+import { Link } from "@/i18n/navigation";
 import type { Lesson } from "@/lib/lesson-types";
 import { drainOutbox, enqueueStudied } from "@/lib/outbox";
 import { cardsForWordsHref } from "@/lib/practice-pick";
 import { speakChinese } from "@/lib/speech";
+import { cn } from "@/lib/utils";
 import { BookmarkButton } from "./bookmark-button";
 import { FichaEstudio } from "./ficha-estudio";
 import { usePracticeClock } from "./use-practice-clock";
 import { AutoAudioToggle, useAutoMuted } from "./practice/audio-controls";
-import { PracticeFinished } from "./practice/practice-results";
+import { OTHER, ResultsLayout } from "./practice/practice-results";
+import { ResultsSheet } from "./practice/results-sheet";
 import { PracticeFrame, PracticeHeader, REVIEW_CARDS, PracticeActionBar } from "./practice/practice-shell";
 import { NextExercises } from "./practice/next-exercises";
 
@@ -61,15 +64,31 @@ export function StudySheet({ lesson, signedIn = false, bookmarked = [] }: { less
   const back = () => index > 0 && setIndex(index - 1);
 
   if (finished) {
+    const ids = lesson.items.flatMap((i) => i.senseId ?? []);
     return (
-      <PracticeFinished
-        summary={`Conociste ${count} ${count === 1 ? "palabra nueva" : "palabras nuevas"}. Ya están en tu repaso: cuanto antes las recuerdes, mejor se fijan.`}
-        primary={{ href: cardsForWordsHref(lesson.items.flatMap((i) => i.senseId ?? [])) ?? REVIEW_CARDS.href, label: "Repasarlas ahora" }}
+      <ResultsLayout
+        summary={`Conociste ${count} ${count === 1 ? "palabra" : "palabras"}`}
+        detail={signedIn ? (count === 1 ? "Ya está en tu repaso." : "Ya están en tu repaso.") : undefined}
+        mood="learned"
+        bar={
+          <>
+            <Link href={cardsForWordsHref(ids) ?? REVIEW_CARDS.href} className={cn(buttonVariants({ size: "lg" }))}>{count === 1 ? "Repasarla ahora" : "Repasarlas ahora"}</Link>
+            <Link href={OTHER.href} className={cn(buttonVariants({ size: "lg", variant: "outline" }))}>{OTHER.label}</Link>
+          </>
+        }
+        // «Repasarlas ahora» ya es Tarjetas: la fila ofrece los demás.
+        aside={<Suspense fallback={null}><NextExercises words={ids} current="estudiar" className="fin-next" exclude={["tarjeta"]} /></Suspense>}
       >
-        <p lang="zh-Hans" className="text-center font-hanzi text-3xl tracking-wider">{lesson.items.slice(0, 8).map((i) => i.word.hanzi).join(" ")}{count > 8 ? " …" : ""}</p>
-        {/* «Repasarlas ahora» ya es Tarjetas: la fila ofrece los demás. */}
-        <Suspense fallback={null}><NextExercises words={lesson.items.flatMap((i) => i.senseId ?? [])} current="estudiar" className="md:text-center" exclude={["tarjeta"]} /></Suspense>
-      </PracticeFinished>
+        <ResultsSheet
+          groups={[{
+            title: "Palabras nuevas",
+            rows: lesson.items.map((it, i) => {
+              const sense = it.word.senses[it.senseIndex];
+              return { id: `${i}`, hanzi: it.word.hanzi, pinyin: sense?.pinyin, meaning: sense?.meaning.es ?? "", item: it };
+            }),
+          }]}
+        />
+      </ResultsLayout>
     );
   }
 

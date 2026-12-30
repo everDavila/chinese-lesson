@@ -1,8 +1,14 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { explainMessages, parseAnswer, questionKey, questionMessages, questionProblem, QUESTION_MAX, splitHanzi, suggestionsFor, type AskedWord } from "../../src/lib/word-question.ts";
+import { costUsd } from "../../src/lib/grammar-ai.ts";
+import { ANSWER_CALL, explainMessages, parseAnswer, questionKey, questionMessages, questionProblem, QUESTION_MAX, splitHanzi, suggestionsFor, type AskedWord } from "../../src/lib/word-question.ts";
 
 const word: AskedWord = { order: 108, hanzi: "了", pinyin: "le", meaning: "partícula", level: 1, sentences: [{ zh: "我吃了。", pinyin: "wǒ chī le", es: "Comí." }] };
+
+test("la llamada razona y, en el peor caso, cabe en lo que reserva la migración 20261228030000", () => {
+  assert.equal(ANSWER_CALL.thinking, true);
+  assert.ok(costUsd(900, ANSWER_CALL.maxTokens) <= 0.00476);
+});
 
 test("solo salen preguntas con texto, cortas y sin datos personales", () => {
   assert.equal(questionProblem("¿Puedo decir 朋友们?"), null);

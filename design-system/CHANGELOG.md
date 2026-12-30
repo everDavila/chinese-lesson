@@ -2,6 +2,11 @@
 
 Una entrada por cada cambio aprobado por Ever: qué cambió, su ID en decisions.md y qué catálogos se tocaron.
 
+## 2026-12-29 · Un mismo cierre para todos los ejercicios
+- Aprobadas D25 (el cierre común) y D51 (ocho reacciones de Xiaomo). Catálogos: sin cambios (no muestran el resumen).
+- Pieza nueva: `ResultsSheet` (`practice/results-sheet.tsx`), la hoja con sus grupos y renglones, que comparten todos los cierres. Se retira `PracticeFinished`.
+- `result-mood.ts` decide la cara; `ResultsLayout` cambia `calm` por `mood`. Faltan dos dibujos: `design/xiaomo/EXPRESIONES-PENDIENTES.md`.
+
 ## 2026-12-29 · «Responde» como diálogo escrito
 - Aprobada D50. learning-patterns suma el caso. Catálogos: sin cambios (no muestran «Responde»).
 - Reutiliza `NotebookOption`, `VoiceDrop`, `FeedbackPanel` compacto y la hoja del resumen (`ResultsLayout` con `aside`). `Words` avisa con `data-mark` de lo marcado que no se toca. El diálogo vive en `reply-game.css`.

@@ -104,8 +104,9 @@ ni aumenta el total (en los juegos sí puede volver). El final lo muestra y el a
 una línea, pinyin, significado; al tocar se abre la ficha, una hoja de líneas rectas: D48) y, fijos abajo, «Reforzar N palabras» y
 «N palabras más». Reforzar es otra tanda aparte, con su contador; el resultado no cambia, solo
 añade «Recuperaste X de N». «¿Cómo se lee?» suma **lo que más cuesta** (el par de tonos que más
-se cruzó) y lo que elegiste en cada fallada. Gramática, Estudiar y Tarjetas usan el mismo armazón
-con sus propios datos.
+se cruzó) y lo que elegiste en cada fallada. Gramática, Repasar, Conocer, Mis errores y Clase de hoy usan
+la misma hoja (D25): Gramática con la frase y lo que escribiste; Repasar sin nota, agrupado por tu valoración.
+La cara de Xiaomo sale del resultado (D51, `src/lib/result-mood.ts`).
 
 ## Lo que no va
 
