@@ -5774,3 +5774,22 @@ Capturas: `2026-12-30/sin-ia-{antes,despues}-{ficha,tarjeta}-{con,sin}-matiz-390
 - Subidas con GO de Ever, tras enviarle las capturas, sin migración: `entrada-practicar` (03b28c82), la entrada de Practicar como hoja de caligrafía (D52), y `tarjetas-sin-ia` (80b8ca98), fuera «Explicar» y «¿Tienes una duda…?» de la ficha y las tarjetas; el matiz escrito vuelve a «Matiz».
 - Pruebas sobre la unión: tsc, eslint, 645 unitarias, next build, validadores, visuales, Xiaomo (los 2 fallos conocidos) y, contra `hanzi-dev`, entrada-practicar, ficha-sin-ia, repasar-frente, traduccion-pintada y clase-de-hoy. La entrada, también en WebKit y con mis-errores.
 - Sin probar: la ficha a 360 y 1280 px, celular real y producción con sesión.
+
+## 2026-12-30 — Fuera el piloto «Preguntar en la ficha» (rama `quitar-piloto-preguntar`)
+
+**GO de Ever:** dejar «Conversa» y borrar este piloto, que ya no tenía a dónde ir desde que las fichas van sin IA.
+
+**Qué cambia.** `/lab/preguntar-en-la-ficha` da 404 y sale de la lista del laboratorio (de 33 a 32 enlaces). Se borran la página, la
+acción, `word-question`, `word-question-data`, `ask-word`, `ai-answer`, su prueba, su recorrido y su sondeo. La prueba de `splitHanzi`
+pasa a `split-hanzi.test.ts`, porque el resumen semanal usa esa función. Privacidad: ya no se manda nada, y dice que lo preguntado
+sigue guardado sin nombre.
+
+**Qué se queda.** «Conversa», Gramática y «Corregir mi chino». En la base, las tablas y funciones `word_question_*` con sus
+respuestas, sin uso; `test:db` las sigue probando. El tipo de reporte `preguntar`, por los reportes que ya llegaron.
+
+**Pruebas.** tsc, eslint, 638 unitarias, `test:db` y build bien. Sobre el build: la ruta vieja da 404 y «Conversa» 200, en los tres idiomas;
+lista del laboratorio vista a 390 (claro y oscuro) y 1280 px. **Sin probar:** visuales, Xiaomo, conversar de verdad en «Conversa» y producción.
+
+**LISTA PARA INTEGRAR** (2026-12-30). Sin migración, variables ni dependencias. Sale de `master` `acedcd51`.
+
+Capturas: `2026-12-30/sin-piloto-preguntar-{antes,despues}-{390-claro,390-oscuro,1280-claro}.png`.

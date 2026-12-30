@@ -1,5 +1,9 @@
 # Brief — «Preguntar con IA» en la ficha de la palabra
 
+**RETIRADO del todo el 2026-12-30** (rama `quitar-piloto-preguntar`, GO de Ever): también el piloto de `/lab`. El código que se
+nombra abajo ya no existe; está en el historial de Git (`acedcd51`). Quedan en la base, sin uso, las tablas y funciones
+`word_question_*` con sus respuestas. Este documento se conserva por lo que enseñaron los sondeos.
+
 **GO de Ever (2026-12-27) para el piloto en `/lab/preguntar-en-la-ficha`**, programado ese día en la
 rama `preguntar-ficha`. Llevarlo a la ficha real pide otro GO. Lo que cambió respecto a la propuesta:
 
@@ -18,7 +22,7 @@ rama `preguntar-ficha`. Llevarlo a la ficha real pide otro GO. Lo que cambió re
   migración `20261228030000`. Sondeo: `scripts/sondeo-preguntar.mjs`.
 
 **Fuera de las fichas reales desde el 2026-12-30** (rama `tarjetas-sin-ia`), por pedido de Ever: la IA queda para lo de
-gramática. Se fueron «Preguntar» y «Explicar»; el piloto de `/lab` sigue.
+gramática. Se fueron «Preguntar» y «Explicar»; el piloto de `/lab` siguió unas horas más.
 
 Antes: **en las fichas reales** desde la rama `preguntar-real` (GO de Ever, 2026-12-28): plegado al pie de la ficha, al
 estudiar y en los resultados, solo HSK 1 a 3. En el repaso no va.
