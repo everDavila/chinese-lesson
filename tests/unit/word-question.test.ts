@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { parseAnswer, questionKey, questionMessages, questionProblem, QUESTION_MAX, splitHanzi, suggestionsFor, type AskedWord } from "../../src/lib/word-question.ts";
+import { explainMessages, parseAnswer, questionKey, questionMessages, questionProblem, QUESTION_MAX, splitHanzi, suggestionsFor, type AskedWord } from "../../src/lib/word-question.ts";
 
 const word: AskedWord = { order: 108, hanzi: "了", pinyin: "le", meaning: "partícula", level: 1, sentences: [{ zh: "我吃了。", pinyin: "wǒ chī le", es: "Comí." }] };
 
@@ -44,4 +44,12 @@ test("lo que no tiene la forma esperada no se muestra", () => {
 test("separa los hanzi del español", () => {
   assert.deepEqual(splitHanzi("Di 朋友们好！ y ya"), [{ text: "Di ", zh: false }, { text: "朋友们好！", zh: true }, { text: " y ya", zh: false }]);
   assert.equal(splitHanzi("a，b 你").map((p) => p.text).join(""), "a，b 你");
+});
+
+test("«Explicar» manda solo la ficha, y dos veces lo mismo comparte respuesta", () => {
+  const sent = JSON.parse(explainMessages(word)[1].content);
+  assert.deepEqual(Object.keys(sent), ["palabra", "pinyin", "significado", "nivelHSK", "frasesDeLaFicha"]);
+  assert.deepEqual(sent.frasesDeLaFicha, [{ zh: "我吃了。", es: "Comí." }]);
+  assert.deepEqual(explainMessages(word), explainMessages({ ...word }));
+  assert.notDeepEqual(explainMessages(word), explainMessages({ ...word, meaning: "otra" }));
 });

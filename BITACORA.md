@@ -5365,6 +5365,25 @@ un cambio de texto y la frase anterior queda citada arriba.
 - **Pruebas:** `tsc`, `eslint`, 634 unitarias, `validate:content`, `validate:spanish`, `next build`, 29 visuales y 81 de Xiaomo, con sus dos fallos ya conocidos. `completar-cuaderno` a 360 y 390 px. Contra `hanzi-dev`: `traduccion-pintada`, `completar-con-sesion` y `clase-de-hoy` de 15 min.
 - **Sin probar:** celular real, producción con sesión y clase en vivo, que usa la misma ficha.
 
+## 2026-12-29 — «Explicar», bajo las frases de la ficha
+
+- **Pedido de Ever:** cuando los ejemplos no bastan, un botón que explique la palabra. La IA la escribe la primera vez que un alumno la pide y queda guardada
+  para todos: al siguiente no le cuesta nada a nadie. Nivel Acompañamiento.
+- **Dónde:** la ficha del rastreador, el reverso de «Repasar» y «Estudiar», solo HSK 1 a 3 y con cuenta. En la clase de la docente no sale.
+- **Si la palabra ya tiene matiz escrito** (117 de 1000), sale ese, sin IA, y deja de repetirse en «Detalles».
+- **Sin migración:** usa el guardado, el tope de 40 al día por alumno y el de USD 1 al día de «Preguntar». A DeepSeek va solo la ficha, nada del alumno.
+  Los reportes llegan como «preguntar», con la palabra y «Explicar». Texto de `/privacidad` al día en los tres idiomas.
+- **Código:** `explain-word.tsx`, `ai-answer.tsx` (la respuesta que ya tenía «Preguntar», ahora compartida), `explainWord` y `EXPLAIN_SYSTEM`.
+- **Diez palabras de prueba** (为 对 跟 被 向 才 起来 应该 地 关于): USD 0.024, unos USD 0.0024 cada una, de 4 a 11 s. Leídas una por una, sin errores claros a mi
+  juicio; no las ha visto nadie que sepa bien chino.
+- **Un solo intento, con más margen:** a 为 y a 跟 se les acabó razonando y salió la respuesta rápida, que no se guarda y en 跟 traía un error (decía que no significa «y»). «Explicar»
+  ya no usa la rápida: un intento razonado de hasta 3300 tokens, dentro de la misma reserva de gasto. Repetidas tres veces cada una, 6 de 6. Si falla, lo dice y se puede reintentar.
+- **Probado:** `tsc`, `eslint`, 635 unitarias (una nueva), `next build`, Xiaomo (81 y los dos fallos conocidos) y `explicar-ficha.mjs` (nuevo) contra `hanzi-dev` con DeepSeek
+  real: el segundo alumno recibe la misma en 0,9 s sin gastar. A 390 y 1280 px, claro y oscuro. **Sin probar:** producción, celular real y lector de pantalla.
+- En «Repasar», escribir un número en el comentario de «Reportar» valoraba la palabra por detrás (teclas 1 a 4). Corregido y con su comprobación.
+- En producción «Preguntar» y la IA de Gramática no tienen ni una llamada registrada. Las claves están puestas; falta verlas responder allí.
+- Capturas: `bitacora-capturas/2026-12-29/explicar-{1-boton,2-respuesta,3-matiz,4-repasar}-{390,1280}{,-oscuro}.png` (16). El antes es `pintada-wei-*-despues.png`.
+
 ## 2026-12-29 — «Reportar» en Escribir, Frases y Teclear (rama `reportar-tres`)
 
 **Origen.** GO de Ever. Eran los tres ejercicios con panel de corrección que no dejaban avisar de un error: la base no los admitía.
@@ -5408,3 +5427,9 @@ Prototipo: `design/practicar/ficha/prototipo.html`. Capturas: `bitacora-capturas
 anchos, claro y oscuro, y WebKit a 390), `escribir-cuaderno.mjs` y `escribir-con-sesion.mjs`. **Sin probar:** celular real, visuales y
 «Preguntar» con la IA dentro de la hoja nueva.
 Capturas: antes `bitacora-capturas/2026-12-29/28-bordes-hoy.png`; después `29-ficha-*.png` (4) y `29-escribir-botones-390-oscuro.png`.
+
+**Unión con `explicar-palabra`.** Chocaban en `ficha-estudio.tsx`. «Explicar» es ahora un renglón más de la hoja, tras las frases, con + y –
+(`ExplainWord` acepta `sheet`); en las otras fichas sigue como botón. El matiz escrito sale solo ahí. `ficha-con-sesion.mjs` (nuevo) lo comprueba
+en `hanzi-dev` sin llamar a la IA: 了 con su matiz y 跟 con la explicación ya guardada. **Sin repetir:** `explicar-ficha.mjs`, que gasta en DeepSeek.
+Repetidos sobre la unión: `tsc`, `eslint`, unitarias, `next build`, Xiaomo y `ficha-cuaderno.mjs`.
+Capturas: `bitacora-capturas/2026-12-29/30-ficha-explicar-390-claro.png` y `30-ficha-explicar-390-oscuro.png`.

@@ -7,6 +7,7 @@ import type { Lesson } from "@/lib/lesson-types";
 import { categoryLabel, studentLabels } from "@/lib/student-labels";
 import { cn } from "@/lib/utils";
 import { AskWord } from "./ask-word";
+import { ExplainWord } from "./explain-word";
 import { ExampleSentence } from "./practice/example-sentence";
 import { NotebookCells, NotebookSay } from "./practice/notebook";
 import { ToneText } from "./tone-text";
@@ -69,6 +70,10 @@ export function FichaEstudio({ item }: { item: Lesson["items"][number] }) {
         </div>
       )}
 
+      {item.order !== undefined && (
+        <ExplainWord sheet order={item.order} hanzi={word.hanzi} written={sense.nuance && <Highlighted text={sense.nuance.es} keyword={word.hanzi} small />} />
+      )}
+
       {formulas.length > 0 && (
         <Fold title={labels.howItsBuilt}>
           <div className="flex flex-wrap gap-x-10 gap-y-3">
@@ -87,7 +92,8 @@ export function FichaEstudio({ item }: { item: Lesson["items"][number] }) {
           </div>
         </Fold>
       )}
-      {sense.nuance && (
+      {/* Con número del temario, el matiz sale en «Explicar». */}
+      {sense.nuance && item.order === undefined && (
         <Fold title={labels.nuance}>
           <p className="leading-relaxed"><Highlighted text={sense.nuance.es} keyword={word.hanzi} small /></p>
         </Fold>

@@ -6,7 +6,7 @@ import { DEEPSEEK_MODEL, deepseekJson } from "@/lib/deepseek";
 import { costUsd } from "@/lib/grammar-ai";
 import { sentencePinyin } from "@/lib/sentence-pinyin";
 import { createClient } from "@/lib/supabase/server";
-import { ATTEMPTS, cleanQuestion, parseAnswer, questionKey, questionMessages, questionProblem, type ParsedAnswer, type WordAnswer } from "@/lib/word-question";
+import { ATTEMPTS, cleanQuestion, EXPLAIN_ATTEMPTS, EXPLAIN_LABEL, explainMessages, parseAnswer, questionKey, questionMessages, questionProblem, type ParsedAnswer, type Attempts, type WordAnswer } from "@/lib/word-question";
 import { wordByOrder } from "@/lib/word-question-data";
 
 // «Preguntar en la ficha»: una duda sobre una palabra, respondida por DeepSeek. Orden: validar (se repite
@@ -33,14 +33,27 @@ export async function askAboutWord(order: number, question: string): Promise<Que
   if (!Number.isSafeInteger(order) || typeof question !== "string" || question.length > 1000 || questionProblem(question)) return { kind: "invalid" };
   const word = wordByOrder(order);
   if (!word) return { kind: "invalid" };
+  // Si cambian las instrucciones o la ficha, las respuestas viejas dejan de usarse.
+  return answerOnce(order, questionMessages(word, question), questionMessages(word, questionKey(question)), cleanQuestion(question), ATTEMPTS);
+}
 
+/** «Explicar»: la primera vez que alguien lo pide lo escribe la IA; para los demás sale guardado. */
+export async function explainWord(order: number): Promise<QuestionResult> {
+  const word = Number.isSafeInteger(order) ? wordByOrder(order) : undefined;
+  if (!word) return { kind: "invalid" };
+  const messages = explainMessages(word);
+  return answerOnce(order, messages, messages, EXPLAIN_LABEL, EXPLAIN_ATTEMPTS);
+}
+
+type Messages = ReturnType<typeof questionMessages>;
+
+/** `keyMessages`: lo que identifica la respuesta en el caché; `saved`: cómo se guarda la pregunta. */
+async function answerOnce(order: number, messages: Messages, keyMessages: Messages, saved: string, attempts: Attempts): Promise<QuestionResult> {
   const supabase = await createClient();
   const { data: claims } = await supabase.auth.getClaims();
   if (!claims?.claims?.sub) return { kind: "signin" };
 
-  const messages = questionMessages(word, question);
-  // Si cambian las instrucciones o la ficha, las respuestas viejas dejan de usarse.
-  const key = createHash("sha256").update(JSON.stringify([DEEPSEEK_MODEL, questionMessages(word, questionKey(question))])).digest("hex");
+  const key = createHash("sha256").update(JSON.stringify([DEEPSEEK_MODEL, keyMessages])).digest("hex");
   const { data: hit, error: lookupError } = await supabase.rpc("word_question_lookup", { p_key: key });
   if (lookupError) {
     console.warn(`[preguntar] lookup: ${lookupError.code}`);
@@ -59,7 +72,7 @@ export async function askAboutWord(order: number, question: string): Promise<Que
   let answered = false;
   let quick = false;
   let parsed: ParsedAnswer | null = null;
-  for (const attempt of ATTEMPTS) {
+  for (const attempt of attempts) {
     const reply = await deepseekJson(messages, attempt);
     answered ||= reply !== null;
     // Una llamada perdida quizá se cobró: cuenta como el peor caso.
@@ -74,7 +87,7 @@ export async function askAboutWord(order: number, question: string): Promise<Que
   if (answered) {
     const { error: settleError } = await supabase.rpc("word_question_settle", {
       p_secret: secret, p_day: day, p_prompt_tokens: promptTokens, p_completion_tokens: completionTokens, p_usd: costUsd(promptTokens, completionTokens),
-      p_key: key, p_source_order: order, p_question: cleanQuestion(question), p_answer: parsed?.kind === "answer" && !quick ? parsed.answer : null, p_model: DEEPSEEK_MODEL,
+      p_key: key, p_source_order: order, p_question: saved, p_answer: parsed?.kind === "answer" && !quick ? parsed.answer : null, p_model: DEEPSEEK_MODEL,
     });
     if (settleError) console.warn(`[preguntar] settle: ${settleError.code}`);
   }
