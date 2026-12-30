@@ -5379,3 +5379,13 @@ contra `hanzi-dev` sus `*-con-sesion.mjs` y `reportar-con-sesion.mjs` (nuevo: ma
 Migración aplicada en `hanzi-dev`, con respaldo antes (`backups/supabase-dev-2026-12-30T0054.json`). **En producción no está aplicada.**
 **Sin probar:** celular real, y `/lab/reportes` con estos reportes a la vista.
 Capturas: `bitacora-capturas/2026-12-29/27-reportar-*.png` (4).
+
+## 2026-12-29 — Propuesta: papel recto y botones redondeados (rama `ficha-cuaderno`, sin programar)
+
+**Origen.** Ever vio esquinas rectas y redondeadas mezcladas en «Escribir». La regla existía a medias y la ficha no la cumplía: es la única
+pantalla de Practicar con tarjetas sueltas. GO de Ever para el prototipo; la app no cambia.
+
+**Propuesta.** Nivel Concentración: conocer una palabra. La ficha pasa a una sola hoja de líneas rectas, con la palabra en casillas y los mismos
+apartados en el mismo orden. En «Escribir», los dos botones de abajo van sin borde y con un fondo suave.
+**Probado:** el prototipo a 320, 360, 390 y 1280, claro y oscuro, con palabras de uno, dos y cuatro caracteres, sin desbordes.
+Prototipo: `design/practicar/ficha/prototipo.html`. Capturas: `bitacora-capturas/2026-12-29/28-bordes-hoy.png` y `28-bordes-propuesta.png`.
