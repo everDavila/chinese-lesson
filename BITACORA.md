@@ -5457,3 +5457,10 @@ Capturas: antes `bitacora-capturas/2026-12-29/28-bordes-hoy.png`; después `29-f
 en `hanzi-dev` sin llamar a la IA: 了 con su matiz y 跟 con la explicación ya guardada. **Sin repetir:** `explicar-ficha.mjs`, que gasta en DeepSeek.
 Repetidos sobre la unión: `tsc`, `eslint`, unitarias, `next build`, Xiaomo y `ficha-cuaderno.mjs`.
 Capturas: `bitacora-capturas/2026-12-29/30-ficha-explicar-390-claro.png` y `30-ficha-explicar-390-oscuro.png`.
+
+## 2026-12-29 — Integración de ingles-frases, reportar-tres, explicar-palabra y ficha-cuaderno
+
+- Unidas a `master` las cuatro. `reportar-tres` (`1539c274`) trae la migración `20261229200000_reportar_escribir_frases_teclear.sql`; las demás, ninguna. Sin variables ni dependencias.
+- **Base de producción**, con GO de Ever y respaldo previo `backups/supabase-2026-12-30T0208.json`: cargado `correcciones-ingles-frases.json` y aplicada la migración, que era la única pendiente. Comparado con el respaldo, cambiaron 32 frases (32 traducciones al inglés y 2 al español) y ningún significado.
+- **Pruebas, con las cuatro juntas:** `tsc`, `eslint`, 637 unitarias, `validate:content`, `validate:spanish`, `next build`, 29 visuales y 81 de Xiaomo, con sus dos fallos ya conocidos. `ficha-cuaderno.mjs` (280 fichas) y `escribir-cuaderno` a 360 y 390 px. Contra `hanzi-dev`: `ficha-con-sesion`, `reportar-con-sesion` y `clase-de-hoy` de 15 min. `test:db` antes de sumar `ficha-cuaderno`, que no toca la base.
+- **Sin probar:** «Explicar» con la IA real (gasta; su sesión sí lo probó en desarrollo), un reporte en producción, celular real y producción con sesión.
