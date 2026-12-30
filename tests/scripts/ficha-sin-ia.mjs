@@ -60,8 +60,7 @@ try {
       check("el matiz es el escrito", (await sheet.innerText()).includes(s.nuance_es.slice(0, 15)));
     }
     await page.goto(`${base}/estudiante?repaso=estas&palabras=${s.id}&ejercicio=tarjeta`);
-    await tap("Mostrar respuesta");
-    await page.getByRole("button", { name: /ficha/i }).first().click();
+    await tap("Ver ficha completa");
     await page.waitForTimeout(600);
     await shots(`tarjeta-${name}`);
     await noAi(`tarjeta ${name}`, page.locator("main"));

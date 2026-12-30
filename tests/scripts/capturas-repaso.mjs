@@ -41,13 +41,13 @@ for (const locale of ["es", "en"]) {
       await page.waitForTimeout(500);
       const tag = `${prefix}-${locale}-${theme}-${p.name}`;
       await page.screenshot({ path: path.join(dir, `${tag}-1-pregunta.png`) });
-      await page.getByRole("button", { name: /Mostrar respuesta|Show answer/i }).click();
+      await page.getByRole("button", { name: /Ver ficha completa|See the full card/i }).click();
       await page.waitForTimeout(400);
       await page.screenshot({ path: path.join(dir, `${tag}-2-respuesta.png`) });
       const m = await page.evaluate(() => ({
         overflow: document.documentElement.scrollWidth - window.innerWidth,
         scrollH: document.documentElement.scrollHeight,
-        bar: document.querySelector("div.fixed.bottom-0")?.getBoundingClientRect().height ?? null,
+        bar: document.querySelector(".tar-bar")?.getBoundingClientRect().height ?? null,
       }));
       report.push({ tag, ...m, errors: errors.length });
       await ctx.close();

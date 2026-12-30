@@ -4,6 +4,9 @@ Una entrada por cada cambio aprobado por Ever: qué cambió, su ID en decisions.
 
 ## 2026-12-30 · Fuera el piloto «Preguntar en la ficha»
 - GO de Ever. Se retiran `AskWord` y `AiAnswer`, que ya solo usaba el piloto. learning-patterns al día. Catálogos: sin cambios.
+## 2026-12-30 · «Repasar» es una tarjeta de dos caras
+- Aprobada D53, que reemplaza D49. learning-patterns al día. Catálogos: sin cambios (no muestran «Repasar»).
+- Piezas en `study-card.css` (`tar-`). El revés reutiliza `FichaEstudio`, que acepta `favorites` (corazón por frase); `ExampleSentence` acepta `action`. `study-answer.tsx` queda sin uso.
 
 ## 2026-12-30 · La entrada de Practicar como hoja de caligrafía
 - Aprobada D52. learning-patterns y DIRECCION-VISUAL.md suman el caso. Catálogos: sin cambios (no muestran la entrada).

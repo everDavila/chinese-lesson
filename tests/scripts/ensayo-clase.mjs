@@ -87,7 +87,7 @@ try {
   console.log(`   ${(await stored()).plan.blocks.map((b) => `${b.kind} ${b.size}`).join(" · ")}`);
 
   const step = async () => {
-    for (const l of [btn("Siguiente"), btn("Terminar"), btn(/^Siguiente palabra/, false), btn("Comprobar"), btn("Saltar"), btn("Seguir con la clase"), btn("Mostrar respuesta"), btn(/^Bien/, false)]) if (await visible(l)) { await l.first().click(); return "sigue"; }
+    for (const l of [btn("Siguiente"), btn("Terminar"), btn(/^Siguiente palabra/, false), btn("Comprobar"), btn("Saltar"), btn("Seguir con la clase"), btn("Ver ficha completa"), btn(/^Bien/, false)]) if (await visible(l)) { await l.first().click(); return "sigue"; }
     const field = page.locator("main input[type=text]:not([readonly]), main input:not([type]):not([readonly]), main textarea:not([readonly])");
     if ((await visible(field)) && !(await field.first().inputValue())) { await field.first().fill("a"); return "escribe"; }
     if (await visible(btn("No sé"))) { await btn("No sé").click(); return "no-se"; }
