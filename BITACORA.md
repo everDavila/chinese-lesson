@@ -5715,3 +5715,10 @@ tsc, eslint, 646 unitarias, validate:content, validate:spanish y build bien. **S
 
 **LISTA PARA INTEGRAR** (2026-12-30). Sin migración, variables ni dependencias. Con GO de Ever, los 19 textos ya están en
 producción (respaldo `supabase-2026-12-30T0542.json`); no hay que cargar nada.
+
+## 2026-12-30 — Integración de enlace-lab y espanol-neutro-resto
+
+- Subidas por la orden de Ever de integrar lo marcado, sin migración: `enlace-lab` (b50e132a), «Laboratorio» en el menú del alumno y, en celular, en Perfil, y `espanol-neutro-resto` (d0a3dee7), 19 textos y dos avisos en español neutro.
+- Pruebas sobre la unión: tsc, eslint, 646 unitarias, next build, validadores, visuales, Xiaomo (los 2 fallos conocidos) y enlace-lab contra `hanzi-dev`.
+- La visual «demo: las citas de la nota» agotó su tiempo una vez, probando otra unión, y luego pasó tres de tres. Causa desconocida; si se repite, mirarla.
+- Sin probar: celular real y producción con sesión.
