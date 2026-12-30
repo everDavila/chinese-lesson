@@ -12,7 +12,7 @@ export function Mixed({ text }: { text: string }) {
 
 export const NO_MARK: ReadonlySet<number> = new Set();
 
-/** Las palabras de una oración, con su pinyin encima si está prendido. Sin `onTouch` (una opción) no se tocan. */
+/** Las palabras de una oración, con su pinyin encima si está prendido. Sin `onTouch` (una opción) no se tocan, y lo marcado lo pinta la pantalla (`data-mark`). */
 export function Words({ line, pinyin, marked = NO_MARK, selected = null, onTouch }: { line: ReadingLine; pinyin: boolean; marked?: ReadonlySet<number>; selected?: number | null; onTouch?: (piece: number) => void }) {
   return unbreakable(line).map((group) => (
     <span key={group[0]} className={cn("whitespace-nowrap", pinyin ? "inline-flex items-end align-bottom" : "inline-block")}>
@@ -27,7 +27,7 @@ export function Words({ line, pinyin, marked = NO_MARK, selected = null, onTouch
           </>
         );
         const stack = pinyin && "flex flex-col items-center px-0.5";
-        if (!onTouch) return <span key={i} className={cn(stack)}>{word}</span>;
+        if (!onTouch) return <span key={i} data-mark={marked.has(i) || undefined} className={cn(stack)}>{word}</span>;
         return (
           <button
             key={i}

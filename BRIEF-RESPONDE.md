@@ -17,7 +17,7 @@ confirme el formato de 2026, así que el ejercicio se justifica por lo que entre
 
 1. Suena lo que te dicen; no se ve. «Ver lo que dice» lo muestra y cuenta como ayuda.
 2. Eliges entre tres respuestas en chino, sin traducción. El pinyin también cuenta como ayuda, y si queda prendido, cuenta en el turno siguiente.
-3. Al tocar una, se corrige: quedan como burbujas lo que te dijeron y tu respuesta, traducidas; si fallaste, la tuya en rojo y debajo la que va. Un porqué de una línea.
+3. Al tocar una, se corrige sin que nada se mueva (D50): lo que te dijeron y la respuesta correcta quedan escritos en el diálogo, traducidos; las tres respuestas siguen a la vista con ✓ o ✗, y el porqué de la que elegiste ocupa el sitio de la pregunta. Se subraya lo que une las dos frases, sacado del porqué de la correcta (`linkMarks`): si ese porqué cita en chino las palabras de cada frase, se marcan.
 4. La otra persona reacciona a la respuesta correcta y contestas otra vez. Al acabar, empieza otra conversación.
 5. Al final: cuántas bien, cuántas solo de oído, y las conversaciones completas para escucharlas.
 

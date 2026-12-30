@@ -983,7 +983,8 @@
         "history": {
           "start": "Primer piloto: doce diálogos en borrador, cuatro por nivel. Lo que te dicen se oye y no se ve hasta responder. Suena con la voz del dispositivo. No guarda nada.",
           "voz": "Las preguntas y sus respuestas correctas suenan con la voz de Xiaoxiao, en velocidad normal y lenta.",
-          "conversacion": "Ahora es una conversación de dos turnos: lo que te dicen va a la izquierda y lo tuyo a la derecha. Las respuestas falsas están reescritas para que no se descarten solas. «Salir» vuelve al laboratorio. Las frases nuevas suenan con la voz del dispositivo."
+          "conversacion": "Ahora es una conversación de dos turnos: lo que te dicen va a la izquierda y lo tuyo a la derecha. Las respuestas falsas están reescritas para que no se descarten solas. «Salir» vuelve al laboratorio. Las frases nuevas suenan con la voz del dispositivo.",
+          "dialogo": "Ahora es un diálogo escrito: quién habla va al margen y tu renglón se completa al responder. Las tres respuestas siguen a la vista, traducidas, y se subraya lo que une la pregunta con su respuesta."
         }
       },
       "lee-un-texto": {

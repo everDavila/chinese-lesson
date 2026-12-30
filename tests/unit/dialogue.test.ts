@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import test from "node:test";
 import { validateDialogues } from "../../scripts/dialogos-validar.mjs";
-import { earSummary, score, type Dialogue } from "../../src/lib/dialogue.ts";
+import { earSummary, linkMarks, score, whoSays, type Dialogue } from "../../src/lib/dialogue.ts";
 
 const load = () => JSON.parse(readFileSync("contenido/dialogos/muestra.json", "utf8")) as { dialogues: Dialogue[] };
 
@@ -56,4 +56,25 @@ test("lo acertado con ayuda cuenta como acierto, pero no como oído", () => {
   assert.deepEqual(score(turns, answers, new Set([0, 3])), { right: 3, byEar: 2 });
   assert.equal(earSummary(2), "Entendiste 2 solo de oído.");
   assert.equal(earSummary(0), "Ninguna fue solo de oído.");
+});
+
+test("lo que une la pregunta con la respuesta sale del porqué de la correcta", () => {
+  const all = load().dialogues;
+  const marked = (id: string, n: number) => {
+    const t = all.find((d) => d.id === id)!.turns[n];
+    const { ask, reply } = linkMarks(t);
+    const text = (pieces: string[], at: ReadonlySet<number>) => pieces.filter((_, i) => at.has(i)).join("");
+    return [text(t.ask.pieces, ask), text(t.options[t.answer].line.pieces, reply)];
+  };
+  assert.deepEqual(marked("h1-domingo", 0), ["做什么", "看书"]);
+  assert.deepEqual(marked("h1-familia", 1), ["有吗", "没有"]);
+  assert.deepEqual(marked("h1-te", 0), ["", "水"]);
+  // Un porqué sin palabras de las frases no marca nada.
+  assert.deepEqual(marked("h3-celular", 0), ["", ""]);
+  const both = all.flatMap((d) => d.turns).filter((t) => { const m = linkMarks(t); return m.ask.size > 0 && m.reply.size > 0; });
+  assert.ok(both.length >= 14, `solo ${both.length} de 24 se marcan en las dos frases`);
+});
+
+test("al margen dice quién habla", () => {
+  assert.deepEqual([whoSays("Una clienta"), whoSays("Un amigo"), whoSays()], ["Ella", "Él", "Te dicen"]);
 });
