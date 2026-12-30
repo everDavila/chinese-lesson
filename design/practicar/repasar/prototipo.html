@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="es" data-estado="inicial">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Repasar: decidir en el frente</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;700&family=Noto+Serif+SC:wght@400;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400..700;1,8..60,400..700&display=swap">
+<style>
+/* Tokens copiados de src/app/globals.css: no los edites aquí. */
+:root {
+  /* «only light»: el Chrome de algunos teléfonos oscurece a la fuerza las páginas
+     claras y mezcla los colores (el fondo sale marrón y el botón elegido pierde
+     contraste). El tema oscuro de verdad lo da la clase .dark, más abajo. */
+  color-scheme: only light;
+  --background: oklch(0.959 0.013 87); /* #F5F1E8 papel */
+  --foreground: oklch(0.254 0.009 75); /* #25221E tinta */
+  --card: oklch(0.991 0.01 87); /* #FFFCF5 superficie */
+  --card-foreground: oklch(0.254 0.009 75);
+  --popover: oklch(0.991 0.01 87);
+  --popover-foreground: oklch(0.254 0.009 75);
+  --primary: oklch(0.496 0.151 29); /* #A7352B rojo sello: botones principales */
+  --primary-foreground: oklch(0.991 0.01 87);
+  --secondary: oklch(0.93 0.015 85);
+  --secondary-foreground: oklch(0.254 0.009 75);
+  --muted: oklch(0.93 0.015 85);
+  --muted-foreground: oklch(0.45 0.02 60);
+  --accent: oklch(0.91 0.025 82); /* dorado secundario #99743D, versión tenue de fondo */
+  --accent-foreground: oklch(0.254 0.009 75);
+  --destructive: oklch(0.55 0.2 27);
+  --border: oklch(0.87 0.02 82);
+  /* Borde de campos y casillas: 3:1 contra fondo y tarjeta (WCAG 1.4.11). */
+  --input: oklch(0.6 0.02 80);
+  --ring: oklch(0.584 0.086 76); /* #99743D dorado secundario */
+  --chart-1: oklch(0.65 0.15 25);
+  --chart-2: oklch(0.75 0.14 70);
+  --chart-3: oklch(0.65 0.12 160);
+  --chart-4: oklch(0.6 0.1 250);
+  --chart-5: oklch(0.5 0.02 60);
+  --radius: 0.75rem;
+  /* Rojo sello: la acción de dar clase y el acento de identidad (igual en ambos
+     temas). Dorado: estructura (etiquetas, iconos de sección). En claro el
+     dorado va un poco más oscuro que #99743D para llegar a 4.5:1 en texto chico. */
+  --seal: oklch(0.496 0.151 29);
+  --gold: oklch(0.5 0.088 76);
+  /* «Pigmentos de tinta» de las cinco dimensiones de Practicar: ocre, índigo,
+     ciruela, sello y jade, con la misma saturación apagada. */
+  --dim-voc: #A9792F;
+  --dim-aud: #3F6A94;
+  --dim-fon: #7A4F8F;
+  --dim-esc: #A7352B;
+  --dim-ctx: #3F7A5E;
+  /* Tonos con los pigmentos de tinta (1 sello, 2 jade, 3 índigo, 4 ciruela): la misma convención rojo,
+     verde, azul y violeta, más apagada. Por ahora solo los usa «¿Cómo se lee?»; ToneText sigue con Tailwind. */
+  --tone-1: var(--dim-esc);
+  --tone-2: var(--dim-ctx);
+  --tone-3: var(--dim-aud);
+  --tone-4: var(--dim-fon);
+  /* Gramática («Estructura de la frase»): el color dice qué hace cada palabra. Azul, personas y cosas; jade,
+     acción y cómo es; dorado, lo que matiza; ciruela, lo que arma la frase (medidas, partículas, 在, 里).
+     Son los mismos pigmentos, así que cambian solos en oscuro. Nunca junto a los colores de los tonos. */
+  --grammar-thing: var(--dim-aud);
+  --grammar-action: var(--dim-ctx);
+  --grammar-nuance: var(--gold);
+  --grammar-link: var(--dim-fon);
+  --sidebar: oklch(0.94 0.014 86);
+  --sidebar-foreground: oklch(0.254 0.009 75);
+  --sidebar-primary: oklch(0.496 0.151 29);
+  --sidebar-primary-foreground: oklch(0.991 0.01 87);
+  --sidebar-accent: oklch(0.91 0.025 82);
+  --sidebar-accent-foreground: oklch(0.254 0.009 75);
+  --sidebar-border: oklch(0.87 0.02 82);
+  --sidebar-ring: oklch(0.584 0.086 76);
+
+  /* Semánticos del chino */
+  --keyword: oklch(0.6 0.13 25); /* rojo suave: solo la palabra clave */
+  /* La misma palabra clave dentro de texto chico (matiz, nota): con el rojo
+     suave daba 3.3:1 y el texto normal necesita 4.5:1 (prueba a11y.spec). */
+  --keyword-text: oklch(0.5 0.15 25);
+  --radical: oklch(0.58 0.09 155); /* verde: radical / parte semántica */
+  --phonetic: oklch(0.6 0.08 250); /* azul pizarra: componente fonético */
+  /* Anverso monocromático: todo el carácter en el tono de la tinta (h 60) y
+     los componentes solo cambian de saturación y luminosidad, nunca de tono.
+     Radical: tinta sepia más saturada; fonético: paso intermedio. */
+  --hanzi-ink: oklch(0.2 0.01 60); /* tinta de los hanzi, separada del texto */
+  --radical-subtle: oklch(0.42 0.09 55);
+  --phonetic-subtle: oklch(0.31 0.045 58);
+  --stroke-ghost: oklch(0.8 0.015 70); /* trazos pendientes de la animación */
+  --grid-line: oklch(0.78 0.03 40); /* retícula 米字格 */
+
+  /* Valoración y semáforo (mismo mapeo en ambos) */
+  --rating-1: oklch(0.62 0.16 20); /* No la sé · 🔴 */
+  --rating-2: oklch(0.75 0.14 65); /* Me costó · 🟡 */
+  --rating-3: oklch(0.68 0.13 135); /* Bien · 🟢 (más amarillo que el radical) */
+  --rating-4: oklch(0.62 0.1 240); /* Fácil */
+  --no-data: oklch(0.75 0.005 60); /* ⚪ pocos datos */
+}
+.dark {
+  color-scheme: dark;
+  /* Paleta "dorada" (rama estetica/dark-dorado): negro carbón frío (no marrón),
+     texto crema, botones y bordes dorados. */
+  --background: oklch(0.188 0.007 229); /* #101416 */
+  --foreground: oklch(0.938 0.028 79); /* #F5E9D6 crema */
+  --card: oklch(0.235 0.012 237); /* #191F23 superficie */
+  --card-foreground: oklch(0.938 0.028 79);
+  --popover: oklch(0.255 0.012 237);
+  --popover-foreground: oklch(0.938 0.028 79);
+  --primary: oklch(0.768 0.098 78); /* #D6AC69 dorado principal */
+  --primary-foreground: oklch(0.188 0.007 229);
+  --secondary: oklch(0.25 0.013 235);
+  --secondary-foreground: oklch(0.938 0.028 79);
+  --muted: oklch(0.25 0.013 235);
+  --muted-foreground: oklch(0.72 0.035 80);
+  --accent: oklch(0.27 0.014 235);
+  --accent-foreground: oklch(0.938 0.028 79);
+  --destructive: oklch(0.572 0.157 29); /* #C34B3D rojo sello */
+  --border: oklch(0.768 0.098 78 / 22%);
+  --input: oklch(0.55 0.05 80); /* 3:1 sobre fondo y tarjeta (WCAG 1.4.11) */
+  --ring: oklch(0.768 0.098 78 / 60%);
+  --chart-1: oklch(0.7 0.13 30);
+  --chart-2: oklch(0.8 0.12 75);
+  --chart-3: oklch(0.72 0.08 140);
+  --chart-4: oklch(0.7 0.07 230);
+  --chart-5: oklch(0.6 0.02 65);
+  --sidebar: oklch(0.21 0.01 233);
+  --seal: oklch(0.572 0.157 29); /* #C34B3D */
+  --gold: oklch(0.768 0.098 78); /* #D6AC69 */
+  --dim-voc: #D6AC69;
+  --dim-aud: #8FB0D0;
+  --dim-fon: #B39AD0;
+  --dim-esc: #E0705F;
+  --dim-ctx: #8DBB90;
+  /* Tonos con los pigmentos de tinta (1 sello, 2 jade, 3 índigo, 4 ciruela): la misma convención rojo,
+     verde, azul y violeta, más apagada. Por ahora solo los usa «¿Cómo se lee?»; ToneText sigue con Tailwind. */
+  --tone-1: var(--dim-esc);
+  --tone-2: var(--dim-ctx);
+  --tone-3: var(--dim-aud);
+  --tone-4: var(--dim-fon);
+  --sidebar-foreground: oklch(0.938 0.028 79);
+  --sidebar-primary: oklch(0.768 0.098 78);
+  --sidebar-primary-foreground: oklch(0.188 0.007 229);
+  --sidebar-accent: oklch(0.27 0.014 235);
+  --sidebar-accent-foreground: oklch(0.938 0.028 79);
+  --sidebar-border: oklch(0.768 0.098 78 / 22%);
+  --sidebar-ring: oklch(0.768 0.098 78 / 60%);
+
+  /* Colores de los hanzi: sin cambios respecto a la paleta anterior (Ever:
+     la paleta dorada es solo para el resto de la interfaz). */
+  --keyword: oklch(0.72 0.12 25);
+  --keyword-text: oklch(0.72 0.12 25); /* en oscuro el mismo ya pasa */
+  --radical: oklch(0.72 0.09 155);
+  --phonetic: oklch(0.72 0.07 250);
+  /* Los hanzi conservan su color de antes (Ever): solo cambia lo de alrededor. */
+  /* Idea de Ever: en vez de aclarar el radical, la tinta baja hacia él. El
+     radical conserva su dorado y el carácter se lee como una sola pieza. */
+  --hanzi-ink: oklch(0.84 0.035 80);
+  --radical-subtle: oklch(0.8 0.1 70);
+  --phonetic-subtle: oklch(0.82 0.06 76);
+  --stroke-ghost: oklch(0.33 0.012 240);
+  --grid-line: oklch(0.78 0.11 75 / 25%);
+
+  --rating-1: oklch(0.68 0.14 25);
+  --rating-2: oklch(0.8 0.12 70);
+  --rating-3: oklch(0.76 0.12 135);
+  --rating-4: oklch(0.7 0.08 235);
+  --no-data: oklch(0.5 0.01 240);
+}
+:root {
+  --sans: Inter, "Noto Sans SC", system-ui, sans-serif;
+  --display: "Source Serif 4", "Noto Serif SC", Georgia, serif;
+  --hanzi: "Noto Serif SC", serif;
+}
+*, *::before, *::after { box-sizing: border-box; }
+body { margin: 0; min-height: 100dvh; background: var(--background); color: var(--foreground); font-family: var(--sans); }
+:focus-visible { outline: 3px solid var(--ring); outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
+}
+/* ---- Repasar ---- */
+p, h1 { margin: 0; } button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; } svg { display: block; }
+body { height: 100dvh; display: flex; flex-direction: column; } #app { flex: 1; min-height: 0; display: flex; flex-direction: column; }
+[lang=zh-Hans] { font-family: var(--hanzi); }
+.lab { flex: none; height: 44px; display: flex; justify-content: center; background: var(--foreground); color: var(--background); font-size: 14px; }
+.lab button { padding: 0 16px; opacity: .7; } .lab button[aria-pressed=true] { opacity: 1; font-weight: 600; box-shadow: inset 0 -3px var(--background); }
+.top { flex: none; height: 56px; display: flex; align-items: center; gap: 12px; padding: 0 16px; font-size: 14px; }
+.top .x { width: 48px; height: 48px; display: grid; place-items: center; margin-left: -12px; } .bar { flex: 1; height: 6px; border-radius: 9px; background: var(--border); overflow: hidden; } .bar i { display: block; height: 100%; background: var(--dim-voc); transition: width .3s; }
+.n { color: var(--muted-foreground); font-variant-numeric: tabular-nums; }
+.card { flex: 1; min-height: 0; overflow-y: auto; display: flex; flex-direction: column; align-items: center; padding: 8px 20px 12px; --side: min(calc((100vw - 40px) / var(--k)), calc(100dvh - 440px), 240px); }
+.cells { display: flex; flex: none; } .cell { position: relative; width: var(--side); height: var(--side); border: 1px solid var(--grid-line); background: var(--card); } .cell + .cell { margin-left: -1px; }
+.cell svg { position: absolute; inset: 0; width: 100%; height: 100%; } .cell .han { inset: 7%; width: 86%; height: 86%; } .han path { fill: var(--hanzi-ink); } .han .m { fill: none; stroke: var(--hanzi-ink); stroke-width: 130; stroke-linecap: round; stroke-dasharray: 100; stroke-dashoffset: 100; animation: draw .45s ease-in-out forwards; }
+@keyframes draw { to { stroke-dashoffset: 0; } } @keyframes in { from { opacity: 0; transform: translateY(6px); } }
+.tools { display: flex; justify-content: center; gap: 4px; margin-top: 6px; } .tools button { min-height: 48px; padding: 0 12px; display: flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 500; color: var(--muted-foreground); }
+.py { font: 400 26px/1.2 var(--display); color: var(--muted-foreground); min-height: 32px; text-align: center; }
+.ans { width: 100%; max-width: 440px; margin-top: 12px; animation: in .22s ease-out both; }
+.head { display: flex; align-items: center; justify-content: space-between; gap: 12px; } .head .py { text-align: left; }
+.es { font: 600 26px/1.15 var(--display); letter-spacing: -.01em; text-wrap: balance; } .es.l { font-size: 21px; }
+.ex { display: grid; grid-template-columns: minmax(0,1fr) 48px; gap: 10px; align-items: center; border-top: 1px solid var(--border); margin-top: 12px; padding-top: 10px; } .ex .zh { font-size: 23px; line-height: 1.3; } .ex .zh b { color: var(--keyword-text); font-weight: inherit; } .ex .t { font: 400 15px/1.35 var(--display); color: var(--muted-foreground); }
+.say { width: 48px; height: 48px; flex: none; display: grid; place-items: center; border: 1px solid var(--border); border-radius: 50%; background: var(--card); }
+.more { display: flex; flex-wrap: wrap; gap: 0 20px; } .more button { min-height: 48px; font-size: 14px; font-weight: 500; text-decoration: underline; text-underline-offset: 4px; text-decoration-color: var(--input); }
+.foot { flex: none; border-top: 1px solid var(--border); padding: 12px 16px max(12px, env(safe-area-inset-bottom)); } .foot > div { max-width: 560px; margin: 0 auto; }
+.go { width: 100%; min-height: 52px; border-radius: var(--radius); background: var(--primary); color: var(--primary-foreground); font-weight: 600; }
+.q { min-height: 36px; display: flex; align-items: center; justify-content: center; text-align: center; font-size: 14px; color: var(--muted-foreground); }
+.rates { display: grid; grid-template-columns: repeat(4, 1fr); border: 1px solid var(--input); border-radius: var(--radius); overflow: hidden; background: var(--card); }
+.rates button { --c: var(--rating-1); min-height: 64px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; font-size: 14px; font-weight: 500; line-height: 1.1; } .rates button + button { border-left: 1px solid var(--input); }
+.rates button:nth-child(2) { --c: var(--rating-2); } .rates button:nth-child(3) { --c: var(--rating-3); } .rates button:nth-child(4) { --c: var(--rating-4); }
+.rates i { font: 700 22px/1 var(--sans); color: var(--c); } .rates [aria-pressed=true] { background: color-mix(in oklab, var(--c) 20%, var(--card)); box-shadow: inset 0 -4px var(--c); font-weight: 700; } .rates button:focus-visible { outline-offset: -3px; } .rates kbd { display: none; }
+.toast { position: fixed; top: 46px; left: 50%; transform: translateX(-50%); display: flex; align-items: center; gap: 12px; padding: 0 8px 0 16px; border: 1px solid var(--input); border-radius: var(--radius); background: var(--card); font-size: 14px; white-space: nowrap; z-index: 2; } .toast button { min-height: 48px; padding: 0 10px; font-weight: 600; text-decoration: underline; text-underline-offset: 4px; }
+.end { margin: auto; text-align: center; padding: 24px; } .end h1 { font: 600 30px/1.2 var(--display); } .end .go { width: auto; padding: 0 28px; margin-top: 20px; }
+.keys { display: none; }
+@media (min-width: 1024px) {
+  .top { height: 72px; padding: 0 max(48px, calc((100% - 900px) / 2)); }
+  .desk { flex: 1; min-height: 0; width: min(900px, calc(100% - 96px)); margin: 0 auto; display: grid; grid-template-columns: 420px minmax(0,1fr); grid-template-rows: 1fr auto; gap: 0 48px; align-content: center; max-height: 620px; margin-block: auto; }
+  .card { display: contents; --side: calc(420px / var(--k)); } .left { grid-row: 1 / 3; align-self: center; } .cells { justify-content: center; }
+  .ans { align-self: end; margin: 0 0 24px; } .hint { align-self: end; margin-bottom: 24px; font: 400 26px/1.3 var(--display); color: var(--muted-foreground); }
+  .foot { border: 0; padding: 0; align-self: end; grid-column: 2; } .es { font-size: 34px; } .es.l { font-size: 27px; } .ex .zh { font-size: 27px; } .ex .t { font-size: 17px; }
+  .keys { display: block; font-size: 13px; color: var(--muted-foreground); text-align: center; margin-top: 10px; } .rates kbd { display: inline; font: 12px var(--sans); color: var(--muted-foreground); }
+}
+@media (max-width: 1023px) { .desk { flex: 1; min-height: 0; display: flex; flex-direction: column; } .left { display: flex; flex-direction: column; align-items: center; margin-top: auto; } .left.a { margin-top: 0; } .hint { margin-bottom: auto; font-size: 0; } .card:has(.ans) { --side: min(calc((100vw - 40px) / var(--k)), 112px); } }
+</style>
+<script>
+const root=document.documentElement,dark=matchMedia("(prefers-color-scheme: dark)");
+const applyTheme=()=>root.classList.toggle("dark",root.dataset.theme?root.dataset.theme==="dark":dark.matches);
+new MutationObserver(applyTheme).observe(root,{attributes:true,attributeFilter:["data-theme"]});dark.addEventListener("change",applyTheme);applyTheme();
+</script>
+</head>
+<body>
+<div class="lab" role="group" aria-label="Versión del prototipo"><button data-m="check">A · Compruebo</button><button data-m="direct">B · Directo</button></div>
+<div id="app"></div>
+<script>
+// Palabras de contenido/; trazos de Make Me a Hanzi (public/hanzi-writer).
+const W=[{"h":"为","py":"wèi","es":"para; por el bien de","l":3,"s":[["我为你高兴。","Wǒ wèi nǐ gāoxìng.","Me alegro por ti."],["我为大家做了晚饭。","Wǒ wèi dàjiā zuòle wǎnfàn.","Preparé la cena para todos."],["他为家人工作。","Tā wèi jiārén gōngzuò.","Trabaja por su familia."]]},{"h":"起来","py":"qǐlái","es":"levantarse, ponerse de pie, surgir, empezar","l":2,"s":[["天气冷起来了。","Tiānqì lěng qǐlái le.","Empezó a hacer frío."],["她笑起来了。","Tā xiào qǐlái le.","Se echó a reír."],["他们唱起来了。","Tāmen chàng qǐlái le.","Se pusieron a cantar."]]},{"h":"对不起","py":"duìbuqǐ","es":"perdón; disculpe","l":1,"s":[["对不起，我爱你。","Duìbuqǐ, wǒ ài nǐ.","Lo siento, te amo."],["对不起我来晚了。","Duìbuqǐ wǒ lái wǎn le.","Lamento llegar tarde."],["对不起，我不知道。","Duìbuqǐ, wǒ bù zhīdào.","Perdón, no lo sé."]]},{"h":"才","py":"cái","es":"recién; apenas (más tarde de lo esperado); solo entonces","l":3,"s":[["他八点才起床。","Tā bā diǎn cái qǐchuáng.","No se levanta hasta las ocho."],["不，我不是！你才是！","Bù, wǒ bú shì! Nǐ cái shì!","¡No, no lo soy! ¡Lo eres tú!"],["我昨天十二点才睡。","Wǒ zuótiān shí'èr diǎn cái shuì.","Ayer no me dormí hasta las doce."]]},{"h":"图书馆","py":"túshūguǎn","es":"biblioteca","l":3,"s":[["我去图书馆还书。","Wǒ qù túshūguǎn huánshū.","Voy a la biblioteca a devolver los libros."],["图书馆在哪里？","Túshūguǎn zài nǎlǐ?","¿Dónde está la biblioteca?"],["图书馆在四楼。","Túshūguǎn zài sì lóu.","La biblioteca está en el cuarto piso."]]}];
+const D={"为":{"s":["M 324 704 Q 349 673 378 635 Q 390 619 406 617 Q 416 616 425 629 Q 432 644 428 676 Q 422 715 327 754 Q 311 761 304 759 Q 298 756 298 742 Q 299 730 324 704 Z","M 460 496 Q 367 331 357 314 Q 353 311 350 305 Q 263 187 115 58 Q 108 54 104 47 Q 98 37 110 35 Q 143 32 266 135 Q 308 172 349 220 Q 449 341 527 509 L 542 542 Q 558 582 574 622 Q 614 725 630 751 Q 643 764 639 780 Q 627 804 598 828 Q 580 846 565 844 Q 550 840 553 823 Q 563 786 552 735 Q 540 704 528 664 Q 503 594 475 530 L 460 496 Z","M 475 530 Q 459 529 443 525 Q 298 504 216 507 Q 194 510 192 497 Q 191 485 216 468 Q 247 446 277 454 Q 368 479 460 496 L 527 509 Q 612 525 699 534 Q 727 535 733 521 Q 742 502 738 454 Q 725 276 692 181 Q 674 121 655 103 Q 642 88 613 96 Q 571 109 533 121 Q 508 128 526 105 Q 581 50 612 6 Q 624 -19 648 -11 Q 670 -7 696 23 Q 772 101 798 406 Q 804 473 829 514 Q 848 539 838 551 Q 819 573 778 591 Q 748 606 717 591 Q 641 563 542 542 L 475 530 Z","M 496 321 Q 524 291 554 256 Q 564 243 580 242 Q 590 241 597 253 Q 603 266 598 296 Q 591 332 497 368 Q 482 372 476 371 Q 472 368 471 355 Q 472 345 496 321 Z"],"m":[[[308,751],[383,685],[406,637]],[[568,828],[597,773],[585,732],[492,498],[424,374],[377,298],[285,187],[207,112],[113,44]],[[203,495],[266,479],[720,562],[751,559],[777,539],[782,532],[746,249],[721,153],[697,94],[671,60],[646,45],[526,114]],[[480,365],[555,303],[581,260]]]},"起":{"s":["M 398 589 Q 503 616 508 621 Q 515 628 511 637 Q 504 647 476 654 Q 448 658 402 640 L 348 622 Q 251 604 232 600 Q 196 593 223 578 Q 256 557 327 574 Q 337 577 349 578 L 398 589 Z","M 389 478 Q 393 536 398 589 L 402 640 Q 402 707 423 786 Q 426 796 406 812 Q 370 831 346 835 Q 330 839 322 830 Q 315 823 323 807 Q 342 779 343 759 Q 347 693 348 622 L 349 578 Q 349 526 347 469 C 346 439 387 448 389 478 Z","M 376 438 Q 442 451 521 461 Q 537 462 537 470 Q 538 482 522 491 Q 497 501 475 498 Q 429 488 389 478 L 347 469 Q 191 439 89 428 Q 77 427 74 420 Q 71 410 85 399 Q 122 372 161 384 Q 305 432 335 431 L 376 438 Z","M 389 183 Q 393 249 396 304 L 398 334 Q 401 415 402 416 L 401 417 Q 388 430 376 438 C 352 456 323 459 335 431 Q 344 419 347 334 Q 347 289 347 208 C 347 178 387 153 389 183 Z","M 396 304 Q 399 304 403 304 Q 464 313 510 318 Q 535 322 525 336 Q 513 351 487 355 Q 448 359 398 334 C 371 321 366 304 396 304 Z","M 261 262 Q 279 290 298 314 Q 308 327 294 341 Q 255 377 228 373 Q 216 372 218 356 Q 227 247 102 120 Q 93 117 49 68 Q 42 53 56 57 Q 113 66 210 184 Q 241 235 245 237 L 261 262 Z","M 245 237 Q 401 113 676 -20 Q 710 -36 772 -20 Q 928 28 940 41 Q 940 42 941 42 Q 945 54 926 53 Q 833 59 777 57 Q 624 57 424 165 Q 406 174 389 183 L 347 208 Q 304 235 261 262 C 236 278 221 255 245 237 Z","M 778 492 Q 797 562 819 583 Q 841 608 819 622 Q 756 655 754 655 Q 744 655 736 650 Q 694 620 604 606 Q 592 606 595 599 Q 596 593 609 587 Q 624 580 686 592 Q 737 605 744 596 Q 751 590 743 559 Q 736 528 727 491 C 720 462 770 463 778 492 Z","M 640 433 Q 647 442 794 459 Q 804 460 805 469 Q 805 476 778 492 C 763 501 756 499 727 491 Q 669 475 625 464 C 596 457 614 419 640 433 Z","M 925 268 Q 910 302 898 360 Q 897 373 889 378 Q 882 382 879 364 Q 867 294 856 281 Q 832 254 730 254 Q 675 255 651 266 Q 630 276 626 291 Q 622 307 623 350 Q 627 396 637 419 Q 640 426 640 433 C 645 451 645 451 625 464 Q 585 492 573 488 Q 560 484 567 468 Q 585 437 581 388 Q 578 271 610 243 Q 634 225 684 216 Q 733 209 811 210 Q 881 211 910 227 Q 937 240 925 268 Z"],"m":[[[224,590],[280,587],[350,600],[459,631],[501,630]],[[334,821],[380,781],[370,504],[353,477]],[[84,416],[116,407],[148,408],[288,442],[457,474],[509,478],[526,473]],[[342,431],[372,402],[369,221],[387,191]],[[400,311],[414,324],[468,335],[515,329]],[[229,361],[256,323],[200,206],[161,155],[113,106],[59,66]],[[263,252],[266,240],[312,208],[463,118],[583,61],[686,22],[756,17],[936,46]],[[602,599],[623,596],[672,604],[745,625],[773,611],[783,599],[763,527],[758,516],[733,497]],[[638,439],[648,454],[734,472],[772,474],[796,468]],[[576,476],[603,450],[608,436],[601,356],[606,291],[622,260],[650,245],[693,235],[766,232],[837,238],[884,256],[889,280],[888,371]]]},"来":{"s":["M 529 635 Q 590 645 655 653 Q 716 663 725 671 Q 735 678 730 688 Q 723 701 695 710 Q 664 717 633 708 Q 584 695 533 682 L 483 673 Q 401 660 308 657 Q 271 653 296 634 Q 341 606 395 617 Q 438 624 484 629 L 529 635 Z","M 321 517 Q 346 492 372 462 Q 384 450 398 449 Q 408 449 413 461 Q 417 474 412 501 Q 405 531 320 560 Q 307 564 300 563 Q 296 559 296 548 Q 297 538 321 517 Z","M 637 574 Q 615 540 572 490 Q 565 483 571 475 Q 578 474 587 478 Q 671 530 712 550 Q 731 554 727 565 Q 721 581 702 602 Q 683 621 660 624 Q 644 624 645 604 Q 646 589 637 574 Z","M 542 376 Q 555 377 847 377 Q 869 376 874 385 Q 881 398 863 413 Q 809 456 768 449 Q 677 433 527 413 L 484 409 Q 337 396 166 379 Q 144 378 160 359 Q 175 343 193 337 Q 215 330 233 335 Q 330 359 439 368 L 542 376 Z","M 481 326 Q 481 161 456 68 Q 444 29 471 -34 Q 478 -52 486 -55 Q 493 -62 500 -53 Q 507 -49 518 -28 Q 528 -3 526 29 Q 525 69 526 356 L 527 413 Q 527 602 529 635 L 533 682 Q 537 722 547 756 Q 556 772 553 785 Q 546 795 490 829 Q 466 845 445 830 Q 441 826 447 809 Q 483 757 483 673 L 484 629 Q 487 548 484 409 L 481 326 Z","M 439 368 Q 432 349 414 325 Q 359 250 297 199 Q 245 153 139 89 Q 120 76 137 73 Q 167 67 269 118 Q 336 161 405 229 Q 448 274 474 315 Q 477 321 481 326 C 515 380 464 424 439 368 Z","M 526 356 Q 616 221 733 77 Q 752 53 787 53 Q 905 52 943 57 Q 953 60 956 65 Q 957 71 941 79 Q 785 142 732 186 Q 644 265 542 376 C 522 398 509 381 526 356 Z"],"m":[[[300,647],[322,639],[384,638],[489,651],[647,682],[719,682]],[[304,554],[370,507],[397,465]],[[660,609],[678,574],[575,482]],[[163,369],[215,358],[372,381],[768,413],[812,409],[862,392]],[[456,824],[486,800],[510,770],[505,291],[489,47],[491,-41]],[[476,364],[392,253],[298,167],[211,110],[137,81]],[[535,370],[578,310],[669,204],[771,105],[947,65]]]},"对":{"s":["M 367 367 Q 404 431 428 515 Q 438 558 468 590 Q 487 609 468 622 Q 444 635 414 642 Q 386 651 360 634 Q 335 624 292 609 Q 244 597 194 590 Q 175 590 170 584 Q 166 571 192 555 Q 222 536 291 560 Q 349 588 356 588 Q 375 588 375 569 Q 356 463 325 400 L 301 356 Q 279 323 253 293 Q 199 235 94 173 Q 79 166 88 160 Q 95 157 117 166 Q 205 199 261 237 Q 298 264 335 316 L 367 367 Z","M 335 316 Q 372 276 412 227 Q 425 208 438 203 Q 445 202 453 210 Q 465 220 456 260 Q 450 299 367 367 L 325 400 Q 246 461 201 491 Q 194 495 190 485 Q 189 473 198 464 Q 247 415 301 356 L 335 316 Z","M 771 530 Q 786 536 914 549 Q 926 548 936 562 Q 937 575 912 587 Q 870 612 786 586 Q 779 585 772 582 L 720 570 Q 657 558 481 537 Q 448 533 474 513 Q 513 483 543 490 Q 622 508 720 522 L 771 530 Z","M 720 522 Q 721 383 724 145 Q 724 123 711 113 Q 702 109 615 121 Q 579 131 583 120 Q 586 113 607 100 Q 683 51 705 21 Q 730 -13 748 -13 Q 763 -13 776 23 Q 792 71 787 146 Q 771 338 771 530 L 772 582 Q 772 688 789 747 Q 805 778 748 802 Q 714 820 693 813 Q 674 806 692 782 Q 714 754 716 719 Q 717 703 720 570 L 720 522 Z","M 510 363 Q 540 332 571 296 Q 584 281 600 281 Q 610 280 617 293 Q 623 306 617 338 Q 610 377 510 412 Q 495 416 488 415 Q 482 411 483 399 Q 486 387 510 363 Z"],"m":[[[178,580],[194,572],[243,572],[363,611],[394,610],[414,595],[388,488],[363,418],[308,322],[244,252],[151,192],[93,165]],[[200,481],[357,338],[406,286],[432,246],[440,216]],[[475,526],[527,515],[853,571],[924,564]],[[700,797],[718,789],[750,756],[744,583],[755,118],[746,88],[730,67],[590,120]],[[492,407],[575,343],[600,299]]]},"不":{"s":["M 606 682 Q 630 694 746 694 Q 878 694 880 695 Q 880 696 882 697 Q 889 710 877 722 Q 804 782 746 759 Q 467 702 200 680 Q 193 681 188 680 Q 175 679 174 668 Q 173 655 192 642 Q 210 630 241 619 Q 251 615 270 624 Q 337 646 474 667 Q 504 673 560 677 L 606 682 Z","M 560 677 Q 559 677 560 676 Q 561 649 550 612 Q 528 567 504 528 L 470 480 Q 463 473 457 464 Q 399 388 333 332 Q 269 274 111 165 Q 101 161 112 156 Q 157 156 322 262 Q 409 329 484 417 L 539 483 Q 635 609 644 615 Q 654 621 652 632 Q 651 644 639 658 Q 624 674 606 682 C 580 697 561 707 560 677 Z","M 504 528 Q 489 550 466 559 Q 454 560 450 553 Q 444 544 470 480 L 484 417 Q 490 222 461 87 Q 448 38 485 -17 Q 486 -20 490 -23 Q 511 -41 523 -11 Q 539 35 539 86 Q 529 386 536 454 Q 540 472 539 483 C 539 486 523 505 504 528 Z","M 632 397 Q 731 321 850 208 Q 868 189 884 184 Q 894 184 901 195 Q 913 210 897 255 Q 873 327 631 429 Q 621 435 620 421 Q 620 406 632 397 Z"],"m":[[[187,667],[251,651],[473,690],[771,730],[840,720],[868,709],[879,698]],[[568,677],[601,633],[527,510],[451,416],[369,331],[300,273],[168,187],[115,161]],[[459,548],[477,527],[506,472],[509,231],[498,73],[503,-13]],[[632,417],[751,340],[825,284],[863,245],[884,200]]]},"才":{"s":["M 592 544 Q 679 550 848 550 Q 870 550 876 560 Q 882 573 863 588 Q 797 636 724 613 Q 666 604 591 589 L 537 580 Q 519 579 502 575 Q 355 556 182 533 Q 158 530 176 511 Q 210 480 253 489 Q 383 525 504 535 L 592 544 Z","M 539 471 Q 540 341 545 136 Q 545 114 533 104 Q 523 95 496 102 Q 465 108 436 113 Q 399 123 403 112 Q 404 105 428 90 Q 507 39 528 8 Q 553 -29 571 -28 Q 587 -28 601 10 Q 617 59 612 138 Q 593 340 592 544 L 591 589 Q 591 688 607 746 Q 625 779 564 802 Q 527 821 507 812 Q 488 805 506 781 Q 530 753 532 715 Q 533 699 537 580 L 539 471 Z","M 504 535 Q 426 384 249 235 Q 203 199 136 149 Q 121 136 133 133 Q 161 121 270 191 Q 378 258 539 471 C 596 546 526 577 504 535 Z"],"m":[[[179,522],[233,513],[381,540],[753,585],[814,581],[863,567]],[[514,796],[532,788],[567,755],[563,593],[578,112],[557,56],[512,68],[410,112]],[[533,532],[517,515],[506,477],[486,447],[428,373],[362,302],[248,203],[159,148],[136,141]]]},"图":{"s":["M 259 728 Q 253 734 226 748 Q 214 754 201 749 Q 192 743 199 729 Q 223 641 225 606 Q 224 602 225 597 Q 234 347 195 173 Q 168 83 198 36 Q 202 30 208 22 Q 218 7 232 21 Q 242 36 246 52 L 251 92 Q 255 128 256 179 Q 272 645 277 675 Q 278 679 278 684 C 281 714 281 714 259 728 Z","M 720 71 Q 745 41 768 -4 Q 778 -26 793 -26 Q 806 -25 814 -4 Q 845 47 823 240 Q 799 663 823 694 Q 824 698 829 702 Q 839 717 839 725 Q 838 738 805 760 Q 745 799 703 784 Q 684 781 652 775 Q 502 760 323 731 Q 290 727 259 728 C 229 727 249 678 278 684 Q 287 685 302 689 Q 315 693 437 713 Q 588 735 703 742 Q 728 743 734 731 Q 758 703 760 370 L 760 353 Q 764 205 766 166 Q 770 117 759 98 Q 755 85 749 85 L 748 85 C 734 58 708 88 720 71 Z","M 465 590 Q 466 591 468 594 Q 484 619 498 629 Q 505 636 503 647 Q 500 657 480 676 Q 461 692 447 693 Q 432 692 437 675 Q 455 630 311 463 Q 302 456 300 451 Q 297 444 308 444 Q 329 447 406 523 L 418 536 Q 431 551 446 568 L 465 590 Z","M 543 450 Q 573 487 605 535 Q 620 557 641 570 Q 654 574 654 583 Q 655 593 632 608 Q 604 627 593 629 Q 584 629 574 622 Q 520 603 465 590 C 436 583 417 575 446 568 Q 473 555 542 582 Q 558 586 564 581 Q 568 577 551 542 Q 535 506 506 472 L 488 450 Q 406 363 282 319 Q 275 316 274 312 Q 275 308 281 308 Q 398 305 519 424 L 543 450 Z","M 760 370 Q 721 383 673 395 Q 628 407 543 450 L 506 472 Q 487 485 466 500 Q 435 524 418 536 C 394 554 384 543 406 523 Q 446 486 488 450 L 519 424 Q 616 340 650 337 Q 696 337 760 353 C 789 360 789 361 760 370 Z","M 479 345 Q 534 287 556 285 Q 568 284 572 300 Q 573 310 564 327 Q 554 343 532 350 Q 498 366 482 368 Q 475 369 474 359 Q 473 352 479 345 Z","M 474 222 Q 504 192 534 156 Q 544 143 558 143 Q 568 142 573 153 Q 579 165 574 192 Q 571 214 541 233 Q 469 270 456 267 Q 452 264 451 253 Q 454 243 474 222 Z","M 246 52 Q 253 52 260 52 Q 408 73 720 71 C 750 71 758 71 748 85 Q 744 95 719 116 Q 701 129 666 124 Q 437 94 251 92 C 221 92 216 51 246 52 Z"],"m":[[[209,738],[233,712],[241,694],[249,620],[242,327],[216,95],[220,28]],[[265,722],[291,708],[433,731],[724,765],[744,760],[777,732],[786,719],[784,465],[799,139],[798,105],[786,54],[792,-10]],[[447,682],[466,651],[453,616],[386,525],[307,451]],[[452,572],[559,600],[594,594],[601,585],[531,468],[472,406],[392,350],[314,319],[280,314]],[[415,521],[428,518],[524,441],[622,381],[669,366],[747,361],[751,366]],[[485,358],[537,322],[556,301]],[[459,258],[538,198],[559,157]],[[253,58],[268,73],[676,99],[739,85]]]},"书":{"s":["M 681 421 Q 708 524 748 557 Q 766 576 750 596 Q 674 654 614 629 Q 572 616 534 604 L 483 593 Q 398 578 312 571 Q 294 570 295 560 Q 298 550 318 544 Q 345 531 383 542 Q 431 551 482 559 L 534 568 Q 570 575 607 582 Q 635 588 646 576 Q 658 566 655 543 Q 645 474 629 418 C 621 389 673 392 681 421 Z","M 531 375 Q 769 399 794 379 Q 801 372 800 357 Q 760 191 741 170 Q 731 154 714 161 Q 683 167 649 174 Q 619 178 640 158 Q 701 103 726 65 Q 733 49 749 56 Q 779 72 807 151 Q 853 319 877 339 Q 896 361 889 370 Q 882 386 826 427 Q 807 445 788 439 Q 754 429 694 423 Q 687 423 681 421 L 629 418 Q 577 415 531 410 L 478 405 Q 375 398 323 385 Q 245 372 188 368 Q 161 367 156 355 Q 153 348 173 335 Q 210 310 246 322 Q 319 346 453 367 Q 463 368 477 369 L 531 375 Z","M 472 -11 Q 478 -39 485 -49 Q 491 -56 499 -54 Q 514 -45 523 20 Q 535 123 532 224 Q 529 267 531 375 L 531 410 Q 531 480 534 568 L 534 604 Q 534 671 551 757 Q 555 776 539 787 Q 505 811 487 814 Q 474 820 456 810 Q 446 801 454 789 Q 484 741 484 647 Q 483 622 483 593 L 482 559 Q 481 489 478 405 L 477 369 Q 464 71 472 -11 Z","M 739 695 Q 764 670 790 642 Q 802 629 817 628 Q 827 628 833 641 Q 837 654 831 684 Q 825 711 737 741 Q 722 745 716 743 Q 712 739 712 727 Q 715 717 739 695 Z"],"m":[[[304,560],[359,556],[525,583],[628,609],[660,605],[699,574],[666,457],[660,443],[635,424]],[[165,353],[233,345],[431,384],[705,407],[789,411],[818,398],[841,362],[789,196],[760,135],[739,118],[641,168]],[[465,799],[499,773],[511,756],[512,738],[495,-44]],[[721,737],[797,680],[816,646]]]},"馆":{"s":["M 272 589 Q 354 749 365 761 Q 375 774 368 788 Q 362 801 329 823 Q 299 839 279 837 Q 260 833 270 811 Q 289 775 278 743 Q 220 562 56 326 Q 46 313 45 307 Q 42 294 57 299 Q 117 315 261 569 L 272 589 Z","M 261 569 Q 280 563 369 587 Q 379 590 382 588 Q 385 585 382 578 Q 361 517 348 489 Q 344 477 342 472 Q 341 462 352 468 Q 362 474 411 532 Q 441 569 471 591 Q 487 601 474 613 Q 461 623 425 641 Q 409 645 396 635 Q 387 629 312 601 Q 294 594 272 589 C 243 582 231 572 261 569 Z","M 321 416 Q 325 431 316 442 Q 291 464 268 475 Q 249 482 240 477 Q 230 470 239 455 Q 281 362 258 188 Q 251 148 217 107 Q 205 91 213 67 Q 223 39 237 28 Q 250 21 263 37 Q 276 65 412 183 Q 431 196 436 206 Q 440 216 430 216 Q 417 216 319 162 Q 309 156 307 166 Q 317 280 317 368 Q 316 395 321 416 Z","M 631 765 Q 662 743 694 713 Q 707 701 722 703 Q 732 704 737 716 Q 741 731 731 759 Q 719 790 625 811 Q 610 814 604 811 Q 600 807 601 795 Q 605 785 631 765 Z","M 548 630 Q 536 660 515 671 Q 511 675 506 671 Q 502 667 501 656 Q 505 626 477 560 Q 467 544 468 526 Q 472 507 481 493 Q 488 483 494 490 Q 506 493 521 540 Q 536 586 544 602 Q 544 603 545 604 C 553 619 553 619 548 630 Z","M 545 604 Q 564 595 618 610 Q 703 644 806 656 Q 810 656 814 656 Q 827 644 824 638 Q 825 635 821 622 Q 797 556 805 553 Q 812 550 827 562 Q 875 599 915 614 Q 949 627 947 635 Q 946 645 875 687 Q 854 702 768 679 Q 726 678 548 630 C 519 622 516 610 545 604 Z","M 593 222 Q 593 264 594 307 L 595 335 Q 596 407 601 435 C 604 456 604 456 596 464 Q 583 483 539 496 Q 529 497 523 490 Q 520 484 528 473 Q 573 361 540 122 Q 516 22 520 7 Q 529 -27 540 -40 Q 552 -53 562 -39 Q 577 -23 588 53 L 591 85 Q 591 137 593 192 L 593 222 Z","M 771 370 Q 787 428 806 445 Q 828 473 805 486 Q 784 498 756 515 Q 737 525 718 513 Q 693 497 661 484 Q 633 474 596 464 C 567 456 571 430 601 435 Q 610 436 622 440 Q 662 452 698 460 Q 722 467 727 457 Q 733 453 728 427 Q 724 402 716 372 C 708 343 763 341 771 370 Z","M 594 307 Q 601 306 613 309 Q 665 325 780 345 Q 789 346 789 354 Q 789 361 771 370 C 748 382 745 381 716 372 Q 649 350 595 335 C 566 327 564 308 594 307 Z","M 813 122 Q 834 183 863 204 Q 879 223 864 241 Q 846 254 793 277 Q 775 284 754 275 Q 699 250 593 222 C 564 214 563 188 593 192 Q 605 192 747 226 Q 762 230 768 224 Q 780 212 759 123 C 752 94 803 94 813 122 Z","M 588 53 Q 594 47 619 52 Q 686 68 832 83 Q 842 84 844 94 Q 844 103 813 122 C 796 133 788 131 759 123 Q 665 98 591 85 C 561 80 560 64 588 53 Z"],"m":[[[281,822],[316,789],[323,772],[277,657],[222,547],[155,435],[95,350],[54,308]],[[265,573],[384,608],[417,603],[420,598],[407,567],[348,473]],[[248,466],[287,422],[292,319],[279,159],[284,128],[320,135],[429,209]],[[609,805],[690,758],[719,721]],[[511,661],[521,639],[522,613],[492,531],[490,502]],[[552,610],[565,619],[695,652],[823,673],[850,662],[868,641],[809,558]],[[531,486],[543,480],[568,450],[574,382],[572,200],[550,13],[551,-34]],[[605,443],[621,456],[724,488],[746,484],[768,462],[750,398],[723,378]],[[598,314],[609,324],[722,354],[780,354]],[[594,200],[609,211],[758,251],[780,251],[815,219],[793,150],[766,134]],[[595,58],[615,71],[756,99],[806,102],[835,94]]]}};
+const app=document.getElementById("app"),R=[["↶","No la sé"],["~","Me costó"],["✓","Bien"],["✓✓","Fácil"]];
+let mode="check",n=0,shown=false,rate=0,py=false,all=false,last=null,timer=0;
+const ic=(d)=>'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="'+d+'"/></svg>';
+const VOZ="M11 5 6 9H2v6h4l5 4zM15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14",REDO="M3 12a9 9 0 1 0 3-6.7L3 8M3 3v5h5",EYE="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12M12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6",X="M18 6 6 18M6 6l12 12";
+const RICE='<svg viewBox="0 0 100 100" stroke="var(--grid-line)" stroke-dasharray="3 4" aria-hidden="true"><path d="M50 0V100M0 50H100M0 0 100 100M100 0 0 100" vector-effect="non-scaling-stroke"/></svg>';
+const speak=(t)=>{try{const u=new SpeechSynthesisUtterance(t);u.lang="zh-CN";speechSynthesis.cancel();speechSynthesis.speak(u)}catch{}};
+let uid=0;
+function cell(c,at,draw){const id="c"+uid++;const g='<g transform="scale(1,-1) translate(0,-900)">';
+  const body=draw?D[c].s.map((s,j)=>'<clipPath id="'+id+j+'"><path d="'+s+'"/></clipPath><path class="m" pathLength="100" clip-path="url(#'+id+j+')" style="animation-delay:'+(at+j)*.38+'s" d="M'+D[c].m[j].map(p=>p.join(" ")).join("L")+'"/>').join(""):D[c].s.map(s=>'<path d="'+s+'"/>').join("");
+  return '<div class="cell">'+RICE+'<svg class="han" viewBox="0 0 1024 1024" aria-hidden="true">'+g+body+'</g></svg></div>'}
+const phrase=(w,s)=>'<div class="ex"><div><p class="zh" lang="zh-Hans">'+s[0].split(w.h).join("<b>"+w.h+"</b>")+'</p><p class="t">'+s[1]+'</p><p class="t">'+s[2]+'</p></div><button class="say" data-say="'+s[0]+'" aria-label="Oír la frase">'+ic(VOZ)+'</button></div>';
+function draw(anim){
+  document.querySelectorAll("[data-m]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.m===mode));
+  if(n>=W.length){app.innerHTML='<div class="end"><h1 tabindex="-1">Eso es todo</h1><button class="go" data-a="restart">Empezar otra vez</button></div>'+toast();return}
+  const w=W[n],cs=[...w.h];let at=0;
+  const cells=cs.map(c=>{const h=cell(c,at,anim);at+=D[c].s.length;return h}).join("");
+  const q=!shown?"¿Qué tal la recuerdas?":rate?"¿Era eso? Si no, cambia tu respuesta.":"¿Qué tal la recordabas?";
+  app.innerHTML='<header class="top"><button class="x" aria-label="Salir">'+ic(X)+'</button><div class="bar"><i style="width:'+n/W.length*100+'%"></i></div><span class="n">'+(n+1)+" / "+W.length+'</span></header><div class="desk"><main class="card" style="--k:'+cs.length+'"><div class="left'+(shown?" a":"")+'"><div class="cells" role="img" aria-label="'+w.h+'">'+cells+'</div>'+(shown?"":'<p class="py" lang="zh-Latn">'+(py?w.py:"")+'</p><div class="tools"><button data-a="redo">'+ic(REDO)+'Repetir trazo</button><button data-a="py" aria-pressed="'+py+'">'+ic(EYE)+(py?"Ocultar":"Mostrar")+' pinyin</button></div>')+'</div>'+
+  (shown?'<section class="ans" aria-label="Respuesta"><div class="head"><div><p class="py" lang="zh-Latn">'+w.py+'</p><p class="es'+(w.es.length>26?" l":"")+'">'+w.es+'</p></div><button class="say" data-say="'+w.h+'" aria-label="Oír la palabra">'+ic(VOZ)+'</button></div>'+w.s.slice(0,all?3:1).map(s=>phrase(w,s)).join("")+'<div class="more">'+(all?"":'<button data-a="all">Ver la ficha completa</button>')+(rate>2||!rate?'<button data-a="known">Ya la sé: en 30 días</button>':"")+'</div></section>':'<p class="hint">Dilo en voz baja antes de decidir.</p>')+
+  '</main><footer class="foot"><div>'+(shown&&!rate?"":'<button class="go" data-a="'+(shown?"next":"show")+'">'+(shown?"Siguiente":"Mostrar respuesta")+'</button>')+'<p class="q" id="q">'+q+'</p><div class="rates" role="group" aria-labelledby="q">'+R.map((r,i)=>'<button data-r="'+(i+1)+'" aria-pressed="'+(rate===i+1)+'"><i aria-hidden="true">'+r[0]+'</i><span>'+r[1]+' <kbd>'+(i+1)+'</kbd></span></button>').join("")+'</div><p class="keys">'+(shown?rate?"Espacio: siguiente · ":"":"Espacio: mostrar respuesta · ")+'1 a 4: decidir</p></div></footer></div>'+toast();
+}
+const toast=()=>last?'<div class="toast" role="status"><span><b lang="zh-Hans">'+last.h+'</b> · '+R[last.r-1][1]+'</span><button data-a="undo">Deshacer</button></div>':"";
+const next=()=>{n++;shown=false;rate=0;all=false;py=false;draw(true)};
+function pick(r){
+  if(shown&&!rate){last=null;return next()}            // vio la respuesta sin decidir: como hoy
+  if(shown){rate=r;return draw()}                      // cambia de opinión tras comprobar
+  if(mode==="direct"&&r>2){last={h:W[n].h,r,n};clearTimeout(timer);timer=setTimeout(()=>{last=null;document.querySelector(".toast")?.remove()},5000);return next()}
+  rate=r;shown=true;last=null;draw();
+}
+const act={show(){shown=true;last=null;draw()},next,known:next,redo(){draw(true)},py(){py=!py;draw()},all(){all=true;draw()},undo(){n=last.n;last=null;shown=true;rate=0;draw()},restart(){n=0;last=null;shown=false;rate=0;draw(true)}};
+document.addEventListener("click",(e)=>{const b=e.target.closest("button");if(!b)return;if(b.dataset.m){mode=b.dataset.m;act.restart()}else if(b.dataset.say)speak(b.dataset.say);else if(b.dataset.r)pick(+b.dataset.r);else act[b.dataset.a]?.()});
+document.addEventListener("keydown",(e)=>{if(n>=W.length||e.target.closest?.("button")&&e.key===" ")return;if("1234".includes(e.key))pick(+e.key);else if(e.key===" "){e.preventDefault();if(!shown)act.show();else if(rate)next()}});
+const st={inicial(){},bien(){pick(3)},nolase(){pick(1)},respuesta(){act.show()},larga(){n=2;draw()},largabien(){n=4;draw();pick(3)},directo(){mode="direct";draw();pick(4)}};
+const go=()=>{mode="check";n=0;shown=false;rate=0;last=null;all=false;draw(!location.hash);st[location.hash.slice(1)]?.()};
+addEventListener("hashchange",go);go();
+</script>
+</body>
+</html>
