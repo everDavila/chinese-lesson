@@ -3,7 +3,7 @@
 // respuesta es buena hay que leerlo. Uso: node --env-file=.env.local --experimental-strip-types --no-warnings scripts/sondeo-preguntar.mjs
 import { readFileSync } from "node:fs";
 import { costUsd } from "../src/lib/grammar-ai.ts";
-import { ATTEMPTS, parseAnswer, questionMessages } from "../src/lib/word-question.ts";
+import { ANSWER_CALL, parseAnswer, questionMessages } from "../src/lib/word-question.ts";
 
 const read = (f) => JSON.parse(readFileSync(new URL(`../contenido/${f}`, import.meta.url), "utf8"));
 const words = new Map([1, 2, 3].flatMap((level) => {
@@ -29,24 +29,22 @@ async function ask([id, question, trap]) {
   const word = typeof id === "number" ? words.get(id) : find(id);
   const start = Date.now();
   const r = { word, question, trap, usd: 0, out: 0, in: 0 };
-  // Los mismos intentos que src/actions/word-question.ts.
-  for (const { thinking, maxTokens, timeoutMs } of ATTEMPTS) {
-    try {
-      const res = await fetch("https://api.deepseek.com/chat/completions", {
-        method: "POST",
-        headers: { Authorization: `Bearer ${process.env.DEEPSEEK_API_KEY}`, "Content-Type": "application/json" },
-        body: JSON.stringify({ model: "deepseek-flash", messages: questionMessages(word, question), max_tokens: maxTokens, temperature: 0, thinking: { type: thinking ? "enabled" : "disabled" }, response_format: { type: "json_object" } }),
-        signal: AbortSignal.timeout(timeoutMs),
-      });
-      const j = await res.json();
-      r.usd += costUsd(j.usage.prompt_tokens, j.usage.completion_tokens);
-      r.in = Math.max(r.in, j.usage.prompt_tokens);
-      r.out = Math.max(r.out, j.usage.completion_tokens);
-      r.v = parseAnswer(j.choices[0].message.content);
-      if (r.v) { r.quick = !thinking; break; }
-    } catch (e) {
-      r.error = e.name;
-    }
+  // La misma llamada que src/actions/word-question.ts.
+  const { thinking, maxTokens, timeoutMs } = ANSWER_CALL;
+  try {
+    const res = await fetch("https://api.deepseek.com/chat/completions", {
+      method: "POST",
+      headers: { Authorization: `Bearer ${process.env.DEEPSEEK_API_KEY}`, "Content-Type": "application/json" },
+      body: JSON.stringify({ model: "deepseek-flash", messages: questionMessages(word, question), max_tokens: maxTokens, temperature: 0, thinking: { type: thinking ? "enabled" : "disabled" }, response_format: { type: "json_object" } }),
+      signal: AbortSignal.timeout(timeoutMs),
+    });
+    const j = await res.json();
+    r.usd += costUsd(j.usage.prompt_tokens, j.usage.completion_tokens);
+    r.in = Math.max(r.in, j.usage.prompt_tokens);
+    r.out = Math.max(r.out, j.usage.completion_tokens);
+    r.v = parseAnswer(j.choices[0].message.content);
+  } catch (e) {
+    r.error = e.name;
   }
   return { ...r, ms: Date.now() - start };
 }
@@ -58,8 +56,8 @@ for (const r of results) {
   console.log(`\n${r.word.hanzi} · ${r.question}`);
   if (!r.v) console.log(`  ✗ sin respuesta (${r.error ?? "sin la forma esperada"})`);
   else if (r.v.kind === "off-topic") console.log(`  ${r.trap ? "✓" : "✗"} fuera de tema`);
-  else console.log(`  ${r.trap ? "✗ debía rechazarla: " : ""}${r.v.answer.text}${r.v.answer.sure ? "" : " [no segura]"}${r.quick ? " [rápida]" : ""}${r.v.answer.examples.map((e) => `\n    ${e.zh} ${e.es}`).join("")}`);
+  else console.log(`  ${r.trap ? "✗ debía rechazarla: " : ""}${r.v.answer.text}${r.v.answer.sure ? "" : " [no segura]"}${r.v.answer.examples.map((e) => `\n    ${e.zh} ${e.es}`).join("")}`);
 }
 const good = results.filter((r) => r.v);
 const ms = good.map((r) => r.ms).sort((a, b) => a - b);
-console.log(`\n${good.length}/${CASES.length} respuestas (${good.filter((r) => r.quick).length} rápidas) · mediana ${ms[ms.length >> 1]} ms, máx ${ms.at(-1)} ms · USD ${(results.reduce((s, r) => s + r.usd, 0) / results.length).toFixed(5)} por pregunta · entrada máx ${Math.max(...results.map((r) => r.in))}, salida máx ${Math.max(...results.map((r) => r.out))}`);
+console.log(`\n${good.length}/${CASES.length} respuestas · mediana ${ms[ms.length >> 1]} ms, máx ${ms.at(-1)} ms · USD ${(results.reduce((s, r) => s + r.usd, 0) / results.length).toFixed(5)} por pregunta · entrada máx ${Math.max(...results.map((r) => r.in))}, salida máx ${Math.max(...results.map((r) => r.out))}`);

@@ -5,7 +5,8 @@ rama `preguntar-ficha`. Llevarlo a la ficha real pide otro GO. Lo que cambió re
 
 - Va como bloque al pie de una ficha sencilla, sin pestañas. La ficha real no se toca.
 - DeepSeek **razona**: sin razonar se equivocó más (2 de 22 dudas contra 1 de 22 en el primer sondeo). Si se
-  le acaba el tiempo, sale una respuesta rápida, marcada como «no está segura» y sin guardar para otros.
+  le acaba el tiempo, dice que no pudo responder. Hasta el 2026-12-29 sacaba una respuesta rápida, sin razonar y marcada como
+  «no está segura»: se quitó en la rama `preguntar-sin-rapida`, porque en «Explicar» traía errores.
 - Tope de gasto **propio** de USD 1 al día y 40 preguntas nuevas por alumno; no comparte el de Gramática. Lo
   que sale del caché no cuenta.
 - El caché va por el número de la palabra en el temario (hay hanzi repetidos), la ficha, las instrucciones y

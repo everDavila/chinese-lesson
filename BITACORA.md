@@ -5612,3 +5612,15 @@ to find Server Action»), tres minutos después de crearse otro despliegue. Esa 
 - Origen: a las 22:22, tras publicar `ceaafc54`, producción rechazó una petición de la clase. La integradora solo miraba la última respuesta guardada antes de publicar. Desde ahora mira también `student_classes` de hoy sin `finished_at` y, si hay una abierta, pregunta a Ever.
 - Pruebas sobre la unión: tsc, eslint, 640 unitarias, next build, validadores, visuales, Xiaomo (los 2 fallos conocidos), retomar-version-vieja y version-nueva con dos compilaciones, siete recorridos de la clase y traduccion-pintada.
 - Sin probar: celular real y producción con sesión.
+
+## 2026-12-29 — «Preguntar» ya no saca la respuesta rápida (`preguntar-sin-rapida`)
+
+- **Por qué:** cuando la IA se quedaba sin tiempo razonando, «Preguntar» mostraba una segunda respuesta sin razonar. En «Explicar» esa misma reserva dijo que 跟 no significa «y», y ahí se quitó.
+- **Ahora** los dos usan una sola llamada razonada: 3300 tokens de salida y 24 s (antes 2500 y 18 s, más 500 y 6 s de la rápida). La espera máxima sigue en 24 s y el tope de gasto no cambia. Si no llega, sale el aviso de siempre.
+- Se va el bucle de intentos de `src/actions/word-question.ts`. Sin migración. Las respuestas guardadas siguen valiendo.
+- **Probado:** `tsc`, `eslint`, unitarias (una nueva: el peor caso cabe en la reserva) y `next build`. La pantalla no cambia: sin capturas.
+- **Sondeo con DeepSeek** (GO de Ever, USD 0,026): 32 de 32 con respuesta y las dos trampas rechazadas. Mediana 2,2 s, máximo 6,0 s y 1419 tokens de salida: ninguna habría necesitado la rápida.
+  Leídas una por una, un error claro: en 得 aconseja añadir 了 al final si la acción ya terminó (跑得很快 no lo lleva). También generaliza que con 昨天 el verbo lleva 了. No las ha revisado nadie que sepa bien chino.
+- **Sin probar:** en producción con sesión, y el aviso cuando de verdad se acaba el tiempo.
+
+**LISTA PARA INTEGRAR** (2026-12-29). Sin migración, variables ni dependencias.
