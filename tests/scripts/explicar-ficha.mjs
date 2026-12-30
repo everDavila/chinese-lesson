@@ -106,6 +106,9 @@ try {
     await answer(b.page).waitFor();
     check("en «Repasar» también sale, sin gastar", !saved || (await b.calls()) === before);
     await shots(b.page, "4-repasar", answer(b.page));
+    await answer(b.page).getByRole("button", { name: /^Reportar/ }).click();
+    await b.page.getByRole("dialog").getByRole("textbox").pressSequentially("1234");
+    check("escribir números en el reporte no valora la palabra", (await b.page.getByRole("dialog").getByRole("textbox").inputValue()) === "1234" && (await answer(b.page).count()) === 1);
     await b.page.goto(`${base}/estudiante?fuente=hsk-1&n=5&ejercicio=estudiar`);
     await b.page.getByRole("heading", { name: /^Conoce la palabra 1/ }).waitFor();
     check("en «Estudiar» está el botón", (await button(b.page).count()) === 1);

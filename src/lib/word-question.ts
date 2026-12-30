@@ -52,6 +52,15 @@ export const ATTEMPTS = [
   { thinking: false, maxTokens: 500, timeoutMs: 6_000 },
 ] as const;
 
+/**
+ * «Explicar» se guarda para todos, así que no usa la respuesta rápida: se equivoca más y no se guardaría. Todo el
+ * margen va a un intento razonado, con el mismo tope de gasto: 900 de entrada y 3300 de salida caben en la reserva.
+ */
+export const EXPLAIN_ATTEMPTS = [{ thinking: true, maxTokens: 3300, timeoutMs: 24_000 }] as const;
+
+type Attempt = { thinking: boolean; maxTokens: number; timeoutMs: number };
+export type Attempts = readonly Attempt[];
+
 export function questionMessages(word: AskedWord, question: string) {
   const user = JSON.stringify({ palabra: word.hanzi, pinyin: word.pinyin, significado: word.meaning, nivelHSK: word.level, frasesDeLaFicha: word.sentences.map((s) => s.zh), pregunta: tidy(question) });
   return [
