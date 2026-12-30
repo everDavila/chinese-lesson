@@ -5748,3 +5748,23 @@ y un solo botón rojo; la hoja para elegir palabras en renglones, con la cantida
 **LISTA PARA INTEGRAR** (2026-12-30). Sin migración, variables ni dependencias.
 
 Capturas: `bitacora-capturas/2026-12-30/entrada-practicar-*.png`.
+## 2026-12-30 — La ficha y las tarjetas, sin IA (rama `tarjetas-sin-ia`)
+
+**Pedido de Ever:** quitar «Explicar» con IA de las tarjetas y dejar la IA solo en lo de gramática. Nivel: Concentración.
+
+**Qué cambia.** En la ficha, en el reverso de «Repasar» y en la consulta de una palabra ya no salen «Explicar» ni «¿Tienes una
+duda…?». Las 117 palabras de HSK 1 a 3 con nota escrita a mano la conservan en «Matiz», el apartado que ya existía. Se borran
+`ExplainWord`, la acción `explainWord` y la consulta a `word_levels` que cada práctica hacía solo para esto. Privacidad al día
+en los tres idiomas.
+
+**Qué sigue igual.** Gramática, «Corregir mi chino», «Tu frase» de Clase de hoy, «Conversa» y el piloto
+`/lab/preguntar-en-la-ficha`. Las respuestas guardadas en la base no se tocan. Sin migración, variables ni dependencias.
+
+**Pruebas.** tsc, eslint, 645 unitarias (sale la de «Explicar») y build bien. `tests/scripts/ficha-sin-ia.mjs` (nuevo, `hanzi-dev`, alumno
+temporal ya borrado): falla con el código viejo y pasa con el nuevo, con 爱 y 八, a 390 px. Reemplaza a `ficha-con-sesion`,
+`explicar-ficha` y `preguntar-real`, que probaban lo retirado. `matices-hsk.mjs` busca ahora «Matiz», sin repetirlo.
+**Sin probar:** la ficha a 360 y 1280 px, visuales, Xiaomo, celular real y producción.
+
+**LISTA PARA INTEGRAR** (2026-12-30). Puede chocar con `repasar-ficha`, que toca la misma ficha.
+
+Capturas: `2026-12-30/sin-ia-{antes,despues}-{ficha,tarjeta}-{con,sin}-matiz-390-{claro,oscuro}.png`.

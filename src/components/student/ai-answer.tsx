@@ -8,8 +8,7 @@ import { Button } from "@/components/ui/button";
 import { speakChinese } from "@/lib/speech";
 import { splitHanzi } from "@/lib/word-question";
 
-// Lo que responde la IA en la ficha: texto, ejemplos con audio, el aviso y la bandera de reportar.
-// Lo comparten «Preguntar» y «Explicar».
+// Lo que responde la IA en el piloto de «Preguntar»: texto, ejemplos con audio, el aviso y la bandera de reportar.
 
 export type Answer = Extract<QuestionResult, { kind: "answer" }>;
 

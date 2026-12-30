@@ -36,7 +36,7 @@ try {
       const id = senses.find((s) => s.catalog_source_order === m.orden).id;
       await page.goto(`http://localhost:${port}/es/estudiante/palabra/${id}`);
       await page.waitForLoadState("networkidle");
-      const boton = page.locator("main").getByTestId("explain").getByRole("button").first();
+      const boton = page.locator("main").locator("button, summary", { hasText: /^Matiz$/ }).first();
       await boton.click();
       await boton.evaluate((e) => e.scrollIntoView({ block: "center" }));
       const texto = plano(await page.locator("main").innerText());

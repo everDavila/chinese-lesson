@@ -17,7 +17,10 @@ rama `preguntar-ficha`. Llevarlo a la ficha real pide otro GO. Lo que cambió re
 - Código: `src/lib/word-question.ts`, `src/actions/word-question.ts`, `src/components/student/ask-word.tsx`,
   migración `20261228030000`. Sondeo: `scripts/sondeo-preguntar.mjs`.
 
-**En las fichas reales** desde la rama `preguntar-real` (GO de Ever, 2026-12-28): plegado al pie de la ficha, al
+**Fuera de las fichas reales desde el 2026-12-30** (rama `tarjetas-sin-ia`), por pedido de Ever: la IA queda para lo de
+gramática. Se fueron «Preguntar» y «Explicar»; el piloto de `/lab` sigue.
+
+Antes: **en las fichas reales** desde la rama `preguntar-real` (GO de Ever, 2026-12-28): plegado al pie de la ficha, al
 estudiar y en los resultados, solo HSK 1 a 3. En el repaso no va.
 
 Lo que sigue es la propuesta original.

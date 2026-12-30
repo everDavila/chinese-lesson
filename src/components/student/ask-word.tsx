@@ -4,11 +4,10 @@ import { useEffect, useId, useRef, useState } from "react";
 import { askAboutWord, type QuestionResult } from "@/actions/word-question";
 import { Button, buttonVariants } from "@/components/ui/button";
 import { Link } from "@/i18n/navigation";
-import { cn } from "@/lib/utils";
 import { questionProblem, suggestionsFor, type QuestionProblem } from "@/lib/word-question";
 import { AiAnswer, Mixed, type Answer } from "./ai-answer";
 
-// «Preguntar» al pie de la ficha de una palabra (BRIEF-PREGUNTAR-IA.md): una duda, una respuesta corta de la IA.
+// «Preguntar» sobre una palabra, en su piloto de /lab (BRIEF-PREGUNTAR-IA.md): una duda, una respuesta corta de la IA.
 // Sin conversación: «Preguntar otra cosa» empieza de nuevo. Quien lo use pone key={order} para que cada
 // palabra arranque limpia.
 
@@ -19,8 +18,7 @@ const PROBLEM: Record<QuestionProblem, string> = {
 };
 const FAILED = "No pude responder ahora. Tu pregunta sigue aquí: intenta de nuevo en un rato.";
 
-/** `titled`: con su título y su línea. En la ficha real no hace falta: los pone el plegable que lo abre. */
-export function AskWord({ order, hanzi, signedIn, titled = true }: { order: number; hanzi: string; signedIn: boolean; titled?: boolean }) {
+export function AskWord({ order, hanzi, signedIn }: { order: number; hanzi: string; signedIn: boolean }) {
   const id = useId();
   const [question, setQuestion] = useState("");
   const [busy, setBusy] = useState(false);
@@ -52,8 +50,8 @@ export function AskWord({ order, hanzi, signedIn, titled = true }: { order: numb
   };
 
   return (
-    <section aria-label="Preguntar" data-testid="ask" className={cn("flex flex-col gap-3", titled && "border-t border-border pt-5")}>
-      {titled && <h2 className="text-lg font-semibold">Preguntar</h2>}
+    <section aria-label="Preguntar" data-testid="ask" className="flex flex-col gap-3 border-t border-border pt-5">
+      <h2 className="text-lg font-semibold">Preguntar</h2>
       {!signedIn ? (
         <div className="flex flex-col items-start gap-3">
           <p>Entra con tu cuenta para preguntar sobre esta palabra.</p>
@@ -77,7 +75,7 @@ export function AskWord({ order, hanzi, signedIn, titled = true }: { order: numb
         </div>
       ) : (
         <form className="flex flex-col gap-3" onSubmit={(e) => { e.preventDefault(); void ask(); }}>
-          <label htmlFor={id} className={cn("text-sm text-muted-foreground", !titled && "sr-only")}>¿Qué duda tienes sobre <span lang="zh-Hans" className="font-hanzi text-base text-foreground">{hanzi}</span>?</label>
+          <label htmlFor={id} className="text-sm text-muted-foreground">¿Qué duda tienes sobre <span lang="zh-Hans" className="font-hanzi text-base text-foreground">{hanzi}</span>?</label>
           <textarea
             ref={fieldRef}
             id={id}
