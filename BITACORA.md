@@ -5698,7 +5698,8 @@ nuevo logro».
 **Para que no vuelva.** `validate:spanish` revisa ahora también las notas culturales, las palabras y frases añadidas y la lección
 de demo. No mira los significados de HSK 4-9, la gramática ni las lecturas.
 
-**Probado.** `hanzi-dev`: respaldo, lote aplicado y repetido sin cambios. En producción solo se simuló: encajan las 19.
+**Probado.** `hanzi-dev`: respaldo, lote aplicado y repetido sin cambios. En producción, igual: aplicado y repetido sin cambios.
 tsc, eslint, 646 unitarias, validate:content, validate:spanish y build bien. **Sin probar:** en pantalla.
 
-**Estado.** NO está lista para integrar: falta el GO de Ever para los textos y la carga en producción.
+**LISTA PARA INTEGRAR** (2026-12-30). Sin migración, variables ni dependencias. Con GO de Ever, los 19 textos ya están en
+producción (respaldo `supabase-2026-12-30T0542.json`); no hay que cargar nada.
