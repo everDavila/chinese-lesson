@@ -1,8 +1,8 @@
 "use server";
 
 import { limaDay } from "@/lib/answer-memory";
-import { isClassMinutes, isStartLevel, isUnsettled, type ClassMinutes, type StartLevel } from "@/lib/class-plan";
-import { CHECK_EXERCISE, closingOf, getClass, getClassSettings, getTodayClass, loadBlock, planToday, settledPlan, type ClassClosing, type LoadedBlock, type StoredClass } from "@/lib/class-data";
+import { isClassMinutes, isStartLevel, isUnsettled, planMinutes, type ClassMinutes, type ClassPlan, type StartLevel } from "@/lib/class-plan";
+import { CHECK_EXERCISE, closingOf, getClass, getClassSettings, getTodayClass, loadBlock, planTopic, planToday, settledPlan, type ClassClosing, type LoadedBlock, type StoredClass } from "@/lib/class-data";
 import { nextState } from "@/lib/srs";
 import { createClient } from "@/lib/supabase/server";
 
@@ -38,6 +38,11 @@ export async function startClass(minutes: ClassMinutes, drafts = false): Promise
   if (!startLevel) return null;
   const [plan] = await planToday(startLevel, [minutes], drafts === true);
   if (!plan.blocks.length) return null;
+  return insertClass(supabase, id, minutes, plan);
+}
+
+/** Guarda la clase y la devuelve. Si se abrió otra a la vez, devuelve esa. */
+async function insertClass(supabase: Awaited<ReturnType<typeof createClient>>, id: string, minutes: ClassMinutes, plan: ClassPlan): Promise<StoredClass | null> {
   const insert = () => supabase.from("student_classes").insert({ minutes, plan });
   let { error } = await insert();
   if (error?.code === "23505") {
@@ -53,6 +58,37 @@ export async function startClass(minutes: ClassMinutes, drafts = false): Promise
   }
   await supabase.from("student_settings").upsert({ student_id: id, class_minutes: minutes, updated_at: new Date().toISOString() });
   return getTodayClass();
+}
+
+export type TopicStart = { kind: "started" } | { kind: "open"; /** Minutos que le quedan. */ left: number } | { kind: "failed" };
+
+/**
+ * Empieza una clase sobre un tema («Pide tu clase»). Con otra a medias no hace nada y lo dice; con `replace`, la cierra
+ * donde iba (lo hecho queda guardado) y abre esta.
+ */
+export async function startTopicClass(minutes: ClassMinutes, topicId: number, useful: string[], replace = false): Promise<TopicStart> {
+  const failed = { kind: "failed" } as const;
+  if (!isClassMinutes(minutes) || !Number.isInteger(topicId) || !Array.isArray(useful) || useful.length > 5 || !useful.every((w) => typeof w === "string" && w.length <= 8)) return failed;
+  const { supabase, id } = await session();
+  if (!id) return failed;
+  const [stored, { startLevel }] = await Promise.all([getTodayClass(), getClassSettings()]);
+  if (!startLevel) return failed;
+  const open = stored && !stored.finished ? stored : null;
+  if (open && replace !== true) return { kind: "open", left: planMinutes(open.plan, open.block) };
+  const plan = await planTopic(startLevel, minutes, topicId, useful);
+  if (!plan?.blocks.length) return failed;
+  const setFinished = (at: string | null) => supabase.from("student_classes").update({ finished_at: at }).eq("id", (open as StoredClass).id);
+  if (open) {
+    const { error } = await setFinished(new Date().toISOString());
+    if (error) return failed;
+  }
+  const cls = await insertClass(supabase, id, minutes, plan);
+  // Si la nueva no se pudo guardar (tope del día, conexión), la que estaba a medias vuelve a quedar abierta.
+  if (!cls || cls.id === open?.id) {
+    if (open) await setFinished(null);
+    return failed;
+  }
+  return { kind: "started" };
 }
 
 /** El material de un bloque. null si la clase no es suya o no existe. */

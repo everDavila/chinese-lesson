@@ -25,6 +25,12 @@ export type Lab = {
 // Textos en messages/*.json → Lab.items.<slug>.{title,summary,history}.
 const REGISTRY: Lab[] = [
   {
+    // El alumno cuenta qué necesita y DeepSeek elige uno de los 100 temas; la clase la arman las reglas de siempre. Brief en
+    // BRIEF-PIDE-TU-CLASE.md; temas e instrucciones en src/lib/class-topics.ts.
+    slug: "pide-tu-clase",
+    history: [{ date: "2026-12-31", id: "start" }],
+  },
+  {
     // Escenas cortas con metas: la IA hace de la otra persona y corrige al final. Brief en BRIEF-CONVERSA.md;
     // lógica en src/lib/conversa.ts, escenas en contenido/conversa/escenas.json.
     slug: "conversa",

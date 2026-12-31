@@ -5786,3 +5786,15 @@ Capturas: `2026-12-30/sin-ia-{antes,despues}-{ficha,tarjeta}-{con,sin}-matiz-390
 - **Sin probar:** si DeepSeek elige bien, cuánto cuesta cada pedido y un celular real.
 
 Capturas: `bitacora-capturas/2026-12-30/pide-tu-clase-{inicio,pedir,cena,lejos,temas}-390.png` y `pide-tu-clase-cena-1280-oscuro.png`.
+
+## 2026-12-31 — «Pide tu clase»: sondeo con DeepSeek y piloto en el laboratorio (`clase-a-pedido`)
+
+- **Qué hace:** en `/lab/pide-tu-clase` el alumno escribe para qué necesita el chino, DeepSeek elige uno de los 100 temas y se abre una clase de verdad con las palabras de ese tema que no ha visto. Brief en `BRIEF-PIDE-TU-CLASE.md`.
+- **Sondeo:** la versión final acierta 49 de 52 pedidos inventados, 16 de 16 en los escritos después de ajustar, en menos de un segundo y a unos USD 0,0017 cada uno. La primera versión inventaba el motivo («andén», «batería»): ahora la IA solo señala palabras del tema y el texto sale de los significados de Renshi.
+- **Clase a medias:** solo hay una abierta por día, así que pregunta si seguirla o cerrarla. Si la nueva no se puede guardar, la anterior vuelve a abrirse.
+- **Base:** migración `20261231000000_pide_tu_clase.sql` (conteo y tope de gasto, sin el texto). Aplicada solo en `hanzi-dev`, con respaldo previo. **En producción, no.**
+- **Comprobado:** tipos, eslint, 659 pruebas unitarias, compilación y `tests/scripts/pide-tu-clase.mjs` contra `hanzi-dev` con DeepSeek real en 360 oscuro, 390 claro y 1280 oscuro. `clase-de-hoy.mjs` pasa. `clase-en-inicio.mjs` falla en «sin franja de laboratorio» por un error de la propia prueba, ya corregido en `clase-arranca-con-frases`.
+- **Corrección:** el prototipo mostraba 点 como «hora» en «Pedir en un restaurante». Era un error del prototipo: en la app, en desarrollo y en producción, ahí dice «pedir (comida)».
+- **Sin probar:** celular real, pedidos de alumnos reales y la entrada desde Inicio, que no está en este piloto.
+
+Capturas: `bitacora-capturas/2026-12-31/pide-piloto-*-390.png` y `pide-piloto-*-1280-oscuro.png` (pedir, tema, clase, temas, clase a medias, no hay, hoy, oído, no entendí y caída).

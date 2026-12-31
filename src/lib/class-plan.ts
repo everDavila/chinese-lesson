@@ -359,6 +359,31 @@ export function buildPlan(input: PlanInput): ClassPlan {
   return { version: 1, minutes, note, newSenses, blocks: blocks.some((b) => b.kind !== "fallos") ? blocks : [] };
 }
 
+export type AskedTopic = { title: string; /** Las que no ha visto, en el orden en que se enseñan. */ fresh: readonly string[]; /** Las que ya vio. */ seen: readonly string[] };
+
+/** Cuántas nuevas caben en una clase pedida: aunque haya atraso, media tanda; con menos no se aprende el tema. */
+export const askedLimit = (input: Pick<PlanInput, "minutes" | "last"> & { overdue: number }) => (newLimit(input).cut ? HALF_BATCH : sizeOf(input.minutes, "nuevas"));
+
+/** La clase de un tema que pidió el alumno («Pide tu clase»). Lo demás, repaso y oído, sigue como en cualquier clase. */
+export function buildAskedPlan(input: PlanInput, { title, fresh, seen }: AskedTopic): ClassPlan {
+  const { minutes } = input;
+  const newSenses = fresh.slice(0, askedLimit({ ...input, overdue: input.overdue.length }));
+  const missing = sizeOf(minutes, "nuevas") - newSenses.length;
+  const queue = input.overdue.filter((id) => !newSenses.includes(id));
+  const review = queue.slice(0, sizeOf(minutes, "repaso") + reviewsFor(missing));
+  const rest = queue.length - review.length;
+  const note = newSenses.length ? `Pediste «${title}»: hoy ${newSenses.length === 1 ? "va" : "van"} ${words(newSenses.length)} ${newSenses.length === 1 ? "nueva" : "nuevas"} de ese tema.` : `Pediste «${title}»: ya viste sus palabras, así que hoy las usas.`;
+  // Las del tema que ya vio van detrás de las nuevas: los ejercicios siguen siendo de lo que pidió.
+  const recent = [...new Set([...seen, ...input.recent])];
+  const using = usingBlocks({ ...input, recent }, newSenses, review).map((b) => (b.senses && (b.kind !== "escuchar" && b.kind !== "frases") ? { ...b, why: b.senses.every((id) => newSenses.includes(id) || seen.includes(id)) ? `Con las palabras de «${title}».` : `Primero las de «${title}» y luego otras que ya viste.` } : b));
+  const blocks: ClassBlock[] = [
+    ...(review.length ? [{ kind: "repaso" as const, size: review.length, senses: review, why: rest > 0 ? reviewNote(rest, review.some((id) => input.justLearned?.has(id))) : "Lo que ya te toca volver a ver." }] : []),
+    ...(newSenses.length ? [{ kind: "nuevas" as const, size: newSenses.length, senses: newSenses, why: note }] : []),
+    ...using,
+  ];
+  return { version: 1, minutes, note, newSenses, blocks: blocks.some((b) => b.kind !== "fallos") ? blocks : [] };
+}
+
 /** La clase espera a que responda «¿Ya las sabes?» para decidir las palabras nuevas. */
 export const isUnsettled = (plan: Pick<ClassPlan, "blocks">) => plan.blocks.some((b) => b.kind === "nuevas" && !b.senses);
 
