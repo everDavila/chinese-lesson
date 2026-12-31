@@ -97,7 +97,7 @@ try {
   page = await browser.contexts()[0].newPage();
   await page.goto(base);
   await page.getByRole("link", { name: "Seguir la clase" }).click();
-  check("al retomar con tiempo, sigue en Repasar con las 12", await page.getByText(/Hasta 12 palabras/).waitFor({ timeout: 15_000 }).then(() => true, () => false), await screen());
+  check("al retomar con tiempo, sigue en Repasar con las 12", await page.getByText(/Hasta 12 palabras/).filter({ visible: true }).waitFor({ timeout: 15_000 }).then(() => true, () => false), await screen());
 } catch (e) {
   check("el recorrido terminó", false, { error: e.message.split("\n").slice(0, 3).join(" "), url: page?.url(), screen: (await page?.locator("main").first().innerText().catch(() => ""))?.slice(0, 500) });
 } finally {

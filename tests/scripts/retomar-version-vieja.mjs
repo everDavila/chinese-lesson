@@ -68,7 +68,7 @@ try {
   const cards = async () => must(await db.from("student_events").select("id").eq("student_id", student)).length;
   const put = async (active_ms) => must(await db.from("student_classes").update({ block: 0, active_ms }).eq("student_id", student).select("id"));
   const again = async () => { await page.close(); page = await ctx.newPage(); page.setDefaultTimeout(20_000); page.on("response", (r) => { if (r.headers()["x-nextjs-action-not-found"] === "1") unknown++; }); };
-  const go = page => page.getByRole("link", { name: "Seguir la clase" });
+  const go = page => page.getByRole("link", { name: /^Seguir la clase/ });
   const bar = async () => page.locator("[aria-label='Avance de la clase']").getAttribute("aria-valuenow", { timeout: 15_000 }).catch(() => null);
   await page.goto(base);
   await btn("Empezar la clase").click();

@@ -67,7 +67,7 @@ try {
 
   must(await db.from("student_classes").update({ block: at }).eq("id", cls.id).select("id"));
   await page.goto(`${base}/estudiante/clase`);
-  await page.getByText("Palabras que ya viste y toca volver a oír.").waitFor();
+  await page.getByText("Palabras que ya viste y toca volver a oír.").filter({ visible: true }).waitFor();
   check("la portada del bloque dice por qué", true);
   if (shots) await page.waitForTimeout(400).then(() => page.screenshot({ path: path.join(shots, "volver-a-oir-portada-390.png") }));
   await page.waitForFunction(() => [...document.querySelectorAll("main button")].some((b) => b.textContent === "Empezar" && !b.disabled));

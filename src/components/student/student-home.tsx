@@ -7,12 +7,11 @@ import { continueTheme, startThemeHref } from "@/lib/practice-pick";
 import { DEFAULT_GOAL_MINUTES, GOAL_OPTIONS } from "@/lib/student-progress";
 import { homeSnapshot } from "@/lib/student-home-data";
 import { HomeRefresher } from "./home-refresher";
-import { StudentGreeting } from "./student-greeting";
 import { DailyGoal } from "./daily-goal";
 import { StudentShell } from "./student-shell";
 import { durationText } from "@/lib/weekly-summary";
 import { THEME_GLYPH } from "./theme-icon";
-import { TodayClass } from "./today-class";
+import { HomeHead, TodayClass } from "./today-class";
 import { WeekStreak } from "./week-streak";
 
 // Inicio del alumno: su jornada personal, en el orden en que la vive. ¿Qué me toca hoy?
@@ -23,9 +22,7 @@ import { WeekStreak } from "./week-streak";
 // Mientras se consulta se ve un esqueleto (HomeSkeleton, en el bloque de la página); el
 // contenido llega todo junto en cuanto están los datos (consultas en paralelo, ver
 // student-home-data).
-const eyebrow = "text-xs tracking-widest text-muted-foreground uppercase";
 const sectionTitle = "font-display text-xl font-semibold";
-const todayPanel = "rounded-2xl border border-gold/30 bg-[color-mix(in_srgb,var(--gold)_8%,var(--card))] p-5 lg:col-start-1 lg:row-start-1";
 const bone = "rounded-2xl bg-muted motion-safe:animate-pulse";
 // Mientras HomeRefresher trae la foto nueva, las cifras que pueden haber cambiado no se
 // muestran (ni la vieja ni un salto a la nueva): quedan como un hueso que late en su sitio.
@@ -35,7 +32,7 @@ const recalc = "group-data-[recalc=true]/home:rounded-md group-data-[recalc=true
 const recalcSoft = "transition-opacity group-data-[recalc=true]/home:opacity-40 group-data-[recalc=true]/home:motion-safe:animate-pulse";
 
 export async function StudentHome({ name, userId }: { name: string; userId: string }) {
-  const [t, { takenAt }] = await Promise.all([getTranslations("StudentWorkspace"), homeSnapshot()]);
+  const { takenAt } = await homeSnapshot();
   // Sin <Suspense> propio: todo el inicio espera en el bloque de la página (con su
   // esqueleto, ver HomeSkeleton). React muestra los <Suspense> en tandas de al menos
   // 300 ms; uno dentro de otro sumaba dos tandas y el inicio llegaba a los ~600 ms.
@@ -44,20 +41,17 @@ export async function StudentHome({ name, userId }: { name: string; userId: stri
   return (
     <StudentShell name={name}>
       <main className="mx-auto flex w-full max-w-5xl flex-1 flex-col gap-6 px-4 py-5 sm:px-6 sm:py-8">
-        <header className="flex items-center justify-between gap-4">
-          <div className="min-w-0">
-            <p className={eyebrow}>{t("homeEyebrow")}</p>
-            <h1 className="mt-2 font-display text-2xl font-semibold sm:text-4xl">{t("greeting", { name })}</h1>
-            <HomeIntro />
-          </div>
-          <StudentGreeting userId={userId} />
-        </header>
         <HomeRefresher takenAt={takenAt}>
-          <div className="grid gap-6 lg:grid-cols-2 lg:gap-x-6 lg:gap-y-6">
-            <TodaySection />
-            <ContinueSection />
-            <RhythmSection />
-            <AchievedSection />
+          {/* Cada columna baja a su ritmo: la hoja de la clase es más alta que lo que va a su lado. */}
+          <div className="grid gap-6 lg:grid-cols-2">
+            <div className="flex min-w-0 flex-col gap-6">
+              <TodaySection name={name} userId={userId} />
+              <ContinueSection />
+            </div>
+            <div className="flex min-w-0 flex-col gap-6 lg:pt-10">
+              <RhythmSection />
+              <AchievedSection />
+            </div>
             <ReinforceSection />
           </div>
         </HomeRefresher>
@@ -99,73 +93,46 @@ function SectionBone({ className, height }: { className: string; height: string 
   );
 }
 
-async function HomeIntro() {
-  const [t, { isNew }] = await Promise.all([getTranslations("StudentWorkspace"), homeSnapshot()]);
-  return <p className="mt-1 text-muted-foreground">{isNew ? t("homeIntroNew") : t("homeIntro")}</p>;
-}
-
-async function TodaySection() {
+async function TodaySection(student: { name: string; userId: string }) {
   const [t, format, { dueCards, dueWrite, isNew, todayClass }] = await Promise.all([getTranslations("StudentWorkspace"), getFormatter(), homeSnapshot()]);
+  // La acción principal: la clase de hoy. Si no se pudo armar, el repaso pendiente.
+  if (todayClass) {
+    return (
+      <section aria-labelledby="today-title" className="cla cla-home">
+        <TodayClass key={todayClass.state === "start" ? (todayClass.done?.id ?? "start") : todayClass.state} today={todayClass} dueCards={dueCards.length} dueWrite={dueWrite.length} isNew={isNew} {...student} />
+      </section>
+    );
+  }
   const due = dueCards.length + dueWrite.length;
-  const hanzi = [...new Map([...dueCards, ...dueWrite].map((w) => [w.senseId, w.hanzi])).values()].slice(0, 6);
   const dueParts = [
     dueCards.length > 0 ? t("homeDueCards", { n: dueCards.length }) : null,
     dueWrite.length > 0 ? t("homeDueWrite", { n: dueWrite.length }) : null,
   ].filter((p): p is string => p !== null);
-  // La acción principal: la clase de hoy. Si no se pudo armar, el repaso pendiente.
-  if (todayClass) {
-    return (
-      <section aria-labelledby="today-title" className={todayPanel}>
-        <TodayClass key={todayClass.state === "start" ? (todayClass.done?.id ?? "start") : todayClass.state} today={todayClass} dueCards={dueCards.length} dueWrite={dueWrite.length} isNew={isNew} />
-      </section>
-    );
-  }
   return (
-    <section aria-labelledby="today-title" className={todayPanel}>
-      <p className={eyebrow}>{t("memoryToday")}</p>
-      {due > 0 ? (
-        <>
-          <div className="mt-2 flex items-start justify-between gap-4">
-            <h2 id="today-title" className="font-display text-2xl font-semibold text-gold">{t("homeReviewTitle")}</h2>
-            <p className="shrink-0 text-right leading-none">
-              <span className={cn("block font-display text-4xl font-semibold text-gold tabular-nums", recalc)}>{due}</span>
-              <span className="mt-1 block text-sm text-muted-foreground">{t("homePending", { n: due })}</span>
-            </p>
-          </div>
-          <p lang="zh-Hans" aria-hidden className={cn("mt-4 flex justify-between gap-2 font-hanzi text-3xl text-foreground/80", recalc)}>
-            {hanzi.map((h, i) => <span key={i}>{h}</span>)}
-          </p>
-          <p className={cn("mt-3 text-sm text-muted-foreground", recalc)}>{format.list(dueParts, { type: "conjunction" })}.</p>
-          <div className="mt-4 flex flex-col gap-2">
+    <section aria-labelledby="today-title" className="cla cla-home">
+      <HomeHead student={student} title={t(due > 0 ? "homeReviewTitle" : isNew ? "homeNewTitle" : "reviewUpToDate")} />
+      <div className="cla-box cla-do">
+        {due > 0 ? (
+          <>
+            <p className={cn("text-muted-foreground", recalc)}>{format.list(dueParts, { type: "conjunction" })}.</p>
             {dueCards.length > 0 && (
-              <Link href="/estudiante?repaso=1&ejercicio=tarjeta" className={cn(buttonVariants({ size: "lg" }), "h-12 justify-between bg-seal px-5 text-base text-[oklch(0.991_0.01_87)] hover:bg-seal/90")}>
+              <Link href="/estudiante?repaso=1&ejercicio=tarjeta" className={cn(buttonVariants({ size: "lg" }), "cla-go")}>
                 <CountLabel text={t("memoryCardsBtn", { n: COUNT_MARK })} n={dueCards.length} />
-                <ArrowRight className="size-5" aria-hidden />
               </Link>
             )}
             {dueWrite.length > 0 && (
-              <Link href="/estudiante?repaso=1&ejercicio=escribir" className={cn(buttonVariants({ size: "lg", variant: dueCards.length > 0 ? "outline" : "default" }), "h-12 text-base")}>
+              <Link href="/estudiante?repaso=1&ejercicio=escribir" className={cn(buttonVariants({ size: "lg", variant: dueCards.length > 0 ? "outline" : "default" }), "cla-go")}>
                 <CountLabel text={t("memoryWriteBtn", { n: COUNT_MARK })} n={dueWrite.length} />
               </Link>
             )}
-          </div>
-        </>
-      ) : isNew ? (
-        <>
-          <h2 id="today-title" className="mt-2 font-display text-2xl font-semibold text-gold">{t("homeNewTitle")}</h2>
-          <p className="mt-1 text-muted-foreground">{t("homeNewText")}</p>
-          <Link href="/aprende" className={cn(buttonVariants({ size: "lg" }), "mt-4 h-12 w-full justify-between bg-seal px-5 text-base text-[oklch(0.991_0.01_87)] hover:bg-seal/90")}>
-            {t("homeGoLearn")}
-            <ArrowRight className="size-5" aria-hidden />
-          </Link>
-        </>
-      ) : (
-        <>
-          <h2 id="today-title" className="mt-2 font-display text-2xl font-semibold text-gold">{t("reviewUpToDate")}</h2>
-          <p className="mt-1 text-muted-foreground">{t("reviewNone")}</p>
-          <Link href="/estudiante" className={cn(buttonVariants({ size: "lg", variant: "outline" }), "mt-4 h-12 w-full text-base")}>{t("homeCaughtUpCta")}</Link>
-        </>
-      )}
+          </>
+        ) : (
+          <>
+            <p>{t(isNew ? "homeNewText" : "reviewNone")}</p>
+            <Link href={isNew ? "/aprende" : "/estudiante"} className={cn(buttonVariants({ size: "lg", variant: isNew ? "default" : "outline" }), "cla-go")}>{t(isNew ? "homeGoLearn" : "homeCaughtUpCta")}</Link>
+          </>
+        )}
+      </div>
     </section>
   );
 }
@@ -174,7 +141,7 @@ async function ContinueSection() {
   const [t, { themes }] = await Promise.all([getTranslations("StudentWorkspace"), homeSnapshot()]);
   const theme = continueTheme(themes);
   return (
-    <section aria-labelledby="continue-title" className="space-y-3 lg:col-start-1 lg:row-start-2">
+    <section aria-labelledby="continue-title" className="space-y-3">
       <h2 id="continue-title" className={sectionTitle}>{t("homeContinueTitle")}</h2>
       {theme ? (
         <Link href={startThemeHref(theme.id)} className="flex items-center gap-4 rounded-2xl border border-border bg-card p-4 transition-colors hover:border-gold/60 focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-ring">
@@ -210,7 +177,7 @@ async function ContinueSection() {
 async function RhythmSection() {
   const [t, { streak, lastWeek }] = await Promise.all([getTranslations("StudentWorkspace"), homeSnapshot()]);
   return (
-    <section aria-labelledby="rhythm-title" className="space-y-3 lg:col-start-2 lg:row-start-1">
+    <section aria-labelledby="rhythm-title" className="space-y-3">
       <h2 id="rhythm-title" className={sectionTitle}>{t("homeActivityTitle")}</h2>
       <div className="divide-y divide-border rounded-2xl border border-border bg-card">
         <div className={cn("p-4", recalcSoft)}><WeekStreak streak={streak} bare /></div>
@@ -235,7 +202,7 @@ async function AchievedSection() {
   if (isNew) return null;
   const minutes = Math.round(stats.weekActiveMs / 60_000);
   return (
-    <section aria-labelledby="achieved-title" className="space-y-3 lg:col-start-2 lg:row-start-2">
+    <section aria-labelledby="achieved-title" className="space-y-3">
       <h2 id="achieved-title" className={sectionTitle}>{t("homeProgressTitle")}</h2>
       <dl className="grid grid-cols-2 gap-3">
         <div className="rounded-2xl border border-border bg-card p-4">
@@ -271,7 +238,7 @@ async function ReinforceSection() {
   // Refuerzo: solo si hay palabras que cuestan.
   if (stats.hardCount === 0) return null;
   return (
-    <section aria-labelledby="reinforce-title" className="space-y-3 lg:col-span-2 lg:row-start-3">
+    <section aria-labelledby="reinforce-title" className="space-y-3 lg:col-span-2">
       <h2 id="reinforce-title" className={sectionTitle}>{t("homeReinforceTitle")}</h2>
       <div className="flex items-center justify-between gap-4 rounded-2xl border border-dashed border-border p-4">
         <div className="min-w-0">
