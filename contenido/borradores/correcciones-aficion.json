@@ -1,0 +1,17 @@
+{
+  "nota": "«Afición» se usa sobre todo en España: el matiz de 爱 pasa a «gusto» (2026-12-31). No cambia el inglés ni el chino. Se aplica con scripts/corregir-hsk2-3.mjs --archivo correcciones-aficion.json.",
+  "categorias": [],
+  "significados": [],
+  "traducciones": [],
+  "frases": [],
+  "matices": [
+    {
+      "id": "A1",
+      "nivel": 1,
+      "orden": 1,
+      "hanzi": "爱",
+      "antes": { "es": "Expresa amor o una afición fuerte. Para gustos cotidianos suele ser más natural 喜欢.", "en": "Expresses love or a strong fondness. 喜欢 is usually more natural for everyday likes." },
+      "despues": { "es": "Expresa amor o un gusto muy fuerte por algo. Para gustos cotidianos suele ser más natural 喜欢.", "en": "Expresses love or a strong fondness. 喜欢 is usually more natural for everyday likes." }
+    }
+  ]
+}

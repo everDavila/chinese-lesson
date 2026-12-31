@@ -5774,3 +5774,20 @@ Capturas: `2026-12-30/sin-ia-{antes,despues}-{ficha,tarjeta}-{con,sin}-matiz-390
 - Subidas con GO de Ever, tras enviarle las capturas, sin migración: `entrada-practicar` (03b28c82), la entrada de Practicar como hoja de caligrafía (D52), y `tarjetas-sin-ia` (80b8ca98), fuera «Explicar» y «¿Tienes una duda…?» de la ficha y las tarjetas; el matiz escrito vuelve a «Matiz».
 - Pruebas sobre la unión: tsc, eslint, 645 unitarias, next build, validadores, visuales, Xiaomo (los 2 fallos conocidos) y, contra `hanzi-dev`, entrada-practicar, ficha-sin-ia, repasar-frente, traduccion-pintada y clase-de-hoy. La entrada, también en WebKit y con mis-errores.
 - Sin probar: la ficha a 360 y 1280 px, celular real y producción con sesión.
+
+## 2026-12-31 — Español neutro en gramática, lecturas y lo demás (rama `espanol-neutro-gramatica`)
+
+**Por qué.** El barrido del 30 no cubría gramática, lecturas, diálogos, «Conversa», simulacro, tandas, matices ni la interfaz.
+
+**Qué se halló.** Estaban casi limpios. Seis arreglos, todos en español: la escena «Quedar para el cine» de «Conversa» pasa a «Ir al cine
+con una amiga», con su resumen y una nota de la interlocutora; «lecciones que has creado» → «que creaste»; y «afición» o «he ido» en un
+complemento, una tanda y el matiz de 爱. `validate:spanish` vigila ahora también esos archivos, menos la interfaz (`messages/es.json`), que
+se revisó a mano. Admite una a una cuatro frases con perfecto natural en Latinoamérica («siempre han trabajado duro»).
+
+**Base.** Solo cambia una fila, el matiz de 爱 (`correcciones-aficion.json`). Cargada en `hanzi-dev` con respaldo; en producción, simulada:
+una fila, sin problemas. **Falta cargarla en producción, con GO de Ever.** No depende del despliegue.
+
+**Pruebas.** 645 unitarias, eslint del guion, validate:content, validate:spanish y build bien; la escena se leyó en el HTML del build.
+**Sin probar:** en pantalla, visuales, Xiaomo y producción. No cubre los significados de HSK 4 a 9. Sin capturas: son microcambios de texto.
+
+**LISTA PARA INTEGRAR** (2026-12-31). Sin migración, variables ni dependencias. Sale de `master` `acedcd51`.
