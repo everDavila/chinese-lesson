@@ -1,0 +1,106 @@
+/* Piloto: ficha de «Descubrir» en dos superficies. Tokens de globals.css; borde de 1 px, sin sombras (Paper & Ink). */
+
+.gsc-page {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  width: 100%;
+  max-width: min(900px, calc(100% - 32px));
+  margin: 0 auto;
+  padding: 12px 0 24px;
+}
+
+.gsc {
+  display: grid;
+  grid-template-columns: 1fr;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  background: var(--card);
+}
+
+/* La palabra: superficie un poco más tinta que la hoja. */
+.gsc-word {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 24px 20px 20px;
+  background: color-mix(in oklab, var(--card) 88%, var(--foreground));
+  border-bottom: 1px solid var(--border);
+}
+.gsc-hanzi {
+  margin: 0;
+  font: 400 76px/1.1 var(--font-noto-serif-sc), serif;
+  color: var(--hanzi-ink);
+  text-align: center;
+  white-space: nowrap;
+}
+.gsc-word[data-n="3"] .gsc-hanzi { font-size: 64px; }
+.gsc-word[data-n="4"] .gsc-hanzi,
+.gsc-word[data-n="5"] .gsc-hanzi { font-size: 50px; }
+.gsc-pinyin { font-size: 20px; }
+.gsc-say {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--card);
+  color: var(--foreground);
+}
+.gsc-say:hover { background: var(--accent); }
+.gsc-say:focus-visible { outline: 2px solid var(--ring); outline-offset: 3px; }
+
+/* Lo que explica la palabra. */
+.gsc-info {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 18px;
+  padding: 22px 22px 24px;
+}
+.gsc-level { margin: 0 0 4px; font-size: 13px; color: var(--muted-foreground); }
+.gsc-meaning {
+  margin: 0;
+  font: 600 30px/1.15 var(--font-source-serif), Georgia, serif;
+  color: var(--foreground);
+  overflow-wrap: anywhere;
+}
+.gsc-meaning[data-long] { font-size: 22px; }
+.gsc-context { padding-top: 16px; border-top: 1px solid var(--border); }
+.gsc-eyebrow {
+  margin: 0 0 6px;
+  font-size: 11px;
+  font-weight: 650;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted-foreground);
+}
+.gsc-sentence { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
+.gsc-zh { margin: 0; font: 400 22px/1.4 var(--font-noto-serif-sc), serif; color: var(--hanzi-ink); }
+.gsc-mark { font-weight: inherit; color: var(--gold); white-space: nowrap; }
+.gsc-py { margin: 2px 0 0; font-size: 14px; color: var(--muted-foreground); }
+.gsc-es { margin: 6px 0 0; font-size: 15px; color: var(--muted-foreground); }
+.gsc-mark-es { font-weight: 600; color: var(--foreground); white-space: nowrap; }
+
+/* Barra de abajo: la indicación solo cabe en pantallas anchas; el botón principal llena el resto. */
+.gsc-hint { display: none; margin: 0 auto 0 0; font-size: 13px; color: var(--muted-foreground); }
+.gsc-next { flex: 1; }
+
+@media (min-width: 768px) {
+  .gsc { grid-template-columns: 1fr 1fr; min-height: 340px; }
+  .gsc-word { padding: 32px 24px; border-bottom: 0; border-right: 1px solid var(--border); }
+  .gsc-hanzi { font-size: 104px; }
+  .gsc-word[data-n="3"] .gsc-hanzi { font-size: 84px; }
+  .gsc-word[data-n="4"] .gsc-hanzi,
+  .gsc-word[data-n="5"] .gsc-hanzi { font-size: 64px; }
+  .gsc-info { padding: 30px; }
+  .gsc-meaning { font-size: 34px; }
+  .gsc-meaning[data-long] { font-size: 24px; }
+  .gsc-zh { font-size: 26px; }
+  .gsc-hint { display: block; }
+  .gsc-next { flex: 0 0 auto; min-width: 220px; }
+}

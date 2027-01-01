@@ -3,7 +3,7 @@
 import "./practice-with-lab.css";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Dialog } from "@base-ui/react/dialog";
-import { Check, ChevronDown, Search, X } from "lucide-react";
+import { ArrowRight, Check, ChevronDown, Search, X } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { NAV_START } from "@/components/nav-progress";
 import { RiceLines } from "@/components/hanzi/calligraphy-grid";
@@ -14,8 +14,9 @@ import { DIMENSIONS } from "@/lib/practice-dimensions";
 import { PRACTICE_AMOUNTS, DEFAULT_AMOUNT, type ExerciseId } from "@/lib/practice-pick";
 
 // Piloto «Practicar con»: contenido × habilidad. Arriba de la hoja se ve con qué palabras se va a practicar; se cambia
-// en una hoja aparte (Para hoy, Colecciones, Nivel HSK, Mis listas) y se recuerda. Cada casilla empieza al instante con
-// ese contenido en /estudiante, que no cambia. Gramática y Responde no usan palabras: siguen yendo solas.
+// en una hoja aparte (Para hoy, Colecciones, Nivel HSK, Mis listas) y se recuerda. La casilla elige el ejercicio y el pie
+// dice qué sesión sale, «contenido · ejercicio», antes de empezar en /estudiante, que no cambia (propuesta del
+// 2027-01-01, a partir del recorrido que trajo Ever). Gramática y Responde no usan palabras: siguen yendo solas.
 
 export type ContentOption = {
   id: string;
@@ -35,7 +36,7 @@ export type ContentGroup = { key: "hoy" | "colecciones" | "hsk" | "listas"; labe
 
 /** Con una fuente del catálogo: solo lo que ya vio y aún no domina, o todo (lo que toca y luego palabras nuevas). */
 type Scope = "vistas" | "todo";
-type Choice = { id: string; scope: Scope; amount: number };
+type Choice = { id: string; scope: Scope; amount: number; exercise?: ExerciseId };
 
 const STORE = "renshi-lab-practicar-con";
 const NO_WORDS: readonly ExerciseId[] = ["gramatica", "responde"];
@@ -80,6 +81,11 @@ export function PracticeWithLab({ groups, replyLevel }: { groups: ContentGroup[]
     router.push(`/estudiante?${q.toString()}`);
   };
 
+  const exercises = DIMENSIONS.flatMap((d) => d.exercises).filter((e) => e.id !== "responde" || replyLevel);
+  const picked = exercises.find((e) => e.id === choice.exercise);
+  const pickedOwn = picked ? NO_WORDS.includes(picked.id) : false;
+  const canStart = Boolean(picked) && (pickedOwn || usable > 0);
+
   const summary = current.source
     ? choice.scope === "vistas"
       ? `${current.seen ?? 0} que ya viste`
@@ -87,7 +93,7 @@ export function PracticeWithLab({ groups, replyLevel }: { groups: ContentGroup[]
     : current.detail;
 
   return (
-    <>
+    <div className="pwl-col">
       <div className="pra-sheet pwl-sheet">
         <button type="button" className="pwl-with" onClick={() => setOpen(true)} aria-haspopup="dialog">
           <span className="pwl-label">Practicar con</span>
@@ -112,7 +118,7 @@ export function PracticeWithLab({ groups, replyLevel }: { groups: ContentGroup[]
               {d.exercises.filter((e) => e.id !== "responde" || replyLevel).map((e) => {
                 const own = NO_WORDS.includes(e.id);
                 return (
-                  <button key={e.id} type="button" className="pra-cell" disabled={!own && usable === 0} title={t(`${e.name}Hint`)} onClick={() => start(e.id)}>
+                  <button key={e.id} type="button" className="pra-cell" aria-pressed={choice.exercise === e.id} disabled={!own && usable === 0} title={t(`${e.name}Hint`)} onClick={() => save({ ...choice, exercise: e.id })}>
                     <span lang="zh-Hans" aria-hidden className="pra-z"><RiceLines /><span>{e.glyph}</span></span>
                     <span className="pra-name">{t(e.name)}{own && <span className="pwl-own">sin tus palabras</span>}</span>
                   </button>
@@ -123,8 +129,24 @@ export function PracticeWithLab({ groups, replyLevel }: { groups: ContentGroup[]
         ))}
       </div>
 
+      <div className="pwl-next" role="region" aria-label="Tu próxima sesión">
+        <div className="pwl-next-in">
+          <p className="pwl-next-what" aria-live="polite">
+            <span>Tu próxima sesión</span>
+            {picked ? (
+              <b>{pickedOwn ? <>{t(picked.name)} <em>· sin tus palabras</em></> : <>{current.title} · {t(picked.name)}</>}</b>
+            ) : (
+              <b className="pwl-next-none">Elige un ejercicio</b>
+            )}
+          </p>
+          <Button size="lg" className="pwl-go h-13 text-base font-semibold" disabled={!canStart} onClick={() => picked && start(picked.id)}>
+            Empezar <ArrowRight aria-hidden />
+          </Button>
+        </div>
+      </div>
+
       <ContentSheet open={open} onOpenChange={setOpen} groups={groups} choice={choice} onPick={(next) => { save(next); setOpen(false); }} />
-    </>
+    </div>
   );
 }
 

@@ -9,7 +9,7 @@ import { Xiaomo } from "@/components/mascot";
 import { ClozeGame } from "@/components/student/cloze-game";
 import { ListeningGame } from "@/components/student/listening-game";
 import { PairingGame } from "@/components/student/pairing-game";
-import { StudySheet } from "@/components/student/study-sheet";
+import { GuidedStudyCard } from "./guided-study-card";
 import { ClassFlowProvider } from "@/components/student/practice/class-flow";
 import { Button, buttonVariants } from "@/components/ui/button";
 import { Link, useRouter } from "@/i18n/navigation";
@@ -60,7 +60,7 @@ export function GuidedLearnLab({ fuente, title, lesson, seed, cloze, spares, ear
       <div className="flex min-h-[calc(100svh-6rem)] flex-col">
         <Strip current={phaseOf(step)} compact />
         {step.kind === "study" ? (
-          <StudySheet key="study" lesson={lesson} signedIn />
+          <GuidedStudyCard key="study" lesson={lesson} />
         ) : step.kind === "cloze" ? (
           <ClozeGame key="cloze" lesson={lesson} signedIn seed={seed} material={cloze} />
         ) : step.kind === "pair" ? (
