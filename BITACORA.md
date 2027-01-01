@@ -5938,3 +5938,10 @@ Capturas: `bitacora-capturas/2026-12-31/clase-lab-frases-{antes,despues,portada,
 
 - **Sobre «Clase de hoy» como hoja (D55):** unida `clase-hoja`; el bloque nuevo usa su carácter 句. Repetidos `abre-con-frases`, `clase-de-hoy`, `clase-en-inicio`, `tope-repasar` y `volver-a-oir`. Capturas: `clase-lab-frases-hoja-{390,portada-390,portada-1280-oscuro}.png`.
 
+## 2027-01-01 — Integración de espanol-neutro-gramatica, clase-hoja, clase-a-pedido, ia-correcciones y clase-arranca-con-frases
+
+- Unidas sobre `948d8031`, con GO de Ever. La migración de `clase-a-pedido` (`20261231000000_pide_tu_clase.sql`) ya estaba en producción: la aplicó su sesión, con respaldo.
+- `clase-arranca-con-frases` chocó primero en código con `clase-hoja`, en `today-class.tsx`; lo resolvió su sesión.
+- Pasan: tsc, eslint, 659 unitarias, validadores, test:db, build, 29 visuales, los recorridos de la clase y los de versión vieja. Xiaomo: 82 pasan y fallan las dos conocidas (`xiaomo-lab.spec.ts:53` y `:189`).
+- Sin probar: celular real, producción con sesión y respuestas reales de la IA (gastan DeepSeek).
+- `aprender-practicar` queda fuera: sus dos pilotos esperan el GO de Ever.
