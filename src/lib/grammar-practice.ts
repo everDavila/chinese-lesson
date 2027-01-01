@@ -9,6 +9,8 @@ import type { GrammarPrompt } from "./grammar-check.ts";
 
 export type GrammarPoint = {
   id: string;
+  /** Nivel HSK; sin él, 1. */
+  level?: number;
   point: string;
   title: string;
   pattern: string;
@@ -18,7 +20,7 @@ export type GrammarPoint = {
 };
 
 /** Una consigna con el punto del que sale. */
-export type GrammarItem = { point: Pick<GrammarPoint, "id" | "title" | "pattern" | "explanation" | "example">; prompt: GrammarPrompt };
+export type GrammarItem = { point: Pick<GrammarPoint, "id" | "level" | "title" | "pattern" | "explanation" | "example">; prompt: GrammarPrompt };
 
 const POINTS = data.points as GrammarPoint[];
 

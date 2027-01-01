@@ -572,11 +572,12 @@
       },
       "gramatica": {
         "title": "Gramática",
-        "summary": "Armar frases con 12 puntos de gramática de HSK 1, con un modo para proyectar en clase.",
+        "summary": "Armar frases con puntos de gramática de HSK 1, 2 y 3, con un modo para proyectar en clase.",
         "history": {
           "start": "Piloto: armar frases con 12 puntos de gramática de HSK 1, con consignas y un modo para proyectar en clase.",
           "app": "Pasa a Practicar como el ejercicio «Gramática»: consigna en español, frase en chino y respuesta modelo con los 12 puntos de HSK 1. El modo para proyectar en clase sigue solo aquí.",
-          "ia": "Piloto: si la frase no está en la base, la revisa la IA (DeepSeek) y dice si es correcta, con caché compartido y una lista para que el equipo confirme o corrija."
+          "ia": "Piloto: si la frase no está en la base, la revisa la IA (DeepSeek) y dice si es correcta, con caché compartido y una lista para que el equipo confirme o corrija.",
+          "hsk-2-3": "HSK 2 y 3: 54 frases más para escribir, una por punto de gramática, en borrador. Salen de «Ordena» y «Transforma». Practicar sigue con las 24 de HSK 1."
         }
       },
       "gramatica-trazo": {

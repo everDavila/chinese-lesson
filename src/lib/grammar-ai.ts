@@ -50,7 +50,7 @@ export function promptFingerprint({ point, prompt }: GrammarItem): string {
   return sha256Hex(JSON.stringify([point.title, prompt.es, prompt.hint, prompt.answers, prompt.uses]));
 }
 
-export const GRAMMAR_AI_SYSTEM = `Eres el corrector del ejercicio de gramática de Renshi (chino mandarín, nivel HSK 1, alumnos hispanohablantes de Latinoamérica).
+export const grammarAiSystem = (level: number) => `Eres el corrector del ejercicio de gramática de Renshi (chino mandarín, nivel HSK ${level}, alumnos hispanohablantes de Latinoamérica).
 Recibes una consigna en español, el punto de gramática que se practica, la pista, las respuestas modelo, la frase que escribió el alumno y si esa frase usa la pieza de la pista (eso ya lo decidió el programa: no lo juzgues tú).
 La frase NO coincide con las respuestas modelo, pero puede ser igual de correcta: hay varias formas de decir lo mismo.
 Juzga solo dos cosas:
@@ -76,7 +76,7 @@ export function grammarAiMessages({ point, prompt }: GrammarItem, answer: string
     usaLaPiezaDeLaPista: usesPattern || (pieces.length > 0 && pieces.every((piece) => answer.includes(piece))),
   });
   return [
-    { role: "system" as const, content: GRAMMAR_AI_SYSTEM },
+    { role: "system" as const, content: grammarAiSystem(point.level ?? 1) },
     { role: "user" as const, content: user },
   ];
 }

@@ -1,10 +1,9 @@
 import { Suspense } from "react";
 import type { Metadata } from "next";
 import { setRequestLocale } from "next-intl/server";
-import data from "../../../../../../contenido/gramatica-hsk1-piloto.json" with { type: "json" };
 import { GrammarReview, type ReviewRow } from "@/components/lab/grammar-review";
 import { promptFingerprint } from "@/lib/grammar-ai";
-import { flattenPoints, type GrammarPoint } from "@/lib/grammar-practice";
+import { writeItemsById } from "@/lib/grammar-write";
 import { requireTeacher } from "@/lib/guard";
 import { createClient } from "@/lib/supabase/server";
 
@@ -17,7 +16,7 @@ export const metadata: Metadata = {
   robots: { index: false },
 };
 
-const ITEMS = new Map(flattenPoints(data.points as GrammarPoint[]).map((it) => [it.prompt.id ?? "", it]));
+const ITEMS = writeItemsById();
 
 export default function Page({ params }: PageProps<"/[locale]/lab/gramatica/revision">) {
   return (

@@ -1,9 +1,8 @@
 "use server";
 
-import data from "../../contenido/gramatica-hsk1-piloto.json" with { type: "json" };
 import { DEEPSEEK_MODEL, deepseekJson } from "@/lib/deepseek";
 import { composeVerdict, costUsd, grammarAiMessages, needsAi, parseJudgement, promptFingerprint, type AiVerdict } from "@/lib/grammar-ai";
-import { flattenPoints, type GrammarItem, type GrammarPoint } from "@/lib/grammar-practice";
+import { writeItemsById } from "@/lib/grammar-write";
 import { createClient } from "@/lib/supabase/server";
 
 // Validación con IA de Gramática (BRIEF-GRAMATICA-IA.md). Orden: el código decide lo que puede
@@ -12,9 +11,7 @@ import { createClient } from "@/lib/supabase/server";
 // se llama a DeepSeek (con un reintento) y se guarda para todos. Sin sesión no hay IA. Sin veredicto
 // de la IA no se inventa uno: el cliente muestra «No pude revisarla ahora».
 
-const ITEMS = new Map<string, GrammarItem>(
-  flattenPoints(data.points as GrammarPoint[]).flatMap((it) => (it.prompt.id ? [[it.prompt.id, it] as const] : [])),
-);
+const ITEMS = writeItemsById();
 
 export type GrammarAiResult =
   | { kind: "verdict"; verdict: AiVerdict; explanation: string; suggested: string; reviewed: boolean }

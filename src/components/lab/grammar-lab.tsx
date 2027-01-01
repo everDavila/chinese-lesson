@@ -2,15 +2,16 @@
 
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
-import { checkSentence, type CheckResult, type GrammarPrompt } from "@/lib/grammar-check";
+import { checkSentence, type CheckResult } from "@/lib/grammar-check";
 import { aiVerdictTitle, needsAi } from "@/lib/grammar-ai";
+import { WRITE_LEVELS, writeItemsOf, type WriteLevel } from "@/lib/grammar-write";
 import { cn } from "@/lib/utils";
 import { ANSWER_TONE } from "@/components/student/practice/answer-tone";
 import { AI_VERDICT_TONE, GrammarAiLoading, GrammarAiSource, GrammarAiSuggested } from "@/components/student/practice/grammar-ai-feedback";
 import { useGrammarAi } from "@/components/student/practice/use-grammar-ai";
 import data from "../../../contenido/gramatica-hsk1-piloto.json";
 
-// Piloto (no enlazado): armar una frase con un punto de gramática de HSK 1.
+// Piloto (no enlazado): armar una frase con un punto de gramática de HSK 1, 2 o 3.
 // Dos usos: el alumno practica solo y escribe con el teclado pinyin, o la
 // profesora proyecta la consigna en Zoom y los alumnos responden por el chat.
 // Solo en español: si sirve en clase, se lleva a las lecciones.
@@ -19,18 +20,8 @@ import data from "../../../contenido/gramatica-hsk1-piloto.json";
 // es nueva, con DeepSeek. Si la IA no responde, no se inventa un veredicto: se dice y se ofrece
 // reintentar. En el modo de clase se puede pegar una respuesta del chat para revisarla.
 
-type Point = {
-  id: string;
-  point: string;
-  title: string;
-  pattern: string;
-  explanation: string;
-  example: { zh: string; es: string };
-  prompts: GrammarPrompt[];
-};
-
-const points = data.points as Point[];
-const items = points.flatMap((point) => point.prompts.map((prompt) => ({ point, prompt })));
+const BY_LEVEL = { 1: writeItemsOf(1), 2: writeItemsOf(2), 3: writeItemsOf(3) } satisfies Record<WriteLevel, unknown>;
+const pointsOf = (level: WriteLevel) => [...new Map(BY_LEVEL[level].map(({ point }) => [point.id, point])).values()];
 
 // Mismos colores que Practicar (practice/answer-tone.ts): verde, ámbar, rojo.
 const TONE: Record<Exclude<CheckResult["kind"], "empty">, string> = {
@@ -59,12 +50,15 @@ function feedbackText(result: CheckResult): string {
 }
 
 export function GrammarLab() {
+  const [level, setLevel] = useState<WriteLevel>(1);
   const [index, setIndex] = useState(0);
   const [answer, setAnswer] = useState("");
   const [result, setResult] = useState<CheckResult | null>(null);
   const [revealed, setRevealed] = useState(false);
   const [projecting, setProjecting] = useState(false);
   const { state: ai, disputed, ask, show, reset, dispute } = useGrammarAi();
+  const items = BY_LEVEL[level];
+  const points = pointsOf(level);
   const { point, prompt } = items[index];
 
   const clear = () => {
@@ -76,6 +70,11 @@ export function GrammarLab() {
     setAnswer("");
     clear();
     setRevealed(false);
+  };
+  const changeLevel = (next: WriteLevel) => {
+    if (next === level) return;
+    setLevel(next);
+    go(0);
   };
   const askAi = (text: string) => void ask(prompt.id ?? "", text);
   const check = () => {
@@ -95,13 +94,21 @@ export function GrammarLab() {
       <header className="flex flex-col gap-1">
         <h1 className="text-2xl font-semibold">Gramática: arma la frase · piloto</h1>
         <p className="text-sm text-muted-foreground">
-          HSK 1 · {points.length} puntos · {items.length} frases. Consignas sin revisar.
+          HSK {level} · {points.length} puntos · {items.length} frases. Consignas sin revisar.{level > 1 && " Solo en el Laboratorio: en Practicar está HSK 1."}
         </p>
         {/* El ejercicio ya está en Practicar (franja verde), pero la revisión con IA es piloto: se avisa aquí. */}
         <p role="note" className="mt-1 rounded-lg border border-rating-2 bg-rating-2/15 px-3 py-2 text-sm">
           <strong>Revisión con IA: piloto en prueba.</strong> Si tu frase no está en las respuestas modelo y tienes sesión iniciada, la enviamos a DeepSeek (un servicio externo que la procesa en China) y la guardamos sin tu nombre para revisarla con el equipo. No escribas datos personales.
         </p>
       </header>
+
+      <div role="group" aria-label="Nivel" className="grid grid-cols-3 gap-2">
+        {WRITE_LEVELS.map((l) => (
+          <Button key={l} className="h-12" variant={l === level ? "default" : "outline"} aria-pressed={l === level} onClick={() => changeLevel(l)}>
+            HSK {l}
+          </Button>
+        ))}
+      </div>
 
       <div className="flex flex-wrap items-end gap-3">
         <label className="flex min-w-0 flex-1 flex-col gap-1 text-sm">
@@ -237,11 +244,16 @@ export function GrammarLab() {
       </div>
 
       <footer className="text-xs text-muted-foreground">
-        Explicaciones y ejemplos de cada punto:{" "}
-        <a href={data.metadata.points.page} className="underline" target="_blank" rel="noreferrer">
-          Gushi
-        </a>
-        , CC BY-SA 4.0. Consignas y respuestas: borrador generado con IA, sin revisión humana.
+        {level === 1 && (
+          <>
+            Explicaciones y ejemplos de cada punto:{" "}
+            <a href={data.metadata.points.page} className="underline" target="_blank" rel="noreferrer">
+              Gushi
+            </a>
+            , CC BY-SA 4.0.{" "}
+          </>
+        )}
+        {level === 1 ? "Consignas y respuestas" : "Consignas, respuestas y explicaciones"}: borrador generado con IA, sin revisión humana.
       </footer>
     </main>
   );

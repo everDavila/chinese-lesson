@@ -572,11 +572,12 @@
       },
       "gramatica": {
         "title": "Grammar",
-        "summary": "Build sentences with 12 HSK 1 grammar points, with a mode to project in class.",
+        "summary": "Build sentences with HSK 1, 2 and 3 grammar points, with a mode for projecting in class.",
         "history": {
           "start": "Pilot: build sentences with 12 HSK 1 grammar points, with prompts and a mode to project in class.",
           "app": "Moves to Practice as the “Grammar” exercise: a prompt in Spanish, a sentence in Chinese and a model answer, covering the 12 HSK 1 points. The projector mode stays here only.",
-          "ia": "Pilot: when a sentence is not in the answer key, AI (DeepSeek) checks whether it is correct, with a shared cache and a list for the team to confirm or correct."
+          "ia": "Pilot: when a sentence is not in the answer key, AI (DeepSeek) checks whether it is correct, with a shared cache and a list for the team to confirm or correct.",
+          "hsk-2-3": "HSK 2 and 3: 54 more sentences to write, one per grammar point, in draft. They come from “Order” and “Transform”. Practice keeps the 24 from HSK 1."
         }
       },
       "gramatica-trazo": {

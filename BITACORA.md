@@ -5946,9 +5946,30 @@ Capturas: `bitacora-capturas/2026-12-31/clase-lab-frases-{antes,despues,portada,
 - Sin probar: celular real, producción con sesión y respuestas reales de la IA (gastan DeepSeek).
 - `aprender-practicar` queda fuera: sus dos pilotos esperan el GO de Ever.
 
-## 2027-01-01 — Propuesta: escribir frases de HSK 2 y 3 (rama `escribir-hsk23`)
+## 2027-01-01 — Escribir frases de HSK 2 y 3 en el Laboratorio (rama `escribir-hsk23`)
 
-**Qué es.** Solo un documento, `BRIEF-ESCRIBIR-HSK2-3.md`, con GO de Ever para prepararlo. Propone llevar a HSK 2 y 3 el ejercicio de
-Gramática en el que se escribe la frase: 54 frases, una por punto, sacadas de «Ordena» y «Transforma» sin escribir chino nuevo.
+**Por qué.** La IA de Gramática solo cubría 24 frases, todas de HSK 1, y la meta de Ever es HSK 3. Propuesta en `BRIEF-ESCRIBIR-HSK2-3.md`;
+GO de Ever el mismo día para programarla y gastar hasta USD 0,10 de DeepSeek.
 
-**Estado.** Sin GO para programar: no hay código ni contenido nuevo, y no va a `master` por ahora. Al día con `master` (`d16bc32c`).
+**Qué cambia.** `/lab/gramatica` tiene HSK 1, 2 y 3. Se suman 54 frases, una por punto (24 de HSK 2 y 30 de HSK 3), sacadas de «Ordena» y
+«Transforma», con pistas, piezas y 60 errores típicos que se corrigen sin IA. La IA recibe el nivel de la frase; antes decía siempre HSK 1.
+Nivel de expresividad: Concentración. Sin piezas nuevas de interfaz. **Practicar no cambia:** sigue con las 24 de HSK 1.
+
+- Datos: `contenido/gramatica/escribir-hsk2-3.json`. Una prueba vigila que consigna y respuestas sigan iguales a las de su ejercicio de origen.
+- Código: `src/lib/grammar-write.ts`, `grammar-ai.ts`, `grammar-lab.tsx` y la acción y la revisión del equipo, que ya reconocen los 78 ids.
+
+**La IA, medida** (`scripts/sondeo-escribir-hsk23.mjs`, unos 1 s por frase, ninguna sin respuesta):
+- 108 frases, una buena y una mala por punto: 106 como se esperaba. Dio por buena 请把菜单我给, que ahora es error típico. En la otra, tenía razón la IA.
+- 30 más, casi todas bien escritas pero con otro sentido: 26 como se esperaba. Dio por buena 那本书 donde se pedía 这本书. Dos salieron «Revisa esto»
+  en vez de «cambia el sentido», con la explicación correcta. Rechazó 会跳 sin 舞, que es discutible.
+- **Algunas explicaciones traen un detalle equivocado** aunque el veredicto y la frase sugerida estén bien: con 弟弟跟我高一样 dijo que 一样 va después
+  del adjetivo, y sugirió 一样高.
+- Las frases y lo esperado los escribió Claude: no sustituyen a la profesora. Gasto total, unos USD 0,046.
+
+**Pruebas.** 663 unitarias, tsc, eslint, validadores y build. `tests/scripts/escribir-hsk23.mjs` contra `hanzi-dev`, sin fallos: niveles, respuesta
+modelo, error típico y los veredictos de la IA, a 360, 390 y 1280.
+**Sin probar:** celular real con teclado chino, producción, Xiaomo y visuales. **Chino sin revisar** por la profesora.
+
+**LISTA PARA INTEGRAR** (2027-01-01). Sale de `d16bc32c`. Sin migración, variables ni dependencias.
+
+Capturas: `bitacora-capturas/2027-01-01/escribir-hsk23-antes-{390,1280-oscuro}.png` y `escribir-hsk23-despues-{hsk3-390,bien-390,mal-390,360,1280-oscuro}.png`.

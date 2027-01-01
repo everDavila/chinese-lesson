@@ -1,6 +1,7 @@
 # Brief: escribir frases de HSK 2 y 3 en Gramática
 
-> Propuesta del 2027-01-01, rama `escribir-hsk23`. Ever dio GO para prepararla. **Sin GO para programar.**
+> Propuesta del 2027-01-01, rama `escribir-hsk23`. **GO de Ever el mismo día** para programarla en el
+> Laboratorio y medir la IA. Hecho: pasos 1 a 3; resultados en `BITACORA.md`. Faltan la prueba de Ever en su celular y la profesora.
 
 ## Qué es
 

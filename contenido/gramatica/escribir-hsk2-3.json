@@ -1,0 +1,2066 @@
+{
+ "metadata": {
+  "purpose": "Frases de HSK 2 y 3 para escribir en /lab/gramatica (BRIEF-ESCRIBIR-HSK2-3.md). No entra en Supabase.",
+  "levels": [
+   2,
+   3
+  ],
+  "standard": "hsk-3.0",
+  "origin": "ai",
+  "generatedBy": "Claude, 2027-01-01",
+  "status": "unreviewed",
+  "note": "Una frase por punto. Consigna, respuestas y pinyin son los del ejercicio `from` de hsk-2.json o hsk-3.json: si cambian allí, se cambian aquí (lo vigila tests/unit/grammar-write.test.ts). Pista, piezas y errores típicos, redactados por Claude. Falta revisión humana.",
+  "fields": {
+   "uses": "Solo las piezas del patrón, en orden; una lista interna es «cualquiera de estas».",
+   "avoid": "Texto que delata un error seguro, con la explicación que se muestra. En la duda no se pone: lo juzga la IA."
+  }
+ },
+ "points": [
+  {
+   "level": 2,
+   "id": "h2-guo",
+   "point": "动态助词“过”（动词＋过）",
+   "title": "Verbo + 过: lo que ya viviste",
+   "pattern": "",
+   "explanation": "过 va justo después del verbo y cuenta algo que viviste alguna vez. Para decir que nunca pasó, se usa 没 + verbo + 过.",
+   "example": {
+    "zh": "奶奶没出过国。",
+    "es": "Mi abuela nunca salió del país."
+   },
+   "prompts": [
+    {
+     "id": "h2-guo-1",
+     "from": "guo-transforma-1",
+     "es": "Nunca comí pescado.",
+     "hint": "Usa 过",
+     "answers": [
+      "我没吃过鱼。"
+     ],
+     "pinyin": [
+      "Wǒ méi chī guo yú."
+     ],
+     "uses": [
+      "过"
+     ],
+     "avoid": [
+      {
+       "text": "不吃过",
+       "why": "Lo que nunca pasó se niega con 没, no con 不: 没吃过."
+      },
+      {
+       "text": "没吃了",
+       "why": "Para decir «nunca» va 没 + verbo + 过, sin 了."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "level": 2,
+   "id": "h2-zhe",
+   "point": "动态助词“着”（动词＋着）",
+   "title": "Verbo + 着: un estado que sigue",
+   "pattern": "",
+   "explanation": "着 va después del verbo y dice que algo se queda así un rato: la puerta abierta, alguien sentado. También dice cómo se hace otra cosa: 坐着看.",
+   "example": {
+    "zh": "他手里拿着书。",
+    "es": "Él tiene un libro en la mano."
+   },
+   "prompts": [
+    {
+     "id": "h2-zhe-1",
+     "from": "zhe-ordena-1",
+     "es": "Ella lleva un pantalón negro.",
+     "hint": "Usa 着",
+     "answers": [
+      "她穿着黑色的裤子。"
+     ],
+     "pinyin": [
+      "Tā chuān zhe hēisè de kùzi."
+     ],
+     "uses": [
+      "着"
+     ]
+    }
+   ]
+  },
+  {
+   "level": 2,
+   "id": "h2-yijing-le",
+   "point": "时间副词“已经”（已经…了）",
+   "title": "已经…了: ya pasó",
+   "pattern": "",
+   "explanation": "已经 va antes del verbo y 了 va al final: juntos dicen que algo ya pasó o ya cambió.",
+   "example": {
+    "zh": "我已经准备好了。",
+    "es": "Ya estoy listo."
+   },
+   "prompts": [
+    {
+     "id": "h2-yijing-le-1",
+     "from": "yijing-le-ordena-3",
+     "es": "Nuestro examen ya empezó.",
+     "hint": "Usa 已经…了",
+     "answers": [
+      "我们的考试已经开始了。"
+     ],
+     "pinyin": [
+      "Wǒmen de kǎoshì yǐjīng kāishǐ le."
+     ],
+     "uses": [
+      "已经",
+      "了"
+     ]
+    }
+   ]
+  },
+  {
+   "level": 2,
+   "id": "h2-yao-le",
+   "point": "要/快要/就要……了",
+   "title": "要/快要/就要…了: a punto de pasar",
+   "pattern": "",
+   "explanation": "要…了, 快要…了 o 就要…了 dicen que algo está por pasar muy pronto; el 了 va al final. Con un tiempo concreto (明天) se usa 就要…了.",
+   "example": {
+    "zh": "我明天就要出国了。",
+    "es": "Mañana ya me voy al extranjero."
+   },
+   "prompts": [
+    {
+     "id": "h2-yao-le-1",
+     "from": "yao-le-ordena-1",
+     "es": "El tren está por salir.",
+     "hint": "Usa 快要…了",
+     "answers": [
+      "火车快要开了。"
+     ],
+     "pinyin": [
+      "Huǒchē kuàiyào kāi le."
+     ],
+     "uses": [
+      [
+       "快要",
+       "就要",
+       "要",
+       "快"
+      ],
+      "了"
+     ]
+    }
+   ]
+  },
+  {
+   "level": 2,
+   "id": "h2-shiliang",
+   "point": "数量补语（时量）（动词＋了＋时段）",
+   "title": "Verbo + 了 + tiempo: cuánto duró",
+   "pattern": "",
+   "explanation": "Para decir cuánto duró algo, el tiempo va después del verbo: 我睡了八个小时. Es como en español: «dormí ocho horas».",
+   "example": {
+    "zh": "他学了两年汉语。",
+    "es": "Él estudió chino dos años."
+   },
+   "prompts": [
+    {
+     "id": "h2-shiliang-1",
+     "from": "shiliang-ordena-1",
+     "es": "Dormí ocho horas.",
+     "hint": "Usa 了",
+     "answers": [
+      "我睡了八个小时。"
+     ],
+     "pinyin": [
+      "Wǒ shuì le bā gè xiǎoshí."
+     ],
+     "uses": [
+      "了"
+     ],
+     "avoid": [
+      {
+       "text": "小时睡",
+       "why": "Cuánto duró va después del verbo: 睡了八个小时."
+      },
+      {
+       "text": "睡觉了八",
+       "why": "睡觉 se separa: la duración va detrás de 睡了, no de 睡觉了."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "level": 2,
+   "id": "h2-ci",
+   "point": "动量词“次”（动词＋数词＋次）",
+   "title": "Verbo + número + 次: cuántas veces",
+   "pattern": "",
+   "explanation": "Para decir cuántas veces hiciste algo va el verbo, luego el número y 次: 去了两次. Si el objeto es una persona (他, 我), va antes del número.",
+   "example": {
+    "zh": "我去过三次中国。",
+    "es": "Fui a China tres veces."
+   },
+   "prompts": [
+    {
+     "id": "h2-ci-1",
+     "from": "ci-ordena-2",
+     "es": "Tómate la medicina dos veces al día.",
+     "hint": "Usa 次",
+     "answers": [
+      "你每天吃两次药。",
+      "每天你吃两次药。"
+     ],
+     "pinyin": [
+      "Nǐ měi tiān chī liǎng cì yào.",
+      "Měi tiān nǐ chī liǎng cì yào."
+     ],
+     "uses": [
+      "次"
+     ],
+     "avoid": [
+      {
+       "text": "二次",
+       "why": "Delante de un clasificador, «dos» es 两: 两次."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "level": 2,
+   "id": "h2-de-estado",
+   "point": "结构助词“得”（状态补语）",
+   "title": "Cómo se hace: 得",
+   "pattern": "",
+   "explanation": "Para decir cómo se hace una acción, pon 得 justo después del verbo y luego cómo: 跑得很快 es «corre muy rápido».",
+   "example": {
+    "zh": "男孩儿跑得很快。",
+    "es": "El niño corre muy rápido."
+   },
+   "prompts": [
+    {
+     "id": "h2-de-estado-1",
+     "from": "de-estado-ordena-2",
+     "es": "Mi abuelo nada muy bien.",
+     "hint": "Usa 得",
+     "answers": [
+      "爷爷游泳游得很好。"
+     ],
+     "pinyin": [
+      "Yéye yóuyǒng yóu de hěn hǎo."
+     ],
+     "uses": [
+      "得"
+     ],
+     "avoid": [
+      {
+       "text": "游泳得",
+       "why": "得 va pegado al verbo, no al objeto: se repite el verbo, 游泳游得…"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "level": 2,
+   "id": "h2-resultado",
+   "point": "结果补语（动词＋错/懂/好/会/完）",
+   "title": "Cómo terminó: 完, 懂, 错…",
+   "pattern": "",
+   "explanation": "Después del verbo puede ir una palabra que dice cómo terminó la acción: 做完 es terminar de hacer y 听懂 es entender al oír. Para negarlo se usa 没.",
+   "example": {
+    "zh": "这个词我写错了。",
+    "es": "Escribí mal esta palabra."
+   },
+   "prompts": [
+    {
+     "id": "h2-resultado-1",
+     "from": "resultado-ordena-1",
+     "es": "Terminé de leer este libro.",
+     "hint": "Usa 完",
+     "answers": [
+      "我看完这本书了。",
+      "这本书我看完了。",
+      "我看完了这本书。",
+      "我这本书看完了。"
+     ],
+     "pinyin": [
+      "Wǒ kàn wán zhè běn shū le.",
+      "Zhè běn shū wǒ kàn wán le.",
+      "Wǒ kàn wán le zhè běn shū.",
+      "Wǒ zhè běn shū kàn wán le."
+     ],
+     "uses": [
+      "完"
+     ],
+     "avoid": [
+      {
+       "text": "完看",
+       "why": "El resultado va detrás del verbo: 看完."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "level": 2,
+   "id": "h2-direccion",
+   "point": "趋向补语（动词＋来/去）",
+   "title": "Hacia dónde: 来 y 去",
+   "pattern": "",
+   "explanation": "Después del verbo, 来 dice que el movimiento viene hacia quien habla y 去 que se aleja: 进来 es «entra (hacia acá)» y 回去 es «regresar (allá)».",
+   "example": {
+    "zh": "我们明天坐火车回去。",
+    "es": "Mañana regresamos en tren."
+   },
+   "prompts": [
+    {
+     "id": "h2-direccion-1",
+     "from": "direccion-transforma-2",
+     "es": "Él se puso de pie.",
+     "hint": "Usa 起来",
+     "answers": [
+      "他站起来了。"
+     ],
+     "pinyin": [
+      "Tā zhàn qǐlái le."
+     ],
+     "uses": [
+      "起来"
+     ],
+     "avoid": [
+      {
+       "text": "起来站",
+       "why": "La dirección va detrás del verbo: 站起来."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "level": 2,
+   "id": "h2-cong",
+   "point": "介词“从”（从＋时间/处所）",
+   "title": "Desde: 从",
+   "pattern": "",
+   "explanation": "从 marca desde dónde o desde cuándo empieza algo. Va antes del verbo: 从家来 es «venir de casa».",
+   "example": {
+    "zh": "他们从外国来中国旅游。",
+    "es": "Vienen del extranjero a viajar por China."
+   },
+   "prompts": [
+    {
+     "id": "h2-cong-1",
+     "from": "cong-ordena-2",
+     "es": "Empezamos las clases a partir de mañana.",
+     "hint": "Usa 从",
+     "answers": [
+      "我们从明天开始上课。",
+      "从明天开始我们上课。"
+     ],
+     "pinyin": [
+      "Wǒmen cóng míngtiān kāishǐ shàngkè.",
+      "Cóng míngtiān kāishǐ wǒmen shàngkè."
+     ],
+     "uses": [
+      "从"
+     ],
+     "avoid": [
+      {
+       "text": "开始从",
+       "why": "从 + tiempo va antes de 开始: 从明天开始."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "level": 2,
+   "id": "h2-wang",
+   "point": "介词“往”（往＋方向＋动词）",
+   "title": "Hacia: 往",
+   "pattern": "",
+   "explanation": "往 dice hacia qué lado va el movimiento. Va antes del verbo: 往右走 es «camina hacia la derecha».",
+   "example": {
+    "zh": "公交车往前开了。",
+    "es": "El autobús avanzó hacia adelante."
+   },
+   "prompts": [
+    {
+     "id": "h2-wang-1",
+     "from": "wang-ordena-1",
+     "es": "Camina hacia la derecha, por favor.",
+     "hint": "Usa 往",
+     "answers": [
+      "请往右边走。"
+     ],
+     "pinyin": [
+      "Qǐng wǎng yòubian zǒu."
+     ],
+     "uses": [
+      "往"
+     ]
+    }
+   ]
+  },
+  {
+   "level": 2,
+   "id": "h2-gei",
+   "point": "介词“给”（给＋对象＋动词）",
+   "title": "Para alguien: 给",
+   "pattern": "",
+   "explanation": "给 + persona normalmente va antes del verbo y dice a quién o para quién se hace algo: 给妈妈打电话 es «llamar a mamá».",
+   "example": {
+    "zh": "爷爷给我买了手表。",
+    "es": "Mi abuelo me compró un reloj."
+   },
+   "prompts": [
+    {
+     "id": "h2-gei-1",
+     "from": "gei-ordena-1",
+     "es": "Llamo a menudo a mi abuelo.",
+     "hint": "Usa 给",
+     "answers": [
+      "我经常给爷爷打电话。",
+      "我经常打电话给爷爷。"
+     ],
+     "pinyin": [
+      "Wǒ jīngcháng gěi yéye dǎ diànhuà.",
+      "Wǒ jīngcháng dǎ diànhuà gěi yéye."
+     ],
+     "uses": [
+      "给"
+     ],
+     "avoid": [
+      {
+       "text": "打电话爷爷",
+       "why": "A quién llamas se dice con 给: 给爷爷打电话."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "level": 2,
+   "id": "h2-gen",
+   "point": "介词“跟”（跟＋对象＋动词）",
+   "title": "跟: con alguien",
+   "pattern": "",
+   "explanation": "Para decir con quién haces algo, pon 跟 + la persona antes del verbo: 我跟朋友去 = voy con un amigo.",
+   "example": {
+    "zh": "我跟丈夫去饭馆。",
+    "es": "Voy al restaurante con mi esposo."
+   },
+   "prompts": [
+    {
+     "id": "h2-gen-1",
+     "from": "gen-ordena-2",
+     "es": "Él sale a correr con un amigo todos los días.",
+     "hint": "Usa 跟",
+     "answers": [
+      "他每天跟朋友跑步。",
+      "每天他跟朋友跑步。",
+      "他跟朋友每天跑步。"
+     ],
+     "pinyin": [
+      "Tā měi tiān gēn péngyou pǎobù.",
+      "Měi tiān tā gēn péngyou pǎobù.",
+      "Tā gēn péngyou měi tiān pǎobù."
+     ],
+     "uses": [
+      [
+       "跟",
+       "和"
+      ]
+     ],
+     "avoid": [
+      {
+       "text": "跑步跟",
+       "why": "Con quién va antes del verbo: 跟朋友跑步."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "level": 2,
+   "id": "h2-bi",
+   "point": "比较句（A＋比＋B＋形容词）",
+   "title": "比: comparar",
+   "pattern": "",
+   "explanation": "Para decir que algo es «más… que» otra cosa: A + 比 + B + adjetivo. La diferencia va después: 高一点儿, 大两岁. No se pone 很.",
+   "example": {
+    "zh": "地铁比公交车快。",
+    "es": "El metro es más rápido que el autobús."
+   },
+   "prompts": [
+    {
+     "id": "h2-bi-1",
+     "from": "bi-ordena-2",
+     "es": "Hoy hace un poco más de frío que ayer.",
+     "hint": "Usa 比",
+     "answers": [
+      "今天比昨天冷一点儿。"
+     ],
+     "pinyin": [
+      "Jīntiān bǐ zuótiān lěng yìdiǎnr."
+     ],
+     "uses": [
+      "比"
+     ],
+     "avoid": [
+      {
+       "text": "比昨天很",
+       "why": "Con 比 no va 很: la diferencia se dice después del adjetivo."
+      },
+      {
+       "text": "比昨天非常",
+       "why": "Con 比 no va 非常: la diferencia se dice después del adjetivo."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "level": 2,
+   "id": "h2-shi-de",
+   "point": "“是……的”句（是＋时间/地点/方式＋动词＋的）",
+   "title": "是…的: cuándo, dónde, cómo",
+   "pattern": "",
+   "explanation": "Para resaltar cuándo, dónde, cómo o con quién pasó algo que ya pasó: 是 + ese dato + verbo + 的.",
+   "example": {
+    "zh": "我是在网上买的。",
+    "es": "Lo compré en internet."
+   },
+   "prompts": [
+    {
+     "id": "h2-shi-de-1",
+     "from": "shi-de-ordena-1",
+     "es": "Vine en metro.",
+     "hint": "Usa 是…的",
+     "answers": [
+      "我是坐地铁来的。"
+     ],
+     "pinyin": [
+      "Wǒ shì zuò dìtiě lái de."
+     ],
+     "uses": [
+      "是",
+      "的"
+     ],
+     "avoid": [
+      {
+       "text": "来了的",
+       "why": "En 是…的 no va 了: 是坐地铁来的."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "level": 2,
+   "id": "h2-jianyu",
+   "point": "兼语句（主语＋请/叫/让＋宾语1＋动词（＋宾语2））",
+   "title": "请, 叫, 让: que otro haga algo",
+   "pattern": "",
+   "explanation": "Para pedir, mandar o invitar a alguien a hacer algo: persona + 请/叫/让 + otra persona + lo que hace. 请 es invitar, 叫 y 让 son decir o dejar.",
+   "example": {
+    "zh": "老师叫我们准备考试。",
+    "es": "El maestro nos dice que nos preparemos para el examen."
+   },
+   "prompts": [
+    {
+     "id": "h2-jianyu-1",
+     "from": "jianyu-ordena-1",
+     "es": "Mamá me manda a comprar pescado.",
+     "hint": "Usa 让",
+     "answers": [
+      "妈妈让我去买鱼。"
+     ],
+     "pinyin": [
+      "Māma ràng wǒ qù mǎi yú."
+     ],
+     "uses": [
+      [
+       "让",
+       "叫"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "level": 2,
+   "id": "h2-cunxian",
+   "point": "存现句（处所＋动词＋着（＋数量短语）＋名词）",
+   "title": "Lugar + verbo + 着: qué hay ahí",
+   "pattern": "",
+   "explanation": "Para describir qué hay en un lugar y cómo está: lugar + verbo + 着 + cantidad + cosa. 门口站着一个人 = en la puerta hay una persona parada.",
+   "example": {
+    "zh": "门口坐着一位奶奶。",
+    "es": "En la puerta está sentada una señora mayor."
+   },
+   "prompts": [
+    {
+     "id": "h2-cunxian-1",
+     "from": "cunxian-ordena-3",
+     "es": "En el cuaderno está escrito mi nombre.",
+     "hint": "Usa 着",
+     "answers": [
+      "本子上面写着我的名字。"
+     ],
+     "pinyin": [
+      "Běnzi shàngmiàn xiě zhe wǒ de míngzi."
+     ],
+     "uses": [
+      "着"
+     ]
+    }
+   ]
+  },
+  {
+   "level": 2,
+   "id": "h2-haishi-pregunta",
+   "point": "选择问句“还是”（A＋还是＋B？）",
+   "title": "还是: ¿esto o aquello?",
+   "pattern": "",
+   "explanation": "Para preguntar cuál de dos opciones: A + 还是 + B. Ya es pregunta, así que no lleva 吗.",
+   "example": {
+    "zh": "你是老师还是学生？",
+    "es": "¿Eres maestro o estudiante?"
+   },
+   "prompts": [
+    {
+     "id": "h2-haishi-pregunta-1",
+     "from": "haishi-pregunta-ordena-1",
+     "es": "¿Tomas té verde o café?",
+     "hint": "Usa 还是",
+     "answers": [
+      "你喝绿茶还是咖啡？",
+      "你喝咖啡还是绿茶？"
+     ],
+     "pinyin": [
+      "Nǐ hē lǜchá háishi kāfēi?",
+      "Nǐ hē kāfēi háishi lǜchá?"
+     ],
+     "uses": [
+      "还是"
+     ],
+     "avoid": [
+      {
+       "text": "还是咖啡吗",
+       "why": "还是 ya hace la pregunta: no lleva 吗."
+      },
+      {
+       "text": "还是绿茶吗",
+       "why": "还是 ya hace la pregunta: no lleva 吗."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "level": 2,
+   "id": "h2-haishi-ba",
+   "point": "还是……吧（还是＋……＋吧）",
+   "title": "还是…吧: «mejor…»",
+   "pattern": "",
+   "explanation": "Para proponer lo que te parece mejor, pon 还是 antes del verbo y 吧 al final: 我们还是走吧 «mejor vámonos».",
+   "example": {
+    "zh": "我们还是从左边走吧。",
+    "es": "Mejor vámonos por la izquierda."
+   },
+   "prompts": [
+    {
+     "id": "h2-haishi-ba-1",
+     "from": "haishi-ba-transforma-1",
+     "es": "Mejor tomemos el metro.",
+     "hint": "Usa 还是…吧",
+     "answers": [
+      "我们还是坐地铁吧。",
+      "还是我们坐地铁吧。"
+     ],
+     "pinyin": [
+      "Wǒmen háishi zuò dìtiě ba.",
+      "Háishi wǒmen zuò dìtiě ba."
+     ],
+     "uses": [
+      "还是",
+      "吧"
+     ]
+    }
+   ]
+  },
+  {
+   "level": 2,
+   "id": "h2-bie",
+   "point": "否定副词“别”（别＋动词（＋了））",
+   "title": "别: «no…» para pedir",
+   "pattern": "",
+   "explanation": "别 va antes del verbo para pedirle a alguien que no haga algo: 别走 «no te vayas». Con 了 al final suele sonar a «ya no…» o «deja de…».",
+   "example": {
+    "zh": "你别给他开门。",
+    "es": "No le abras la puerta."
+   },
+   "prompts": [
+    {
+     "id": "h2-bie-1",
+     "from": "bie-ordena-1",
+     "es": "No tomes tanto café.",
+     "hint": "Usa 别",
+     "answers": [
+      "你别喝太多咖啡。",
+      "咖啡你别喝太多。",
+      "你咖啡别喝太多。"
+     ],
+     "pinyin": [
+      "Nǐ bié hē tài duō kāfēi.",
+      "Kāfēi nǐ bié hē tài duō.",
+      "Nǐ kāfēi bié hē tài duō."
+     ],
+     "uses": [
+      "别"
+     ]
+    }
+   ]
+  },
+  {
+   "level": 2,
+   "id": "h2-keneng",
+   "point": "能愿动词“可能”",
+   "title": "可能: «quizá», «puede que»",
+   "pattern": "",
+   "explanation": "可能 va antes del verbo (o al inicio de la frase) para decir que algo puede pasar, sin estar seguro: 他可能不来 «puede que no venga».",
+   "example": {
+    "zh": "他可能不来了。",
+    "es": "Puede que ya no venga."
+   },
+   "prompts": [
+    {
+     "id": "h2-keneng-1",
+     "from": "keneng-ordena-2",
+     "es": "Quizá llueva esta semana.",
+     "hint": "Usa 可能",
+     "answers": [
+      "这周可能会下雨。",
+      "可能这周会下雨。"
+     ],
+     "pinyin": [
+      "Zhè zhōu kěnéng huì xià yǔ.",
+      "Kěnéng zhè zhōu huì xià yǔ."
+     ],
+     "uses": [
+      "可能"
+     ],
+     "avoid": [
+      {
+       "text": "会可能",
+       "why": "可能 va antes de 会: 可能会下雨."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "level": 2,
+   "id": "h2-yi-jiu",
+   "point": "紧缩复句“一……就……”（一＋动词1＋就＋动词2）",
+   "title": "一…就…: «en cuanto…»",
+   "pattern": "",
+   "explanation": "一 va antes de la primera acción y 就 antes de la segunda, que pasa enseguida: 他一到家就睡觉 «en cuanto llega a casa, se duerme».",
+   "example": {
+    "zh": "女孩儿一看见妈妈就笑。",
+    "es": "En cuanto la niña ve a su mamá, se ríe."
+   },
+   "prompts": [
+    {
+     "id": "h2-yi-jiu-1",
+     "from": "yi-jiu-ordena-1",
+     "es": "En cuanto llega a casa, se duerme.",
+     "hint": "Usa 一…就",
+     "answers": [
+      "他一到家就睡觉。",
+      "一到家他就睡觉。"
+     ],
+     "pinyin": [
+      "Tā yí dào jiā jiù shuìjiào.",
+      "Yí dào jiā tā jiù shuìjiào."
+     ],
+     "uses": [
+      "一",
+      "就"
+     ],
+     "avoid": [
+      {
+       "text": "就他",
+       "why": "就 va después de quién: 他就睡觉."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "level": 2,
+   "id": "h2-suiran-danshi",
+   "point": "转折复句“虽然……，但是……”",
+   "title": "虽然…，但是…: «aunque…»",
+   "pattern": "",
+   "explanation": "虽然 va en la primera parte y 但是 abre la segunda: «aunque pasa esto, pasa lo otro». En chino es normal usar los dos juntos; en español basta con «aunque».",
+   "example": {
+    "zh": "这个菜虽然贵但是很好吃。",
+    "es": "Aunque este platillo es caro, está muy rico."
+   },
+   "prompts": [
+    {
+     "id": "h2-suiran-danshi-1",
+     "from": "suiran-danshi-ordena-3",
+     "es": "Aunque el cuarto es pequeño, es muy cómodo.",
+     "hint": "Usa 虽然…但是",
+     "answers": [
+      "房间虽然小但是很舒服。",
+      "虽然房间小但是很舒服。",
+      "虽然小但是房间很舒服。"
+     ],
+     "pinyin": [
+      "Fángjiān suīrán xiǎo dànshì hěn shūfu.",
+      "Suīrán fángjiān xiǎo dànshì hěn shūfu.",
+      "Suīrán xiǎo dànshì fángjiān hěn shūfu."
+     ],
+     "uses": [
+      "虽然",
+      [
+       "但",
+       "可是",
+       "不过"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "level": 2,
+   "id": "h2-yinwei-suoyi",
+   "point": "因果复句“因为……，所以……”",
+   "title": "因为…，所以…: «como…, por eso…»",
+   "pattern": "",
+   "explanation": "因为 dice la causa y 所以 el resultado. En chino es normal usar los dos en la misma frase: 因为太累，所以我没去 «como estaba muy cansado, no fui».",
+   "example": {
+    "zh": "因为路远所以我们打车。",
+    "es": "Como queda lejos, tomamos un taxi."
+   },
+   "prompts": [
+    {
+     "id": "h2-yinwei-suoyi-1",
+     "from": "yinwei-suoyi-ordena-2",
+     "es": "Como le dolía la cabeza, no vino.",
+     "hint": "Usa 因为…所以",
+     "answers": [
+      "因为头疼所以他没来。",
+      "他因为头疼所以没来。",
+      "因为他头疼所以没来。"
+     ],
+     "pinyin": [
+      "Yīnwèi tóu téng suǒyǐ tā méi lái.",
+      "Tā yīnwèi tóu téng suǒyǐ méi lái.",
+      "Yīnwèi tā tóu téng suǒyǐ méi lái."
+     ],
+     "uses": [
+      "因为",
+      "所以"
+     ],
+     "avoid": [
+      {
+       "text": "没来了",
+       "why": "没 cuenta lo que no pasó: no lleva 了."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "level": 3,
+   "id": "h3-ba",
+   "point": "“把”字句1（主语＋把＋宾语＋动词＋其他）",
+   "title": "把: qué le haces a la cosa",
+   "pattern": "",
+   "explanation": "Con 把, la cosa va antes del verbo: sujeto + 把 + cosa + verbo + algo más (了, 完, 在 + lugar, 给 + persona). El verbo nunca queda solo. La negación (没, 别) va antes de 把.",
+   "example": {
+    "zh": "大雪把草地变成了白色。",
+    "es": "La nevada dejó el pasto todo blanco."
+   },
+   "prompts": [
+    {
+     "id": "h3-ba-1",
+     "from": "ba-ordena-1",
+     "es": "Por favor, pásame el menú.",
+     "hint": "Usa 把",
+     "answers": [
+      "请把菜单给我。"
+     ],
+     "pinyin": [
+      "Qǐng bǎ càidān gěi wǒ."
+     ],
+     "uses": [
+      "把"
+     ],
+     "avoid": [
+      {
+       "text": "把给",
+       "why": "Detrás de 把 va la cosa: 把菜单给我."
+      },
+      {
+       "text": "我给",
+       "why": "Detrás de 给 va quien lo recibe: 给我."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "level": 3,
+   "id": "h3-bei",
+   "point": "“被”字句1（主语＋被（＋施事）＋动词＋其他）",
+   "title": "被: a quién le pasó",
+   "pattern": "",
+   "explanation": "Con 被, primero va lo que recibe la acción, luego 被 y quien la hace (se puede omitir): 我的伞被风刮坏了. El verbo lleva algo más (了, 走, 完, 坏). Suele contar algo que salió mal. La negación (没) va antes de 被.",
+   "example": {
+    "zh": "我的自行车被人骑走了。",
+    "es": "Alguien se llevó mi bicicleta."
+   },
+   "prompts": [
+    {
+     "id": "h3-bei-1",
+     "from": "bei-transforma-1",
+     "es": "Él se terminó mi cerveza.",
+     "hint": "Usa 被",
+     "answers": [
+      "我的啤酒被他喝完了。"
+     ],
+     "pinyin": [
+      "Wǒ de píjiǔ bèi tā hē wán le."
+     ],
+     "uses": [
+      "被"
+     ],
+     "avoid": [
+      {
+       "text": "他被我的啤酒",
+       "why": "Con 被, primero va a quién o a qué le pasa: 我的啤酒被他…"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "level": 3,
+   "id": "h3-bi-cantidad",
+   "point": "比较句2（A＋比＋B＋形容词＋一点儿／多了／得多／数量）",
+   "title": "比 + cuánto más",
+   "pattern": "",
+   "explanation": "Después del adjetivo va cuánto más: 一点儿 (un poco), 多了 o 得多 (mucho), o un número exacto (大五岁, 贵一百块). Antes del adjetivo no va 很 ni 非常: para «mucho» va detrás 多了, 得多 o 很多.",
+   "example": {
+    "zh": "我比去年胖了两公斤。",
+    "es": "Subí dos kilos desde el año pasado."
+   },
+   "prompts": [
+    {
+     "id": "h3-bi-cantidad-1",
+     "from": "bi-cantidad-ordena-3",
+     "es": "El abrigo cuesta doscientos yuanes más que la camisa.",
+     "hint": "Usa 比",
+     "answers": [
+      "大衣比衬衫贵两百块。"
+     ],
+     "pinyin": [
+      "Dàyī bǐ chènshān guì liǎngbǎi kuài."
+     ],
+     "uses": [
+      "比"
+     ],
+     "avoid": [
+      {
+       "text": "比衬衫很",
+       "why": "Con 比 no va 很: la diferencia es la cantidad, detrás de 贵."
+      },
+      {
+       "text": "块贵",
+       "why": "La cantidad va detrás del adjetivo: 贵两百块."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "level": 3,
+   "id": "h3-meiyou-bi",
+   "point": "比较句3（A＋没有＋B＋（这么／那么）＋形容词）",
+   "title": "没有…那么: no tan… como",
+   "pattern": "",
+   "explanation": "Para decir que A no llega al nivel de B: A + 没有 + B + (那么/这么) + adjetivo. 那么 y 这么 refuerzan el «tan». No se pone 很, y detrás del adjetivo no va 一点儿 ni una cantidad.",
+   "example": {
+    "zh": "我的汉语没有他那么好。",
+    "es": "Mi chino no es tan bueno como el suyo."
+   },
+   "prompts": [
+    {
+     "id": "h3-meiyou-bi-1",
+     "from": "meiyou-bi-transforma-1",
+     "es": "Yo no estoy tan ocupado como él.",
+     "hint": "Usa 没有",
+     "answers": [
+      "我没有他那么忙。"
+     ],
+     "pinyin": [
+      "Wǒ méiyǒu tā nàme máng."
+     ],
+     "uses": [
+      "没有"
+     ],
+     "avoid": [
+      {
+       "text": "没有他很",
+       "why": "Con 没有 no va 很; para «tan» se usa 那么."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "level": 3,
+   "id": "h3-yiyang",
+   "point": "比较句4（A＋跟＋B＋一样（＋形容词））",
+   "title": "跟…一样: igual de… que",
+   "pattern": "",
+   "explanation": "Para decir que dos cosas son iguales: A + 跟 + B + 一样, y si quieres, el adjetivo detrás: 跟他一样高. Para negarlo, 不 va antes de 一样: 跟他不一样. En lugar de 跟 también se usa 和.",
+   "example": {
+    "zh": "这个房间跟那个大小一样。",
+    "es": "Este cuarto es del mismo tamaño que ese."
+   },
+   "prompts": [
+    {
+     "id": "h3-yiyang-1",
+     "from": "yiyang-transforma-1",
+     "es": "Mi hermano menor es tan alto como yo.",
+     "hint": "Usa 跟…一样",
+     "answers": [
+      "弟弟跟我一样高。"
+     ],
+     "pinyin": [
+      "Dìdi gēn wǒ yíyàng gāo."
+     ],
+     "uses": [
+      [
+       "跟",
+       "和",
+       "与"
+      ],
+      "一样"
+     ],
+     "avoid": [
+      {
+       "text": "比我一样",
+       "why": "比 dice «más que»; para «igual» va 跟…一样."
+      },
+      {
+       "text": "一样很",
+       "why": "Detrás de 一样 va el adjetivo solo, sin 很."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "level": 3,
+   "id": "h3-bi-geng",
+   "point": "比较句2（A比B＋更／还；A不比B；A比B＋多／早／晚＋动词＋数量）",
+   "title": "比…更 y 不比: todavía más, o no más que",
+   "pattern": "",
+   "explanation": "更 va antes del adjetivo y dice «todavía más»: 今天比昨天更冷. 不比 dice que A no gana: 他不比我高, «no es más alto que yo» (quizá son iguales). Con 多, 早 o 晚 antes del verbo, la cantidad va después: 我比他早到十分钟.",
+   "example": {
+    "zh": "这个方法不比那个简单。",
+    "es": "Este método no es más sencillo que ese."
+   },
+   "prompts": [
+    {
+     "id": "h3-bi-geng-1",
+     "from": "bi-geng-ordena-1",
+     "es": "Hoy hace todavía más frío que ayer.",
+     "hint": "Usa 比…更",
+     "answers": [
+      "今天比昨天更冷。"
+     ],
+     "pinyin": [
+      "Jīntiān bǐ zuótiān gèng lěng."
+     ],
+     "uses": [
+      "比",
+      [
+       "更",
+       "还"
+      ]
+     ],
+     "avoid": [
+      {
+       "text": "比昨天很",
+       "why": "Con 比 no va 很; para «todavía más» se usa 更."
+      },
+      {
+       "text": "比昨天最",
+       "why": "最 es «el más» de todos; entre dos cosas va 更."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "level": 3,
+   "id": "h3-keneng",
+   "point": "可能补语（动词＋得／不＋结果／趋向补语）",
+   "title": "听得懂 / 听不懂: si se puede o no",
+   "pattern": "",
+   "explanation": "Entre el verbo y su resultado va 得 si se puede y 不 si no se puede: 听得懂 es «puedo entender» y 听不懂 «no puedo entender». Ese 不 suena átono (tīng bu dǒng). 没听懂 es otra cosa: cuenta que no entendiste. Aquí va 得 o 不, nunca los dos (听得不懂 está mal).",
+   "example": {
+    "zh": "这个故事我当然听得懂。",
+    "es": "Claro que entiendo este cuento."
+   },
+   "prompts": [
+    {
+     "id": "h3-keneng-1",
+     "from": "keneng-ordena-1",
+     "es": "No logro entender esta conversación.",
+     "hint": "Usa 懂",
+     "answers": [
+      "我听不懂这段对话。",
+      "这段对话我听不懂。"
+     ],
+     "pinyin": [
+      "Wǒ tīng bu dǒng zhè duàn duìhuà.",
+      "Zhè duàn duìhuà wǒ tīng bu dǒng."
+     ],
+     "uses": [
+      "不",
+      "懂"
+     ],
+     "avoid": [
+      {
+       "text": "不听懂",
+       "why": "不 va en medio: 听不懂."
+      },
+      {
+       "text": "听懂不",
+       "why": "不 va en medio: 听不懂."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "level": 3,
+   "id": "h3-quxiang-compuesto",
+   "point": "趋向补语2（复合）（动词＋上／下／进／出／回／过／起＋来／去）",
+   "title": "Verbo + 进来, 出去…: hacia dónde y hacia quién",
+   "pattern": "",
+   "explanation": "Después del verbo van dos piezas: la primera dice la dirección (进 adentro, 出 afuera, 回 de regreso, 上 arriba, 下 abajo, 过 de un lado a otro, 起 hacia arriba) y 来 o 去 dice si el movimiento se acerca o se aleja de quien habla. Si hay un lugar, va en medio: 走进教室来.",
+   "example": {
+    "zh": "我们一起爬上去看海吧。",
+    "es": "Subamos juntos a ver el mar."
+   },
+   "prompts": [
+    {
+     "id": "h3-quxiang-compuesto-1",
+     "from": "quxiang-compuesto-ordena-1",
+     "es": "El gerente entró desde afuera.",
+     "hint": "Usa 进来",
+     "answers": [
+      "经理从外面走进来了。"
+     ],
+     "pinyin": [
+      "Jīnglǐ cóng wàimiàn zǒu jìnlái le."
+     ],
+     "uses": [
+      "进来"
+     ],
+     "avoid": [
+      {
+       "text": "进来从",
+       "why": "De dónde viene va antes del verbo: 从外面走进来."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "level": 3,
+   "id": "h3-resultado-2",
+   "point": "结果补语2（动词＋到／见／住／成／在）",
+   "title": "Verbo + 到, 见, 住, 在: lo que se logró",
+   "pattern": "",
+   "explanation": "El verbo dice la acción y la pieza de después, el resultado: 到 que se alcanzó (找到, 买到), 见 que se percibió (看见, 听见), 住 que quedó fijo (记住), 成 en qué se convirtió (变成), 在 dónde quedó (放在, 住在). Si el resultado no se logró, se niega con 没, sin 了: 没找到.",
+   "example": {
+    "zh": "请你记住这个号码。",
+    "es": "Por favor, memoriza este número."
+   },
+   "prompts": [
+    {
+     "id": "h3-resultado-2-1",
+     "from": "resultado-2-ordena-1",
+     "es": "No encontré mi pasaporte.",
+     "hint": "Usa 到",
+     "answers": [
+      "我没找到我的护照。",
+      "我的护照我没找到。"
+     ],
+     "pinyin": [
+      "Wǒ méi zhǎo dào wǒ de hùzhào.",
+      "Wǒ de hùzhào wǒ méi zhǎo dào."
+     ],
+     "uses": [
+      "到"
+     ],
+     "avoid": [
+      {
+       "text": "不找到",
+       "why": "Cuentas algo que no pasó: 没找到."
+      },
+      {
+       "text": "没找到了",
+       "why": "Con 没 no va 了: 没找到."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "level": 3,
+   "id": "h3-qilai-xiaqu",
+   "point": "趋向补语2（引申用法：动词＋起来／下去）",
+   "title": "Verbo + 起来, 下去: empezar a, y seguir",
+   "pattern": "",
+   "explanation": "起来 y 下去 no siempre hablan de dirección. 起来 dice que algo empieza: 天气热起来了, «empieza a hacer calor». 下去 dice que algo sigue: 说下去, «sigue hablando». Van después del verbo o del adjetivo. Con 起来, si hay objeto, va en medio: 唱起歌来.",
+   "example": {
+    "zh": "天气突然冷起来了。",
+    "es": "De repente empezó a hacer frío."
+   },
+   "prompts": [
+    {
+     "id": "h3-qilai-xiaqu-1",
+     "from": "qilai-xiaqu-ordena-2",
+     "es": "Todos queremos oírte seguir hablando.",
+     "hint": "Usa 下去",
+     "answers": [
+      "我们都想听你说下去。"
+     ],
+     "pinyin": [
+      "Wǒmen dōu xiǎng tīng nǐ shuō xiàqù."
+     ],
+     "uses": [
+      "下去"
+     ]
+    }
+   ]
+  },
+  {
+   "level": 3,
+   "id": "h3-grado",
+   "point": "程度补语（形容词＋极了；形容词＋得很）",
+   "title": "Adjetivo + 极了 o 得很: muchísimo",
+   "pattern": "",
+   "explanation": "Para decir «muchísimo», el adjetivo va primero y la intensidad después: 好极了, 忙得很. Con 极了 o 得很 no se pone 很 ni 非常 antes del adjetivo, y 得 se escribe con 得, no con 的.",
+   "example": {
+    "zh": "这个季节的西瓜甜极了。",
+    "es": "En esta temporada las sandías están dulcísimas."
+   },
+   "prompts": [
+    {
+     "id": "h3-grado-1",
+     "from": "grado-ordena-3",
+     "es": "El invierno en el norte es friísimo.",
+     "hint": "Usa 极了",
+     "answers": [
+      "北方的冬天冷极了。",
+      "冬天的北方冷极了。"
+     ],
+     "pinyin": [
+      "Běifāng de dōngtiān lěng jí le.",
+      "Dōngtiān de běifāng lěng jí le."
+     ],
+     "uses": [
+      "极了"
+     ],
+     "avoid": [
+      {
+       "text": "很冷极",
+       "why": "极了 ya dice «muchísimo»: no lleva 很."
+      },
+      {
+       "text": "非常冷极",
+       "why": "极了 ya dice «muchísimo»: no lleva 非常."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "level": 3,
+   "id": "h3-yuelaiyue",
+   "point": "越来越（越来越＋形容词／心理动词）",
+   "title": "越来越: cada vez más",
+   "pattern": "",
+   "explanation": "越来越 va justo antes de un adjetivo o de un verbo de sentimiento (喜欢, 想, 习惯) y dice que algo crece con el tiempo. No lleva 很, 非常 ni 更: ya dice cuánto. Al final suele ir 了.",
+   "example": {
+    "zh": "天气越来越凉快了。",
+    "es": "Hace cada vez más fresco."
+   },
+   "prompts": [
+    {
+     "id": "h3-yuelaiyue-1",
+     "from": "yuelaiyue-ordena-2",
+     "es": "Cada vez me gusta más este país.",
+     "hint": "Usa 越来越",
+     "answers": [
+      "我越来越喜欢这个国家。",
+      "这个国家我越来越喜欢。"
+     ],
+     "pinyin": [
+      "Wǒ yuè lái yuè xǐhuan zhè gè guójiā.",
+      "Zhè gè guójiā wǒ yuè lái yuè xǐhuan."
+     ],
+     "uses": [
+      "越来越"
+     ],
+     "avoid": [
+      {
+       "text": "越来越很",
+       "why": "越来越 va directo antes del verbo: no lleva 很."
+      },
+      {
+       "text": "很越来越",
+       "why": "越来越 no lleva 很."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "level": 3,
+   "id": "h3-yue-yue",
+   "point": "越……越……（越＋A＋越＋B）",
+   "title": "越 A 越 B: cuanto más…, más…",
+   "pattern": "",
+   "explanation": "El primer 越 va antes de lo que cambia y el segundo antes de lo que cambia junto con eso: 越吃越胖, «cuanto más come, más engorda». Después del segundo 越 no va 很. Si hay dos sujetos, cada uno va antes de su 越: 你越说，他越不听.",
+   "example": {
+    "zh": "雨越下越大了。",
+    "es": "La lluvia es cada vez más fuerte."
+   },
+   "prompts": [
+    {
+     "id": "h3-yue-yue-1",
+     "from": "yue-yue-ordena-3",
+     "es": "Este libro, cuanto más lo leo, más me gusta.",
+     "hint": "Usa 越…越",
+     "answers": [
+      "这本书我越看越喜欢。",
+      "我越看这本书越喜欢。",
+      "这本书越看我越喜欢。",
+      "我这本书越看越喜欢。"
+     ],
+     "pinyin": [
+      "Zhè běn shū wǒ yuè kàn yuè xǐhuan.",
+      "Wǒ yuè kàn zhè běn shū yuè xǐhuan.",
+      "Zhè běn shū yuè kàn wǒ yuè xǐhuan.",
+      "Wǒ zhè běn shū yuè kàn yuè xǐhuan."
+     ],
+     "uses": [
+      "越",
+      "越"
+     ],
+     "avoid": [
+      {
+       "text": "越很喜欢",
+       "why": "越 va directo antes del verbo: no lleva 很."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "level": 3,
+   "id": "h3-budan-erqie",
+   "point": "递进复句（不但……，而且……）",
+   "title": "不但…而且…: no solo…, sino también…",
+   "pattern": "",
+   "explanation": "不但 presenta lo primero y 而且 suma algo más, igual o más fuerte: 他不但会说，而且说得很好. Si el sujeto es el mismo, va antes de 不但; si cambia, cada sujeto va después de su palabra: 不但我去，而且他也去. No se mezcla con 但是 ni con 所以.",
+   "example": {
+    "zh": "他不但聪明而且努力。",
+    "es": "No solo es inteligente, sino también trabajador."
+   },
+   "prompts": [
+    {
+     "id": "h3-budan-erqie-1",
+     "from": "budan-erqie-transforma-1",
+     "es": "No solo sabe cantar, sino también bailar.",
+     "hint": "Usa 不但…而且",
+     "answers": [
+      "她不但会唱歌而且会跳舞。",
+      "她不但会跳舞而且会唱歌。"
+     ],
+     "pinyin": [
+      "Tā búdàn huì chàng gē érqiě huì tiàowǔ.",
+      "Tā búdàn huì tiàowǔ érqiě huì chàng gē."
+     ],
+     "uses": [
+      [
+       "不但",
+       "不仅",
+       "不只"
+      ],
+      [
+       "而且",
+       "还",
+       "也"
+      ]
+     ],
+     "avoid": [
+      {
+       "text": "但是",
+       "why": "但是 marca un contraste; con 不但 va 而且, que suma."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "level": 3,
+   "id": "h3-ruguo-jiu",
+   "point": "假设复句“如果……（的话），就……”",
+   "title": "如果…就: si pasa esto, entonces…",
+   "pattern": "",
+   "explanation": "如果 abre la condición y 就 va en la segunda parte, después del sujeto y antes del verbo. Al final de la condición puede ir 的话: 如果下雨的话. La segunda parte no lleva 所以.",
+   "example": {
+    "zh": "如果你腿疼就去医院吧。",
+    "es": "Si te duele la pierna, ve al hospital."
+   },
+   "prompts": [
+    {
+     "id": "h3-ruguo-jiu-1",
+     "from": "ruguo-jiu-ordena-1",
+     "es": "Si mañana llueve, no vamos a la cancha.",
+     "hint": "Usa 如果…就",
+     "answers": [
+      "如果明天下雨我们就不去球场。",
+      "明天如果下雨我们就不去球场。",
+      "如果下雨我们明天就不去球场。",
+      "我们明天如果下雨就不去球场。"
+     ],
+     "pinyin": [
+      "Rúguǒ míngtiān xià yǔ wǒmen jiù bú qù qiúchǎng.",
+      "Míngtiān rúguǒ xià yǔ wǒmen jiù bú qù qiúchǎng.",
+      "Rúguǒ xià yǔ wǒmen míngtiān jiù bú qù qiúchǎng.",
+      "Wǒmen míngtiān rúguǒ xià yǔ jiù bú qù qiúchǎng."
+     ],
+     "uses": [
+      [
+       "如果",
+       "要是"
+      ],
+      "就"
+     ],
+     "avoid": [
+      {
+       "text": "就我们",
+       "why": "就 va después de quién: 我们就不去."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "level": 3,
+   "id": "h3-zhiyao-jiu",
+   "point": "条件复句“只要……，就……”",
+   "title": "只要…就: basta con eso",
+   "pattern": "",
+   "explanation": "只要 pone una condición que basta para que pase lo otro: «con tal de que…». La segunda parte lleva 就, después del sujeto. No lo confundas con 只有…才, que dice «solo si».",
+   "example": {
+    "zh": "只要你努力就能提高水平。",
+    "es": "Basta con que te esfuerces para mejorar tu nivel."
+   },
+   "prompts": [
+    {
+     "id": "h3-zhiyao-jiu-1",
+     "from": "zhiyao-jiu-ordena-2",
+     "es": "Siempre que hace buen tiempo, va al trabajo en bicicleta.",
+     "hint": "Usa 只要…就",
+     "answers": [
+      "只要天气好他就骑自行车上班。",
+      "他只要天气好就骑自行车上班。"
+     ],
+     "pinyin": [
+      "Zhǐyào tiānqì hǎo tā jiù qí zìxíngchē shàngbān.",
+      "Tā zhǐyào tiānqì hǎo jiù qí zìxíngchē shàngbān."
+     ],
+     "uses": [
+      "只要",
+      "就"
+     ],
+     "avoid": [
+      {
+       "text": "就他",
+       "why": "就 va después de quién: 他就骑自行车上班."
+      },
+      {
+       "text": "才骑",
+       "why": "才 va con 只有; con 只要 va 就."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "level": 3,
+   "id": "h3-zhiyou-cai",
+   "point": "条件复句“只有……，才……”",
+   "title": "只有…才: solo si pasa esto",
+   "pattern": "",
+   "explanation": "只有 pone la única condición que sirve: «solo si…». La segunda parte lleva 才, después del sujeto y antes del verbo. No lo confundas con 只要…就, que dice «con eso basta».",
+   "example": {
+    "zh": "只有多练习才能说好汉语。",
+    "es": "Solo si practicas mucho puedes hablar bien chino."
+   },
+   "prompts": [
+    {
+     "id": "h3-zhiyou-cai-1",
+     "from": "zhiyou-cai-ordena-2",
+     "es": "Solo los fines de semana tiene tiempo de descansar.",
+     "hint": "Usa 只有…才",
+     "answers": [
+      "只有周末他才有时间休息。",
+      "他只有周末才有时间休息。"
+     ],
+     "pinyin": [
+      "Zhǐyǒu zhōumò tā cái yǒu shíjiān xiūxi.",
+      "Tā zhǐyǒu zhōumò cái yǒu shíjiān xiūxi."
+     ],
+     "uses": [
+      "只有",
+      "才"
+     ],
+     "avoid": [
+      {
+       "text": "他就有时间",
+       "why": "就 va con 只要; con 只有 va 才."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "level": 3,
+   "id": "h3-weile",
+   "point": "目的复句“为了……，……”",
+   "title": "为了: para lograr algo",
+   "pattern": "",
+   "explanation": "为了 dice para qué se hace algo. Lo más común es poner primero la meta y después lo que se hace: 为了学汉语，他来中国了. No da la causa: para eso está 因为. Si la meta va al final, se dice 是为了. La segunda parte no lleva 所以.",
+   "example": {
+    "zh": "为了买房子他们一直努力工作。",
+    "es": "Para comprar una casa, siempre han trabajado duro."
+   },
+   "prompts": [
+    {
+     "id": "h3-weile-1",
+     "from": "weile-ordena-2",
+     "es": "Para aprender chino, ella vino a estudiar a China.",
+     "hint": "Usa 为了",
+     "answers": [
+      "为了学习汉语她来中国留学。",
+      "她为了学习汉语来中国留学。"
+     ],
+     "pinyin": [
+      "Wèile xuéxí Hànyǔ tā lái Zhōngguó liúxué.",
+      "Tā wèile xuéxí Hànyǔ lái Zhōngguó liúxué."
+     ],
+     "uses": [
+      "为了"
+     ]
+    }
+   ]
+  },
+  {
+   "level": 3,
+   "id": "h3-yibian",
+   "point": "并列复句“一边……一边……”",
+   "title": "一边…一边: dos cosas a la vez",
+   "pattern": "",
+   "explanation": "一边 va antes de cada verbo y dice que las dos acciones pasan al mismo tiempo: 一边吃饭一边看电视. El sujeto va una sola vez, al principio.",
+   "example": {
+    "zh": "妈妈一边打扫房间一边唱歌。",
+    "es": "Mamá limpia el cuarto mientras canta."
+   },
+   "prompts": [
+    {
+     "id": "h3-yibian-1",
+     "from": "yibian-ordena-1",
+     "es": "Él come mientras ve la tele.",
+     "hint": "Usa 一边…一边",
+     "answers": [
+      "他一边吃饭一边看电视。",
+      "他一边看电视一边吃饭。"
+     ],
+     "pinyin": [
+      "Tā yìbiān chī fàn yìbiān kàn diànshì.",
+      "Tā yìbiān kàn diànshì yìbiān chī fàn."
+     ],
+     "uses": [
+      "一边",
+      "一边"
+     ],
+     "avoid": [
+      {
+       "text": "一边吃饭和",
+       "why": "No se une con 和: se repite 一边 delante de cada acción."
+      },
+      {
+       "text": "一边看电视和",
+       "why": "No se une con 和: se repite 一边 delante de cada acción."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "level": 3,
+   "id": "h3-zhe-accion",
+   "point": "连动句2（动词1＋着＋动词2）",
+   "title": "Verbo + 着 + verbo: hacer algo estando así",
+   "pattern": "",
+   "explanation": "El primer verbo con 着 dice cómo está la persona, y el segundo, qué hace: 他站着吃饭, «come de pie». 着 va pegado al primer verbo, no al segundo. Si son dos acciones de igual peso, se usa 一边…一边.",
+   "example": {
+    "zh": "她拿着礼物走进教室。",
+    "es": "Entró al salón con un regalo en la mano."
+   },
+   "prompts": [
+    {
+     "id": "h3-zhe-accion-1",
+     "from": "zhe-accion-ordena-1",
+     "es": "El abuelo suele leer el periódico sentado.",
+     "hint": "Usa 着",
+     "answers": [
+      "爷爷常常坐着看报纸。"
+     ],
+     "pinyin": [
+      "Yéye chángcháng zuò zhe kàn bàozhǐ."
+     ],
+     "uses": [
+      "着"
+     ],
+     "avoid": [
+      {
+       "text": "坐了看",
+       "why": "了 da la acción por hecha; aquí sigue sentado mientras lee: 坐着."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "level": 3,
+   "id": "h3-xian-zai",
+   "point": "承接复句“先……，再／然后……”",
+   "title": "先…再: primero esto, luego aquello",
+   "pattern": "",
+   "explanation": "先 va antes de la primera acción y 再 antes de la segunda: 先吃饭再走. 然后 también dice «después» y va al inicio de la segunda parte. Para contar lo que ya pasó, con 了, lo más seguro es 然后.",
+   "example": {
+    "zh": "你先刷牙再睡觉。",
+    "es": "Primero lávate los dientes y luego duérmete."
+   },
+   "prompts": [
+    {
+     "id": "h3-xian-zai-1",
+     "from": "xian-zai-ordena-1",
+     "es": "Primero comemos y luego vamos al cine.",
+     "hint": "Usa 先…再",
+     "answers": [
+      "我们先吃饭再去看电影。"
+     ],
+     "pinyin": [
+      "Wǒmen xiān chī fàn zài qù kàn diànyǐng."
+     ],
+     "uses": [
+      "先",
+      [
+       "再",
+       "然后"
+      ]
+     ],
+     "avoid": [
+      {
+       "text": "再我们",
+       "why": "再 va después de quién, pegado al verbo: 再去看电影."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "level": 3,
+   "id": "h3-chule",
+   "point": "“除了……以外”（除了……（以外），还／都……）",
+   "title": "除了…以外: además de, o excepto",
+   "pattern": "",
+   "explanation": "除了…以外 deja algo aparte. Si después va 还 o 也, es «además de»: 除了汉语以外，我还学数学. Si va 都, suele ser «excepto»: 除了我以外，大家都去了. 以外 se puede omitir.",
+   "example": {
+    "zh": "除了汉语以外我还学数学。",
+    "es": "Además de chino, también estudio matemáticas."
+   },
+   "prompts": [
+    {
+     "id": "h3-chule-1",
+     "from": "chule-ordena-3",
+     "es": "Además del café, también le gusta tomar té.",
+     "hint": "Usa 除了",
+     "answers": [
+      "除了咖啡以外他还喜欢喝茶。",
+      "他除了咖啡以外还喜欢喝茶。"
+     ],
+     "pinyin": [
+      "Chúle kāfēi yǐwài tā hái xǐhuan hē chá.",
+      "Tā chúle kāfēi yǐwài hái xǐhuan hē chá."
+     ],
+     "uses": [
+      "除了",
+      [
+       "还",
+       "也"
+      ]
+     ],
+     "avoid": [
+      {
+       "text": "以外他都喜欢",
+       "why": "都 haría «excepto»; aquí el café también le gusta: va 还."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "level": 3,
+   "id": "h3-you-you",
+   "point": "“又……又……”（又＋A＋又＋B）",
+   "title": "又…又: dos cualidades a la vez",
+   "pattern": "",
+   "explanation": "又 va antes de cada adjetivo (o verbo) y suma dos cosas, casi siempre del mismo lado: 又便宜又好吃 «barato y rico». No lleva 很 ni 和: no se dice 又很便宜.",
+   "example": {
+    "zh": "她的房间又干净又安静。",
+    "es": "Su cuarto está limpio y tranquilo."
+   },
+   "prompts": [
+    {
+     "id": "h3-you-you-1",
+     "from": "you-you-ordena-1",
+     "es": "Esta sandía es grande y dulce.",
+     "hint": "Usa 又…又",
+     "answers": [
+      "这个西瓜又大又甜。",
+      "这个西瓜又甜又大。"
+     ],
+     "pinyin": [
+      "Zhè gè xīguā yòu dà yòu tián.",
+      "Zhè gè xīguā yòu tián yòu dà."
+     ],
+     "uses": [
+      "又",
+      "又"
+     ],
+     "avoid": [
+      {
+       "text": "又很",
+       "why": "又 va directo antes del adjetivo: no lleva 很."
+      },
+      {
+       "text": "大和甜",
+       "why": "和 no une adjetivos así: 又大又甜."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "level": 3,
+   "id": "h3-cai-jiu",
+   "point": "副词“才”“就”（时间＋才／就＋动词）",
+   "title": "才 y 就: tarde o temprano",
+   "pattern": "",
+   "explanation": "Después de una hora o de un tiempo, 就 dice que algo pasó pronto o fácil, antes de lo esperado, y suele cerrar con 了. 才 dice que pasó tarde o que costó, y no lleva 了 al final.",
+   "example": {
+    "zh": "昨天的运动会下午五点才结束。",
+    "es": "El festival deportivo de ayer no terminó hasta las cinco de la tarde."
+   },
+   "prompts": [
+    {
+     "id": "h3-cai-jiu-1",
+     "from": "cai-jiu-ordena-2",
+     "es": "Mi abuelo no aprendió a usar el celular hasta el año pasado.",
+     "hint": "Usa 才",
+     "answers": [
+      "爷爷去年才学会用手机。",
+      "去年爷爷才学会用手机。"
+     ],
+     "pinyin": [
+      "Yéye qùnián cái xué huì yòng shǒujī.",
+      "Qùnián yéye cái xué huì yòng shǒujī."
+     ],
+     "uses": [
+      "才"
+     ],
+     "avoid": [
+      {
+       "text": "才学会用手机了",
+       "why": "Con 才 no va 了 al final."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "level": 3,
+   "id": "h3-you-zai",
+   "point": "副词“又”“再”（又＋动词＋了；再＋动词）",
+   "title": "又 y 再: otra vez",
+   "pattern": "",
+   "explanation": "Las dos dicen «otra vez». 又 suele contar una repetición que ya pasó, con 了. 再 habla de una repetición que todavía no pasa: un plan, un pedido o una invitación.",
+   "example": {
+    "zh": "他今天又忘记带相机了。",
+    "es": "Hoy él olvidó otra vez traer la cámara."
+   },
+   "prompts": [
+    {
+     "id": "h3-you-zai-1",
+     "from": "you-zai-transforma-1",
+     "es": "Hace poco mi abuelo volvió a quedar internado.",
+     "hint": "Usa 又",
+     "answers": [
+      "爷爷最近又住院了。",
+      "最近爷爷又住院了。"
+     ],
+     "pinyin": [
+      "Yéye zuìjìn yòu zhùyuàn le.",
+      "Zuìjìn yéye yòu zhùyuàn le."
+     ],
+     "uses": [
+      "又"
+     ],
+     "avoid": [
+      {
+       "text": "再住院了",
+       "why": "Esto ya volvió a pasar: va 又. 再 es para lo que todavía no pasa."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "level": 3,
+   "id": "h3-renzhi",
+   "point": "疑问代词任指（什么／谁／哪儿＋都／也）",
+   "title": "什么都, 谁也: todo o nada",
+   "pattern": "",
+   "explanation": "Una palabra de pregunta (什么, 谁, 哪儿) seguida de 都 o 也 ya no pregunta: lo abarca todo. Sin negación va 都 y es «todo, todos, en todas partes»; con 不 o 没 (都 o 也) es «nada, nadie, en ningún lado». Va antes del verbo.",
+   "example": {
+    "zh": "这个问题谁都不会回答。",
+    "es": "Nadie sabe responder esta pregunta."
+   },
+   "prompts": [
+    {
+     "id": "h3-renzhi-1",
+     "from": "renzhi-ordena-1",
+     "es": "La abuela no le tiene miedo a nada.",
+     "hint": "Usa 什么都",
+     "answers": [
+      "奶奶什么都不怕。"
+     ],
+     "pinyin": [
+      "Nǎinai shénme dōu bú pà."
+     ],
+     "uses": [
+      "什么",
+      [
+       "都",
+       "也"
+      ]
+     ],
+     "avoid": [
+      {
+       "text": "不怕什么都",
+       "why": "什么都 va antes del verbo: 什么都不怕."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "level": 3,
+   "id": "h3-yidianr-ye",
+   "point": "一点儿也不（一点儿＋也／都＋不／没）",
+   "title": "一点儿也不: nada de nada",
+   "pattern": "",
+   "explanation": "一点儿 + 也 (o 都) + 不 o 没 niega del todo: «nada», «para nada». Va antes de lo que se niega, no después como en 便宜一点儿. No lleva 很.",
+   "example": {
+    "zh": "我一点儿都不饿。",
+    "es": "No tengo nada de hambre."
+   },
+   "prompts": [
+    {
+     "id": "h3-yidianr-ye-1",
+     "from": "yidianr-ye-ordena-1",
+     "es": "Este pastel no está nada dulce.",
+     "hint": "Usa 一点儿也不",
+     "answers": [
+      "这个蛋糕一点儿也不甜。"
+     ],
+     "pinyin": [
+      "Zhè gè dàngāo yìdiǎnr yě bù tián."
+     ],
+     "uses": [
+      "一点",
+      [
+       "也",
+       "都"
+      ],
+      "不"
+     ],
+     "avoid": [
+      {
+       "text": "有点儿也不",
+       "why": "有点儿 es «un poco»; para «nada» va 一点儿也不."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "level": 3,
+   "id": "h3-fanwen",
+   "point": "反问句1（不是……吗？）",
+   "title": "不是…吗?: ¿acaso no…?",
+   "pattern": "",
+   "explanation": "不是 … 吗? parece pregunta, pero afirma con fuerza: «¿acaso no…?», «¿no que…?». Sirve para recordar algo que el otro ya sabe o para mostrar sorpresa. 不 se dice bú porque 是 es de cuarto tono, y 是 siempre se niega con 不.",
+   "example": {
+    "zh": "你不是喜欢打羽毛球吗？",
+    "es": "¿Acaso no te gusta jugar bádminton?"
+   },
+   "prompts": [
+    {
+     "id": "h3-fanwen-1",
+     "from": "fanwen-ordena-2",
+     "es": "¿Acaso él no salió ya del hospital?",
+     "hint": "Usa 不是…吗",
+     "answers": [
+      "他不是已经出院了吗？"
+     ],
+     "pinyin": [
+      "Tā bú shì yǐjīng chūyuàn le ma?"
+     ],
+     "uses": [
+      "不是",
+      "吗"
+     ],
+     "avoid": [
+      {
+       "text": "没是",
+       "why": "是 se niega con 不, nunca con 没."
+      },
+      {
+       "text": "已经不是",
+       "why": "不是 va antes de 已经: 他不是已经出院了吗？"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "level": 3,
+   "id": "h3-huozhe",
+   "point": "选择：“或者”与“还是”（A＋或者＋B；A＋还是＋B？）",
+   "title": "或者 y 还是: la «o» que afirma y la que pregunta",
+   "pattern": "",
+   "explanation": "Las dos son «o». 或者 va en frases que afirman: cualquiera de las dos opciones sirve. 还是 va en preguntas, sin 吗, y cuando no se sabe cuál: 我不知道他来还是不来.",
+   "example": {
+    "zh": "你想坐高铁还是坐飞机？",
+    "es": "¿Quieres ir en tren bala o en avión?"
+   },
+   "prompts": [
+    {
+     "id": "h3-huozhe-1",
+     "from": "huozhe-ordena-1",
+     "es": "Los fines de semana juego tenis o nado.",
+     "hint": "Usa 或者",
+     "answers": [
+      "我周末打网球或者游泳。",
+      "我周末游泳或者打网球。",
+      "周末我打网球或者游泳。",
+      "周末我游泳或者打网球。"
+     ],
+     "pinyin": [
+      "Wǒ zhōumò dǎ wǎngqiú huòzhě yóuyǒng.",
+      "Wǒ zhōumò yóuyǒng huòzhě dǎ wǎngqiú.",
+      "Zhōumò wǒ dǎ wǎngqiú huòzhě yóuyǒng.",
+      "Zhōumò wǒ yóuyǒng huòzhě dǎ wǎngqiú."
+     ],
+     "uses": [
+      [
+       "或者",
+       "或"
+      ]
+     ],
+     "avoid": [
+      {
+       "text": "网球还是",
+       "why": "还是 es la «o» de las preguntas; esta frase afirma: 或者."
+      },
+      {
+       "text": "游泳还是",
+       "why": "还是 es la «o» de las preguntas; esta frase afirma: 或者."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "level": 3,
+   "id": "h3-dui-laishuo",
+   "point": "固定格式“对……来说”“看起来”“看上去”",
+   "title": "对…来说 y 看起来: para quién, y qué parece",
+   "pattern": "",
+   "explanation": "对 + persona + 来说 dice para quién vale lo que sigue: 对我来说，汉语不难. 看起来 (o 看上去) dice cómo se ve algo o qué parece: 他看起来很累. Para «creo que…» se usa 我觉得.",
+   "example": {
+    "zh": "你的新房间看起来很舒服。",
+    "es": "Tu cuarto nuevo se ve muy cómodo."
+   },
+   "prompts": [
+    {
+     "id": "h3-dui-laishuo-1",
+     "from": "dui-laishuo-ordena-1",
+     "es": "Para mí, los caracteres son demasiado difíciles.",
+     "hint": "Usa 对…来说",
+     "answers": [
+      "对我来说汉字太难了。",
+      "汉字对我来说太难了。"
+     ],
+     "pinyin": [
+      "Duì wǒ lái shuō Hànzì tài nán le.",
+      "Hànzì duì wǒ lái shuō tài nán le."
+     ],
+     "uses": [
+      "对",
+      "来说"
+     ],
+     "avoid": [
+      {
+       "text": "给我来说",
+       "why": "«Para mí» se dice 对我来说."
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}
