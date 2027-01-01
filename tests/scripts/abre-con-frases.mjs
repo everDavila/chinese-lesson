@@ -80,7 +80,7 @@ try {
   page = await browser.contexts()[0].newPage();
   await page.goto(lab);
   await btn("Empezar").click();
-  check("al volver quedan las tres que faltaban", await page.getByText(/3 frases · unos 1 min/).waitFor({ timeout: 15_000 }).then(() => true, () => false), await screen());
+  check("al volver quedan las tres que faltaban", await page.getByText(/3 frases · unos 1 min/).filter({ visible: true }).waitFor({ timeout: 15_000 }).then(() => true, () => false), await screen());
   await btn("Empezar").click();
   // Las falladas vuelven al final como refuerzo: se responde hasta que salga la portada siguiente.
   const review = page.getByRole("heading", { level: 1, name: "Repasar", exact: true });

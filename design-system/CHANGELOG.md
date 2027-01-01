@@ -2,8 +2,14 @@
 
 Una entrada por cada cambio aprobado por Ever: qué cambió, su ID en decisions.md y qué catálogos se tocaron.
 
+## 2026-12-31 · «Clase de hoy» como hoja que se escribe
+- Aprobada D55. learning-patterns al día. Catálogos: sin cambios (no muestran la clase).
+- Pieza nueva: `class-sheet` (`cla-`), para Inicio, la parada entre ejercicios y `/lab/clase`. `StudentGreeting` acepta `expression` y `className`.
+- Se borran `study-answer.tsx` y `dimension-art.tsx`, sin uso desde D53 y D52.
+
 ## 2026-12-30 · Fuera el piloto «Preguntar en la ficha»
 - GO de Ever. Se retiran `AskWord` y `AiAnswer`, que ya solo usaba el piloto. learning-patterns al día. Catálogos: sin cambios.
+
 ## 2026-12-30 · «Repasar» es una tarjeta de dos caras
 - Aprobada D53, que reemplaza D49. learning-patterns al día. Catálogos: sin cambios (no muestran «Repasar»).
 - Piezas en `study-card.css` (`tar-`). El revés reutiliza `FichaEstudio`, que acepta `favorites` (corazón por frase); `ExampleSentence` acepta `action`. `study-answer.tsx` queda sin uso.

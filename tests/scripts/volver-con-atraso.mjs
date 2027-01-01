@@ -41,13 +41,14 @@ try {
   await card.getByRole("button", { name: "Empezar la clase", exact: true }).waitFor();
   if (shot) await page.waitForTimeout(500).then(() => page.screenshot({ path: shot }));
   const text = await card.innerText();
-  check("la tarjeta dice cuántas nuevas van y por qué", /van solo 2 palabras nuevas.*101 por repasar/s.test(text), text);
+  check("la hoja dice cuántas nuevas van", /Palabras nuevas\s+2 palabras/.test(text), text);
   check("nada se sale de la pantalla", await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
   await card.getByRole("button", { name: "Empezar la clase", exact: true }).click();
   await page.waitForURL(/\/estudiante\/clase$/);
   const { plan } = must(await db.from("student_classes").select("plan").eq("student_id", student).single());
   const of = (kind) => plan.blocks.find((b) => b.kind === kind);
   check("dos nuevas, de las que no supo", plan.newSenses.length === 2 && plan.newSenses.every((id) => missed.includes(id)), plan.newSenses);
+  check("y al llegar a ellas se dice por qué", /van solo 2 palabras nuevas.*101 por repasar/s.test(of("nuevas")?.why), of("nuevas")?.why);
   check("el rato que sobra va en repasar: 16 en vez de 10", of("repaso")?.size === 16, of("repaso")?.size);
   check("lo más atrasado va primero", of("repaso")?.senses[0] === due[100]);
   check("Completar usa las dos nuevas", plan.newSenses.every((id) => of("completar")?.senses.includes(id)), of("completar"));

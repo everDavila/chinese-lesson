@@ -1,8 +1,8 @@
 "use client";
 
 import { useEffect, useRef, useState, useTransition } from "react";
-import { Check } from "lucide-react";
 import { closeClass, openBlock, saveBlock, setStartLevel, settleCheck, startClass, type CheckAnswer } from "@/actions/class-today";
+import { BlockGlyph, ClassLength, ClassProgress, ClassSheet, type SheetBlock } from "@/components/student/class-sheet";
 import { ClozeGame } from "@/components/student/cloze-game";
 import { ChooseGame } from "@/components/student/choose-game";
 import { FreeCorrectionGame } from "@/components/student/free-correction-game";
@@ -31,7 +31,7 @@ import { cn } from "@/lib/utils";
 import { CheckGame } from "./check-game";
 import { ClassGrammar } from "./grammar-levels-lab";
 
-// «Clase de hoy»: portada con lo que toca, una pantalla corta antes de cada bloque, el ejercicio de siempre
+// «Clase de hoy»: portada con lo que toca, la hoja de la clase antes de cada bloque, el ejercicio de siempre
 // y un solo cierre. El plan viene decidido y guardado del servidor (class-plan.ts): aquí solo se recorre.
 // Lo hecho se guarda bloque a bloque; al volver, se sigue en el que tocaba.
 // En /estudiante/clase la portada es la tarjeta de Inicio (today-class.tsx): se entra directo al bloque y
@@ -74,6 +74,8 @@ export function ClassToday({ lab = false, settings, open, plans, closing: earlie
   const reviewFrom = useRef(0);
   // El repaso se cortó por tiempo: la portada siguiente dice qué pasa con lo que faltó.
   const [reviewCut, setReviewCut] = useState(false);
+  // El bloque que se acaba de terminar: su carácter se escribe a la vista en la hoja.
+  const [fresh, setFresh] = useState<number>();
   // La última pantalla pedida: una respuesta que llega tarde no pisa a la de ahora.
   const wanted = useRef(-1);
 
@@ -230,6 +232,7 @@ export function ClassToday({ lab = false, settings, open, plans, closing: earlie
     touch();
     reviewFrom.current = activeMs();
     setReviewCut(false);
+    setFresh(undefined);
     setView("block");
     // El siguiente se pide mientras se hace este, salvo los que dependen de las respuestas.
     const next = stored.plan.blocks[block + 1];
@@ -240,6 +243,7 @@ export function ClassToday({ lab = false, settings, open, plans, closing: earlie
     if (!cls) return;
     note(true);
     ready.current.delete(block);
+    setFresh(block);
     if (block + 1 >= cls.plan.blocks.length) return void close(cls);
     void noteHomeChange(save(cls.id));
     void prepare(cls, block + 1);
@@ -267,6 +271,7 @@ export function ClassToday({ lab = false, settings, open, plans, closing: earlie
 
   const leave = () => {
     wanted.current = -1;
+    setFresh(undefined);
     if (stored && view === "block") {
       note(false);
       if (stored.plan.blocks[block].kind === "repaso") reviewed.current += activeMs() - reviewFrom.current;
@@ -328,9 +333,8 @@ export function ClassToday({ lab = false, settings, open, plans, closing: earlie
     );
   }
 
-  const current = stored.plan.blocks[block];
   if (view === "intro") {
-    return <Intro block={current} index={block} count={stored.plan.blocks.length} material={material} failed={failed} reviewCut={reviewCut} onBegin={begin} onSkip={() => void skip()} onRetry={() => void prepare(stored, block)} onLeave={leave} />;
+    return <Intro plan={stored.plan} index={block} fresh={fresh} material={material} failed={failed} reviewCut={reviewCut} onBegin={begin} onSkip={() => void skip()} onRetry={() => void prepare(stored, block)} onLeave={leave} />;
   }
   return (
     <ClassFlowProvider value={{ classId: stored.id, href: lab ? "/lab/clase" : "/", finish: () => finish(), timeUp, leave }}>
@@ -379,22 +383,8 @@ function Waiting({ failed, text, onRetry }: { failed: boolean; text: string; onR
   );
 }
 
-/** Los bloques en orden, con lo que trae cada uno. `done`: cuántos van hechos. */
-function Blocks({ blocks, done = 0 }: { blocks: readonly ClassBlock[]; done?: number }) {
-  return (
-    <ol className="flex flex-col">
-      {blocks.map((b, i) => (
-        <li key={i} aria-current={done > 0 && i === done ? "step" : undefined} className="flex items-center gap-3 border-b border-border py-3 last:border-b-0">
-          <span className={cn("flex size-6 shrink-0 items-center justify-center rounded-full text-xs tabular-nums", i < done ? "bg-rating-3 text-black" : "border border-border text-muted-foreground")}>
-            {i < done ? <Check className="size-3.5" aria-label="Hecho" /> : i + 1}
-          </span>
-          <span className={cn("flex-1", i < done && "text-muted-foreground")}>{BLOCK_TITLE[b.kind]}</span>
-          <span className="text-sm text-muted-foreground tabular-nums">{b.kind === "fallos" ? "hasta " : ""}{b.size} {unit(b, b.size)} · {blockMinutes(b)} min</span>
-        </li>
-      ))}
-    </ol>
-  );
-}
+/** Todas las partes de la clase, con lo que trae cada una. */
+const sheetBlocks = (blocks: readonly ClassBlock[]): SheetBlock[] => blocks.map((b) => ({ kind: b.kind, name: BLOCK_TITLE[b.kind], amount: `${b.kind === "fallos" ? "hasta " : ""}${b.size} ${unit(b, b.size)} · ${blockMinutes(b)} min` }));
 
 function Start({ lab, settings, plans, again, onStarted, onChangeLevel }: { lab: boolean; settings: ClassSettings; plans: ClassPlan[]; again: boolean; onStarted: (cls: StoredClass) => void; onChangeLevel: () => void }) {
   const [minutes, setMinutes] = useState<ClassMinutes>(settings.minutes);
@@ -420,20 +410,10 @@ function Start({ lab, settings, plans, again, onStarted, onChangeLevel }: { lab:
         <h1 className="font-display text-3xl font-semibold">{again ? "Otra clase para hoy" : "Tu clase de hoy"}</h1>
         <p className="text-lg text-balance">{plan.note}</p>
       </header>
-      <fieldset>
-        <legend className="mb-2 text-sm text-muted-foreground">¿Cuánto tiempo tienes?</legend>
-        <div className="grid grid-cols-3 gap-2">
-          {plans.map((p) => (
-            <label key={p.minutes} className={cn("flex min-h-12 cursor-pointer items-center justify-center rounded-xl border-2 font-medium transition-colors has-focus-visible:ring-3 has-focus-visible:ring-ring", p.minutes === minutes ? "border-primary bg-primary/10" : "border-border bg-card hover:bg-muted")}>
-              <input type="radio" name="minutos" className="sr-only" checked={p.minutes === minutes} disabled={starting} onChange={() => setMinutes(p.minutes)} />
-              {p.minutes} min
-            </label>
-          ))}
-        </div>
-      </fieldset>
+      <div className="cla"><ClassLength legend="¿Cuántos minutos?" value={minutes} options={plans.map((p) => p.minutes)} disabled={starting} label={(n) => `${n} min`} onChange={setMinutes} /></div>
       {plan.blocks.length ? (
-        <section aria-label="Lo que toca" className="flex flex-col gap-1">
-          <Blocks blocks={plan.blocks} />
+        <section aria-label="Lo que toca" className="cla flex flex-col gap-2">
+          <ClassSheet blocks={sheetBlocks(plan.blocks)} doneLabel="Hecha" />
           <p className="text-sm text-muted-foreground">Unos {planMinutes(plan)} minutos en total. Puedes salir cuando quieras: hoy se queda donde la dejes.</p>
         </section>
       ) : (
@@ -457,7 +437,10 @@ function Resume({ stored, block, onResume }: { stored: StoredClass; block: numbe
         <h1 className="font-display text-3xl font-semibold">Tu clase de hoy</h1>
         <p className="text-lg text-balance">{block === 0 ? plan.note : `Vas en ${BLOCK_TITLE[plan.blocks[block].kind]}. Te quedan unos ${planMinutes(plan, block)} minutos.`}</p>
       </header>
-      <Blocks blocks={plan.blocks} done={block} />
+      <div className="cla">
+        <ClassProgress label="Avance de la clase" done={block} count={plan.blocks.length} />
+        <ClassSheet blocks={sheetBlocks(plan.blocks)} done={block} doneLabel="Hecha" />
+      </div>
       <Link href="/estudiante" className={cn(buttonVariants({ size: "lg", variant: "outline" }))}>Elegir qué practicar</Link>
     </Page>
   );
@@ -472,36 +455,50 @@ const unit = (b: ClassBlock, n: number) => {
 /** Cuántas cosas trae de verdad, ya con el material en la mano. */
 const amountOf = (m: LoadedBlock) => (m.kind === "check" ? m.questions.length : m.kind === "own" ? m.tasks.length : m.kind === "grammar" ? m.questions.length : m.kind === "lesson" ? (m.ask ?? m.order ?? m.sentences ?? m.typing ?? m.lesson.items).length : 0);
 
-function Intro({ block, index, count, material, failed, reviewCut, onBegin, onSkip, onRetry, onLeave }: { block: ClassBlock; index: number; count: number; material: LoadedBlock | null; failed: boolean; reviewCut: boolean; onBegin: () => void; onSkip: () => void; onRetry: () => void; onLeave: () => void }) {
-  const heading = useRef<HTMLHeadingElement>(null);
+/** La parada entre ejercicios: la hoja de la clase con la parte que toca abierta. En escritorio, esa parte va grande a la izquierda. */
+function Intro({ plan, index, fresh, material, failed, reviewCut, onBegin, onSkip, onRetry, onLeave }: { plan: ClassPlan; index: number; fresh?: number; material: LoadedBlock | null; failed: boolean; reviewCut: boolean; onBegin: () => void; onSkip: () => void; onRetry: () => void; onLeave: () => void }) {
+  const root = useRef<HTMLElement>(null);
   useEffect(() => {
-    heading.current?.focus({ preventScroll: true });
+    // Hay un título por tamaño de pantalla y solo uno se ve: el foco va a ese.
+    [...(root.current?.querySelectorAll("h1") ?? [])].find((h) => h.offsetParent)?.focus({ preventScroll: true });
   }, [index]);
+  useEffect(() => {
+    // Con muchas partes, la que toca puede quedar bajo el pliegue: se baja solo lo justo, tras pintar y tras subir arriba.
+    const frame = requestAnimationFrame(() => root.current?.querySelector("[data-s=toca]")?.scrollIntoView({ block: "nearest" }));
+    return () => cancelAnimationFrame(frame);
+  }, [index, material]);
+  const { blocks } = plan;
+  const block = blocks[index];
   const n = material ? amountOf(material) : block.size;
   const empty = material?.kind === "empty";
+  const about = (
+    <div className="cla-about">
+      <h1 tabIndex={-1}>{BLOCK_TITLE[block.kind]}</h1>
+      <p>{material?.kind === "empty" ? material.reason : (material?.kind === "lesson" && material.why) || block.why}</p>
+      {!empty && !failed && <p className="cla-size">{block.kind === "fallos" && !material ? "Mirando tus respuestas…" : `${block.kind === "repaso" && n > 1 ? "Hasta " : ""}${n} ${unit(block, n)} · unos ${blockMinutes({ kind: block.kind, size: n })} min`}</p>}
+      {reviewCut && <p className="cla-size">Lo que faltó del repaso queda para otra clase.</p>}
+      {failed && <p role="alert" className="text-destructive">No pude traer esta parte. Revisa tu conexión.</p>}
+    </div>
+  );
+  const action = failed ? (
+    <Button size="lg" onClick={onRetry} className="cla-go">Intentar de nuevo</Button>
+  ) : empty ? (
+    <Button size="lg" onClick={onSkip} className="cla-go">{index === blocks.length - 1 ? "Terminar la clase" : "Seguir con la clase"}</Button>
+  ) : (
+    <Button size="lg" disabled={!material} onClick={onBegin} className="cla-go">{material ? "Empezar" : "Preparando…"}</Button>
+  );
   return (
-    <main className="mx-auto flex min-h-[calc(100svh-10rem)] w-full max-w-xl flex-col gap-6 px-4 py-6 sm:px-6">
-      <div className="flex items-center gap-3">
-        <Button variant="ghost" onClick={onLeave}>Salir</Button>
-        <div className="h-1.5 flex-1 overflow-hidden rounded-full bg-border" role="progressbar" aria-label="Avance de la clase" aria-valuemin={0} aria-valuemax={count} aria-valuenow={index}>
-          <div className="h-full bg-primary transition-[width]" style={{ width: `${(index / count) * 100}%` }} />
+    <main ref={root} className="cla cla-page">
+      <div className="cla-stop">
+        <div className="cla-top">
+          <Button variant="ghost" onClick={onLeave} className="cla-exit">Salir</Button>
+          <ClassProgress label="Avance de la clase" done={index} count={blocks.length} />
+          <span>Quedan unos {planMinutes(plan, index)} min</span>
         </div>
-        <span className="text-sm text-muted-foreground tabular-nums">{index + 1} / {count}</span>
+        <div className="cla-now"><BlockGlyph kind={block.kind} />{about}{action}</div>
+        <ClassSheet blocks={sheetBlocks(blocks)} done={index} fresh={fresh} now={about} doneLabel="Hecha" nowLabel="Ahora" />
+        <div className="cla-bar">{action}</div>
       </div>
-      <div className="flex flex-1 flex-col justify-center gap-3 text-center">
-        <h1 ref={heading} tabIndex={-1} className="font-display text-4xl font-semibold outline-none">{BLOCK_TITLE[block.kind]}</h1>
-        <p className="text-lg text-balance">{material?.kind === "empty" ? material.reason : (material?.kind === "lesson" && material.why) || block.why}</p>
-        {!empty && !failed && <p className="text-muted-foreground tabular-nums">{block.kind === "fallos" && !material ? "Mirando tus respuestas…" : `${block.kind === "repaso" && n > 1 ? "Hasta " : ""}${n} ${unit(block, n)} · unos ${blockMinutes({ kind: block.kind, size: n })} min`}</p>}
-        {reviewCut && <p className="text-balance text-muted-foreground">Lo que faltó del repaso queda para otra clase.</p>}
-        {failed && <p role="alert" className="text-destructive">No pude traer este bloque. Revisa tu conexión.</p>}
-      </div>
-      {failed ? (
-        <Button size="lg" onClick={onRetry}>Intentar de nuevo</Button>
-      ) : empty ? (
-        <Button size="lg" onClick={onSkip}>{index === count - 1 ? "Terminar la clase" : "Seguir con la clase"}</Button>
-      ) : (
-        <Button size="lg" disabled={!material} onClick={onBegin}>{material ? "Empezar" : "Preparando…"}</Button>
-      )}
     </main>
   );
 }

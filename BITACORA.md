@@ -5886,3 +5886,28 @@ Capturas: `bitacora-capturas/2026-12-31/pide-piloto-*-390.png` y `pide-piloto-*-
 - **Sin probar:** celular real, el audio oído por una persona y si ayuda a terminar la clase: eso lo dirá Ever al usarla.
 
 Capturas: `bitacora-capturas/2026-12-31/clase-lab-frases-{antes,despues,portada,frase}-390.png` y `clase-lab-frases-despues-1280-oscuro.png`.
+
+- **Sobre «Clase de hoy» como hoja (D55):** unida `clase-hoja`; el bloque nuevo usa su carácter 句. Repetidos `abre-con-frases`, `clase-de-hoy`, `clase-en-inicio`, `tope-repasar` y `volver-a-oir`. Capturas: `clase-lab-frases-hoja-{390,portada-390,portada-1280-oscuro}.png`.
+
+## 2026-12-30 — Propuesta: «Clase de hoy» como hoja que se escribe (rama `clase-hoja`, SIN ACEPTAR)
+
+- **Por qué:** la clase son ocho pantallas casi vacías e iguales, con las partes escondidas en un enlace. «Empezar» mide 36 px de alto y «Salir», 32.
+- **Idea:** una sola hoja con un carácter por parte, en gris como en una cartilla; pasa a tinta al terminarla. Nivel: Acompañamiento.
+- **Prototipo:** `design/practicar/clase-de-hoy/prototipo.html`, contra capturas de hoy con los mismos datos. Mirado a 320, 360, 390 y 1280 px, claro y oscuro. Sin código de la app.
+
+Capturas: `bitacora-capturas/2026-12-30/clase-hoja-*.png`.
+
+## 2026-12-31 — «Clase de hoy» programada como hoja que se escribe (`clase-hoja`, D55)
+
+- **Aceptada por Ever** el 2026-12-31, sobre lo programado.
+- **GO de Ever** a los cuatro cambios de la propuesta (2026-12-31): portada con todas las partes, la misma hoja entre ejercicios, «Vas en …» al volver y Xiaomo solo en Inicio. No cambian los ejercicios, el orden ni lo que se guarda.
+- **Una sola pieza:** `src/components/student/class-sheet.tsx` y `.css` (`cla-`), para Inicio, la parada y `/lab/clase`. El carácter de cada parte es el de su ejercicio en «Practicar» (`practice-dimensions.ts`).
+- **Inicio:** las dos columnas bajan cada una a su ritmo, porque la hoja es más alta que «Tu ritmo». La pregunta del nivel y el repaso sin clase llevan la misma cabecera.
+- **Lo que se quita de la portada:** el párrafo con el motivo de las palabras nuevas (sigue al llegar a ellas), la muestra de esas palabras, «Tu espacio de aprendizaje» y «Un poco de chino cada día».
+- **Encontrado al probar:** con 60 minutos en una pantalla de 320 × 640, el botón tapaba la parte que toca. Ahora baja sola hasta ella.
+- **Probado contra `hanzi-dev`, compilado:** `clase-en-inicio`, `clase-de-hoy` (30 y 60 min), `ensayo-clase`, `clase-sin-senal`, `lo-de-ayer`, `tope-repasar`, `nivel-en-inicio`, `volver-con-atraso`, `volver-a-oir`, `ya-las-sabes`; `version-nueva` y `retomar-version-vieja`, antes del ajuste de la pantalla baja. 645 unitarias, `tsc` y `eslint` sin errores. Xiaomo: 82 bien y los 2 fallos conocidos de la compilación local. Mirado a 320, 390, 700, 1024 y 1280 px.
+- **Borrados con GO de Ever:** `study-answer.tsx` (la respuesta corta de «Repasar») y `dimension-art.tsx` (los dibujos viejos de Practicar). Nada los usaba.
+- **Sin arreglar, de antes:** `tandas-hsk3` busca en «Estudiar» un estilo (`text-8xl`) que ya no existe; su parte de la clase pasa. Con `next dev`, Inicio no se refresca al cerrar la clase; compilado sí.
+- **Sin probar:** celular real y producción con sesión.
+
+Capturas: `bitacora-capturas/2026-12-31/clase-hoja-antes-despues-390.png`, `clase-hoja-despues-1280.png`, `clase-hoja-despues-390-oscuro.png`.
