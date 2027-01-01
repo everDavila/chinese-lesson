@@ -534,6 +534,20 @@
     "tryPanda": "Try it",
     "tryPandaHint": "Type a made-up six-letter code: the panda follows the active box and reacts if the class doesn't exist.",
     "items": {
+      "practicar-con": {
+        "title": "Practice with",
+        "summary": "Choose once which words (today's review, a collection, an HSK level, your lists) and every exercise on the sheet starts with them.",
+        "history": {
+          "start": "First pilot: the content in view above the skills sheet; you can train a whole level even if you did not study it here."
+        }
+      },
+      "aprende-guiado": {
+        "title": "Guided learning session",
+        "summary": "Six new words from a topic in three steps: discover, understand and apply. When you finish you go back to Learn.",
+        "history": {
+          "start": "First pilot: the Study card, Fill in, Match and Listen chained together, without saving a class."
+        }
+      },
       "simulacro": {
         "title": "HSK 3 mock exam",
         "summary": "Half of the new exam: listening, reading and writing with its tasks and timing, in about 37 minutes. Answers come at the end.",
