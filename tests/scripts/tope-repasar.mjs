@@ -43,7 +43,7 @@ try {
   const row = async () => must(await db.from("student_classes").select("id, block, active_ms, plan").eq("student_id", student).single());
   const until = async (ok) => { for (let i = 0; i < 40; i++) { const r = await row(); if (ok(r)) return r; await page.waitForTimeout(250); } return row(); };
   const card = async (seconds) => {
-    await btn("Mostrar respuesta").click();
+    await btn("Ver ficha completa").click();
     await btn(/^Bien/).waitFor();
     await page.clock.fastForward(seconds * 1000);
     await btn(/^Bien/).click();
@@ -66,7 +66,7 @@ try {
   await page.keyboard.press("Shift");
   await card(20);
   check("una pausa de diez minutos no cuenta", await page.getByText("4 / 16").first().waitFor({ timeout: 5000 }).then(() => true, () => false));
-  await btn("Mostrar respuesta").click();
+  await btn("Ver ficha completa").click();
   await page.clock.fastForward(100_000);
   check("al cumplirse, la ficha abierta no se corta", await btn(/^Bien/).isVisible());
   await btn(/^Bien/).click();
@@ -97,7 +97,7 @@ try {
   page = await browser.contexts()[0].newPage();
   await page.goto(base);
   await page.getByRole("link", { name: "Seguir la clase" }).click();
-  check("al retomar con tiempo, sigue en Repasar con las 12", await page.getByText(/Hasta 12 palabras/).waitFor({ timeout: 15_000 }).then(() => true, () => false), await screen());
+  check("al retomar con tiempo, sigue en Repasar con las 12", await page.getByText(/Hasta 12 palabras/).filter({ visible: true }).waitFor({ timeout: 15_000 }).then(() => true, () => false), await screen());
 } catch (e) {
   check("el recorrido terminó", false, { error: e.message.split("\n").slice(0, 3).join(" "), url: page?.url(), screen: (await page?.locator("main").first().innerText().catch(() => ""))?.slice(0, 500) });
 } finally {

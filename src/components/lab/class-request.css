@@ -1,0 +1,7 @@
+/* «Pide tu clase»: los renglones donde se escribe el pedido y la casilla de los ejercicios de oído.
+   Lo demás de la pantalla va con Tailwind. */
+.ped-hand { --r: 44px; display: block; width: 100%; min-height: calc(var(--r) * 3 + 1px); padding: 0; border: 0; border-radius: 0; resize: none; font: 400 21px/var(--r) var(--font-source-serif), var(--font-noto-serif-sc), serif; background: repeating-linear-gradient(transparent 0 calc(var(--r) - 1px), color-mix(in srgb, var(--grid-line) 75%, transparent) calc(var(--r) - 1px) var(--r)); }
+.ped-hand::placeholder { color: var(--muted-foreground); opacity: 1; }
+.ped-hand:focus-visible { outline: 3px solid var(--ring); outline-offset: 6px; }
+.ped-cell { position: relative; display: grid; place-items: center; width: 76px; height: 76px; border: 1px solid var(--grid-line); font: 400 50px/1 var(--font-noto-serif-sc), serif; color: var(--hanzi-ink); background: linear-gradient(color-mix(in srgb, var(--grid-line) 40%, transparent) 0 0) center / 1px 100% no-repeat, linear-gradient(color-mix(in srgb, var(--grid-line) 40%, transparent) 0 0) center / 100% 1px no-repeat; }
+@media (min-width: 1024px) { .ped-hand { --r: 50px; font-size: 25px; } }

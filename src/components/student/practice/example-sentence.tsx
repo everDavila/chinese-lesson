@@ -29,6 +29,7 @@ export function ExampleSentence({
   className,
   notebook = false,
   label = "En contexto",
+  action,
 }: {
   word: { hanzi: string; pinyin: string; meaning: string };
   sentence: Example;
@@ -40,6 +41,8 @@ export function ExampleSentence({
   notebook?: boolean;
   /** Nombre para lectores de pantalla, si hay varias juntas. */
   label?: string;
+  /** Junto al audio, en la hoja de cuaderno (guardar la frase). */
+  action?: React.ReactNode;
 }) {
   if (notebook) {
     const mark = "text-foreground";
@@ -50,7 +53,7 @@ export function ExampleSentence({
           {sentence.pinyin && <p lang="zh-Latn"><Marked text={sentence.pinyin} span={findPinyin(sentence.pinyin, word.pinyin)} className={mark} /></p>}
           {sentence.es && <p lang="es"><Marked text={sentence.es} span={findTranslation(sentence, word.meaning)} className={mark} /></p>}
         </div>
-        <NotebookSay text={sentence.zh} label="Oír la frase" />
+        {action ? <div className="flex flex-col items-center gap-1"><NotebookSay text={sentence.zh} label="Oír la frase" />{action}</div> : <NotebookSay text={sentence.zh} label="Oír la frase" />}
       </section>
     );
   }

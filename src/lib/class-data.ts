@@ -2,8 +2,10 @@ import "server-only";
 
 import { randomInt } from "node:crypto";
 import { limaDay } from "./answer-memory";
-import { accuracyOnNew, BLOCK_TITLE, buildPlan, earQueue, isUnsettled, JUST_LEARNED_DAYS, mixToAsk, reviewQueue, settlePlan, CLASS_MINUTES, firstAnswers, HALF_BATCH, RETRY_EXERCISE, isClassMinutes, isStartLevel, parsePlan, pickGrammar, planMinutes, sizeOf, unknownPieces, wordsToRetry, type ClassAnswer, type ClassBlock, type ClassMinutes, type ClassPlan, type FreshWord, type PlanInput, type StartLevel } from "./class-plan";
+import { accuracyOnNew, askedLimit, BLOCK_TITLE, buildAskedPlan, buildPlan, earQueue, isUnsettled, JUST_LEARNED_DAYS, mixToAsk, reviewQueue, settlePlan, CLASS_MINUTES, firstAnswers, HALF_BATCH, RETRY_EXERCISE, isClassMinutes, isStartLevel, parsePlan, pickGrammar, planMinutes, sizeOf, unknownPieces, wordsToRetry, type ClassAnswer, type ClassBlock, type ClassMinutes, type ClassPlan, type FreshWord, type PlanInput, type StartLevel } from "./class-plan";
 import { buildQuestions } from "./choose";
+import { usefulFirst, type TopicCard } from "./class-request";
+import { TOPICS, topicById } from "./class-topics";
 import { buildClassTasks, levelWord, withSenses } from "./correction-data";
 import type { Task } from "./free-correction";
 import { questionsOf, type Question } from "./grammar-levels";
@@ -172,7 +174,7 @@ async function planInput(startLevel: StartLevel, drafts: boolean): Promise<Omit<
     ear,
     last,
     // Con gramática no queda rato para preguntar: la clase del laboratorio sigue como antes.
-    ...(drafts ? {} : { check }),
+    ...(drafts ? { openWithPhrases: true } : { check }),
     grammar: (newSenses, n) => !drafts ? null : pickGrammar({ questions, known: new Set([...base, ...names(newSenses)]), explained: (piece) => Boolean(levelWord(piece)?.meaning), struggles: hard, practiced, solved }, n),
     tasks: (newSenses, n) => buildClassTasks(names(newSenses), names(recent), n, seededRng(seed)),
   };
@@ -190,8 +192,8 @@ async function withTaskSenses(plans: ClassPlan[]): Promise<ClassPlan[]> {
 }
 
 /**
- * El plan de hoy para cada duración pedida, con los datos del alumno en este momento. `drafts`: con ejercicios
- * de gramática en borrador; solo el laboratorio los pide.
+ * El plan de hoy para cada duración pedida, con los datos del alumno en este momento. `drafts`: lo que está en prueba
+ * (gramática en borrador y abrir con frases de oído); solo el laboratorio lo pide.
  */
 export async function planToday(startLevel: StartLevel, minutes: readonly ClassMinutes[] = CLASS_MINUTES, drafts = false): Promise<ClassPlan[]> {
   const input = await planInput(startLevel, drafts);
@@ -203,6 +205,53 @@ export async function settledPlan(plan: ClassPlan, startLevel: StartLevel): Prom
   const input = await planInput(startLevel, false);
   const [settled] = await withTaskSenses([settlePlan(plan, { ...input, missed: input.check?.pending ?? [] })]);
   return settled;
+}
+
+// ── «Pide tu clase» ─────────────────────────────────────────────────────
+
+type TopicSense = { senseId: string; official: number; hanzi: string; pinyin: string; meaning: string };
+/** Las palabras de HSK 1–3 con su significado. No dependen del alumno. */
+const loadTopicSenses = () => memo("class-topics", 10 * 60_000, async (): Promise<TopicSense[]> => {
+  const supabase = await createClient();
+  type Row = { sense_id: string; source_order: number; words: { hanzi: string }; senses: { pinyin: string; meaning_es: string | null } };
+  const rows = await allPages<Row>((from, to) =>
+    supabase.from("word_levels").select("sense_id, source_order, words!inner(hanzi), senses!inner(pinyin, meaning_es)").eq("standard", "hsk-3.0").lte("level", 3).not("sense_id", "is", null).order("source_order").range(from, to) as unknown as PromiseLike<{ data: Row[] | null; error: unknown }>,
+  );
+  return inStudyOrder(rows, (r) => r.source_order).map((r) => ({ senseId: r.sense_id, official: r.source_order, hanzi: r.words.hanzi, pinyin: r.senses.pinyin, meaning: r.senses.meaning_es ?? "" }));
+});
+
+/** Los 100 temas con sus palabras y cuáles ya vio este alumno. */
+export async function getTopicCards(): Promise<TopicCard[]> {
+  const [senses, states] = await Promise.all([loadTopicSenses(), skillStates("recognize")]);
+  const byBatch = new Map<string, TopicCard["words"]>();
+  for (const { official, ...w } of senses) {
+    const batch = batchOf(official);
+    if (!batch) continue;
+    const key = `${batch.level}-${batch.number}`;
+    byBatch.set(key, [...(byBatch.get(key) ?? []), { ...w, seen: states.has(w.senseId) }]);
+  }
+  return TOPICS.flatMap(({ id, level, number, title }) => {
+    const words = byBatch.get(`${level}-${number}`);
+    return words ? [{ id, level, title, words }] : [];
+  });
+}
+
+/** Cuántas palabras nuevas llevaría hoy una clase pedida, para cada duración. */
+export async function getAskedLimits(startLevel: StartLevel): Promise<Record<ClassMinutes, number>> {
+  const { overdue, last } = await planInput(startLevel, false);
+  return Object.fromEntries(CLASS_MINUTES.map((minutes) => [minutes, askedLimit({ minutes, overdue: overdue.length, last })])) as Record<ClassMinutes, number>;
+}
+
+/** El plan de una clase sobre un tema. `useful`: las palabras que más le sirven, según la IA. null si el tema no existe. */
+export async function planTopic(startLevel: StartLevel, minutes: ClassMinutes, topicId: number, useful: readonly string[]): Promise<ClassPlan | null> {
+  if (!topicById(topicId)) return null;
+  const [input, cards] = await Promise.all([planInput(startLevel, false), getTopicCards()]);
+  const card = cards.find((c) => c.id === topicId);
+  if (!card) return null;
+  const ordered = usefulFirst(card.words, useful);
+  const ids = (seen: boolean) => ordered.filter((w) => w.seen === seen).map((w) => w.senseId);
+  const [plan] = await withTaskSenses([buildAskedPlan({ ...input, minutes }, { title: card.title, fresh: ids(false), seen: ids(true) })]);
+  return plan;
 }
 
 // ── La tarjeta de Inicio ────────────────────────────────────────────────
@@ -290,6 +339,11 @@ async function sensesOf(stored: StoredClass, block: ClassBlock): Promise<{ sense
     });
     return { senses: left, reason: block.kind === "nuevas" ? "Ya conociste las palabras de hoy." : "Ya repasaste lo de hoy." };
   }
+  if (block.kind === "frases" && stored.plan.blocks[0].kind === "frases") {
+    // Es lo primero de la clase: al salir y volver, sigue en la que iba.
+    const heard = new Set((await answersOf(stored.id)).filter((a) => a.exercise === "frases").map((a) => a.senseId));
+    return { senses: (block.senses ?? []).filter((id) => !heard.has(id)), reason: "Ya oíste las frases de hoy." };
+  }
   if (block.kind === "fallos") {
     const [answers, struggles] = await Promise.all([answersOf(stored.id), getStruggles()]);
     const hard = (struggles?.struggles ?? []).flatMap((s) => (s.type === "grammar" ? [] : s.words.map((w) => w.senseId)));
@@ -305,7 +359,7 @@ async function sensesOf(stored: StoredClass, block: ClassBlock): Promise<{ sense
 
 export async function loadBlock(stored: StoredClass, index: number): Promise<LoadedBlock> {
   const block = stored.plan.blocks[index];
-  const none = (reason = "Este bloque se quedó sin material.") => ({ kind: "empty", reason }) as const;
+  const none = (reason = "Esta parte se quedó sin material.") => ({ kind: "empty", reason }) as const;
   if (!block) return none();
   if (block.kind === "comprobar") {
     if (!isUnsettled(stored.plan)) return none("Ya me dijiste cuáles sabes.");

@@ -105,18 +105,17 @@ try {
   await page.getByRole("heading", { name: "Tu clase de hoy" }).waitFor();
   await page.locator("[data-recalc=false]").first().waitFor({ state: "attached" });
   const card = await view.locator("section[aria-labelledby=today-title]").innerText();
-  check("vuelve a Inicio con la clase de HSK 2", (await level()) === 2 && card.includes("Primero dime cuáles de estas"), card);
+  check("vuelve a Inicio con la clase de HSK 2", (await level()) === 2 && card.includes("desde HSK 2") && card.includes("¿Ya las sabes?"), card);
   await shot("clase");
 
   // Al cambiar de nivel también se ofrece; el resultado dice cuál hay guardado.
-  await page.getByRole("button", { name: /^Ver los/ }).click();
   await page.getByRole("button", { name: /Cambiar$/ }).click();
   await entry.click();
   await page.getByRole("button", { name: /No sé nada de chino/ }).click();
   check("dice el nivel guardado", await page.getByText("Hoy tienes guardado HSK 2.").waitFor().then(() => true, () => false));
   await page.getByRole("button", { name: "Empezar en HSK 1" }).click();
   await home();
-  await page.getByText(/desde HSK 1/).or(page.getByRole("button", { name: /^Ver los/ })).first().waitFor();
+  await page.getByText(/desde HSK 1/).first().waitFor();
   await page.locator("[data-recalc=false]").first().waitFor({ state: "attached" });
   check("el nivel nuevo reemplaza al anterior", (await level()) === 1 && !(await view.locator("section[aria-labelledby=today-title]").innerText()).includes("Presentar a alguien"));
 

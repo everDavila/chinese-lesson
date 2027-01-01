@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useRef, useState, useTransition } from "react";
-import { ArrowRight, Check } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { setStartLevel, startClass } from "@/actions/class-today";
 import { Button, buttonVariants } from "@/components/ui/button";
@@ -11,14 +10,13 @@ import { blockMinutes, isClassMinutes, type ClassMinutes, type StartLevel } from
 import { noteHomeChange } from "@/lib/home-freshness";
 import { AGAIN_NOTE, leaveNote, noteOutdated, reloadIfOutdated, START_NOTE, takeNote } from "@/lib/new-version";
 import { cn } from "@/lib/utils";
+import { ClassLength, ClassProgress, ClassSheet, InkCell, type SheetBlock } from "./class-sheet";
+import { StudentGreeting } from "./student-greeting";
 
-// La tarjeta principal de Inicio: «Tu clase de hoy» por empezar, a medias o terminada, y la pregunta del nivel
-// la primera vez. Solo empieza o retoma: la clase vive en /estudiante/clase. El plan lo decide el servidor
-// (class-plan.ts), y su explicación llega en español, como los ejercicios.
+// La portada de Inicio: la clase de hoy por empezar, a medias o terminada, y la pregunta del nivel la primera vez.
+// Es la misma hoja que se ve entre ejercicios (class-sheet.tsx). Solo empieza o retoma: la clase vive en
+// /estudiante/clase. El plan lo decide el servidor (class-plan.ts).
 
-const eyebrow = "text-xs tracking-widest text-muted-foreground uppercase";
-const heading = "font-display text-2xl font-semibold text-gold";
-const main = "h-12 w-full justify-between bg-seal px-5 text-base text-[oklch(0.991_0.01_87)] hover:bg-seal/90";
 const link = "inline-flex min-h-11 items-center rounded-md text-sm font-medium underline underline-offset-4 hover:text-primary focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-ring";
 // Mientras llega la foto nueva de Inicio (HomeRefresher), lo que puede haber cambiado se atenúa y late.
 const recalc = "transition-opacity group-data-[recalc=true]/home:opacity-40 group-data-[recalc=true]/home:motion-safe:animate-pulse";
@@ -29,32 +27,50 @@ const LEVELS: { level: StartLevel; sample: string }[] = [
   { level: 3, sample: "比赛" },
 ];
 
-type Props = { today: HomeClass; dueCards: number; dueWrite: number; isNew: boolean };
+type Student = { name: string; userId: string };
+type Props = Student & { today: HomeClass; dueCards: number; dueWrite: number; isNew: boolean };
 
-export function TodayClass({ today, dueCards, dueWrite, isNew }: Props) {
-  const t = useTranslations("StudentWorkspace");
+export function TodayClass({ today, dueCards, dueWrite, isNew, name, userId }: Props) {
   const [again, setAgain] = useState(false);
   const [changing, setChanging] = useState(false);
   // Next guarda Inicio al salir y lo vuelve a mostrar con su estado: al volver de la prueba toca ver la clase.
   useEffect(() => () => setChanging(false), []);
   // «Hacer otra clase» desde el cierre: se llega aquí con la siguiente ya a la vista.
   useEffect(() => queueMicrotask(() => takeNote(AGAIN_NOTE) && setAgain(true)), []);
-  if (today.state === "start" && changing) return <PickLevel current={today.startLevel} isNew={false} onDone={() => setChanging(false)} />;
+  const student = { name, userId };
+  const only = <OnlyReview dueCards={dueCards} dueWrite={dueWrite} />;
+  if (today.state === "open") return <Resume today={today} student={student} />;
+  if (today.state === "level") return <PickLevel isNew={isNew} student={student} foot={only} />;
+  if (changing) return <PickLevel current={today.startLevel} isNew={false} onDone={() => setChanging(false)} student={student} />;
+  if (today.done && !again) return <Done done={today.done} onAgain={() => setAgain(true)} student={student} foot={only} />;
+  return <Start today={today} onChangeLevel={() => setChanging(true)} student={student} foot={only} />;
+}
+
+/** El saludo y lo que toca, con Xiaomo apoyado en la hoja. */
+export function HomeHead({ student, over, title, expression }: { student: Student; over?: string; title: string; expression?: "neutral" | "encouraging" }) {
+  const t = useTranslations("StudentWorkspace");
+  return (
+    <header className="cla-head">
+      <div>
+        <p className="cla-over">{over ?? t("greeting", { name: student.name })}</p>
+        <h1 id="today-title" className={cn("cla-big", recalc)}>{title}</h1>
+      </div>
+      <StudentGreeting userId={student.userId} expression={expression} className="cla-xm" />
+    </header>
+  );
+}
+
+function OnlyReview({ dueCards, dueWrite }: { dueCards: number; dueWrite: number }) {
+  const t = useTranslations("StudentWorkspace");
   return (
     <>
-      <p className={eyebrow}>{t("classEyebrow")}</p>
-      {today.state === "level" ? <PickLevel isNew={isNew} /> : today.state === "open" ? <Resume today={today} /> : today.done && !again ? <Done done={today.done} onAgain={() => setAgain(true)} /> : <Start today={today} onChangeLevel={() => setChanging(true)} />}
-      {today.state !== "open" && dueCards + dueWrite > 0 && (
-        <div className="flex flex-wrap gap-x-5">
-          {dueCards > 0 && <Link href="/estudiante?repaso=1&ejercicio=tarjeta" className={link}>{t("classOnlyCards", { n: dueCards })}</Link>}
-          {dueWrite > 0 && <Link href="/estudiante?repaso=1&ejercicio=escribir" className={link}>{t("classOnlyWrite", { n: dueWrite })}</Link>}
-        </div>
-      )}
+      {dueCards > 0 && <Link href="/estudiante?repaso=1&ejercicio=tarjeta">{t("classOnlyCards", { n: dueCards })}</Link>}
+      {dueWrite > 0 && <Link href="/estudiante?repaso=1&ejercicio=escribir">{t("classOnlyWrite", { n: dueWrite })}</Link>}
     </>
   );
 }
 
-function PickLevel({ current, isNew, onDone }: { current?: StartLevel; isNew: boolean; onDone?: () => void }) {
+function PickLevel({ current, isNew, onDone, student, foot }: { current?: StartLevel; isNew: boolean; onDone?: () => void; student: Student; foot?: React.ReactNode }) {
   const t = useTranslations("StudentWorkspace");
   const router = useRouter();
   const [picked, setPicked] = useState<StartLevel | null>(null);
@@ -76,8 +92,9 @@ function PickLevel({ current, isNew, onDone }: { current?: StartLevel; isNew: bo
   };
   return (
     <>
-      <h2 id="today-title" className={cn("mt-2", heading)}>{t("classLevelTitle")}</h2>
-      <p className="mt-1 text-muted-foreground">{t("classLevelText")}</p>
+      <HomeHead student={student} title={t("classLevelTitle")} />
+      <div className="cla-box p-4">
+      <p className="text-muted-foreground">{t("classLevelText")}</p>
       <ul className={cn("mt-4 flex flex-col gap-2", recalc)} aria-busy={picked !== null || refreshing || undefined}>
         {LEVELS.map(({ level, sample }) => (
           <li key={level}>
@@ -98,11 +115,13 @@ function PickLevel({ current, isNew, onDone }: { current?: StartLevel; isNew: bo
       <p aria-live="polite" className={cn("mt-2 text-sm", failed ? "text-destructive" : "text-muted-foreground")}>{failed ? t("classLevelFailed") : picked !== null ? t("classPreparing") : null}</p>
       {current && <button type="button" disabled={picked !== null} onClick={onDone} className={link}>{t("classLevelKeep", { n: current })}</button>}
       {isNew && <Link href="/aprende" className={link}>{t("classPickTheme")}</Link>}
+      </div>
+      <div className="cla-foot">{foot}</div>
     </>
   );
 }
 
-function Start({ today, onChangeLevel }: { today: Extract<HomeClass, { state: "start" }>; onChangeLevel: () => void }) {
+function Start({ today, onChangeLevel, student, foot }: { today: Extract<HomeClass, { state: "start" }>; onChangeLevel: () => void; student: Student; foot: React.ReactNode }) {
   const t = useTranslations("StudentWorkspace");
   const router = useRouter();
   const [minutes, setMinutes] = useState<ClassMinutes>(today.minutes);
@@ -140,126 +159,86 @@ function Start({ today, onChangeLevel }: { today: Extract<HomeClass, { state: "s
   if (!plan?.blocks.length) {
     return (
       <>
-        <h2 id="today-title" className={cn("mt-2", heading)}>{t("reviewUpToDate")}</h2>
-        <p className="mt-1 text-muted-foreground">{t("classNothing")}</p>
-        <Link href="/estudiante" className={cn(buttonVariants({ size: "lg", variant: "outline" }), "mt-4 h-12 w-full text-base")}>{t("homeCaughtUpCta")}</Link>
+        <HomeHead student={student} title={t("reviewUpToDate")} />
+        <div className="cla-box cla-do">
+          <p>{t("classNothing")}</p>
+          <Link href="/estudiante" className={cn(buttonVariants({ size: "lg", variant: "outline" }), "cla-go")}>{t("homeCaughtUpCta")}</Link>
+        </div>
+        <div className="cla-foot">{foot}</div>
       </>
     );
   }
-  const shown = plan.words.slice(0, 5);
   return (
     <>
-      <Top title={today.done ? t("classAgainTitle") : t("classTitle")} before={t("classAbout")} n={plan.total} after={t("classMin")} />
-      <div className={recalc}>
-        <p lang="es" className="mt-2">{plan.note}</p>
-        {shown.length > 0 && (
-          <p className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-1">
-            {shown.map((h) => <span key={h} lang="zh-Hans" className="font-hanzi text-3xl text-foreground/80">{h}</span>)}
-            {plan.words.length > shown.length && <span className="text-sm text-muted-foreground">{t("classMoreWords", { n: plan.words.length - shown.length })}</span>}
-          </p>
-        )}
-      </div>
-      <fieldset className="mt-4">
-        <legend className="mb-1.5 text-sm text-muted-foreground">{t("classHowLong")}</legend>
-        <div className="grid grid-cols-3 gap-2">
-          {today.plans.map((p) => (
-            <label key={p.minutes} className={cn("flex min-h-12 cursor-pointer items-center justify-center rounded-xl border-2 font-medium transition-colors has-focus-visible:ring-3 has-focus-visible:ring-ring", p.minutes === minutes ? "border-primary bg-primary/10" : "border-border bg-card hover:bg-muted")}>
-              <input type="radio" name="minutos" className="sr-only" checked={p.minutes === minutes} disabled={starting} onChange={() => setMinutes(p.minutes)} />
-              {t("minutes", { n: p.minutes })}
-            </label>
-          ))}
+      <HomeHead student={student} title={today.done ? t("classAgainTitle") : t("classTitle")} expression="encouraging" />
+      <div className="cla-box">
+        <div className="cla-do">
+          <ClassLength legend={t("classHowLong")} value={minutes} options={today.plans.map((p) => p.minutes)} disabled={starting} label={(n) => t("minutes", { n })} onChange={setMinutes} />
+          <Button size="lg" disabled={starting} onClick={() => void start()} className="cla-go">{starting ? t("classPreparing") : t("classStart")}</Button>
+          {failed && <p role="alert" className="text-destructive">{t("classStartFailed")}</p>}
         </div>
-      </fieldset>
-      <Button size="lg" disabled={starting} onClick={() => void start()} className={cn("mt-4", main)}>
-        {starting ? t("classPreparing") : t("classStart")}
-        <ArrowRight className="size-5" aria-hidden />
-      </Button>
-      {failed && <p role="alert" className="mt-2 text-sm text-destructive">{t("classStartFailed")}</p>}
-      <Blocks plan={plan}>
-        <button type="button" onClick={onChangeLevel} className={cn(link, "text-muted-foreground")}>{t("classLevelChange", { n: today.startLevel })}</button>
-      </Blocks>
+        <Sheet plan={plan} />
+      </div>
+      <div className="cla-foot">
+        {foot}
+        <button type="button" onClick={onChangeLevel}>{t("classLevelChange", { n: today.startLevel })}</button>
+      </div>
     </>
   );
 }
 
-function Resume({ today }: { today: Extract<HomeClass, { state: "open" }> }) {
+function Resume({ today, student }: { today: Extract<HomeClass, { state: "open" }>; student: Student }) {
   const t = useTranslations("StudentWorkspace");
   const { plan, block, left } = today;
-  const count = plan.blocks.length;
   return (
     <>
-      <Top title={t("classTitle")} n={left} after={t("classLeft")} />
-      <div className={recalc}>
-        {block === 0 ? <p lang="es" className="mt-2">{plan.note}</p> : <p className="mt-2">{t.rich("classGoing", { block: t(`classBlock.${plan.blocks[block].kind}`), b: (x) => <b className="font-semibold">{x}</b> })}</p>}
-        <div role="progressbar" aria-label={t("classProgress")} aria-valuemin={0} aria-valuemax={count} aria-valuenow={block} className="mt-3.5 flex gap-1">
-          {plan.blocks.map((_, i) => <span key={i} className={cn("h-1.5 flex-1 rounded-full", i < block ? "bg-primary" : "bg-border")} />)}
+      <HomeHead student={student} over={t("classTitle")} title={t("classGoing", { block: t(`classBlock.${plan.blocks[block].kind}`) })} expression="encouraging" />
+      <div className="cla-box">
+        <ClassProgress label={t("classProgress")} done={block} count={plan.blocks.length} />
+        <div className="cla-do">
+          <Link href={today.lab ? "/lab/clase" : "/estudiante/clase"} className={cn(buttonVariants({ size: "lg" }), "cla-go")}>{t("classResume", { n: left })}</Link>
         </div>
-        <p className="mt-2 text-sm text-muted-foreground tabular-nums">{t("classBlocksDone", { done: block, n: count })}</p>
+        <Sheet plan={plan} done={block} />
       </div>
-      <Link href={today.lab ? "/lab/clase" : "/estudiante/clase"} className={cn(buttonVariants({ size: "lg" }), "mt-4", main)}>
-        {t("classResume")}
-        <ArrowRight className="size-5" aria-hidden />
-      </Link>
-      <Blocks plan={plan} done={block} />
     </>
   );
 }
 
-function Done({ done, onAgain }: { done: NonNullable<Extract<HomeClass, { state: "start" }>["done"]>; onAgain: () => void }) {
+function Done({ done, onAgain, student, foot }: { done: NonNullable<Extract<HomeClass, { state: "start" }>["done"]>; onAgain: () => void; student: Student; foot: React.ReactNode }) {
   const t = useTranslations("StudentWorkspace");
+  const score = done.total > 0 ? t("classDoneScore", { hits: done.hits, total: done.total, n: done.minutes }) : t("classDoneMinutes", { n: done.minutes });
   return (
     <>
-      <h2 id="today-title" className={cn("mt-2", heading)}>{t("classDoneTitle")}</h2>
-      <div className={recalc}>
-        <p className="mt-2 tabular-nums">{done.total > 0 ? t("classDoneScore", { hits: done.hits, total: done.total, n: done.minutes }) : t("classDoneMinutes", { n: done.minutes })}</p>
-        {done.words.length > 0 && (
-          <>
-            <p className="mt-3.5 text-sm text-muted-foreground">{t("classLearned")}</p>
-            <p lang="zh-Hans" className="mt-0.5 flex flex-wrap gap-x-4 gap-y-1 font-hanzi text-3xl text-foreground/80">{done.words.map((h) => <span key={h}>{h}</span>)}</p>
-          </>
-        )}
-        <p className="mt-3 text-sm text-muted-foreground">{done.reviewed > 0 ? t("classReviewed", { n: done.reviewed, due: done.dueTomorrow, split: done.dueTomorrow === 0 ? "none" : done.split ? "yes" : "no" }) : t("classTomorrow", { n: done.dueTomorrow })}</p>
+      <HomeHead student={student} title={t("classDoneTitle")} />
+      <div className="cla-box">
+        <div className={recalc}>
+          <div className="cla-met">
+            {done.words.length > 0 && (
+              <ul className="cla-words" data-many={[...done.words.join("")].length > 4 || undefined}>
+                {done.words.map((h) => <li key={h} aria-label={h}>{[...h].map((c, i) => <InkCell key={i}>{c}</InkCell>)}</li>)}
+              </ul>
+            )}
+            <div>
+              {done.words.length > 0 && <h2>{t("classLearned", { n: done.words.length })}</h2>}
+              <p>{score}</p>
+            </div>
+          </div>
+          <div className="cla-met"><p className="m-0!">{done.reviewed > 0 ? t("classReviewed", { n: done.reviewed, due: done.dueTomorrow, split: done.dueTomorrow === 0 ? "none" : done.split ? "yes" : "no" }) : t("classTomorrow", { n: done.dueTomorrow })}</p></div>
+        </div>
+        <div className="cla-do"><Button size="lg" variant="outline" onClick={onAgain} className="cla-go">{t("classAgain")}</Button></div>
       </div>
-      <Button size="lg" variant="outline" onClick={onAgain} className="mt-4 h-12 w-full text-base">{t("classAgain")}</Button>
+      <div className="cla-foot">{foot}</div>
     </>
   );
 }
 
-/** Título y, a la derecha, los minutos. */
-function Top({ title, before, n, after }: { title: string; before?: string; n: number; after: string }) {
-  return (
-    <div className="mt-2 flex items-start justify-between gap-4">
-      <h2 id="today-title" className={heading}>{title}</h2>
-      <p className={cn("shrink-0 text-right leading-none", recalc)}>
-        {before && <span className="mb-1 block text-sm text-muted-foreground">{before}</span>}
-        <span className="block font-display text-4xl font-semibold text-gold tabular-nums">{n}</span>
-        <span className="mt-1 block text-sm text-muted-foreground">{after}</span>
-      </p>
-    </div>
-  );
-}
-
-/** Los bloques en orden, plegados. `done`: cuántos van hechos. */
-function Blocks({ plan, done = 0, children }: { plan: HomePlan; done?: number; children?: React.ReactNode }) {
+/** Todas las partes de la clase, con sus palabras y sus minutos. `done`: cuántas van hechas. */
+function Sheet({ plan, done }: { plan: HomePlan; done?: number }) {
   const t = useTranslations("StudentWorkspace");
-  const [open, setOpen] = useState(false);
-  return (
-    <div>
-      <button type="button" aria-expanded={open} onClick={() => setOpen(!open)} className={cn("mt-1.5", link)}>{open ? t("classHideBlocks") : t("classShowBlocks", { n: plan.blocks.length })}</button>
-      {open && (
-        <ol className="flex flex-col">
-          {plan.blocks.map((b, i) => (
-            <li key={i} aria-current={done > 0 && i === done ? "step" : undefined} className="flex items-center gap-3 border-b border-border py-2.5 last:border-b-0">
-              <span className={cn("flex size-6 shrink-0 items-center justify-center rounded-full text-xs tabular-nums", i < done ? "bg-rating-3 text-black" : "border border-border text-muted-foreground")}>
-                {i < done ? <Check className="size-3.5" aria-label={t("classBlockDone")} /> : i + 1}
-              </span>
-              <span className={cn("min-w-0 flex-1", i < done && "text-muted-foreground", done > 0 && i === done && "font-semibold")}>{t(`classBlock.${b.kind}`)}</span>
-              <span className="shrink-0 text-sm text-muted-foreground tabular-nums">{t(b.kind === "frase" ? "classSentences" : b.kind === "gramatica" ? "classExercises" : b.kind === "fallos" ? "classUpToWords" : "classWords", { n: b.size })} · {t("minutes", { n: blockMinutes(b) })}</span>
-            </li>
-          ))}
-        </ol>
-      )}
-      {open && children}
-    </div>
-  );
+  const blocks: SheetBlock[] = plan.blocks.map((b) => ({
+    kind: b.kind,
+    name: t(`classBlock.${b.kind}`),
+    amount: `${t(b.kind === "frase" || b.kind === "frases" ? "classSentences" : b.kind === "gramatica" ? "classExercises" : b.kind === "fallos" ? "classUpToWords" : "classWords", { n: b.size })} · ${t("minutes", { n: blockMinutes(b) })}`,
+  }));
+  return <div className={recalc}><ClassSheet blocks={blocks} done={done} doneLabel={t("classBlockDone")} /></div>;
 }

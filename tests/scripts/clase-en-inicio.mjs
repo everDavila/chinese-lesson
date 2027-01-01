@@ -74,15 +74,13 @@ try {
     await page.locator("[data-recalc=false]").waitFor();
     check("ofrece solo repasar", await page.getByRole("link", { name: "Solo repasar · 12" }).isVisible(), await card.innerText());
     const at = {};
-    for (const m of [15, 30, 60]) { await card.getByText(`${m} min`, { exact: true }).click(); at[m] = await card.locator(".text-4xl").innerText(); }
+    for (const m of [15, 30, 60]) { await card.getByText(`${m} min`, { exact: true }).click(); at[m] = await card.locator(".cla-amount").evaluateAll((l) => l.reduce((n, x) => n + Number(x.textContent.match(/(\d+) min/)[1]), 0)); }
     console.log(`   minutos: ${JSON.stringify(at)}`);
     check("cada duración anuncia más minutos", Number(at[15]) < Number(at[30]) && Number(at[30]) < Number(at[60]), at);
     await card.getByText("15 min", { exact: true }).click();
     await fits("por empezar");
     await shot("empezar");
-    await page.getByRole("button", { name: /^Ver los/ }).click();
-    check("sin gramática en Inicio", !(await card.innerText()).includes("Gramática"));
-    await shot("bloques");
+    check("la hoja trae todas las partes, sin gramática", (await card.locator(".cla-row").count()) >= 5 && !(await card.innerText()).includes("Gramática"), await card.innerText());
     await page.getByRole("button", { name: /Cambiar$/ }).click();
     await btn("Seguir en HSK 1").click();
     await card.getByText("15 min", { exact: true }).click();
@@ -100,7 +98,7 @@ try {
     const { minutes } = await stored();
     console.log(`   ${minutes} min · ${plan.blocks.map((b) => `${b.kind} ${b.size}`).join(" · ")}`);
     check("empieza la de 15, sin gramática", minutes === 15 && !plan.blocks.some((b) => b.kind === "gramatica"), plan.blocks.map((b) => b.kind));
-    check("sin franja de laboratorio", !/laboratorio|piloto/i.test(await page.evaluate(() => { const b = document.body.cloneNode(true); b.querySelectorAll("footer, script").forEach((e) => e.remove()); return b.textContent; })));
+    check("sin franja de laboratorio", !/laboratorio|piloto/i.test(await page.evaluate(() => { const b = document.body.cloneNode(true); b.querySelectorAll("footer, script, nav, aside").forEach((e) => e.remove()); return b.textContent; })));
     await shot("bloque");
 
     const visible = async (l) => (await l.count()) > 0 && (await l.first().isVisible()) && (await l.first().isEnabled());
@@ -131,15 +129,13 @@ try {
         // Salir a mitad: Inicio dice en qué bloque va, y «Seguir» vuelve a él.
         for (let k = 0; k < 4; k++) await step();
         await leave();
-        const resume = page.getByRole("link", { name: "Seguir la clase" });
+        const resume = page.getByRole("link", { name: /^Seguir la clase/ });
         await resume.waitFor();
         await settled();
         const text = await card.innerText();
-        check("Inicio dice en qué bloque va", text.includes("Vas en Escuchar.") && text.includes(`${i} de ${plan.blocks.length} bloques hechos`), text);
+        check("Inicio dice en qué bloque va", /Vas en Escuchar\n/.test(text) && (await card.locator("[data-s=hecha]").count()) === i && /quedan? \d+ min/.test(text), text);
         await fits("a medias");
         await shot("medias");
-        await page.getByRole("button", { name: /^Ver los/ }).click();
-        await shot("medias-bloques");
         await resume.click();
         await page.waitForURL(/\/estudiante\/clase$/);
         await heading("Escuchar").waitFor();
@@ -179,7 +175,7 @@ try {
     // Una clase con gramática, empezada en el laboratorio, sigue allí.
     await db.from("student_classes").update({ plan: { ...second.plan, blocks: [...second.plan.blocks, { kind: "gramatica", size: 1, why: "x", items: ["x"] }] } }).eq("id", second.id);
     await page.goto(base);
-    check("la del laboratorio enlaza al laboratorio", /\/lab\/clase$/.test((await page.getByRole("link", { name: "Seguir la clase" }).getAttribute("href")) ?? ""));
+    check("la del laboratorio enlaza al laboratorio", /\/lab\/clase$/.test((await page.getByRole("link", { name: /^Seguir la clase/ }).getAttribute("href")) ?? ""));
     await page.goto(`${base}/estudiante/clase`);
     check("y por enlace directo también", await page.waitForURL(/\/lab\/clase$/).then(() => true, () => false));
 
@@ -190,7 +186,7 @@ try {
     check("con una clase ilegible se puede empezar otra", await btn("Empezar").waitFor().then(() => true, () => false));
     for (const [locale, name] of [["en", "Your class today"], ["zh", "今日课程"]]) {
       await page.goto(base.replace(/es$/, locale));
-      check(`en ${locale} la tarjeta sale traducida`, await heading(name).waitFor().then(() => true, () => false));
+      check(`en ${locale} la tarjeta sale traducida`, await card.getByText(name, { exact: true }).waitFor().then(() => true, () => false));
     }
   }
 } catch (e) {
