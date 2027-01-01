@@ -957,9 +957,10 @@
       },
       "clase": {
         "title": "Clase de hoy",
-        "summary": "Renshi decide qué toca hoy y te lleva de un ejercicio a otro: repaso, palabras nuevas, gramática, una frase tuya y lo que falló.",
+        "summary": "Renshi decide qué toca hoy y te lleva de un ejercicio a otro: frases de oído, repaso, palabras nuevas, gramática, una frase tuya y lo que falló.",
         "history": {
-          "start": "Primer piloto: clases de 15, 30 o 60 minutos con HSK 1, 2 y 3, con cuenta. La gramática es solo de HSK 1 y está en borrador."
+          "start": "Primer piloto: clases de 15, 30 o 60 minutos con HSK 1, 2 y 3, con cuenta. La gramática es solo de HSK 1 y está en borrador.",
+          "frases": "La clase abre con frases de oído (5, o 10 en la de 60 minutos) y después viene el repaso. Dura lo mismo. La clase de Inicio sigue empezando con el repaso."
         }
       },
       "reconoce-las-palabras": {

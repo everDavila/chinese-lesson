@@ -174,7 +174,7 @@ async function planInput(startLevel: StartLevel, drafts: boolean): Promise<Omit<
     ear,
     last,
     // Con gramática no queda rato para preguntar: la clase del laboratorio sigue como antes.
-    ...(drafts ? {} : { check }),
+    ...(drafts ? { openWithPhrases: true } : { check }),
     grammar: (newSenses, n) => !drafts ? null : pickGrammar({ questions, known: new Set([...base, ...names(newSenses)]), explained: (piece) => Boolean(levelWord(piece)?.meaning), struggles: hard, practiced, solved }, n),
     tasks: (newSenses, n) => buildClassTasks(names(newSenses), names(recent), n, seededRng(seed)),
   };
@@ -192,8 +192,8 @@ async function withTaskSenses(plans: ClassPlan[]): Promise<ClassPlan[]> {
 }
 
 /**
- * El plan de hoy para cada duración pedida, con los datos del alumno en este momento. `drafts`: con ejercicios
- * de gramática en borrador; solo el laboratorio los pide.
+ * El plan de hoy para cada duración pedida, con los datos del alumno en este momento. `drafts`: lo que está en prueba
+ * (gramática en borrador y abrir con frases de oído); solo el laboratorio lo pide.
  */
 export async function planToday(startLevel: StartLevel, minutes: readonly ClassMinutes[] = CLASS_MINUTES, drafts = false): Promise<ClassPlan[]> {
   const input = await planInput(startLevel, drafts);
@@ -338,6 +338,11 @@ async function sensesOf(stored: StoredClass, block: ClassBlock): Promise<{ sense
       return block.kind === "nuevas" ? !s : !!s && Date.parse(s.updatedAt ?? "") < since;
     });
     return { senses: left, reason: block.kind === "nuevas" ? "Ya conociste las palabras de hoy." : "Ya repasaste lo de hoy." };
+  }
+  if (block.kind === "frases" && stored.plan.blocks[0].kind === "frases") {
+    // Es lo primero de la clase: al salir y volver, sigue en la que iba.
+    const heard = new Set((await answersOf(stored.id)).filter((a) => a.exercise === "frases").map((a) => a.senseId));
+    return { senses: (block.senses ?? []).filter((id) => !heard.has(id)), reason: "Ya oíste las frases de hoy." };
   }
   if (block.kind === "fallos") {
     const [answers, struggles] = await Promise.all([answersOf(stored.id), getStruggles()]);

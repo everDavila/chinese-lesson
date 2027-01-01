@@ -3,7 +3,7 @@ import { test } from "node:test";
 import level1 from "../../contenido/hsk3-level1.json" with { type: "json" };
 import batches1 from "../../contenido/tandas-hsk1.json" with { type: "json" };
 import { grammarPoint, toAnswerRow } from "../../src/lib/answer-memory.ts";
-import { accuracyOnNew, buildPlan, CLASS_MINUTES, earQueue, isUnsettled, mixToAsk, newWordsToday, parsePlan, pickGrammar, pickNewWords, planMinutes, reviewLimitMs, reviewQueue, settlePlan, sizeOf, unknownPieces, wordsToRetry, type ClassAnswer, type FreshWord, type PlanInput } from "../../src/lib/class-plan.ts";
+import { accuracyOnNew, buildPlan, CLASS_MINUTES, earQueue, isUnsettled, mixToAsk, newWordsToday, parsePlan, pickGrammar, pickNewWords, planMinutes, reviewedMs, reviewLimitMs, reviewQueue, settlePlan, sizeOf, unknownPieces, wordsToRetry, type ClassAnswer, type FreshWord, type PlanInput } from "../../src/lib/class-plan.ts";
 import type { Task } from "../../src/lib/free-correction.ts";
 import { questionsOf } from "../../src/lib/grammar-levels.ts";
 import { batchOf } from "../../src/lib/study-order.ts";
@@ -284,4 +284,39 @@ test("Repasar dura como mucho un tercio de la clase, y nunca menos de lo que anu
   assert.equal(reviewLimitMs({ minutes: 30, blocks: [block(20)] }), 600_000);
   assert.equal(reviewLimitMs({ minutes: 60, blocks: [block(30)] }), 1_200_000);
   assert.equal(reviewLimitMs({ minutes: 15, blocks: [] }), 0);
+});
+
+test("en el laboratorio la clase abre con frases ya vistas, sin adelantar las del repaso y sin durar más", () => {
+  for (const [minutes, open] of [[15, 5], [30, 5], [60, 10]] as const) {
+    const overdue = ids(sizeOf(minutes, "repaso") * 5, "o");
+    const i = asking({ minutes, overdue, ear: [...overdue, ...ids(30, "e")], openWithPhrases: true });
+    // Sin pedirlo, como en Inicio, empieza por el repaso.
+    assert.equal(buildPlan({ ...i, openWithPhrases: false }).blocks[0].kind, "repaso");
+    const p = buildPlan(i);
+    assert.deepEqual(kinds(p).slice(0, 4), ["frases", "repaso", "comprobar", "nuevas"]);
+    assert.equal(p.blocks[0].size, open);
+    assert.ok(p.blocks[0].senses?.every((id) => !p.blocks[1].senses?.includes(id)));
+    assert.ok(planMinutes(p) <= minutes + 1, `${minutes}: ${planMinutes(p)}`);
+    const done = settlePlan(p, { ...i, missed: fresh(2) });
+    assert.deepEqual(kinds(done), kinds(p));
+    // Lo que se oye después no repite lo del principio, y solo hay un bloque de frases.
+    const listen = done.blocks.find((b) => b.kind === "escuchar");
+    assert.equal(Boolean(listen), minutes !== 15);
+    assert.ok(!listen?.senses?.some((id) => p.blocks[0].senses?.includes(id)));
+    assert.equal(kinds(done).filter((k) => k === "frases").length, 1);
+  }
+});
+
+test("sin cuatro palabras que oír fuera del repaso, la clase va como siempre", () => {
+  const p = buildPlan(input({ minutes: 15, openWithPhrases: true, overdue: ids(10, "o"), ear: [...ids(10, "o"), ...ids(3, "e")] }));
+  assert.deepEqual(kinds(p).slice(0, 3), ["repaso", "nuevas", "escuchar"]);
+  assert.ok(!kinds(p).includes("frases"));
+});
+
+test("al retomar, el tiempo de las frases no se le cuenta al repaso", () => {
+  const blocks = [{ kind: "frases" as const, size: 5, why: "" }, { kind: "repaso" as const, size: 16, why: "" }];
+  assert.equal(reviewedMs({ blocks }, 0, 60_000), 0);
+  assert.equal(reviewedMs({ blocks }, 1, 160_000), 60_000);
+  assert.equal(reviewedMs({ blocks }, 1, 50_000), 0);
+  assert.equal(reviewedMs({ blocks: blocks.slice(1) }, 0, 60_000), 60_000);
 });

@@ -51,7 +51,7 @@ const REGISTRY: Lab[] = [
     // La sesión del día decidida por reglas y con los ejercicios de siempre. Brief en BRIEF-CLASE-DE-HOY.md;
     // reglas en src/lib/class-plan.ts, datos en class-data.ts.
     slug: "clase",
-    history: [{ date: "2026-12-27", id: "start" }],
+    history: [{ date: "2026-12-27", id: "start" }, { date: "2026-12-31", id: "frases" }],
   },
   {
     // Separar en palabras una oración seguida. Brief en BRIEF-RECONOCE-LAS-PALABRAS.md; cortes en contenido/cortes/, lógica en src/lib/cuts.ts.

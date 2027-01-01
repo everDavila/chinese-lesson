@@ -5408,21 +5408,6 @@ Capturas: `bitacora-capturas/2026-12-29/27-reportar-*.png` (4).
 - En producción «Preguntar» y la IA de Gramática no tienen ni una llamada registrada. Las claves están puestas; falta verlas responder allí.
 - Capturas: `bitacora-capturas/2026-12-29/explicar-{1-boton,2-respuesta,3-matiz,4-repasar}-{390,1280}{,-oscuro}.png` (16). El antes es `pintada-wei-*-despues.png`.
 
-## 2026-12-29 — «Reportar» en Escribir, Frases y Teclear (rama `reportar-tres`)
-
-**Origen.** GO de Ever. Eran los tres ejercicios con panel de corrección que no dejaban avisar de un error: la base no los admitía.
-
-**Qué cambió.** Migración `20261229200000_reportar_escribir_frases_teclear.sql`: solo amplía la lista de ejercicios de `content_reports`; no
-toca permisos ni datos. La bandera sale en el panel de los tres, como en los demás. En «Escribir» los motivos hablan de los trazos («Lo escribí
-bien y lo marcó mal»), y el reporte dice qué trazos fallaron y si se usó la guía. `/lab/reportes` enseña el motivo con las palabras que vio el alumno.
-Una prueba unitaria compara la lista del código con la de la última migración.
-
-**Probado:** `tsc`, `eslint`, 636 unitarias, `test:db`, `next build`, Xiaomo (83), los guiones `*-cuaderno.mjs` de los tres a 360, 390 y 1280, y
-contra `hanzi-dev` sus `*-con-sesion.mjs` y `reportar-con-sesion.mjs` (nuevo: manda un reporte desde cada uno y lee lo guardado).
-Migración aplicada en `hanzi-dev`, con respaldo antes (`backups/supabase-dev-2026-12-30T0054.json`). **En producción no está aplicada.**
-**Sin probar:** celular real, y `/lab/reportes` con estos reportes a la vista.
-Capturas: `bitacora-capturas/2026-12-29/27-reportar-*.png` (4).
-
 ## 2026-12-29 — Propuesta: papel recto y botones redondeados (rama `ficha-cuaderno`)
 
 **Origen.** Ever vio esquinas rectas y redondeadas mezcladas en «Escribir». La regla existía a medias y la ficha no la cumplía: es la única
@@ -5791,6 +5776,20 @@ Capturas: `2026-12-30/sin-ia-{antes,despues}-{ficha,tarjeta}-{con,sin}-matiz-390
 - Pruebas sobre la unión: tsc, eslint, 645 unitarias, next build, validadores, visuales, Xiaomo (los 2 fallos conocidos) y, contra `hanzi-dev`, entrada-practicar, ficha-sin-ia, repasar-frente, traduccion-pintada y clase-de-hoy. La entrada, también en WebKit y con mis-errores.
 - Sin probar: la ficha a 360 y 1280 px, celular real y producción con sesión.
 
+## 2026-12-30 — La clase abre con frases, no con tarjetas (`clase-arranca-con-frases`)
+
+- **Por qué:** dos clases de Ever seguidas se quedaron en «Repasar», el primer bloque: 9 de 16 el 29 y 2 de 16 el 30. El 30 dejó las tarjetas (una le tomó casi dos minutos), entró por su cuenta a «Frases» y respondió cuatro. Vercel no muestra errores en esas horas.
+- **Qué cambia:** el primer bloque son 5 frases de oído (10 en la de 60) con palabras ya vistas. Ocupan el sitio de «Escuchar» en la de 15, de la mitad en la de 30 y de «Escuchar frases» en la de 60. No llevan palabras del repaso de hoy: al corregir se vería su significado. Con menos de cuatro posibles, la clase va como antes.
+- **Al salir a mitad y volver**, quedan las frases que faltaban. Su tiempo no se le descuenta al tope de «Repasar»; al retomar se resta lo previsto, no lo medido.
+- Los bloques de frases dicen «5 frases», ya no «5 palabras». Una clase ya empezada conserva su orden.
+- `clase-en-inicio.mjs` confundía el enlace «Laboratorio» del menú con la franja de piloto (desde `enlace-lab`): corregido en la prueba.
+
+**Probado:** `tsc`, `eslint`, 648 unitarias, `next build` y, contra `hanzi-dev`, `abre-con-frases.mjs` (nuevo, 390 claro y 1280 oscuro) y otros catorce recorridos que pasan por la clase, con los dos de versión nueva.
+
+**Sin probar:** celular real, audio oído por una persona y si de verdad ayuda a terminar la clase: eso lo dirá la próxima de Ever.
+
+Capturas: `bitacora-capturas/2026-12-30/abre-con-frases-{portada,frase,repasar}-390.png` y `abre-con-frases-portada-1280-oscuro.png`. Sin captura del antes: la portada de «Repasar» no cambió, solo pasó al segundo lugar.
+
 ## 2026-12-30 — Fuera el piloto «Preguntar en la ficha» (rama `quitar-piloto-preguntar`)
 
 **GO de Ever:** dejar «Conversa» y borrar este piloto, que ya no tenía a dónde ir desde que las fichas van sin IA.
@@ -5924,3 +5923,18 @@ usaron menos de 1500 tokens: no prueban del todo que el cupo fuera la única cau
 **LISTA PARA INTEGRAR** (2026-12-31). Sale de `espanol-neutro-gramatica` (f7151e09). Sin migración, variables ni dependencias.
 
 Capturas: las de los recorridos, `corregir-*.png` y `conversa-*.png`, en la carpeta del día. Los cambios de texto no tienen captura propia.
+
+## 2026-12-31 — La clase que abre con frases se prueba en el Laboratorio (`clase-arranca-con-frases`)
+
+- **Decisión de Ever:** todo lo nuevo va primero al Laboratorio, lo prueba y después decide. La entrada del 30 la ponía en la clase de Inicio; ya no.
+- **Qué cambia:** solo `/lab/clase` abre con 5 frases de oído (10 en la de 60) y después sigue el repaso. Dura lo mismo. La de Inicio y «Pide tu clase» siguen empezando por el repaso. Lo decide `openWithPhrases` (`class-plan.ts`), que pide `class-data.ts` para el laboratorio.
+- **Nivel:** Concentración. Sin piezas visuales nuevas.
+- **En Inicio solo cambia una palabra:** el bloque «Escuchar frases» de la clase de 60 cuenta «10 frases», no «10 palabras».
+- **Al comparar:** la clase del Laboratorio lleva además la gramática en borrador y no pregunta «¿Ya las sabes?», como antes.
+- **Probado:** `tsc`, `eslint`, 655 unitarias, `next build` y, contra `hanzi-dev`, `abre-con-frases.mjs` (360 y 1280 oscuro, 390 claro), `clase-de-hoy`, `clase-en-inicio`, `tope-repasar`, `volver-a-oir`, `lo-de-ayer` y `pide-tu-clase`.
+- **Sin probar:** celular real, el audio oído por una persona y si ayuda a terminar la clase: eso lo dirá Ever al usarla.
+
+Capturas: `bitacora-capturas/2026-12-31/clase-lab-frases-{antes,despues,portada,frase}-390.png` y `clase-lab-frases-despues-1280-oscuro.png`.
+
+- **Sobre «Clase de hoy» como hoja (D55):** unida `clase-hoja`; el bloque nuevo usa su carácter 句. Repetidos `abre-con-frases`, `clase-de-hoy`, `clase-en-inicio`, `tope-repasar` y `volver-a-oir`. Capturas: `clase-lab-frases-hoja-{390,portada-390,portada-1280-oscuro}.png`.
+
