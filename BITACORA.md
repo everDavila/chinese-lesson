@@ -5898,3 +5898,29 @@ Capturas: `bitacora-capturas/2026-12-30/pide-tu-clase-{inicio,pedir,cena,lejos,t
 - **Sin probar:** celular real, pedidos de alumnos reales y la entrada desde Inicio, que no está en este piloto.
 
 Capturas: `bitacora-capturas/2026-12-31/pide-piloto-*-390.png` y `pide-piloto-*-1280-oscuro.png` (pedir, tema, clase, temas, clase a medias, no hay, hoy, oído, no entendí y caída).
+## 2026-12-31 — La IA, probada de punta a punta (rama `ia-correcciones`)
+
+**Por qué.** En producción, Gramática, «Corregir mi chino» y «Conversa» no tenían ni una llamada a la IA. GO de Ever para probarlas en
+desarrollo con un máximo de USD 0,05 de DeepSeek; se gastaron unos 0,043. Azure, apagado: no estaba en ese GO.
+
+**Resultado.** Las tres responden. Gramática: 24 frases, menos de 2 s. «Corregir mi chino»: su recorrido y 20 frases difíciles de HSK 2 y 3;
+ninguna mal juzgada, pero 3 sin respuesta. «Conversa»: una escena entera y la escalera de ayuda, bien.
+
+**Arreglos.**
+- «Corregir mi chino» (también «Tu frase» y el simulacro): con 1500 tokens, la IA los gastaba razonando y el alumno leía «No pude revisarla».
+  El primer intento sube a 3300 tokens y 24 s; cabe en la reserva de la migración `20261227050000`, sin subir el tope. Una prueba unitaria lo vigila.
+- 您是不是老师？ es correcta y salía «Incorrecto»: ahora la decide la IA.
+- 咱们去吃饭吧 decía «Bien dicho, pero propón con 吧» con 吧 ya puesto: ahora es «¡Bien! Otra forma correcta».
+- 我买了两杯子 la IA la daba por buena: pasa a error típico (falta 个).
+- Con 我爸爸在学校工作 la explicación decía «no usaste 在»: el programa le mandaba un dato equivocado.
+
+**Límite.** En Practicar, la IA de Gramática solo revisa las 24 frases de HSK 1 que se escriben. HSK 2 y 3 (`/lab/gramatica-niveles`) no la usan.
+
+**Pruebas.** 649 unitarias, tsc, eslint, validadores y build. Nuevo `tests/scripts/gramatica-ia-real.mjs`: las 24 con el veredicto esperado, antes
+del último arreglo, que se comprobó con dos llamadas directas y no en pantalla. Las 3 frases sin respuesta ya responden, pero
+usaron menos de 1500 tokens: no prueban del todo que el cupo fuera la única causa.
+**Sin probar:** producción, la voz, visuales, Xiaomo y celular real.
+
+**LISTA PARA INTEGRAR** (2026-12-31). Sale de `espanol-neutro-gramatica` (f7151e09). Sin migración, variables ni dependencias.
+
+Capturas: las de los recorridos, `corregir-*.png` y `conversa-*.png`, en la carpeta del día. Los cambios de texto no tienen captura propia.

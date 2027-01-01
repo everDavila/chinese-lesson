@@ -180,7 +180,7 @@
           "answers": ["我买了两个杯子。"],
           "pinyin": ["Wǒ mǎi le liǎng gè bēizi."],
           "uses": ["买了", "两", "杯子"],
-          "avoid": [{ "text": "二个", "why": "Delante de un clasificador se dice 两, no 二." }]
+          "avoid": [{ "text": "二个", "why": "Delante de un clasificador se dice 两, no 二." }, { "text": "两杯子", "why": "Entre el número y el sustantivo va el clasificador: 两个杯子." }]
         },
         {
           "id": "le-completado-2",
@@ -207,7 +207,7 @@
           "answers": ["您是老师吗？"],
           "pinyin": ["Nín shì lǎoshī ma?"],
           "uses": ["您", "是老师", "吗"],
-          "avoid": [{ "text": "是不是", "why": "是不是 ya hace la pregunta; con 吗 se usa solo 是." }]
+          "avoid": [{ "text": "是不是老师吗", "why": "是不是 ya hace la pregunta; con 吗 se usa solo 是." }]
         },
         {
           "id": "ma-2",
