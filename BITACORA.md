@@ -5828,3 +5828,11 @@ tamaños e idiomas. `mis-errores.mjs`, bien. **Sin probar:** celular real y prod
 **LISTA PARA INTEGRAR** (2026-12-30).
 
 Capturas: antes `2026-12-30/entrada-practicar-{390,hoja-390}.png`; después `2026-12-30/practica-sin-extras-{390,hoja-390,hoja-390-oscuro,1280,temas-390}.png`.
+
+## 2026-12-31 — Integración de quitar-piloto-preguntar, repasar-ficha y practica-sin-extras
+
+- Unidas en ese orden sobre `acedcd51`, con GO de Ever. Sin migración.
+- `quitar-piloto-preguntar` (`f9d9b933`, unión `8d8326d4`) borra el piloto «Preguntar en la ficha»; las tablas `word_question_*` y sus respuestas se quedan en la base.
+- `practica-sin-extras` pasó de D53 a D54 al unir, porque D53 es la tarjeta de «Repasar».
+- Pasan: tsc, eslint, 638 unitarias, validadores, test:db, build, 29 visuales, los recorridos de ambas pantallas y los de versión vieja. Xiaomo: 82 pasan y fallan las dos conocidas (`xiaomo-lab.spec.ts:53` y `:189`).
+- Sin probar: celular real y producción con sesión.
