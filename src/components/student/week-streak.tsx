@@ -1,44 +1,32 @@
-import { Check, Flame } from "lucide-react";
+import { Check } from "lucide-react";
 import { getFormatter, getLocale, getTranslations } from "next-intl/server";
 import type { Streak } from "@/lib/student-progress";
-import { cn } from "@/lib/utils";
 
-// Racha: días seguidos con práctica y los últimos 7 días. Cada punto lleva
-// texto (inicial del día y estado) y no depende solo del color.
-export async function WeekStreak({ streak, bare = false }: { streak: Streak; /** Sin marco propio: va dentro de otra tarjeta. */ bare?: boolean }) {
-  const t = await getTranslations("StudentWorkspace");
-  const locale = await getLocale();
-  const format = await getFormatter();
-  const weekday = (day: string) => format.dateTime(new Date(`${day}T12:00:00Z`), { weekday: "narrow", timeZone: "UTC" });
+/** El carácter de cada día de la semana, de domingo a sábado. */
+const DAY_GLYPH = "日一二三四五六";
+
+// Racha de Inicio: días seguidos con práctica y los últimos 7, cada uno con su carácter, en tinta si se practicó.
+// El check y el texto de cada día dicen lo mismo: no depende solo del tono.
+export async function WeekStreak({ streak }: { streak: Streak }) {
+  const [t, locale, format] = await Promise.all([getTranslations("StudentWorkspace"), getLocale(), getFormatter()]);
+  const { current, best, rested, week } = streak;
+  const weekday = (day: string, style: "narrow" | "long") => format.dateTime(new Date(`${day}T12:00:00Z`), { weekday: style, timeZone: "UTC" });
   return (
-    <section aria-labelledby="streak-title" className={bare ? undefined : "rounded-xl border border-border bg-card p-4"}>
-      <h2 id="streak-title" className="sr-only">{t("streakTitle")}</h2>
-      <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
-        <Flame className={cn("size-7", streak.current > 0 ? "text-primary" : "text-muted-foreground")} aria-hidden />
-        <div className="min-w-40 flex-1">
-          <p className="text-xl font-semibold tabular-nums">{t("streakDays", { n: streak.current })}</p>
-          <p className="text-sm text-muted-foreground">{streak.current > 0 ? t("streakBest", { n: streak.best }) : t("streakRestart")}</p>
-          {streak.rested > 0 && <p className="text-xs text-muted-foreground">{t("streakRested", { n: streak.rested })}</p>}
-        </div>
-      </div>
-      <ol className="mt-3 flex justify-between gap-1" lang={locale}>
-        {streak.week.map((d) => (
-          <li key={d.day} className="flex flex-col items-center gap-1 text-xs text-muted-foreground">
-            <span
-              role="img"
-              aria-label={`${format.dateTime(new Date(`${d.day}T12:00:00Z`), { weekday: "long", timeZone: "UTC" })}: ${d.done ? t("streakDone") : t("streakMissed")}`}
-              className={cn(
-                "grid size-6 place-items-center rounded-full border-2",
-                d.done ? "border-primary bg-primary" : "border-border",
-                d.today && !d.done && "border-primary",
-              )}
-            >
-              {d.done && <Check className="size-3.5 text-primary-foreground" strokeWidth={3} aria-hidden />}
-            </span>
-            <span aria-hidden>{weekday(d.day)}</span>
+    <div className="ini-streak">
+      <h3>{current > 0 ? t("streakDays", { n: current }) : t(best > 0 ? "streakRestart" : "streakFirst")}</h3>
+      {current === 0 && best === 0 && <p>{t("streakHow")}</p>}
+      {best > current && <p>{t("streakBest", { n: best })}</p>}
+      {rested > 0 && <p>{t("streakRested", { n: rested })}</p>}
+      <ol className="ini-days">
+        {week.map((d) => (
+          <li key={d.day} data-done={d.done || undefined} data-today={d.today || undefined} aria-current={d.today ? "date" : undefined}>
+            <span lang="zh-Hans" aria-hidden className="cla-z">{DAY_GLYPH[new Date(`${d.day}T12:00:00Z`).getUTCDay()]}</span>
+            {/* En chino la inicial sería el mismo carácter de la casilla. */}
+            <span aria-hidden className="ini-day">{locale !== "zh" && weekday(d.day, "narrow")}{d.done && <Check strokeWidth={2.5} />}</span>
+            <span className="sr-only">{weekday(d.day, "long")}: {t(d.done ? "streakDone" : "streakMissed")}</span>
           </li>
         ))}
       </ol>
-    </section>
+    </div>
   );
 }

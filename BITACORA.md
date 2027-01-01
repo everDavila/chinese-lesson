@@ -5822,3 +5822,14 @@ Capturas: `bitacora-capturas/2026-12-31/clase-hoja-antes-despues-390.png`, `clas
 - **Nuevo:** `tests/scripts/inicio-completo.mjs` captura Inicio entero, con un alumno de semanas y uno nuevo.
 
 Capturas: `bitacora-capturas/2026-12-31/inicio-completo-antes-*.png`, `inicio-propuesta-390.png`, `inicio-propuesta-1280.png`.
+
+## 2026-12-31 — Inicio completo programado en hojas (rama `inicio-hoja`, FALTA QUE EVER LO ACEPTE)
+
+- **GO de Ever** a los cuatro cambios (2026-12-31): «Para seguir» y «Tu ritmo» en vez de siete tarjetas; la semana en caracteres; el progreso en una línea; y el alumno nuevo, solo con lo que puede usar.
+- **Piezas:** `student-home.css` (`ini-`), `week-streak.tsx` rehecho y `goal-line.tsx` nuevo. Las casillas son las de `class-sheet`. Perfil conserva su meta con círculo (`daily-goal.tsx`).
+- **Decisiones menores:** «Tu mejor racha» sale solo si supera a la actual. En chino, bajo cada casilla va solo el check, porque la inicial sería el mismo carácter. La casilla del día no lleva guía punteada: tapaba el 一 gris.
+- **En teléfono** la página baja de 2076 a 1599 px, con pie incluido.
+- **Probado contra `hanzi-dev`, compilado:** `inicio-completo` (tres alumnos; 320, 390, 700, 1024 y 1280 px; claro, oscuro, inglés y chino; cambiar la meta y que se guarde), `resumen-semanal`, `nivel-en-inicio`, `clase-en-inicio`, `volver-con-atraso`, `tope-repasar` y `lo-de-ayer`. 645 unitarias, `tsc` y `eslint` sin errores. Xiaomo: 82 bien y los 2 fallos conocidos.
+- **Sin probar:** Inicio cuando la clase no se puede armar, celular real y producción con sesión.
+
+Capturas: `bitacora-capturas/2026-12-31/inicio-completo-antes-despues-390.png`, `inicio-completo-despues-semanas-1280.png`, `inicio-completo-despues-pausa-390-oscuro.png`, `inicio-completo-despues-nuevo-390.png`.
