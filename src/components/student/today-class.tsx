@@ -239,7 +239,7 @@ function Sheet({ plan, done }: { plan: HomePlan; done?: number }) {
   const blocks: SheetBlock[] = plan.blocks.map((b) => ({
     kind: b.kind,
     name: t(`classBlock.${b.kind}`),
-    amount: `${t(b.kind === "frase" ? "classSentences" : b.kind === "gramatica" ? "classExercises" : b.kind === "fallos" ? "classUpToWords" : "classWords", { n: b.size })} · ${t("minutes", { n: blockMinutes(b) })}`,
+    amount: `${t(b.kind === "frase" || b.kind === "frases" ? "classSentences" : b.kind === "gramatica" ? "classExercises" : b.kind === "fallos" ? "classUpToWords" : "classWords", { n: b.size })} · ${t("minutes", { n: blockMinutes(b) })}`,
   }));
   return <div className={recalc}><ClassSheet blocks={blocks} done={done} doneLabel={t("classBlockDone")} /></div>;
 }

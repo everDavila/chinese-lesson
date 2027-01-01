@@ -2,7 +2,7 @@
 
 import { getReadings } from "@/lib/correction-data";
 import { DEEPSEEK_MODEL, deepseekJson } from "@/lib/deepseek";
-import { cleanIntent, correctionMessages, parseCorrection, sentenceProblem, type Correction } from "@/lib/free-correction";
+import { cleanIntent, CORRECTION_CALLS, CORRECTION_WORST as WORST, correctionMessages, parseCorrection, sentenceProblem, type Correction } from "@/lib/free-correction";
 import { costUsd } from "@/lib/grammar-ai";
 import { sentencePinyin } from "@/lib/sentence-pinyin";
 import { createClient } from "@/lib/supabase/server";
@@ -19,8 +19,6 @@ export type CorrectionResult =
   | { kind: "signin" }
   | { kind: "unavailable" };
 
-/** Lo que como mucho gasta una llamada. De aquí sale la reserva de la migración 20261227050000. */
-const WORST = { prompt: 1200, completion: 1500 };
 const RETRY_WITHIN_MS = 5000;
 
 const isHanzi = (w: unknown): w is string => typeof w === "string" && /^\p{Script=Han}{1,6}$/u.test(w);
@@ -48,11 +46,11 @@ export async function correctSentence(sentence: string, words: string[], intent:
   let correction: Correction | null = null;
   const start = Date.now();
   let lost = 0;
-  for (let attempt = 0; attempt < 2 && !correction; attempt++) {
-    // Un segundo intento solo si el primero falló pronto: nadie espera 20 segundos.
+  for (let attempt = 0; attempt < CORRECTION_CALLS.length && !correction; attempt++) {
+    // Un segundo intento solo si el primero falló pronto: nadie espera dos respuestas largas.
     if (Date.now() - start > RETRY_WITHIN_MS) break;
     // Razonando: sin razonar se inventó reglas en el sondeo (BRIEF-CORREGIR-MI-CHINO.md).
-    const reply = await deepseekJson(messages, { maxTokens: WORST.completion, timeoutMs: 10_000, thinking: true });
+    const reply = await deepseekJson(messages, { ...CORRECTION_CALLS[attempt], thinking: true });
     if (!reply) {
       lost++;
       continue;

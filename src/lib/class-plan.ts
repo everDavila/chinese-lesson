@@ -53,6 +53,13 @@ const SHAPE: Record<ClassMinutes, readonly (readonly [BlockKind, number])[]> = {
   30: [["repaso", 20], ["comprobar", 24], ["nuevas", 10], ["escuchar", 10], ["completar", 10], ["ordenar", 6], ["gramatica", 4], ["frase", 2], ["fallos", 5]],
   60: [["repaso", 30], ["comprobar", 24], ["nuevas", 10], ["escuchar", 10], ["frases", 10], ["completar", 15], ["ordenar", 10], ["teclear", 10], ["gramatica", 8], ["escribir", 8], ["frase", 4], ["fallos", 10]],
 };
+/**
+ * En el laboratorio, la clase abre con frases de oído y no con tarjetas: es corto y se responde. Con el repaso primero, Ever
+ * dejó dos clases seguidas a mitad de las tarjetas (2026-12-29 y 30). No alarga la clase: ocupa el sitio de lo que se oía después.
+ */
+const OPENING: Record<ClassMinutes, number> = { 15: 5, 30: 5, 60: 10 };
+/** Lo que queda por oír más adelante en una clase que abrió con frases. */
+const AFTER_OPENING: Record<ClassMinutes, Partial<Record<BlockKind, number>>> = { 15: { escuchar: 0 }, 30: { escuchar: 5 }, 60: { frases: 0 } };
 /** Lo que cabe de un bloque en una clase de `minutes`; 0 si no lleva ese bloque. */
 export const sizeOf = (minutes: ClassMinutes, kind: BlockKind) => SHAPE[minutes].find(([k]) => k === kind)?.[1] ?? 0;
 
@@ -66,6 +73,11 @@ const secondsOf = (b: Pick<ClassBlock, "kind" | "size">) => SECONDS[b.kind] * b.
 export function reviewLimitMs(plan: Pick<ClassPlan, "minutes" | "blocks">): number {
   const review = plan.blocks.find((b) => b.kind === "repaso");
   return review ? Math.max((plan.minutes / 3) * 60, secondsOf(review)) * 1000 : 0;
+}
+/** Lo que ya duró «Repasar» al retomar en `block`: se guarda el tiempo de toda la clase, así que se resta lo previsto para lo de antes. */
+export function reviewedMs(plan: Pick<ClassPlan, "blocks">, block: number, activeMs: number): number {
+  if (block !== plan.blocks.findIndex((b) => b.kind === "repaso")) return 0;
+  return Math.max(0, activeMs - plan.blocks.slice(0, block).reduce((n, b) => n + secondsOf(b), 0) * 1000);
 }
 export const blockMinutes = (b: Pick<ClassBlock, "kind" | "size">) => Math.max(1, Math.round(secondsOf(b) / 60));
 export const planMinutes = (plan: Pick<ClassPlan, "blocks">, from = 0) => Math.max(1, Math.round(plan.blocks.slice(from).reduce((n, b) => n + secondsOf(b), 0) / 60));
@@ -201,6 +213,8 @@ export type PlanInput = {
   /** Lo que toca volver a oír, en orden (earQueue). */
   ear?: readonly string[];
   last: LastClass | null;
+  /** Abre con frases de oído: en prueba en /lab/clase; la de Inicio sigue abriendo con el repaso. */
+  openWithPhrases?: boolean;
   /** Para preguntar antes de enseñar. Sin esto, las nuevas salen de `fresh` sin preguntar. */
   check?: { /** Las que no supo en otra clase y aún no se le enseñan, en orden de estudio. */ pending: readonly FreshWord[]; /** Las que toca preguntar, en orden. */ ask: readonly string[] };
   /** Con las palabras nuevas de hoy, porque deciden qué se puede entender. */
@@ -288,14 +302,25 @@ function listeningOf(ear: readonly string[], newSenses: readonly string[], pool:
   };
 }
 
-/** Los bloques en los que se usan las palabras, después de las nuevas. */
-function usingBlocks(input: Pick<PlanInput, "minutes" | "recent" | "ear" | "grammar" | "tasks">, newSenses: readonly string[], review: readonly string[]): ClassBlock[] {
+/**
+ * Las frases con las que abre la clase, de lo que toca volver a oír. Sin las del repaso de hoy: al corregir se ve qué
+ * significan, y la tarjeta ya no preguntaría nada. null si no hay bastantes, y la clase va como siempre.
+ */
+function openingBlock(minutes: ClassMinutes, ear: readonly string[], review: readonly string[]): (ClassBlock & { senses: string[] }) | null {
+  const senses = ear.filter((id) => !review.includes(id)).slice(0, OPENING[minutes]);
+  return senses.length >= MIN_CHOICES ? { kind: "frases", size: senses.length, senses, why: "Para entrar en calor: frases con palabras que ya viste." } : null;
+}
+
+/** Los bloques en los que se usan las palabras, después de las nuevas. `opened`: lo que ya se oyó al abrir, si se abrió así. */
+function usingBlocks(input: Pick<PlanInput, "minutes" | "recent" | "ear" | "grammar" | "tasks">, newSenses: readonly string[], review: readonly string[], opened: readonly string[] | null): ClassBlock[] {
   // Para usarlas: primero las de hoy, luego lo de la semana y, si no llega, lo que se acaba de repasar.
   const pool = [...new Set([...newSenses, ...input.recent, ...review])];
   const today = newSenses.length;
   const using = (n: number) => (today === 0 ? "Con lo que viste esta semana." : n > today ? `Las ${today} de hoy y ${n - today} de esta semana.` : "Con las palabras de hoy.");
-  const byEar = listeningOf(input.ear ?? [], newSenses, pool);
-  return SHAPE[input.minutes].flatMap(([kind, max]): ClassBlock[] => {
+  const byEar = listeningOf((input.ear ?? []).filter((id) => !opened?.includes(id)), newSenses, pool);
+  return SHAPE[input.minutes].flatMap(([kind, full]): ClassBlock[] => {
+    const max = (opened && AFTER_OPENING[input.minutes][kind]) ?? full;
+    if (max === 0) return [];
     if (kind === "escuchar" || kind === "frases") {
       const { senses, again } = byEar(max);
       const why = !again ? using(senses.length) : again < senses.length ? `${again} que ya viste y toca volver a oír, y ${senses.length - again} más.` : "Palabras que ya viste y toca volver a oír.";
@@ -344,18 +369,46 @@ export function buildPlan(input: PlanInput): ClassPlan {
   // El rato de las nuevas que hoy no van se usa en repasar: si no, la cola no baja y las nuevas no vuelven.
   const review = overdue.slice(0, sizeOf(minutes, "repaso") + reviewsFor(sizeOf(minutes, "nuevas") - (ask.length ? limit : picked.length)));
   const rest = overdue.length - review.length;
-  const blocks: ClassBlock[] = review.length ? [{ kind: "repaso", size: review.length, senses: [...review], why: rest > 0 ? reviewNote(rest, review.some((id) => input.justLearned?.has(id))) : "Lo que ya te toca volver a ver." }] : [];
+  const opening = input.openWithPhrases ? openingBlock(minutes, input.ear ?? [], review) : null;
+  const opened = opening?.senses ?? null;
+  const blocks: ClassBlock[] = opening ? [opening] : [];
+  if (review.length) blocks.push({ kind: "repaso", size: review.length, senses: [...review], why: rest > 0 ? reviewNote(rest, review.some((id) => input.justLearned?.has(id))) : "Lo que ya te toca volver a ver." });
   if (ask.length) {
     blocks.push({ kind: "comprobar", size: ask.length, senses: [...ask], why: "Las que ya sepas no te las enseño. Las demás son tus palabras nuevas." });
     // Un adelanto con los tamaños de costumbre: settlePlan pone las palabras.
     blocks.push({ kind: "nuevas", size: limit, why: "Las que no sepas." });
     const guess = Array.from({ length: limit }, (_, i) => `?${i}`);
-    for (const b of usingBlocks({ ...input, grammar: () => null, tasks: (_, n) => Array.from({ length: n }, () => [] as unknown as Task) }, guess, review)) blocks.push({ kind: b.kind, size: b.size, why: b.why });
+    for (const b of usingBlocks({ ...input, grammar: () => null, tasks: (_, n) => Array.from({ length: n }, () => [] as unknown as Task) }, guess, review, opened)) blocks.push({ kind: b.kind, size: b.size, why: b.why });
   } else {
     if (newSenses.length) blocks.push({ kind: "nuevas", size: newSenses.length, senses: newSenses, why: note });
-    blocks.push(...usingBlocks(input, newSenses, review));
+    blocks.push(...usingBlocks(input, newSenses, review, opened));
   }
   // «Lo que falló» solo no es una clase: no habría nada que hubiera podido fallar.
+  return { version: 1, minutes, note, newSenses, blocks: blocks.some((b) => b.kind !== "fallos") ? blocks : [] };
+}
+
+export type AskedTopic = { title: string; /** Las que no ha visto, en el orden en que se enseñan. */ fresh: readonly string[]; /** Las que ya vio. */ seen: readonly string[] };
+
+/** Cuántas nuevas caben en una clase pedida: aunque haya atraso, media tanda; con menos no se aprende el tema. */
+export const askedLimit = (input: Pick<PlanInput, "minutes" | "last"> & { overdue: number }) => (newLimit(input).cut ? HALF_BATCH : sizeOf(input.minutes, "nuevas"));
+
+/** La clase de un tema que pidió el alumno («Pide tu clase»). Lo demás, repaso y oído, sigue como en cualquier clase. */
+export function buildAskedPlan(input: PlanInput, { title, fresh, seen }: AskedTopic): ClassPlan {
+  const { minutes } = input;
+  const newSenses = fresh.slice(0, askedLimit({ ...input, overdue: input.overdue.length }));
+  const missing = sizeOf(minutes, "nuevas") - newSenses.length;
+  const queue = input.overdue.filter((id) => !newSenses.includes(id));
+  const review = queue.slice(0, sizeOf(minutes, "repaso") + reviewsFor(missing));
+  const rest = queue.length - review.length;
+  const note = newSenses.length ? `Pediste «${title}»: hoy ${newSenses.length === 1 ? "va" : "van"} ${words(newSenses.length)} ${newSenses.length === 1 ? "nueva" : "nuevas"} de ese tema.` : `Pediste «${title}»: ya viste sus palabras, así que hoy las usas.`;
+  // Las del tema que ya vio van detrás de las nuevas: los ejercicios siguen siendo de lo que pidió.
+  const recent = [...new Set([...seen, ...input.recent])];
+  const using = usingBlocks({ ...input, recent }, newSenses, review, null).map((b) => (b.senses && (b.kind !== "escuchar" && b.kind !== "frases") ? { ...b, why: b.senses.every((id) => newSenses.includes(id) || seen.includes(id)) ? `Con las palabras de «${title}».` : `Primero las de «${title}» y luego otras que ya viste.` } : b));
+  const blocks: ClassBlock[] = [
+    ...(review.length ? [{ kind: "repaso" as const, size: review.length, senses: review, why: rest > 0 ? reviewNote(rest, review.some((id) => input.justLearned?.has(id))) : "Lo que ya te toca volver a ver." }] : []),
+    ...(newSenses.length ? [{ kind: "nuevas" as const, size: newSenses.length, senses: newSenses, why: note }] : []),
+    ...using,
+  ];
   return { version: 1, minutes, note, newSenses, blocks: blocks.some((b) => b.kind !== "fallos") ? blocks : [] };
 }
 
@@ -369,7 +422,8 @@ export function settlePlan(plan: ClassPlan, input: Pick<PlanInput, "overdue" | "
   const limit = plan.blocks.find((b) => b.kind === "nuevas")?.size ?? 0;
   const picked = input.missed.slice(0, limit);
   const newSenses = picked.map((w) => w.senseId);
-  const review = plan.blocks.slice(0, at).flatMap((b) => b.senses ?? []);
+  const review = plan.blocks.slice(0, at).flatMap((b) => (b.kind === "repaso" ? b.senses ?? [] : []));
+  const opened = plan.blocks.slice(0, at).find((b) => b.kind === "frases")?.senses ?? null;
   const more = input.overdue.filter((id) => !review.includes(id)).slice(0, reviewsFor(limit - picked.length));
   const note = picked.length ? noteFor(picked) : "Hoy no hay palabras nuevas: las que te pregunté ya las sabías.";
   return {
@@ -380,7 +434,7 @@ export function settlePlan(plan: ClassPlan, input: Pick<PlanInput, "overdue" | "
       ...plan.blocks.slice(0, at + 1),
       ...(more.length ? [{ kind: "repaso" as const, size: more.length, senses: more, why: "Como ya sabías varias, ese rato va en más repaso." }] : []),
       ...(picked.length ? [{ kind: "nuevas" as const, size: picked.length, senses: newSenses, why: note }] : []),
-      ...usingBlocks({ ...input, minutes: plan.minutes }, newSenses, [...review, ...more]),
+      ...usingBlocks({ ...input, minutes: plan.minutes }, newSenses, [...review, ...more], opened),
     ],
   };
 }

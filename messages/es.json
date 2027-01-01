@@ -66,7 +66,7 @@
     "quickAccess": "Acceso rápido",
     "quickAccessHint": "Tus lecciones y colecciones fijadas",
     "recentLessons": "Lecciones recientes",
-    "recentLessonsHint": "Las últimas lecciones que has creado o editado",
+    "recentLessonsHint": "Las últimas lecciones que creaste o editaste",
     "noPins": "Fija una lección o colección para tenerla siempre a mano.",
     "browseLessons": "Ver mis lecciones",
     "pin": "Fijar en Inicio",
@@ -957,9 +957,10 @@
       },
       "clase": {
         "title": "Clase de hoy",
-        "summary": "Renshi decide qué toca hoy y te lleva de un ejercicio a otro: repaso, palabras nuevas, gramática, una frase tuya y lo que falló.",
+        "summary": "Renshi decide qué toca hoy y te lleva de un ejercicio a otro: frases de oído, repaso, palabras nuevas, gramática, una frase tuya y lo que falló.",
         "history": {
-          "start": "Primer piloto: clases de 15, 30 o 60 minutos con HSK 1, 2 y 3, con cuenta. La gramática es solo de HSK 1 y está en borrador."
+          "start": "Primer piloto: clases de 15, 30 o 60 minutos con HSK 1, 2 y 3, con cuenta. La gramática es solo de HSK 1 y está en borrador.",
+          "frases": "La clase abre con frases de oído (5, o 10 en la de 60 minutos) y después viene el repaso. Dura lo mismo. La clase de Inicio sigue empezando con el repaso."
         }
       },
       "reconoce-las-palabras": {
@@ -968,6 +969,13 @@
         "history": {
           "start": "Primer piloto: 24 oraciones por nivel, en tandas de ocho, con los cortes en borrador. Donde hay más de una forma correcta de cortar, valen todas. No guarda nada.",
           "bloques": "Segunda versión, sobre un diseño de Ever, y con otro nombre: antes era «Corta la frase». La oración es un bloque que se parte sin moverse, hay una pista por oración y la corrección sale justo debajo, palabra por palabra. Se puede volver a intentar."
+        }
+      },
+      "pide-tu-clase": {
+        "title": "Pide tu clase",
+        "summary": "Cuentas para qué necesitas el chino y una IA elige el tema; la clase sale con palabras que aún no viste.",
+        "history": {
+          "start": "Primer piloto: la IA elige entre los 100 temas de HSK 1 a 3, con cuenta. Lo que pides no se guarda."
         }
       },
       "corregir-mi-chino": {
@@ -1011,13 +1019,6 @@
         "history": {
           "start": "Primer piloto: diez frases por tanda de HSK 1, 2 o 3. También acepta la palabra escrita con un teclado chino. No guarda nada.",
           "practicar": "Pasa a Practicar, en Escritura, como «Teclear»: con cualquier fuente y guardando el avance. Aquí queda la demo, sin cuenta."
-        }
-      },
-      "preguntar-en-la-ficha": {
-        "title": "Preguntar en la ficha",
-        "summary": "Escribes tu duda sobre una palabra y una IA te responde en corto, con ejemplos.",
-        "history": {
-          "start": "Primer piloto: las 1000 palabras de HSK 1 a 3, con cuenta. La misma pregunta se responde una vez y sirve para todos, sin guardar quién la hizo."
         }
       },
       "conversa": {
@@ -1326,8 +1327,6 @@
     "dimWritingHint": "Construye cada carácter.",
     "dimContext": "Contexto y gramática",
     "dimContextHint": "Las palabras cobran sentido dentro de una frase.",
-    "pickByVocab": "O empieza por las palabras",
-    "pickSheetTitle": "Elige cómo practicarlo",
     "pickClose": "Cerrar",
     "pickToLearn": "¿Algo nuevo? Ve a Aprende",
     "classTitle": "Tu clase de hoy",
@@ -1384,9 +1383,6 @@
     "memoryWriteBtn": "Escritura · {n}",
     "pickLevels": "Nivel HSK",
     "pickThemes": "Temas",
-    "pickMinutes": "¿Cuántos minutos?",
-    "pickByTime": "Elegir por tiempo",
-    "pickByCount": "Elegir por cantidad",
     "minutesShort": "{n} min",
     "pickReviewOnly": "Sin palabras nuevas",
     "pickReviewOnlyHint": "Practica únicamente lo que ya toca repasar de esta fuente.",
@@ -1409,7 +1405,6 @@
     "hardEmptyText": "Cuando una palabra te siga fallando, aparecerá aquí para repasarla.",
     "favEmptyTitle": "Aún no tienes favoritas",
     "reviewUpToDate": "Estás al día",
-    "exerciseLabel": "Ejercicio",
     "exerciseCard": "Tarjetas",
     "exerciseCardHint": "Mira cómo se dibuja, recuérdala y valórate.",
     "exerciseWrite": "Escribir",
@@ -1424,7 +1419,6 @@
     "pickBlockDone": "✓ Dominado",
     "pickBlockUpToDate": "Al día",
     "pickBlockDue": "{n} por repasar",
-    "pickMasterWithCards": "Mejor repaso con tarjetas las que ya vi",
     "modeThese": "Las que acabas de practicar",
     "continueTitle": "Continúa donde lo dejaste",
     "difficultyBasic": "Básico",
@@ -2021,7 +2015,7 @@
     },
     "ai": {
       "title": "Inteligencia artificial en Gramática y Corregir mi chino",
-      "text": "En Gramática (en Practicar y en el laboratorio), cuando tu frase no está entre las respuestas previstas, se manda a DeepSeek para que diga si es correcta. Solo van la consigna y tu frase, desde el servidor, sin tu nombre, tu correo ni ningún identificador. DeepSeek es una empresa con sede en China y procesa los datos allí; su política dice que puede usar lo que recibe para mejorar sus modelos y no da un plazo de borrado. Por eso, no escribas datos personales en tus frases. La frase y la respuesta se guardan en Renshi, para no volver a preguntar lo mismo y para que el equipo las revise, y se cuenta cuántas consultas haces al día para poner un techo contra abusos. Las respuestas las genera una IA y pueden equivocarse. En «Corregir mi chino» y en «Tu frase» de Clase de hoy se mandan a DeepSeek, de la misma forma, tu frase, las dos palabras pedidas y lo que quisiste decir, si lo escribes. Ahí Renshi no guarda la frase: solo las palabras, si acertaste y el tipo de error. Si reportas una corrección, la frase sí se envía al equipo. En «Preguntar en la ficha» (piloto del laboratorio) se mandan a DeepSeek, de la misma forma, tu pregunta y los datos de la palabra. Renshi guarda la pregunta y la respuesta sin decir de quién son, para responder a otros que pregunten lo mismo, y cuenta cuántas haces al día. Si reportas una respuesta, el equipo la recibe con tu pregunta. En «Conversa» (laboratorio) se manda a DeepSeek, de la misma forma, la conversación de la escena y lo que escribes en «¿Cómo lo digo?». Renshi no guarda la conversación: solo los puntos de gramática, si acertaste y el tipo de error, y cuántas consultas haces al día."
+      "text": "En Gramática (en Practicar y en el laboratorio), cuando tu frase no está entre las respuestas previstas, se manda a DeepSeek para que diga si es correcta. Solo van la consigna y tu frase, desde el servidor, sin tu nombre, tu correo ni ningún identificador. DeepSeek es una empresa con sede en China y procesa los datos allí; su política dice que puede usar lo que recibe para mejorar sus modelos y no da un plazo de borrado. Por eso, no escribas datos personales en tus frases. La frase y la respuesta se guardan en Renshi, para no volver a preguntar lo mismo y para que el equipo las revise, y se cuenta cuántas consultas haces al día para poner un techo contra abusos. Las respuestas las genera una IA y pueden equivocarse. En «Corregir mi chino» y en «Tu frase» de Clase de hoy se mandan a DeepSeek, de la misma forma, tu frase, las dos palabras pedidas y lo que quisiste decir, si lo escribes. Ahí Renshi no guarda la frase: solo las palabras, si acertaste y el tipo de error. Si reportas una corrección, la frase sí se envía al equipo. Las preguntas del piloto «Preguntar en la ficha», ya retirado, siguen guardadas con su respuesta, sin decir de quién son. En «Conversa» (laboratorio) se manda a DeepSeek, de la misma forma, la conversación de la escena y lo que escribes en «¿Cómo lo digo?». Renshi no guarda la conversación: solo los puntos de gramática, si acertaste y el tipo de error, y cuántas consultas haces al día. En «Pide tu clase» (laboratorio) se manda a DeepSeek, de la misma forma, lo que escribes que quieres aprender y tu nivel, para elegir un tema. Renshi no guarda ese texto, solo cuántas veces pides al día."
     },
     "voice": {
       "title": "Tu voz",
@@ -2047,6 +2041,6 @@
       "title": "Ver, corregir o borrar tus datos",
       "text": "Puedes pedirme una copia de tus datos, que los corrija o que borre tu cuenta con todo lo que guarda: escríbeme a {email} y lo hago a mano."
     },
-    "updated": "Última actualización: 30 de diciembre de 2026."
+    "updated": "Última actualización: 31 de diciembre de 2026."
   }
 }

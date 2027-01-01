@@ -50,8 +50,6 @@
   el nivel de partida de «Clase de hoy». Detalle en `BRIEF-PRUEBA-DE-NIVEL.md`.
 - **«Clase de hoy» (2026-12-28, en producción: en Inicio, en lugar de «Hoy te toca», y en `/lab/clase`):** arma y conduce la sesión del día (15, 30 o 60 min) con los
   ejercicios de siempre. HSK 3 va en 50 tandas de palabras que se usan juntas. Pide cuenta; gramática solo de HSK 1, en borrador. Detalle en `BRIEF-CLASE-DE-HOY.md`.
-- **«Preguntar en la ficha» (2026-12-28, en producción: en las fichas de estudio y de resultados, y en `/lab/preguntar-en-la-ficha`):** una duda sobre una palabra, respondida
-  por DeepSeek. Pide cuenta; tope de USD 1 al día y 40 preguntas por alumno. Detalle en `BRIEF-PREGUNTAR-IA.md`.
 - **«Resumen semanal» (2026-12-28, en producción, solo en `/lab/resumen-semanal`):** qué cambió en la última semana cerrada,
   sin IA y sin guardar nada. Sin cuenta se ve un ejemplo rotulado. Detalle en `BRIEF-RESUMEN-SEMANAL.md`.
 - **«Reconoce las palabras», antes «Corta la frase» (2026-12-28, en producción, solo en `/lab/reconoce-las-palabras`; la dirección vieja redirige):** se separan en palabras 72 oraciones de HSK 1 a 3.

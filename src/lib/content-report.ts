@@ -14,7 +14,7 @@ export const REPORT_REASON_LABEL: Record<ReportReason, string> = {
   other: "Otro problema",
 };
 
-/** Los motivos dichos según el ejercicio. En «Preguntar» quien responde es la IA: solo hay dos. En «Escribir» lo que falla son los trazos. */
+/** Los motivos dichos según el ejercicio. «preguntar» es un piloto retirado: se queda por los reportes que ya llegaron. En «Escribir» lo que falla son los trazos. */
 const OWN_REASONS: Partial<Record<ReportExercise, Partial<Record<ReportReason, string>>>> = {
   preguntar: { wrong_answer: "La respuesta está mal", other: REPORT_REASON_LABEL.other },
   escribir: { wrong_answer: "El carácter o un trazo está mal", also_valid: "Lo escribí bien y lo marcó mal", bad_question: "El significado o el pinyin está mal", other: REPORT_REASON_LABEL.other },
