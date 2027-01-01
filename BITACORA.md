@@ -5958,3 +5958,15 @@ Capturas: `bitacora-capturas/2027-01-01/practicar-con-{hoja-390,hoja-1280-oscuro
 - Pasan: tsc, eslint, 659 unitarias, validadores, test:db, build, 29 visuales, los recorridos de la clase y los de versión vieja. Xiaomo: 82 pasan y fallan las dos conocidas (`xiaomo-lab.spec.ts:53` y `:189`).
 - Sin probar: celular real, producción con sesión y respuestas reales de la IA (gastan DeepSeek).
 - `aprender-practicar` queda fuera: sus dos pilotos esperan el GO de Ever.
+
+## 2027-01-01 — Cierre de «Conocer»: un paso, con su motivo (`cierre-conocer`)
+
+- Al terminar de conocer palabras nuevas (Estudiar en `/estudiante`) había nueve botones «Sigue con estas 20 palabras», uno por ejercicio, además de «Repasarlas ahora». Ever pidió uno solo, con motivo.
+- Ahora: «Ya están en tu repaso. Ahora escúchalas: reconócelas por el sonido.» y el botón principal «Escuchar las N», que abre Escuchar con esas mismas palabras (`repaso=estas`). Comprobado de punta a punta contra `hanzi-dev`.
+- Escuchar pide al menos 4 palabras. Con menos, el paso es «Repasarlas ahora» (tarjetas). Como la sesión pide mínimo 5, ese caso solo llega cuando quedan pocas palabras nuevas en el nivel. No lo fotografié.
+- El segundo botón sigue siendo «Elegir otra práctica». El enlace «Entrenarlas en Practicar» con estas palabras no se hizo: la pantalla de elegir práctica hoy no recibe palabras.
+- Solo este cierre. Los de Practicar siguen con su fila de ejercicios. Toca D25 (cierre común).
+- Sin probar: celular real, lector de pantalla, producción.
+
+Capturas: `bitacora-capturas/2027-01-01/conocer-cierre-antes-1280-oscuro.png`, `conocer-cierre-antes-390-claro.png`, `conocer-cierre-despues-1280-oscuro.png`, `conocer-cierre-despues-390-claro.png`, `conocer-cierre-despues-360-oscuro.png`
+

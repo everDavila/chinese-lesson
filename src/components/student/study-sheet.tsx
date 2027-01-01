@@ -1,6 +1,6 @@
 "use client";
 
-import { Suspense, useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { ArrowLeft, ArrowRight, Volume2 } from "lucide-react";
 import { Button, buttonVariants } from "@/components/ui/button";
 import { Link } from "@/i18n/navigation";
@@ -16,7 +16,6 @@ import { AutoAudioToggle, useAutoMuted } from "./practice/audio-controls";
 import { OTHER, ResultsLayout } from "./practice/practice-results";
 import { ResultsSheet } from "./practice/results-sheet";
 import { PracticeFrame, PracticeHeader, REVIEW_CARDS, PracticeActionBar } from "./practice/practice-shell";
-import { NextExercises } from "./practice/next-exercises";
 
 // Ejercicio «Estudiar»: conocer palabras nuevas. Una ficha por palabra (la
 // palabra, su pinyin, el significado y una frase; el resto plegado), sin giro
@@ -65,19 +64,24 @@ export function StudySheet({ lesson, signedIn = false, bookmarked = [] }: { less
 
   if (finished) {
     const ids = lesson.items.flatMap((i) => i.senseId ?? []);
+    // Un solo paso recomendado, con su motivo (Ever, 2027-01-01: fuera los nueve botones de «Sigue con estas palabras»).
+    // Escuchar pide cuatro palabras; con menos, tarjetas. Solo en este cierre: los de Practicar siguen con NextExercises.
+    const listen = ids.length >= 4 ? `/estudiante?repaso=estas&palabras=${ids.join(",")}&ejercicio=escuchar` : null;
+    const step = listen
+      ? { href: listen, label: count === 1 ? "Escucharla" : `Escuchar las ${count}`, why: count === 1 ? "Ahora escúchala: reconócela por el sonido." : "Ahora escúchalas: reconócelas por el sonido." }
+      : { href: cardsForWordsHref(ids) ?? REVIEW_CARDS.href, label: count === 1 ? "Repasarla ahora" : "Repasarlas ahora", why: count === 1 ? "Ahora repásala con una tarjeta: recuérdala sin ver la respuesta." : "Ahora repásalas con tarjetas: recuérdalas sin ver la respuesta." };
     return (
       <ResultsLayout
         summary={`Conociste ${count} ${count === 1 ? "palabra" : "palabras"}`}
-        detail={signedIn ? (count === 1 ? "Ya está en tu repaso." : "Ya están en tu repaso.") : undefined}
+        detail={signedIn ? `${count === 1 ? "Ya está en tu repaso." : "Ya están en tu repaso."} ${step.why}` : undefined}
         mood="learned"
         bar={
           <>
-            <Link href={cardsForWordsHref(ids) ?? REVIEW_CARDS.href} className={cn(buttonVariants({ size: "lg" }))}>{count === 1 ? "Repasarla ahora" : "Repasarlas ahora"}</Link>
+            <Link href={signedIn ? step.href : REVIEW_CARDS.href} className={cn(buttonVariants({ size: "lg" }))}>{signedIn ? step.label : REVIEW_CARDS.label}</Link>
             <Link href={OTHER.href} className={cn(buttonVariants({ size: "lg", variant: "outline" }))}>{OTHER.label}</Link>
           </>
         }
-        // «Repasarlas ahora» ya es Tarjetas: la fila ofrece los demás.
-        aside={<Suspense fallback={null}><NextExercises words={ids} current="estudiar" className="fin-next" exclude={["tarjeta"]} /></Suspense>}
+        aside={null}
       >
         <ResultsSheet
           groups={[{
