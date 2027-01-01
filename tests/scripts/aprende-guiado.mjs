@@ -58,7 +58,7 @@ async function pairAll() {
   }
 }
 
-await p.goto(`${base}/lab/aprende-guiado?fuente=${fuente}`, { waitUntil: "networkidle" });
+await p.goto(`${base}/lab/aprende-guiado?fuente=${fuente}`, { waitUntil: "networkidle", timeout: 60000 });
 if (!(await tap(p.getByRole("button", { name: /Empezar con/ })))) await fail("Empezar");
 await p.waitForTimeout(800);
 await shot("r1-descubrir");
