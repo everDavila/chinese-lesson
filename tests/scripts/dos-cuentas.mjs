@@ -41,9 +41,9 @@ try {
   };
   const review = async (n) => {
     for (let i = 0; i < n; i++) {
-      await btn("Mostrar respuesta").click();
+      await btn("Ver ficha completa").click();
       await page.getByRole("button", { name: /^Bien/ }).first().click();
-      await btn("Mostrar respuesta").waitFor();
+      await btn("Ver ficha completa").waitFor();
     }
     await page.waitForTimeout(300);
   };

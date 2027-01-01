@@ -59,7 +59,7 @@ try {
   // Valora la primera, que aún no vencía: tiene que contar como un repaso normal.
   await start.click();
   const rate = page.getByRole("button", { name: /^Bien/ });
-  await page.getByRole("button", { name: "Mostrar respuesta" }).click();
+  await page.getByRole("button", { name: "Ver ficha completa" }).click();
   await rate.click();
   const first = review.senses[0];
   let state;

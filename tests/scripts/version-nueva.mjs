@@ -77,7 +77,7 @@ try {
   check("el servidor nuevo no reconoció a la página vieja", unknown > 0, unknown);
   check("aun así la clase empieza, con un solo toque y una sola vez", (await classes()).length === 1);
   await btn("Empezar").and(page.locator(":enabled")).click();
-  await btn("Mostrar respuesta").waitFor();
+  await btn("Ver ficha completa").waitFor();
 
   // Otra versión, a mitad de «Repasar».
   const before = unknown;
@@ -85,7 +85,7 @@ try {
   // El aviso de recarga reciente evita bucles: aquí se simula que pasó más de medio minuto.
   await page.evaluate(() => sessionStorage.removeItem("renshi:recarga"));
   for (let i = 0; i < 5; i++) {
-    await btn("Mostrar respuesta").click();
+    await btn("Ver ficha completa").click();
     await page.getByRole("button", { name: /^Bien/ }).click();
     await wait(300);
   }
