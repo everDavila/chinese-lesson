@@ -32,8 +32,6 @@ try {
   const plan = { version: 1, minutes: 15, note: "x", newSenses: yesterday, blocks: [{ kind: "nuevas", why: "x", size: 4, senses: yesterday }] };
   const day = new Date(Date.now() - 86_400_000 - 5 * 3_600_000).toISOString().slice(0, 10);
   must(await db.from("student_classes").insert({ student_id: student, day, minutes: 15, plan, block: 1, created_at: learnedAt, finished_at: learnedAt }).select("id"));
-  // Las oyó todas hoy: la clase va directo a las tarjetas (con frases primero, en abre-con-frases.mjs).
-  must(await db.from("student_answers").insert([...due, ...yesterday].map((sense_id) => ({ student_id: student, sense_id, exercise: "escuchar", hit: true, at: ago(0) }))).select("id"));
   // Siete que no supo en otra clase: hoy se enseñan sin preguntar y el plan sale completo.
   must(await db.from("student_answers").insert(missed.map((sense_id) => ({ student_id: student, sense_id, exercise: "comprobar", hit: false, error_kind: "gave_up", at: ago(3) }))).select("id"));
   page = await (await browser.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, reducedMotion: "reduce" })).newPage();
@@ -61,7 +59,7 @@ try {
   // Valora la primera, que aún no vencía: tiene que contar como un repaso normal.
   await start.click();
   const rate = page.getByRole("button", { name: /^Bien/ });
-  await page.getByRole("button", { name: "Mostrar respuesta" }).click();
+  await page.getByRole("button", { name: "Ver ficha completa" }).click();
   await rate.click();
   const first = review.senses[0];
   let state;

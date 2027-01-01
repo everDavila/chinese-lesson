@@ -18,11 +18,9 @@
 .pra-sheet { min-width: 0; background: var(--card); border-block: 1px solid var(--rule); }
 .pra-row { display: grid; grid-template-columns: 100px minmax(0, 1fr); }
 .pra-row + .pra-row { border-top: 1px solid var(--rule); }
-.pra-row.pra-words { border-top-color: var(--input); }
 .pra-side { min-width: 0; display: flex; flex-direction: column; justify-content: center; padding: 8px 4px 8px 14px; border-right: 1px solid var(--grid-line); }
 .pra-side h2 { font: 600 13.5px/1.2 var(--font-source-serif), serif; color: color-mix(in srgb, var(--a, var(--foreground)) 70%, var(--foreground)); hyphens: auto; overflow-wrap: break-word; }
 .pra-side p { display: none; }
-.pra-words .pra-side h2 { font-weight: 400; color: var(--muted-foreground); }
 .pra-cells { display: grid; grid-template-columns: repeat(var(--n, 3), minmax(0, 1fr)); }
 
 .pra-cell { min-width: 0; min-height: 92px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; padding: 6px 2px 8px; border-left: 1px solid var(--rule); color: var(--foreground); }
@@ -34,7 +32,6 @@ button.pra-cell:focus-visible { outline: 3px solid var(--ring); outline-offset: 
 .pra-z { position: relative; flex: none; width: var(--z, 50px); height: var(--z, 50px); display: grid; place-items: center; border: 1px solid var(--grid-line); font: 400 calc(var(--z, 50px) * .72)/1 var(--font-noto-serif-sc), serif; color: var(--hanzi-ink); }
 .pra-z > span { position: relative; }
 .pra-name { max-width: 100%; font-size: 13px; line-height: 1.15; font-weight: 500; text-align: center; text-wrap: balance; overflow-wrap: break-word; }
-.pra-words .pra-cell { --z: 38px; min-height: 84px; }
 .pra-foot { display: flex; flex-wrap: wrap; gap: 0 20px; padding: 8px 20px 20px; font-size: 14px; }
 .pra-foot a { display: inline-flex; align-items: center; min-height: 44px; text-decoration: underline; text-underline-offset: 4px; }
 
@@ -55,7 +52,6 @@ button.pra-cell:focus-visible { outline: 3px solid var(--ring); outline-offset: 
   .pra-row { grid-template-columns: 116px minmax(0, 1fr); }
   .pra-cell { --z: 60px; min-height: 108px; }
   .pra-name { font-size: 14px; }
-  .pra-words .pra-cell { --z: 44px; min-height: 92px; }
 }
 @container (min-width: 900px) {
   .pra { grid-template-columns: 252px minmax(0, 1fr); column-gap: 36px; }
@@ -72,12 +68,6 @@ button.pra-cell:focus-visible { outline: 3px solid var(--ring); outline-offset: 
 .pal-head > div { flex: 1; min-width: 0; }
 .pal-head h2 { font: 600 22px/1.15 var(--font-source-serif), serif; outline: none; }
 .pal-head p { margin-top: 2px; font-size: 14px; line-height: 1.35; color: var(--muted-foreground); }
-
-.pal-how { flex: none; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); border-bottom: 1px solid var(--rule); }
-.pal-how .pra-cell { --z: 34px; min-height: 70px; }
-.pal-how .pra-cell:nth-child(5n+1) { border-left: 0; }
-.pal-how .pra-cell:nth-child(n+6) { border-top: 1px solid var(--rule); }
-.pal-how .pra-name { font-size: 12px; }
 
 /* Pestañas subrayadas en tinta: el rojo es solo de «Empezar». */
 .pal-tabs { flex: none; display: flex; border-bottom: 1px solid var(--rule); }
@@ -118,12 +108,10 @@ button.pra-cell:focus-visible { outline: 3px solid var(--ring); outline-offset: 
 .pal-seg label { min-width: 52px; min-height: 44px; display: grid; place-items: center; font-size: 15px; font-weight: 500; font-variant-numeric: tabular-nums; cursor: pointer; }
 .pal-seg label + label { border-left: 1px solid var(--rule); }
 .pal-seg label:has(:checked) { background: var(--foreground); color: var(--background); font-weight: 600; }
-.pal-link { justify-self: start; min-height: 44px; font-size: 14px; color: var(--muted-foreground); text-align: left; text-decoration: underline; text-underline-offset: 4px; cursor: pointer; }
-.pal-only { justify-self: end; display: flex; align-items: center; gap: 8px; min-height: 44px; font-size: 14px; cursor: pointer; }
+.pal-only { grid-column: 1 / -1; justify-self: start; display: flex; align-items: center; gap: 8px; min-height: 44px; font-size: 14px; cursor: pointer; }
 .pal-only input { width: 18px; height: 18px; accent-color: var(--foreground); }
 .pal-many > p { grid-column: 1 / -1; padding-bottom: 4px; font-size: 14px; line-height: 1.4; color: var(--muted-foreground); }
 .pal-foot { flex: none; display: flex; flex-direction: column; padding: 12px 16px max(12px, env(safe-area-inset-bottom)); border-top: 1px solid var(--rule); }
-.pal-foot .pal-link { align-self: center; margin-bottom: -6px; color: var(--foreground); }
 .pal label:has(:focus-visible) { outline: 3px solid var(--ring); outline-offset: -3px; }
 
 /* Pantalla muy baja (teléfono echado, teclado abierto): se desplaza la hoja entera. */

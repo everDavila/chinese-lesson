@@ -25,6 +25,12 @@ export type Lab = {
 // Textos en messages/*.json → Lab.items.<slug>.{title,summary,history}.
 const REGISTRY: Lab[] = [
   {
+    // El alumno cuenta qué necesita y DeepSeek elige uno de los 100 temas; la clase la arman las reglas de siempre. Brief en
+    // BRIEF-PIDE-TU-CLASE.md; temas e instrucciones en src/lib/class-topics.ts.
+    slug: "pide-tu-clase",
+    history: [{ date: "2026-12-31", id: "start" }],
+  },
+  {
     // Escenas cortas con metas: la IA hace de la otra persona y corrige al final. Brief en BRIEF-CONVERSA.md;
     // lógica en src/lib/conversa.ts, escenas en contenido/conversa/escenas.json.
     slug: "conversa",
@@ -45,13 +51,7 @@ const REGISTRY: Lab[] = [
     // La sesión del día decidida por reglas y con los ejercicios de siempre. Brief en BRIEF-CLASE-DE-HOY.md;
     // reglas en src/lib/class-plan.ts, datos en class-data.ts.
     slug: "clase",
-    history: [{ date: "2026-12-27", id: "start" }],
-  },
-  {
-    // Una duda sobre una palabra, respondida por DeepSeek. Brief en BRIEF-PREGUNTAR-IA.md; lógica en
-    // src/lib/word-question.ts.
-    slug: "preguntar-en-la-ficha",
-    history: [{ date: "2026-12-27", id: "start" }],
+    history: [{ date: "2026-12-27", id: "start" }, { date: "2026-12-31", id: "frases" }],
   },
   {
     // Separar en palabras una oración seguida. Brief en BRIEF-RECONOCE-LAS-PALABRAS.md; cortes en contenido/cortes/, lógica en src/lib/cuts.ts.

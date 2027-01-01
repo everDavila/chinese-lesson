@@ -1,7 +1,7 @@
-// La clase abre con frases de oído y no con tarjetas (openingBlock, class-plan.ts): se responden, se puede salir a mitad y
+// «Clase de hoy» del laboratorio abre con frases de oído y no con tarjetas (openingBlock, class-plan.ts), y la de Inicio no: se responden, se puede salir a mitad y
 // volver a las que faltan, y después viene «Repasar» con su tope entero.
 // Contra la base de DESARROLLO, con un alumno temporal que se borra.
-// Uso: node --env-file=.env.dev.local tests/scripts/abre-con-frases.mjs [puerto=3075] [carpeta de capturas] [ancho=390] [light|dark]
+// Uso: node --env-file=.env.dev.local tests/scripts/abre-con-frases.mjs [puerto=3075] [carpeta de capturas] [ancho=390] [light|dark] [antes]
 import { readFileSync } from "node:fs";
 import { createClient } from "@supabase/supabase-js";
 import { chromium } from "playwright";
@@ -43,8 +43,15 @@ try {
   const row = async () => must(await db.from("student_classes").select("id, block, active_ms, plan").eq("student_id", student).single());
   const until = async (ok) => { for (let i = 0; i < 40; i++) { const r = await row(); if (ok(r)) return r; await page.waitForTimeout(250); } return row(); };
   await page.goto(base);
+  await btn("Empezar la clase").waitFor();
+  check("la clase de Inicio no abre con frases", !/Escuchar frases/.test(await page.locator("main").first().textContent()));
+  const lab = `${base}/lab/clase`;
+  await page.goto(lab);
+  await btn("Empezar la clase").waitFor();
+  await shot("0-clase");
+  if (process.argv[6] === "antes") throw new Error("solo la captura de antes");
+  check("la franja dice que es un piloto", /Piloto en prueba/.test(await page.locator("body").innerText()));
   await btn("Empezar la clase").click();
-  await page.waitForURL(/\/estudiante\/clase$/);
   await btn("Empezar").waitFor();
   const plan = (await row()).plan;
   check("la clase abre con frases y sigue con el repaso", plan.blocks[0].kind === "frases" && plan.blocks[1].kind === "repaso", plan.blocks.map((b) => b.kind));
@@ -71,8 +78,8 @@ try {
   // Salir a mitad y volver con la página cerrada: quedan tres, no cinco.
   await page.close();
   page = await browser.contexts()[0].newPage();
-  await page.goto(base);
-  await page.getByRole("link", { name: "Seguir la clase" }).click();
+  await page.goto(lab);
+  await btn("Empezar").click();
   check("al volver quedan las tres que faltaban", await page.getByText(/3 frases · unos 1 min/).waitFor({ timeout: 15_000 }).then(() => true, () => false), await screen());
   await btn("Empezar").click();
   // Las falladas vuelven al final como refuerzo: se responde hasta que salga la portada siguiente.
@@ -93,8 +100,8 @@ try {
     must(await db.from("student_classes").update({ block: 1, active_ms }).eq("student_id", student).select("id"));
     await page.close();
     page = await browser.contexts()[0].newPage();
-    await page.goto(base);
-    await page.getByRole("link", { name: "Seguir la clase" }).click();
+    await page.goto(lab);
+    await btn("Seguir la clase").click();
   };
   // 100 s previstos de frases y 260 de tarjetas: con todo contado pasaría de los 320 del repaso, y no debe.
   await resumeAt(360_000);

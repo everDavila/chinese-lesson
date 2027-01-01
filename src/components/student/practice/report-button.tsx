@@ -61,7 +61,7 @@ export function ReportButton({ target, signedIn, className }: { target: ReportTa
           <Button
             variant="ghost"
             size="icon-lg"
-            aria-label={sent ? "Reportado. Gracias" : target.exercise === "preguntar" ? "Reportar esta respuesta" : "Reportar un problema con esta pregunta"}
+            aria-label={sent ? "Reportado. Gracias" : "Reportar un problema con esta pregunta"}
             className={cn("size-11 shrink-0 rounded-full text-muted-foreground hover:text-foreground", className)}
           />
         }

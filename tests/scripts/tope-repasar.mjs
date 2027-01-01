@@ -28,8 +28,6 @@ let page;
 try {
   must(await db.from("student_settings").insert({ student_id: student, start_level: 1, class_minutes: 15 }).select("student_id"));
   must(await db.from("student_word_state").insert(due.map((sense_id, i) => ({ student_id: student, sense_id, skill: "recognize", stage: "seen", interval_days: 0, due_at: ago(2 + i / 10), updated_at: ago(3 + i / 10) }))).select("sense_id"));
-  // Ya las oyó todas hoy: la clase no abre con frases y este recorrido va directo a las tarjetas (lo otro, en abre-con-frases.mjs).
-  must(await db.from("student_answers").insert(due.map((sense_id) => ({ student_id: student, sense_id, exercise: "escuchar", hit: true, at: ago(0) }))).select("id"));
   // Nueve que no supo en otra clase: hoy se enseñan sin preguntar y el plan sale completo.
   must(await db.from("student_answers").insert(missed.map((sense_id) => ({ student_id: student, sense_id, exercise: "comprobar", hit: false, error_kind: "gave_up", at: ago(3) }))).select("id"));
   page = await (await browser.newContext({ viewport: { width: Number(process.argv[4] ?? 390), height: 844 }, colorScheme: process.argv[5] ?? "light", deviceScaleFactor: 2, reducedMotion: "reduce" })).newPage();
@@ -45,7 +43,7 @@ try {
   const row = async () => must(await db.from("student_classes").select("id, block, active_ms, plan").eq("student_id", student).single());
   const until = async (ok) => { for (let i = 0; i < 40; i++) { const r = await row(); if (ok(r)) return r; await page.waitForTimeout(250); } return row(); };
   const card = async (seconds) => {
-    await btn("Mostrar respuesta").click();
+    await btn("Ver ficha completa").click();
     await btn(/^Bien/).waitFor();
     await page.clock.fastForward(seconds * 1000);
     await btn(/^Bien/).click();
@@ -68,7 +66,7 @@ try {
   await page.keyboard.press("Shift");
   await card(20);
   check("una pausa de diez minutos no cuenta", await page.getByText("4 / 16").first().waitFor({ timeout: 5000 }).then(() => true, () => false));
-  await btn("Mostrar respuesta").click();
+  await btn("Ver ficha completa").click();
   await page.clock.fastForward(100_000);
   check("al cumplirse, la ficha abierta no se corta", await btn(/^Bien/).isVisible());
   await btn(/^Bien/).click();

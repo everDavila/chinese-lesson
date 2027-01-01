@@ -56,9 +56,7 @@ try {
   await page.waitForURL(/\/estudiante\/clase$/);
   const cls = await stored();
   const at = cls.plan.blocks.findIndex((b) => b.kind === "escuchar");
-  // Lo que toca oír se reparte entre las frases que abren la clase y «Escuchar».
-  const opening = cls.plan.blocks.find((b) => b.kind === "frases");
-  const block = { senses: [...opening.senses, ...cls.plan.blocks[at].senses] };
+  const block = cls.plan.blocks[at];
   const names = (list) => list.map((id) => hanziOf.get(id) ?? id);
   const got = new Set(block.senses);
   check("trae diez y no repite ninguna", block.senses.length === 10 && got.size === 10, block.senses.length);
@@ -67,9 +65,7 @@ try {
   check("lo oído hoy y lo que aún no toca se quedan fuera", ![...fine, ...today].some((id) => got.has(id)), names(block.senses));
   check("las diez nuevas se usan igual en Completar", cls.plan.blocks.find((b) => b.kind === "completar").senses.every((id) => cls.plan.newSenses.includes(id)));
 
-  // Aquí se prueba «Escuchar» con las diez.
-  const blocks = cls.plan.blocks.map((b, i) => (i === at ? { ...b, senses: block.senses, size: 10 } : b));
-  must(await db.from("student_classes").update({ block: at, plan: { ...cls.plan, blocks } }).eq("id", cls.id).select("id"));
+  must(await db.from("student_classes").update({ block: at }).eq("id", cls.id).select("id"));
   await page.goto(`${base}/estudiante/clase`);
   await page.getByText("Palabras que ya viste y toca volver a oír.").waitFor();
   check("la portada del bloque dice por qué", true);

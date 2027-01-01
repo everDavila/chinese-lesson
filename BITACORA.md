@@ -5748,6 +5748,22 @@ y un solo botón rojo; la hoja para elegir palabras en renglones, con la cantida
 **LISTA PARA INTEGRAR** (2026-12-30). Sin migración, variables ni dependencias.
 
 Capturas: `bitacora-capturas/2026-12-30/entrada-practicar-*.png`.
+
+## 2026-12-30 — «Repasar» vuelve a ser una tarjeta (`repasar-ficha`, D53)
+
+- **Por qué:** Ever no reconoció las tarjetas en el «Repasar» de D49. Pide que la tarjeta siga siendo tarjeta y que el revés solo salga con «Ver ficha completa».
+- **Qué cambia:** dos caras del mismo tamaño; el revés lleva la ficha en papel (D48). Valorar, desde cualquier cara, guarda y pasa a la siguiente. Reemplaza la respuesta corta de D49. Vale también en «Clase de hoy».
+- **Fallo encontrado:** «Todo el pinyin» se pasaba 4 px y sacaba una barra a lo ancho en la ficha vieja. Arreglado en esta rama; la ficha vieja sigue en el rastreador.
+- Unida con master `acedcd51`: el revés queda sin IA y conserva «Matiz».
+- **Probado** sobre lo compilado, contra `hanzi-dev`: tsc, eslint, 645 unitarias, build y Xiaomo 82 de 84 (los 2 fallos conocidos contra un build local). Bien: `repasar-ficha`, `repasar-frente`, `ficha-sin-ia`, `tope-repasar`, `lo-de-ayer`, `dos-cuentas`, `clase-sin-senal`, `clase-de-hoy`, `clase-en-inicio` y `ensayo-clase`.
+- `clase-en-inicio` fallaba por otra causa: buscaba «laboratorio» en toda la página y el menú ya lo enlaza. Ahora no mira el menú.
+- **Sin probar:** `version-nueva` y `retomar-version-vieja` (piden dos compilaciones; solo se les cambió el nombre del botón), celular real y producción con sesión.
+- `study-answer.tsx` queda sin uso; borrarlo espera GO.
+
+Aceptada por Ever (2026-12-30). **LISTA PARA INTEGRAR.** Sin migración, variables ni dependencias.
+
+Capturas: `bitacora-capturas/2026-12-30/repasar-*.png`.
+
 ## 2026-12-30 — La ficha y las tarjetas, sin IA (rama `tarjetas-sin-ia`)
 
 **Pedido de Ever:** quitar «Explicar» con IA de las tarjetas y dejar la IA solo en lo de gramática. Nivel: Concentración.
@@ -5788,3 +5804,85 @@ Capturas: `2026-12-30/sin-ia-{antes,despues}-{ficha,tarjeta}-{con,sin}-matiz-390
 **Sin probar:** celular real, audio oído por una persona y si de verdad ayuda a terminar la clase: eso lo dirá la próxima de Ever.
 
 Capturas: `bitacora-capturas/2026-12-30/abre-con-frases-{portada,frase,repasar}-390.png` y `abre-con-frases-portada-1280-oscuro.png`. Sin captura del antes: la portada de «Repasar» no cambió, solo pasó al segundo lugar.
+
+## 2026-12-30 — Fuera el piloto «Preguntar en la ficha» (rama `quitar-piloto-preguntar`)
+
+**GO de Ever:** dejar «Conversa» y borrar este piloto, que ya no tenía a dónde ir desde que las fichas van sin IA.
+
+**Qué cambia.** `/lab/preguntar-en-la-ficha` da 404 y sale de la lista del laboratorio (de 33 a 32 enlaces). Se borran la página, la
+acción, `word-question`, `word-question-data`, `ask-word`, `ai-answer`, su prueba, su recorrido y su sondeo. La prueba de `splitHanzi`
+pasa a `split-hanzi.test.ts`, porque el resumen semanal usa esa función. Privacidad: ya no se manda nada, y dice que lo preguntado
+sigue guardado sin nombre.
+
+**Qué se queda.** «Conversa», Gramática y «Corregir mi chino». En la base, las tablas y funciones `word_question_*` con sus
+respuestas, sin uso; `test:db` las sigue probando. El tipo de reporte `preguntar`, por los reportes que ya llegaron.
+
+**Pruebas.** tsc, eslint, 638 unitarias, `test:db` y build bien. Sobre el build: la ruta vieja da 404 y «Conversa» 200, en los tres idiomas;
+lista del laboratorio vista a 390 (claro y oscuro) y 1280 px. **Sin probar:** visuales, Xiaomo, conversar de verdad en «Conversa» y producción.
+
+**LISTA PARA INTEGRAR** (2026-12-30). Sin migración, variables ni dependencias. Sale de `master` `acedcd51`.
+
+Capturas: `2026-12-30/sin-piloto-preguntar-{antes,despues}-{390-claro,390-oscuro,1280-claro}.png`.
+## 2026-12-30 — Practicar se empieza por el ejercicio (`practica-sin-extras`, D54)
+
+**Pedido de Ever:** dejar D52 como está y quitarle tres cosas. La fila «O empieza por las palabras» confundía, porque al
+entrar al ejercicio la hoja ya pide nivel HSK, tema, frecuencia o radicales. Nivel: Acompañamiento (se elige, todavía no se
+responde).
+
+**Qué cambia.** En la entrada sale la última fila. En la hoja salen «Elegir por tiempo» y «Mejor repaso con tarjetas las que
+ya vi»; «Sin palabras nuevas» pasa a su propio renglón bajo la cantidad. Se borran siete textos sin uso en los tres idiomas
+y las clases `.pra-words`, `.pal-how` y `.pal-link`. Las direcciones de «Empezar» no cambian. Sin migración, variables ni
+dependencias.
+
+**Pruebas.** tsc, eslint, 645 unitarias y build bien. `entrada-practicar.mjs` (`hanzi-dev`, alumnos temporales ya
+borrados) puesta al día: comprueba que no estén las tres piezas y recorre Temas desde «Tonos»; todo bien en sus doce
+tamaños e idiomas. `mis-errores.mjs`, bien. **Sin probar:** celular real y producción con sesión. Mi intento anterior
+(rama local `hoja-practica`, el prototipo de Ever entero) queda sin subir: chocaba con D52.
+
+**LISTA PARA INTEGRAR** (2026-12-30).
+
+Capturas: antes `2026-12-30/entrada-practicar-{390,hoja-390}.png`; después `2026-12-30/practica-sin-extras-{390,hoja-390,hoja-390-oscuro,1280,temas-390}.png`.
+
+## 2026-12-31 — Integración de quitar-piloto-preguntar, repasar-ficha y practica-sin-extras
+
+- Unidas en ese orden sobre `acedcd51`, con GO de Ever. Sin migración.
+- `quitar-piloto-preguntar` (`f9d9b933`, unión `8d8326d4`) borra el piloto «Preguntar en la ficha»; las tablas `word_question_*` y sus respuestas se quedan en la base.
+- `practica-sin-extras` pasó de D53 a D54 al unir, porque D53 es la tarjeta de «Repasar».
+- Pasan: tsc, eslint, 638 unitarias, validadores, test:db, build, 29 visuales, los recorridos de ambas pantallas y los de versión vieja. Xiaomo: 82 pasan y fallan las dos conocidas (`xiaomo-lab.spec.ts:53` y `:189`).
+- Sin probar: celular real y producción con sesión.
+
+## 2026-12-30 — Prototipo: pide tu clase con tus palabras (`clase-a-pedido`)
+
+- **De dónde sale:** Ever preguntó si quien no sabe navegar podría decirle a DeepSeek qué quiere aprender. GO solo para el prototipo.
+- **Idea:** se escribe en un renglón de Inicio; la IA elige entre las 100 tandas de HSK 1 a 3 y Renshi pone las palabras. La IA no escribe chino. Casos: hay tema, no hay, «no sé qué estudiar», entrenar el oído, no entendió y la IA no responde.
+- **Nivel:** Acompañamiento: el alumno decide con ayuda. Sin componentes nuevos aprobados.
+- En `design/clase-a-pedido/prototipo.html`, con temas, pinyin y significados reales. DeepSeek no está conectado: las respuestas son de ejemplo o por coincidencia de palabras.
+- Lo revisó `renshi-design-director`: se cambió el orden de los temas del ejemplo, la tarjeta de Inicio y varios textos.
+- **Visto de paso:** en la tanda «Pedir en un restaurante», 点 sale como «hora (como en 两点)»; ahí hace falta «pedir». Sin corregir.
+- **Sin probar:** si DeepSeek elige bien, cuánto cuesta cada pedido y un celular real.
+
+Capturas: `bitacora-capturas/2026-12-30/pide-tu-clase-{inicio,pedir,cena,lejos,temas}-390.png` y `pide-tu-clase-cena-1280-oscuro.png`.
+
+## 2026-12-31 — «Pide tu clase»: sondeo con DeepSeek y piloto en el laboratorio (`clase-a-pedido`)
+
+- **Qué hace:** en `/lab/pide-tu-clase` el alumno escribe para qué necesita el chino, DeepSeek elige uno de los 100 temas y se abre una clase de verdad con las palabras de ese tema que no ha visto. Brief en `BRIEF-PIDE-TU-CLASE.md`.
+- **Sondeo:** la versión final acierta 49 de 52 pedidos inventados, 16 de 16 en los escritos después de ajustar, en menos de un segundo y a unos USD 0,0017 cada uno. La primera versión inventaba el motivo («andén», «batería»): ahora la IA solo señala palabras del tema y el texto sale de los significados de Renshi.
+- **Clase a medias:** solo hay una abierta por día, así que pregunta si seguirla o cerrarla. Si la nueva no se puede guardar, la anterior vuelve a abrirse.
+- **Base:** migración `20261231000000_pide_tu_clase.sql` (conteo y tope de gasto, sin el texto). Aplicada en `hanzi-dev` y, con GO de Ever, en producción el mismo día (respaldo `supabase-2027-01-01T0007.json`, sin pendientes).
+- **Comprobado:** tipos, eslint, 659 pruebas unitarias, compilación y `tests/scripts/pide-tu-clase.mjs` contra `hanzi-dev` con DeepSeek real en 360 oscuro, 390 claro y 1280 oscuro. `clase-de-hoy.mjs` pasa. `clase-en-inicio.mjs` falla en «sin franja de laboratorio» por un error de la propia prueba, ya corregido en `clase-arranca-con-frases`.
+- **Corrección:** el prototipo mostraba 点 como «hora» en «Pedir en un restaurante». Era un error del prototipo: en la app, en desarrollo y en producción, ahí dice «pedir (comida)».
+- **Sin probar:** celular real, pedidos de alumnos reales y la entrada desde Inicio, que no está en este piloto.
+
+Capturas: `bitacora-capturas/2026-12-31/pide-piloto-*-390.png` y `pide-piloto-*-1280-oscuro.png` (pedir, tema, clase, temas, clase a medias, no hay, hoy, oído, no entendí y caída).
+
+## 2026-12-31 — La clase que abre con frases se prueba en el Laboratorio (`clase-arranca-con-frases`)
+
+- **Decisión de Ever:** todo lo nuevo va primero al Laboratorio, lo prueba y después decide. La entrada del 30 la ponía en la clase de Inicio; ya no.
+- **Qué cambia:** solo `/lab/clase` abre con 5 frases de oído (10 en la de 60) y después sigue el repaso. Dura lo mismo. La de Inicio y «Pide tu clase» siguen empezando por el repaso. Lo decide `openWithPhrases` (`class-plan.ts`), que pide `class-data.ts` para el laboratorio.
+- **Nivel:** Concentración. Sin piezas visuales nuevas.
+- **En Inicio solo cambia una palabra:** el bloque «Escuchar frases» de la clase de 60 cuenta «10 frases», no «10 palabras».
+- **Al comparar:** la clase del Laboratorio lleva además la gramática en borrador y no pregunta «¿Ya las sabes?», como antes.
+- **Probado:** `tsc`, `eslint`, 655 unitarias, `next build` y, contra `hanzi-dev`, `abre-con-frases.mjs` (360 y 1280 oscuro, 390 claro), `clase-de-hoy`, `clase-en-inicio`, `tope-repasar`, `volver-a-oir`, `lo-de-ayer` y `pide-tu-clase`.
+- **Sin probar:** celular real, el audio oído por una persona y si ayuda a terminar la clase: eso lo dirá Ever al usarla.
+
+Capturas: `bitacora-capturas/2026-12-31/clase-lab-frases-{antes,despues,portada,frase}-390.png` y `clase-lab-frases-despues-1280-oscuro.png`.

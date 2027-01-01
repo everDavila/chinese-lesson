@@ -224,17 +224,14 @@ test("volver a oír: las vencidas y las nunca oídas se alternan, y no entra lo 
 
 test("al escuchar va primero lo que toca volver a oír; lo de hoy llena lo que sobra", () => {
   const listen = (over: Partial<PlanInput>, kind = "escuchar") => buildPlan(input(over)).blocks.find((b) => b.kind === kind);
-  // La clase abre con frases: el segundo bloque sigue donde quedó el primero.
-  assert.deepEqual(listen({ ear: ids(30, "e") }, "frases")?.senses, ids(5, "e"));
-  assert.deepEqual(listen({ ear: ids(30, "e") })?.senses, ids(10, "e").slice(5));
+  assert.deepEqual(listen({ ear: ids(30, "e") })?.senses, ids(10, "e"));
   const mixed = listen({ ear: ["e0", "w3", "e1"] });
   assert.deepEqual(mixed?.senses, ["e0", "e1", ...ids(8, "w")]);
   assert.match(mixed?.why ?? "", /^2 que ya viste.*y 8 más/);
   assert.deepEqual(listen({})?.senses, ids(10, "w"));
-  assert.deepEqual(listen({ minutes: 60, ear: ids(14, "e") })?.senses, [...ids(14, "e").slice(10), ...ids(6, "w")]);
-  // Sin bastante para abrir con frases, van en su sitio y no repiten.
-  const later = listen({ minutes: 60, fresh: fresh(5), ear: ids(3, "e") }, "frases");
-  assert.equal(new Set(later?.senses).size, later?.size);
+  // En la de 60, el segundo bloque sigue donde quedó el primero.
+  assert.deepEqual(listen({ minutes: 60, ear: ids(14, "e") }, "frases")?.senses, [...ids(14, "e").slice(10), ...ids(6, "w")]);
+  assert.equal(new Set(listen({ minutes: 60, fresh: fresh(5), ear: ids(3, "e") }, "frases")?.senses).size, listen({ minutes: 60, fresh: fresh(5), ear: ids(3, "e") }, "frases")?.size);
 });
 
 // ── Lo que falló ────────────────────────────────────────────────────────
@@ -289,10 +286,12 @@ test("Repasar dura como mucho un tercio de la clase, y nunca menos de lo que anu
   assert.equal(reviewLimitMs({ minutes: 15, blocks: [] }), 0);
 });
 
-test("la clase abre con frases ya vistas, sin adelantar las del repaso y sin durar más", () => {
+test("en el laboratorio la clase abre con frases ya vistas, sin adelantar las del repaso y sin durar más", () => {
   for (const [minutes, open] of [[15, 5], [30, 5], [60, 10]] as const) {
     const overdue = ids(sizeOf(minutes, "repaso") * 5, "o");
-    const i = asking({ minutes, overdue, ear: [...overdue, ...ids(30, "e")] });
+    const i = asking({ minutes, overdue, ear: [...overdue, ...ids(30, "e")], openWithPhrases: true });
+    // Sin pedirlo, como en Inicio, empieza por el repaso.
+    assert.equal(buildPlan({ ...i, openWithPhrases: false }).blocks[0].kind, "repaso");
     const p = buildPlan(i);
     assert.deepEqual(kinds(p).slice(0, 4), ["frases", "repaso", "comprobar", "nuevas"]);
     assert.equal(p.blocks[0].size, open);
@@ -309,7 +308,7 @@ test("la clase abre con frases ya vistas, sin adelantar las del repaso y sin dur
 });
 
 test("sin cuatro palabras que oír fuera del repaso, la clase va como siempre", () => {
-  const p = buildPlan(input({ minutes: 15, overdue: ids(10, "o"), ear: [...ids(10, "o"), ...ids(3, "e")] }));
+  const p = buildPlan(input({ minutes: 15, openWithPhrases: true, overdue: ids(10, "o"), ear: [...ids(10, "o"), ...ids(3, "e")] }));
   assert.deepEqual(kinds(p).slice(0, 3), ["repaso", "nuevas", "escuchar"]);
   assert.ok(!kinds(p).includes("frases"));
 });

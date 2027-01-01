@@ -29,9 +29,9 @@ export function sentenceProblem(input: string, words: readonly Pick<TaskWord, "h
 }
 
 /** Lo que quiso decir, en español. null si trae algo que parece un dato personal (correo, enlace, teléfono). */
-export function cleanIntent(input: string): string | null {
+export function cleanIntent(input: string, max = INTENT_MAX): string | null {
   const text = input.replace(/\s+/g, " ").trim();
-  if (text.length > INTENT_MAX || /@|https?:|www\./i.test(text) || (text.match(/\d/g)?.length ?? 0) >= 6) return null;
+  if (text.length > max || /@|https?:|www\./i.test(text) || (text.match(/\d/g)?.length ?? 0) >= 6) return null;
   return text;
 }
 
