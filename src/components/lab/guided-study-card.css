@@ -25,21 +25,21 @@
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 10px;
-  padding: 24px 20px 20px;
+  gap: 8px;
+  padding: 18px 20px 16px;
   background: color-mix(in oklab, var(--card) 88%, var(--foreground));
   border-bottom: 1px solid var(--border);
 }
 .gsc-hanzi {
   margin: 0;
-  font: 400 76px/1.1 var(--font-noto-serif-sc), serif;
+  font: 400 64px/1.1 var(--font-noto-serif-sc), serif;
   color: var(--hanzi-ink);
   text-align: center;
   white-space: nowrap;
 }
-.gsc-word[data-n="3"] .gsc-hanzi { font-size: 64px; }
+.gsc-word[data-n="3"] .gsc-hanzi { font-size: 56px; }
 .gsc-word[data-n="4"] .gsc-hanzi,
-.gsc-word[data-n="5"] .gsc-hanzi { font-size: 50px; }
+.gsc-word[data-n="5"] .gsc-hanzi { font-size: 44px; }
 .gsc-pinyin { font-size: 20px; }
 .gsc-say {
   display: grid;
@@ -104,3 +104,21 @@
   .gsc-hint { display: block; }
   .gsc-next { flex: 0 0 auto; min-width: 220px; }
 }
+
+/* Cómo se forma: en la superficie de la palabra, porque habla de sus caracteres. */
+.gsc-built { width: 100%; margin-top: 6px; padding-top: 14px; border-top: 1px solid var(--border); display: flex; flex-direction: column; align-items: center; gap: 10px; }
+.gsc-built .gsc-eyebrow { margin: 0; }
+.gsc-formula { margin: 0; display: flex; flex-wrap: wrap; justify-content: center; align-items: flex-start; gap: 4px 8px; font: 400 28px/1 var(--font-noto-serif-sc), serif; }
+.gsc-op { padding-top: .15em; font-size: .6em; color: var(--muted-foreground); }
+
+/* Más frases: mismo renglón fino que la ficha. */
+.gsc-toggle { width: 100%; min-height: 48px; margin-top: 12px; padding: 8px 0; display: flex; align-items: center; justify-content: space-between; gap: 12px; border-top: 1px solid var(--border); font-weight: 500; text-align: left; cursor: pointer; }
+.gsc-toggle:focus-visible { outline: 3px solid var(--ring); outline-offset: 2px; }
+.gsc-more-sentences { margin: 0; padding: 0; list-style: none; }
+.gsc-more-sentences li { padding: 12px 0; border-top: 1px solid var(--border); }
+.gsc-toggle[aria-expanded="true"] .fic-sign::after { display: none; }
+
+/* Lo demás de la ficha, a todo el ancho de la tarjeta. */
+.gsc-folds { grid-column: 1 / -1; border-block: 0; border-top: 1px solid var(--border); background: var(--card); }
+@media (min-width: 768px) { .gsc-folds summary, .gsc-folds .fic-body { padding-inline: 30px; } }
+.gsc-acts { flex: none; display: flex; flex-direction: column; align-items: center; gap: 4px; }

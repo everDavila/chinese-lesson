@@ -25,6 +25,10 @@ for (const [name, vp] of sizes) {
     await page.locator(".gsc").waitFor();
     await page.waitForTimeout(400);
     await page.screenshot({ path: `${out}/tarjeta-${name}-${theme}.png` });
+    // Todo lo de la ficha a la vista: más frases y los apartados plegados.
+    if (await page.locator(".gsc-toggle").count()) await page.locator(".gsc-toggle").click();
+    for (const s of await page.locator(".gsc-folds summary").all()) await s.click();
+    await page.screenshot({ path: `${out}/tarjeta-completa-${name}-${theme}.png`, fullPage: true });
     await ctx.close();
   }
 }

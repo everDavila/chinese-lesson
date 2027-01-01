@@ -45,7 +45,7 @@ const STEPS: Step[] = [
 ];
 const phaseOf = (s: Step): Phase | null => (s.kind === "intro" ? s.phase : s.kind === "study" ? "descubrir" : s.kind === "cloze" ? "comprender" : s.kind === "pair" || s.kind === "listen" ? "aplicar" : null);
 
-export function GuidedLearnLab({ fuente, title, lesson, seed, cloze, spares, ear }: { fuente: string; title: string; lesson: Lesson; seed: number; cloze: ClozeMaterial; spares: PairCard[]; ear: { others: ListenCard[]; tones: boolean } }) {
+export function GuidedLearnLab({ fuente, title, lesson, seed, cloze, spares, ear, bookmarked, favorites }: { fuente: string; title: string; lesson: Lesson; seed: number; cloze: ClozeMaterial; spares: PairCard[]; ear: { others: ListenCard[]; tones: boolean }; bookmarked: string[]; favorites: string[] }) {
   const router = useRouter();
   const [index, setIndex] = useState(0);
   const step = STEPS[index];
@@ -60,7 +60,7 @@ export function GuidedLearnLab({ fuente, title, lesson, seed, cloze, spares, ear
       <div className="flex min-h-[calc(100svh-6rem)] flex-col">
         <Strip current={phaseOf(step)} compact />
         {step.kind === "study" ? (
-          <GuidedStudyCard key="study" lesson={lesson} />
+          <GuidedStudyCard key="study" lesson={lesson} bookmarked={bookmarked} favorites={favorites} />
         ) : step.kind === "cloze" ? (
           <ClozeGame key="cloze" lesson={lesson} signedIn seed={seed} material={cloze} />
         ) : step.kind === "pair" ? (

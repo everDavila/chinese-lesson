@@ -13,7 +13,7 @@ import { continueTheme } from "@/lib/practice-pick";
 import { getSpareCards } from "@/lib/practice-sentences-data";
 import { fitSentences } from "@/lib/sentence-fit";
 import { getClozeMaterial, getSeenWords, getSoundAlikes, listThemesWithProgress, planPractice } from "@/lib/student-practice";
-import { getLevelProgress } from "@/lib/student-progress";
+import { getBookmarkIds, getLevelProgress, getSentenceBookmarkIds } from "@/lib/student-progress";
 import { createClient } from "@/lib/supabase/server";
 
 // Piloto «Aprende con sesión guiada» (propuesta Aprender/Practicar, 2027-01-01): elegir una colección o un nivel y
@@ -82,7 +82,12 @@ async function Guided({ searchParams }: { searchParams: PageProps<"/[locale]/lab
   if (!base) return <GuidedLearnPicker next={null} hsk={[]} themes={[]} error="No pude armar la sesión. Prueba otra vez." />;
   const lesson = fitSentences(base, seenWords);
   const seed = randomInt(2 ** 30);
-  const [cloze, ear] = await Promise.all([getClozeMaterial(lesson, seededRng(seed)), getSoundAlikes(lesson, seededRng(seed + 1), false)]);
+  const [cloze, ear, bookmarked, favorites] = await Promise.all([
+    getClozeMaterial(lesson, seededRng(seed)),
+    getSoundAlikes(lesson, seededRng(seed + 1), false),
+    getBookmarkIds().catch(() => []),
+    getSentenceBookmarkIds().catch(() => []),
+  ]);
   return (
     <GuidedLearnLab
       key={ids.join(",")}
@@ -93,6 +98,8 @@ async function Guided({ searchParams }: { searchParams: PageProps<"/[locale]/lab
       cloze={cloze}
       spares={getSpareCards(lesson, seededRng(seed + 2))}
       ear={ear}
+      bookmarked={bookmarked}
+      favorites={favorites}
     />
   );
 }
