@@ -74,5 +74,32 @@ for (const file of extras) {
 }
 assert.ok(extraTexts > 0, "No se leyó ningún texto de los archivos extra.");
 
-console.log(problems ? `\n${problems} traducción(es) fuera de la política.` : `✓ ${files.length} lotes y ${extraTexts} textos de ${extras.length} archivos extra usan español neutro latinoamericano.`);
+// Gramática, lecturas, diálogos, escenas, simulacro y tandas: aquí se mira todo texto en español, no solo la clave «es».
+// El perfecto con siempre, nunca, últimamente o «mucho» también es natural en Latinoamérica: esas frases se admiten una a una.
+const allowed = new Set([
+  "Para comprar una casa, siempre han trabajado duro.",
+  "¡Cuánto tiempo! ¿Cómo has estado últimamente?",
+  "Esta ciudad ha cambiado mucho.",
+]);
+const allowedPart = "casi nunca se ha resfriado";
+const allTexts = (value) =>
+  typeof value === "string" ? [value] : value && typeof value === "object" ? Object.values(value).flatMap(allTexts) : [];
+const lessons = [
+  ...["gramatica", "lecturas", "dialogos", "conversa", "simulacro"].flatMap((dir) => readdirSync(`contenido/${dir}`).filter((n) => n.endsWith(".json")).map((n) => `${dir}/${n}`)),
+  ...readdirSync("contenido").filter((n) => /^(?:tandas-hsk\d|matices-hsk\d.*|ordenar-notas|hsk\d-complementos)\.json$/.test(n)),
+];
+let lessonTexts = 0;
+for (const file of lessons) {
+  for (const text of allTexts(JSON.parse(readFileSync(`contenido/${file}`, "utf8")))) {
+    lessonTexts++;
+    if (allowed.has(text)) continue;
+    const match = findRegionalSpanish(text) ?? findPeninsularSpanish(text.replace(allowedPart, "")) ?? text.match(/^Quedar para\b.*/u)?.[0];
+    if (!match) continue;
+    problems++;
+    console.log(`✗ ${file} · «${match}»: ${text}`);
+  }
+}
+assert.ok(lessonTexts > 1000, "No se leyeron los textos de gramática y lecturas.");
+
+console.log(problems ? `\n${problems} traducción(es) fuera de la política.` : `✓ ${files.length} lotes y ${extraTexts} textos de ${extras.length} archivos extra, y ${lessonTexts} de ${lessons.length} de gramática, lecturas y demás, usan español neutro latinoamericano.`);
 process.exit(problems ? 1 : 0);
