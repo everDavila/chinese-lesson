@@ -2,7 +2,8 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import { findStruggles, type PastAnswer } from "../../src/lib/answer-memory.ts";
 import { tasksFromBatches, tasksFromSentences, wordsTogether, type LevelWord } from "../../src/lib/correction-tasks.ts";
-import { cleanIntent, correctionMessages, diffSentences, hideAnswer, parseCorrection, sentenceProblem } from "../../src/lib/free-correction.ts";
+import { CORRECTION_CALLS, CORRECTION_WORST, cleanIntent, correctionMessages, diffSentences, hideAnswer, parseCorrection, sentenceProblem } from "../../src/lib/free-correction.ts";
+import { costUsd } from "../../src/lib/grammar-ai.ts";
 import { sentencePinyin } from "../../src/lib/sentence-pinyin.ts";
 
 const words = [{ hanzi: "读" }, { hanzi: "大学" }];
@@ -115,4 +116,12 @@ test("«Lo que te cuesta» suma el punto de Corregir al de Gramática, y sin pun
   const a = (exercise: "corregir" | "gramatica", item: string | null, day: number): PastAnswer => ({ exercise, senseId: "s", item, hit: false, kind: "incorrect", chosenSense: null, chosen: null, expected: null, at: `2026-12-${day}T15:00:00Z` });
   const [s, ...rest] = findStruggles([a("corregir", "mei", 20), a("gramatica", "mei-1", 21), a("corregir", "mei", 22), a("corregir", null, 20), a("corregir", null, 21), a("corregir", null, 22)]);
   assert.deepEqual([s.point, s.misses, rest.length], ["mei", 3, 0]);
+});
+
+test("lo que puede gastar una revisión cabe en la reserva de la migración 20261227050000", () => {
+  const [long, short] = CORRECTION_CALLS;
+  const { prompt } = CORRECTION_WORST;
+  assert.ok(costUsd(prompt, long.maxTokens) <= 0.00502);
+  // Un primer intento que falla en menos de 5 s alcanza a escribir unos 900 tokens (170 por segundo, medido).
+  assert.ok(costUsd(2 * prompt, 900 + short.maxTokens) <= 0.00502);
 });

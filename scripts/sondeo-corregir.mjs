@@ -1,7 +1,7 @@
 // Sondeo de «Corregir mi chino» con la API real de DeepSeek (~20 s, ~USD 0,02). Repetir si cambian el modelo o
 // las instrucciones. Frases inventadas, nada de alumnos. Mide si acierta que está bien o mal; las
 // explicaciones hay que leerlas. Uso: node --env-file=.env.local --experimental-strip-types --no-warnings scripts/sondeo-corregir.mjs
-import { correctionMessages, parseCorrection, sentenceProblem } from "../src/lib/free-correction.ts";
+import { CORRECTION_CALLS, correctionMessages, parseCorrection, sentenceProblem } from "../src/lib/free-correction.ts";
 
 // [frase, palabras pedidas, lo que quiso decir, ¿correcta?]
 const CASES = [
@@ -29,8 +29,8 @@ async function ask([sentence, asked, intent, right]) {
     const r = await fetch("https://api.deepseek.com/chat/completions", {
       method: "POST",
       headers: { Authorization: `Bearer ${process.env.DEEPSEEK_API_KEY}`, "Content-Type": "application/json" },
-      body: JSON.stringify({ model: "deepseek-flash", messages: correctionMessages(sentence, words, intent), max_tokens: 1500, temperature: 0, thinking: { type: "enabled" }, response_format: { type: "json_object" } }),
-      signal: AbortSignal.timeout(10_000),
+      body: JSON.stringify({ model: "deepseek-flash", messages: correctionMessages(sentence, words, intent), max_tokens: CORRECTION_CALLS[0].maxTokens, temperature: 0, thinking: { type: "enabled" }, response_format: { type: "json_object" } }),
+      signal: AbortSignal.timeout(CORRECTION_CALLS[0].timeoutMs),
     });
     if (!r.ok) return { sentence, right, error: `HTTP ${r.status}` };
     const j = await r.json();

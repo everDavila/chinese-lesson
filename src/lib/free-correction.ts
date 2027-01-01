@@ -66,6 +66,15 @@ export function correctionMessages(sentence: string, words: readonly Pick<TaskWo
   ];
 }
 
+/** Lo que como mucho se cuenta por una llamada perdida. */
+export const CORRECTION_WORST = { prompt: 1200, completion: 1500 };
+/**
+ * Los dos intentos. Con 1500 tokens, las frases con varios errores se quedaban sin respuesta: los gastaba razonando (3 de 20
+ * en el sondeo del 2026-12-31). La larga sola cabe en la reserva de la migración 20261227050000 (USD 0,00502); el segundo
+ * intento, que solo sale si el primero falló en menos de 5 s, es corto para que los dos juntos también quepan.
+ */
+export const CORRECTION_CALLS = [{ maxTokens: 3300, timeoutMs: 24_000 }, { maxTokens: 1500, timeoutMs: 10_000 }] as const;
+
 const clip = (s: string, n: number) => (s.length > n ? `${s.slice(0, n - 1)}…` : s);
 
 /**

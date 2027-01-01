@@ -99,3 +99,24 @@ test("aiVerdictTitle: un título por veredicto, con la pista de la consigna", ()
 test("costUsd con la tarifa de hora pico", () => {
   assert.ok(Math.abs(costUsd(630, 70) - 0.0003696) < 1e-9);
 });
+
+test("needsAi: si la pieza pedida está, lo que falte no cuenta como «no usa la estructura»", () => {
+  const uses = (id: string, s: string) => needsAi(s, items.find((i) => i.prompt.id === id)!.prompt)?.usesPattern;
+  assert.equal(uses("ba-sugerencia-1", "咱们去吃饭吧。"), true);
+  assert.equal(uses("ma-2", "你喜不喜欢喝茶？"), false);
+  assert.equal(uses("qing-buyao-1", "别看手机。"), false);
+  assert.equal(uses("v-bu-v-2", "你有时间没有？"), false);
+});
+
+test("是不是 sin 吗 es una pregunta correcta: la decide la IA; 两杯子 sin clasificador, no", () => {
+  const prompt = (id: string) => items.find((i) => i.prompt.id === id)!.prompt;
+  assert.equal(needsAi("您是不是老师？", prompt("ma-1"))?.usesPattern, false);
+  assert.equal(needsAi("您是不是老师吗？", prompt("ma-1")), null);
+  assert.equal(needsAi("我买了两杯子。", prompt("le-completado-1")), null);
+});
+
+test("a la IA se le dice si la pieza está escrita, aunque cambie otra parte", () => {
+  const told = (id: string, s: string) => JSON.parse(grammarAiMessages(items.find((i) => i.prompt.id === id)!, s, false)[1].content).usaLaPiezaDeLaPista;
+  assert.equal(told("zai-lugar-2", "我爸爸在学校工作"), true);
+  assert.equal(told("qing-buyao-1", "别看手机"), false);
+});
