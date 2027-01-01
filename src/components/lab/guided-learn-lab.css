@@ -55,3 +55,21 @@
 .gl-src > span { font-size: 14px; color: var(--muted-foreground); font-variant-numeric: tabular-nums; }
 .gl-bar { grid-column: 1 / -1; position: relative; display: block; height: 4px; background: var(--border); }
 .gl-bar > i { position: absolute; inset: 0 auto 0 0; background: var(--foreground); opacity: .55; }
+
+/* Dentro de la sesión, la hoja arranca bajo la cabecera, sin franja vacía arriba (Ever, 2027-01-01). */
+@media (min-width: 1024px) { .gl-flow .cua { margin: 8px auto auto; } }
+
+/* Emparejar: lo que hay que hacer se lee antes de la tabla (Ever, 2027-01-01). La explicación, la pista y la frase de
+   cada acierto van arriba con un alto fijo, para que la tabla no se mueva al tocar. Solo en la sesión guiada:
+   Practicar sigue igual hasta que Ever decida. */
+.gl-flow .cua.par { flex-direction: column; }
+.gl-flow .par-note { order: -1; position: static; flex: none; height: var(--note); min-height: 0; margin: 0; overflow: hidden; justify-content: center; padding: 8px 20px; background: var(--card); border-top: 0; border-bottom: 1px solid var(--cua-rule); }
+.gl-flow .par-note > p, .gl-flow .par-note > div > p { font-size: 18px; }
+@media (min-width: 1024px) {
+  .gl-flow .cua.par { height: auto; }
+  .gl-flow .par > ul { flex: none; border-right: 0; }
+  .gl-flow .par-note { padding: 10px 28px; }
+  .gl-flow .par-note > p, .gl-flow .par-note > div > p { font-size: 21px; }
+}
+/* En el celular la tabla no cabe: la explicación se queda pegada arriba al bajar, para ver siempre la respuesta. */
+@media (max-width: 1023px) { .gl-flow .par-note { position: sticky; top: 0; z-index: 2; height: 96px; } }

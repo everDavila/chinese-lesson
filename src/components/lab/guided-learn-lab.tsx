@@ -57,7 +57,7 @@ export function GuidedLearnLab({ fuente, title, lesson, seed, cloze, spares, ear
   if (step.kind === "closing") return <Closing title={title} fuente={fuente} words={words} />;
   return (
     <ClassFlowProvider value={flow}>
-      <div className="flex min-h-[calc(100svh-6rem)] flex-col">
+      <div className="gl-flow flex min-h-[calc(100svh-6rem)] flex-col">
         <Strip current={phaseOf(step)} compact />
         {step.kind === "study" ? (
           <GuidedStudyCard key="study" lesson={lesson} bookmarked={bookmarked} favorites={favorites} />

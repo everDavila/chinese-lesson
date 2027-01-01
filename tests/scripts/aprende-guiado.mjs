@@ -9,7 +9,8 @@ const [, , base, out, auth, fuente = "hsk-3"] = process.argv;
 const started = Date.now();
 const log = (...a) => console.log(`${((Date.now() - started) / 1000).toFixed(0)} s`, ...a);
 const b = await chromium.launch();
-const ctx = await b.newContext({ storageState: auth, viewport: { width: 390, height: 844 }, deviceScaleFactor: 2 });
+// ANCHO y ALTO cambian la ventana (por omisión 390 × 844); OSCURO=1 usa el tema oscuro.
+const ctx = await b.newContext({ storageState: auth, viewport: { width: Number(process.env.ANCHO ?? 390), height: Number(process.env.ALTO ?? 844) }, colorScheme: process.env.OSCURO ? "dark" : "light", deviceScaleFactor: process.env.ANCHO ? 1 : 2 });
 const p = await ctx.newPage();
 p.setDefaultTimeout(4000);
 p.on("pageerror", (e) => log("pageerror", e.message));
