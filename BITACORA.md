@@ -5818,3 +5818,10 @@ usaron menos de 1500 tokens: no prueban del todo que el cupo fuera la única cau
 **LISTA PARA INTEGRAR** (2026-12-31). Sale de `espanol-neutro-gramatica` (f7151e09). Sin migración, variables ni dependencias.
 
 Capturas: las de los recorridos, `corregir-*.png` y `conversa-*.png`, en la carpeta del día. Los cambios de texto no tienen captura propia.
+
+## 2027-01-01 — Propuesta: escribir frases de HSK 2 y 3 (rama `escribir-hsk23`)
+
+**Qué es.** Solo un documento, `BRIEF-ESCRIBIR-HSK2-3.md`, con GO de Ever para prepararlo. Propone llevar a HSK 2 y 3 el ejercicio de
+Gramática en el que se escribe la frase: 54 frases, una por punto, sacadas de «Ordena» y «Transforma» sin escribir chino nuevo.
+
+**Estado.** Sin GO para programar: no hay código ni contenido nuevo, y no va a `master` por ahora. Sale de `ia-correcciones`.
