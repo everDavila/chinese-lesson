@@ -5874,3 +5874,27 @@ Capturas: `bitacora-capturas/2026-12-30/clase-hoja-*.png`.
 - **Sin probar:** celular real y producción con sesión.
 
 Capturas: `bitacora-capturas/2026-12-31/clase-hoja-antes-despues-390.png`, `clase-hoja-despues-1280.png`, `clase-hoja-despues-390-oscuro.png`.
+
+## 2026-12-30 — Prototipo: pide tu clase con tus palabras (`clase-a-pedido`)
+
+- **De dónde sale:** Ever preguntó si quien no sabe navegar podría decirle a DeepSeek qué quiere aprender. GO solo para el prototipo.
+- **Idea:** se escribe en un renglón de Inicio; la IA elige entre las 100 tandas de HSK 1 a 3 y Renshi pone las palabras. La IA no escribe chino. Casos: hay tema, no hay, «no sé qué estudiar», entrenar el oído, no entendió y la IA no responde.
+- **Nivel:** Acompañamiento: el alumno decide con ayuda. Sin componentes nuevos aprobados.
+- En `design/clase-a-pedido/prototipo.html`, con temas, pinyin y significados reales. DeepSeek no está conectado: las respuestas son de ejemplo o por coincidencia de palabras.
+- Lo revisó `renshi-design-director`: se cambió el orden de los temas del ejemplo, la tarjeta de Inicio y varios textos.
+- **Visto de paso:** en la tanda «Pedir en un restaurante», 点 sale como «hora (como en 两点)»; ahí hace falta «pedir». Sin corregir.
+- **Sin probar:** si DeepSeek elige bien, cuánto cuesta cada pedido y un celular real.
+
+Capturas: `bitacora-capturas/2026-12-30/pide-tu-clase-{inicio,pedir,cena,lejos,temas}-390.png` y `pide-tu-clase-cena-1280-oscuro.png`.
+
+## 2026-12-31 — «Pide tu clase»: sondeo con DeepSeek y piloto en el laboratorio (`clase-a-pedido`)
+
+- **Qué hace:** en `/lab/pide-tu-clase` el alumno escribe para qué necesita el chino, DeepSeek elige uno de los 100 temas y se abre una clase de verdad con las palabras de ese tema que no ha visto. Brief en `BRIEF-PIDE-TU-CLASE.md`.
+- **Sondeo:** la versión final acierta 49 de 52 pedidos inventados, 16 de 16 en los escritos después de ajustar, en menos de un segundo y a unos USD 0,0017 cada uno. La primera versión inventaba el motivo («andén», «batería»): ahora la IA solo señala palabras del tema y el texto sale de los significados de Renshi.
+- **Clase a medias:** solo hay una abierta por día, así que pregunta si seguirla o cerrarla. Si la nueva no se puede guardar, la anterior vuelve a abrirse.
+- **Base:** migración `20261231000000_pide_tu_clase.sql` (conteo y tope de gasto, sin el texto). Aplicada en `hanzi-dev` y, con GO de Ever, en producción el mismo día (respaldo `supabase-2027-01-01T0007.json`, sin pendientes).
+- **Comprobado:** tipos, eslint, 659 pruebas unitarias, compilación y `tests/scripts/pide-tu-clase.mjs` contra `hanzi-dev` con DeepSeek real en 360 oscuro, 390 claro y 1280 oscuro. `clase-de-hoy.mjs` pasa. `clase-en-inicio.mjs` falla en «sin franja de laboratorio» por un error de la propia prueba, ya corregido en `clase-arranca-con-frases`.
+- **Corrección:** el prototipo mostraba 点 como «hora» en «Pedir en un restaurante». Era un error del prototipo: en la app, en desarrollo y en producción, ahí dice «pedir (comida)».
+- **Sin probar:** celular real, pedidos de alumnos reales y la entrada desde Inicio, que no está en este piloto.
+
+Capturas: `bitacora-capturas/2026-12-31/pide-piloto-*-390.png` y `pide-piloto-*-1280-oscuro.png` (pedir, tema, clase, temas, clase a medias, no hay, hoy, oído, no entendí y caída).

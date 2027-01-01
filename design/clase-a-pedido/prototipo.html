@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+<html lang="es" data-estado="inicial">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pide tu clase</title>
+<meta name="claude:search" content="Prototipo navegable de Renshi, una app para estudiar chino: el alumno escribe qué necesita aprender y la app le propone una clase con uno de sus 100 temas. Incluye Inicio, la hoja para escribir, la respuesta, la lista de temas y los casos en que no entiende o no hay conexión. Papel crema, renglones de cuaderno y botón rojo.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;700&family=Noto+Serif+SC:wght@400;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400..700;1,8..60,400..700&display=swap">
+<style>
+/* Tokens copiados de src/app/globals.css: no los edites aquí. */
+:root {
+  /* «only light»: el Chrome de algunos teléfonos oscurece a la fuerza las páginas
+     claras y mezcla los colores (el fondo sale marrón y el botón elegido pierde
+     contraste). El tema oscuro de verdad lo da la clase .dark, más abajo. */
+  color-scheme: only light;
+  --background: oklch(0.959 0.013 87); /* #F5F1E8 papel */
+  --foreground: oklch(0.254 0.009 75); /* #25221E tinta */
+  --card: oklch(0.991 0.01 87); /* #FFFCF5 superficie */
+  --card-foreground: oklch(0.254 0.009 75);
+  --popover: oklch(0.991 0.01 87);
+  --popover-foreground: oklch(0.254 0.009 75);
+  --primary: oklch(0.496 0.151 29); /* #A7352B rojo sello: botones principales */
+  --primary-foreground: oklch(0.991 0.01 87);
+  --secondary: oklch(0.93 0.015 85);
+  --secondary-foreground: oklch(0.254 0.009 75);
+  --muted: oklch(0.93 0.015 85);
+  --muted-foreground: oklch(0.45 0.02 60);
+  --accent: oklch(0.91 0.025 82); /* dorado secundario #99743D, versión tenue de fondo */
+  --accent-foreground: oklch(0.254 0.009 75);
+  --destructive: oklch(0.55 0.2 27);
+  --border: oklch(0.87 0.02 82);
+  /* Borde de campos y casillas: 3:1 contra fondo y tarjeta (WCAG 1.4.11). */
+  --input: oklch(0.6 0.02 80);
+  --ring: oklch(0.584 0.086 76); /* #99743D dorado secundario */
+  --chart-1: oklch(0.65 0.15 25);
+  --chart-2: oklch(0.75 0.14 70);
+  --chart-3: oklch(0.65 0.12 160);
+  --chart-4: oklch(0.6 0.1 250);
+  --chart-5: oklch(0.5 0.02 60);
+  --radius: 0.75rem;
+  /* Rojo sello: la acción de dar clase y el acento de identidad (igual en ambos
+     temas). Dorado: estructura (etiquetas, iconos de sección). En claro el
+     dorado va un poco más oscuro que #99743D para llegar a 4.5:1 en texto chico. */
+  --seal: oklch(0.496 0.151 29);
+  --gold: oklch(0.5 0.088 76);
+  /* «Pigmentos de tinta» de las cinco dimensiones de Practicar: ocre, índigo,
+     ciruela, sello y jade, con la misma saturación apagada. */
+  --dim-voc: #A9792F;
+  --dim-aud: #3F6A94;
+  --dim-fon: #7A4F8F;
+  --dim-esc: #A7352B;
+  --dim-ctx: #3F7A5E;
+  /* Tonos con los pigmentos de tinta (1 sello, 2 jade, 3 índigo, 4 ciruela): la misma convención rojo,
+     verde, azul y violeta, más apagada. Por ahora solo los usa «¿Cómo se lee?»; ToneText sigue con Tailwind. */
+  --tone-1: var(--dim-esc);
+  --tone-2: var(--dim-ctx);
+  --tone-3: var(--dim-aud);
+  --tone-4: var(--dim-fon);
+  /* Gramática («Estructura de la frase»): el color dice qué hace cada palabra. Azul, personas y cosas; jade,
+     acción y cómo es; dorado, lo que matiza; ciruela, lo que arma la frase (medidas, partículas, 在, 里).
+     Son los mismos pigmentos, así que cambian solos en oscuro. Nunca junto a los colores de los tonos. */
+  --grammar-thing: var(--dim-aud);
+  --grammar-action: var(--dim-ctx);
+  --grammar-nuance: var(--gold);
+  --grammar-link: var(--dim-fon);
+  --sidebar: oklch(0.94 0.014 86);
+  --sidebar-foreground: oklch(0.254 0.009 75);
+  --sidebar-primary: oklch(0.496 0.151 29);
+  --sidebar-primary-foreground: oklch(0.991 0.01 87);
+  --sidebar-accent: oklch(0.91 0.025 82);
+  --sidebar-accent-foreground: oklch(0.254 0.009 75);
+  --sidebar-border: oklch(0.87 0.02 82);
+  --sidebar-ring: oklch(0.584 0.086 76);
+
+  /* Semánticos del chino */
+  --keyword: oklch(0.6 0.13 25); /* rojo suave: solo la palabra clave */
+  /* La misma palabra clave dentro de texto chico (matiz, nota): con el rojo
+     suave daba 3.3:1 y el texto normal necesita 4.5:1 (prueba a11y.spec). */
+  --keyword-text: oklch(0.5 0.15 25);
+  --radical: oklch(0.58 0.09 155); /* verde: radical / parte semántica */
+  --phonetic: oklch(0.6 0.08 250); /* azul pizarra: componente fonético */
+  /* Anverso monocromático: todo el carácter en el tono de la tinta (h 60) y
+     los componentes solo cambian de saturación y luminosidad, nunca de tono.
+     Radical: tinta sepia más saturada; fonético: paso intermedio. */
+  --hanzi-ink: oklch(0.2 0.01 60); /* tinta de los hanzi, separada del texto */
+  --radical-subtle: oklch(0.42 0.09 55);
+  --phonetic-subtle: oklch(0.31 0.045 58);
+  --stroke-ghost: oklch(0.8 0.015 70); /* trazos pendientes de la animación */
+  --grid-line: oklch(0.78 0.03 40); /* retícula 米字格 */
+
+  /* Valoración y semáforo (mismo mapeo en ambos) */
+  --rating-1: oklch(0.62 0.16 20); /* No la sé · 🔴 */
+  --rating-2: oklch(0.75 0.14 65); /* Me costó · 🟡 */
+  --rating-3: oklch(0.68 0.13 135); /* Bien · 🟢 (más amarillo que el radical) */
+  --rating-4: oklch(0.62 0.1 240); /* Fácil */
+  --no-data: oklch(0.75 0.005 60); /* ⚪ pocos datos */
+}
+.dark {
+  color-scheme: dark;
+  /* Paleta "dorada" (rama estetica/dark-dorado): negro carbón frío (no marrón),
+     texto crema, botones y bordes dorados. */
+  --background: oklch(0.188 0.007 229); /* #101416 */
+  --foreground: oklch(0.938 0.028 79); /* #F5E9D6 crema */
+  --card: oklch(0.235 0.012 237); /* #191F23 superficie */
+  --card-foreground: oklch(0.938 0.028 79);
+  --popover: oklch(0.255 0.012 237);
+  --popover-foreground: oklch(0.938 0.028 79);
+  --primary: oklch(0.768 0.098 78); /* #D6AC69 dorado principal */
+  --primary-foreground: oklch(0.188 0.007 229);
+  --secondary: oklch(0.25 0.013 235);
+  --secondary-foreground: oklch(0.938 0.028 79);
+  --muted: oklch(0.25 0.013 235);
+  --muted-foreground: oklch(0.72 0.035 80);
+  --accent: oklch(0.27 0.014 235);
+  --accent-foreground: oklch(0.938 0.028 79);
+  --destructive: oklch(0.572 0.157 29); /* #C34B3D rojo sello */
+  --border: oklch(0.768 0.098 78 / 22%);
+  --input: oklch(0.55 0.05 80); /* 3:1 sobre fondo y tarjeta (WCAG 1.4.11) */
+  --ring: oklch(0.768 0.098 78 / 60%);
+  --chart-1: oklch(0.7 0.13 30);
+  --chart-2: oklch(0.8 0.12 75);
+  --chart-3: oklch(0.72 0.08 140);
+  --chart-4: oklch(0.7 0.07 230);
+  --chart-5: oklch(0.6 0.02 65);
+  --sidebar: oklch(0.21 0.01 233);
+  --seal: oklch(0.572 0.157 29); /* #C34B3D */
+  --gold: oklch(0.768 0.098 78); /* #D6AC69 */
+  --dim-voc: #D6AC69;
+  --dim-aud: #8FB0D0;
+  --dim-fon: #B39AD0;
+  --dim-esc: #E0705F;
+  --dim-ctx: #8DBB90;
+  /* Tonos con los pigmentos de tinta (1 sello, 2 jade, 3 índigo, 4 ciruela): la misma convención rojo,
+     verde, azul y violeta, más apagada. Por ahora solo los usa «¿Cómo se lee?»; ToneText sigue con Tailwind. */
+  --tone-1: var(--dim-esc);
+  --tone-2: var(--dim-ctx);
+  --tone-3: var(--dim-aud);
+  --tone-4: var(--dim-fon);
+  --sidebar-foreground: oklch(0.938 0.028 79);
+  --sidebar-primary: oklch(0.768 0.098 78);
+  --sidebar-primary-foreground: oklch(0.188 0.007 229);
+  --sidebar-accent: oklch(0.27 0.014 235);
+  --sidebar-accent-foreground: oklch(0.938 0.028 79);
+  --sidebar-border: oklch(0.768 0.098 78 / 22%);
+  --sidebar-ring: oklch(0.768 0.098 78 / 60%);
+
+  /* Colores de los hanzi: sin cambios respecto a la paleta anterior (Ever:
+     la paleta dorada es solo para el resto de la interfaz). */
+  --keyword: oklch(0.72 0.12 25);
+  --keyword-text: oklch(0.72 0.12 25); /* en oscuro el mismo ya pasa */
+  --radical: oklch(0.72 0.09 155);
+  --phonetic: oklch(0.72 0.07 250);
+  /* Los hanzi conservan su color de antes (Ever): solo cambia lo de alrededor. */
+  /* Idea de Ever: en vez de aclarar el radical, la tinta baja hacia él. El
+     radical conserva su dorado y el carácter se lee como una sola pieza. */
+  --hanzi-ink: oklch(0.84 0.035 80);
+  --radical-subtle: oklch(0.8 0.1 70);
+  --phonetic-subtle: oklch(0.82 0.06 76);
+  --stroke-ghost: oklch(0.33 0.012 240);
+  --grid-line: oklch(0.78 0.11 75 / 25%);
+
+  --rating-1: oklch(0.68 0.14 25);
+  --rating-2: oklch(0.8 0.12 70);
+  --rating-3: oklch(0.76 0.12 135);
+  --rating-4: oklch(0.7 0.08 235);
+  --no-data: oklch(0.5 0.01 240);
+}
+:root {
+  --sans: Inter, "Noto Sans SC", system-ui, sans-serif;
+  --display: "Source Serif 4", "Noto Serif SC", Georgia, serif;
+  --hanzi: "Noto Serif SC", serif;
+}
+*, *::before, *::after { box-sizing: border-box; }
+body { margin: 0; min-height: 100dvh; background: var(--background); color: var(--foreground); font-family: var(--sans); }
+:focus-visible { outline: 3px solid var(--ring); outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
+}
+button, input, textarea { font: inherit; color: inherit; }
+button { cursor: pointer; }
+h1, h2, h3, p, ul, ol { margin: 0; padding: 0; }
+ul, ol { list-style: none; }
+[hidden] { display: none !important; }
+.zh { font-family: var(--hanzi); font-weight: 400; }
+.mut { color: var(--muted-foreground); }
+.demo { display: flex; align-items: center; gap: 10px; padding: 4px 16px; background: var(--foreground); color: var(--background); font-size: 13px; }
+.demo b { font-weight: 600; }
+.demo select { margin-left: auto; min-width: 0; max-width: 60%; min-height: 36px; background: transparent; color: inherit; border: 1px solid color-mix(in srgb, var(--background) 45%, transparent); border-radius: 8px; padding: 0 8px; font-size: 13px; }
+.demo option { color: #222; background: #fff; }
+.top { display: flex; align-items: center; height: 56px; padding: 0 16px; border-bottom: 1px solid var(--border); background: var(--background); }
+.top .zh { font-size: 21px; }
+.top span:last-child { margin-left: auto; font-size: 14px; color: var(--muted-foreground); }
+.nav { position: fixed; inset: auto 0 0; z-index: 3; display: grid; grid-template-columns: repeat(5, 1fr); height: 66px; background: var(--background); border-top: 1px solid var(--border); }
+.nav span { display: grid; place-content: center; justify-items: center; gap: 3px; font-size: 12px; color: var(--muted-foreground); }
+.nav span:first-child { color: var(--primary); font-weight: 500; }
+.nav svg, .ico { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+.nav em { display: none; font-style: normal; }
+main { display: block; }
+.page { max-width: 640px; margin: 0 auto; padding: 24px 16px 100px; }
+.cta { display: flex; align-items: center; justify-content: space-between; gap: 12px; width: 100%; min-height: 48px; padding: 0 20px; border: 0; border-radius: 12px; background: var(--seal); color: oklch(0.991 0.01 87); font-weight: 500; font-size: 16px; text-align: left; }
+.cta:hover { filter: brightness(1.06); }
+.cta:disabled { opacity: .5; cursor: default; }
+.soft { min-height: 48px; padding: 0 18px; border-radius: 12px; border: 1px solid var(--border); background: var(--card); font-weight: 500; }
+.soft:hover { background: var(--muted); }
+.link { min-height: 48px; padding: 0; border: 0; background: none; font-size: 15px; font-weight: 500; text-decoration: underline; text-underline-offset: 4px; text-align: left; }
+.link:hover { color: var(--primary); }
+.mins { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; border: 0; padding: 0; margin: 0; }
+.mins button { min-height: 48px; border-radius: 12px; border: 2px solid var(--border); background: var(--card); font-weight: 500; }
+.mins button[aria-pressed=true] { border-color: var(--primary); background: color-mix(in srgb, var(--primary) 10%, var(--card)); }
+
+/* Inicio */
+.hello { display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px; }
+.eye { display: block; margin-bottom: 6px; font-size: 12px; letter-spacing: .1em; text-transform: uppercase; color: var(--muted-foreground); }
+.sigue { margin: 26px 0 12px; font: 600 20px var(--display); }
+.ult { min-height: 88px; border: 1px solid var(--border); border-radius: 16px; background: var(--card); padding: 16px; color: var(--muted-foreground); }
+.hello h1 { font: 600 25px/1.2 var(--display); }
+.hello p { margin-top: 6px; color: var(--muted-foreground); }
+.hello img { width: 84px; height: 84px; object-fit: contain; }
+.today { border: 1px solid color-mix(in srgb, var(--gold) 30%, transparent); background: color-mix(in srgb, var(--gold) 8%, var(--card)); border-radius: 16px; padding: 20px; }
+.today .row { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; }
+.today h2 { font: 600 24px/1.2 var(--display); color: var(--gold); }
+.today .n { font: 600 30px/1 var(--display); color: var(--gold); text-align: right; }
+.today .n small { display: block; line-height: 1.5; font: 400 14px var(--sans); color: var(--muted-foreground); }
+.today > p { margin: 10px 0 16px; line-height: 1.5; }
+.today .cta { margin-top: 14px; }
+.today .links { display: flex; gap: 22px; margin: 18px 0 0; font-size: 14px; font-weight: 500; text-decoration: underline; text-underline-offset: 4px; }
+.ask { margin: 20px -20px 0; padding: 16px 20px 20px; border-block: 1px solid color-mix(in srgb, var(--gold) 30%, transparent); }
+.ask h3 { font: 600 18px/1.3 var(--display); }
+.line { display: flex; align-items: flex-end; gap: 10px; width: 100%; min-height: 52px; margin-top: 2px; padding: 0 0 8px; border: 0; border-bottom: 1.5px solid var(--foreground); background: none; text-align: left; color: var(--muted-foreground); font-family: var(--display); font-size: 17px; border-radius: 0; }
+.line .ico { margin-left: auto; color: var(--foreground); }
+.line:hover { color: var(--foreground); border-color: var(--primary); }
+
+/* La hoja */
+.sheet { background: var(--card); border-block: 1px solid var(--border); }
+.wrap { max-width: 640px; margin: 0 auto; padding: 0 16px; }
+.bar { display: flex; align-items: center; justify-content: space-between; min-height: 56px; }
+.bar button { min-height: 48px; border: 0; background: none; padding: 0; font-weight: 500; }
+.hand { --r: 44px; display: block; width: 100%; min-height: calc(var(--r) * 3 + 1px); padding: 0; border: 0; border-radius: 0; resize: none; outline-offset: 6px; font: 400 21px/var(--r) var(--display); background: repeating-linear-gradient(transparent 0 calc(var(--r) - 1px), color-mix(in srgb, var(--grid-line) 75%, transparent) calc(var(--r) - 1px) var(--r)); }
+.hand::placeholder { color: var(--muted-foreground); opacity: .85; }
+.askhead { display: flex; align-items: flex-end; justify-content: space-between; gap: 12px; padding: 4px 0 6px; }
+.askhead h1 { font: 600 30px/1.15 var(--display); text-wrap: balance; padding-bottom: 10px; }
+.askhead img { width: 92px; height: 92px; object-fit: contain; flex: none; }
+.why { padding: 12px 0 18px; font-size: 14px; line-height: 1.5; color: var(--muted-foreground); }
+.ideas { padding-top: 24px; }
+.ideas h2 { font: 600 17px var(--display); margin-bottom: 4px; }
+.ideas button { display: flex; align-items: center; justify-content: space-between; gap: 12px; width: 100%; min-height: 52px; padding: 8px 0; border: 0; border-bottom: 1px solid var(--border); background: none; text-align: left; line-height: 1.4; }
+.ideas button:hover { color: var(--primary); }
+.ideas .ico { width: 18px; height: 18px; color: var(--muted-foreground); }
+.foot { padding: 8px 0 40px; }
+
+/* La respuesta */
+.mine { display: flex; align-items: baseline; gap: 16px; padding: 6px 0 12px; border-bottom: 1px solid color-mix(in srgb, var(--grid-line) 75%, transparent); }
+.mine p { flex: 1; font: italic 400 17px/1.45 var(--display); color: var(--muted-foreground); overflow-wrap: anywhere; }
+.mine button { flex: none; }
+.ans { padding: 22px 0 6px; }
+.ans h1 { font: 600 32px/1.12 var(--display); text-wrap: balance; }
+.ans .r { margin-top: 10px; font-size: 17px; line-height: 1.5; }
+.ans .r + .r { color: var(--muted-foreground); font-size: 15px; margin-top: 6px; }
+.words { margin: 14px 0 20px; border-top: 1px solid var(--foreground); }
+.words li { display: grid; grid-template-columns: 92px minmax(0, 1fr); gap: 14px; align-items: center; min-height: 58px; padding: 6px 0; border-bottom: 1px solid color-mix(in srgb, var(--grid-line) 60%, transparent); }
+.words .zh { font-size: 31px; line-height: 1.1; white-space: nowrap; }
+.words .zh[data-n="3"] { font-size: 28px; } .words .zh[data-n="4"] { font-size: 22px; }
+.words i { display: block; font-style: normal; font-size: 14px; color: var(--muted-foreground); }
+.words b { display: block; font-weight: 400; line-height: 1.35; }
+.after { padding: 24px 0 6px; }
+.new { padding-top: 14px; }
+.new h2, .after h2 { font: 600 17px var(--display); }
+.after p { margin-top: 4px; color: var(--muted-foreground); font-size: 15px; line-height: 1.5; }
+.tema { display: flex; align-items: center; gap: 14px; width: 100%; min-height: 60px; padding: 8px 0; border: 0; border-bottom: 1px solid var(--border); background: none; text-align: left; }
+.tema:hover { color: var(--primary); }
+.tema span:first-child { flex: 1; line-height: 1.35; }
+.tema small { display: block; color: var(--muted-foreground); font-size: 13px; }
+.tema .zh { font-size: 22px; white-space: nowrap; }
+.go { position: sticky; bottom: 0; z-index: 2; background: var(--background); border-top: 1px solid var(--border); padding: 12px 0 calc(12px + env(safe-area-inset-bottom)); }
+.go .wrap { display: flex; gap: 10px; }
+.go .soft { flex: none; } .go .cta { flex: 1; width: auto; }
+.when { padding-bottom: 20px; }
+.when p { margin-bottom: 8px; font-size: 14px; color: var(--muted-foreground); }
+.cells { display: flex; gap: 0; margin: 20px 0 24px; border: 1px solid var(--border); }
+.cells button { flex: 1; display: grid; justify-items: center; gap: 8px; padding: 18px 8px 14px; border: 0; border-left: 1px solid var(--border); background: none; border-radius: 0; }
+.cells button:first-child { border-left: 0; } .cells button:hover { background: var(--muted); }
+.mi { position: relative; display: grid; place-items: center; width: 76px; height: 76px; border: 1px solid var(--grid-line); font-size: 50px; line-height: 1; background: linear-gradient(var(--grid-line), var(--grid-line)) center/1px 100% no-repeat, linear-gradient(var(--grid-line), var(--grid-line)) center/100% 1px no-repeat; background-blend-mode: normal; }
+.mi::before { content: ""; position: absolute; inset: 0; background: var(--card); opacity: .6; }
+.mi > span { position: relative; }
+.wait { display: grid; justify-items: center; gap: 10px; padding: 40px 0 48px; text-align: center; font: 600 22px/1.3 var(--display); }
+.wait img { width: 150px; height: 150px; object-fit: contain; }
+.lost { display: flex; gap: 14px; align-items: center; padding: 14px 0 6px; }
+.lost img { width: 84px; height: 84px; object-fit: contain; flex: none; }
+.lost h1 { font: 600 25px/1.2 var(--display); }
+.lost p { margin-top: 6px; line-height: 1.45; }
+
+/* Los temas */
+.find { width: 100%; min-height: 48px; padding: 0 14px; border-radius: 12px; border: 1px solid var(--input); background: var(--background); font-size: 16px; }
+.lev { position: sticky; top: 0; background: var(--card); padding: 18px 0 8px; font: 600 18px var(--display); border-bottom: 1px solid var(--foreground); z-index: 1; }
+
+/* Cómo queda */
+.steps { margin: 18px 0 24px; border-top: 1px solid var(--foreground); counter-reset: s; }
+.steps li { counter-increment: s; display: flex; align-items: baseline; gap: 14px; min-height: 52px; padding: 13px 0; border-bottom: 1px solid var(--border); }
+.steps li::before { content: counter(s); width: 16px; color: var(--muted-foreground); font-variant-numeric: tabular-nums; }
+.steps span { flex: 1; } .steps small { font-size: 14px; color: var(--muted-foreground); }
+.steps li[data-k] span { font-weight: 600; }
+.side { display: none; }
+
+@media (max-width: 1023px) {
+  .app > div { display: flex; flex-direction: column; min-height: calc(100dvh - 44px); }
+  #v, #f { flex: 1; display: flex; flex-direction: column; }
+  #v > .sheet, #f > .sheet { flex: 1; }
+}
+@media (min-width: 1024px) {
+  .res { grid-template-rows: auto 1fr; row-gap: 0; }
+  .res .new { grid-column: 2; grid-row: 1 / 3; }
+  .app { display: grid; grid-template-columns: 256px minmax(0, 1fr); min-height: calc(100dvh - 44px); }
+  .side { display: block; border-right: 1px solid var(--border); padding: 24px 16px; }
+  .side .zh { font-size: 27px; padding: 0 12px 22px; display: block; }
+  .side p { display: flex; gap: 14px; align-items: center; min-height: 44px; padding: 0 12px; border-radius: 12px; }
+  .side p:nth-of-type(1) { background: var(--muted); color: var(--gold); }
+  .nav, .top .zh { display: none; }
+  .page { max-width: 720px; padding: 32px 32px 60px; }
+  .wrap { max-width: 1000px; padding: 0 32px; }
+  .hand { font-size: 25px; --r: 50px; }
+  .askhead h1, .ans h1 { font-size: 40px; }
+  .two { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 56px; align-items: start; }
+  .two .ideas { padding-top: 16px; }
+  .words { columns: 1; }
+  .words .zh { font-size: 38px; } .words li { grid-template-columns: 124px minmax(0, 1fr); min-height: 66px; }
+  .go .wrap { justify-content: flex-end; } .go .cta { flex: 0 0 340px; }
+  .groups { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 48px; }
+  .groups .lev { grid-column: 1 / -1; }
+}
+</style>
+<script>
+// Estado por hash (#fallo) y tema del dispositivo.
+const root = document.documentElement;
+const applyState = () => { root.dataset.estado = location.hash.slice(1) || "inicial"; };
+const dark = matchMedia("(prefers-color-scheme: dark)");
+const applyTheme = () => root.classList.toggle("dark", root.dataset.theme ? root.dataset.theme === "dark" : dark.matches);
+new MutationObserver(applyTheme).observe(root, { attributeFilter: ["data-theme"] });
+addEventListener("hashchange", applyState);
+dark.addEventListener("change", applyTheme);
+applyState();
+applyTheme();
+</script>
+</head>
+<body>
+<label class="demo"><span><b>Prototipo.</b> Respuestas de ejemplo</span><select id="demo" aria-label="Ver un estado"><option value="">Ver un caso…</option><option value="inicio">Inicio</option><option value="pedir">Escribir el pedido</option><option value="cena">Encontró la clase</option><option value="lejos">No hay ese tema</option><option value="hoy">«No sé qué estudiar»</option><option value="oido">«Me cuesta escuchar»</option><option value="confusa">No entendió</option><option value="caida">La IA no responde</option><option value="temas">Todos los temas</option></select></label>
+<div class="app"><aside class="side" aria-hidden="true"></aside><div><header class="top"><span class="zh" lang="zh-Hans">认识</span><span>xuesheng</span></header><main id="v"></main></div></div>
+<nav class="nav" aria-hidden="true"></nav>
+<script>
+{
+const TEMAS = [{"n":1,"t":"Presentarte","p":[["你好","nǐ hǎo","hola"],["我","wǒ","yo"],["你","nǐ","tú"],["叫","jiào","llamarse; llamar; gritar"],["什么","shénme","qué"],["名字","míngzi","nombre"],["是","shì","ser; sí"],["吗","ma","partícula de pregunta sí/no"],["不","bù","no; negación"],["呢","ne","partícula para continuar una pregunta o señalar una situación"]]},{"n":1,"t":"De dónde eres","p":[["您","nín","usted"],["哪","nǎ","cuál; qué"],["国","guó","país"],["中国","Zhōngguó","China"],["人","rén","gente; persona"],["老师","lǎoshī","maestro; profesor"],["学生","xuéshēng","estudiante"],["也","yě","también"],["汉语","Hànyǔ","idioma chino"],["说","shuō","decir; hablar"]]},{"n":1,"t":"Tu familia","p":[["爸爸","bàba","papá; padre"],["妈妈","māma","mamá; madre"],["儿子","érzi","hijo"],["女儿","nǚ’ér","hija"],["他","tā","él"],["她","tā","ella"],["的","de","partícula posesiva o atributiva"],["有","yǒu","tener; haber"],["没有","méiyǒu","no tener; no haber; no (para algo que no pasó)"],["爱","ài","amar; gustar mucho"]]},{"n":1,"t":"Pedir de comer","p":[["吃","chī","comer"],["喝","hē","beber"],["水","shuǐ","agua"],["茶","chá","té"],["饭","fàn","comida; arroz cocido"],["米饭","mǐfàn","arroz cocido"],["苹果","píngguǒ","manzana"],["想","xiǎng","querer; pensar; extrañar"],["要","yào","querer; ir a; tener que"],["和","hé","y; con"]]},{"n":1,"t":"Cuántos son y qué edad tienen","p":[["一","yī","uno; una"],["二","èr","dos"],["三","sān","tres"],["四","sì","cuatro"],["五","wǔ","cinco"],["几","jǐ","cuántos; unos pocos"],["个","gè","clasificador general"],["岁","suì","años (de edad)"],["口","kǒu","boca; clasificador para miembros de una familia"],["家","jiā","casa; hogar; familia"]]},{"n":1,"t":"La hora","p":[["六","liù","seis"],["七","qī","siete"],["八","bā","ocho"],["九","jiǔ","nueve"],["十","shí","diez"],["点","diǎn","hora (como en 两点); un poco"],["分","fēn","minuto; centavo; dividir"],["半","bàn","medio; mitad"],["零","líng","cero"],["现在","xiànzài","ahora"]]},{"n":1,"t":"Comprar","p":[["买","mǎi","comprar"],["东西","dōngxi","cosa; objeto"],["商店","shāngdiàn","tienda, comercio"],["这个","zhège","este; esta; esto"],["那个","nàge","ese; esa; eso"],["多少","duōshao","cuántos; cuánto"],["钱","qián","dinero"],["块","kuài","yuan (al hablar); trozo"],["百","bǎi","cien"],["两","liǎng","dos, delante de un clasificador"]]},{"n":1,"t":"Estudiar en la universidad","p":[["读","dú","leer"],["书","shū","libro"],["大学","dàxué","universidad"],["大学生","dàxuéshēng","estudiante universitario"],["学习","xuéxí","aprender, estudiar"],["学校","xuéxiào","escuela"],["在","zài","estar en; encontrarse en"],["同学","tóngxué","compañero de clase"],["朋友","péngyou","amigo"],["认识","rènshi","conocer (a una persona)"]]},{"n":1,"t":"Regatear ropa","p":[["衣服","yīfu","ropa"],["件","jiàn","clasificador para ropa y asuntos"],["穿","chuān","ponerse; llevar puesto"],["漂亮","piàoliang","bonito; hermoso"],["吧","ba","partícula de sugerencia o suposición"],["太","tài","demasiado; muy"],["贵","guì","caro"],["了","le","partícula que indica cambio o acción completada"],["便宜","piányi","barato"],["一点儿","yìdiǎnr","un poco; un poquito"]]},{"n":1,"t":"Ir de un lugar a otro","p":[["去","qù","ir"],["来","lái","venir"],["到","dào","llegar; hasta; a"],["哪儿","nǎr","dónde"],["怎么","zěnme","cómo; por qué"],["坐","zuò","sentarse; ir en (un transporte)"],["车","chē","auto; vehículo"],["出租车","chūzūchē","taxi"],["火车","huǒchē","tren"],["飞机","fēijī","avión"]]},{"n":1,"t":"Tu mañana","p":[["早上","zǎoshang","la mañana (temprano)"],["起床","qǐchuáng","levantarse (de la cama)"],["早饭","zǎofàn","desayuno"],["鸡蛋","jīdàn","huevo"],["牛奶","niúnǎi","leche"],["面包","miànbāo","pan"],["上午","shàngwǔ","la mañana (antes del mediodía)"],["上班","shàngbān","ir a trabajar; estar en el trabajo"],["公司","gōngsī","empresa; compañía"],["忙","máng","ocupado"]]},{"n":1,"t":"En clase","p":[["上课","shàngkè","tener clase; ir a clase; dar clase"],["下课","xiàkè","salir de clase; terminar la clase"],["课","kè","clase; lección"],["听","tīng","escuchar; oír"],["写","xiě","escribir"],["字","zì","carácter; palabra escrita"],["汉字","Hànzì","carácter chino"],["问","wèn","preguntar"],["问题","wèntí","pregunta; problema"],["第","dì","prefijo de número ordinal"]]},{"n":1,"t":"En el restaurante","p":[["饭店","fàndiàn","restaurante; hotel"],["菜","cài","plato (de comida); verdura"],["饺子","jiǎozi","jiaozi; empanadita china"],["包子","bāozi","baozi; pan al vapor relleno"],["面条儿","miàntiáor","fideos (hablado, erhua)"],["好吃","hǎochī","sabroso"],["很","hěn","muy"],["请","qǐng","por favor; invitar; pedir"],["谢谢","xièxie","gracias"],["不客气","bú kèqi","de nada, no hay de qué"]]},{"n":1,"t":"Buscar algo en casa","p":[["房间","fángjiān","habitación; cuarto"],["桌子","zhuōzi","mesa; escritorio"],["椅子","yǐzi","silla"],["杯子","bēizi","taza, vaso"],["手机","shǒujī","teléfono celular"],["电脑","diànnǎo","computadora"],["里","lǐ","dentro; en"],["上","shàng","arriba; sobre; subir"],["下","xià","abajo; bajar; siguiente"],["找","zhǎo","buscar; dar cambio"]]},{"n":1,"t":"El clima","p":[["天","tiān","día; cielo"],["天气","tiānqì","clima"],["怎么样","zěnmeyàng","qué tal; cómo va"],["今天","jīntiān","hoy"],["昨天","zuótiān","ayer"],["冷","lěng","frío"],["热","rè","caliente; caluroso"],["雨","yǔ","lluvia"],["下雨","xià yǔ","llover"],["雪","xuě","nieve"]]},{"n":1,"t":"Ir al médico","p":[["病","bìng","enfermedad; enfermarse"],["生病","shēngbìng","enfermarse; estar enfermo"],["看病","kànbìng","ir al médico; atender a un paciente"],["医生","yīshēng","médico"],["医院","yīyuàn","hospital"],["觉得","juéde","creer; opinar; parecerle a uno; sentir"],["休息","xiūxi","descansar"],["睡觉","shuìjiào","dormir"],["多","duō","muchos; más; cuánto"],["没事","méishì","no pasa nada; no importa; estar bien"]]},{"n":1,"t":"Ir al cine","p":[["看","kàn","mirar; ver; leer"],["电影","diànyǐng","película"],["电影院","diànyǐngyuàn","cine"],["好看","hǎokàn","bonito; que se ve bien; interesante (un libro o una película)"],["喜欢","xǐhuan","gustar"],["明天","míngtiān","mañana (el día siguiente)"],["晚上","wǎnshang","la noche"],["时候","shíhou","momento; cuando"],["男朋友","nánpéngyou","novio"],["女朋友","nǚpéngyou","novia"]]},{"n":1,"t":"Por teléfono","p":[["喂","wèi","hola (al teléfono); oye"],["电话","diànhuà","teléfono; llamada telefónica; número de teléfono"],["打电话","dǎ diànhuà","llamar por teléfono"],["给","gěi","dar; para; a"],["号","hào","fecha; número; talla"],["谁","shéi/shuí","quién"],["先生","xiānsheng","señor; esposo"],["女士","nǚshì","señora; dama"],["知道","zhīdào","saber (un dato); estar enterado"],["事","shì","asunto; cosa"]]},{"n":1,"t":"La jornada de trabajo","p":[["工作","gōngzuò","trabajo; empleo; trabajar"],["做","zuò","hacer; preparar"],["下午","xiàwǔ","la tarde"],["下班","xiàbān","salir del trabajo; terminar la jornada"],["回","huí","volver; regresar"],["晚","wǎn","tarde (no temprano); noche"],["时间","shíjiān","tiempo; periodo"],["小时","xiǎoshí","hora"],["分钟","fēnzhōng","minuto"],["还","hái","todavía; también"]]},{"n":1,"t":"Quedar un día","p":[["年","nián","año"],["月","yuè","mes; luna"],["日","rì","día (en una fecha); sol"],["星期","xīngqī","semana"],["星期日","xīngqīrì","domingo"],["星期天","xīngqītiān","domingo"],["好","hǎo","bueno; bien"],["见","jiàn","ver; encontrarse con"],["再见","zàijiàn","adiós"],["再","zài","otra vez; más; luego"]]},{"n":1,"t":"Hermanos","p":[["哥哥","gēge","hermano mayor"],["姐姐","jiějie","hermana mayor"],["弟弟","dìdi","hermano menor"],["妹妹","mèimei","hermana menor"],["大","dà","grande; mayor"],["小","xiǎo","pequeño; joven"],["都","dōu","todos; ambos"],["上学","shàngxué","ir a la escuela"],["今年","jīnnián","este año"],["我们","wǒmen","nosotros; nosotras"]]},{"n":1,"t":"Jugar con el perro","p":[["狗","gǒu","perro"],["猫","māo","gato"],["只","zhī","clasificador para animales y para una pieza de un par"],["它","tā","él o ella (para animales y cosas)"],["它们","tāmen","ellos (para animales y cosas)"],["孩子","háizi","niño; niña; hijo"],["玩","wán","jugar; divertirse"],["外边","wàibian","afuera"],["好玩儿","hǎowánr","divertido; entretenido"],["高兴","gāoxìng","feliz"]]},{"n":1,"t":"Cantar y saber hacer","p":[["会","huì","saber (hacer algo); marca algo que pasará"],["能","néng","poder; ser capaz de; tener permiso"],["可以","kěyǐ","poder; estar permitido"],["学","xué","aprender; estudiar"],["唱","chàng","cantar"],["歌","gē","canción"],["好听","hǎotīng","agradable de oír"],["中文","Zhōngwén","idioma chino"],["大家","dàjiā","todos (la gente)"],["非常","fēicháng","muy; extremadamente"]]},{"n":1,"t":"Cocinar en casa","p":[["做饭","zuò fàn","cocinar"],["午饭","wǔfàn","almuerzo"],["晚饭","wǎnfàn","cena"],["中午","zhōngwǔ","mediodía"],["超市","chāoshì","supermercado"],["水果","shuǐguǒ","fruta"],["家人","jiārén","familiares; miembros de la familia"],["正在","zhèngzài","estar (haciendo algo)"],["一些","yìxiē","algunos; unos cuantos"],["卖","mài","vender"]]},{"n":1,"t":"En la librería","p":[["书店","shūdiàn","librería"],["本","běn","clasificador para libros y cuadernos"],["店","diàn","tienda; local (como en 书店 y 饭店)"],["新","xīn","nuevo"],["这","zhè","este"],["那","nà","ese; eso; entonces"],["哪个","nǎge","cuál"],["这些","zhèxiē","estos"],["那些","nàxiē","esos; aquellos"],["少","shǎo","pocos; poco"]]},{"n":1,"t":"Dónde queda","p":[["住","zhù","vivir (en un lugar)"],["哪里","nǎlǐ","dónde"],["这里","zhèlǐ","aquí"],["那里","nàlǐ","allí; ese lugar"],["这儿","zhèr","aquí"],["那儿","nàr","allí"],["边","biān","lado; a la vez (como en 边…边…)"],["前","qián","delante; antes; hace (tiempo)"],["后","hòu","después; detrás"],["外","wài","afuera; exterior"]]},{"n":1,"t":"Pedir perdón","p":[["对不起","duìbuqǐ","perdón; disculpe"],["没关系","méi guānxi","no importa, está bien"],["对","duì","correcto; hacia; respecto de"],["不要","búyào","no (para pedir que no se haga algo)"],["说话","shuōhuà","hablar"],["听见","tīngjiàn","oír"],["看见","kànjiàn","ver"],["请问","qǐngwèn","disculpe (para preguntar algo)"],["电视","diànshì","televisión"],["开","kāi","abrir; encender; manejar (un vehículo)"]]},{"n":1,"t":"La escuela","p":[["小学","xiǎoxué","escuela primaria"],["小学生","xiǎoxuéshēng","estudiante de primaria"],["中学","zhōngxué","secundaria"],["中学生","zhōngxuéshēng","estudiante de secundaria"],["小朋友","xiǎopéngyǒu","niño; niña (trato cariñoso)"],["男","nán","hombre; masculino"],["女","nǚ","mujer; femenino"],["们","men","sufijo de plural para personas"],["他们","tāmen","ellos"],["她们","tāmen","ellas"]]},{"n":1,"t":"Dinero y años","p":[["千","qiān","mil"],["元","yuán","yuan"],["去年","qùnián","el año pasado"],["明年","míngnián","el año que viene"],["开车","kāichē","manejar (un auto)"],["这边","zhèbiān","este lado; aquí"],["那边","nàbiān","allí; por allá"],["你们","nǐmen","ustedes"],["哪些","nǎxiē","cuáles"],["有点儿","yǒudiǎnr","un poco; algo"]]},{"n":1,"t":"De día y de noche","p":[["白天","báitiān","el día (las horas de luz); de día"],["早","zǎo","temprano; buenos días"],["睡","shuì","dormir"],["读书","dúshū","leer (un libro); estudiar"],["一半","yíbàn","la mitad"],["一下","yíxià","un momento; una vez (acción breve)"],["有的","yǒude","algunos"],["有些","yǒuxiē","algunos; un poco"],["些","xiē","algunos; unos pocos"],["真","zhēn","de verdad; real"]]},{"n":2,"t":"Presentar a alguien","p":[["姓","xìng","apellido; apellidarse"],["姓名","xìngmíng","nombre completo"],["名","míng","clasificador para personas; nombre (como en 有名)"],["位","wèi","clasificador cortés para personas; posición; asiento"],["介绍","jièshào","presentar; recomendar; presentación"],["丈夫","zhàngfu","esposo; marido"],["妻子","qīzi","esposa"],["自己","zìjǐ","uno mismo; sí mismo"],["不好意思","bù hǎoyìsi","disculpa (por algo leve); sentir vergüenza"],["外国","wàiguó","país extranjero"]]},{"n":2,"t":"Los abuelos y los niños","p":[["爷爷","yéye","abuelo (paterno)"],["奶奶","nǎinai","abuelita; (informal) abuela paterna"],["男孩儿","nánháir","niño; chico"],["女孩儿","nǚháir","niña; chica"],["小孩儿","xiǎoháir","niño; niña"],["小时候","xiǎoshíhou","en la infancia"],["从小","cóngxiǎo","desde la infancia; desde pequeño"],["笑","xiào","reír; sonreír"],["教","jiāo","enseñar"],["画","huà","dibujar; pintar; cuadro"]]},{"n":2,"t":"Cómo es una persona","p":[["高","gāo","alto"],["个子","gèzi","estatura"],["长","cháng","largo"],["头","tóu","cabeza"],["眼睛","yǎnjing","ojo"],["手","shǒu","mano"],["比","bǐ","que (en comparaciones: A 比 B); comparar"],["那么","nàme","tan; así; entonces"],["这么","zhème","tan; así; de esta manera"],["最","zuì","el más; la más"]]},{"n":2,"t":"Ropa y colores","p":[["颜色","yánsè","color"],["黑色","hēisè","negro"],["白色","báisè","blanco"],["红色","hóngsè","rojo"],["绿色","lǜsè","verde"],["裤子","kùzi","pantalones; pantalón"],["条","tiáo","clasificador para objetos largos y estrechos"],["商场","shāngchǎng","centro comercial"],["花","huā","gastar; emplear"],["万","wàn","diez mil"]]},{"n":2,"t":"Pedir en un restaurante","p":[["饭馆","fànguǎn","restaurante"],["点","diǎn","hora (como en 两点); un poco"],["肉","ròu","carne"],["鱼","yú","pez; pescado"],["咖啡","kāfēi","café"],["红茶","hóngchá","té negro"],["绿茶","lǜchá","té verde"],["奶茶","nǎichá","té con leche"],["还是","háishi","o (en preguntas); todavía; mejor (para sugerir)"],["不错","búcuò","bastante bueno; no está mal"]]},{"n":2,"t":"En el salón","p":[["教室","jiàoshì","aula"],["班","bān","clase (grupo); turno"],["书包","shūbāo","mochila escolar"],["本子","běnzi","cuaderno"],["笔","bǐ","bolígrafo; lápiz o pluma"],["词","cí","palabra; término"],["题","tí","pregunta; ejercicio (de un examen o tarea)"],["懂","dǒng","entender"],["拿","ná","sostener; tomar"],["忘","wàng","olvidar"]]},{"n":2,"t":"Los exámenes","p":[["考试","kǎoshì","examen; presentar un examen"],["考","kǎo","presentar un examen; examinar"],["准备","zhǔnbèi","preparar; alistarse"],["开学","kāixué","empezar el curso o semestre"],["开始","kāishǐ","empezar; comenzar; comienzo"],["完","wán","terminar; estar acabado"],["错","cuò","equivocado; error"],["记得","jìde","recordar"],["高中","gāozhōng","bachillerato; últimos años de secundaria"],["得","de","partícula que introduce el complemento de grado o resultado"]]},{"n":2,"t":"Tiempo libre","p":[["爱好","àihào","pasatiempo; afición"],["跳舞","tiàowǔ","bailar"],["上网","shàngwǎng","navegar por la red; conectarse"],["网上","wǎngshang","en línea"],["有意思","yǒu yìsi","interesante; divertido"],["没意思","méi yìsi","aburrido; sin interés"],["有时","yǒushí","a veces; de vez en cuando"],["经常","jīngcháng","a menudo; con frecuencia"],["每","měi","cada"],["周","zhōu","semana"]]},{"n":2,"t":"Deporte","p":[["运动","yùndòng","deporte; hacer ejercicio"],["跑步","pǎobù","correr; trotar"],["跑","pǎo","correr"],["游泳","yóuyǒng","nadar"],["游","yóu","nadar"],["篮球","lánqiú","baloncesto"],["足球","zúqiú","fútbol; pelota de fútbol"],["球","qiú","pelota"],["踢","tī","patear; jugar"],["打","dǎ","golpear; pegar; hacer"]]},{"n":2,"t":"Me siento mal","p":[["身体","shēntǐ","salud; cuerpo (humano)"],["舒服","shūfu","cómodo; sentirse bien"],["疼","téng","doler; dolor"],["累","lèi","cansado"],["药","yào","medicina"],["药店","yàodiàn","farmacia; droguería"],["因为","yīnwèi","porque"],["所以","suǒyǐ","así; por lo tanto; en consecuencia"],["为什么","wèi shénme","¿por qué?; ¿por qué razón?"],["次","cì","clasificador para las veces que ocurre una acción"]]},{"n":2,"t":"Moverse por la ciudad","p":[["地铁","dìtiě","metro (ferrocarril); subterráneo"],["公交车","gōngjiāochē","autobús urbano"],["打车","dǎchē","tomar un taxi"],["站","zhàn","estación; parada"],["车站","chēzhàn","estación (de tren o autobús); parada"],["快","kuài","rápido; pronto"],["慢","màn","lento"],["等","děng","esperar; etcétera"],["从","cóng","desde"],["一会儿","yíhuìr","un rato; un momento"]]},{"n":2,"t":"Dar direcciones","p":[["离","lí","estar a (cierta distancia) de"],["远","yuǎn","lejos"],["近","jìn","cerca"],["路","lù","camino; calle"],["往","wǎng","hacia"],["走","zǒu","caminar; irse"],["左","zuǒ","izquierda"],["右","yòu","derecha"],["左边","zuǒbian","el lado izquierdo; la izquierda"],["右边","yòubian","el lado derecho (en contraposición al izquierdo)"]]},{"n":2,"t":"Dónde está cada cosa","p":[["前面","qiánmiàn","delante; adelante; la parte de adelante"],["后面","hòumiàn","detrás"],["旁边","pángbiān","al lado, junto a"],["上面","shàngmiàn","encima; arriba"],["下面","xiàmiàn","debajo; abajo; siguiente"],["里面","lǐmiàn","dentro; interior"],["外面","wàimiàn","afuera; parte exterior"],["楼","lóu","edificio; piso"],["门口","ménkǒu","entrada; puerta (el lugar)"],["面","miàn","lado (como en 里面 y 外面); cara; fideos"]]},{"n":2,"t":"En casa","p":[["床","chuáng","cama"],["间","jiān","clasificador para habitaciones"],["门","mén","puerta"],["打开","dǎkāi","abrir; encender"],["坏","huài","malo; roto; descomponerse"],["洗","xǐ","lavar; enjuagar"],["洗手间","xǐshǒujiān","baño; sanitario"],["着","zhe","acción en curso (sufijo verbal); estado continuo"],["正","zhèng","justo (en ese momento); en medio de"],["起来","qǐlái","levantarse, ponerse de pie, surgir, empezar"]]},{"n":2,"t":"Entrar y salir","p":[["进","jìn","entrar"],["进来","jìnlái","entrar (hacia quien habla)"],["进去","jìnqù","entrar (alejándose de quien habla)"],["出","chū","salir; ocurrir (como en 出事)"],["出来","chūlái","salir (hacia quien habla)"],["出去","chūqù","salir (alejándose de quien habla)"],["过来","guòlái","venir (hacia quien habla); acercarse"],["别","bié","no (para pedir que no se haga algo)"],["动","dòng","moverse; mover"],["啊","a","partícula que da énfasis o suaviza; ah"]]},{"n":2,"t":"Ir y volver","p":[["上来","shànglái","subir (hacia quien habla)"],["上去","shàngqù","subir (alejándose de quien habla)"],["下来","xiàlái","bajar o venir hacia aquí"],["下去","xiàqù","bajar o alejarse de aquí"],["回来","huílái","volver (hacia quien habla)"],["回去","huíqù","volver (alejándose de quien habla)"],["过去","guòqù","ir (hacia allá); pasar"],["走路","zǒulù","caminar; ir a pie"],["快要","kuàiyào","a punto de (hacer algo); por (hacer algo)"],["就","jiù","enseguida; entonces; solo; exactamente; ya"]]},{"n":2,"t":"Viajar","p":[["旅游","lǚyóu","viajar; hacer turismo"],["出国","chūguó","ir al extranjero; salir del país"],["飞","fēi","volar"],["机场","jīchǎng","aeropuerto"],["机票","jīpiào","boleto de avión"],["酒店","jiǔdiàn","hotel"],["票","piào","boleto"],["门票","ménpiào","boleto de entrada"],["希望","xīwàng","esperar; desear; anhelar"],["过","guò","pasar; cruzar; celebrar"]]},{"n":2,"t":"Cumpleaños y fiestas","p":[["生日","shēngrì","cumpleaños"],["送","sòng","entregar; regalar; despedir"],["手表","shǒubiǎo","reloj de pulsera"],["包","bāo","bolsa; paquete; envolver"],["花","huā","gastar; emplear"],["快乐","kuàilè","feliz"],["过","guò","pasar; cruzar; celebrar"],["过年","guònián","celebrar el Año Nuevo chino"],["一起","yìqǐ","juntos; en el mismo lugar"],["跟","gēn","con; seguir"]]},{"n":2,"t":"El tiempo y los planes","p":[["阴","yīn","nublado"],["晴","qíng","despejado; soleado"],["出门","chūmén","salir de casa"],["路上","lùshang","en el camino; de camino; en ruta"],["可能","kěnéng","posible; probable; tal vez"],["虽然","suīrán","aunque; si bien"],["但是","dànshì","pero; sin embargo"],["但","dàn","pero"],["鸟","niǎo","pájaro"],["地","de","partícula que une la manera con el verbo (como «-mente»)"]]},{"n":2,"t":"Pedir ayuda","p":[["帮","bāng","ayudar"],["帮忙","bāngmáng","ayudar"],["事情","shìqing","asunto; cosa"],["告诉","gàosu","decir; informar"],["意思","yìsi","significado; lo que alguien quiere decir"],["让","ràng","dejar; hacer; ceder"],["这样","zhèyàng","así; de esta manera; de este tipo"],["那样","nàyàng","así; de esa manera; de ese tipo"],["已经","yǐjīng","ya"],["时","shí","cuando; momento"]]},{"n":3,"t":"Mudarse","p":[["搬家","bānjiā","mudarse (de casa)"],["搬","bān","mover; cargar; mudarse"],["房子","fángzi","casa"],["邻居","línjū","vecino"],["小区","xiǎoqū","conjunto residencial; barrio"],["附近","fùjìn","cerca; alrededores"],["楼梯","lóutī","escalera"],["电梯","diàntī","ascensor"],["层","céng","piso; nivel; capa"],["以前","yǐqián","antes; antaño; anterior"]]},{"n":3,"t":"Las cosas de la casa","p":[["屋子","wūzi","habitación; cuarto"],["沙发","shāfā","sofá"],["灯","dēng","lámpara; luz"],["冰箱","bīngxiāng","refrigerador"],["空调","kōngtiáo","aire acondicionado"],["洗衣机","xǐyījī","lavadora; máquina de lavar"],["卫生间","wèishēngjiān","baño"],["关","guān","cerrar; apagar"],["放","fàng","poner; soltar; reproducir"],["把","bǎ","partícula que adelanta el objeto; clasificador para objetos con mango"]]},{"n":3,"t":"Limpiar y asearse","p":[["打扫","dǎsǎo","limpiar; barrer"],["干净","gānjìng","limpio"],["脏","zāng","sucio"],["扫","sǎo","barrer; escanear"],["地","de","partícula que une la manera con el verbo (como «-mente»)"],["刷","shuā","cepillar; pasar (una tarjeta)"],["牙","yá","diente"],["牙刷","yáshuā","cepillo de dientes"],["洗澡","xǐzǎo","darse un baño"],["一块儿","yíkuàir","juntos; en el mismo lugar (hablado, erhua)"]]},{"n":3,"t":"Probarse ropa","p":[["衬衫","chènshān","camisa; blusa"],["上衣","shàngyī","prenda de arriba (camisa, chaqueta)"],["大衣","dàyī","abrigo"],["裙子","qúnzi","falda"],["短裤","duǎnkù","pantalones cortos; shorts"],["鞋","xié","zapato"],["双","shuāng","par; clasificador para pares"],["短","duǎn","corto (de largo)"],["合适","héshì","adecuado; apropiado; conveniente"],["试","shì","intentar; probar"]]},{"n":3,"t":"La cara y el cuerpo","p":[["头发","tóufa","cabello (de la cabeza)"],["耳朵","ěrduo","oreja"],["嘴","zuǐ","boca"],["脸","liǎn","cara"],["脚","jiǎo","pie"],["腿","tuǐ","pierna"],["胖","pàng","gordo"],["瘦","shòu","delgado; adelgazar"],["矮","ǎi","bajo (de estatura o de altura)"],["身高","shēngāo","altura (de una persona)"]]},{"n":3,"t":"Gente de todas las edades","p":[["男人","nánrén","un hombre; un varón; hombres"],["女人","nǚrén","mujer"],["年轻","niánqīng","joven"],["老","lǎo","viejo; siempre"],["老人","lǎorén","anciano o anciana; los mayores; sus padres o abuelos ancianos"],["大人","dàren","adulto"],["叔叔","shūshu","(informal) hermano menor del padre; tío"],["阿姨","āyí","tía; señora (trato cariñoso)"],["可爱","kě’ài","lindo; adorable; simpático; encantador"],["像","xiàng","parecerse a; como"]]},{"n":3,"t":"La familia en una foto","p":[["爱人","àiren","esposo; esposa"],["夫妻","fūqī","marido y mujer; pareja casada"],["结婚","jiéhūn","casarse"],["姐妹","jiěmèi","hermanas"],["咱们","zánmen","nosotros (incluyendo al oyente); nos; nuestro"],["出生","chūshēng","nacer"],["长","cháng","largo"],["一样","yíyàng","lo mismo; igual; equivalente a"],["照片","zhàopiàn","imagen; fotografía"],["照相","zhàoxiàng","tomar una fotografía"]]},{"n":3,"t":"Buenos y malos ratos","p":[["开心","kāixīn","contento; feliz"],["难过","nánguò","triste"],["生气","shēngqì","enojado; furioso"],["哭","kū","llorar"],["担心","dānxīn","preocuparse; sentir ansiedad"],["放心","fàngxīn","quedarse tranquilo; estar tranquilo; sentirse aliviado"],["害怕","hàipà","tener miedo; temer"],["着急","zháojí","preocuparse; sentir ansiedad"],["急","jí","con prisa; urgente; impaciente"],["别人","biérén","otros; otras personas; otra persona"]]},{"n":3,"t":"Condiciones","p":[["如果","rúguǒ","si; en el caso de que"],["的话","dehuà","si (tras una cláusula condicional)"],["只要","zhǐyào","siempre que; con tal de que; a condición de que"],["只有","zhǐyǒu","solo; únicamente"],["才","cái","recién; apenas (más tarde de lo esperado); solo entonces"],["一定","yídìng","seguramente; ciertamente; necesariamente; definitivo"],["当然","dāngrán","por supuesto; naturalmente"],["得","de","partícula que introduce el complemento de grado o resultado"],["该","gāi","deber; ya es hora de; tocarle a uno"],["不用","búyòng","no hace falta"]]},{"n":3,"t":"Cuidar a los demás","p":[["帮助","bāngzhù","ayudar; ayuda"],["关心","guānxīn","preocuparse por; interesarse por"],["照顾","zhàogù","cuidar de; atender"],["关系","guānxì","relación; concernir"],["热情","rèqíng","amable; cálido; entusiasta"],["同意","tóngyì","estar de acuerdo; consentir; aprobar"],["愿意","yuànyì","estar dispuesto a; querer"],["其他","qítā","otro; demás"],["心里","xīnlǐ","en el corazón; por dentro"],["感到","gǎndào","sentir; percibir; advertir"]]},{"n":3,"t":"En la mesa","p":[["饿","è","tener hambre; hambriento"],["饱","bǎo","lleno; comer hasta llenarse"],["渴","kě","tener sed; sediento"],["碗","wǎn","tazón; clasificador para tazones de comida"],["筷子","kuàizi","palillos"],["勺子","sháozi","cuchara"],["盘子","pánzi","plato"],["尝","cháng","probar (comida)"],["先","xiān","primero; antes"],["菜单","càidān","menú"]]},{"n":3,"t":"Bebidas y dulces","p":[["啤酒","píjiǔ","cerveza"],["酒","jiǔ","licor; alcohol; vino"],["饮料","yǐnliào","bebida"],["矿泉水","kuàngquánshuǐ","agua mineral"],["瓶子","píngzi","botella"],["冰","bīng","hielo; helado (muy frío)"],["冰激凌","bīngjīlíng","helado"],["蛋糕","dàngāo","pastel"],["甜","tián","dulce"],["糖","táng","azúcar; caramelo"]]},{"n":3,"t":"Hacer el mercado","p":[["鸡","jī","pollo"],["羊","yáng","oveja; cabra"],["牛","niú","vaca; toro"],["西瓜","xīguā","sandía"],["香蕉","xiāngjiāo","plátano"],["新鲜","xīnxiān","fresco (un alimento)"],["外卖","wàimài","comida para llevar o entrega a domicilio"],["方便面","fāngbiànmiàn","fideos instantáneos"],["公斤","gōngjīn","kilogramo"],["斤","jīn","medio kilo (500 gramos)"]]},{"n":3,"t":"Tener invitados","p":[["请客","qǐngkè","invitar (pagar la cuenta)"],["客人","kèrén","invitado; cliente"],["做客","zuòkè","ser huésped o visitante"],["礼物","lǐwù","regalo; obsequio"],["欢迎","huānyíng","dar la bienvenida; recibir"],["收到","shōudào","recibir"],["收","shōu","recibir; recolectar; cobrar"],["一共","yígòng","en total; en conjunto; en suma"],["特别","tèbié","especialmente; muy; especial"],["带","dài","llevar; traer"]]},{"n":3,"t":"Verse con un amigo","p":[["见面","jiànmiàn","reunirse con alguien (cara a cara); encuentro"],["聊","liáo","charlar"],["聊天儿","liáotiānr","charlar (hablado, erhua)"],["好久","hǎojiǔ","mucho tiempo"],["不见","bújiàn","no ver; no encontrarse; haber desaparecido; estar ausente"],["久","jiǔ","mucho tiempo"],["后天","hòutiān","pasado mañana"],["周末","zhōumò","fin de semana"],["最近","zuìjìn","últimamente; hace poco"],["迟到","chídào","llegar tarde"]]},{"n":3,"t":"Antes y después","p":[["前天","qiántiān","anteayer"],["前年","qiánnián","el año antepasado"],["后年","hòunián","dentro de dos años"],["刚","gāng","recién; acabar de"],["刚才","gāngcái","hace un momento; hace un instante"],["刚刚","gānggāng","hace muy poco; hace apenas un momento"],["以后","yǐhòu","después; más adelante; en el futuro"],["后来","hòulái","después; tras; más tarde"],["然后","ránhòu","entonces; después"],["过去","guòqù","ir (hacia allá); pasar"]]},{"n":3,"t":"Las estaciones","p":[["春天","chūntiān","primavera (estación)"],["夏天","xiàtiān","verano"],["秋天","qiūtiān","otoño"],["冬天","dōngtiān","invierno"],["季节","jìjié","estación (del año); temporada"],["四季","sìjì","las cuatro estaciones"],["季","jì","estación (del año)"],["凉快","liángkuai","fresco (el clima, agradable)"],["刮","guā","soplar (el viento)"],["风","fēng","viento"]]},{"n":3,"t":"Unir ideas","p":[["不但","búdàn","no solo"],["而且","érqiě","además; por otra parte; así como"],["可是","kěshì","pero; sin embargo"],["除了","chúle","además de; excepto; aparte de; junto con"],["以外","yǐwài","fuera de; además de; excepto"],["或","huò","o"],["或者","huòzhě","o"],["又","yòu","otra vez; además (又…又…)"],["只","zhī","clasificador para animales y para una pieza de un par"],["只是","zhǐshì","solo; nada más que"]]},{"n":3,"t":"El cielo y las flores","p":[["太阳","tàiyáng","el sol"],["月亮","yuèliang","la luna"],["雨衣","yǔyī","impermeable"],["伞","sǎn","paraguas"],["蓝","lán","azul"],["黄色","huángsè","amarillo"],["树","shù","árbol"],["草","cǎo","hierba; pasto"],["开花","kāihuā","florecer"],["变","biàn","cambiar; volverse"]]},{"n":3,"t":"De paseo por la naturaleza","p":[["山","shān","montaña; colina"],["河","hé","río"],["海","hǎi","mar"],["船","chuán","barco; barca"],["爬","pá","trepar; gatear"],["草地","cǎodì","césped; pasto"],["花园","huāyuán","jardín"],["园","yuán","jardín; parque"],["越","yuè","cuanto más... más...; cruzar; superar"],["安全","ānquán","seguro; seguridad; a salvo"]]},{"n":3,"t":"Animales","p":[["动物","dòngwù","animal"],["动物园","dòngwùyuán","zoológico"],["大熊猫","dàxióngmāo","oso panda (Ailuropoda melanoleuca)"],["马","mǎ","caballo"],["养","yǎng","criar; tener (mascotas); cultivar"],["骑","qí","montar (en bicicleta, a caballo)"],["公园","gōngyuán","parque"],["毛","máo","diez centavos (de yuan); pelo (de animal)"],["跳","tiào","saltar"],["怕","pà","tener miedo; temer"]]},{"n":3,"t":"Norte y sur","p":[["东","dōng","este"],["南","nán","sur"],["西","xī","oeste; occidental"],["北","běi","norte"],["东北","dōngběi","el noreste (de China)"],["东南","dōngnán","sureste"],["西北","xīběi","noroeste"],["西南","xīnán","suroeste"],["方向","fāngxiàng","dirección; orientación"],["中间","zhōngjiān","centro; medio; entre; en medio de"]]},{"n":3,"t":"Ciudades y países","p":[["东方","dōngfāng","este; Oriente"],["西方","xīfāng","el oeste; Occidente; los países occidentales"],["南方","nánfāng","sur; regiones del sur"],["北方","běifāng","norte; la parte norte del país"],["世界","shìjiè","mundo"],["国家","guójiā","país"],["城市","chéngshì","ciudad o pueblo"],["市","shì","ciudad"],["来自","láizì","venir de (un lugar)"],["外地","wàidì","otra ciudad; otra región"]]},{"n":3,"t":"En la calle","p":[["街","jiē","calle"],["马路","mǎlù","calle; camino"],["路边","lùbiān","borde de la calle; orilla del camino"],["路口","lùkǒu","cruce; intersección (de caminos)"],["红绿灯","hóng-lǜdēng","semáforo"],["汽车","qìchē","auto; vehículo"],["自行车","zìxíngchē","bicicleta; bici"],["辆","liàng","clasificador para vehículos"],["司机","sījī","conductor; chofer"],["小心","xiǎoxīn","cuidado; ten cuidado"]]},{"n":3,"t":"Llegar a un lugar","p":[["地图","dìtú","mapa"],["地点","dìdiǎn","lugar; sitio; ubicación"],["地方","dìfang","lugar; sitio; parte"],["向","xiàng","hacia; dirección"],["经过","jīngguò","pasar; atravesar; como resultado de"],["离开","líkāi","irse; partir"],["一直","yìzhí","todo el tiempo; sin parar; derecho (en línea recta)"],["直到","zhídào","hasta"],["到处","dàochù","en todas partes; en todos los lugares; por todos lados"],["方便","fāngbiàn","conveniente"]]},{"n":3,"t":"Tren y avión","p":[["出发","chūfā","partir; ponerse en marcha"],["高铁","gāotiě","tren de alta velocidad"],["检票","jiǎnpiào","revisar los boletos"],["起飞","qǐfēi","despegar (un avión)"],["晚点","wǎndiǎn","con retraso (tren, avión); más tarde"],["行李","xíngli","equipaje"],["箱子","xiāngzi","caja; maleta"],["护照","hùzhào","pasaporte"],["马上","mǎshàng","de inmediato; inmediatamente; ahora mismo"],["接","jiē","recoger (a alguien); contestar (el teléfono); recibir"]]},{"n":3,"t":"Vacaciones","p":[["宾馆","bīnguǎn","hotel"],["游客","yóukè","turista"],["相机","xiàngjī","cámara fotográfica"],["拍照","pāizhào","tomar una foto"],["假期","jiàqī","vacaciones"],["放假","fàngjià","tener vacaciones"],["休假","xiūjià","irse de vacaciones; tener un día libre; tomarse un permiso"],["打算","dǎsuàn","planear; proponerse"],["决定","juédìng","decidir; resolver; tomar una decisión"],["别的","biéde","demás; otro"]]},{"n":3,"t":"Fiestas y espectáculos","p":[["新年","xīnnián","Año Nuevo"],["节日","jiérì","fiesta; día festivo"],["过节","guòjié","celebrar una festividad"],["晚会","wǎnhuì","fiesta nocturna"],["表演","biǎoyǎn","actuar; interpretar"],["节目","jiémù","programa; número (de un programa)"],["参加","cānjiā","participar; unirse; tomar parte en"],["结束","jiéshù","terminar; acabar; concluir"],["节","jié","clasificador para clases; festividad"],["好多","hǎoduō","muchos; bastantes"]]},{"n":3,"t":"Entrenar y competir","p":[["比赛","bǐsài","encuentro; competencia"],["网球","wǎngqiú","tenis; pelota de tenis"],["羽毛球","yǔmáoqiú","bádminton"],["球场","qiúchǎng","cancha"],["体育","tǐyù","deporte; educación física"],["体育馆","tǐyùguǎn","gimnasio; estadio"],["运动会","yùndònghuì","competencia deportiva"],["运动员","yùndòngyuán","atleta"],["得分","défēn","obtener puntos; puntuación"],["锻炼","duànliàn","hacer ejercicio; entrenar"]]},{"n":3,"t":"En el hospital","p":[["感冒","gǎnmào","resfriarse; resfriado (común)"],["发烧","fāshāo","tener fiebre"],["病人","bìngrén","paciente; enfermo"],["检查","jiǎnchá","comprobar; examinar; inspeccionar"],["住院","zhùyuàn","quedarse en el hospital; estar hospitalizado"],["出院","chūyuàn","salir del hospital; ser dado de alta"],["健康","jiànkāng","salud; saludable"],["应该","yīnggāi","deber; tener que; haber de"],["需要","xūyào","necesitar"],["必须","bìxū","deber; tener que"]]},{"n":3,"t":"El colegio","p":[["年级","niánjí","grado; año (escolar)"],["班级","bānjí","clase (grupo de estudiantes); grado (en la escuela)"],["学期","xuéqī","semestre; periodo escolar"],["校园","xiàoyuán","campus"],["校长","xiàozhǎng","director o rector de una institución educativa"],["初中","chūzhōng","secundaria básica (abreviatura de 初级中学)"],["放学","fàngxué","salir de clases"],["男生","nánshēng","alumno; estudiante varón; muchacho; chico (hombre adulto joven)"],["女生","nǚshēng","alumna; estudiante mujer; muchacha"],["黑板","hēibǎn","pizarrón"]]},{"n":3,"t":"La lección","p":[["课本","kèběn","libro de texto"],["课文","kèwén","texto"],["句子","jùzi","oración"],["句","jù","frase; clasificador para frases"],["段","duàn","párrafo; tramo; clasificador para textos y periodos"],["页","yè","página; clasificador para páginas"],["遍","biàn","vez (de principio a fin)"],["练习","liànxí","practicar; ejercicio"],["作业","zuòyè","tarea; tarea escolar"],["讲","jiǎng","hablar; contar; explicar"]]},{"n":3,"t":"Repasar","p":[["复习","fùxí","repasar; revisar"],["笔记","bǐjì","apuntes; tomar notas"],["笔记本","bǐjìběn","cuaderno"],["记","jì","anotar; memorizar; recordar"],["练","liàn","practicar; entrenar; ejercitar"],["词典","cídiǎn","diccionario"],["字典","zìdiǎn","diccionario de caracteres chinos"],["查","chá","revisar; buscar; investigar"],["铅笔","qiānbǐ","lápiz"],["纸","zhǐ","papel"]]},{"n":3,"t":"Aprender un idioma","p":[["外语","wàiyǔ","lengua extranjera"],["语言","yǔyán","idioma; lengua"],["水平","shuǐpíng","nivel"],["提高","tígāo","elevar; aumentar; mejorar"],["留学","liúxué","estudiar en el extranjero"],["留学生","liúxuéshēng","estudiante internacional o en el extranjero"],["文化","wénhuà","cultura"],["历史","lìshǐ","historia"],["感兴趣","gǎn xìngqù","interesarse por"],["兴趣","xìngqù","interés; pasatiempo"]]},{"n":3,"t":"Fácil o difícil","p":[["成绩","chéngjì","notas; resultados"],["努力","nǔlì","hacer un gran esfuerzo; esforzarse"],["认真","rènzhēn","serio; aplicado; tomar en serio"],["聪明","cōngmíng","inteligente; listo"],["难","nán","difícil"],["容易","róngyì","fácil"],["简单","jiǎndān","simple; no complicado"],["数学","shùxué","matemáticas"],["难题","nántí","problema difícil"],["坚持","jiānchí","persistir en; perseverar"]]},{"n":3,"t":"Hacerse entender","p":[["回答","huídá","contestar; responder"],["明白","míngbai","entender; claro"],["清楚","qīngchu","claro; nítido; sin ambigüedad"],["懂得","dǒngde","entender; saber; comprender"],["忘记","wàngjì","olvidar"],["认得","rènde","reconocer; recordar algo (o a alguien) al verlo; conocer"],["对话","duìhuà","diálogo; conversación"],["怎样","zěnyàng","cómo; qué clase de"],["比如","bǐrú","por ejemplo; tal como"],["声音","shēngyīn","sonido; voz"]]},{"n":3,"t":"La oficina","p":[["办公室","bàngōngshì","oficina"],["同事","tóngshì","colega; compañero de trabajo"],["经理","jīnglǐ","gerente; director"],["会议","huìyì","reunión; conferencia"],["会","huì","saber (hacer algo); marca algo que pasará"],["开会","kāihuì","celebrar una reunión; asistir a una reunión"],["请假","qǐngjià","pedir un permiso, pedir licencia"],["室","shì","sala; cuarto (como en 教室 y 办公室)"],["重要","zhòngyào","importante"],["邮件","yóujiàn","correo electrónico; correo"]]},{"n":3,"t":"Hacer bien el trabajo","p":[["干","gàn","hacer; trabajar"],["工作日","gōngzuòrì","día laborable; jornada laboral; día de semana"],["平时","píngshí","normalmente; de costumbre"],["完成","wánchéng","cumplir; completar; llevar a cabo"],["办","bàn","hacer; encargarse de; tramitar"],["机会","jīhuì","oportunidad; ocasión"],["要求","yāoqiú","pedir; exigir; exigencia"],["员","yuán","miembro; personal"],["服务","fúwù","servir; servicio"],["满意","mǎnyì","satisfecho; complacido"]]},{"n":3,"t":"Resolver un problema","p":[["办法","bànfǎ","método; manera (de hacer algo)"],["方法","fāngfǎ","método; manera; medio"],["解决","jiějué","resolver; solucionar"],["发生","fāshēng","suceder; ocurrir; tener lugar"],["发现","fāxiàn","descubrir; darse cuenta"],["怎么办","zěnme bàn","¿qué hacer?; ¿y ahora qué?"],["不行","bùxíng","no poder; no estar permitido; no funcionar"],["奇怪","qíguài","extraño; raro"],["突然","tūrán","de repente; abruptamente"],["丢","diū","perder; tirar"]]},{"n":3,"t":"Banco y tarjetas","p":[["银行","yínháng","banco"],["银行卡","yínhángkǎ","tarjeta bancaria"],["信用卡","xìnyòngkǎ","tarjeta de crédito"],["卡","kǎ","tarjeta"],["借","jiè","pedir prestado; prestar"],["还","hái","todavía; también"],["换","huàn","cambiar; intercambiar; reemplazar"],["角","jiǎo","jiao (diez centavos de yuan); esquina; cuerno"],["只能","zhǐ néng","solo poder; obligado a hacer algo; no tener otra opción"],["号码","hàomǎ","número"]]},{"n":3,"t":"El celular","p":[["开机","kāijī","encender o iniciar una máquina"],["关机","guānjī","apagar (un aparato)"],["电","diàn","electricidad; batería (carga)"],["耳机","ěrjī","audífonos"],["网站","wǎngzhàn","sitio web"],["电子书","diànzǐshū","libro electrónico"],["游戏","yóuxì","juego"],["发","fā","enviar; mandar"],["邮箱","yóuxiāng","correo electrónico (la dirección); buzón"],["用","yòng","usar; emplear"]]},{"n":3,"t":"Noticias e historias","p":[["报纸","bàozhǐ","periódico"],["新闻","xīnwén","noticias"],["故事","gùshi","historia; cuento"],["信","xìn","carta; creer; confiar"],["封","fēng","clasificador para cartas; sellar"],["图书馆","túshūguǎn","biblioteca"],["有关","yǒuguān","relacionado con; acerca de"],["关于","guānyú","acerca de; respecto a; en cuanto a"],["名人","míngrén","persona famosa; celebridad"],["听说","tīngshuō","oír decir; se dice que"]]},{"n":3,"t":"Arte y gustos","p":[["音乐","yīnyuè","música"],["画家","huàjiā","pintor"],["有名","yǒumíng","famoso; conocido"],["喜爱","xǐ’ài","gustar; amar; ser aficionado a; favorito"],["关注","guānzhù","prestar atención; seguir de cerca"],["了解","liǎojiě","conocer a fondo; entender bien; informarse"],["受","shòu","recibir; aguantar (como en 受不了)"],["受到","shòudào","recibir (una influencia, una restricción, etc.); estar sometido a"],["难看","nánkàn","feo"],["难听","nántīng","desagradable de oír; ofensivo"]]},{"n":3,"t":"Comparar","p":[["比较","bǐjiào","bastante; comparar"],["更","gèng","más; aún más"],["最好","zuìhǎo","lo mejor es; más vale"],["极","jí","extremadamente; sumamente"],["挺","tǐng","bastante"],["几乎","jīhū","casi"],["不同","bù tóng","diferente; distinto; no el mismo; no igual"],["一般","yìbān","normalmente; común; regular"],["差","chà","malo; faltar"],["大小","dàxiǎo","tamaño"]]},{"n":3,"t":"Lo que creo","p":[["认为","rènwéi","creer; pensar que"],["以为","yǐwéi","creer (por error); pensar que"],["相信","xiāngxìn","creer (a alguien); estar convencido de"],["看来","kànlái","al parecer; pareciera que"],["好像","hǎoxiàng","como si; parecer que"],["大概","dàgài","probablemente; aproximadamente; aproximado"],["其实","qíshí","de hecho; en realidad; en efecto"],["可","kě","pero; muy (da énfasis)"],["行","xíng","está bien; de acuerdo; capaz"],["差不多","chàbuduō","casi; más o menos lo mismo"]]},{"n":3,"t":"Costumbres","p":[["生活","shēnghuó","vida; vivir"],["习惯","xíguàn","costumbre; acostumbrarse"],["常","cháng","a menudo"],["常常","chángcháng","con frecuencia; a menudo"],["总","zǒng","siempre"],["总是","zǒngshì","siempre; invariablemente"],["注意","zhùyì","prestar atención; tener cuidado"],["一边","yìbiān","mientras (一边…一边…); un lado"],["安静","ānjìng","tranquilo; silencioso"],["声","shēng","sonido; voz; clasificador para sonidos"]]},{"n":3,"t":"Elegir","p":[["选","xuǎn","seleccionar; elegir"],["选择","xuǎnzé","seleccionar; escoger; elegir"],["种","zhǒng","tipo; clasificador para clases"],["张","zhāng","clasificador para cosas planas: hojas, mesas, boletos"],["常见","cháng jiàn","visto con frecuencia; común; ver algo a menudo"],["常用","cháng yòng","de uso corriente"],["有用","yǒuyòng","útil"],["旧","jiù","viejo; usado; anterior"],["子","zi","sufijo de sustantivos (桌子, 鞋子)"],["名单","míngdān","lista de nombres"]]},{"n":3,"t":"Encuentros y despedidas","p":[["遇到","yùdào","encontrarse con; toparse con"],["遇见","yùjiàn","encontrarse"],["身边","shēnbiān","a su lado; a mano"],["面前","miànqián","delante de; de cara a; (en) presencia (de)"],["站","zhàn","estación; parada"],["起","qǐ","levantarse; empezar"],["终于","zhōngyú","al fin; al final; finalmente"],["不久","bùjiǔ","no mucho (después); antes de demasiado tiempo; pronto; poco después"],["分开","fēnkāi","separar; apartarse"],["被","bèi","por; marcador de pasiva"]]},{"n":3,"t":"Un mundo que cambia","p":[["变成","biànchéng","convertirse en; transformarse en; volverse"],["变化","biànhuà","cambio; variar"],["发展","fāzhǎn","desarrollar; desarrollo; crecimiento"],["环境","huánjìng","entorno; ambiente"],["影响","yǐngxiǎng","influir; influencia"],["主要","zhǔyào","principal; principalmente"],["为了","wèile","para; con el fin de"],["为","wèi","para; por el bien de"],["根据","gēnjù","sobre la base de; según"],["得到","dédào","conseguir; obtener; recibir"]]},{"n":3,"t":"Números, medidas y sueltas","p":[["以上","yǐshàng","o más; por encima de; lo anterior"],["以下","yǐxià","o menos; por debajo de; lo siguiente"],["米","mǐ","metro"],["刻","kè","cuarto (de hora)"],["加","jiā","añadir; sumar"],["中","zhōng","entre; en medio de; dentro de"],["得","de","partícula que introduce el complemento de grado o resultado"],["照","zhào","tomar (una foto); alumbrar"],["半天","bàntiān","un buen rato; medio día"],["最后","zuìhòu","último; final; en definitiva"]]}];
+const XM = {"greeting": "data:image/webp;base64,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"};
+const I = {
+  flecha: '<path d="M5 12h14M13 6l6 6-6 6"/>', lapiz: '<path d="M4 20l1-4L16 5l3 3L8 19z"/>',
+  casa: '<path d="M4 11l8-7 8 7v9H4z"/>', libro: '<path d="M4 5h7a2 2 0 011 1v13H4zM20 5h-7a1 1 0 00-1 1v13h8z"/>', juego: '<rect x="3" y="7" width="18" height="11" rx="4"/><path d="M8 10v4M6 12h4M16 12h.01"/>', yo: '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="10" r="3"/><path d="M6.5 18.5c2-4 9-4 11 0"/>',
+};
+const ico = (n) => `<svg class="ico" viewBox="0 0 24 24" aria-hidden="true">${I[n]}</svg>`;
+const esc = (s) => String(s).replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
+const tema = (t, n) => TEMAS.findIndex((x) => x.t === t && (!n || x.n === n));
+const plain = (s) => s.toLowerCase().normalize("NFD").replace(/\p{M}/gu, "");
+/** El alumno de ejemplo: HSK 2, y estas ya las vio. */
+const LEVEL = 2;
+const SEEN = new Set(["点", "还是", "次", "因为", "所以", "很", "请", "谢谢", "不客气", "多", "觉得"]);
+const COUNT = { 15: 5, 30: 10, 60: 10 };
+
+// Respuestas de ejemplo: lo que devolvería DeepSeek. Solo elige entre los temas; las palabras las pone Renshi.
+const CASOS = {
+  cena: { q: "El viernes ceno con los padres de mi amiga y no sé qué decir", t: tema("Presentar a alguien"), why: "Para presentarte con sus padres: tu apellido, tu nombre y quién es quién.", next: tema("Pedir en un restaurante"), nextWhy: "Para la cena: carne, pescado y qué tomar. Hazla antes del viernes." },
+  medico: { q: "Me siento mal y tengo que ir al médico", t: tema("Me siento mal"), why: "Para decir qué te duele y pedir medicina.", next: tema("Ir al médico"), nextWhy: "Lo básico: médico, hospital, descansar." },
+  lejos: { q: "Quiero hablar de criptomonedas", miss: "No tengo un tema de criptomonedas", t: tema("Banco y tarjetas"), why: "Lo más cercano que tengo es hablar de dinero y del banco." },
+  nose: { q: "No sé qué estudiar", kind: "hoy" },
+  oido: { q: "Me cuesta entender cuando hablan", kind: "oido" },
+};
+const IDEAS = ["cena", "medico", "oido", "nose"];
+const st = { view: "inicio", q: "", min: 15, r: null, find: "" };
+const $ = (s) => document.querySelector(s);
+
+/** Sin IA en el prototipo: los ejemplos y, si no, el tema que más palabras comparta con lo escrito. */
+function leer(q) {
+  const s = plain(q);
+  if (/no se (que|por)|lo que sea|cualquier|que me toca/.test(s)) return CASOS.nose;
+  if (/entender cuando|escuch|de oido|oir/.test(s)) return CASOS.oido;
+  if (/cripto|bitcoin/.test(s)) return CASOS.lejos;
+  if (/cen[oa]|restaurante|comer|menu/.test(s)) return CASOS.cena;
+  if (/medico|doctor|duele|enferm|me siento mal/.test(s)) return CASOS.medico;
+  const words = s.match(/\p{L}{4,}/gu) ?? [];
+  const stop = new Set("quiero necesito aprender hablar sobre para como tengo hacer clase chino decir algo cosas puedo voy estoy".split(" "));
+  const score = (t) => words.filter((w) => !stop.has(w)).reduce((n, w) => { const stem = w.slice(0, Math.max(4, w.length - 2)); return n + (plain(t.t).includes(stem) ? 3 : 0) + t.p.filter((p) => plain(p[2]).split(/[^a-z]+/).some((x) => x.startsWith(stem))).length; }, 0);
+  const best = TEMAS.map((t, i) => [score(t) - Math.max(0, t.n - LEVEL) * .5, i]).sort((a, b) => b[0] - a[0])[0];
+  return best[0] >= 1 ? { t: best[1], why: "Es el tema que más se acerca a lo que pides." } : null;
+}
+
+const mins = () => `<div class="mins" role="group" aria-label="Cuánto tiempo tienes">${[15, 30, 60].map((m) => `<button type="button" data-min="${m}" aria-pressed="${st.min === m}">${m} min</button>`).join("")}</div>`;
+const bar = (label, to) => `<div class="bar"><button type="button" data-go="${to}">← ${label}</button></div>`;
+const mine = () => st.q ? `<div class="mine"><p>«${esc(st.q)}»</p><button type="button" class="link" data-go="pedir">Cambiar</button></div>` : "";
+const fila = (i, extra) => { const t = TEMAS[i]; return `<button type="button" class="tema" data-tema="${i}"><span>${t.t}<small>${extra ?? `HSK ${t.n}`}</small></span><span class="zh" lang="zh-Hans">${t.p.slice(0, 2).map((p) => p[0]).join(" ")}</span></button>`; };
+/** Tres palabras del tema en español, sin repetir ni explicar gramática. */
+const resumen = (t) => [...new Set(t.p.map((p) => p[2].split(/[;(]/)[0].trim()).filter((m) => m && m.length < 16 && !/clasificador|partícula|sufijo|indica/i.test(m)))].slice(0, 3).join(", ");
+const nuevas = (t) => t.p.filter((p) => !SEEN.has(p[0])).slice(0, COUNT[st.min]);
+const img = (n) => `<img src="${XM[n]}" alt="" width="150" height="150">`;
+
+const V = {
+  inicio: () => `<div class="page">
+    <header class="hello"><div><small class="eye">Tu espacio de aprendizaje</small><h1>Hola, xuesheng</h1><p>Un poco de chino cada día.</p></div>${img("greeting")}</header>
+    <section class="today">
+      <small class="eye">Hoy</small>
+      <div class="row"><h2>Tu clase de hoy</h2><p class="n"><small>unos</small>14<small>min</small></p></div>
+      <p>Primero dime cuáles de estas 12 ya sabes: las demás son tus palabras nuevas.</p>
+      <div class="when"><p>¿Cuánto tiempo tienes?</p>${mins()}</div>
+      <button type="button" class="cta" data-go="hoy">Empezar la clase ${ico("flecha")}</button>
+      <div class="ask"><h3>¿Quieres aprender algo en especial?</h3>
+        <button type="button" class="line" data-go="pedir">Cuéntame y te armo una clase ${ico("lapiz")}</button></div>
+      <p class="links"><span>Ver los 7 bloques</span><span>Solo repasar · 12</span></p>
+    </section><h2 class="sigue">Sigue aprendiendo</h2><div class="ult"><small>Tu última colección</small></div></div>`,
+
+  pedir: () => `<form id="f"><div class="sheet"><div class="wrap">${bar("Inicio", "inicio")}
+      <div class="two"><div>
+        <div class="askhead"><h1>¿Qué necesitas aprender?</h1></div>
+        <textarea class="hand" id="q" maxlength="200" rows="3" aria-label="Qué necesitas aprender" placeholder="Cuéntame para qué lo necesitas, como se lo dirías a un profesor.">${esc(st.q)}</textarea>
+        <p class="why">Una IA (DeepSeek) lee esto para elegir tu tema. No escribas nombres ni datos personales.</p>
+      </div>
+      <div class="ideas"><h2>Por ejemplo</h2>${IDEAS.map((k) => `<button type="button" data-idea="${k}">${CASOS[k].q}${ico("flecha")}</button>`).join("")}
+        <div class="foot"><button type="button" class="link" data-go="temas">Prefiero ver los ${TEMAS.length} temas</button></div></div></div>
+    </div></div>
+    <div class="go"><div class="wrap"><button class="cta" id="send" ${st.q.trim() ? "" : "disabled"}>Preparar mi clase ${ico("flecha")}</button></div></div></form>`,
+
+  leyendo: () => `<div class="sheet"><div class="wrap" style="padding-top:12px">${mine()}<div class="wait" role="status">Buscando tu clase…</div></div></div>`,
+
+  clase: () => {
+    const { t: i, why, miss, next, nextWhy } = st.r; const t = TEMAS[i]; const w = nuevas(t); const seen = t.p.filter((p) => SEEN.has(p[0])).length;
+    return `<div class="sheet"><div class="wrap">${bar(st.q ? "Inicio" : "Temas", st.q ? "inicio" : "temas")}${mine()}
+      <div class="two res"><div class="ans">
+        ${miss ? `<p class="r" style="margin:0 0 14px"><b>${miss}.</b> ${why}</p>` : ""}
+        <h1>${t.t}</h1>
+        ${miss || !why ? "" : `<p class="r">${why}</p>`}
+        <p class="r">${t.n > LEVEL ? `Es de HSK ${t.n} y tú vas en HSK ${LEVEL}: te va a costar un poco más.` : `HSK ${t.n}.`}${seen ? ` Ya viste ${seen} de sus 10 palabras.` : ""}</p>
+        </div>
+      <div class="new"><h2>${w.length} palabras nuevas</h2>
+        <ol class="words" style="margin-top:10px">${w.map(([h, p, m]) => `<li><span class="zh" lang="zh-Hans" data-n="${[...h].length}">${h}</span><span><i lang="zh-Latn">${p}</i><b>${m.split(";").slice(0, 2).join(";")}</b></span></li>`).join("")}</ol></div>
+      <div class="rest"><div class="when"><p>¿Cuánto tiempo tienes?</p>${mins()}</div>
+        ${next !== undefined ? `<div class="after"><h2>Tu siguiente clase</h2><p>${nextWhy}</p>${fila(next)}</div>` : ""}</div></div>
+    </div></div>
+    <div class="go"><div class="wrap"><button type="button" class="soft" data-go="temas">Otro tema</button><button type="button" class="cta" data-go="lista">Empezar · ${st.min} min ${ico("flecha")}</button></div></div>`;
+  },
+
+  hoy: () => `<div class="sheet"><div class="wrap">${bar("Inicio", "inicio")}${mine()}<div class="ans"><h1>Empieza por tu clase de hoy</h1>
+      <p class="r">Ya está armada con lo que te toca: no tienes que elegir nada.</p><div class="when" style="padding-top:20px"><p>¿Cuánto tiempo tienes?</p>${mins()}</div></div></div></div>
+    <div class="go"><div class="wrap"><button type="button" class="soft" data-go="temas">Ver temas</button><button type="button" class="cta" data-go="lista">Empezar · ${st.min} min ${ico("flecha")}</button></div></div>`,
+
+  oido: () => `<div class="sheet"><div class="wrap">${bar("Inicio", "inicio")}${mine()}<div class="ans"><h1>Entonces, a entrenar el oído</h1>
+      <p class="r">Para esto no hace falta un tema nuevo: oyes palabras y frases que ya viste.</p>
+      <div class="cells">${[["句", "Frases", "Qué significa lo que oyes"], ["听", "Escuchar", "Qué palabra sonó"]].map(([h, n, d]) => `<button type="button" data-go="lista"><span class="mi zh" lang="zh-Hans"><span>${h}</span></span><b>${n}</b><small class="mut">${d}</small></button>`).join("")}</div></div></div></div>`,
+
+  confusa: () => `<form id="f"><div class="sheet"><div class="wrap">${bar("Inicio", "inicio")}
+      <div class="two"><div><div class="lost"><div role="alert"><h1>No entendí qué necesitas</h1><p>Dime dónde o con quién vas a usar el chino.</p></div></div>
+      <textarea class="hand" id="q" maxlength="200" rows="3" aria-label="Qué necesitas aprender">${esc(st.q)}</textarea></div>
+      <div class="ideas"><h2>Por ejemplo</h2>${IDEAS.slice(0, 2).map((k) => `<button type="button" data-idea="${k}">${CASOS[k].q}${ico("flecha")}</button>`).join("")}<div class="foot"></div></div></div></div></div>
+    <div class="go"><div class="wrap"><button type="button" class="soft" data-go="temas">Ver temas</button><button class="cta" id="send">Probar otra vez ${ico("flecha")}</button></div></div></form>`,
+
+  temas: (fail) => `<div class="sheet"><div class="wrap">${bar("Volver", fail ? "pedir" : "pedir")}${fail ? mine() : ""}
+      ${fail ? `<div class="lost" role="alert" ><div><h1>No pude buscar tu clase</h1><p>Intenta otra vez o elige tú el tema: la clase sale igual.</p></div></div><p style="padding-bottom:14px"><button type="button" class="link" data-retry>Intentar otra vez</button></p>` : `<div class="askhead"><h1>Elige un tema</h1></div>`}
+      <input class="find" id="find" type="search" value="${esc(st.find)}" placeholder="Busca: médico, trabajo, 买…" aria-label="Buscar un tema">
+      <div id="list" class="groups" style="padding-bottom:32px"></div></div></div>`,
+  caida: () => V.temas(true),
+
+  lista: () => { const t = st.r?.t !== undefined ? TEMAS[st.r.t] : null; const n = t ? nuevas(t).length : 5;
+    const S = { 15: [["Escuchar frases", "5 frases"], ["Repasar", "hasta 5 palabras"], ["Palabras nuevas", `${n} palabras`, 1], ["Completar", "5 palabras", 1], ["Tu frase", "1 frase", 1], ["Lo que falló", "hasta 4"]] };
+    S[30] = [["Escuchar frases", "5 frases"], ["Repasar", "hasta 10 palabras"], ["Palabras nuevas", `${n} palabras`, 1], ["Escuchar", "5 palabras"], ["Completar", "10 palabras", 1], ["Ordenar", "6 frases", 1], ["Tu frase", "2 frases", 1], ["Lo que falló", "hasta 5"]]; S[60] = S[30];
+    return `<div class="sheet"><div class="wrap">${bar("Volver", t ? "clase" : "inicio")}<div class="ans"><h1>${t ? t.t : "Tu clase de hoy"}</h1><p class="r">${t ? "Aquí empezaría la clase, con los ejercicios que ya conoces. En negrita, lo que sale del tema." : "Aquí empezaría lo de siempre."}</p>
+      ${t ? `<ol class="steps">${S[st.min].map(([a, b, k]) => `<li ${k ? "data-k" : ""}><span>${a}</span><small>${b}</small></li>`).join("")}</ol>` : `<p style="height:24px"></p>`}</div></div></div>
+    <div class="go"><div class="wrap"><button type="button" class="cta" data-go="inicio">Volver a empezar el prototipo</button></div></div>`; },
+};
+
+function pintarLista() {
+  const s = plain(st.find.trim());
+  const hits = TEMAS.map((t, i) => [t, i]).filter(([t]) => !s || plain(t.t).includes(s) || t.p.some(([h, p, m]) => h.includes(s) || plain(p).replace(/ /g, "").includes(s) || plain(m).includes(s)));
+  $("#list").innerHTML = hits.length ? [LEVEL, ...[1, 2, 3].filter((n) => n !== LEVEL)].map((n) => { const g = hits.filter(([t]) => t.n === n); return g.length ? `<h2 class="lev">HSK ${n}${n === LEVEL ? ", tu nivel" : ""}</h2>${g.map(([, i]) => fila(i, resumen(TEMAS[i]))).join("")}` : ""; }).join("") : `<p style="padding:28px 0">No hay temas con «${esc(st.find)}». Prueba con otra palabra.</p>`;
+}
+
+function ir(view) {
+  st.view = view;
+  $("#v").innerHTML = V[view]();
+  if (view === "temas" || view === "caida") pintarLista();
+  $(".nav").hidden = view !== "inicio";
+  $("#demo").value = [...$("#demo").options].some((o) => o.value === view) ? view : "";
+  scrollTo(0, 0);
+}
+let timer;
+function pedir(q) {
+  st.q = q.trim(); if (!st.q) return;
+  ir("leyendo"); clearTimeout(timer);
+  timer = setTimeout(() => { const r = leer(st.q); st.r = r; ir(!r ? "confusa" : r.kind ?? "clase"); }, 1100);
+}
+/** Estados del selector y del enlace (#cena…). */
+const ESTADOS = {
+  inicio: () => { st.q = ""; st.r = null; ir("inicio"); }, inicial: () => ESTADOS.inicio(),
+  pedir: () => { st.q = ""; ir("pedir"); }, leyendo: () => { st.q = CASOS.cena.q; ir("leyendo"); },
+  cena: () => { st.q = CASOS.cena.q; st.r = CASOS.cena; ir("clase"); }, lejos: () => { st.q = CASOS.lejos.q; st.r = CASOS.lejos; ir("clase"); },
+  hoy: () => { st.q = CASOS.nose.q; st.r = null; ir("hoy"); }, oido: () => { st.q = CASOS.oido.q; st.r = null; ir("oido"); },
+  confusa: () => { st.q = "asdf no me sale"; ir("confusa"); }, caida: () => { st.q = CASOS.cena.q; st.find = ""; ir("caida"); },
+  temas: () => { st.q = ""; st.find = ""; ir("temas"); }, lista: () => { st.r = CASOS.cena; ir("lista"); },
+};
+document.addEventListener("click", (e) => {
+  const b = e.target.closest("button"); if (!b) return;
+  const { go, min, idea, tema: t } = b.dataset;
+  if (min) { const y = scrollY; st.min = Number(min); ir(st.view); scrollTo(0, y); $(`[data-min="${min}"]`).focus({ preventScroll: true }); }
+  else if (idea) { pedir(CASOS[idea].q); }
+  else if (t) { if (st.view === "temas") st.q = ""; st.r = { t: Number(t) }; ir("clase"); }
+  else if ("retry" in b.dataset) pedir(st.q);
+  else if (go === "inicio") ESTADOS.inicio();
+  else if (go === "hoy") { st.r = null; ir("lista"); }
+  else if (go) { if (go === "temas") st.find = ""; ir(go); if (go === "pedir") $("#q").focus(); }
+});
+document.addEventListener("input", (e) => {
+  if (e.target.id === "q") { st.q = e.target.value; $("#send").disabled = !st.q.trim(); }
+  if (e.target.id === "find") { st.find = e.target.value; pintarLista(); }
+  if (e.target.id === "demo" && e.target.value) ESTADOS[e.target.value]();
+});
+document.addEventListener("submit", (e) => { e.preventDefault(); pedir($("#q").value); });
+document.addEventListener("keydown", (e) => { if (e.target.id === "q" && e.key === "Enter" && !e.shiftKey) { e.preventDefault(); pedir(e.target.value); } });
+const NAV = [["casa", "Inicio"], ["libro", "Aprende"], ["lapiz", "Practicar"], ["juego", "Juegos"], ["yo", "Perfil"]];
+$(".nav").innerHTML = NAV.map(([i, n]) => `<span>${ico(i)}${n}</span>`).join("");
+$(".side").innerHTML = `<span class="zh">认识</span>` + NAV.map(([i, n]) => `<p>${ico(i)}${n}</p>`).join("");
+const start = () => (ESTADOS[location.hash.slice(1)] ?? ESTADOS.inicio)();
+addEventListener("hashchange", start);
+start();
+}
+</script>
+</body>
+</html>

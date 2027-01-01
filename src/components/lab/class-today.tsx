@@ -547,7 +547,7 @@ const LEVELS: { level: StartLevel; sample: string; hint: string }[] = [
   { level: 3, sample: "搬家 比赛 参加 成绩 办法", hint: "Ya sé las 500 de HSK 1 y 2" },
 ];
 
-function StartLevelPicker({ current, busy, onPicked, onCancel }: { current: StartLevel | null; busy: boolean; onPicked: () => void; onCancel?: () => void }) {
+export function StartLevelPicker({ current, busy, onPicked, onCancel }: { current: StartLevel | null; busy: boolean; onPicked: () => void; onCancel?: () => void }) {
   const [saving, startTransition] = useTransition();
   const [failed, setFailed] = useState(false);
   const pick = (level: StartLevel) => {

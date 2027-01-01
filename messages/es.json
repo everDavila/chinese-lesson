@@ -970,6 +970,13 @@
           "bloques": "Segunda versión, sobre un diseño de Ever, y con otro nombre: antes era «Corta la frase». La oración es un bloque que se parte sin moverse, hay una pista por oración y la corrección sale justo debajo, palabra por palabra. Se puede volver a intentar."
         }
       },
+      "pide-tu-clase": {
+        "title": "Pide tu clase",
+        "summary": "Cuentas para qué necesitas el chino y una IA elige el tema; la clase sale con palabras que aún no viste.",
+        "history": {
+          "start": "Primer piloto: la IA elige entre los 100 temas de HSK 1 a 3, con cuenta. Lo que pides no se guarda."
+        }
+      },
       "corregir-mi-chino": {
         "title": "Corregir mi chino",
         "summary": "Escribes tu propia frase con dos palabras que estás aprendiendo y una IA te dice qué falló y por qué.",
@@ -2008,7 +2015,7 @@
     },
     "ai": {
       "title": "Inteligencia artificial en Gramática y Corregir mi chino",
-      "text": "En Gramática (en Practicar y en el laboratorio), cuando tu frase no está entre las respuestas previstas, se manda a DeepSeek para que diga si es correcta. Solo van la consigna y tu frase, desde el servidor, sin tu nombre, tu correo ni ningún identificador. DeepSeek es una empresa con sede en China y procesa los datos allí; su política dice que puede usar lo que recibe para mejorar sus modelos y no da un plazo de borrado. Por eso, no escribas datos personales en tus frases. La frase y la respuesta se guardan en Renshi, para no volver a preguntar lo mismo y para que el equipo las revise, y se cuenta cuántas consultas haces al día para poner un techo contra abusos. Las respuestas las genera una IA y pueden equivocarse. En «Corregir mi chino» y en «Tu frase» de Clase de hoy se mandan a DeepSeek, de la misma forma, tu frase, las dos palabras pedidas y lo que quisiste decir, si lo escribes. Ahí Renshi no guarda la frase: solo las palabras, si acertaste y el tipo de error. Si reportas una corrección, la frase sí se envía al equipo. Las preguntas del piloto «Preguntar en la ficha», ya retirado, siguen guardadas con su respuesta, sin decir de quién son. En «Conversa» (laboratorio) se manda a DeepSeek, de la misma forma, la conversación de la escena y lo que escribes en «¿Cómo lo digo?». Renshi no guarda la conversación: solo los puntos de gramática, si acertaste y el tipo de error, y cuántas consultas haces al día."
+      "text": "En Gramática (en Practicar y en el laboratorio), cuando tu frase no está entre las respuestas previstas, se manda a DeepSeek para que diga si es correcta. Solo van la consigna y tu frase, desde el servidor, sin tu nombre, tu correo ni ningún identificador. DeepSeek es una empresa con sede en China y procesa los datos allí; su política dice que puede usar lo que recibe para mejorar sus modelos y no da un plazo de borrado. Por eso, no escribas datos personales en tus frases. La frase y la respuesta se guardan en Renshi, para no volver a preguntar lo mismo y para que el equipo las revise, y se cuenta cuántas consultas haces al día para poner un techo contra abusos. Las respuestas las genera una IA y pueden equivocarse. En «Corregir mi chino» y en «Tu frase» de Clase de hoy se mandan a DeepSeek, de la misma forma, tu frase, las dos palabras pedidas y lo que quisiste decir, si lo escribes. Ahí Renshi no guarda la frase: solo las palabras, si acertaste y el tipo de error. Si reportas una corrección, la frase sí se envía al equipo. Las preguntas del piloto «Preguntar en la ficha», ya retirado, siguen guardadas con su respuesta, sin decir de quién son. En «Conversa» (laboratorio) se manda a DeepSeek, de la misma forma, la conversación de la escena y lo que escribes en «¿Cómo lo digo?». Renshi no guarda la conversación: solo los puntos de gramática, si acertaste y el tipo de error, y cuántas consultas haces al día. En «Pide tu clase» (laboratorio) se manda a DeepSeek, de la misma forma, lo que escribes que quieres aprender y tu nivel, para elegir un tema. Renshi no guarda ese texto, solo cuántas veces pides al día."
     },
     "voice": {
       "title": "Tu voz",
@@ -2034,6 +2041,6 @@
       "title": "Ver, corregir o borrar tus datos",
       "text": "Puedes pedirme una copia de tus datos, que los corrija o que borre tu cuenta con todo lo que guarda: escríbeme a {email} y lo hago a mano."
     },
-    "updated": "Última actualización: 30 de diciembre de 2026."
+    "updated": "Última actualización: 31 de diciembre de 2026."
   }
 }
