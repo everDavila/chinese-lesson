@@ -5813,3 +5813,12 @@ Capturas: `bitacora-capturas/2026-12-30/clase-hoja-*.png`.
 - **Sin probar:** celular real y producción con sesión.
 
 Capturas: `bitacora-capturas/2026-12-31/clase-hoja-antes-despues-390.png`, `clase-hoja-despues-1280.png`, `clase-hoja-despues-390-oscuro.png`.
+
+## 2026-12-31 — Propuesta: Inicio completo en hojas (rama `inicio-hoja`, SIN ACEPTAR)
+
+- **Por qué:** con la clase ya en hoja, lo de abajo parece otra pantalla: siete tarjetas redondeadas, cifras doradas y círculos rojos que compiten con «Empezar la clase». Las tres cifras de «Tu progreso» ya están en Perfil.
+- **Idea:** dos hojas cortas, «Para seguir» y «Tu ritmo». La semana son siete casillas con el carácter del día (一 a 日), en tinta si se practicó. Nivel: Acompañamiento.
+- **Prototipo:** `design/inicio/prototipo.html`, contra capturas de ahora con los mismos datos. Mirado a 320, 390 y 1280 px, claro y oscuro. Sin código de la app.
+- **Nuevo:** `tests/scripts/inicio-completo.mjs` captura Inicio entero, con un alumno de semanas y uno nuevo.
+
+Capturas: `bitacora-capturas/2026-12-31/inicio-completo-antes-*.png`, `inicio-propuesta-390.png`, `inicio-propuesta-1280.png`.
