@@ -5951,3 +5951,10 @@ Capturas: `bitacora-capturas/2026-12-31/clase-lab-frases-{antes,despues,portada,
 Capturas: `bitacora-capturas/2027-01-01/practicar-con-{hoja-390,hoja-1280-oscuro,elegir-hsk2-390,colecciones-390-oscuro,hsk2-1280-oscuro}.png` y `aprende-guiado-{portada-390,paso1-1280-oscuro,descubrir-390,comprender-390,paso3-390,cierre-390}.png`.
 
 - **Arreglos que pidió la integradora** (390 px). (1) En la tira compacta de Emparejar y Escuchar, la marca ✓ hacía que «Descubrir» pisara la casilla 句 y cortaba «Comprender»: la ✓ se quita en la tira compacta, lo actual va en negrita y lo que falta atenuado; ahora cabe a 360 px. (2) En el cierre, la columna de 64 px partía 运动会 y 运动员 en dos líneas: la columna toma el ancho de la palabra más larga, sin saltos. (3) `tests/scripts/aprende-guiado.mjs` se trababa en Emparejar porque cada clic a un botón que ya no respondía esperaba 30 s: ahora espera 1,5 s y todo el recorrido tarda 37 s. Probado contra `hanzi-dev` hasta el cierre, y la tira y el cierre con 运动会/图书馆 en una página con los estilos reales. Capturas: `aprende-guiado-tira-antes-390.png`, `aprende-guiado-tira-cierre-{antes-390,despues-390,despues-360-oscuro}.png`, `aprende-guiado-tira-despues-emparejar-390.png` y `aprende-guiado-cierre-despues-390.png`.
+## 2027-01-01 — Integración de espanol-neutro-gramatica, clase-hoja, clase-a-pedido, ia-correcciones y clase-arranca-con-frases
+
+- Unidas sobre `948d8031`, con GO de Ever. La migración de `clase-a-pedido` (`20261231000000_pide_tu_clase.sql`) ya estaba en producción: la aplicó su sesión, con respaldo.
+- `clase-arranca-con-frases` chocó primero en código con `clase-hoja`, en `today-class.tsx`; lo resolvió su sesión.
+- Pasan: tsc, eslint, 659 unitarias, validadores, test:db, build, 29 visuales, los recorridos de la clase y los de versión vieja. Xiaomo: 82 pasan y fallan las dos conocidas (`xiaomo-lab.spec.ts:53` y `:189`).
+- Sin probar: celular real, producción con sesión y respuestas reales de la IA (gastan DeepSeek).
+- `aprender-practicar` queda fuera: sus dos pilotos esperan el GO de Ever.
