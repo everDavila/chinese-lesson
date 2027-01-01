@@ -42,7 +42,7 @@ try {
   page.setDefaultTimeout(25_000);
   page.on("pageerror", (e) => check("sin errores de página", false, e.message));
   const shot = async (name) => { await page.addStyleTag({ content: "nextjs-portal{display:none!important}" }); await page.screenshot({ path: path.join(dir, `clase-${name.replace(/390$/, suffix)}.png`) }); };
-  const title = () => page.locator("main h1").first().innerText();
+  const title = () => page.locator("main h1").filter({ visible: true }).first().innerText();
 
   // Siete tandas vistas, 12 vencidas (la clase de 30 admite 20) y el resto para dentro de unos días.
   const known = batches.slice(0, before).flat();

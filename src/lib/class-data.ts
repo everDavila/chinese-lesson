@@ -305,7 +305,7 @@ async function sensesOf(stored: StoredClass, block: ClassBlock): Promise<{ sense
 
 export async function loadBlock(stored: StoredClass, index: number): Promise<LoadedBlock> {
   const block = stored.plan.blocks[index];
-  const none = (reason = "Este bloque se quedó sin material.") => ({ kind: "empty", reason }) as const;
+  const none = (reason = "Esta parte se quedó sin material.") => ({ kind: "empty", reason }) as const;
   if (!block) return none();
   if (block.kind === "comprobar") {
     if (!isUnsettled(stored.plan)) return none("Ya me dijiste cuáles sabes.");

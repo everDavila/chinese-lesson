@@ -54,18 +54,17 @@ try {
   await page.goto(base);
   const card = page.locator("section[aria-labelledby=today-title]");
   await card.getByText("15 min", { exact: true }).click();
-  await page.getByRole("button", { name: /^Ver los/ }).click();
   const text = await card.innerText();
   if (mode === "atraso") check("con mucho atraso no pregunta", !text.includes("¿Ya las sabes?") && !text.includes("Palabras nuevas"), text);
   else {
-    check("Inicio dice que primero pregunta", text.includes("Primero dime cuáles de estas 12 ya sabes") && text.includes("¿Ya las sabes?"), text);
+    check("Inicio dice que primero pregunta", /¿Ya las sabes\?\s+12 palabras/.test(text), text);
     await fits("Inicio");
     if (mode === "mitad") {
       await shot("inicio");
       for (const locale of ["en", "zh"]) {
         await page.goto(base.replace(/es$/, locale));
         const other = await page.locator("section[aria-labelledby=today-title]");
-        await other.getByRole("button", { expanded: false }).last().click();
+        await other.locator(".cla-row").first().waitFor();
         check(`en ${locale} el bloque sale traducido`, (await other.innerText()).includes(locale === "en" ? "Do you know these?" : "这些认识吗"));
       }
       await page.goto(base);
@@ -175,8 +174,7 @@ try {
       await page.goto(base);
       await btn("Hacer otra clase").click();
       await card.getByText("15 min", { exact: true }).click();
-      await page.getByRole("button", { name: /^Ver los/ }).click();
-      const again = await card.innerText();
+          const again = await card.innerText();
       check("la clase siguiente no vuelve a preguntar mientras haya pendientes de sobra", !again.includes("¿Ya las sabes?"), again);
     }
     await page.goto(`${base}/estudiante?repaso=errores`).catch(() => {});
