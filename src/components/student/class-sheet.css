@@ -25,9 +25,12 @@
 /* ---------- La portada, en Inicio ---------- */
 .cla-home { container-type: inline-size; min-width: 0; }
 .cla-head { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: end; padding: 0 0 0 20px; }
-.cla-head > :first-child { padding-bottom: 16px; }
-.cla-over { font-size: 15px; line-height: 1.4; color: var(--muted-foreground); overflow-wrap: anywhere; }
-.cla-big { margin-top: 4px; font: 600 clamp(28px, 8.2cqw, 38px)/1.08 var(--font-source-serif), serif; letter-spacing: -.01em; text-wrap: balance; }
+.cla-head > :first-child { padding-bottom: 12px; }
+.cla-big { font: 600 clamp(28px, 8.2cqw, 38px)/1.08 var(--font-source-serif), serif; letter-spacing: -.01em; text-wrap: balance; overflow-wrap: anywhere; }
+/* Un nombre largo va más pequeño y en dos líneas como mucho: no empuja la hoja. */
+.cla-big[data-long] { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; font-size: clamp(24px, 6cqw, 28px); }
+.cla-what { margin-top: 6px; font: 600 20px/24px var(--font-source-serif), serif; text-wrap: balance; }
+.cla-over { font-size: 14px; line-height: 20px; color: var(--muted-foreground); }
 .cla-xm { position: relative; z-index: 1; display: block; width: 112px !important; height: 112px !important; margin: 0 8px -6px 0; pointer-events: none; }
 .cla-box { background: var(--card); border-block: 1px solid var(--rule); }
 .cla-box .cla-sheet { border-bottom: 0; }

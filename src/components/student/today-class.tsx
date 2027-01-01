@@ -46,14 +46,15 @@ export function TodayClass({ today, dueCards, dueWrite, isNew, name, userId }: P
   return <Start today={today} onChangeLevel={() => setChanging(true)} student={student} foot={only} />;
 }
 
-/** El saludo y lo que toca, con Xiaomo apoyado en la hoja. */
-export function HomeHead({ student, over, title, expression }: { student: Student; over?: string; title: string; expression?: "neutral" | "encouraging" }) {
+/** El saludo en grande y, debajo, lo que toca; Xiaomo se apoya en la hoja. */
+export function HomeHead({ student, title, note, expression }: { student: Student; title: string; note?: string; expression?: "neutral" | "encouraging" }) {
   const t = useTranslations("StudentWorkspace");
   return (
     <header className="cla-head">
       <div>
-        <p className="cla-over">{over ?? t("greeting", { name: student.name })}</p>
-        <h1 id="today-title" className={cn("cla-big", recalc)}>{title}</h1>
+        <h1 className="cla-big" data-long={student.name.length > 14 || undefined}>{t("greeting", { name: student.name })}</h1>
+        <h2 id="today-title" className={cn("cla-what", recalc)}>{title}</h2>
+        {note && <p className={cn("cla-over", recalc)}>{note}</p>}
       </div>
       <StudentGreeting userId={student.userId} expression={expression} className="cla-xm" />
     </header>
@@ -192,7 +193,7 @@ function Resume({ today, student }: { today: Extract<HomeClass, { state: "open" 
   const { plan, block, left } = today;
   return (
     <>
-      <HomeHead student={student} over={t("classTitle")} title={t("classGoing", { block: t(`classBlock.${plan.blocks[block].kind}`) })} expression="encouraging" />
+      <HomeHead student={student} title={t("classTitle")} note={t("classGoing", { block: t(`classBlock.${plan.blocks[block].kind}`) })} expression="encouraging" />
       <div className="cla-box">
         <ClassProgress label={t("classProgress")} done={block} count={plan.blocks.length} />
         <div className="cla-do">

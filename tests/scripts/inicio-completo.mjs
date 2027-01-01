@@ -59,7 +59,7 @@ async function look(who, kind, [width, scheme, locale = "es"]) {
   const bad = await page.evaluate(() => {
     const out = [];
     if (document.documentElement.scrollWidth > innerWidth) out.push("la página se desborda");
-    for (const e of document.querySelectorAll(".ini, .ini *")) if (!e.closest(".sr-only") && e.clientWidth && e.scrollWidth > e.clientWidth + 1) out.push(`recorta ${e.className || e.tagName}`);
+    for (const e of document.querySelectorAll(".ini, .ini *, .cla-head h1, .cla-head h2")) if (!e.closest(".sr-only") && e.clientWidth && e.scrollWidth > e.clientWidth + 1) out.push(`recorta ${e.className || e.tagName}`);
     for (const e of document.querySelectorAll(".ini :is(a, button)")) if (e.getBoundingClientRect().height < 44) out.push(`bajo: ${e.textContent}`);
     return out;
   });
@@ -67,6 +67,8 @@ async function look(who, kind, [width, scheme, locale = "es"]) {
   if (width >= 1024) {
     const gap = await page.evaluate(() => { const s = document.querySelector(".ini-sheet"), b = document.querySelector(".cla-box"); return s.getBoundingClientRect().top - b.getBoundingClientRect().top; });
     check(`${kind} ${width}: las dos hojas empiezan a la misma altura`, Math.abs(gap) <= 2, gap);
+    const line = await page.evaluate(() => document.querySelector(".ini-title").getBoundingClientRect().bottom - document.querySelector(".cla-head > div").getBoundingClientRect().bottom);
+    check(`${kind} ${width}: los títulos de las dos columnas van en la misma línea`, Math.abs(line) <= 2, line);
   }
   await page.waitForTimeout(300);
   await page.screenshot({ fullPage: true, path: path.join(dir, `inicio-completo-${tag}-${kind}-${width}${scheme === "dark" ? "-oscuro" : ""}${locale === "es" ? "" : `-${locale}`}.png`) });
@@ -122,12 +124,25 @@ try {
   const first = await text(c);
   check("el alumno nuevo solo ve su ritmo", first.includes("Hoy empieza tu racha") && first.includes("su carácter pasa a tinta") && !/Para seguir|Tus palabras|semana pasada/.test(first), first);
 
+  check("el saludo es el título grande y debajo va lo que toca", (await b.locator(".cla-head h1").innerText()) === "Hola, xuesheng" && (await b.locator("#today-title").innerText()) === "Tu clase de hoy");
   const jobs = [
     ...[[320, "light"], [390, "light"], [390, "dark"], [700, "light"], [1024, "light"], [1280, "light"], [1280, "dark"], [390, "light", "en"], [390, "light", "zh"]].map((v) => [weeks, "semanas", v]),
     ...[[320, "dark"], [390, "light"], [1280, "light"]].map((v) => [fresh, "nuevo", v]),
     ...[[390, "dark"], [1024, "light"]].map((v) => [back, "pausa", v]),
   ];
   for (let i = 0; i < jobs.length; i += 5) await Promise.all(jobs.slice(i, i + 5).map((j) => look(...j)));
+
+  // Con la clase empezada: el saludo sigue arriba y debajo dice en qué parte va.
+  const e = await open(weeks, 390);
+  await e.getByRole("button", { name: "Empezar la clase" }).click();
+  await e.waitForURL(/estudiante\/clase/);
+  await e.context().close();
+  const half = await open(weeks, 390);
+  const head = (await half.locator(".cla-head").innerText()).replace(/\s+/g, " ");
+  check("a medias: saludo, clase de hoy y en qué parte va", head.includes("Hola, xuesheng Tu clase de hoy Vas en"), head);
+  // Un nombre largo no empuja la hoja ni descuadra las columnas.
+  must(await db.from("profiles").update({ display_name: "María Fernanda de los Ángeles" }).eq("id", back.id));
+  await Promise.all([look(weeks, "medias", [390, "light"]), look(weeks, "medias", [1280, "light"]), ...[320, 390, 1024, 1280].map((w) => look(back, "largo", [w, "light"]))]);
 } finally {
   await browser.close();
   for (const id of people) await db.auth.admin.deleteUser(id);

@@ -5823,6 +5823,17 @@ Capturas: `bitacora-capturas/2026-12-31/clase-hoja-antes-despues-390.png`, `clas
 
 Capturas: `bitacora-capturas/2026-12-31/inicio-completo-antes-*.png`, `inicio-propuesta-390.png`, `inicio-propuesta-1280.png`.
 
+## 2027-01-01 — Inicio saluda en grande (rama `inicio-hoja`, falta el visto bueno final de Ever)
+
+- **Por qué:** Ever comparó el Inicio anterior con el nuevo. El nuevo gana en claridad y el anterior recibía mejor. Aceptó Inicio con el saludo grande y pidió verlo.
+- **Qué cambia:** «Hola, nombre» es el título grande y debajo va lo que toca, del mismo tamaño y en la misma línea que «Para seguir». Vale para todos los estados de la clase.
+- **Lo que avisó la prueba:** a medias se perdía «Tu clase de hoy» y quedaba solo «Vas en Escuchar». Ahora van los dos, el segundo en pequeño.
+- **Nombre largo:** con más de 14 caracteres va en letra menor y en dos líneas como mucho; en tres empujaba la hoja 43 px.
+- **Probado contra `hanzi-dev`, compilado:** `inicio-completo` (con clase a medias y nombre largo) y Xiaomo (82 bien y los 2 fallos conocidos), con la versión final. `clase-en-inicio`, `nivel-en-inicio`, `lo-de-ayer` y `volver-con-atraso`, antes del ajuste del nombre largo. 645 unitarias, `tsc` y `eslint` sin errores.
+- **Sin probar:** Inicio cuando la clase no se puede armar, celular real y producción con sesión.
+
+Capturas: `bitacora-capturas/2027-01-01/inicio-completo-saludo-antes-despues-390.png`, `inicio-completo-saludo-semanas-1280.png`, `inicio-completo-saludo-medias-390.png`, `inicio-completo-saludo-largo-390.png`.
+
 ## 2026-12-31 — Inicio completo programado en hojas (rama `inicio-hoja`, FALTA QUE EVER LO ACEPTE)
 
 - **GO de Ever** a los cuatro cambios (2026-12-31): «Para seguir» y «Tu ritmo» en vez de siete tarjetas; la semana en caracteres; el progreso en una línea; y el alumno nuevo, solo con lo que puede usar.
