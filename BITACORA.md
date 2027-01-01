@@ -5838,7 +5838,7 @@ complemento, una tanda y el matiz de 爱. `validate:spanish` vigila ahora tambi�
 se revisó a mano. Admite una a una cuatro frases con perfecto natural en Latinoamérica («siempre han trabajado duro»).
 
 **Base.** Solo cambia una fila, el matiz de 爱 (`correcciones-aficion.json`). Cargada en `hanzi-dev` con respaldo; en producción, simulada:
-una fila, sin problemas. **Falta cargarla en producción, con GO de Ever.** No depende del despliegue.
+una fila, sin problemas. **Cargada en producción** con GO de Ever (respaldo `supabase-2027-01-01T0002.json`).
 
 **Pruebas.** 645 unitarias, eslint del guion, validate:content, validate:spanish y build bien; la escena se leyó en el HTML del build.
 **Sin probar:** en pantalla, visuales, Xiaomo y producción. No cubre los significados de HSK 4 a 9. Sin capturas: son microcambios de texto.
