@@ -5844,3 +5844,11 @@ una fila, sin problemas. **Cargada en producción** con GO de Ever (respaldo `su
 **Sin probar:** en pantalla, visuales, Xiaomo y producción. No cubre los significados de HSK 4 a 9. Sin capturas: son microcambios de texto.
 
 **LISTA PARA INTEGRAR** (2026-12-31). Sin migración, variables ni dependencias. Sale de `master` `acedcd51`.
+
+## 2026-12-31 — Integración de quitar-piloto-preguntar, repasar-ficha y practica-sin-extras
+
+- Unidas en ese orden sobre `acedcd51`, con GO de Ever. Sin migración.
+- `quitar-piloto-preguntar` (`f9d9b933`, unión `8d8326d4`) borra el piloto «Preguntar en la ficha»; las tablas `word_question_*` y sus respuestas se quedan en la base.
+- `practica-sin-extras` pasó de D53 a D54 al unir, porque D53 es la tarjeta de «Repasar».
+- Pasan: tsc, eslint, 638 unitarias, validadores, test:db, build, 29 visuales, los recorridos de ambas pantallas y los de versión vieja. Xiaomo: 82 pasan y fallan las dos conocidas (`xiaomo-lab.spec.ts:53` y `:189`).
+- Sin probar: celular real y producción con sesión.
