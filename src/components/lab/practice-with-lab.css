@@ -1,0 +1,20 @@
+/* Piloto «Practicar con»: la franja de contenido encima de la hoja de habilidades (practice-hub.css). pwl-: solo lo nuevo.
+   La franja es un renglón más de la hoja, con la misma línea fina; el rojo sigue siendo solo del botón de repasar. */
+.pwl-with { width: 100%; display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "label change" "what change"; align-items: center; gap: 2px 12px; padding: 12px 14px 12px 20px; text-align: left; background: color-mix(in oklab, var(--accent) 30%, var(--card)); border-bottom: 1px solid var(--rule); cursor: pointer; transition: background .15s; }
+@media (hover: hover) { .pwl-with:hover { background: color-mix(in oklab, var(--accent) 55%, var(--card)); } }
+.pwl-with:focus-visible { outline: 3px solid var(--ring); outline-offset: -3px; }
+.pwl-label { grid-area: label; font-size: 13px; line-height: 1.3; color: var(--muted-foreground); }
+.pwl-what { grid-area: what; min-width: 0; display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 10px; }
+.pwl-what b { font: 600 19px/1.25 var(--font-source-serif), serif; overflow-wrap: anywhere; }
+.pwl-what span { font-size: 14px; color: var(--muted-foreground); font-variant-numeric: tabular-nums; }
+.pwl-change { grid-area: change; display: inline-flex; align-items: center; gap: 4px; min-height: 44px; padding: 0 4px; font-size: 14px; font-weight: 500; text-decoration: underline; text-underline-offset: 4px; }
+.pwl-empty { padding: 10px 20px; font-size: 14px; line-height: 1.4; color: var(--muted-foreground); border-bottom: 1px solid var(--rule); }
+.pwl-sheet button.pra-cell:disabled { cursor: not-allowed; opacity: .4; }
+.pwl-own { display: block; margin-top: 2px; font-size: 11px; font-weight: 400; color: var(--muted-foreground); }
+.pwl-dim .pal-body { opacity: .6; }
+.pwl-seg label { padding: 0 12px; font-size: 14px; }
+
+@container (min-width: 740px) {
+  .pwl-with { padding: 14px 16px 14px 20px; }
+  .pwl-what b { font-size: 22px; }
+}

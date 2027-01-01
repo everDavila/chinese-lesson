@@ -25,6 +25,18 @@ export type Lab = {
 // Textos en messages/*.json → Lab.items.<slug>.{title,summary,history}.
 const REGISTRY: Lab[] = [
   {
+    // Propuesta Aprender/Practicar (2027-01-01): la hoja de habilidades con el contenido a la vista encima; cada casilla
+    // empieza con esas palabras. Los ejercicios son los de /estudiante.
+    slug: "practicar-con",
+    history: [{ date: "2027-01-01", id: "start" }],
+  },
+  {
+    // Propuesta Aprender/Practicar (2027-01-01): aprender seis palabras nuevas en tres pasos (descubrir, comprender,
+    // aplicar) con los ejercicios de Practicar y cierre propio de Aprender.
+    slug: "aprende-guiado",
+    history: [{ date: "2027-01-01", id: "start" }],
+  },
+  {
     // El alumno cuenta qué necesita y DeepSeek elige uno de los 100 temas; la clase la arman las reglas de siempre. Brief en
     // BRIEF-PIDE-TU-CLASE.md; temas e instrucciones en src/lib/class-topics.ts.
     slug: "pide-tu-clase",

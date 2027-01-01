@@ -534,6 +534,20 @@
     "tryPanda": "Pruébalo",
     "tryPandaHint": "Escribe un código inventado de seis letras: el panda sigue la casilla activa y reacciona si la clase no existe.",
     "items": {
+      "practicar-con": {
+        "title": "Practicar con",
+        "summary": "Eliges una vez con qué palabras (lo de hoy, una colección, un nivel HSK, tus listas) y cada ejercicio de la hoja empieza con ellas.",
+        "history": {
+          "start": "Primer piloto: el contenido a la vista sobre la hoja de habilidades; se puede entrenar un nivel entero aunque no lo hayas estudiado aquí."
+        }
+      },
+      "aprende-guiado": {
+        "title": "Aprende con sesión guiada",
+        "summary": "Seis palabras nuevas de un tema en tres pasos: descubrir, comprender y aplicar. Al terminar vuelves a Aprende.",
+        "history": {
+          "start": "Primer piloto: la ficha de Estudiar, Completar, Emparejar y Escuchar encadenados, sin guardar una clase."
+        }
+      },
       "simulacro": {
         "title": "Simulacro de HSK 3",
         "summary": "La mitad del examen nuevo: escucha, lectura y escritura con sus tareas y su reloj, en unos 37 minutos. La corrección llega al final.",
